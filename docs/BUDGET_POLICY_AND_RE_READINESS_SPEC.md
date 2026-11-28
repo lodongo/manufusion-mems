@@ -1,8 +1,12 @@
 # Budget policy, budgeting lifecycle and revised-estimate readiness
 
-Status: implementation specification only; no functionality or deployment is provided by this document.
+Status: draft implementation. The legal-entity and descendant preparation-policy screen, scoped Finance approval request, immutable version records and effective-date inheritance are implemented on this branch. Other work packages remain incomplete; the branch is not deployed.
 Repository baseline: develop at 4c7cb413d3c1b67fc369406bcc4357723f0e8458, reviewed 2026-11-28.
 Objective: extend existing tenant-isolated Finance and approval infrastructure to deliver the complete five-work-package budgeting process through revised-estimate (RE) readiness. Organisation-specific choices must be configurable.
+
+## Current implementation boundary
+
+The Budget Policy tab records the planning direction, allowed/default methods, RE cadence and intended control dimensions for a legal entity or descendant scope. It resolves the closest effective approved version at read time and uses existing Finance requests for independent approval. Policies are advisory and do not activate spend enforcement, perform method calculations, produce an RE, establish actual reconciliation, or prove budget readiness. Organisation-wide defaults above legal entities, complete readiness checks, budgeting and RE workflows, and comprehensive source integrations remain to be implemented. A proposed effective date cannot be in the past at submission or approval; replacements must start after the latest approved effective date. Authenticated Firestore multi-tenant and concurrent-approval validation remains a release gate.
 
 ## Existing foundation and boundaries
 
