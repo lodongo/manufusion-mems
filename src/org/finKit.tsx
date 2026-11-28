@@ -266,7 +266,7 @@ export function SideBar<T extends string>({ items, value, onChange }: { items: A
  * collapses completely once a section is chosen, leaving the content the full width; the sections icon in the action
  * bar opens it again. Open or collapsed is remembered on this device.
  */
-export export function Frame<T extends string>({ title, subtitle, onBack, actions, nav, navValue, onNav, children }: { title: string; subtitle?: string; onBack?: () => void; actions?: ReactNode; nav?: Array<NavItem<T>>; navValue?: T; onNav?: (v: T) => void; children: ReactNode }) {
+export function Frame<T extends string>({ title, subtitle, onBack, actions, nav, navValue, onNav, children }: { title: string; subtitle?: string; onBack?: () => void; actions?: ReactNode; nav?: Array<NavItem<T>>; navValue?: T; onNav?: (v: T) => void; children: ReactNode }) {
     const side = !!(nav && nav.length > 0 && navValue !== undefined && onNav);
     const [open, setOpenState] = useState<boolean>(readRail);
     const setOpen = (v: boolean) => {
