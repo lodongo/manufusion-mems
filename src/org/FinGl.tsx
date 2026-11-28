@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowLeft, Check, ChevronRight, FolderTree, Layers, ListChecks, Lock, Search } from 'lucide-react';
 import { callBackend } from '../lib/backend';
+import FinCostCenterGl from './FinCostCenterGl';
 import FinOrgGl from './FinOrgGl';
 import FinEntityAccounts from './FinEntityAccounts';
 import FinGlTransactions from './FinGlTransactions';
@@ -521,20 +522,20 @@ function Mapping({ le }: { le: Entity }) {
 
 export default function FinGl({ tab, code }: { tab?: string; code?: string }) {
     const ent = useEntity();
-    const t = tab === 'browse' || tab === 'mapping' || tab === 'account' || tab === 'scope' || tab === 'transactions' || tab === 'chart' || tab === 'local' || tab === 'budget' || tab === 'adoption' ? tab : 'adoption';
+    const t = tab === 'browse' || tab === 'mapping' || tab === 'account' || tab === 'scope' || tab === 'transactions' || tab === 'chart' || tab === 'local' || tab === 'budget' || tab === 'adoption' || tab === 'cost_centers' ? tab : 'adoption';
     const account = t === 'account' && code ? decodeURIComponent(code) : '';
-    type Tab = 'adoption' | 'local' | 'budget' | 'chart' | 'browse' | 'mapping' | 'scope' | 'transactions';
+    type Tab = 'adoption' | 'local' | 'budget' | 'cost_centers' | 'chart' | 'browse' | 'mapping' | 'scope' | 'transactions';
     return (
         <FinScreen
             title={account ? `GL account ${account}` : 'GL Accounts'}
             subtitle={account ? 'All parameters, status and movements' : 'Organization GL adoption, local accounts, budget eligibility and entity posting'}
             onBack={() => (account ? window.history.back() : go('module/FIN'))}
             entityState={ent}
-            nav={account ? undefined : [{ value: 'adoption', label: '1. MEMS GL adoption', icon: FolderTree }, { value: 'local', label: '2. Organization GL accounts', icon: ListChecks }, { value: 'budget', label: '3. Budgetable GL accounts', icon: ListChecks }, { value: 'chart', label: 'Entity chart of accounts', icon: ListChecks }, { value: 'scope', label: 'Entity posting scope', icon: ListChecks }, { value: 'mapping', label: 'GL account mapping', icon: Layers }, { value: 'transactions', label: 'Account transactions', icon: Layers }]}
+            nav={account ? undefined : [{ value: 'adoption', label: '1. MEMS GL adoption', icon: FolderTree }, { value: 'local', label: '2. Organization GL accounts', icon: ListChecks }, { value: 'budget', label: '3. Budgetable GL accounts', icon: ListChecks }, { value: 'cost_centers', label: '4. Cost center GL accounts', icon: FolderTree }, { value: 'chart', label: 'Entity chart of accounts', icon: ListChecks }, { value: 'scope', label: 'Entity posting scope', icon: ListChecks }, { value: 'mapping', label: 'GL account mapping', icon: Layers }, { value: 'transactions', label: 'Account transactions', icon: Layers }]}
             navValue={(account ? undefined : t) as Tab | undefined}
             onNav={(v: Tab) => go(v === 'adoption' ? 'fin_gl' : `fin_gl/${v}`)}
         >
-            {(le) => (account ? <AccountView le={le} code={account} /> : t === 'adoption' || t === 'local' || t === 'budget' ? <FinOrgGl le={le} tab={t} /> : t === 'browse' ? <Browse le={le} /> : t === 'scope' ? <FinEntityAccounts le={le} entities={ent.entities ?? []} /> : t === 'mapping' ? <Mapping le={le} /> : t === 'transactions' ? <FinGlTransactions le={le} /> : <Chart le={le} entities={ent.entities ?? []} />)}
+            {(le) => (account ? <AccountView le={le} code={account} /> : t === 'adoption' || t === 'local' || t === 'budget' ? <FinOrgGl le={le} tab={t} /> : t === 'cost_centers' ? <FinCostCenterGl /> : t === 'browse' ? <Browse le={le} /> : t === 'scope' ? <FinEntityAccounts le={le} entities={ent.entities ?? []} /> : t === 'mapping' ? <Mapping le={le} /> : t === 'transactions' ? <FinGlTransactions le={le} /> : <Chart le={le} entities={ent.entities ?? []} />)}
         </FinScreen>
     );
 }

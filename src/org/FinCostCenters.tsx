@@ -1,3 +1,4 @@
+import CcGlSelection,{type CcGlOption} from './CcGlSelection';
 import { useEffect, useState } from 'react';
 import { BookOpen, Boxes, Coins, FileText, LayoutDashboard, Search, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -28,6 +29,7 @@ interface CcRow {
     status: string;
     statusLabel: string;
     restricted: number;
+    glConfigured:boolean;
     warehouse: boolean;
     owned: boolean;
     actual: number;
@@ -41,7 +43,7 @@ const COLS: Array<Column<CcRow>> = [
     { key: 'site', label: 'Site', value: (r) => r.site, hidden: true },
     { key: 'type', label: 'Category', value: (r) => `${r.costType} · ${costCenterCategoryLabel(r.costType)}` },
     { key: 'subtype', label: 'Subcategories', value: (r) => costCenterSubcategoriesLabel(r.costType, r), hidden: true },
-    { key: 'list', label: 'Account list', type: 'number', value: (r) => r.restricted, render: (r) => (r.restricted ? `${r.restricted} accounts` : 'All open') },
+    { key: 'list', label: 'Account list', type: 'number', value: (r) => r.restricted, render: (r) => (r.glConfigured ? `${r.restricted} activated` : r.restricted ? `${r.restricted} accounts (legacy)` : 'Not configured') },
     { key: 'wh', label: 'Warehouse', value: (r) => (r.warehouse ? 'Yes' : '') },
     { key: 'own', label: 'Mine', value: (r) => (r.owned ? 'Yes' : ''), hidden: true },
     { key: 'ss', label: 'Structure status', value: (r) => r.structureStatus, hidden: true },
@@ -54,13 +56,16 @@ function List({ le }: { le: Entity }) {
     return <RichTable id='fin.cc' title={`Cost centers of ${le.code} · actual FY ${data.fy}`} columns={COLS} rows={data.costCenters} rowKey={(r) => r.id} onRowClick={(r) => go(`fin_cc/${r.id}`)} empty='No cost centers in this legal entity.' fileName={`cost-centers-${le.code}`} height='h-[calc(100dvh-19rem)]' rowClassName={(r) => (r.status !== 'open' ? 'opacity-70' : '')} />;
 }
 
-interface CcData {
+export interface CcData {
     cc: { id: string; code: string; name: string; costType: string; costSubcategory: string; costSubcategories: string[]; structureStatus: string; department: string; site: string; managerRoleCode: string; warehouse: boolean };
     status: string;
     statusLabel: string;
     statuses: Record<string, string>;
     allowedGl: Array<{ code: string; name: string; status: string }>;
-    choosable: Array<{ code: string; name: string; classCode: string; className: string; categoryCode: string; categoryName: string; groupCode: string; groupName: string }>;
+    choosable: CcGlOption[];
+    glConfigured:boolean;
+    budgetGl:string[];
+    effectiveBudgetGl:string[];
     importFrom: Array<{ id: string; code: string; name: string; count: number }>;
     txnOff: string[];
     txnChoices: Array<{ code: string; name: string; module: string; state: string; accounts: number }>;
@@ -73,7 +78,8 @@ interface CcData {
 function Settings({ le, d, onDone }: { le: Entity; d: CcData; onDone: (m: string) => void }) {
     const [status, setStatus] = useState(d.status);
     const [list, setList] = useState<string[]>(d.allowedGl.map((g) => g.code));
-    const [q, setQ] = useState('');
+    const [budget,setBudget]=useState<string[]>(d.budgetGl??[]);
+    const [explicit,setExplicit]=useState(d.glConfigured);
     const [from, setFrom] = useState('');
     const [off, setOff] = useState<string[]>(d.txnOff ?? []);
     const [tq, setTq] = useState('');
@@ -81,13 +87,13 @@ function Settings({ le, d, onDone }: { le: Entity; d: CcData; onDone: (m: string
     useEffect(() => {
         setStatus(d.status);
         setList(d.allowedGl.map((g) => g.code));
+        setBudget(d.budgetGl??[]);setExplicit(d.glConfigured);
         setOff(d.txnOff ?? []);
     }, [d]);
     const can = d.can.cc_manage;
     const offChanged = JSON.stringify([...off].sort()) !== JSON.stringify([...(d.txnOff ?? [])].sort());
-    const changed = offChanged || status !== d.status || JSON.stringify([...list].sort()) !== JSON.stringify(d.allowedGl.map((g) => g.code).sort());
+    const changed = explicit!==d.glConfigured||JSON.stringify([...budget].sort())!==JSON.stringify([...(d.budgetGl??[])].sort())||offChanged || status !== d.status || JSON.stringify([...list].sort()) !== JSON.stringify(d.allowedGl.map((g) => g.code).sort());
     const txnShown = (d.txnChoices ?? []).filter((t) => !tq.trim() || `${t.code} ${t.name}`.toLowerCase().includes(tq.toLowerCase()));
-    const options = d.choosable.filter((a) => !list.includes(a.code) && `${a.code} ${a.name}`.toLowerCase().includes(q.toLowerCase())).slice(0, 40);
     const nameOf = (c: string) => d.choosable.find((a) => a.code === c)?.name ?? d.allowedGl.find((a) => a.code === c)?.name ?? '';
     return (
         <>
@@ -100,94 +106,9 @@ function Settings({ le, d, onDone }: { le: Entity; d: CcData; onDone: (m: string
                     ))}
                 </SelectField>
             </Card>
-            <Card title={`Account list (${list.length ? `${list.length} accounts` : 'every open profit and loss account'})`}>
-                <p className='text-xs text-soft'>Narrow the profit and loss accounts people may charge to this cost center. Balance sheet and system accounts are not affected. Leave empty to allow every approved open account.</p>
-                <ul className='space-y-1'>
-                    {list.map((c) => (
-                        <li key={c} className='flex min-h-11 items-center gap-2 rounded-lg border border-line px-3 text-sm'>
-                            <span className='font-mono text-xs text-muted'>{c}</span>
-                            <span className='min-w-0 flex-1 truncate text-ink'>{nameOf(c)}</span>
-                            {can && (
-                                <button type='button' aria-label={`Remove ${c}`} onClick={() => setList(list.filter((x) => x !== c))} className='flex h-11 w-11 items-center justify-center text-soft'>
-                                    <X className='h-4 w-4' />
-                                </button>
-                            )}
-                        </li>
-                    ))}
-                </ul>
-                {can && (
-                    <>
-                        <label className='flex h-12 items-center gap-2 rounded-xl border border-line bg-page px-3'>
-                            <Search className='h-4 w-4 text-muted' />
-                            <input aria-label='Find an approved account' value={q} onChange={(e) => setQ(e.target.value)} placeholder='Find an approved profit and loss account' className='h-full min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted' />
-                        </label>
-                        {q.trim().length > 0 && (
-                            <ul className='max-h-56 divide-y divide-line overflow-y-auto overscroll-contain rounded-xl border border-line'>
-                                {options.map((a) => (
-                                    <li key={a.code}>
-                                        <button type='button' onClick={() => setList([...list, a.code])} className='flex min-h-11 w-full items-center gap-2 px-3 text-left text-sm active:bg-page'>
-                                            <span className='font-mono text-xs text-muted'>{a.code}</span>
-                                            <span className='min-w-0 flex-1 truncate text-ink'>{a.name}</span>
-                                        </button>
-                                    </li>
-                                ))}
-                                {!options.length && <li className='p-3 text-xs text-muted'>No match.</li>}
-                            </ul>
-                        )}
-                    </>
-                )}
-            </Card>
-            <Card title='Choose approved accounts by category and subcategory'>
-                <p className='text-xs text-muted'>Only active, posting-level profit-and-loss accounts already adopted by this legal entity appear. Selecting a category selects its eligible descendants; partial selections are preserved.</p>
-                <div className='mb-2 flex flex-wrap items-center gap-2'>
-                    <Button variant='secondary' disabled={!can} onClick={()=>setList(d.choosable.map(a=>a.code))}>Select all eligible</Button>
-                    <Button variant='secondary' disabled={!can} onClick={()=>setList([])}>Clear selection</Button>
-                    <span className='text-xs text-muted'>{list.length} selected / {d.choosable.length} eligible</span>
-                </div>
-                <div className='max-h-96 space-y-1 overflow-y-auto overscroll-contain'>
-                    {Array.from(new Map(d.choosable.map(a=>[a.classCode, a.className||a.classCode])).entries()).map(([cl,clName])=>{
-                        const accounts=d.choosable.filter(a=>a.classCode===cl);
-                        return <details key={cl} className='rounded-lg border border-line p-2'>
-                            <summary className='flex cursor-pointer items-center gap-2'>
-                                <input type='checkbox' disabled={!can} aria-label={`Select class ${clName}`}
-                                    checked={accounts.every(a=>list.includes(a.code))}
-                                    ref={el=>{if(el)el.indeterminate=accounts.some(a=>list.includes(a.code))&&!accounts.every(a=>list.includes(a.code));}}
-                                    onClick={e=>e.stopPropagation()} onChange={e=>setList(cur=>e.target.checked?Array.from(new Set([...cur,...accounts.map(a=>a.code)])):cur.filter(c=>!accounts.some(a=>a.code===c)))}/>
-                                <span className='text-sm font-semibold'>{cl} {clName} ({accounts.filter(a=>list.includes(a.code)).length}/{accounts.length})</span>
-                            </summary>
-                            {Array.from(new Map(accounts.map(a=>[a.categoryCode,a.categoryName||a.categoryCode])).entries()).map(([cat,catName])=>{
-                                const category=accounts.filter(a=>a.categoryCode===cat);
-                                return <details key={cat} className='ml-4 mt-2 rounded-lg border border-line p-2'>
-                                    <summary className='flex cursor-pointer items-center gap-2'>
-                                        <input type='checkbox' disabled={!can} aria-label={`Select category ${catName}`}
-                                            checked={category.every(a=>list.includes(a.code))}
-                                            ref={el=>{if(el)el.indeterminate=category.some(a=>list.includes(a.code))&&!category.every(a=>list.includes(a.code));}}
-                                            onClick={e=>e.stopPropagation()} onChange={e=>setList(cur=>e.target.checked?Array.from(new Set([...cur,...category.map(a=>a.code)])):cur.filter(c=>!category.some(a=>a.code===c)))}/>
-                                        <span className='text-sm'>{cat} {catName} ({category.filter(a=>list.includes(a.code)).length}/{category.length})</span>
-                                    </summary>
-                                    {Array.from(new Map(category.map(a=>[a.groupCode,a.groupName||a.groupCode])).entries()).map(([grp,grpName])=>{
-                                        const group=category.filter(a=>a.groupCode===grp);
-                                        return <details key={grp} className='ml-4 mt-2 rounded-lg border border-line p-2'>
-                                            <summary className='flex cursor-pointer items-center gap-2'>
-                                                <input type='checkbox' disabled={!can} aria-label={`Select group ${grpName}`}
-                                                    checked={group.every(a=>list.includes(a.code))}
-                                                    ref={el=>{if(el)el.indeterminate=group.some(a=>list.includes(a.code))&&!group.every(a=>list.includes(a.code));}}
-                                                    onClick={e=>e.stopPropagation()} onChange={e=>setList(cur=>e.target.checked?Array.from(new Set([...cur,...group.map(a=>a.code)])):cur.filter(c=>!group.some(a=>a.code===c)))}/>
-                                                <span className='text-sm'>{grp} {grpName} ({group.filter(a=>list.includes(a.code)).length}/{group.length})</span>
-                                            </summary>
-                                            {group.map(a=><label key={a.code} className='ml-4 mt-1 flex min-h-9 items-center gap-2 text-sm'>
-                                                <input type='checkbox' disabled={!can} checked={list.includes(a.code)}
-                                                    onChange={e=>setList(cur=>e.target.checked?[...cur.filter(c=>c!==a.code),a.code]:cur.filter(c=>c!==a.code))}/>
-                                                <span className='font-mono text-xs'>{a.code}</span><span>{a.name}</span>
-                                            </label>)}
-                                        </details>;
-                                    })}
-                                </details>;
-                            })}
-                        </details>;
-                    })}
-                </div>
-            </Card>
+            {!d.glConfigured&&<Alert tone='info'>Legacy account rules remain until an explicit selection is approved. Review the accounts below; saving an empty explicit list means no user-selectable GL accounts.</Alert>}
+            <CcGlSelection options={d.choosable} allowed={list} budget={budget} canEdit={can} onChange={(a,b)=>{setList(a);setBudget(b);setExplicit(true)}}/>
+            {can&&!explicit&&<Button variant='secondary' onClick={()=>setExplicit(true)}>Confirm explicit GL selection</Button>}
             <Card title={`Transactions (${off.length ? `${off.length} switched off` : 'all inherited from the legal entity'})`}>
                 <p className='text-xs text-soft'>This cost center inherits the transactions approved for the GL accounts of {le.code}. Switch a transaction off to refuse every posting of it on this cost center. Approved with FIN.cc.approve; enforced when posting.</p>
                 <label className='flex h-12 items-center gap-2 rounded-xl border border-line bg-page px-3'>
@@ -212,7 +133,7 @@ function Settings({ le, d, onDone }: { le: Entity; d: CcData; onDone: (m: string
                 </ul>
             </Card>
             {can && (
-                <Button disabled={!changed} onClick={() => confirm.ask({ title: `Propose changes to ${d.cc.code}`, message: 'A person with FIN.cc.approve must approve before they apply.', confirmLabel: 'Propose', reason: { label: 'Reason', minLength: 10 } }, async (reason) => { await callBackend(`${FIN_API}/cc/propose`, { leId: le.id, ccId: d.cc.id, status, allowedGl: list, txnOff: off, reason }); onDone('Proposed for approval.'); })}>
+                <Button disabled={!changed} onClick={() => confirm.ask({ title: `Propose changes to ${d.cc.code}`, message: 'A person with FIN.cc.approve must approve before they apply.', confirmLabel: 'Propose', reason: { label: 'Reason', minLength: 10 } }, async (reason) => { await callBackend(`${FIN_API}/cc/propose`, { leId: le.id, ccId: d.cc.id, status, allowedGl: list, budgetGl:budget,glConfigured:explicit,expectedVersion:d.version,txnOff: off, reason }); onDone('Proposed for approval.'); })}>
                     Propose changes
                 </Button>
             )}
@@ -225,12 +146,12 @@ function Settings({ le, d, onDone }: { le: Entity; d: CcData; onDone: (m: string
                     <div className='flex flex-wrap gap-2'>
                         <Button variant='secondary' disabled={!from} onClick={async()=>{
                             const src=await callBackend<CcData>(`${FIN_API}/cc/get`,{leId:le.id,ccId:from});
-                            setList(src.allowedGl.map(a=>a.code).filter(c=>d.choosable.some(a=>a.code===c)));
+                            const next=src.allowedGl.map(a=>a.code).filter(c=>d.choosable.some(a=>a.code===c));setList(next);setBudget(src.budgetGl.filter(c=>next.includes(c)&&d.choosable.some(a=>a.code===c&&a.organizationBudgetable)));setExplicit(true);
                             setFrom('');
                         }}>Copy / replace draft</Button>
                         <Button variant='secondary' disabled={!from} onClick={async()=>{
                             const src=await callBackend<CcData>(`${FIN_API}/cc/get`,{leId:le.id,ccId:from});
-                            setList(cur=>Array.from(new Set([...cur,...src.allowedGl.map(a=>a.code).filter(c=>d.choosable.some(a=>a.code===c))])));
+                            setList(cur=>Array.from(new Set([...cur,...src.allowedGl.map(a=>a.code).filter(c=>d.choosable.some(a=>a.code===c))])));setBudget(cur=>[...new Set([...cur,...src.budgetGl.filter(c=>d.choosable.some(a=>a.code===c&&a.organizationBudgetable))])]);setExplicit(true);
                             setFrom('');
                         }}>Merge into draft</Button>
                     </div>
@@ -328,7 +249,7 @@ function Detail({ le, ccId, tab }: { le: Entity; ccId: string; tab: CcTab }) {
             <Pending items={d.pending.map((p) => ({ ...p, typeLabel: 'Cost center' }))} />
             {tab === 'overview' && <Settings le={le} d={d} onDone={done} />}
             {tab === 'journal' && (d.can.journal ? <JournalFeed le={le} ccId={ccId} height='h-[calc(100dvh-24rem)]' /> : <Alert tone='info'>The cost center journal needs FIN.journal.view or owning the cost center.</Alert>)}
-            {tab === 'budget' && <Alert tone='info'>Budgeting is not built yet. The active budget of this cost center will show here with actual against budget.</Alert>}
+            {tab === 'budget' && <Card title='GL accounts requiring a budget'>{!d.glConfigured?<Alert tone='warn'>Configure and approve the cost center GL selection first.</Alert>:<><p className='text-sm text-muted'>{d.effectiveBudgetGl.length} approved budgetable accounts. The budget preparation worksheet is not yet enabled.</p>{d.effectiveBudgetGl.map(c=><p key={c} className='border-t border-line py-2 text-sm'>{c} {d.allowedGl.find(a=>a.code===c)?.name}</p>)}</>}</Card>}
             {tab === 'reports' && <Alert tone='info'>Cost center reports are not built yet.</Alert>}
             {tab === 'stock' && (d.cc.warehouse ? <Stock le={le} ccId={ccId} onDone={done} /> : <Alert tone='info'>This cost center is not a warehouse, so it holds no stock.</Alert>)}
         </>

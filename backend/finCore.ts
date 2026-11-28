@@ -1,3 +1,4 @@
+import {ccAllowsUserGl,effectiveCcBudgetGl} from './ccGlSelection';
 import { bypass } from './testModeCore';
 import {resolveAccountRule,validateRuleDraft,type AccountRule,type DeterminationContext} from './finAccountRules';
 import { createHash } from 'crypto';
@@ -618,13 +619,24 @@ export function roleAccount(m: Mapping, role: string, categoryCode = '', context
 export interface CcFin {
     status: string;
     allowedGl: string[];
+    glConfigured: boolean;
+    budgetGl: string[];
     /** Transaction codes switched off for this cost center (approved with FIN.cc.approve; enforced at posting). */
     txnOff: string[];
     version: number;
 }
 export async function ccFinOf(orgId: string, ccId: string): Promise<CcFin> {
     const d = await getDoc(P(orgId).cc(ccId));
-    return { status: str(d?.data.status) || 'open', allowedGl: strs(d?.data.allowedGl), txnOff: strs(d?.data.txnOff), version: Number(d?.data.version) || 0 };
+    return { status: str(d?.data.status) || 'open', allowedGl: strs(d?.data.allowedGl), glConfigured:d?.data.glConfigured===true,budgetGl:strs(d?.data.budgetGl), txnOff: strs(d?.data.txnOff), version: Number(d?.data.version) || 0 };
+}
+/** Effective current budget requirements; historical budget snapshots are not rewritten. */
+export async function costCenterBudgetGlCodes(orgId:string,ccId:string):Promise<string[]>{
+ const units=await unitsOf(orgId),cc=units.get(ccId),le=leOf(units,ccId);
+ if(!cc||cc.level!=='cost_center'||!le||cc.status==='inactive')return [];
+ await syncDefaultChart(orgId,le.id);
+ const [f,chart,entity,orgBudget]=await Promise.all([ccFinOf(orgId,ccId),chartOf(orgId,le.id),entityOf(orgId,le.id),organizationBudgetGlCodes(orgId)]);
+ const eligible=new Set([...chart.values()].filter(a=>a.status==='active'&&a.postable&&(entity.doc?.data.glScopeConfigured!==true||strs(entity.doc.data.allowedGl).includes(a.code))).map(a=>a.code));
+ return effectiveCcBudgetGl(f.glConfigured,f.allowedGl,f.budgetGl,eligible,new Set(orgBudget));
 }
 export const CC_STATUS: Record<string, string> = { open: 'Open for posting', blocked: 'Blocked for posting', closed: 'Closed' };
 
@@ -642,17 +654,17 @@ export async function choosableAccounts(orgId: string, ccId: string): Promise<{ 
     await syncDefaultChart(orgId, le.id);
     const [chart, map, fin, entity] = await Promise.all([chartOf(orgId, le.id), mappingOf(orgId, le.id), ccFinOf(orgId, ccId), entityOf(orgId, le.id)]);
     const sys = systemAccounts(map);
-    const allowed = new Set(fin.allowedGl);
     // New-model finance masters explicitly govern which adopted accounts can be
     // selected on procurement requirements. Legacy masters without these fields
     // retain the established legal-entity/cost-centre eligibility behaviour.
     const master = await glMaster();
     const integratedEligibility = !!master?.accounts.length && master.accounts.every(a => typeof a.usedInProcurement === 'boolean');
     const selectableFromMaster = new Set((master?.accounts ?? []).filter(a => a.usedInProcurement === true && a.pendingFinanceApproval !== true).map(a => a.code));
-    const accounts = Array.from(chart.values()).filter((a) => a.status === 'active' && a.postable && !sys.has(a.code)
+    const orgCodes=new Set((await orgGlCatalogue(orgId,master)).accounts.map(a=>str(a.code)));
+    const accounts = Array.from(chart.values()).filter((a) => a.status === 'active' && a.postable && !sys.has(a.code) && orgCodes.has(a.code)
         && (!integratedEligibility || selectableFromMaster.has(a.code))
         && (entity.doc?.data.glScopeConfigured !== true || strs(entity.doc.data.allowedGl).includes(a.code))
-        && (!allowed.size || a.statement === 'BS' || allowed.has(a.code)));
+        && ccAllowsUserGl(fin.glConfigured,fin.allowedGl,a.code,a.statement));
     return { le, accounts: accounts.sort((a, b) => a.code.localeCompare(b.code)) };
 }
 /** Throws with a plain reason unless the GL account may be used on this cost center. */
@@ -853,7 +865,7 @@ export async function preparePosting(ctx: OrgContext, input: PostInput): Promise
             const f = ccCache.get(cc.id) ?? (await ccFinOf(orgId, cc.id));
             ccCache.set(cc.id, f);
             if (f.status !== 'open') throw new HttpError(409, `Cost center ${cc.code} ${cc.name} is ${CC_STATUS[f.status] ?? f.status}.`);
-            if (f.allowedGl.length && acc.statement === 'PL' && !sys.has(acc.code) && !f.allowedGl.includes(acc.code)) throw new HttpError(409, `GL account ${acc.code} is not allowed on cost center ${cc.code}.`);
+            if (!sys.has(acc.code) && !ccAllowsUserGl(f.glConfigured,f.allowedGl,acc.code,acc.statement)) throw new HttpError(409, `GL account ${acc.code} is not allowed on cost center ${cc.code}.`);
             if (txnCodes.length && txnCodes.every((c) => f.txnOff.includes(c))) throw new HttpError(409, `${txnCodes.join(' / ')} is switched off for cost center ${cc.code} ${cc.name}.`);
             ccCode = cc.code;
             ccName = cc.name;

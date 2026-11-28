@@ -1,3 +1,4 @@
+import {validateCcGlSelection,effectiveCcBudgetGl} from './ccGlSelection';
 import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBaseline';
 import { industryAdoptionRecommendation } from './industryCatalog';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
@@ -54,7 +55,7 @@ import {
     statementOf,
     strs,
     syncDefaultChart,
-    orgGlPath,orgGlSelection,orgGlCatalogue,
+    orgGlPath,orgGlSelection,orgGlCatalogue,organizationBudgetGlCodes,
     systemAccounts,
     today,
     unitsOf,
@@ -548,6 +549,15 @@ registerHandler('tax.save', {
 });
 
 const TXN_CODE_RE = /^[A-Z]{2,4}-[A-Z0-9]{3,4}-[A-Z0-9]{2,4}$/;
+async function ccGlEligibility(orgId:string,leId:string){
+ const [chart,entity,master,orgBudget,map]=await Promise.all([chartOf(orgId,leId),entityOf(orgId,leId),glMaster(),organizationBudgetGlCodes(orgId),mappingOf(orgId,leId)]);
+ if(!master)throw new HttpError(409,'MEMS GL master is unavailable.');
+ const orgCodes=new Set((await orgGlCatalogue(orgId,master)).accounts.map(a=>str(a.code)));
+ const sys=systemAccounts(map);
+ const budget=new Set(orgBudget);
+ const accounts=[...chart.values()].filter(a=>a.status==='active'&&a.postable&&orgCodes.has(a.code)&&(entity.doc?.data.glScopeConfigured!==true||strs(entity.doc.data.allowedGl).includes(a.code))&&(!sys.has(a.code)||budget.has(a.code)));
+ return {accounts,eligible:new Set(accounts.map(a=>a.code)),budget,sys};
+}
 registerHandler('cc.config', {
     label: 'Cost center finance settings',
     approvePerm: 'FIN.cc.approve',
@@ -560,19 +570,26 @@ registerHandler('cc.config', {
         if (!cc || cc.level !== 'cost_center' || leOf(units, ccId)?.id !== leId) throw new HttpError(409, 'The cost center is not in this legal entity.');
         const status = str(p.status);
         if (!CC_STATUS[status]) throw new HttpError(400, 'Unknown cost center status.');
-        const chart = await chartOf(ctx.orgId, leId);
-        const allowed = strs(p.allowedGl);
-        const entity=await entityOf(ctx.orgId,leId);
-        for (const g of allowed) {
-            if(entity.doc?.data.glScopeConfigured===true && !strs(entity.doc.data.allowedGl).includes(g)) throw new HttpError(409,`${g} is no longer approved for the legal entity.`);
-            const a = chart.get(g);
-            if (!a || a.status !== 'active' || !a.postable) throw new HttpError(409, `${g} is not an active account in the chart.`);
+        const cur=await getDoc(P(ctx.orgId).cc(ccId));
+        const version=(Number(cur?.data.version)||0)+1;
+        const explicit=p.glConfigured===true;
+        const allowed=strs(p.allowedGl);
+        const oldConfigured=cur?.data.glConfigured===true;
+        if(oldConfigured&&!explicit)throw new HttpError(409,'Legacy request cannot overwrite explicit GL selection. Resubmit.');
+        if(explicit&&Number(p.expectedVersion)!==version-1)throw new HttpError(409,'Cost center configuration changed. Reload and resubmit.');
+        let budgetGl=strs(cur?.data.budgetGl);
+        if(explicit){
+            const scope=await scopeOf(ctx);
+            if(!permAt(ctx,'FIN.cc.approve',ccId,units,scope))throw new HttpError(403,'Cost center approval authority required.');
+            const eligibility=await ccGlEligibility(ctx.orgId,leId);
+            try{budgetGl=validateCcGlSelection(allowed,strs(p.budgetGl),eligibility.eligible,eligibility.budget).budgetGl;}catch(e){throw new HttpError(409,(e as Error).message);}
+        }else{
+            const chart=await chartOf(ctx.orgId,leId),entity=await entityOf(ctx.orgId,leId);
+            for(const g of allowed){const a=chart.get(g);if(!a||a.status!=='active'||!a.postable||(entity.doc?.data.glScopeConfigured===true&&!strs(entity.doc.data.allowedGl).includes(g)))throw new HttpError(409,g+' is no longer eligible.');}
         }
-        const cur = await getDoc(P(ctx.orgId).cc(ccId));
-        // Older requests carry no switched-off transactions: they keep what is approved.
-        const txnOff = Array.isArray(p.txnOff) ? strs(p.txnOff).filter((c) => TXN_CODE_RE.test(c)) : strs(cur?.data.txnOff);
-        const version = (Number(cur?.data.version) || 0) + 1;
-        await writeDoc(P(ctx.orgId).cc(ccId), { leId, ccId, status, allowedGl: allowed, txnOff, importedFrom: str(p.importedFrom), version, approvedBy: ctx.uid, approvedAt: nowIso(), proposedBy: str(req.makerUid) });
+        const txnOff=Array.isArray(p.txnOff)?strs(p.txnOff).filter(c=>TXN_CODE_RE.test(c)):strs(cur?.data.txnOff);
+        const fields={leId,ccId,status,allowedGl:allowed,glConfigured:explicit,budgetGl,txnOff,importedFrom:str(p.importedFrom),version,approvedBy:ctx.uid,approvedAt:nowIso(),proposedBy:str(req.makerUid)};
+        await commit([{path:P(ctx.orgId).cc(ccId),fields,...(cur?{updateTime:cur.updateTime}:{exists:false})}]);
         return { version };
     },
 });
@@ -1176,6 +1193,21 @@ export const finRoutes = {
 
     // ----- Cost centers -----
 
+    'POST /api/org/fin/cc/hierarchy': [
+        fin('org.fin.cc.hierarchy',async ctx=>{
+            const [units,scope,configs]=await Promise.all([unitsOf(ctx.orgId),scopeOf(ctx),listDocs(P(ctx.orgId).ccs)]);
+            const owned=ownedCostCenters(units,ctx.me),visible=new Set(visibleEntities(units,scope).map(x=>x.id));
+            const byId=new Map(configs.map(d=>[d.id,d.data]));
+            const costCenters=[...units.values()].filter(u=>u.level==='cost_center'&&u.status!=='inactive'&&visible.has(leOf(units,u.id)?.id??'')&&(owned.has(u.id)||ALL_FIN.some(p=>permAt(ctx,p,u.id,units,scope))));
+            return {costCenters:costCenters.map(u=>{
+                const full=chainOf(units,u.id).reverse();
+                const first=scope.all?0:full.findIndex(n=>scope.ids.has(n.id));
+                const path=first<0?[u]:full.slice(first);
+                const f=byId.get(u.id);
+                return {id:u.id,leId:leOf(units,u.id)?.id??'',path:path.map(n=>({id:n.id,code:n.code,name:n.name,level:n.level})),configured:f?.glConfigured===true,activated:strs(f?.allowedGl).length,budgetable:strs(f?.budgetGl).length};
+            })};
+        }),
+    ],
     'POST /api/org/fin/cc/list': [
         fin('org.fin.cc.list', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);
@@ -1200,7 +1232,7 @@ export const finRoutes = {
                     .map((u) => {
                         const ch = chainOf(e.units, u.id);
                         const f = finBy.get(u.id);
-                        return { id: u.id, code: u.code, name: u.name, department: ch.find((x) => x.level === 'department')?.name ?? '', site: ch.find((x) => x.level === 'site')?.name ?? '', costType: u.costType, costSubcategory: str(u.attributes.costSubcategory), costSubcategories: selectedCostCenterSubcategories(u.attributes), structureStatus: u.status, status: str(f?.status) || 'open', statusLabel: CC_STATUS[str(f?.status) || 'open'], restricted: strs(f?.allowedGl).length, warehouse: wh.has(u.id), owned: owned.has(u.id), actual: (actual.get(u.id) ?? 0) / 100 };
+                        return { id: u.id, code: u.code, name: u.name, department: ch.find((x) => x.level === 'department')?.name ?? '', site: ch.find((x) => x.level === 'site')?.name ?? '', costType: u.costType, costSubcategory: str(u.attributes.costSubcategory), costSubcategories: selectedCostCenterSubcategories(u.attributes), structureStatus: u.status, status: str(f?.status) || 'open', statusLabel: CC_STATUS[str(f?.status) || 'open'], restricted: strs(f?.allowedGl).length, glConfigured:f?.glConfigured===true, warehouse: wh.has(u.id), owned: owned.has(u.id), actual: (actual.get(u.id) ?? 0) / 100 };
                     })
                     .sort((a, b) => a.code.localeCompare(b.code)),
                 can: flags(ctx, e),
@@ -1216,17 +1248,20 @@ export const finRoutes = {
             const owned = ownedCostCenters(e.units, ctx.me).has(ccId);
             if (!owned && !ALL_FIN.some((p) => permAt(ctx, p, ccId, e.units, e.scope))) throw new HttpError(403, 'You have no finance access to this cost center.');
             const [f, chart, map, entity, wh, pending, others] = await Promise.all([ccFinOf(ctx.orgId, ccId), chartOf(ctx.orgId, e.le.id), mappingOf(ctx.orgId, e.le.id), entityOf(ctx.orgId, e.le.id), getDoc(`organizations/${ctx.orgId}/warehouses/${ccId}`), runQuery({ from: [{ collectionId: 'fin_requests' }], where: fieldEq('scopeKey', `cc_${ccId}`) }, `organizations/${ctx.orgId}`), listDocs(P(ctx.orgId).ccs)]);
-            const sys = systemAccounts(map);
+            const eligibility=await ccGlEligibility(ctx.orgId,e.le.id);
+            const canManage=permAt(ctx,'FIN.cc.manage',ccId,e.units,e.scope);
+            const effectiveBudget=effectiveCcBudgetGl(f.glConfigured,f.allowedGl,f.budgetGl,eligibility.eligible,eligibility.budget);
             const ch = chainOf(e.units, ccId);
             return {
                 cc: { id: cc.id, code: cc.code, name: cc.name, costType: cc.costType, costSubcategory: str(cc.attributes.costSubcategory), costSubcategories: selectedCostCenterSubcategories(cc.attributes), structureStatus: cc.status, department: ch.find((x) => x.level === 'department')?.name ?? '', site: ch.find((x) => x.level === 'site')?.name ?? '', managerRoleCode: cc.managerRoleCode, warehouse: !!wh },
                 status: f.status,
                 statusLabel: CC_STATUS[f.status],
                 statuses: CC_STATUS,
-                allowedGl: f.allowedGl.map((c) => ({ code: c, name: chart.get(c)?.name ?? '', status: chart.get(c)?.status ?? 'missing' })),
+                allowedGl: f.allowedGl.filter(c=>canManage||eligibility.eligible.has(c)).map((c) => ({ code: c, name: chart.get(c)?.name ?? '', status: chart.get(c)?.status ?? 'missing' })),
+                glConfigured:f.glConfigured,budgetGl:canManage?f.budgetGl:effectiveBudget,effectiveBudgetGl:effectiveBudget,
                 txnOff: f.txnOff,
                 txnChoices: await ccTransactionChoices(ctx.orgId, e.le.id),
-                choosable: Array.from(chart.values()).filter((a) => a.status === 'active' && a.postable && a.statement === 'PL' && !sys.has(a.code) && (entity.doc?.data.glScopeConfigured !== true || strs(entity.doc.data.allowedGl).includes(a.code))).map((a) => ({ code: a.code, name: a.name, classCode: a.classCode, className: a.className, categoryCode: a.categoryCode, categoryName: a.categoryName, groupCode: a.groupCode, groupName: a.groupName })),
+                choosable: eligibility.accounts.filter(a=>canManage||f.allowedGl.includes(a.code)).map(a=>({code:a.code,name:a.name,classCode:a.classCode,className:a.className,categoryCode:a.categoryCode,categoryName:a.categoryName,groupCode:a.groupCode,groupName:a.groupName,organizationBudgetable:eligibility.budget.has(a.code),system:eligibility.sys.has(a.code)})),
                 importFrom: others.filter((x) => str(x.data.leId) === e.le.id && x.id !== ccId && strs(x.data.allowedGl).length).map((x) => ({ id: x.id, code: e.units.get(x.id)?.code ?? x.id, name: e.units.get(x.id)?.name ?? '', count: strs(x.data.allowedGl).length })),
                 version: f.version,
                 pending: await (async () => {
@@ -1235,33 +1270,34 @@ export const finRoutes = {
                     return open.map((x) => ({ id: x.id, title: str(x.data.title), makerName: str(x.data.makerName), next: next.get(x.id)?.text ?? '' }));
                 })(),
                 owned,
-                can: { ...flags(ctx, e), journal: owned || permAt(ctx, 'FIN.journal.view', ccId, e.units, e.scope) },
+                can: { ...flags(ctx, e), cc_manage:canManage, journal: owned || permAt(ctx, 'FIN.journal.view', ccId, e.units, e.scope) },
             };
         }),
     ],
     'POST /api/org/fin/cc/propose': [
         fin('org.fin.cc.propose', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);
-            need(ctx, e, 'FIN.cc.manage', 'Changing cost center finance settings');
             const ccId = str(ctx.body.ccId);
             const cc = e.units.get(ccId);
             if (!cc || cc.level !== 'cost_center' || leOf(e.units, ccId)?.id !== e.le.id) throw new HttpError(404, 'Cost center not found in this legal entity.');
+            if(!permAt(ctx,'FIN.cc.manage',ccId,e.units,e.scope))throw new HttpError(403,'Cost center management authority required.');
             const reason = reasonOf(ctx.body);
             const cur = await ccFinOf(ctx.orgId, ccId);
-            const chart = await chartOf(ctx.orgId, e.le.id);
-            let allowed = Array.from(new Set(strs(ctx.body.allowedGl))).slice(0, 500);
-            const fromCc = str(ctx.body.fromCcId);
-            if (fromCc) {
-                if (leOf(e.units, fromCc)?.id !== e.le.id) throw new HttpError(400, 'Import only from a cost center of the same legal entity.');
-                allowed = Array.from(new Set([...(ctx.body.merge === true ? cur.allowedGl : []), ...(await ccFinOf(ctx.orgId, fromCc)).allowedGl]));
+            const explicit=ctx.body.glConfigured===true;
+            if(cur.glConfigured&&!explicit)throw new HttpError(409,'Explicit GL configuration is required. Reload.');
+            if(explicit&&Number(ctx.body.expectedVersion)!==cur.version)throw new HttpError(409,'Configuration changed. Reload.');
+            let allowed=Array.from(new Set(strs(ctx.body.allowedGl)));
+            let budgetGl=Array.from(new Set(strs(ctx.body.budgetGl)));
+            if(allowed.length>5000||budgetGl.length>5000)throw new HttpError(400,'Too many GL accounts.');
+            const fromCc=str(ctx.body.fromCcId);
+            if(fromCc){
+                if(leOf(e.units,fromCc)?.id!==e.le.id||(!ownedCostCenters(e.units,ctx.me).has(fromCc)&&!ALL_FIN.some(p=>permAt(ctx,p,fromCc,e.units,e.scope))))throw new HttpError(403,'Source cost center not in your scope.');
+                const source=await ccFinOf(ctx.orgId,fromCc);
+                allowed=[...new Set([...(ctx.body.merge===true?cur.allowedGl:[]),...source.allowedGl])];
+                if(explicit)budgetGl=[...new Set([...(ctx.body.merge===true?cur.budgetGl:[]),...source.budgetGl])];
             }
-            const entity = await entityOf(ctx.orgId,e.le.id);
-            for (const g of allowed) {
-                if (entity.doc?.data.glScopeConfigured === true && !strs(entity.doc.data.allowedGl).includes(g)) throw new HttpError(400, `${g} is not enabled for this legal entity.`);
-                const a = chart.get(g);
-                if (!a || a.status !== 'active' || !a.postable) throw new HttpError(400, `${g} is not an active account in the chart.`);
-                if (a.statement !== 'PL') throw new HttpError(400, `${g} is a balance sheet account. A cost center list holds profit and loss accounts only.`);
-            }
+            const eligibility=await ccGlEligibility(ctx.orgId,e.le.id);
+            try{validateCcGlSelection(allowed,explicit?budgetGl:[],eligibility.eligible,eligibility.budget);}catch(e){throw new HttpError(400,(e as Error).message);}
             const status = str(ctx.body.status) || cur.status;
             if (!CC_STATUS[status]) throw new HttpError(400, 'Choose the cost center status.');
             // Transactions switched off for this cost center: only codes the legal entity's GL accounts can take.
@@ -1272,7 +1308,7 @@ export const finRoutes = {
                 for (const c of txnOff) if (!TXN_CODE_RE.test(c) || !known.has(c)) throw new HttpError(400, `${c} is not a transaction used by the GL accounts of ${e.le.code}.`);
             }
             const sameTxn = JSON.stringify([...txnOff].sort()) === JSON.stringify([...cur.txnOff].sort());
-            if (status === cur.status && sameTxn && JSON.stringify([...allowed].sort()) === JSON.stringify([...cur.allowedGl].sort())) throw new HttpError(400, 'Nothing has changed.');
+            if (status === cur.status && sameTxn && explicit===cur.glConfigured && JSON.stringify([...budgetGl].sort())===JSON.stringify([...cur.budgetGl].sort()) && JSON.stringify([...allowed].sort()) === JSON.stringify([...cur.allowedGl].sort())) throw new HttpError(400, 'Nothing has changed.');
             const offAdded = txnOff.filter((c) => !cur.txnOff.includes(c));
             const offRemoved = cur.txnOff.filter((c) => !txnOff.includes(c));
             const added = allowed.filter((g) => !cur.allowedGl.includes(g));
@@ -1281,8 +1317,8 @@ export const finRoutes = {
                 leId: e.le.id,
                 type: 'cc.config',
                 title: `${cc.code} ${cc.name}: ${status !== cur.status ? CC_STATUS[status] : 'account list'}${fromCc ? ` (imported from ${e.units.get(fromCc)?.code ?? fromCc})` : ''}`,
-                summary: `${status !== cur.status ? `Status ${CC_STATUS[cur.status]} to ${CC_STATUS[status]}. ` : ''}${added.length ? `Add ${added.join(', ')}. ` : ''}${removed.length ? `Remove ${removed.join(', ')}. ` : ''}${allowed.length ? `${allowed.length} account(s) allowed.` : 'Every open account allowed.'}${offAdded.length ? ` Switch off ${offAdded.join(', ')}.` : ''}${offRemoved.length ? ` Switch on ${offRemoved.join(', ')}.` : ''}`,
-                payload: { ccId, status, allowedGl: allowed, txnOff, importedFrom: fromCc },
+                summary: `${status !== cur.status ? `Status ${CC_STATUS[cur.status]} to ${CC_STATUS[status]}. ` : ''}${added.length ? `Add ${added.join(', ')}. ` : ''}${removed.length ? `Remove ${removed.join(', ')}. ` : ''}${allowed.length ? `${allowed.length} account(s) allowed.` : explicit?'No user-selectable accounts.':'Every open account allowed.'} ${explicit?budgetGl.length+' budgetable GL accounts.':''}${offAdded.length ? ` Switch off ${offAdded.join(', ')}.` : ''}${offRemoved.length ? ` Switch on ${offRemoved.join(', ')}.` : ''}`,
+                payload: { ccId, status, allowedGl: allowed,glConfigured:explicit,budgetGl,expectedVersion:cur.version, txnOff, importedFrom: fromCc },
                 reason,
                 scopeKey: `cc_${ccId}`,
             });
