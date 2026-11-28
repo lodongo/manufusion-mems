@@ -1,0 +1,9 @@
+# Cost-centre budgeting: actuals + RE
+
+Status: draft foundation only. It is not a complete submission, approval, or finance-readiness implementation and must not be treated as an approved budget.
+
+The calculation preview is limited to an active cost-centre owner and checks that each selected GL is explicitly budget-eligible in the central master, active and postable in the legal-entity chart, and within any entity/cost-centre GL restrictions. Periods come from the existing legal-entity fiscal calendar. The user enters one actual or RE amount per non-special source-year period. The preview separately shows source-year estimate, one-off normalisation and proposed changes. It saves nothing and is explicit that input is not verified against the GL or an approved RE.
+
+The pure consolidation primitive requires each expected child, requires group children to be approved before parent consolidation, rejects repeated cost centres and retains separate currency totals. It is not connected to a workflow or persistence.
+
+Before completing and deploying this feature, implement and verify: durable draft submissions for each budgetable GL and fiscal period; retrieval and reconciliation of ledger actuals and approved RE; source/evidence and formula snapshots; period allocation; cost-centre owner submission; configured hierarchy with independent owner approvals at each level and complete-child gating; return/resubmit and descendant invalidation; auditable history, appropriate delegation and segregation of duties; cross-entity scope and currency reporting; immutable approved plans integrated with existing Finance budget records; authenticated tenant isolation and concurrent transaction tests. Do not introduce a second authority for budget availability, activate spend enforcement, silently treat missing source data as zero, or infer cross-entity FX rates.

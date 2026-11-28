@@ -168,6 +168,7 @@ import { corporateFinanceRoutes } from './corporateFinance';
 import { corporateStructureRoutes } from './corporateStructureRoutes';
 import { corporateBudgetRoutes } from './corporateBudgetRoutes';
 import { budgetPolicyRoutes } from './budgetPolicyRoutes';
+import { budgetPreparationRoutes } from './budgetPreparationRoutes';
 import { corporatePoBudgetRoutes } from './corporatePoBudgetRoutes';
 import { corporateAllocationRoutes } from './corporateAllocationRoutes';
 import { corporateAllocationExecutionRoutes } from './corporateAllocationExecutionRoutes';
@@ -1727,6 +1728,7 @@ export const handler = router(recordWiredRoutes({
     ...corporateStructureRoutes,
     ...corporateBudgetRoutes,
     ...budgetPolicyRoutes,
+    ...budgetPreparationRoutes,
     ...corporatePoBudgetRoutes,
     ...corporateAllocationRoutes,
     ...corporateAllocationExecutionRoutes,
