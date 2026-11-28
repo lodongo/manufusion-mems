@@ -11,7 +11,7 @@ import { Alert, SelectField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Button, Spinner, useLoad } from '../admin/kit';
 import { useConfirm } from '../components/screen';
-import { Balance, Card, FIN_API, FinScreen, Facts, Pending, Pill, fmt, go, useEntity, type Entity } from './finKit';
+import { Balance, Card, FIN_API, FinScreen, Frame, Facts, Pending, Pill, fmt, go, useEntity, type Entity } from './finKit';
 
 // GL Accounts of a legal entity:
 //   Chart     the accounts adopted from the MEMS GL master and approved for this legal entity (the only accounts that
@@ -525,17 +525,10 @@ export default function FinGl({ tab, code }: { tab?: string; code?: string }) {
     const t = tab === 'browse' || tab === 'mapping' || tab === 'account' || tab === 'scope' || tab === 'transactions' || tab === 'chart' || tab === 'local' || tab === 'budget' || tab === 'adoption' || tab === 'cost_centers' ? tab : 'adoption';
     const account = t === 'account' && code ? decodeURIComponent(code) : '';
     type Tab = 'adoption' | 'local' | 'budget' | 'cost_centers' | 'chart' | 'browse' | 'mapping' | 'scope' | 'transactions';
-    return (
-        <FinScreen
-            title={account ? `GL account ${account}` : 'GL Accounts'}
-            subtitle={account ? 'All parameters, status and movements' : 'Organization GL adoption, local accounts, budget eligibility and entity posting'}
-            onBack={() => (account ? window.history.back() : go('module/FIN'))}
-            entityState={ent}
-            nav={account ? undefined : [{ value: 'adoption', label: '1. MEMS GL adoption', icon: FolderTree }, { value: 'local', label: '2. Organization GL accounts', icon: ListChecks }, { value: 'budget', label: '3. Budgetable GL accounts', icon: ListChecks }, { value: 'cost_centers', label: '4. Cost center GL accounts', icon: FolderTree }, { value: 'chart', label: 'Entity chart of accounts', icon: ListChecks }, { value: 'scope', label: 'Entity posting scope', icon: ListChecks }, { value: 'mapping', label: 'GL account mapping', icon: Layers }, { value: 'transactions', label: 'Account transactions', icon: Layers }]}
-            navValue={(account ? undefined : t) as Tab | undefined}
-            onNav={(v: Tab) => go(v === 'adoption' ? 'fin_gl' : `fin_gl/${v}`)}
-        >
-            {(le) => (account ? <AccountView le={le} code={account} /> : t === 'adoption' || t === 'local' || t === 'budget' ? <FinOrgGl le={le} tab={t} /> : t === 'cost_centers' ? <FinCostCenterGl /> : t === 'browse' ? <Browse le={le} /> : t === 'scope' ? <FinEntityAccounts le={le} entities={ent.entities ?? []} /> : t === 'mapping' ? <Mapping le={le} /> : t === 'transactions' ? <FinGlTransactions le={le} /> : <Chart le={le} entities={ent.entities ?? []} />)}
-        </FinScreen>
-    );
+    const nav: Array<{value:Tab;label:string;icon:typeof FolderTree}> = [{ value: 'adoption', label: '1. MEMS GL adoption', icon: FolderTree }, { value: 'local', label: '2. Organization GL accounts', icon: ListChecks }, { value: 'budget', label: '3. Budgetable GL accounts', icon: ListChecks }, { value: 'cost_centers', label: '4. Cost center GL accounts', icon: FolderTree }, { value: 'chart', label: 'Entity chart of accounts', icon: ListChecks }, { value: 'scope', label: 'Entity posting scope', icon: ListChecks }, { value: 'mapping', label: 'GL account mapping', icon: Layers }, { value: 'transactions', label: 'Account transactions', icon: Layers }];
+    const onNav=(v:Tab)=>go(v==='adoption'?'fin_gl':`fin_gl/${v}`);
+    if(t==='adoption'||t==='local'||t==='budget'||t==='cost_centers'||t==='browse')return <Frame title='GL Accounts' onBack={()=>go('module/FIN')} nav={nav} navValue={t==='browse'?'adoption':t} onNav={onNav}>{t==='cost_centers'?<FinCostCenterGl/>:<FinOrgGl tab={t==='browse'?'adoption':t}/>}</Frame>;
+    return <FinScreen title={account?`GL account ${account}`:'GL Accounts'} subtitle={account?'All parameters, status and movements':undefined} onBack={()=>account?window.history.back():go('module/FIN')} entityState={ent} nav={account?undefined:nav} navValue={account?undefined:t} onNav={onNav}>
+       {le=>account?<AccountView le={le} code={account}/>:t==='scope'?<FinEntityAccounts le={le} entities={ent.entities??[]}/>:t==='mapping'?<Mapping le={le}/>:t==='transactions'?<FinGlTransactions le={le}/>:<Chart le={le} entities={ent.entities??[]}/>}
+    </FinScreen>;
 }

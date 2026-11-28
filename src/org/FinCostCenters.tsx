@@ -107,7 +107,7 @@ function Settings({ le, d, onDone }: { le: Entity; d: CcData; onDone: (m: string
                 </SelectField>
             </Card>
             {!d.glConfigured&&<Alert tone='info'>Legacy account rules remain until an explicit selection is approved. Review the accounts below; saving an empty explicit list means no user-selectable GL accounts.</Alert>}
-            <CcGlSelection options={d.choosable} allowed={list} budget={budget} canEdit={can} onChange={(a,b)=>{setList(a);setBudget(b);setExplicit(true)}}/>
+            <CcGlSelection leId={le.id} ccId={d.cc.id} options={d.choosable} allowed={list} budget={budget} canEdit={can} onChange={(a,b)=>{setList(a);setBudget(b);setExplicit(true)}}/>
             {can&&!explicit&&<Button variant='secondary' onClick={()=>setExplicit(true)}>Confirm explicit GL selection</Button>}
             <Card title={`Transactions (${off.length ? `${off.length} switched off` : 'all inherited from the legal entity'})`}>
                 <p className='text-xs text-soft'>This cost center inherits the transactions approved for the GL accounts of {le.code}. Switch a transaction off to refuse every posting of it on this cost center. Approved with FIN.cc.approve; enforced when posting.</p>

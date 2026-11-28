@@ -12,7 +12,7 @@ import { HttpError, deleteDoc, fieldEq, getDoc, isObj, listDocs, nowIso, runQuer
 import { directRoleIds, hasPerm, orgRoute, type OrgContext } from './guards';
 import { canGrant, orgUsers, record } from './org';
 import { ROLE_TEMPLATES } from './permissionPolicy';
-import { glMaster, glMasterItem, materialCategories } from './procurement';
+import { glMaster, glMasterItem, glMasterRawItem, materialCategories } from './procurement';
 import { getAuthority } from './procurementPolicy';
 import {
     CAL_TYPES,
@@ -555,7 +555,7 @@ async function ccGlEligibility(orgId:string,leId:string){
  const orgCodes=new Set((await orgGlCatalogue(orgId,master)).accounts.map(a=>str(a.code)));
  const sys=systemAccounts(map);
  const budget=new Set(orgBudget);
- const accounts=[...chart.values()].filter(a=>a.status==='active'&&a.postable&&orgCodes.has(a.code)&&(entity.doc?.data.glScopeConfigured!==true||strs(entity.doc.data.allowedGl).includes(a.code))&&(!sys.has(a.code)||budget.has(a.code)));
+ const accounts=[...chart.values()].filter(a=>a.status==='active'&&a.postable&&orgCodes.has(a.code)&&(entity.doc?.data.glScopeConfigured!==true||strs(entity.doc.data.allowedGl).includes(a.code)));
  return {accounts,eligible:new Set(accounts.map(a=>a.code)),budget,sys};
 }
 registerHandler('cc.config', {
@@ -639,24 +639,13 @@ async function orgGlAccess(ctx:OrgContext,permission:string){
  return {units,scope,entities,allowed:isSuper(ctx)||(scope.all&&entities.length>0&&entities.every(le=>permAt(ctx,permission,le.id,units,scope)))};
 }
 const orgGlRows=(master:NonNullable<Awaited<ReturnType<typeof glMaster>>>):GlRow[]=>master.accounts.map(a=>({code:str(a.code),name:str(a.name),classCode:str(a.classCode),className:str(a.className),categoryCode:str(a.categoryCode),categoryName:str(a.categoryName),groupCode:str(a.groupCode),groupName:str(a.groupName),postable:postableOf(a),usedInBudget:a.usedInBudget===true}));
-async function orgGlProtected(ctx:OrgContext,master:NonNullable<Awaited<ReturnType<typeof glMaster>>>){
- const codes=new Set(master.accounts.filter(masterCore).map(a=>str(a.code)));
- const units=await unitsOf(ctx.orgId);
- for(const le of units.values())if(le.level==='legal_entity'){
-  const [chart,map]=await Promise.all([chartOf(ctx.orgId,le.id),mappingOf(ctx.orgId,le.id)]);
-  for(const c of (await coreAccounts(ctx.orgId,le.id,chart,map)).keys())codes.add(c);
- }
- for(const cc of await listDocs(P(ctx.orgId).ccs))for(const c of strs(cc.data.allowedGl))codes.add(c);
- return codes;
-}
 async function checkedOrgGl(ctx:OrgContext,raw:Obj){
  const [master,prior]=await Promise.all([glMaster(),orgGlSelection(ctx.orgId)]);
  if(!master)throw new HttpError(409,'MEMS GL master is unavailable.');
  if(Number(raw.expectedVersion)!==prior.version||str(raw.masterVersion)!==master.version)throw new HttpError(409,'The GL baseline or master changed. Reload and propose again.');
- const protectedCodes=await orgGlProtected(ctx,master);
  const candidate={excluded:raw.excluded,locals:raw.locals,budget:raw.budget} as GlSelection;
  let selection:GlSelection;
- try{selection=validateOrgGl(orgGlRows(master),candidate,prior,protectedCodes);}catch(e){throw new HttpError(400,(e as Error).message);}
+ try{selection=validateOrgGl(orgGlRows(master),candidate,prior);}catch(e){throw new HttpError(400,(e as Error).message);}
  const known=new Set(prior.locals.map(l=>l.code));
  const created=selection.locals.filter(l=>!known.has(l.code));
  if(created.length){
@@ -871,19 +860,46 @@ export const finRoutes = {
     // ----- Chart of accounts -----
     'POST /api/org/fin/chart/org/get': [
         fin('org.fin.chart.org.get',async ctx=>{
-            const e=await env(ctx,ctx.body.leId);needView(ctx,e);
             const [master,prior,access]=await Promise.all([glMaster(),orgGlSelection(ctx.orgId),orgGlAccess(ctx,'FIN.gl.manage')]);
+            if(!access.allowed&&!access.entities.some(le=>ALL_FIN.some(p=>permAt(ctx,p,le.id,access.units,access.scope))))throw new HttpError(403,'Finance access required.');
             if(!master)throw new HttpError(409,'MEMS GL master is unavailable.');
-            const protectedCodes=access.allowed?[...await orgGlProtected(ctx,master)]:[];
-            return {masterVersion:master.version,version:prior.version,master:orgGlRows(master),selection:{excluded:prior.excluded,locals:prior.locals,budget:prior.budget},rows:resolveOrgGl(orgGlRows(master),prior),protectedCodes,canEdit:access.allowed,approvalRef:str(prior.doc?.data.approvalRef)};
+            return {masterVersion:master.version,version:prior.version,master:orgGlRows(master),selection:{excluded:prior.excluded,locals:prior.locals,budget:prior.budget},rows:resolveOrgGl(orgGlRows(master),prior),canEdit:access.allowed,approvalRef:str(prior.doc?.data.approvalRef)};
+        }),
+    ],
+    'POST /api/org/fin/chart/org/info': [
+        fin('org.fin.chart.org.info',async ctx=>{
+            const [units,scope]=await Promise.all([unitsOf(ctx.orgId),scopeOf(ctx)]);
+            const ccId=str(ctx.body.ccId),leId=str(ctx.body.leId);
+            if(ccId){
+                const cc=units.get(ccId);
+                if(!cc||cc.level!=='cost_center'||leOf(units,ccId)?.id!==leId)throw new HttpError(404,'Cost center not found.');
+                needEntity(units,scope,leId);
+                if(!ownedCostCenters(units,ctx.me).has(ccId)&&!ALL_FIN.some(p=>permAt(ctx,p,ccId,units,scope)))throw new HttpError(403,'Cost center finance access required.');
+                const f=await ccFinOf(ctx.orgId,ccId);
+                if(!permAt(ctx,'FIN.cc.manage',ccId,units,scope)&&!f.allowedGl.includes(str(ctx.body.code)))throw new HttpError(403,'Account is outside this cost center selection.');
+            }else if(!isSuper(ctx)&&!visibleEntities(units,scope).some(le=>ALL_FIN.some(p=>permAt(ctx,p,le.id,units,scope))))throw new HttpError(403,'Finance access required.');
+            const code=str(ctx.body.code);
+            const [master,policy]=await Promise.all([glMaster(),orgGlSelection(ctx.orgId)]);
+            if(!master)throw new HttpError(409,'MEMS GL master is unavailable.');
+            const local=policy.locals.find(l=>l.code===code);
+            const template=local?.templateCode??code;
+            const normalized=master.accounts.find(a=>str(a.code)===template);
+            if(!normalized)throw new HttpError(404,'GL account not found.');
+            const [raw,detail]=await Promise.all([glMasterRawItem(template),glMasterItem(template)]);
+            const account={...normalized,code,name:local?.name??str(normalized.name),statement:statementOf(normalized),postable:postableOf(normalized),normalBalance:normalOf(normalized)};
+            const selection={organizationAdopted:local?local.active:!policy.excluded.includes(code),organizationBudgetable:policy.budget.includes(code),source:local?'Organization local account':'MEMS master',templateCode:local?.templateCode??null};
+            const costCenter=ccId?await ccFinOf(ctx.orgId,ccId):null;
+            return {account,selection,costCenter:costCenter?{configured:costCenter.glConfigured,activated:costCenter.allowedGl.includes(code),budgetable:costCenter.budgetGl.includes(code)}:null,raw,detail};
         }),
     ],
     'POST /api/org/fin/chart/org/propose': [
         fin('org.fin.chart.org.propose',async ctx=>{
-            const e=await env(ctx,ctx.body.leId);
-            if(!(await orgGlAccess(ctx,'FIN.gl.manage')).allowed)throw new HttpError(403,'Organization-wide GL management authority required.');
+            const access=await orgGlAccess(ctx,'FIN.gl.manage');
+            if(!access.allowed)throw new HttpError(403,'Organization-wide GL management authority required.');
+            const anchor=access.entities.find(le=>le.status!=='inactive')??access.entities[0];
+            if(!anchor)throw new HttpError(409,'The existing Finance approval system requires an organizational legal entity before submitting configuration.');
             const {master,prior,selection}=await checkedOrgGl(ctx,ctx.body);
-            return createRequest(ctx,{leId:e.le.id,type:'coa.org.baseline',title:'Organization GL baseline and budget accounts',summary:'Approve organization-wide MEMS adoption, local GL accounts and budget GL eligibility.',payload:{...selection,expectedVersion:prior.version,masterVersion:master.version},reason:reasonOf(ctx.body),scopeKey:'coa_org_baseline'});
+            return createRequest(ctx,{leId:anchor.id,type:'coa.org.baseline',title:'Organization GL baseline and budget accounts',summary:'Approve organization-wide MEMS adoption, local GL accounts and budget GL eligibility.',payload:{...selection,expectedVersion:prior.version,masterVersion:master.version},reason:reasonOf(ctx.body),scopeKey:'coa_org_baseline'});
         }),
     ],
 

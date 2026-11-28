@@ -331,7 +331,7 @@ function MenuSection({ menu, open, activePath, search, onToggle, onSelect, favor
                     {menu.module.code!=='HRM' && <button onClick={() => onSelect(menu.module.code==='DOC'?'doc_register':`module/${menu.module.code}`)} className={`mb-0.5 flex min-h-11 w-full items-center rounded-lg px-3 text-left text-xs ${activePath === `module/${menu.module.code}` ? 'bg-emerald-500/10 text-emerald-300' : 'text-slate-400 hover:bg-slate-800'}`}>
                         {menu.module.code==='DOC'?'Documents':'Module overview'}
                     </button>}
-                    {menu.module.code === 'FIN' && <FinEntityMenu onPick={() => onSelect(activePath.startsWith('fin_') ? activePath.split('/')[0] : 'fin_gl')} />}
+                    {menu.module.code === 'FIN' && !/^fin_gl(?:\/(?:adoption|local|budget|cost_centers|browse))?$/.test(activePath) && <FinEntityMenu onPick={() => onSelect(activePath.startsWith('fin_') ? activePath.split('/')[0] : 'fin_gl')} />}
                     {links.map(link => (
                         <div key={link.path} className='flex min-h-10 items-center gap-1 rounded-lg'>
                             <button onClick={() => onSelect(link.path)} className={`min-w-0 flex-1 rounded-lg px-3 py-2 text-left text-sm ${activePath === link.path || activePath.startsWith(`${link.path}/`) ? 'bg-emerald-500/10 font-medium text-emerald-300' : 'text-slate-300 hover:bg-slate-800'}`}>{link.label}</button>

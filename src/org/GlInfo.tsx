@@ -1,0 +1,24 @@
+import {useEffect,useRef,useState} from 'react';
+import {HelpCircle,X} from 'lucide-react';
+import {callBackend} from '../lib/backend';
+import {Alert} from '../components/ui';
+import {FIN_API} from './finKit';
+type RecordData=Record<string,unknown>;
+type Details={account:RecordData;selection:RecordData;costCenter:RecordData|null;raw:RecordData;detail:RecordData};
+const human=(s:string)=>s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase());
+function Value({value}:{value:unknown}){
+ if(value===null||value===undefined||value==='')return <span className='text-muted'>—</span>;
+ if(typeof value==='boolean')return <span className={value?'text-emerald-600 dark:text-emerald-300':'text-muted'}>{value?'Yes':'No'}</span>;
+ if(Array.isArray(value))return value.length?<div className='space-y-1'>{value.map((v,i)=><div key={i} className='rounded-lg border border-line p-2'><Value value={v}/></div>)}</div>:<span className='text-muted'>None</span>;
+ if(typeof value==='object')return <div className='rounded-lg border border-line p-2'><Fields value={value as RecordData}/></div>;
+ const text=String(value);const color=/^debit$/i.test(text)?'text-sky-600 dark:text-sky-300':/^credit$/i.test(text)?'text-amber-600 dark:text-amber-300':'text-ink';
+ return <span className={color+' break-words whitespace-pre-wrap'}>{text}</span>;
+}
+function Fields({value}:{value:RecordData}){return <dl className='divide-y divide-line'>{Object.entries(value).map(([k,v])=><div key={k} className='grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 py-2 text-xs'><dt className='break-words text-muted'>{human(k)}</dt><dd className='min-w-0'><Value value={v}/></dd></div>)}</dl>}
+export default function GlInfo({code,name,leId,ccId}:{code:string;name:string;leId?:string;ccId?:string}){
+ const [open,setOpen]=useState(false),[data,setData]=useState<Details|null>(null),[error,setError]=useState('');
+ const ref=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{if(!open)return;let live=true;setData(null);setError('');ref.current?.showModal();callBackend<Details>(FIN_API+'/chart/org/info',{code,leId,ccId}).then(d=>{if(live)setData(d)}).catch(e=>{if(live)setError(e instanceof Error?e.message:'Unable to load account information.')});return()=>{live=false}},[open,code,leId,ccId]);
+ const close=()=>{ref.current?.close();setOpen(false)};
+ return <><button type='button' aria-label={'Information for '+code} title='GL account information' onClick={()=>setOpen(true)} className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-brand'><HelpCircle className='h-4 w-4'/></button>{open&&<dialog ref={ref} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}} className='m-auto max-h-[85dvh] w-[min(94vw,620px)] max-w-full overflow-hidden rounded-2xl border border-line bg-panel p-0 text-ink shadow-xl backdrop:bg-black/60'><div className='flex max-h-[85dvh] flex-col'><header className='flex shrink-0 items-start gap-2 border-b border-line p-4'><div className='min-w-0 flex-1'><p className='font-mono text-sm text-brand'>{code}</p><h2 className='text-base font-bold'>{name}</h2></div><button type='button' aria-label='Close account information' onClick={close} className='flex h-10 w-10 items-center justify-center rounded-xl border border-line'><X className='h-5 w-5'/></button></header><div className='min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4'>{error?<Alert tone='error'>{error}</Alert>:!data?<p className='text-sm text-muted'>Loading account information…</p>:<><div className='grid grid-cols-2 gap-2'><div className='rounded-xl border border-sky-500/30 bg-sky-500/10 p-3'><p className='text-xs text-muted'>Normal balance</p><p className={String(data.account.normalBalance).toLowerCase()==='credit'?'font-bold text-amber-600 dark:text-amber-300':'font-bold text-sky-600 dark:text-sky-300'}>{human(String(data.account.normalBalance))}</p></div><div className='rounded-xl border border-line p-3'><p className='text-xs text-muted'>Financial statement</p><p className='font-semibold'>{data.account.statement==='PL'?'Profit & loss':'Balance sheet'}</p></div></div>{[['Account details',data.account],['Organization selection',data.selection],['Cost center selection',data.costCenter],['Full MEMS master record',data.raw],['Catalogue attributes and financial rules',data.detail]].map(([label,value])=>value&&<section key={String(label)} className='rounded-xl border border-line p-3'><h3 className='mb-1 text-sm font-semibold text-brand'>{String(label)}</h3><Fields value={value as RecordData}/></section>)}</>}</div><footer className='shrink-0 border-t border-line p-3'><button type='button' onClick={close} className='min-h-11 w-full rounded-xl border border-line text-sm font-semibold'>Close</button></footer></div></dialog>}</>;
+}

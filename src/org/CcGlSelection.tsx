@@ -1,8 +1,9 @@
+import GlInfo from './GlInfo';
 import {useState} from 'react';
 import {Button} from '../admin/kit';
 import {Card} from './finKit';
 export type CcGlOption={code:string;name:string;classCode:string;className:string;categoryCode:string;categoryName:string;groupCode:string;groupName:string;organizationBudgetable:boolean;system?:boolean};
-export default function CcGlSelection({options,allowed,budget,canEdit,onChange}:{options:CcGlOption[];allowed:string[];budget:string[];canEdit:boolean;onChange:(allowed:string[],budget:string[])=>void}){
+export default function CcGlSelection({options,allowed,budget,canEdit,onChange,leId,ccId}:{leId?:string;ccId?:string;options:CcGlOption[];allowed:string[];budget:string[];canEdit:boolean;onChange:(allowed:string[],budget:string[])=>void}){
  const [q,setQ]=useState(''),[onlyActive,setOnlyActive]=useState(false);
  const active=new Set(allowed),bud=new Set(budget),eligible=new Set(options.map(a=>a.code));
  const update=(items:CcGlOption[],kind:'active'|'budget',on:boolean)=>{
@@ -19,18 +20,19 @@ export default function CcGlSelection({options,allowed,budget,canEdit,onChange}:
   return <input type='checkbox' aria-label={label} className='h-5 w-5 shrink-0 accent-emerald-600' disabled={!canEdit||!usable.length} checked={!!usable.length&&n===usable.length} ref={el=>{if(el)el.indeterminate=n>0&&n<usable.length}} onChange={()=>update(usable,kind,n!==usable.length)}/>;
  };
  const group=(items:CcGlOption[],label:string)=><div className='flex min-h-11 items-center gap-2 text-sm'><span className='min-w-0 flex-1'>{label}<span className='block text-xs text-muted'>{items.filter(a=>active.has(a.code)).length}/{items.length} active</span></span>{check(items,'active','Activate '+label)}{check(items,'budget','Budget '+label)}</div>;
- const row=(a:CcGlOption)=><div key={a.code} className='flex min-h-12 items-center gap-2 border-t border-line py-1'><span className='min-w-0 flex-1 text-sm'><span className='font-mono text-xs text-brand'>{a.code} </span>{a.name}{a.system&&<span className='block text-xs text-muted'>System account · automatic posting rules remain</span>}{!a.organizationBudgetable&&<span className='block text-xs text-muted'>Not organization-budgetable</span>}</span>{check([a],'active','Activate '+a.code)}{check([a],'budget','Budget '+a.code)}</div>;
+ const row=(a:CcGlOption)=><div key={a.code} className='flex min-h-12 items-center gap-2 border-t border-line py-1'><span className='min-w-0 flex-1 text-sm'><span className='font-mono text-xs text-brand'>{a.code} </span>{a.name}</span><GlInfo code={a.code} name={a.name} leId={leId} ccId={ccId}/>{check([a],'active','Activate '+a.code)}{check([a],'budget','Budget '+a.code)}</div>;
  const visible=options.filter(a=>(!onlyActive||active.has(a.code))&&(!q.trim()||[a.code,a.name,a.className,a.categoryName,a.groupName].join(' ').toLowerCase().includes(q.trim().toLowerCase())));
  const groups=(items:CcGlOption[],field:'classCode'|'categoryCode'|'groupCode')=>[...new Set(items.map(a=>a[field]))];
  const stale=allowed.filter(c=>!eligible.has(c));
  const staleBudget=budget.filter(c=>!active.has(c)||!options.some(a=>a.code===c&&a.organizationBudgetable));
  return <Card title='Activated and budgetable GL accounts'>
-  <p className='text-xs text-muted'>Activate only relevant GLs. Budgetable is permitted only for an activated GL selected by the organization for budgeting. System posting and procurement eligibility rules still apply.</p>
   <p className='text-sm font-semibold'>{allowed.length} activated · {budget.length} marked budgetable</p>
   {!!(stale.length||staleBudget.length)&&<div className='space-y-2 rounded-lg border border-line p-2 text-xs'>Some selections are no longer eligible: {[...new Set([...stale,...staleBudget])].join(', ')}.{canEdit&&<Button variant='secondary' onClick={()=>onChange(allowed.filter(c=>!stale.includes(c)),budget.filter(c=>!staleBudget.includes(c)&&!stale.includes(c)))}>Remove invalid selections</Button>}</div>}
   <div className='flex flex-wrap gap-2'><input aria-label='Search GL accounts' className='min-w-0 flex-1 rounded-xl border border-line bg-page p-2' placeholder='Search accounts' value={q} onChange={e=>setQ(e.target.value)}/><Button variant='secondary' onClick={()=>setOnlyActive(v=>!v)}>{onlyActive?'Show all':'Active only'}</Button></div>
   <div className='flex items-center gap-2 text-xs text-muted'><span className='flex-1'>GL account</span><span>Active</span><span>Budget</span></div>
   {group(visible,'All displayed accounts')}
-  {q.trim()?visible.map(row):groups(visible,'classCode').map(cl=>{const a=visible.filter(x=>x.classCode===cl);return <details key={cl} className='rounded-lg border border-line p-2'><summary className='text-sm'>{a[0].className||cl}</summary>{group(a,'All in '+(a[0].className||cl))}{groups(a,'categoryCode').map(cat=>{const b=a.filter(x=>x.categoryCode===cat);return <details key={cat} className='ml-2 border-t border-line p-2'><summary className='text-sm'>{b[0].categoryName||cat}</summary>{group(b,'All in '+(b[0].categoryName||cat))}{groups(b,'groupCode').map(g=>{const c=b.filter(x=>x.groupCode===g);return <details key={g} className='ml-2 border-t border-line p-2'><summary className='text-sm'>{c[0].groupName||g}</summary>{group(c,'All in '+(c[0].groupName||g))}{c.map(row)}</details>})}</details>})}</details>})}
+  <div className='max-h-[50dvh] min-h-32 space-y-2 overflow-y-auto overscroll-contain rounded-xl border border-line p-2'>
+  {q.trim()?visible.map(row):groups(visible,'classCode').map(cl=>{const a=visible.filter(x=>x.classCode===cl);return <details key={cl} className='rounded-lg border border-line p-2'><summary className='text-sm'>{cl} · {a[0].className||cl}</summary>{group(a,'All in '+(a[0].className||cl))}{groups(a,'categoryCode').map(cat=>{const b=a.filter(x=>x.categoryCode===cat);return <details key={cat} className='ml-2 border-t border-line p-2'><summary className='text-sm'>{cat} · {b[0].categoryName||cat}</summary>{group(b,'All in '+(b[0].categoryName||cat))}{groups(b,'groupCode').map(g=>{const c=b.filter(x=>x.groupCode===g);return <details key={g} className='ml-2 border-t border-line p-2'><summary className='text-sm'>{g} · {c[0].groupName||g}</summary>{group(c,'All in '+(c[0].groupName||g))}{c.map(row)}</details>})}</details>})}</details>})}
+  </div>
  </Card>;
 }

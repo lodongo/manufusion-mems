@@ -861,6 +861,10 @@ export async function glMaster(): Promise<{ version: string; classes: Obj[]; cat
 export async function glMasterItem(code: string) {
     return itemOut(await load('gl_accounts'), code);
 }
+/** Full original catalog record, including nested fields, for authorized GL configuration information. */
+export async function glMasterRawItem(code:string){
+ const d=await load('gl_accounts');const item=d.items.get(code);if(!item)throw new HttpError(404,'GL account not found.');return item;
+}
 
 export interface AttrSpec {
     code: string;
