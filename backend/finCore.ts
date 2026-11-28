@@ -1,5 +1,4 @@
 import { bypass } from './testModeCore';
-import { industryAdoptionRecommendation } from './industryCatalog';
 import {resolveAccountRule,validateRuleDraft,type AccountRule,type DeterminationContext} from './finAccountRules';
 import { createHash } from 'crypto';
 import { POSTING_EVENTS } from './finPostingCatalogue';
@@ -1140,11 +1139,32 @@ export function chartEntry(leId: string, a: Obj): Obj {
         version: 1,
     };
 }
+export const orgGlPath=(orgId:string)=>`organizations/${orgId}/fin_org_gl/baseline`;
+export async function orgGlSelection(orgId:string){
+ const d=await getDoc(orgGlPath(orgId));
+ return {doc:d,version:Number(d?.data.version)||0,excluded:strs(d?.data.excluded),locals:objs(d?.data.locals).map(l=>({code:str(l.code),name:str(l.name),templateCode:str(l.templateCode),active:l.active===true})),budget:strs(d?.data.budget)};
+}
+/** Approved organization default catalogue; not a grant of legal-entity posting authority. */
+export async function orgGlCatalogue(orgId:string, master:Awaited<ReturnType<typeof glMaster>>){
+ const policy=await orgGlSelection(orgId);
+ const excluded=new Set(policy.excluded);
+ const byCode=new Map((master?.accounts??[]).map(a=>[str(a.code),a]));
+ const accounts=(master?.accounts??[]).filter(a=>!excluded.has(str(a.code)));
+ for(const l of policy.locals){
+  const ref=byCode.get(l.templateCode);
+  if(l.active&&ref&&!byCode.has(l.code))accounts.push({...ref,code:l.code,name:l.name,description:'Organization-specific GL account',accountRole:'',params:[],usedInProcurement:false,usedInProcurementPosting:false,local:true,templateCode:l.templateCode});
+ }
+ return {policy,accounts};
+}
+export async function organizationBudgetGlCodes(orgId:string):Promise<string[]>{
+ const m=await glMaster();if(!m)return [];
+ const {policy,accounts}=await orgGlCatalogue(orgId,m);
+ const requested=new Set(policy.budget);
+ return accounts.filter(a=>postableOf(a)&&requested.has(str(a.code))).map(a=>str(a.code));
+}
 const chartSynced = new Map<string, string>();
 /**
- * Legal entity default charts adopt common and registered-industry-matching GL accounts (a
- * system approval, recorded on each account and in the audit trail). Other accounts remain available via
- * Finance-approved adoption. Runs on master-version updates; existing accounts are never overwritten.
+ * Legal entity default charts inherit the approved organization baseline. Existing charts, exclusions and historical postings are never overwritten.
  */
 export async function syncDefaultChart(orgId: string, leId: string, ctx?: OrgContext): Promise<number> {
     let m: Awaited<ReturnType<typeof glMaster>> = null;
@@ -1155,19 +1175,17 @@ export async function syncDefaultChart(orgId: string, leId: string, ctx?: OrgCon
     }
     if (!m || !leId) return 0;
     const key = `${orgId}|${leId}`;
-    if (chartSynced.get(key) === m.version) return 0;
-    const [chart, ent, organization] = await Promise.all([chartOf(orgId, leId), getDoc(P(orgId).entity(leId)),getDoc('organizations/'+orgId)]);
-    const registeredIndustry=str(organization?.data.industry);
+    const {policy,accounts}=await orgGlCatalogue(orgId,m);
+    const version=m.version+'|org-gl-v2|'+policy.version;
+    if (chartSynced.get(key) === version) return 0;
+    const [chart, ent] = await Promise.all([chartOf(orgId, leId), getDoc(P(orgId).entity(leId))]);
     const removed = new Set(strs(ent?.data.removedGl));
     const at = nowIso();
     const writes: Write[] = [];
-    for (const a of m.accounts) {
+    for (const a of accounts) {
         const code = str(a.code);
         if (!code || chart.has(code) || removed.has(code)) continue;
-        // Industry applicability is an adoption default, not permission to rewrite historical charts.
-        // Existing adopted entries and Finance-approved explicit requests remain untouched.
-        if (!industryAdoptionRecommendation({industryScope:str(a.industryScope),industryCodes:strs(a.industryCodes)},registeredIndustry).enabledByDefault) continue;
-        writes.push({ path: P(orgId).account(leId, code), exists: false, fields: { ...chartEntry(leId, a), adoptedBy: 'system', approvedBy: 'system', approvedBySystem: true, approvalNote: 'Default adoption: common or registered-industry-matching MEMS GL account', adoptedAt: at, masterVersion: m.version } });
+        writes.push({ path: P(orgId).account(leId, code), exists: false, fields: { ...chartEntry(leId, a), adoptedBy: 'system', approvedBy: 'system', approvedBySystem: true, approvalNote: 'Default adoption: organization GL baseline', adoptedAt: at, masterVersion: m.version } });
     }
     let added = 0;
     for (let i = 0; i < writes.length; i += 400) {
@@ -1180,8 +1198,8 @@ export async function syncDefaultChart(orgId: string, leId: string, ctx?: OrgCon
             for (const w of part) if (await writeDoc(w.path, w.fields as unknown as Fields, { exists: false })) added++;
         }
     }
-    chartSynced.set(key, m.version);
-    if (added && ctx) await record(ctx, 'org.fin.chart.default', leId, `${added} common/industry-matching MEMS GL account(s) added to chart by default (master version ${m.version}).`);
+    chartSynced.set(key, version);
+    if (added && ctx) await record(ctx, 'org.fin.chart.default', leId, `${added} organization baseline GL account(s) added to chart by default (master version ${m.version}).`);
     return added;
 }
 

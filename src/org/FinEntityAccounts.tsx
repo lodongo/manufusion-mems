@@ -13,12 +13,12 @@ export default function FinEntityAccounts({le,entities}:{le:Entity;entities:Enti
   const {data,error,loading,reload}=useLoad(()=>callBackend<Config>(`${FIN_API}/chart/scope/get`,{leId:le.id}),[le.id]);
   const [codes,setCodes]=useState<string[]>([]);
   const [q,setQ]=useState('');
-  const [showAllIndustries,setShowAllIndustries]=useState(false);
+  const [showAllIndustries,setShowAllIndustries]=useState(true);
   const [from,setFrom]=useState('');
   const [msg,setMsg]=useState('');
   const [busy,setBusy]=useState(false);
   const confirm=useConfirm();
-  useEffect(()=>{if(data)setCodes(data.configured?data.selected:data.eligible.filter(a=>a.recommended!==false).map(a=>a.code));},[data]);
+  useEffect(()=>{if(data)setCodes(data.selected);},[data]);
   const selected=useMemo(()=>new Set(codes),[codes]);
   const eligible=data?.eligible||[];
   const classes=useMemo(()=>Array.from(new Map(eligible.map(a=>[a.classCode,a.className||a.classCode])).entries()),[data]);

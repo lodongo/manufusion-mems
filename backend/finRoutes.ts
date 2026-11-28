@@ -1,3 +1,4 @@
+import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBaseline';
 import { industryAdoptionRecommendation } from './industryCatalog';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
@@ -53,6 +54,7 @@ import {
     statementOf,
     strs,
     syncDefaultChart,
+    orgGlPath,orgGlSelection,orgGlCatalogue,
     systemAccounts,
     today,
     unitsOf,
@@ -363,7 +365,8 @@ registerHandler('coa.change', {
         const deletes: string[] = [];
         if (action === 'adopt') {
             if (!master) throw new HttpError(409, 'The MEMS GL account master is not loaded.');
-            const byCode = new Map(master.accounts.map((a) => [str(a.code), a as Obj]));
+            const {accounts}=await orgGlCatalogue(ctx.orgId,master);
+            const byCode = new Map(accounts.map((a) => [str(a.code), a as Obj]));
             for (const c of codes) {
                 const a = byCode.get(c);
                 if (!a) throw new HttpError(409, `GL account ${c} is no longer active in the MEMS GL master.`);
@@ -611,6 +614,53 @@ registerHandler('coa.scope', {
     }
 });
 
+
+// Organization baseline is a planning master; existing entity posting authority is preserved.
+async function orgGlAccess(ctx:OrgContext,permission:string){
+ const [units,scope]=await Promise.all([unitsOf(ctx.orgId),scopeOf(ctx)]);
+ const entities=visibleEntities(units,scope);
+ return {units,scope,entities,allowed:isSuper(ctx)||(scope.all&&entities.length>0&&entities.every(le=>permAt(ctx,permission,le.id,units,scope)))};
+}
+const orgGlRows=(master:NonNullable<Awaited<ReturnType<typeof glMaster>>>):GlRow[]=>master.accounts.map(a=>({code:str(a.code),name:str(a.name),classCode:str(a.classCode),className:str(a.className),categoryCode:str(a.categoryCode),categoryName:str(a.categoryName),groupCode:str(a.groupCode),groupName:str(a.groupName),postable:postableOf(a),usedInBudget:a.usedInBudget===true}));
+async function orgGlProtected(ctx:OrgContext,master:NonNullable<Awaited<ReturnType<typeof glMaster>>>){
+ const codes=new Set(master.accounts.filter(masterCore).map(a=>str(a.code)));
+ const units=await unitsOf(ctx.orgId);
+ for(const le of units.values())if(le.level==='legal_entity'){
+  const [chart,map]=await Promise.all([chartOf(ctx.orgId,le.id),mappingOf(ctx.orgId,le.id)]);
+  for(const c of (await coreAccounts(ctx.orgId,le.id,chart,map)).keys())codes.add(c);
+ }
+ for(const cc of await listDocs(P(ctx.orgId).ccs))for(const c of strs(cc.data.allowedGl))codes.add(c);
+ return codes;
+}
+async function checkedOrgGl(ctx:OrgContext,raw:Obj){
+ const [master,prior]=await Promise.all([glMaster(),orgGlSelection(ctx.orgId)]);
+ if(!master)throw new HttpError(409,'MEMS GL master is unavailable.');
+ if(Number(raw.expectedVersion)!==prior.version||str(raw.masterVersion)!==master.version)throw new HttpError(409,'The GL baseline or master changed. Reload and propose again.');
+ const protectedCodes=await orgGlProtected(ctx,master);
+ const candidate={excluded:raw.excluded,locals:raw.locals,budget:raw.budget} as GlSelection;
+ let selection:GlSelection;
+ try{selection=validateOrgGl(orgGlRows(master),candidate,prior,protectedCodes);}catch(e){throw new HttpError(400,(e as Error).message);}
+ const known=new Set(prior.locals.map(l=>l.code));
+ const created=selection.locals.filter(l=>!known.has(l.code));
+ if(created.length){
+  const used=new Set((await listDocs(P(ctx.orgId).accounts)).map(d=>str(d.data.code)));
+  for(const l of created)if(used.has(l.code))throw new HttpError(409,'Local GL code already exists in a legal entity: '+l.code);
+ }
+ return {master,prior,selection};
+}
+registerHandler('coa.org.baseline',{
+ label:'Organization GL baseline',approvePerm:'FIN.gl.approve',
+ apply:async(ctx,req,id)=>{
+  if(!(await orgGlAccess(ctx,'FIN.gl.approve')).allowed)throw new HttpError(403,'Organization-wide GL approval authority required.');
+  const existing=await orgGlSelection(ctx.orgId);
+  if(str(existing.doc?.data.approvalRef)===id)return {version:existing.version};
+  const {master,prior,selection}=await checkedOrgGl(ctx,o(req.payload));
+  const fields={...selection,version:prior.version+1,masterVersion:master.version,approvedBy:ctx.uid,approvedAt:nowIso(),approvalRef:id,makerUid:str(req.makerUid)};
+  await commit([{path:orgGlPath(ctx.orgId),fields,...(prior.doc?{updateTime:prior.doc.updateTime}:{exists:false})},{path:orgGlPath(ctx.orgId)+'_v'+fields.version,fields,exists:false}]);
+  return {version:fields.version};
+ }
+});
+
 // ===== Routes =====
 
 export const finRoutes = {
@@ -802,6 +852,24 @@ export const finRoutes = {
     ],
 
     // ----- Chart of accounts -----
+    'POST /api/org/fin/chart/org/get': [
+        fin('org.fin.chart.org.get',async ctx=>{
+            const e=await env(ctx,ctx.body.leId);needView(ctx,e);
+            const [master,prior,access]=await Promise.all([glMaster(),orgGlSelection(ctx.orgId),orgGlAccess(ctx,'FIN.gl.manage')]);
+            if(!master)throw new HttpError(409,'MEMS GL master is unavailable.');
+            const protectedCodes=access.allowed?[...await orgGlProtected(ctx,master)]:[];
+            return {masterVersion:master.version,version:prior.version,master:orgGlRows(master),selection:{excluded:prior.excluded,locals:prior.locals,budget:prior.budget},rows:resolveOrgGl(orgGlRows(master),prior),protectedCodes,canEdit:access.allowed,approvalRef:str(prior.doc?.data.approvalRef)};
+        }),
+    ],
+    'POST /api/org/fin/chart/org/propose': [
+        fin('org.fin.chart.org.propose',async ctx=>{
+            const e=await env(ctx,ctx.body.leId);
+            if(!(await orgGlAccess(ctx,'FIN.gl.manage')).allowed)throw new HttpError(403,'Organization-wide GL management authority required.');
+            const {master,prior,selection}=await checkedOrgGl(ctx,ctx.body);
+            return createRequest(ctx,{leId:e.le.id,type:'coa.org.baseline',title:'Organization GL baseline and budget accounts',summary:'Approve organization-wide MEMS adoption, local GL accounts and budget GL eligibility.',payload:{...selection,expectedVersion:prior.version,masterVersion:master.version},reason:reasonOf(ctx.body),scopeKey:'coa_org_baseline'});
+        }),
+    ],
+
 
     'POST /api/org/fin/chart/scope/get': [
         fin('org.fin.chart.scope.get',async ctx=>{
@@ -962,14 +1030,14 @@ export const finRoutes = {
             if (all) {
                 const m = await glMaster();
                 if (!m) throw new HttpError(409, 'MEMS has not loaded the GL account master yet.');
-                codes = m.accounts.map((a) => str(a.code)).filter((c) => c && !chart.has(c)).slice(0, 5000);
+                codes = (await orgGlCatalogue(ctx.orgId,m)).accounts.map((a) => str(a.code)).filter((c) => c && !chart.has(c)).slice(0, 5000);
             }
             if (all && !codes.length) throw new HttpError(409, 'Every account of the MEMS GL master is already in the chart.');
             if (!codes.length) throw new HttpError(400, action === 'adopt' ? 'Choose accounts that are not yet in the chart.' : 'Choose the accounts.');
             if (action === 'adopt') {
                 const m = await glMaster();
                 if (!m) throw new HttpError(409, 'MEMS has not loaded the GL account master yet.');
-                const known = new Set(m.accounts.map((a) => str(a.code)));
+                const known = new Set((await orgGlCatalogue(ctx.orgId,m)).accounts.map((a) => str(a.code)));
                 const bad = codes.filter((c) => !known.has(c));
                 if (bad.length) throw new HttpError(400, `Not active in the MEMS GL master: ${bad.slice(0, 10).join(', ')}.`);
                 codes = codes.filter((c) => !chart.has(c));
