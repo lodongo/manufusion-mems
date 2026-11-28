@@ -1,6 +1,7 @@
 import {validateCcGlSelection,effectiveCcBudgetGl} from './ccGlSelection';
 import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBaseline';
 import { industryAdoptionRecommendation } from './industryCatalog';
+import {testModeEnvironmentAllowed} from './testModeCore';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import {DETERMINATION_EVENTS,resolveAccountRule,validateRuleDraft,type AccountRule} from './finAccountRules';
@@ -355,60 +356,9 @@ async function coreAccounts(orgId: string, leId: string, chart: Map<string, Acco
 registerHandler('coa.change', {
     label: 'Chart of accounts change',
     approvePerm: 'FIN.gl.approve',
-    apply: async (ctx, req) => {
-        const leId = str(req.leId);
-        const p = o(req.payload);
-        const action = str(p.action);
-        const codes = strs(p.codes);
-        const [chart, map, master] = await Promise.all([chartOf(ctx.orgId, leId), mappingOf(ctx.orgId, leId), glMaster()]);
-        const core = await coreAccounts(ctx.orgId, leId, chart, map);
-        const writes: Write[] = [];
-        const deletes: string[] = [];
-        if (action === 'adopt') {
-            if (!master) throw new HttpError(409, 'The MEMS GL account master is not loaded.');
-            const {accounts}=await orgGlCatalogue(ctx.orgId,master);
-            const byCode = new Map(accounts.map((a) => [str(a.code), a as Obj]));
-            for (const c of codes) {
-                const a = byCode.get(c);
-                if (!a) throw new HttpError(409, `GL account ${c} is no longer active in the MEMS GL master.`);
-                if (chart.has(c)) continue;
-                writes.push({ path: P(ctx.orgId).account(leId, c), exists: false, fields: chartFields(leId, a, str(req.makerUid), ctx) });
-            }
-        } else {
-            const ccs = await listDocs(P(ctx.orgId).ccs);
-            for (const c of codes) {
-                const a = chart.get(c);
-                if (!a) throw new HttpError(409, `GL account ${c} is not in the chart.`);
-                if (action === 'block' || action === 'remove') {
-                    const why = core.get(c);
-                    if (why) throw new HttpError(409, `GL account ${c} ${a.name} is a core account (${why}), so it can never be ${action === 'block' ? 'blocked' : 'removed'}.`);
-                    if (ccs.some((x) => str(x.data.leId) === leId && strs(x.data.allowedGl).includes(c))) throw new HttpError(409, `GL account ${c} is in a cost center's account list. Remove it there first.`);
-                }
-                if (action === 'block') writes.push({ path: `${P(ctx.orgId).accounts}/${a.doc.id}`, fields: { status: 'blocked', updatedAt: nowIso(), version: (Number(a.doc.data.version) || 1) + 1 }, mask: ['status', 'updatedAt', 'version'], updateTime: a.doc.updateTime });
-                else if (action === 'unblock') {
-                    if (a.status !== 'blocked') throw new HttpError(409, `GL account ${c} is not blocked.`);
-                    writes.push({ path: `${P(ctx.orgId).accounts}/${a.doc.id}`, fields: { status: 'active', updatedAt: nowIso(), version: (Number(a.doc.data.version) || 1) + 1 }, mask: ['status', 'updatedAt', 'version'], updateTime: a.doc.updateTime });
-                } else if (action === 'remove') deletes.push(`${P(ctx.orgId).accounts}/${a.doc.id}`);
-                else if (action !== 'block') throw new HttpError(400, 'Unknown change.');
-            }
-        }
-        for (let i = 0; i < writes.length; i += 400) await commit(writes.slice(i, i + 400));
-        // Accounts removed by an approved request stay out of the default chart; adopting one again lifts that.
-        if (action === 'remove' || action === 'adopt') {
-            const ent = await getDoc(P(ctx.orgId).entity(leId));
-            const was = strs(ent?.data.removedGl);
-            const removedGl = action === 'remove' ? Array.from(new Set([...was, ...codes])) : was.filter((c) => !codes.includes(c));
-            if (removedGl.length !== was.length || removedGl.some((c, i) => c !== was[i])) await commit([{ path: P(ctx.orgId).entity(leId), fields: { removedGl }, mask: ['removedGl'] }]);
-        }
-        // Removal only of accounts that never had postings (checked again just above).
-        for (const d of deletes) {
-            const fresh = await getDoc(d);
-            if (fresh && fresh.data.hasPostings === true) throw new HttpError(409, 'An account received a posting meanwhile; it was not removed.');
-            await deleteDoc(d);
-        }
-        return { action, count: codes.length };
-    },
+    apply:async()=>{throw new HttpError(409,'Entity GL adoption has been retired. Use organization GL adoption.');},
 });
+
 
 /** Finance reads the controlled maintenance-type metadata used during Work Assessment. */
 async function maintenanceFinancialTypes():Promise<Array<{code:string;label:string}>>{
@@ -457,7 +407,6 @@ async function mappingProblems(orgId: string, leId: string, m: ReturnType<typeof
         if (!a) out.push(`${what}: ${code} is not in the approved chart.`);
         else if (a.status !== 'active') out.push(`${what}: ${code} is ${a.status}.`);
         else if (!a.postable) out.push(`${what}: ${code} is a heading.`);
-        else if(entity.doc?.data.glScopeConfigured===true&&!strs(entity.doc.data.allowedGl).includes(code))out.push(`${what}: ${code} is not in the legal entity approved scope.`);
         else if (a.statement !== statement) out.push(`${what}: ${code} is a ${a.statement === 'BS' ? 'balance sheet' : 'profit and loss'} account; this role needs a ${statement === 'BS' ? 'balance sheet' : 'profit and loss'} account.`);
     };
     for (const r of ROLES) if (m.roles[r.code]) check(m.roles[r.code], r.statement, r.label);
@@ -555,7 +504,7 @@ async function ccGlEligibility(orgId:string,leId:string){
  const orgCodes=new Set((await orgGlCatalogue(orgId,master)).accounts.map(a=>str(a.code)));
  const sys=systemAccounts(map);
  const budget=new Set(orgBudget);
- const accounts=[...chart.values()].filter(a=>a.status==='active'&&a.postable&&orgCodes.has(a.code)&&(entity.doc?.data.glScopeConfigured!==true||strs(entity.doc.data.allowedGl).includes(a.code)));
+ const accounts=[...chart.values()].filter(a=>a.status==='active'&&a.postable&&orgCodes.has(a.code));
  return {accounts,eligible:new Set(accounts.map(a=>a.code)),budget,sys};
 }
 registerHandler('cc.config', {
@@ -575,7 +524,7 @@ registerHandler('cc.config', {
         const explicit=p.glConfigured===true;
         const allowed=strs(p.allowedGl);
         const oldConfigured=cur?.data.glConfigured===true;
-        if(oldConfigured&&!explicit)throw new HttpError(409,'Legacy request cannot overwrite explicit GL selection. Resubmit.');
+        if(!explicit)throw new HttpError(409,'Legacy cost center adoption is retired. Submit an explicit GL selection.');
         if(explicit&&Number(p.expectedVersion)!==version-1)throw new HttpError(409,'Cost center configuration changed. Reload and resubmit.');
         let budgetGl=strs(cur?.data.budgetGl);
         if(explicit){
@@ -585,7 +534,7 @@ registerHandler('cc.config', {
             try{budgetGl=validateCcGlSelection(allowed,strs(p.budgetGl),eligibility.eligible,eligibility.budget).budgetGl;}catch(e){throw new HttpError(409,(e as Error).message);}
         }else{
             const chart=await chartOf(ctx.orgId,leId),entity=await entityOf(ctx.orgId,leId);
-            for(const g of allowed){const a=chart.get(g);if(!a||a.status!=='active'||!a.postable||(entity.doc?.data.glScopeConfigured===true&&!strs(entity.doc.data.allowedGl).includes(g)))throw new HttpError(409,g+' is no longer eligible.');}
+            for(const g of allowed){const a=chart.get(g);if(!a||a.status!=='active'||!a.postable)throw new HttpError(409,g+' is no longer eligible.');}
         }
         const txnOff=Array.isArray(p.txnOff)?strs(p.txnOff).filter(c=>TXN_CODE_RE.test(c)):strs(cur?.data.txnOff);
         const fields={leId,ccId,status,allowedGl:allowed,glConfigured:explicit,budgetGl,txnOff,importedFrom:str(p.importedFrom),version,approvedBy:ctx.uid,approvedAt:nowIso(),proposedBy:str(req.makerUid)};
@@ -597,39 +546,9 @@ registerHandler('cc.config', {
 registerHandler('coa.scope', {
     label: 'Legal entity approved GL account scope',
     approvePerm: 'FIN.gl.approve',
-    apply: async (ctx, req) => {
-        const leId = str(req.leId);
-        const codes = Array.from(new Set(strs(o(req.payload).codes)));
-        const [chart, map, old, ccs] = await Promise.all([
-            chartOf(ctx.orgId,leId), mappingOf(ctx.orgId,leId),
-            getDoc(P(ctx.orgId).entity(leId)),listDocs(P(ctx.orgId).ccs)
-        ]);
-        if (!codes.length) throw new HttpError(409,'At least one account must remain enabled.');
-        for (const code of codes) {
-            const a=chart.get(code);
-            if(!a || a.status!=='active' || !a.postable) throw new HttpError(409,`GL account ${code} is no longer eligible.`);
-        }
-        const chosen=new Set(codes);
-        const core=await coreAccounts(ctx.orgId,leId,chart,map);
-        for(const code of core.keys()) {
-            if(chart.get(code)?.status==='active' && chart.get(code)?.postable && !chosen.has(code))
-                throw new HttpError(409,`Core account ${code} is required by finance configuration and cannot be excluded.`);
-        }
-        for(const cc of ccs) {
-            if(str(cc.data.leId)!==leId) continue;
-            for(const code of strs(cc.data.allowedGl)) if(!chosen.has(code))
-                throw new HttpError(409,`GL account ${code} remains approved on cost center ${cc.id}. Change that cost center first.`);
-        }
-        const at=nowIso();
-        await updateFields(P(ctx.orgId).entity(leId),{
-            leId,allowedGl:codes,glScopeConfigured:true,
-            glScopeVersion:(Number(old?.data.glScopeVersion)||0)+1,
-            glScopeApprovedAt:at,glScopeApprovedBy:ctx.uid,
-            glScopeProposedBy:str(req.makerUid),updatedAt:at
-        });
-        return {enabled:codes.length};
-    }
+    apply:async()=>{throw new HttpError(409,'Entity GL adoption has been retired. Use organization GL adoption.');},
 });
+
 
 
 // Organization baseline is a planning master; existing entity posting authority is preserved.
@@ -863,7 +782,7 @@ export const finRoutes = {
             const [master,prior,access]=await Promise.all([glMaster(),orgGlSelection(ctx.orgId),orgGlAccess(ctx,'FIN.gl.manage')]);
             if(!access.allowed&&!access.entities.some(le=>ALL_FIN.some(p=>permAt(ctx,p,le.id,access.units,access.scope))))throw new HttpError(403,'Finance access required.');
             if(!master)throw new HttpError(409,'MEMS GL master is unavailable.');
-            return {masterVersion:master.version,version:prior.version,master:orgGlRows(master),selection:{excluded:prior.excluded,locals:prior.locals,budget:prior.budget},rows:resolveOrgGl(orgGlRows(master),prior),canEdit:access.allowed,approvalRef:str(prior.doc?.data.approvalRef)};
+            return {masterVersion:master.version,version:prior.version,master:orgGlRows(master),selection:{excluded:prior.excluded,locals:prior.locals,budget:prior.budget},rows:resolveOrgGl(orgGlRows(master),prior),canEdit:access.allowed,canClean:testModeEnvironmentAllowed()&&isSuper(ctx)&&ctx.testMode===true,approvalRef:str(prior.doc?.data.approvalRef)};
         }),
     ],
     'POST /api/org/fin/chart/org/info': [
@@ -892,6 +811,46 @@ export const finRoutes = {
             return {account,selection,costCenter:costCenter?{configured:costCenter.glConfigured,activated:costCenter.allowedGl.includes(code),budgetable:costCenter.budgetGl.includes(code)}:null,raw,detail};
         }),
     ],
+    'POST /api/org/fin/chart/org/clean-setup': [
+      fin('org.fin.chart.org.clean-setup',async ctx=>{
+        if(!testModeEnvironmentAllowed()||!isSuper(ctx)||ctx.testMode!==true)throw new HttpError(403,'Development test-mode organization super administrator required.');
+        if(str(ctx.body.confirm)!=='CLEAN GL SETUP')throw new HttpError(400,'Confirm CLEAN GL SETUP.');
+        const reason=reasonOf(ctx.body);
+        return withLock(ctx.orgId,'clean_gl_setup',async()=>{
+          const root=P(ctx.orgId);
+          const [journal,bals,postkeys,accounts,entities,ccs,maps,taxes,txns,requests,units,master]=await Promise.all([
+            listDocs(root.journals),listDocs(root.bals),listDocs(root.root+'/fin_postkeys'),listDocs(root.accounts),listDocs(root.root+'/fin_entities'),listDocs(root.ccs),listDocs(root.root+'/fin_mapping'),listDocs(root.root+'/fin_taxes'),listDocs(root.root+'/fin_gltxn'),listDocs(root.requests),unitsOf(ctx.orgId),glMaster()
+          ]);
+          if(!master)throw new HttpError(409,'GL master unavailable.');
+          if(journal.length||bals.length||postkeys.length||accounts.some(a=>a.data.hasPostings===true)||entities.some(e=>['active','posting_blocked','closed'].includes(str(e.data.status))))throw new HttpError(409,'Cleanup requires a pre-go-live organization with no journal, balance, posting key or posted accounts.');
+          const {policy,accounts:adopted}=await orgGlCatalogue(ctx.orgId,master);
+          const valid=new Set(adopted.filter(postableOf).map(a=>str(a.code))),budget=new Set(policy.budget);
+          const writes:Write[]=[];
+          const at=nowIso();
+          for(const d of entities)writes.push({path:root.entity(d.id),fields:{allowedGl:[],removedGl:[],glScopeConfigured:false,glScopeVersion:0,updatedAt:at},mask:['allowedGl','removedGl','glScopeConfigured','glScopeVersion','updatedAt'],updateTime:d.updateTime});
+          for(const d of ccs){
+            const configured=d.data.glConfigured===true,allowedGl=configured?strs(d.data.allowedGl).filter(c=>valid.has(c)):[],budgetGl=configured?strs(d.data.budgetGl).filter(c=>allowedGl.includes(c)&&budget.has(c)):[];
+            writes.push({path:root.cc(d.id),fields:{allowedGl,budgetGl,glConfigured:configured,txnOff:[],version:(Number(d.data.version)||0)+1,updatedAt:at},mask:['allowedGl','budgetGl','glConfigured','txnOff','version','updatedAt'],updateTime:d.updateTime});
+          }
+          for(const d of maps)writes.push({path:root.mapping(d.id),fields:{roles:{},byCategory:{},rules:[],version:(Number(d.data.version)||0)+1,resetAt:at,resetBy:ctx.uid},mask:['roles','byCategory','rules','version','resetAt','resetBy'],updateTime:d.updateTime});
+          for(const d of txns)writes.push({path:root.gltxn(d.id),fields:{items:[],version:(Number(d.data.version)||0)+1,resetAt:at,resetBy:ctx.uid},mask:['items','version','resetAt','resetBy'],updateTime:d.updateTime});
+          for(const d of taxes){
+            const regimes=objs(d.data.regimes).map(r=>({...r,rates:objs(r.rates).map(x=>({...x,purchaseGl:'',saleGl:''}))}));
+            writes.push({path:root.taxes(d.id),fields:{regimes,version:(Number(d.data.version)||0)+1,resetAt:at,resetBy:ctx.uid},mask:['regimes','version','resetAt','resetBy'],updateTime:d.updateTime});
+          }
+          for(const d of requests)if(str(d.data.status)==='pending'&&(['coa.change','coa.scope','mapping.save','gltxn.save','tax.save'].includes(str(d.data.type))||(str(d.data.type)==='cc.config'&&o(d.data.payload).glConfigured!==true))){
+            writes.push({path:root.request(d.id),fields:{status:'withdrawn',decidedAt:at,decidedBy:ctx.uid,history:[...objs(d.data.history),{at,by:ctx.uid,byName:nameOf(ctx.me),action:'withdrawn',note:'Legacy GL setup cleanup: '+reason}]},mask:['status','decidedAt','decidedBy','history'],updateTime:d.updateTime});
+          }
+          // Preserve organization selections and account identities; retire only competing configuration fields.
+          if(writes.length>470)throw new HttpError(409,'Cleanup exceeds the atomic safety limit; split the migration before proceeding.');
+          const summary={entities:entities.length,costCenters:ccs.length,mappings:maps.length,transactionOverrides:txns.length,taxMappings:taxes.length,writes:writes.length};
+          writes.push({path:root.root+'/fin_org_gl/cleanup_'+Date.now(),fields:{...summary,at,by:ctx.uid,reason},exists:false});
+          await commit(writes);
+          await record(ctx,'org.fin.gl.clean_setup',ctx.orgId,JSON.stringify(summary)+' '+reason);
+          return summary;
+        });
+      }),
+    ],
     'POST /api/org/fin/chart/org/propose': [
         fin('org.fin.chart.org.propose',async ctx=>{
             const access=await orgGlAccess(ctx,'FIN.gl.manage');
@@ -904,65 +863,8 @@ export const finRoutes = {
     ],
 
 
-    'POST /api/org/fin/chart/scope/get': [
-        fin('org.fin.chart.scope.get',async ctx=>{
-            const e=await env(ctx,ctx.body.leId);
-            needView(ctx,e);
-            const [entity,chart,pending,master,organization]=await Promise.all([
-                getDoc(P(ctx.orgId).entity(e.le.id)),chartOf(ctx.orgId,e.le.id),
-                pendingFor(ctx,e.le.id,['coa.scope']),glMaster(),getDoc('organizations/'+ctx.orgId)
-            ]);
-            const masterByCode=new Map((master?.accounts??[]).map(x=>[str(x.code),x]));
-            const registeredIndustry=str(organization?.data.industry);
-            const eligible=Array.from(chart.values()).filter(a=>a.status==='active'&&a.postable);
-            const configured=entity?.data.glScopeConfigured===true;
-            const selected=configured?new Set(strs(entity?.data.allowedGl)):new Set(eligible.map(a=>a.code));
-            return {
-                configured,selected:[...selected],eligible:eligible.map(a=>({
-                    code:a.code,name:a.name,classCode:a.classCode,className:a.className,
-                    categoryCode:a.categoryCode,categoryName:a.categoryName,
-                    groupCode:a.groupCode,groupName:a.groupName,
-                    ...industryAdoptionRecommendation((masterByCode.get(a.code)??a.doc.data) as {industryScope?:string;industryCodes?:string[]},registeredIndustry)
-                })),version:Number(entity?.data.glScopeVersion)||0,pending,can:flags(ctx,e)
-            };
-        }),
-    ],
-    'POST /api/org/fin/chart/scope/propose': [
-        fin('org.fin.chart.scope.propose',async ctx=>{
-            const e=await env(ctx,ctx.body.leId);
-            need(ctx,e,'FIN.gl.manage','Selecting legal entity GL accounts');
-            const chart=await chartOf(ctx.orgId,e.le.id);
-            let codes=Array.from(new Set(strs(ctx.body.codes)));
-            const fromLe=str(ctx.body.fromLeId);
-            if(fromLe){
-                needEntity(e.units,e.scope,fromLe);
-                if(fromLe===e.le.id) throw new HttpError(400,'Choose another legal entity to copy.');
-                const source=await getDoc(P(ctx.orgId).entity(fromLe));
-                const other=await chartOf(ctx.orgId,fromLe);
-                codes=source?.data.glScopeConfigured===true?strs(source.data.allowedGl):
-                    Array.from(other.values()).filter(a=>a.status==='active'&&a.postable).map(a=>a.code);
-            }
-            if(codes.length>5000) throw new HttpError(400,'Select no more than 5000 accounts.');
-            const valid=new Set(Array.from(chart.values()).filter(a=>a.status==='active'&&a.postable).map(a=>a.code));
-            const invalid=codes.filter(code=>!valid.has(code));
-            if(invalid.length)throw new HttpError(400,`Not eligible in this entity: ${invalid.slice(0,10).join(', ')}`);
-            if(!codes.length)throw new HttpError(400,'Select at least one account.');
-            const core=await coreAccounts(ctx.orgId,e.le.id,chart,await mappingOf(ctx.orgId,e.le.id));
-            const chosen=new Set(codes);
-            for(const code of core.keys())if(valid.has(code)&&!chosen.has(code))
-                throw new HttpError(409,`Required finance mapping account ${code} cannot be excluded.`);
-            const ccs=await listDocs(P(ctx.orgId).ccs);
-            for(const cc of ccs)if(str(cc.data.leId)===e.le.id)for(const code of strs(cc.data.allowedGl))
-                if(!chosen.has(code))throw new HttpError(409,`Account ${code} is used by cost center ${cc.id}. Amend it first.`);
-            return createRequest(ctx,{
-                leId:e.le.id,type:'coa.scope',
-                title:`${e.le.code}: approve ${codes.length} GL accounts`,
-                summary:`Enable ${codes.length} posting-level accounts for this legal entity.`,
-                payload:{codes,fromLeId:fromLe},reason:reasonOf(ctx.body),
-                scopeKey:`coa_scope_${e.le.id}`
-            });
-        }),
-    ],
+    'POST /api/org/fin/chart/scope/get': [fin('org.fin.chart.scope.get',async()=>{throw new HttpError(410,'Retired entity GL adoption. Use Finance > GL Accounts > organization adoption.');})],
+    'POST /api/org/fin/chart/scope/propose': [fin('org.fin.chart.scope.propose',async()=>{throw new HttpError(410,'Retired entity GL adoption. Use Finance > GL Accounts > organization adoption.');})],
     'POST /api/org/fin/chart/list': [
         fin('org.fin.chart.list', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);
@@ -1019,7 +921,7 @@ export const finRoutes = {
                 byPeriod.set(k, x);
             }
             return {
-                chart: a ? { ...a.doc.data, doc: undefined } : null,
+                chart: a ? { ...a.doc.data, status:a.status, doc: undefined } : null,
                 inChart: !!a,
                 core,
                 master,
@@ -1044,54 +946,7 @@ export const finRoutes = {
             };
         }),
     ],
-    'POST /api/org/fin/chart/propose': [
-        fin('org.fin.chart.propose', async (ctx) => {
-            const e = await env(ctx, ctx.body.leId);
-            need(ctx, e, 'FIN.gl.manage', 'Changing the chart of accounts');
-            const action = str(ctx.body.action);
-            if (!['adopt', 'block', 'unblock', 'remove'].includes(action)) throw new HttpError(400, 'Choose what to do.');
-            const reason = reasonOf(ctx.body);
-            let codes = Array.from(new Set(strs(ctx.body.codes))).slice(0, 5000);
-            const all = action === 'adopt' && ctx.body.all === true;
-            const fromLe = str(ctx.body.fromLeId);
-            const chart = await chartOf(ctx.orgId, e.le.id);
-            if (action === 'adopt' && fromLe) {
-                needEntity(e.units, e.scope, fromLe);
-                const other = await chartOf(ctx.orgId, fromLe);
-                codes = Array.from(other.values()).filter((a) => a.status === 'active' && !chart.has(a.code)).map((a) => a.code);
-            }
-            if (all) {
-                const m = await glMaster();
-                if (!m) throw new HttpError(409, 'MEMS has not loaded the GL account master yet.');
-                codes = (await orgGlCatalogue(ctx.orgId,m)).accounts.map((a) => str(a.code)).filter((c) => c && !chart.has(c)).slice(0, 5000);
-            }
-            if (all && !codes.length) throw new HttpError(409, 'Every account of the MEMS GL master is already in the chart.');
-            if (!codes.length) throw new HttpError(400, action === 'adopt' ? 'Choose accounts that are not yet in the chart.' : 'Choose the accounts.');
-            if (action === 'adopt') {
-                const m = await glMaster();
-                if (!m) throw new HttpError(409, 'MEMS has not loaded the GL account master yet.');
-                const known = new Set((await orgGlCatalogue(ctx.orgId,m)).accounts.map((a) => str(a.code)));
-                const bad = codes.filter((c) => !known.has(c));
-                if (bad.length) throw new HttpError(400, `Not active in the MEMS GL master: ${bad.slice(0, 10).join(', ')}.`);
-                codes = codes.filter((c) => !chart.has(c));
-                if (!codes.length) throw new HttpError(400, 'These accounts are already in the chart.');
-            } else {
-                const map = await mappingOf(ctx.orgId, e.le.id);
-                const core = await coreAccounts(ctx.orgId, e.le.id, chart, map);
-                for (const c of codes) {
-                    const a = chart.get(c);
-                    if (!a) throw new HttpError(400, `${c} is not in the chart.`);
-                    const why = core.get(c);
-                    if ((action === 'block' || action === 'remove') && why) throw new HttpError(409, `${c} ${a.name} is a core account (${why}), so it can never be ${action === 'block' ? 'blocked' : 'removed'}.`);
-                }
-            }
-            const what = { adopt: 'Adopt', block: 'Block', unblock: 'Unblock', remove: 'Remove' }[action];
-            return createRequest(ctx, { leId: e.le.id, type: 'coa.change', title: `${e.le.code}: ${what} ${all ? `all ${codes.length} remaining MEMS` : codes.length} account(s)${fromLe ? ` copied from ${e.units.get(fromLe)?.code ?? fromLe}` : ''}${action === 'adopt' ? ', active' : ''}`, summary: codes.slice(0, 80).join(', ') + (codes.length > 80 ? ` and ${codes.length - 80} more` : ''), payload: { action, codes }, reason, scopeKey: `coa_${e.le.id}` });
-        }),
-    ],
-
-    // ----- Mapping -----
-
+    'POST /api/org/fin/chart/propose': [fin('org.fin.chart.propose',async()=>{throw new HttpError(410,'Retired entity GL adoption. Use Finance > GL Accounts > organization adoption.');})],
     'POST /api/org/fin/mapping/get': [
         fin('org.fin.mapping.get', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);
@@ -1164,7 +1019,7 @@ export const finRoutes = {
                 const code=matched?.account||str(fallback)||map.roles[role]||
                     (role==='MAINT_CONSUMPTION'?map.roles.CONSUMPTION:'')||'';
                 const account=chart.get(code);
-                const scopeOK=entity.doc?.data.glScopeConfigured!==true||strs(entity.doc.data.allowedGl).includes(code);
+                const scopeOK=true;
                 return {role,code,accountName:account?.name||'',source:matched?'Transaction rule':fallback?'Material category override':'Standard role',
                     matchedRuleId:matched?.id||'',status:!code?'missing':!account||account.status!=='active'||!account.postable||!scopeOK?'unavailable':'resolved'};
             });
@@ -1220,7 +1075,7 @@ export const finRoutes = {
                 const first=scope.all?0:full.findIndex(n=>scope.ids.has(n.id));
                 const path=first<0?[u]:full.slice(first);
                 const f=byId.get(u.id);
-                return {id:u.id,leId:leOf(units,u.id)?.id??'',path:path.map(n=>({id:n.id,code:n.code,name:n.name,level:n.level})),configured:f?.glConfigured===true,activated:strs(f?.allowedGl).length,budgetable:strs(f?.budgetGl).length};
+                return {id:u.id,leId:leOf(units,u.id)?.id??'',path:path.map(n=>({id:n.id,code:n.code,name:n.name,level:n.level})),configured:f?.glConfigured===true,activated:f?.glConfigured===true?strs(f.allowedGl).length:0,budgetable:f?.glConfigured===true?strs(f.budgetGl).length:0};
             })};
         }),
     ],
@@ -1248,7 +1103,7 @@ export const finRoutes = {
                     .map((u) => {
                         const ch = chainOf(e.units, u.id);
                         const f = finBy.get(u.id);
-                        return { id: u.id, code: u.code, name: u.name, department: ch.find((x) => x.level === 'department')?.name ?? '', site: ch.find((x) => x.level === 'site')?.name ?? '', costType: u.costType, costSubcategory: str(u.attributes.costSubcategory), costSubcategories: selectedCostCenterSubcategories(u.attributes), structureStatus: u.status, status: str(f?.status) || 'open', statusLabel: CC_STATUS[str(f?.status) || 'open'], restricted: strs(f?.allowedGl).length, glConfigured:f?.glConfigured===true, warehouse: wh.has(u.id), owned: owned.has(u.id), actual: (actual.get(u.id) ?? 0) / 100 };
+                        return { id: u.id, code: u.code, name: u.name, department: ch.find((x) => x.level === 'department')?.name ?? '', site: ch.find((x) => x.level === 'site')?.name ?? '', costType: u.costType, costSubcategory: str(u.attributes.costSubcategory), costSubcategories: selectedCostCenterSubcategories(u.attributes), structureStatus: u.status, status: str(f?.status) || 'open', statusLabel: CC_STATUS[str(f?.status) || 'open'], restricted: f?.glConfigured===true?strs(f.allowedGl).length:0, glConfigured:f?.glConfigured===true, warehouse: wh.has(u.id), owned: owned.has(u.id), actual: (actual.get(u.id) ?? 0) / 100 };
                     })
                     .sort((a, b) => a.code.localeCompare(b.code)),
                 can: flags(ctx, e),
@@ -1278,7 +1133,7 @@ export const finRoutes = {
                 txnOff: f.txnOff,
                 txnChoices: await ccTransactionChoices(ctx.orgId, e.le.id),
                 choosable: eligibility.accounts.filter(a=>canManage||f.allowedGl.includes(a.code)).map(a=>({code:a.code,name:a.name,classCode:a.classCode,className:a.className,categoryCode:a.categoryCode,categoryName:a.categoryName,groupCode:a.groupCode,groupName:a.groupName,organizationBudgetable:eligibility.budget.has(a.code),system:eligibility.sys.has(a.code)})),
-                importFrom: others.filter((x) => str(x.data.leId) === e.le.id && x.id !== ccId && strs(x.data.allowedGl).length && (ownedCostCenters(e.units,ctx.me).has(x.id)||ALL_FIN.some(p=>permAt(ctx,p,x.id,e.units,e.scope)))).map((x) => ({ id: x.id, code: e.units.get(x.id)?.code ?? x.id, name: e.units.get(x.id)?.name ?? '', count: strs(x.data.allowedGl).length })),
+                importFrom: others.filter((x) => str(x.data.leId) === e.le.id && x.id !== ccId && x.data.glConfigured===true && strs(x.data.allowedGl).length && (ownedCostCenters(e.units,ctx.me).has(x.id)||ALL_FIN.some(p=>permAt(ctx,p,x.id,e.units,e.scope)))).map((x) => ({ id: x.id, code: e.units.get(x.id)?.code ?? x.id, name: e.units.get(x.id)?.name ?? '', count: strs(x.data.allowedGl).length })),
                 version: f.version,
                 pending: await (async () => {
                     const open = pending.filter((x) => str(x.data.status) === 'pending');
@@ -1300,7 +1155,7 @@ export const finRoutes = {
             const reason = reasonOf(ctx.body);
             const cur = await ccFinOf(ctx.orgId, ccId);
             const explicit=ctx.body.glConfigured===true;
-            if(cur.glConfigured&&!explicit)throw new HttpError(409,'Explicit GL configuration is required. Reload.');
+            if(!explicit)throw new HttpError(409,'Explicit GL configuration is required. Reload.');
             if(explicit&&Number(ctx.body.expectedVersion)!==cur.version)throw new HttpError(409,'Configuration changed. Reload.');
             let allowed=Array.from(new Set(strs(ctx.body.allowedGl)));
             let budgetGl=Array.from(new Set(strs(ctx.body.budgetGl)));

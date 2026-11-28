@@ -7,7 +7,7 @@ import {useConfirm} from '../components/screen';
 import {Card,FIN_API} from './finKit';
 import {resolveOrgGl,type GlRow,type GlSelection} from '../../backend/orgGlBaseline';
 type Tab='adoption'|'local'|'budget';
-type Data={masterVersion:string;version:number;master:GlRow[];selection:GlSelection;canEdit:boolean;approvalRef:string};
+type Data={masterVersion:string;version:number;master:GlRow[];selection:GlSelection;canEdit:boolean;canClean?:boolean;approvalRef:string};
 type Row=ReturnType<typeof resolveOrgGl>[number];
 export default function FinOrgGl({tab}:{tab:Tab}){
  const {data,error,loading,reload}=useLoad(()=>callBackend<Data>(FIN_API+'/chart/org/get',{}),[]);
@@ -44,13 +44,16 @@ export default function FinOrgGl({tab}:{tab:Tab}){
   if(!/^[A-Z0-9_-]{1,40}$/.test(code.trim().toUpperCase())||!name.trim()||!template||rows.some(a=>a.code===c)){setMsg('Enter a unique local code, name and posting-account classification.');return;}
   setDraft({...s,locals:[...s.locals,{code:c,name:name.trim(),templateCode:template,active:true}]});setCode('');setName('');setTemplate('');setMsg('');
  };
+ const clean=()=>confirm.ask({title:'Clean legacy GL setup',message:'Development pre-go-live only. Clears legacy entity adoption, old posting and tax account mappings, transaction overrides and unconfigured cost center selections. Approved organization and explicit cost center selections remain. Requires no journal or balance records.',confirmLabel:'Clean setup',tone:'danger',reason:{label:'Reason',minLength:10}},async reason=>{
+ const result=await callBackend<{writes:number}>(FIN_API+'/chart/org/clean-setup',{confirm:'CLEAN GL SETUP',reason});setMsg('Legacy GL cleanup completed: '+result.writes+' records updated.');reload();
+ });
  const save=()=>confirm.ask({title:'Propose organization GL configuration',message:'An independent organization-wide Finance approver must approve these selections. Existing entity postings and historical accounts are not removed automatically.',confirmLabel:'Submit',reason:{label:'Reason',minLength:10}},async reason=>{
   const r=await callBackend<{id:string}>(FIN_API+'/chart/org/propose',{...s,expectedVersion:d.version,masterVersion:d.masterVersion,reason});setMsg('Finance request '+r.id+' submitted. Approved configuration remains unchanged until approval.');reload();
  });
  return <div className='space-y-3'>{confirm.sheet}
   <Card title={tab==='adoption'?'1. MEMS GL adoption':tab==='local'?'2. Organization GL accounts':'3. Budgetable GL accounts'}>
    <p className='text-xs text-muted'>Version {d.version||'Default'}{d.approvalRef?' · '+d.approvalRef:''}</p>
-   {msg&&<Alert tone='info'>{msg}</Alert>}
+   {msg&&<Alert tone='info'>{msg}</Alert>}{tab==='adoption'&&d.canClean&&<Button variant='secondary' onClick={clean}>Clean legacy GL setup</Button>}
    {!d.canEdit&&<p className='text-xs text-muted'>Organization-wide Finance management permission is required to edit.</p>}
    <div className='flex flex-wrap gap-2 text-xs text-muted'><span>{rows.filter(a=>a.active).length} adopted</span><span>{rows.filter(a=>a.local&&a.active).length} local</span><span>{budget.filter(a=>a.budgetable).length} budgetable</span></div>
   </Card>

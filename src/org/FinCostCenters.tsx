@@ -43,7 +43,7 @@ const COLS: Array<Column<CcRow>> = [
     { key: 'site', label: 'Site', value: (r) => r.site, hidden: true },
     { key: 'type', label: 'Category', value: (r) => `${r.costType} · ${costCenterCategoryLabel(r.costType)}` },
     { key: 'subtype', label: 'Subcategories', value: (r) => costCenterSubcategoriesLabel(r.costType, r), hidden: true },
-    { key: 'list', label: 'Account list', type: 'number', value: (r) => r.restricted, render: (r) => (r.glConfigured ? `${r.restricted} activated` : r.restricted ? `${r.restricted} accounts (legacy)` : 'Not configured') },
+    { key: 'list', label: 'Account list', type: 'number', value: (r) => r.restricted, render: (r) => (r.glConfigured ? `${r.restricted} activated` : 'Not configured') },
     { key: 'wh', label: 'Warehouse', value: (r) => (r.warehouse ? 'Yes' : '') },
     { key: 'own', label: 'Mine', value: (r) => (r.owned ? 'Yes' : ''), hidden: true },
     { key: 'ss', label: 'Structure status', value: (r) => r.structureStatus, hidden: true },
@@ -79,7 +79,7 @@ function Settings({ le, d, onDone }: { le: Entity; d: CcData; onDone: (m: string
     const [status, setStatus] = useState(d.status);
     const [list, setList] = useState<string[]>(d.allowedGl.map((g) => g.code));
     const [budget,setBudget]=useState<string[]>(d.budgetGl??[]);
-    const [explicit,setExplicit]=useState(d.glConfigured);
+    const [explicit,setExplicit]=useState(true);
     const [from, setFrom] = useState('');
     const [off, setOff] = useState<string[]>(d.txnOff ?? []);
     const [tq, setTq] = useState('');
@@ -87,7 +87,7 @@ function Settings({ le, d, onDone }: { le: Entity; d: CcData; onDone: (m: string
     useEffect(() => {
         setStatus(d.status);
         setList(d.allowedGl.map((g) => g.code));
-        setBudget(d.budgetGl??[]);setExplicit(d.glConfigured);
+        setBudget(d.budgetGl??[]);setExplicit(true);
         setOff(d.txnOff ?? []);
     }, [d]);
     const can = d.can.cc_manage;
@@ -106,7 +106,7 @@ function Settings({ le, d, onDone }: { le: Entity; d: CcData; onDone: (m: string
                     ))}
                 </SelectField>
             </Card>
-            {!d.glConfigured&&<Alert tone='info'>Legacy account rules remain until an explicit selection is approved. Review the accounts below; saving an empty explicit list means no user-selectable GL accounts.</Alert>}
+            {!d.glConfigured&&<Alert tone='info'>Select and approve relevant accounts. An unconfigured or empty selection permits no user-selectable GL accounts.</Alert>}
             <CcGlSelection leId={le.id} ccId={d.cc.id} options={d.choosable} allowed={list} budget={budget} canEdit={can} onChange={(a,b)=>{setList(a);setBudget(b);setExplicit(true)}}/>
             {can&&!explicit&&<Button variant='secondary' onClick={()=>setExplicit(true)}>Confirm explicit GL selection</Button>}
             <Card title={`Transactions (${off.length ? `${off.length} switched off` : 'all inherited from the legal entity'})`}>

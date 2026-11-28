@@ -7,7 +7,7 @@ export function validateCcGlSelection(activated:readonly string[],budget:readonl
  return {allowedGl:[...activated].sort(),budgetGl:[...budget].sort()};
 }
 export function ccAllowsUserGl(configured:boolean,allowed:readonly string[],code:string,statement:string){
- return configured?allowed.includes(code):!allowed.length||statement==='BS'||allowed.includes(code);
+ return configured&&allowed.includes(code);
 }
 export function effectiveCcBudgetGl(configured:boolean,allowed:readonly string[],budget:readonly string[],eligible:ReadonlySet<string>,orgBudget:ReadonlySet<string>){
  if(!configured)return [];

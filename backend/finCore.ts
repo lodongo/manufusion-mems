@@ -535,9 +535,21 @@ export function accountOut(d: Doc): Account {
         doc: d,
     };
 }
-export async function chartOf(orgId: string, leId: string): Promise<Map<string, Account>> {
+async function storedChartOf(orgId: string, leId: string): Promise<Map<string, Account>> {
     const docs = await runQuery({ from: [{ collectionId: 'fin_accounts' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`);
     return new Map(docs.map((d) => [str(d.data.code), accountOut(d)]));
+}
+
+/** Entity chart is a derived view, not a second adoption authority. Retain posted historical rows for reporting. */
+export async function chartOf(orgId:string,leId:string):Promise<Map<string,Account>>{
+ const [stored,master]=await Promise.all([storedChartOf(orgId,leId),glMaster()]);
+ const adopted=new Set((await orgGlCatalogue(orgId,master)).accounts.map(a=>str(a.code)));
+ const out=new Map<string,Account>();
+ for(const [code,a] of stored){
+  if(adopted.has(code))out.set(code,{...a,status:'active'});
+  else if(a.hasPostings)out.set(code,{...a,status:'blocked'});
+ }
+ return out;
 }
 
 // ----- Account determination (mapping) -----
@@ -591,6 +603,11 @@ export async function mappingOf(orgId: string, leId: string): Promise<Mapping> {
     for (const [k, v] of Object.entries(o(d?.data.byCategory))) byCategory[k] = { INVENTORY: str(o(v).INVENTORY) || undefined, CONSUMPTION: str(o(v).CONSUMPTION) || undefined };
     let rules:AccountRule[]=[];
     try {rules=validateRuleDraft(d?.data.rules??[]);}catch {rules=[];}
+    const master=await glMaster();
+    const allowed=new Set((await orgGlCatalogue(orgId,master)).accounts.filter(postableOf).map(a=>str(a.code)));
+    for(const k of Object.keys(roles))if(!allowed.has(roles[k]))delete roles[k];
+    for(const [k,v] of Object.entries(byCategory)){if(v.INVENTORY&&!allowed.has(v.INVENTORY))delete v.INVENTORY;if(v.CONSUMPTION&&!allowed.has(v.CONSUMPTION))delete v.CONSUMPTION;if(!v.INVENTORY&&!v.CONSUMPTION)delete byCategory[k];}
+    rules=rules.filter(r=>allowed.has(r.account));
     return { roles, byCategory, rules, version: Number(d?.data.version) || 0 };
 }
 /** Accounts that only the system posts to: they can never be chosen by people on a requirement or line. */
@@ -627,7 +644,7 @@ export interface CcFin {
 }
 export async function ccFinOf(orgId: string, ccId: string): Promise<CcFin> {
     const d = await getDoc(P(orgId).cc(ccId));
-    return { status: str(d?.data.status) || 'open', allowedGl: strs(d?.data.allowedGl), glConfigured:d?.data.glConfigured===true,budgetGl:strs(d?.data.budgetGl), txnOff: strs(d?.data.txnOff), version: Number(d?.data.version) || 0 };
+    return { status: str(d?.data.status) || 'open', allowedGl: d?.data.glConfigured===true?strs(d.data.allowedGl):[], glConfigured:d?.data.glConfigured===true,budgetGl:d?.data.glConfigured===true?strs(d.data.budgetGl):[], txnOff: strs(d?.data.txnOff), version: Number(d?.data.version) || 0 };
 }
 /** Effective current budget requirements; historical budget snapshots are not rewritten. */
 export async function costCenterBudgetGlCodes(orgId:string,ccId:string):Promise<string[]>{
@@ -635,7 +652,7 @@ export async function costCenterBudgetGlCodes(orgId:string,ccId:string):Promise<
  if(!cc||cc.level!=='cost_center'||!le||cc.status==='inactive')return [];
  await syncDefaultChart(orgId,le.id);
  const [f,chart,entity,orgBudget]=await Promise.all([ccFinOf(orgId,ccId),chartOf(orgId,le.id),entityOf(orgId,le.id),organizationBudgetGlCodes(orgId)]);
- const eligible=new Set([...chart.values()].filter(a=>a.status==='active'&&a.postable&&(entity.doc?.data.glScopeConfigured!==true||strs(entity.doc.data.allowedGl).includes(a.code))).map(a=>a.code));
+ const eligible=new Set([...chart.values()].filter(a=>a.status==='active'&&a.postable).map(a=>a.code));
  return effectiveCcBudgetGl(f.glConfigured,f.allowedGl,f.budgetGl,eligible,new Set(orgBudget));
 }
 export const CC_STATUS: Record<string, string> = { open: 'Open for posting', blocked: 'Blocked for posting', closed: 'Closed' };
@@ -663,7 +680,6 @@ export async function choosableAccounts(orgId: string, ccId: string): Promise<{ 
     const orgCodes=new Set((await orgGlCatalogue(orgId,master)).accounts.map(a=>str(a.code)));
     const accounts = Array.from(chart.values()).filter((a) => a.status === 'active' && a.postable && !sys.has(a.code) && orgCodes.has(a.code)
         && (!integratedEligibility || selectableFromMaster.has(a.code))
-        && (entity.doc?.data.glScopeConfigured !== true || strs(entity.doc.data.allowedGl).includes(a.code))
         && ccAllowsUserGl(fin.glConfigured,fin.allowedGl,a.code,a.statement));
     return { le, accounts: accounts.sort((a, b) => a.code.localeCompare(b.code)) };
 }
@@ -849,7 +865,6 @@ export async function preparePosting(ctx: OrgContext, input: PostInput): Promise
         const acc = chart.get(l.glCode);
         if (!acc) throw new HttpError(409, `GL account ${l.glCode} is not in the approved chart of accounts of ${le.code}.`);
         if (acc.status !== 'active') throw new HttpError(409, `GL account ${acc.code} ${acc.name} is ${acc.status} in ${le.code}.`);
-        if (entity.doc?.data.glScopeConfigured === true && !strs(entity.doc.data.allowedGl).includes(acc.code)) throw new HttpError(409, `GL account ${acc.code} is not included in the approved account selection for ${le.code}.`);
         if (!acc.postable) throw new HttpError(409, `GL account ${acc.code} ${acc.name} is a heading and cannot take postings.`);
         if (txnCodes.length) {
             const removed = glTxn(acc.code);
@@ -1176,7 +1191,7 @@ export async function organizationBudgetGlCodes(orgId:string):Promise<string[]>{
 }
 const chartSynced = new Map<string, string>();
 /**
- * Legal entity default charts inherit the approved organization baseline. Existing charts, exclusions and historical postings are never overwritten.
+ * Legal entity default charts inherit the approved organization baseline. Legacy entity adoption exclusions no longer override the organization baseline. Historical records are retained.
  */
 export async function syncDefaultChart(orgId: string, leId: string, ctx?: OrgContext): Promise<number> {
     let m: Awaited<ReturnType<typeof glMaster>> = null;
@@ -1188,15 +1203,14 @@ export async function syncDefaultChart(orgId: string, leId: string, ctx?: OrgCon
     if (!m || !leId) return 0;
     const key = `${orgId}|${leId}`;
     const {policy,accounts}=await orgGlCatalogue(orgId,m);
-    const version=m.version+'|org-gl-v2|'+policy.version;
+    const version=m.version+'|org-gl-v3|'+policy.version;
     if (chartSynced.get(key) === version) return 0;
-    const [chart, ent] = await Promise.all([chartOf(orgId, leId), getDoc(P(orgId).entity(leId))]);
-    const removed = new Set(strs(ent?.data.removedGl));
+    const chart = await storedChartOf(orgId, leId);
     const at = nowIso();
     const writes: Write[] = [];
     for (const a of accounts) {
         const code = str(a.code);
-        if (!code || chart.has(code) || removed.has(code)) continue;
+        if (!code || chart.has(code)) continue;
         writes.push({ path: P(orgId).account(leId, code), exists: false, fields: { ...chartEntry(leId, a), adoptedBy: 'system', approvedBy: 'system', approvedBySystem: true, approvalNote: 'Default adoption: organization GL baseline', adoptedAt: at, masterVersion: m.version } });
     }
     let added = 0;
