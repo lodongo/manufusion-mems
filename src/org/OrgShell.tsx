@@ -36,6 +36,7 @@ const OrgSubscription = lazy(() => import('./OrgSubscription'));
 const StructurePage = lazy(() => import('./StructurePage'));
 const CorporateGovernancePage = lazy(() => import('./CorporateGovernancePage'));
 const CorporateFinancialControlsPage = lazy(() => import('./CorporateFinancialControlsPage'));
+const BudgetPreparationPage = lazy(() => import('./BudgetPreparationPage'));
 const PositionsPage = lazy(() => import('./PositionsPage'));
 const OdChart = lazy(() => import('./OdChart'));
 const OrgSettings = lazy(() => import('./OrgSettings'));
@@ -118,6 +119,7 @@ const MENU: Array<{ title: string; items: MenuItem[] }> = [
         items: [
             { key: 'gl_accounts', label: 'GL account master', Icon: Calculator, perm: 'FIN.view', module: 'FIN' },
             { key: 'corporate_finance', label: 'Corporate budgets & allocation', Icon: Landmark, perm: 'FIN.', module: 'FIN' },
+            { key: 'budget_preparation', label: 'My cost-centre budget', Icon: Calculator, module: 'FIN' },
         ],
     },
     {
@@ -356,6 +358,9 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
             break;
         case 'corporate_finance':
             content = <CorporateFinancialControlsPage canEdit={hasPerm(data.permissions,'FIN.setup.manage') || hasPerm(data.permissions,'FIN.cc.manage')} canConfigurePilot={hasPerm(data.permissions,'FIN.setup.manage')}/>;
+            break;
+        case 'budget_preparation':
+            content = <BudgetPreparationPage />;
             break;
         case 'structure':
             content = <StructurePage nodeId={id} sub={parts[3]} canEdit={canDesign} />;
