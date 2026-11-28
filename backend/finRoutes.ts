@@ -1213,7 +1213,7 @@ export const finRoutes = {
             const e = await env(ctx, ctx.body.leId);
             const owned = ownedCostCenters(e.units, ctx.me);
             const finAccess = ALL_FIN.some((p) => may(ctx, e, p));
-            const ccs = Array.from(e.units.values()).filter((u) => u.level === 'cost_center' && leOf(e.units, u.id)?.id === e.le.id && (finAccess || owned.has(u.id)));
+            const ccs = Array.from(e.units.values()).filter((u) => u.level === 'cost_center' && leOf(e.units, u.id)?.id === e.le.id && (owned.has(u.id) || ALL_FIN.some(p=>permAt(ctx,p,u.id,e.units,e.scope))));
             if (!ccs.length && !finAccess) throw new HttpError(403, `You have no finance access in ${e.le.code}.`);
             const [fins, whs, bals, years] = await Promise.all([listDocs(P(ctx.orgId).ccs), listDocs(`organizations/${ctx.orgId}/warehouses`), runQuery({ from: [{ collectionId: 'fin_bal' }], where: fieldEq('leId', e.le.id) }, `organizations/${ctx.orgId}`), yearsOf(ctx.orgId, e.le.id)]);
             const fy = periodAt(years, today())?.year.fy ?? new Date().getUTCFullYear();
@@ -1262,7 +1262,7 @@ export const finRoutes = {
                 txnOff: f.txnOff,
                 txnChoices: await ccTransactionChoices(ctx.orgId, e.le.id),
                 choosable: eligibility.accounts.filter(a=>canManage||f.allowedGl.includes(a.code)).map(a=>({code:a.code,name:a.name,classCode:a.classCode,className:a.className,categoryCode:a.categoryCode,categoryName:a.categoryName,groupCode:a.groupCode,groupName:a.groupName,organizationBudgetable:eligibility.budget.has(a.code),system:eligibility.sys.has(a.code)})),
-                importFrom: others.filter((x) => str(x.data.leId) === e.le.id && x.id !== ccId && strs(x.data.allowedGl).length).map((x) => ({ id: x.id, code: e.units.get(x.id)?.code ?? x.id, name: e.units.get(x.id)?.name ?? '', count: strs(x.data.allowedGl).length })),
+                importFrom: others.filter((x) => str(x.data.leId) === e.le.id && x.id !== ccId && strs(x.data.allowedGl).length && (ownedCostCenters(e.units,ctx.me).has(x.id)||ALL_FIN.some(p=>permAt(ctx,p,x.id,e.units,e.scope)))).map((x) => ({ id: x.id, code: e.units.get(x.id)?.code ?? x.id, name: e.units.get(x.id)?.name ?? '', count: strs(x.data.allowedGl).length })),
                 version: f.version,
                 pending: await (async () => {
                     const open = pending.filter((x) => str(x.data.status) === 'pending');
