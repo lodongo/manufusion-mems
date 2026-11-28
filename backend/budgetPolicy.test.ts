@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
-import {resolveBudgetPolicy,validateBudgetPolicy,type ApprovedBudgetPolicy} from './budgetPolicy';
+import {hasBudgetPolicyApproval,resolveBudgetPolicy,validateBudgetPolicy,type ApprovedBudgetPolicy} from './budgetPolicy';
 
 const input={legalEntityId:'LE1',scopeId:'LE1',effectiveFrom:'2026-12-01',direction:'hybrid',methods:['actuals_re','zero_based'],defaultMethod:'actuals_re',reCadence:'quarterly',controlLevels:['cost_center'],requireException:true,expectedVersion:0};
 const approved=(overrides:Partial<ApprovedBudgetPolicy>={}):ApprovedBudgetPolicy=>({...validateBudgetPolicy(input),version:1,approvalRef:'FCR00000001',approvedBy:'approver',approvedAt:'2026-11-28T12:00:00Z',...overrides});
@@ -10,6 +10,15 @@ test('policy requires permitted default, distinct methods, valid date and typed 
  assert.throws(()=>validateBudgetPolicy({...input,methods:['actuals_re','actuals_re']}),/methods/);
  assert.throws(()=>validateBudgetPolicy({...input,effectiveFrom:'2026-02-30'}),/date/);
  assert.throws(()=>validateBudgetPolicy({...input,requireException:'false'}),/control/);
+});
+test('effective policy requires completed independent approval of the exact policy',()=>{
+ const p=approved();
+ const request={type:'corp.budget.policy',status:'approved',leId:'LE1',makerUid:'maker',decidedBy:'approver',payload:input};
+ assert.equal(hasBudgetPolicyApproval(p,request),true);
+ assert.equal(hasBudgetPolicyApproval(p,{...request,status:'pending'}),false);
+ assert.equal(hasBudgetPolicyApproval(p,{...request,makerUid:'approver'}),false);
+ assert.equal(hasBudgetPolicyApproval(p,{...request,leId:'LE2'}),false);
+ assert.equal(hasBudgetPolicyApproval(p,{...request,payload:{...input,defaultMethod:'zero_based'}}),false);
 });
 test('policy inheritance uses nearest effective scope and retains prior versions before future activation',()=>{
  const le=approved(),site=approved({scopeId:'SITE1',effectiveFrom:'2027-01-01'});

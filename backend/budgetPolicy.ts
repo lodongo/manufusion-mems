@@ -32,3 +32,14 @@ export function resolveBudgetPolicy(path:readonly string[], policies:readonly Ap
  }
  return null;
 }
+/** A policy cannot become effective until the exact Finance request has completed. */
+export function hasBudgetPolicyApproval(policy:ApprovedBudgetPolicy, raw:unknown):boolean {
+ if (!raw || typeof raw!=='object' || Array.isArray(raw)) return false;
+ const r=raw as Record<string,unknown>;
+ if (r.type!=='corp.budget.policy'||r.status!=='approved'||r.leId!==policy.legalEntityId||
+  !r.makerUid||r.makerUid===policy.approvedBy||r.decidedBy!==policy.approvedBy) return false;
+ try {
+  return policy.version===policy.expectedVersion+1 &&
+   JSON.stringify(validateBudgetPolicy(policy))===JSON.stringify(validateBudgetPolicy(r.payload));
+ } catch { return false; }
+}
