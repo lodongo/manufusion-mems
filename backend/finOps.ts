@@ -366,7 +366,7 @@ async function unvalued(orgId: string, warehouseId: string, currency = ''): Prom
     const mm = new Map(mats.map((m) => [m.id, m]));
     const ids = new Set([...phys.keys(), ...val.keys()]);
     const [prices, resolveCost] = currency ? await Promise.all([listDocs(`organizations/${orgId}/procurement_material_info`), standardCostContext()]) : [[], null] as const;
-    const priceMap = new Map(prices.map(d=>[d.id,d.data]));
+    const priceMap = new Map<string, Obj>(prices.map(d=>[d.id,d.data] as [string, Obj]));
     return Array.from(ids)
         .map((id) => {
             const p = round4(phys.get(id) ?? 0);
