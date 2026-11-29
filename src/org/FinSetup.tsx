@@ -15,6 +15,7 @@ type Section = 'status' | 'issues' | 'calendar' | 'authority' | 'roles';
 // block posting, close). Every change is proposed by one person and approved by another.
 
 interface Settings {
+    timeZone?:string;
     calendarType: string;
     yearStartMonth: number;
     yearNaming: 'start' | 'end';
@@ -175,6 +176,7 @@ function Body({ le, onEntityChange, section,rule }: { le: Entity; onEntityChange
             {section === 'calendar' && ruleId!==null && (
             <Card title={ruleId?'Edit calendar rule':'New calendar rule'}>
                 <Field label='Rule name' value={ruleName} disabled={!canEdit} onChange={e=>setRuleName(e.target.value)}/>
+                <Field label='Financial timezone (IANA)' value={s.timeZone??'Africa/Nairobi'} disabled={!canEdit} onChange={e=>set({timeZone:e.target.value})}/><p className='text-xs text-muted'>Automatic period transitions follow midnight in this timezone. Example: Africa/Nairobi.</p>
                 <SelectField id='fs-type' label='Financial year type' value={s.calendarType} disabled={!canEdit} onChange={(e) => set({ calendarType: e.target.value,extraWeekPeriod:0 })} hint={type?.note}>
                     {d.calendarTypes.map((c) => (
                         <option key={c.code} value={c.code}>

@@ -290,7 +290,9 @@ export interface Band {
     to: number | null;
     levels: string[];
 }
+import {financeLocalDate,financeTimeZone,automaticPeriodStatus,postingPermitted} from './calendarLifecycle';
 export interface Settings {
+    timeZone?:string;
     calendarType: string;
     yearStartMonth: number;
     yearNaming: 'start' | 'end';
@@ -319,6 +321,7 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 export function readSettings(raw: unknown): Settings {
     const s = o(raw);
+    let timeZone:string;try{timeZone=financeTimeZone(str(s.timeZone))}catch(e){throw new HttpError(400,(e as Error).message)}
     const ct = str(s.calendarType);
     if (!CAL_TYPES.some((c) => c.code === ct)) throw new HttpError(400, 'Choose the financial calendar type.');
     const m = Number(s.yearStartMonth);
@@ -353,7 +356,7 @@ export function readSettings(raw: unknown): Settings {
         if (i === bands.length - 1 && b.to !== null) throw new HttpError(400, 'The last approval band must have no upper limit.');
         if (i > 0 && b.levels.length < bands[i - 1].levels.length) throw new HttpError(400, `Approval band ${i + 1}: a higher amount cannot need fewer approvers.`);
     });
-    return { calendarType: ct, yearStartMonth: m, yearNaming: naming as Settings['yearNaming'], weekEndDay: wd, yearEndRule: rule as Settings['yearEndRule'], specialPeriods: sp, extraWeekPeriod, customWeeks, authority: bands };
+    return { timeZone,calendarType: ct, yearStartMonth: m, yearNaming: naming as Settings['yearNaming'], weekEndDay: wd, yearEndRule: rule as Settings['yearEndRule'], specialPeriods: sp, extraWeekPeriod, customWeeks, authority: bands };
 }
 
 export interface Period {
@@ -366,6 +369,8 @@ export interface Period {
     status: string;
     history: Obj[];
     budgetEnabled?:boolean;
+    lastPostingAt?:string;
+    lastStockPostingAt?:string;
 }
 const DAY = 86_400_000;
 const isoOf = (t: number) => new Date(t).toISOString().slice(0, 10);
@@ -473,6 +478,31 @@ export async function yearsOf(orgId: string, leId: string): Promise<Year[]> {
     return docs
         .map((d) => ({ fy: Number(d.data.fy), label: str(d.data.label), start: str(d.data.start), end: str(d.data.end), status: str(d.data.status), periods: objs(d.data.periods) as unknown as Period[], doc: d }))
         .sort((a, b) => a.fy - b.fy);
+}
+/** Idempotent boundary catch-up. Called by the verified scheduler and posting path.
+ * Year compare-and-swap prevents races with posting or an approved manual transition.
+ */
+export async function advanceFinancePeriods(orgId:string,leId:string,at=new Date()):Promise<{changed:number;date:string;missingCurrent:boolean}>{
+ for(let attempt=0;attempt<3;attempt++){
+  const ent=await entityOf(orgId,leId),date=financeLocalDate(at,ent.settings?.timeZone);
+  if(!ent.settings||ent.status!=='active')return {changed:0,date,missingCurrent:false};
+  const years=await yearsOf(orgId,leId),active=years.filter(y=>y.status==='active');
+  const current=active.flatMap(y=>y.periods.filter(p=>!p.special&&p.start<=date&&date<=p.end));
+  if(current.length>1)throw new HttpError(409,'Overlapping financial calendars; automatic transition refused.');
+  let changed=0;const writes:Write[]=[];
+  for(const y of active){
+   const periods=y.periods.map(p=>{
+    const status=automaticPeriodStatus(p,date);
+    if(status===p.status)return p;
+    changed++;
+    return {...p,status,history:[...objs(p.history),{at:at.toISOString(),from:p.status,to:status,by:'SYSTEM',byName:'Financial calendar automation',note:'Automatic fiscal boundary transition; local date '+date,automatic:true}]};
+   });
+   if(periods.some((p,i)=>p!==y.periods[i]))writes.push({path:P(orgId).year(leId,y.fy),fields:{periods:periods as unknown as Obj,updatedAt:at.toISOString()},mask:['periods','updatedAt'],updateTime:y.doc.updateTime});
+  }
+  if(!writes.length)return {changed:0,date,missingCurrent:current.length===0};
+  try{await commit(writes);return {changed,date,missingCurrent:current.length===0};}catch(e){if(!(e instanceof HttpError)||e.status!==409||attempt===2)throw e;}
+ }
+ throw new HttpError(409,'Calendar is being updated. Retry.');
 }
 /** The open (or, for period-end work, closing) period a date falls in. */
 export function periodAt(years: Year[], date: string): { year: Year; period: Period } | null {
@@ -830,6 +860,7 @@ export async function preparePosting(ctx: OrgContext, input: PostInput): Promise
       throw new HttpError(409,'This source has already posted. No duplicate journal is permitted.');
     const orgId = ctx.orgId;
     const paths = P(orgId);
+    await advanceFinancePeriods(orgId,input.leId);
     const [entity, years, chart, units] = await Promise.all([entityOf(orgId, input.leId), yearsOf(orgId, input.leId), chartOf(orgId, input.leId), unitsOf(orgId)]);
     const le = units.get(input.leId);
     if (!le || le.level !== 'legal_entity') throw new HttpError(409, 'The legal entity of this posting was not found.');
@@ -840,22 +871,25 @@ export async function preparePosting(ctx: OrgContext, input: PostInput): Promise
     const isPeriodEnd = PERIOD_END_TYPES.includes(input.type);
     let year: Year | undefined;
     let period: Period | undefined;
-    let date = input.date || today();
+    const localToday=financeLocalDate(new Date(),entity.settings?.timeZone);
+    let date = input.date || localToday;
+    const approvedAdjustment=isPeriodEnd&&!!input.approvalRef;
     if (input.period) {
         year = years.find((y) => y.fy === input.period!.fy && y.status === 'active');
         period = year?.periods.find((p) => p.no === input.period!.no);
         if (!year || !period) throw new HttpError(409, 'That period does not exist or its year is not active.');
         date = period.end;
-        const ok = isPeriodEnd ? ['open', 'closing'].includes(period.status) : period.status === 'open';
+        const ok = postingPermitted(period.status,approvedAdjustment);
         if (!ok) throw new HttpError(409, `${period.name} of ${year.label} is ${period.status}. ${isPeriodEnd ? 'Period-end postings need it open or in closing.' : 'It must be open.'}`);
     } else {
         const at = periodAt(years, date);
         if (!at) throw new HttpError(409, `No active financial period covers ${date} in ${le.code}. Finance must initialise the financial year (Finance > Financial Calendar).`);
         year = at.year;
         period = at.period;
-        if (period.status !== 'open') throw new HttpError(409, `${period.name} of ${year.label} is ${period.status}. Postings dated ${date} need the period open. Ask finance to open it.`);
+        if (!postingPermitted(period.status,approvedAdjustment)) throw new HttpError(409, `${period.name} of ${year.label} is ${period.status}. Postings dated ${date} need the period open. Ask finance to open it.`);
     }
 
+    if(!period.special&&date>localToday)throw new HttpError(409,'Future-dated financial postings are not permitted.');
     // Lines
     if (!input.lines.length || input.lines.length > 300) throw new HttpError(400, 'A journal entry needs 1 to 300 lines.');
     const [map, glTxn] = await Promise.all([mappingOf(orgId, input.leId), glTxnRemovals(orgId, input.leId)]);
@@ -906,7 +940,7 @@ export async function preparePosting(ctx: OrgContext, input: PostInput): Promise
     const at = nowIso();
     const writes: Write[] = [];
     // The year document is touched with its read time, so a period cannot close while this posting is being saved.
-    writes.push({ path: paths.year(input.leId, year.fy), fields: { lastPostingAt: at }, mask: ['lastPostingAt'], updateTime: year.doc.updateTime });
+    writes.push({ path: paths.year(input.leId, year.fy), fields: { lastPostingAt: at,periods:year.periods.map(p=>p.no===period!.no?{...p,lastPostingAt:at,...(input.stock?.length?{lastStockPostingAt:at}:{})}:p) as unknown as Obj }, mask: ['lastPostingAt','periods'], updateTime: year.doc.updateTime });
     writes.push({
         path: paths.journal(id),
         exists: false,

@@ -87,10 +87,12 @@ async function status() {
     const stState = await getDoc(ST_STATE);
     const fcState = await getDoc(FC_STATE);
     const wfState = await getDoc(WF_STATE);
+    const calendarState=await getDoc(CALENDAR_STATE);
     return {
         engine: { name: 'MEMS shared automation engine', version: '2.0', registered: JOBS.map((j) => j.id),
             tickMinutes: 5, lastHeartbeat: lastSeen, connected, sharedTrigger: scheduler },
         jobs: [
+            {id:CALENDAR_JOB_ID,label:'Financial period transition',category:'Finance',enabled:true,schedule:{minutes:5},scheduleText:'Every heartbeat; local midnight with posting-path catch-up',configurable:'none',lastStartedAt:str(calendarState?.data.lastStartedAt),lastCompletedAt:str(calendarState?.data.lastCompletedAt),lastError:str(calendarState?.data.lastError),lastErrorAt:str(calendarState?.data.lastErrorAt),lastResult:calendarState?.data.lastResult??null},
             { id: JOB_ID, label: 'World currency rates (USD base)', category: 'Finance',
                 enabled: settings.enabled, schedule: settings,
                 scheduleText: settings.enabled ? `${settings.frequency.replace(/_/g, ' ')}${['daily', 'weekly'].includes(settings.frequency) ? ` at ${settings.timeUtc} UTC` : ''} · ${settings.provider}` : 'Disabled',
@@ -405,7 +407,31 @@ interface Job {
     due: (at: Date) => Promise<boolean>;
     run: (mode: 'scheduled' | 'manual', deadline: number) => Promise<unknown>;
 }
+const CALENDAR_JOB_ID='fin.period-transition';
+const CALENDAR_STATE='system/finance_period_transition_state';
+async function executeCalendarTransition(mode:'scheduled'|'manual',deadline:number){
+ const startedAt=nowIso(),prior=(await getDoc(CALENDAR_STATE))?.data??{};
+ const {advanceFinancePeriods,unitsOf}=await import('./finCore');
+ const orgs=(await listDocs('organizations')).filter(o=>!['suspended','pending_approval','rejected'].includes(str(o.data.status))).map(o=>o.id).sort();
+ const cursor=str(prior.cursor),result={entities:0,changed:0,missingCurrent:0,failed:0,complete:true,resumeFrom:''};
+ for(const org of orgs.filter(o=>!cursor||o>=cursor)){
+  if(Date.now()>deadline-5000){result.complete=false;result.resumeFrom=org;break;}
+  try{
+   for(const le of (await unitsOf(org)).values()){
+    if(le.level!=='legal_entity'||le.status!=='active')continue;
+    if(Date.now()>deadline-5000){result.complete=false;result.resumeFrom=org;break;}
+    try{const r=await advanceFinancePeriods(org,le.id);result.entities++;result.changed+=r.changed;if(r.missingCurrent)result.missingCurrent++;}catch(e){result.failed++;console.warn('Calendar transition failed',org,le.id,e);}
+   }
+   if(!result.complete)break;
+  }catch(e){result.failed++;console.warn('Calendar organization sweep failed',org,e);}
+ }
+ const completedAt=nowIso();
+ await writeDoc(CALENDAR_STATE,{...prior,lastStartedAt:startedAt,cursor:result.resumeFrom,...(result.complete?{lastCompletedAt:completedAt}:{}),lastResult:result,lastError:result.failed?'Some legal entities failed; retry next heartbeat.':'',lastErrorAt:result.failed?completedAt:''});
+ if(result.changed||result.failed||result.missingCurrent)await writeDoc(RUNS_COL+'/'+startedAt.replace(/[^0-9]/g,'')+'_'+randomId(4),{jobId:CALENDAR_JOB_ID,mode,status:result.failed?'failed':'success',startedAt,completedAt,...result},{exists:false});
+ return result;
+}
 const JOBS: Job[] = [
+    {id:CALENDAR_JOB_ID,due:async()=>true,run:executeCalendarTransition},
     {
         id: JOB_ID,
         due: async (at) => automationDue(settingsOf(await getDoc('system/fx_config')), str((await getDoc(STATE))?.data.lastCompletedAt), at),

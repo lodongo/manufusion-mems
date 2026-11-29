@@ -99,7 +99,8 @@ import {eligiblePeriodNumbers,normalizedPeriodSelection} from '../../backend/cal
 test('bulk period selection allows multiple open or closing periods and separates reopen/lock',()=>{
  const periods=[{no:1,status:'closed'},{no:2,status:'open'},{no:3,status:'closing'},{no:4,status:'future'},{no:5,status:'locked'}];
  assert.deepEqual(eligiblePeriodNumbers(periods,'closed'),[2,3]);
- assert.deepEqual(eligiblePeriodNumbers(periods,'open'),[1,4]);
+ assert.deepEqual(eligiblePeriodNumbers(periods,'open'),[4]);
+ assert.deepEqual(eligiblePeriodNumbers(periods,'reopen'),[1]);
  assert.deepEqual(eligiblePeriodNumbers(periods,'locked'),[1]);
  assert.deepEqual(normalizedPeriodSelection([3,2]),[2,3]);
  assert.throws(()=>normalizedPeriodSelection([2,2]),/distinct/);
@@ -127,4 +128,20 @@ test('calendar colour semantics keep posting state separate from budget eligibil
  assert.equal(calendarBudgetDisplay({...y,periods:[{...p,budgetEnabled:false}]}),false);
  assert.equal(calendarBudgetDisplay({...y,periods:[{...p,special:true}]}),false);
  assert.equal(calendarBudgetDisplay({...y,status:'draft'}),false);
+});
+
+import {financeLocalDate,automaticPeriodStatus,postingPermitted,requestedPeriodStatus} from '../../backend/calendarLifecycle.ts';
+test('midnight transition uses legal entity timezone; closing and locked periods are not reopened',()=>{
+ const p={start:'2026-11-28',end:'2027-01-01',status:'future',special:false};
+ assert.equal(financeLocalDate(new Date('2026-11-27T21:00:00Z'),'Africa/Nairobi'),'2026-11-28');
+ assert.equal(financeLocalDate(new Date('2026-11-27T20:59:59Z'),'Africa/Nairobi'),'2026-11-27');
+ assert.equal(automaticPeriodStatus(p,'2026-11-27'),'future');
+ assert.equal(automaticPeriodStatus(p,'2026-11-28'),'open');
+ assert.equal(automaticPeriodStatus({...p,status:'open'},'2027-01-02'),'closing');
+ assert.equal(automaticPeriodStatus({...p,status:'closed'},'2027-01-02'),'closed');
+ assert.equal(automaticPeriodStatus({...p,status:'locked'},'2027-01-02'),'locked');
+ assert.equal(automaticPeriodStatus({...p,special:true},'2027-01-02'),'future');
+ assert.equal(postingPermitted('closing',false),false);assert.equal(postingPermitted('closing',true),true);
+ assert.equal(postingPermitted('closed',true),false);
+ assert.equal(requestedPeriodStatus('closed','reopen'),'closing');assert.equal(requestedPeriodStatus('closed','open'),'closing');
 });

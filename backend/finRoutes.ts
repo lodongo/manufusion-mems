@@ -8,6 +8,8 @@ import {financeTestOverride} from './finCore';
 import {ruleLibrary,updateRule,calendarConfig} from './calendarRules';
 import {sameCalendarPeriods,budgetPeriodEnabled,budgetYearEnabled} from './calendarYearControls';
 import {normalizedPeriodSelection} from './calendarPeriodSelection';
+import {financeLocalDate,requestedPeriodStatus} from './calendarLifecycle';
+import {advanceFinancePeriods} from './finCore';
 import {forceDeletableCalendarRecord,calendarDependencyFingerprint,forceDeleteYearReview} from './calendarResetDependencies';
 import {legacyGlIssues} from './legacyGlCleanup';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
@@ -150,6 +152,7 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
     const y = years.find((x) => x.fy === fy);
     if (!y || y.status === 'draft') return ['The financial year is not initialised.'];
     const out: string[] = [];
+    const localDate=financeLocalDate(new Date(),(await entityOf(orgId,leId)).settings?.timeZone);
     const sorted = [...nos].sort((a, b) => a - b);
     const planned = new Map<string, string>();
     for (const no of sorted) {
@@ -162,7 +165,10 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
         }
         const prev = previousOf(years, fy, no);
         const prevStatus = prev ? planned.get(`${prev.year.fy}-${prev.period.no}`) ?? prev.period.status : '';
-        if (to === 'open') {
+        if(to==='reopen'){
+            if(p.status!=='closed')out.push(p.name+': only closed periods can be reopened to Transitioning.');
+        }else if (to === 'open') {
+            if(p.status==='future'&&!p.special&&p.start>localDate)out.push(p.name+': the period opens automatically on its start date.');
             if (!['future', 'closed'].includes(p.status)) out.push(`${p.name} is ${PERIOD_STATUS[p.status]}; only a period not yet open or a closed (not locked) period can be opened.`);
             if (p.status === 'future' && prev && prevStatus === 'future') out.push(`${p.name}: open ${prev.period.name} first. Periods open in order.`);
         } else if (to === 'closed') {
@@ -175,6 +181,8 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
             const tb = runs.filter((r) => str(r.data.kind) === 'trial_balance').sort((a, b) => str(b.data.at).localeCompare(str(a.data.at)))[0];
             if (!tb) out.push(`${p.name}: run the trial balance for this period first.`);
             else if (tb.data.balanced !== true) out.push(`${p.name}: the last trial balance did not balance.`);
+            else if(p.lastPostingAt&&str(tb.data.at)<p.lastPostingAt)out.push(p.name+': rerun trial balance after the last posting.');
+            if(recon&&p.lastStockPostingAt&&str(recon.data.at)<p.lastStockPostingAt)out.push(p.name+': rerun inventory reconciliation after the last stock posting.');
             const pend = (await runQuery({ from: [{ collectionId: 'fin_requests' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`)).filter((r) => str(r.data.status) === 'pending' && Number(o(r.data.payload).fy) === fy && Number(o(r.data.payload).no) === no && ['recon.post', 'realloc.post', 'yearend.close'].includes(str(r.data.type)));
             if (pend.length) out.push(`${p.name}: decide ${pend.map((r) => r.id).join(', ')} first.`);
         } else if (to === 'locked') {
@@ -185,7 +193,7 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
         } else out.push('Unknown period status.');
         if(byPeriod)byPeriod[no]=out.slice(start);
         // An invalid earlier transition must not make a later period appear ready.
-        if(out.length===start)planned.set(`${fy}-${no}`, to);
+        if(out.length===start)planned.set(`${fy}-${no}`, requestedPeriodStatus(p.status,to));
     }
     return out;
 }
@@ -196,7 +204,7 @@ async function applyPeriods(ctx: OrgContext, leId: string, fy: number, nos: numb
     if (problems.length) throw new HttpError(409, problems.join(' '));
     const y = years.find((x) => x.fy === fy)!;
     const at = nowIso();
-    const periods = y.periods.map((p) => (nos.includes(p.no) ? { ...p, status: to, history: [...objs(p.history), { at, to, from: p.status, request: reqId, by: ctx.uid, byName: nameOf(ctx.me) }] } : p));
+    const periods = y.periods.map((p) => (nos.includes(p.no) ? { ...p, status: requestedPeriodStatus(p.status,to), history: [...objs(p.history), { at, to:requestedPeriodStatus(p.status,to), from: p.status, request: reqId, by: ctx.uid, byName: nameOf(ctx.me) }] } : p));
     const allLocked = periods.every((p) => p.status === 'locked');
     await commit([{ path: P(ctx.orgId).year(leId, fy), fields: { periods: periods as unknown as Obj, status: allLocked ? 'closed' : 'active', updatedAt: at }, mask: ['periods', 'status', 'updatedAt'], updateTime: y.doc.updateTime }]);
     return { periods: nos, to };
@@ -250,8 +258,9 @@ async function goLiveIssues(ctx: OrgContext, leId: string, units: Map<string, Un
         const a = code ? chart.get(code) : undefined;
         if (!a || a.status !== 'active' || !a.postable || a.statement!==r.statement) add(`Mapping: ${r.label} has no valid active posting account.`,'fin_gl/mapping/'+r.code,'Configure '+r.label);
     }
-    const at = periodAt(years, today());
-    if (!at) add(`No initialised financial year covers today (${today()}).`,'fin_calendar','Add or initialise financial year');
+    const localDate=financeLocalDate(new Date(),e.settings?.timeZone);
+    const at = periodAt(years, localDate);
+    if (!at) add(`No initialised financial year covers today (${localDate}).`,'fin_calendar','Add or initialise financial year');
     else if (at.period.status !== 'open') add(`Today's period (${at.period.name}) is ${PERIOD_STATUS[at.period.status]}; open it first.`,'fin_calendar','Open period in FY '+at.year.fy);
     return out;
 }
@@ -799,8 +808,9 @@ export const finRoutes = {
         fin('org.fin.calendar.get', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);
             needView(ctx, e);
+            await advanceFinancePeriods(ctx.orgId,e.le.id);
             const [ent, years, pending] = await Promise.all([entityOf(ctx.orgId, e.le.id), yearsOf(ctx.orgId, e.le.id), pendingFor(ctx, e.le.id, ['year.init', 'period.open', 'period.close', 'recon.post', 'realloc.post', 'yearend.close','calendar.budget'])]);
-            const now = periodAt(years, today());
+            const now = periodAt(years, financeLocalDate(new Date(),ent.settings?.timeZone));
             const cy = new Date().getUTCFullYear();
             const have = new Set(years.map((y) => y.fy));
             const library=ruleLibrary(ent.doc?.data.calendarRuleLibrary,ent.settings),activeRule=library.rules.find(r=>r.id===library.defaultId);
@@ -808,6 +818,7 @@ export const finRoutes = {
                 defaultRule:activeRule?{id:activeRule.id,name:activeRule.name,version:activeRule.version}:null,
                 canResetYear:financeTestOverride(ctx)&&may(ctx,e,'FIN.calendar.manage'),
                 settings: ent.settings,
+                timeZone:ent.settings?.timeZone??'Africa/Nairobi',
                 status: ent.status,
                 years: years.map(y=>{
                     let mismatch='';
@@ -933,8 +944,8 @@ export const finRoutes = {
     // Open, close, lock or reopen periods. Moving an open period into "closing" (period-end work) and back is immediate.
     'POST /api/org/fin/calendar/period/preview-status': [fin('org.fin.calendar.period.preview-status',async ctx=>{
         const e=await env(ctx,ctx.body.leId),fy=Number(ctx.body.fy),to=str(ctx.body.to);
-        if(!['open','closed','locked'].includes(to))throw new HttpError(400,'Unknown period status.');
-        need(ctx,e,to==='open'?'FIN.calendar.manage':'FIN.close.run','Reviewing period status changes');
+        if(!['open','reopen','closed','locked'].includes(to))throw new HttpError(400,'Unknown period status.');
+        need(ctx,e,['open','reopen'].includes(to)?'FIN.calendar.manage':'FIN.close.run','Reviewing period status changes');
         let nos:number[];try{nos=normalizedPeriodSelection(ctx.body.nos)}catch(e){throw new HttpError(400,(e as Error).message)}
         const years=await yearsOf(ctx.orgId,e.le.id),y=years.find(x=>x.fy===fy);
         if(!y||y.status==='draft')throw new HttpError(409,'The financial year is not initialized.');
@@ -957,6 +968,7 @@ export const finRoutes = {
                 const p = y.periods.find((x) => x.no === nos[0]);
                 if (!p) throw new HttpError(404, 'Period not found.');
                 const from = to === 'closing' ? 'open' : 'closing';
+                if(to==='reopen_from_closing'&&p.end<financeLocalDate(new Date(),(await entityOf(ctx.orgId,e.le.id)).settings?.timeZone))throw new HttpError(409,'Past periods remain Transitioning; use period-end corrections.');
                 const next = to === 'closing' ? 'closing' : 'open';
                 if (p.status !== from) throw new HttpError(409, `${p.name} is ${PERIOD_STATUS[p.status]}.`);
                 const reason = reasonOf(ctx.body);
@@ -966,13 +978,13 @@ export const finRoutes = {
                 await record(ctx, 'org.fin.period.' + (to === 'closing' ? 'closing' : 'reopen'), `${e.le.code} ${y.label} ${p.name}`, reason);
                 return { ok: true };
             }
-            if (!['open', 'closed', 'locked'].includes(to)) throw new HttpError(400, 'Unknown period status.');
-            need(ctx, e, to === 'open' ? 'FIN.calendar.manage' : 'FIN.close.run', to === 'open' ? 'Opening periods' : 'Closing or locking periods');
+            if (!['open', 'reopen', 'closed', 'locked'].includes(to)) throw new HttpError(400, 'Unknown period status.');
+            need(ctx, e, ['open','reopen'].includes(to) ? 'FIN.calendar.manage' : 'FIN.close.run', to === 'open' ? 'Opening periods' : 'Closing or locking periods');
             const reason = reasonOf(ctx.body);
             const problems = await periodProblems(ctx.orgId, e.le.id, years, fy, nos, to);
             if (problems.length) throw new HttpError(409, problems.join(' '));
             const names = nos.map((n) => y.periods.find((p) => p.no === n)?.name ?? String(n));
-            return createRequest(ctx, { leId: e.le.id, type: to === 'open' ? 'period.open' : 'period.close', title: `${e.le.code} ${y.label}: ${to === 'open' ? 'open' : to === 'closed' ? 'close' : 'lock'} ${names.join(', ')}`, summary: `${names.join(', ')} to ${PERIOD_STATUS[to]}.`, payload: { fy, nos, to }, reason, scopeKey: `period_${e.le.id}_${fy}` });
+            return createRequest(ctx, { leId: e.le.id, type: ['open','reopen'].includes(to) ? 'period.open' : 'period.close', title: `${e.le.code} ${y.label}: ${to === 'reopen' ? 'reopen to Transitioning' : to === 'open' ? 'open' : to === 'closed' ? 'close' : 'lock'} ${names.join(', ')}`, summary: `${names.join(', ')} to ${to==='reopen'?'Transitioning':PERIOD_STATUS[to]}.`, payload: { fy, nos, to }, reason, scopeKey: `period_${e.le.id}_${fy}` });
         }),
     ],
 

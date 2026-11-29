@@ -1,6 +1,6 @@
-export type BulkPeriodAction='open'|'closed'|'locked';
+export type BulkPeriodAction='open'|'reopen'|'closed'|'locked';
 export function eligiblePeriodNumbers(periods:readonly {no:number;status:string}[],action:BulkPeriodAction):number[]{
- const allowed=action==='open'?['future','closed']:action==='closed'?['open','closing']:['closed'];
+ const allowed=action==='open'?['future']:action==='reopen'?['closed']:action==='closed'?['open','closing']:['closed'];
  return periods.filter(p=>allowed.includes(p.status)).map(p=>p.no).sort((a,b)=>a-b);
 }
 export function normalizedPeriodSelection(value:unknown):number[]{

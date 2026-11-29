@@ -42,6 +42,7 @@ interface YearRow {
 }
 interface CalData {
     settings: unknown;
+    timeZone?:string;
     defaultRule?:{id:string;name:string;version:number}|null;
     canResetYear?:boolean;
     status: string;
@@ -52,13 +53,13 @@ interface CalData {
     can: Record<string, boolean>;
 }
 
-const CAL_LABEL:Record<string,string>={active:'Active',open:'Open',closing:'Closing',closed:'Closed',periods_closed:'Periods closed',locked:'Locked',future:'Not yet open',draft:'Not initialized'};
+const CAL_LABEL:Record<string,string>={active:'Active',open:'Open',closing:'Transitioning',closed:'Closed',periods_closed:'Periods closed',locked:'Locked',future:'Not yet open',draft:'Not initialized'};
 function CalendarStatus({status,label,budgetable}:{status:string;label?:string;budgetable?:boolean}){
  const tone=['open','active'].includes(status)?'open':status==='closing'?'closing':['closed','periods_closed','locked'].includes(status)?'closed':'future';
- return <span className={'cal-status cal-status-'+tone+(budgetable?' cal-budget-border':'')} title={budgetable?'Budgetable':undefined}>{label??CAL_LABEL[status]??status}</span>;
+ return <span className={'cal-status cal-status-'+tone+(budgetable?' cal-budget-border':'')} title={budgetable?'Budgetable':undefined}>{status==='closing'?'Transitioning':label??CAL_LABEL[status]??status}</span>;
 }
 function BudgetLabel({enabled}:{enabled:boolean}){return <span className={'cal-budget-label'+(enabled?' cal-budget-border':'')}>{enabled?'Budgetable':'Not budgetable'}</span>}
-function CalendarGuide(){return <details className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'><summary className='cursor-pointer font-semibold'>Period statuses and closing guide</summary><div className='mt-3 space-y-3'>{[['future','Created; financial postings are not permitted.'],['open','Authorized financial postings dated in this period are permitted.'],['closing','Normal postings stop; approved period-end adjustments can still post.'],['closed','Posting is blocked. Reports and historical actuals remain available; reopening requires approval.'],['locked','Final closure; cannot be reopened normally.']].map(([status,description])=><div key={status} className='flex flex-wrap items-center gap-2'><CalendarStatus status={status}/><span>{description}</span></div>)}<p><BudgetLabel enabled={true}/> Blue border indicates planning eligibility, independent of posting status. No blue border means budgeting is disabled or the period is excluded.</p><p className='font-semibold'>Before closing</p><p>Complete transaction cut-off; reconcile inventory, GR/IR, supplier/customer and bank accounts; post accruals, depreciation and allocations; reconcile intercompany balances; review trial balance and budget variance; obtain approval.</p><p>MEMS currently enforces sequential closure, clean or adjusted inventory reconciliation, balanced recorded trial balance and no relevant pending adjustment requests. Year-end closure is required before locking the last period. Other checks are recommended, not automatically enforced here.</p></div></details>}
+function CalendarGuide(){return <details className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'><summary className='cursor-pointer font-semibold'>Period statuses and closing guide</summary><div className='mt-3 space-y-3'>{[['future','Created; financial postings are not permitted.'],['open','Authorized financial postings dated in this period are permitted.'],['closing','Previous periods transition automatically at local midnight. Routine postings stop; approved period-end corrections can still post.'],['closed','Posting is blocked. Reports and historical actuals remain available; reopening requires approval.'],['locked','Final closure; cannot be reopened normally.']].map(([status,description])=><div key={status} className='flex flex-wrap items-center gap-2'><CalendarStatus status={status}/><span>{description}</span></div>)}<p><BudgetLabel enabled={true}/> Blue border indicates planning eligibility, independent of posting status. No blue border means budgeting is disabled or the period is excluded.</p><p className='font-semibold'>Before closing</p><p>Complete transaction cut-off; reconcile inventory, GR/IR, supplier/customer and bank accounts; post accruals, depreciation and allocations; reconcile intercompany balances; review trial balance and budget variance; obtain approval.</p><p>MEMS currently enforces sequential closure, clean or adjusted inventory reconciliation, balanced recorded trial balance and no relevant pending adjustment requests. Year-end closure is required before locking the last period. Other checks are recommended, not automatically enforced here.</p></div></details>}
 
 function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; active: CalData['active']; can: Record<string, boolean>; onDone: (m: string) => void }) {
     const [pick, setPick] = useState<number[]>([]);
@@ -69,10 +70,10 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     const [typeOk, setTypeOk] = useState(false);
     const [datesOk, setDatesOk] = useState(false);
     const confirm = useConfirm();
-    const permitted=mode==='open'?can.calendar_manage:can.close_run;
+    const permitted=['open','reopen'].includes(mode)?can.calendar_manage:can.close_run;
     const eligible=permitted?eligiblePeriodNumbers(y.periods,mode):[];
     const selected=pick.filter(no=>eligible.includes(no));
-    const verb=mode==='open'?'Open':mode==='closed'?'Close':'Lock';
+    const verb=mode==='open'?'Open':mode==='reopen'?'Reopen':mode==='closed'?'Close':'Lock';
     const changePick=(nos:number[])=>{setPick(nos);setReview(null);setErr('')};
     const toggle=(no:number)=>changePick(selected.includes(no)?selected.filter(n=>n!==no):[...selected,no].sort((a,b)=>a-b));
     const inspect=async()=>{setChecking(true);setReview(null);setErr('');try{setReview(await callBackend<NonNullable<typeof review>>(FIN_API+'/calendar/period/preview-status',{leId:le.id,fy:y.fy,nos:selected,to:mode}));}catch(e){setErr(errText(e))}finally{setChecking(false)}};
@@ -132,7 +133,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     return (
         <Card title={`${y.label} · ${y.start} to ${y.end}`} right={<CalendarStatus status={calendarYearDisplayStatus(y)} budgetable={calendarBudgetDisplay(y)}/>}>
             {(can.calendar_manage||can.close_run)&&<div className='space-y-2 rounded-xl border border-line bg-panel p-3'>
-                <SelectField label='Period management action' value={mode} disabled={checking} onChange={e=>{setMode(e.target.value as BulkPeriodAction);changePick([])}}>{can.close_run&&<option value='closed'>Close periods</option>}{can.calendar_manage&&<option value='open'>Open or reopen periods</option>}{can.close_run&&<option value='locked'>Lock closed periods</option>}</SelectField>
+                <SelectField label='Period management action' value={mode} disabled={checking} onChange={e=>{setMode(e.target.value as BulkPeriodAction);changePick([])}}>{can.close_run&&<option value='closed'>Close periods</option>}{can.calendar_manage&&<><option value='open'>Open eligible periods</option><option value='reopen'>Reopen to Transitioning</option></>}{can.close_run&&<option value='locked'>Lock closed periods</option>}</SelectField>
                 <p className='text-sm text-ink'>{selected.length} selected · {eligible.length} eligible for {verb.toLowerCase()}</p>
                 <div className='flex flex-wrap gap-2'><Button variant='secondary' disabled={checking||!eligible.length} onClick={()=>changePick(eligible)}>Select all eligible</Button><Button variant='secondary' disabled={checking||!selected.length} onClick={()=>changePick([])}>Clear selection</Button></div>
                 <p className='text-xs text-muted'>Periods close in chronological order. Review readiness before submitting.</p>
@@ -210,7 +211,7 @@ export function FinancialYears({ le, selectedFy }: { le: Entity; selectedFy?:num
             {!data.settings && <Alert tone='warn'>Finance setup is not approved yet. Approve the calendar rules in Finance &gt; Setup before initialising years.</Alert>}
             <Pending items={data.pending} />
             <CalendarGuide/>
-            <Card title='Current date period'>
+            <Card title='Current date period'><p className='text-sm text-ink'>Automatic rollover at midnight ({data.timeZone??'Africa/Nairobi'}). Previous periods transition until Finance approves closure.</p>
                 {data.active ? (
                     <p className='text-sm text-ink'>
                         {data.active.name} of FY {data.active.fy} <CalendarStatus status={data.active.status} budgetable={data.years.some(y=>y.fy===data.active!.fy&&y.budgetEnabled!==false&&y.periods.some(p=>p.no===data.active!.no&&budgetPeriodEnabled(p)))}/>
@@ -414,13 +415,14 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
                 <Facts rows={[['Dates', `${p.start} to ${p.end}`], ['Kind', p.special ? 'Year-end adjustment period' : 'Normal period'], ['Last trial balance', lastTb ? `${fmtDate(lastTb.at)}, ${lastTb.balanced ? 'balanced' : 'NOT balanced'}` : 'Not run'], ['Last inventory reconciliation', lastRecon ? `${fmtDate(lastRecon.at)}, ${lastRecon.status}` : 'Not run']]} />
                 <div><BudgetLabel enabled={p.budgetEnabled===true}/></div><CalendarGuide/>
                 {data.can.calendar&&p.status==='future'&&<Button onClick={()=>act('open','Propose opening period','Open the period for posting through Finance approval. Earlier periods must be opened in order.')}>Propose open period</Button>}
+                {data.can.calendar&&p.status==='closed'&&<Button variant='secondary' onClick={()=>act('reopen','Propose reopening','Reopening returns this period to Transitioning for approved corrections and period-end routines, not unrestricted posting.')}>Propose reopen to Transitioning</Button>}
                 {data.can.run && (
                     <div className='flex flex-wrap gap-2'>
-                        {p.status === 'open' && <Button variant='secondary' onClick={() => act('closing', 'Start period-end work', 'Operational postings dated in this period are refused from now on; only period-end postings (reconciliation, reallocation, year-end close) can be made.')}>Start period-end</Button>}
-                        {p.status === 'closing' && <Button variant='secondary' onClick={() => act('reopen_from_closing', 'Stop period-end work', 'The period becomes open again for operational postings.')}>Back to open</Button>}
+                        {p.status === 'open' && <Button variant='secondary' onClick={() => act('closing', 'Start period-end work', 'Routine postings stop; approved period-end corrections can still be posted.')}>Start period-end</Button>}
+                        
                         {work && <Button onClick={() => act('closed', 'Propose closing the period', 'Needs a recorded balanced trial balance and a clean (or adjusted) inventory reconciliation for this period, with nothing pending. A person with FIN.close.approve decides.')}>Propose close</Button>}
                         {p.status === 'closed' && <Button variant='danger' onClick={() => act('locked', 'Propose locking the period', 'A locked period can never be reopened. Earlier periods must be locked first; the last period of the year needs the year-end close.')}>Propose lock</Button>}
-                        {p.status === 'closed' && <Button variant='secondary' onClick={() => act('open', 'Propose reopening', 'The period opens for postings again until it is closed. Needs approval.')}>Propose reopen</Button>}
+                        
                     </div>
                 )}
             </Card>
