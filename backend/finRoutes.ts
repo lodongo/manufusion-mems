@@ -349,7 +349,7 @@ async function yearDependencies(org:string,le:string,fy:number){
    const n=Number(x.fy??p.fy);
    return n===fy||((label==='GL budget drafts'||label==='GL budget draft history')&&n===fy+1);
   });
-  return matching.map(d=>({category:label,path:path+'/'+d.id,id:d.id,version:d.updateTime??'',data:d.data,title:str(d.data.title||d.data.kind||d.data.glCode||d.data.sourceKey)||label,fy:Number(d.data.fy??o(d.data.payload).fy)||fy,period:Number(d.data.no??d.data.period??o(d.data.payload).no)||null,status:str(d.data.status),at:str(d.data.at||d.data.updatedAt||d.data.createdAt),byName:str(d.data.byName||d.data.makerName),forceDeletable:!!d.updateTime&&forceDeletableCalendarRecord(label,d.data)}));
+  return matching.map(d=>({category:label as string,path:path+'/'+d.id,id:d.id,version:d.updateTime??'',data:d.data,title:str(d.data.title||d.data.kind||d.data.glCode||d.data.sourceKey)||label,fy:Number(d.data.fy??o(d.data.payload).fy)||fy,period:Number(d.data.no??d.data.period??o(d.data.payload).no)||null,status:str(d.data.status),at:str(d.data.at||d.data.updatedAt||d.data.createdAt),byName:str(d.data.byName||d.data.makerName),forceDeletable:!!d.updateTime&&forceDeletableCalendarRecord(label,d.data)}));
  }));
  const dependencies=found.flat();
  // Legacy posting keys have no legal entity field. Resolve only by a journal proven to belong to this entity/year.
