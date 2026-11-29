@@ -986,8 +986,8 @@ export const stockTakeRoutes = {
             const {doc}=await getSession(ctx,str(ctx.body.id),'read'),d=doc.data;
             const warehouseId=str(d.warehouseId);
             await requireAt(ctx,['INV_ST_020','INV_ST_026','INV_ST_027','INV_ST_028'],warehouseId,'read','Posting or verification access is required.');
-            if(!['verified','pending_post_approval','approved_for_posting'].includes(str(d.status)))throw new HttpError(409,'Finance readiness is available after verification.');
-            const pending=Array.isArray(d.lines)?d.lines.filter(isObj).filter(x=>x.verified&&!x.recount&&!x.posted):[];
+            if(!['verification','verified','pending_post_approval','approved_for_posting'].includes(str(d.status)))throw new HttpError(409,'Finance readiness is available after counts are submitted.');
+            const pending=Array.isArray(d.lines)?d.lines.filter(isObj).filter(x=>(str(d.status)==='verification'||x.verified)&&!x.recount&&!x.posted):[];
             const readiness=await financeReadiness(ctx,warehouseId,pending),variance=await varianceValueOf(ctx,warehouseId,pending);
             return {...readiness,approvalChanged:readiness.state==='live'&&str(d.status)==='approved_for_posting'&&stockCountApprovalChanged(Number(d.varianceValue)||0,variance.value),canResubmit:ctx.role==='org_super_admin'||hasPerm(ctx.permissions,'INV_ST_026')};
         })

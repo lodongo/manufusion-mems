@@ -680,7 +680,7 @@ function SessionPanel({ session: s, warehouse, notice, ask, onDone, onClose }: {
     const lastApproval = !coaRouted || steps.filter((x) => x.status === 'pending').length <= 1;
     const postBarred = !!you?.postConflict && !testMode;
     type FinanceReadiness={leId:string;warehouseId:string;state:string;approvalChanged:boolean;canResubmit:boolean;issues:Array<{materialId:string;materialNumber:string;expected:number;counted:number;delta:number;valuedQty:number;unitCost:number;problem:string}>};
-    const checkFinance=['verified','pending_post_approval','approved_for_posting'].includes(st);
+    const checkFinance=['verification','verified','pending_post_approval','approved_for_posting'].includes(st);
     const readiness=useLoad(()=>checkFinance?callBackend<FinanceReadiness>(API+'finance-readiness',{id:s.id}):Promise.resolve(null),[s.id,s.updatedAt,st]);
     const finance=readiness.data;
     const financeBlocked=!!finance&&(finance.issues.length>0||finance.approvalChanged||finance.state==='blocked');
