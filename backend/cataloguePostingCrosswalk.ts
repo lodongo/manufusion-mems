@@ -25,7 +25,7 @@ export const CATALOGUE_POSTING_CROSSWALK:readonly CataloguePostingLink[]=[
  row('materials','CONSIGNMENT_OR_IN_TRANSIT',['TRF_OUT','TRF_IN'],'REVIEW_GAP','ADD_HANDLER','Warehouse transfer handlers are planned; supplier-owned consignment must not be recognised merely because stock moved.'),
  row('materials','INVENTORY_WRITE_DOWN',['INV_WRITEOFF'],'PLANNED','ADD_HANDLER','Permanent write-down versus stock-count adjustments need distinct approved accounting treatments.'),
  row('materials','INVENTORY_ALLOWANCE',[],'REVIEW_GAP','ADD_HANDLER','Inventory provisions/allowances are not equivalent to an actual stock write-off.'),
- row('materials','PURCHASE_PRICE_VARIANCE',[],'REVIEW_GAP','ADD_HANDLER','Add a matched invoice/PO/receipt price-variance posting contract after AP matching is implemented.'),
+ row('materials','PURCHASE_PRICE_VARIANCE',['AP_INVOICE'],'LIVE','RETAIN','Matched supplier invoice posts the difference against the approved purchase price variance GL; no second separate material posting.'),
  row('materials','SALES_DELIVERY',['SAL_COGS'],'PLANNED','ADD_HANDLER','Cost-of-sales recognition for delivered stock awaits the sales fulfilment handler.'),
  row('materials','SALES_REVENUE',['AR_INVOICE'],'PLANNED','ADD_HANDLER','Sales revenue is recognised by a valid sales invoice, not by issuing inventory.'),
  row('materials','QUALIFIED_PPE_SPARE',['AST_CAPITALIZE'],'PLANNED','ADD_HANDLER','Capitalize only qualifying equipment/spares under approved asset policy; not default maintenance expense.'),

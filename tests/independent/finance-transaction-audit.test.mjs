@@ -110,3 +110,10 @@ test('Bulk approval invokes existing safeguarded endpoint, not privileged automa
  assert.match(file,/confirm\.ask/);
  assert.doesNotMatch(file,/\/requests\/bulk\/unsafe/);
 });
+
+test('go-live readiness links each mapping issue to its exact role and rejects headings',async()=>{
+ const fs=await import('node:fs');const s=fs.readFileSync('backend/finRoutes.ts','utf8'),ui=fs.readFileSync('src/org/FinSetup.tsx','utf8');
+ assert.match(s,/fin_gl\/mapping\/'\+r.code/);assert.match(s,/!a.postable \|\| a.statement!==r.statement/);
+ assert.match(ui,/bg-amber-100 p-3 text-sm text-amber-950/);assert.match(ui,/go\(p.path\)/);
+ assert.deepEqual(postingLink('materials','PURCHASE_PRICE_VARIANCE')?.postingEvents,['AP_INVOICE']);
+});

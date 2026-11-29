@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode, useEffect } from 'react';
 import { ArrowLeft, Check, ChevronRight, FolderTree, Layers, ListChecks, Lock, Search } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import FinCostCenterGl from './FinCostCenterGl';
@@ -156,6 +156,7 @@ function AccountView({ le, code }: { le: Entity; code: string }) {
 
 interface MapData {
     roles: Array<{ code: string; label: string; statement: 'BS' | 'PL'; required: boolean; note: string }>;
+    postingEvents?:Array<{event:string;label:string;codes:string[];debit:string[];credit:string[];state:'live'|'planned';source:string}>;
     mapping: { roles: Record<string, string>; byCategory: Record<string, { INVENTORY?: string; CONSUMPTION?: string }>; rules: Array<{id:string;event:string;role:string;account:string;categoryCode:string;costCenterId:string;priority:number;enabled:boolean;maintenanceTypeCode?:string;costNatureCode?:string}>;version: number };
     events: Array<{code:string;label:string;roles:string[];implemented:boolean}>;
     maintenanceTypes: Array<{code:string;label:string}>;
@@ -168,7 +169,7 @@ interface MapData {
     can: Record<string, boolean>;
     suggested?: Record<string, { code: string; name: string; basis: 'gl_master_role' | 'account_name' } | null>;
 }
-function Mapping({ le }: { le: Entity }) {
+function Mapping({ le,focusRole }: { le: Entity;focusRole?:string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<MapData>(`${FIN_API}/mapping/get`, { leId: le.id }), [le.id]);
     const [roles, setRoles] = useState<Record<string, string> | null>(null);
     const [cats, setCats] = useState<Record<string, { INVENTORY?: string; CONSUMPTION?: string }> | null>(null);
@@ -177,6 +178,7 @@ function Mapping({ le }: { le: Entity }) {
     const [prefill,setPrefill]=useState<GranularVariant|null>(null);
     const [msg, setMsg] = useState('');
     const confirm = useConfirm();
+    useEffect(()=>{if(data&&focusRole&&data.roles.some(r=>r.code===focusRole)){const el=document.getElementById('fm-role-'+focusRole);el?.scrollIntoView({block:'center',behavior:'smooth'});}},[data,focusRole]);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the mapping.'}</Alert>;
     const r = roles ?? data.mapping.roles;
@@ -187,9 +189,10 @@ function Mapping({ le }: { le: Entity }) {
     const resolve = (role: string) => (data.roles.some((x) => x.code === role) ? name(r[role]) || `${role} (not mapped)` : role);
     const activeRules=determinationRules??data.mapping.rules??[];
     const changed = JSON.stringify(r) !== JSON.stringify(data.mapping.roles) || JSON.stringify(bc) !== JSON.stringify(data.mapping.byCategory) || JSON.stringify(activeRules)!==JSON.stringify(data.mapping.rules??[]);
-    const missing = data.roles.filter((x) => x.required && !r[x.code]);
+    const valid=(role:string,code:string)=>data.accounts.some(a=>a.code===code&&a.statement===data.roles.find(x=>x.code===role)?.statement);
+    const missing = data.roles.filter((x) => x.required && !valid(x.code,r[x.code]));
     const suggested = data.suggested ?? {};
-    const fillable = data.roles.filter((x) => !r[x.code] && suggested[x.code] && data.accounts.some((a) => a.code === suggested[x.code]?.code));
+    const fillable = data.roles.filter((x) => !valid(x.code,r[x.code]) && suggested[x.code] && data.accounts.some((a) => a.code === suggested[x.code]?.code));
     const suggestionText = (code: string) => {
         const s = suggested[code];
         if (!s) return 'No suggested default in your chart.';
@@ -200,9 +203,10 @@ function Mapping({ le }: { le: Entity }) {
             {msg && <Alert tone='success'>{msg}</Alert>}
             <Pending items={data.pending} />
             {!data.accounts.length && <Alert tone='warn'>Approve accounts in the chart first; only approved accounts can be mapped.</Alert>}
+            {focusRole&&<Card title='Resolve go-live mapping'><p className='text-sm text-ink'>{data.roles.find(r=>r.code===focusRole)?.label??focusRole}</p><p className='text-sm text-muted'>Select an approved account in the highlighted field, then propose the mapping and approve it through Finance approvals.</p><Button variant='secondary' onClick={()=>go('fin_setup')}>Back to go-live readiness</Button></Card>}
             <FinGranularTransactionCatalog variants={data.variants??[]} contracts={data.contracts??[]} accountRules={activeRules} onConfigure={v=>{setPrefill(v);document.getElementById('fin-rule-config')?.scrollIntoView({behavior:'smooth',block:'start'});}} />
-            <details className='rounded-xl border border-line p-3'>
-              <summary className='cursor-pointer text-sm font-semibold text-ink'>Advanced: default role mappings and category fallbacks · version {data.mapping.version}</summary>
+            <details open={focusRole?true:undefined} className='rounded-xl border border-line p-3'>
+              <summary className='cursor-pointer text-sm font-semibold text-ink'>Default role mappings and category fallbacks · version {data.mapping.version}</summary>
             <Card title={`Account determination · version ${data.mapping.version}`}>
                 {can && fillable.length > 0 && (
                     <div className='mb-3 space-y-2 rounded-xl border border-line bg-page p-3'>
@@ -213,16 +217,16 @@ function Mapping({ le }: { le: Entity }) {
                     </div>
                 )}
                 {data.roles.map((x) => (
-                    <SelectField key={x.code} id={`fm-${x.code}`} label={`${x.label}${x.required ? ' *' : ''}`} hint={`${x.note} ${x.statement === 'BS' ? 'Balance sheet account.' : 'Profit and loss account.'} ${suggestionText(x.code)}`} value={r[x.code] ?? ''} disabled={!can} onChange={(e) => setRoles({ ...r, [x.code]: e.target.value })}>
+                    <div key={x.code} id={'fm-role-'+x.code} className={focusRole===x.code?'rounded-xl border-2 border-blue-500 p-3 scroll-mt-24':'scroll-mt-24'}><SelectField id={`fm-${x.code}`} label={`${x.label}${x.required ? ' *' : ''}`} hint={`${x.note} ${x.statement === 'BS' ? 'Balance sheet account.' : 'Profit and loss account.'} ${suggestionText(x.code)}`} value={r[x.code] ?? ''} disabled={!can} onChange={(e) => setRoles({ ...r, [x.code]: e.target.value })}>
                         <option value=''>Not mapped</option>
                         {opts(x.statement).map((a) => (
                             <option key={a.code} value={a.code}>
                                 {a.code} {a.name}
                             </option>
                         ))}
-                    </SelectField>
+                    </SelectField></div>
                 ))}
-                {missing.length > 0 && <p className='text-xs text-amber-300'>Required before go-live: {missing.map((x) => x.label).join(', ')}.</p>}
+                {missing.length > 0 && <p className='rounded-lg border border-amber-400 bg-amber-100 p-2 text-sm text-amber-950'>Required before go-live: {missing.map((x) => x.label).join(', ')}.</p>}
             </Card>
             <Card title='By material category (optional)'>
                 <p className='text-xs text-soft'>A material category can carry its own inventory and consumption accounts; otherwise the accounts above apply.</p>
@@ -289,8 +293,8 @@ function Mapping({ le }: { le: Entity }) {
                                 <span className='min-w-0 flex-1 text-sm text-ink'>{t.label}</span>
                                 <Pill status={t.live ? 'active' : 'draft'} label={t.live ? 'Posting' : 'Planned'} />
                             </div>
-                            <p className='border-l-4 border-l-sky-400 pl-2 text-xs text-sky-200'>Dr {t.debit.split(/\s*\/\s*|\s\+\s/).map((x) => resolve(x.trim())).join(' / ')}</p>
-                            <p className='border-l-4 border-l-amber-400 pl-2 text-xs text-amber-200'>Cr {t.credit.split(/\s*\/\s*|\s\+\s/).map((x) => resolve(x.trim())).join(' / ')}</p>
+                            <p className='border-l-4 border-l-sky-400 pl-2 text-sm text-ink'>Dr {t.debit.split(/\s*\/\s*|\s\+\s/).map((x) => resolve(x.trim())).join(' / ')}</p>
+                            <p className='border-l-4 border-l-amber-400 pl-2 text-sm text-ink'>Cr {t.credit.split(/\s*\/\s*|\s\+\s/).map((x) => resolve(x.trim())).join(' / ')}</p>
                             <p className='text-xs text-muted'>
                                 From: {t.source}
                                 {t.taxes.length ? ` · Taxes that apply: ${t.taxes.join('; ')}` : ''}
@@ -298,6 +302,19 @@ function Mapping({ le }: { le: Entity }) {
                         </li>
                     ))}
                 </ul>
+            </Card>
+            <Card title='Cross-module transaction mapping review'>
+                <p className='text-sm text-muted'>Accounting event definitions, not a list of posted transactions. Approved defaults are shown separately from draft selections. Context-specific approved determination rules and source-line GLs can override a default at execution. Planned events cannot post.</p>
+                <div className='space-y-2 max-h-[65dvh] overflow-y-auto'>
+                {(data.postingEvents??[]).map(t=><details key={t.event} className='rounded-xl border border-line p-3'>
+                  <summary className='cursor-pointer font-medium text-ink'>{t.event} · {t.label} <span className='block text-xs text-muted'>{t.state==='live'?'Implemented posting event':'Planned / separately controlled'} · {t.codes.join(', ')}</span></summary>
+                  <p className='mt-2 text-xs text-muted'>{t.source}</p>
+                  {(['debit','credit'] as const).map(side=><div key={side} className='mt-2'><p className='font-semibold text-sm text-ink'>{side==='debit'?'Debit':'Credit'}</p>{t[side].map(role=>{
+                   const def=data.roles.find(x=>x.code===role),approved=data.mapping.roles[role]||(role==='MAINT_CONSUMPTION'?data.mapping.roles.CONSUMPTION:'');
+                   return <div key={role} className='my-1 rounded-lg border border-line p-2 text-sm'><p>{def?.label??role}</p>{role==='EXPENSE'||role==='P&L_ACCOUNT'?<p className='text-muted'>Resolved from approved transaction line / closing ledger, not a universal default.</p>:def?<><p>{approved&&data.accounts.some(a=>a.code===approved&&a.statement===def.statement)?'Approved default: '+name(approved):'No approved default'}</p>{suggested[role]&&<p className='text-xs text-muted'>Suggested: {suggested[role]?.code} {suggested[role]?.name}</p>}<button type='button' className='min-h-11 text-sm font-medium text-ink underline' onClick={()=>go('fin_gl/mapping/'+role)}>Configure {def.label}</button></>:<p className='text-muted'>Requires its owning module's approved accounting configuration.</p>}</div>
+                  })}</div>)}
+                </details>)}
+                </div>
             </Card>
             {confirm.sheet}
         </>
@@ -313,6 +330,6 @@ export default function FinGl({ tab, code }: { tab?: string; code?: string }) {
     const onNav=(v:Tab)=>go(v==='adoption'?'fin_gl':`fin_gl/${v}`);
     if(t==='adoption'||t==='local'||t==='budget'||t==='cost_centers'||t==='browse')return <Frame title='GL Accounts' onBack={()=>go('module/FIN')} nav={nav} navValue={t==='browse'?'adoption':t} onNav={onNav}>{t==='cost_centers'?<FinCostCenterGl/>:<FinOrgGl tab={t==='browse'?'adoption':t}/>}</Frame>;
     return <FinScreen title={account?`GL account ${account}`:'GL Accounts'} subtitle={account?'All parameters, status and movements':undefined} onBack={()=>account?window.history.back():go('module/FIN')} entityState={ent} nav={account?undefined:nav} navValue={t==='account'?undefined:t} onNav={onNav}>
-       {le=>account?<AccountView le={le} code={account}/>:t==='mapping'?<Mapping le={le}/>:t==='transactions'?<FinGlTransactions le={le}/>:<Chart le={le}/>}
+       {le=>account?<AccountView le={le} code={account}/>:t==='mapping'?<Mapping key={le.id+':'+(code??'')} le={le} focusRole={code}/>:t==='transactions'?<FinGlTransactions le={le}/>:<Chart le={le}/>}
     </FinScreen>;
 }

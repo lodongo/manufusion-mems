@@ -16,7 +16,15 @@ export interface GlTransactionVariant{
  status:'configurable'|'template_only';reason:string;
 }
 type Pattern={re:RegExp;event:string;role:string;scenario:string};
+const bsRoles=new Set(['INVENTORY','GRIR','ASSET_CLEARING','OPENING_BALANCE','RETAINED_EARNINGS','SUPPLIER_PAYABLE','BANK','VAT_INPUT','WHT_PAYABLE']);
 const patterns:Pattern[]=[
+ {re:/trade payables?|trade creditors|accounts payable|supplier payable/i,event:'AP_INVOICE',role:'SUPPLIER_PAYABLE',scenario:'Supplier invoice payable'},
+ {re:/trade payables?|trade creditors|accounts payable|supplier payable/i,event:'AP_PAYMENT',role:'SUPPLIER_PAYABLE',scenario:'Supplier payment clearing'},
+ {re:/invoice price variance|purchase price variance/i,event:'AP_INVOICE',role:'PRICE_VARIANCE',scenario:'Matched invoice price variance'},
+ {re:/input (vat|tax|gst)|(vat|gst).*(recoverable|input)/i,event:'AP_INVOICE',role:'VAT_INPUT',scenario:'Supplier invoice input tax'},
+ {re:/withholding tax|\bwht\b/i,event:'AP_PAYMENT',role:'WHT_PAYABLE',scenario:'Supplier payment withholding tax'},
+ {re:/\bbank account\b|\bbank current\b|\bcurrent account\b|\bcommercial bank\b/i,event:'AP_PAYMENT',role:'BANK',scenario:'Supplier bank payment'},
+ {re:/gr.?ir|received not invoiced|accrued purchas|unbilled goods|goods receipt clearing/i,event:'AP_INVOICE',role:'GRIR',scenario:'Supplier invoice GR/IR clearing'},
  {re:/inventory|stock|raw material|finished good|work.in.progress|packing material|consumable stock|spare.part/i,event:'GR_STOCK',role:'INVENTORY',scenario:'Goods receipt into warehouse'},
  {re:/inventory|stock|raw material|finished good|work.in.progress|packing material|consumable stock|spare.part/i,event:'GI_CC',role:'INVENTORY',scenario:'Material issue from warehouse'},
  {re:/inventory|stock|raw material|finished good|work.in.progress|packing material|consumable stock|spare.part/i,event:'ST_ADJ',role:'INVENTORY',scenario:'Stock-count gain or loss'},
@@ -45,7 +53,7 @@ export function buildGlTransactionVariants(accounts:ReadonlyArray<GlVariantAccou
   // classify an unrelated account (e.g. 'other equity' under a stock group).
   const text=[a.name,a.accountRole||'',a.accountType||''].join(' ');
   const applicable=patterns.filter(p=>p.re.test(text) &&
-    ((a.statement==='BS')===['INVENTORY','GRIR','ASSET_CLEARING','OPENING_BALANCE','RECON_DIFF','RETAINED_EARNINGS'].includes(p.role)));
+    ((a.statement==='BS')===bsRoles.has(p.role)));
   const entries=applicable.length?applicable:
     [{event:'',role:'',scenario:planned.find(p=>p.re.test(text))?.scenario||'General ledger journal allocation'}];
   for(const p of entries){

@@ -25,6 +25,8 @@ function owner(v:GlTransactionVariant):Assignment {
  if(v.event==='STK_OPEN')return {module:'INV',submodule:'Opening stock',inputs:[...base,'materialId','warehouseId','quantity','unitCost']};
  if(v.event==='INV_RECON')return {module:'INV',submodule:'Inventory reconciliation',inputs:[...base,'reconciliationId']};
  if(v.event==='REALLOC')return {module:'CST',submodule:'Cost allocations',inputs:[...base,'sourceCostCenterId','destinationCostCenterId']};
+ if(v.event==='AP_INVOICE')return {module:'FIN',submodule:'Accounts payable invoices',inputs:[...base,'supplierInvoiceId','purchaseOrderId','receiptReference']};
+ if(v.event==='AP_PAYMENT')return {module:'FIN',submodule:'Accounts payable payments',inputs:[...base,'supplierPaymentId','invoiceId','paymentMethod']};
  if(v.event==='YE_CLOSE')return {module:'FIN',submodule:'Period close',inputs:[...base,'financialYear']};
  if(/payroll|salar|wages|employee benefit/.test(text))return {module:'PAY',submodule:'Payroll posting',inputs:[...base,'payrollRunId','employeeId']};
  if(/revenue|sales|turnover|service income/.test(text))return {module:'SAL',submodule:'Sales billing',inputs:[...base,'customerId','invoiceId']};

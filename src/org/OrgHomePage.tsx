@@ -523,7 +523,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'fin_journal') content = <FinJournal id={id} />;
     else if (activeMenu && section === 'fin_calendar') content = <FinCalendar fy={id} no={sub} />;
     else if (activeMenu && section === 'fin_tax') content = <FinTaxes />;
-    else if (activeMenu && section === 'fin_setup') content = <FinSetup />;
+    else if (activeMenu && section === 'fin_setup') content = <FinSetup tab={id} />;
     else if (activeMenu && section === 'fin_approvals') content = <FinApprovals id={id} />;
     else if (activeMenu && section === 'fin_budget') content = <BudgetWorkspace canEditPolicy={hasPerm(data.permissions,'FIN.setup.manage')}/>;
     else if (activeMenu && section === 'fin_reports') content = <NotBuilt title='Reports' note='Financial statements and management reports will be built here. Meanwhile the trial balance is in Financial Calendar, inside each period.' />;

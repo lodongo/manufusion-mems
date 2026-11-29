@@ -41,6 +41,7 @@ interface SetupData {
     levels: Array<{ code: string; title: string; mapped: boolean }>;
     statuses: Record<string, string>;
     goLiveProblems: string[];
+    goLiveIssues?:Array<{message:string;path:string;label:string}>;
     pending: Array<{ id: string; typeLabel: string; title: string; makerName: string }>;
     can: Record<string, boolean>;
 }
@@ -102,14 +103,18 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
             <Card title='Finance status of the legal entity' right={<Pill status={d.status} label={d.statusLabel} />}>
                 <Facts rows={[['Functional currency', d.functionalCurrency || `${d.le.nodeCurrency || 'not set'} (fixed at go-live)`], ['Went live', d.goLiveAt ? fmtDate(d.goLiveAt) : 'Not yet'], ['Setup version', d.settingsVersion ? `${d.settingsVersion}, approved ${fmtDate(d.settingsApprovedAt)}` : 'Not approved yet']]} />
                 {d.status !== 'active' && d.goLiveProblems.length > 0 && (
-                    <div className='rounded-lg bg-amber-500/10 p-3 text-xs text-amber-200'>
-                        <p className='font-semibold'>Before going live:</p>
-                        <ul className='list-disc pl-5'>
-                            {d.goLiveProblems.map((p) => (
-                                <li key={p}>{p}</li>
+                    <section aria-label='Go-live readiness issues' className='rounded-xl border border-amber-400 bg-amber-100 p-3 text-sm text-amber-950'>
+                        <p className='font-semibold'>Before going live — {d.goLiveProblems.length} issue(s)</p>
+                        <p className='mt-1 text-xs'>Select an issue to open its configuration. Return here and refresh after approval.</p>
+                        <ul className='mt-2 space-y-2'>
+                            {(d.goLiveIssues??d.goLiveProblems.map(message=>({message,path:'fin_gl/mapping',label:'Review configuration'}))).map(p=>(
+                                <li key={p.message}><button type='button' onClick={()=>go(p.path)} className='block min-h-11 w-full rounded-lg border border-amber-500 bg-white p-3 text-left text-sm text-amber-950 hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-800'>
+                                    <span className='block font-medium'>{p.message}</span><span className='mt-1 block text-xs font-semibold text-amber-950 underline'>{p.label} →</span>
+                                </button></li>
                             ))}
                         </ul>
-                    </div>
+                        <Button variant='secondary' onClick={reload}>Refresh readiness</Button>
+                    </section>
                 )}
                 {canEdit && (
                     <div className='flex flex-wrap gap-2'>
@@ -356,9 +361,10 @@ function RolesRules() {
     );
 }
 
-export default function FinSetup() {
+export default function FinSetup({tab}:{tab?:string}) {
     const ent = useEntity();
-    const [section, setSection] = useState<Section>('status');
+    const [section, setSection] = useState<Section>(tab==='calendar'||tab==='authority'||tab==='roles'?tab:'status');
+    useEffect(()=>{setSection(tab==='calendar'||tab==='authority'||tab==='roles'?tab:'status')},[tab]);
     return (
         <FinScreen
             title='Finance setup'

@@ -10,7 +10,7 @@ import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import {DETERMINATION_EVENTS,resolveAccountRule,validateRuleDraft,type AccountRule} from './finAccountRules';
 import {buildGlTransactionVariants} from './finTransactionVariants';
 import {registerGlContracts} from './finTransactionContracts';
-import { postingRoles, suggestRoleAccounts } from './finPostingCatalogue';
+import { postingRoles, suggestRoleAccounts, POSTING_EVENTS } from './finPostingCatalogue';
 import { ccTransactionChoices } from './glTransactionService';
 import { HttpError, deleteDoc, fieldEq, getDoc, isObj, listDocs, nowIso, runQuery, str, updateFields, writeDoc, type Fields } from './core';
 import { directRoleIds, hasPerm, orgRoute, type OrgContext } from './guards';
@@ -208,23 +208,28 @@ registerHandler('setup.save', {
     },
 });
 
-async function goLiveProblems(ctx: OrgContext, leId: string, units: Map<string, Unit>): Promise<string[]> {
-    const out: string[] = [];
+type GoLiveIssue={message:string;path:string;label:string};
+async function goLiveIssues(ctx: OrgContext, leId: string, units: Map<string, Unit>): Promise<GoLiveIssue[]> {
+    const out: GoLiveIssue[] = [];
+    const add=(message:string,path:string,label:string)=>out.push({message,path,label});
     const le = units.get(leId)!;
     const [e, chart, map, years] = await Promise.all([entityOf(ctx.orgId, leId), chartOf(ctx.orgId, leId), mappingOf(ctx.orgId, leId), yearsOf(ctx.orgId, leId)]);
-    if (!e.settings) out.push('Finance setup is not approved.');
-    if (!str(le.attributes.currencyCode) && !e.functionalCurrency) out.push('The legal entity has no functional currency (set it on the legal entity in the organization design).');
-    const active = Array.from(chart.values()).filter((a) => a.status === 'active');
-    if (!active.length) out.push('No GL accounts are approved in the chart of accounts.');
+    if (!e.settings) add('Finance setup is not approved.','fin_setup/calendar','Configure calendar rules');
+    if (!str(le.attributes.currencyCode) && !e.functionalCurrency) add('The legal entity has no functional currency.','hr/HR04','Open organization structure — select '+le.code);
+    const active = Array.from(chart.values()).filter((a) => a.status === 'active' && a.postable);
+    if (!active.length) add('No active posting GL accounts are approved in the chart of accounts.','fin_gl/adoption','Adopt GL accounts');
     for (const r of ROLES.filter((x) => x.required)) {
         const code = map.roles[r.code];
         const a = code ? chart.get(code) : undefined;
-        if (!a || a.status !== 'active') out.push(`Mapping: ${r.label} has no active account.`);
+        if (!a || a.status !== 'active' || !a.postable || a.statement!==r.statement) add(`Mapping: ${r.label} has no valid active posting account.`,'fin_gl/mapping/'+r.code,'Configure '+r.label);
     }
     const at = periodAt(years, today());
-    if (!at) out.push(`No initialised financial year covers today (${today()}).`);
-    else if (at.period.status !== 'open') out.push(`Today's period (${at.period.name}) is ${PERIOD_STATUS[at.period.status]}; open it first.`);
+    if (!at) add(`No initialised financial year covers today (${today()}).`,'fin_calendar','Add or initialise financial year');
+    else if (at.period.status !== 'open') add(`Today's period (${at.period.name}) is ${PERIOD_STATUS[at.period.status]}; open it first.`,'fin_calendar','Open period in FY '+at.year.fy);
     return out;
+}
+async function goLiveProblems(ctx:OrgContext,leId:string,units:Map<string,Unit>):Promise<string[]>{
+ return (await goLiveIssues(ctx,leId,units)).map(x=>x.message);
 }
 
 registerHandler('le.status', {
@@ -620,7 +625,7 @@ export const finRoutes = {
         fin('org.fin.setup.get', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);
             needView(ctx, e);
-            const [ent, authority, pending, problems] = await Promise.all([entityOf(ctx.orgId, e.le.id), getAuthority(ctx.orgId), pendingFor(ctx, e.le.id, ['setup.save', 'le.status']), goLiveProblems(ctx, e.le.id, e.units)]);
+            const [ent, authority, pending, problems] = await Promise.all([entityOf(ctx.orgId, e.le.id), getAuthority(ctx.orgId), pendingFor(ctx, e.le.id, ['setup.save', 'le.status']), goLiveIssues(ctx, e.le.id, e.units)]);
             const startMeta = str(e.le.attributes.fiscalYearStart);
             return {
                 le: { id: e.le.id, code: e.le.code, name: e.le.name, nodeCurrency: str(e.le.attributes.currencyCode), fiscalYearStart: startMeta },
@@ -637,7 +642,8 @@ export const finRoutes = {
                 weekdays: WEEKDAYS,
                 levels: authority.levels.map((l) => ({ code: l.code, title: l.title, mapped: !!l.positionCode })),
                 statuses: LE_STATUS,
-                goLiveProblems: ent.status === 'active' ? [] : problems,
+                goLiveProblems: ent.status === 'active' ? [] : problems.map(p=>p.message),
+                goLiveIssues: ent.status === 'active' ? [] : problems,
                 pending,
                 can: flags(ctx, e),
             };
@@ -962,6 +968,7 @@ export const finRoutes = {
             const regimes = objs(taxes?.data.regimes).filter((r) => r.active !== false);
             return {
                 roles: ROLES,
+                postingEvents: POSTING_EVENTS.map(p=>({...p, debit:p.event==='YE_CLOSE'?['P&L_ACCOUNT','RETAINED_EARNINGS']:p.debit,credit:p.event==='YE_CLOSE'?['RETAINED_EARNINGS','P&L_ACCOUNT']:p.credit})),
                 events: DETERMINATION_EVENTS,
                 maintenanceTypes,
                 variants: buildGlTransactionVariants(Array.from(chart.values()).filter(a=>a.status==='active'&&a.postable).map(a=>({code:a.code,name:a.name,statement:a.statement,classCode:a.classCode,className:a.className,categoryCode:a.categoryCode,categoryName:a.categoryName,groupCode:a.groupCode,groupName:a.groupName,accountRole:a.accountRole,accountType:a.accountType}))),
