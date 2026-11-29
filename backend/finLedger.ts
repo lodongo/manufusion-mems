@@ -400,16 +400,16 @@ export const finLedgerRoutes = {
             const years = await yearsOf(ctx.orgId, e.le.id);
             const { year, no } = pickPeriod(years, ctx.body.fy, ctx.body.no);
             const runs = await runQuery({ from: [{ collectionId: 'fin_runs' }], where: fieldEq('key', `${e.le.id}_${year.fy}_${no}`) }, `organizations/${ctx.orgId}`);
-            const reqs = (await runQuery({ from: [{ collectionId: 'fin_requests' }], where: fieldEq('leId', e.le.id) }, `organizations/${ctx.orgId}`)).filter((r) => Number(o(r.data.payload).fy) === year.fy && (Number(o(r.data.payload).no) === no || str(r.data.type) === 'yearend.close'));
+            const reqs = (await runQuery({ from: [{ collectionId: 'fin_requests' }], where: fieldEq('leId', e.le.id) }, `organizations/${ctx.orgId}`)).filter((r) => Number(o(r.data.payload).fy) === year.fy && (Number(o(r.data.payload).no) === no || (Array.isArray(o(r.data.payload).nos)&&(o(r.data.payload).nos as unknown[]).map(Number).includes(no)) || str(r.data.type) === 'yearend.close'));
             const p = year.periods.find((x) => x.no === no)!;
             const next = await nextApprovers(ctx, reqs.map((r) => ({ ...r.data, id: r.id })), e.units);
             return {
-                period: { fy: year.fy, no, name: p.name, label: year.label, status: p.status, start: p.start, end: p.end, special: p.special, last: year.periods[year.periods.length - 1].no === no },
+                period: { fy: year.fy, no, name: p.name, label: year.label, status: p.status, start: p.start, end: p.end, special: p.special, last: year.periods[year.periods.length - 1].no === no, history:objs(p.history),budgetEnabled:year.doc.data.budgetEnabled!==false&&!p.special&&p.budgetEnabled!==false },
                 yearEndJournal: str(year.doc.data.yearEndJournal),
                 yearEndNotNeeded: year.doc.data.yearEndNotNeeded === true,
                 runs: runs.map((r) => ({ id: r.id, kind: str(r.data.kind), at: str(r.data.at), byName: str(r.data.byName), balanced: r.data.balanced === true, clean: r.data.clean === true, status: str(r.data.status), journalId: str(r.data.journalId), lines: objs(r.data.lines), grir: objs(r.data.grir) })).sort((a, b) => b.at.localeCompare(a.at)),
                 requests: reqs.map((r) => ({ id: r.id, typeLabel: str(r.data.typeLabel), title: str(r.data.title), status: str(r.data.status), result: o(r.data.result), next: next.get(r.id)?.text ?? '' })).sort((a, b) => b.id.localeCompare(a.id)),
-                can: { run: may(ctx, e, 'FIN.close.run'), journal: may(ctx, e, 'FIN.journal.view') },
+                can: { run: may(ctx, e, 'FIN.close.run'), journal: may(ctx, e, 'FIN.journal.view'),calendar:may(ctx,e,'FIN.calendar.manage') },
             };
         }),
     ],

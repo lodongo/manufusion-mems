@@ -221,12 +221,12 @@ export function FinancialYears({ le, selectedFy }: { le: Entity; selectedFy?:num
 // ----- One period: period-end work -----
 
 interface CloseStatus {
-    period: { fy: number; no: number; name: string; label: string; status: string; start: string; end: string; special: boolean; last: boolean };
+    period: { fy: number; no: number; name: string; label: string; status: string; start: string; end: string; special: boolean; last: boolean; budgetEnabled?:boolean;history?:PeriodRow['history'] };
     yearEndJournal: string;
     yearEndNotNeeded: boolean;
     runs: Array<{ id: string; kind: string; at: string; byName: string; balanced: boolean; clean: boolean; status: string; journalId: string; lines: Array<{ ccCode: string; ccName: string; glCode: string; ledger: number; stock: number; diff: number }>; grir: Array<{ po: string; amount: number; since: string; ageDays: number }> }>;
     requests: Array<{ id: string; typeLabel: string; title: string; status: string; result: Record<string, unknown>; next: string }>;
-    can: { run: boolean; journal: boolean };
+    can: { run: boolean; journal: boolean;calendar?:boolean };
 }
 interface TbRow {
     glCode: string;
@@ -383,6 +383,8 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
             {err && <Alert tone='error'>{err}</Alert>}
             <Card title={`${p.name} · ${p.label}`} right={<Pill status={p.status} />}>
                 <Facts rows={[['Dates', `${p.start} to ${p.end}`], ['Kind', p.special ? 'Year-end adjustment period' : 'Normal period'], ['Last trial balance', lastTb ? `${fmtDate(lastTb.at)}, ${lastTb.balanced ? 'balanced' : 'NOT balanced'}` : 'Not run'], ['Last inventory reconciliation', lastRecon ? `${fmtDate(lastRecon.at)}, ${lastRecon.status}` : 'Not run']]} />
+                <p className='text-sm text-ink'>Budgeting: {p.budgetEnabled?'Enabled':'Disabled'}</p>
+                {data.can.calendar&&p.status==='future'&&<Button onClick={()=>act('open','Propose opening period','Open the period for posting through Finance approval. Earlier periods must be opened in order.')}>Propose open period</Button>}
                 {data.can.run && (
                     <div className='flex flex-wrap gap-2'>
                         {p.status === 'open' && <Button variant='secondary' onClick={() => act('closing', 'Start period-end work', 'Operational postings dated in this period are refused from now on; only period-end postings (reconciliation, reallocation, year-end close) can be made.')}>Start period-end</Button>}
@@ -426,7 +428,8 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
                             </button>
                         ))}
                     </Card>
-                    <Card title='History of this period'>
+                    <Card title='Period status changes'>{!(p.history??[]).length&&<p className='text-sm text-muted'>No status changes recorded.</p>}{(p.history??[]).map((h,i)=><p key={i} className='text-sm text-ink'>{fmtDate(h.at)} · {h.from} → {h.to} · {h.byName} {h.note?'· '+h.note:''}</p>)}</Card>
+                    <Card title='Period-end routine history'>
                         {!data.runs.length && <p className='text-sm text-muted'>No routines run yet.</p>}
                         {data.runs.map((r) => (
                             <p key={r.id} className='text-xs text-soft'>
