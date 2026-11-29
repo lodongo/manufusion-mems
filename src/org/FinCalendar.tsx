@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {eligiblePeriodNumbers,type BulkPeriodAction} from '../../backend/calendarPeriodSelection';
+import {calendarYearDisplayStatus,calendarBudgetDisplay,budgetPeriodEnabled} from '../../backend/calendarYearControls';
 import { CalendarCheck, ChevronRight, ClipboardCheck, Coins, Lock, Plus, RefreshCw, Table2 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -51,6 +52,14 @@ interface CalData {
     can: Record<string, boolean>;
 }
 
+const CAL_LABEL:Record<string,string>={active:'Active',open:'Open',closing:'Closing',closed:'Closed',periods_closed:'Periods closed',locked:'Locked',future:'Not yet open',draft:'Not initialized'};
+function CalendarStatus({status,label,budgetable}:{status:string;label?:string;budgetable?:boolean}){
+ const tone=['open','active'].includes(status)?'open':status==='closing'?'closing':['closed','periods_closed','locked'].includes(status)?'closed':'future';
+ return <span className={'cal-status cal-status-'+tone+(budgetable?' cal-budget-border':'')} title={budgetable?'Budgetable':undefined}>{label??CAL_LABEL[status]??status}</span>;
+}
+function BudgetLabel({enabled}:{enabled:boolean}){return <span className={'cal-budget-label'+(enabled?' cal-budget-border':'')}>{enabled?'Budgetable':'Not budgetable'}</span>}
+function CalendarGuide(){return <details className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'><summary className='cursor-pointer font-semibold'>Period statuses and closing guide</summary><div className='mt-3 space-y-3'>{[['future','Created; financial postings are not permitted.'],['open','Authorized financial postings dated in this period are permitted.'],['closing','Normal postings stop; approved period-end adjustments can still post.'],['closed','Posting is blocked. Reports and historical actuals remain available; reopening requires approval.'],['locked','Final closure; cannot be reopened normally.']].map(([status,description])=><div key={status} className='flex flex-wrap items-center gap-2'><CalendarStatus status={status}/><span>{description}</span></div>)}<p><BudgetLabel enabled={true}/> Blue border indicates planning eligibility, independent of posting status. No blue border means budgeting is disabled or the period is excluded.</p><p className='font-semibold'>Before closing</p><p>Complete transaction cut-off; reconcile inventory, GR/IR, supplier/customer and bank accounts; post accruals, depreciation and allocations; reconcile intercompany balances; review trial balance and budget variance; obtain approval.</p><p>MEMS currently enforces sequential closure, clean or adjusted inventory reconciliation, balanced recorded trial balance and no relevant pending adjustment requests. Year-end closure is required before locking the last period. Other checks are recommended, not automatically enforced here.</p></div></details>}
+
 function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; active: CalData['active']; can: Record<string, boolean>; onDone: (m: string) => void }) {
     const [pick, setPick] = useState<number[]>([]);
     const [mode,setMode]=useState<BulkPeriodAction>(()=>can.close_run&&y.periods.some(p=>['open','closing'].includes(p.status))?'closed':can.calendar_manage?'open':'closed');
@@ -70,7 +79,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     const submit=()=>confirm.ask({title:verb+' '+selected.length+' periods',message:'Selected periods: '+selected.map(no=>'P'+String(no).padStart(2,'0')).join(', ')+'. All selected periods must pass the existing sequential and financial readiness checks. One approval request applies the changes together.',confirmLabel:'Propose '+verb.toLowerCase(),reason:{label:'Reason',minLength:10}},async reason=>{await callBackend(FIN_API+'/calendar/period/status',{leId:le.id,fy:y.fy,nos:selected,to:mode,reason});changePick([]);onDone('Proposed '+verb.toLowerCase()+' for approval.');});
     if (y.status === 'draft')
         return (
-            <Card title={`${y.label}: not initialised`} right={<Pill status='draft' />}>
+            <Card title={`${y.label}: not initialised`} right={<CalendarStatus status='draft'/>}>
                 {err && <Alert tone='error'>{err}</Alert>}
                 {!preview ? (
                     <Button variant='secondary' onClick={() => callBackend<typeof preview>(`${FIN_API}/calendar/year/preview`, { leId: le.id, fy: y.fy }).then((p) => { setPreview(p); setErr(''); }).catch((e) => setErr(errText(e)))}>
@@ -121,7 +130,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
             </Card>
         );
     return (
-        <Card title={`${y.label} · ${y.start} to ${y.end}`} right={<Pill status={y.status} />}>
+        <Card title={`${y.label} · ${y.start} to ${y.end}`} right={<CalendarStatus status={calendarYearDisplayStatus(y)} budgetable={calendarBudgetDisplay(y)}/>}>
             {(can.calendar_manage||can.close_run)&&<div className='space-y-2 rounded-xl border border-line bg-panel p-3'>
                 <SelectField label='Period management action' value={mode} disabled={checking} onChange={e=>{setMode(e.target.value as BulkPeriodAction);changePick([])}}>{can.close_run&&<option value='closed'>Close periods</option>}{can.calendar_manage&&<option value='open'>Open or reopen periods</option>}{can.close_run&&<option value='locked'>Lock closed periods</option>}</SelectField>
                 <p className='text-sm text-ink'>{selected.length} selected · {eligible.length} eligible for {verb.toLowerCase()}</p>
@@ -132,21 +141,21 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
                 {y.periods.map((p) => {
                     const isActive = active?.fy === y.fy && active.no === p.no;
                     return (
-                        <li key={p.no} className={`flex items-center gap-2 px-2 ${isActive ? 'bg-emerald-500/10' : ''}`}>
+                        <li key={p.no} className={'flex items-center gap-2 px-2'+(isActive?' cal-current-row':'')}>
                             {eligible.includes(p.no) && <input type='checkbox' aria-label={`${verb} ${p.name}`} className='h-5 w-5 shrink-0 accent-emerald-500' checked={selected.includes(p.no)} disabled={checking} onChange={() => toggle(p.no)} />}
                             <button type='button' onClick={() => go(`fin_calendar/${y.fy}/${p.no}`)} className='flex min-h-12 min-w-0 flex-1 items-center gap-2 text-left'>
                                 <span className='min-w-0 flex-1'>
-                                    <span className='block truncate text-sm text-ink'>
+                                    <span className='block break-words text-sm text-ink'>
                                         {p.name}
-                                        {isActive && <span className='ml-2 text-xs font-semibold text-emerald-300'>Active period</span>}
+                                        {isActive && <span className='block text-xs font-semibold text-ink'>Current date period</span>}
                                     </span>
                                     <span className='block font-mono text-[11px] text-muted'>
                                         {p.start} to {p.end}
                                         {p.weeks ? ` · ${p.weeks} weeks` : ''}
                                     </span>
                                 </span>
-                                <Pill status={p.status} label={p.statusLabel} />
-                                {p.status === 'locked' && <Lock className='h-4 w-4 text-red-300' />}
+                                <span className='flex shrink-0 flex-col items-end gap-1'><CalendarStatus status={p.status} label={p.statusLabel} budgetable={y.budgetEnabled!==false&&budgetPeriodEnabled(p)}/>{y.budgetEnabled!==false&&budgetPeriodEnabled(p)&&<span className='text-[10px] font-medium text-ink'>Budgetable</span>}</span>
+                                {p.status === 'locked' && <Lock className='h-4 w-4 shrink-0 text-muted'/>}
                                 <ChevronRight className='h-4 w-4 text-muted' />
                             </button>
                         </li>
@@ -188,11 +197,11 @@ export function FinancialYears({ le, selectedFy }: { le: Entity; selectedFy?:num
     const reset=(y:YearRow,action:'delete'|'align')=>confirm.ask({title:(action==='delete'?'Delete ':'Align ')+y.label,message:action==='delete'?'Permanently remove this year and its periods, including open periods. Dependent financial records block deletion. A high-priority snapshot remains in audit.':'Regenerate unused periods using the approved default. Existing period statuses reset to Not yet open; the previous configuration remains in audit.',testOverride:true,tone:'danger',confirmLabel:action==='delete'?'Delete year':'Align to default',phrase:(action==='delete'?'DELETE FY ':'ALIGN FY ')+y.fy,reason:{label:'Reason',minLength:15}},async reason=>{await callBackend(FIN_API+'/calendar/year/reset',{leId:le.id,fy:y.fy,action,reason,confirm:(action==='delete'?'DELETE FY ':'ALIGN FY ')+y.fy});if(action==='delete')go('fin_calendar');else done('Calendar aligned to the approved default.');});
     const budgeting=(y:YearRow,no:number,enabled:boolean)=>confirm.ask({title:(enabled?'Enable':'Disable')+' budgeting',message:'This changes planning eligibility only, not posting status. Applies on Finance approval.',confirmLabel:'Propose',reason:{label:'Reason',minLength:10}},async reason=>{await callBackend(FIN_API+'/calendar/year/budget',{leId:le.id,fy:y.fy,no,enabled,reason});done('Budget eligibility proposed.');});
     if(selectedFy!==undefined)return <div className='space-y-3'>{msg&&<Alert tone='success'>{msg}</Alert>}{err&&<Alert tone='error'>{err}</Alert>}<Pending items={data.pending}/>{!selected?<Alert tone='warn'>Financial year not found.</Alert>:<>
-      <Card title='Year configuration'><Facts rows={[['Default rule',data.defaultRule?data.defaultRule.name+' · v'+data.defaultRule.version:'Not configured'],['Recorded rule',selected.ruleId?selected.ruleId+' · v'+selected.ruleVersion:'Legacy / not recorded'],['Budgeting',selected.budgetEnabled===false?'Disabled':'Enabled']]}/>{selected.mismatch&&<div className='mems-warning rounded-xl p-3 text-sm'>{selected.mismatch}</div>}<Button variant='secondary' onClick={()=>go('fin_setup/calendar'+(data.defaultRule?'/'+data.defaultRule.id:''))}>Review default calendar rule</Button>{data.canResetYear&&selected.mismatch&&selected.status!=='draft'&&<Button testOverride onClick={()=>reset(selected,'align')}>Align to default rule</Button>}{data.canResetYear&&<Button variant='danger' testOverride disabled={depBusy} onClick={()=>inspectDeletion(selected)}>{depBusy?'Checking records…':'Review & delete financial year'}</Button>}</Card>
+      <Card title='Year configuration'><Facts rows={[['Default rule',data.defaultRule?data.defaultRule.name+' · v'+data.defaultRule.version:'Not configured'],['Recorded rule',selected.ruleId?selected.ruleId+' · v'+selected.ruleVersion:'Legacy / not recorded'],['Budgeting',<BudgetLabel enabled={calendarBudgetDisplay(selected)}/>]]}/>{selected.mismatch&&<div className='mems-warning rounded-xl p-3 text-sm'>{selected.mismatch}</div>}<Button variant='secondary' onClick={()=>go('fin_setup/calendar'+(data.defaultRule?'/'+data.defaultRule.id:''))}>Review default calendar rule</Button>{data.canResetYear&&selected.mismatch&&selected.status!=='draft'&&<Button testOverride onClick={()=>reset(selected,'align')}>Align to default rule</Button>}{data.canResetYear&&<Button variant='danger' testOverride disabled={depBusy} onClick={()=>inspectDeletion(selected)}>{depBusy?'Checking records…':'Review & delete financial year'}</Button>}</Card>
       {depError&&<Alert tone='error'>{depError}</Alert>}{deletion&&data.canResetYear&&<Card title={'Deletion review · '+deletion.records.length+' dependent record(s)'}><p className='text-sm text-ink'>Review the records below. Test Mode Super Admin force deletion ignores calendar order and Finance record status. Later financial years are retained. Related operational records outside the listed Finance scope are not reset.</p>{(deletion.warnings??[]).map(w=><p key={w} className='mems-warning rounded-lg p-2 text-sm'>{w}</p>)}{deletion.blockers.map(b=><p key={b} className='mems-error rounded-lg p-2 text-sm'>{b}</p>)}{deletion.records.map(r=><div key={r.category+':'+r.id} className='rounded-lg border border-line p-3 text-sm text-ink'><p className='font-semibold'>{r.title.replaceAll('_',' ')} · {r.category}</p><p className='break-all font-mono text-xs'>{r.id}</p><p>FY {r.fy}{r.period?' · P'+r.period:''}{r.status?' · '+r.status:''}</p>{r.at&&<p>{fmtDate(r.at)}{r.byName?' · '+r.byName:''}</p>}<p className='font-medium'>{r.forceDeletable?'Eligible for force deletion':'Separate resolution required'}</p>{r.category==='Finance requests'&&<Button variant='secondary' onClick={()=>go('fin_approvals/'+r.id)}>Open request</Button>}</div>)}{!deletion.records.length&&<p className='text-sm'>No dependent records found.</p>}<Button variant='secondary' disabled={depBusy} onClick={()=>inspectDeletion(selected)}>Refresh records</Button>{deletion.canForce&&<Button variant='danger' testOverride onClick={()=>forceDelete(selected,deletion)}>Force delete year &amp; {deletion.records.length} records</Button>}<Button variant='secondary' onClick={()=>setDeletion(null)}>Cancel deletion review</Button></Card>}
       {selected.status!=='draft'&&<Card title='Budgeting eligibility'><p className='text-sm text-muted'>Existing ordinary periods inherit enabled until explicitly disabled. Only future ordinary periods can be changed; adjustment periods are excluded.</p>{data.can.calendar_manage&&selected.periods.some(p=>p.status==='future'&&!p.special)&&<><Button variant='secondary' onClick={()=>budgeting(selected,0,selected.budgetEnabled===false)}>{selected.budgetEnabled===false?'Enable year for budgeting':'Disable year for budgeting'}</Button><SelectField label='Future period' value={periodNo} onChange={e=>setPeriodNo(e.target.value)}><option value=''>Choose period</option>{selected.periods.filter(p=>p.status==='future'&&!p.special).map(p=><option key={p.no} value={p.no}>{p.name} · {p.budgetEnabled===false?'Disabled':'Enabled'}</option>)}</SelectField>{selected.periods.some(p=>String(p.no)===periodNo&&p.status==='future'&&!p.special)&&<Button variant='secondary' onClick={()=>budgeting(selected,Number(periodNo),selected.periods.find(p=>String(p.no)===periodNo)?.budgetEnabled===false)}>Toggle selected period budgeting</Button>}</>}{(selected.budgetHistory??[]).map((h,i)=><p key={i} className='text-xs text-ink'>{fmtDate(h.at)} · {h.byName} · {h.no?'P'+h.no:'Year'} {h.enabled?'enabled':'disabled'} · {h.reason}</p>)}</Card>}
       <YearCard key={selected.fy} le={le} y={selected} active={data.active} can={data.can} onDone={done}/>
-      {selected.periods.length>0&&<Card title='Period status changes'>{selected.periods.map(p=><details key={p.no} className='rounded-xl border border-line p-2'><summary className='text-sm text-ink'>{p.name} · {p.statusLabel} · {p.budgetEnabled===false?'Not budgetable':'Budgetable'}</summary>{!p.history.length?<p className='text-sm text-muted'>No status changes recorded.</p>:p.history.map((h,i)=><p key={i} className='text-xs text-ink'>{fmtDate(h.at)} · {h.from} → {h.to} · {h.byName} {h.note?'· '+h.note:''}</p>)}</details>)}</Card>}
+      {selected.periods.length>0&&<Card title='Period status changes'>{selected.periods.map(p=><details key={p.no} className='rounded-xl border border-line p-2'><summary className='text-sm text-ink'>{p.name} · {p.statusLabel} · {selected.budgetEnabled!==false&&budgetPeriodEnabled(p)?'Budgetable':'Not budgetable'}</summary>{!p.history.length?<p className='text-sm text-muted'>No status changes recorded.</p>:p.history.map((h,i)=><p key={i} className='text-xs text-ink'>{fmtDate(h.at)} · {h.from} → {h.to} · {h.byName} {h.note?'· '+h.note:''}</p>)}</details>)}</Card>}
     </>}{confirm.sheet}</div>;
     return (
         <>
@@ -200,10 +209,11 @@ export function FinancialYears({ le, selectedFy }: { le: Entity; selectedFy?:num
             {err && <Alert tone='error'>{err}</Alert>}
             {!data.settings && <Alert tone='warn'>Finance setup is not approved yet. Approve the calendar rules in Finance &gt; Setup before initialising years.</Alert>}
             <Pending items={data.pending} />
-            <Card title='Active period'>
+            <CalendarGuide/>
+            <Card title='Current date period'>
                 {data.active ? (
                     <p className='text-sm text-ink'>
-                        {data.active.name} of FY {data.active.fy} <Pill status={data.active.status} />
+                        {data.active.name} of FY {data.active.fy} <CalendarStatus status={data.active.status} budgetable={data.years.some(y=>y.fy===data.active!.fy&&y.budgetEnabled!==false&&y.periods.some(p=>p.no===data.active!.no&&budgetPeriodEnabled(p)))}/>
                         <button className='block min-h-11 text-ink underline' onClick={()=>go('fin_calendar/'+data.active!.fy+'/'+data.active!.no)}>Manage current date period →</button>
                     </p>
                 ) : (
@@ -230,7 +240,7 @@ export function FinancialYears({ le, selectedFy }: { le: Entity; selectedFy?:num
                 </Card>
             )}
             {[...data.years].reverse().map((y) => (
-                <Card key={y.fy} title={y.label}><p className='text-sm text-ink'>{y.status==='draft'?'Not initialized':y.start+' to '+y.end+' · '+y.periods.length+' periods'}</p><p className='text-sm text-muted'>Budgeting: {y.budgetEnabled===false?'Disabled':'Enabled'} · {y.periods.filter(p=>p.status==='open').length} open</p>{y.mismatch&&<p className='mems-warning rounded-lg p-2 text-sm'>{y.mismatch}</p>}<Button variant='secondary' onClick={()=>go('fin_calendar/'+y.fy)}>Open financial year</Button></Card>
+                <Card key={y.fy} title={y.label} right={<CalendarStatus status={calendarYearDisplayStatus(y)} budgetable={calendarBudgetDisplay(y)}/>}><p className='text-sm text-ink'>{y.status==='draft'?'Not initialized':y.start+' to '+y.end+' · '+y.periods.length+' periods'}</p>{data.active?.fy===y.fy&&<p className='text-sm font-semibold text-ink'>Current financial year</p>}<div className='flex flex-wrap items-center gap-2'><BudgetLabel enabled={calendarBudgetDisplay(y)}/><span className='text-sm text-muted'>{y.periods.filter(p=>p.status==='open').length} open · {y.periods.filter(p=>['closed','locked'].includes(p.status)).length} closed/locked</span></div>{y.mismatch&&<p className='mems-warning rounded-lg p-2 text-sm'>{y.mismatch}</p>}<Button variant='secondary' onClick={()=>go('fin_calendar/'+y.fy)}>Open financial year</Button></Card>
             ))}
             {!data.years.length && <p className='text-sm text-muted'>No financial years yet.</p>}
         </>
@@ -400,9 +410,9 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
         <>
             {msg && <Alert tone='success'>{msg}</Alert>}
             {err && <Alert tone='error'>{err}</Alert>}
-            <Card title={`${p.name} · ${p.label}`} right={<Pill status={p.status} />}>
+            <Card title={`${p.name} · ${p.label}`} right={<CalendarStatus status={p.status} budgetable={p.budgetEnabled===true}/>}>
                 <Facts rows={[['Dates', `${p.start} to ${p.end}`], ['Kind', p.special ? 'Year-end adjustment period' : 'Normal period'], ['Last trial balance', lastTb ? `${fmtDate(lastTb.at)}, ${lastTb.balanced ? 'balanced' : 'NOT balanced'}` : 'Not run'], ['Last inventory reconciliation', lastRecon ? `${fmtDate(lastRecon.at)}, ${lastRecon.status}` : 'Not run']]} />
-                <p className='text-sm text-ink'>Budgeting: {p.budgetEnabled?'Enabled':'Disabled'}</p>
+                <div><BudgetLabel enabled={p.budgetEnabled===true}/></div><CalendarGuide/>
                 {data.can.calendar&&p.status==='future'&&<Button onClick={()=>act('open','Propose opening period','Open the period for posting through Finance approval. Earlier periods must be opened in order.')}>Propose open period</Button>}
                 {data.can.run && (
                     <div className='flex flex-wrap gap-2'>
@@ -418,10 +428,10 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
                 <>
                     <Card title='Before closing'>
                         <ul className='space-y-1 text-sm'>
-                            <li className={lastTb?.balanced ? 'text-emerald-300' : 'text-amber-300'}>{lastTb?.balanced ? '✓' : '•'} Trial balance recorded and balanced</li>
-                            <li className={lastRecon && (lastRecon.clean || lastRecon.status === 'adjusted') ? 'text-emerald-300' : 'text-amber-300'}>{lastRecon && (lastRecon.clean || lastRecon.status === 'adjusted') ? '✓' : '•'} Inventory agrees with the ledger (or the difference is approved and posted)</li>
-                            <li className={data.requests.some((r) => r.status === 'pending') ? 'text-amber-300' : 'text-emerald-300'}>{data.requests.some((r) => r.status === 'pending') ? '•' : '✓'} No period-end request waiting</li>
-                            {p.last && <li className={data.yearEndJournal || data.yearEndNotNeeded ? 'text-emerald-300' : 'text-amber-300'}>{data.yearEndJournal || data.yearEndNotNeeded ? '✓' : '•'} Year-end close posted (needed before locking the last period)</li>}
+                            <li className={lastTb?.balanced ? 'cal-check-ok' : 'mems-warning rounded-lg p-2'}>{lastTb?.balanced ? '✓' : '•'} Trial balance recorded and balanced</li>
+                            <li className={lastRecon && (lastRecon.clean || lastRecon.status === 'adjusted') ? 'cal-check-ok' : 'mems-warning rounded-lg p-2'}>{lastRecon && (lastRecon.clean || lastRecon.status === 'adjusted') ? '✓' : '•'} Inventory agrees with the ledger (or the difference is approved and posted)</li>
+                            <li className={data.requests.some((r) => r.status === 'pending') ? 'mems-warning rounded-lg p-2' : 'cal-check-ok'}>{data.requests.some((r) => r.status === 'pending') ? '•' : '✓'} No period-end request waiting</li>
+                            {p.last && <li className={data.yearEndJournal || data.yearEndNotNeeded ? 'cal-check-ok' : 'mems-warning rounded-lg p-2'}>{data.yearEndJournal || data.yearEndNotNeeded ? '✓' : '•'} Year-end close posted (needed before locking the last period)</li>}
                         </ul>
                         {p.last && !data.yearEndJournal && !data.yearEndNotNeeded && data.can.run && work && (
                             <Button onClick={() => confirm.ask({ title: 'Propose the year-end close', message: 'Every profit and loss balance of the year is closed to retained earnings in this period. Earlier periods must be closed. Approval follows the finance chart of authority.', confirmLabel: 'Propose', reason: { label: 'Reason', minLength: 15 } }, async (reason) => { await callBackend(`${FIN_API}/close/yearend/propose`, { leId: le.id, fy, reason }); done('Year-end close proposed for approval.'); })}>

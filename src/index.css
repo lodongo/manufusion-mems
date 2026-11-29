@@ -336,3 +336,20 @@ body {
  color: rgb(var(--c-error-ink, 69 10 10)) !important;
  border: 1px solid rgb(var(--c-error-line, 185 28 28)) !important;
 }
+
+/* Calendar semantic status colours are independent of tenant brand remapping.
+   Matched foreground/background pairs retain contrast in both theme modes.
+   Blue outline denotes budgeting, never the posting state. */
+.cal-status,.cal-budget-label {
+ display:inline-flex; flex-shrink:0; align-items:center; border-radius:999px;
+ padding:3px 8px; font-size:12px; font-weight:600; line-height:1.4;
+ border:2px solid transparent !important;
+}
+.cal-status-open,.cal-check-ok {background-color:#dcfce7 !important;color:#14532d !important;}
+.cal-status-closing {background-color:#fef3c7 !important;color:#78350f !important;}
+.cal-status-closed {background-color:#e5e7eb !important;color:#374151 !important;}
+.cal-status-future {background-color:#f1f5f9 !important;color:#334155 !important;}
+.cal-budget-label {background-color:#f1f5f9 !important;color:#334155 !important;}
+.cal-budget-border {border-color:#2563eb !important;}
+.cal-current-row {box-shadow:inset 3px 0 0 #16a34a;}
+.cal-check-ok {border-radius:8px;padding:8px;}

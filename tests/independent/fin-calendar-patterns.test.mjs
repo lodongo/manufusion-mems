@@ -115,3 +115,16 @@ test('test force deletion permits earlier years and posted or approved records, 
  assert.equal(forceDeletableCalendarRecord('Posting keys',{}),true);
  assert.equal(forceDeletableCalendarRecord('Unrelated organization records',{}),false);
 });
+
+import {calendarYearDisplayStatus,calendarBudgetDisplay} from '../../backend/calendarYearControls.ts';
+test('calendar colour semantics keep posting state separate from budget eligibility',()=>{
+ const p={status:'future',special:false,budgetEnabled:true};
+ const y={status:'active',budgetEnabled:true,periods:[p]};
+ assert.equal(calendarYearDisplayStatus(y),'future');assert.equal(calendarBudgetDisplay(y),true);
+ assert.equal(calendarYearDisplayStatus({...y,periods:[{...p,status:'open'}]}),'active');
+ assert.equal(calendarYearDisplayStatus({...y,periods:[{...p,status:'closed'}]}),'periods_closed');
+ assert.equal(calendarBudgetDisplay({...y,budgetEnabled:false}),false);
+ assert.equal(calendarBudgetDisplay({...y,periods:[{...p,budgetEnabled:false}]}),false);
+ assert.equal(calendarBudgetDisplay({...y,periods:[{...p,special:true}]}),false);
+ assert.equal(calendarBudgetDisplay({...y,status:'draft'}),false);
+});
