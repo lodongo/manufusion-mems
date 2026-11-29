@@ -24,6 +24,7 @@ export interface RoleDefinition {
 
 /** Roles finance does not map yet; future handlers will need them. */
 const PLANNED_ROLES: RoleDefinition[] = [
+    { code: 'P&L_ACCOUNT', label: 'Profit and loss account being closed', statement: 'PL', live: false, note: 'Source ledger account for year-end close; never a single default account.' },
     { code: 'SUPPLIER_PAYABLE', label: 'Supplier payables (trade creditors)', statement: 'BS', live: false, note: 'Credited by supplier invoices; debited by supplier payments.' },
     { code: 'CUSTOMER_RECEIVABLE', label: 'Customer receivables (trade debtors)', statement: 'BS', live: false, note: 'Debited by customer invoices; credited by receipts.' },
     { code: 'BANK', label: 'Bank', statement: 'BS', live: false, note: 'Payments out and receipts in.' },
