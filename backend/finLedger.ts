@@ -125,6 +125,9 @@ async function trialBalance(orgId: string, leId: string, fy: number, no: number)
 /** Inventory in the ledger compared with the stock valuation, per warehouse cost center and inventory account. */
 async function inventoryCompare(orgId: string, leId: string, fy: number, no: number, units: Map<string, Unit>) {
     const [bals, map, stocks] = await Promise.all([balancesOf(orgId, leId), mappingOf(orgId, leId), runQuery({ from: [{ collectionId: 'fin_stock' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`)]);
+    const years=await yearsOf(orgId,leId);
+    if(years.some(y=>y.periods.some(p=>(y.fy>fy||(y.fy===fy&&p.no>no))&&!!p.lastStockPostingAt)))
+        throw new HttpError(409,'Historical stock valuation is required: later periods contain stock postings. Today’s stock cannot be reconciled against this earlier period.');
     const invAccounts = new Set<string>([map.roles.INVENTORY, ...Object.values(map.byCategory).map((v) => v.INVENTORY ?? '')].filter(Boolean));
     const ledger = new Map<string, number>();
     for (const b of bals) {
@@ -317,6 +320,64 @@ function entryOut(d: Doc, js: { all: boolean; ccs: Set<string> }, ccFilter: stri
     };
 }
 
+// Shared audited routines for the manual-compatible API and automatic close preparation.
+async function recordTrialBalance(ctx:OrgContext,leId:string,leCode:string,year:Year,no:number,tb:Awaited<ReturnType<typeof trialBalance>>){
+    const p=year.periods.find(x=>x.no===no)!;
+    const at=nowIso(),runId=`TB_${leId}_${year.fy}_${no}_${Date.now()}`;
+    await commit([{path:P(ctx.orgId).year(leId,year.fy),fields:{lastRoutineAt:at},mask:['lastRoutineAt'],updateTime:year.doc.updateTime},{path:P(ctx.orgId).run(runId),exists:false,fields:{key:`${leId}_${year.fy}_${no}`,kind:'trial_balance',leId,fy:year.fy,no,balanced:tb.balanced,totals:{open:tb.totals.open/100,dr:tb.totals.dr/100,cr:tb.totals.cr/100,close:tb.totals.close/100},at,by:ctx.uid,byName:nameOf(ctx.me)}}]);
+    await record(ctx,'org.fin.close.tb',`${leCode} ${year.label} ${p.name}`,tb.balanced?'Balanced':'NOT balanced');
+    return runId;
+}
+async function recordInventoryReconciliation(ctx:OrgContext,leId:string,leCode:string,units:Map<string,Unit>,year:Year,no:number){
+    const p=year.periods.find(x=>x.no===no)!;
+            const cmp = await inventoryCompare(ctx.orgId, leId, year.fy, no, units);
+            // GR/IR: what has been received and accepted but not yet invoiced, per purchase order.
+            const map = await mappingOf(ctx.orgId, leId);
+            const grirAcc = map.roles.GRIR;
+            const grir = new Map<string, { po: string; amount: number; first: string; last: string }>();
+            if (grirAcc) {
+                const docs = await runQuery({ from: [{ collectionId: 'fin_journal' }], where: fieldEq('leId', leId) }, `organizations/${ctx.orgId}`);
+                for (const d of docs) {
+                    if(Number(d.data.fy)>year.fy||(Number(d.data.fy)===year.fy&&Number(d.data.period)>no))continue;
+                    const src = o(d.data.source);
+                    const po = str(o(d.data.trace).poId) || (str(src.kind) === 'purchase_order' ? str(src.id) : '');
+                    if (!po) continue;
+                    for (const l of objs(d.data.lines)) {
+                        if (str(l.glCode) !== grirAcc) continue;
+                        const x = grir.get(po) ?? { po, amount: 0, first: str(d.data.postingDate), last: str(d.data.postingDate) };
+                        x.amount += (str(l.side) === 'C' ? 1 : -1) * cents(Number(l.amount) || 0);
+                        if (str(d.data.postingDate) < x.first) x.first = str(d.data.postingDate);
+                        if (str(d.data.postingDate) > x.last) x.last = str(d.data.postingDate);
+                        grir.set(po, x);
+                    }
+                }
+            }
+            const grirOpen = Array.from(grir.values()).filter((x) => x.amount !== 0).map((x) => ({ po: x.po, amount: x.amount / 100, since: x.first, ageDays: Math.max(0, Math.floor((Date.parse(p.end) - Date.parse(x.first)) / 86_400_000)) }));
+            const runId = `RC_${leId}_${year.fy}_${no}_${Date.now()}`;
+            await commit([{path:P(ctx.orgId).year(leId,year.fy),fields:{lastRoutineAt:nowIso()},mask:['lastRoutineAt'],updateTime:year.doc.updateTime},{path:P(ctx.orgId).run(runId),exists:false,fields:{ key: `${leId}_${year.fy}_${no}`, kind: 'inventory', leId: leId, fy: year.fy, no, clean: cmp.clean, status: cmp.clean ? 'clean' : 'differences', lines: cmp.lines as unknown as Fields[keyof Fields], grir: grirOpen as unknown as Fields[keyof Fields], at: nowIso(), by: ctx.uid, byName: nameOf(ctx.me) } as unknown as Obj}]);
+            await record(ctx, 'org.fin.close.recon', `${leCode} ${year.label} ${p.name}`, cmp.clean ? 'Inventory agrees with the ledger' : `${cmp.lines.filter((l) => l.diff !== 0).length} difference(s)`);
+            return { runId, ...cmp, grir: grirOpen };
+}
+export async function preparePeriodCloseRoutines(ctx:OrgContext,leId:string,fy:number,nos:number[]):Promise<Record<number,string[]>>{
+    const e=await env(ctx,leId);
+    need(ctx,e,'FIN.close.run','Preparing period closure');
+    const failures:Record<number,string[]>={};
+    for(const no of [...nos].sort((a,b)=>a-b)){
+        const years=await yearsOf(ctx.orgId,leId),year=years.find(y=>y.fy===fy),p=year?.periods.find(p=>p.no===no);
+        if(!year||!p||!['open','closing'].includes(p.status))continue;
+        try{
+            await recordInventoryReconciliation(ctx,leId,e.le.code,e.units,year,no);
+        }catch(error){(failures[no]??=[]).push('Inventory reconciliation: '+(error instanceof Error?error.message:String(error)));}
+        try{
+            // Re-read the year after reconciliation, since both routines use optimistic write guards.
+            const current=(await yearsOf(ctx.orgId,leId)).find(y=>y.fy===fy);
+            if(!current||!current.periods.some(p=>p.no===no&&['open','closing'].includes(p.status)))throw new HttpError(409,'Period status changed during preparation.');
+            await recordTrialBalance(ctx,leId,e.le.code,current,no,await trialBalance(ctx.orgId,leId,fy,no));
+        }catch(error){(failures[no]??=[]).push('Trial balance: '+(error instanceof Error?error.message:String(error)));}
+    }
+    return failures;
+}
+
 export const finLedgerRoutes = {
     // Journal of one period (the current period by default). The screen loads earlier periods as the person scrolls.
     'POST /api/org/fin/journal/list': [
@@ -377,9 +438,7 @@ export const finLedgerRoutes = {
             let runId = '';
             if (ctx.body.save === true) {
                 need(ctx, e, 'FIN.close.run', 'Recording the trial balance for period-end');
-                runId = `TB_${e.le.id}_${year.fy}_${no}_${Date.now()}`;
-                await commit([{path:P(ctx.orgId).year(e.le.id,year.fy),fields:{lastRoutineAt:nowIso()},mask:['lastRoutineAt'],updateTime:year.doc.updateTime},{path:P(ctx.orgId).run(runId),exists:false,fields:{ key: `${e.le.id}_${year.fy}_${no}`, kind: 'trial_balance', leId: e.le.id, fy: year.fy, no, balanced: tb.balanced, totals: { open: tb.totals.open / 100, dr: tb.totals.dr / 100, cr: tb.totals.cr / 100, close: tb.totals.close / 100 }, at: nowIso(), by: ctx.uid, byName: nameOf(ctx.me) } as unknown as Obj}]);
-                await record(ctx, 'org.fin.close.tb', `${e.le.code} ${year.label} ${p.name}`, tb.balanced ? 'Balanced' : 'NOT balanced');
+                runId=await recordTrialBalance(ctx,e.le.id,e.le.code,year,no,tb);
             }
             return {
                 period: { fy: year.fy, no, name: p.name, label: year.label, status: p.status },
@@ -422,32 +481,7 @@ export const finLedgerRoutes = {
             const { year, no } = pickPeriod(years, ctx.body.fy, ctx.body.no);
             const p = year.periods.find((x) => x.no === no)!;
             if (!['open', 'closing'].includes(p.status)) throw new HttpError(409, `${p.name} is ${p.status}; reconciliation runs on an open or closing period.`);
-            const cmp = await inventoryCompare(ctx.orgId, e.le.id, year.fy, no, e.units);
-            // GR/IR: what has been received and accepted but not yet invoiced, per purchase order.
-            const map = await mappingOf(ctx.orgId, e.le.id);
-            const grirAcc = map.roles.GRIR;
-            const grir = new Map<string, { po: string; amount: number; first: string; last: string }>();
-            if (grirAcc) {
-                const docs = await runQuery({ from: [{ collectionId: 'fin_journal' }], where: fieldEq('leId', e.le.id) }, `organizations/${ctx.orgId}`);
-                for (const d of docs) {
-                    const src = o(d.data.source);
-                    const po = str(o(d.data.trace).poId) || (str(src.kind) === 'purchase_order' ? str(src.id) : '');
-                    if (!po) continue;
-                    for (const l of objs(d.data.lines)) {
-                        if (str(l.glCode) !== grirAcc) continue;
-                        const x = grir.get(po) ?? { po, amount: 0, first: str(d.data.postingDate), last: str(d.data.postingDate) };
-                        x.amount += (str(l.side) === 'C' ? 1 : -1) * cents(Number(l.amount) || 0);
-                        if (str(d.data.postingDate) < x.first) x.first = str(d.data.postingDate);
-                        if (str(d.data.postingDate) > x.last) x.last = str(d.data.postingDate);
-                        grir.set(po, x);
-                    }
-                }
-            }
-            const grirOpen = Array.from(grir.values()).filter((x) => x.amount !== 0).map((x) => ({ po: x.po, amount: x.amount / 100, since: x.first, ageDays: Math.max(0, Math.floor((Date.parse(p.end) - Date.parse(x.first)) / 86_400_000)) }));
-            const runId = `RC_${e.le.id}_${year.fy}_${no}_${Date.now()}`;
-            await commit([{path:P(ctx.orgId).year(e.le.id,year.fy),fields:{lastRoutineAt:nowIso()},mask:['lastRoutineAt'],updateTime:year.doc.updateTime},{path:P(ctx.orgId).run(runId),exists:false,fields:{ key: `${e.le.id}_${year.fy}_${no}`, kind: 'inventory', leId: e.le.id, fy: year.fy, no, clean: cmp.clean, status: cmp.clean ? 'clean' : 'differences', lines: cmp.lines as unknown as Fields[keyof Fields], grir: grirOpen as unknown as Fields[keyof Fields], at: nowIso(), by: ctx.uid, byName: nameOf(ctx.me) } as unknown as Obj}]);
-            await record(ctx, 'org.fin.close.recon', `${e.le.code} ${year.label} ${p.name}`, cmp.clean ? 'Inventory agrees with the ledger' : `${cmp.lines.filter((l) => l.diff !== 0).length} difference(s)`);
-            return { runId, ...cmp, grir: grirOpen };
+            return recordInventoryReconciliation(ctx,e.le.id,e.le.code,e.units,year,no);
         }),
     ],
     'POST /api/org/fin/close/recon/propose': [

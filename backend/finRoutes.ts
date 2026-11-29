@@ -177,15 +177,19 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
         } else if (to === 'closed') {
             if (!['closing', 'open'].includes(p.status)) out.push(`${p.name} is ${PERIOD_STATUS[p.status]}; only an open or closing period can be closed.`);
             if (prev && ['open', 'closing', 'future'].includes(prevStatus)) out.push(`${p.name}: close ${prev.period.name} first. Periods close in order.`);
+            const through=years.flatMap(yr=>yr.periods.filter(pp=>yr.fy<fy||(yr.fy===fy&&pp.no<=no)));
+            const latestPosting=through.map(pp=>pp.lastPostingAt||'').sort().at(-1)||'';
+            const latestStock=through.map(pp=>pp.lastStockPostingAt||'').sort().at(-1)||'';
+            if(years.some(yr=>yr.periods.some(pp=>(yr.fy>fy||(yr.fy===fy&&pp.no>no))&&!!pp.lastStockPostingAt)))out.push(p.name+': historical stock valuation required because later stock postings exist.');
             const runs = await runQuery({ from: [{ collectionId: 'fin_runs' }], where: fieldEq('key', `${leId}_${fy}_${no}`) }, `organizations/${orgId}`);
             const recon = runs.filter((r) => str(r.data.kind) === 'inventory').sort((a, b) => str(b.data.at).localeCompare(str(a.data.at)))[0];
-            if (!recon) out.push(`${p.name}: run the inventory reconciliation for this period first.`);
+            if (!recon) out.push(`${p.name}: Inventory reconciliation has not been recorded by close preparation.`);
             else if (recon.data.clean !== true && str(recon.data.status) !== 'adjusted') out.push(`${p.name}: the inventory reconciliation found differences that are not yet adjusted (${recon.id}).`);
             const tb = runs.filter((r) => str(r.data.kind) === 'trial_balance').sort((a, b) => str(b.data.at).localeCompare(str(a.data.at)))[0];
-            if (!tb) out.push(`${p.name}: run the trial balance for this period first.`);
+            if (!tb) out.push(`${p.name}: Trial balance has not been recorded by close preparation.`);
             else if (tb.data.balanced !== true) out.push(`${p.name}: the last trial balance did not balance.`);
-            else if(p.lastPostingAt&&str(tb.data.at)<p.lastPostingAt)out.push(p.name+': rerun trial balance after the last posting.');
-            if(recon&&p.lastStockPostingAt&&str(recon.data.at)<p.lastStockPostingAt)out.push(p.name+': rerun inventory reconciliation after the last stock posting.');
+            else if(latestPosting&&str(tb.data.at)<latestPosting)out.push(p.name+': rerun trial balance after the last posting.');
+            if(recon&&latestStock&&str(recon.data.at)<latestStock)out.push(p.name+': rerun inventory reconciliation after the last stock posting.');
             const pend = (await runQuery({ from: [{ collectionId: 'fin_requests' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`)).filter((r) => str(r.data.status) === 'pending' && Number(o(r.data.payload).fy) === fy && Number(o(r.data.payload).no) === no && ['recon.post', 'realloc.post', 'yearend.close'].includes(str(r.data.type)));
             if (pend.length) out.push(`${p.name}: decide ${pend.map((r) => r.id).join(', ')} first.`);
         } else if (to === 'locked') {
@@ -953,8 +957,10 @@ export const finRoutes = {
         const years=await yearsOf(ctx.orgId,e.le.id),y=years.find(x=>x.fy===fy);
         if(!y||y.status==='draft')throw new HttpError(409,'The financial year is not initialized.');
         const byPeriod:Record<number,string[]>={};
-        const problems=await periodProblems(ctx.orgId,e.le.id,years,fy,nos,to,byPeriod);
-        return {ready:!problems.length,periods:nos.map(no=>({no,name:y.periods.find(p=>p.no===no)?.name??'Period '+no,problems:byPeriod[no]??[]}))};
+        const routines=to==='closed'?await (await import('./finLedger')).preparePeriodCloseRoutines(ctx,e.le.id,fy,nos):{};
+        const refreshed=to==='closed'?await yearsOf(ctx.orgId,e.le.id):years;
+        const problems=await periodProblems(ctx.orgId,e.le.id,refreshed,fy,nos,to,byPeriod);
+        return {ready:!problems.length&&!Object.keys(routines).length,periods:nos.map(no=>({no,name:y.periods.find(p=>p.no===no)?.name??'Period '+no,problems:[...(routines[no]??[]),...(byPeriod[no]??[])]}))};
     })],
     'POST /api/org/fin/calendar/period/status': [
         fin('org.fin.calendar.period.status', async (ctx) => {
@@ -984,7 +990,9 @@ export const finRoutes = {
             if (!['open', 'reopen', 'closed', 'locked'].includes(to)) throw new HttpError(400, 'Unknown period status.');
             need(ctx, e, ['open','reopen'].includes(to) ? 'FIN.calendar.manage' : 'FIN.close.run', to === 'open' ? 'Opening periods' : 'Closing or locking periods');
             const reason = reasonOf(ctx.body);
-            const problems = await periodProblems(ctx.orgId, e.le.id, years, fy, nos, to);
+            const routines=to==='closed'?await (await import('./finLedger')).preparePeriodCloseRoutines(ctx,e.le.id,fy,nos):{};
+            const refreshed=to==='closed'?await yearsOf(ctx.orgId,e.le.id):years;
+            const problems = [...Object.entries(routines).flatMap(([no,issues])=>issues.map(issue=>'P'+no+': '+issue)),...await periodProblems(ctx.orgId,e.le.id,refreshed,fy,nos,to)];
             if (problems.length) throw new HttpError(409, problems.join(' '));
             const names = nos.map((n) => y.periods.find((p) => p.no === n)?.name ?? String(n));
             return createRequest(ctx, { leId: e.le.id, type: ['open','reopen'].includes(to) ? 'period.open' : 'period.close', title: `${e.le.code} ${y.label}: ${to === 'reopen' ? 'reopen to Transitioning' : to === 'open' ? 'open' : to === 'closed' ? 'close' : 'lock'} ${names.join(', ')}`, summary: `${names.join(', ')} to ${to==='reopen'?'Transitioning':PERIOD_STATUS[to]}.`, payload: { fy, nos, to }, reason, scopeKey: `period_${e.le.id}_${fy}` });

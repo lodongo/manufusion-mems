@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {eligiblePeriodNumbers,type BulkPeriodAction} from '../../backend/calendarPeriodSelection';
 import {calendarYearDisplayStatus,calendarBudgetDisplay,budgetPeriodEnabled} from '../../backend/calendarYearControls';
-import { CalendarCheck, ChevronRight, ClipboardCheck, Coins, Lock, Plus, RefreshCw, Table2 } from 'lucide-react';
+import { CalendarCheck, ChevronRight, ClipboardCheck, Ellipsis, Coins, Lock, Plus, RefreshCw, Table2 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert, Field, SelectField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
@@ -64,6 +64,7 @@ function CalendarGuide(){return <details className='rounded-xl border border-lin
 
 function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; active: CalData['active']; can: Record<string, boolean>; onDone: (m: string) => void }) {
     const [pick, setPick] = useState<number[]>([]);
+    const [manage,setManage]=useState(false);
     const [mode,setMode]=useState<BulkPeriodAction>(()=>can.close_run&&y.periods.some(p=>['open','closing'].includes(p.status))?'closed':can.calendar_manage?'open':'closed');
     const [review,setReview]=useState<null|{ready:boolean;periods:Array<{no:number;name:string;problems:string[]}>}>(null),[checking,setChecking]=useState(false);
     const [preview, setPreview] = useState<null | { start: string; end: string; label: string; weeks: number | null; calendarType: string; calendarNote: string; periods: Array<{ no: number; name: string; start: string; end: string; weeks: number | null; special: boolean }> }>(null);
@@ -78,7 +79,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     const changePick=(nos:number[])=>{setPick(nos);setReview(null);setErr('')};
     const toggle=(no:number)=>changePick(selected.includes(no)?selected.filter(n=>n!==no):[...selected,no].sort((a,b)=>a-b));
     const inspect=async()=>{setChecking(true);setReview(null);setErr('');try{setReview(await callBackend<NonNullable<typeof review>>(FIN_API+'/calendar/period/preview-status',{leId:le.id,fy:y.fy,nos:selected,to:mode}));}catch(e){setErr(errText(e))}finally{setChecking(false)}};
-    const submit=()=>confirm.ask({title:verb+' '+selected.length+' periods',message:'Selected periods: '+selected.map(no=>'P'+String(no).padStart(2,'0')).join(', ')+'. All selected periods must pass the existing sequential and financial readiness checks. One approval request applies the changes together.',confirmLabel:'Propose '+verb.toLowerCase(),reason:{label:'Reason',minLength:10}},async reason=>{await callBackend(FIN_API+'/calendar/period/status',{leId:le.id,fy:y.fy,nos:selected,to:mode,reason});changePick([]);onDone('Proposed '+verb.toLowerCase()+' for approval.');});
+    const submit=()=>confirm.ask({title:verb+' '+selected.length+' periods',message:'Selected periods: '+selected.map(no=>'P'+String(no).padStart(2,'0')).join(', ')+'. MEMS automatically runs the required reconciliation and trial balances for closure. Any genuine exception blocks approval. One approval request applies the changes together.',confirmLabel:mode==='closed'?'Run checks & request approval':'Propose '+verb.toLowerCase(),reason:{label:'Reason',minLength:10}},async reason=>{setChecking(true);setErr('');try{await callBackend(FIN_API+'/calendar/period/status',{leId:le.id,fy:y.fy,nos:selected,to:mode,reason});changePick([]);setManage(false);onDone('Proposed '+verb.toLowerCase()+' for approval.');}catch(e){setErr(errText(e));throw e;}finally{setChecking(false);}});
     if (y.status === 'draft')
         return (
             <Card title={`${y.label}: not initialised`} right={<CalendarStatus status='draft'/>}>
@@ -133,18 +134,19 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
         );
     return (
         <Card title={`${y.label} · ${y.start} to ${y.end}`} right={<CalendarStatus status={calendarYearDisplayStatus(y)} budgetable={calendarBudgetDisplay(y)}/>}>
-            {(can.calendar_manage||can.close_run)&&<div className='space-y-2 rounded-xl border border-line bg-panel p-3'>
+            {(can.calendar_manage||can.close_run)&&<div className='flex justify-end'><button type='button' className='flex h-11 w-11 items-center justify-center rounded-xl border border-line text-ink' aria-label='Period management menu' aria-expanded={manage} onClick={()=>{setManage(!manage);if(manage)changePick([])}}><Ellipsis className='h-5 w-5'/></button></div>}
+            {manage&&(can.calendar_manage||can.close_run)&&<div className='space-y-2 rounded-xl border border-line bg-panel p-3'>
                 <SelectField label='Period management action' value={mode} disabled={checking} onChange={e=>{setMode(e.target.value as BulkPeriodAction);changePick([])}}>{can.close_run&&<option value='closed'>Close periods</option>}{can.calendar_manage&&<><option value='open'>Open eligible periods</option><option value='reopen'>Reopen to Transitioning</option></>}{can.close_run&&<option value='locked'>Lock closed periods</option>}</SelectField>
                 <p className='text-sm text-ink'>{selected.length} selected · {eligible.length} eligible for {verb.toLowerCase()}</p>
                 <div className='flex flex-wrap gap-2'><Button variant='secondary' disabled={checking||!eligible.length} onClick={()=>changePick(eligible)}>Select all eligible</Button><Button variant='secondary' disabled={checking||!selected.length} onClick={()=>changePick([])}>Clear selection</Button></div>
-                <p className='text-xs text-muted'>Periods close in chronological order. Review readiness before submitting.</p>
+                <p className='text-xs text-muted'>Periods close in chronological order. MEMS runs closure routines automatically before requesting approval.</p>
             </div>}
             <ul className='divide-y divide-line overflow-hidden rounded-xl border border-line'>
                 {y.periods.map((p) => {
                     const isActive = active?.fy === y.fy && active.no === p.no;
                     return (
                         <li key={p.no} className={'flex items-center gap-2 px-2'+(isActive?' cal-current-row':'')}>
-                            {eligible.includes(p.no) && <input type='checkbox' aria-label={`${verb} ${p.name}`} className='h-5 w-5 shrink-0 accent-emerald-500' checked={selected.includes(p.no)} disabled={checking} onChange={() => toggle(p.no)} />}
+                            {manage&&eligible.includes(p.no) && <input type='checkbox' aria-label={`${verb} ${p.name}`} className='h-5 w-5 shrink-0 accent-emerald-500' checked={selected.includes(p.no)} disabled={checking} onChange={() => toggle(p.no)} />}
                             <button type='button' onClick={() => go(`fin_calendar/${y.fy}/${p.no}`)} className='flex min-h-12 min-w-0 flex-1 items-center gap-2 text-left'>
                                 <span className='min-w-0 flex-1'>
                                     <span className='block break-words text-sm text-ink'>
@@ -171,7 +173,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
             )}
             {err&&<Alert tone='error'>{err}</Alert>}
             {review&&<div className='space-y-2 rounded-xl border border-line p-3'><p className='font-semibold text-sm text-ink'>Period readiness</p>{review.periods.map(p=><div key={p.no} className={p.problems.length?'mems-warning rounded-lg p-2 text-sm':'rounded-lg border border-line p-2 text-sm text-ink'}><p className='font-medium'>{p.name} · {p.problems.length?'Action required':'Ready'}</p>{p.problems.map((problem,i)=><p key={i} className='mt-1'>{problem}</p>)}{p.problems.length>0&&<button type='button' className='min-h-11 text-ink underline' onClick={()=>go('fin_calendar/'+y.fy+'/'+p.no)}>Open period checks →</button>}</div>)}</div>}
-            {permitted&&selected.length>0&&<div className='sticky bottom-0 flex flex-wrap gap-2 rounded-xl border border-line bg-panel p-3'><Button variant='secondary' disabled={checking} onClick={inspect}>{checking?'Checking…':'Review '+selected.length+' periods'}</Button><Button disabled={checking||!review?.ready} onClick={submit}><CalendarCheck className='h-4 w-4'/> Propose {verb.toLowerCase()} {selected.length} periods</Button></div>}
+            {manage&&permitted&&selected.length>0&&<div className='flex flex-wrap gap-2 rounded-xl border border-line bg-panel p-3'><Button variant='secondary' disabled={checking} onClick={inspect}>{checking?'Checking…':'Check readiness (optional)'}</Button><Button disabled={checking} onClick={submit}><CalendarCheck className='h-4 w-4'/> {checking?'Checking…':mode==='closed'?'Close '+selected.length+' periods':'Propose '+verb.toLowerCase()+' '+selected.length+' periods'}</Button></div>}
             {confirm.sheet}
         </Card>
     );
@@ -303,10 +305,9 @@ const TB_COLS: Array<Column<TbRow>> = [
     { key: 'close', label: 'Closing', type: 'number', value: (r) => r.close, render: (r) => <Balance value={r.close} /> },
 ];
 
-function Trial({ le, fy, no, canSave, onSaved }: { le: Entity; fy: number; no: number; canSave: boolean; onSaved: () => void }) {
+function Trial({ le, fy, no }: { le: Entity; fy: number; no: number }) {
     const [byCc, setByCc] = useState(() => { try { return !!sessionStorage.getItem('mems.table.open.fin.tb.cc'); } catch { return false; } });
-    const { data, error, loading, reload } = useLoad(() => callBackend<{ rows: TbRow[]; totals: { open: number; dr: number; cr: number; close: number }; balanced: boolean }>(`${FIN_API}/close/tb`, { leId: le.id, fy, no, byCc }), [le.id, fy, no, byCc]);
-    const [err, setErr] = useState('');
+    const { data, error, loading } = useLoad(() => callBackend<{ rows: TbRow[]; totals: { open: number; dr: number; cr: number; close: number }; balanced: boolean }>(`${FIN_API}/close/tb`, { leId: le.id, fy, no, byCc }), [le.id, fy, no, byCc]);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the trial balance.'}</Alert>;
     return (
@@ -319,13 +320,8 @@ function Trial({ le, fy, no, canSave, onSaved }: { le: Entity; fy: number; no: n
                 <Button variant='secondary' onClick={() => setByCc(!byCc)}>
                     {byCc ? 'By account' : 'By account and cost center'}
                 </Button>
-                {canSave && (
-                    <Button variant='secondary' onClick={() => callBackend(`${FIN_API}/close/tb`, { leId: le.id, fy, no, save: true }).then(() => { setErr(''); reload(); onSaved(); }).catch((e) => setErr(errText(e)))}>
-                        Record for period-end
-                    </Button>
-                )}
             </div>
-            {err && <Alert tone='error'>{err}</Alert>}
+            <p className='text-xs text-muted'>The trial balance is recorded automatically when closure is requested.</p>
             <RichTable id={`fin.tb.${byCc ? 'cc' : 'gl'}`} tabKey='tb' columns={byCc ? TB_COLS.map((c) => (c.key === 'cc' ? { ...c, hidden: false } : c)) : TB_COLS} rows={data.rows} rowKey={(r) => `${r.glCode}|${r.ccCode}`} empty='No balances in this period.' fileName={`trial-balance-${le.code}-${fy}-P${no}`} height='h-96' />
         </div>
     );
@@ -443,7 +439,7 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
                     <div className='flex flex-wrap gap-2'>
                         {p.status === 'open' && <Button variant='secondary' onClick={() => act('closing', 'Start period-end work', 'Routine postings stop; approved period-end corrections can still be posted.')}>Start period-end</Button>}
                         
-                        {work && <Button onClick={() => act('closed', 'Propose closing the period', 'Needs a recorded balanced trial balance and a clean (or adjusted) inventory reconciliation for this period, with nothing pending. A person with FIN.close.approve decides.')}>Propose close</Button>}
+                        {work && <Button onClick={() => act('closed', 'Propose closing the period', 'MEMS runs and records the trial balance and inventory reconciliation automatically. If the checklist passes, the request goes to Finance approval; otherwise exceptions must be resolved.')}>Propose close</Button>}
                         {p.status === 'closed' && <Button variant='danger' onClick={() => act('locked', 'Propose locking the period', 'A locked period can never be reopened. Earlier periods must be locked first; the last period of the year needs the year-end close.')}>Propose lock</Button>}
                         
                     </div>
@@ -494,14 +490,10 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
                     </Card>
                 </>
             )}
-            {tab === 'tb' && <Trial le={le} fy={fy} no={no} canSave={data.can.run} onSaved={() => done('Trial balance recorded.')} />}
+            {tab === 'tb' && <Trial le={le} fy={fy} no={no} />}
             {tab === 'recon' && (
                 <Card title='Inventory and GR/IR'>
-                    {data.can.run && work && (
-                        <Button onClick={() => callBackend(`${FIN_API}/close/recon/run`, { leId: le.id, fy, no }).then(() => done('Reconciliation run.')).catch((e) => setErr(errText(e)))}>
-                            Run reconciliation now
-                        </Button>
-                    )}
+                    <p className='text-xs text-muted'>Reconciliation runs automatically when closure is requested.</p>
                     {!lastRecon && <p className='text-sm text-muted'>Not run for this period.</p>}
                     {lastRecon && (
                         <div className='space-y-2'>
