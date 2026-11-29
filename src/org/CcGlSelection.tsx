@@ -17,7 +17,7 @@ export default function CcGlSelection({options,allowed,budget,canEdit,onChange,l
  const check=(items:CcGlOption[],kind:'active'|'budget',label:string)=>{
   const usable=kind==='active'?items:items.filter(a=>active.has(a.code)&&a.organizationBudgetable);
   const set=kind==='active'?active:bud,n=usable.filter(a=>set.has(a.code)).length;
-  return <input type='checkbox' aria-label={label} className='h-5 w-5 shrink-0 accent-emerald-600' disabled={!canEdit||!usable.length} checked={!!usable.length&&n===usable.length} ref={el=>{if(el)el.indeterminate=n>0&&n<usable.length}} onChange={()=>update(usable,kind,n!==usable.length)}/>;
+  return <input type='checkbox' aria-label={label} className='h-5 w-5 shrink-0 accent-emerald-600' disabled={!canEdit||!usable.length} checked={!!usable.length&&n===usable.length} ref={el=>{if(el) {el.indeterminate=n>0&&n<usable.length;}}} onChange={()=>update(usable,kind,n!==usable.length)}/>;
  };
  const group=(items:CcGlOption[],label:string)=><div className='flex min-h-11 items-center gap-2 text-sm'><span className='min-w-0 flex-1'>{label}<span className='block text-xs text-muted'>{items.filter(a=>active.has(a.code)).length}/{items.length} active</span></span>{check(items,'active','Activate '+label)}{check(items,'budget','Budget '+label)}</div>;
  const row=(a:CcGlOption)=><div key={a.code} className='flex min-h-12 items-center gap-2 border-t border-line py-1'><span className='min-w-0 flex-1 text-sm'><span className='font-mono text-xs text-brand'>{a.code} </span>{a.name}</span><GlInfo code={a.code} name={a.name} leId={leId} ccId={ccId}/>{check([a],'active','Activate '+a.code)}{check([a],'budget','Budget '+a.code)}</div>;
@@ -34,7 +34,34 @@ export default function CcGlSelection({options,allowed,budget,canEdit,onChange,l
   <div className='flex items-center gap-2 text-xs text-muted'><span className='flex-1'>GL account</span><span>Active</span><span>Budget</span></div>
   {group(visible,'All displayed accounts')}
   <div className='max-h-[50dvh] min-h-32 space-y-2 overflow-y-auto overscroll-contain rounded-xl border border-line p-2'>
-  {q.trim()?visible.map(row):groups(visible,'classCode').map(cl=>{const a=visible.filter(x=>x.classCode===cl);return <details key={cl} className='rounded-lg border border-line p-2'><summary className='text-sm'>{cl} · {a[0].className||cl}</summary>{group(a,'All in '+(a[0].className||cl))}{groups(a,'categoryCode').map(cat=>{const b=a.filter(x=>x.categoryCode===cat);return <details key={cat} className='ml-2 border-t border-line p-2'><summary className='text-sm'>{cat} · {b[0].categoryName||cat}</summary>{group(b,'All in '+(b[0].categoryName||cat))}{groups(b,'groupCode').map(g=>{const c=b.filter(x=>x.groupCode===g);return <details key={g} className='ml-2 border-t border-line p-2'><summary className='text-sm'>{g} · {c[0].groupName||g}</summary>{group(c,'All in '+(c[0].groupName||g))}{c.map(row)}</details>})}</details>})}</details>})}
+  {q.trim() ? visible.map(row) : groups(visible,'classCode').map(cl => {
+    const classItems = visible.filter(x => x.classCode === cl);
+    return (
+      <details key={cl} className='rounded-lg border border-line p-2'>
+        <summary className='text-sm'>{cl} · {classItems[0].className || cl}</summary>
+        {group(classItems,'All in '+(classItems[0].className || cl))}
+        {groups(classItems,'categoryCode').map(cat => {
+          const categoryItems = classItems.filter(x => x.categoryCode === cat);
+          return (
+            <details key={cat} className='ml-2 border-t border-line p-2'>
+              <summary className='text-sm'>{cat} · {categoryItems[0].categoryName || cat}</summary>
+              {group(categoryItems,'All in '+(categoryItems[0].categoryName || cat))}
+              {groups(categoryItems,'groupCode').map(g => {
+                const groupItems = categoryItems.filter(x => x.groupCode === g);
+                return (
+                  <details key={g} className='ml-2 border-t border-line p-2'>
+                    <summary className='text-sm'>{g} · {groupItems[0].groupName || g}</summary>
+                    {group(groupItems,'All in '+(groupItems[0].groupName || g))}
+                    {groupItems.map(row)}
+                  </details>
+                );
+              })}
+            </details>
+          );
+        })}
+      </details>
+    );
+  })}
   </div>
  </Card>;
 }
