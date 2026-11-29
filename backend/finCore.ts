@@ -965,6 +965,8 @@ export async function preparePosting(ctx: OrgContext, input: PostInput): Promise
             glCodes: Array.from(new Set(input.lines.map((l) => l.glCode))),
             source: input.source,
             trace: input.trace ?? {},
+            // Exact signed subledger deltas are committed atomically with the journal and stock records.
+            stockMovements: (input.stock??[]).map(s=>({warehouseId:s.warehouseId,materialId:s.materialId,glCode:s.glCode??'',valueC:cents(s.value),qtyM:Math.round(s.qty*10000)})),
             sourceKey: input.sourceKey.slice(0, 300),
             approvalRef: input.approvalRef ?? '',
             mappingVersion: map.version,

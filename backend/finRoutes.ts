@@ -179,17 +179,18 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
             if (prev && ['open', 'closing', 'future'].includes(prevStatus)) out.push(`${p.name}: close ${prev.period.name} first. Periods close in order.`);
             const through=years.flatMap(yr=>yr.periods.filter(pp=>yr.fy<fy||(yr.fy===fy&&pp.no<=no)));
             const latestPosting=through.map(pp=>pp.lastPostingAt||'').sort().at(-1)||'';
-            const latestStock=through.map(pp=>pp.lastStockPostingAt||'').sort().at(-1)||'';
-            if(years.some(yr=>yr.periods.some(pp=>(yr.fy>fy||(yr.fy===fy&&pp.no>no))&&!!pp.lastStockPostingAt)))out.push(p.name+': historical stock valuation required because later stock postings exist.');
+            const latestStock=years.flatMap(yr=>yr.periods.map(pp=>pp.lastStockPostingAt||'')).sort().at(-1)||'';
+            const laterStock=years.some(yr=>yr.periods.some(pp=>(yr.fy>fy||(yr.fy===fy&&pp.no>no))&&!!pp.lastStockPostingAt));
             const runs = await runQuery({ from: [{ collectionId: 'fin_runs' }], where: fieldEq('key', `${leId}_${fy}_${no}`) }, `organizations/${orgId}`);
             const recon = runs.filter((r) => str(r.data.kind) === 'inventory').sort((a, b) => str(b.data.at).localeCompare(str(a.data.at)))[0];
             if (!recon) out.push(`${p.name}: Inventory reconciliation has not been recorded by close preparation.`);
+            else if(laterStock&&recon.data.valuationBasis!=='period_end_reconstructed')out.push(p.name+': refresh period-end stock valuation through close preparation.');
             else if (recon.data.clean !== true && str(recon.data.status) !== 'adjusted') out.push(`${p.name}: the inventory reconciliation found differences that are not yet adjusted (${recon.id}).`);
             const tb = runs.filter((r) => str(r.data.kind) === 'trial_balance').sort((a, b) => str(b.data.at).localeCompare(str(a.data.at)))[0];
             if (!tb) out.push(`${p.name}: Trial balance has not been recorded by close preparation.`);
             else if (tb.data.balanced !== true) out.push(`${p.name}: the last trial balance did not balance.`);
             else if(latestPosting&&str(tb.data.at)<latestPosting)out.push(p.name+': rerun trial balance after the last posting.');
-            if(recon&&latestStock&&str(recon.data.at)<latestStock)out.push(p.name+': rerun inventory reconciliation after the last stock posting.');
+            if(recon&&latestStock&&str(recon.data.at)<latestStock)out.push(p.name+': stock postings changed since reconciliation. Submit closure again to refresh the period-end valuation.');
             const pend = (await runQuery({ from: [{ collectionId: 'fin_requests' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`)).filter((r) => str(r.data.status) === 'pending' && Number(o(r.data.payload).fy) === fy && Number(o(r.data.payload).no) === no && ['recon.post', 'realloc.post', 'yearend.close'].includes(str(r.data.type)));
             if (pend.length) out.push(`${p.name}: decide ${pend.map((r) => r.id).join(', ')} first.`);
         } else if (to === 'locked') {

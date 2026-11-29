@@ -8,7 +8,7 @@ test('single and bulk closure run audited routines before requesting approval, a
  assert.match(status,/preparePeriodCloseRoutines/);assert.match(status,/periodProblems/);assert.ok(status.indexOf('preparePeriodCloseRoutines')<status.indexOf('return createRequest'));
  assert.match(ledger,/for\(const no of \[\.\.\.nos\]\.sort/);assert.match(ledger,/recordInventoryReconciliation\(ctx,leId,e.le.code/);assert.match(ledger,/recordTrialBalance\(ctx,leId,e.le.code/);
  assert.match(routes,/async function applyPeriods[\s\S]*?periodProblems/);
- assert.match(ledger,/Historical stock valuation is required/);assert.match(routes,/later stock postings exist/);
+ assert.match(ledger,/historicalStockValues/);assert.match(routes,/period_end_reconstructed/);
 });
 test('calendar hides bulk controls by default and no manual run or record button remains',()=>{
  const ui=read('src/org/FinCalendar.tsx'),budget=read('src/org/BudgetWorkspace.tsx');
