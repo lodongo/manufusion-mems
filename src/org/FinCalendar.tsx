@@ -24,6 +24,7 @@ interface PeriodRow {
     status: string;
     statusLabel: string;
     history: Array<{ at: string; from: string; to: string; byName: string; note?: string }>;
+    budgetEnabled?:boolean;
 }
 interface YearRow {
     fy: number;
@@ -34,10 +35,13 @@ interface YearRow {
     weeks: number | null;
     calendarType: string;
     yearEndJournal: string;
+    mismatch?:string;ruleId?:string;ruleVersion?:number;budgetEnabled?:boolean;budgetHistory?:Array<{at:string;byName:string;no:number;enabled:boolean;reason:string}>;
     periods: PeriodRow[];
 }
 interface CalData {
     settings: unknown;
+    defaultRule?:{id:string;name:string;version:number}|null;
+    canResetYear?:boolean;
     status: string;
     years: YearRow[];
     active: { fy: number; no: number; name: string; status: string } | null;
@@ -149,17 +153,28 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     );
 }
 
-export function FinancialYears({ le }: { le: Entity }) {
+export function FinancialYears({ le, selectedFy }: { le: Entity; selectedFy?:number }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<CalData>(`${FIN_API}/calendar/get`, { leId: le.id }), [le.id]);
     const [add, setAdd] = useState('');
     const [msg, setMsg] = useState('');
     const [err, setErr] = useState('');
+    const confirm=useConfirm();
+    const [periodNo,setPeriodNo]=useState('');
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the calendar.'}</Alert>;
     const done = (m: string) => {
         setMsg(m);
         reload();
     };
+    const selected=data.years.find(y=>y.fy===selectedFy);
+    const reset=(y:YearRow,action:'delete'|'align')=>confirm.ask({title:(action==='delete'?'Delete ':'Align ')+y.label,message:action==='delete'?'Permanently remove this year and its periods, including open periods. Dependent financial records block deletion. A high-priority snapshot remains in audit.':'Regenerate unused periods using the approved default. Existing period statuses reset to Not yet open; the previous configuration remains in audit.',testOverride:true,tone:'danger',confirmLabel:action==='delete'?'Delete year':'Align to default',phrase:(action==='delete'?'DELETE FY ':'ALIGN FY ')+y.fy,reason:{label:'Reason',minLength:15}},async reason=>{await callBackend(FIN_API+'/calendar/year/reset',{leId:le.id,fy:y.fy,action,reason,confirm:(action==='delete'?'DELETE FY ':'ALIGN FY ')+y.fy});if(action==='delete')go('fin_calendar');else done('Calendar aligned to the approved default.');});
+    const budgeting=(y:YearRow,no:number,enabled:boolean)=>confirm.ask({title:(enabled?'Enable':'Disable')+' budgeting',message:'This changes planning eligibility only, not posting status. Applies on Finance approval.',confirmLabel:'Propose',reason:{label:'Reason',minLength:10}},async reason=>{await callBackend(FIN_API+'/calendar/year/budget',{leId:le.id,fy:y.fy,no,enabled,reason});done('Budget eligibility proposed.');});
+    if(selectedFy!==undefined)return <div className='space-y-3'>{msg&&<Alert tone='success'>{msg}</Alert>}{err&&<Alert tone='error'>{err}</Alert>}<Pending items={data.pending}/>{!selected?<Alert tone='warn'>Financial year not found.</Alert>:<>
+      <Card title='Year configuration'><Facts rows={[['Default rule',data.defaultRule?data.defaultRule.name+' · v'+data.defaultRule.version:'Not configured'],['Recorded rule',selected.ruleId?selected.ruleId+' · v'+selected.ruleVersion:'Legacy / not recorded'],['Budgeting',selected.budgetEnabled===false?'Disabled':'Enabled']]}/>{selected.mismatch&&<div className='mems-warning rounded-xl p-3 text-sm'>{selected.mismatch}</div>}<Button variant='secondary' onClick={()=>go('fin_setup/calendar')}>Review default calendar rule</Button>{data.canResetYear&&selected.mismatch&&selected.status!=='draft'&&<Button testOverride onClick={()=>reset(selected,'align')}>Align to default rule</Button>}{data.canResetYear&&<Button variant='danger' testOverride onClick={()=>reset(selected,'delete')}>Delete financial year</Button>}</Card>
+      {selected.status!=='draft'&&<Card title='Budgeting eligibility'><p className='text-sm text-muted'>Existing ordinary periods inherit enabled until explicitly disabled. Only future ordinary periods can be changed; adjustment periods are excluded.</p>{data.can.calendar_manage&&selected.periods.some(p=>p.status==='future'&&!p.special)&&<><Button variant='secondary' onClick={()=>budgeting(selected,0,selected.budgetEnabled===false)}>{selected.budgetEnabled===false?'Enable year for budgeting':'Disable year for budgeting'}</Button><SelectField label='Future period' value={periodNo} onChange={e=>setPeriodNo(e.target.value)}><option value=''>Choose period</option>{selected.periods.filter(p=>p.status==='future'&&!p.special).map(p=><option key={p.no} value={p.no}>{p.name} · {p.budgetEnabled===false?'Disabled':'Enabled'}</option>)}</SelectField>{selected.periods.some(p=>String(p.no)===periodNo&&p.status==='future'&&!p.special)&&<Button variant='secondary' onClick={()=>budgeting(selected,Number(periodNo),selected.periods.find(p=>String(p.no)===periodNo)?.budgetEnabled===false)}>Toggle selected period budgeting</Button>}</>}{(selected.budgetHistory??[]).map((h,i)=><p key={i} className='text-xs text-ink'>{fmtDate(h.at)} · {h.byName} · {h.no?'P'+h.no:'Year'} {h.enabled?'enabled':'disabled'} · {h.reason}</p>)}</Card>}
+      <YearCard key={selected.fy} le={le} y={selected} active={data.active} can={data.can} onDone={done}/>
+      {selected.periods.length>0&&<Card title='Period status changes'>{selected.periods.map(p=><details key={p.no} className='rounded-xl border border-line p-2'><summary className='text-sm text-ink'>{p.name} · {p.statusLabel} · {p.budgetEnabled===false?'Not budgetable':'Budgetable'}</summary>{!p.history.length?<p className='text-sm text-muted'>No status changes recorded.</p>:p.history.map((h,i)=><p key={i} className='text-xs text-ink'>{fmtDate(h.at)} · {h.from} → {h.to} · {h.byName} {h.note?'· '+h.note:''}</p>)}</details>)}</Card>}
+    </>}{confirm.sheet}</div>;
     return (
         <>
             {msg && <Alert tone='success'>{msg}</Alert>}
@@ -170,6 +185,7 @@ export function FinancialYears({ le }: { le: Entity }) {
                 {data.active ? (
                     <p className='text-sm text-ink'>
                         {data.active.name} of FY {data.active.fy} <Pill status={data.active.status} />
+                        <button className='block min-h-11 text-ink underline' onClick={()=>go('fin_calendar/'+data.active!.fy+'/'+data.active!.no)}>Manage current date period →</button>
                     </p>
                 ) : (
                     <p className='text-sm text-soft'>No initialised year covers today.</p>
@@ -195,7 +211,7 @@ export function FinancialYears({ le }: { le: Entity }) {
                 </Card>
             )}
             {[...data.years].reverse().map((y) => (
-                <YearCard key={y.fy} le={le} y={y} active={data.active} can={data.can} onDone={done} />
+                <Card key={y.fy} title={y.label}><p className='text-sm text-ink'>{y.status==='draft'?'Not initialized':y.start+' to '+y.end+' · '+y.periods.length+' periods'}</p><p className='text-sm text-muted'>Budgeting: {y.budgetEnabled===false?'Disabled':'Enabled'} · {y.periods.filter(p=>p.status==='open').length} open</p>{y.mismatch&&<p className='mems-warning rounded-lg p-2 text-sm'>{y.mismatch}</p>}<Button variant='secondary' onClick={()=>go('fin_calendar/'+y.fy)}>Open financial year</Button></Card>
             ))}
             {!data.years.length && <p className='text-sm text-muted'>No financial years yet.</p>}
         </>
@@ -486,19 +502,20 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
 
 export default function FinCalendar({ fy, no }: { fy?: string; no?: string }) {
     const ent = useEntity();
-    const period = fy && no && /^\d{4}$/.test(fy) && /^\d{1,2}$/.test(no);
+    const year=fy&&/^\d{4}$/.test(fy);
+    const period = year && no && /^\d{1,2}$/.test(no);
     const [tab, setTab] = useState<PeriodTab>(() => restoredTableTab<PeriodTab>(['checklist','tb','recon','realloc'], 'checklist'));
     return (
         <FinScreen
-            title={period ? `Period ${no} of FY ${fy}` : 'Financial calendar'}
+            title={period ? `Period ${no} of FY ${fy}` : year?`Financial year ${fy}`:'Financial calendar'}
             subtitle={period ? 'Period-end work' : 'Years, periods and the active period'}
-            onBack={() => (period ? go('fin_calendar') : go('module/FIN'))}
+            onBack={() => (period ? go('fin_calendar/'+fy) : year?go('fin_calendar'):go('module/FIN'))}
             entityState={ent}
             nav={period ? [{ value: 'checklist', label: 'Checklist', icon: ClipboardCheck }, { value: 'tb', label: 'Trial balance', icon: Table2 }, { value: 'recon', label: 'Reconciliation', icon: RefreshCw }, { value: 'realloc', label: 'Reallocation', icon: Coins }] : undefined}
             navValue={period ? tab : undefined}
             onNav={setTab}
         >
-            {(le) => (period ? <PeriodView le={le} fy={Number(fy)} no={Number(no)} tab={tab} /> : <FinancialYears le={le} />)}
+            {(le) => (period ? <PeriodView le={le} fy={Number(fy)} no={Number(no)} tab={tab} /> : <FinancialYears key={le.id+':'+(fy??'list')} le={le} selectedFy={year?Number(fy):undefined}/>)}
         </FinScreen>
     );
 }

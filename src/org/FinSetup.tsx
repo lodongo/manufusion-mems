@@ -50,7 +50,7 @@ interface SetupData {
 }
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () => void; section: Exclude<Section, 'roles'> }) {
+function Body({ le, onEntityChange, section,rule }: { le: Entity; onEntityChange: () => void; section: Exclude<Section, 'roles'>;rule?:string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<SetupData>(`${FIN_API}/setup/get`, { leId: le.id }), [le.id]);
     const [s, setS] = useState<Settings | null>(null);
     const [customText,setCustomText] = useState('');
@@ -66,8 +66,12 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
             setS(saved);
             setCustomText((saved.customWeeks??[4,4,5,4,4,5,4,4,5,4,4,5]).join(', '));
         }
-        setRuleId(null);setSimulation(null);setSimError('');
-    }, [data,section]);
+        const r=data?.calendarRules?.rules.find(x=>x.id===rule);
+        if(data&&section==='calendar'&&(rule==='new'||r)){
+         const v={...(data.settings??data.defaults),...(r?.config??{})};setS(v);setCustomText(v.customWeeks.join(', '));setRuleId(r?.id??'');setRuleName(r?.name??'');setMakeDefault(!data.calendarRules?.defaultId||r?.id===data.calendarRules.defaultId);
+        }else setRuleId(null);
+        setSimulation(null);setSimError('');
+    }, [data,section,rule]);
     if (loading && !data) return <Spinner />;
     if (error || !data || !s) return <Alert tone='error'>{error || 'Could not load the setup.'}</Alert>;
     const d = data;
@@ -88,7 +92,6 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
     });
     const changed = JSON.stringify(s) !== JSON.stringify(d.settings);
     const library=d.calendarRules??{rules:[],defaultId:''};
-    const openRule=(id:string)=>{const r=library.rules.find(x=>x.id===id);const v={...(d.settings??d.defaults),...(r?.config??{})};setS(v);setCustomText(v.customWeeks.join(', '));setRuleId(id);setRuleName(r?.name??'');setMakeDefault(!library.defaultId||id===library.defaultId);setSimulation(null);setSimError('');};
     const ruleConfig=()=>{const {authority,...config}=s;return config;};
     const simulate=async()=>{setSimBusy(true);setSimError('');setSimulation(null);try{const r=await callBackend<NonNullable<typeof simulation>>(`${FIN_API}/setup/calendar-rule/simulate`,{leId:le.id,fy:Number(simYear),config:ruleConfig()});setSimulation(r);}catch(e){setSimError(e instanceof Error?e.message:String(e));}finally{setSimBusy(false);}};
     const saveRule=()=>confirm.ask({title:'Propose calendar rule',message:makeDefault?'This will become the sole default after approval. Existing initialized years retain their dates.':'Save as an alternative rule without changing the active default.',confirmLabel:'Propose',reason:{label:'Reason',minLength:10}},async reason=>{await callBackend(`${FIN_API}/setup/calendar-rule/propose`,{leId:le.id,id:ruleId??'',name:ruleName,config:ruleConfig(),makeDefault,expectedVersion:d.settingsVersion,reason});setMsg('Calendar rule proposed. Open Finance approvals to apply.');reload();});
@@ -168,7 +171,7 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
                     {(d.goLiveOverrideHistory??[]).slice().reverse().map(h=><div key={h.request} className='rounded-xl border-2 border-blue-500 bg-panel p-3 text-sm text-ink'><p className='font-semibold'>Test override · {h.request}</p><p>{fmtDate(h.at)} · {h.byName}</p><p>{h.reason}</p>{h.issues.map(p=><p key={p.message} className='mt-1'>{p.message} — {(d.goLiveIssues??[]).some(i=>i.path===p.path)?'Still pending':'Resolved at latest check'}</p>)}</div>)}
                 </Card>
             </>}
-            {section === 'calendar' && <Card title='Financial calendar rules'><p className='text-sm text-ink'>Maintain multiple named rules. Only the approved default is used to generate future financial years.</p>{library.rules.map(r=><div key={r.id} className='rounded-xl border border-line p-3 space-y-2'><p className='font-semibold text-ink'>{r.name} · v{r.version}</p><p className='text-sm text-muted'>{d.calendarTypes.find(t=>t.code===r.config.calendarType)?.label??r.config.calendarType} · {r.id===library.defaultId?'Active default':'Alternative'}</p><Button variant='secondary' onClick={()=>openRule(r.id)}>Open rule</Button></div>)}{!library.rules.length&&<p className='text-sm text-muted'>No approved rules yet.</p>}{canEdit&&<Button onClick={()=>openRule('')}>Add calendar rule</Button>}</Card>}
+            {section === 'calendar' && !rule && <Card title='Financial calendar rules'><p className='text-sm text-ink'>Maintain multiple named rules. Only the approved default is used to generate future financial years.</p>{library.rules.map(r=><div key={r.id} className='rounded-xl border border-line p-3 space-y-2'><p className='font-semibold text-ink'>{r.name} · v{r.version}</p><p className='text-sm text-muted'>{d.calendarTypes.find(t=>t.code===r.config.calendarType)?.label??r.config.calendarType} · {r.id===library.defaultId?'Active default':'Alternative'}</p><Button variant='secondary' onClick={()=>go('fin_setup/calendar/'+r.id)}>Open rule</Button></div>)}{!library.rules.length&&<p className='text-sm text-muted'>No approved rules yet.</p>}{canEdit&&<Button onClick={()=>go('fin_setup/calendar/new')}>Add calendar rule</Button>}</Card>}
             {section === 'calendar' && ruleId!==null && (
             <Card title={ruleId?'Edit calendar rule':'New calendar rule'}>
                 <Field label='Rule name' value={ruleName} disabled={!canEdit} onChange={e=>setRuleName(e.target.value)}/>
@@ -234,7 +237,7 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
                 {weekBased && <p className='text-xs text-muted'>A week-based year has 52 weeks, or 53 when the year-end rule needs it; the extra week is allocated to the configured period. The dates of every period are shown before a year is initialised and must be confirmed.</p>}
                 {d.le.fiscalYearStart && <p className='text-xs text-muted'>The legal entity record says its financial year starts: {d.le.fiscalYearStart}.</p>}
                 <div className='space-y-2 rounded-xl border border-line p-3'><h3 className='font-semibold text-ink'>Simulate dates</h3><Field label='Financial year' type='number' value={simYear} onChange={e=>{setSimYear(e.target.value);setSimulation(null);setSimError('')}}/><Button variant='secondary' disabled={simBusy||problems.length>0} onClick={simulate}>{simBusy?'Simulating…':'Generate simulation'}</Button>{simError&&<Alert tone='error'>{simError}</Alert>}{simulation&&<><p className='text-sm font-semibold'>Standalone: {simulation.start} — {simulation.end} {simulation.weeks?('· '+simulation.weeks+' weeks'):''}</p>{simulation.existing&&<p className='text-sm'>Initialized year: {simulation.existing.start} — {simulation.existing.end} (unchanged)</p>}{simulation.continuity&&<Alert tone='warn'>Cannot initialize in sequence: {simulation.continuity}</Alert>}{simulation.connected&&<p className='text-sm'>With existing calendar: {simulation.connected.start} — {simulation.connected.end}</p>}<div className='max-h-72 overflow-auto'><table className='w-full text-xs'><thead><tr><th className='text-left'>Period</th><th>Start</th><th>End</th><th>Weeks</th></tr></thead><tbody>{(simulation.connected??simulation).periods.map(p=><tr key={p.no} className='border-t border-line'><td className='py-2'>{p.name}</td><td>{p.start}</td><td>{p.end}</td><td>{p.weeks??'—'}</td></tr>)}</tbody></table></div></>}</div>
-                <label className='flex gap-2 items-center text-sm font-semibold'><input type='checkbox' checked={makeDefault} disabled={!canEdit||!library.defaultId||ruleId===library.defaultId} onChange={e=>setMakeDefault(e.target.checked)}/> Set as active default on approval</label><p className='text-xs text-muted'>Selecting another rule as default replaces the previous default automatically.</p>{canEdit&&<Button disabled={!ruleName.trim()||problems.length>0||!simulation||simBusy} onClick={saveRule}>Save rule for approval</Button>}<Button variant='secondary' onClick={()=>setRuleId(null)}>Close rule</Button>
+                <label className='flex gap-2 items-center text-sm font-semibold'><input type='checkbox' checked={makeDefault} disabled={!canEdit||!library.defaultId||ruleId===library.defaultId} onChange={e=>setMakeDefault(e.target.checked)}/> Set as active default on approval</label><p className='text-xs text-muted'>Selecting another rule as default replaces the previous default automatically.</p>{canEdit&&<Button disabled={!ruleName.trim()||problems.length>0||!simulation||simBusy} onClick={saveRule}>Save rule for approval</Button>}<Button variant='secondary' onClick={()=>go('fin_setup/calendar')}>Close rule</Button>
             </Card>
             )}
 
@@ -386,21 +389,21 @@ function RolesRules() {
     );
 }
 
-export default function FinSetup({tab}:{tab?:string}) {
+export default function FinSetup({tab,rule}:{tab?:string;rule?:string}) {
     const ent = useEntity();
     const [section, setSection] = useState<Section>(tab==='issues'||tab==='calendar'||tab==='authority'||tab==='roles'?tab:'status');
     useEffect(()=>{setSection(tab==='issues'||tab==='calendar'||tab==='authority'||tab==='roles'?tab:'status')},[tab]);
     return (
         <FinScreen
-            title='Finance setup'
+            title={tab==='calendar'&&rule?'Calendar rule':'Finance setup'}
             subtitle='Go-live, calendar rules, chart of authority and roles'
-            onBack={() => go('module/FIN')}
+            onBack={() => go(tab==='calendar'&&rule?'fin_setup/calendar':'module/FIN')}
             entityState={ent}
             nav={[{ value: 'status', label: 'Status and go-live', icon: Activity }, { value: 'issues', label: 'Pending issues', icon: ScrollText }, { value: 'calendar', label: 'Calendar rules', icon: CalendarCheck }, { value: 'authority', label: 'Chart of authority', icon: Coins }, { value: 'roles', label: 'Roles and rules', icon: ScrollText }]}
             navValue={section}
             onNav={(v)=>{setSection(v);go(v==='status'?'fin_setup':'fin_setup/'+v)}}
         >
-            {(le) => (section === 'roles' ? <RolesRules /> : <Body le={le} onEntityChange={ent.reload} section={section} />)}
+            {(le) => (section === 'roles' ? <RolesRules /> : <Body le={le} onEntityChange={ent.reload} section={section} rule={rule} />)}
         </FinScreen>
     );
 }

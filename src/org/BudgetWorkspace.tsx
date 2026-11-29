@@ -9,7 +9,7 @@ import {majorFromMinor,currencyDigits} from '../../backend/corporateBudget';
 import type {DraftInputs,DraftPeriod,LedgerPeriod,DraftDriver} from '../../backend/budgetDraft';
 const API='/api/org/fin/budget-draft/';
 type Account={code:string;name:string;normalBalance:string;statement:string};
-type Options={currency:string;centres:{id:string;code:string;name:string;path:string;canEdit:boolean}[];years:{fy:number;label:string;periods:DraftPeriod[]}[]};
+type Options={currency:string;centres:{id:string;code:string;name:string;path:string;canEdit:boolean}[];years:{fy:number;label:string;budgetEnabled?:boolean;periods:DraftPeriod[]}[]};
 type Accounts={planning:{source:string;accounts:Account[]};base:DraftPeriod[];target:DraftPeriod[];currency:string;canEdit:boolean};
 type Saved={inputs:DraftInputs;missing:number[];result:null|{baseMinor:number;normalizedMinor:number;proposedMinor:number;onceOffMinor:number;steps:{id:string;adjustmentMinor:number}[];allocations:{periodId:string;amountMinor:number}[]};updatedAt:string;updatedBy:string};
 type Line={ledger:LedgerPeriod[];version:number;saved:Saved|null;currency:string;canEdit:boolean;base:DraftPeriod[];target:DraftPeriod[];account:Account};
@@ -81,7 +81,7 @@ function Preparation({leId,fy,setFy}:{leId:string;fy:string;setFy:(v:string)=>vo
  const {data,error,loading,reload}=useLoad(()=>callBackend<Options>(API+'options',{leId}),[leId]);
  const [cc,setCc]=useState('');useEffect(()=>{setCc('')},[leId]);
  if(loading)return <Spinner/>;if(error||!data)return <><Alert tone='error'>{error||'Budget scope unavailable.'}</Alert><Button variant='secondary' onClick={reload}>Retry</Button></>;
- const years=data.years.filter(y=>data.years.some(b=>b.fy===y.fy-1));
+ const years=data.years.filter(y=>y.budgetEnabled!==false&&data.years.some(b=>b.fy===y.fy-1));
  return <div className='space-y-3'><Card title='Actuals + RE budget preparation'><p className='text-sm text-muted'>Select a cost center and target year. Save each GL worksheet individually. Only authorized owners and scoped Finance managers can edit.</p>
   <SelectField label='Cost center' value={cc} onChange={e=>setCc(e.target.value)}><option value=''>Select cost center</option>{data.centres.map(c=><option key={c.id} value={c.id}>{c.code} · {c.path}</option>)}</SelectField>
   <SelectField label='Target financial year' value={fy} onChange={e=>setFy(e.target.value)}><option value=''>Select financial year</option>{years.map(y=><option key={y.fy} value={y.fy}>{y.label} (baseline {y.fy-1})</option>)}</SelectField>
@@ -92,7 +92,7 @@ function Preparation({leId,fy,setFy}:{leId:string;fy:string;setFy:(v:string)=>vo
 type Section='years'|'preparation'|'setup'|'guide';
 function BudgetYears({le,fy,setFy,onPrepare}:{le:Entity;fy:string;setFy:(v:string)=>void;onPrepare:()=>void}){
  const {data,error,loading,reload}=useLoad(()=>callBackend<Options>(API+'options',{leId:le.id}),[le.id]);
- const available=(data?.years??[]).filter(y=>data?.years.some(b=>b.fy===y.fy-1));
+ const available=(data?.years??[]).filter(y=>y.budgetEnabled!==false&&data?.years.some(b=>b.fy===y.fy-1));
  const baseline=data?.years.find(y=>y.fy===Number(fy)-1);
  const target=available.find(y=>y.fy===Number(fy));
  return <div className='space-y-3'><Card title='1. Financial year & budget cycle'><p className='text-sm text-muted'>Select the target year for this workspace. Both the reference year and target year must be initialized in the shared Finance calendar. The actuals cutoff is configured in each GL draft for now.</p>

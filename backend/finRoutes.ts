@@ -6,6 +6,7 @@ import { industryAdoptionRecommendation } from './industryCatalog';
 import {bypass,testModeEnvironmentAllowed} from './testModeCore';
 import {financeTestOverride} from './finCore';
 import {ruleLibrary,updateRule,calendarConfig} from './calendarRules';
+import {sameCalendarPeriods,budgetPeriodEnabled,budgetYearEnabled} from './calendarYearControls';
 import {legacyGlIssues} from './legacyGlCleanup';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
@@ -319,6 +320,48 @@ function buildFor(years: Year[], fy: number, s: NonNullable<Awaited<ReturnType<t
     return buildYear(fy, s, before ? before.end : null);
 }
 
+/** For comparing an existing year, respect both neighboring initialized boundaries. */
+function defaultYearPreview(years:Year[],fy:number,settings:NonNullable<Awaited<ReturnType<typeof entityOf>>['settings']>){
+ const before=years.find(y=>y.fy===fy-1&&y.status!=='draft');
+ const after=years.find(y=>y.fy===fy+1&&y.status!=='draft');
+ const built=buildYear(fy,settings,before?.end??null);
+ if(after&&new Date(Date.parse(built.end+'T00:00:00Z')+86400000).toISOString().slice(0,10)!==after.start)throw new HttpError(409,'Default rule would leave a gap or overlap with the following initialized year.');
+ return built;
+}
+async function yearDependencies(org:string,le:string,fy:number){
+ const root=P(org);
+ const specs=[['Journals',root.journals],['Ledger balances',root.bals],['Period-end runs',root.runs],['Finance requests',root.requests],['GL budget drafts',root.root+'/budget_gl_drafts'],['GL budget draft history',root.root+'/budget_gl_draft_versions'],['Approved budgets',root.root+'/corp_budgets'],['Budget transfers',root.root+'/corp_budget_moves'],['Budget revisions',root.root+'/corp_budget_revisions'],['Budget exceptions',root.root+'/corp_budget_exceptions']] as const;
+ const found=await Promise.all(specs.map(async ([label,path])=>{
+  const rows=await listDocs(path);
+  const matching=rows.filter(d=>{
+   const x=d.data,p=o(x.payload);
+   const entity=str(x.leId||x.legalEntityId||p.leId||p.legalEntityId);
+   if(label==='Period-end runs'&&str(x.key).startsWith(le+'_'+fy+'_'))return true;
+   if(entity!==le)return false;
+   if(label==='Finance requests')return x.status==='pending'&&(Number(p.fy)===fy||Number(o(p.transfer).fy)===fy||Number(o(p.revision).fy)===fy||Number(o(p.plan).fy)===fy);
+   const n=Number(x.fy??p.fy);
+   return n===fy||((label==='GL budget drafts'||label==='GL budget draft history')&&n===fy+1);
+  });
+  return matching.length?label+': '+matching.length:'';
+ }));
+ return found.filter(Boolean);
+}
+registerHandler('calendar.budget', {
+ label:'Financial year budgeting eligibility',approvePerm:'FIN.calendar.approve',
+ apply:async(ctx,req)=>{
+  const leId=str(req.leId),p=o(req.payload),fy=Number(p.fy),y=(await yearsOf(ctx.orgId,leId)).find(x=>x.fy===fy);
+  if(!y||y.status==='draft'||str(p.yearVersion)!==y.doc.updateTime)throw new HttpError(409,'Year changed. Reject and resubmit.');
+  const no=Number(p.no)||0,enabled=p.enabled===true;
+  if(no&&!y.periods.some(x=>x.no===no&&!x.special&&x.status==='future'))throw new HttpError(409,'Only future ordinary periods can change budgeting eligibility.');
+  if(!no&&!y.periods.some(x=>!x.special&&x.status==='future'))throw new HttpError(409,'Year has no future ordinary periods.');
+  const drafts=(await listDocs(P(ctx.orgId).root+'/budget_gl_drafts')).filter(d=>str(d.data.leId)===leId&&Number(d.data.fy)===fy);
+  if(drafts.length||await getDoc(P(ctx.orgId).root+'/corp_budgets/'+leId+'_'+fy))throw new HttpError(409,'Budget records already exist. Reconcile them before changing budgeting eligibility.');
+  const at=nowIso(),history=[...objs(y.doc.data.budgetHistory),{at,by:ctx.uid,byName:nameOf(ctx.me),no,enabled,request:str(req.id),reason:str(req.reason)}];
+  const fields=no?{periods:y.periods.map(x=>x.no===no?{...x,budgetEnabled:enabled}:x),budgetHistory:history,updatedAt:at}:{budgetEnabled:enabled,budgetHistory:history,updatedAt:at};
+  await commit([{path:P(ctx.orgId).year(leId,fy),fields:fields as unknown as Obj,mask:Object.keys(fields),updateTime:y.doc.updateTime}]);
+  return {fy,no,enabled};
+ }
+});
 for (const [type, label, perm] of [
     ['period.open', 'Open or reopen periods', 'FIN.calendar.approve'],
     ['period.close', 'Close or lock periods', 'FIN.close.approve'],
@@ -744,14 +787,21 @@ export const finRoutes = {
         fin('org.fin.calendar.get', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);
             needView(ctx, e);
-            const [ent, years, pending] = await Promise.all([entityOf(ctx.orgId, e.le.id), yearsOf(ctx.orgId, e.le.id), pendingFor(ctx, e.le.id, ['year.init', 'period.open', 'period.close', 'recon.post', 'realloc.post', 'yearend.close'])]);
+            const [ent, years, pending] = await Promise.all([entityOf(ctx.orgId, e.le.id), yearsOf(ctx.orgId, e.le.id), pendingFor(ctx, e.le.id, ['year.init', 'period.open', 'period.close', 'recon.post', 'realloc.post', 'yearend.close','calendar.budget'])]);
             const now = periodAt(years, today());
             const cy = new Date().getUTCFullYear();
             const have = new Set(years.map((y) => y.fy));
+            const library=ruleLibrary(ent.doc?.data.calendarRuleLibrary,ent.settings),activeRule=library.rules.find(r=>r.id===library.defaultId);
             return {
+                defaultRule:activeRule?{id:activeRule.id,name:activeRule.name,version:activeRule.version}:null,
+                canResetYear:financeTestOverride(ctx)&&may(ctx,e,'FIN.calendar.manage'),
                 settings: ent.settings,
                 status: ent.status,
-                years: years.map((y) => ({ fy: y.fy, label: y.label || `FY ${y.fy}`, status: y.status, start: y.start, end: y.end, weeks: Number(y.doc.data.weeks) || null, calendarType: str(y.doc.data.calendarType), yearEndJournal: str(y.doc.data.yearEndJournal), periods: y.periods.map((p) => ({ no: p.no, name: p.name, start: p.start, end: p.end, special: p.special, weeks: p.weeks, status: p.status, statusLabel: PERIOD_STATUS[p.status] ?? p.status, history: objs(p.history) })) })),
+                years: years.map(y=>{
+                    let mismatch='';
+                    if(y.status!=='draft'&&ent.settings){try{const built=defaultYearPreview(years,y.fy,ent.settings);if(y.start!==built.start||y.end!==built.end||!sameCalendarPeriods(y.periods,built.periods)||str(y.doc.data.calendarType)!==ent.settings.calendarType)mismatch='Period configuration differs from the active default rule.';}catch(err){mismatch=(err as Error).message;}}
+                    return {fy:y.fy,label:y.label||'FY '+y.fy,status:y.status,start:y.start,end:y.end,weeks:Number(y.doc.data.weeks)||null,calendarType:str(y.doc.data.calendarType),yearEndJournal:str(y.doc.data.yearEndJournal),ruleId:str(y.doc.data.calendarRuleId),ruleVersion:Number(y.doc.data.calendarRuleVersion)||0,mismatch,budgetEnabled:budgetYearEnabled({budgetEnabled:y.doc.data.budgetEnabled!==false}),budgetHistory:objs(y.doc.data.budgetHistory),periods:y.periods.map(p=>({...p,budgetEnabled:budgetPeriodEnabled(p),statusLabel:PERIOD_STATUS[p.status]??p.status,history:objs(p.history)}))};
+                }),
                 active: now ? { fy: now.year.fy, no: now.period.no, name: now.period.name, status: now.period.status } : null,
                 canAdd: Array.from({ length: 7 }, (_, i) => cy - 1 + i).filter((y) => !have.has(y)),
                 periodStatus: PERIOD_STATUS,
@@ -760,6 +810,42 @@ export const finRoutes = {
             };
         }),
     ],
+    'POST /api/org/fin/calendar/year/budget': [fin('org.fin.calendar.year.budget',async ctx=>{
+     const e=await env(ctx,ctx.body.leId);need(ctx,e,'FIN.calendar.manage','Managing budget periods');
+     const fy=Number(ctx.body.fy),no=Number(ctx.body.no)||0,enabled=ctx.body.enabled;
+     if(typeof enabled!=='boolean')throw new HttpError(400,'Select budgeting eligibility.');
+     const y=(await yearsOf(ctx.orgId,e.le.id)).find(x=>x.fy===fy);
+     if(!y||y.status==='draft'||!y.doc.updateTime)throw new HttpError(409,'Initialize the year first.');
+     if(no&&!y.periods.some(p=>p.no===no&&!p.special&&p.status==='future'))throw new HttpError(409,'Choose a future ordinary period.');
+     return createRequest(ctx,{leId:e.le.id,type:'calendar.budget',title:'FY '+fy+' budgeting eligibility',summary:(no?'Period '+no:'Entire year')+' — '+(enabled?'enable':'disable')+' budgeting',payload:{fy,no,enabled,yearVersion:y.doc.updateTime},reason:reasonOf(ctx.body),scopeKey:'budget_calendar_'+e.le.id+'_'+fy});
+    })],
+    'POST /api/org/fin/calendar/year/reset': [fin('org.fin.calendar.year.reset',async ctx=>{
+     const e=await env(ctx,ctx.body.leId);need(ctx,e,'FIN.calendar.manage','Reset financial year');
+     if(!financeTestOverride(ctx))throw new HttpError(403,'Active development Test Mode Super Admin required.');
+     const fy=Number(ctx.body.fy),action=str(ctx.body.action),reason=reasonOf(ctx.body,15);
+     if(!['delete','align'].includes(action)||ctx.body.confirm!==(action==='delete'?'DELETE FY '+fy:'ALIGN FY '+fy))throw new HttpError(400,'Confirm the exact financial year and action.');
+     return withLock(ctx.orgId,'calendar_reset_'+e.le.id,async()=>{
+      const [ent,years]=await Promise.all([entityOf(ctx.orgId,e.le.id),yearsOf(ctx.orgId,e.le.id)]);
+      const y=years.find(x=>x.fy===fy);if(!y||!y.doc.updateTime)throw new HttpError(404,'Financial year not found.');
+      if(y.doc.data.lastPostingAt||y.doc.data.yearEndJournal||y.doc.data.budgetDraftTouchedAt)throw new HttpError(409,'Year has financial posting evidence. It cannot be reset.');
+      const dependencies=await yearDependencies(ctx.orgId,e.le.id,fy);
+      if(dependencies.length)throw new HttpError(409,'Resolve dependent records before resetting: '+dependencies.join('; '));
+      if(action==='delete'&&y.status!=='draft'&&years.some(x=>x.fy>fy&&x.status!=='draft'))throw new HttpError(409,'Delete later initialized years first to preserve continuity.');
+      const at=nowIso(),root=P(ctx.orgId);
+      let change:Write={path:root.year(e.le.id,fy),delete:true,updateTime:y.doc.updateTime};
+      if(action==='align'){
+       if(y.status==='draft'||!ent.settings)throw new HttpError(409,'Initialize a draft using the approved default rule instead.');
+       const built=defaultYearPreview(years,fy,ent.settings),library=ruleLibrary(ent.doc?.data.calendarRuleLibrary,ent.settings);
+       const rule=library.rules.find(r=>r.id===library.defaultId)!;
+       const fields={...built,calendarType:ent.settings.calendarType,calendarRuleId:rule.id,calendarRuleVersion:rule.version,settingsVersion:ent.settingsVersion,status:'active',updatedAt:at};
+       change={path:root.year(e.le.id,fy),fields:fields as unknown as Obj,mask:Object.keys(fields),updateTime:y.doc.updateTime};
+      }
+      bypass(ctx,'finance.calendar.test_'+action);
+      await commit([change,{path:root.root+'/fin_calendar_reset_audit/'+hashKey(e.le.id+'|'+fy+'|'+at+'|'+ctx.uid),exists:false,fields:{leId:e.le.id,fy,action,reason,at,by:ctx.uid,byName:nameOf(ctx.me),priority:'high',testOverride:true,previous:y.doc.data}}]);
+      await record(ctx,'org.fin.calendar.year.'+action,e.le.code+' FY '+fy,reason);
+      return {ok:true};
+     });
+    })],
     'POST /api/org/fin/calendar/year/add': [
         fin('org.fin.calendar.year.add', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);

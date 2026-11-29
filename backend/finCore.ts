@@ -365,6 +365,7 @@ export interface Period {
     weeks: number | null;
     status: string;
     history: Obj[];
+    budgetEnabled?:boolean;
 }
 const DAY = 86_400_000;
 const isoOf = (t: number) => new Date(t).toISOString().slice(0, 10);

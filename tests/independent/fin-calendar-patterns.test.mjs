@@ -71,3 +71,14 @@ test('named calendar rules preserve one default and legacy approved configuratio
  assert.equal(active.defaultId,r.id);assert.equal(active.rules.length,2);
  assert.equal(initial.rules.length,1);
 });
+
+import {sameCalendarPeriods,budgetPeriodEnabled,budgetYearEnabled} from '../../backend/calendarYearControls.ts';
+test('calendar comparison catches shifted dates; budget eligibility is independent of posting',()=>{
+ const p={no:1,start:'2027-01-01',end:'2027-01-31',special:false,weeks:null};
+ assert.equal(sameCalendarPeriods([p],[{...p}]),true);
+ assert.equal(sameCalendarPeriods([p],[{...p,end:'2027-01-30'}]),false);
+ assert.equal(budgetPeriodEnabled(p),true);
+ assert.equal(budgetPeriodEnabled({...p,budgetEnabled:false}),false);
+ assert.equal(budgetPeriodEnabled({...p,special:true}),false);
+ assert.equal(budgetYearEnabled({budgetEnabled:false}),false);
+});
