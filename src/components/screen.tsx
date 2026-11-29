@@ -219,7 +219,7 @@ export function ConfirmSheet({
                         </label>
                     )}
                     {error && (
-                        <p role='alert' className='rounded-lg bg-red-500/10 p-3 text-sm text-red-300'>
+                        <p role='alert' className='mems-error rounded-lg p-3 text-sm'>
                             {error}
                         </p>
                     )}

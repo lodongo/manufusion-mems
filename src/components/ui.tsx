@@ -112,7 +112,7 @@ export { default as SelectField } from './SearchableSelect';
 export type AlertTone = 'error' | 'info' | 'success' | 'warn';
 
 const ALERT_STYLES: Record<AlertTone, string> = {
-    error: 'border border-red-300 bg-red-100 text-red-950',
+    error: 'mems-error',
     info: 'border border-sky-300 bg-sky-100 text-sky-950',
     success: 'border border-emerald-300 bg-emerald-100 text-emerald-950',
     warn: 'mems-warning',

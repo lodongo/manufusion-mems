@@ -7,6 +7,7 @@ import {bypass,testModeEnvironmentAllowed} from './testModeCore';
 import {financeTestOverride} from './finCore';
 import {ruleLibrary,updateRule,calendarConfig} from './calendarRules';
 import {sameCalendarPeriods,budgetPeriodEnabled,budgetYearEnabled} from './calendarYearControls';
+import {forceDeletableCalendarRecord,calendarDependencyFingerprint} from './calendarResetDependencies';
 import {legacyGlIssues} from './legacyGlCleanup';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
@@ -343,9 +344,9 @@ async function yearDependencies(org:string,le:string,fy:number){
    const n=Number(x.fy??p.fy);
    return n===fy||((label==='GL budget drafts'||label==='GL budget draft history')&&n===fy+1);
   });
-  return matching.length?label+': '+matching.length:'';
+  return matching.map(d=>({category:label,path:path+'/'+d.id,id:d.id,version:d.updateTime??'',data:d.data,title:str(d.data.title||d.data.kind||d.data.glCode||d.data.sourceKey)||label,fy:Number(d.data.fy??o(d.data.payload).fy)||fy,period:Number(d.data.no??d.data.period??o(d.data.payload).no)||null,status:str(d.data.status),at:str(d.data.at||d.data.updatedAt||d.data.createdAt),byName:str(d.data.byName||d.data.makerName),forceDeletable:!!d.updateTime&&forceDeletableCalendarRecord(label,d.data)}));
  }));
- return found.filter(Boolean);
+ return found.flat();
 }
 registerHandler('calendar.budget', {
  label:'Financial year budgeting eligibility',approvePerm:'FIN.calendar.approve',
@@ -820,17 +821,38 @@ export const finRoutes = {
      if(no&&!y.periods.some(p=>p.no===no&&!p.special&&p.status==='future'))throw new HttpError(409,'Choose a future ordinary period.');
      return createRequest(ctx,{leId:e.le.id,type:'calendar.budget',title:'FY '+fy+' budgeting eligibility',summary:(no?'Period '+no:'Entire year')+' — '+(enabled?'enable':'disable')+' budgeting',payload:{fy,no,enabled,yearVersion:y.doc.updateTime},reason:reasonOf(ctx.body),scopeKey:'budget_calendar_'+e.le.id+'_'+fy});
     })],
+    'POST /api/org/fin/calendar/year/dependencies': [fin('org.fin.calendar.year.dependencies',async ctx=>{
+     const e=await env(ctx,ctx.body.leId);need(ctx,e,'FIN.calendar.manage','Review financial year deletion');
+     if(!financeTestOverride(ctx))throw new HttpError(403,'Active development Test Mode Super Admin required.');
+     const fy=Number(ctx.body.fy),years=await yearsOf(ctx.orgId,e.le.id),y=years.find(x=>x.fy===fy);
+     if(!y||!y.doc.updateTime)throw new HttpError(404,'Financial year not found.');
+     const deps=await yearDependencies(ctx.orgId,e.le.id,fy);
+     const blockers:string[]=[];
+     if(y.doc.data.lastPostingAt||y.doc.data.yearEndJournal)blockers.push('Year has posting evidence; reconcile and reverse linked operational postings before deletion.');
+     const later=years.filter(x=>x.fy>fy&&x.status!=='draft');
+     if(y.status!=='draft'&&later.length)blockers.push('Delete later initialized years first: '+later.map(x=>'FY '+x.fy).join(', '));
+     if(deps.some(d=>!d.forceDeletable))blockers.push('Some dependent records require separate resolution (posted records, approved budgets or pending requests).');
+     if(deps.length>230)blockers.push('Too many records for one atomic deletion (maximum 230).');
+     return {records:deps.map(({data,path,version,...d})=>d),blockers,token:hashKey(JSON.stringify([y.doc.updateTime,calendarDependencyFingerprint(deps)])),canForce:deps.length>0&&!blockers.length};
+    })],
     'POST /api/org/fin/calendar/year/reset': [fin('org.fin.calendar.year.reset',async ctx=>{
      const e=await env(ctx,ctx.body.leId);need(ctx,e,'FIN.calendar.manage','Reset financial year');
      if(!financeTestOverride(ctx))throw new HttpError(403,'Active development Test Mode Super Admin required.');
      const fy=Number(ctx.body.fy),action=str(ctx.body.action),reason=reasonOf(ctx.body,15);
-     if(!['delete','align'].includes(action)||ctx.body.confirm!==(action==='delete'?'DELETE FY '+fy:'ALIGN FY '+fy))throw new HttpError(400,'Confirm the exact financial year and action.');
+     const force=action==='delete'&&ctx.body.force===true;
+     if(!['delete','align'].includes(action)||ctx.body.confirm!==(force?'FORCE DELETE FY '+fy:action==='delete'?'DELETE FY '+fy:'ALIGN FY '+fy))throw new HttpError(400,'Confirm the exact financial year and action.');
      return withLock(ctx.orgId,'calendar_reset_'+e.le.id,async()=>{
       const [ent,years]=await Promise.all([entityOf(ctx.orgId,e.le.id),yearsOf(ctx.orgId,e.le.id)]);
       const y=years.find(x=>x.fy===fy);if(!y||!y.doc.updateTime)throw new HttpError(404,'Financial year not found.');
-      if(y.doc.data.lastPostingAt||y.doc.data.yearEndJournal||y.doc.data.budgetDraftTouchedAt)throw new HttpError(409,'Year has financial posting evidence. It cannot be reset.');
+      if(y.doc.data.lastPostingAt||y.doc.data.yearEndJournal)throw new HttpError(409,'Year has financial posting evidence. It cannot be reset.');
       const dependencies=await yearDependencies(ctx.orgId,e.le.id,fy);
-      if(dependencies.length)throw new HttpError(409,'Resolve dependent records before resetting: '+dependencies.join('; '));
+      if(force){
+       const token=hashKey(JSON.stringify([y.doc.updateTime,calendarDependencyFingerprint(dependencies)]));
+       if(ctx.body.dependencyToken!==token)throw new HttpError(409,'Records changed since preview. Refresh the dependency list and confirm again.');
+       if(dependencies.some(d=>!d.forceDeletable))throw new HttpError(409,'Some records cannot be force-deleted. Resolve posted records, approved budgets and pending requests first.');
+       if(dependencies.length>230)throw new HttpError(409,'Too many dependent records for atomic deletion.');
+      }else if(dependencies.length)throw new HttpError(409,'Dependent records exist. Review the dependency list and use Force delete where eligible.');
+      if(action==='align'&&y.doc.data.budgetDraftTouchedAt)throw new HttpError(409,'Year was used for budget preparation. Delete and recreate the unused test year instead.');
       if(action==='delete'&&y.status!=='draft'&&years.some(x=>x.fy>fy&&x.status!=='draft'))throw new HttpError(409,'Delete later initialized years first to preserve continuity.');
       const at=nowIso(),root=P(ctx.orgId);
       let change:Write={path:root.year(e.le.id,fy),delete:true,updateTime:y.doc.updateTime};
@@ -841,10 +863,16 @@ export const finRoutes = {
        const fields={...built,calendarType:ent.settings.calendarType,calendarRuleId:rule.id,calendarRuleVersion:rule.version,settingsVersion:ent.settingsVersion,status:'active',updatedAt:at};
        change={path:root.year(e.le.id,fy),fields:fields as unknown as Obj,mask:Object.keys(fields),updateTime:y.doc.updateTime};
       }
-      bypass(ctx,'finance.calendar.test_'+action);
-      await commit([change,{path:root.root+'/fin_calendar_reset_audit/'+hashKey(e.le.id+'|'+fy+'|'+at+'|'+ctx.uid),exists:false,fields:{leId:e.le.id,fy,action,reason,at,by:ctx.uid,byName:nameOf(ctx.me),priority:'high',testOverride:true,previous:y.doc.data}}]);
-      await record(ctx,'org.fin.calendar.year.'+action,e.le.code+' FY '+fy,reason);
-      return {ok:true};
+      bypass(ctx,'finance.calendar.test_'+(force?'force_delete':action));
+      const auditId=hashKey(e.le.id+'|'+fy+'|'+at+'|'+ctx.uid);
+      const auditPath=root.root+'/fin_calendar_reset_audit/'+auditId;
+      const related:Write[]=force?dependencies.flatMap(d=>[
+       {path:d.path,delete:true,updateTime:d.version},
+       {path:auditPath+'/records/'+hashKey(d.path),exists:false,fields:{category:d.category,id:d.id,originalPath:d.path,previous:d.data}}
+      ]):[];
+      await commit([change,{path:auditPath,exists:false,fields:{leId:e.le.id,fy,action:force?'force_delete':action,reason,at,by:ctx.uid,byName:nameOf(ctx.me),priority:'high',testOverride:true,previous:y.doc.data,deletedRecords:force?dependencies.map(d=>({category:d.category,id:d.id})):[]}},...related]);
+      await record(ctx,'org.fin.calendar.year.'+(force?'force_delete':action),e.le.code+' FY '+fy,reason);
+      return {ok:true,deletedRecords:force?dependencies.length:0};
      });
     })],
     'POST /api/org/fin/calendar/year/add': [

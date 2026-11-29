@@ -329,3 +329,10 @@ body {
 .mems-warning .mems-warning-link:focus-visible {
  outline: 2px solid rgb(var(--c-brand)); outline-offset: 2px;
 }
+
+/* Matched error surface and foreground, independent of theme utility remapping. */
+.mems-error {
+ background-color: rgb(var(--c-error-bg, 254 226 226)) !important;
+ color: rgb(var(--c-error-ink, 69 10 10)) !important;
+ border: 1px solid rgb(var(--c-error-line, 185 28 28)) !important;
+}

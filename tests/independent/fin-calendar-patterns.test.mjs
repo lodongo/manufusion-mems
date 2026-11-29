@@ -82,3 +82,15 @@ test('calendar comparison catches shifted dates; budget eligibility is independe
  assert.equal(budgetPeriodEnabled({...p,special:true}),false);
  assert.equal(budgetYearEnabled({budgetEnabled:false}),false);
 });
+
+import {forceDeletableCalendarRecord,calendarDependencyFingerprint} from '../../backend/calendarResetDependencies.ts';
+test('calendar force deletion allows unposted routines and drafts only',()=>{
+ assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'trial_balance'}),true);
+ assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'inventory',status:'differences'}),true);
+ assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'inventory',status:'adjusted'}),false);
+ assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'inventory',journalId:'J1'}),false);
+ assert.equal(forceDeletableCalendarRecord('GL budget drafts',{status:'draft'}),true);
+ assert.equal(forceDeletableCalendarRecord('Approved budgets',{status:'approved'}),false);
+ assert.equal(forceDeletableCalendarRecord('Journals',{}),false);
+ assert.notEqual(calendarDependencyFingerprint([{path:'p',version:'1'}]),calendarDependencyFingerprint([{path:'p',version:'2'}]));
+});

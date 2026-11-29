@@ -378,7 +378,7 @@ export const finLedgerRoutes = {
             if (ctx.body.save === true) {
                 need(ctx, e, 'FIN.close.run', 'Recording the trial balance for period-end');
                 runId = `TB_${e.le.id}_${year.fy}_${no}_${Date.now()}`;
-                await writeDoc(P(ctx.orgId).run(runId), { key: `${e.le.id}_${year.fy}_${no}`, kind: 'trial_balance', leId: e.le.id, fy: year.fy, no, balanced: tb.balanced, totals: { open: tb.totals.open / 100, dr: tb.totals.dr / 100, cr: tb.totals.cr / 100, close: tb.totals.close / 100 }, at: nowIso(), by: ctx.uid, byName: nameOf(ctx.me) } as unknown as Fields);
+                await commit([{path:P(ctx.orgId).year(e.le.id,year.fy),fields:{lastRoutineAt:nowIso()},mask:['lastRoutineAt'],updateTime:year.doc.updateTime},{path:P(ctx.orgId).run(runId),exists:false,fields:{ key: `${e.le.id}_${year.fy}_${no}`, kind: 'trial_balance', leId: e.le.id, fy: year.fy, no, balanced: tb.balanced, totals: { open: tb.totals.open / 100, dr: tb.totals.dr / 100, cr: tb.totals.cr / 100, close: tb.totals.close / 100 }, at: nowIso(), by: ctx.uid, byName: nameOf(ctx.me) } as unknown as Obj}]);
                 await record(ctx, 'org.fin.close.tb', `${e.le.code} ${year.label} ${p.name}`, tb.balanced ? 'Balanced' : 'NOT balanced');
             }
             return {
@@ -445,7 +445,7 @@ export const finLedgerRoutes = {
             }
             const grirOpen = Array.from(grir.values()).filter((x) => x.amount !== 0).map((x) => ({ po: x.po, amount: x.amount / 100, since: x.first, ageDays: Math.max(0, Math.floor((Date.parse(p.end) - Date.parse(x.first)) / 86_400_000)) }));
             const runId = `RC_${e.le.id}_${year.fy}_${no}_${Date.now()}`;
-            await writeDoc(P(ctx.orgId).run(runId), { key: `${e.le.id}_${year.fy}_${no}`, kind: 'inventory', leId: e.le.id, fy: year.fy, no, clean: cmp.clean, status: cmp.clean ? 'clean' : 'differences', lines: cmp.lines as unknown as Fields[keyof Fields], grir: grirOpen as unknown as Fields[keyof Fields], at: nowIso(), by: ctx.uid, byName: nameOf(ctx.me) } as unknown as Fields);
+            await commit([{path:P(ctx.orgId).year(e.le.id,year.fy),fields:{lastRoutineAt:nowIso()},mask:['lastRoutineAt'],updateTime:year.doc.updateTime},{path:P(ctx.orgId).run(runId),exists:false,fields:{ key: `${e.le.id}_${year.fy}_${no}`, kind: 'inventory', leId: e.le.id, fy: year.fy, no, clean: cmp.clean, status: cmp.clean ? 'clean' : 'differences', lines: cmp.lines as unknown as Fields[keyof Fields], grir: grirOpen as unknown as Fields[keyof Fields], at: nowIso(), by: ctx.uid, byName: nameOf(ctx.me) } as unknown as Obj}]);
             await record(ctx, 'org.fin.close.recon', `${e.le.code} ${year.label} ${p.name}`, cmp.clean ? 'Inventory agrees with the ledger' : `${cmp.lines.filter((l) => l.diff !== 0).length} difference(s)`);
             return { runId, ...cmp, grir: grirOpen };
         }),
