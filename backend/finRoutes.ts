@@ -40,6 +40,7 @@ import {
     commit,
     createRequest,
     entityOf,
+    hashKey,
     isSuper,
     leOf,
     mappingOf,
