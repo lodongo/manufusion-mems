@@ -10,3 +10,10 @@ export async function standardCostContext(){
     return (purchase:Record<string,unknown>|undefined,stockUom:string,currency:string)=>
         procurementStandardCost(purchase,stockUom,currency,rates,units.length?units:undefined);
 }
+
+// Scope currency to the legal entity rather than mixing warehouse prices in different currencies.
+export async function standardCostCurrency(orgId:string,nodeId:string,fallback=''){
+    const fin=await import('./finCore');
+    const le=fin.leOf(await fin.unitsOf(orgId),nodeId);
+    return (le?((await fin.entityOf(orgId,le.id)).functionalCurrency||str(le.attributes.currencyCode)||fallback):fallback).toUpperCase();
+}

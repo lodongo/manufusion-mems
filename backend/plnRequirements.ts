@@ -25,7 +25,7 @@ import { nextOrgCounter } from './positions';
 import { asInput, needAt, objs, planningSetup, sites, skuMasters, supplyMasters, today } from './plnPlanning';
 import { skuUnitConversion } from './mfgSkuModel';
 import { PROCUREMENT_UNITS } from './procurementUnits';
-import { standardCostContext } from './materialStandardCost';
+import { standardCostContext, standardCostCurrency } from './materialStandardCost';
 import {
     REQ_NEXT, REQ_PERMISSION, REQ_STEPS, explodeRequirements, firmedLinesOf, readRequirementLines, reqTransitionCheck, reviewPush,
     type Explosion, type FirmedLine, type MaterialPositionU, type ReqAction, type ReqActors, type ReqStatus, type RequirementLine,
@@ -231,7 +231,7 @@ async function workBack(ctx: OrgContext, set: ReqSet) {
         }
     };
     lines.forEach((l) => walk(l.skuId, 0));
-    const positions = await positionsOf(ctx.orgId, [...keys.values()], str(ctx.org.data.currencyCode));
+    const positions = await positionsOf(ctx.orgId, [...keys.values()], await standardCostCurrency(ctx.orgId,set.siteId,str(ctx.org.data.currencyCode)));
     const result = explodeRequirements({
         lines, skus, today: date, convert: skuUnitConversion,
         bomOf: m.bomOf, unitOf: m.unitOf, materialOf: (id, wh) => positions.get(`${id}|${wh}`) ?? null,

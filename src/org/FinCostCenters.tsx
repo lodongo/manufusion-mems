@@ -209,6 +209,7 @@ function Stock({ le, ccId, onDone,materialId }: { le: Entity; ccId: string; onDo
                     height='h-72'
                 />
             </Card>
+            {items.some(i=>i.standardValue===null)&&<Alert tone='info'>Standard totals exclude materials with missing price, unit or currency conversion. Posted values are shown separately.</Alert>}
             {gaps.length > 0 && (
                 <Card title='Value stock that has no cost yet' tone='warn'>
                     <p className='text-xs text-soft'>Opening stock uses the Unit Price in Procurement Information, normalized to the stock unit and {le.functionalCurrency}. No duplicate cost entry. The valuation is posted (Dr inventory, Cr opening balance) only after approval.</p>

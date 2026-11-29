@@ -12,7 +12,7 @@ import {METHODS as REPLENISHMENT_METHODS,factorsOf,methodOf,routeFor} from './re
 import {stockMasterItems,warehouseRestrictionMaster} from './stockMasters';
 import {SEGREGATED_RESTRICTIONS,binningBlock,effectiveRestriction,locationBlock,restrictionCodesOf} from './restrictionRules';
 import {materialPhotos,vendorsForMaterial} from './materialMedia';
-import {unitPricePerStockUnit,convertStockCurrency,inventoryNumericField} from './inventoryValuation';
+import {unitPricePerStockUnit,procurementStandardCost,inventoryNumericField} from './inventoryValuation';
 import {summarizeInventoryDashboard, type DashboardStockItem} from './inventoryDashboardSummary';
 // Numeric replenishment strategy parameters and their allowed ranges (material and warehouse, Inventory section).
 const REPLENISHMENT_LIMITS:Record<string,{min:number;max:number;integer?:boolean;message:string}>={
@@ -1501,7 +1501,7 @@ async function inventoryOnHandSnapshot(ctx: OrgContext) {
                 // to the legal-entity currency. Preserve that same interpretation.
                 const priceCurrency=(str(purchase?.priceCurrency)||localCurrency).toUpperCase();
                 const unitCost=unitPrice!==null?unitPricePerStockUnit(unitPrice,priceUom,stockUom,configuredUnits):null;
-                const unitCostLocal=unitCost!==null?convertStockCurrency(unitCost,priceCurrency,localCurrency,rates):null;
+                const unitCostLocal=procurementStandardCost(purchase,stockUom,localCurrency,rates,configuredUnits);
                 const netStockValue=ready&&net!==null&&unitCostLocal!==null?net*unitCostLocal:null;
                 const valuationReason=!ready?'Stock journal must be posted and reconciled':
                     unitPrice===null?'Set Unit Price in Procurement Information':

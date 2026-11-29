@@ -30,6 +30,7 @@ import { HttpError, deleteDoc, fieldEq, fieldIn, getDoc, isObj, listDocs, nowIso
 import { audit } from './audit';
 import { onMaterialChanges, type MaterialChange } from './changeTracker';
 import { materialIn } from './finCore';
+import {standardCostContext,standardCostCurrency} from './materialStandardCost';
 import { hasPerm, orgRoute, type OrgContext } from './guards';
 import { allowedNodeIds, nextOrgCounter } from './positions';
 import { PROCUREMENT_UNITS } from './procurementUnits';
@@ -279,6 +280,8 @@ export async function planMaterial(orgId: string, materialId: string, warehouseI
         }
 
         const params = paramsOf(i, proc?.data ?? {});
+        const [resolveCost,currency]=await Promise.all([standardCostContext(),standardCostCurrency(orgId,warehouseId,str(org.data.currencyCode)||str(org.data.localCurrency))]);
+        params.unitPrice=resolveCost(proc?.data,str(material.data.uom),currency);
         const channel = routeFor(str(i.stockOwnership), str(i.supplyArrangement), method);
         if (channel.kind === 'blocked') {
             if (await closeAll(`Replenishment: ${channel.reason}`)) return finish('cancelled', channel.reason, {}, openId);
