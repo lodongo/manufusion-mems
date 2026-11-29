@@ -8,8 +8,9 @@ import { useConfirm } from '../components/screen';
 import { Card, FIN_API, FinScreen, Facts, Pending, Pill, go, useEntity, type Entity } from './finKit';
 
 import { FinancialYearSetup } from './FinCalendar';
+import OpeningBalanceSetup from './OpeningBalanceSetup';
 
-type Section = 'status' | 'issues' | 'calendar' | 'years' | 'authority' | 'roles';
+type Section = 'status' | 'issues' | 'calendar' | 'years' | 'opening' | 'authority' | 'roles';
 
 // Finance setup of a legal entity: the financial calendar rules every year is generated from (calendar type such as
 // 4-4-5, first month of the year, last day of the week, how the year end is fixed), the year-end adjustment period,
@@ -53,7 +54,7 @@ interface SetupData {
 }
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-function Body({ le, onEntityChange, section,rule }: { le: Entity; onEntityChange: () => void; section: Exclude<Section, 'roles' | 'years'>;rule?:string }) {
+function Body({ le, onEntityChange, section,rule }: { le: Entity; onEntityChange: () => void; section: Exclude<Section, 'roles' | 'years' | 'opening'>;rule?:string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<SetupData>(`${FIN_API}/setup/get`, { leId: le.id }), [le.id]);
     const [s, setS] = useState<Settings | null>(null);
     const [customText,setCustomText] = useState('');
@@ -395,19 +396,19 @@ function RolesRules() {
 
 export default function FinSetup({tab,rule}:{tab?:string;rule?:string}) {
     const ent = useEntity();
-    const [section, setSection] = useState<Section>(tab==='issues'||tab==='calendar'||tab==='years'||tab==='authority'||tab==='roles'?tab:'status');
-    useEffect(()=>{setSection(tab==='issues'||tab==='calendar'||tab==='years'||tab==='authority'||tab==='roles'?tab:'status')},[tab]);
+    const [section, setSection] = useState<Section>(tab==='issues'||tab==='calendar'||tab==='years'||tab==='opening'||tab==='authority'||tab==='roles'?tab:'status');
+    useEffect(()=>{setSection(tab==='issues'||tab==='calendar'||tab==='years'||tab==='opening'||tab==='authority'||tab==='roles'?tab:'status')},[tab]);
     return (
         <FinScreen
             title={tab==='calendar'&&rule?'Calendar rule':'Finance setup'}
             subtitle='Go-live, calendar rules, chart of authority and roles'
             onBack={() => go(tab==='calendar'&&rule?'fin_setup/calendar':'module/FIN')}
             entityState={ent}
-            nav={[{ value: 'status', label: 'Status and go-live', icon: Activity }, { value: 'issues', label: 'Pending issues', icon: ScrollText }, { value: 'calendar', label: 'Calendar rules', icon: CalendarCheck }, { value: 'years', label: 'Financial year setup', icon: CalendarDays }, { value: 'authority', label: 'Chart of authority', icon: Coins }, { value: 'roles', label: 'Roles and rules', icon: ScrollText }]}
+            nav={[{ value: 'status', label: 'Status and go-live', icon: Activity }, { value: 'issues', label: 'Pending issues', icon: ScrollText }, { value: 'calendar', label: 'Calendar rules', icon: CalendarCheck }, { value: 'years', label: 'Financial year setup', icon: CalendarDays }, { value: 'opening', label: 'Opening balance management', icon: Coins }, { value: 'authority', label: 'Chart of authority', icon: Coins }, { value: 'roles', label: 'Roles and rules', icon: ScrollText }]}
             navValue={section}
             onNav={(v)=>{setSection(v);go(v==='status'?'fin_setup':'fin_setup/'+v)}}
         >
-            {(le) => (section === 'roles' ? <RolesRules /> : section === 'years' ? <FinancialYearSetup key={le.id} le={le}/> : <Body le={le} onEntityChange={ent.reload} section={section} rule={rule} />)}
+            {(le) => (section === 'roles' ? <RolesRules /> : section === 'years' ? <FinancialYearSetup key={le.id} le={le}/> : section==='opening'?<OpeningBalanceSetup key={le.id} le={le}/>: <Body le={le} onEntityChange={ent.reload} section={section} rule={rule} />)}
         </FinScreen>
     );
 }
