@@ -7,7 +7,7 @@ import {bypass,testModeEnvironmentAllowed} from './testModeCore';
 import {financeTestOverride} from './finCore';
 import {ruleLibrary,updateRule,calendarConfig} from './calendarRules';
 import {sameCalendarPeriods,budgetPeriodEnabled,budgetYearEnabled} from './calendarYearControls';
-import {normalizedPeriodSelection} from './calendarPeriodSelection';
+import {normalizedPeriodSelection,sequentialCloseReadiness} from './calendarPeriodSelection';
 import {financeLocalDate,requestedPeriodStatus} from './calendarLifecycle';
 import {advanceFinancePeriods} from './finCore';
 import {forceDeletableCalendarRecord,calendarDependencyFingerprint,forceDeleteYearReview} from './calendarResetDependencies';
@@ -185,7 +185,12 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
             const recon = runs.filter((r) => str(r.data.kind) === 'inventory').sort((a, b) => str(b.data.at).localeCompare(str(a.data.at)))[0];
             if (!recon) out.push(`${p.name}: Inventory reconciliation has not been recorded by close preparation.`);
             else if(laterStock&&recon.data.valuationBasis!=='period_end_reconstructed')out.push(p.name+': refresh period-end stock valuation through close preparation.');
-            else if (recon.data.clean !== true && str(recon.data.status) !== 'adjusted') out.push(`${p.name}: the inventory reconciliation found differences that are not yet adjusted (${recon.id}).`);
+            else if (recon.data.clean !== true && str(recon.data.status) !== 'adjusted') {
+                const lines=objs(recon.data.lines).filter(l=>Number(l.diff)!==0);
+                const gross=lines.reduce((sum,l)=>sum+Math.abs(Number(l.diff)||0),0);
+                const detail=lines.slice(0,3).map(l=>`${str(l.ccCode)||str(l.ccId)} / ${str(l.glCode)}: ledger ${Number(l.ledger)}, stock ${Number(l.stock)}, difference ${Number(l.diff)}`).join('; ');
+                out.push(`${p.name}: inventory reconciliation found ${lines.length} unresolved difference(s), gross ${gross.toFixed(2)} in functional currency. ${detail}${lines.length>3?'; see all differences in period checks.':''}`);
+            }
             const tb = runs.filter((r) => str(r.data.kind) === 'trial_balance').sort((a, b) => str(b.data.at).localeCompare(str(a.data.at)))[0];
             if (!tb) out.push(`${p.name}: Trial balance has not been recorded by close preparation.`);
             else if (tb.data.balanced !== true) out.push(`${p.name}: the last trial balance did not balance.`);
@@ -957,11 +962,17 @@ export const finRoutes = {
         let nos:number[];try{nos=normalizedPeriodSelection(ctx.body.nos)}catch(e){throw new HttpError(400,(e as Error).message)}
         const years=await yearsOf(ctx.orgId,e.le.id),y=years.find(x=>x.fy===fy);
         if(!y||y.status==='draft')throw new HttpError(409,'The financial year is not initialized.');
+        if(to==='closed'){
+            const result=await sequentialCloseReadiness(nos,async(no,prefix)=>{
+                const routines=await (await import('./finLedger')).preparePeriodCloseRoutines(ctx,e.le.id,fy,[no]);
+                const issues=await periodProblems(ctx.orgId,e.le.id,await yearsOf(ctx.orgId,e.le.id),fy,prefix,to);
+                return [...(routines[no]??[]),...issues];
+            });
+            return {...result,periods:result.periods.map(p=>({...p,name:y.periods.find(x=>x.no===p.no)?.name??'Period '+p.no}))};
+        }
         const byPeriod:Record<number,string[]>={};
-        const routines=to==='closed'?await (await import('./finLedger')).preparePeriodCloseRoutines(ctx,e.le.id,fy,nos):{};
-        const refreshed=to==='closed'?await yearsOf(ctx.orgId,e.le.id):years;
-        const problems=await periodProblems(ctx.orgId,e.le.id,refreshed,fy,nos,to,byPeriod);
-        return {ready:!problems.length&&!Object.keys(routines).length,periods:nos.map(no=>({no,name:y.periods.find(p=>p.no===no)?.name??'Period '+no,problems:[...(routines[no]??[]),...(byPeriod[no]??[])]}))};
+        const problems=await periodProblems(ctx.orgId,e.le.id,years,fy,nos,to,byPeriod);
+        return {ready:!problems.length,periods:nos.map(no=>({no,name:y.periods.find(p=>p.no===no)?.name??'Period '+no,problems:byPeriod[no]??[]}))};
     })],
     'POST /api/org/fin/calendar/period/status': [
         fin('org.fin.calendar.period.status', async (ctx) => {
@@ -991,14 +1002,22 @@ export const finRoutes = {
             if (!['open', 'reopen', 'closed', 'locked'].includes(to)) throw new HttpError(400, 'Unknown period status.');
             need(ctx, e, ['open','reopen'].includes(to) ? 'FIN.calendar.manage' : 'FIN.close.run', to === 'open' ? 'Opening periods' : 'Closing or locking periods');
             const reason = reasonOf(ctx.body);
-            const routines=to==='closed'?await (await import('./finLedger')).preparePeriodCloseRoutines(ctx,e.le.id,fy,nos):{};
-            const refreshed=to==='closed'?await yearsOf(ctx.orgId,e.le.id):years;
             const byPeriod:Record<number,string[]>={};
-            const problems = [...Object.entries(routines).flatMap(([no,issues])=>issues.map(issue=>'P'+no+': '+issue)),...await periodProblems(ctx.orgId,e.le.id,refreshed,fy,nos,to,byPeriod)];
+            const readiness=to==='closed'?await sequentialCloseReadiness(nos,async(no,prefix)=>{
+                const routines=await (await import('./finLedger')).preparePeriodCloseRoutines(ctx,e.le.id,fy,[no]);
+                const issues=await periodProblems(ctx.orgId,e.le.id,await yearsOf(ctx.orgId,e.le.id),fy,prefix,to);
+                return [...(routines[no]??[]),...issues];
+            }):null;
+            const problems=readiness?readiness.periods.flatMap(p=>p.problems):await periodProblems(ctx.orgId,e.le.id,years,fy,nos,to,byPeriod);
             if (problems.length) {
-                // The calendar workspace can display actionable readiness without trapping the user in a confirmation dialog.
-                if(ctx.body.returnReadiness===true)return {ready:false,periods:nos.map(no=>({no,name:y.periods.find(p=>p.no===no)?.name??'Period '+no,problems:[...(routines[no]??[]),...(byPeriod[no]??[])]}))};
+                const rows=readiness?.periods??nos.map(no=>({no,problems:byPeriod[no]??[]}));
+                if(ctx.body.returnReadiness===true)return {ready:false,periods:rows.map(p=>({...p,name:y.periods.find(x=>x.no===p.no)?.name??'Period '+p.no}))};
                 throw new HttpError(409, problems.join(' '));
+            }
+            // Revalidate the full selection against fresh records before creating an approval.
+            if(to==='closed'){
+                const finalProblems=await periodProblems(ctx.orgId,e.le.id,await yearsOf(ctx.orgId,e.le.id),fy,nos,to);
+                if(finalProblems.length)throw new HttpError(409,finalProblems.join(' '));
             }
             const names = nos.map((n) => y.periods.find((p) => p.no === n)?.name ?? String(n));
             return createRequest(ctx, { leId: e.le.id, type: ['open','reopen'].includes(to) ? 'period.open' : 'period.close', title: `${e.le.code} ${y.label}: ${to === 'reopen' ? 'reopen to Transitioning' : to === 'open' ? 'open' : to === 'closed' ? 'close' : 'lock'} ${names.join(', ')}`, summary: `${names.join(', ')} to ${to==='reopen'?'Transitioning':PERIOD_STATUS[to]}.`, payload: { fy, nos, to }, reason, scopeKey: `period_${e.le.id}_${fy}` });
