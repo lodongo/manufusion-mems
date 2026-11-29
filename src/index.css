@@ -373,3 +373,11 @@ body {
 .txn-menu-item:hover,.txn-menu-item[aria-pressed=true] {background:rgb(var(--c-page));font-weight:600;}
 .txn-chip {font-size:11px;padding:3px 7px;font-weight:600;}
 .txn-row {border-left:4px solid var(--txn-line)!important;}
+
+/* Financial year list: posting state on the entire card, budget eligibility on its outline. */
+.cal-year-card {border:2px solid rgb(var(--c-line));border-radius:1rem;padding:12px;display:grid;gap:8px;color:rgb(var(--c-ink));background:color-mix(in srgb,rgb(var(--c-panel)) 82%,var(--cal-year-tint));}
+.cal-year-open {--cal-year-tint:#16a34a;}
+.cal-year-closing {--cal-year-tint:#d97706;}
+.cal-year-closed {--cal-year-tint:#6b7280;}
+.cal-year-future {--cal-year-tint:#94a3b8;}
+.cal-year-budgetable {border-color:#2563eb;}

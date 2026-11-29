@@ -145,3 +145,15 @@ test('midnight transition uses legal entity timezone; closing and locked periods
  assert.equal(postingPermitted('closed',true),false);
  assert.equal(requestedPeriodStatus('closed','reopen'),'closing');assert.equal(requestedPeriodStatus('closed','open'),'closing');
 });
+
+import {readFileSync} from 'node:fs';
+test('financial calendar list keeps navigation compact and year setup follows calendar rules',()=>{
+ const cal=readFileSync('src/org/FinCalendar.tsx','utf8'),setup=readFileSync('src/org/FinSetup.tsx','utf8'),css=readFileSync('src/index.css','utf8');
+ const admin=cal.slice(cal.indexOf('export function FinancialYearSetup'),cal.indexOf('export function FinancialYears'));
+ const list=cal.slice(cal.indexOf('export function FinancialYears'),cal.indexOf('// ----- One period'));
+ assert.match(admin,/Current date period/);assert.match(admin,/Add a financial year/);assert.match(admin,/calendar\/year\/add/);assert.match(admin,/data.can.calendar_manage/);
+ assert.doesNotMatch(list,/title='Current date period'|title='Add a financial year'|>Open financial year</);
+ assert.match(list,/aria-label=\{'View financial year '/);assert.match(list,/cal-year-card cal-year-/);assert.match(list,/calendarBudgetDisplay\(y\)\?' cal-year-budgetable'/);
+ assert.match(setup,/Calendar rules', icon: CalendarCheck \}, \{ value: 'years', label: 'Financial year setup'/);
+ assert.match(css,/\.cal-year-budgetable \{border-color:#2563eb/);
+});
