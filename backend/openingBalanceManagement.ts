@@ -26,7 +26,7 @@ export function migrationQuantities(cutoff:string,warehouseId:string,movements:r
  }
  return {opening,posted,uncertain};
 }
-export function openingEligibility(row:{gap:number;standardUnitCost:number|null},openingQtyM:number,postedQtyM:number,uncertain:boolean){
+export function openingEligibility(row:{gap:number;standardUnitCost:number|null},openingQtyM:number,postedQtyM:number,uncertain:boolean):{status:'ready'|'missing'|'valued'|'exception';reason:string}{
  if(row.gap===0)return {status:'valued',reason:''} as const;
  if(row.gap<0)return {status:'exception',reason:'Financial quantity exceeds physical quantity.'} as const;
  if(uncertain||openingQtyM<=0||q(row.gap)!==openingQtyM-postedQtyM)return {status:'exception',reason:'Unvalued quantity is not supported by the go-live migration history.'} as const;
