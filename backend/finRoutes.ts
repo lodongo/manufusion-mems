@@ -208,7 +208,7 @@ registerHandler('setup.save', {
     },
 });
 
-type GoLiveIssue={message:string;path:string;label:string};
+import {readinessDecision,type GoLiveIssue} from './financeGoLiveOverride';
 async function goLiveIssues(ctx: OrgContext, leId: string, units: Map<string, Unit>): Promise<GoLiveIssue[]> {
     const out: GoLiveIssue[] = [];
     const add=(message:string,path:string,label:string)=>out.push({message,path,label});
@@ -228,8 +228,12 @@ async function goLiveIssues(ctx: OrgContext, leId: string, units: Map<string, Un
     else if (at.period.status !== 'open') add(`Today's period (${at.period.name}) is ${PERIOD_STATUS[at.period.status]}; open it first.`,'fin_calendar','Open period in FY '+at.year.fy);
     return out;
 }
-async function goLiveProblems(ctx:OrgContext,leId:string,units:Map<string,Unit>):Promise<string[]>{
- return (await goLiveIssues(ctx,leId,units)).map(x=>x.message);
+async function checkGoLive(ctx:OrgContext,leId:string,units:Map<string,Unit>,payload:Obj,reason:string){
+ const issues=await goLiveIssues(ctx,leId,units);
+ const result=readinessDecision(issues,{requested:payload.overrideReadiness===true,eligible:financeTestOverride(ctx),reason,acceptedPaths:strs(payload.acceptedPaths)});
+ if(result.error)throw new HttpError(409,result.error+' '+issues.map(x=>x.message).join(' '));
+ if(result.deferred.length)bypass(ctx,'finance.go_live.defer_readiness');
+ return result.deferred;
 }
 
 registerHandler('le.status', {
@@ -240,9 +244,9 @@ registerHandler('le.status', {
         const to = str(o(req.payload).to);
         const units = await unitsOf(ctx.orgId);
         const e = await entityOf(ctx.orgId, leId);
+        let deferred:GoLiveIssue[]=[];
         if (to === 'active') {
-            const problems = await goLiveProblems(ctx, leId, units);
-            if (problems.length) throw new HttpError(409, `Cannot go live: ${problems.join(' ')}`);
+            deferred=await checkGoLive(ctx,leId,units,o(req.payload),str(req.reason));
         } else if (to === 'posting_blocked') {
             if (e.status !== 'active') throw new HttpError(409, 'Only a live legal entity can be blocked for posting.');
         } else if (to === 'closed') {
@@ -252,16 +256,19 @@ registerHandler('le.status', {
         } else throw new HttpError(400, 'Unknown status.');
         const at = nowIso();
         const currency = e.functionalCurrency || str(units.get(leId)?.attributes.currencyCode);
+        const override=deferred.length?{at,by:ctx.uid,byName:nameOf(ctx.me),request:str(req.id),reason:str(req.reason),priority:'high',testOverride:true,issues:deferred}:null;
+        const history=[...objs(e.doc?.data.statusHistory), { at, from: e.status, to, by: ctx.uid, byName: nameOf(ctx.me), request: str(req.id),...(override?{testOverride:true,reason:override.reason,issues:deferred}: {}) }];
         await writeDoc(P(ctx.orgId).entity(leId), {
             ...(e.doc?.data ?? {}),
             leId,
             status: to,
             functionalCurrency: currency,
             goLiveAt: e.goLiveAt || (to === 'active' ? at : ''),
-            statusHistory: [...objs(e.doc?.data.statusHistory), { at, from: e.status, to, by: ctx.uid, byName: nameOf(ctx.me), request: str(req.id) }],
+            statusHistory: history,
+            ...(override?{goLiveOverrideHistory:[...objs(e.doc?.data.goLiveOverrideHistory),override]}:{}),
             updatedAt: at,
         } as unknown as Fields);
-        return { status: to };
+        return { status: to, deferredIssues: deferred, testOverride: !!override };
     },
 });
 
@@ -642,8 +649,10 @@ export const finRoutes = {
                 weekdays: WEEKDAYS,
                 levels: authority.levels.map((l) => ({ code: l.code, title: l.title, mapped: !!l.positionCode })),
                 statuses: LE_STATUS,
-                goLiveProblems: ent.status === 'active' ? [] : problems.map(p=>p.message),
-                goLiveIssues: ent.status === 'active' ? [] : problems,
+                goLiveProblems: problems.map(p=>p.message),
+                goLiveIssues: problems,
+                canOverrideReadiness: financeTestOverride(ctx)&&may(ctx,e,'FIN.setup.manage')&&!problems.some(p=>p.path==='hr/HR04'),
+                goLiveOverrideHistory: objs(ent.doc?.data.goLiveOverrideHistory),
                 pending,
                 can: flags(ctx, e),
             };
@@ -675,11 +684,9 @@ export const finRoutes = {
             const to = str(ctx.body.to);
             if (!['active', 'posting_blocked', 'closed'].includes(to)) throw new HttpError(400, 'Choose the new status.');
             const reason = reasonOf(ctx.body, 15);
-            if (to === 'active') {
-                const problems = await goLiveProblems(ctx, e.le.id, e.units);
-                if (problems.length) throw new HttpError(409, `Not ready to go live: ${problems.join(' ')}`);
-            }
-            return createRequest(ctx, { leId: e.le.id, type: 'le.status', title: `${e.le.code}: ${LE_STATUS[to]}`, summary: `Change the finance status of ${e.le.code} ${e.le.name} to ${LE_STATUS[to]}.`, payload: { to }, reason, scopeKey: `lestatus_${e.le.id}` });
+            const payload:Obj={to,...(to==='active'&&ctx.body.overrideReadiness===true?{overrideReadiness:true,acceptedPaths:strs(ctx.body.acceptedPaths)}:{})};
+            const deferred=to==='active'?await checkGoLive(ctx,e.le.id,e.units,payload,reason):[];
+            return createRequest(ctx, { leId: e.le.id, type: 'le.status', title: `${e.le.code}: ${LE_STATUS[to]}`, summary: `Change the finance status of ${e.le.code} ${e.le.name} to ${LE_STATUS[to]}.`+(deferred.length?' TEST MODE override; deferred: '+deferred.map(x=>x.message).join('; '):''), payload, reason, scopeKey: `lestatus_${e.le.id}` });
         }),
     ],
 

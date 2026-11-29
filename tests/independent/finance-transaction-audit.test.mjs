@@ -114,6 +114,18 @@ test('Bulk approval invokes existing safeguarded endpoint, not privileged automa
 test('go-live readiness links each mapping issue to its exact role and rejects headings',async()=>{
  const fs=await import('node:fs');const s=fs.readFileSync('backend/finRoutes.ts','utf8'),ui=fs.readFileSync('src/org/FinSetup.tsx','utf8');
  assert.match(s,/fin_gl\/mapping\/'\+r.code/);assert.match(s,/!a.postable \|\| a.statement!==r.statement/);
- assert.match(ui,/bg-amber-100 p-3 text-sm text-amber-950/);assert.match(ui,/go\(p.path\)/);
+ assert.match(ui,/bg-panel p-3 text-left text-sm text-ink/);assert.match(ui,/go\(p.path\)/);
  assert.deepEqual(postingLink('materials','PURCHASE_PRICE_VARIANCE')?.postingEvents,['AP_INVOICE']);
+});
+
+import {readinessDecision} from '../../backend/financeGoLiveOverride.ts';
+test('go-live readiness override is explicit, test scoped, reviewed and leaves currency mandatory',()=>{
+ const issues=[{message:'Missing reconciliation GL',path:'fin_gl/mapping/RECON_DIFF',label:'Configure'}];
+ const input={requested:true,eligible:true,reason:'Defer for development test',acceptedPaths:[issues[0].path]};
+ assert.equal(readinessDecision(issues,input).deferred.length,1);
+ assert.ok(readinessDecision(issues,{...input,eligible:false}).error);
+ assert.ok(readinessDecision(issues,{...input,requested:false}).error);
+ assert.ok(readinessDecision(issues,{...input,acceptedPaths:[]}).error);
+ assert.ok(readinessDecision([...issues,{message:'Missing currency',path:'hr/HR04',label:'Configure'}],input).error);
+ assert.equal(readinessDecision([], {...input,requested:false,eligible:false}).error,'');
 });

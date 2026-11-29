@@ -7,7 +7,7 @@ import { fmtDate } from '../admin/format';
 import { useConfirm } from '../components/screen';
 import { Card, FIN_API, FinScreen, Facts, Pending, Pill, go, useEntity, type Entity } from './finKit';
 
-type Section = 'status' | 'calendar' | 'authority' | 'roles';
+type Section = 'status' | 'issues' | 'calendar' | 'authority' | 'roles';
 
 // Finance setup of a legal entity: the financial calendar rules every year is generated from (calendar type such as
 // 4-4-5, first month of the year, last day of the week, how the year end is fixed), the year-end adjustment period,
@@ -42,6 +42,8 @@ interface SetupData {
     statuses: Record<string, string>;
     goLiveProblems: string[];
     goLiveIssues?:Array<{message:string;path:string;label:string}>;
+    canOverrideReadiness?:boolean;
+    goLiveOverrideHistory?:Array<{at:string;byName:string;request:string;reason:string;issues:Array<{message:string;path:string;label:string}>}>;
     pending: Array<{ id: string; typeLabel: string; title: string; makerName: string }>;
     can: Record<string, boolean>;
 }
@@ -88,10 +90,10 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
                 reload();
             }
         );
-    const status = (to: string, label: string) =>
-        confirm.ask({ title: label, message: to === 'active' ? 'From the go-live, every receipt, acceptance, issue and stock count of this legal entity must post to its journal, or it is refused.' : to === 'posting_blocked' ? 'No new postings until it is live again; operations that must post are refused.' : 'The legal entity stops taking postings. Every period must be closed first.', confirmLabel: 'Propose', tone: to === 'active' ? 'primary' : 'danger', reason: { label: 'Reason', minLength: 15 } }, async (reason) => {
-            await callBackend(`${FIN_API}/le/status`, { leId: le.id, to, reason });
-            setMsg('Proposed. It applies once approved.');
+    const status = (to: string, label: string,overrideReadiness=false) =>
+        confirm.ask({ title: label, testOverride:overrideReadiness, message: overrideReadiness ? 'Activate Finance in development Test Mode while retaining unresolved readiness issues. Transactions requiring missing accounts or unopened periods will still be refused. Approval is required.' : to === 'active' ? 'From the go-live, every receipt, acceptance, issue and stock count of this legal entity must post to its journal, or it is refused.' : to === 'posting_blocked' ? 'No new postings until it is live again; operations that must post are refused.' : 'The legal entity stops taking postings. Every period must be closed first.', confirmLabel: 'Propose', tone: to === 'active' ? 'primary' : 'danger', reason: { label: 'Reason', minLength: 15 } }, async (reason) => {
+            await callBackend(`${FIN_API}/le/status`, { leId: le.id, to, reason,...(overrideReadiness?{overrideReadiness:true,acceptedPaths:(d.goLiveIssues??[]).map(p=>p.path)}:{}) });
+            setMsg('Proposed. Open Finance approvals to apply the request.');
             reload();
             onEntityChange();
         });
@@ -100,20 +102,13 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
             {msg && <Alert tone='success'>{msg}</Alert>}
             <Pending items={d.pending} />
             {section === 'status' && (
-            <Card title='Finance status of the legal entity' right={<Pill status={d.status} label={d.statusLabel} />}>
+            <Card title='Finance status of the legal entity' right={<span className='rounded-full border border-line bg-page px-2 py-1 text-xs font-semibold text-ink'>{d.statusLabel}</span>}>
                 <Facts rows={[['Functional currency', d.functionalCurrency || `${d.le.nodeCurrency || 'not set'} (fixed at go-live)`], ['Went live', d.goLiveAt ? fmtDate(d.goLiveAt) : 'Not yet'], ['Setup version', d.settingsVersion ? `${d.settingsVersion}, approved ${fmtDate(d.settingsApprovedAt)}` : 'Not approved yet']]} />
-                {d.status !== 'active' && d.goLiveProblems.length > 0 && (
-                    <section aria-label='Go-live readiness issues' className='rounded-xl border border-amber-400 bg-amber-100 p-3 text-sm text-amber-950'>
-                        <p className='font-semibold'>Before going live — {d.goLiveProblems.length} issue(s)</p>
-                        <p className='mt-1 text-xs'>Select an issue to open its configuration. Return here and refresh after approval.</p>
-                        <ul className='mt-2 space-y-2'>
-                            {(d.goLiveIssues??d.goLiveProblems.map(message=>({message,path:'fin_gl/mapping',label:'Review configuration'}))).map(p=>(
-                                <li key={p.message}><button type='button' onClick={()=>go(p.path)} className='block min-h-11 w-full rounded-lg border border-amber-500 bg-white p-3 text-left text-sm text-amber-950 hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-800'>
-                                    <span className='block font-medium'>{p.message}</span><span className='mt-1 block text-xs font-semibold text-amber-950 underline'>{p.label} →</span>
-                                </button></li>
-                            ))}
-                        </ul>
-                        <Button variant='secondary' onClick={reload}>Refresh readiness</Button>
+                {d.goLiveProblems.length > 0 && (
+                    <section aria-label='Go-live readiness issues' className='rounded-xl border border-line bg-page p-3 text-sm text-ink'>
+                        <p className='font-semibold'>{d.status==='active'?'Pending configuration':'Before going live'} — {d.goLiveProblems.length} issue(s)</p>
+                        <p className='mt-1 text-sm text-ink'>Open Pending Issues to correct or review deferred configuration.</p>
+                        <Button variant='secondary' onClick={()=>go('fin_setup/issues')}>Open pending issues</Button>
                     </section>
                 )}
                 {canEdit && (
@@ -123,6 +118,7 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
                                 {d.status === 'not_live' ? 'Propose go-live' : 'Propose reopening'}
                             </Button>
                         )}
+                        {d.status !== 'active' && d.goLiveProblems.length>0 && d.canOverrideReadiness && <Button testOverride onClick={()=>status('active','Go live — Test Mode override',true)}>Override &amp; propose go-live</Button>}
                         {d.status === 'active' && (
                             <Button variant='secondary' onClick={() => status('posting_blocked', 'Block posting')}>
                                 Propose blocking posting
@@ -147,6 +143,20 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
             </Card>
             )}
 
+            {section === 'issues' && <>
+                <Card title={'Pending issues · '+d.goLiveProblems.length}>
+                    <p className='text-sm text-ink'>Current readiness checks, including after go-live. Issues are cleared automatically when the actual configuration is corrected and approved.</p>
+                    {(d.goLiveIssues??[]).map(p=><button key={p.message} type='button' onClick={()=>go(p.path)} className='block min-h-11 w-full rounded-xl border border-line bg-panel p-3 text-left text-sm text-ink hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><span className='block font-semibold'>{p.message}</span><span className='mt-1 block text-sm font-medium text-ink underline'>{p.label} →</span></button>)}
+                    {!d.goLiveProblems.length&&<p className='text-sm font-semibold text-ink'>No outstanding readiness issues.</p>}
+                    <Button variant='secondary' onClick={reload}>Refresh readiness</Button>
+                    {d.status!=='active'&&d.goLiveProblems.length>0&&d.canOverrideReadiness&&<Button testOverride onClick={()=>status('active','Go live — Test Mode override',true)}>Override &amp; propose go-live</Button>}
+                    <Button variant='secondary' onClick={()=>go('fin_approvals')}>Open Finance approvals</Button>
+                </Card>
+                <Card title='Go-live override history'>
+                    {!(d.goLiveOverrideHistory??[]).length&&<p className='text-sm text-muted'>No readiness overrides recorded.</p>}
+                    {(d.goLiveOverrideHistory??[]).slice().reverse().map(h=><div key={h.request} className='rounded-xl border-2 border-blue-500 bg-panel p-3 text-sm text-ink'><p className='font-semibold'>Test override · {h.request}</p><p>{fmtDate(h.at)} · {h.byName}</p><p>{h.reason}</p>{h.issues.map(p=><p key={p.message} className='mt-1'>{p.message} — {(d.goLiveIssues??[]).some(i=>i.path===p.path)?'Still pending':'Resolved at latest check'}</p>)}</div>)}
+                </Card>
+            </>}
             {section === 'calendar' && (
             <Card title='Financial calendar rules'>
                 <SelectField id='fs-type' label='Financial year type' value={s.calendarType} disabled={!canEdit} onChange={(e) => set({ calendarType: e.target.value })} hint={type?.note}>
@@ -363,17 +373,17 @@ function RolesRules() {
 
 export default function FinSetup({tab}:{tab?:string}) {
     const ent = useEntity();
-    const [section, setSection] = useState<Section>(tab==='calendar'||tab==='authority'||tab==='roles'?tab:'status');
-    useEffect(()=>{setSection(tab==='calendar'||tab==='authority'||tab==='roles'?tab:'status')},[tab]);
+    const [section, setSection] = useState<Section>(tab==='issues'||tab==='calendar'||tab==='authority'||tab==='roles'?tab:'status');
+    useEffect(()=>{setSection(tab==='issues'||tab==='calendar'||tab==='authority'||tab==='roles'?tab:'status')},[tab]);
     return (
         <FinScreen
             title='Finance setup'
             subtitle='Go-live, calendar rules, chart of authority and roles'
             onBack={() => go('module/FIN')}
             entityState={ent}
-            nav={[{ value: 'status', label: 'Status and go-live', icon: Activity }, { value: 'calendar', label: 'Calendar rules', icon: CalendarCheck }, { value: 'authority', label: 'Chart of authority', icon: Coins }, { value: 'roles', label: 'Roles and rules', icon: ScrollText }]}
+            nav={[{ value: 'status', label: 'Status and go-live', icon: Activity }, { value: 'issues', label: 'Pending issues', icon: ScrollText }, { value: 'calendar', label: 'Calendar rules', icon: CalendarCheck }, { value: 'authority', label: 'Chart of authority', icon: Coins }, { value: 'roles', label: 'Roles and rules', icon: ScrollText }]}
             navValue={section}
-            onNav={setSection}
+            onNav={(v)=>{setSection(v);go(v==='status'?'fin_setup':'fin_setup/'+v)}}
         >
             {(le) => (section === 'roles' ? <RolesRules /> : <Body le={le} onEntityChange={ent.reload} section={section} />)}
         </FinScreen>
