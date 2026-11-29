@@ -8,6 +8,7 @@ import { InfoTip, Screen, Segmented, messageOf, useConfirm, type ConfirmOptions 
 import { Badge, Button, Card, Spinner, Toggle, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { downloadReportPdf } from '../lib/report';
+import {chooseEntity,go} from './finKit';
 
 // Stock take (physical inventory, INV).
 //   Active sessions     a stock take session (CNT_SES_ + 8 digits) is planned first: configuration, warehouse, start,
@@ -678,6 +679,11 @@ function SessionPanel({ session: s, warehouse, notice, ask, onDone, onClose }: {
     const steps = s.approval?.steps ?? [];
     const lastApproval = !coaRouted || steps.filter((x) => x.status === 'pending').length <= 1;
     const postBarred = !!you?.postConflict && !testMode;
+    type FinanceReadiness={leId:string;warehouseId:string;state:string;approvalChanged:boolean;canResubmit:boolean;issues:Array<{materialId:string;materialNumber:string;expected:number;counted:number;delta:number;valuedQty:number;unitCost:number;problem:string}>};
+    const checkFinance=['verified','pending_post_approval','approved_for_posting'].includes(st);
+    const readiness=useLoad(()=>checkFinance?callBackend<FinanceReadiness>(API+'finance-readiness',{id:s.id}):Promise.resolve(null),[s.id,s.updatedAt,st]);
+    const finance=readiness.data;
+    const financeBlocked=!!finance&&(finance.issues.length>0||finance.approvalChanged||finance.state==='blocked');
     const whyYou = (c: boolean, r: boolean) => (c && r ? 'counted this PI and submitted it for posting' : c ? 'counted this PI' : 'submitted this PI for posting');
 
     const missing = s.lines.filter((_, i) => countProblem(counts[i]) === 'Required').length;
@@ -844,6 +850,7 @@ function SessionPanel({ session: s, warehouse, notice, ask, onDone, onClose }: {
             actions.push(
                 <Button
                     key='submit-posting'
+                    disabled={financeBlocked||readiness.loading}
                     onClick={() =>
                         run(
                             {
@@ -930,7 +937,7 @@ function SessionPanel({ session: s, warehouse, notice, ask, onDone, onClose }: {
         actions.push(
             <Button
                 key='post'
-                disabled={postBarred}
+                disabled={postBarred||financeBlocked||readiness.loading}
                 onClick={() =>
                     run(
                         {
@@ -1107,6 +1114,8 @@ function SessionPanel({ session: s, warehouse, notice, ask, onDone, onClose }: {
         <Panel title={s.sessionName || s.configName} eyebrow={s.piNumber} subtitle={<Badge tone={status.tone}>{status.label}</Badge>} actions={actions.length ? actions : undefined} onClose={onClose}>
             {notice && <Alert tone='success'>{notice}</Alert>}
             {panelError && <Alert tone='error'>{panelError}</Alert>}
+            {checkFinance&&readiness.error&&<Alert tone='warn'>Could not check financial stock: {readiness.error} <Button variant='secondary' onClick={readiness.reload}>Retry check</Button></Alert>}
+            {checkFinance&&finance&&financeBlocked&&<Card className='space-y-2'><p className='font-semibold text-ink'>Financial posting readiness</p>{finance.state==='blocked'&&<Alert tone='error'>Finance is blocked for posting.</Alert>}{finance.issues.map(i=><div key={i.materialId} className='mems-warning rounded-lg p-3 space-y-2 text-sm'><p className='font-semibold'>{i.materialNumber} · {i.problem}</p><p>System quantity: {i.expected} · Counted: {i.counted}</p><p>Adjustment: {i.delta} · Finance valued quantity: {i.valuedQty}</p><Button variant='secondary' onClick={()=>{chooseEntity(finance.leId);go('fin_cc/'+encodeURIComponent(finance.warehouseId)+'/stock/'+encodeURIComponent(i.materialId))}}>Resolve material valuation →</Button></div>)}{finance.approvalChanged&&!finance.issues.length&&<><Alert tone='warn'>The financial variance has changed since approval. Re-submit at the updated value before posting.</Alert>{finance.canResubmit&&<Button onClick={()=>run({title:'Re-submit valued stock count?',message:'The previous approval is replaced by a new approval request at the current financial variance. Counts remain unchanged.',confirmLabel:'Re-submit'},'submit_posting',()=>s.piNumber+' submitted for revised approval.')}>Re-submit for posting approval</Button>}</>}<Button variant='secondary' onClick={readiness.reload}>Refresh financial readiness</Button></Card>}
             {entering && <Problems items={countProblems} />}
             {st === 'awaiting_print' && !printed && <Alert tone='info'>Print the PI first (a PDF copy is downloaded at the same time); then confirm it was printed.</Alert>}
             {st === 'verification' && !editingCounts && verifyBarred && (

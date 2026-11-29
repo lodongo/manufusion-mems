@@ -331,7 +331,10 @@ export async function postStockTake(ctx: OrgContext, warehouseId: string, sessio
         const sdoc = await getDoc(P(ctx.orgId).stock(warehouseId, materialId));
         const gl = str(sdoc?.data.glCode) || roleAccount(map, 'INVENTORY', str(m?.data.categoryCode),{event:'ST_ADJ',costCenterId:warehouseId});
         let value: number;
-        if (delta < 0) value = issueValue(v, -delta);
+        if (delta < 0) {
+            if(-delta>v.qty+1e-9)throw new HttpError(409, `Material ${str(m?.data.materialNumber)||materialId}: ${v.qty} units valued in Finance; ${-delta} units needed for stock count loss. Resolve the warehouse stock valuation before posting.`);
+            value = issueValue(v, -delta);
+        }
         else {
             if (!(v.avg > 0)) throw new HttpError(409, `Material ${str(m?.data.materialNumber) || materialId} has no cost in finance, so a counted gain cannot be valued. Value its stock first (Finance > Cost Centers > warehouse > Stock).`);
             value = round2(v.avg * delta);

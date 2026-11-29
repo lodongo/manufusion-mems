@@ -6,7 +6,8 @@ import { audited, requireAt } from './scopeGuard';
 import { audit } from './audit';
 import { bypass } from './testModeCore';
 import { postStockTake } from './finOps';
-import { stockValOf } from './finCore';
+import { stockValOf,unitsOf,leOf,financeState,P,hashKey,round4 } from './finCore';
+import {stockCountValuationIssue,stockCountApprovalChanged} from './stockTakeFinanceReadiness';
 import { getAuthority } from './procurementPolicy';
 import { approvalRoute, myPositions } from './purchaseOrders';
 import { metricsOf, overallStatistics, plannedPis, sessionProgress } from './stockTakeProgress';
@@ -178,6 +179,25 @@ function coaCheck(ctx: OrgContext, d: Obj): { routed: boolean; ok: boolean; why:
 }
 
 /** Gross value of the differences at moving average (organization currency); materials with no cost are listed. */
+async function financeReadiness(ctx:OrgContext,warehouseId:string,pending:Array<Record<string,any>>){
+ const le=leOf(await unitsOf(ctx.orgId),warehouseId);
+ if(!le)throw new HttpError(409,'Warehouse is not assigned to a legal entity.');
+ const state=await financeState(ctx.orgId,le.id);
+ const agg=new Map<string,{delta:number;materialNumber:string;expected:number;counted:number}>();
+ for(const l of pending){
+  if(l.expected===null||l.counted===null)continue;
+  const id=str(l.materialId),v=agg.get(id)??{delta:0,materialNumber:str(l.materialNumber)||id,expected:0,counted:0};
+  v.delta=round4(v.delta+Number(l.counted)-Number(l.expected));v.expected+=Number(l.expected);v.counted+=Number(l.counted);agg.set(id,v);
+ }
+ const issues=[];
+ for(const [materialId,v] of agg){
+  if(!v.delta||state!=='live')continue;
+  const stock=await stockValOf(ctx.orgId,warehouseId,materialId);
+  const problem=stockCountValuationIssue(v.delta,stock.qty,stock.avg);
+  if(problem)issues.push({materialId,...v,valuedQty:stock.qty,unitCost:stock.avg,problem});
+ }
+ return {leId:le.id,warehouseId,state,issues};
+}
 async function varianceValueOf(ctx: OrgContext, warehouseId: string, pending: Array<Record<string, any>>) {
     const agg = new Map<string, { delta: number; number: string }>();
     for (const line of pending) {
@@ -961,6 +981,17 @@ export const stockTakeRoutes = {
         }),
     ],
 
+    'POST /api/org/inventory/stocktake/finance-readiness': [
+        orgRoute('org.inventory.stocktake.finance-readiness',null,async ctx=>{
+            const {doc}=await getSession(ctx,str(ctx.body.id),'read'),d=doc.data;
+            const warehouseId=str(d.warehouseId);
+            await requireAt(ctx,['INV_ST_020','INV_ST_026','INV_ST_027','INV_ST_028'],warehouseId,'read','Posting or verification access is required.');
+            if(!['verified','pending_post_approval','approved_for_posting'].includes(str(d.status)))throw new HttpError(409,'Finance readiness is available after verification.');
+            const pending=Array.isArray(d.lines)?d.lines.filter(isObj).filter(x=>x.verified&&!x.recount&&!x.posted):[];
+            const readiness=await financeReadiness(ctx,warehouseId,pending),variance=await varianceValueOf(ctx,warehouseId,pending);
+            return {...readiness,approvalChanged:readiness.state==='live'&&str(d.status)==='approved_for_posting'&&stockCountApprovalChanged(Number(d.varianceValue)||0,variance.value),canResubmit:ctx.role==='org_super_admin'||hasPerm(ctx.permissions,'INV_ST_026')};
+        })
+    ],
     'POST /api/org/inventory/stocktake/action': [
         orgRoute('org.inventory.stocktake.action', null, async (ctx) => {
             const id = str(ctx.body.id);
@@ -1036,6 +1067,8 @@ export const stockTakeRoutes = {
                     const names = [...new Set(unbased.map((x) => str(x.materialNumber) || str(x.materialId)))];
                     throw new HttpError(409, `${count(unbased.length, 'line')} (${names.slice(0, 5).join(', ')}${names.length > 5 ? ', …' : ''}) ${unbased.length === 1 ? 'has' : 'have'} no reconciled stock baseline, so ${unbased.length === 1 ? 'it' : 'they'} cannot be posted. Post the opening stock or reconcile the open movements, then Recheck baseline and verify again — or disregard this PI.`);
                 }
+                const readiness=await financeReadiness(ctx,warehouseId,pending);
+                if(readiness.issues.length)throw new HttpError(409,'Financial valuation required for '+readiness.issues.map(x=>x.materialNumber).join(', ')+'. Open the warehouse Stock valuation, resolve the gap, then refresh this PI.');
                 // Value the differences and route them through the Chart of Authority.
                 const variance = await varianceValueOf(ctx, warehouseId, pending);
                 let approval: Record<string, unknown> | null = null;
@@ -1074,6 +1107,14 @@ export const stockTakeRoutes = {
                     const current = freshStock.find((x) => x.materialId === str(line.materialId) && x.binId === str(line.binId));
                     if (!current || current.expected !== line.expected) throw new HttpError(409, 'Stock has changed since counting; recount is required');
                     finDeltas.push({ materialId: str(line.materialId), delta });
+                }
+                if(finDeltas.length){
+                    const readiness=await financeReadiness(ctx,warehouseId,pending);
+                    if(readiness.issues.length)throw new HttpError(409,'Financial valuation required for '+readiness.issues.map(x=>x.materialNumber+': '+x.valuedQty+' valued, '+Math.abs(x.delta)+' adjustment').join('; ')+'. Open the warehouse Stock valuation from the PI readiness card.');
+                    if(readiness.state==='live'&&['approved_for_posting','pending_post_approval'].includes(status)){
+                        const current=await varianceValueOf(ctx,warehouseId,pending);
+                        if(stockCountApprovalChanged(Number(d.varianceValue)||0,current.value))throw new HttpError(409,'The financial variance changed after approval. Re-submit the PI for posting approval at its current value.');
+                    }
                 }
                 const financeJournal = await postStockTake(ctx, warehouseId, id, finDeltas);
                 let adjustments = 0;
@@ -1310,9 +1351,25 @@ export const stockTakeRoutes = {
             }
 
             if (action === 'submit_posting') {
-                if (status !== 'verified') throw new HttpError(409, 'Verify the count before posting');
+                if (!['verified','approved_for_posting'].includes(status)) throw new HttpError(409, 'Verify the count before posting');
                 const pending = lines.filter((x) => x.verified && !x.recount && !x.posted);
                 if (!pending.length) throw new HttpError(409, 'No verified non-recount lines to post');
+                if(status==='approved_for_posting'){
+                    if(lines.some(x=>x.posted))throw new HttpError(409,'A partly posted PI requires separate reconciliation.');
+                    const agg=new Map<string,number>();
+                    for(const x of pending){
+                        const delta=Number(x.counted)-Number(x.expected);if(!delta)continue;
+                        const materialId=str(x.materialId),key=`PI_${id}_${materialId.replace(/[^a-zA-Z0-9_-]/g,'_')}_${str(x.binId).replace(/[^a-zA-Z0-9_-]/g,'_')}`;
+                        if(await getDoc(`${root}/material_journal/${key}`))throw new HttpError(409,'A material adjustment already exists. Reconcile before resubmitting.');
+                        agg.set(materialId,round4((agg.get(materialId)??0)+delta));
+                    }
+                    const sourceKey='ST_'+id+'_'+hashKey(JSON.stringify(Array.from(agg.entries()).sort()));
+                    if(await getDoc(P(ctx.orgId).postkey(hashKey(sourceKey))))throw new HttpError(409,'A financial posting already exists. Reconcile before resubmitting.');
+                    const readiness=await financeReadiness(ctx,warehouseId,pending),variance=await varianceValueOf(ctx,warehouseId,pending);
+                    if(readiness.state!=='live'||!stockCountApprovalChanged(Number(d.varianceValue)||0,variance.value))throw new HttpError(409,'The approved variance has not changed.');
+                    const routed=await routeNow(pending);
+                    return save({...routed.patch,postError:''},{...routed.extra,previousApproval:d.approval,previousVariance:Number(d.varianceValue)||0,reason:'Financial variance changed after valuation'});
+                }
                 const routed = await routeNow(pending);
                 return save(routed.patch, routed.extra);
             }

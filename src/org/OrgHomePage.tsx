@@ -519,7 +519,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'finance_journals') content = <Journals id={id} />;
     else if (activeMenu && section === 'fin_gl') content = <FinGl tab={id} code={sub} />;
     else if (activeMenu && section === 'fin_transactions') content = <FinTransactionWorkspace module={id||'ALL'} />;
-    else if (activeMenu && section === 'fin_cc') content = <FinCostCenters id={id} />;
+    else if (activeMenu && section === 'fin_cc') content = <FinCostCenters id={id} initialTab={sub} materialId={route.split('/')[4]?decodeURIComponent(route.split('/')[4]):undefined}/>;
     else if (activeMenu && section === 'fin_journal') content = <FinJournal id={id} />;
     else if (activeMenu && section === 'fin_calendar') content = <FinCalendar fy={id} no={sub} />;
     else if (activeMenu && section === 'fin_tax') content = <FinTaxes />;

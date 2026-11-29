@@ -174,16 +174,18 @@ interface StockItem {
     avg: number;
     gap: number;
 }
-function Stock({ le, ccId, onDone }: { le: Entity; ccId: string; onDone: (m: string) => void }) {
+function Stock({ le, ccId, onDone,materialId }: { le: Entity; ccId: string; onDone: (m: string) => void;materialId?:string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<{ items: StockItem[]; total: number; canPropose: boolean; finance: string }>(`${FIN_API}/stock/list`, { leId: le.id, warehouseId: ccId }), [le.id, ccId]);
     const [cost, setCost] = useState<Record<string, string>>({});
     const confirm = useConfirm();
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the stock valuation.'}</Alert>;
-    const gaps = data.items.filter((i) => i.gap > 0);
+    const [items,focused]=[materialId?data.items.filter(i=>i.materialId===materialId):data.items,data.items.find(i=>i.materialId===materialId)];
+    const gaps = items.filter((i) => i.gap > 0);
     const filled = gaps.filter((i) => Number(cost[i.materialId]) > 0);
     return (
         <>
+            {materialId&&<Card title='Stock count valuation resolution'><p className='text-sm text-ink'>{focused?focused.materialNumber+' · '+focused.name:'Material has no valuation record in this warehouse.'}</p>{focused&&<p className='text-sm text-ink'>Physical: {focused.physical} · Financially valued: {focused.valuedQty} · Gap: {focused.gap}</p>}<p className='text-sm text-ink'>Use opening valuation only for genuine pre-go-live stock. For later missing postings, reconcile the original movements with Finance first. After approval, return to the PI and refresh readiness.</p><Button variant='secondary' onClick={()=>go('fin_cc/'+encodeURIComponent(ccId)+'/stock')}>View all warehouse stock</Button><Button variant='secondary' onClick={()=>go('fin_approvals')}>Finance approvals</Button><Button variant='secondary' onClick={()=>go('module/INV/feature/3')}>Return to Stock Take</Button></Card>}
             <Card title={`Stock valuation (moving average) · ${fmt(data.total)} ${le.functionalCurrency}`}>
                 <RichTable
                     id='fin.stock'
@@ -196,7 +198,7 @@ function Stock({ le, ccId, onDone }: { le: Entity; ccId: string; onDone: (m: str
                         { key: 'a', label: 'Average cost', type: 'number', value: (i) => i.avg, render: (i) => fmt(i.avg, 4) },
                         { key: 'g', label: 'Not valued', type: 'number', value: (i) => i.gap, render: (i) => <span className={i.gap ? 'font-semibold text-amber-300' : 'text-muted'}>{i.gap}</span> },
                     ]}
-                    rows={data.items}
+                    rows={items}
                     rowKey={(i) => i.materialId}
                     empty='No stock in this warehouse.'
                     fileName={`stock-valuation-${le.code}-${ccId}`}
@@ -223,7 +225,7 @@ function Stock({ le, ccId, onDone }: { le: Entity; ccId: string; onDone: (m: str
 }
 
 type CcTab = 'overview' | 'journal' | 'budget' | 'stock' | 'reports';
-function Detail({ le, ccId, tab }: { le: Entity; ccId: string; tab: CcTab }) {
+function Detail({ le, ccId, tab,materialId }: { le: Entity; ccId: string; tab: CcTab;materialId?:string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<CcData>(`${FIN_API}/cc/get`, { leId: le.id, ccId }), [le.id, ccId]);
     const [msg, setMsg] = useState('');
     if (loading && !data) return <Spinner />;
@@ -252,14 +254,15 @@ function Detail({ le, ccId, tab }: { le: Entity; ccId: string; tab: CcTab }) {
             {tab === 'journal' && (d.can.journal ? <JournalFeed le={le} ccId={ccId} height='h-[calc(100dvh-24rem)]' /> : <Alert tone='info'>The cost center journal needs FIN.journal.view or owning the cost center.</Alert>)}
             {tab === 'budget' && <Card title='GL accounts for budget preparation'>{!d.planningGl?<Alert tone='warn'>Planning catalogue unavailable for this cost center.</Alert>:<><p className='text-sm font-medium'>Source: {({cc_budget:'Cost center budget GLs',cc_adopted:'Cost center adopted GLs',organization:'Organization adopted GLs',mems_default:'Default MEMS GLs'})[d.planningGl.source]}</p><p className='text-sm text-muted'>{d.effectiveBudgetGl.length} planning accounts. This fallback does not grant transaction posting permissions. The budget worksheet is not yet enabled.</p>{!d.effectiveBudgetGl.length&&<Alert tone='info'>No eligible planning GL accounts in the selected source.</Alert>}<div className='max-h-96 overflow-y-auto'>{d.planningGl.accounts.map(a=><p key={a.code} className='border-t border-line py-2 text-sm'>{a.code} {a.name}</p>)}</div></>}</Card>}
             {tab === 'reports' && <Alert tone='info'>Cost center reports are not built yet.</Alert>}
-            {tab === 'stock' && (d.cc.warehouse ? <Stock le={le} ccId={ccId} onDone={done} /> : <Alert tone='info'>This cost center is not a warehouse, so it holds no stock.</Alert>)}
+            {tab === 'stock' && (d.cc.warehouse ? <Stock le={le} ccId={ccId} onDone={done} materialId={materialId}/> : <Alert tone='info'>This cost center is not a warehouse, so it holds no stock.</Alert>)}
         </>
     );
 }
 
-export default function FinCostCenters({ id }: { id?: string }) {
+export default function FinCostCenters({ id,initialTab,materialId }: { id?: string;initialTab?:string;materialId?:string }) {
     const ent = useEntity();
-    const [tab, setTab] = useState<CcTab>(() => restoredTableTab<CcTab>(['overview','journal','budget','stock','reports'], 'overview'));
+    const [tab, setTab] = useState<CcTab>(() => initialTab==='stock'?'stock':restoredTableTab<CcTab>(['overview','journal','budget','stock','reports'], 'overview'));
+    useEffect(()=>{if(initialTab==='stock')setTab('stock')},[id,initialTab,materialId]);
     return (
         <FinScreen
             title={id ? 'Cost center' : 'Cost Centers'}
@@ -270,7 +273,7 @@ export default function FinCostCenters({ id }: { id?: string }) {
             navValue={id ? tab : undefined}
             onNav={setTab}
         >
-            {(le) => (id ? <Detail le={le} ccId={id} tab={tab} /> : <List le={le} />)}
+            {(le) => (id ? <Detail le={le} ccId={id} tab={tab} materialId={materialId}/> : <List le={le} />)}
         </FinScreen>
     );
 }
