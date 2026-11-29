@@ -8,7 +8,7 @@ import {financeTestOverride} from './finCore';
 import {ruleLibrary,updateRule,calendarConfig} from './calendarRules';
 import {sameCalendarPeriods,budgetPeriodEnabled,budgetYearEnabled} from './calendarYearControls';
 import {normalizedPeriodSelection} from './calendarPeriodSelection';
-import {forceDeletableCalendarRecord,calendarDependencyFingerprint} from './calendarResetDependencies';
+import {forceDeletableCalendarRecord,calendarDependencyFingerprint,forceDeleteYearReview} from './calendarResetDependencies';
 import {legacyGlIssues} from './legacyGlCleanup';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
@@ -345,13 +345,18 @@ async function yearDependencies(org:string,le:string,fy:number){
    const entity=str(x.leId||x.legalEntityId||p.leId||p.legalEntityId);
    if(label==='Period-end runs'&&str(x.key).startsWith(le+'_'+fy+'_'))return true;
    if(entity!==le)return false;
-   if(label==='Finance requests')return x.status==='pending'&&(Number(p.fy)===fy||Number(o(p.transfer).fy)===fy||Number(o(p.revision).fy)===fy||Number(o(p.plan).fy)===fy);
+   if(label==='Finance requests')return Number(p.fy)===fy||Number(o(p.transfer).fy)===fy||Number(o(p.revision).fy)===fy||Number(o(p.plan).fy)===fy;
    const n=Number(x.fy??p.fy);
    return n===fy||((label==='GL budget drafts'||label==='GL budget draft history')&&n===fy+1);
   });
   return matching.map(d=>({category:label,path:path+'/'+d.id,id:d.id,version:d.updateTime??'',data:d.data,title:str(d.data.title||d.data.kind||d.data.glCode||d.data.sourceKey)||label,fy:Number(d.data.fy??o(d.data.payload).fy)||fy,period:Number(d.data.no??d.data.period??o(d.data.payload).no)||null,status:str(d.data.status),at:str(d.data.at||d.data.updatedAt||d.data.createdAt),byName:str(d.data.byName||d.data.makerName),forceDeletable:!!d.updateTime&&forceDeletableCalendarRecord(label,d.data)}));
  }));
- return found.flat();
+ const dependencies=found.flat();
+ // Legacy posting keys have no legal entity field. Resolve only by a journal proven to belong to this entity/year.
+ const journalIds=new Set(dependencies.filter(d=>d.category==='Journals').map(d=>d.id));
+ const keys=await listDocs(root.root+'/fin_postkeys');
+ for(const k of keys.filter(k=>journalIds.has(str(k.data.journalId))))dependencies.push({category:'Posting keys',path:root.root+'/fin_postkeys/'+k.id,id:k.id,version:k.updateTime??'',data:k.data,title:'Posting source key · '+str(k.data.sourceKey),fy,period:Number(k.data.period)||null,status:'',at:str(k.data.at),byName:'',forceDeletable:!!k.updateTime});
+ return dependencies;
 }
 registerHandler('calendar.budget', {
  label:'Financial year budgeting eligibility',approvePerm:'FIN.calendar.approve',
@@ -832,13 +837,9 @@ export const finRoutes = {
      const fy=Number(ctx.body.fy),years=await yearsOf(ctx.orgId,e.le.id),y=years.find(x=>x.fy===fy);
      if(!y||!y.doc.updateTime)throw new HttpError(404,'Financial year not found.');
      const deps=await yearDependencies(ctx.orgId,e.le.id,fy);
-     const blockers:string[]=[];
-     if(y.doc.data.lastPostingAt||y.doc.data.yearEndJournal)blockers.push('Year has posting evidence; reconcile and reverse linked operational postings before deletion.');
-     const later=years.filter(x=>x.fy>fy&&x.status!=='draft');
-     if(y.status!=='draft'&&later.length)blockers.push('Delete later initialized years first: '+later.map(x=>'FY '+x.fy).join(', '));
-     if(deps.some(d=>!d.forceDeletable))blockers.push('Some dependent records require separate resolution (posted records, approved budgets or pending requests).');
-     if(deps.length>230)blockers.push('Too many records for one atomic deletion (maximum 230).');
-     return {records:deps.map(({data,path,version,...d})=>d),blockers,token:hashKey(JSON.stringify([y.doc.updateTime,calendarDependencyFingerprint(deps)])),canForce:deps.length>0&&!blockers.length};
+     const later=y.status==='draft'?[]:years.filter(x=>x.fy>fy&&x.status!=='draft').map(x=>x.fy);
+     const review=forceDeleteYearReview({count:deps.length,allVersioned:deps.every(d=>d.forceDeletable),postingEvidence:!!(y.doc.data.lastPostingAt||y.doc.data.yearEndJournal)||deps.some(d=>['Journals','Ledger balances','Posting keys'].includes(d.category)),laterYears:later});
+     return {records:deps.map(({data,path,version,...d})=>d),...review,token:hashKey(JSON.stringify([y.doc.updateTime,calendarDependencyFingerprint(deps),later]))};
     })],
     'POST /api/org/fin/calendar/year/reset': [fin('org.fin.calendar.year.reset',async ctx=>{
      const e=await env(ctx,ctx.body.leId);need(ctx,e,'FIN.calendar.manage','Reset financial year');
@@ -849,16 +850,17 @@ export const finRoutes = {
      return withLock(ctx.orgId,'calendar_reset_'+e.le.id,async()=>{
       const [ent,years]=await Promise.all([entityOf(ctx.orgId,e.le.id),yearsOf(ctx.orgId,e.le.id)]);
       const y=years.find(x=>x.fy===fy);if(!y||!y.doc.updateTime)throw new HttpError(404,'Financial year not found.');
-      if(y.doc.data.lastPostingAt||y.doc.data.yearEndJournal)throw new HttpError(409,'Year has financial posting evidence. It cannot be reset.');
+      if(!force&&(y.doc.data.lastPostingAt||y.doc.data.yearEndJournal))throw new HttpError(409,'Year has posting evidence. Review and use the explicit Test Mode force-delete action.');
       const dependencies=await yearDependencies(ctx.orgId,e.le.id,fy);
       if(force){
-       const token=hashKey(JSON.stringify([y.doc.updateTime,calendarDependencyFingerprint(dependencies)]));
+       const later=y.status==='draft'?[]:years.filter(x=>x.fy>fy&&x.status!=='draft').map(x=>x.fy);
+       const token=hashKey(JSON.stringify([y.doc.updateTime,calendarDependencyFingerprint(dependencies),later]));
        if(ctx.body.dependencyToken!==token)throw new HttpError(409,'Records changed since preview. Refresh the dependency list and confirm again.');
-       if(dependencies.some(d=>!d.forceDeletable))throw new HttpError(409,'Some records cannot be force-deleted. Resolve posted records, approved budgets and pending requests first.');
-       if(dependencies.length>230)throw new HttpError(409,'Too many dependent records for atomic deletion.');
+       const review=forceDeleteYearReview({count:dependencies.length,allVersioned:dependencies.every(d=>d.forceDeletable),postingEvidence:!!(y.doc.data.lastPostingAt||y.doc.data.yearEndJournal),laterYears:later});
+       if(!review.canForce)throw new HttpError(409,review.blockers.join(' '));
       }else if(dependencies.length)throw new HttpError(409,'Dependent records exist. Review the dependency list and use Force delete where eligible.');
       if(action==='align'&&y.doc.data.budgetDraftTouchedAt)throw new HttpError(409,'Year was used for budget preparation. Delete and recreate the unused test year instead.');
-      if(action==='delete'&&y.status!=='draft'&&years.some(x=>x.fy>fy&&x.status!=='draft'))throw new HttpError(409,'Delete later initialized years first to preserve continuity.');
+      if(!force&&action==='delete'&&y.status!=='draft'&&years.some(x=>x.fy>fy&&x.status!=='draft'))throw new HttpError(409,'Delete later initialized years first to preserve continuity.');
       const at=nowIso(),root=P(ctx.orgId);
       let change:Write={path:root.year(e.le.id,fy),delete:true,updateTime:y.doc.updateTime};
       if(action==='align'){
@@ -875,7 +877,7 @@ export const finRoutes = {
        {path:d.path,delete:true,updateTime:d.version},
        {path:auditPath+'/records/'+hashKey(d.path),exists:false,fields:{category:d.category,id:d.id,originalPath:d.path,previous:d.data}}
       ]):[];
-      await commit([change,{path:auditPath,exists:false,fields:{leId:e.le.id,fy,action:force?'force_delete':action,reason,at,by:ctx.uid,byName:nameOf(ctx.me),priority:'high',testOverride:true,previous:y.doc.data,deletedRecords:force?dependencies.map(d=>({category:d.category,id:d.id})):[]}},...related]);
+      await commit([change,{path:auditPath,exists:false,fields:{leId:e.le.id,fy,action:force?'force_delete':action,reason,at,by:ctx.uid,byName:nameOf(ctx.me),priority:'high',testOverride:true,previous:y.doc.data,retainedLaterYears:force?years.filter(x=>x.fy>fy&&x.status!=='draft').map(x=>x.fy):[],operationalRecordsNotReset:force,deletedRecords:force?dependencies.map(d=>({category:d.category,id:d.id})):[]}},...related]);
       await record(ctx,'org.fin.calendar.year.'+(force?'force_delete':action),e.le.code+' FY '+fy,reason);
       return {ok:true,deletedRecords:force?dependencies.length:0};
      });

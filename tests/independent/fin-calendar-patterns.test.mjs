@@ -83,15 +83,15 @@ test('calendar comparison catches shifted dates; budget eligibility is independe
  assert.equal(budgetYearEnabled({budgetEnabled:false}),false);
 });
 
-import {forceDeletableCalendarRecord,calendarDependencyFingerprint} from '../../backend/calendarResetDependencies.ts';
-test('calendar force deletion allows unposted routines and drafts only',()=>{
+import {forceDeletableCalendarRecord,calendarDependencyFingerprint,forceDeleteYearReview} from '../../backend/calendarResetDependencies.ts';
+test('calendar force deletion supports scoped finance records regardless of status',()=>{
  assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'trial_balance'}),true);
  assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'inventory',status:'differences'}),true);
- assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'inventory',status:'adjusted'}),false);
- assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'inventory',journalId:'J1'}),false);
+ assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'inventory',status:'adjusted'}),true);
+ assert.equal(forceDeletableCalendarRecord('Period-end runs',{kind:'inventory',journalId:'J1'}),true);
  assert.equal(forceDeletableCalendarRecord('GL budget drafts',{status:'draft'}),true);
- assert.equal(forceDeletableCalendarRecord('Approved budgets',{status:'approved'}),false);
- assert.equal(forceDeletableCalendarRecord('Journals',{}),false);
+ assert.equal(forceDeletableCalendarRecord('Approved budgets',{status:'approved'}),true);
+ assert.equal(forceDeletableCalendarRecord('Journals',{}),true);
  assert.notEqual(calendarDependencyFingerprint([{path:'p',version:'1'}]),calendarDependencyFingerprint([{path:'p',version:'2'}]));
 });
 
@@ -104,4 +104,14 @@ test('bulk period selection allows multiple open or closing periods and separate
  assert.deepEqual(normalizedPeriodSelection([3,2]),[2,3]);
  assert.throws(()=>normalizedPeriodSelection([2,2]),/distinct/);
  assert.throws(()=>normalizedPeriodSelection([]),/distinct/);
+});
+
+test('test force deletion permits earlier years and posted or approved records, even without dependencies',()=>{
+ const input={count:6,allVersioned:true,postingEvidence:true,laterYears:[2026,2027]};
+ const review=forceDeleteYearReview(input);assert.equal(review.canForce,true);assert.equal(review.warnings.length,2);assert.deepEqual(review.blockers,[]);
+ assert.equal(forceDeleteYearReview({...input,count:0}).canForce,true);
+ assert.equal(forceDeleteYearReview({...input,allVersioned:false}).canForce,false);
+ assert.equal(forceDeletableCalendarRecord('Finance requests',{status:'pending'}),true);
+ assert.equal(forceDeletableCalendarRecord('Posting keys',{}),true);
+ assert.equal(forceDeletableCalendarRecord('Unrelated organization records',{}),false);
 });
