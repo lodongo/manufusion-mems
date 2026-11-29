@@ -32,7 +32,10 @@ test('Stock Take screen: a barred step is disabled with the reason, test mode is
     assert.match(screen, /const approveBarred = \(!!you\?\.approveConflict && !testMode\) \|\| coaBarred;/);
     assert.match(screen, /key='approve'\s+disabled=\{approveBarred\}/);
     assert.match(screen, /key='verify'\s+disabled=\{verifyBarred\}/);
-    assert.match(screen, /key='post'\s+disabled=\{postBarred\}/);
+    // Posting must preserve separation of duties AND the new financial readiness checks.
+    assert.match(screen, /key='post'\s+disabled=\{postBarred\|\|financeBlocked\|\|readiness\.loading\}/);
+    assert.match(screen, /const postBarred = !!you\?\.postConflict && !testMode;/);
+    assert.match(screen, /const financeBlocked=!!finance&&\(finance\.issues\.length>0\|\|finance\.approvalChanged\|\|finance\.state==='blocked'\);/);
     assert.match(screen, /so you cannot approve its posting\. Another person with the Stock Take posting approval permission/);
     assert.match(screen, /Platform test mode is on for your organization: as super administrator/);
     assert.match(screen, /const count = \(n: number, one: string, many = `\$\{one\}s`\)/);
