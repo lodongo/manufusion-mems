@@ -129,3 +129,11 @@ test('go-live readiness override is explicit, test scoped, reviewed and leaves c
  assert.ok(readinessDecision([...issues,{message:'Missing currency',path:'hr/HR04',label:'Configure'}],input).error);
  assert.equal(readinessDecision([], {...input,requested:false,eligible:false}).error,'');
 });
+
+import {legacyGlIssues} from '../../backend/legacyGlCleanup.ts';
+test('legacy cleanup is no-op for current configuration and lists only retired or invalid records',()=>{
+ const valid=new Set(['A','B']),budget=new Set(['A','B']);
+ assert.deepEqual(legacyGlIssues([{id:'LE',data:{glScopeConfigured:false}}],[{id:'CC',data:{glConfigured:true,allowedGl:['A'],budgetGl:['A'],txnOff:['INV-ABC-PS']}}],[{id:'FCR',data:{status:'pending',type:'mapping.save'}}],valid,budget),[]);
+ const found=legacyGlIssues([{id:'LE',data:{glScopeConfigured:true}}],[{id:'CC',data:{glConfigured:true,allowedGl:['A','X'],budgetGl:['A','X']}}],[{id:'FCR',data:{status:'pending',type:'coa.scope'}}],valid,budget);
+ assert.equal(found.length,3);assert.deepEqual(found[1].fields,{allowedGl:['A'],budgetGl:['A']});
+});

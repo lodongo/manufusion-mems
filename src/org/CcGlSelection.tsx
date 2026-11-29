@@ -27,6 +27,8 @@ export default function CcGlSelection({options,allowed,budget,canEdit,onChange,l
  const staleBudget=budget.filter(c=>!active.has(c)||!options.some(a=>a.code===c&&a.organizationBudgetable));
  return <Card title='Activated and budgetable GL accounts'>
   <p className='text-sm font-semibold'>{allowed.length} activated · {budget.length} marked budgetable</p>
+  <p className='text-sm text-ink'>Activate an account first, then select Budget. If no organization budget list is configured, all adopted posting accounts are eligible. A configured organization list limits eligibility.</p>
+  {!options.some(a=>a.organizationBudgetable)&&<p className='mems-warning rounded-lg p-2 text-sm'>No eligible budget accounts. Review organization GL adoption and budgetable GL settings.</p>
   {!!(stale.length||staleBudget.length)&&<div className='space-y-2 rounded-lg border border-line p-2 text-xs'>Some selections are no longer eligible: {[...new Set([...stale,...staleBudget])].join(', ')}.{canEdit&&<Button variant='secondary' onClick={()=>onChange(allowed.filter(c=>!stale.includes(c)),budget.filter(c=>!staleBudget.includes(c)&&!stale.includes(c)))}>Remove invalid selections</Button>}</div>}
   <div className='flex flex-wrap gap-2'><input aria-label='Search GL accounts' className='min-w-0 flex-1 rounded-xl border border-line bg-page p-2' placeholder='Search accounts' value={q} onChange={e=>setQ(e.target.value)}/><Button variant='secondary' onClick={()=>setOnlyActive(v=>!v)}>{onlyActive?'Show all':'Active only'}</Button></div>
   <div className='flex items-center gap-2 text-xs text-muted'><span className='flex-1'>GL account</span><span>Active</span><span>Budget</span></div>

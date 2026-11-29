@@ -1,10 +1,11 @@
 import {budgetDraftOptions,budgetDraftAccounts,budgetDraftGet,budgetDraftSave} from './budgetDraftRoutes';
-import {validateCcGlSelection,effectiveCcBudgetGl} from './ccGlSelection';
+import {validateCcGlSelection,effectiveCcBudgetGl,effectiveOrgBudgetEligibility} from './ccGlSelection';
 import {planningGlForCostCenter} from './finCore';
 import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBaseline';
 import { industryAdoptionRecommendation } from './industryCatalog';
 import {bypass,testModeEnvironmentAllowed} from './testModeCore';
 import {financeTestOverride} from './finCore';
+import {legacyGlIssues} from './legacyGlCleanup';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import {DETERMINATION_EVENTS,resolveAccountRule,validateRuleDraft,type AccountRule} from './finAccountRules';
@@ -518,9 +519,10 @@ async function ccGlEligibility(orgId:string,leId:string){
  if(!master)throw new HttpError(409,'MEMS GL master is unavailable.');
  const orgCodes=new Set((await orgGlCatalogue(orgId,master)).accounts.map(a=>str(a.code)));
  const sys=systemAccounts(map);
- const budget=new Set(orgBudget);
  const accounts=[...chart.values()].filter(a=>a.status==='active'&&a.postable&&orgCodes.has(a.code));
- return {accounts,eligible:new Set(accounts.map(a=>a.code)),budget,sys};
+ const eligible=new Set(accounts.map(a=>a.code));
+ const budget=effectiveOrgBudgetEligibility(eligible,orgBudget);
+ return {accounts,eligible,budget,sys,budgetInherited:orgBudget.length===0};
 }
 registerHandler('cc.config', {
     label: 'Cost center finance settings',
@@ -802,7 +804,20 @@ export const finRoutes = {
             const [master,prior,access]=await Promise.all([glMaster(),orgGlSelection(ctx.orgId),orgGlAccess(ctx,'FIN.gl.manage')]);
             if(!access.allowed&&!access.entities.some(le=>ALL_FIN.some(p=>permAt(ctx,p,le.id,access.units,access.scope))))throw new HttpError(403,'Finance access required.');
             if(!master)throw new HttpError(409,'MEMS GL master is unavailable.');
-            return {masterVersion:master.version,version:prior.version,master:orgGlRows(master),selection:{excluded:prior.excluded,locals:prior.locals,budget:prior.budget},rows:resolveOrgGl(orgGlRows(master),prior),canEdit:access.allowed,canClean:testModeEnvironmentAllowed()&&isSuper(ctx)&&ctx.testMode===true,approvalRef:str(prior.doc?.data.approvalRef)};
+            const rows=resolveOrgGl(orgGlRows(master),prior);
+            const canInspect=access.allowed&&financeTestOverride(ctx);
+            let issues:Array<{kind:string;id:string;description:string}>=[],cleanupBlocked='';
+            if(canInspect){
+              const root=P(ctx.orgId);
+              const [entities,ccs,requests]=await Promise.all([listDocs(root.root+'/fin_entities'),listDocs(root.ccs),listDocs(root.requests)]);
+              const valid=new Set(rows.filter(r=>r.active&&r.postable).map(r=>r.code));
+              issues=legacyGlIssues(entities,ccs,requests,valid,effectiveOrgBudgetEligibility(valid,prior.budget)).map(({kind,id,description})=>({kind,id,description}));
+              if(issues.length){
+               const [journals,bals,keys,accounts]=await Promise.all([listDocs(root.journals),listDocs(root.bals),listDocs(root.root+'/fin_postkeys'),listDocs(root.accounts)]);
+               if(journals.length||bals.length||keys.length||accounts.some(a=>a.data.hasPostings===true)||entities.some(e=>['active','posting_blocked','closed'].includes(str(e.data.status))))cleanupBlocked='Cleanup is unavailable after go-live or when posting evidence exists. Review the affected configuration individually.';
+              }
+            }
+            return {masterVersion:master.version,version:prior.version,master:orgGlRows(master),selection:{excluded:prior.excluded,locals:prior.locals,budget:prior.budget},rows,canEdit:access.allowed,legacyIssues:issues,cleanupBlocked,canClean:canInspect&&issues.length>0&&!cleanupBlocked,approvalRef:str(prior.doc?.data.approvalRef)};
         }),
     ],
     'POST /api/org/fin/chart/org/info': [
@@ -838,32 +853,23 @@ export const finRoutes = {
         const reason=reasonOf(ctx.body);
         return withLock(ctx.orgId,'clean_gl_setup',async()=>{
           const root=P(ctx.orgId);
-          const [journal,bals,postkeys,accounts,entities,ccs,maps,taxes,txns,requests,units,master]=await Promise.all([
-            listDocs(root.journals),listDocs(root.bals),listDocs(root.root+'/fin_postkeys'),listDocs(root.accounts),listDocs(root.root+'/fin_entities'),listDocs(root.ccs),listDocs(root.root+'/fin_mapping'),listDocs(root.root+'/fin_taxes'),listDocs(root.root+'/fin_gltxn'),listDocs(root.requests),unitsOf(ctx.orgId),glMaster()
+          const [journal,bals,postkeys,accounts,entities,ccs,requests,master]=await Promise.all([
+            listDocs(root.journals),listDocs(root.bals),listDocs(root.root+'/fin_postkeys'),listDocs(root.accounts),listDocs(root.root+'/fin_entities'),listDocs(root.ccs),listDocs(root.requests),glMaster()
           ]);
           if(!master)throw new HttpError(409,'GL master unavailable.');
           if(journal.length||bals.length||postkeys.length||accounts.some(a=>a.data.hasPostings===true)||entities.some(e=>['active','posting_blocked','closed'].includes(str(e.data.status))))throw new HttpError(409,'Cleanup requires a pre-go-live organization with no journal, balance, posting key or posted accounts.');
           const {policy,accounts:adopted}=await orgGlCatalogue(ctx.orgId,master);
-          const valid=new Set(adopted.filter(postableOf).map(a=>str(a.code))),budget=new Set(policy.budget);
-          const writes:Write[]=[];
-          const at=nowIso();
-          for(const d of entities)writes.push({path:root.entity(d.id),fields:{allowedGl:[],removedGl:[],glScopeConfigured:false,glScopeVersion:0,updatedAt:at},mask:['allowedGl','removedGl','glScopeConfigured','glScopeVersion','updatedAt'],updateTime:d.updateTime});
-          for(const d of ccs){
-            const configured=d.data.glConfigured===true,allowedGl=configured?strs(d.data.allowedGl).filter(c=>valid.has(c)):[],budgetGl=configured?strs(d.data.budgetGl).filter(c=>allowedGl.includes(c)&&budget.has(c)):[];
-            writes.push({path:root.cc(d.id),fields:{allowedGl,budgetGl,glConfigured:configured,txnOff:[],version:(Number(d.data.version)||0)+1,updatedAt:at},mask:['allowedGl','budgetGl','glConfigured','txnOff','version','updatedAt'],updateTime:d.updateTime});
+          const valid=new Set(adopted.filter(postableOf).map(a=>str(a.code)));
+          const issues=legacyGlIssues(entities,ccs,requests,valid,effectiveOrgBudgetEligibility(valid,policy.budget));
+          const at=nowIso(),writes:Write[]=[];
+          for(const issue of issues){
+            const d=(issue.kind==='entity'?entities:issue.kind==='cc'?ccs:requests).find(x=>x.id===issue.id)!;
+            const fields={...issue.fields,updatedAt:at,...(issue.kind==='cc'?{version:(Number(d.data.version)||0)+1}:issue.kind==='request'?{decidedAt:at,decidedBy:ctx.uid,history:[...objs(d.data.history),{at,by:ctx.uid,byName:nameOf(ctx.me),action:'withdrawn',note:'Legacy GL setup cleanup: '+reason}]}:{})};
+            writes.push({path:issue.kind==='entity'?root.entity(d.id):issue.kind==='cc'?root.cc(d.id):root.request(d.id),fields:fields as Obj,mask:Object.keys(fields),updateTime:d.updateTime});
           }
-          for(const d of maps)writes.push({path:root.mapping(d.id),fields:{roles:{},byCategory:{},rules:[],version:(Number(d.data.version)||0)+1,resetAt:at,resetBy:ctx.uid},mask:['roles','byCategory','rules','version','resetAt','resetBy'],updateTime:d.updateTime});
-          for(const d of txns)writes.push({path:root.gltxn(d.id),fields:{items:[],version:(Number(d.data.version)||0)+1,resetAt:at,resetBy:ctx.uid},mask:['items','version','resetAt','resetBy'],updateTime:d.updateTime});
-          for(const d of taxes){
-            const regimes=objs(d.data.regimes).map(r=>({...r,rates:objs(r.rates).map(x=>({...x,purchaseGl:'',saleGl:''}))}));
-            writes.push({path:root.taxes(d.id),fields:{regimes,version:(Number(d.data.version)||0)+1,resetAt:at,resetBy:ctx.uid},mask:['regimes','version','resetAt','resetBy'],updateTime:d.updateTime});
-          }
-          for(const d of requests)if(str(d.data.status)==='pending'&&(['coa.change','coa.scope','mapping.save','gltxn.save','tax.save'].includes(str(d.data.type))||(str(d.data.type)==='cc.config'&&o(d.data.payload).glConfigured!==true))){
-            writes.push({path:root.request(d.id),fields:{status:'withdrawn',decidedAt:at,decidedBy:ctx.uid,history:[...objs(d.data.history),{at,by:ctx.uid,byName:nameOf(ctx.me),action:'withdrawn',note:'Legacy GL setup cleanup: '+reason}]},mask:['status','decidedAt','decidedBy','history'],updateTime:d.updateTime});
-          }
-          // Preserve organization selections and account identities; retire only competing configuration fields.
+          if(!writes.length)return {writes:0,issues:[]};
           if(writes.length>470)throw new HttpError(409,'Cleanup exceeds the atomic safety limit; split the migration before proceeding.');
-          const summary={entities:entities.length,costCenters:ccs.length,mappings:maps.length,transactionOverrides:txns.length,taxMappings:taxes.length,writes:writes.length};
+          const summary={entities:issues.filter(x=>x.kind==='entity').length,costCenters:issues.filter(x=>x.kind==='cc').length,requests:issues.filter(x=>x.kind==='request').length,writes:writes.length,issues:issues.map(({kind,id,description})=>({kind,id,description}))};
           writes.push({path:root.root+'/fin_org_gl/cleanup_'+Date.now(),fields:{...summary,at,by:ctx.uid,reason},exists:false});
           await commit(writes);
           await record(ctx,'org.fin.gl.clean_setup',ctx.orgId,JSON.stringify(summary)+' '+reason);
@@ -1154,6 +1160,7 @@ export const finRoutes = {
                 glConfigured:f.glConfigured,budgetGl:canManage?f.budgetGl:effectiveBudget,effectiveBudgetGl:planning?.codes??[],planningGl:planning,
                 txnOff: f.txnOff,
                 txnChoices: await ccTransactionChoices(ctx.orgId, e.le.id),
+                budgetInherited:eligibility.budgetInherited,
                 choosable: eligibility.accounts.filter(a=>canManage||f.allowedGl.includes(a.code)).map(a=>({code:a.code,name:a.name,classCode:a.classCode,className:a.className,categoryCode:a.categoryCode,categoryName:a.categoryName,groupCode:a.groupCode,groupName:a.groupName,organizationBudgetable:eligibility.budget.has(a.code),system:eligibility.sys.has(a.code)})),
                 importFrom: others.filter((x) => str(x.data.leId) === e.le.id && x.id !== ccId && x.data.glConfigured===true && strs(x.data.allowedGl).length && (ownedCostCenters(e.units,ctx.me).has(x.id)||ALL_FIN.some(p=>permAt(ctx,p,x.id,e.units,e.scope)))).map((x) => ({ id: x.id, code: e.units.get(x.id)?.code ?? x.id, name: e.units.get(x.id)?.name ?? '', count: strs(x.data.allowedGl).length })),
                 version: f.version,

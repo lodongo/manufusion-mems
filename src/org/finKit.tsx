@@ -383,30 +383,20 @@ export function NextApprover({ next }: { next: { level: string; levelTitle: stri
 }
 
 export function Pending({ items }: { items: Array<{ id: string; typeLabel?: string; title: string; makerName: string; next?: string }> }) {
-    if (!items.length) return null;
-    return (
-        <div className='space-y-1 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3'>
-            <p className='flex items-center gap-2 text-sm font-semibold text-amber-200'>
-                <ShieldCheck className='h-4 w-4' /> Waiting for approval
-            </p>
-            {items.map((r) => (
-                <button key={r.id} type='button' onClick={() => go(`fin_approvals/${r.id}`)} className='block min-h-11 w-full rounded-lg px-2 py-1 text-left text-sm text-amber-100 active:bg-amber-500/10'>
-                    <span className='flex items-center gap-2'>
-                        <span className='font-mono text-xs'>{r.id}</span>
-                        <span className='min-w-0 flex-1 truncate'>{r.title}</span>
-                        <span className='shrink-0 text-xs text-amber-300/80'>by {r.makerName}</span>
-                    </span>
-                    {r.next && <span className='mt-0.5 block text-xs text-amber-200/90'>Next to approve: {r.next}</span>}
-                </button>
-            ))}
-        </div>
-    );
+ if (!items.length) return null;
+ return <div className='mems-warning space-y-2 rounded-xl p-3'>
+  <p className='flex items-center gap-2 text-sm font-semibold'><ShieldCheck className='h-4 w-4'/> Waiting for approval</p>
+  {items.map(r=><button key={r.id} type='button' onClick={()=>go(`fin_approvals/${r.id}`)} className='mems-warning-link block min-h-11 w-full rounded-lg p-2 text-left text-sm'>
+   <span className='block font-mono text-xs'>{r.id}</span><span className='block font-semibold break-words'>{r.title}</span><span className='block text-xs'>By {r.makerName}</span>
+   {r.next&&<span className='mt-1 block text-xs'>Next to approve: {r.next}</span>}<span className='mt-1 block underline text-xs font-medium'>Open approval →</span>
+  </button>)}
+ </div>;
 }
 
 export function Card({ title, right, children, tone }: { title?: string; right?: ReactNode; children: ReactNode; tone?: 'warn' | 'danger' }) {
     const border = tone === 'warn' ? 'border-amber-500/40' : tone === 'danger' ? 'border-red-500/50' : 'border-line';
     return (
-        <section className={`space-y-2 rounded-2xl border ${border} bg-panel p-3`}>
+        <section className={`space-y-2 rounded-2xl border ${border} ${tone==='warn'?'mems-warning':'bg-panel'} p-3`}>
             {(title || right) && (
                 <div className='flex items-center justify-between gap-2'>
                     {title && <h2 className='text-sm font-semibold text-ink'>{title}</h2>}

@@ -7,7 +7,7 @@ import {useConfirm} from '../components/screen';
 import {Card,FIN_API} from './finKit';
 import {resolveOrgGl,type GlRow,type GlSelection} from '../../backend/orgGlBaseline';
 type Tab='adoption'|'local'|'budget';
-type Data={masterVersion:string;version:number;master:GlRow[];selection:GlSelection;canEdit:boolean;canClean?:boolean;approvalRef:string};
+type Data={masterVersion:string;version:number;master:GlRow[];selection:GlSelection;canEdit:boolean;canClean?:boolean;legacyIssues?:Array<{kind:string;id:string;description:string}>;cleanupBlocked?:string;approvalRef:string};
 type Row=ReturnType<typeof resolveOrgGl>[number];
 export default function FinOrgGl({tab}:{tab:Tab}){
  const {data,error,loading,reload}=useLoad(()=>callBackend<Data>(FIN_API+'/chart/org/get',{}),[]);
@@ -44,7 +44,7 @@ export default function FinOrgGl({tab}:{tab:Tab}){
   if(!/^[A-Z0-9_-]{1,40}$/.test(code.trim().toUpperCase())||!name.trim()||!template||rows.some(a=>a.code===c)){setMsg('Enter a unique local code, name and posting-account classification.');return;}
   setDraft({...s,locals:[...s.locals,{code:c,name:name.trim(),templateCode:template,active:true}]});setCode('');setName('');setTemplate('');setMsg('');
  };
- const clean=()=>confirm.ask({title:'Clean legacy GL setup',message:'Development pre-go-live only. Clears legacy entity adoption, old posting and tax account mappings, transaction overrides and unconfigured cost center selections. Approved organization and explicit cost center selections remain. Requires no journal or balance records.',confirmLabel:'Clean setup',tone:'danger',reason:{label:'Reason',minLength:10}},async reason=>{
+ const clean=()=>confirm.ask({title:'Clean legacy GL setup',message:'Development pre-go-live only. Removes detected retired entity adoption fields, invalid cost center selections and retired pending requests. Valid GL mappings, tax settings, transaction overrides and approved selections are preserved. Requires no journal or balance records.',confirmLabel:'Clean setup',tone:'danger',reason:{label:'Reason',minLength:10}},async reason=>{
  const result=await callBackend<{writes:number}>(FIN_API+'/chart/org/clean-setup',{confirm:'CLEAN GL SETUP',reason});setMsg('Legacy GL cleanup completed: '+result.writes+' records updated.');reload();
  });
  const save=()=>confirm.ask({title:'Propose organization GL configuration',message:'An independent organization-wide Finance approver must approve these selections. Existing entity postings and historical accounts are not removed automatically.',confirmLabel:'Submit',reason:{label:'Reason',minLength:10}},async reason=>{
@@ -53,9 +53,9 @@ export default function FinOrgGl({tab}:{tab:Tab}){
  return <div className='space-y-3'>{confirm.sheet}
   <Card title={tab==='adoption'?'1. MEMS GL adoption':tab==='local'?'2. Organization GL accounts':'3. Budgetable GL accounts'}>
    <p className='text-xs text-muted'>Version {d.version||'Default'}{d.approvalRef?' · '+d.approvalRef:''}</p>
-   {msg&&<Alert tone='info'>{msg}</Alert>}{tab==='adoption'&&d.canClean&&<Button variant='secondary' onClick={clean}>Clean legacy GL setup</Button>}
+   {msg&&<Alert tone='info'>{msg}</Alert>}{tab==='adoption'&&!!d.legacyIssues?.length&&<section className='mems-warning space-y-2 rounded-xl p-3 text-sm'><p className='font-semibold'>Legacy GL issues · {d.legacyIssues.length}</p><ul className='max-h-48 overflow-y-auto space-y-2'>{d.legacyIssues.map(i=><li key={i.kind+':'+i.id}><strong>{i.id}</strong> · {i.description}</li>)}</ul>{d.cleanupBlocked&&<p>{d.cleanupBlocked}</p>}{d.canClean&&<Button variant='secondary' onClick={clean}>Clean detected legacy GL issues</Button>}</section>}
    {!d.canEdit&&<p className='text-xs text-muted'>Organization-wide Finance management permission is required to edit.</p>}
-   <div className='flex flex-wrap gap-2 text-xs text-muted'><span>{rows.filter(a=>a.active).length} adopted</span><span>{rows.filter(a=>a.local&&a.active).length} local</span><span>{budget.filter(a=>a.budgetable).length} budgetable</span></div>
+   <div className='flex flex-wrap gap-2 text-xs text-muted'><span>{rows.filter(a=>a.active).length} adopted</span><span>{rows.filter(a=>a.local&&a.active).length} local</span><span>{budget.filter(a=>a.budgetable).length} explicitly budgetable</span>{!s.budget.length&&<span>Budget eligibility inherits adopted posting GLs until an explicit list is saved.</span>}</div>
   </Card>
   {tab==='local'?<Card title='Local GL accounts'>
    {d.canEdit&&<div className='space-y-2'><label className='block text-sm'>Local code (LOCAL- prefix)<input className='block w-full rounded-xl border border-line bg-page p-3' value={code} onChange={e=>setCode(e.target.value)} maxLength={40}/></label><label className='block text-sm'>Account name<input className='block w-full rounded-xl border border-line bg-page p-3' value={name} onChange={e=>setName(e.target.value)} maxLength={120}/></label><SelectField label='Classification template' value={template} onChange={e=>setTemplate(e.target.value)}><option value=''>Select posting GL account</option>{d.master.filter(a=>a.postable).map(a=><option key={a.code} value={a.code}>{a.code} {a.name}</option>)}</SelectField><Button onClick={add}>Add local account</Button></div>}

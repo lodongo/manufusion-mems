@@ -29,3 +29,9 @@ export function resolvePlanningGl(input:{
  const candidates=source==='cc_budget'?input.ccBudget:source==='cc_adopted'?input.ccAllowed:source==='organization'?input.orgAllowed:input.masterDefault;
  return {source,codes:[...new Set(candidates)].filter(c=>eligible.has(c)&&(source!=='cc_budget'||allowed.has(c))).sort()};
 }
+
+/** An unconfigured/empty organization budget list inherits its active posting GLs.
+ * A nonempty organization budget selection remains an explicit eligibility restriction. */
+export function effectiveOrgBudgetEligibility(eligible:ReadonlySet<string>,configured:readonly string[]):Set<string>{
+ return new Set(configured.length?configured.filter(c=>eligible.has(c)):eligible);
+}

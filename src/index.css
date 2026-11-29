@@ -310,3 +310,22 @@ body {
         display: none !important;
     }
 }
+
+/* Shared semantic warning palette. Keep surface and foreground paired even when
+ * tenant theme remaps generic utility classes. Yellow is the surface, never the text. */
+.mems-warning {
+ background-color: rgb(var(--c-warning-bg, 254 243 199)) !important;
+ color: rgb(var(--c-warning-ink, 41 37 36)) !important;
+ border: 1px solid rgb(var(--c-warning-line, 202 138 4)) !important;
+}
+.mems-warning :is(p,span,li,h2,h3,strong,summary,dt,dd) {
+ color: rgb(var(--c-warning-ink, 41 37 36)) !important;
+}
+.mems-warning .mems-warning-link {
+ background-color: rgb(var(--c-warning-bg, 254 243 199)) !important;
+ color: rgb(var(--c-warning-ink, 41 37 36)) !important;
+ border: 1px solid rgb(var(--c-warning-line, 202 138 4)) !important;
+}
+.mems-warning .mems-warning-link:focus-visible {
+ outline: 2px solid rgb(var(--c-brand)); outline-offset: 2px;
+}

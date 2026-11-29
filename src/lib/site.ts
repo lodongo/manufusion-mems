@@ -129,6 +129,10 @@ export function applyTheme(theme: Theme) {
     const [r, g, b] = rgb(theme.page).split(' ').map(Number);
     const lightPage = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.5;
     style.setProperty('--c-danger', lightPage ? '185 28 28' : '248 113 113');
+    // Warning semantic colours are a matched pair for every organization theme.
+    style.setProperty('--c-warning-bg','254 243 199');
+    style.setProperty('--c-warning-ink','41 37 36');
+    style.setProperty('--c-warning-line','202 138 4');
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.page);
 }
 

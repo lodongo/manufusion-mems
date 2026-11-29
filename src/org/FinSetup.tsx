@@ -105,7 +105,7 @@ function Body({ le, onEntityChange, section }: { le: Entity; onEntityChange: () 
             <Card title='Finance status of the legal entity' right={<span className='rounded-full border border-line bg-page px-2 py-1 text-xs font-semibold text-ink'>{d.statusLabel}</span>}>
                 <Facts rows={[['Functional currency', d.functionalCurrency || `${d.le.nodeCurrency || 'not set'} (fixed at go-live)`], ['Went live', d.goLiveAt ? fmtDate(d.goLiveAt) : 'Not yet'], ['Setup version', d.settingsVersion ? `${d.settingsVersion}, approved ${fmtDate(d.settingsApprovedAt)}` : 'Not approved yet']]} />
                 {d.goLiveProblems.length > 0 && (
-                    <section aria-label='Go-live readiness issues' className='rounded-xl border border-line bg-page p-3 text-sm text-ink'>
+                    <section aria-label='Go-live readiness issues' className='mems-warning rounded-xl p-3 text-sm'>
                         <p className='font-semibold'>{d.status==='active'?'Pending configuration':'Before going live'} — {d.goLiveProblems.length} issue(s)</p>
                         <p className='mt-1 text-sm text-ink'>Open Pending Issues to correct or review deferred configuration.</p>
                         <Button variant='secondary' onClick={()=>go('fin_setup/issues')}>Open pending issues</Button>

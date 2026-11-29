@@ -18,3 +18,12 @@ test('planning inherits budget, cost center adoption, organization adoption then
  assert.deepEqual(resolvePlanningGl({...p,ccConfigured:false,orgAllowed:[]}),{source:'organization',codes:[]});
  assert.equal(ccAllowsUserGl(false,[],'A','PL'),false);
 });
+
+import {effectiveOrgBudgetEligibility} from './ccGlSelection';
+test('empty organization budget selection inherits all active posting accounts, not zero',()=>{
+ const all=effectiveOrgBudgetEligibility(eligible,[]);
+ assert.deepEqual([...all],['A','B','C']);
+ assert.deepEqual(validateCcGlSelection(['A','B'],['B'],eligible,all).budgetGl,['B']);
+ assert.deepEqual([...effectiveOrgBudgetEligibility(eligible,['A','X'])],['A']);
+ assert.throws(()=>validateCcGlSelection(['A'],['B'],eligible,all),/activated/);
+});
