@@ -1,26 +1,28 @@
 import GlInfo from './GlInfo';
+import GlHierarchyAdd from './GlHierarchyAdd';
+import {Plus} from 'lucide-react';
 import {useEffect,useState} from 'react';
 import {callBackend} from '../lib/backend';
-import {Alert,SelectField} from '../components/ui';
+import {Alert} from '../components/ui';
 import {Button,Spinner,useLoad} from '../admin/kit';
 import {useConfirm} from '../components/screen';
 import {Card,FIN_API} from './finKit';
-import {resolveOrgGl,type GlRow,type GlSelection} from '../../backend/orgGlBaseline';
+import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection,type GlHierarchy,type LocalGl} from '../../backend/orgGlBaseline';
 type Tab='adoption'|'local'|'budget';
 type Data={masterVersion:string;version:number;master:GlRow[];selection:GlSelection;canEdit:boolean;canClean?:boolean;legacyIssues?:Array<{kind:string;id:string;description:string}>;cleanupBlocked?:string;approvalRef:string};
 type Row=ReturnType<typeof resolveOrgGl>[number];
 export default function FinOrgGl({tab}:{tab:Tab}){
  const {data,error,loading,reload}=useLoad(()=>callBackend<Data>(FIN_API+'/chart/org/get',{}),[]);
- const [draft,setDraft]=useState<GlSelection|null>(null),[q,setQ]=useState(''),[msg,setMsg]=useState(''),[code,setCode]=useState(''),[name,setName]=useState(''),[template,setTemplate]=useState('');
+ const [draft,setDraft]=useState<GlSelection|null>(null),[q,setQ]=useState(''),[msg,setMsg]=useState(''),[addPath,setAddPath]=useState<Partial<GlHierarchy>|null>(null);
  const confirm=useConfirm();
  useEffect(()=>{if(data)setDraft(data.selection)},[data]);
  if(loading&&!data)return <Spinner/>;
  if(error||!data||!draft)return <Alert tone='error'>{error||'Loading organization GL baseline.'}</Alert>;
  const d=data,s=draft,rows=resolveOrgGl(d.master,s);
  const adoption=rows.filter(a=>!a.local),budget=rows.filter(a=>a.active&&a.postable);
- const eligible=tab==='budget'?budget:adoption;
+ const eligible=tab==='budget'?budget:tab==='local'?rows.filter(a=>a.active||a.local):adoption;
  const selected=(a:Row)=>tab==='budget'?a.budgetable:a.active;
- const editable=(a:Row)=>d.canEdit;
+ const editable=(a:Row)=>d.canEdit&&tab!=='local';
  const toggle=(items:Row[],on:boolean)=>{
   const codes=new Set(items.filter(editable).map(a=>a.code));
   setDraft(old=>{
@@ -37,47 +39,50 @@ export default function FinOrgGl({tab}:{tab:Tab}){
  const group=(items:Row[],label:string,key:string)=><div key={key} className='flex min-h-11 items-center gap-2'>{check(items,label)}<span className='min-w-0 flex-1 text-sm'>{label}</span><span className='text-xs text-muted'>{items.filter(selected).length}/{items.length}</span></div>;
  const by=(items:Row[],key:'classCode'|'categoryCode'|'groupCode')=>Array.from(new Set(items.map(a=>a[key])));
  const matches=(a:Row)=>!q.trim()||[a.code,a.name,a.className,a.categoryName,a.groupName].join(' ').toLowerCase().includes(q.trim().toLowerCase());
- const row=(a:Row)=><div key={a.code} className='flex min-h-11 items-center gap-2 border-t border-line py-1'>{check([a],a.code+' '+a.name)}<span className='min-w-0 flex-1 text-sm'><span className='font-mono text-xs text-brand'>{a.code} </span>{a.name}{a.local?' · Local':''}</span><GlInfo code={a.code} name={a.name}/></div>;
+ const row=(a:Row)=><div key={a.code} className='flex min-h-11 items-center gap-2 border-t border-line py-1'>{tab!=='local'&&check([a],a.code+' '+a.name)}<span className='min-w-0 flex-1 text-sm'><span className='font-mono text-xs text-brand'>{a.code} </span>{a.name}{a.local?' · Local':''}{!a.active?' · Retired':''}</span>{(!a.local||d.selection.locals.some(l=>l.code===a.code))&&<GlInfo code={a.code} name={a.name}/>}</div>;
  const changed=JSON.stringify(s)!==JSON.stringify(d.selection);
- const add=()=>{
-  const c='LOCAL-'+code.trim().toUpperCase();
-  if(!/^[A-Z0-9_-]{1,40}$/.test(code.trim().toUpperCase())||!name.trim()||!template||rows.some(a=>a.code===c)){setMsg('Enter a unique local code, name and posting-account classification.');return;}
-  setDraft({...s,locals:[...s.locals,{code:c,name:name.trim(),templateCode:template,active:true}]});setCode('');setName('');setTemplate('');setMsg('');
+ const plus=(path:Partial<GlHierarchy>,label:string)=>d.canEdit&&tab!=='budget'?<button type='button' aria-label={label} title={label} onClick={()=>setAddPath(path)} className='ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-brand'><Plus className='h-5 w-5'/></button>:null;
+ const add=(l:LocalGl)=>{
+  const next={...s,locals:[...s.locals,l]};
+  // Same validation as the approval endpoint; approved identity and master data stay untouched.
+  validateOrgGl(d.master,next,d.selection);
+  setDraft(next);setAddPath(null);setMsg('Added '+l.code+' to organization draft. Save for approval.');
  };
+ const adopt=(code:string)=>{setDraft({...s,excluded:s.excluded.filter(c=>c!==code)});setAddPath(null);setMsg('MEMS account selected for adoption. Save for approval.');};
+ const pathOf=(a:Row,depth:number):Partial<GlHierarchy>=>({...(depth>=1?{classCode:a.classCode,className:a.className}:{}),...(depth>=2?{categoryCode:a.categoryCode,categoryName:a.categoryName}:{}),...(depth>=3?{groupCode:a.groupCode,groupName:a.groupName}:{})});
  const clean=()=>confirm.ask({title:'Clean legacy GL setup',message:'Development pre-go-live only. Removes detected retired entity adoption fields, invalid cost center selections and retired pending requests. Valid GL mappings, tax settings, transaction overrides and approved selections are preserved. Requires no journal or balance records.',confirmLabel:'Clean setup',tone:'danger',reason:{label:'Reason',minLength:10}},async reason=>{
  const result=await callBackend<{writes:number}>(FIN_API+'/chart/org/clean-setup',{confirm:'CLEAN GL SETUP',reason});setMsg('Legacy GL cleanup completed: '+result.writes+' records updated.');reload();
  });
  const save=()=>confirm.ask({title:'Propose organization GL configuration',message:'An independent organization-wide Finance approver must approve these selections. Existing entity postings and historical accounts are not removed automatically.',confirmLabel:'Submit',reason:{label:'Reason',minLength:10}},async reason=>{
   const r=await callBackend<{id:string}>(FIN_API+'/chart/org/propose',{...s,expectedVersion:d.version,masterVersion:d.masterVersion,reason});setMsg('Finance request '+r.id+' submitted. Approved configuration remains unchanged until approval.');reload();
  });
- return <div className='space-y-3'>{confirm.sheet}
+ return <div className='space-y-3'>{confirm.sheet}{addPath!==null&&<GlHierarchyAdd rows={rows} master={d.master} initial={addPath} onClose={()=>setAddPath(null)} onAdd={add} onAdopt={adopt}/>}
   <Card title={tab==='adoption'?'1. MEMS GL adoption':tab==='local'?'2. Organization GL accounts':'3. Budgetable GL accounts'}>
    <p className='text-xs text-muted'>Version {d.version||'Default'}{d.approvalRef?' · '+d.approvalRef:''}</p>
    {msg&&<Alert tone='info'>{msg}</Alert>}{tab==='adoption'&&!!d.legacyIssues?.length&&<section className='mems-warning space-y-2 rounded-xl p-3 text-sm'><p className='font-semibold'>Legacy GL issues · {d.legacyIssues.length}</p><ul className='max-h-48 overflow-y-auto space-y-2'>{d.legacyIssues.map(i=><li key={i.kind+':'+i.id}><strong>{i.id}</strong> · {i.description}</li>)}</ul>{d.cleanupBlocked&&<p>{d.cleanupBlocked}</p>}{d.canClean&&<Button variant='secondary' onClick={clean}>Clean detected legacy GL issues</Button>}</section>}
    {!d.canEdit&&<p className='text-xs text-muted'>Organization-wide Finance management permission is required to edit.</p>}
    <div className='flex flex-wrap gap-2 text-xs text-muted'><span>{rows.filter(a=>a.active).length} adopted</span><span>{rows.filter(a=>a.local&&a.active).length} local</span><span>{budget.filter(a=>a.budgetable).length} explicitly budgetable</span>{!s.budget.length&&<span>Budget eligibility inherits adopted posting GLs until an explicit list is saved.</span>}</div>
   </Card>
-  {tab==='local'?<Card title='Local GL accounts'>
-   {d.canEdit&&<div className='space-y-2'><label className='block text-sm'>Local code (LOCAL- prefix)<input className='block w-full rounded-xl border border-line bg-page p-3' value={code} onChange={e=>setCode(e.target.value)} maxLength={40}/></label><label className='block text-sm'>Account name<input className='block w-full rounded-xl border border-line bg-page p-3' value={name} onChange={e=>setName(e.target.value)} maxLength={120}/></label><SelectField label='Classification template' value={template} onChange={e=>setTemplate(e.target.value)}><option value=''>Select posting GL account</option>{d.master.filter(a=>a.postable).map(a=><option key={a.code} value={a.code}>{a.code} {a.name}</option>)}</SelectField><Button onClick={add}>Add local account</Button></div>}
-   <div className='max-h-[30dvh] space-y-1 overflow-y-auto overscroll-contain'>
-   {s.locals.map(l=><div key={l.code} className='flex items-center gap-2 border-t border-line py-2'><span className='flex-1 text-sm'>{l.code} · {l.name}<span className='block text-xs text-muted'>{l.active?'Adopted':'Retired'} · {l.templateCode}</span></span><GlInfo code={l.code} name={l.name}/>{d.canEdit&&<Button variant='secondary' onClick={()=>setDraft({...s,locals:s.locals.map(x=>x.code===l.code?{...x,active:!x.active}:x),budget:l.active?s.budget.filter(x=>x!==l.code):s.budget})}>{l.active?'Retire':'Restore'}</Button>}</div>)}
-   </div><details><summary className='py-2 text-sm'>View adopted organization baseline ({rows.filter(a=>a.active).length})</summary><div className='max-h-[45dvh] overflow-y-auto overscroll-contain'>{rows.filter(a=>a.active).map(a=><div key={a.code} className='flex items-center gap-2 border-t border-line py-1 text-xs'><span className='min-w-0 flex-1'><span className='font-mono text-brand'>{a.code}</span> {a.name}{a.local?' · Local':''}</span><GlInfo code={a.code} name={a.name}/></div>)}</div></details>
-  </Card>:<Card title={tab==='budget'?'Select budget GL accounts':'Select MEMS GL accounts'}>
+  {tab==='local'&&<Card title='Organization GL hierarchy'><p className='text-sm text-muted'>Select or add a category, subcategory and family, then adopt or create a GL account. Local classification and accounts remain organization-specific.</p>{d.canEdit&&<Button onClick={()=>setAddPath({})}>Add GL account</Button>}</Card>}
+  {tab!=='budget'&&s.locals.length>0&&<Card title='Organization-specific GL accounts'>
+    <div className='max-h-[35dvh] overflow-y-auto'>{s.locals.map(l=><div key={l.code} className='flex items-center gap-2 border-t border-line py-2'><span className='min-w-0 flex-1 text-sm'>{l.code} · {l.name}<span className='block text-xs text-muted'>{l.hierarchy?[l.hierarchy.className,l.hierarchy.categoryName,l.hierarchy.groupName].join(' / '):'Inherited classification'} · {l.active?'Active':'Retired'}</span></span>{d.canEdit&&<Button variant='secondary' onClick={()=>setDraft({...s,locals:s.locals.map(x=>x.code===l.code?{...x,active:!x.active}:x),budget:l.active?s.budget.filter(x=>x!==l.code):s.budget})}>{l.active?'Retire':'Restore'}</Button>}</div>)}</div>
+  </Card>}
+  <Card title={tab==='budget'?'Select budget GL accounts':tab==='local'?'Browse organization accounts':'Select MEMS GL accounts'}>
     <input aria-label='Search GL accounts' placeholder='Search code, name or category' className='w-full rounded-xl border border-line bg-page p-3 text-sm' value={q} onChange={e=>setQ(e.target.value)}/>
-    {group(eligible,'All accounts','all')}
+    <div className='flex items-center gap-2'><div className='min-w-0 flex-1'>{tab==='local'?<p className='text-sm'>{eligible.length} accounts</p>:group(eligible,'All accounts','all')}</div>{plus({},'Add GL category or account')}</div>
     <div className='max-h-[50dvh] min-h-32 space-y-2 overflow-y-auto overscroll-contain rounded-xl border border-line p-2'>
-    {q.trim()?eligible.filter(matches).map(row):by(eligible,'classCode').map(cl=>{
+    {q.trim()?eligible.filter(matches).map(row):by(eligible,'classCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(cl=>{
      const a=eligible.filter(x=>x.classCode===cl);
-     return <details key={cl} className='rounded-xl border border-line p-2'><summary>{cl} · {a[0].className||cl}</summary>{group(a,'All in '+(a[0].className||cl),cl)}{by(a,'categoryCode').map(cat=>{
+     return <div key={cl} className='flex items-start gap-1 rounded-xl border border-line p-2'><details className='min-w-0 flex-1 p-1'><summary className='cursor-pointer text-sm'>{cl} · {a[0].className||cl}</summary>{tab!=='local'&&group(a,'All in '+(a[0].className||cl),cl)}{by(a,'categoryCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(cat=>{
       const b=a.filter(x=>x.categoryCode===cat);
-      return <details key={cat} className='ml-2 border-t border-line p-2'><summary>{cat} · {b[0].categoryName||cat}</summary>{group(b,'All in '+(b[0].categoryName||cat),cat)}{by(b,'groupCode').map(g=>{
+      return <div key={cat} className='ml-1 border-t border-line py-1'><div className='flex items-start gap-1'><details className='min-w-0 flex-1 p-1'><summary className='cursor-pointer text-sm'>{cat} · {b[0].categoryName||cat}</summary>{tab!=='local'&&group(b,'All in '+(b[0].categoryName||cat),cat)}{by(b,'groupCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(g=>{
        const c=b.filter(x=>x.groupCode===g);
-       return <details key={g} className='ml-2 border-t border-line p-2'><summary>{g} · {c[0].groupName||g}</summary>{group(c,'All in '+(c[0].groupName||g),g)}{c.map(row)}</details>;
-      })}</details>;
-     })}</details>;
+       return <div key={g} className='ml-1 border-t border-line py-1'><div className='flex items-start gap-1'><details className='min-w-0 flex-1 p-1'><summary className='cursor-pointer text-sm'>{g} · {c[0].groupName||g}</summary>{tab!=='local'&&group(c,'All in '+(c[0].groupName||g),g)}{c.map(row)}</details>{plus(pathOf(c[0],3),'Add GL account under '+(c[0].groupName||g))}</div></div>;
+      })}</details>{plus(pathOf(b[0],2),'Add GL family or account under '+(b[0].categoryName||cat))}</div></div>;
+     })}</details>{plus(pathOf(a[0],1),'Add GL subcategory or account under '+(a[0].className||cl))}</div>;
     })}
     </div>
-  </Card>}
+  </Card>
   {d.canEdit&&<div className='sticky bottom-0 flex gap-2 rounded-xl border border-line bg-panel p-3'><Button variant='secondary' disabled={!changed} onClick={()=>setDraft(d.selection)}>Discard changes</Button><Button disabled={!changed} onClick={save}>Save for approval</Button></div>}
  </div>;
 }

@@ -1001,7 +1001,7 @@ export const finRoutes = {
             const normalized=master.accounts.find(a=>str(a.code)===template);
             if(!normalized)throw new HttpError(404,'GL account not found.');
             const [raw,detail]=await Promise.all([glMasterRawItem(template),glMasterItem(template)]);
-            const account={...normalized,code,name:local?.name??str(normalized.name),statement:statementOf(normalized),postable:postableOf(normalized),normalBalance:normalOf(normalized)};
+            const account={...normalized,...local?.hierarchy,code,name:local?.name??str(normalized.name),statement:statementOf(normalized),postable:postableOf(normalized),normalBalance:normalOf(normalized)};
             const selection={organizationAdopted:local?local.active:!policy.excluded.includes(code),organizationBudgetable:policy.budget.includes(code),source:local?'Organization local account':'MEMS master',templateCode:local?.templateCode??null};
             const costCenter=ccId?await ccFinOf(ctx.orgId,ccId):null;
             return {account,selection,costCenter:costCenter?{configured:costCenter.glConfigured,activated:costCenter.allowedGl.includes(code),budgetable:costCenter.budgetGl.includes(code)}:null,raw,detail};

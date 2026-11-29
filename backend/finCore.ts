@@ -1182,9 +1182,10 @@ export function chartEntry(leId: string, a: Obj): Obj {
     };
 }
 export const orgGlPath=(orgId:string)=>`organizations/${orgId}/fin_org_gl/baseline`;
+import {readGlHierarchy} from './orgGlBaseline';
 export async function orgGlSelection(orgId:string){
  const d=await getDoc(orgGlPath(orgId));
- return {doc:d,version:Number(d?.data.version)||0,excluded:strs(d?.data.excluded),locals:objs(d?.data.locals).map(l=>({code:str(l.code),name:str(l.name),templateCode:str(l.templateCode),active:l.active===true})),budget:strs(d?.data.budget)};
+ return {doc:d,version:Number(d?.data.version)||0,excluded:strs(d?.data.excluded),locals:objs(d?.data.locals).map(l=>({code:str(l.code),name:str(l.name),templateCode:str(l.templateCode),active:l.active===true,...(l.hierarchy?{hierarchy:readGlHierarchy(l.hierarchy)}:{})})),budget:strs(d?.data.budget)};
 }
 /** Approved organization default catalogue; not a grant of legal-entity posting authority. */
 export async function orgGlCatalogue(orgId:string, master:Awaited<ReturnType<typeof glMaster>>){
@@ -1194,7 +1195,7 @@ export async function orgGlCatalogue(orgId:string, master:Awaited<ReturnType<typ
  const accounts=(master?.accounts??[]).filter(a=>!excluded.has(str(a.code)));
  for(const l of policy.locals){
   const ref=byCode.get(l.templateCode);
-  if(l.active&&ref&&!byCode.has(l.code))accounts.push({...ref,code:l.code,name:l.name,description:'Organization-specific GL account',accountRole:'',params:[],usedInProcurement:false,usedInProcurementPosting:false,local:true,templateCode:l.templateCode});
+  if(l.active&&ref&&!byCode.has(l.code))accounts.push({...ref,...l.hierarchy,code:l.code,name:l.name,description:'Organization-specific GL account',accountRole:'',params:[],usedInProcurement:false,usedInProcurementPosting:false,local:true,templateCode:l.templateCode});
  }
  return {policy,accounts};
 }
