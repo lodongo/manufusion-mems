@@ -83,3 +83,17 @@ export function convertStockCurrency(
     const from=unitsPerUsd[source],to=unitsPerUsd[target];
     return Number.isFinite(from)&&from>0&&Number.isFinite(to)&&to>0?value/from*to:null;
 }
+
+/** Current standard cost from Procurement Information, per stock UOM, in the requested currency.
+ * This is not the posted moving-average ledger cost. A missing price or conversion is null, not zero. */
+export function procurementStandardCost(
+    purchase: Record<string,unknown> | undefined, stockUom: string, localCurrency: string,
+    rates: Record<string,number>, configuredUnits?: readonly ValuationUnit[],
+): number | null {
+    const price=inventoryNumericField(purchase?.unitPrice);
+    if(price===null)return null;
+    const purchaseUom=String(purchase?.purchaseUom||stockUom);
+    const priceCurrency=String(purchase?.priceCurrency||localCurrency).trim().toUpperCase();
+    const normalized=unitPricePerStockUnit(price,purchaseUom,stockUom,configuredUnits);
+    return normalized===null?null:convertStockCurrency(normalized,priceCurrency,localCurrency.trim().toUpperCase(),rates);
+}

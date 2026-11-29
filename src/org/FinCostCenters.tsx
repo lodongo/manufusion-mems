@@ -2,7 +2,7 @@ import CcGlSelection,{type CcGlOption} from './CcGlSelection';
 import { useEffect, useState } from 'react';
 import { BookOpen, Boxes, Coins, FileText, LayoutDashboard, Search, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
-import { Alert, Field, SelectField } from '../components/ui';
+import { Alert, SelectField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { restoredTableTab } from '../lib/tableTabs';
 import { Button, Spinner, useLoad } from '../admin/kit';
@@ -173,20 +173,22 @@ interface StockItem {
     value: number;
     avg: number;
     gap: number;
+    standardUnitCost: number | null;
+    standardValue: number | null;
 }
 function Stock({ le, ccId, onDone,materialId }: { le: Entity; ccId: string; onDone: (m: string) => void;materialId?:string }) {
-    const { data, error, loading, reload } = useLoad(() => callBackend<{ items: StockItem[]; total: number; canPropose: boolean; finance: string }>(`${FIN_API}/stock/list`, { leId: le.id, warehouseId: ccId }), [le.id, ccId]);
-    const [cost, setCost] = useState<Record<string, string>>({});
+    const { data, error, loading, reload } = useLoad(() => callBackend<{ items: StockItem[]; total: number; standardTotal: number; canPropose: boolean; finance: string }>(`${FIN_API}/stock/list`, { leId: le.id, warehouseId: ccId }), [le.id, ccId]);
+    const [excluded, setExcluded] = useState<string[]>([]);
     const confirm = useConfirm();
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the stock valuation.'}</Alert>;
     const [items,focused]=[materialId?data.items.filter(i=>i.materialId===materialId):data.items,data.items.find(i=>i.materialId===materialId)];
     const gaps = items.filter((i) => i.gap > 0);
-    const filled = gaps.filter((i) => Number(cost[i.materialId]) > 0);
+    const filled = gaps.filter(i=>i.standardUnitCost!==null&&i.standardUnitCost>0&&!excluded.includes(i.materialId));
     return (
         <>
             {materialId&&<Card title='Stock count valuation resolution'><p className='text-sm text-ink'>{focused?focused.materialNumber+' · '+focused.name:'Material has no valuation record in this warehouse.'}</p>{focused&&<p className='text-sm text-ink'>Physical: {focused.physical} · Financially valued: {focused.valuedQty} · Gap: {focused.gap}</p>}<p className='text-sm text-ink'>Use opening valuation only for genuine pre-go-live stock. For later missing postings, reconcile the original movements with Finance first. After approval, return to the PI and refresh readiness.</p><Button variant='secondary' onClick={()=>go('fin_cc/'+encodeURIComponent(ccId)+'/stock')}>View all warehouse stock</Button><Button variant='secondary' onClick={()=>go('fin_approvals')}>Finance approvals</Button><Button variant='secondary' onClick={()=>go('module/INV/feature/3')}>Return to Stock Take</Button></Card>}
-            <Card title={`Stock valuation (moving average) · ${fmt(data.total)} ${le.functionalCurrency}`}>
+            <Card title={`Stock valuation · Standard ${fmt(items.reduce((s,i)=>s+(i.standardValue??0),0))} ${le.functionalCurrency} · Posted ${fmt(items.reduce((s,i)=>s+i.value,0))}`}>
                 <RichTable
                     id='fin.stock'
                     tabKey='stock'
@@ -194,7 +196,9 @@ function Stock({ le, ccId, onDone,materialId }: { le: Entity; ccId: string; onDo
                         { key: 'm', label: 'Material', value: (i: StockItem) => `${i.materialNumber} ${i.name}` },
                         { key: 'p', label: 'Physical', type: 'number', value: (i) => i.physical },
                         { key: 'vq', label: 'Valued quantity', type: 'number', value: (i) => i.valuedQty },
-                        { key: 'v', label: 'Value', type: 'number', value: (i) => i.value, render: (i) => fmt(i.value) },
+                        { key: 'sc', label: 'Standard unit cost', type:'number', value:i=>i.standardUnitCost, render:i=>i.standardUnitCost===null?'Not configured':fmt(i.standardUnitCost,4) },
+                        { key: 'sv', label: 'Standard stock value', type:'number', value:i=>i.standardValue, render:i=>i.standardValue===null?'Not configured':fmt(i.standardValue) },
+                        { key: 'v', label: 'Posted value', type: 'number', value: (i) => i.value, render: (i) => fmt(i.value) },
                         { key: 'a', label: 'Average cost', type: 'number', value: (i) => i.avg, render: (i) => fmt(i.avg, 4) },
                         { key: 'g', label: 'Not valued', type: 'number', value: (i) => i.gap, render: (i) => <span className={i.gap ? 'font-semibold text-amber-300' : 'text-muted'}>{i.gap}</span> },
                     ]}
@@ -207,13 +211,16 @@ function Stock({ le, ccId, onDone,materialId }: { le: Entity; ccId: string; onDo
             </Card>
             {gaps.length > 0 && (
                 <Card title='Value stock that has no cost yet' tone='warn'>
-                    <p className='text-xs text-soft'>Stock that existed before finance went live has quantities but no value. Enter the unit cost ({le.functionalCurrency}) of each; the valuation is posted (Dr inventory, Cr opening balance) once approved under the finance chart of authority.</p>
+                    <p className='text-xs text-soft'>Opening stock uses the Unit Price in Procurement Information, normalized to the stock unit and {le.functionalCurrency}. No duplicate cost entry. The valuation is posted (Dr inventory, Cr opening balance) only after approval.</p>
                     {data.finance !== 'live' && <Alert tone='info'>The legal entity must be live in finance first.</Alert>}
                     {gaps.map((i) => (
-                        <Field key={i.materialId} id={`fsv-${i.materialId}`} label={`${i.materialNumber} ${i.name}: ${i.gap} not valued`} inputMode='decimal' value={cost[i.materialId] ?? ''} disabled={!data.canPropose} onChange={(e) => setCost({ ...cost, [i.materialId]: e.target.value.replace(/[^\d.]/g, '') })} hint={Number(cost[i.materialId]) > 0 ? `Value ${fmt(i.gap * Number(cost[i.materialId]))}` : undefined} />
+                        <label key={i.materialId} className='flex items-center gap-3 rounded-xl border border-line bg-page p-3 text-sm'>
+                            <input type='checkbox' checked={filled.some(x=>x.materialId===i.materialId)} disabled={!data.canPropose||i.standardUnitCost===null||i.standardUnitCost<=0} onChange={e=>setExcluded(old=>e.target.checked?old.filter(id=>id!==i.materialId):[...old,i.materialId])}/>
+                            <span>{i.materialNumber} {i.name}: {i.gap} not valued<br/>{i.standardUnitCost!==null&&i.standardUnitCost>0? `${fmt(i.standardUnitCost,4)} × ${i.gap} = ${fmt(i.gap*i.standardUnitCost)} ${le.functionalCurrency}`:'Configure Unit Price / UoM / currency in Procurement Information.'}</span>
+                        </label>
                     ))}
                     {data.canPropose && (
-                        <Button disabled={!filled.length || data.finance !== 'live'} onClick={() => confirm.ask({ title: `Propose valuing ${filled.length} material(s)`, message: `Total ${fmt(filled.reduce((s, i) => s + i.gap * Number(cost[i.materialId]), 0))} ${le.functionalCurrency}.`, confirmLabel: 'Propose', acknowledge: 'The unit costs come from supporting documents (last purchase invoices or an approved valuation).', reason: { label: 'Basis of the valuation', minLength: 15 } }, async (reason) => { await callBackend(`${FIN_API}/stock/opening/propose`, { leId: le.id, warehouseId: ccId, items: filled.map((i) => ({ materialId: i.materialId, unitCost: Number(cost[i.materialId]) })), reason }); setCost({}); reload(); onDone('Valuation proposed for approval.'); })}>
+                        <Button disabled={!filled.length || data.finance !== 'live'} onClick={() => confirm.ask({ title: `Propose valuing ${filled.length} material(s)`, message: `Total ${fmt(filled.reduce((s, i) => s + i.gap * (i.standardUnitCost??0), 0))} ${le.functionalCurrency}.`, confirmLabel: 'Propose', acknowledge: 'The configured Procurement Information costs are supported and appropriate for genuine opening stock.', reason: { label: 'Basis of the valuation', minLength: 15 } }, async (reason) => { await callBackend(`${FIN_API}/stock/opening/propose`, { leId: le.id, warehouseId: ccId, items: filled.map((i) => ({ materialId: i.materialId })), reason }); setExcluded([]); reload(); onDone('Valuation proposed for approval.'); })}>
                             Propose valuation
                         </Button>
                     )}

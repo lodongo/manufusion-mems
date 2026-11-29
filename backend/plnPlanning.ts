@@ -16,6 +16,7 @@
 //   - commercial confirmed demand is not linked yet: planned demand comes from the annual plan, and approved firm
 //     orders in the demand register consume the forecast.
 // ---------------------------------------------------------------------------
+import { standardCostContext } from './materialStandardCost';
 import { createHash } from 'node:crypto';
 import { HttpError, getDoc, isObj, listDocs, nowIso, nextSequence, str, writeDoc, commitChecked, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
@@ -305,20 +306,21 @@ export async function supplyMasters(orgId: string, siteId: string, date: string,
 }
 
 /** Stock, open supply, cost, lead time and lot rules of every warehouse material the explosion can reach. */
-async function materialPositions(orgId: string, keys: Array<{ materialId: string; warehouseId: string }>) {
+async function materialPositions(orgId: string, keys: Array<{ materialId: string; warehouseId: string }>, siteId:string, fallbackCurrency:string) {
     const [repl, fin] = await Promise.all([import('./replenishment'), import('./finCore')]);
-    const supply = await repl.supplyIndex(orgId).catch(() => null);
+    const [supply,resolveCost,units] = await Promise.all([repl.supplyIndex(orgId).catch(() => null),standardCostContext(),fin.unitsOf(orgId)]);
+    const le=fin.leOf(units,siteId);
+    const currency=le?((await fin.entityOf(orgId,le.id)).functionalCurrency||str(le.attributes.currencyCode)||fallbackCurrency):fallbackCurrency;
     const out = new Map<string, MaterialPosition>();
     const list = keys.slice(0, 1500);
     for (let i = 0; i < list.length; i += 12) {
         await Promise.all(
             list.slice(i, i + 12).map(async ({ materialId, warehouseId }) => {
-                const [info, proc, mat, stock, val] = await Promise.all([
+                const [info, proc, mat, stock] = await Promise.all([
                     getDoc(`${root(orgId)}/inventory_material_info/${materialId}_${warehouseId}`),
                     getDoc(`${root(orgId)}/procurement_material_info/${materialId}_${warehouseId}`),
                     getDoc(`${root(orgId)}/materials/${materialId}`),
                     repl.stockPosition(orgId, warehouseId, materialId, 30).catch(() => null),
-                    fin.stockValOf(orgId, warehouseId, materialId).catch(() => null),
                 ]);
                 if (!info) return;
                 const i2 = info.data;
@@ -328,7 +330,7 @@ async function materialPositions(orgId: string, keys: Array<{ materialId: string
                     available: Math.max(0, stock?.available ?? 0),
                     safetyStock: pos(i2.safetyStock) ?? 0,
                     openSupply: supply?.get(repl.keyOf(materialId, warehouseId))?.qty ?? 0,
-                    unitCost: val && val.avg > 0 ? val.avg : pos(p.unitPrice) ?? 0,
+                    unitCost: resolveCost(p,str(mat?.data.uom)||str(i2.uom),currency) ?? 0,
                     leadDays: (pos(i2.leadTimeDays) ?? pos(p.leadTimeDays) ?? 0) + (pos(i2.internalLeadTimeDays) ?? 0),
                     moq: pos(p.minimumOrderQuantity),
                     orderMultiple: pos(p.orderMultiple),
@@ -383,7 +385,7 @@ async function runSupplyFor(ctx: OrgContext, plan: Plan, setup: PlanningSetup, f
         }
     };
     forecasts.forEach((f) => walk(f.skuId, 0));
-    const positions = await materialPositions(ctx.orgId, [...keys.values()]);
+    const positions = await materialPositions(ctx.orgId, [...keys.values()],plan.siteId,str(ctx.org.data.currencyCode));
     const demand = new Map(forecasts.map((f) => [f.skuId, f.buckets.map((b) => b.demand)]));
     const mrp = runMrp({ buckets, demand, bomOf: m.bomOf, unitOf: m.unitOf, skus, materialOf: (id, wh) => positions.get(`${id}|${wh}`) ?? null });
     for (const it of mrp.items) if (it.kind === 'material') {

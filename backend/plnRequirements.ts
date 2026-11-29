@@ -25,7 +25,7 @@ import { nextOrgCounter } from './positions';
 import { asInput, needAt, objs, planningSetup, sites, skuMasters, supplyMasters, today } from './plnPlanning';
 import { skuUnitConversion } from './mfgSkuModel';
 import { PROCUREMENT_UNITS } from './procurementUnits';
-import { unitPricePerStockUnit } from './inventoryValuation';
+import { standardCostContext } from './materialStandardCost';
 import {
     REQ_NEXT, REQ_PERMISSION, REQ_STEPS, explodeRequirements, firmedLinesOf, readRequirementLines, reqTransitionCheck, reviewPush,
     type Explosion, type FirmedLine, type MaterialPositionU, type ReqAction, type ReqActors, type ReqStatus, type RequirementLine,
@@ -167,20 +167,19 @@ function unitsIn(value: unknown, out: Record<string, { label: string; symbol: st
 
 /** Stock, open supply, price, lead time and lot rules of every warehouse material the explosion can reach. */
 async function positionsOf(orgId: string, keys: Array<{ materialId: string; warehouseId: string }>, currency: string) {
-    const [repl, fin] = await Promise.all([import('./replenishment'), import('./finCore')]);
-    const supply = await repl.supplyIndex(orgId).catch(() => null);
+    const repl = await import('./replenishment');
+    const [supply,resolveCost] = await Promise.all([repl.supplyIndex(orgId).catch(() => null),standardCostContext()]);
     const out = new Map<string, MaterialPositionU>();
     const list = keys.slice(0, 1500);
     const pos = (v: unknown) => (Number(v) > 0 ? Number(v) : null);
     for (let i = 0; i < list.length; i += 12) {
         await Promise.all(
             list.slice(i, i + 12).map(async ({ materialId, warehouseId }) => {
-                const [info, proc, mat, stock, val] = await Promise.all([
+                const [info, proc, mat, stock] = await Promise.all([
                     getDoc(`${root(orgId)}/inventory_material_info/${materialId}_${warehouseId}`),
                     getDoc(`${root(orgId)}/procurement_material_info/${materialId}_${warehouseId}`),
                     getDoc(`${root(orgId)}/materials/${materialId}`),
                     repl.stockPosition(orgId, warehouseId, materialId, 30).catch(() => null),
-                    fin.stockValOf(orgId, warehouseId, materialId).catch(() => null),
                 ]);
                 if (!info) return;
                 const i2 = info.data;
@@ -188,26 +187,10 @@ async function positionsOf(orgId: string, keys: Array<{ materialId: string; ware
                 const notes: string[] = [];
                 const stockUom = str(mat?.data.uom) || str(i2.uom);
                 const purchaseUom = str(p.purchaseUom);
-                // Cost per STOCK unit: the moving average when there is stock, otherwise the purchase price converted to the stock unit and currency.
-                let unitCost = val && val.avg > 0 ? val.avg : 0;
-                const price = pos(p.unitPrice);
-                if (!unitCost && price !== null) {
-                    let perStock: number | null = price;
-                    if (purchaseUom && stockUom && purchaseUom !== stockUom) {
-                        perStock = unitPricePerStockUnit(price, purchaseUom, stockUom);
-                        if (perStock === null) notes.push(`The price is per ${purchaseUom} and cannot be converted to the stock unit ${stockUom}: it is not used.`);
-                    }
-                    const priceCurrency = str(p.priceCurrency).toUpperCase();
-                    if (perStock !== null && priceCurrency && currency && priceCurrency !== currency) {
-                        try {
-                            perStock *= await fin.fxRate(priceCurrency, currency);
-                        } catch {
-                            perStock = null;
-                            notes.push(`The price is in ${priceCurrency} and there is no exchange rate to ${currency}: it is not used.`);
-                        }
-                    }
-                    unitCost = perStock ?? 0;
-                }
+                // Estimates use the current procurement standard cost; actual posted costs remain in Finance.
+                const standard=resolveCost(p,stockUom,currency);
+                const unitCost=standard??0;
+                if(standard===null)notes.push('Procurement Information standard cost or its UoM/currency conversion is missing.');
                 out.set(`${materialId}|${warehouseId}`, {
                     number: str(mat?.data.materialNumber) || materialId,
                     name: str(mat?.data.shortText) || str(mat?.data.name) || materialId,

@@ -45,6 +45,7 @@ import { fin } from './finRoutes';
 import {commit, withLock} from './finCore';
 import {reservationForIssue,verifyMaintenanceStockLedger} from './maintenanceInventory';
 import { resolveAccountRule } from './finAccountRules';
+import { standardCostContext } from './materialStandardCost';
 import { mroFinancialContext, originalMroIssueAccounts } from './mroGlDetermination';
 
 // ---------------------------------------------------------------------------
@@ -353,7 +354,7 @@ export async function postStockTake(ctx: OrgContext, warehouseId: string, sessio
 
 // ===== Opening stock valuation (approved) =====
 
-async function unvalued(orgId: string, warehouseId: string): Promise<Array<{ materialId: string; materialNumber: string; name: string; categoryCode: string; physical: number; valuedQty: number; value: number; avg: number; gap: number }>> {
+async function unvalued(orgId: string, warehouseId: string, currency = ''): Promise<Array<{ materialId: string; materialNumber: string; name: string; categoryCode: string; physical: number; valuedQty: number; value: number; avg: number; gap: number; standardUnitCost: number | null; standardValue: number | null }>> {
     const [mj, stocks, mats] = await Promise.all([
         runQuery({ from: [{ collectionId: 'material_journal' }], where: fieldEq('warehouseId', warehouseId) }, `organizations/${orgId}`),
         runQuery({ from: [{ collectionId: 'fin_stock' }], where: fieldEq('warehouseId', warehouseId) }, `organizations/${orgId}`),
@@ -364,12 +365,15 @@ async function unvalued(orgId: string, warehouseId: string): Promise<Array<{ mat
     const val = new Map(stocks.map((s) => [str(s.data.materialId), { qty: (Number(s.data.qtyM) || 0) / 10000, value: (Number(s.data.valueC) || 0) / 100 }]));
     const mm = new Map(mats.map((m) => [m.id, m]));
     const ids = new Set([...phys.keys(), ...val.keys()]);
+    const [prices, resolveCost] = currency ? await Promise.all([listDocs(`organizations/${orgId}/procurement_material_info`), standardCostContext()]) : [[], null] as const;
+    const priceMap = new Map(prices.map(d=>[d.id,d.data]));
     return Array.from(ids)
         .map((id) => {
             const p = round4(phys.get(id) ?? 0);
             const v = val.get(id) ?? { qty: 0, value: 0 };
             const m = mm.get(id);
-            return { materialId: id, materialNumber: str(m?.data.materialNumber), name: str(m?.data.name) || str(m?.data.shortText), categoryCode: str(m?.data.categoryCode), physical: p, valuedQty: round4(v.qty), value: round2(v.value), avg: v.qty > 0 ? round4(v.value / v.qty) : 0, gap: round4(p - v.qty) };
+            const standardUnitCost=resolveCost?resolveCost(priceMap.get(id+'_'+warehouseId),str(m?.data.uom),currency):null;
+            return { materialId: id, materialNumber: str(m?.data.materialNumber), name: str(m?.data.name) || str(m?.data.shortText), categoryCode: str(m?.data.categoryCode), physical: p, valuedQty: round4(v.qty), value: round2(v.value), avg: v.qty > 0 ? round4(v.value / v.qty) : 0, gap: round4(p - v.qty), standardUnitCost, standardValue:standardUnitCost===null?null:round2(p*standardUnitCost) };
         })
         .sort((a, b) => a.materialNumber.localeCompare(b.materialNumber));
 }
@@ -382,7 +386,8 @@ registerHandler('stock.opening', {
         const leId = str(req.leId);
         const p = o(req.payload);
         const wh = str(p.warehouseId);
-        const now = await unvalued(ctx.orgId, wh);
+        const e = await entityOf(ctx.orgId, leId);
+        const now = await unvalued(ctx.orgId, wh, e.functionalCurrency);
         const map = await mappingOf(ctx.orgId, leId);
         const ob = roleAccount(map, 'OPENING_BALANCE','',{event:'STK_OPEN'});
         const lines: PostLine[] = [];
@@ -390,14 +395,14 @@ registerHandler('stock.opening', {
         for (const it of objs(p.items)) {
             const cur = now.find((x) => x.materialId === str(it.materialId));
             if (!cur || cur.gap !== Number(it.qty)) throw new HttpError(409, `The unvalued quantity of ${str(it.materialNumber)} changed. Reject and propose again.`);
-            const value = round2(Number(it.qty) * Number(it.unitCost));
+            if(cur.standardUnitCost===null||cur.standardUnitCost<=0||cur.standardUnitCost!==Number(it.unitCost))throw new HttpError(409, `${cur.materialNumber}: Procurement Information standard cost changed or is unavailable. Reject and propose again.`);
+            const value = round2(Number(it.qty) * cur.standardUnitCost);
             const gl = roleAccount(map, 'INVENTORY', cur.categoryCode,{event:'STK_OPEN',costCenterId:wh});
             const v = await stockValOf(ctx.orgId, wh, cur.materialId);
             lines.push({ side: 'D', glCode: gl, ccId: wh, amount: value, description: `Opening stock ${cur.materialNumber}: ${cur.gap} at ${Number(it.unitCost)}`, materialId: cur.materialId, qty: cur.gap });
             lines.push({ side: 'C', glCode: ob, ccId: wh, amount: value, description: `Opening stock ${cur.materialNumber}` });
             stock.push({ warehouseId: wh, materialId: cur.materialId, materialNumber: cur.materialNumber, qty: cur.gap, value, expectedUpdateTime: v.updateTime, glCode: gl } as StockMove);
         }
-        const e = await entityOf(ctx.orgId, leId);
         const posted = await post(ctx, { leId, type: 'STK_OPEN', docCurrency: e.functionalCurrency, fxRate: 1, lines, narrative: `Opening stock valuation ${str(p.warehouseCode)}`, source: { kind: 'stock_valuation', id, ref: id, route: '' }, trace: { request: id, warehouseId: wh }, sourceKey: `STKOPEN_${id}`, approvalRef: id, stock });
         return { journalId: posted.id };
     },
@@ -590,8 +595,9 @@ export const finOpsRoutes = {
             const wh = str(ctx.body.warehouseId);
             if (leOf(units, wh)?.id !== le.id || !(await isWarehouse(ctx.orgId, wh))) throw new HttpError(404, 'Warehouse not found in this legal entity.');
             if (!['FIN.view', 'FIN.close.run', 'FIN.journal.view', 'FIN.post.approve'].some((p) => permAt(ctx, p, wh, units, scope))) throw new HttpError(403, 'Stock valuation needs finance access here.');
-            const items = await unvalued(ctx.orgId, wh);
-            return { items, total: round2(items.reduce((s, x) => s + x.value, 0)), canPropose: permAt(ctx, 'FIN.close.run', le.id, units, scope), finance: await financeState(ctx.orgId, le.id) };
+            const e = await entityOf(ctx.orgId, le.id);
+            const items = await unvalued(ctx.orgId, wh, e.functionalCurrency || str(le.attributes.currencyCode));
+            return { items, standardTotal:round2(items.reduce((s,x)=>s+(x.standardValue??0),0)), total: round2(items.reduce((s, x) => s + x.value, 0)), canPropose: permAt(ctx, 'FIN.close.run', le.id, units, scope), finance: await financeState(ctx.orgId, le.id) };
         }),
     ],
     'POST /api/org/fin/stock/opening/propose': [
@@ -603,17 +609,18 @@ export const finOpsRoutes = {
             const wh = str(ctx.body.warehouseId);
             if (leOf(units, wh)?.id !== le.id || !(await isWarehouse(ctx.orgId, wh))) throw new HttpError(404, 'Warehouse not found in this legal entity.');
             const reason = reasonOf(ctx.body, 15);
-            const now = await unvalued(ctx.orgId, wh);
-            const items = objs(ctx.body.items).slice(0, 200).map((x) => ({ materialId: str(x.materialId), unitCost: Math.round(Number(x.unitCost) * 10000) / 10000 }));
-            if (!items.length) throw new HttpError(400, 'Enter the unit cost of at least one material.');
+            const e = await entityOf(ctx.orgId, le.id);
+            const now = await unvalued(ctx.orgId, wh, e.functionalCurrency);
+            const items = [...new Set(objs(ctx.body.items).slice(0, 200).map(x=>str(x.materialId)))].map(materialId=>({materialId}));
+            if (!items.length) throw new HttpError(400, 'Select at least one material with a configured Procurement Information unit price.');
             const payload: Obj[] = [];
             let total = 0;
             for (const it of items) {
                 const cur = now.find((x) => x.materialId === it.materialId);
                 if (!cur || !(cur.gap > 0)) throw new HttpError(400, 'Only stock that is not yet valued can be valued.');
-                if (!(it.unitCost > 0)) throw new HttpError(400, `${cur.materialNumber}: enter a unit cost above zero.`);
-                payload.push({ materialId: cur.materialId, materialNumber: cur.materialNumber, qty: cur.gap, unitCost: it.unitCost });
-                total += cur.gap * it.unitCost;
+                if (cur.standardUnitCost===null||!(cur.standardUnitCost > 0)) throw new HttpError(400, `${cur.materialNumber}: configure a positive Unit Price, compatible units and currency in Procurement Information.`);
+                payload.push({ materialId: cur.materialId, materialNumber: cur.materialNumber, qty: cur.gap, unitCost: cur.standardUnitCost, costSource:'Procurement Information' });
+                total += round2(cur.gap * cur.standardUnitCost);
             }
             total = round2(total);
             const w = units.get(wh)!;

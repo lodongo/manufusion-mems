@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { unitPricePerStockUnit, convertStockCurrency, inventoryNumericField } from './inventoryValuation';
+import { unitPricePerStockUnit, convertStockCurrency, inventoryNumericField, procurementStandardCost } from './inventoryValuation';
 
 test('supplier price is converted from metric tonnes to stock kilograms',()=>{
     assert.equal(unitPricePerStockUnit(50000,'UOM-01-003','UOM-01-002'),50);
@@ -60,4 +60,13 @@ test('persisted numeric procurement prices and stock limits are never mistaken f
     assert.equal(inventoryNumericField('not a price'),null);
     assert.equal(inventoryNumericField('1,00'),null);
     assert.equal(inventoryNumericField(Number.POSITIVE_INFINITY),null);
+});
+
+test('procurement standard cost drives opening stock and estimates without duplicate entry',()=>{
+    const cost=procurementStandardCost({unitPrice:52350,purchaseUom:'Each',priceCurrency:'KES'},'Each','KES',{});
+    assert.equal(cost,52350);
+    assert.equal(1600*cost!,83760000);
+    assert.equal(procurementStandardCost({unitPrice:'50,000',purchaseUom:'Metric tonne',priceCurrency:'USD'},'Kilogram','KES',{USD:1,KES:130}),6500);
+    assert.equal(procurementStandardCost({unitPrice:50,priceCurrency:'USD'},'Each','KES',{}),null);
+    assert.equal(procurementStandardCost({},'Each','KES',{}),null);
 });
