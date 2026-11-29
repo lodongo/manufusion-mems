@@ -1,7 +1,7 @@
 import GlInfo from './GlInfo';
 import GlHierarchyAdd from './GlHierarchyAdd';
-import {Plus} from 'lucide-react';
-import {useEffect,useState} from 'react';
+import {ChevronDown,ChevronRight,Plus} from 'lucide-react';
+import {useEffect,useState,type ReactNode} from 'react';
 import {callBackend} from '../lib/backend';
 import {Alert} from '../components/ui';
 import {Button,Spinner,useLoad} from '../admin/kit';
@@ -11,6 +11,19 @@ import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection,type GlHierarchy,
 type Tab='adoption'|'local'|'budget';
 type Data={masterVersion:string;version:number;master:GlRow[];selection:GlSelection;canEdit:boolean;canClean?:boolean;legacyIssues?:Array<{kind:string;id:string;description:string}>;cleanupBlocked?:string;approvalRef:string};
 type Row=ReturnType<typeof resolveOrgGl>[number];
+/** Actions occupy the header row only; expanded descendants use the entire branch width. */
+function GlBranch({label,level,action,children}:{label:string;level:1|2|3;action:ReactNode;children:ReactNode}){
+ const [open,setOpen]=useState(false);
+ return <section className='w-full min-w-0 border-t border-line'>
+  <div className='flex w-full min-w-0 items-center gap-1'>
+   <button type='button' aria-expanded={open} onClick={()=>setOpen(v=>!v)} className='flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg bg-panel px-1 py-2 text-left text-ink'>
+    {open?<ChevronDown className='h-4 w-4 shrink-0'/>:<ChevronRight className='h-4 w-4 shrink-0'/>}
+    <span className='min-w-0 flex-1 break-words text-sm leading-snug'><span className='block text-xs text-muted'>{level===1?'Category':level===2?'Subcategory':'Family'}</span><span className={level===1?'font-semibold':'font-medium'}>{label}</span></span>
+   </button>{action}
+  </div>
+  {open&&<div className='w-full min-w-0'>{children}</div>}
+ </section>;
+}
 export default function FinOrgGl({tab}:{tab:Tab}){
  const {data,error,loading,reload}=useLoad(()=>callBackend<Data>(FIN_API+'/chart/org/get',{}),[]);
  const [draft,setDraft]=useState<GlSelection|null>(null),[q,setQ]=useState(''),[msg,setMsg]=useState(''),[addPath,setAddPath]=useState<Partial<GlHierarchy>|null>(null);
@@ -36,10 +49,10 @@ export default function FinOrgGl({tab}:{tab:Tab}){
   const n=items.filter(selected).length;
   return <input type='checkbox' aria-label={label} className='h-5 w-5 shrink-0 accent-emerald-600' checked={items.length>0&&n===items.length} ref={el=>{if(el)el.indeterminate=n>0&&n<items.length}} disabled={!items.some(editable)} onChange={()=>toggle(items,n!==items.length)}/>;
  };
- const group=(items:Row[],label:string,key:string)=><div key={key} className='flex min-h-11 items-center gap-2'>{check(items,label)}<span className='min-w-0 flex-1 text-sm'>{label}</span><span className='text-xs text-muted'>{items.filter(selected).length}/{items.length}</span></div>;
+ const group=(items:Row[],label:string,key:string)=><div key={key} className='flex w-full min-w-0 min-h-11 items-center gap-2 px-1'>{check(items,label)}<span className='min-w-0 flex-1 break-words text-sm'>{label}</span><span className='shrink-0 text-xs text-muted'>{items.filter(selected).length}/{items.length}</span></div>;
  const by=(items:Row[],key:'classCode'|'categoryCode'|'groupCode')=>Array.from(new Set(items.map(a=>a[key])));
  const matches=(a:Row)=>!q.trim()||[a.code,a.name,a.className,a.categoryName,a.groupName].join(' ').toLowerCase().includes(q.trim().toLowerCase());
- const row=(a:Row)=><div key={a.code} className='flex min-h-11 items-center gap-2 border-t border-line py-1'>{tab!=='local'&&check([a],a.code+' '+a.name)}<span className='min-w-0 flex-1 text-sm'><span className='font-mono text-xs text-brand'>{a.code} </span>{a.name}{a.local?' · Local':''}{!a.active?' · Retired':''}</span>{(!a.local||d.selection.locals.some(l=>l.code===a.code))&&<GlInfo code={a.code} name={a.name}/>}</div>;
+ const row=(a:Row)=><div key={a.code} className='flex w-full min-w-0 min-h-11 items-center gap-2 border-t border-line px-1 py-2'>{tab!=='local'&&check([a],a.code+' '+a.name)}<span className='min-w-0 flex-1 break-words text-sm leading-snug'><span className='block font-mono text-xs text-brand'>{a.code}</span>{a.name}{a.local?' · Local':''}{!a.active?' · Retired':''}</span>{(!a.local||d.selection.locals.some(l=>l.code===a.code))&&<GlInfo code={a.code} name={a.name}/>}</div>;
  const changed=JSON.stringify(s)!==JSON.stringify(d.selection);
  const plus=(path:Partial<GlHierarchy>,label:string)=>d.canEdit&&tab!=='budget'?<button type='button' aria-label={label} title={label} onClick={()=>setAddPath(path)} className='ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-brand'><Plus className='h-5 w-5'/></button>:null;
  const add=(l:LocalGl)=>{
@@ -70,16 +83,16 @@ export default function FinOrgGl({tab}:{tab:Tab}){
   <Card title={tab==='budget'?'Select budget GL accounts':tab==='local'?'Browse organization accounts':'Select MEMS GL accounts'}>
     <input aria-label='Search GL accounts' placeholder='Search code, name or category' className='w-full rounded-xl border border-line bg-page p-3 text-sm' value={q} onChange={e=>setQ(e.target.value)}/>
     <div className='flex items-center gap-2'><div className='min-w-0 flex-1'>{tab==='local'?<p className='text-sm'>{eligible.length} accounts</p>:group(eligible,'All accounts','all')}</div>{plus({},'Add GL category or account')}</div>
-    <div className='max-h-[50dvh] min-h-32 space-y-2 overflow-y-auto overscroll-contain rounded-xl border border-line p-2'>
+    <div className='max-h-[60dvh] min-h-32 w-full min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-line p-1'>
     {q.trim()?eligible.filter(matches).map(row):by(eligible,'classCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(cl=>{
      const a=eligible.filter(x=>x.classCode===cl);
-     return <div key={cl} className='flex items-start gap-1 rounded-xl border border-line p-2'><details className='min-w-0 flex-1 p-1'><summary className='cursor-pointer text-sm'>{cl} · {a[0].className||cl}</summary>{tab!=='local'&&group(a,'All in '+(a[0].className||cl),cl)}{by(a,'categoryCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(cat=>{
+     return <GlBranch key={cl} level={1} label={cl+' · '+(a[0].className||cl)} action={plus(pathOf(a[0],1),'Add GL subcategory or account under '+(a[0].className||cl))}>{tab!=='local'&&group(a,'All in '+(a[0].className||cl),cl)}{by(a,'categoryCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(cat=>{
       const b=a.filter(x=>x.categoryCode===cat);
-      return <div key={cat} className='ml-1 border-t border-line py-1'><div className='flex items-start gap-1'><details className='min-w-0 flex-1 p-1'><summary className='cursor-pointer text-sm'>{cat} · {b[0].categoryName||cat}</summary>{tab!=='local'&&group(b,'All in '+(b[0].categoryName||cat),cat)}{by(b,'groupCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(g=>{
+      return <GlBranch key={cat} level={2} label={cat+' · '+(b[0].categoryName||cat)} action={plus(pathOf(b[0],2),'Add GL family or account under '+(b[0].categoryName||cat))}>{tab!=='local'&&group(b,'All in '+(b[0].categoryName||cat),cat)}{by(b,'groupCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(g=>{
        const c=b.filter(x=>x.groupCode===g);
-       return <div key={g} className='ml-1 border-t border-line py-1'><div className='flex items-start gap-1'><details className='min-w-0 flex-1 p-1'><summary className='cursor-pointer text-sm'>{g} · {c[0].groupName||g}</summary>{tab!=='local'&&group(c,'All in '+(c[0].groupName||g),g)}{c.map(row)}</details>{plus(pathOf(c[0],3),'Add GL account under '+(c[0].groupName||g))}</div></div>;
-      })}</details>{plus(pathOf(b[0],2),'Add GL family or account under '+(b[0].categoryName||cat))}</div></div>;
-     })}</details>{plus(pathOf(a[0],1),'Add GL subcategory or account under '+(a[0].className||cl))}</div>;
+       return <GlBranch key={g} level={3} label={g+' · '+(c[0].groupName||g)} action={plus(pathOf(c[0],3),'Add GL account under '+(c[0].groupName||g))}>{tab!=='local'&&group(c,'All in '+(c[0].groupName||g),g)}{c.map(row)}</GlBranch>;
+      })}</GlBranch>;
+     })}</GlBranch>;
     })}
     </div>
   </Card>
