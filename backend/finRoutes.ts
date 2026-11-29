@@ -17,6 +17,9 @@ import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import {DETERMINATION_EVENTS,resolveAccountRule,validateRuleDraft,type AccountRule} from './finAccountRules';
 import {buildGlTransactionVariants} from './finTransactionVariants';
 import {registerGlContracts} from './finTransactionContracts';
+import {reviewFinancialLinks} from './transactionLinkReview';
+import {transactionCatalogue} from './transactionCatalogue';
+import {allSystemTransactions} from './transactionRuntime';
 import { postingRoles, suggestRoleAccounts, POSTING_EVENTS } from './finPostingCatalogue';
 import { ccTransactionChoices } from './glTransactionService';
 import { HttpError, deleteDoc, fieldEq, getDoc, isObj, listDocs, nowIso, runQuery, str, updateFields, writeDoc, type Fields } from './core';
@@ -1191,6 +1194,15 @@ export const finRoutes = {
                 can: flags(ctx, e),
             };
         }),
+    ],
+    'POST /api/org/fin/transactions/link-review': [
+        fin('org.fin.transactions.link-review',async ctx=>{
+            const e=await env(ctx,ctx.body.leId);needView(ctx,e);
+            const chart=await chartOf(ctx.orgId,e.le.id);
+            const contracts=registerGlContracts(buildGlTransactionVariants(Array.from(chart.values()).filter(a=>a.status==='active'&&a.postable).map(a=>({code:a.code,name:a.name,statement:a.statement,classCode:a.classCode,className:a.className,categoryCode:a.categoryCode,categoryName:a.categoryName,groupCode:a.groupCode,groupName:a.groupName,accountRole:a.accountRole,accountType:a.accountType}))));
+            const routes=allSystemTransactions().filter(r=>r.path.startsWith('/api/org/'));
+            return {items:reviewFinancialLinks(transactionCatalogue([],routes),routes,TXNS,contracts)};
+        })
     ],
     'POST /api/org/fin/transactions/contract': [
         fin('org.fin.transactions.contract',async ctx=>{

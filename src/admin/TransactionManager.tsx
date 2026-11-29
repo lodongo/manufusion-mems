@@ -8,6 +8,8 @@ import { Badge, Button, PageTitle, Spinner } from './kit';
 import Sheet from '../components/Sheet';
 import GlAccountTransactions from './GlAccountTransactions';
 import FinanceTransactionAudit from './FinanceTransactionAudit';
+import TransactionLinkBoard from '../components/TransactionLinkBoard';
+import type {LinkReviewRow} from '../../backend/transactionLinkReview';
 
 // MEMS admin › Transactions Manager
 // Every transaction code with its state:
@@ -32,6 +34,7 @@ type GlDefaults = { masterVersion: string; masterAccounts: number; roles: GlRole
 type AreaDef = { module: string; area: string; name: string; actions: string[] };
 type Catalogue = {
     items: Row[];
+    linkReview?:LinkReviewRow[];
     totals: { codes: number; live: number; reserved: number; liveUnlinked: number; added: number; retired: number; installedRoutes: number; linkedRoutes: number };
     modules: Array<{ code: string; name: string }>;
     areas: AreaDef[];
@@ -148,7 +151,7 @@ export default function TransactionManager() {
         <div className='min-w-0 space-y-3'>
             <PageTitle
                 title='Transactions Manager'
-                subtitle='Every MEMS transaction code and its state. Installed routes link to their reserved codes automatically on each deployment.'
+                subtitle='Transaction-to-handler reconciliation across all modules. Four independent review queues.'
                 action={
                     <>
                         <Button variant='secondary' onClick={load} disabled={loading} aria-label='Refresh'>
@@ -164,52 +167,13 @@ export default function TransactionManager() {
             />
             {error && <Alert tone='error'>{error}</Alert>}
             {!data && loading && <Spinner />}
-            {t && (
-                <div className='grid grid-cols-2 gap-2 sm:grid-cols-4'>
-                    {([
-                        ['Live codes', t.live, 'Reserved codes with installed routes'],
-                        ['Reserved', t.reserved, 'Placeholders ready for future work'],
-                        ['Not linked', t.liveUnlinked, 'Installed routes without a reserved code'],
-                        ['Routes linked', `${t.linkedRoutes} / ${t.installedRoutes}`, 'Installed routes matched to a code'],
-                    ] as const).map(([label, value, hint]) => (
-                        <div key={label} className='rounded-xl border border-line bg-panel p-3'>
-                            <p className='text-xs text-muted'>{label}</p>
-                            <p className='mt-1 text-xl font-semibold text-ink'>{value}</p>
-                            <p className='mt-0.5 text-[11px] leading-tight text-muted'>{hint}</p>
-                        </div>
-                    ))}
-                </div>
-            )}
-            {data && (
-                <Segmented label='View' value={view} onChange={setView} options={[{ value: 'transactions', label: 'Transactions' }, { value: 'accounts', label: 'GL account transactions' }, { value: 'gl', label: 'GL posting defaults' }, {value:'audit',label:'Financial integration audit'}]} />
-            )}
-            {data && view === 'gl' && <GlDefaultsView gl={data.gl} />}
-            {data && view === 'audit' && <FinanceTransactionAudit />}
-            {data && view === 'accounts' && <GlAccountTransactions />}
-            {data && view === 'transactions' && (
-                <>
-                    <Segmented label='Transaction state' value={filter} options={filters} onChange={setFilter} />
-                    <SelectField id='txn-module' label='Module' value={module} onChange={(e) => setModule(e.target.value)}>
-                        <option value=''>All modules</option>
-                        {data.modules.map((m) => (
-                            <option key={m.code} value={m.code}>
-                                {m.code} · {m.name}
-                            </option>
-                        ))}
-                    </SelectField>
-                    <RichTable
-                        id='mems-transactions'
-                        title='Transactions'
-                        fileName='mems_transactions'
-                        height='h-[calc(100dvh-14rem)]'
-                        columns={columns}
-                        rows={rows}
-                        rowKey={(r) => r.code}
-                        onRowClick={setSelected}
-                        empty='No transactions in this view.'
-                    />
-                </>
-            )}
+            {data&&<TransactionLinkBoard items={data.linkReview??[]} onOpen={code=>setSelected(data.items.find(r=>r.code===code)??null)}/>}
+            {data&&<details className='rounded-xl border border-line bg-panel p-3'><summary className='cursor-pointer text-sm font-semibold text-ink'>GL configuration and detailed audit tools</summary><div className='mt-3 space-y-3'>
+                <Button variant='secondary' onClick={()=>setView(view==='accounts'?'transactions':'accounts')}>GL account transactions</Button>{view==='accounts'&&<GlAccountTransactions/>}
+                <Button variant='secondary' onClick={()=>setView(view==='gl'?'transactions':'gl')}>GL posting defaults</Button>{view==='gl'&&<GlDefaultsView gl={data.gl}/>}
+                <Button variant='secondary' onClick={()=>setView(view==='audit'?'transactions':'audit')}>Financial integration audit</Button>{view==='audit'&&<FinanceTransactionAudit/>}
+                <details><summary className='cursor-pointer text-sm text-ink'>Full catalogue (access codes, retired codes and export)</summary><Segmented label='Transaction state' value={filter} options={filters} onChange={setFilter}/><SelectField label='Module' value={module} onChange={e=>setModule(e.target.value)}><option value=''>All modules</option>{data.modules.map(m=><option key={m.code} value={m.code}>{m.code} · {m.name}</option>)}</SelectField><RichTable id='mems-transactions' title='Transactions' fileName='mems_transactions' height='h-[calc(100dvh-14rem)]' columns={columns} rows={rows} rowKey={r=>r.code} onRowClick={setSelected} empty='No transactions in this view.'/></details>
+            </div></details>}
             <p className='flex items-start gap-2 text-xs text-muted'>
                 <ShieldCheck className='h-4 w-4 shrink-0' />
                 Codes are permanent and never grant access. A reserved code runs nothing until its server handler is built, verified and linked.

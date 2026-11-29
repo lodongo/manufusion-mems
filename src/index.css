@@ -353,3 +353,15 @@ body {
 .cal-budget-border {border-color:#2563eb !important;}
 .cal-current-row {box-shadow:inset 3px 0 0 #16a34a;}
 .cal-check-ok {border-radius:8px;padding:8px;}
+
+/* Transaction reconciliation: semantic foreground/background pairs remain readable in tenant themes. */
+.txn-linked {--txn-bg:#dcfce7;--txn-fg:#14532d;--txn-line:#15803d;}
+.txn-missing {--txn-bg:#fee2e2;--txn-fg:#7f1d1d;--txn-line:#b91c1c;}
+.txn-orphan {--txn-bg:#dbeafe;--txn-fg:#1e3a8a;--txn-line:#1d4ed8;}
+.txn-review {--txn-bg:#fef3c7;--txn-fg:#78350f;--txn-line:#a16207;}
+.txn-tab,.txn-chip {background:var(--txn-bg)!important;color:var(--txn-fg)!important;border:1px solid var(--txn-line)!important;border-radius:12px;}
+.txn-tab {padding:10px;min-height:64px;text-align:left;}
+.txn-tab-active {outline:2px solid var(--txn-line);outline-offset:2px;}
+.txn-tab:focus-visible {outline:3px solid var(--txn-line);outline-offset:2px;}
+.txn-chip {font-size:11px;padding:3px 7px;font-weight:600;}
+.txn-row {border-left:4px solid var(--txn-line)!important;}

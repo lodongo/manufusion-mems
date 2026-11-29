@@ -1,0 +1,27 @@
+import {useMemo,useState} from 'react';
+import {Button} from '../admin/kit';
+import type {LinkReviewRow,LinkStatus} from '../../backend/transactionLinkReview';
+const tabs:ReadonlyArray<{id:LinkStatus;label:string;hint:string}>=[
+ {id:'linked',label:'Linked',hint:'Exact code or declared event matches an installed handler. This is link evidence, not runtime certification.'},
+ {id:'missing',label:'Missing handlers',hint:'Defined transactions or GL scenarios without a matching installed handler.'},
+ {id:'orphan',label:'Unlinked handlers',hint:'Installed handlers without a transaction association. Some are infrastructure or support endpoints.'},
+ {id:'review',label:'Needs verification',hint:'Inferred, shared, conditional or inconsistent links that need action-level verification.'}
+];
+export default function TransactionLinkBoard({items,initialModule='',onOpen,financial=false}:{items:readonly LinkReviewRow[];initialModule?:string;onOpen?:(code:string)=>void;financial?:boolean}){
+ const [tab,setTab]=useState<LinkStatus>('linked'),[module,setModule]=useState(initialModule),[query,setQuery]=useState(''),[limit,setLimit]=useState(40),[expanded,setExpanded]=useState<string|null>(null);
+ const modules=useMemo(()=>[...new Set(items.map(r=>r.module))].sort(),[items]);
+ const scoped=useMemo(()=>items.filter(r=>(!module||r.module===module)&&(!query.trim()||[r.code,r.name,r.area,r.module,...r.events,...r.transactionCodes,...r.routes,...(r.accounts??[]).map(a=>a.code+' '+a.name)].join(' ').toLowerCase().includes(query.trim().toLowerCase()))),[items,module,query]);
+ const counts=useMemo(()=>Object.fromEntries(tabs.map(t=>[t.id,scoped.filter(r=>r.status===t.id).length])),[scoped]);
+ const filtered=scoped.filter(r=>r.status===tab);
+ const active=tabs.find(t=>t.id===tab)!;
+ return <div className='space-y-3 min-w-0'>
+ <div role='tablist' aria-label='Transaction handler coverage' className='grid grid-cols-2 gap-2 sm:grid-cols-4'>{tabs.map(t=><button type='button' key={t.id} role='tab' aria-selected={tab===t.id} className={'txn-tab txn-'+t.id+(tab===t.id?' txn-tab-active':'')} onClick={()=>{setTab(t.id);setLimit(40);setExpanded(null)}}><span className='block text-lg font-bold tabular-nums'>{counts[t.id]??0}</span><span className='block text-sm font-semibold'>{t.label}</span></button>)}</div>
+ <p className='text-sm text-ink'>{active.hint}</p>
+ <div className='grid gap-2 sm:grid-cols-2'><label className='text-sm text-ink'>Module<select className='mt-1 w-full rounded-xl border border-line bg-panel p-3 text-ink' value={module} onChange={e=>{setModule(e.target.value);setLimit(40);setExpanded(null)}}><option value=''>All modules</option>{modules.map(m=><option key={m} value={m}>{m}</option>)}</select></label><label className='text-sm text-ink'>Search<input type='search' className='mt-1 w-full rounded-xl border border-line bg-panel p-3 text-ink' value={query} onChange={e=>{setQuery(e.target.value);setLimit(40);setExpanded(null)}} placeholder='Code, name, handler or GL'/></label></div>
+ <div role='tabpanel' className='space-y-2'><p className='text-xs text-muted'>{filtered.length} {financial?'accounting events / grouped scenarios':'transactions or endpoints'} · {Math.min(limit,filtered.length)} displayed</p>
+ {filtered.slice(0,limit).map(r=><section key={r.id} className={'txn-row txn-'+r.status+' rounded-xl border bg-panel p-3 space-y-2 min-w-0'}><button type='button' className='w-full min-h-11 text-left text-ink' aria-expanded={expanded===r.id} onClick={()=>setExpanded(expanded===r.id?null:r.id)}><span className='flex flex-wrap gap-2 items-center'><span className='txn-chip'>{active.label}</span><span className='text-xs font-mono break-all text-muted'>{r.code}</span></span><span className='mt-1 block text-sm font-semibold break-words'>{r.name}</span><span className='block text-xs text-muted'>{r.module} · {r.area} · {r.routes.length} installed route(s){r.accounts?' · '+r.accounts.length+' GL candidate(s)':''}</span></button>
+ {expanded===r.id&&<div className='space-y-2 border-t border-line pt-2 text-sm text-ink'><p>{r.reason}</p><p className='text-xs text-muted'>Match basis: {r.basis}</p>{r.transactionCodes.length>0&&<p className='break-words'>Transaction codes: {r.transactionCodes.join(', ')}</p>}{r.events.length>0&&<p>GL events: {r.events.join(', ')}</p>}{!!r.debit?.length&&<p>Debit: {r.debit.join(', ')}</p>}{!!r.credit?.length&&<p>Credit: {r.credit.join(', ')}</p>}{r.routes.map(path=><p key={path} className='break-all rounded-lg bg-page p-2 font-mono text-xs'>{path}</p>)}{!!r.permissions.length&&<p className='break-words text-xs'>Permission evidence: {r.permissions.join(', ')}</p>}{!!r.accounts?.length&&<details><summary className='cursor-pointer font-medium'>GL account candidates ({r.accounts.length})</summary><p className='text-xs text-muted'>Suggested scenarios, not approved mappings.</p><div className='max-h-56 overflow-auto'>{r.accounts.map((a,i)=><p key={a.code+':'+a.role+':'+i} className='border-t border-line py-2 text-xs'>{a.code} · {a.role||'Unassigned'} · {a.name}</p>)}</div></details>}{onOpen&&r.id.startsWith('txn:')&&<Button variant='secondary' onClick={()=>onOpen(r.code)}>Open transaction details</Button>}</div>}
+ </section>)}
+ {!filtered.length&&<p className='rounded-xl border border-line p-4 text-sm text-muted'>No records in this category for the selected filters.</p>}{filtered.length>limit&&<Button variant='secondary' onClick={()=>setLimit(n=>n+40)}>Show more</Button>}</div>
+ </div>;
+}

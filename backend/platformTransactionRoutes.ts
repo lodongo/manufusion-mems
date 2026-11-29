@@ -15,6 +15,8 @@ import { POSTING_EVENTS, postingRoles, suggestRoleAccounts, type ChartAccount } 
 import { glMaster } from './procurement';
 import { postableOf, statementOf } from './finCore';
 import { transactionCatalogue, type CustomCode } from './transactionCatalogue';
+import {reviewTransactionLinks} from './transactionLinkReview';
+import {TXNS} from './finCore';
 import {auditFinanceTransactions} from './financeTransactionAudit';
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 import { DEFAULT_MODULES } from './catalog';
@@ -79,6 +81,7 @@ export const platformTransactionRoutes = {
             const routes = allSystemTransactions();
             return {
                 items: rows,
+                linkReview:reviewTransactionLinks(rows,routes,TXNS),
                 totals: {
                     codes: rows.length,
                     live: byState.live ?? 0,
