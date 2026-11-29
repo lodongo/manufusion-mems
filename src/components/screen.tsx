@@ -111,6 +111,7 @@ export interface ConfirmOptions {
     message: ReactNode;
     confirmLabel: string;
     tone?: 'primary' | 'danger';
+    testOverride?:boolean;
     /** Ask for a reason (stored with the action and in the audit trail). */
     reason?: { label: string; minLength: number; placeholder?: string };
     /** Ask the person to type this phrase exactly (irreversible actions). */
@@ -167,7 +168,7 @@ export function ConfirmSheet({
     return (
         <div className='fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4' role='presentation'>
             <button type='button' aria-label='Cancel' className='absolute inset-0 bg-black/60' onClick={() => !busy && onCancel()} />
-            <div role='dialog' aria-modal='true' aria-labelledby={`${baseId}-title`} className='relative flex max-h-[90dvh] w-full flex-col rounded-t-2xl border border-line bg-panel sm:max-w-md sm:rounded-2xl'>
+            <div role='dialog' aria-modal='true' aria-labelledby={`${baseId}-title`} className={'relative flex max-h-[90dvh] w-full flex-col rounded-t-2xl bg-panel sm:max-w-md sm:rounded-2xl '+(options.testOverride?'border-2 border-blue-500':'border border-line')}>
                 <div className='flex items-start gap-3 border-b border-line p-4'>
                     {danger && <AlertTriangle className='mt-0.5 h-5 w-5 shrink-0 text-red-400' />}
                     <h2 id={`${baseId}-title`} className='min-w-0 flex-1 text-base font-semibold text-ink'>
@@ -179,6 +180,7 @@ export function ConfirmSheet({
                 </div>
                 <div className='min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 text-sm text-soft'>
                     <div>{options.message}</div>
+                    {options.testOverride&&<p className='rounded-lg border-2 border-blue-500 p-2 text-sm font-semibold'>Test-mode override · logged as high priority</p>}
                     {options.reason && (
                         <label htmlFor={`${baseId}-reason`} className='block'>
                             <span className='mb-1 block text-sm text-soft'>{options.reason.label} *</span>
@@ -230,7 +232,7 @@ export function ConfirmSheet({
                         type='button'
                         disabled={!ready}
                         onClick={() => onConfirm(reason.trim())}
-                        className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-semibold disabled:opacity-50 ${danger ? 'bg-red-600 text-[#ffffff]' : 'bg-brand text-onbrand'}`}
+                        className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-semibold disabled:opacity-50 ${danger ? 'bg-red-600 text-[#ffffff]' : 'bg-brand text-onbrand'} ${options.testOverride?'border-2 border-blue-500 ring-1 ring-blue-500':''}`}
                     >
                         {busy && <Loader2 className='h-4 w-4 animate-spin' />}
                         {options.confirmLabel}

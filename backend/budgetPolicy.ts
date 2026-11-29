@@ -9,7 +9,7 @@ export type BudgetPolicyInput = {
  methods:BudgetMethod[]; defaultMethod:BudgetMethod; reCadence:typeof RE_CADENCES[number];
  controlLevels:Array<typeof CONTROL_LEVELS[number]>; requireException:boolean; expectedVersion:number;
 };
-export type ApprovedBudgetPolicy = BudgetPolicyInput & {version:number; approvalRef:string; approvedBy:string; approvedAt:string};
+export type ApprovedBudgetPolicy = BudgetPolicyInput & {version:number; approvalRef:string; approvedBy:string; approvedAt:string;testOverride?:boolean};
 const id = (value:unknown):string => typeof value==='string' && /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : '';
 const date = (value:unknown):value is string => typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value+'T00:00:00Z')) && new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
 function member<T extends string>(value:unknown, allowed:readonly T[]):value is T { return typeof value==='string' && allowed.includes(value as T); }
@@ -33,11 +33,15 @@ export function resolveBudgetPolicy(path:readonly string[], policies:readonly Ap
  return null;
 }
 /** A policy cannot become effective until the exact Finance request has completed. */
-export function hasBudgetPolicyApproval(policy:ApprovedBudgetPolicy, raw:unknown):boolean {
+export function hasBudgetPolicyApproval(policy:ApprovedBudgetPolicy, raw:unknown,allowTestOverride=false):boolean {
  if (!raw || typeof raw!=='object' || Array.isArray(raw)) return false;
  const r=raw as Record<string,unknown>;
  if (r.type!=='corp.budget.policy'||r.status!=='approved'||r.leId!==policy.legalEntityId||
-  !r.makerUid||r.makerUid===policy.approvedBy||r.decidedBy!==policy.approvedBy) return false;
+  !r.makerUid||r.decidedBy!==policy.approvedBy) return false;
+ const marked=policy.testOverride===true;
+ if(marked){
+  if(!allowTestOverride||!Array.isArray(r.history)||!r.history.some(h=>h&&h.testOverride===true&&h.by===policy.approvedBy&&h.at===policy.approvedAt&&Array.isArray(h.controls)&&h.controls.includes('finance.approval.test_override')))return false;
+ }else if(r.makerUid===policy.approvedBy)return false;
  try {
   return policy.version===policy.expectedVersion+1 &&
    JSON.stringify(validateBudgetPolicy(policy))===JSON.stringify(validateBudgetPolicy(r.payload));

@@ -149,7 +149,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     );
 }
 
-function Years({ le }: { le: Entity }) {
+export function FinancialYears({ le }: { le: Entity }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<CalData>(`${FIN_API}/calendar/get`, { leId: le.id }), [le.id]);
     const [add, setAdd] = useState('');
     const [msg, setMsg] = useState('');
@@ -498,7 +498,7 @@ export default function FinCalendar({ fy, no }: { fy?: string; no?: string }) {
             navValue={period ? tab : undefined}
             onNav={setTab}
         >
-            {(le) => (period ? <PeriodView le={le} fy={Number(fy)} no={Number(no)} tab={tab} /> : <Years le={le} />)}
+            {(le) => (period ? <PeriodView le={le} fy={Number(fy)} no={Number(no)} tab={tab} /> : <FinancialYears le={le} />)}
         </FinScreen>
     );
 }

@@ -1,6 +1,7 @@
 import {HttpError,getDoc,listDocs,nowIso,str} from './core';
 import {orgRoute,type OrgContext} from './guards';
 import {chainOf,commit,createRequest,hashKey,leOf,needEntity,permAt,reasonOf,registerHandler,scopeOf,today,unitsOf,withLock,yearsOf,entityOf,type Obj,type Unit} from './finCore';
+import {testModeEnvironmentAllowed} from './testModeCore';
 import {hasBudgetPolicyApproval,resolveBudgetPolicy,validateBudgetPolicy,type ApprovedBudgetPolicy,type BudgetPolicyInput} from './budgetPolicy';
 
 const root=(org:string)=>`organizations/${org}`;
@@ -33,7 +34,7 @@ registerHandler('corp.budget.policy',{
   await access(ctx,input.legalEntityId,input.scopeId,'FIN.setup.approve');
   return withLock(ctx.orgId,'budget_policy_'+hashKey(input.legalEntityId+'|'+input.scopeId),async()=>{
    const prior=await head(ctx.orgId,input); checkHead(input,prior);
-   const policy:ApprovedBudgetPolicy={...input,version:input.expectedVersion+1,approvalRef:id,approvedBy:ctx.uid,approvedAt:nowIso()};
+   const policy:ApprovedBudgetPolicy={...input,version:input.expectedVersion+1,approvalRef:id,approvedBy:ctx.uid,approvedAt:str(req._decisionAt)||nowIso(),...(req._testOverride===true?{testOverride:true}:{})};
    await commit([
     {path:headPath(ctx.orgId,input.legalEntityId,input.scopeId),fields:policy as unknown as Obj,...(prior?{updateTime:prior.updateTime}:{exists:false})},
     {path:versionPath(ctx.orgId,input.legalEntityId,input.scopeId,policy.version),fields:policy as unknown as Obj,exists:false},
@@ -60,7 +61,7 @@ export const budgetPolicyRoutes={
   const proofs=await Promise.all(candidates.map(async p=>{
    if (!/^FCR\d{8}$/.test(p.approvalRef)) return false;
    const request=await getDoc(`${root(ctx.orgId)}/fin_requests/${p.approvalRef}`);
-   return !!request && hasBudgetPolicyApproval(p,request.data);
+   return !!request && hasBudgetPolicyApproval(p,request.data,testModeEnvironmentAllowed());
   }));
   const policies=candidates.filter((_,i)=>proofs[i]);
   let effective:ApprovedBudgetPolicy|null;

@@ -27,13 +27,15 @@ interface Row {
     amount: number | null;
     mine: boolean;
     canDecide: boolean;
+    testOverride?:boolean;
+    testApproved?:boolean;
     step: string;
     next: string;
 }
 
 const COLS: Array<Column<Row>> = [
     { key: 'id', label: 'Request', value: (r) => r.id, render: (r) => <span className='font-mono text-xs'>{r.id}</span> },
-    { key: 'st', label: 'Status', value: (r) => r.status, render: (r) => <Pill status={r.status} /> },
+    { key: 'st', label: 'Status', value: (r) => r.status, render: (r) => <span className={r.testOverride||r.testApproved?'inline-flex rounded-lg border-2 border-blue-500 p-1':''}><Pill status={r.status}/>{(r.testOverride||r.testApproved)&&<span className='ml-1 text-xs text-blue-500'>Test</span>}</span> },
     { key: 'le', label: 'Legal entity', value: (r) => r.leCode },
     { key: 'type', label: 'Type', value: (r) => r.typeLabel },
     { key: 'title', label: 'What', value: (r) => r.title },
@@ -110,10 +112,11 @@ interface Detail {
     makerName: string;
     createdAt: string;
     payload: Record<string, unknown>;
-    steps: Array<{ level: string; title: string; positionTitle: string; status: string; byName: string; at: string; note: string }>;
+    steps: Array<{ level: string; title: string; positionTitle: string; status: string; byName: string; at: string; note: string; testOverride?:boolean }>;
     history: Array<{ at: string; byName: string; action: string; note: string }>;
     result?: Record<string, unknown>;
     canDecide: boolean;
+    testOverride?:boolean;
     whyNot: string;
     canWithdraw: boolean;
     next: { level: string; levelTitle: string; role: string; people: Array<{ uid: string; name: string; role: string }>; text: string } | null;
@@ -145,8 +148,8 @@ function DetailView({ id }: { id: string }) {
                         <Button variant='danger' onClick={() => confirm.ask({ title: `Reject ${d.id}`, message: 'Nothing changes. The proposer sees your reason.', confirmLabel: 'Reject', tone: 'danger', reason: { label: 'Reason', minLength: 10 } }, async (reason) => { await callBackend(`${FIN_API}/requests/decide`, { id, decision: 'reject', reason }); setDone('Rejected.'); reload(); })}>
                             Reject
                         </Button>
-                        <Button onClick={() => confirm.ask({ title: `Approve ${d.id}`, message: <span>{d.title}. {d.steps.filter((s) => s.status === 'pending').length > 1 ? 'Your level is approved; the next level decides next.' : 'This is the last approval: the change is applied (or the posting is made) now.'}</span>, confirmLabel: 'Approve', acknowledge: 'I have checked what this request changes or posts and I approve it.', reason: { label: 'Note, optional', minLength: 0 } }, async (reason) => { await callBackend(`${FIN_API}/requests/decide`, { id, decision: 'approve', reason, acknowledge: true }); setDone('Approved.'); reload(); })}>
-                            Approve
+                        <Button testOverride={d.testOverride} onClick={() => confirm.ask({ title: `Approve ${d.id}`, testOverride:d.testOverride, message: <span>{d.title}. {d.steps.filter((s) => s.status === 'pending').length > 1 ? 'Your level is approved; the next level decides next.' : 'This is the last approval: the change is applied (or the posting is made) now.'}</span>, confirmLabel: 'Approve', acknowledge: 'I have checked what this request changes or posts and I approve it.', reason: { label: 'Note, optional', minLength: 0 } }, async (reason) => { await callBackend(`${FIN_API}/requests/decide`, { id, decision: 'approve', reason, acknowledge: true }); setDone('Approved.'); reload(); })}>
+                            {d.testOverride?'Approve (test override)':'Approve'}
                         </Button>
                     </>
                 ) : d.canWithdraw ? (
@@ -157,6 +160,7 @@ function DetailView({ id }: { id: string }) {
             }
         >
             {done && <Alert tone='success'>{done}</Alert>}
+            {d.testOverride&&<div className='rounded-xl border-2 border-blue-500 p-3 text-sm'>Development test override: you may approve this request, including your own submission. Each approval level is recorded with a high-priority audit trail. Normal data and status checks remain.</div>}
             {d.status === 'pending' && <NextApprover next={d.next} />}
             {!d.canDecide && d.status === 'pending' && d.whyNot && <Alert tone='info'>{d.whyNot}</Alert>}
             <Card title={d.title} right={<Pill status={d.status} />}>
@@ -171,13 +175,14 @@ function DetailView({ id }: { id: string }) {
             <Card title='Approval levels'>
                 <ol className='space-y-2'>
                     {d.steps.map((s) => (
-                        <li key={s.level} className='flex gap-3 rounded-xl border border-line p-3'>
+                        <li key={s.level} className={'flex gap-3 rounded-xl p-3 '+(s.testOverride?'border-2 border-blue-500':'border border-line')}>
                             {s.status === 'approved' ? <CheckCircle2 className='h-5 w-5 shrink-0 text-emerald-400' /> : <Clock3 className='h-5 w-5 shrink-0 text-amber-300' />}
                             <div className='min-w-0 text-sm'>
                                 <p className='text-ink'>
                                     {s.level} · {s.title}
                                 </p>
                                 <p className='text-xs text-soft'>{s.positionTitle}</p>
+                                {s.testOverride&&<p className='text-xs font-semibold text-blue-500'>Test-mode approval</p>}
                                 {s.status === 'approved' ? <p className='text-xs text-muted'>Approved by {s.byName}, {fmtDate(s.at)}{s.note ? `: ${s.note}` : ''}</p> : <p className='text-xs text-amber-300'>Waiting</p>}
                             </div>
                         </li>

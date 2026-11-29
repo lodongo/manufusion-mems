@@ -3,7 +3,8 @@ import {validateCcGlSelection,effectiveCcBudgetGl} from './ccGlSelection';
 import {planningGlForCostCenter} from './finCore';
 import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBaseline';
 import { industryAdoptionRecommendation } from './industryCatalog';
-import {testModeEnvironmentAllowed} from './testModeCore';
+import {bypass,testModeEnvironmentAllowed} from './testModeCore';
+import {financeTestOverride} from './finCore';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import {DETERMINATION_EVENTS,resolveAccountRule,validateRuleDraft,type AccountRule} from './finAccountRules';
@@ -1272,7 +1273,7 @@ export const finRoutes = {
                 const e: Env = { units, scope, le };
                 if (!mine && !ALL_FIN.some((p) => may(ctx, e, p))) continue;
                 const why = cannotDecide(ctx, d.data, units, scope);
-                rows.push({ id: d.id, leCode: le.code, leId, type: str(d.data.type), typeLabel: str(d.data.typeLabel), title: str(d.data.title), status: str(d.data.status), makerName: str(d.data.makerName), createdAt: str(d.data.createdAt), decidedAt: str(d.data.decidedAt), amount: d.data.amount ?? null, mine, canDecide: !why, step: ((objs(d.data.steps) as unknown as Step[]).find((s) => s.status === 'pending')?.positionTitle ?? ''), next: next.get(d.id)?.text ?? '' });
+                rows.push({ id: d.id, leCode: le.code, leId, type: str(d.data.type), typeLabel: str(d.data.typeLabel), title: str(d.data.title), status: str(d.data.status), makerName: str(d.data.makerName), createdAt: str(d.data.createdAt), decidedAt: str(d.data.decidedAt), amount: d.data.amount ?? null, mine, canDecide: !why, testOverride: !why&&financeTestOverride(ctx), testApproved:objs(d.data.history).some(h=>h.testOverride===true), step: ((objs(d.data.steps) as unknown as Step[]).find((s) => s.status === 'pending')?.positionTitle ?? ''), next: next.get(d.id)?.text ?? '' });
             }
             rows.sort((a, b) => str(b.createdAt).localeCompare(str(a.createdAt)));
             return { requests: rows.slice(0, 1500) };
@@ -1288,7 +1289,7 @@ export const finRoutes = {
             if (str(d.data.makerUid) !== ctx.uid && !ALL_FIN.some((p) => may(ctx, e, p))) throw new HttpError(404, 'Request not found.');
             const why = cannotDecide(ctx, d.data, e.units, e.scope);
             const next = (await nextApprovers(ctx, [{ ...d.data, id: d.id }], e.units)).get(d.id) ?? null;
-            return { ...d.data, leCode: e.le.code, leName: e.le.name, canDecide: !why, whyNot: why, canWithdraw: str(d.data.makerUid) === ctx.uid && str(d.data.status) === 'pending', next };
+            return { ...d.data, leCode: e.le.code, leName: e.le.name, canDecide: !why, testOverride: !why&&financeTestOverride(ctx), whyNot: why, canWithdraw: str(d.data.makerUid) === ctx.uid && str(d.data.status) === 'pending', next };
         }),
     ],
     'POST /api/org/fin/requests/decide': [
@@ -1341,20 +1342,22 @@ export async function decideRequest(ctx: OrgContext, id: string, decision: 'appr
         const d = await getDoc(P(ctx.orgId).request(id));
         if (!d) throw new HttpError(404, 'Request not found.');
         const e = await env(ctx, d.data.leId);
-        const why = cannotDecide(ctx, d.data, e.units, e.scope);
+        const why = cannotDecide(ctx, d.data, e.units, e.scope,true);
         if (why) throw new HttpError(403, why);
         if (guard) await guard(d);
         const at = nowIso();
         const steps = objs(d.data.steps) as unknown as Step[];
         const idx = steps.findIndex((s) => s.status === 'pending');
-        const history = [...objs(d.data.history), { at, by: ctx.uid, byName: nameOf(ctx.me), action: decision === 'approve' ? `approved ${steps[idx].level}` : 'rejected', note }];
+        const testOverride=financeTestOverride(ctx)&&decision==='approve'&&bypass(ctx,'finance.approval.test_override');
+        const controls=testOverride?[...(ctx.bypassed??[])]:[];
+        const history = [...objs(d.data.history), { at, by: ctx.uid, byName: nameOf(ctx.me), action: decision === 'approve' ? `approved ${steps[idx].level}` : 'rejected', note,...(testOverride?{testOverride:true,controls,priority:'high'}:{}) }];
         if (decision === 'reject') {
             await writeDoc(P(ctx.orgId).request(id), { ...d.data, status: 'rejected', decidedAt: at, decidedBy: ctx.uid, history } as unknown as Fields);
             await record(ctx, 'org.fin.request.reject', id, `${str(d.data.typeLabel)}: ${note}`.slice(0, 400));
             if(d.data.type==='mnt.wo.cost')try{const {syncOrderAfter}=await import('./maintenanceOperations');await syncOrderAfter(ctx,str((isObj(d.data.payload)?d.data.payload:{}).woCode),'finance.cost.reject');}catch(e){console.error('Maintenance status observation failed',id,e);}
             return { ok: true, status: 'rejected' };
         }
-        const nextSteps = steps.map((s, i) => (i === idx ? { ...s, status: 'approved', by: ctx.uid, byName: nameOf(ctx.me), at, note } : s));
+        const nextSteps = steps.map((s, i) => (i === idx ? { ...s, status: 'approved', by: ctx.uid, byName: nameOf(ctx.me), at, note,...(testOverride?{testOverride:true,controls}: {}) } : s));
         if (nextSteps.some((s) => s.status === 'pending')) {
             await writeDoc(P(ctx.orgId).request(id), { ...d.data, steps: nextSteps as unknown as Fields[keyof Fields], history } as unknown as Fields);
             await record(ctx, 'org.fin.request.approve_level', id, `${steps[idx].level} approved`);
@@ -1363,7 +1366,7 @@ export async function decideRequest(ctx: OrgContext, id: string, decision: 'appr
         }
         const h = HANDLERS[str(d.data.type)];
         if (!h) throw new HttpError(500, 'Unknown request type.');
-        const result = await h.apply(ctx, { ...d.data, id, ...(h.atomicFinalization ? { _finalApproval: { steps: nextSteps, history, at, note } } : {}) }, id);
+        const result = await h.apply(ctx, { ...d.data, id, _decisionAt:at, _testOverride:testOverride, ...(h.atomicFinalization ? { _finalApproval: { steps: nextSteps, history, at, note } } : {}) }, id);
         if (h.atomicFinalization) {
             // The journal/ledger commit already contains final FCR status and history.
             // NEVER replay a stale request document after an immutable posting.

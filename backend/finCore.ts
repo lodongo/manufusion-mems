@@ -1,5 +1,5 @@
 import {ccAllowsUserGl,resolvePlanningGl} from './ccGlSelection';
-import { bypass } from './testModeCore';
+import { bypass, testModeEnvironmentAllowed } from './testModeCore';
 import {resolveAccountRule,validateRuleDraft,type AccountRule,type DeterminationContext} from './finAccountRules';
 import { createHash } from 'crypto';
 import { POSTING_EVENTS } from './finPostingCatalogue';
@@ -1078,6 +1078,7 @@ async function stepsFor(ctx: OrgContext, leId: string, amount: number): Promise<
         if (!code && lv === 'L1') code = pos.get(mine[0] ?? '')?.parentCode ?? '';
         if (!code) {
             problems.push(`Approval level ${lv} (${def?.title ?? lv}) is not mapped to a job role. Map it in Procurement > Setup > Authority limits, or assign yourself a job role with a manager.`);
+            if(financeTestOverride(ctx))steps.push({level:lv,title:def?.title??lv,positionCode:'',positionTitle:'Unmapped — development test override',status:'pending',by:'',byName:'',at:'',note:''});
             continue;
         }
         const holders = users.filter((u) => u.id !== ctx.uid && str(u.data.status) !== 'disabled' && activePositions(u).includes(code)).length;
@@ -1097,7 +1098,8 @@ export async function createRequest(ctx: OrgContext, r: { leId: string; type: st
     let steps: Step[] = [{ level: 'A', title: 'Approver', positionCode: '', positionTitle: `Holder of ${h.approvePerm}`, status: 'pending', by: '', byName: '', at: '', note: '' }];
     if (h.valued) {
         const s = await stepsFor(ctx, r.leId, Math.abs(r.amount ?? 0));
-        if (s.problems.length) throw new HttpError(409, s.problems.join(' '));
+        if (s.problems.length && !(financeTestOverride(ctx)&&bypass(ctx,'finance.approval.unavailable_approvers'))) throw new HttpError(409, s.problems.join(' '));
+        if(!s.steps.length)throw new HttpError(409,'No approval levels configured.');
         steps = s.steps;
     }
     const n = await nextCounter(ctx.orgId, 'requests', 'seq');
@@ -1131,17 +1133,22 @@ export async function createRequest(ctx: OrgContext, r: { leId: string; type: st
     return { id };
 }
 
-/** Why this person cannot decide the request now ('' when they can). */
-export function cannotDecide(ctx: OrgContext, req: Obj, units: Map<string, Unit>, scope: Scope): string {
+/** Only authenticated development test-mode organization super admins can use this override. */
+export function financeTestOverride(ctx:Pick<OrgContext,'role'|'testMode'>):boolean{
+ return ctx.role==='org_super_admin'&&ctx.testMode===true&&testModeEnvironmentAllowed();
+}
+/** Eligibility checks are pure by default: viewing the inbox must not create a bypass audit. */
+export function cannotDecide(ctx: OrgContext, req: Obj, units: Map<string, Unit>, scope: Scope, recordOverride=false): string {
     if (str(req.status) !== 'pending') return 'This request is not waiting for a decision.';
-    const maintenanceOverride = (rule:string) => ['mnt.budget.set','mnt.wo.cost'].includes(str(req.type)) && ctx.role==='org_super_admin' && bypass(ctx,rule);
-    if (str(req.makerUid) === ctx.uid && !maintenanceOverride('mnt.finance.maker_checker')) return 'You submitted this request, so someone else must decide it.';
+    const override=(rule:string)=>financeTestOverride(ctx)&&(!recordOverride||bypass(ctx,rule));
+    if (str(req.makerUid) === ctx.uid && !override('finance.approval.maker_checker')) return 'You submitted this request, so someone else must decide it.';
     if (!permAt(ctx, str(req.approvePerm), str(req.leId), units, scope)) return `Deciding needs ${str(req.approvePerm)} for this legal entity.`;
     const steps = objs(req.steps) as unknown as Step[];
     const step = steps.find((s) => s.status === 'pending');
     if (!step) return 'Nothing left to approve.';
-    if (step.positionCode && !activePositions(ctx.me).includes(step.positionCode) && !maintenanceOverride('mnt.finance.position')) return `Level ${step.level} is approved by ${step.positionTitle}.`;
-    if (steps.some((s) => s.status === 'approved' && s.by === ctx.uid) && !maintenanceOverride('mnt.finance.distinct_approvers')) return 'You approved an earlier level, so a different person must approve this one.';
+    if (step.positionTitle==='Unmapped — development test override' && !override('finance.approval.unmapped_position')) return 'Map the approval level to a job role before approval.';
+    if (step.positionCode && !activePositions(ctx.me).includes(step.positionCode) && !override('finance.approval.position')) return `Level ${step.level} is approved by ${step.positionTitle}.`;
+    if (steps.some((s) => s.status === 'approved' && s.by === ctx.uid) && !override('finance.approval.distinct_approvers')) return 'You approved an earlier level, so a different person must approve this one.';
     return '';
 }
 
@@ -1262,7 +1269,7 @@ export async function nextApprovers(ctx: OrgContext, reqs: Obj[], units: Map<str
             const role = normalizeOrgRole(str(u.data.role));
             const access = await effectiveAccess(ctx.orgId, role, u);
             if (role !== 'org_super_admin' && !access.permissions.some((p) => p === '*' || p.startsWith('FIN'))) continue;
-            const c = { ...ctx, uid: u.id, me: u, role, roleName: access.roleName, permissions: access.permissions, directPermissions: access.directPermissions, grants: access.grants } as OrgContext;
+            const c = { ...ctx, testMode: u.id===ctx.uid&&ctx.testMode===true, bypassed:[], uid: u.id, me: u, role, roleName: access.roleName, permissions: access.permissions, directPermissions: access.directPermissions, grants: access.grants } as OrgContext;
             const s = role === 'org_super_admin' ? 'all' : await allowedNodeIds(ctx.orgId, u, true);
             people.push({ u, c, scope: s === 'all' ? { all: true, ids: new Set() } : { all: false, ids: s }, direct: access.directPermissions, roleName: access.roleName, grants: access.grants });
         } catch {

@@ -31,3 +31,12 @@ test('policy inheritance uses nearest effective scope and retains prior versions
  assert.equal(resolveBudgetPolicy(['LE2'],[le,site,later],'2027-05-01'),null);
  assert.throws(()=>resolveBudgetPolicy(path,[le],'2026-02-30'),/date/);
 });
+
+test('test-mode policy proof is explicitly marked, matches persisted approval history, and is never normal proof',()=>{
+ const p=approved({testOverride:true});
+ const r={type:'corp.budget.policy',status:'approved',leId:'LE1',makerUid:'approver',decidedBy:'approver',payload:input,history:[{by:'approver',at:p.approvedAt,testOverride:true,controls:['finance.approval.test_override']}]};
+ assert.equal(hasBudgetPolicyApproval(p,r),false);
+ assert.equal(hasBudgetPolicyApproval(p,r,true),true);
+ assert.equal(hasBudgetPolicyApproval(p,{...r,history:[]},true),false);
+ assert.equal(hasBudgetPolicyApproval({...p,testOverride:false},r,true),false);
+});

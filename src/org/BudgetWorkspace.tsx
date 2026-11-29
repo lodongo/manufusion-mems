@@ -2,7 +2,8 @@ import {useEffect,useState} from 'react';
 import {callBackend} from '../lib/backend';
 import {Alert,Field,SelectField} from '../components/ui';
 import {Button,Spinner,useLoad} from '../admin/kit';
-import {Frame,Card,go,useEntity,fmt} from './finKit';
+import {Frame,Card,go,useEntity,fmt,type Entity} from './finKit';
+import {FinancialYears} from './FinCalendar';
 import BudgetPolicyPage from './BudgetPolicyPage';
 import {majorFromMinor,currencyDigits} from '../../backend/corporateBudget';
 import type {DraftInputs,DraftPeriod,LedgerPeriod,DraftDriver} from '../../backend/budgetDraft';
@@ -76,9 +77,9 @@ function AccountsPanel({leId,ccId,fy}:{leId:string;ccId:string;fy:number}){
  const account=data.planning.accounts.find(a=>a.code===gl);
  return <><Card title='Eligible budget GL accounts'><p className='text-sm text-muted'>{data.planning.accounts.length} accounts · {sourceNames[data.planning.source]||data.planning.source}</p><input className={field} placeholder='Search GL code or name' value={q} onChange={e=>setQ(e.target.value)}/><SelectField label='GL account' value={gl} onChange={e=>setGl(e.target.value)}><option value=''>Choose GL account</option>{data.planning.accounts.filter(a=>a.code===gl||(a.code+' '+a.name).toLowerCase().includes(q.toLowerCase())).map(a=><option key={a.code} value={a.code}>{a.code} · {a.name}</option>)}</SelectField>{!data.planning.accounts.length&&<Alert tone='warn'>No eligible accounts. Review GL adoption.</Alert>}</Card>{account&&<LineLoader key={gl} selection={{leId,ccId,fy,glCode:gl}}/>}</>;
 }
-function Preparation({leId}:{leId:string}){
+function Preparation({leId,fy,setFy}:{leId:string;fy:string;setFy:(v:string)=>void}){
  const {data,error,loading,reload}=useLoad(()=>callBackend<Options>(API+'options',{leId}),[leId]);
- const [cc,setCc]=useState(''),[fy,setFy]=useState('');useEffect(()=>{setCc('');setFy('')},[leId]);
+ const [cc,setCc]=useState('');useEffect(()=>{setCc('')},[leId]);
  if(loading)return <Spinner/>;if(error||!data)return <><Alert tone='error'>{error||'Budget scope unavailable.'}</Alert><Button variant='secondary' onClick={reload}>Retry</Button></>;
  const years=data.years.filter(y=>data.years.some(b=>b.fy===y.fy-1));
  return <div className='space-y-3'><Card title='Actuals + RE budget preparation'><p className='text-sm text-muted'>Select a cost center and target year. Save each GL worksheet individually. Only authorized owners and scoped Finance managers can edit.</p>
@@ -88,10 +89,22 @@ function Preparation({leId}:{leId:string}){
   {!years.length&&<><Alert tone='warn'>Initialize consecutive reference and target financial years in Financial Calendar.</Alert><Button variant='secondary' onClick={()=>go('fin_calendar')}>Open Financial Calendar</Button></>}
  </Card>{cc&&fy&&data.currency&&<AccountsPanel key={cc+'_'+fy} leId={leId} ccId={cc} fy={Number(fy)}/>}</div>;
 }
-type Section='preparation'|'setup'|'guide';
+type Section='years'|'preparation'|'setup'|'guide';
+function BudgetYears({le,fy,setFy,onPrepare}:{le:Entity;fy:string;setFy:(v:string)=>void;onPrepare:()=>void}){
+ const {data,error,loading,reload}=useLoad(()=>callBackend<Options>(API+'options',{leId:le.id}),[le.id]);
+ const available=(data?.years??[]).filter(y=>data?.years.some(b=>b.fy===y.fy-1));
+ const baseline=data?.years.find(y=>y.fy===Number(fy)-1);
+ const target=available.find(y=>y.fy===Number(fy));
+ return <div className='space-y-3'><Card title='1. Financial year & budget cycle'><p className='text-sm text-muted'>Select the target year for this workspace. Both the reference year and target year must be initialized in the shared Finance calendar. The actuals cutoff is configured in each GL draft for now.</p>
+ {loading?<Spinner/>:error?<Alert tone='error'>{error}</Alert>:<><SelectField label='Target budget financial year' value={fy} onChange={e=>setFy(e.target.value)}><option value=''>Choose initialized target year</option>{available.map(y=><option key={y.fy} value={y.fy}>{y.label}</option>)}</SelectField>{target&&baseline?<><p className='text-sm'>Reference: {baseline.label} · {baseline.periods.length} periods</p><p className='text-sm'>Target: {target.label} · {target.periods.length} periods</p><Button onClick={onPrepare}>Continue to budget preparation</Button></>:<Alert tone='warn'>No target selected. Add and initialize missing financial years below, then refresh.</Alert>}</>}
+ <Button variant='secondary' onClick={reload}>Refresh year readiness</Button><Button variant='secondary' onClick={()=>go('fin_setup')}>Open Finance setup</Button><Button variant='secondary' onClick={()=>go('fin_approvals')}>Open Finance approvals</Button></Card><Card title='2. Financial calendar configuration'><p className='text-sm text-muted'>The same legal-entity calendar used by Finance. Add a financial year, generate periods and submit for approval. No separate budgeting calendar is created.</p></Card><FinancialYears le={le}/></div>;
+}
 export default function BudgetWorkspace({canEditPolicy}:{canEditPolicy:boolean}){
- const [tab,setTab]=useState<Section>('preparation'),ent=useEntity();
- return <Frame title='Budgeting & Financial Planning' subtitle='Actuals + RE · Cost center and GL level' onBack={()=>go('module/FIN')} nav={[{value:'preparation',label:'Budget preparation'},{value:'setup',label:'Budget setup'},{value:'guide',label:'Readiness & guide'}]} navValue={tab} onNav={setTab}>
-  {tab==='setup'?<BudgetPolicyPage canEdit={canEditPolicy}/>:tab==='preparation'?(ent.le?<Preparation key={ent.le.id} leId={ent.le.id}/>:<Alert tone='info'>Select a legal entity from the Finance menu.</Alert>):<Card title='Budgeting readiness'><p className='text-sm'>1. Approve financial setup and configure the fiscal calendars. 2. Review the budget policy and GL adoption. 3. Select a cost center and next-year target; complete missing periods and draft assumptions. 4. Save each GL draft and review proposed ceilings and allocations.</p><p className='text-sm text-muted'>Available: preparation policy and draft worksheets. Pending: governed annual driver library, approved baseline snapshots, submission and consolidated approval, authorized budget activation, expenditure controls, RE cycles and integrated financial statements. Drafts do not authorize expenditure.</p></Card>}
+ const [tab,setTab]=useState<Section>('years'),ent=useEntity();
+ const [fyByEntity,setFyByEntity]=useState<Record<string,string>>({});
+ const leId=ent.le?.id??'',fy=fyByEntity[leId]??'';
+ const setFy=(value:string)=>setFyByEntity(old=>({...old,[leId]:value}));
+ return <Frame title='Budgeting & Financial Planning' subtitle='Actuals + RE · Cost center and GL level' onBack={()=>go('module/FIN')} nav={[{value:'years',label:'Financial year & cycle'},{value:'setup',label:'Budget setup'},{value:'preparation',label:'Budget preparation'},{value:'guide',label:'Readiness & guide'}]} navValue={tab} onNav={setTab}>
+  {tab==='years'?(ent.le?<BudgetYears key={ent.le.id} le={ent.le} fy={fy} setFy={setFy} onPrepare={()=>setTab('preparation')}/>:<Alert tone='info'>Select a legal entity from Finance.</Alert>):tab==='setup'?<BudgetPolicyPage canEdit={canEditPolicy}/>:tab==='preparation'?(ent.le?<Preparation key={ent.le.id} leId={ent.le.id} fy={fy} setFy={setFy}/>:<Alert tone='info'>Select a legal entity from the Finance menu.</Alert>):<Card title='Budgeting readiness'><p className='text-sm'>1. Approve financial setup and configure the fiscal calendars. 2. Review the budget policy and GL adoption. 3. Select a cost center and next-year target; complete missing periods and draft assumptions. 4. Save each GL draft and review proposed ceilings and allocations.</p><p className='text-sm text-muted'>Available: preparation policy and draft worksheets. Pending: governed annual driver library, approved baseline snapshots, submission and consolidated approval, authorized budget activation, expenditure controls, RE cycles and integrated financial statements. Drafts do not authorize expenditure.</p></Card>}
  </Frame>;
 }
