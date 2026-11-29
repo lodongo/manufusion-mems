@@ -45,6 +45,7 @@ import { fin } from './finRoutes';
 import {commit, withLock} from './finCore';
 import {reservationForIssue,verifyMaintenanceStockLedger} from './maintenanceInventory';
 import { resolveAccountRule } from './finAccountRules';
+import {OPENING_STOCK_BATCH_LIMIT,openingStockValue,openingStockBatchWrites} from '../src/shared/openingStockValuation';
 import { standardCostContext } from './materialStandardCost';
 import { mroFinancialContext, originalMroIssueAccounts } from './mroGlDetermination';
 
@@ -382,28 +383,47 @@ registerHandler('stock.opening', {
     label: 'Opening stock valuation',
     approvePerm: 'FIN.post.approve',
     valued: true,
+    atomicFinalization:true,
     apply: async (ctx, req, id) => {
         const leId = str(req.leId);
         const p = o(req.payload);
         const wh = str(p.warehouseId);
+        const requestDoc=await getDoc(P(ctx.orgId).request(id));
+        const final=o(req._finalApproval);
+        if(!requestDoc||requestDoc.data.status!=='pending'||!Array.isArray(final.steps)||!Array.isArray(final.history))throw new HttpError(409,'Opening valuation approval is no longer pending.');
+        const finalFields=(journalId:string):Obj=>({status:'approved',steps:final.steps,history:final.history,decidedAt:str(final.at),decidedBy:ctx.uid,result:{journalId}});
+        const existing=await getDoc(P(ctx.orgId).postkey(hashKey(`STKOPEN_${id}`)));
+        if(existing){
+            const journalId=str(existing.data.journalId),journal=await getDoc(P(ctx.orgId).journal(journalId));
+            if(!journal||str(journal.data.approvalRef)!==id)throw new HttpError(409,'An existing opening journal requires reconciliation.');
+            if(!await writeDoc(P(ctx.orgId).request(id),{...requestDoc.data,...finalFields(journalId)} as Fields,{updateTime:requestDoc.updateTime}))throw new HttpError(409,'Opening request changed; reload.');
+            return {journalId};
+        }
         const e = await entityOf(ctx.orgId, leId);
         const now = await unvalued(ctx.orgId, wh, e.functionalCurrency);
         const map = await mappingOf(ctx.orgId, leId);
         const ob = roleAccount(map, 'OPENING_BALANCE','',{event:'STK_OPEN'});
         const lines: PostLine[] = [];
         const stock: StockMove[] = [];
-        for (const it of objs(p.items)) {
+        const requested=objs(p.items);
+        if(!requested.length||requested.length>OPENING_STOCK_BATCH_LIMIT||new Set(requested.map(it=>str(it.materialId))).size!==requested.length)throw new HttpError(400,'Invalid opening valuation batch.');
+        let totalCents=0;
+        for (const it of requested) {
             const cur = now.find((x) => x.materialId === str(it.materialId));
             if (!cur || cur.gap !== Number(it.qty)) throw new HttpError(409, `The unvalued quantity of ${str(it.materialNumber)} changed. Reject and propose again.`);
             if(cur.standardUnitCost===null||cur.standardUnitCost<=0||cur.standardUnitCost!==Number(it.unitCost))throw new HttpError(409, `${cur.materialNumber}: Procurement Information standard cost changed or is unavailable. Reject and propose again.`);
-            const value = round2(Number(it.qty) * cur.standardUnitCost);
+            const value = openingStockValue(cur);
+            if(value===null)throw new HttpError(409,`${cur.materialNumber}: opening value is not positive.`);
+            totalCents+=cents(value);
             const gl = roleAccount(map, 'INVENTORY', cur.categoryCode,{event:'STK_OPEN',costCenterId:wh});
             const v = await stockValOf(ctx.orgId, wh, cur.materialId);
             lines.push({ side: 'D', glCode: gl, ccId: wh, amount: value, description: `Opening stock ${cur.materialNumber}: ${cur.gap} at ${Number(it.unitCost)}`, materialId: cur.materialId, qty: cur.gap });
-            lines.push({ side: 'C', glCode: ob, ccId: wh, amount: value, description: `Opening stock ${cur.materialNumber}` });
             stock.push({ warehouseId: wh, materialId: cur.materialId, materialNumber: cur.materialNumber, qty: cur.gap, value, expectedUpdateTime: v.updateTime, glCode: gl } as StockMove);
         }
-        const posted = await post(ctx, { leId, type: 'STK_OPEN', docCurrency: e.functionalCurrency, fxRate: 1, lines, narrative: `Opening stock valuation ${str(p.warehouseCode)}`, source: { kind: 'stock_valuation', id, ref: id, route: '' }, trace: { request: id, warehouseId: wh }, sourceKey: `STKOPEN_${id}`, approvalRef: id, stock });
+        if(cents(Number(req.amount))!==totalCents)throw new HttpError(409,'Opening valuation no longer matches the approved total.');
+        lines.push({side:'C',glCode:ob,ccId:wh,amount:totalCents/100,description:`Warehouse opening stock · ${requested.length} materials`});
+        if(openingStockBatchWrites(stock.length,new Set(lines.map(l=>l.glCode)).size)>490)throw new HttpError(409,'Too many distinct inventory accounts for one atomic batch. Select a smaller batch.');
+        const posted = await post(ctx, { leId, type: 'STK_OPEN', docCurrency: e.functionalCurrency, fxRate: 1, lines, narrative: `Opening stock valuation ${str(p.warehouseCode)}`, source: { kind: 'stock_valuation', id, ref: id, route: '' }, trace: { request: id, warehouseId: wh,materialCount:stock.length }, sourceKey: `STKOPEN_${id}`, approvalRef: id, stock, extraForJournal:async journalId=>[{path:P(ctx.orgId).request(id),fields:finalFields(journalId),mask:Object.keys(finalFields(journalId)),updateTime:requestDoc.updateTime}] });
         return { journalId: posted.id };
     },
 });
@@ -597,7 +617,8 @@ export const finOpsRoutes = {
             if (!['FIN.view', 'FIN.close.run', 'FIN.journal.view', 'FIN.post.approve'].some((p) => permAt(ctx, p, wh, units, scope))) throw new HttpError(403, 'Stock valuation needs finance access here.');
             const e = await entityOf(ctx.orgId, le.id);
             const items = await unvalued(ctx.orgId, wh, e.functionalCurrency || str(le.attributes.currencyCode));
-            return { items, standardTotal:round2(items.reduce((s,x)=>s+(x.standardValue??0),0)), total: round2(items.reduce((s, x) => s + x.value, 0)), canPropose: permAt(ctx, 'FIN.close.run', le.id, units, scope), finance: await financeState(ctx.orgId, le.id) };
+            const pending=(await runQuery({from:[{collectionId:'fin_requests'}],where:fieldEq('scopeKey',`stockopen_${wh}`)},`organizations/${ctx.orgId}`)).find(d=>d.data.status==='pending');
+            return { items, pendingRequestId:pending?.id??'', batchLimit:OPENING_STOCK_BATCH_LIMIT, standardTotal:round2(items.reduce((s,x)=>s+(x.standardValue??0),0)), total: round2(items.reduce((s, x) => s + x.value, 0)), canPropose: permAt(ctx, 'FIN.close.run', le.id, units, scope), finance: await financeState(ctx.orgId, le.id) };
         }),
     ],
     'POST /api/org/fin/stock/opening/propose': [
@@ -611,20 +632,29 @@ export const finOpsRoutes = {
             const reason = reasonOf(ctx.body, 15);
             const e = await entityOf(ctx.orgId, le.id);
             const now = await unvalued(ctx.orgId, wh, e.functionalCurrency);
-            const items = [...new Set(objs(ctx.body.items).slice(0, 200).map(x=>str(x.materialId)))].map(materialId=>({materialId}));
+            const items=objs(ctx.body.items);
             if (!items.length) throw new HttpError(400, 'Select at least one material with a configured Procurement Information unit price.');
+            if(items.length>OPENING_STOCK_BATCH_LIMIT)throw new HttpError(400,`Select at most ${OPENING_STOCK_BATCH_LIMIT} materials per atomic opening valuation batch. No materials were submitted.`);
+            if(new Set(items.map(x=>str(x.materialId))).size!==items.length)throw new HttpError(400,'Duplicate material selection.');
+            const map=await mappingOf(ctx.orgId,le.id);
+            const accounts=new Set([roleAccount(map,'OPENING_BALANCE','',{event:'STK_OPEN'})]);
+            const current=new Map(now.map(x=>[x.materialId,x]));
             const payload: Obj[] = [];
             let total = 0;
             for (const it of items) {
-                const cur = now.find((x) => x.materialId === it.materialId);
+                const cur = current.get(str(it.materialId));
                 if (!cur || !(cur.gap > 0)) throw new HttpError(400, 'Only stock that is not yet valued can be valued.');
-                if (cur.standardUnitCost===null||!(cur.standardUnitCost > 0)) throw new HttpError(400, `${cur.materialNumber}: configure a positive Unit Price, compatible units and currency in Procurement Information.`);
-                payload.push({ materialId: cur.materialId, materialNumber: cur.materialNumber, qty: cur.gap, unitCost: cur.standardUnitCost, costSource:'Procurement Information' });
-                total += round2(cur.gap * cur.standardUnitCost);
+                const value=openingStockValue(cur);
+                if(value===null)throw new HttpError(400, `${cur.materialNumber}: configure a positive Unit Price, compatible units and currency in Procurement Information.`);
+                if((it.qty!==undefined&&Number(it.qty)!==cur.gap)||(it.unitCost!==undefined&&Number(it.unitCost)!==cur.standardUnitCost))throw new HttpError(409,`${cur.materialNumber}: price or quantity changed. Refresh and review the batch before submitting.`);
+                accounts.add(roleAccount(map,'INVENTORY',cur.categoryCode,{event:'STK_OPEN',costCenterId:wh}));
+                payload.push({ materialId: cur.materialId, materialNumber: cur.materialNumber,name:cur.name, qty: cur.gap, unitCost: cur.standardUnitCost,value,costSource:'Procurement Information' });
+                total += value;
             }
+            if(openingStockBatchWrites(payload.length,accounts.size)>490)throw new HttpError(400,'Too many distinct inventory accounts for one atomic batch. Select a smaller batch.');
             total = round2(total);
             const w = units.get(wh)!;
-            return createRequest(ctx, { leId: le.id, type: 'stock.opening', title: `${w.code} ${w.name}: opening stock value ${total}`, summary: payload.map((x) => `${str(x.materialNumber)}: ${x.qty} at ${x.unitCost}`).join('; '), payload: { warehouseId: wh, warehouseCode: w.code, items: payload as unknown as Obj }, reason, amount: total, scopeKey: `stockopen_${wh}` });
+            return withLock(ctx.orgId,`stockopen_${wh}`,()=>createRequest(ctx, { leId: le.id, type: 'stock.opening', title: `${w.code} ${w.name}: opening stock · ${payload.length} materials`, summary: `${payload.length} materials · ${e.functionalCurrency} ${total} · Procurement Information standard cost`, payload: { warehouseId: wh, warehouseCode: w.code, currency:e.functionalCurrency, materialCount:payload.length, items: payload as unknown as Obj }, reason, amount: total, scopeKey: `stockopen_${wh}` }));
         }),
     ],
 };

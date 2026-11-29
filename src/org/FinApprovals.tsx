@@ -137,6 +137,7 @@ function DetailView({ id }: { id: string }) {
     if (error || !data) return <Alert tone='error'>{error || 'Request not found.'}</Alert>;
     const d = data;
     const journal = String(d.result?.journalId ?? '');
+    const openingItems=d.type==='stock.opening'&&Array.isArray(d.payload?.items)?d.payload.items as Array<{materialId:string;materialNumber:string;name?:string;qty:number;unitCost:number;value?:number}>:null;
     return (
         <Screen
             title={d.id}
@@ -190,7 +191,8 @@ function DetailView({ id }: { id: string }) {
                 </ol>
             </Card>
             <Card title='What it contains'>
-                <Facts rows={Object.entries(d.payload ?? {}).map(([k, v]) => [k, show(v).slice(0, 1200)])} />
+                <Facts rows={Object.entries(d.payload ?? {}).filter(([k])=>!openingItems||k!=='items').map(([k, v]) => [k, show(v).slice(0, 1200)])} />
+                {openingItems&&<RichTable id='fin.approval.opening' title={`Warehouse valuation · ${openingItems.length} materials`} rows={openingItems} rowKey={i=>i.materialId} columns={[{key:'m',label:'Material',value:i=>`${i.materialNumber} ${i.name??''}`},{key:'q',label:'Quantity',type:'number',value:i=>i.qty},{key:'c',label:'Unit cost',type:'number',value:i=>i.unitCost,render:i=>fmt(i.unitCost,4)},{key:'v',label:'Opening value',type:'number',value:i=>i.value??Math.round((i.qty*i.unitCost+Number.EPSILON)*100)/100,render:i=>fmt(i.value??Math.round((i.qty*i.unitCost+Number.EPSILON)*100)/100)}]} fileName={`warehouse-valuation-${d.id}`} height='h-80'/>}
             </Card>
             <Card title='History'>
                 <ul className='space-y-1 text-sm'>
