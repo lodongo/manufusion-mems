@@ -58,3 +58,16 @@ test('custom 52-week distribution generates the specified period count',()=>{
   assert.equal(year.periods.filter(p=>!p.special).length,9);
   assert.equal(year.periods.filter(p=>!p.special).reduce((n,p)=>n+p.weeks,0),year.weeks);
 });
+
+import {ruleLibrary,updateRule} from '../../backend/calendarRules.ts';
+import {DEFAULT_SETTINGS as ruleDefaults} from '../../backend/finCore.ts';
+test('named calendar rules preserve one default and legacy approved configuration',()=>{
+ const initial=ruleLibrary(undefined,ruleDefaults);
+ assert.equal(initial.defaultId,'CAL_001');
+ const second=updateRule(initial,{id:'',name:'Retail calendar',config:{...ruleDefaults,calendarType:'13x4'},makeDefault:false},ruleDefaults.authority);
+ assert.equal(second.rules.length,2);assert.equal(second.defaultId,'CAL_001');
+ const r=second.rules[1];
+ const active=updateRule(second,{id:r.id,name:r.name,config:r.config,makeDefault:true},ruleDefaults.authority);
+ assert.equal(active.defaultId,r.id);assert.equal(active.rules.length,2);
+ assert.equal(initial.rules.length,1);
+});

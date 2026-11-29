@@ -5,6 +5,7 @@ import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBas
 import { industryAdoptionRecommendation } from './industryCatalog';
 import {bypass,testModeEnvironmentAllowed} from './testModeCore';
 import {financeTestOverride} from './finCore';
+import {ruleLibrary,updateRule,calendarConfig} from './calendarRules';
 import {legacyGlIssues} from './legacyGlCleanup';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
@@ -200,11 +201,28 @@ registerHandler('setup.save', {
     approvePerm: 'FIN.setup.approve',
     apply: async (ctx, req) => {
         const p = o(req.payload);
-        const settings = readSettings(p.settings);
         const leId = str(req.leId);
         const e = await entityOf(ctx.orgId, leId);
+        if(p.expectedVersion!==undefined&&Number(p.expectedVersion)!==e.settingsVersion)throw new HttpError(409,'Finance settings changed. Reject and resubmit.');
+        const current=ruleLibrary(e.doc?.data.calendarRuleLibrary,e.settings);
+        let library=current,settings=readSettings(p.settings);
+        if(p.calendarRule){
+         if(Number(p.expectedVersion)!==e.settingsVersion)throw new HttpError(409,'Calendar rules changed. Reload and resubmit.');
+         const r=o(p.calendarRule);
+         library=updateRule(current,{id:str(r.id),name:str(r.name),config:r.config,makeDefault:r.makeDefault===true},e.settings?.authority??DEFAULT_SETTINGS.authority);
+         const active=library.rules.find(r=>r.id===library.defaultId)!;
+         settings=readSettings({...active.config,authority:e.settings?.authority??DEFAULT_SETTINGS.authority});
+         // Only a changed default needs continuity validation. Alternative rules may be simulated independently.
+         if(!e.settings||JSON.stringify(calendarConfig(e.settings))!==JSON.stringify(active.config)){
+          const years=await yearsOf(ctx.orgId,leId),initialized=years.filter(y=>y.status!=='draft');
+          if(initialized.length)buildFor(years,Math.max(...initialized.map(y=>y.fy))+1,settings);
+         }
+        }else if(e.doc?.data.calendarRuleLibrary&&JSON.stringify(calendarConfig(settings))!==JSON.stringify(calendarConfig(e.settings??DEFAULT_SETTINGS))){
+         throw new HttpError(409,'Change calendar settings through the Calendar Rules library.');
+        }
         const at = nowIso();
-        await writeDoc(P(ctx.orgId).entity(leId), { ...(e.doc?.data ?? {}), leId, status: e.status, settings: settings as unknown as Fields, settingsVersion: e.settingsVersion + 1, settingsApprovedAt: at, settingsApprovedBy: ctx.uid, updatedAt: at } as unknown as Fields);
+        const fields={leId,status:e.status,settings,settingsVersion:e.settingsVersion+1,settingsApprovedAt:at,settingsApprovedBy:ctx.uid,updatedAt:at,...(p.calendarRule?{calendarRuleLibrary:library}:{})};
+        await commit([{path:P(ctx.orgId).entity(leId),fields:fields as unknown as Obj,...(e.doc?{updateTime:e.doc.updateTime,mask:Object.keys(fields)}:{exists:false})}]);
         return { settingsVersion: e.settingsVersion + 1 };
     },
 });
@@ -285,9 +303,9 @@ registerHandler('year.init', {
         const y = years.find((x) => x.fy === fy);
         if (!y || y.status !== 'draft') throw new HttpError(409, 'The year is not waiting to be initialised.');
         const built = buildFor(years, fy, e.settings);
-        if (built.start !== str(p.start) || built.end !== str(p.end) || built.periods.length !== objs(p.periods).length) throw new HttpError(409, 'The setup changed since this was proposed. Reject it and propose the year again.');
+        if (built.start !== str(p.start) || built.end !== str(p.end) || JSON.stringify(built.periods.map(x=>({no:x.no,start:x.start,end:x.end}))) !== JSON.stringify(objs(p.periods).map(x=>({no:x.no,start:x.start,end:x.end})))) throw new HttpError(409, 'The setup changed since this was proposed. Reject it and propose the year again.');
         const at = nowIso();
-        await commit([{ path: P(ctx.orgId).year(leId, fy), fields: { status: 'active', label: built.label, start: built.start, end: built.end, weeks: built.weeks, calendarType: e.settings.calendarType, settingsVersion: e.settingsVersion, periods: built.periods as unknown as Obj, initialisedAt: at, initialisedBy: str(req.makerUid), approvedBy: ctx.uid, updatedAt: at }, mask: ['status', 'label', 'start', 'end', 'weeks', 'calendarType', 'settingsVersion', 'periods', 'initialisedAt', 'initialisedBy', 'approvedBy', 'updatedAt'], updateTime: y.doc.updateTime }]);
+        await commit([{ path: P(ctx.orgId).year(leId, fy), fields: { status: 'active', label: built.label, start: built.start, end: built.end, weeks: built.weeks, calendarType: e.settings.calendarType, settingsVersion: e.settingsVersion, calendarRuleId:ruleLibrary(e.doc?.data.calendarRuleLibrary,e.settings).defaultId, calendarRuleVersion:ruleLibrary(e.doc?.data.calendarRuleLibrary,e.settings).rules.find(r=>r.id===ruleLibrary(e.doc?.data.calendarRuleLibrary,e.settings).defaultId)?.version??1, periods: built.periods as unknown as Obj, initialisedAt: at, initialisedBy: str(req.makerUid), approvedBy: ctx.uid, updatedAt: at }, mask: ['status', 'label', 'start', 'end', 'weeks', 'calendarType', 'settingsVersion', 'calendarRuleId', 'calendarRuleVersion', 'periods', 'initialisedAt', 'initialisedBy', 'approvedBy', 'updatedAt'], updateTime: y.doc.updateTime }]);
         return { fy, periods: built.periods.length };
     },
 });
@@ -645,6 +663,7 @@ export const finRoutes = {
                 goLiveAt: ent.goLiveAt,
                 settings: ent.settings,
                 settingsVersion: ent.settingsVersion,
+                calendarRules:ruleLibrary(ent.doc?.data.calendarRuleLibrary,ent.settings),
                 settingsApprovedAt: str(ent.doc?.data.settingsApprovedAt),
                 defaults: DEFAULT_SETTINGS,
                 calendarTypes: CAL_TYPES.map((c) => ({ code: c.code, label: c.label, note: c.note })),
@@ -673,12 +692,39 @@ export const finRoutes = {
                 type: 'setup.save',
                 title: `Finance setup for ${e.le.code}`,
                 summary: `${type.label}; year starts ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][settings.yearStartMonth - 1]}; named by the year it ${settings.yearNaming}s in${type.weeks ? `; weeks end on ${WEEKDAYS[settings.weekEndDay]}, year ends on the ${settings.yearEndRule} ${WEEKDAYS[settings.weekEndDay]} to the month end` : ''}; ${settings.specialPeriods} year-end adjustment period; ${settings.authority.length} approval bands.`,
-                payload: { settings: settings as unknown as Obj },
+                payload: { settings: settings as unknown as Obj, ...(ctx.body.expectedVersion!==undefined?{expectedVersion:Number(ctx.body.expectedVersion)}:{}) },
                 reason,
                 scopeKey: `setup_${e.le.id}`,
             });
         }),
     ],
+    'POST /api/org/fin/setup/calendar-rule/simulate': [fin('org.fin.setup.calendar-rule.simulate',async ctx=>{
+     const e=await env(ctx,ctx.body.leId);needView(ctx,e);
+     const fy=Number(ctx.body.fy);
+     if(!Number.isInteger(fy)||fy<1900||fy>2200)throw new HttpError(400,'Choose a financial year between 1900 and 2200.');
+     const [ent,years]=await Promise.all([entityOf(ctx.orgId,e.le.id),yearsOf(ctx.orgId,e.le.id)]);
+     const settings=readSettings({...o(ctx.body.config),authority:ent.settings?.authority??DEFAULT_SETTINGS.authority});
+     const result=buildYear(fy,settings,null);
+     let continuity='';let connected=null;
+     try{connected=buildFor(years,fy,settings);}catch(err){continuity=(err as Error).message;}
+     const existing=years.find(y=>y.fy===fy&&y.status!=='draft');
+     return {...result,connected,continuity,existing:existing?{start:existing.start,end:existing.end}:null};
+    })],
+    'POST /api/org/fin/setup/calendar-rule/propose': [fin('org.fin.setup.calendar-rule.propose',async ctx=>{
+     const e=await env(ctx,ctx.body.leId);need(ctx,e,'FIN.setup.manage','Changing calendar rules');
+     const ent=await entityOf(ctx.orgId,e.le.id);
+     if(Number(ctx.body.expectedVersion)!==ent.settingsVersion)throw new HttpError(409,'Finance settings changed. Reload and resubmit.');
+     const current=ruleLibrary(ent.doc?.data.calendarRuleLibrary,ent.settings);
+     const r={id:str(ctx.body.id),name:str(ctx.body.name),config:o(ctx.body.config),makeDefault:ctx.body.makeDefault===true};
+     const proposed=updateRule(current,r,ent.settings?.authority??DEFAULT_SETTINGS.authority);
+     const active=proposed.rules.find(x=>x.id===proposed.defaultId)!;
+     const settings=readSettings({...active.config,authority:ent.settings?.authority??DEFAULT_SETTINGS.authority});
+     if(!ent.settings||JSON.stringify(calendarConfig(ent.settings))!==JSON.stringify(active.config)){
+      const years=await yearsOf(ctx.orgId,e.le.id),initialized=years.filter(y=>y.status!=='draft');
+      if(initialized.length)buildFor(years,Math.max(...initialized.map(y=>y.fy))+1,settings);
+     }
+     return createRequest(ctx,{leId:e.le.id,type:'setup.save',title:'Calendar rule: '+r.name,summary:'Save named calendar rule. Default after approval: '+active.name+'. Existing initialized years remain unchanged.',payload:{settings:settings as unknown as Obj,calendarRule:r as unknown as Obj,expectedVersion:ent.settingsVersion},reason:reasonOf(ctx.body),scopeKey:'setup_'+e.le.id});
+    })],
     'POST /api/org/fin/le/status': [
         fin('org.fin.le.status', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);
