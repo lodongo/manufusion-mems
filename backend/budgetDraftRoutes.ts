@@ -1,0 +1,70 @@
+import {getDoc,HttpError,nowIso,str} from './core';
+import {chainOf,commit,enc,entityOf,hashKey,leOf,needEntity,ownedCostCenters,permAt,planningGlForCostCenter,scopeOf,unitsOf,yearsOf,type Obj} from './finCore';
+import type {OrgContext} from './guards';
+import {calculateDraft,type LedgerPeriod} from './budgetDraft';
+import {currencyDigits} from './corporateBudget';
+const draftPath=(org:string,key:string)=>'organizations/'+org+'/budget_gl_drafts/'+key;
+const keyOf=(le:string,cc:string,fy:number,gl:string)=>hashKey(JSON.stringify([le,cc,fy,gl]));
+const id=(v:unknown)=>str(v).trim();
+async function scope(ctx:OrgContext,leId:string){
+ const [units,reach]=await Promise.all([unitsOf(ctx.orgId),scopeOf(ctx)]);
+ needEntity(units,reach,leId);
+ const owned=ownedCostCenters(units,ctx.me);
+ const centres=[...units.values()].filter(u=>u.level==='cost_center'&&u.status!=='inactive'&&leOf(units,u.id)?.id===leId&&(owned.has(u.id)||permAt(ctx,'FIN.view',u.id,units,reach)||permAt(ctx,'FIN.setup.manage',u.id,units,reach)));
+ const canEdit=(cc:string)=>owned.has(cc)||permAt(ctx,'FIN.setup.manage',cc,units,reach);
+ return {units,reach,centres,canEdit};
+}
+export async function budgetDraftOptions(ctx:OrgContext){
+ const leId=id(ctx.body.leId),a=await scope(ctx,leId);
+ const [entity,years]=await Promise.all([entityOf(ctx.orgId,leId),yearsOf(ctx.orgId,leId)]);
+ return {currency:entity.functionalCurrency,centres:a.centres.map(u=>({id:u.id,code:u.code,name:u.name,path:chainOf(a.units,u.id).reverse().map(n=>n.name).join(' / '),canEdit:a.canEdit(u.id)})),years:years.filter(y=>y.periods.length&&y.status!=='draft').map(y=>({fy:y.fy,label:y.label,periods:y.periods.map(p=>({no:p.no,name:p.name,status:p.status,special:p.special===true}))}))};
+}
+async function context(ctx:OrgContext){
+ const leId=id(ctx.body.leId),ccId=id(ctx.body.ccId),fy=Number(ctx.body.fy),a=await scope(ctx,leId);
+ if(!a.centres.some(c=>c.id===ccId))throw new HttpError(403,'Cost center is outside your budget scope.');
+ if(!Number.isSafeInteger(fy))throw new HttpError(400,'Select the target financial year.');
+ const [entity,years,planning]=await Promise.all([entityOf(ctx.orgId,leId),yearsOf(ctx.orgId,leId),planningGlForCostCenter(ctx.orgId,ccId)]);
+ const target=years.find(y=>y.fy===fy&&y.status!=='draft'),base=years.find(y=>y.fy===fy-1&&y.status!=='draft');
+ if(!target?.periods.length||!base?.periods.length||!entity.functionalCurrency)throw new HttpError(409,'Configure and initialize both financial years and the functional currency in Finance first.');
+ if(base.end>=target.start)throw new HttpError(409,'Financial year calendars overlap.');
+ const currency=entity.functionalCurrency;
+ try{currencyDigits(currency)}catch(e){throw new HttpError(409,(e as Error).message)}
+ const periods=(y:typeof target)=>y.periods.map(p=>({no:p.no,name:p.name,status:p.status,special:p.special===true}));
+ return {leId,ccId,fy,currency,planning,base:periods(base),target:periods(target),canEdit:a.canEdit(ccId)};
+}
+export async function budgetDraftAccounts(ctx:OrgContext){
+ const c=await context(ctx);return {planning:c.planning,base:c.base,target:c.target,currency:c.currency,canEdit:c.canEdit};
+}
+async function lineContext(ctx:OrgContext){
+ const c=await context(ctx),gl=id(ctx.body.glCode),account=c.planning.accounts.find(a=>a.code===gl);
+ if(!account)throw new HttpError(409,'GL account is not in the current budget planning catalogue.');
+ const key=keyOf(c.leId,c.ccId,c.fy,gl),path=draftPath(ctx.orgId,key);
+ const [prior,...balances]=await Promise.all([getDoc(path),...c.base.map(p=>getDoc('organizations/'+ctx.orgId+'/fin_bal/'+c.leId+'_'+(c.fy-1)+'_'+String(p.no).padStart(2,'0')+'_'+enc(gl)+'_'+c.ccId))]);
+ const ledger:LedgerPeriod[]=[];
+ // Finance ledger stores cents regardless of currency; automatic adoption only where minor unit precision matches.
+ if(currencyDigits(c.currency)===2)for(let i=0;i<c.base.length;i++){
+  const d=balances[i];if(!d)continue;
+  if(str(d.data.leId)!==c.leId||str(d.data.ccId)!==c.ccId||str(d.data.glCode)!==gl||Number(d.data.fy)!==c.fy-1||Number(d.data.period)!==c.base[i].no)throw new HttpError(409,'Balance identity mismatch.');
+  const dr=d.data.drC,cr=d.data.crC;
+  if(!Number.isSafeInteger(dr)||!Number.isSafeInteger(cr))throw new HttpError(409,'Balance amount is not reconciled.');
+  const amountMinor=account.normalBalance==='credit'?Number(cr)-Number(dr):Number(dr)-Number(cr);
+  if(!Number.isSafeInteger(amountMinor))throw new HttpError(409,'Balance exceeds safe minor units.');
+  ledger.push({no:c.base[i].no,amountMinor,reference:'fin_bal/'+d.id});
+ }
+ if(prior&&(str(prior.data.leId)!==c.leId||str(prior.data.ccId)!==c.ccId||str(prior.data.glCode)!==gl||Number(prior.data.fy)!==c.fy||str(prior.data.currency)!==c.currency))throw new HttpError(409,'Saved worksheet identity or currency has changed. Contact Finance.');
+ return {...c,account,gl,key,path,prior,ledger};
+}
+export async function budgetDraftGet(ctx:OrgContext){
+ const c=await lineContext(ctx);return {ledger:c.ledger,version:Number(c.prior?.data.version)||0,saved:c.prior?.data??null,currency:c.currency,canEdit:c.canEdit,base:c.base,target:c.target,account:c.account};
+}
+export async function budgetDraftSave(ctx:OrgContext){
+ const c=await lineContext(ctx);
+ if(!c.canEdit)throw new HttpError(403,'Only the cost center owner or scoped Finance setup manager may edit this draft.');
+ const version=Number(c.prior?.data.version)||0;
+ if(ctx.body.expectedVersion!==version||c.prior&&!c.prior.updateTime)throw new HttpError(409,'Draft changed. Reload before saving.');
+ let calc:ReturnType<typeof calculateDraft>;
+ try{calc=calculateDraft(ctx.body.inputs,c.base,c.target,c.ledger,c.currency)}catch(e){throw new HttpError(400,(e as Error).message)}
+ const fields={leId:c.leId,ccId:c.ccId,fy:c.fy,glCode:c.gl,currency:c.currency,status:'draft',version:version+1,planningSource:c.planning.source,masterVersion:c.planning.masterVersion,organizationVersion:c.planning.organizationVersion,costCenterVersion:c.planning.costCenterVersion,...calc,updatedBy:ctx.uid,updatedAt:nowIso()};
+ await commit([{path:c.path,fields:fields as unknown as Obj,...(c.prior?{updateTime:c.prior.updateTime}:{exists:false})},{path:'organizations/'+ctx.orgId+'/budget_gl_draft_versions/'+c.key+'_'+(version+1),fields:fields as unknown as Obj,exists:false}]);
+ return {saved:fields,version:version+1};
+}

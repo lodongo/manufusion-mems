@@ -67,6 +67,7 @@ const Journals = lazy(() => import('./Journals'));
 const FinGl = lazy(() => import('./FinGl'));
 const FinTransactionWorkspace = lazy(() => import('./FinTransactionWorkspace'));
 const FinCostCenters = lazy(() => import('./FinCostCenters'));
+const BudgetWorkspace = lazy(() => import('./BudgetWorkspace'));
 const FinJournal = lazy(() => import('./FinJournal'));
 const FinCalendar = lazy(() => import('./FinCalendar'));
 const FinTaxes = lazy(() => import('./FinTaxes'));
@@ -524,7 +525,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'fin_tax') content = <FinTaxes />;
     else if (activeMenu && section === 'fin_setup') content = <FinSetup />;
     else if (activeMenu && section === 'fin_approvals') content = <FinApprovals id={id} />;
-    else if (activeMenu && section === 'fin_budget') content = <NotBuilt title='Budgeting' note='Budgets per cost center and GL account, with versions, approval under the finance chart of authority and actual against budget, will be built here.' />;
+    else if (activeMenu && section === 'fin_budget') content = <BudgetWorkspace canEditPolicy={hasPerm(data.permissions,'FIN.setup.manage')}/>;
     else if (activeMenu && section === 'fin_reports') content = <NotBuilt title='Reports' note='Financial statements and management reports will be built here. Meanwhile the trial balance is in Financial Calendar, inside each period.' />;
     else if (activeMenu && section === 'fin_ar') content = <NotBuilt title='Accounts Receivable' note='Customers, customer invoices, receipts and the receivable ledger will be built here.' />;
     else if (activeMenu && section === 'fin_ap') content = <AccountsPayable id={id} sub={sub} permissions={data.permissions} />;

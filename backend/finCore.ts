@@ -657,7 +657,7 @@ export async function planningGlForCostCenter(orgId:string,ccId:string){
  // Where no org selection exists, use the active postable MEMS catalogue.
  const result=resolvePlanningGl({ccConfigured:f.glConfigured,ccAllowed:f.allowedGl,ccBudget:f.budgetGl,orgConfigured:!!policy.doc,orgAllowed:eligible.map(a=>str(a.code)),masterDefault:eligible.map(a=>str(a.code))});
  const byCode=new Map(eligible.map(a=>[str(a.code),a]));
- return {...result,accounts:result.codes.map(code=>({code,name:str(byCode.get(code)?.name)})),masterVersion:master.version,organizationVersion:policy.version,costCenterVersion:f.version};
+ return {...result,accounts:result.codes.map(code=>({code,name:str(byCode.get(code)?.name),normalBalance:normalOf(byCode.get(code)??{}),statement:statementOf(byCode.get(code)??{})})),masterVersion:master.version,organizationVersion:policy.version,costCenterVersion:f.version};
 }
 export async function costCenterBudgetGlCodes(orgId:string,ccId:string):Promise<string[]>{
  return (await planningGlForCostCenter(orgId,ccId)).codes;

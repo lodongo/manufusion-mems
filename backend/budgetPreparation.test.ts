@@ -40,3 +40,16 @@ test('driver exclusivity and invalid shares fail closed',()=>{
  assert.throws(()=>calculateDriverCeiling({normalizedMinor:100,components,drivers:[driver,{...driver,id:'b',order:2}],newOnceOff:[]}),/Mutually exclusive/);
  assert.throws(()=>calculateDriverCeiling({normalizedMinor:100,components:[{...components[0],shareBps:9999}],drivers:[],newOnceOff:[]}),/100%/);
 });
+
+import {calculateDraft,decimalUnits} from './budgetDraft';
+test('draft worksheet resolves posted actual before manual, preserves missing, and calculates when complete',()=>{
+ const base=[{no:1,name:'A',status:'closed'},{no:2,name:'B',status:'open'}],target=[{no:1,name:'A',status:'future'},{no:2,name:'B',status:'future'}],ledger=[{no:1,amountMinor:10000,reference:'b1'}];
+ const raw={cutoff:1,manual:[{no:1,amount:'999',reason:'ignored'}],nonRecurring:'0',newOnceOff:'0',adjustmentReason:'',fixedShare:'50',drivers:[{name:'Volume',component:'variable',method:'additive',rate:'10',exposure:'100'}],phasing:'equal',weights:[]};
+ const incomplete=calculateDraft(raw,base,target,ledger,'KES');assert.deepEqual(incomplete.missing,[2]);assert.equal(incomplete.result,null);assert.equal(incomplete.periods[0].amountMinor,10000);
+ const done=calculateDraft({...raw,manual:[...raw.manual,{no:2,amount:'100',reason:'Manual forecast'}]},base,target,ledger,'KES');
+ assert.equal(done.result?.proposedMinor,21000);assert.deepEqual(done.result?.allocations,[{periodId:'1',amountMinor:10500},{periodId:'2',amountMinor:10500}]);assert.equal(done.periods[1].source,'manual');assert.equal(done.inputs.manual.length,1);
+ assert.equal(decimalUnits('0',2),0);assert.throws(()=>decimalUnits('1.001',2),/decimal/);
+});
+test('manual draft estimates cannot enter the default approved-source calculator',()=>{
+ assert.throws(()=>actualsReBudget({expectedPeriods:[{periodId:'1',kind:'draft_estimate'}],sources:[{periodId:'1',kind:'draft_estimate',sourceId:'x',amountMinor:0}],nonRecurring:[],recurringAdjustments:[],newOnceOff:[]}),/Invalid/);
+});

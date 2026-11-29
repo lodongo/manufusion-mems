@@ -2,7 +2,7 @@
  * Callers must resolve approved source records and eligible GL accounts server-side.
  * Values use signed integer minor currency units, with consistent account sign convention.
  */
-export type PeriodSourceKind='actual'|'re'|'approved_estimate';
+export type PeriodSourceKind='actual'|'re'|'approved_estimate'|'draft_estimate';
 export type PeriodBudgetSource={periodId:string;kind:PeriodSourceKind;sourceId:string;amountMinor:number};
 export type ExpectedPeriod={periodId:string;kind:PeriodSourceKind};
 export type BudgetAdjustment={reference:string;amountMinor:number};
@@ -16,11 +16,11 @@ function adjustmentTotal(items:readonly BudgetAdjustment[]):number {
 export function actualsReBudget(input:{
  expectedPeriods:readonly ExpectedPeriod[];sources:readonly PeriodBudgetSource[];
  nonRecurring:readonly BudgetAdjustment[];recurringAdjustments:readonly BudgetAdjustment[];
- newOnceOff:readonly BudgetAdjustment[];
+ newOnceOff:readonly BudgetAdjustment[]; allowDraftEstimates?:boolean;
 }){
  const expected=new Map<string,PeriodSourceKind>();
  for(const p of input.expectedPeriods){
-  if(!p.periodId.trim()||expected.has(p.periodId)||!['actual','re','approved_estimate'].includes(p.kind))throw Error('Invalid or duplicate fiscal period.');
+  if(!p.periodId.trim()||expected.has(p.periodId)||!['actual','re','approved_estimate',...(input.allowDraftEstimates?['draft_estimate']:[])].includes(p.kind))throw Error('Invalid or duplicate fiscal period.');
   expected.set(p.periodId,p.kind);
  }
  if(!expected.size)throw Error('Fiscal periods are required.');

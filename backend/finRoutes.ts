@@ -1,3 +1,4 @@
+import {budgetDraftOptions,budgetDraftAccounts,budgetDraftGet,budgetDraftSave} from './budgetDraftRoutes';
 import {validateCcGlSelection,effectiveCcBudgetGl} from './ccGlSelection';
 import {planningGlForCostCenter} from './finCore';
 import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBaseline';
@@ -590,6 +591,10 @@ registerHandler('coa.org.baseline',{
 // ===== Routes =====
 
 export const finRoutes = {
+    'POST /api/org/fin/budget-draft/options': [fin('org.fin.budget-draft.options',budgetDraftOptions)],
+    'POST /api/org/fin/budget-draft/accounts': [fin('org.fin.budget-draft.accounts',budgetDraftAccounts)],
+    'POST /api/org/fin/budget-draft/get': [fin('org.fin.budget-draft.get',budgetDraftGet)],
+    'POST /api/org/fin/budget-draft/save': [fin('org.fin.budget-draft.save',budgetDraftSave)],
     // Legal entities the person can work with in finance, with their finance status and what they may do there.
     'POST /api/org/fin/entities': [
         fin('org.fin.entities', async (ctx) => {
