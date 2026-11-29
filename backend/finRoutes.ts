@@ -190,7 +190,7 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
             if (!tb) out.push(`${p.name}: Trial balance has not been recorded by close preparation.`);
             else if (tb.data.balanced !== true) out.push(`${p.name}: the last trial balance did not balance.`);
             else if(latestPosting&&str(tb.data.at)<latestPosting)out.push(p.name+': rerun trial balance after the last posting.');
-            if(recon&&latestStock&&str(recon.data.at)<latestStock)out.push(p.name+': stock postings changed since reconciliation. Submit closure again to refresh the period-end valuation.');
+            if(recon&&((latestStock&&str(recon.data.at)<latestStock)||(latestPosting&&str(recon.data.at)<latestPosting)))out.push(p.name+': postings changed since reconciliation. Submit closure again to refresh period-end evidence.');
             const pend = (await runQuery({ from: [{ collectionId: 'fin_requests' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`)).filter((r) => str(r.data.status) === 'pending' && Number(o(r.data.payload).fy) === fy && Number(o(r.data.payload).no) === no && ['recon.post', 'realloc.post', 'yearend.close'].includes(str(r.data.type)));
             if (pend.length) out.push(`${p.name}: decide ${pend.map((r) => r.id).join(', ')} first.`);
         } else if (to === 'locked') {
@@ -993,8 +993,13 @@ export const finRoutes = {
             const reason = reasonOf(ctx.body);
             const routines=to==='closed'?await (await import('./finLedger')).preparePeriodCloseRoutines(ctx,e.le.id,fy,nos):{};
             const refreshed=to==='closed'?await yearsOf(ctx.orgId,e.le.id):years;
-            const problems = [...Object.entries(routines).flatMap(([no,issues])=>issues.map(issue=>'P'+no+': '+issue)),...await periodProblems(ctx.orgId,e.le.id,refreshed,fy,nos,to)];
-            if (problems.length) throw new HttpError(409, problems.join(' '));
+            const byPeriod:Record<number,string[]>={};
+            const problems = [...Object.entries(routines).flatMap(([no,issues])=>issues.map(issue=>'P'+no+': '+issue)),...await periodProblems(ctx.orgId,e.le.id,refreshed,fy,nos,to,byPeriod)];
+            if (problems.length) {
+                // The calendar workspace can display actionable readiness without trapping the user in a confirmation dialog.
+                if(ctx.body.returnReadiness===true)return {ready:false,periods:nos.map(no=>({no,name:y.periods.find(p=>p.no===no)?.name??'Period '+no,problems:[...(routines[no]??[]),...(byPeriod[no]??[])]}))};
+                throw new HttpError(409, problems.join(' '));
+            }
             const names = nos.map((n) => y.periods.find((p) => p.no === n)?.name ?? String(n));
             return createRequest(ctx, { leId: e.le.id, type: ['open','reopen'].includes(to) ? 'period.open' : 'period.close', title: `${e.le.code} ${y.label}: ${to === 'reopen' ? 'reopen to Transitioning' : to === 'open' ? 'open' : to === 'closed' ? 'close' : 'lock'} ${names.join(', ')}`, summary: `${names.join(', ')} to ${to==='reopen'?'Transitioning':PERIOD_STATUS[to]}.`, payload: { fy, nos, to }, reason, scopeKey: `period_${e.le.id}_${fy}` });
         }),

@@ -40,6 +40,8 @@ interface YearRow {
     mismatch?:string;ruleId?:string;ruleVersion?:number;budgetEnabled?:boolean;budgetHistory?:Array<{at:string;byName:string;no:number;enabled:boolean;reason:string}>;
     periods: PeriodRow[];
 }
+type CloseReadiness={ready:boolean;periods:Array<{no:number;name:string;problems:string[]}>};
+type StatusResult={id?:string;ok?:boolean;ready?:boolean;periods?:CloseReadiness['periods']};
 interface CalData {
     settings: unknown;
     timeZone?:string;
@@ -66,7 +68,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     const [pick, setPick] = useState<number[]>([]);
     const [manage,setManage]=useState(false);
     const [mode,setMode]=useState<BulkPeriodAction>(()=>can.close_run&&y.periods.some(p=>['open','closing'].includes(p.status))?'closed':can.calendar_manage?'open':'closed');
-    const [review,setReview]=useState<null|{ready:boolean;periods:Array<{no:number;name:string;problems:string[]}>}>(null),[checking,setChecking]=useState(false);
+    const [review,setReview]=useState<CloseReadiness|null>(null),[checking,setChecking]=useState(false);
     const [preview, setPreview] = useState<null | { start: string; end: string; label: string; weeks: number | null; calendarType: string; calendarNote: string; periods: Array<{ no: number; name: string; start: string; end: string; weeks: number | null; special: boolean }> }>(null);
     const [err, setErr] = useState('');
     const [typeOk, setTypeOk] = useState(false);
@@ -79,7 +81,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     const changePick=(nos:number[])=>{setPick(nos);setReview(null);setErr('')};
     const toggle=(no:number)=>changePick(selected.includes(no)?selected.filter(n=>n!==no):[...selected,no].sort((a,b)=>a-b));
     const inspect=async()=>{setChecking(true);setReview(null);setErr('');try{setReview(await callBackend<NonNullable<typeof review>>(FIN_API+'/calendar/period/preview-status',{leId:le.id,fy:y.fy,nos:selected,to:mode}));}catch(e){setErr(errText(e))}finally{setChecking(false)}};
-    const submit=()=>confirm.ask({title:verb+' '+selected.length+' periods',message:'Selected periods: '+selected.map(no=>'P'+String(no).padStart(2,'0')).join(', ')+'. MEMS automatically runs the required reconciliation and trial balances for closure. Any genuine exception blocks approval. One approval request applies the changes together.',confirmLabel:mode==='closed'?'Run checks & request approval':'Propose '+verb.toLowerCase(),reason:{label:'Reason',minLength:10}},async reason=>{setChecking(true);setErr('');try{await callBackend(FIN_API+'/calendar/period/status',{leId:le.id,fy:y.fy,nos:selected,to:mode,reason});changePick([]);setManage(false);onDone('Proposed '+verb.toLowerCase()+' for approval.');}catch(e){setErr(errText(e));throw e;}finally{setChecking(false);}});
+    const submit=()=>confirm.ask({title:verb+' '+selected.length+' periods',message:'Selected periods: '+selected.map(no=>'P'+String(no).padStart(2,'0')).join(', ')+'. MEMS automatically runs the required reconciliation and trial balances for closure. Any genuine exception blocks approval. One approval request applies the changes together.',confirmLabel:mode==='closed'?'Run checks & request approval':'Propose '+verb.toLowerCase(),reason:{label:'Reason',minLength:10}},async reason=>{setChecking(true);setErr('');try{const result=await callBackend<StatusResult>(FIN_API+'/calendar/period/status',{leId:le.id,fy:y.fy,nos:selected,to:mode,reason,returnReadiness:true});if(result.ready===false){setReview({ready:false,periods:result.periods??[]});return;}changePick([]);setManage(false);onDone('Proposed '+verb.toLowerCase()+' for approval.');}catch(e){setErr(errText(e));throw e;}finally{setChecking(false);}});
     if (y.status === 'draft')
         return (
             <Card title={`${y.label}: not initialised`} right={<CalendarStatus status='draft'/>}>
@@ -405,11 +407,12 @@ function Realloc({ le, fy, no, onDone }: { le: Entity; fy: number; no: number; o
 }
 
 type PeriodTab = 'checklist' | 'tb' | 'recon' | 'realloc';
-function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; tab: PeriodTab }) {
+function PeriodView({ le, fy, no, tab, onTab }: { le: Entity; fy: number; no: number; tab: PeriodTab; onTab:(tab:PeriodTab)=>void }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<CloseStatus>(`${FIN_API}/close/status`, { leId: le.id, fy, no }), [le.id, fy, no]);
     const [msg, setMsg] = useState('');
     const [err, setErr] = useState('');
     const confirm = useConfirm();
+    const [blocked,setBlocked]=useState<string[]>([]);
     const lastRecon = useMemo(() => data?.runs.find((r) => r.kind === 'inventory'), [data]);
     const lastTb = useMemo(() => data?.runs.find((r) => r.kind === 'trial_balance'), [data]);
     if (loading && !data) return <Spinner />;
@@ -418,18 +421,28 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
     const done = (m: string) => {
         setMsg(m);
         setErr('');
+        setBlocked([]);
         reload();
     };
     const act = (to: string, title: string, message: string, url = 'calendar/period/status') =>
         confirm.ask({ title, message, confirmLabel: 'Confirm', tone: to === 'locked' ? 'danger' : 'primary', reason: { label: 'Reason', minLength: 10 }, ...(to === 'locked' ? { phrase: 'LOCK' } : {}) }, async (reason) => {
-            await callBackend(`${FIN_API}/${url}`, { leId: le.id, fy, no, to, reason });
+            const result=await callBackend<StatusResult>(`${FIN_API}/${url}`, { leId: le.id, fy, no, to, reason,returnReadiness:true });
+            if(result.ready===false){
+                const problems=(result.periods??[]).flatMap(p=>p.problems);
+                setMsg('');setErr('');setBlocked(problems);reload();
+                if(problems.some(s=>/inventory reconciliation/i.test(s)))onTab('recon');else onTab('checklist');
+                return;
+            }
             done(to === 'closing' ? 'Period-end work started: operational postings into this period stop.' : to === 'reopen_from_closing' ? 'The period is open again.' : 'Proposed for approval.');
         });
     const work = ['open', 'closing'].includes(p.status);
+    const differences=lastRecon?.status==='differences'?lastRecon.lines.filter(l=>l.diff!==0):[];
+    const pendingAdjustment=data.requests.find(r=>r.status==='pending'&&r.typeLabel==='Inventory reconciliation adjustment');
     return (
         <>
             {msg && <Alert tone='success'>{msg}</Alert>}
             {err && <Alert tone='error'>{err}</Alert>}
+            {blocked.length>0&&<Card title='Closure exceptions' tone='warn'><p className='text-sm text-ink'>The period remains unchanged. Resolve the following items before requesting closure again.</p>{blocked.map((problem,i)=><p className='text-sm' key={i}>{problem}</p>)}<Button variant='secondary' onClick={()=>onTab('checklist')}>View checklist</Button></Card>}
             <Card title={`${p.name} · ${p.label}`} right={<CalendarStatus status={p.status} budgetable={p.budgetEnabled===true}/>}>
                 <Facts rows={[['Dates', `${p.start} to ${p.end}`], ['Kind', p.special ? 'Year-end adjustment period' : 'Normal period'], ['Last trial balance', lastTb ? `${fmtDate(lastTb.at)}, ${lastTb.balanced ? 'balanced' : 'NOT balanced'}` : 'Not run'], ['Last inventory reconciliation', lastRecon ? `${fmtDate(lastRecon.at)}, ${lastRecon.status}` : 'Not run']]} />
                 <div><BudgetLabel enabled={p.budgetEnabled===true}/></div><CalendarGuide/>
@@ -454,6 +467,7 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
                             <li className={data.requests.some((r) => r.status === 'pending') ? 'mems-warning rounded-lg p-2' : 'cal-check-ok'}>{data.requests.some((r) => r.status === 'pending') ? '•' : '✓'} No period-end request waiting</li>
                             {p.last && <li className={data.yearEndJournal || data.yearEndNotNeeded ? 'cal-check-ok' : 'mems-warning rounded-lg p-2'}>{data.yearEndJournal || data.yearEndNotNeeded ? '✓' : '•'} Year-end close posted (needed before locking the last period)</li>}
                         </ul>
+                        {differences.length>0&&<Button variant='secondary' onClick={()=>onTab('recon')}>Resolve inventory differences ({differences.length})</Button>}
                         {p.last && !data.yearEndJournal && !data.yearEndNotNeeded && data.can.run && work && (
                             <Button onClick={() => confirm.ask({ title: 'Propose the year-end close', message: 'Every profit and loss balance of the year is closed to retained earnings in this period. Earlier periods must be closed. Approval follows the finance chart of authority.', confirmLabel: 'Propose', reason: { label: 'Reason', minLength: 15 } }, async (reason) => { await callBackend(`${FIN_API}/close/yearend/propose`, { leId: le.id, fy, reason }); done('Year-end close proposed for approval.'); })}>
                                 Propose year-end close
@@ -500,6 +514,7 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
                             <p className='text-xs text-muted'>
                                 {fmtDate(lastRecon.at)} by {lastRecon.byName} · <Pill status={lastRecon.status} />
                             </p>
+                            {differences.length>0&&<div className='space-y-2 rounded-xl border border-line p-3'><p className='font-semibold text-sm text-ink'>{differences.length} inventory difference(s) · Gross difference {fmt(differences.reduce((sum,l)=>sum+Math.abs(l.diff),0))} {le.functionalCurrency}</p><p className='text-sm text-muted'>These are period-end values. Check the source transactions and opening valuation before proposing any adjustment. A difference alone is not proof that the ledger is wrong.</p><Button variant='secondary' onClick={()=>go('fin_setup/opening')}>Review opening balances</Button>{pendingAdjustment&&<Button variant='secondary' onClick={()=>go('fin_approvals/'+pendingAdjustment.id)}>Review pending adjustment {pendingAdjustment.id}</Button>}</div>}
                             <RichTable
                                 id='fin.recon'
                                 tabKey='recon'
@@ -510,14 +525,14 @@ function PeriodView({ le, fy, no, tab }: { le: Entity; fy: number; no: number; t
                                     { key: 'stk', label: 'Stock valuation', type: 'number', value: (l) => l.stock, render: (l) => fmt(l.stock) },
                                     { key: 'diff', label: 'Difference', type: 'number', value: (l) => l.diff, render: (l) => <span className={l.diff ? 'font-semibold text-red-300' : 'text-emerald-300'}>{fmt(l.diff)}</span> },
                                 ]}
-                                rows={lastRecon.lines}
+                                rows={differences.length?differences:lastRecon.lines}
                                 rowKey={(l) => `${l.ccCode}|${l.glCode}`}
                                 empty='No inventory in the ledger or in stock.'
                                 fileName={`inventory-reconciliation-${le.code}-${fy}-P${no}`}
                                 height='h-64'
                             />
-                            {lastRecon.status === 'differences' && data.can.run && (
-                                <Button onClick={() => confirm.ask({ title: 'Propose the adjustment', message: 'The ledger is brought to the stock valuation; the difference goes to the reconciliation differences account. It is checked again at approval and approved under the finance chart of authority.', confirmLabel: 'Propose', reason: { label: 'Explanation of the difference', minLength: 15 } }, async (reason) => { await callBackend(`${FIN_API}/close/recon/propose`, { leId: le.id, runId: lastRecon.id, reason }); done('Adjustment proposed for approval.'); })}>
+                            {lastRecon.status === 'differences' && data.can.run && work && !pendingAdjustment && (
+                                <Button onClick={() => confirm.ask({ title: 'Propose the adjustment', message: 'Only proceed when the historical stock value is verified and the cause of the difference is understood. The proposed ledger adjustment goes to the reconciliation differences account and requires Finance approval. Correct source or opening balance errors instead of using an adjustment to hide them.', confirmLabel: 'Request approval', acknowledge:'I verified the period-end valuation and the cause of the difference.', reason: { label: 'Explanation of the difference', minLength: 15 } }, async (reason) => { await callBackend(`${FIN_API}/close/recon/propose`, { leId: le.id, runId: lastRecon.id, reason }); done('Adjustment proposed for approval.'); })}>
                                     Propose adjustment
                                 </Button>
                             )}
@@ -564,7 +579,7 @@ export default function FinCalendar({ fy, no }: { fy?: string; no?: string }) {
             navValue={period ? tab : undefined}
             onNav={setTab}
         >
-            {(le) => (period ? <PeriodView le={le} fy={Number(fy)} no={Number(no)} tab={tab} /> : <FinancialYears key={le.id+':'+(fy??'list')} le={le} selectedFy={year?Number(fy):undefined}/>)}
+            {(le) => (period ? <PeriodView key={le.id+':'+fy+':'+no} le={le} fy={Number(fy)} no={Number(no)} tab={tab} onTab={setTab} /> : <FinancialYears key={le.id+':'+(fy??'list')} le={le} selectedFy={year?Number(fy):undefined}/>)}
         </FinScreen>
     );
 }
