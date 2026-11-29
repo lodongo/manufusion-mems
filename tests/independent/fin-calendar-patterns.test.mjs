@@ -94,3 +94,14 @@ test('calendar force deletion allows unposted routines and drafts only',()=>{
  assert.equal(forceDeletableCalendarRecord('Journals',{}),false);
  assert.notEqual(calendarDependencyFingerprint([{path:'p',version:'1'}]),calendarDependencyFingerprint([{path:'p',version:'2'}]));
 });
+
+import {eligiblePeriodNumbers,normalizedPeriodSelection} from '../../backend/calendarPeriodSelection.ts';
+test('bulk period selection allows multiple open or closing periods and separates reopen/lock',()=>{
+ const periods=[{no:1,status:'closed'},{no:2,status:'open'},{no:3,status:'closing'},{no:4,status:'future'},{no:5,status:'locked'}];
+ assert.deepEqual(eligiblePeriodNumbers(periods,'closed'),[2,3]);
+ assert.deepEqual(eligiblePeriodNumbers(periods,'open'),[1,4]);
+ assert.deepEqual(eligiblePeriodNumbers(periods,'locked'),[1]);
+ assert.deepEqual(normalizedPeriodSelection([3,2]),[2,3]);
+ assert.throws(()=>normalizedPeriodSelection([2,2]),/distinct/);
+ assert.throws(()=>normalizedPeriodSelection([]),/distinct/);
+});

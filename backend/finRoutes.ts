@@ -7,6 +7,7 @@ import {bypass,testModeEnvironmentAllowed} from './testModeCore';
 import {financeTestOverride} from './finCore';
 import {ruleLibrary,updateRule,calendarConfig} from './calendarRules';
 import {sameCalendarPeriods,budgetPeriodEnabled,budgetYearEnabled} from './calendarYearControls';
+import {normalizedPeriodSelection} from './calendarPeriodSelection';
 import {forceDeletableCalendarRecord,calendarDependencyFingerprint} from './calendarResetDependencies';
 import {legacyGlIssues} from './legacyGlCleanup';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
@@ -145,16 +146,18 @@ function previousOf(years: Year[], fy: number, no: number): { year: Year; period
 }
 
 /** Checks one change of period status; returns the reasons it cannot happen. */
-async function periodProblems(orgId: string, leId: string, years: Year[], fy: number, nos: number[], to: string): Promise<string[]> {
+async function periodProblems(orgId: string, leId: string, years: Year[], fy: number, nos: number[], to: string, byPeriod?:Record<number,string[]>): Promise<string[]> {
     const y = years.find((x) => x.fy === fy);
     if (!y || y.status === 'draft') return ['The financial year is not initialised.'];
     const out: string[] = [];
     const sorted = [...nos].sort((a, b) => a - b);
     const planned = new Map<string, string>();
     for (const no of sorted) {
+        const start=out.length;
         const p = y.periods.find((x) => x.no === no);
         if (!p) {
             out.push(`Period ${no} does not exist.`);
+            if(byPeriod)byPeriod[no]=out.slice(start);
             continue;
         }
         const prev = previousOf(years, fy, no);
@@ -180,7 +183,9 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
             const last = y.periods[y.periods.length - 1];
             if (last.no === no && !str(y.doc.data.yearEndJournal) && y.doc.data.yearEndNotNeeded !== true) out.push(`${p.name} is the last period of ${y.label}: post the year-end close (profit and loss to retained earnings) before locking it.`);
         } else out.push('Unknown period status.');
-        planned.set(`${fy}-${no}`, to);
+        if(byPeriod)byPeriod[no]=out.slice(start);
+        // An invalid earlier transition must not make a later period appear ready.
+        if(out.length===start)planned.set(`${fy}-${no}`, to);
     }
     return out;
 }
@@ -924,13 +929,23 @@ export const finRoutes = {
         }),
     ],
     // Open, close, lock or reopen periods. Moving an open period into "closing" (period-end work) and back is immediate.
+    'POST /api/org/fin/calendar/period/preview-status': [fin('org.fin.calendar.period.preview-status',async ctx=>{
+        const e=await env(ctx,ctx.body.leId),fy=Number(ctx.body.fy),to=str(ctx.body.to);
+        if(!['open','closed','locked'].includes(to))throw new HttpError(400,'Unknown period status.');
+        need(ctx,e,to==='open'?'FIN.calendar.manage':'FIN.close.run','Reviewing period status changes');
+        let nos:number[];try{nos=normalizedPeriodSelection(ctx.body.nos)}catch(e){throw new HttpError(400,(e as Error).message)}
+        const years=await yearsOf(ctx.orgId,e.le.id),y=years.find(x=>x.fy===fy);
+        if(!y||y.status==='draft')throw new HttpError(409,'The financial year is not initialized.');
+        const byPeriod:Record<number,string[]>={};
+        const problems=await periodProblems(ctx.orgId,e.le.id,years,fy,nos,to,byPeriod);
+        return {ready:!problems.length,periods:nos.map(no=>({no,name:y.periods.find(p=>p.no===no)?.name??'Period '+no,problems:byPeriod[no]??[]}))};
+    })],
     'POST /api/org/fin/calendar/period/status': [
         fin('org.fin.calendar.period.status', async (ctx) => {
             const e = await env(ctx, ctx.body.leId);
             const fy = Number(ctx.body.fy);
-            const nos = (Array.isArray(ctx.body.nos) ? (ctx.body.nos as unknown[]) : [ctx.body.no]).map(Number).filter((n) => Number.isInteger(n) && n > 0);
+            let nos:number[];try{nos=normalizedPeriodSelection((Array.isArray(ctx.body.nos)?ctx.body.nos:[ctx.body.no]).map(Number))}catch(e){throw new HttpError(400,(e as Error).message)}
             const to = str(ctx.body.to);
-            if (!nos.length || nos.length > 14) throw new HttpError(400, 'Choose the periods.');
             const years = await yearsOf(ctx.orgId, e.le.id);
             const y = years.find((x) => x.fy === fy);
             if (!y || y.status === 'draft') throw new HttpError(409, 'The year is not initialised.');

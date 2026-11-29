@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import {eligiblePeriodNumbers,type BulkPeriodAction} from '../../backend/calendarPeriodSelection';
 import { CalendarCheck, ChevronRight, ClipboardCheck, Coins, Lock, Plus, RefreshCw, Table2 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -52,13 +53,21 @@ interface CalData {
 
 function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; active: CalData['active']; can: Record<string, boolean>; onDone: (m: string) => void }) {
     const [pick, setPick] = useState<number[]>([]);
+    const [mode,setMode]=useState<BulkPeriodAction>(()=>can.close_run&&y.periods.some(p=>['open','closing'].includes(p.status))?'closed':can.calendar_manage?'open':'closed');
+    const [review,setReview]=useState<null|{ready:boolean;periods:Array<{no:number;name:string;problems:string[]}>}>(null),[checking,setChecking]=useState(false);
     const [preview, setPreview] = useState<null | { start: string; end: string; label: string; weeks: number | null; calendarType: string; calendarNote: string; periods: Array<{ no: number; name: string; start: string; end: string; weeks: number | null; special: boolean }> }>(null);
     const [err, setErr] = useState('');
     const [typeOk, setTypeOk] = useState(false);
     const [datesOk, setDatesOk] = useState(false);
     const confirm = useConfirm();
-    const openable = y.periods.filter((p) => p.status === 'future' || p.status === 'closed');
-    const toggle = (no: number) => setPick(pick.includes(no) ? pick.filter((x) => x !== no) : [...pick, no].sort((a, b) => a - b));
+    const permitted=mode==='open'?can.calendar_manage:can.close_run;
+    const eligible=permitted?eligiblePeriodNumbers(y.periods,mode):[];
+    const selected=pick.filter(no=>eligible.includes(no));
+    const verb=mode==='open'?'Open':mode==='closed'?'Close':'Lock';
+    const changePick=(nos:number[])=>{setPick(nos);setReview(null);setErr('')};
+    const toggle=(no:number)=>changePick(selected.includes(no)?selected.filter(n=>n!==no):[...selected,no].sort((a,b)=>a-b));
+    const inspect=async()=>{setChecking(true);setReview(null);setErr('');try{setReview(await callBackend<NonNullable<typeof review>>(FIN_API+'/calendar/period/preview-status',{leId:le.id,fy:y.fy,nos:selected,to:mode}));}catch(e){setErr(errText(e))}finally{setChecking(false)}};
+    const submit=()=>confirm.ask({title:verb+' '+selected.length+' periods',message:'Selected periods: '+selected.map(no=>'P'+String(no).padStart(2,'0')).join(', ')+'. All selected periods must pass the existing sequential and financial readiness checks. One approval request applies the changes together.',confirmLabel:'Propose '+verb.toLowerCase(),reason:{label:'Reason',minLength:10}},async reason=>{await callBackend(FIN_API+'/calendar/period/status',{leId:le.id,fy:y.fy,nos:selected,to:mode,reason});changePick([]);onDone('Proposed '+verb.toLowerCase()+' for approval.');});
     if (y.status === 'draft')
         return (
             <Card title={`${y.label}: not initialised`} right={<Pill status='draft' />}>
@@ -113,12 +122,18 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
         );
     return (
         <Card title={`${y.label} · ${y.start} to ${y.end}`} right={<Pill status={y.status} />}>
+            {(can.calendar_manage||can.close_run)&&<div className='space-y-2 rounded-xl border border-line bg-panel p-3'>
+                <SelectField label='Period management action' value={mode} disabled={checking} onChange={e=>{setMode(e.target.value as BulkPeriodAction);changePick([])}}>{can.close_run&&<option value='closed'>Close periods</option>}{can.calendar_manage&&<option value='open'>Open or reopen periods</option>}{can.close_run&&<option value='locked'>Lock closed periods</option>}</SelectField>
+                <p className='text-sm text-ink'>{selected.length} selected · {eligible.length} eligible for {verb.toLowerCase()}</p>
+                <div className='flex flex-wrap gap-2'><Button variant='secondary' disabled={checking||!eligible.length} onClick={()=>changePick(eligible)}>Select all eligible</Button><Button variant='secondary' disabled={checking||!selected.length} onClick={()=>changePick([])}>Clear selection</Button></div>
+                <p className='text-xs text-muted'>Periods close in chronological order. Review readiness before submitting.</p>
+            </div>}
             <ul className='divide-y divide-line overflow-hidden rounded-xl border border-line'>
                 {y.periods.map((p) => {
                     const isActive = active?.fy === y.fy && active.no === p.no;
                     return (
                         <li key={p.no} className={`flex items-center gap-2 px-2 ${isActive ? 'bg-emerald-500/10' : ''}`}>
-                            {can.calendar_manage && openable.some((x) => x.no === p.no) && <input type='checkbox' aria-label={`Select ${p.name}`} className='h-5 w-5 shrink-0 accent-emerald-500' checked={pick.includes(p.no)} onChange={() => toggle(p.no)} />}
+                            {eligible.includes(p.no) && <input type='checkbox' aria-label={`${verb} ${p.name}`} className='h-5 w-5 shrink-0 accent-emerald-500' checked={selected.includes(p.no)} disabled={checking} onChange={() => toggle(p.no)} />}
                             <button type='button' onClick={() => go(`fin_calendar/${y.fy}/${p.no}`)} className='flex min-h-12 min-w-0 flex-1 items-center gap-2 text-left'>
                                 <span className='min-w-0 flex-1'>
                                     <span className='block truncate text-sm text-ink'>
@@ -143,11 +158,9 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
                     Year-end close posted: {y.yearEndJournal}
                 </button>
             )}
-            {can.calendar_manage && pick.length > 0 && (
-                <Button onClick={() => confirm.ask({ title: `Open ${pick.length} period(s)`, message: 'Periods open in order. A closed period can be reopened until it is locked. A person with FIN.calendar.approve must approve.', confirmLabel: 'Propose', reason: { label: 'Reason', minLength: 10 } }, async (reason) => { await callBackend(`${FIN_API}/calendar/period/status`, { leId: le.id, fy: y.fy, nos: pick, to: 'open', reason }); setPick([]); onDone('Proposed for approval.'); })}>
-                    <CalendarCheck className='h-4 w-4' /> Propose opening {pick.length} period(s)
-                </Button>
-            )}
+            {err&&<Alert tone='error'>{err}</Alert>}
+            {review&&<div className='space-y-2 rounded-xl border border-line p-3'><p className='font-semibold text-sm text-ink'>Period readiness</p>{review.periods.map(p=><div key={p.no} className={p.problems.length?'mems-warning rounded-lg p-2 text-sm':'rounded-lg border border-line p-2 text-sm text-ink'}><p className='font-medium'>{p.name} · {p.problems.length?'Action required':'Ready'}</p>{p.problems.map((problem,i)=><p key={i} className='mt-1'>{problem}</p>)}{p.problems.length>0&&<button type='button' className='min-h-11 text-ink underline' onClick={()=>go('fin_calendar/'+y.fy+'/'+p.no)}>Open period checks →</button>}</div>)}</div>}
+            {permitted&&selected.length>0&&<div className='sticky bottom-0 flex flex-wrap gap-2 rounded-xl border border-line bg-panel p-3'><Button variant='secondary' disabled={checking} onClick={inspect}>{checking?'Checking…':'Review '+selected.length+' periods'}</Button><Button disabled={checking||!review?.ready} onClick={submit}><CalendarCheck className='h-4 w-4'/> Propose {verb.toLowerCase()} {selected.length} periods</Button></div>}
             {confirm.sheet}
         </Card>
     );
