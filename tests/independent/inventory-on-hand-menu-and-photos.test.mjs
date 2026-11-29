@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { procurementStandardCost } from '../../backend/inventoryValuation.ts';
 
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 
@@ -81,7 +82,8 @@ test('inventory on hand uses reconciled journal balances, calculates net availab
     assert.ok(endpoint.includes("physical>max?'Overstock'"),'overstock threshold');
     assert.ok(endpoint.includes("net<min?'Understock'"),'understock threshold');
     assert.ok(endpoint.includes('unitPricePerStockUnit(unitPrice,priceUom,stockUom,configuredUnits)'),'normalize purchase-price units using PRC UoM master');
-    assert.ok(endpoint.includes('convertStockCurrency(unitCost,priceCurrency,localCurrency,rates)'),'convert to local legal-entity currency');
+    assert.ok(endpoint.includes('procurementStandardCost(purchase,stockUom,localCurrency,rates,configuredUnits)'),'use the shared procurement standard cost with configured UoM and local legal-entity currency');
+    assert.ok(endpoint.includes('net*unitCostLocal'),'net stock value uses the normalized local cost');
     assert.ok(endpoint.includes('legal_entities'),'legal entity local currency is respected');
     assert.ok(endpoint.includes('valuationReason'),'unsafe valuation has a diagnostic instead of zero');
     assert.ok(endpoint.includes('const level=inventoryNumericField;'),'read saved numeric prices and stock limits rather than treating all numbers as blank');
@@ -95,4 +97,16 @@ test('inventory on hand uses reconciled journal balances, calculates net availab
     assert.ok(ui.includes('bg-yellow-100'));
     assert.ok(ui.includes('bg-orange-100'));
     assert.ok(!endpoint.includes('quantityOnHand:0,stockLedgerAvailable:false'),'placeholder must be gone');
+});
+
+test('shared procurement standard cost normalizes UoM and currency, and never invents a missing conversion',()=>{
+    const purchase={unitPrice:50000,purchaseUom:'UOM-01-003',priceCurrency:'USD'};
+    const units=[{code:'UOM-01-003',label:'Metric tonne',active:true},{code:'UOM-01-002',label:'Kilogram',active:true}];
+    const rates={USD:1,KES:130};
+    assert.equal(procurementStandardCost(purchase,'UOM-01-002','KES',rates,units),6500);
+    assert.equal(1600*procurementStandardCost(purchase,'UOM-01-002','KES',rates,units),10400000);
+    assert.equal(procurementStandardCost(purchase,'UOM-01-002','KES',{},units),null);
+    assert.equal(procurementStandardCost(purchase,'UOM-01-002','KES',rates,[{...units[0],active:false},units[1]]),null);
+    assert.equal(procurementStandardCost({unitPrice:52350,purchaseUom:'Each',priceCurrency:'KES'},'Each','KES',{}),52350);
+    assert.equal(procurementStandardCost(undefined,'Each','KES',rates),null);
 });
