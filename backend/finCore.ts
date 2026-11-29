@@ -1,4 +1,4 @@
-import {ccAllowsUserGl,effectiveCcBudgetGl} from './ccGlSelection';
+import {ccAllowsUserGl,resolvePlanningGl} from './ccGlSelection';
 import { bypass } from './testModeCore';
 import {resolveAccountRule,validateRuleDraft,type AccountRule,type DeterminationContext} from './finAccountRules';
 import { createHash } from 'crypto';
@@ -646,14 +646,21 @@ export async function ccFinOf(orgId: string, ccId: string): Promise<CcFin> {
     const d = await getDoc(P(orgId).cc(ccId));
     return { status: str(d?.data.status) || 'open', allowedGl: d?.data.glConfigured===true?strs(d.data.allowedGl):[], glConfigured:d?.data.glConfigured===true,budgetGl:d?.data.glConfigured===true?strs(d.data.budgetGl):[], txnOff: strs(d?.data.txnOff), version: Number(d?.data.version) || 0 };
 }
-/** Effective current budget requirements; historical budget snapshots are not rewritten. */
-export async function costCenterBudgetGlCodes(orgId:string,ccId:string):Promise<string[]>{
+/** Read-only planning catalogue; does not synchronize or activate the posting chart. */
+export async function planningGlForCostCenter(orgId:string,ccId:string){
  const units=await unitsOf(orgId),cc=units.get(ccId),le=leOf(units,ccId);
- if(!cc||cc.level!=='cost_center'||!le||cc.status==='inactive')return [];
- await syncDefaultChart(orgId,le.id);
- const [f,chart,entity,orgBudget]=await Promise.all([ccFinOf(orgId,ccId),chartOf(orgId,le.id),entityOf(orgId,le.id),organizationBudgetGlCodes(orgId)]);
- const eligible=new Set([...chart.values()].filter(a=>a.status==='active'&&a.postable).map(a=>a.code));
- return effectiveCcBudgetGl(f.glConfigured,f.allowedGl,f.budgetGl,eligible,new Set(orgBudget));
+ if(!cc||cc.level!=='cost_center'||!le||cc.status==='inactive')throw new HttpError(404,'Active cost center not found.');
+ const [f,master]=await Promise.all([ccFinOf(orgId,ccId),glMaster()]);
+ if(!master)throw new HttpError(409,'MEMS GL master unavailable; budget eligibility cannot be determined.');
+ const {policy,accounts}=await orgGlCatalogue(orgId,master);
+ const eligible=accounts.filter(a=>postableOf(a)&&a.pendingFinanceApproval!==true);
+ // Where no org selection exists, use the active postable MEMS catalogue.
+ const result=resolvePlanningGl({ccConfigured:f.glConfigured,ccAllowed:f.allowedGl,ccBudget:f.budgetGl,orgConfigured:!!policy.doc,orgAllowed:eligible.map(a=>str(a.code)),masterDefault:eligible.map(a=>str(a.code))});
+ const byCode=new Map(eligible.map(a=>[str(a.code),a]));
+ return {...result,accounts:result.codes.map(code=>({code,name:str(byCode.get(code)?.name)})),masterVersion:master.version,organizationVersion:policy.version,costCenterVersion:f.version};
+}
+export async function costCenterBudgetGlCodes(orgId:string,ccId:string):Promise<string[]>{
+ return (await planningGlForCostCenter(orgId,ccId)).codes;
 }
 export const CC_STATUS: Record<string, string> = { open: 'Open for posting', blocked: 'Blocked for posting', closed: 'Closed' };
 

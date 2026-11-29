@@ -19,6 +19,9 @@ seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' });
 seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: fy + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: fy + '-12-31', status: 'open' }] });
 const acct = (code, name, statement) => seed(r + '/fin_accounts/LE01__' + code, { leId: 'LE01', code, name, statement, status: 'active', postable: true });
 acct('1100', 'Inventory', 'BS'); acct('2150', 'GR/IR', 'BS'); acct('1410', 'Input VAT', 'BS'); acct('2100', 'Trade payables', 'BS'); acct('5190', 'Purchase variance', 'PL'); acct('1010', 'Bank', 'BS'); acct('2210', 'WHT payable', 'BS');
+seed('module_workspaces/FIN/catalogs/gl_accounts',{status:'active',version:'fixture-v1',loadedAt:'fixture',sections:{items:1}});
+seed('module_workspaces/FIN/catalogs/gl_accounts/parts/items_0',{json:JSON.stringify(['1100','2150','1410','2100','5190','1010','2210'].map(code=>({code,name:code,postingMode:'posting',normalBalance:'debit'})))});
+seed(r+'/fin_cc/WH01',{leId:'LE01',status:'open',glConfigured:true,allowedGl:['1100','2150','1410','2100','5190','1010','2210'],budgetGl:[],version:1});
 seed(r + '/fin_mapping/LE01', { roles: { INVENTORY: '1100', GRIR: '2150', VAT_INPUT: '1410', SUPPLIER_PAYABLE: '2100', PRICE_VARIANCE: '5190', BANK: '1010', WHT_PAYABLE: '2210' }, version: 1 });
 seed(r + '/procurement_orders/PO00000001', {
     number: 'PO00000001', status: 'sent', sentAt: '2026-01-02T00:00:00Z', approvedAt: fy + '-01-02T00:00:00Z', vendorId: 'V1', vendorName: 'Krones', currency: 'KES', total: 1000, poType: 'material', createdBy: 'BUYER', paymentTermsLabel: 'Net 30 days',

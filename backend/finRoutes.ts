@@ -1,4 +1,5 @@
 import {validateCcGlSelection,effectiveCcBudgetGl} from './ccGlSelection';
+import {planningGlForCostCenter} from './finCore';
 import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection} from './orgGlBaseline';
 import { industryAdoptionRecommendation } from './industryCatalog';
 import {testModeEnvironmentAllowed} from './testModeCore';
@@ -1122,6 +1123,7 @@ export const finRoutes = {
             const eligibility=await ccGlEligibility(ctx.orgId,e.le.id);
             const canManage=permAt(ctx,'FIN.cc.manage',ccId,e.units,e.scope);
             const effectiveBudget=effectiveCcBudgetGl(f.glConfigured,f.allowedGl,f.budgetGl,eligibility.eligible,eligibility.budget);
+            const planning=cc.status==='inactive'?null:await planningGlForCostCenter(ctx.orgId,ccId);
             const ch = chainOf(e.units, ccId);
             return {
                 cc: { id: cc.id, code: cc.code, name: cc.name, costType: cc.costType, costSubcategory: str(cc.attributes.costSubcategory), costSubcategories: selectedCostCenterSubcategories(cc.attributes), structureStatus: cc.status, department: ch.find((x) => x.level === 'department')?.name ?? '', site: ch.find((x) => x.level === 'site')?.name ?? '', managerRoleCode: cc.managerRoleCode, warehouse: !!wh },
@@ -1129,7 +1131,7 @@ export const finRoutes = {
                 statusLabel: CC_STATUS[f.status],
                 statuses: CC_STATUS,
                 allowedGl: f.allowedGl.filter(c=>canManage||eligibility.eligible.has(c)).map((c) => ({ code: c, name: chart.get(c)?.name ?? '', status: chart.get(c)?.status ?? 'missing' })),
-                glConfigured:f.glConfigured,budgetGl:canManage?f.budgetGl:effectiveBudget,effectiveBudgetGl:effectiveBudget,
+                glConfigured:f.glConfigured,budgetGl:canManage?f.budgetGl:effectiveBudget,effectiveBudgetGl:planning?.codes??[],planningGl:planning,
                 txnOff: f.txnOff,
                 txnChoices: await ccTransactionChoices(ctx.orgId, e.le.id),
                 choosable: eligibility.accounts.filter(a=>canManage||f.allowedGl.includes(a.code)).map(a=>({code:a.code,name:a.name,classCode:a.classCode,className:a.className,categoryCode:a.categoryCode,categoryName:a.categoryName,groupCode:a.groupCode,groupName:a.groupName,organizationBudgetable:eligibility.budget.has(a.code),system:eligibility.sys.has(a.code)})),

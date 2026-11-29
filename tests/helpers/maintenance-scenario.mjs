@@ -251,6 +251,9 @@ for (const kind of ['material', 'service'])
     seed(r + '/procurement_setup/' + kind, {
         categories: [{ code: 'MAT', name: 'Engineering', subcategories: [{ code: 'SPARES', name: 'Maintenance' }] }],
     });
+seed('module_workspaces/FIN/catalogs/gl_accounts',{status:'active',version:'fixture-v1',loadedAt:'fixture',sections:{items:1}});
+seed('module_workspaces/FIN/catalogs/gl_accounts/parts/items_0',{json:JSON.stringify([{code:'610000',name:'Maintenance expense',postingMode:'posting',normalBalance:'debit',usedInProcurement:true,usedInBudget:true}])});
+seed(r+'/fin_cc/LINE_CC',{leId:'LE',status:'open',glConfigured:true,allowedGl:['610000'],budgetGl:['610000'],version:1});
 seed(r + '/fin_accounts/LE__610000', {
     leId: 'LE',
     code: '610000',

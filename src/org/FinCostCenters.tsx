@@ -66,6 +66,7 @@ export interface CcData {
     glConfigured:boolean;
     budgetGl:string[];
     effectiveBudgetGl:string[];
+    planningGl?:{source:'cc_budget'|'cc_adopted'|'organization'|'mems_default';accounts:Array<{code:string;name:string}>}|null;
     importFrom: Array<{ id: string; code: string; name: string; count: number }>;
     txnOff: string[];
     txnChoices: Array<{ code: string; name: string; module: string; state: string; accounts: number }>;
@@ -249,7 +250,7 @@ function Detail({ le, ccId, tab }: { le: Entity; ccId: string; tab: CcTab }) {
             <Pending items={d.pending.map((p) => ({ ...p, typeLabel: 'Cost center' }))} />
             {tab === 'overview' && <Settings le={le} d={d} onDone={done} />}
             {tab === 'journal' && (d.can.journal ? <JournalFeed le={le} ccId={ccId} height='h-[calc(100dvh-24rem)]' /> : <Alert tone='info'>The cost center journal needs FIN.journal.view or owning the cost center.</Alert>)}
-            {tab === 'budget' && <Card title='GL accounts requiring a budget'>{!d.glConfigured?<Alert tone='warn'>Configure and approve the cost center GL selection first.</Alert>:<><p className='text-sm text-muted'>{d.effectiveBudgetGl.length} approved budgetable accounts. The budget preparation worksheet is not yet enabled.</p>{d.effectiveBudgetGl.map(c=><p key={c} className='border-t border-line py-2 text-sm'>{c} {d.allowedGl.find(a=>a.code===c)?.name}</p>)}</>}</Card>}
+            {tab === 'budget' && <Card title='GL accounts for budget preparation'>{!d.planningGl?<Alert tone='warn'>Planning catalogue unavailable for this cost center.</Alert>:<><p className='text-sm font-medium'>Source: {({cc_budget:'Cost center budget GLs',cc_adopted:'Cost center adopted GLs',organization:'Organization adopted GLs',mems_default:'Default MEMS GLs'})[d.planningGl.source]}</p><p className='text-sm text-muted'>{d.effectiveBudgetGl.length} planning accounts. This fallback does not grant transaction posting permissions. The budget worksheet is not yet enabled.</p>{!d.effectiveBudgetGl.length&&<Alert tone='info'>No eligible planning GL accounts in the selected source.</Alert>}<div className='max-h-96 overflow-y-auto'>{d.planningGl.accounts.map(a=><p key={a.code} className='border-t border-line py-2 text-sm'>{a.code} {a.name}</p>)}</div></>}</Card>}
             {tab === 'reports' && <Alert tone='info'>Cost center reports are not built yet.</Alert>}
             {tab === 'stock' && (d.cc.warehouse ? <Stock le={le} ccId={ccId} onDone={done} /> : <Alert tone='info'>This cost center is not a warehouse, so it holds no stock.</Alert>)}
         </>
