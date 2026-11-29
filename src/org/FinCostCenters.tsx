@@ -206,6 +206,7 @@ function Stock({ le, ccId, onDone,materialId }: { le: Entity; ccId: string; onDo
                 {data.finance!=='live'&&<Alert tone='info'>The legal entity must be live before posting.</Alert>}
                 {data.pendingRequestId&&<Alert tone='info'>A warehouse valuation request ({data.pendingRequestId}) is already pending. Complete it before another submission.</Alert>}
                 {data.pendingRequestId&&<Button variant='secondary' onClick={()=>go('fin_approvals/'+data.pendingRequestId)}>Open pending approval</Button>}
+                <Button variant='secondary' onClick={()=>{setExcluded([]);reload();}}>Refresh warehouse stock</Button>
                 {data.canPropose&&<div className='flex flex-wrap gap-2'>
                     <Button variant='secondary' disabled={!ready.length} onClick={()=>setExcluded([])}>Select all ready ({ready.length})</Button>
                     <Button variant='secondary' disabled={!filled.length} onClick={()=>setExcluded(ready.map(i=>i.materialId))}>Clear selection</Button>

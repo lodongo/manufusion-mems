@@ -417,6 +417,7 @@ registerHandler('stock.opening', {
             totalCents+=cents(value);
             const gl = roleAccount(map, 'INVENTORY', cur.categoryCode,{event:'STK_OPEN',costCenterId:wh});
             const v = await stockValOf(ctx.orgId, wh, cur.materialId);
+            if(round4(v.qty)!==cur.valuedQty||round2(v.value)!==cur.value)throw new HttpError(409,`${cur.materialNumber}: posted valuation changed during preparation. Reload and review.`);
             lines.push({ side: 'D', glCode: gl, ccId: wh, amount: value, description: `Opening stock ${cur.materialNumber}: ${cur.gap} at ${Number(it.unitCost)}`, materialId: cur.materialId, qty: cur.gap });
             stock.push({ warehouseId: wh, materialId: cur.materialId, materialNumber: cur.materialNumber, qty: cur.gap, value, expectedUpdateTime: v.updateTime, glCode: gl } as StockMove);
         }
