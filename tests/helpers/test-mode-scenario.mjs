@@ -59,6 +59,23 @@ assert.equal(check.ok, true);
 assert.equal(check.testMode, true);
 assert.equal(approverCheck(admin(true), { ...po, status: 'open' }).ok, false, 'status is never relaxed');
 
+// Finance configuration and repeated authority levels: preview is pure, actual decisions log skipped controls.
+const {cannotDecide,financeTestOverride}=await import('../../backend/finCore.ts');
+const financeRequest={type:'corp.budget.policy',status:'pending',makerUid:'ADMIN_01',approvePerm:'FIN.setup.approve',leId:'LE',steps:[{level:'L1',positionCode:'MGR',positionTitle:'Manager',status:'pending'},{level:'L0',status:'approved',by:'ADMIN_01'}]};
+const units=new Map(),scope={all:true,ids:new Set()};
+assert.match(cannotDecide(admin(false),financeRequest,units,scope),/submitted/);
+const financeCtx=admin(true);
+assert.equal(cannotDecide(financeCtx,financeRequest,units,scope),'');
+assert.deepEqual(financeCtx.bypassed,[],'preview never logs a bypass');
+assert.equal(cannotDecide(financeCtx,financeRequest,units,scope,true),'');
+assert.deepEqual(financeCtx.bypassed,['finance.approval.maker_checker','finance.approval.position','finance.approval.distinct_approvers']);
+assert.match(cannotDecide(financeCtx,{...financeRequest,status:'approved'},units,scope),/not waiting/);
+assert.equal(financeTestOverride({...financeCtx,role:'org_admin'}),false);
+process.env.MEMS_ENVIRONMENT='production';
+assert.equal(financeTestOverride(financeCtx),false);
+assert.match(cannotDecide(financeCtx,financeRequest,units,scope),/submitted/);
+process.env.MEMS_ENVIRONMENT='development';
+
 console.log('test mode scenario passed: fail-closed environment gate, expiry, tenant scope, audited bypass, job-role gates and chart-of-authority identity checks');
 
 
