@@ -33,7 +33,8 @@ test('guardrails: shared confirmation lifecycle and existing consequential actio
     assert.match(screen,/reasonOk && phraseOk && tickOk && !busy/);
     assert.match(screen,/onConfirm\(reason\.trim\(\)\)/);
     const table=source('src/components/RichTable.tsx');
-    assert.match(table,/useCompactWorkspace\(frame,760\)/);
+    assert.match(table,/useCompactWorkspace\(frame,COMPACT_WORKSPACE_WIDTH\)/);
+    assert.match(source('src/lib/interfacePreferences.ts'),/COMPACT_WORKSPACE_WIDTH=760/);
     assert.match(table,/useModalLifecycle\(mobileToolsOpen/);
     assert.match(table,/if \(!allowExport \|\| !filtered\.length\) return/);
     assert.match(table,/onPointerCancel=\{\(\)=>endResize\(false\)\}/);
