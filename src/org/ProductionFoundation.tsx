@@ -5,7 +5,8 @@ import { SkuConfigurationFields, SkuSetupPanel, SkuIdentityGuide, UnitChoice, em
 import PlnDemand from './PlnDemand';
 import PlnPlanningWorkspace, { PlnPlanningSetup } from './PlnPlanningWorkspace';
 import PlnRequirements from './PlnRequirements';
-import { Check, LayoutGrid, X } from 'lucide-react';
+import { Check, LayoutGrid, X, Settings, SlidersHorizontal, Package, Boxes, ClipboardList, Factory, Route, Gauge, CalendarDays, ChartNoAxesCombined, BookOpen, Menu } from 'lucide-react';
+import SubmoduleHeader from '../components/SubmoduleHeader';
 import PlnSkuCostCenterRatings from './PlnSkuCostCenterRatings';
 import PlnSkuAuditLog from './PlnSkuAuditLog';
 import ManufacturingResources from './ManufacturingResources';
@@ -76,6 +77,7 @@ type References={
 const emptyReferences:References={materials:[],warehouses:[],warehouseMaterials:[],utilities:[],assets:[],sites:[]};
 const kinds:Kind[]=['items','boms','resources','routings'];
 type Phase='foundation'|'masters'|'capacity'|'planning'|'guide';
+const STAGE_ICONS:Partial<Record<Tab,typeof LayoutGrid>>={materialPolicy:Settings,formDefaults:SlidersHorizontal,skuSetup:Package,items:Boxes,boms:ClipboardList,resources:Factory,routings:Route,capacityOverview:Gauge,sop:CalendarDays,requirements:ClipboardList,sopSetup:Settings,config:SlidersHorizontal,demand:ChartNoAxesCombined,documentation:BookOpen};
 const phases:{key:Phase;title:string;description:string}[]=[
     {key:'foundation',title:'1 · Foundation',description:'Establish policies and product definitions'},
     {key:'masters',title:'2 · Master data',description:'Create the manufactured products and resource masters'},
@@ -1328,12 +1330,12 @@ export default function ProductionFoundation({module,permissions,phase}:{module:
         finally{setBusy(false);}
     };
     return <div className='space-y-4'>
-        <PageTitle title={module==='PLN'?(phase?PLN_SUBMODULES.find(s=>s.phase===phase)?.label??'Production Planning & MRP':'Production Planning & MRP'):'Manufacturing'} action={null}/>
+        {phase?<SubmoduleHeader title={module==='PLN'?(PLN_SUBMODULES.find(s=>s.phase===phase)?.label??'Production Planning & MRP'):'Manufacturing'} Icon={Factory} contextKey={phase} current={active} items={visibleTabs.map(t=>({key:t.key,label:t.shortLabel,Icon:STAGE_ICONS[t.key]??LayoutGrid}))} onSelect={key=>{const tab=visibleTabs.find(t=>t.key===key);if(tab)changeTab(tab.key);}}/>:<PageTitle title={module==='PLN'?'Production Planning & MRP':'Manufacturing'} action={null}/>}
         {/* One row: a menu of every stage (grouped by phase) and the stages of the current phase as quick tabs. */}
-        {(!phase||visibleTabs.length>1)&&<nav aria-label='Production configuration menu' className='flex items-center gap-1 rounded-xl border border-line bg-panel p-1.5'>
+        {!phase&&<nav aria-label='Production configuration menu' className='flex items-center gap-1 rounded-xl border border-line bg-panel p-1.5'>
             {!phase&&<button type='button' aria-haspopup='menu' aria-expanded={stageMenu} aria-label='All stages' title='All stages'
                 onClick={()=>setStageMenu(true)} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-brand hover:bg-brand/10'>
-                <LayoutGrid className='h-5 w-5'/>
+                <Menu className='h-5 w-5'/>
             </button>}
             <div role='tablist' aria-label={activePhase?.title??'Stages'} className='flex min-w-0 flex-1 gap-1 overflow-x-auto'>
                 {visibleTabs.filter(tab=>tab.phase===activeTab?.phase).map(tab=>
