@@ -1,11 +1,17 @@
 import {useEffect,useRef,useState,type RefObject} from 'react';
 
+export function isCompactWorkspace(width:number,threshold=760){return !Number.isFinite(width)||width<threshold;}
+export function availableWorkspaceHeight(bottom:number,top:number,reserve=16){
+    if(!Number.isFinite(bottom)||!Number.isFinite(top))return 240;
+    return Math.max(240,Math.floor(bottom-Math.max(0,top)-Math.max(0,reserve)));
+}
+
 /** Measure available workspace width, not the full device viewport (which may include a sidebar). */
 export function useCompactWorkspace(ref:RefObject<HTMLElement|null>,threshold=760){
     const [compact,setCompact]=useState(true);
     useEffect(()=>{
         const el=ref.current;if(!el)return;
-        const measure=()=>setCompact(el.clientWidth<threshold);
+        const measure=()=>setCompact(isCompactWorkspace(el.clientWidth,threshold));
         measure();
         if(typeof ResizeObserver==='undefined'){
             window.addEventListener('resize',measure);
@@ -30,7 +36,7 @@ export function useWorkspaceHeight(ref:RefObject<HTMLElement|null>,bottomReserve
                 const bottom=viewport?viewport.height+viewport.offsetTop:window.innerHeight;
                 const top=Math.max(0,el.getBoundingClientRect().top);
                 // A tiny landscape/keyboard viewport must still permit the outer shell to scroll.
-                setHeight(Math.max(240,Math.floor(bottom-top-bottomReserve)));
+                setHeight(availableWorkspaceHeight(bottom,top,bottomReserve));
             });
         };
         measure();
