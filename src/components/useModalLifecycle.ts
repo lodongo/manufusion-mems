@@ -23,7 +23,7 @@ export function useModalLifecycle(active: boolean, panel: RefObject<HTMLElement|
         setDepth(++sequence);
         const top=()=>layers[layers.length-1]===id;
         const root=panel.current;
-        const start=()=>initial?.current ?? focusables(root)[0] ?? root;
+        const start=()=>{const candidate=initial?.current;return candidate&&!candidate.matches(':disabled')&&candidate.getClientRects().length?candidate:focusables(root)[0]??root;};
         start().focus();
         const key=(event:KeyboardEvent)=>{
             if(!top())return;
