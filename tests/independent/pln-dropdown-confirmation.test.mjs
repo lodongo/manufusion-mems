@@ -6,15 +6,17 @@ const read=path=>readFileSync(new URL('../../'+path,import.meta.url),'utf8');
 
 test('shared MEMS dropdown stages choices and makes mobile confirmation visible',()=>{
  const ui=read('src/components/SearchableSelect.tsx');
- assert.ok(ui.includes('onClick={() => setPending(o.value)}'));
- assert.ok(ui.includes('onChange?.({ target: { value: v, name, id }'));
- assert.ok(ui.includes('onClick={() => { if (pending !== null) choose(pending); }}'));
- assert.ok(ui.includes("aria-label='Confirm selection'"));
- assert.ok(ui.includes("aria-label='Cancel selection'"));
- assert.ok(ui.includes('min-h-0 flex-1 overflow-y-auto'));
- assert.ok(ui.includes('shrink-0 border-t border-line'));
- assert.ok(ui.includes('env(safe-area-inset-bottom)'));
- assert.ok(ui.includes('h-[min(88dvh,760px)]'));
+ const sheet=read('src/components/SelectionSheet.tsx');
+ assert.match(ui,/<SelectionSheet\b[^>]*onConfirm=\{choose\}/);
+ assert.match(ui,/onChange\?\.\(\{\s*target:\s*\{\s*value:\s*v,\s*name,\s*id\s*\}/);
+ assert.match(sheet,/onClick=\{\(\)\s*=>\s*setPending\(o\.value\)\}/);
+ assert.match(sheet,/disabled=\{!staged\}\s+onClick=\{\(\)\s*=>\s*\{\s*if\(staged\)onConfirm\(staged\.value\);?\s*\}\}/);
+ assert.match(sheet,/aria-label='Confirm selection'/);
+ assert.match(sheet,/aria-label='Cancel selection'\s+onClick=\{onCancel\}/);
+ assert.ok(sheet.includes('min-h-0 flex-1 overflow-y-auto'));
+ assert.ok(sheet.includes('shrink-0 border-t border-line'));
+ assert.ok(sheet.includes('env(safe-area-inset-bottom)'));
+ assert.ok(sheet.includes('h-[min(88dvh,760px)]'));
 });
 
 test('all Production Planning and MRP selectors use the reusable confirmation template',()=>{
