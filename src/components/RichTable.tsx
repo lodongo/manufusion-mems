@@ -7,7 +7,7 @@ import { buildXlsx, downloadBlob, type Cell } from '../lib/xlsx';
 import { firebaseAuth } from '../firebase';
 import { callBackend } from '../lib/backend';
 import { flush, track } from '../lib/audit';
-import { cycleTableSort, normalizeTableSorts, normalizeColumnWidths, normalizePinnedColumn, orderPinnedColumn, MAX_TABLE_SORTS, MIN_COLUMN_WIDTH, MAX_COLUMN_WIDTH, MAX_PIN_WIDTH, type TableSort } from '../lib/tableLayout';
+import { cycleTableSort, normalizeTableSorts, normalizeColumnWidths, normalizePinnedColumn, orderPinnedColumn, MAX_TABLE_SORTS, MIN_COLUMN_WIDTH, MAX_COLUMN_WIDTH, MAX_PIN_WIDTH, type TableSort } from '../shared/tableLayout';
 
 // Rich data table used everywhere MEMS shows records:
 // global search, criteria filters, sortable columns, show/hide/reorder columns, group by up to four levels with sum,
