@@ -1,10 +1,11 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AlertTriangle, ArrowLeft, Info, PanelLeft, Search, ShieldCheck, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { Alert } from '../components/ui';
 import { Spinner } from '../admin/kit';
 import { Screen } from '../components/screen';
+import { useWorkspaceHeight } from '../components/useWorkspaceLayout';
 
 // Shared pieces of the Finance screens. Finance is configured PER LEGAL ENTITY. The legal entity is chosen in the main
 // menu (under Finance); every finance screen shows it in its action bar with a status dot and a warning badge that
@@ -271,6 +272,8 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
     // Search lives in the fixed header: an icon beside the title opens a search row that stays on top while only the content scrolls.
     // The row is also shown whenever a filter is active, so a hidden filter can never silently hide rows; closing the row clears it.
     const [searchOpen, setSearchOpen] = useState(false);
+    const frame=useRef<HTMLDivElement>(null);
+    const height=useWorkspaceHeight(frame);
     const searching = !!search && (searchOpen || search.value !== '');
     const closeSearch = () => {
         setSearchOpen(false);
@@ -285,9 +288,9 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
     const current = side ? nav!.find((n) => n.value === navValue) : undefined;
     const waiting = side ? nav!.some((n) => (n.count ?? 0) > 0) : false;
     return (
-        <div className='flex h-[calc(100dvh-7rem)] flex-col'>
-            <header className='shrink-0 border-b border-line bg-page pb-3'>
-                <div className='flex items-center gap-2'>
+        <div ref={frame} style={height?{height}:undefined} className='flex h-[calc(100dvh-7rem)] min-w-0 max-w-full flex-col'>
+            <header className='shrink-0 min-w-0 border-b border-line bg-page pb-2'>
+                <div className='flex flex-wrap items-center gap-2'>
                     {onBack && (
                         <button type='button' aria-label='Back' onClick={onBack} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-soft active:bg-panel'>
                             <ArrowLeft className='h-5 w-5' />
@@ -310,7 +313,7 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
                             </button>
                         )}
                     </div>
-                    {actions && <div className='flex shrink-0 items-center gap-2'>{actions}</div>}
+                    {actions && <div className='flex min-w-0 max-w-full flex-wrap items-center gap-2'>{actions}</div>}
                 </div>
                 {search && searching && (
                     <div className='relative mt-2'>
@@ -338,7 +341,7 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
                 )}
             </header>
             {side ? (
-                <div className='relative flex min-h-0 flex-1'>
+                <div className='relative flex min-h-0 min-w-0 flex-1'>
                     {open && (
                         <>
                             <button type='button' aria-label='Hide the sections' onClick={() => setOpen(false)} className='absolute inset-0 z-10 bg-black/50 sm:hidden' />
@@ -354,10 +357,10 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
                             </div>
                         </>
                     )}
-                    <div className={`min-w-0 flex-1 space-y-3 overflow-y-auto overscroll-contain py-3 ${open ? 'sm:pl-3' : ''}`}>{children}</div>
+                    <div className={`min-h-0 min-w-0 flex-1 space-y-3 overflow-auto overscroll-contain py-3 ${open ? 'sm:pl-3' : ''}`}>{children}</div>
                 </div>
             ) : (
-                <div className='min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain py-3'>{children}</div>
+                <div className='min-h-0 min-w-0 flex-1 space-y-3 overflow-auto overscroll-contain py-3'>{children}</div>
             )}
         </div>
     );
