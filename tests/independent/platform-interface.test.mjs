@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {readFileSync} from 'node:fs';
-import {sortByCachedKeys,sortTableRows} from '../../src/lib/tablePerformance.ts';
+import {sortByCachedKeys,sortTableRows,tableRenderWindow} from '../../src/lib/tablePerformance.ts';
 import {normalizeInterfacePreferences,INTERFACE_DEFAULTS} from '../../src/shared/interfaceDefaults.ts';
 import {readInterfacePreferences} from '../../src/lib/interfacePreferences.ts';
 
@@ -77,4 +77,18 @@ test('adaptive sorting keeps cheap paths direct and caches expensive keys only a
  const expensive=sortTableRows(rows,[{read:r=>{reads++;return r.value;},direction:1,expensive:true}]);
  assert.equal(reads,rows.length);
  assert.deepEqual(expensive,direct);
+});
+
+test('large ungrouped lists keep only the configured page in the DOM',()=>{
+ for(const count of [2000,10000,50000]){
+  for(const batch of [30,60,120]){
+   const first=tableRenderWindow(count,false,batch,50000,0);
+   assert.equal(first.paged,true);assert.equal(first.start,0);assert.equal(first.end,batch);
+   const last=tableRenderWindow(count,false,batch,50000,999999);
+   assert.equal(last.end,count);assert.ok(last.end-last.start<=batch);
+   assert.equal(last.page,last.pages-1);
+  }
+ }
+ assert.deepEqual(tableRenderWindow(1999,false,60,180,0),{paged:false,pages:1,page:0,start:0,end:180});
+ assert.equal(tableRenderWindow(50000,true,60,180,200).end,180,'group hierarchy stays intact');
 });
