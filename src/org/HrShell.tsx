@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ChevronRight, Building2, BriefcaseBusiness, Users, UserRound, Network, ShieldCheck, Search, MoreVertical, UserPlus, Hash, Gauge } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { firebaseAuth } from '../firebase';
 import RichTable from '../components/RichTable';
+import { DashboardMetric, DashboardPanel } from '../components/DashboardUI';
+import { useWorkspaceHeight } from '../components/useWorkspaceLayout';
 import HrSkillsWorkspace from './HrSkillsWorkspace';
 import HrLeavePanel from './HrLeavePanel';
 import HrCompensationApprovals from './HrCompensationApprovals';
@@ -55,7 +57,7 @@ const personColumns=[
 ];
 type SectionCode=typeof SECTIONS[number][0];
 const openSection=(code:SectionCode)=>navigate('organization_home/hr/'+code);
-function Panel({title,children}:{title:string;children:React.ReactNode}){return <section className="min-w-0 rounded-2xl border border-line bg-panel p-3 sm:p-4"><h2 className="mb-3 font-semibold text-ink">{title}</h2>{children}</section>}
+function Panel({title,children}:{title:string;children:React.ReactNode}){return <DashboardPanel title={title}>{children}</DashboardPanel>}
 function Unavailable(){return <Panel title="No accessible records"><div className="flex items-center gap-3 rounded-xl bg-page p-4"><ShieldCheck className="h-6 w-6 shrink-0 text-muted"/><p className="text-sm text-muted">No verified read-only data source is connected to this module yet. Existing MEMS records will be displayed here once an authorized endpoint is available.</p></div></Panel>}
 export default function HrShell({sectionCode,setup=[]}:{sectionCode?:string;setup?:Array<{label:string;hint:string;path:string}>}){
  const selected=SECTIONS.find(s=>s[0]===sectionCode);
@@ -70,6 +72,8 @@ export default function HrShell({sectionCode,setup=[]}:{sectionCode?:string;setu
  const [menu,setMenu]=useState(false);
  const [numbers,setNumbers]=useState(false);
  const admin=useEmployeeAdmin();
+ const frame=useRef<HTMLDivElement>(null);
+ const height=useWorkspaceHeight(frame,24);
  useEffect(()=>{
   let alive=true;setLoading(true);setError('');setSelf(null);setDirectory(null);setTeam(null);setNodes(null);setRoles(null);
   const promises:Promise<unknown>[]=[];
@@ -86,7 +90,7 @@ export default function HrShell({sectionCode,setup=[]}:{sectionCode?:string;setu
  const fixedFrame=FIXED_FRAME.includes(sectionCode||'');
  const show=(code:string)=>!sectionCode||sectionCode===code;
  const showData=Boolean((show('HR01')&&self)||(show('HR02')&&directory)||(show('HR04')&&nodes)||(show('HR05')&&roles)||(show('HR08')&&(team||directory||nodes||roles)));
- return <div className="flex h-[calc(100dvh-9rem)] min-h-[420px] min-w-0 flex-col overflow-hidden bg-page text-ink">
+ return <div ref={frame} style={height?{height}:undefined} className="flex h-[calc(100dvh-9rem)] min-h-[240px] min-w-0 max-w-full flex-col overflow-hidden bg-page text-ink">
   <header className="flex shrink-0 items-center gap-3 border-b border-line bg-page px-3 py-3 sm:px-5">
    {selected&&<button onClick={()=>navigate('organization_home/module/HRM')} aria-label="HR home" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line"><ArrowLeft className="h-5 w-5"/></button>}
    <div className="min-w-0 flex-1"><div className="text-xs font-semibold text-brand">HUMAN RESOURCES {sectionCode?'· '+sectionCode:''}</div><h1 className="truncate text-lg font-bold">{selected?.[1]||'HR Workspace'}</h1></div>
@@ -111,8 +115,8 @@ export default function HrShell({sectionCode,setup=[]}:{sectionCode?:string;setu
        <RichTable id="hr-employees-v3" title="Employees" columns={personColumns} rows={directory} rowKey={r=>r.uid} onRowClick={employee=>navigate("organization_home/hr/HR02/employee/"+employee.uid)} allowExport={false} height={maximised?"h-[calc(100dvh-15rem)]":"h-[48dvh]"} empty="No employee records at your authorized site." rowClassName={()=>'min-h-[4.5rem]'}/>
        {menu&&<Sheet title="Employees" onClose={()=>setMenu(false)}>
          <div className="grid grid-cols-2 gap-2">
-           <div className="rounded-xl bg-page p-3"><p className="text-xs text-muted">Employees with role skills</p><p className="mt-1 text-xl font-bold">{withFit.length}/{directory.length}</p></div>
-           <div className="rounded-xl bg-page p-3"><p className="text-xs text-muted">Average confirmed fit</p><p className="mt-1 text-xl font-bold text-brand">{avg}</p></div>
+           <DashboardMetric label="Employees with role skills" value={withFit.length+'/'+directory.length}/>
+           <DashboardMetric label="Average confirmed fit" value={avg}/>
          </div>
          {admin.setup?<>
            <p className="text-xs text-muted">Employees get a sign-in account and an employee number ({admin.setup.format.replace(/0/g,'n')}).</p>
@@ -126,7 +130,7 @@ export default function HrShell({sectionCode,setup=[]}:{sectionCode?:string;setu
    })()}
    {show('HR04')&&nodes&&<HrStructureExplorer nodes={nodes}/>}
    {show('HR05')&&roles&&<HrRoleExplorer roles={roles}/>}
-   {show('HR08')&&<><div className="grid grid-cols-2 gap-3">{[['Registered roles',roles?.length],['Organization units',nodes?.length],['Authorized site employees',directory?.length],['Manager team',team?.length]].map(([k,v])=><div key={String(k)} className="rounded-xl border border-line bg-panel p-4"><div className="text-xs text-muted">{k}</div><div className="mt-2 text-2xl font-bold">{v??'—'}</div></div>)}</div>{team&&<Panel title="My management hierarchy"><RichTable id="hr-team-v2" columns={personColumns} rows={team} rowKey={r=>r.uid} onRowClick={employee=>navigate("organization_home/hr/HR08/employee/"+employee.uid)} allowExport={false} height="h-[40dvh]"/></Panel>}</>}
+   {show('HR08')&&<><div className="grid grid-cols-2 gap-3">{[['Registered roles',roles?.length],['Organization units',nodes?.length],['Authorized site employees',directory?.length],['Manager team',team?.length]].map(([k,v])=><DashboardMetric key={String(k)} label={String(k)} value={String(v??'—')}/>)}</div>{team&&<Panel title="My management hierarchy"><RichTable id="hr-team-v2" columns={personColumns} rows={team} rowKey={r=>r.uid} onRowClick={employee=>navigate("organization_home/hr/HR08/employee/"+employee.uid)} allowExport={false} height="h-[40dvh]"/></Panel>}</>}
    {show('HR10')&&<HrLeavePanel employeeUid={firebaseAuth.currentUser?.uid||''} showInbox />}
    {show('HR13')&&<HrSkillsWorkspace ownUid={firebaseAuth.currentUser?.uid||''} />}
    {sectionCode==='HR07'&&<HrJobGrades/>}
