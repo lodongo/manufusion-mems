@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import SelectionSheet, { type SelectionOption } from './SelectionSheet';
+import { canEnhanceSingleSelect, confirmableOption } from '../lib/selectionPolicy';
 
 type Target = { select: HTMLSelectElement; title: string; options: SelectionOption[]; value: string; revision: number };
 
@@ -14,7 +15,7 @@ function titleOf(select: HTMLSelectElement): string {
     return (select.getAttribute('aria-label') || select.labels?.[0]?.textContent || 'Choose option').trim().slice(0,100);
 }
 function eligible(select: HTMLSelectElement) {
-    return select.isConnected && !select.matches(':disabled') && !select.multiple && select.size<=1 && !select.hasAttribute('data-native-select');
+    return canEnhanceSingleSelect({connected:select.isConnected,disabled:select.matches(':disabled'),multiple:select.multiple,size:select.size,native:select.hasAttribute('data-native-select')});
 }
 
 /** Adopt the same staged selector for native single-choice fields; native list and multiple selections remain untouched. */
@@ -27,7 +28,7 @@ export default function GlobalSelectEnhancer() {
             if(!(element instanceof Element))return;
             const select=element.closest('select');
             if(!(select instanceof HTMLSelectElement)||!eligible(select))return;
-            if(event instanceof PointerEvent && (event.button!==0 || !event.isPrimary))return;
+            if(typeof PointerEvent!=='undefined' && event instanceof PointerEvent && (event.button!==0 || !event.isPrimary))return;
             event.preventDefault();event.stopPropagation();
             select.focus({preventScroll:true});
             setTarget({select,title:titleOf(select),options:optionsOf(select),value:select.value,revision:++revision});
@@ -47,7 +48,7 @@ export default function GlobalSelectEnhancer() {
         const select=target.select;
         if(!eligible(select)){setTarget(null);return;}
         const live=optionsOf(select);
-        if(select.value!==target.value || !live.some(o=>o.value===value&&!o.disabled)){
+        if(select.value!==target.value || !confirmableOption(live,value)){
             setTarget({...target,options:live,value:select.value,revision:target.revision+1});return;
         }
         const nativeSetter=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value')?.set;
