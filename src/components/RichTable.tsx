@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDown, ArrowUp, ArrowUpDown, BookmarkPlus, ChevronDown, ChevronRight, ChevronUp, Columns3, Download, Eye, EyeOff, Filter, Layers, MoreVertical, Plus, RotateCcw, Search, Sigma, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, BookmarkPlus, ChevronDown, ChevronRight, ChevronUp, Columns3, Download, Eye, EyeOff, Filter, Layers, Menu, Pin, PinOff, Plus, RotateCcw, Search, Sigma, Trash2, X } from 'lucide-react';
 import { FUNCTIONS, FormulaError, QUICK, evaluate, parseFormula, toNumber } from '../lib/tableFormula';
 import { MAX_GROUP_LEVELS, aggregate, allPaths, buildGroups, detectValueColumns, flatten, fmtNumber, type Agg, type FlatItem } from '../lib/tableGroups';
 import { buildXlsx, downloadBlob, type Cell } from '../lib/xlsx';
 import { firebaseAuth } from '../firebase';
 import { callBackend } from '../lib/backend';
 import { flush, track } from '../lib/audit';
+import { cycleTableSort, normalizeTableSorts, normalizeColumnWidths, normalizePinnedColumn, orderPinnedColumn, MAX_TABLE_SORTS, MIN_COLUMN_WIDTH, MAX_COLUMN_WIDTH, MAX_PIN_WIDTH, type TableSort } from '../lib/tableLayout';
 
 // Rich data table used everywhere MEMS shows records:
 // global search, criteria filters, sortable columns, show/hide/reorder columns, group by up to four levels with sum,
@@ -47,7 +48,10 @@ interface Formula {
 interface View {
     order: string[];
     hidden: string[];
-    sort: { col: string; dir: 'asc' | 'desc' } | null;
+    sort: TableSort | null;
+    sorts?: TableSort[];
+    widths?: Record<string, number>;
+    pinned?: string | null;
     criteria: Criterion[];
     /** Group-by columns, outermost first (up to four). */
     groupBy?: string[];
@@ -231,7 +235,7 @@ export default function RichTable<T>({
     // One menu button for everything (screen choices and table tools), on phones and on larger screens.
     const unified = !!menuTop;
     const canSync = !!firebaseAuth.currentUser && /^organization_(home|admin)\/[A-Za-z0-9_/-]{1,145}$/.test(route);
-    const defaults = useMemo<View>(() => ({ order: columns.map((c) => c.key), hidden: columns.filter((c) => c.hidden).map((c) => c.key), sort: null, criteria: [], groupBy: [], valueCols: null, formulas: [] }), [columns]);
+    const defaults = useMemo<View>(() => ({ order: columns.map((c) => c.key), hidden: columns.filter((c) => c.hidden).map((c) => c.key), sort: null, criteria: [], groupBy: [], valueCols: null, formulas: [], widths: {}, pinned: null }), [columns]);
     const [view, setView] = useState<View>(() => {
         const saved = store.get<View | null>(`${storeKey}.current`, null);
         return saved ? { ...defaults, ...saved } : defaults;
@@ -244,7 +248,7 @@ export default function RichTable<T>({
     const [templateName, setTemplateName] = useState('');
     const [templateError, setTemplateError] = useState('');
     const [search, setSearch] = useState('');
-    const [panel, setPanel] = useState<'' | 'filters' | 'columns' | 'templates' | 'group' | 'formulas'>('');
+    const [panel, setPanel] = useState<'' | 'filters' | 'columns' | 'templates' | 'group' | 'formulas' | 'sort'>('');
     const [toolsOpenLocal, setToolsOpenLocal] = useState(false);
     const mobileToolsOpen = menuOpen ?? toolsOpenLocal;
     const setMobileToolsOpen = (open: boolean) => {
@@ -293,7 +297,23 @@ export default function RichTable<T>({
         const known = view.order.filter((k) => byKey.has(k));
         return [...known, ...allColumns.map((c) => c.key).filter((k) => !known.includes(k))];
     }, [view.order, byKey, allColumns]);
-    const visible = useMemo(() => order.filter((k) => !view.hidden.includes(k)).map((k) => byKey.get(k) as Column<T>), [order, view.hidden, byKey]);
+    const sorts = useMemo(()=>normalizeTableSorts(view.sorts,view.sort).filter(s=>byKey.has(s.col)),[view.sorts,view.sort,byKey]);
+    const widths = useMemo(()=>normalizeColumnWidths(view.widths),[view.widths]);
+    const available = useMemo(()=>order.filter(k=>!view.hidden.includes(k)),[order,view.hidden]);
+    const pin = normalizePinnedColumn(view.pinned);
+    const pinned = pin && available.length > 1 && available.includes(pin) ? pin : null;
+    const visible = useMemo(()=>orderPinnedColumn(available,pinned).map(k=>byKey.get(k) as Column<T>),[available,pinned,byKey]);
+    const columnStyle = (key: string): CSSProperties => {
+        const fixed = key===pinned ? Math.min(widths[key] ?? 160,MAX_PIN_WIDTH) : widths[key];
+        return { ...(fixed ? {width:fixed,minWidth:fixed,maxWidth:fixed} : {}), ...(key===pinned?{position:'sticky',left:0}: {}) };
+    };
+    const pinClass = (key: string, kind: 'head'|'row'|'total'|'group') => key!==pinned?'':kind==='head'||kind==='total'?' !z-20 bg-panel border-r border-line':kind==='group'?' z-[5] bg-page border-r border-line':' z-[5] bg-panel border-r border-line';
+    const setSorts = (next: TableSort[])=>setView(v=>({...v,sorts:next,sort:next[0]??null}));
+    const setWidth = (key:string,width:number|null)=>setView(v=>{
+        const next={...normalizeColumnWidths(v.widths)};
+        if(width===null) delete next[key]; else next[key]=Math.max(MIN_COLUMN_WIDTH,Math.min(MAX_COLUMN_WIDTH,Math.round(width)));
+        return {...v,widths:next};
+    });
 
     useEffect(() => store.set(`${storeKey}.current`, view), [storeKey, view]);
     useEffect(() => {
@@ -322,7 +342,7 @@ export default function RichTable<T>({
     useEffect(() => {
         setLimit(PAGE);
         scroller.current?.scrollTo({ top: 0 });
-    }, [search, view.criteria, view.sort, view.groupBy, rows]);
+    }, [search, view.criteria, view.sort, view.sorts, view.groupBy, rows]);
     useEffect(() => setExpanded(new Set()), [view.groupBy]);
 
     const filtered = useMemo(() => {
@@ -336,19 +356,21 @@ export default function RichTable<T>({
             }
             return true;
         });
-        if (view.sort) {
-            const col = byKey.get(view.sort.col);
-            if (col) {
-                const dir = view.sort.dir === 'asc' ? 1 : -1;
-                out = [...out].sort((a, b) => {
-                    const x = toComparable(col.value(a), col.type);
-                    const y = toComparable(col.value(b), col.type);
-                    return x < y ? -dir : x > y ? dir : 0;
-                });
-            }
+        if (sorts.length) {
+            out = [...out].sort((a,b)=>{
+                for(const sort of sorts){
+                    const col=byKey.get(sort.col);
+                    if(!col) continue;
+                    const x=toComparable(col.value(a),col.type),y=toComparable(col.value(b),col.type);
+                    const dir=sort.dir==='asc'?1:-1;
+                    if(x<y) return -dir;
+                    if(x>y) return dir;
+                }
+                return 0;
+            });
         }
         return out;
-    }, [rows, search, view.criteria, view.sort, byKey, visible]);
+    }, [rows, search, view.criteria, sorts, byKey, visible]);
 
     // Value columns (summed and averaged) and groups.
     const getValue = (key: string, r: T) => byKey.get(key)?.value(r);
@@ -372,11 +394,7 @@ export default function RichTable<T>({
             return next;
         });
 
-    const toggleSort = (key: string) =>
-        setView((v) => ({
-            ...v,
-            sort: v.sort?.col !== key ? { col: key, dir: 'asc' } : v.sort.dir === 'asc' ? { col: key, dir: 'desc' } : null,
-        }));
+    const toggleSort = (key: string, append=false) => setSorts(cycleTableSort(sorts,key,append));
 
     const move = (key: string, delta: number) =>
         setView((v) => {
@@ -396,6 +414,7 @@ export default function RichTable<T>({
         });
 
     const exportExcel = () => {
+        if (!allowExport || !filtered.length) return;
         const header = visible.map((c) => c.label);
         const cellOf = (c: Column<T>, r: T): Cell => c.value(r) ?? '';
         const aggRow = (label: string, values: Record<string, Agg>): Cell[] => visible.map((c, i) => (valueKeys.includes(c.key) ? values[c.key]?.sum ?? '' : i === 0 ? label : ''));
@@ -428,7 +447,10 @@ export default function RichTable<T>({
                 view: {
                     order: template.order,
                     hidden: template.hidden,
-                    sort: template.sort,
+                    sort: normalizeTableSorts(template.sorts,template.sort)[0] ?? null,
+                    sorts: normalizeTableSorts(template.sorts,template.sort),
+                    widths: {...normalizeColumnWidths(template.widths)},
+                    pinned: normalizePinnedColumn(template.pinned),
                     criteria: template.criteria,
                     groupBy: template.groupBy ?? [],
                     valueCols: template.valueCols ?? null,
@@ -504,6 +526,7 @@ export default function RichTable<T>({
     }, [mobileToolsOpen, mobileSnapshot]);
     const mobileActions = [
     { key:'filters', label:'Filters', Icon:Filter },
+    { key:'sort', label:'Sort', Icon:ArrowUpDown },
     { key:'group', label:'Group by', Icon:Layers },
     { key:'formulas', label:'Formula columns', Icon:Sigma },
     { key:'columns', label:'Columns', Icon:Columns3 },
@@ -511,6 +534,16 @@ export default function RichTable<T>({
 ] as const;
     const activeAction = mobileActions.find(action => action.key === panel);
     const panelContent = <>
+                {panel === 'sort' && <div className='space-y-2 rounded-xl border border-line bg-page p-2'>
+                    <div className='flex items-center justify-between gap-2'><p className='text-xs text-soft'>Sort in priority order (up to {MAX_TABLE_SORTS}).</p><button type='button' className='min-h-11 text-xs text-brand' onClick={()=>setSorts([])}>Clear sort</button></div>
+                    {sorts.map((sort,i)=><div key={sort.col} className='flex items-center gap-1 border-b border-line pb-1'>
+                        <span className='min-w-0 flex-1 text-sm'>{i+1}. {byKey.get(sort.col)?.label}</span>
+                        <button type='button' className='min-h-11 rounded-lg px-2 text-xs text-brand' onClick={()=>setSorts(sorts.map(s=>s.col===sort.col?{...s,dir:s.dir==='asc'?'desc':'asc'}:s))}>{sort.dir==='asc'?'Ascending':'Descending'}</button>
+                        <button type='button' aria-label={'Move sort up '+sort.col} disabled={!i} className='h-11 w-9 disabled:opacity-30' onClick={()=>{const next=[...sorts];[next[i-1],next[i]]=[next[i],next[i-1]];setSorts(next);}}><ChevronUp className='mx-auto h-4 w-4'/></button>
+                        <button type='button' aria-label={'Remove sort '+sort.col} className='h-11 w-9' onClick={()=>setSorts(sorts.filter(s=>s.col!==sort.col))}><X className='mx-auto h-4 w-4'/></button>
+                    </div>)}
+                    {sorts.length<MAX_TABLE_SORTS&&<label className='block text-xs text-soft'>Add sort column<select aria-label='Add sort column' value='' onChange={e=>{if(e.target.value)setSorts([...sorts,{col:e.target.value,dir:'asc'}]);}} className='mt-1 h-11 w-full rounded-lg border border-line bg-panel px-2 text-sm text-ink'><option value=''>Choose column…</option>{order.filter(k=>!sorts.some(s=>s.col===k)).map(k=><option key={k} value={k}>{byKey.get(k)?.label}</option>)}</select></label>}
+                </div>}
                 {panel === 'filters' && (
                     <FiltersPanel
                         columns={order.map((k) => byKey.get(k) as Column<T>)}
@@ -543,7 +576,9 @@ export default function RichTable<T>({
                                     hidden: v.hidden.filter((k) => !removed.includes(k)),
                                     groupBy: (v.groupBy ?? []).filter((k) => !removed.includes(k)),
                                     criteria: v.criteria.filter((c) => !removed.includes(c.col)),
-                                    sort: v.sort && removed.includes(v.sort.col) ? null : v.sort,
+                                    sorts: normalizeTableSorts(v.sorts,v.sort).filter(s=>!removed.includes(s.col)),
+                                    sort: normalizeTableSorts(v.sorts,v.sort).filter(s=>!removed.includes(s.col))[0]??null,
+                                    pinned: v.pinned && removed.includes(v.pinned)?null:v.pinned,
                                 };
                             })
                         }
@@ -552,7 +587,7 @@ export default function RichTable<T>({
                 {panel === 'columns' && (
                     <div className='max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-slate-800 bg-slate-950 p-2'>
                         <div className='mb-1 flex items-center justify-between px-1'>
-                            <p className='text-xs text-slate-400'>Tap the eye to add or remove a column. Arrows move it.</p>
+                            <p className='text-xs text-slate-400'>Show, hide, move, set width or freeze one column.</p>
                             <button type='button' onClick={() => setView((v) => ({ ...defaults, formulas: v.formulas, groupBy: v.groupBy, valueCols: v.valueCols }))} className='flex min-h-11 items-center gap-1 text-xs text-emerald-300'>
                                 <RotateCcw className='h-3 w-3' />
                                 Reset
@@ -563,7 +598,7 @@ export default function RichTable<T>({
                                 const c = byKey.get(k) as Column<T>;
                                 const hidden = view.hidden.includes(k);
                                 return (
-                                    <li key={k} className='flex items-center gap-2 py-1.5'>
+                                    <li key={k} className='py-1.5'><div className='flex items-center gap-2'>
                                         <button type='button' aria-label={hidden ? `Add ${c.label}` : `Remove ${c.label}`} onClick={() => toggleHidden(k)} className='flex h-11 w-11 items-center justify-center rounded-lg text-slate-300'>
                                             {hidden ? <EyeOff className='h-4 w-4 text-slate-600' /> : <Eye className='h-4 w-4 text-emerald-400' />}
                                         </button>
@@ -574,7 +609,12 @@ export default function RichTable<T>({
                                         <button type='button' aria-label={`Move ${c.label} down`} disabled={i === order.length - 1} onClick={() => move(k, 1)} className='flex h-11 w-11 items-center justify-center rounded-lg text-slate-300 disabled:opacity-30'>
                                             <ChevronDown className='h-4 w-4' />
                                         </button>
-                                    </li>
+                                    </div>
+                                    <div className='flex flex-wrap items-center gap-2 pl-2 text-xs'>
+                                        <label className='flex items-center gap-2 text-soft'>Width (px)<input type='number' aria-label={'Width of '+c.label} min={MIN_COLUMN_WIDTH} max={MAX_COLUMN_WIDTH} step={8} value={widths[k]??''} placeholder='Auto' onChange={e=>setWidth(k,e.target.value===''?null:Number(e.target.value))} className='h-11 w-24 rounded-lg border border-line bg-panel px-2 text-ink'/></label>
+                                        <button type='button' className='min-h-11 px-2 text-brand' onClick={()=>setWidth(k,null)}>Auto</button>
+                                        <button type='button' aria-pressed={pin===k} disabled={hidden||available.length<2} onClick={()=>setView(v=>({...v,pinned:v.pinned===k?null:k}))} className='flex min-h-11 items-center gap-1 rounded-lg px-2 text-brand disabled:opacity-40'>{pin===k?<PinOff className='h-4 w-4'/>:<Pin className='h-4 w-4'/>}{pin===k?'Unfreeze':'Freeze'}</button>
+                                    </div></li>
                                 );
                             })}
                         </ul>
@@ -618,7 +658,7 @@ export default function RichTable<T>({
                                         <button
                                             type='button'
                                             onClick={() => {
-                                                setView({ order: t.order, hidden: t.hidden, sort: t.sort, criteria: t.criteria, groupBy: t.groupBy ?? [], valueCols: t.valueCols ?? null, formulas: t.formulas ?? [] });
+                                                setView({ ...defaults, order: t.order, hidden: t.hidden, sort: t.sort, sorts:t.sorts, widths:t.widths??{},pinned:t.pinned??null, criteria: t.criteria, groupBy: t.groupBy ?? [], valueCols: t.valueCols ?? null, formulas: t.formulas ?? [] });
                                                 setPanel('');
                                             }}
                                             className='min-w-0 flex-1 truncate rounded-lg px-2 py-1.5 text-left text-sm text-white active:bg-slate-800'
@@ -702,8 +742,8 @@ export default function RichTable<T>({
                         <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500' />
                         <input
                             type='search'
-                            aria-label='Search all columns'
-                            placeholder='Search everything'
+                            aria-label='Search visible columns'
+                            placeholder='Search visible columns'
                             value={search}
                             maxLength={100}
                             onChange={(e) => setSearch(e.target.value)}
@@ -711,7 +751,7 @@ export default function RichTable<T>({
                         />
                         {!hideMenuButton && (
                         <button type='button' aria-expanded={mobileToolsOpen} aria-haspopup='dialog' aria-label={unified ? menuTitle : 'Table tools'} title={unified ? menuTitle : 'Table tools'} onClick={() => { setPanel(''); setMobileSnapshot(null); setMobileToolsOpen(true); }} className={`absolute right-1 top-1/2 flex h-9 w-10 -translate-y-1/2 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-white ${unified ? '' : 'sm:hidden'}`}>
-                            {unified ? <MoreVertical className='h-5 w-5'/> : <Columns3 className='h-5 w-5'/>}
+                            <Menu className='h-5 w-5'/>
                         </button>
                         )}
                     </div>
@@ -720,6 +760,7 @@ export default function RichTable<T>({
                         <Filter className='h-4 w-4' />
                         {view.criteria.length > 0 && <span className='absolute -right-1 -top-1 rounded-full bg-emerald-500 px-1.5 text-[11px] font-bold text-onbrand'>{view.criteria.length}</span>}
                     </button>
+                    <button type='button' aria-label='Sort' title='Multi-column sorting' onClick={()=>setPanel(panel==='sort'?'':'sort')} className={iconBtn(panel==='sort'||sorts.length>0)}><ArrowUpDown className='h-4 w-4'/></button>
                     <button type='button' aria-label='Group by' title='Group by up to four columns' onClick={() => setPanel(panel === 'group' ? '' : 'group')} className={iconBtn(panel === 'group' || groupBy.length > 0)}>
                         <Layers className='h-4 w-4' />
                         {groupBy.length > 0 && <span className='absolute -right-1 -top-1 rounded-full bg-emerald-500 px-1.5 text-[11px] font-bold text-onbrand'>{groupBy.length}</span>}
@@ -744,7 +785,7 @@ export default function RichTable<T>({
                         {title ? <span className='font-medium text-slate-300'>{title} · </span> : null}
                         {filtered.length === rows.length ? `${rows.length} ${rows.length === 1 ? 'row' : 'rows'}` : `${filtered.length} of ${rows.length} ${rows.length === 1 ? 'row' : 'rows'}`}
                         {groupBy.length ? ` · ${groups.length} groups` : ''}
-                        {view.sort ? ` · sorted by ${byKey.get(view.sort.col)?.label ?? ''} ${view.sort.dir === 'asc' ? '↑' : '↓'}` : ''}
+                        {sorts.length ? ` · sorted by ${sorts.map(s=>(byKey.get(s.col)?.label??s.col)+(s.dir==='asc'?' ↑':' ↓')).join(', ')}` : ''}
                     </p>
                     {actions && <div className='flex shrink-0 items-center gap-2'>{actions}</div>}
                 </div>
@@ -761,10 +802,10 @@ export default function RichTable<T>({
                         <thead>
                             <tr>
                                 {visible.map((c) => (
-                                    <th key={c.key} scope='col' className='sticky top-0 z-10 border-b border-slate-800 bg-slate-900 px-3 py-2 text-left font-medium text-slate-400'>
-                                        <button type='button' onClick={() => toggleSort(c.key)} className='flex min-h-11 items-center gap-1 whitespace-nowrap text-xs uppercase tracking-wide'>
+                                    <th key={c.key} scope='col' aria-sort={sorts[0]?.col===c.key?(sorts[0].dir==='asc'?'ascending':'descending'):undefined} style={columnStyle(c.key)} className={'sticky top-0 z-10 border-b border-line bg-panel px-3 py-2 text-left font-medium text-muted'+pinClass(c.key,'head')}>
+                                        <button type='button' onClick={e => toggleSort(c.key,e.shiftKey)} title='Sort; Shift+click to add a sort column' className='flex min-h-11 max-w-full items-center gap-1 text-xs uppercase tracking-wide'>
                                             {c.label}
-                                            {view.sort?.col === c.key ? view.sort.dir === 'asc' ? <ArrowUp className='h-3 w-3 text-emerald-400' /> : <ArrowDown className='h-3 w-3 text-emerald-400' /> : <ArrowUpDown className='h-3 w-3 opacity-40' />}
+                                            {sorts.some(s=>s.col===c.key) ? <><span className='text-brand'>{sorts.findIndex(s=>s.col===c.key)+1}</span>{sorts.find(s=>s.col===c.key)?.dir==='asc'?<ArrowUp className='h-3 w-3 shrink-0 text-brand'/>:<ArrowDown className='h-3 w-3 shrink-0 text-brand'/>}</>:<ArrowUpDown className='h-3 w-3 shrink-0 opacity-40'/>}
                                         </button>
                                     </th>
                                 ))}
@@ -778,7 +819,7 @@ export default function RichTable<T>({
                                     return (
                                         <tr key={`g${g.path}`} onClick={() => toggleGroup(g.path)} className='cursor-pointer bg-slate-800/40 active:bg-slate-800'>
                                             {visible.map((c, i) => (
-                                                <td key={c.key} className={`border-b border-slate-800 px-3 py-2 align-top ${valueKeys.includes(c.key) ? 'text-right' : ''}`}>
+                                                <td key={c.key} style={columnStyle(c.key)} className={`border-b border-line px-3 py-2 align-top ${valueKeys.includes(c.key) ? 'text-right' : ''}${pinClass(c.key,'group')}`}>
                                                     {i === 0 && (
                                                         <button type='button' aria-expanded={open} aria-label={`${open ? 'Collapse' : 'Expand'} ${g.value}`} onClick={(e) => { e.stopPropagation(); toggleGroup(g.path); }} className='flex min-h-11 items-center gap-1 whitespace-nowrap text-left font-semibold text-white' style={{ paddingLeft: `${g.level * 1}rem` }}>
                                                             {open ? <ChevronDown className='h-4 w-4 shrink-0 text-emerald-400' /> : <ChevronRight className='h-4 w-4 shrink-0 text-emerald-400' />}
@@ -795,9 +836,9 @@ export default function RichTable<T>({
                                 }
                                 const r = it.row;
                                 return (
-                                    <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={`${onRowClick ? 'cursor-pointer active:bg-slate-800 hover:bg-slate-800/50' : ''} ${rowClassName?.(r) ?? ''}`}>
+                                    <tr key={rowKey(r)} tabIndex={onRowClick?0:undefined} onKeyDown={onRowClick?e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onRowClick(r);}}:undefined} onClick={onRowClick ? () => onRowClick(r) : undefined} className={`${onRowClick ? 'cursor-pointer active:bg-slate-800 hover:bg-slate-800/50' : ''} ${rowClassName?.(r) ?? ''}`}>
                                         {visible.map((c, i) => (
-                                            <td key={c.key} style={i === 0 && it.level ? { paddingLeft: `${0.75 + it.level * 1}rem` } : undefined} className={`max-w-[22rem] border-b border-slate-800/70 px-3 py-2 align-top text-slate-200 ${c.type === 'number' || valueKeys.includes(c.key) ? 'text-right tabular-nums' : ''} ${c.className ?? ''}`}>
+                                            <td key={c.key} style={{...columnStyle(c.key),...(i === 0 && it.level ? { paddingLeft: `${0.75 + it.level * 1}rem` } : {})}} className={`max-w-[22rem] border-b border-line/70 px-3 py-2 align-top text-soft ${c.type === 'number' || valueKeys.includes(c.key) ? 'text-right tabular-nums' : ''} ${c.className ?? ''}${pinClass(c.key,'row')}`}>
                                                 {c.render ? c.render(r) : <span className='line-clamp-2'>{String(c.value(r) ?? '')}</span>}
                                             </td>
                                         ))}
@@ -809,8 +850,8 @@ export default function RichTable<T>({
                             <tfoot>
                                 <tr>
                                     {visible.map((c, i) => (
-                                        <td key={c.key} className={`sticky bottom-0 z-10 border-t border-slate-700 bg-slate-900 px-3 py-2 align-top ${valueKeys.includes(c.key) ? 'text-right' : ''}`}>
-                                            {i === 0 && <span className='block whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-300'>Total · {totals.rows} {totals.rows === 1 ? 'row' : 'rows'}</span>}
+                                        <td key={c.key} style={columnStyle(c.key)} className={`sticky bottom-0 z-10 border-t border-line bg-panel px-3 py-2 align-top ${valueKeys.includes(c.key) ? 'text-right' : ''}${pinClass(c.key,'total')}`}>
+                                            {i === 0 && <span className='block whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-300'>Filtered total · {totals.rows} {totals.rows === 1 ? 'row' : 'rows'}</span>}
                                             {valueKeys.includes(c.key) && <AggCell agg={totals.values[c.key]} strong />}
                                         </td>
                                     ))}
