@@ -301,7 +301,8 @@ export default function RichTable<T>({
     const widths = useMemo(()=>normalizeColumnWidths(view.widths),[view.widths]);
     const available = useMemo(()=>order.filter(k=>!view.hidden.includes(k)),[order,view.hidden]);
     const pin = normalizePinnedColumn(view.pinned);
-    const pinned = pin && available.length > 1 && available.includes(pin) ? pin : null;
+    // Custom row backgrounds need a separate sticky-cell treatment; preserve them for now.
+    const pinned = !rowClassName && pin && available.length > 1 && available.includes(pin) ? pin : null;
     const visible = useMemo(()=>orderPinnedColumn(available,pinned).map(k=>byKey.get(k) as Column<T>),[available,pinned,byKey]);
     const columnStyle = (key: string): CSSProperties => {
         const fixed = key===pinned ? Math.min(widths[key] ?? 160,MAX_PIN_WIDTH) : widths[key];
@@ -311,7 +312,7 @@ export default function RichTable<T>({
     const setSorts = (next: TableSort[])=>setView(v=>({...v,sorts:next,sort:next[0]??null}));
     const setWidth = (key:string,width:number|null)=>setView(v=>{
         const next={...normalizeColumnWidths(v.widths)};
-        if(width===null) delete next[key]; else next[key]=Math.max(MIN_COLUMN_WIDTH,Math.min(MAX_COLUMN_WIDTH,Math.round(width)));
+        if(width===null) delete next[key]; else if(Number.isFinite(width)) next[key]=Math.max(MIN_COLUMN_WIDTH,Math.min(MAX_COLUMN_WIDTH,Math.round(width)));
         return {...v,widths:next};
     });
 
@@ -410,7 +411,7 @@ export default function RichTable<T>({
         setView((v) => {
             const isHidden = v.hidden.includes(key);
             if (!isHidden && order.length - v.hidden.length <= 1) return v;
-            return { ...v, hidden: isHidden ? v.hidden.filter((k) => k !== key) : [...v.hidden, key] };
+            return { ...v, hidden: isHidden ? v.hidden.filter((k) => k !== key) : [...v.hidden, key], pinned: !isHidden && v.pinned===key?null:v.pinned };
         });
 
     const exportExcel = () => {
@@ -587,7 +588,7 @@ export default function RichTable<T>({
                 {panel === 'columns' && (
                     <div className='max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-slate-800 bg-slate-950 p-2'>
                         <div className='mb-1 flex items-center justify-between px-1'>
-                            <p className='text-xs text-slate-400'>Show, hide, move, set width or freeze one column.</p>
+                            <p className='text-xs text-slate-400'>Show, hide, move, set width or freeze one column. {rowClassName?'Freezing is disabled to preserve custom row colors.':''}</p>
                             <button type='button' onClick={() => setView((v) => ({ ...defaults, formulas: v.formulas, groupBy: v.groupBy, valueCols: v.valueCols }))} className='flex min-h-11 items-center gap-1 text-xs text-emerald-300'>
                                 <RotateCcw className='h-3 w-3' />
                                 Reset
@@ -611,9 +612,9 @@ export default function RichTable<T>({
                                         </button>
                                     </div>
                                     <div className='flex flex-wrap items-center gap-2 pl-2 text-xs'>
-                                        <label className='flex items-center gap-2 text-soft'>Width (px)<input type='number' aria-label={'Width of '+c.label} min={MIN_COLUMN_WIDTH} max={MAX_COLUMN_WIDTH} step={8} value={widths[k]??''} placeholder='Auto' onChange={e=>setWidth(k,e.target.value===''?null:Number(e.target.value))} className='h-11 w-24 rounded-lg border border-line bg-panel px-2 text-ink'/></label>
+                                        <label className='flex items-center gap-2 text-soft'>Width (px)<input type='number' aria-label={'Width of '+c.label} min={MIN_COLUMN_WIDTH} max={MAX_COLUMN_WIDTH} step={8} key={k+'-'+(widths[k]??'auto')} defaultValue={widths[k]??''} placeholder='Auto' onBlur={e=>{const n=e.target.value;setWidth(k,n===''?null:Number(n));}} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}}} className='h-11 w-24 rounded-lg border border-line bg-panel px-2 text-ink'/></label>
                                         <button type='button' className='min-h-11 px-2 text-brand' onClick={()=>setWidth(k,null)}>Auto</button>
-                                        <button type='button' aria-pressed={pin===k} disabled={hidden||available.length<2} onClick={()=>setView(v=>({...v,pinned:v.pinned===k?null:k}))} className='flex min-h-11 items-center gap-1 rounded-lg px-2 text-brand disabled:opacity-40'>{pin===k?<PinOff className='h-4 w-4'/>:<Pin className='h-4 w-4'/>}{pin===k?'Unfreeze':'Freeze'}</button>
+                                        <button type='button' aria-pressed={pin===k} disabled={!!rowClassName||hidden||available.length<2} title={rowClassName?'Freezing is unavailable on tables with custom row colors':undefined} onClick={()=>setView(v=>({...v,pinned:v.pinned===k?null:k}))} className='flex min-h-11 items-center gap-1 rounded-lg px-2 text-brand disabled:opacity-40'>{pin===k?<PinOff className='h-4 w-4'/>:<Pin className='h-4 w-4'/>}{pin===k?'Unfreeze':'Freeze'}</button>
                                     </div></li>
                                 );
                             })}
@@ -836,7 +837,7 @@ export default function RichTable<T>({
                                 }
                                 const r = it.row;
                                 return (
-                                    <tr key={rowKey(r)} tabIndex={onRowClick?0:undefined} onKeyDown={onRowClick?e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onRowClick(r);}}:undefined} onClick={onRowClick ? () => onRowClick(r) : undefined} className={`${onRowClick ? 'cursor-pointer active:bg-slate-800 hover:bg-slate-800/50' : ''} ${rowClassName?.(r) ?? ''}`}>
+                                    <tr key={rowKey(r)} tabIndex={onRowClick?0:undefined} onKeyDown={onRowClick?e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onRowClick(r);}}:undefined} onClick={onRowClick ? () => onRowClick(r) : undefined} className={`${onRowClick ? 'cursor-pointer active:bg-slate-800 hover:bg-slate-800/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand' : ''} ${rowClassName?.(r) ?? ''}`}>
                                         {visible.map((c, i) => (
                                             <td key={c.key} style={{...columnStyle(c.key),...(i === 0 && it.level ? { paddingLeft: `${0.75 + it.level * 1}rem` } : {})}} className={`max-w-[22rem] border-b border-line/70 px-3 py-2 align-top text-soft ${c.type === 'number' || valueKeys.includes(c.key) ? 'text-right tabular-nums' : ''} ${c.className ?? ''}${pinClass(c.key,'row')}`}>
                                                 {c.render ? c.render(r) : <span className='line-clamp-2'>{String(c.value(r) ?? '')}</span>}
