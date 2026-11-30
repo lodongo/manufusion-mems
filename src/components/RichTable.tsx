@@ -1,4 +1,4 @@
-import { sortByCachedKeys, type SortKey } from '../lib/tablePerformance';
+import { sortTableRows, type SortKey } from '../lib/tablePerformance';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useModalLifecycle } from './useModalLifecycle';
@@ -418,12 +418,12 @@ export default function RichTable<T>({
         if(sorts.length){
             const keys=sorts.flatMap((sort):SortKey<T>[]=>{
                 const col=byKey.get(sort.col);
-                return col?[{read:r=>toComparable(col.value(r),col.type),direction:sort.dir==='asc'?1:-1}]:[];
+                return col?[{read:r=>toComparable(col.value(r),col.type),direction:sort.dir==='asc'?1:-1,expensive:col.type==='date'||(view.formulas??[]).some(f=>f.key===col.key)}]:[];
             });
-            out=sortByCachedKeys(out,keys);
+            out=sortTableRows(out,keys);
         }
         return out;
-    }, [rows, search, view.criteria, sorts, byKey, visible]);
+    }, [rows, search, view.criteria, view.formulas, sorts, byKey, visible]);
 
     // Value columns (summed and averaged) and groups.
     const getValue = (key: string, r: T) => byKey.get(key)?.value(r);
