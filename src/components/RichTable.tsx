@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
+import { useModalLifecycle } from './useModalLifecycle';
+import { useCompactWorkspace } from './useWorkspaceLayout';
 import { ArrowDown, ArrowUp, ArrowUpDown, BookmarkPlus, ChevronDown, ChevronRight, ChevronUp, Columns3, Download, Eye, EyeOff, Filter, Layers, Menu, Pin, PinOff, Plus, RotateCcw, Search, Sigma, Trash2, X } from 'lucide-react';
 import { FUNCTIONS, FormulaError, QUICK, evaluate, parseFormula, toNumber } from '../lib/tableFormula';
 import { MAX_GROUP_LEVELS, aggregate, allPaths, buildGroups, detectValueColumns, flatten, fmtNumber, type Agg, type FlatItem } from '../lib/tableGroups';
@@ -259,6 +261,10 @@ export default function RichTable<T>({
     const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
     const [limit, setLimit] = useState(PAGE);
     const scroller = useRef<HTMLDivElement>(null);
+    const frame = useRef<HTMLDivElement>(null);
+    const toolsPanel = useRef<HTMLElement>(null);
+    const toolsClose = useRef<HTMLButtonElement>(null);
+    const compact = useCompactWorkspace(frame,760);
 
     // Formula columns: parsed once, evaluated per row against the base columns (never against other formulas).
     const baseByKey = useMemo(() => new Map(columns.map((c) => [c.key, c])), [columns]);
@@ -519,12 +525,10 @@ export default function RichTable<T>({
         setPanel('');
         setMobileSnapshot(null);
     };
-    useEffect(() => {
-        if (!mobileToolsOpen) return;
-        const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') closeMobile(true); };
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
-    }, [mobileToolsOpen, mobileSnapshot]);
+    const overlayZ=useModalLifecycle(mobileToolsOpen,toolsPanel,()=>closeMobile(true),toolsClose);
+    useEffect(()=>{
+        if(compact&&!unified&&!mobileToolsOpen)setPanel('');
+    },[compact,unified,mobileToolsOpen]);
     const mobileActions = [
     { key:'filters', label:'Filters', Icon:Filter },
     { key:'sort', label:'Sort', Icon:ArrowUpDown },
@@ -707,16 +711,16 @@ export default function RichTable<T>({
         `relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${active ? 'border-emerald-500 bg-emerald-500/10 text-emerald-300' : 'border-slate-700 text-slate-300'}`;
 
     return (
-        <div className={`flex ${height} min-h-[22rem] flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900`}>
+        <div ref={frame} className={`flex ${height} min-h-[16rem] min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border border-line bg-panel`}>
 
             {mobileToolsOpen && createPortal(
-                <div className={`fixed inset-0 z-[9999] flex items-end justify-center bg-black/70 ${unified ? '' : 'sm:hidden'}`} role='presentation'>
-                    <button type='button' aria-label='Close table tools' onClick={() => closeMobile(true)} className='absolute inset-0 cursor-default' />
-                    <section role='dialog' aria-modal='true' aria-label={activeAction ? activeAction.label : unified ? menuTitle : 'Table tools'} className='relative z-10 flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-slate-700 bg-slate-900 text-white shadow-2xl'>
+                <div style={{zIndex:overlayZ}} className='fixed inset-0 flex items-end justify-center bg-black/70 sm:items-center sm:p-4' role='presentation'>
+                    <button type='button' aria-label='Close table tools' tabIndex={-1} onClick={() => closeMobile(true)} className='absolute inset-0 cursor-default' />
+                    <section ref={toolsPanel} tabIndex={-1} role='dialog' aria-modal='true' aria-label={activeAction ? activeAction.label : unified ? menuTitle : 'Table tools'} className='relative z-10 flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-slate-700 bg-slate-900 text-white shadow-2xl sm:rounded-2xl'>
                         <div className='flex shrink-0 items-center gap-3 border-b border-slate-700 px-4 py-3'>
                             {activeAction && <button type='button' onClick={() => { setPanel(''); setMobileSnapshot(null); }} aria-label='Back to table tools' className='flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700'><ChevronRight className='h-5 w-5 rotate-180'/></button>}
                             <h2 className='min-w-0 flex-1 text-base font-semibold'>{activeAction?.label ?? (unified ? menuTitle : 'Table tools')}</h2>
-                            <button type='button' onClick={() => closeMobile(true)} aria-label='Close table tools' className='flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700'><X className='h-5 w-5'/></button>
+                            <button ref={toolsClose} type='button' onClick={() => closeMobile(true)} aria-label='Close table tools' className='flex h-11 w-11 items-center justify-center rounded-lg border border-slate-700'><X className='h-5 w-5'/></button>
                         </div>
                         <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain p-3'>
                             {!panel && menuTop && <div className='mb-3 border-b border-slate-700 pb-3'>{menuTop(() => closeMobile(false))}</div>}
@@ -748,15 +752,15 @@ export default function RichTable<T>({
                             value={search}
                             maxLength={100}
                             onChange={(e) => setSearch(e.target.value)}
-                            className={`h-11 w-full rounded-xl border border-slate-700 bg-slate-950 pl-9 ${hideMenuButton ? 'pr-3' : 'pr-14'} text-base text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none sm:text-sm`}
+                            className={`h-11 w-full rounded-xl border border-slate-700 bg-slate-950 pl-9 ${hideMenuButton||(!compact&&!unified) ? 'pr-3' : 'pr-14'} text-base text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none sm:text-sm`}
                         />
-                        {!hideMenuButton && (
-                        <button type='button' aria-expanded={mobileToolsOpen} aria-haspopup='dialog' aria-label={unified ? menuTitle : 'Table tools'} title={unified ? menuTitle : 'Table tools'} onClick={() => { setPanel(''); setMobileSnapshot(null); setMobileToolsOpen(true); }} className={`absolute right-1 top-1/2 flex h-9 w-10 -translate-y-1/2 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-white ${unified ? '' : 'sm:hidden'}`}>
+                        {!hideMenuButton && (compact||unified) && (
+                        <button type='button' aria-expanded={mobileToolsOpen} aria-haspopup='dialog' aria-label={unified ? menuTitle : 'Table tools'} title={unified ? menuTitle : 'Table tools'} onClick={() => { setPanel(''); setMobileSnapshot(null); setMobileToolsOpen(true); }} className={`absolute right-1 top-1/2 flex h-9 w-10 -translate-y-1/2 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-white `}>
                             <Menu className='h-5 w-5'/>
                         </button>
                         )}
                     </div>
-                    {!unified && <div className='hidden items-center gap-2 sm:flex'>
+                    {!unified && !compact && <div className='flex shrink-0 items-center gap-1'>
                     <button type='button' aria-label='Filters' title='Filter by criteria' onClick={() => setPanel(panel === 'filters' ? '' : 'filters')} className={iconBtn(panel === 'filters' || view.criteria.length > 0)}>
                         <Filter className='h-4 w-4' />
                         {view.criteria.length > 0 && <span className='absolute -right-1 -top-1 rounded-full bg-emerald-500 px-1.5 text-[11px] font-bold text-onbrand'>{view.criteria.length}</span>}
@@ -781,21 +785,21 @@ export default function RichTable<T>({
                     </button>}
                     </div>}
                 </div>
-                <div className='flex items-center justify-between gap-2'>
-                    <p className='truncate text-xs text-slate-500'>
+                <div className='flex flex-wrap items-center justify-between gap-2'>
+                    <p className='min-w-0 flex-1 break-words text-xs text-muted'>
                         {title ? <span className='font-medium text-slate-300'>{title} · </span> : null}
                         {filtered.length === rows.length ? `${rows.length} ${rows.length === 1 ? 'row' : 'rows'}` : `${filtered.length} of ${rows.length} ${rows.length === 1 ? 'row' : 'rows'}`}
                         {groupBy.length ? ` · ${groups.length} groups` : ''}
                         {sorts.length ? ` · sorted by ${sorts.map(s=>(byKey.get(s.col)?.label??s.col)+(s.dir==='asc'?' ↑':' ↓')).join(', ')}` : ''}
                     </p>
-                    {actions && <div className='flex shrink-0 items-center gap-2'>{actions}</div>}
+                    {actions && <div className='flex max-w-full flex-wrap items-center gap-2'>{actions}</div>}
                 </div>
 
-                {!unified && <div className='hidden sm:block'>{panelContent}</div>}
+                {!unified && !compact && !mobileToolsOpen && <div className='max-h-[min(36dvh,20rem)] overflow-y-auto overscroll-contain'>{panelContent}</div>}
             </div>
 
             {/* Scrollable content: only this area scrolls */}
-            <div ref={scroller} onScroll={onScroll} className='min-h-0 flex-1 overflow-auto overscroll-contain'>
+            <div ref={scroller} onScroll={onScroll} role='region' aria-label={(title||'Data table')+' records'} tabIndex={0} className='min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'>
                 {items.length === 0 ? (
                     <p className='py-10 text-center text-sm text-slate-500'>{rows.length ? 'No rows match your search or filters.' : empty}</p>
                 ) : (
@@ -861,7 +865,7 @@ export default function RichTable<T>({
                         )}
                     </table>
                 )}
-                {limit < items.length && <p className='py-3 text-center text-xs text-slate-500'>Scroll for more…</p>}
+                {limit < items.length && <div className='flex flex-wrap items-center justify-center gap-2 p-2 text-xs text-muted'><span>Showing {Math.min(limit,items.length)} of {items.length} {groupBy.length?'expanded entries':'matching rows'}</span><button type='button' onClick={()=>setLimit(l=>Math.min(l+PAGE,items.length))} className='min-h-11 rounded-lg border border-line px-3 font-semibold text-brand'>Load more</button></div>}
             </div>
         </div>
     );
