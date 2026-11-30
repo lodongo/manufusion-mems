@@ -35,7 +35,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - name: Shared table, form, dashboard and responsive compatibility regression
-        run: node --import tsx --test tests/independent/table-layout.test.mjs tests/independent/selection-policy.test.mjs tests/independent/dashboard-ui.test.mjs tests/independent/responsive-ui.test.mjs tests/independent/advanced-interface.test.mjs
+        run: node --import tsx --test tests/independent/table-layout.test.mjs tests/independent/selection-policy.test.mjs tests/independent/dashboard-ui.test.mjs tests/independent/responsive-ui.test.mjs tests/independent/advanced-interface.test.mjs tests/independent/platform-interface.test.mjs
       - name: Asset catalog import safety and mobile transfer regression
         run: node --import tsx --test tests/independent/asset-catalog-import.test.mjs
       - name: PRC material registry workflow and organization-wide extension regression
