@@ -297,7 +297,7 @@ function App() {
         );
     };
 
-    const interfaceDefaults=useMemo(()=>normalizeInterfacePreferences(site.config.interfaceDefaults),[site.config.interfaceDefaults]);
+    const interfaceDefaults=useMemo(()=>normalizeInterfacePreferences(session?.organization?.interfaceDefaults,normalizeInterfacePreferences(site.config.interfaceDefaults)),[site.config.interfaceDefaults,session?.organization?.interfaceDefaults]);
     const organizationReady = !!session?.organization && session.user.uid === authUser?.uid
         && sessionState === 'ready' && !!authUser && !session.mustChangePassword && !session.photoRequired
         && session.role !== 'applicant' && route !== 'site';
