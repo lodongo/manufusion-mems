@@ -1,5 +1,4 @@
-import {useEffect,useState,useMemo} from 'react';
-import {useSite} from './site';
+import {useEffect,useState,useContext,createContext} from 'react';
 import {INTERFACE_DEFAULTS,normalizeInterfacePreferences,type InterfacePreferences} from '../shared/interfaceDefaults';
 export {INTERFACE_DEFAULTS,normalizeInterfacePreferences,type InterfacePreferences} from '../shared/interfaceDefaults';
 export const COMPACT_WORKSPACE_WIDTH=760;
@@ -18,10 +17,8 @@ export function clearInterfacePreferences(uid:string):boolean{
     if(!uid||uid==='public')return false;
     try{localStorage.removeItem(keyFor(uid));window.dispatchEvent(new CustomEvent(eventName,{detail:uid}));return true;}catch{return false;}
 }
-export function usePlatformInterfaceDefaults(){
-    const {config}=useSite();
-    return useMemo(()=>normalizeInterfacePreferences(config.interfaceDefaults),[config.interfaceDefaults]);
-}
+export const InterfaceDefaultsContext=createContext<Readonly<InterfacePreferences>>(INTERFACE_DEFAULTS);
+export function usePlatformInterfaceDefaults(){return useContext(InterfaceDefaultsContext);}
 export function useInterfacePreferences(uid:string){
     const fallback=usePlatformInterfaceDefaults();
     const [value,setValue]=useState(()=>readInterfacePreferences(uid,fallback));
