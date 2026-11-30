@@ -1,3 +1,4 @@
+import { normalizeInterfacePreferences } from '../src/shared/interfaceDefaults';
 import { router, json, storage } from './platform/sdk';
 import { recordWiredRoutes } from './transactionRuntime';
 import { AFRICAN_COUNTRIES, CURRENCIES, METADATA_LISTS, PUBLIC_EMAIL_DOMAINS } from './defaults';
@@ -437,9 +438,10 @@ function mergeSite(stored: Fields | null): SiteConfig {
     if (!stored) return base;
     const out = base as unknown as Record<string, unknown>;
     for (const key of Object.keys(base)) {
-        if (key === 'theme' || key === 'features') continue;
+        if (key === 'theme' || key === 'features' || key === 'interfaceDefaults') continue;
         if (typeof stored[key] === 'string') out[key] = stored[key];
     }
+    base.interfaceDefaults = normalizeInterfacePreferences(stored.interfaceDefaults);
     if (isObj(stored.theme)) {
         for (const key of Object.keys(base.theme)) {
             const value = str(stored.theme[key]);
@@ -452,7 +454,7 @@ function mergeSite(stored: Fields | null): SiteConfig {
     return base;
 }
 
-function validateSite(raw: unknown): SiteConfig {
+function validateSite(raw: unknown, existingDefaults=SITE_DEFAULTS.interfaceDefaults): SiteConfig {
     const c = (isObj(raw) ? raw : {}) as Record<string, unknown>;
     const t = (key: string, min: number, max: number, label: string) => text(c, key, min, max, `${label} must be ${min ? `${min} to ` : 'up to '}${max} characters.`);
     const companyWebsiteUrl = t('companyWebsiteUrl', 10, 200, 'Company website URL');
@@ -500,6 +502,7 @@ function validateSite(raw: unknown): SiteConfig {
         organizationFooterMessage: t('organizationFooterMessage', 0, 160, 'Organization footer message'),
         features,
         theme,
+        interfaceDefaults: normalizeInterfacePreferences(c.interfaceDefaults,existingDefaults),
     };
 }
 
@@ -1334,7 +1337,8 @@ export const handler = router(recordWiredRoutes({
     // ----- Admin: site setup -----
     'POST /api/admin/site/save': [
         staff('admin.site.save', 'write', async (ctx) => {
-            const config = validateSite(ctx.body.config);
+            const existing = mergeSite((await getDoc('site/config'))?.data ?? null);
+            const config = validateSite(ctx.body.config, existing.interfaceDefaults);
             await writeDoc('site/config', { ...(asPlain(config) as Obj), updatedAt: nowIso(), updatedBy: ctx.actor.email });
             await record(ctx, 'admin', 'site.update', 'MEMS website');
             return { config };
