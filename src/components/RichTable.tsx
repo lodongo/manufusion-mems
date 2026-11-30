@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useModalLifecycle } from './useModalLifecycle';
 import { useCompactWorkspace } from './useWorkspaceLayout';
@@ -265,6 +265,8 @@ export default function RichTable<T>({
     const toolsPanel = useRef<HTMLElement>(null);
     const toolsClose = useRef<HTMLButtonElement>(null);
     const compact = useCompactWorkspace(frame,760);
+    const [resizePreview,setResizePreview]=useState<{key:string;width:number}|null>(null);
+    const resizeStart=useRef<{key:string;x:number;width:number;latest:number}|null>(null);
 
     // Formula columns: parsed once, evaluated per row against the base columns (never against other formulas).
     const baseByKey = useMemo(() => new Map(columns.map((c) => [c.key, c])), [columns]);
@@ -311,7 +313,8 @@ export default function RichTable<T>({
     const pinned = !rowClassName && pin && available.length > 1 && available.includes(pin) ? pin : null;
     const visible = useMemo(()=>orderPinnedColumn(available,pinned).map(k=>byKey.get(k) as Column<T>),[available,pinned,byKey]);
     const columnStyle = (key: string): CSSProperties => {
-        const fixed = key===pinned ? Math.min(widths[key] ?? 160,MAX_PIN_WIDTH) : widths[key];
+        const requested=resizePreview?.key===key?resizePreview.width:widths[key];
+        const fixed = key===pinned ? Math.min(requested ?? 160,MAX_PIN_WIDTH) : requested;
         return { ...(fixed ? {width:fixed,minWidth:fixed,maxWidth:fixed} : {}), ...(key===pinned?{position:'sticky',left:0}: {}) };
     };
     const pinClass = (key: string, kind: 'head'|'row'|'total'|'group') => key!==pinned?'':kind==='head'||kind==='total'?' !z-20 bg-panel border-r border-line':kind==='group'?' z-[5] bg-page border-r border-line':' z-[5] bg-panel border-r border-line';
@@ -321,6 +324,24 @@ export default function RichTable<T>({
         if(width===null) delete next[key]; else if(Number.isFinite(width)) next[key]=Math.max(MIN_COLUMN_WIDTH,Math.min(MAX_COLUMN_WIDTH,Math.round(width)));
         return {...v,widths:next};
     });
+    const boundWidth=(key:string,n:number)=>Math.max(MIN_COLUMN_WIDTH,Math.min(key===pinned?MAX_PIN_WIDTH:MAX_COLUMN_WIDTH,Math.round(n)));
+    const beginResize=(event:ReactPointerEvent<HTMLButtonElement>,key:string)=>{
+        if(event.button!==0)return;
+        event.preventDefault();event.stopPropagation();
+        const width=event.currentTarget.closest('th')?.getBoundingClientRect().width??widths[key]??160;
+        resizeStart.current={key,x:event.clientX,width,latest:boundWidth(key,width)};
+        event.currentTarget.setPointerCapture(event.pointerId);
+    };
+    const moveResize=(event:ReactPointerEvent<HTMLButtonElement>)=>{
+        const drag=resizeStart.current;if(!drag)return;
+        drag.latest=boundWidth(drag.key,drag.width+event.clientX-drag.x);
+        setResizePreview({key:drag.key,width:drag.latest});
+    };
+    const endResize=(commit:boolean)=>{
+        const drag=resizeStart.current;resizeStart.current=null;setResizePreview(null);
+        if(commit&&drag)setWidth(drag.key,drag.latest);
+    };
+
 
     useEffect(() => store.set(`${storeKey}.current`, view), [storeKey, view]);
     useEffect(() => {
@@ -808,10 +829,14 @@ export default function RichTable<T>({
                             <tr>
                                 {visible.map((c) => (
                                     <th key={c.key} scope='col' aria-sort={sorts[0]?.col===c.key?(sorts[0].dir==='asc'?'ascending':'descending'):undefined} style={columnStyle(c.key)} className={'sticky top-0 z-10 border-b border-line bg-panel px-3 py-2 text-left font-medium text-muted'+pinClass(c.key,'head')}>
-                                        <button type='button' onClick={e => toggleSort(c.key,e.shiftKey)} title='Sort; Shift+click to add a sort column' className='flex min-h-11 max-w-full items-center gap-1 text-xs uppercase tracking-wide'>
+                                        <button type='button' onClick={e => toggleSort(c.key,e.shiftKey)} title='Sort; Shift+click to add a sort column' className='flex min-h-11 max-w-full items-center gap-1 pr-2 text-xs uppercase tracking-wide'>
                                             {c.label}
                                             {sorts.some(s=>s.col===c.key) ? <><span className='text-brand'>{sorts.findIndex(s=>s.col===c.key)+1}</span>{sorts.find(s=>s.col===c.key)?.dir==='asc'?<ArrowUp className='h-3 w-3 shrink-0 text-brand'/>:<ArrowDown className='h-3 w-3 shrink-0 text-brand'/>}</>:<ArrowUpDown className='h-3 w-3 shrink-0 opacity-40'/>}
                                         </button>
+                                        {!compact&&<button type='button' aria-label={'Resize '+c.label+' column'} title='Drag to resize; arrow keys adjust width; double-click for Auto'
+                                            className='absolute bottom-0 right-0 top-0 w-3 cursor-col-resize touch-none border-r-2 border-transparent hover:border-brand focus-visible:border-brand focus-visible:outline-none'
+                                            onPointerDown={e=>beginResize(e,c.key)} onPointerMove={moveResize} onPointerUp={()=>endResize(true)} onPointerCancel={()=>endResize(false)} onLostPointerCapture={()=>endResize(false)}
+                                            onDoubleClick={()=>setWidth(c.key,null)} onKeyDown={e=>{if(!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home')setWidth(c.key,null);else setWidth(c.key,boundWidth(c.key,(widths[c.key]??e.currentTarget.closest('th')?.getBoundingClientRect().width??160)+(e.key==='ArrowRight'?16:-16)));}}/>}
                                     </th>
                                 ))}
                             </tr>
