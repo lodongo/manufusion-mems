@@ -1,13 +1,14 @@
 import {useEffect,useRef,useState,type RefObject} from 'react';
+import { COMPACT_WORKSPACE_WIDTH, MIN_WORKSPACE_HEIGHT } from '../lib/interfacePreferences';
 
-export function isCompactWorkspace(width:number,threshold=760){return !Number.isFinite(width)||width<threshold;}
+export function isCompactWorkspace(width:number,threshold=COMPACT_WORKSPACE_WIDTH){return !Number.isFinite(width)||width<threshold;}
 export function availableWorkspaceHeight(bottom:number,top:number,reserve=16){
-    if(!Number.isFinite(bottom)||!Number.isFinite(top))return 240;
-    return Math.max(240,Math.floor(bottom-Math.max(0,top)-Math.max(0,reserve)));
+    if(!Number.isFinite(bottom)||!Number.isFinite(top))return MIN_WORKSPACE_HEIGHT;
+    return Math.max(MIN_WORKSPACE_HEIGHT,Math.floor(bottom-Math.max(0,top)-Math.max(0,reserve)));
 }
 
 /** Measure available workspace width, not the full device viewport (which may include a sidebar). */
-export function useCompactWorkspace(ref:RefObject<HTMLElement|null>,threshold=760){
+export function useCompactWorkspace(ref:RefObject<HTMLElement|null>,threshold=COMPACT_WORKSPACE_WIDTH){
     const [compact,setCompact]=useState(true);
     useEffect(()=>{
         const el=ref.current;if(!el)return;
