@@ -4,7 +4,7 @@ import {
 } from './core';
 import { orgRoute } from './guards';
 import { audit } from './audit';
-import { normalizeTableSorts, normalizeColumnWidths, normalizePinnedColumn } from '../src/lib/tableLayout';
+import { normalizeTableSorts, normalizeColumnWidths, normalizePinnedColumn } from '../src/shared/tableLayout';
 
 const HOME_KEYS = [
     'waiting', 'passed', 'requests', 'orders', 'favorites', 'recent',
