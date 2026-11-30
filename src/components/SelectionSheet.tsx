@@ -42,7 +42,7 @@ export default function SelectionSheet({ title, options, selected, onConfirm, on
             </div>
             <footer className='shrink-0 border-t border-line bg-page px-3 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]'>
                 <p aria-live='polite' className='mb-2 break-words text-xs text-muted'>Pending: {staged?(staged.label||'None'):'Choose an option above'}</p>
-                <div className='flex items-center gap-2'><button type='button' onClick={onCancel} className='min-h-12 flex-1 rounded-xl border border-line px-3 text-sm font-semibold'>Cancel</button><button type='button' disabled={!staged} onClick={()=>{if(staged)onConfirm(staged.value);}} className='min-h-12 flex-1 rounded-xl bg-brand px-3 text-sm font-semibold text-onbrand disabled:opacity-40'>Confirm selection</button></div>
+                <div className='flex items-center gap-2'><button type='button' aria-label='Cancel selection' onClick={onCancel} className='min-h-12 flex-1 rounded-xl border border-line px-3 text-sm font-semibold'>Cancel</button><button type='button' aria-label='Confirm selection' disabled={!staged} onClick={()=>{if(staged)onConfirm(staged.value);}} className='min-h-12 flex-1 rounded-xl bg-brand px-3 text-sm font-semibold text-onbrand disabled:opacity-40'>Confirm selection</button></div>
             </footer>
         </div>
     </div>,document.body);
