@@ -11,17 +11,18 @@ import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection,type GlHierarchy,
 type Tab='adoption'|'local'|'budget';
 type Data={masterVersion:string;version:number;master:GlRow[];selection:GlSelection;canEdit:boolean;canClean?:boolean;legacyIssues?:Array<{kind:string;id:string;description:string}>;cleanupBlocked?:string;approvalRef:string};
 type Row=ReturnType<typeof resolveOrgGl>[number];
-/** Actions occupy the header row only; expanded descendants use the entire branch width. */
+/** Actions occupy the header row only; expanded descendants use the entire branch width.
+ *  Each stage (1 Category, 2 Subcategory, 3 Family) has its own light tint and edge colour (gl-stage-N in index.css). */
 function GlBranch({label,level,action,children}:{label:string;level:1|2|3;action:ReactNode;children:ReactNode}){
  const [open,setOpen]=useState(false);
- return <section className='w-full min-w-0 border-t border-line'>
-  <div className='flex w-full min-w-0 items-center gap-1'>
-   <button type='button' aria-expanded={open} onClick={()=>setOpen(v=>!v)} className='flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg bg-panel px-1 py-2 text-left text-ink'>
+ return <section className={'gl-stage-'+level+' w-full min-w-0 border-t border-line'}>
+  <div className='gl-head flex w-full min-w-0 items-center gap-1 rounded-lg'>
+   <button type='button' aria-expanded={open} onClick={()=>setOpen(v=>!v)} className='flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-2 text-left'>
     {open?<ChevronDown className='h-4 w-4 shrink-0'/>:<ChevronRight className='h-4 w-4 shrink-0'/>}
     <span className='min-w-0 flex-1 break-words text-sm leading-snug'><span className='block text-xs text-muted'>{level===1?'Category':level===2?'Subcategory':'Family'}</span><span className={level===1?'font-semibold':'font-medium'}>{label}</span></span>
    </button>{action}
   </div>
-  {open&&<div className='w-full min-w-0'>{children}</div>}
+  {open&&<div className='gl-body w-full min-w-0'>{children}</div>}
  </section>;
 }
 export default function FinOrgGl({tab}:{tab:Tab}){
@@ -54,7 +55,7 @@ export default function FinOrgGl({tab}:{tab:Tab}){
  const matches=(a:Row)=>!q.trim()||[a.code,a.name,a.className,a.categoryName,a.groupName].join(' ').toLowerCase().includes(q.trim().toLowerCase());
  const row=(a:Row)=><div key={a.code} className='flex w-full min-w-0 min-h-11 items-center gap-2 border-t border-line px-1 py-2'>{tab!=='local'&&check([a],a.code+' '+a.name)}<span className='min-w-0 flex-1 break-words text-sm leading-snug'><span className='block font-mono text-xs text-brand'>{a.code}</span>{a.name}{a.local?' · Local':''}{!a.active?' · Retired':''}</span>{(!a.local||d.selection.locals.some(l=>l.code===a.code))&&<GlInfo code={a.code} name={a.name}/>}</div>;
  const changed=JSON.stringify(s)!==JSON.stringify(d.selection);
- const plus=(path:Partial<GlHierarchy>,label:string)=>d.canEdit&&tab!=='budget'?<button type='button' aria-label={label} title={label} onClick={()=>setAddPath(path)} className='ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-brand'><Plus className='h-5 w-5'/></button>:null;
+ const plus=(path:Partial<GlHierarchy>,label:string)=>d.canEdit&&tab!=='budget'?<button type='button' aria-label={label} title={label} onClick={()=>setAddPath(path)} className='gl-plus ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-brand'><Plus className='h-5 w-5'/></button>:null;
  const add=(l:LocalGl)=>{
   const next={...s,locals:[...s.locals,l]};
   // Same validation as the approval endpoint; approved identity and master data stay untouched.
@@ -82,7 +83,7 @@ export default function FinOrgGl({tab}:{tab:Tab}){
   </Card>}
   <Card title={tab==='budget'?'Select budget GL accounts':tab==='local'?'Browse organization accounts':'Select MEMS GL accounts'}>
     <input aria-label='Search GL accounts' placeholder='Search code, name or category' className='w-full rounded-xl border border-line bg-page p-3 text-sm' value={q} onChange={e=>setQ(e.target.value)}/>
-    <div className='flex items-center gap-2'><div className='min-w-0 flex-1'>{tab==='local'?<p className='text-sm'>{eligible.length} accounts</p>:group(eligible,'All accounts','all')}</div>{plus({},'Add GL category or account')}</div>
+    <div className='gl-stage-0 gl-head flex items-center gap-2 rounded-xl pr-1'><div className='min-w-0 flex-1'>{tab==='local'?<p className='px-2 text-sm'>{eligible.length} accounts</p>:group(eligible,'All accounts','all')}</div>{plus({},'Add GL category or account')}</div>
     <div className='max-h-[60dvh] min-h-32 w-full min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-line p-1'>
     {q.trim()?eligible.filter(matches).map(row):by(eligible,'classCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(cl=>{
      const a=eligible.filter(x=>x.classCode===cl);

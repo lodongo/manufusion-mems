@@ -354,6 +354,18 @@ body {
 .cal-current-row {box-shadow:inset 3px 0 0 #16a34a;}
 .cal-check-ok {border-radius:8px;padding:8px;}
 
+/* GL adoption tree: one light tint per hierarchy stage (0 All accounts, 1 Category, 2 Subcategory, 3 Family).
+   Matched foreground/background pairs stay readable in any tenant theme. The stage name is also written on
+   every row and the edge bar marks depth, so colour is never the only cue. */
+.gl-stage-0 {--gl-bg:#e2e8f0;--gl-soft:#f8fafc;--gl-fg:#0f172a;--gl-bar:#64748b;}
+.gl-stage-1 {--gl-bg:#dbeafe;--gl-soft:#eff6ff;--gl-fg:#1e3a8a;--gl-bar:#2563eb;}
+.gl-stage-2 {--gl-bg:#ede9fe;--gl-soft:#f5f3ff;--gl-fg:#4c1d95;--gl-bar:#7c3aed;}
+.gl-stage-3 {--gl-bg:#ccfbf1;--gl-soft:#f0fdfa;--gl-fg:#134e4a;--gl-bar:#0d9488;}
+.gl-head {background-color:var(--gl-bg) !important;box-shadow:inset 4px 0 0 var(--gl-bar);}
+.gl-body {background-color:var(--gl-soft) !important;border-left:4px solid var(--gl-bar);}
+.gl-head,.gl-body,.gl-head :is(span,button,label,div,p),.gl-body :is(span,button,label,div,p) {color:var(--gl-fg) !important;}
+.gl-plus {background-color:#fff !important;border-color:var(--gl-bar) !important;}
+
 /* Transaction reconciliation: semantic foreground/background pairs remain readable in tenant themes. */
 .txn-linked {--txn-bg:#dcfce7;--txn-fg:#14532d;--txn-line:#15803d;}
 .txn-missing {--txn-bg:#fee2e2;--txn-fg:#7f1d1d;--txn-line:#b91c1c;}
