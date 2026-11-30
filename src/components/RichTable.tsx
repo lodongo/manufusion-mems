@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSPropertie
 import { createPortal } from 'react-dom';
 import { useModalLifecycle } from './useModalLifecycle';
 import { useCompactWorkspace } from './useWorkspaceLayout';
+import { useInterfacePreferences, COMPACT_WORKSPACE_WIDTH } from '../lib/interfacePreferences';
 import { ArrowDown, ArrowUp, ArrowUpDown, BookmarkPlus, ChevronDown, ChevronRight, ChevronUp, Columns3, Download, Eye, EyeOff, Filter, Layers, Menu, Pin, PinOff, Plus, RotateCcw, Search, Sigma, Trash2, X } from 'lucide-react';
 import { FUNCTIONS, FormulaError, QUICK, evaluate, parseFormula, toNumber } from '../lib/tableFormula';
 import { MAX_GROUP_LEVELS, aggregate, allPaths, buildGroups, detectValueColumns, flatten, fmtNumber, type Agg, type FlatItem } from '../lib/tableGroups';
@@ -96,7 +97,6 @@ const OPS: Array<{ op: Op; label: string; needs: 0 | 1 | 2 }> = [
     { op: 'not_empty', label: 'Is not empty', needs: 0 },
 ];
 
-const PAGE = 60;
 const store = {
     get<T>(key: string, fallback: T): T {
         try {
@@ -235,6 +235,9 @@ export default function RichTable<T>({
     // templates are available to import explicitly rather than silently assigning
     // another person's saved filters to the current user on a shared device.
     const ownerUid = firebaseAuth.currentUser?.uid || 'public';
+    const interfacePrefs=useInterfacePreferences(ownerUid);
+    const PAGE=interfacePrefs.initialRows;
+    const dense=interfacePrefs.tableDensity==='compact';
     const storeKey = `mems.table.${ownerUid}.${id}`;
     const legacyKey = `mems.table.${id}`;
     const route = window.location.hash.replace(/^#\/?/, '');
@@ -268,7 +271,8 @@ export default function RichTable<T>({
     const frame = useRef<HTMLDivElement>(null);
     const toolsPanel = useRef<HTMLElement>(null);
     const toolsClose = useRef<HTMLButtonElement>(null);
-    const compact = useCompactWorkspace(frame,760);
+    const narrow = useCompactWorkspace(frame,COMPACT_WORKSPACE_WIDTH);
+    const compact = narrow||interfacePrefs.tableTools==='compact';
     const [resizePreview,setResizePreview]=useState<{key:string;width:number}|null>(null);
     const resizeStart=useRef<{key:string;x:number;width:number;latest:number}|null>(null);
 
@@ -332,7 +336,7 @@ export default function RichTable<T>({
         el.querySelectorAll('thead th[data-table-column]').forEach(th=>observer.observe(th));
         return()=>observer.disconnect();
     },[pinSignature,visible,rows.length,search,view.criteria,view.groupBy,!!selection]);
-    const offsets=activePinnedOffsets(eligiblePins,measured.columns,measured.width,compact);
+    const offsets=activePinnedOffsets(eligiblePins,measured.columns,measured.width,narrow);
     const isPinned=(key:string)=>Object.prototype.hasOwnProperty.call(offsets,key);
     const updatePins=(next:string[])=>setView(v=>({...v,pins:next,pinned:next[0]??null}));
     const columnStyle = (key: string): CSSProperties => {
@@ -393,7 +397,7 @@ export default function RichTable<T>({
     useEffect(() => {
         setLimit(PAGE);
         scroller.current?.scrollTo({ top: 0 });
-    }, [search, view.criteria, view.sort, view.sorts, view.groupBy, rows]);
+    }, [search, view.criteria, view.sort, view.sorts, view.groupBy, rows, PAGE]);
     useEffect(() => setExpanded(new Set()), [view.groupBy]);
 
     const filtered = useMemo(() => {
@@ -432,7 +436,8 @@ export default function RichTable<T>({
     const items = useMemo<FlatItem<T>[]>(() => (groupBy.length ? flatten(groups, expanded) : filtered.map((row) => ({ kind: 'row' as const, row, level: 0 }))), [groupBy, groups, expanded, filtered]);
     const totals = useMemo(() => aggregate(filtered, valueKeys, getValue), [filtered, valueKeys, byKey]); // eslint-disable-line react-hooks/exhaustive-deps
     const visibleValues = visible.filter((c) => valueKeys.includes(c.key));
-    const selectedKeys = new Set(selection ? rows.filter(r=>selection.canSelect(r)&&selection.keys.includes(rowKey(r))).map(rowKey) : []);
+    const requestedSelection = new Set(selection?.keys??[]);
+    const selectedKeys = new Set(selection ? rows.filter(r=>selection.canSelect(r)&&requestedSelection.has(rowKey(r))).map(rowKey) : []);
     const shownKeys=selection?items.slice(0,limit).flatMap(it=>it.kind==='row'&&selection.canSelect(it.row)?[rowKey(it.row)]:[]):[];
     const shownSelected=shownKeys.filter(k=>selectedKeys.has(k)).length;
     const changeSelection=(keys:string[],checked:boolean)=>{if(!selection||selection.disabled)return;const next=new Set(selectedKeys);for(const k of keys){if(checked)next.add(k);else next.delete(k);}selection.onChange([...next]);};
@@ -854,7 +859,7 @@ export default function RichTable<T>({
                 {items.length === 0 ? (
                     <p className='py-10 text-center text-sm text-slate-500'>{rows.length ? 'No rows match your search or filters.' : empty}</p>
                 ) : (
-                    <table className='w-full min-w-max border-separate border-spacing-0 text-sm'>
+                    <table data-density={dense?'compact':'standard'} className={'w-full min-w-max border-separate border-spacing-0 '+(dense?'text-xs':'text-sm')}>
                         <thead>
                             <tr>
                                 {selection&&<th scope='col' className='sticky top-0 z-10 w-12 border-b border-line bg-panel px-2 text-xs text-muted'>Select</th>}
@@ -901,7 +906,7 @@ export default function RichTable<T>({
                                     <tr key={rowKey(r)} tabIndex={onRowClick?0:undefined} onKeyDown={onRowClick?e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onRowClick(r);}}:undefined} onClick={onRowClick ? () => onRowClick(r) : undefined} className={`${onRowClick ? 'cursor-pointer active:bg-slate-800 hover:bg-slate-800/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand' : ''} ${rowClassName?.(r) ?? ''}`}>
                                         {selection&&<td className='border-b border-line px-2' onClick={e=>e.stopPropagation()}><label className='flex min-h-11 items-center justify-center'><input type='checkbox' aria-label={'Select record '+rowKey(r)} checked={selectedKeys.has(rowKey(r))} disabled={selection.disabled||!selection.canSelect(r)} onChange={e=>changeSelection([rowKey(r)],e.target.checked)}/></label></td>}
                                         {visible.map((c, i) => (
-                                            <td key={c.key} style={{...columnStyle(c.key),...(i === 0 && it.level ? { paddingLeft: `${0.75 + it.level * 1}rem` } : {})}} className={`max-w-[22rem] border-b border-line/70 px-3 py-2 align-top text-soft ${c.type === 'number' || valueKeys.includes(c.key) ? 'text-right tabular-nums' : ''} ${c.className ?? ''}${pinClass(c.key,'row')}`}>
+                                            <td key={c.key} style={{...columnStyle(c.key),...(i === 0 && it.level ? { paddingLeft: `${0.75 + it.level * 1}rem` } : {})}} className={`max-w-[22rem] border-b border-line/70 ${dense?'px-2 py-1':'px-3 py-2'} align-top text-soft ${c.type === 'number' || valueKeys.includes(c.key) ? 'text-right tabular-nums' : ''} ${c.className ?? ''}${pinClass(c.key,'row')}`}>
                                                 {c.render ? c.render(r) : <span className='line-clamp-2'>{String(c.value(r) ?? '')}</span>}
                                             </td>
                                         ))}
