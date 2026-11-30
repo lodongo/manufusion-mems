@@ -1,6 +1,7 @@
 import { Children, Fragment, isValidElement, useId, useMemo, useState, type ChangeEvent, type ReactNode, type SelectHTMLAttributes } from 'react';
 import { ChevronDown } from 'lucide-react';
 import SelectionSheet, { type SelectionOption } from './SelectionSheet';
+import { confirmableOption } from '../lib/selectionPolicy';
 
 type Props = SelectHTMLAttributes<HTMLSelectElement> & {
     label: string;
@@ -45,14 +46,14 @@ export default function SearchableSelect({ label, id: providedId, hint, error, c
     const current = options.find(o=>o.value===selectedValue);
     const describedBy = [rest['aria-describedby'], error||hint?id+'-note':undefined].filter(Boolean).join(' ') || undefined;
     const choose = (v: string) => {
-        if (disabled || !options.some(o=>o.value===v&&!o.disabled)) return;
+        if (disabled || !confirmableOption(options,v)) return;
         if (value === undefined) setInternal(v);
         // Preserve the established SelectField change-event contract.
         onChange?.({ target: { value:v,name,id }, currentTarget: { value:v,name,id } } as unknown as ChangeEvent<HTMLSelectElement>);
         setOpen(false);
     };
     return <div className={`block min-w-0 ${className}`}>
-        <label htmlFor={id} className={hideLabel?'sr-only':'mb-1 block text-sm text-soft'}>{label}{required?' *':''}</label>
+        <label htmlFor={id} className={hideLabel?'sr-only':'mb-1 block text-sm text-soft'}>{label}{required&&!label.trim().endsWith('*')?' *':''}</label>
         {multiple || (size??0)>1 ? <select {...rest} data-native-select id={id} form={form} name={name} multiple={multiple} size={size} value={value} defaultValue={defaultValue} disabled={disabled} required={required} onChange={onChange} aria-describedby={describedBy} aria-invalid={error?true:rest['aria-invalid']} className='min-h-12 w-full rounded-xl border border-line bg-panel px-3 text-base text-ink focus:border-brand disabled:opacity-50'>{children}</select> : <>
             <input type='hidden' name={name} form={form} disabled={disabled} value={selectedValue}/>
             <button type='button' id={id} disabled={disabled} aria-required={required} aria-invalid={error?true:rest['aria-invalid']} aria-label={rest['aria-label']} aria-describedby={describedBy} aria-haspopup='dialog' aria-expanded={open}
@@ -60,7 +61,7 @@ export default function SearchableSelect({ label, id: providedId, hint, error, c
                 <span className={`min-w-0 flex-1 truncate ${!selectedValue?'text-muted':''}`}>{current?.label || (selectedValue?'Selection unavailable — choose again':options.find(o=>!o.value)?.label||'Choose...')}</span>
                 <ChevronDown aria-hidden className='h-5 w-5 shrink-0 text-muted'/>
             </button>
-            {open&&!disabled&&<SelectionSheet title={label} options={options} selected={selectedValue} onConfirm={choose} onCancel={()=>setOpen(false)}/>}
+            {open&&!disabled&&<SelectionSheet key={selectedValue} title={label} options={options} selected={selectedValue} onConfirm={choose} onCancel={()=>setOpen(false)}/>}
         </>}
         {(error||hint)&&<span id={id+'-note'} role={error?'alert':undefined} className={`mt-1 block text-xs ${error?'text-red-500':'text-muted'}`}>{error||hint}</span>}
     </div>;
