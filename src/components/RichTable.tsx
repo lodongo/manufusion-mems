@@ -1,4 +1,4 @@
-import { sortTableRows, type SortKey } from '../lib/tablePerformance';
+import { sortTableRows, tableRenderWindow, type SortKey } from '../lib/tablePerformance';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useModalLifecycle } from './useModalLifecycle';
@@ -268,6 +268,7 @@ export default function RichTable<T>({
     const [mobileSnapshot, setMobileSnapshot] = useState<View | null>(null);
     const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
     const [limit, setLimit] = useState<number>(PAGE);
+    const [pageIndex,setPageIndex]=useState(0);
     const scroller = useRef<HTMLDivElement>(null);
     const frame = useRef<HTMLDivElement>(null);
     const toolsPanel = useRef<HTMLElement>(null);
@@ -318,8 +319,7 @@ export default function RichTable<T>({
     const widths = useMemo(()=>normalizeColumnWidths(view.widths),[view.widths]);
     const available = useMemo(()=>order.filter(k=>!view.hidden.includes(k)),[order,view.hidden]);
     const pins=useMemo(()=>normalizePinnedColumns(view.pins,view.pinned),[view.pins,view.pinned]);
-    // Custom row backgrounds need a separate sticky-cell treatment; preserve them for now.
-    const eligiblePins=useMemo(()=>rowClassName?[]:pins.filter(k=>available.includes(k)).slice(0,Math.max(0,available.length-1)),[rowClassName,pins,available]);
+    const eligiblePins=useMemo(()=>pins.filter(k=>available.includes(k)).slice(0,Math.max(0,available.length-1)),[pins,available]);
     const visible = useMemo(()=>orderPinnedColumns(available,eligiblePins).map(k=>byKey.get(k) as Column<T>),[available,eligiblePins,byKey]);
     const [measured,setMeasured]=useState<{width:number;columns:Record<string,number>;leading:number}>({width:0,columns:{},leading:0});
     const pinSignature=JSON.stringify(eligiblePins);
@@ -340,7 +340,7 @@ export default function RichTable<T>({
     },[pinSignature,visible,rows.length,search,view.criteria,view.groupBy,!!selection]);
     const offsets=activePinnedOffsets(eligiblePins,measured.columns,measured.width,narrow,selection?(measured.leading||measured.width):0);
     const freezeSelection=!!selection&&Object.keys(offsets).length>0;
-    const selectionPinClass=freezeSelection?' sticky left-0 z-[6] bg-panel border-r border-line':'';
+    const selectionPinClass=freezeSelection?' sticky left-0 z-[6] mems-frozen-row-cell border-r border-line':'';
     const isPinned=(key:string)=>Object.prototype.hasOwnProperty.call(offsets,key);
     const updatePins=(next:string[])=>setView(v=>({...v,pins:next,pinned:next[0]??null}));
     const columnStyle = (key: string): CSSProperties => {
@@ -348,7 +348,7 @@ export default function RichTable<T>({
         const fixed = eligiblePins.includes(key) ? Math.min(requested ?? 160,MAX_PIN_WIDTH) : requested;
         return { ...(fixed ? {width:fixed,minWidth:fixed,maxWidth:fixed} : {}), ...(isPinned(key)?{position:'sticky',left:offsets[key]}: {}) };
     };
-    const pinClass = (key: string, kind: 'head'|'row'|'total'|'group') => !isPinned(key)?'':kind==='head'||kind==='total'?' !z-20 bg-panel border-r border-line':kind==='group'?' z-[5] bg-page border-r border-line':' z-[5] bg-panel border-r border-line';
+    const pinClass = (key: string, kind: 'head'|'row'|'total'|'group') => !isPinned(key)?'':kind==='head'||kind==='total'?' !z-20 bg-panel border-r border-line':kind==='group'?' z-[5] mems-frozen-row-cell border-r border-line':' z-[5] mems-frozen-row-cell border-r border-line';
     const setSorts = (next: TableSort[])=>setView(v=>({...v,sorts:next,sort:next[0]??null}));
     const setWidth = (key:string,width:number|null)=>setView(v=>{
         const next={...normalizeColumnWidths(v.widths)};
@@ -400,6 +400,7 @@ export default function RichTable<T>({
     }, [cloudTemplates, canSync, id, defaults]);
     useEffect(() => {
         setLimit(PAGE);
+        setPageIndex(0);
         scroller.current?.scrollTo({ top: 0 });
     }, [search, view.criteria, view.sort, view.sorts, view.groupBy, rows, PAGE]);
     useEffect(() => setExpanded(new Set()), [view.groupBy]);
@@ -434,15 +435,19 @@ export default function RichTable<T>({
     const items = useMemo<FlatItem<T>[]>(() => (groupBy.length ? flatten(groups, expanded) : filtered.map((row) => ({ kind: 'row' as const, row, level: 0 }))), [groupBy, groups, expanded, filtered]);
     const totals = useMemo(() => aggregate(filtered, valueKeys, getValue), [filtered, valueKeys, byKey]); // eslint-disable-line react-hooks/exhaustive-deps
     const visibleValues = visible.filter((c) => valueKeys.includes(c.key));
+    // Large ungrouped lists use bounded pages. Grouped views retain their existing expansion semantics.
+    const renderWindow=tableRenderWindow(items.length,groupBy.length>0,PAGE,limit,pageIndex);
+    const shownItems=items.slice(renderWindow.start,renderWindow.end);
+    const goPage=(index:number)=>{setPageIndex(index);scroller.current?.scrollTo({top:0});};
     const requestedSelection = new Set(selection?.keys??[]);
     const selectedKeys = new Set(selection ? rows.filter(r=>selection.canSelect(r)&&requestedSelection.has(rowKey(r))).map(rowKey) : []);
-    const shownKeys=selection?items.slice(0,limit).flatMap(it=>it.kind==='row'&&selection.canSelect(it.row)?[rowKey(it.row)]:[]):[];
+    const shownKeys=selection?shownItems.flatMap(it=>it.kind==='row'&&selection.canSelect(it.row)?[rowKey(it.row)]:[]):[];
     const shownSelected=shownKeys.filter(k=>selectedKeys.has(k)).length;
     const changeSelection=(keys:string[],checked:boolean)=>{if(!selection||selection.disabled)return;const next=new Set(selectedKeys);for(const k of keys){if(checked)next.add(k);else next.delete(k);}selection.onChange([...next]);};
 
     const onScroll = () => {
         const el = scroller.current;
-        if (el && el.scrollTop + el.clientHeight > el.scrollHeight - 300 && limit < items.length) setLimit((l) => l + PAGE);
+        if (!renderWindow.paged && el && el.scrollTop + el.clientHeight > el.scrollHeight - 300 && limit < items.length) setLimit((l) => l + PAGE);
     };
     const toggleGroup = (path: string) =>
         setExpanded((cur) => {
@@ -645,7 +650,7 @@ export default function RichTable<T>({
                 {panel === 'columns' && (
                     <div className='max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-slate-800 bg-slate-950 p-2'>
                         <div className='mb-1 flex items-center justify-between px-1'>
-                            <p className='text-xs text-slate-400'>Show, hide, move, resize or freeze up to three columns. On narrow screens fewer stay frozen to leave space for data. {rowClassName?'Freezing is disabled to preserve custom row colors.':''}</p>
+                            <p className='text-xs text-slate-400'>Show, hide, move, resize or freeze up to three columns. On narrow screens fewer stay frozen to leave space for data.</p>
                             <button type='button' onClick={() => setView((v) => ({ ...defaults, formulas: v.formulas, groupBy: v.groupBy, valueCols: v.valueCols }))} className='flex min-h-11 items-center gap-1 text-xs text-emerald-300'>
                                 <RotateCcw className='h-3 w-3' />
                                 Reset
@@ -671,7 +676,7 @@ export default function RichTable<T>({
                                     <div className='flex flex-wrap items-center gap-2 pl-2 text-xs'>
                                         <label className='flex items-center gap-2 text-soft'>Width (px)<input type='number' aria-label={'Width of '+c.label} min={MIN_COLUMN_WIDTH} max={MAX_COLUMN_WIDTH} step={8} key={k+'-'+(widths[k]??'auto')} defaultValue={widths[k]??''} placeholder='Auto' onBlur={e=>{const n=e.target.value;setWidth(k,n===''?null:Number(n));}} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}}} className='h-11 w-24 rounded-lg border border-line bg-panel px-2 text-ink'/></label>
                                         <button type='button' className='min-h-11 px-2 text-brand' onClick={()=>setWidth(k,null)}>Auto</button>
-                                        <button type='button' aria-pressed={pins.includes(k)} disabled={!!rowClassName||hidden||(!pins.includes(k)&&pins.length>=Math.min(MAX_PIN_COLUMNS,available.length-1))} title={rowClassName?'Freezing is unavailable on tables with custom row colors':undefined} onClick={()=>updatePins(pins.includes(k)?pins.filter(p=>p!==k):[...pins,k])} className='flex min-h-11 items-center gap-1 rounded-lg px-2 text-brand disabled:opacity-40'>{pins.includes(k)?<PinOff className='h-4 w-4'/>:<Pin className='h-4 w-4'/>}{pins.includes(k)?'Unfreeze '+(pins.indexOf(k)+1)+(isPinned(k)?'':' (saved)'):'Freeze'}</button>
+                                        <button type='button' aria-pressed={pins.includes(k)} disabled={hidden||(!pins.includes(k)&&pins.length>=Math.min(MAX_PIN_COLUMNS,available.length-1))} onClick={()=>updatePins(pins.includes(k)?pins.filter(p=>p!==k):[...pins,k])} className='flex min-h-11 items-center gap-1 rounded-lg px-2 text-brand disabled:opacity-40'>{pins.includes(k)?<PinOff className='h-4 w-4'/>:<Pin className='h-4 w-4'/>}{pins.includes(k)?'Unfreeze '+(pins.indexOf(k)+1)+(isPinned(k)?'':' (saved)'):'Freeze'}</button>
                                     </div></li>
                                 );
                             })}
@@ -876,7 +881,7 @@ export default function RichTable<T>({
                             </tr>
                         </thead>
                         <tbody>
-                            {items.slice(0, limit).map((it) => {
+                            {shownItems.map((it) => {
                                 if (it.kind === 'group') {
                                     const g = it.node;
                                     const open = expanded.has(g.path);
@@ -927,8 +932,9 @@ export default function RichTable<T>({
                         )}
                     </table>
                 )}
-                {limit < items.length && <div className='flex flex-wrap items-center justify-center gap-2 p-2 text-xs text-muted'><span>Showing {Math.min(limit,items.length)} of {items.length} {groupBy.length?'expanded entries':'matching rows'}</span><button type='button' onClick={()=>setLimit(l=>Math.min(l+PAGE,items.length))} className='min-h-11 rounded-lg border border-line px-3 font-semibold text-brand'>Load more</button></div>}
+                {!renderWindow.paged && limit < items.length && <div className='flex flex-wrap items-center justify-center gap-2 p-2 text-xs text-muted'><span>Showing {Math.min(limit,items.length)} of {items.length} {groupBy.length?'expanded entries':'matching rows'}</span><button type='button' onClick={()=>setLimit(l=>Math.min(l+PAGE,items.length))} className='min-h-11 rounded-lg border border-line px-3 font-semibold text-brand'>Load more</button></div>}
             </div>
+            {renderWindow.paged&&<div className='flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-line bg-panel px-2 py-1 text-xs text-soft' aria-label='Table pagination'><span role='status'>Rows {renderWindow.start+1}–{renderWindow.end} of {items.length} · Page {renderWindow.page+1} of {renderWindow.pages}</span><div className='flex items-center gap-1'><button type='button' aria-label='First page' disabled={renderWindow.page===0} onClick={()=>goPage(0)} className='min-h-11 rounded-lg border border-line px-2 disabled:opacity-40'>First</button><button type='button' aria-label='Previous page' disabled={renderWindow.page===0} onClick={()=>goPage(renderWindow.page-1)} className='h-11 w-10 rounded-lg border border-line disabled:opacity-40'><ChevronRight className='mx-auto h-4 w-4 rotate-180'/></button><button type='button' aria-label='Next page' disabled={renderWindow.page+1>=renderWindow.pages} onClick={()=>goPage(renderWindow.page+1)} className='h-11 w-10 rounded-lg border border-line disabled:opacity-40'><ChevronRight className='mx-auto h-4 w-4'/></button><button type='button' aria-label='Last page' disabled={renderWindow.page+1>=renderWindow.pages} onClick={()=>goPage(renderWindow.pages-1)} className='min-h-11 rounded-lg border border-line px-2 disabled:opacity-40'>Last</button></div></div>}
         </div>
     );
 }
