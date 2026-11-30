@@ -1,3 +1,4 @@
+import SubmoduleHeader from '../components/SubmoduleHeader';
 import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import {
     Activity, ArrowLeft, BookOpen, Boxes, Calculator, ChevronDown, ChevronRight,
@@ -244,56 +245,14 @@ function goTo(path: string) {
 function ModuleWorkspace({ menu, selectedFeature }: { menu: ModuleMenu; selectedFeature?: number }) {
     const Icon = iconFor(menu.module.code);
     const feature = selectedFeature === undefined ? undefined : menu.capabilities[selectedFeature];
-    return (
-        <div className='space-y-5'>
-            <button onClick={() => selectedFeature === undefined ? toHome() : toHome(`module/${menu.module.code}`)} className='flex items-center gap-2 text-sm text-slate-400 hover:text-white'>
-                <ArrowLeft className='h-4 w-4' /> {selectedFeature === undefined ? 'Organization home' : menu.module.name}
-            </button>
-            <div className='flex items-start gap-3'>
-                <div className='rounded-2xl bg-emerald-500/10 p-3 text-emerald-300'><Icon className='h-6 w-6' /></div>
-                <div className='min-w-0'>
-                    <p className='font-mono text-xs text-emerald-400'>{menu.module.code}</p>
-                    <h1 className='text-2xl font-semibold text-white'>{feature?.label ?? menu.module.name}</h1>
-                    <p className='mt-1 text-sm text-slate-400'>{feature ? menu.module.name : 'Available workspaces and configured functional areas'}</p>
-                </div>
-            </div>
-            {feature ? (
-                <Card>
-                    <h2 className='font-semibold text-white'>Configured functional area</h2>
-                    <p className='mt-2 text-sm leading-relaxed text-slate-400'>
-                        This capability is included in the MEMS module catalogue. A dedicated operational screen has not yet been activated for it. Use an available workspace below where applicable.
-                    </p>
-                </Card>
-            ) : null}
-            {menu.links.length > 0 && menu.module.code !== 'INV' && (
-                <section className='space-y-3'>
-                    <h2 className='text-sm font-semibold uppercase tracking-wide text-slate-400'>Available workspaces</h2>
-                    <div className='grid gap-3 sm:grid-cols-2'>
-                        {menu.links.map((link) => (
-                            <button key={link.path} onClick={() => goTo(link.path)} className='flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900 p-4 text-left hover:border-emerald-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400'>
-                                <span className='flex min-w-0 items-center gap-3'>{link.Icon && <link.Icon className='h-5 w-5 shrink-0 text-emerald-400' />}<span className='min-w-0'><span className='block font-medium text-white'>{link.label}</span>{link.hint && <span className='mt-0.5 block text-xs text-slate-400'>{link.hint}</span>}</span></span>
-                                <ChevronRight className='h-4 w-4 shrink-0 text-emerald-400' />
-                            </button>
-                        ))}
-                    </div>
-                </section>
-            )}
-            {menu.capabilities.length > 0 && (
-                <section className='space-y-3'>
-                    <h2 className='text-sm font-semibold uppercase tracking-wide text-slate-400'>Configured Functional Areas</h2>
-                    <div className='divide-y divide-slate-800 overflow-hidden rounded-xl border border-slate-800 bg-slate-900'>
-                        {menu.capabilities.map((link) => (
-                            <button key={link.path} onClick={() => goTo(link.path)} className='flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm text-slate-300 hover:bg-slate-800'>
-                                <span>{link.label}</span>
-                                <ChevronRight className='h-4 w-4 shrink-0 text-muted' />
-                            </button>
-                        ))}
-                    </div>
-                </section>
-            )}
-            {!menu.links.length && !menu.capabilities.length && <Card><Empty>There are no workspaces configured for this module.</Empty></Card>}
-        </div>
-    );
+    // Only entries already filtered by moduleMenus are offered. Preserve original routes.
+    const links=[...(menu.module.code==='INV'?[]:menu.links),...menu.capabilities];
+    const unique=links.filter((link,i)=>links.findIndex(x=>x.path===link.path)===i);
+    return <div className='min-w-0 space-y-3'>
+        <button type='button' onClick={()=>selectedFeature===undefined?toHome():toHome('module/'+menu.module.code)} className='flex min-h-11 items-center gap-2 text-sm text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><ArrowLeft className='h-4 w-4'/>{selectedFeature===undefined?'Organization home':menu.module.name}</button>
+        <SubmoduleHeader title={feature?.label??menu.module.name} Icon={Icon} contextKey={menu.module.code} current={feature?.path} items={unique.map(link=>({key:link.path,label:link.label,Icon:link.Icon??Icon,hint:link.hint}))} onSelect={goTo}/>
+        {feature?<Card><h2 className='font-semibold text-ink'>Configured functional area</h2><p className='mt-2 text-sm text-muted'>This capability is included in the MEMS module catalogue. A dedicated operational screen has not yet been activated for it. Use the workspace menu to open available operational screens.</p></Card>:unique.length?<p className='text-sm text-muted'>Choose an authorized workspace from the menu above.</p>:<Card><Empty>There are no workspaces configured for this module.</Empty></Card>}
+    </div>;
 }
 
 function MenuSection({ menu, open, activePath, search, onToggle, onSelect, favorites, onFavorite }: {
