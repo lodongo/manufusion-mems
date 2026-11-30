@@ -34,13 +34,16 @@ export default function GlobalSelectEnhancer() {
             setTarget({select,title:titleOf(select),options:optionsOf(select),value:select.value,revision:++revision});
         };
         const keyboard=(event:KeyboardEvent)=>{
-            if(event.target instanceof HTMLSelectElement && ['Enter',' ','ArrowDown'].includes(event.key) && !event.altKey && !event.ctrlKey && !event.metaKey)intercept(event);
+            if(!(event.target instanceof HTMLSelectElement) || event.altKey || event.ctrlKey || event.metaKey || event.isComposing)return;
+            if(['Enter',' ','ArrowDown','ArrowUp','Home','End','PageUp','PageDown','F4'].includes(event.key) || event.key.length===1)intercept(event);
         };
+        const assistiveClick=(event:MouseEvent)=>{if(event.detail===0)intercept(event);};
         const routeChanged=()=>setTarget(null);
         document.addEventListener('pointerdown',intercept,true);
         document.addEventListener('keydown',keyboard,true);
+        document.addEventListener('click',assistiveClick,true);
         window.addEventListener('hashchange',routeChanged);
-        return ()=>{document.removeEventListener('pointerdown',intercept,true);document.removeEventListener('keydown',keyboard,true);window.removeEventListener('hashchange',routeChanged);};
+        return ()=>{document.removeEventListener('pointerdown',intercept,true);document.removeEventListener('keydown',keyboard,true);document.removeEventListener('click',assistiveClick,true);window.removeEventListener('hashchange',routeChanged);};
     },[]);
     if(!target)return null;
     const choose=(value:string)=>{
