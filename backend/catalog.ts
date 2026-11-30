@@ -1,3 +1,4 @@
+import { INTERFACE_DEFAULTS } from '../src/shared/interfaceDefaults';
 // Default ERP module catalogue and MEMS website configuration.
 
 export interface ModuleDefault {
@@ -114,6 +115,7 @@ export const DEFAULT_MODULES: ModuleDefault[] = [
 export const FEATURE_ICONS = ['boxes', 'layers', 'clipboard', 'wallet', 'smartphone', 'globe', 'factory', 'truck', 'shield', 'chart'];
 
 export const SITE_DEFAULTS = {
+    interfaceDefaults: {...INTERFACE_DEFAULTS},
     brandName: 'MEMS',
     tagline: 'Assets for a Stronger Africa',
     platformName: 'Manufusion Enterprise Management Platform',
