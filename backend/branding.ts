@@ -1,3 +1,4 @@
+import { normalizeInterfacePreferences } from '../src/shared/interfaceDefaults';
 import { storage } from './platform/sdk';
 import { HttpError, isObj, listDocs, nowIso, randomId, rateLimit, str, text, updateFields, type Doc, type Fields, type Plain } from './core';
 import { audit } from './audit';
@@ -179,11 +180,20 @@ export const brandingRoutes = {
         }),
     ],
     'POST /api/org/branding/get': [
-        orgRoute('org.branding.get', 'ADM.settings', async (ctx) => ({ name: str(ctx.org.data.name), branding: await brandingOut(ctx.org) })),
+        orgRoute('org.branding.get', 'ADM.settings', async (ctx) => ({ name: str(ctx.org.data.name), branding: await brandingOut(ctx.org), interfaceDefaults: isObj(ctx.org.data.interfaceDefaults)?normalizeInterfacePreferences(ctx.org.data.interfaceDefaults):null })),
     ],
 
     'POST /api/org/branding/save': [
         orgRoute('org.branding.save', 'ADM.settings', async (ctx) => {
+            // Presentation-only settings use the existing authorized settings action, without rewriting branding.
+            if(ctx.body.interfaceDefaultsOnly===true){
+                const raw=ctx.body.interfaceDefaults;
+                if(raw!==null&&!isObj(raw))throw new HttpError(400,'Choose valid interface defaults or inherit platform settings.');
+                const interfaceDefaults=raw===null?null:normalizeInterfacePreferences(raw);
+                await updateFields(`organizations/${ctx.orgId}`,{interfaceDefaults});
+                await audit([{category:'data',action:'org.interface_defaults.update',actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:'Interface defaults'},details:interfaceDefaults?JSON.stringify(interfaceDefaults):'Inherit platform defaults'}]);
+                return {interfaceDefaults};
+            }
             const value = readBranding((isObj(ctx.body.branding) ? ctx.body.branding : {}) as Record<string, unknown>);
             const current = isObj(ctx.org.data.branding) ? ctx.org.data.branding : {};
             const next: Fields = { ...current, ...value, theme: buildTheme(str(value.preset), str(value.brandColor)), updatedAt: nowIso(), updatedBy: ctx.actor.email };
