@@ -1,4 +1,6 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useModalLifecycle } from './useModalLifecycle';
 import { AlertTriangle, Info, X } from 'lucide-react';
 
 // ---------------------------------------------------------------------------
@@ -83,29 +85,20 @@ function DialogSheet({ request }: { request: Request }) {
     const cancel = () => settle(request.id, cancelValue);
     const accept = () => settle(request.id, isPrompt ? text : true);
 
-    useEffect(() => {
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-                e.preventDefault();
-                cancel();
-            }
-        };
-        window.addEventListener('keydown', onKey);
-        const previous = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => {
-            window.removeEventListener('keydown', onKey);
-            document.body.style.overflow = previous;
-        };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [request.id]);
+    const panel=useRef<HTMLDivElement>(null);
+    const initial=useRef<HTMLInputElement>(null);
+    const cancelButton=useRef<HTMLButtonElement>(null);
+    const acceptButton=useRef<HTMLButtonElement>(null);
+    const z=useModalLifecycle(true,panel,cancel,isPrompt?initial:isAlert?acceptButton:cancelButton);
 
     const title = isAlert ? 'Notice' : isPrompt ? 'Enter details' : 'Please confirm';
 
-    return (
-        <div className='fixed inset-0 z-[1300] flex items-end justify-center sm:items-center sm:p-4' role='presentation'>
+    return createPortal(
+        <div className='fixed inset-0 flex items-end justify-center sm:items-center sm:p-4' style={{zIndex:z}} role='presentation'>
             <button type='button' aria-label='Cancel' tabIndex={-1} className='absolute inset-0 bg-black/60' onClick={cancel} />
             <div
+                ref={panel}
+                tabIndex={-1}
                 role={isAlert ? 'alertdialog' : 'dialog'}
                 aria-modal='true'
                 aria-labelledby={`${baseId}-title`}
@@ -134,6 +127,7 @@ function DialogSheet({ request }: { request: Request }) {
                         </p>
                         {isPrompt && (
                             <input
+                                ref={initial}
                                 aria-label={request.message.slice(0, 120) || 'Your answer'}
                                 value={text}
                                 maxLength={500}
@@ -145,16 +139,16 @@ function DialogSheet({ request }: { request: Request }) {
                     </div>
                     <div className='flex gap-2 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]'>
                         {!isAlert && (
-                            <button type='button' onClick={cancel} className='flex h-12 flex-1 items-center justify-center rounded-xl border border-line text-sm font-semibold text-soft active:bg-page'>
+                            <button ref={cancelButton} type='button' onClick={cancel} className='flex h-12 flex-1 items-center justify-center rounded-xl border border-line text-sm font-semibold text-soft active:bg-page'>
                                 Cancel
                             </button>
                         )}
-                        <button type='submit' className='flex h-12 flex-1 items-center justify-center rounded-xl bg-brand text-sm font-semibold text-onbrand active:opacity-80'>
+                        <button ref={acceptButton} type='submit' className='flex h-12 flex-1 items-center justify-center rounded-xl bg-brand text-sm font-semibold text-onbrand active:opacity-80'>
                             {isAlert ? 'OK' : isPrompt ? 'Continue' : 'Confirm'}
                         </button>
                     </div>
                 </form>
             </div>
-        </div>
+        </div>, document.body
     );
 }
