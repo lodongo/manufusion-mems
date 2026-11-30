@@ -54,9 +54,10 @@ export function orderPinnedColumns(order:readonly string[],pins:readonly string[
     return [...selected,...order.filter(key=>!selected.includes(key))];
 }
 /** Use actual header widths when available; preserve at least half of the workspace for non-frozen columns. */
-export function activePinnedOffsets(pins:readonly string[],widths:Readonly<Record<string,number>>,workspace:number,compact:boolean):Record<string,number>{
+export function activePinnedOffsets(pins:readonly string[],widths:Readonly<Record<string,number>>,workspace:number,compact:boolean,leadingWidth=0):Record<string,number>{
     const out:Record<string,number>=Object.create(null);
-    let left=0;
+    if(!Number.isFinite(workspace)||!Number.isFinite(leadingWidth)||leadingWidth<0)return out;
+    let left=leadingWidth;
     const budget=Math.max(0,workspace/2);
     for(const key of pins.slice(0,compact?1:MAX_PIN_COLUMNS)){
         const w=widths[key];
