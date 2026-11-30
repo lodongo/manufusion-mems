@@ -29,3 +29,15 @@ export function sortTableRows<T>(rows:readonly T[],keys:readonly SortKey<T>[]):T
         return 0;
     });
 }
+
+export const LARGE_TABLE_PAGE_THRESHOLD=2000;
+/** Keep client data/filtered totals untouched. Bound only the visible ungrouped row DOM. */
+export function tableRenderWindow(count:number,grouped:boolean,batch:number,limit:number,requestedPage:number){
+    const size=Math.max(1,Math.floor(batch));
+    const paged=!grouped&&count>=LARGE_TABLE_PAGE_THRESHOLD;
+    const pages=paged?Math.max(1,Math.ceil(count/size)):1;
+    const page=paged?Math.max(0,Math.min(pages-1,Math.floor(requestedPage))):0;
+    const start=paged?page*size:0;
+    const end=Math.min(count,paged?start+size:limit);
+    return {paged,pages,page,start,end};
+}
