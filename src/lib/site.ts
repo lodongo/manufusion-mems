@@ -1,3 +1,4 @@
+import { INTERFACE_DEFAULTS, type InterfacePreferences } from '../shared/interfaceDefaults';
 import { createContext, useContext } from 'react';
 import { publicGet } from './backend';
 
@@ -39,6 +40,7 @@ export interface SiteConfig {
     organizationFooterMessage: string;
     features: SiteFeature[];
     theme: Theme;
+    interfaceDefaults?: InterfacePreferences;
 }
 
 export interface SiteLocked {
@@ -105,6 +107,7 @@ export const SITE_DEFAULTS: SiteConfig = {
         { icon: 'globe', title: 'Made for Africa', text: 'All 54 African countries, local currencies and dialing codes.' },
     ],
     theme: THEME_PRESETS[0].theme,
+    interfaceDefaults: {...INTERFACE_DEFAULTS},
 };
 
 export const EMPTY_LOCKED: SiteLocked = { staffEmailDomain: 'manufusion.com', firebaseProjectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '', setupCompletedAt: '' };
