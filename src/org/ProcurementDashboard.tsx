@@ -7,7 +7,8 @@ import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { Screen } from '../components/screen';
-import { API, PO_BASE, RQ_BASE, Section, money } from './PoExtras';
+import { DashboardBars, DashboardMetric, DashboardPanel } from '../components/DashboardUI';
+import { API, PO_BASE, RQ_BASE, money } from './PoExtras';
 
 // Procurement dashboard: open requirements, requisitions and orders from the legal entity down to the cost center,
 // by status, month and supplier, with the time each stage takes. Everything drills down to the records behind it.
@@ -77,40 +78,11 @@ const num = (n: number | null | undefined, suffix = '') => (n === null || n === 
 
 /** Horizontal bars. Each bar is a button so it can be tapped to see the records behind it. */
 function Bars({ items, onPick, tone = 'bg-brand' }: { items: Array<{ key: string; label: string; value: number; note?: string }>; onPick?: (key: string) => void; tone?: string }) {
-    const max = Math.max(1, ...items.map((i) => i.value));
-    if (!items.length) return <p className='text-sm text-muted'>Nothing to show.</p>;
-    return (
-        <ul className='space-y-1'>
-            {items.map((i) => (
-                <li key={i.key}>
-                    <button type='button' disabled={!onPick} onClick={() => onPick?.(i.key)} className='block min-h-11 w-full rounded-xl px-1 text-left active:bg-page'>
-                        <div className='flex items-baseline justify-between gap-2 text-sm'>
-                            <span className='min-w-0 truncate text-ink'>{i.label}</span>
-                            <span className='shrink-0 font-semibold text-ink'>
-                                {num(i.value)}
-                                {i.note && <span className='ml-1 text-xs font-normal text-muted'>{i.note}</span>}
-                            </span>
-                        </div>
-                        <div className='mt-1 h-2 overflow-hidden rounded-full bg-page'>
-                            <div className={`h-full rounded-full ${tone}`} style={{ width: `${Math.max(2, (i.value / max) * 100)}%` }} />
-                        </div>
-                    </button>
-                </li>
-            ))}
-        </ul>
-    );
+    return <DashboardBars items={items.map(item=>({...item,display:num(item.value),className:tone}))} onPick={onPick} empty='Nothing to show.'/>;
 }
-
 function Tile({ label, value, sub, onClick, tone }: { label: string; value: string; sub?: string; onClick?: () => void; tone?: 'danger' }) {
-    return (
-        <button type='button' onClick={onClick} disabled={!onClick} className={`min-h-11 rounded-2xl border p-3 text-left active:bg-page ${tone === 'danger' ? 'border-red-500/40' : 'border-line'} bg-panel`}>
-            <p className='text-xs text-muted'>{label}</p>
-            <p className={`text-xl font-semibold ${tone === 'danger' ? 'text-red-400' : 'text-ink'}`}>{value}</p>
-            {sub && <p className='text-xs text-soft'>{sub}</p>}
-        </button>
-    );
+    return <DashboardMetric label={label} value={value} description={sub} onClick={onClick} danger={tone==='danger'}/>;
 }
-
 const goto = (dataset: Dataset, id: string) => navigate(dataset === 'pos' ? `${PO_BASE}/${id}` : dataset === 'prs' ? `${RQ_BASE}/${id}` : `organization_home/purchase_requirements/${id}`);
 
 function Records({ drill, filters, currency }: { drill: Drill; filters: { nodeId: string; type: string; vendorId: string }; currency: string }) {
@@ -131,11 +103,11 @@ function Records({ drill, filters, currency }: { drill: Drill; filters: { nodeId
         ...(drill.dataset === 'pos' ? [{ key: 'ack', label: 'Acknowledged', value: (r: Rec) => (r.acknowledged ? 'Yes' : ''), hidden: true }, { key: 'due', label: 'Due', type: 'date' as const, value: (r: Rec) => r.due, hidden: true }, { key: 'ver', label: 'Version', type: 'number' as const, value: (r: Rec) => r.ver, hidden: true }] : []),
     ];
     return (
-        <Section title={`${drill.title}${data ? ` (${data.count})` : ''}`}>
+        <DashboardPanel title={`${drill.title}${data ? ` (${data.count})` : ''}`}>
             {loading && !data && <Spinner />}
             {error && <Alert tone='error'>{error}</Alert>}
             {data && <RichTable id={`prc.dash.${drill.dataset}`} columns={cols} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => goto(drill.dataset, r.id)} empty='Nothing matches.' fileName={`procurement-${drill.dataset}`} height='h-[28rem]' rowClassName={(r) => (r.overdue ? 'bg-red-500/10' : '')} />}
-        </Section>
+        </DashboardPanel>
     );
 }
 
@@ -209,7 +181,7 @@ export default function ProcurementDashboard() {
                 <Tile label='Awaiting acknowledgement' value={String(d.unacknowledged)} onClick={() => open({ title: 'Sent, not acknowledged', dataset: 'pos', unacknowledged: true })} />
             </div>
 
-            <Section title={d.node ? `Inside ${d.node.name}` : 'By legal entity, site, department and cost center'}>
+            <DashboardPanel title={d.node ? `Inside ${d.node.name}` : 'By legal entity, site, department and cost center'}>
                 <p className='text-xs text-muted'>Tap a row to go one level down. Counts are requirements · requisitions · orders.</p>
                 <Bars
                     items={d.children.map((c) => ({ key: c.id, label: `${c.name} (${c.level.replace('_', ' ')})`, value: c.requirements + c.prs + c.pos, note: `${c.requirements} · ${c.prs} · ${c.pos}${c.poValue ? ` · ${money(c.poValue)}` : ''}` }))}
@@ -223,23 +195,23 @@ export default function ProcurementDashboard() {
                     }}
                 />
                 {d.unassigned > 0 && <p className='text-xs text-muted'>{d.unassigned} record(s) have no cost center.</p>}
-            </Section>
+            </DashboardPanel>
 
             <div className='grid grid-cols-1 gap-3 lg:grid-cols-3'>
-                <Section title='Requirements by status'>
+                <DashboardPanel title='Requirements by status'>
                     <Bars items={statusItems(d.requirements.byStatus)} onPick={(k) => open({ title: `Requirements: ${d.requirements.byStatus.find((r) => r.status === k)?.label}`, dataset: 'requirements', status: k })} />
-                </Section>
-                <Section title='Requisitions by status'>
+                </DashboardPanel>
+                <DashboardPanel title='Requisitions by status'>
                     <Bars items={statusItems(d.prs.byStatus)} tone='bg-amber-400' onPick={(k) => open({ title: `Requisitions: ${d.prs.byStatus.find((r) => r.status === k)?.label}`, dataset: 'prs', status: k })} />
-                </Section>
-                <Section title='Orders by status'>
+                </DashboardPanel>
+                <DashboardPanel title='Orders by status'>
                     <Bars items={statusItems(d.pos.byStatus)} tone='bg-emerald-400' onPick={(k) => open({ title: `Orders: ${d.pos.byStatus.find((r) => r.status === k)?.label}`, dataset: 'pos', status: k })} />
-                </Section>
+                </DashboardPanel>
             </div>
 
-            <Section
+            <DashboardPanel
                 title='By month'
-                right={
+                actions={
                     <div className='w-36'>
                         <SelectField id='dash-ms' label='Chart' value={monthSet} onChange={(e) => setMonthSet(e.target.value as Dataset)}>
                             {(Object.keys(DATASET_LABEL) as Dataset[]).map((k) => (
@@ -272,9 +244,9 @@ export default function ProcurementDashboard() {
                     fileName='procurement-by-month'
                     height='h-72'
                 />
-            </Section>
+            </DashboardPanel>
 
-            <Section title='Requirement to requisition to order to full approval'>
+            <DashboardPanel title='Requirement to requisition to order to full approval'>
                 <ul className='space-y-1'>
                     {d.funnel.map((f) => (
                         <li key={f.key} className='text-sm'>
@@ -291,24 +263,24 @@ export default function ProcurementDashboard() {
                 <p className='text-xs text-soft'>
                     Requirements that became requisitions: {num(d.conversion.requirementToPr, '%')} · Requisitions that became orders: {num(d.conversion.prToPo, '%')} · Submitted orders fully approved: {num(d.conversion.poToApproved, '%')}
                 </p>
-            </Section>
+            </DashboardPanel>
 
-            <Section title='Lead time analysis: average days in each stage'>
+            <DashboardPanel title='Lead time analysis: average days in each stage'>
                 <Bars items={d.stages.map((s) => ({ key: s.key, label: s.label, value: s.avgDays ?? 0, note: `${s.count} record(s)` }))} tone='bg-sky-400' />
                 <p className='text-xs text-soft'>
                     Delivered orders: {d.leadTime.delivered} · quoted lead time {num(d.leadTime.avgQuotedDays, ' days')} · actual {num(d.leadTime.avgActualDays, ' days')} · on time {num(d.leadTime.onTimePct, '%')}
                 </p>
-            </Section>
+            </DashboardPanel>
 
-            <Section title='Age of orders still to be delivered'>
+            <DashboardPanel title='Age of orders still to be delivered'>
                 <Bars items={d.ageing.map((a) => ({ key: a.key, label: a.label, value: a.count, note: a.value ? money(a.value) : undefined }))} tone='bg-red-400' onPick={(k) => open({ title: `Open orders aged ${d.ageing.find((a) => a.key === k)?.label}`, dataset: 'pos', bucket: k })} />
-            </Section>
+            </DashboardPanel>
 
-            <Section title='Orders by kind'>
+            <DashboardPanel title='Orders by kind'>
                 <Bars items={d.types.map((t) => ({ key: t.type, label: t.label, value: t.pos, note: `${t.prs} requisition(s)${t.value ? ` · ${money(t.value)}` : ''}` }))} onPick={(k) => setType(k)} />
-            </Section>
+            </DashboardPanel>
 
-            <Section title='By supplier'>
+            <DashboardPanel title='By supplier'>
                 <RichTable
                     id='prc.dash.vendors'
                     columns={[
@@ -332,7 +304,7 @@ export default function ProcurementDashboard() {
                     rowClassName={(v) => (v.overdue ? 'bg-red-500/10' : '')}
                 />
                 <p className='text-xs text-muted'>Tap a supplier to filter the whole dashboard to it.</p>
-            </Section>
+            </DashboardPanel>
 
             <div ref={drillRef}>{drill && <Records drill={drill} filters={filters} currency={d.currency} />}</div>
             {drill && (
