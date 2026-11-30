@@ -393,3 +393,28 @@ body {
 .cal-year-closed {--cal-year-tint:#6b7280;}
 .cal-year-future {--cal-year-tint:#94a3b8;}
 .cal-year-budgetable {border-color:#2563eb;}
+
+/* Frozen RichTable data cells keep row colors (including translucent status tints).
+   A solid theme panel backing hides content scrolling underneath. A separate tint
+   layer uses the cell's inherited or explicitly configured background paint. */
+:where(td.mems-frozen-row-cell) {
+    background-color: inherit;
+    background-image: inherit;
+    isolation: isolate;
+}
+td.mems-frozen-row-cell::before,
+td.mems-frozen-row-cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+td.mems-frozen-row-cell::before {
+    z-index: -2;
+    background-color: rgb(var(--c-panel));
+}
+td.mems-frozen-row-cell::after {
+    z-index: -1;
+    background-color: inherit;
+    background-image: inherit;
+}
