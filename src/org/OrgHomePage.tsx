@@ -419,7 +419,7 @@ export default function OrgHomePage({
     const currentPath = route.startsWith(`${ROUTE}/`) ? route.slice(ROUTE.length + 1) : '';
     const assetMenu = menus.find(m => m.module.code === 'AST');
     const legacyAssetAccess = !!assetMenu && canOpenExistingAssetRoute(section,data.permissions);
-    const legacyLifecycleAccess = !!assetMenu && section === 'asset_lifecycle' && hasPerm(data.permissions,'AST.view');
+    const legacyLifecycleAccess = !!assetMenu && section === 'asset_lifecycle' && (hasPerm(data.permissions,'AST.view') || hasPerm(data.permissions,'AST.approve'));
     const activeMenu = (legacyAssetAccess || legacyLifecycleAccess ? assetMenu : undefined) ?? menus.find((m) =>
         currentPath === `module/${m.module.code}`
         || currentPath.startsWith(`module/${m.module.code}/`)
