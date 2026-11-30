@@ -1,0 +1,72 @@
+# MEMS UI/UX standardization action plan
+
+Date: 2026-11-30 | Branch: develop | Authority: [Design Constitution](mems-universal-interface-design-constitution.md)
+
+## Objective and constraints
+
+Standardize existing MEMS interfaces, not rebuild the application. Retain current themes and organization branding, personal appearance, security, business logic, databases and GitHub deployment. Figma is optional for design and review, not a runtime dependency. Prioritize navigation and tables. No application-wide change before baseline review and pilot verification.
+
+## 1. Preliminary source audit
+
+Baseline: develop commit 7e637bfdb47e8383ae2d27b1859aa841b54d2b25. This is a source review of selected files, not a complete inventory, accessibility audit, performance benchmark or live verification.
+
+| Area | Observed baseline | Next verification / gap |
+|---|---|---|
+| Theme | src/lib/site.ts defines nine color roles and existing semantic warning/danger tokens; src/lib/brandTheme.ts provides presets | Preserve values; inventory hard-coded legacy styles and test all existing themes |
+| Personal appearance | src/lib/personalTheme.ts preserves organization brand while changing neutral surfaces | Verify existing organization, light, dark and preset preferences |
+| Navigation | OrgHomePage, OrgShell, SideNav, AssetLifecycleFoundation; asset submodules already have compact hamburger selectors | Verify deployed routes, permissions, favorites, deep links and menu focus; compare other modules |
+| Tables | RichTable has global search, criteria, single-column sort, order/visibility, groups, formula columns, Excel, saved templates, sticky header, mobile tools | Inventory consumers and bespoke tables; verify resize, pinning, multi-sort, selection, performance, export scope |
+| Forms | components/ui.tsx and admin/kit.tsx provide shared fields/buttons/tabs; GlobalSelectEnhancer intercepts legacy selects | Inventory shared/legacy usage, defaults, keyboard support, dependencies, validation and multi-selection |
+| Dialogs | components/dialogs.tsx provides shared dialog host and responsive sheet | Check duplicate overlays, focus restoration, safe area and unsaved state |
+| Saved views | org/MyTables.tsx and RichTable personal templates | Preserve IDs, account and tenant isolation and existing navigation |
+| Pilot screens | InventoryOnHand, FinGl and WorkOrders import RichTable; asset navigation references existing register | Inspect layouts and flows with authorized test account; no real data in design files |
+| Dashboards | No comprehensive source inventory completed | Identify reusable cards, charts, status and drilldown patterns |
+| Responsive | Existing mobile menu, table sticky header, viewport heights and theme CSS | Measure real screen utilization at representative widths and test clipping/scroll/focus |
+
+## 2. Delivery phases
+
+| Phase | Work and deliverable | Acceptance gate | Status at initiation |
+|---|---|---|---|
+| 01 Existing interface audit | Component inventory, per-module gap register, visual baseline, prioritized backlog | Verified source paths, current behavior and severity; separate unknowns from defects | In progress: selected source review complete |
+| 02 Permanent standards | Versioned constitution and developer guidance in GitHub | Theme-preservation and Figma independence documented; review rules referenced in repository | Baseline established |
+| 03 Figma design library | Create MEMS Enterprise Design System with semantic token mapping and editable reusable components | Existing themes mirrored, no new compulsory palette; mobile/desktop references; fictional data only | Pending |
+| 04 Navigation | Shared submodule header and hamburger selection, consistent actions; pilot AST | Compact header, icons, access, back/forward/deep links, favorites, original register and menus preserved | Pending project rollout; AST source prototype exists |
+| 05 Table engine | Audit and enhance RichTable, preserve APIs/templates; pilot Inventory and Finance | Verified baseline features, accepted new capabilities, performance and permissions; reconcile totals/export results | Pending |
+| 06 Forms | Shared inputs, search/select, defaults, errors, dialogs; pilot Maintenance | Preserve validations, dependencies, saved values and workflow approvals; accessible keyboard and touch controls | Pending |
+| 07 Dashboards | Shared KPI/chart/filters and drill-down patterns | Theme-aware responsive charts and numerically identical results | Pending |
+| 08 Responsive optimization | Shared shell sizing, action bars, safe areas, scrolling and layout states | Verify representative 360/390/768/1280/1440 CSS-pixel widths; no page-level horizontal overflow except bounded tables | Pending |
+| 09 Compliance and tests | Component tests, targeted design lint, accessibility/visual regression gates, release checklist | Automated and manual acceptance evidence, no security or financial regression | Pending |
+| 10 Enterprise rollout | Adopt approved components by module, with changelog and regression evidence | Verified builds, existing GitHub deployment and authorized live smoke tests; retain rollback path | Pending |
+
+Phases 01–02 may overlap. Responsive and accessibility checks begin in each pilot phase rather than being deferred until phase 08. No arbitrary dates or blanket release commitments; move through acceptance gates.
+
+## 3. Figma design library structure
+
+00 Design Principles; 01 Colors & Themes; 02 Typography & Spacing; 03 Icon Library; 04 Navigation & Menus; 05 Buttons & Actions; 06 Universal Tables; 07 Forms & Dropdowns; 08 Drawers & Dialogs; 09 Dashboards & Charts; 10 Workflows & Approvals; 11 Notifications & Statuses; 12 Mobile Layouts; 13 Desktop Layouts; 14 Reference Screens.
+
+First create theme roles, compact submodule header, hamburger menu and existing RichTable visual baseline. Build component variants for enabled/disabled, loading/error, empty, selected and responsive states. Use existing Lucide icons and fictional records. Store relevant Figma file/node references and design decisions in GitHub once created. Do not require Figma for subsequent implementation.
+
+## 4. Pilot and verification matrix
+
+| Pilot | Reference | Critical acceptance |
+|---|---|---|
+| AST | AssetLifecycleFoundation and AssetRegister | One register; five submodules; compact selection menu; no new business logic; approval-only role preserved |
+| INV | InventoryOnHand and RichTable | Existing valuation, currency selection, quantity formatting, filter/group/export behavior unchanged |
+| FIN | FinGl and financial tables | Legal entity/period scope, GL codes and numeric accuracy, export permission, existing accounting controls |
+| MNT | WorkOrders and shared forms | Work request/order routes, state transitions, existing approval/test-mode controls and resource selection unchanged |
+
+Test role-restricted cases and tenant isolation, existing organization themes and personal appearance, keyboard/touch navigation, large record sets and error paths. Compare before/after screenshots with synthetic data. Use npm run check, npm run build and relevant regression tests, plus authorized live browser verification. Record release commit, check result and deployment evidence separately.
+
+## 5. Prioritized backlog and next action
+
+- P0: finish baseline inventory and audit known permission/theme boundaries; capture approved pilot screen behavior.
+- P1: standardize compact submodule menus and shared header without altering routes; review RichTable toolbar, table density, scroll and freeze behavior.
+- P1: design and test the shared table enhancements in Figma using existing theme roles; document backwards-compatible API and view-schema decisions before coding.
+- P2: forms, dropdowns, dialogs and dashboard consolidation; retain configuration defaults.
+- P2: design compliance checks, accessibility and visual regression coverage, then gradual adoption.
+
+For each issue record module, screen, source path, current behavior, proposed change, severity, theme/permissions implications, acceptance evidence, owner and status. Mark a feature complete only when its specific gate passes. Mark deployments as unverified if CI/live evidence is unavailable.
+
+## 6. Current delivery status
+
+The permanent standards and action plan are documentation-only. This phase does not alter application code, themes, database records, transaction handlers or approvals. The full audit, Figma creation, runtime changes, automated design enforcement and deployment verification remain outstanding.
