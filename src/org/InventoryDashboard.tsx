@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
+import { DashboardPanel, DashboardFigure, DashboardFilters } from '../components/DashboardUI';
 import { Boxes, PackageOpen, RefreshCw, TrendingUp } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert, SelectField } from '../components/ui';
@@ -42,24 +43,6 @@ interface DashboardData {
 const qty=(n:number)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:3});
 const money=(n:number,currency:string)=>`${currency} ${Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 
-function StatCard({icon,title,children}:{icon:ReactNode;title:string;children:ReactNode}){
-    return (
-        <article className='rounded-2xl border border-line bg-panel p-4'>
-            <div className='flex items-center gap-2 text-sm font-medium text-soft'>
-                <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brandsoft'>{icon}</span>
-                <h2>{title}</h2>
-            </div>
-            <div className='mt-3 space-y-2'>{children}</div>
-        </article>
-    );
-}
-function Figure({value,caption}:{value:string;caption?:string}){
-    return <div className='min-w-0'>
-        <strong className='block break-words text-2xl font-semibold tabular-nums text-ink'>{value}</strong>
-        {caption&&<p className='text-sm text-muted'>{caption}</p>}
-    </div>;
-}
-
 export default function InventoryDashboard(){
     const [warehouseId,setWarehouseId]=useState('all');
     const [displayCurrency,setDisplayCurrency]=useState('');
@@ -81,7 +64,7 @@ export default function InventoryDashboard(){
                 </Button>
             }
         >
-            <section className='grid grid-cols-1 gap-3 sm:grid-cols-2' aria-label='Inventory dashboard filters'>
+            <DashboardFilters label='Inventory dashboard filters'>
                 <SelectField id='inv-dashboard-warehouse' label='Warehouse' value={warehouseId}
                     onChange={e=>setWarehouseId(e.target.value)}>
                     <option value='all'>All accessible warehouses</option>
@@ -94,36 +77,35 @@ export default function InventoryDashboard(){
                     <option value=''>Legal entity local currencies (default)</option>
                     {(data?.currencies||[]).map(c=><option key={c.code} value={c.code}>{c.code}</option>)}
                 </SelectField>
-            </section>
+            </DashboardFilters>
             {loading&&<Spinner/>}
             {!loading&&error&&<Alert tone='error'>{error}</Alert>}
             {!loading&&!error&&data&&(
                 <>
                     <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
-                        <StatCard icon={<TrendingUp className='h-5 w-5'/>} title='Net stock value'>
+                        <DashboardPanel icon={<TrendingUp className='h-5 w-5'/>} title='Net stock value'>
                             {currencies.length?currencies.map(([currency,totals])=>
-                                <Figure key={currency} value={money(totals.stockValue,currency)}
+                                <DashboardFigure key={currency} value={money(totals.stockValue,currency)}
                                     caption={`${qty(totals.valued)} valued material locations`}/>
-                            ):<Figure value='No valued stock'/>}
+                            ):<DashboardFigure value='No valued stock'/>}
                             <p className='text-xs text-muted'>Net available stock × normalized cost per stock unit. Values from reconciled journals only.</p>
                             {!displayCurrency&&currencies.length>1&&<p className='text-xs text-muted'>Local currencies are shown separately. Select a common currency to combine them.</p>}
-                        </StatCard>
-                        <StatCard icon={<PackageOpen className='h-5 w-5'/>} title='Empty bins'>
-                            <Figure value={qty(data.emptyBins)} caption={`Of ${qty(data.linkedBins)} linked material bin locations`}/>
+                        </DashboardPanel>
+                        <DashboardPanel icon={<PackageOpen className='h-5 w-5'/>} title='Empty bins'>
+                            <DashboardFigure value={qty(data.emptyBins)} caption={`Of ${qty(data.linkedBins)} linked material bin locations`}/>
                             <p className='text-xs text-muted'>A linked bin counts as empty only when its reconciled physical balance is zero.</p>
-                        </StatCard>
-                        <StatCard icon={<Boxes className='h-5 w-5'/>} title='Overstock'>
-                            <Figure value={qty(data.overstockCount)} caption='Material locations above configured maximum'/>
+                        </DashboardPanel>
+                        <DashboardPanel icon={<Boxes className='h-5 w-5'/>} title='Overstock'>
+                            <DashboardFigure value={qty(data.overstockCount)} caption='Material locations above configured maximum'/>
                             {currencies.map(([currency,totals])=>
                                 <p key={currency} className='break-words text-base font-semibold tabular-nums text-ink'>
                                     {money(totals.overstockValue,currency)} excess value
                                 </p>
                             )}
                             {!!data.withoutMaximum&&<p className='text-xs text-muted'>{qty(data.withoutMaximum)} tracked locations have no maximum level configured.</p>}
-                        </StatCard>
+                        </DashboardPanel>
                     </div>
-                    <section className='rounded-2xl border border-line bg-panel p-4' aria-label='Stock quantities by unit of measure'>
-                        <h2 className='font-semibold text-ink'>Stock quantities by unit of measure</h2>
+                    <DashboardPanel title='Stock quantities by unit of measure'>
                         <p className='mt-1 text-xs text-muted'>Quantities with different units cannot be added together. Overstock is physical quantity above the configured maximum.</p>
                         {uomValues.length?
                             <div className='mt-3 space-y-2'>
@@ -137,7 +119,7 @@ export default function InventoryDashboard(){
                                 )}
                             </div>:<p className='mt-3 text-sm text-muted'>No reconciled material quantities in the selected scope.</p>
                         }
-                    </section>
+                    </DashboardPanel>
                     {(data.unvalued>0||data.unreconciled>0||data.notTracked>0)&&(
                         <Alert tone='warn'>
                             Valued {qty(data.valued)} of {qty(data.totalRows)} material locations.
