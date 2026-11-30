@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import {
     Activity, ArrowLeft, BookOpen, Boxes, Calculator, ChevronDown, ChevronRight,
     CircleUser, ClipboardCheck, ClipboardList, Home, Layers, LogOut, Menu,
-    Package, Search, Settings, ShieldCheck, Wrench, X, Star, Clock3, HeartPulse, Table2, Mail
+    Package, Search, Settings, ShieldCheck, Wrench, X, Star, Clock3, HeartPulse, Table2, Mail, Landmark, LayoutDashboard
 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
@@ -42,6 +42,7 @@ const LotoSetup = lazy(() => import('./LotoSetup'));
 const SafAdoption = lazy(() => import('./SafSetup').then(m=>({default:m.SafAdoption})));
 const SafPermits = lazy(() => import('./SafSetup').then(m=>({default:m.SafPermits})));
 const AssetRegister = lazy(() => import('./AssetRegister'));
+const AssetLifecycleFoundation = lazy(() => import('./AssetLifecycleFoundation'));
 const ProcurementCatalog = lazy(() => import('./ProcurementCatalog'));
 const MaterialsMaster = lazy(() => import('./MaterialsMaster'));
 const InventoryOnHand = lazy(() => import('./InventoryOnHand'));
@@ -87,7 +88,7 @@ const MyDocSignatures = lazy(() => import('./MyDocSignatures'));
 const ProductionFoundation = lazy(() => import('./ProductionFoundation'));
 
 type Module = OrgContextData['modules'][number];
-type LinkItem = { label: string; path: string; permission?: string; anyPermission?: string[]; prefix?: string; everyone?: boolean; hint?: string };
+type LinkItem = { label: string; path: string; permission?: string; anyPermission?: string[]; prefix?: string; everyone?: boolean; hint?: string; Icon?: typeof Boxes };
 type ModuleMenu = { module: Module; links: LinkItem[]; capabilities: LinkItem[] };
 
 const ROUTE = 'organization_home';
@@ -144,9 +145,10 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Validate new asset tasks', path: 'mnt_task_validation', permission: 'MNT.activities.edit' },
     ],
     AST: [
-        { label: 'Asset register', path: 'assets', permission: 'AST.view' },
-        { label: 'Awaiting approval', path: 'asset_approvals', permission: 'AST.approve' },
-        { label: 'Asset catalog', path: 'asset_dictionary', permission: 'AST.view' },
+        { label: 'Asset Lifecycle Management', path: 'asset_lifecycle', permission: 'AST.view', Icon: LayoutDashboard },
+        { label: 'Asset Register', path: 'assets', permission: 'AST.view', Icon: Boxes },
+        { label: 'Awaiting approval', path: 'asset_approvals', permission: 'AST.approve', Icon: ClipboardCheck },
+        { label: 'Asset Catalog', path: 'asset_dictionary', permission: 'AST.view', Icon: BookOpen },
     ],
     PRC: [
         { label: 'Purchase requirements', path: 'purchase_requirements', everyone: true },
@@ -178,7 +180,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Setup', path: 'fin_setup', prefix: 'FIN.' },
         { label: 'Accounts Receivable', path: 'fin_ar', prefix: 'FIN.' },
         { label: 'Accounts Payable', path: 'fin_ap', permission: 'FIN.ap.view' },
-        { label: 'Asset Finance', path: 'fin_assets', prefix: 'FIN.' },
+        { label: 'Fixed Asset Accounting', path: 'fin_assets', prefix: 'FIN.', Icon: Landmark },
         { label: 'Finance approvals', path: 'fin_approvals', prefix: 'FIN.' },
         { label: 'GL account master (MEMS)', path: 'gl_accounts', permission: 'FIN.gl.view' },
     ],
@@ -272,7 +274,7 @@ function ModuleWorkspace({ menu, selectedFeature }: { menu: ModuleMenu; selected
                     <div className='grid gap-3 sm:grid-cols-2'>
                         {menu.links.map((link) => (
                             <button key={link.path} onClick={() => goTo(link.path)} className='flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900 p-4 text-left hover:border-emerald-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400'>
-                                <span className='min-w-0'><span className='block font-medium text-white'>{link.label}</span>{link.hint && <span className='mt-0.5 block text-xs text-slate-400'>{link.hint}</span>}</span>
+                                <span className='flex min-w-0 items-center gap-3'>{link.Icon && <link.Icon className='h-5 w-5 shrink-0 text-emerald-400' />}<span className='min-w-0'><span className='block font-medium text-white'>{link.label}</span>{link.hint && <span className='mt-0.5 block text-xs text-slate-400'>{link.hint}</span>}</span></span>
                                 <ChevronRight className='h-4 w-4 shrink-0 text-emerald-400' />
                             </button>
                         ))}
@@ -335,7 +337,7 @@ function MenuSection({ menu, open, activePath, search, onToggle, onSelect, favor
                     {menu.module.code === 'FIN' && !/^fin_gl(?:\/(?:adoption|local|budget|cost_centers|browse))?$/.test(activePath) && <FinEntityMenu onPick={() => onSelect(activePath.startsWith('fin_') ? activePath.split('/')[0] : 'fin_gl')} />}
                     {links.map(link => (
                         <div key={link.path} className='flex min-h-10 items-center gap-1 rounded-lg'>
-                            <button onClick={() => onSelect(link.path)} className={`min-w-0 flex-1 rounded-lg px-3 py-2 text-left text-sm ${activePath === link.path || activePath.startsWith(`${link.path}/`) ? 'bg-emerald-500/10 font-medium text-emerald-300' : 'text-slate-300 hover:bg-slate-800'}`}>{link.label}</button>
+                            <button onClick={() => onSelect(link.path)} className={`min-w-0 flex-1 rounded-lg px-3 py-2 text-left text-sm ${activePath === link.path || activePath.startsWith(`${link.path}/`) ? 'bg-emerald-500/10 font-medium text-emerald-300' : 'text-slate-300 hover:bg-slate-800'}`}><span className='flex items-center gap-2'>{link.Icon && <link.Icon className='h-4 w-4 shrink-0' />}<span>{link.label}</span></span></button>
                             <button type='button' aria-label={favorites.includes(link.path)?'Remove favorite':'Add favorite'} onClick={()=>onFavorite(link.path)} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-amber-400 hover:bg-slate-800'><Star className='h-5 w-5' fill={favorites.includes(link.path)?'currentColor':'none'}/></button>
                         </div>
                     ))}
@@ -501,6 +503,7 @@ export default function OrgHomePage({
     // Old detail links remain valid; the former list is reachable only as a legacy queue within Work Orders.
     else if (activeMenu?.module.code==='MNT' && section === 'work_assessments') content = id&&/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(id)?<WorkOrders id={id} sub={sub}/>:id?<WorkRequests id={id} sub={sub} area='assessments' />:<WorkOrders id='legacy_assessments'/>;
     else if (activeMenu && section === 'work_orders') content = <WorkOrders id={id} sub={sub} />;
+    else if (activeMenu?.module.code === 'AST' && section === 'asset_lifecycle') content = <AssetLifecycleFoundation mode='asset' selected={id} permissions={data.permissions} />;
     else if (activeMenu && section === 'assets') content = <AssetRegister view='register' id={id} />;
     else if (activeMenu && section === 'asset_approvals') content = <AssetRegister view='approvals' id={id} />;
     else if (activeMenu && section === 'asset_dictionary') content = <AssetRegister view='dictionary' />;
@@ -531,7 +534,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'fin_ap') content = <AccountsPayable id={id} sub={sub} permissions={data.permissions} />;
     else if (activeMenu && section === 'inventory_pending_pos') content = <InventoryPendingPos id={id} />;
     else if (activeMenu && section === 'inventory_requirements') content = <InventoryRequirements id={id} />;
-    else if (activeMenu && section === 'fin_assets') content = <NotBuilt title='Asset Finance' note='Capitalisation of assets received (from the asset clearing account), depreciation and disposals will be built here.' />;
+    else if (activeMenu && section === 'fin_assets') content = <AssetLifecycleFoundation mode='finance' selected={id} permissions={data.permissions} />;
     else if (activeMenu && section === 'goods_issue') content = <GoodsIssue />;
     else if (activeMenu && (section === 'replenishment' || section === 'mrp_requests')) content = <ReplenishmentRequests id={id} />;
     else if (section === 'my_access') content = <MyAccess back='organization_home' />;
