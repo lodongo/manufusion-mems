@@ -7,6 +7,7 @@ import { Alert, Field, SelectField } from '../components/ui';
 import { fmtDate } from './format';
 import { Button, Card, PageTitle, SubTabs, TextArea } from './kit';
 import { appConfirm } from '../components/dialogs';
+import { normalizeInterfacePreferences, INTERFACE_DEFAULTS, type InterfacePreferences } from '../shared/interfaceDefaults';
 
 export default function SiteSetupPage({ canWrite }: { canWrite: boolean }) {
     const { config, locked, setConfig } = useSite();
@@ -15,6 +16,8 @@ export default function SiteSetupPage({ canWrite }: { canWrite: boolean }) {
     const [error, setError] = useState('');
     const [info, setInfo] = useState('');
     const ro = !canWrite;
+    const interfaceDefaults=normalizeInterfacePreferences(draft.interfaceDefaults);
+    const changeInterface=<K extends keyof InterfacePreferences>(key:K,value:InterfacePreferences[K])=>setDraft(d=>({...d,interfaceDefaults:{...normalizeInterfacePreferences(d.interfaceDefaults),[key]:value}}));
     const [section, setSection] = useState('brand');
     const hide = (key: string) => (section === key ? '' : 'hidden');
 
@@ -41,7 +44,7 @@ export default function SiteSetupPage({ canWrite }: { canWrite: boolean }) {
     };
 
     const reset = async () => {
-        if (!(await appConfirm('Reset the MEMS website and theme to the defaults?'))) return;
+        if (!(await appConfirm('Reset the MEMS website, theme and platform interface settings to the defaults?'))) return;
         setBusy('reset');
         setError('');
         setInfo('');
@@ -89,6 +92,7 @@ export default function SiteSetupPage({ canWrite }: { canWrite: boolean }) {
                     { key: 'website', label: 'Website content and features' },
                     { key: 'login', label: 'Login page and links' },
                     { key: 'theme', label: 'Theme and colours' },
+                    { key: 'interface', label: 'Interface & Design System' },
                     { key: 'locked', label: 'Critical details (locked)' },
                 ]}
             />
@@ -209,6 +213,16 @@ export default function SiteSetupPage({ canWrite }: { canWrite: boolean }) {
                     ))}
                 </div>
                 <p className='text-xs text-slate-500'>Colour changes preview immediately. Save to apply them for everyone.</p>
+            </Card>
+
+            <Card className={`space-y-3 ${hide('interface')}`}>
+                <h2 className='font-semibold text-ink'>Universal interface defaults</h2>
+                <p className='text-sm text-muted'>Platform presentation defaults for shared tables. Existing personal device overrides take precedence; themes, business form defaults, saved table views and permissions are independent.</p>
+                <SelectField label='Default table density' value={interfaceDefaults.tableDensity} disabled={ro||!!busy} onChange={e=>changeInterface('tableDensity',e.target.value as InterfacePreferences['tableDensity'])}><option value='standard'>Standard</option><option value='compact'>Compact</option></SelectField>
+                <SelectField label='Default rows per loading batch' value={interfaceDefaults.initialRows} disabled={ro||!!busy} onChange={e=>changeInterface('initialRows',Number(e.target.value) as InterfacePreferences['initialRows'])}>{[30,60,120].map(v=><option key={v} value={v}>{v}</option>)}</SelectField>
+                <SelectField label='Default table tools' value={interfaceDefaults.tableTools} disabled={ro||!!busy} onChange={e=>changeInterface('tableTools',e.target.value as InterfacePreferences['tableTools'])}><option value='auto'>Automatic by workspace width</option><option value='compact'>Compact menu</option></SelectField>
+                <Button variant='secondary' disabled={ro||!!busy} onClick={()=>set('interfaceDefaults',{...INTERFACE_DEFAULTS})}>Restore interface defaults</Button>
+                <p className='text-xs text-muted'>Use the existing Save changes action to apply. Restoring this section does not change colours or website content.</p>
             </Card>
 
             <Card className={`space-y-3 ${hide('locked')}`}>
