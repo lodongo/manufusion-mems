@@ -14,6 +14,7 @@ import type { OrgContextData } from './types';
 
 // Module screens load on demand so the first page opens quickly on mobile networks.
 const AssetRegister = lazy(() => import('./AssetRegister'));
+const AssetLifecycleFoundation = lazy(() => import('./AssetLifecycleFoundation'));
 const MaterialWorkflow = lazy(() => import('./MaterialWorkflow'));
 const TransactionGovernance = lazy(() => import('./TransactionGovernance'));
 const TransactionBlueprints = lazy(() => import('./TransactionBlueprints'));
@@ -73,9 +74,10 @@ const MENU: Array<{ title: string; items: MenuItem[] }> = [
         ],
     },
     {
-        title: 'Assets (AST)',
+        title: 'Asset Management (AST)',
         items: [
-            { key: 'assets', label: 'Asset register', Icon: Boxes, perm: 'AST.view', module: 'AST' },
+            { key: 'asset_lifecycle', label: 'Asset Lifecycle Management', Icon: LayoutDashboard, perm: 'AST.view', module: 'AST' },
+            { key: 'assets', label: 'Asset Register', Icon: Boxes, perm: 'AST.view', module: 'AST' },
             { key: 'asset_approvals', label: 'Awaiting approval', Icon: ClipboardCheck, perm: 'AST.approve', module: 'AST' },
             { key: 'asset_dictionary', label: 'Asset catalog', Icon: BookOpen, perm: 'AST.view', module: 'AST' },
         ],
@@ -184,6 +186,7 @@ const TITLES: Record<string, string> = {
     modules: 'All modules',
     modules_available: 'Modules not adopted',
     modules_adopted: 'Adopted modules',
+    asset_lifecycle: 'Asset Lifecycle Management',
     assets: 'Asset register',
     asset_approvals: 'Assets awaiting approval',
     asset_dictionary: 'Asset catalog',
@@ -261,6 +264,9 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
             break;
         case 'subscription':
             content = <OrgSubscription />;
+            break;
+        case 'asset_lifecycle':
+            content = <AssetLifecycleFoundation mode='asset' selected={id} permissions={data.permissions} base='organization_admin' />;
             break;
         case 'assets':
             content = <AssetRegister view='register' id={id} />;
