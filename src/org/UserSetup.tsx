@@ -33,7 +33,7 @@ export default function UserSetup({
     const [tableMessage,setTableMessage]=useState('');
     const [tableError,setTableError]=useState(false);
     const saveTablePrefs=(next:InterfacePreferences)=>{setTablePrefs(next);const ok=saveInterfacePreferences(session.user.uid,next);setTableError(!ok);setTableMessage(ok?'Table preferences saved on this device.':'Unable to save device preferences.');};
-    const inheritTablePrefs=()=>{const ok=clearInterfacePreferences(session.user.uid);setTableError(!ok);if(ok)setTablePrefs({...platformDefaults});setTableMessage(ok?'Now following MEMS platform defaults.':'Unable to clear device preferences.');};
+    const inheritTablePrefs=()=>{const ok=clearInterfacePreferences(session.user.uid);setTableError(!ok);if(ok)setTablePrefs({...platformDefaults});setTableMessage(ok?'Now following organization or MEMS platform defaults.':'Unable to clear device preferences.');};
     const [busy, setBusy] = useState(false);
     const [info, setInfo] = useState('');
     const [error, setError] = useState('');
@@ -123,11 +123,11 @@ export default function UserSetup({
             {!changed && !info && <p className='text-center text-xs text-slate-500'>Your preferences are up to date.</p>}
             <Card className='space-y-3'>
                 <h2 className='font-semibold text-ink'>Table interface defaults</h2>
-                <p className='text-sm text-muted'>Personal overrides for shared tables on this device. Choose Use platform defaults to inherit MEMS configuration. Existing saved views, themes and permissions remain unchanged.</p>
+                <p className='text-sm text-muted'>Personal overrides for shared tables on this device. Choose Use inherited defaults to follow organization or MEMS platform configuration. Existing saved views, themes and permissions remain unchanged.</p>
                 <fieldset className='space-y-2'><legend className='text-sm font-semibold'>Table density</legend><div className='grid grid-cols-2 gap-2'>{(['standard','compact'] as const).map(v=><button key={v} type='button' aria-pressed={tablePrefs.tableDensity===v} onClick={()=>setTablePrefs(p=>({...p,tableDensity:v}))} className={'min-h-11 rounded-xl border px-2 text-sm capitalize '+(tablePrefs.tableDensity===v?'border-brand bg-brand/10 text-brand':'border-line text-ink')}>{v}</button>)}</div></fieldset>
                 <fieldset className='space-y-2'><legend className='text-sm font-semibold'>Rows per loading batch</legend><div className='grid grid-cols-3 gap-2'>{([30,60,120] as const).map(v=><button key={v} type='button' aria-pressed={tablePrefs.initialRows===v} onClick={()=>setTablePrefs(p=>({...p,initialRows:v}))} className={'min-h-11 rounded-xl border px-2 text-sm '+(tablePrefs.initialRows===v?'border-brand bg-brand/10 text-brand':'border-line text-ink')}>{v}</button>)}</div></fieldset>
                 <fieldset className='space-y-2'><legend className='text-sm font-semibold'>Table tools</legend><div className='grid grid-cols-2 gap-2'>{(['auto','compact'] as const).map(v=><button key={v} type='button' aria-pressed={tablePrefs.tableTools===v} onClick={()=>setTablePrefs(p=>({...p,tableTools:v}))} className={'min-h-11 rounded-xl border px-2 text-sm '+(tablePrefs.tableTools===v?'border-brand bg-brand/10 text-brand':'border-line text-ink')}>{v==='auto'?'Automatic':'Compact menu'}</button>)}</div></fieldset>
-                <div className='flex flex-wrap gap-2'><Button onClick={()=>saveTablePrefs(tablePrefs)}>Save table defaults</Button><Button variant='secondary' onClick={inheritTablePrefs}>Use platform defaults</Button></div>
+                <div className='flex flex-wrap gap-2'><Button onClick={()=>saveTablePrefs(tablePrefs)}>Save table defaults</Button><Button variant='secondary' onClick={inheritTablePrefs}>Use inherited defaults</Button></div>
                 {tableMessage&&<Alert tone={tableError?'error':'success'}>{tableMessage}</Alert>}
             </Card>
             <section id='arrange-home' className='space-y-2'><h2 className='text-lg font-semibold text-ink'>Arrange home</h2><p className='text-sm text-muted'>Customize your organization homepage cards, their order, size and visibility.</p><HomeLayoutEditor /></section>
