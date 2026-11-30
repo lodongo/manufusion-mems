@@ -4,7 +4,7 @@ import {
 } from './core';
 import { orgRoute } from './guards';
 import { audit } from './audit';
-import { normalizeTableSorts, normalizeColumnWidths, normalizePinnedColumn } from '../src/shared/tableLayout';
+import { normalizeTableSorts, normalizeColumnWidths, normalizePinnedColumns } from '../src/shared/tableLayout';
 
 const HOME_KEYS = [
     'waiting', 'passed', 'requests', 'orders', 'favorites', 'recent',
@@ -64,7 +64,8 @@ function validateSavedView(body: Record<string, unknown>) {
     const sorts = normalizeTableSorts(raw.sorts, raw.sort);
     const sort = sorts[0] ?? null; // older clients continue to receive the primary sort
     const widths = { ...normalizeColumnWidths(raw.widths) };
-    const pinned = normalizePinnedColumn(raw.pinned);
+    const pins = normalizePinnedColumns(raw.pins,raw.pinned);
+    const pinned = pins[0] ?? null;
     const criteria = (Array.isArray(raw.criteria) ? raw.criteria : []).filter(isObj).slice(0, 20)
         .map((c) => ({
             col: str(c.col),
@@ -81,7 +82,7 @@ function validateSavedView(body: Record<string, unknown>) {
         .map((f) => ({ key: str(f.key), label: str(f.label).trim(), expr: str(f.expr).trim() }))
         .filter((f) => /^fx_[A-Za-z0-9]{4,30}$/.test(f.key) && f.label.length > 0 && f.label.length <= 40 && f.expr.length > 0 && f.expr.length <= 300
             && !/[\u0000-\u001f\u007f<>`\\]/.test(f.label + f.expr));
-    return { tableId, name, title: title || tableId, route, tabKey, view: { order, hidden, sort, sorts, widths, pinned, criteria, groupBy, valueCols, formulas } };
+    return { tableId, name, title: title || tableId, route, tabKey, view: { order, hidden, sort, sorts, widths, pinned, pins, criteria, groupBy, valueCols, formulas } };
 }
 function tableOut(doc: { id: string; data: Record<string, unknown> }) {
     return {
