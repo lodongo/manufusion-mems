@@ -12,7 +12,8 @@ export function PrimaryButton({
         <button
             {...rest}
             disabled={busy || disabled}
-            className={`flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand font-semibold text-onbrand hover:opacity-90 active:opacity-80 disabled:opacity-60 ${className}`}
+            aria-busy={busy || undefined}
+            className={`flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand font-semibold text-onbrand hover:opacity-90 active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-60 ${className}`}
         >
             {busy && <Loader2 className='h-5 w-5 animate-spin' />}
             {children}
@@ -49,19 +50,20 @@ function FieldNote({ id, error, hint }: { id: string; error?: string; hint?: str
  */
 type FieldExtras = { label: string; id?: string; hint?: string; error?: string; hideLabel?: boolean };
 const labelClass = (hidden?: boolean) => (hidden ? 'sr-only' : 'mb-1 block text-sm text-soft');
-const controlState = (error?: string) => (error ? 'border-red-500/70 focus:border-red-400' : 'border-line focus:border-brand');
+const controlState = (error?: string) => (error ? 'border-red-500/70 focus:border-red-400 focus-visible:ring-1 focus-visible:ring-red-400' : 'border-line focus:border-brand focus-visible:ring-1 focus-visible:ring-brand');
+const descriptionIds = (external: string | undefined, fieldId: string, note: boolean) => [external, note ? fieldId+'-note' : undefined].filter(Boolean).join(' ') || undefined;
 
 export function Field({ label, id, hint, error, hideLabel, className = '', ...rest }: InputHTMLAttributes<HTMLInputElement> & FieldExtras) {
     const generated = useId();
     const fieldId = id || generated;
     return (
         <label htmlFor={fieldId} className={`block min-w-0 ${className}`}>
-            <span className={labelClass(hideLabel)}>{label}</span>
+            <span className={labelClass(hideLabel)}>{label}{rest.required && !label.trim().endsWith('*') ? ' *' : ''}</span>
             <input
                 id={fieldId}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error || hint ? `${fieldId}-note` : undefined}
                 {...rest}
+                aria-invalid={error ? true : rest['aria-invalid']}
+                aria-describedby={descriptionIds(rest['aria-describedby'],fieldId,!!(error||hint))}
                 className={`h-12 w-full rounded-xl border bg-panel px-3 text-base text-ink placeholder:text-muted focus:outline-none disabled:opacity-60 ${controlState(error)}`}
             />
             <FieldNote id={fieldId} error={error} hint={hint} />
@@ -74,13 +76,13 @@ export function TextArea({ label, id, hint, error, hideLabel, className = '', ro
     const fieldId = id || generated;
     return (
         <label htmlFor={fieldId} className={`block min-w-0 ${className}`}>
-            <span className={labelClass(hideLabel)}>{label}</span>
+            <span className={labelClass(hideLabel)}>{label}{rest.required && !label.trim().endsWith('*') ? ' *' : ''}</span>
             <textarea
                 id={fieldId}
                 rows={rows}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error || hint ? `${fieldId}-note` : undefined}
                 {...rest}
+                aria-invalid={error ? true : rest['aria-invalid']}
+                aria-describedby={descriptionIds(rest['aria-describedby'],fieldId,!!(error||hint))}
                 className={`min-h-[6rem] w-full rounded-xl border bg-panel p-3 text-base text-ink placeholder:text-muted focus:outline-none disabled:opacity-60 ${controlState(error)}`}
             />
             <FieldNote id={fieldId} error={error} hint={hint} />
@@ -101,7 +103,7 @@ export function SearchField({ label, id, className = '', placeholder, ...rest }:
                 type='search'
                 placeholder={placeholder ?? label}
                 {...rest}
-                className='h-12 w-full rounded-xl border border-line bg-panel pl-10 pr-3 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-none'
+                className='h-12 w-full rounded-xl border border-line bg-panel pl-10 pr-3 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:opacity-60'
             />
         </label>
     );
