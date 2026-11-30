@@ -1,3 +1,4 @@
+import type { InterfacePreferences } from './shared/interfaceDefaults';
 import type { Theme } from './lib/site';
 
 export interface OrgBranding {
@@ -12,6 +13,7 @@ export interface OrgBranding {
 
 export interface Organization {
     branding?: OrgBranding | null;
+    interfaceDefaults?: InterfacePreferences | null;
     id: string;
     code: string;
     name: string;
