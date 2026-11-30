@@ -1,3 +1,4 @@
+import { sortByCachedKeys, type SortKey } from '../lib/tablePerformance';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useModalLifecycle } from './useModalLifecycle';
@@ -411,18 +412,12 @@ export default function RichTable<T>({
             }
             return true;
         });
-        if (sorts.length) {
-            out = [...out].sort((a,b)=>{
-                for(const sort of sorts){
-                    const col=byKey.get(sort.col);
-                    if(!col) continue;
-                    const x=toComparable(col.value(a),col.type),y=toComparable(col.value(b),col.type);
-                    const dir=sort.dir==='asc'?1:-1;
-                    if(x<y) return -dir;
-                    if(x>y) return dir;
-                }
-                return 0;
+        if(sorts.length){
+            const keys=sorts.flatMap((sort):SortKey<T>[]=>{
+                const col=byKey.get(sort.col);
+                return col?[{read:r=>toComparable(col.value(r),col.type),direction:sort.dir==='asc'?1:-1}]:[];
             });
+            out=sortByCachedKeys(out,keys);
         }
         return out;
     }, [rows, search, view.criteria, sorts, byKey, visible]);
