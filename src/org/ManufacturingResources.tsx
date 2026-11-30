@@ -1,7 +1,7 @@
 import {useEffect,useState,type ReactNode} from 'react';
 import {callBackend} from '../lib/backend';
 import { Alert, Field, SelectField, TextArea } from '../components/ui';
-import RichTable, {type Column} from '../components/RichTable';
+import RichTable from '../components/RichTable';
 import PlnCostCenterSkuSetup from './PlnCostCenterSkuSetup';
 import {COST_CENTER_CATEGORIES,costCenterCategoryLabel,costCenterSubcategories,costCenterSubcategoriesLabel} from '../shared/costCenterTaxonomy';
 
