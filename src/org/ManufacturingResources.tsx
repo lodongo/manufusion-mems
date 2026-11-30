@@ -1,6 +1,7 @@
 import {useEffect,useState,type ReactNode} from 'react';
 import {callBackend} from '../lib/backend';
 import { Alert, Field, SelectField, TextArea } from '../components/ui';
+import RichTable, {type Column} from '../components/RichTable';
 import PlnCostCenterSkuSetup from './PlnCostCenterSkuSetup';
 import {COST_CENTER_CATEGORIES,costCenterCategoryLabel,costCenterSubcategories,costCenterSubcategoriesLabel} from '../shared/costCenterTaxonomy';
 
@@ -191,7 +192,7 @@ export default function ManufacturingResources({onChanged,onEditSku,defaultCateg
  // The added-resource list is always visible across the full authorized scope.
  // Add-form filters must not hide resources after the form is dismissed.
  const configured=all.filter(x=>x.resource?.active);
- const selectedVisible=new Set(selected.filter(id=>available.some(x=>x.costCenterId===id)));
+ const selectedVisible=new Set(selected.filter(id=>available.some(x=>x.costCenterId===id&&x.canConfigure)));
  const add=async()=>{
   if(!data||!selectedVisible.size)return;
   setBusy(true);setError('');setNotice('');
@@ -265,36 +266,33 @@ export default function ManufacturingResources({onChanged,onEditSku,defaultCateg
       {subcategoryChoices.map(c=><option key={c.code} value={c.code}>{c.label} · {c.code}</option>)}
      </SelectField>
      <ScopeChoice label='Legal entity' value={le} items={scope('legal_entity')}
-      onChange={v=>{setLe(v);setSite('');setDepartment('');setCc('');}}/>
+      onChange={v=>{setLe(v);setSite('');setDepartment('');setCc('');setSelected([]);}}/>
      <ScopeChoice label='Site' value={site} items={scope('site',le||undefined)}
-      onChange={v=>{setSite(v);setDepartment('');setCc('');}}/>
+      onChange={v=>{setSite(v);setDepartment('');setCc('');setSelected([]);}}/>
      <ScopeChoice label='Department' value={department} items={scope('department',site||undefined)}
-      onChange={v=>{setDepartment(v);setCc('');}}/>
+      onChange={v=>{setDepartment(v);setCc('');setSelected([]);}}/>
      <ScopeChoice label='Production cost centre' value={cc} items={scope('cost_center',department||undefined)}
-      onChange={setCc}/>
+      onChange={v=>{setCc(v);setSelected([]);}}/>
     </div>
     <Text>Category and subcategory come from the same Finance cost-centre classification used in Organization Design. A cost centre may have multiple subcategories. These filters only change the selection list, never existing cost-centre or SKU records.</Text>
    </div>
    <section className='space-y-3 rounded-2xl border border-line bg-panel p-3'>
     <div className='flex flex-wrap items-center justify-between gap-2'>
      <h3 className='font-semibold text-ink'>Available production resources ({available.length})</h3>
-     {available.length>0&&<button type='button' className={actionClass} onClick={()=>
+     {available.length>0&&<button type='button' className={actionClass} disabled={busy} onClick={()=>
       setSelected(available.filter(x=>x.canConfigure).map(x=>x.costCenterId))}>
       Select all permitted</button>}
     </div>
     <Text>Select any number of accessible production cost centres. Added resources disappear from this list automatically.</Text>
-    {available.map(x=><label key={x.costCenterId}
-     className='flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-line p-3'>
-     <input type='checkbox' checked={selectedVisible.has(x.costCenterId)}
-      disabled={!x.canConfigure||busy}
-      onChange={e=>setSelected(v=>e.target.checked?[...new Set([...v,x.costCenterId])]:
-       v.filter(id=>id!==x.costCenterId))}/>
-     <span className='min-w-0'>
-      <span className='block break-words text-sm font-semibold'>{x.costCenterName} · {x.costCenterCode}</span>
-      <span className='block text-xs text-muted'>{x.path.map(p=>p.name).join(' / ')}</span>
-      <span className='block text-xs text-muted'>{costCenterCategoryLabel(x.costCenterCategory)} · {costCenterSubcategoriesLabel(x.costCenterCategory,{costSubcategories:x.costCenterSubcategories})}</span>
-     </span>
-    </label>)}
+    {!!available.length&&<RichTable<CostCenter> id='pln.resource.adoption' title='Available production resources' rows={available} rowKey={x=>x.costCenterId} allowExport={false} height='h-[min(52dvh,32rem)]'
+       columns={[
+        {key:'name',label:'Cost centre',value:x=>x.costCenterName},
+        {key:'code',label:'Code',value:x=>x.costCenterCode},
+        {key:'scope',label:'Organization scope',value:x=>x.path.map(p=>p.name).join(' / ')},
+        {key:'category',label:'Category',value:x=>costCenterCategoryLabel(x.costCenterCategory)},
+        {key:'subcategories',label:'Subcategories',value:x=>costCenterSubcategoriesLabel(x.costCenterCategory,{costSubcategories:x.costCenterSubcategories})},
+        {key:'eligible',label:'Configuration permission',value:x=>x.canConfigure?'Permitted':'Not permitted'}
+       ]} selection={{keys:[...selectedVisible],onChange:setSelected,canSelect:x=>x.canConfigure,disabled:busy}}/>}
     {!available.length&&<Text>All production cost centres in this scope are already added, or none are accessible.</Text>}
     <div className='flex flex-wrap items-center justify-between gap-2'>
      <Text>{selectedVisible.size} cost centre(s) selected</Text>
