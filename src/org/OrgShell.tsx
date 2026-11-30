@@ -240,7 +240,7 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
     const groups: NavGroup[] = MENU.map((g) => ({ title: g.title, items: g.items.filter((m) => (!basicsOnly || allowedSetup.has(m.key)) && (m.module === 'AST' ? canOpenAssetSubmodule(m.key,data.permissions) : (!m.perm || (m.perm.endsWith('.') ? data.permissions.some((p) => p === '*' || p.startsWith(m.perm as string)) : hasPerm(data.permissions, m.perm)))) && (!m.module || enabledCodes.has(m.module))) }));
     const items = groups.flatMap((g) => g.items);
     const legacyAssetAccess = !basicsOnly && enabledCodes.has('AST') && canOpenExistingAssetRoute(section,data.permissions);
-    const legacyLifecycleAccess = !basicsOnly && enabledCodes.has('AST') && section==='asset_lifecycle' && hasPerm(data.permissions,'AST.view');
+    const legacyLifecycleAccess = !basicsOnly && enabledCodes.has('AST') && section==='asset_lifecycle' && (hasPerm(data.permissions,'AST.view') || hasPerm(data.permissions,'AST.approve'));
     const active = items.some((m) => m.key === section) || legacyAssetAccess || legacyLifecycleAccess ? section : '';
     const canDesign = hasPerm(data.permissions, 'ADM.structure');
 
