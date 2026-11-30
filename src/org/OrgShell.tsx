@@ -392,7 +392,7 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
             content = <MyActivity />;
             break;
         case 'branding':
-            content = <OrgBranding onSaved={(branding) => session.organization && onSessionChange({ ...session, organization: { ...session.organization, branding } })} />;
+            content = <OrgBranding onSaved={(branding) => session.organization && onSessionChange({ ...session, organization: { ...session.organization, branding } })} onInterfaceSaved={interfaceDefaults=>session.organization&&onSessionChange({...session,organization:{...session.organization,interfaceDefaults}})}/>;
             break;
         case 'profile':
             content = <ProfilePage session={session} onUpdated={onSessionChange} />;
