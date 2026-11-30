@@ -3,14 +3,15 @@ import { createPortal } from 'react-dom';
 import { Check, Search, X } from 'lucide-react';
 import { useModalLifecycle } from './useModalLifecycle';
 
-export type SelectionOption = { value: string; label: string; group?: string; disabled: boolean };
+import { confirmableOption, filterSelectionOptions, type SelectionOption } from '../lib/selectionPolicy';
+export type { SelectionOption } from '../lib/selectionPolicy';
 
 /** Standard single-choice sheet. No value is committed until Confirm is pressed. */
 export default function SelectionSheet({ title, options, selected, onConfirm, onCancel }: {
     title: string; options: readonly SelectionOption[]; selected: string; onConfirm:(value:string)=>void; onCancel:()=>void;
 }) {
     const id=useId();
-    const [pending,setPending]=useState<string|null>(()=>options.some(o=>o.value===selected&&!o.disabled)?selected:null);
+    const [pending,setPending]=useState<string|null>(()=>confirmableOption(options,selected)?selected:null);
     const [query,setQuery]=useState('');
     const [searchVisible,setSearchVisible]=useState(false);
     const panel=useRef<HTMLDivElement>(null);
@@ -19,8 +20,8 @@ export default function SelectionSheet({ title, options, selected, onConfirm, on
     const list=useRef<HTMLDivElement>(null);
     const z=useModalLifecycle(true,panel,onCancel,close);
     useEffect(()=>{if(searchVisible)search.current?.focus();},[searchVisible]);
-    const staged=options.find(o=>o.value===pending&&!o.disabled);
-    const filtered=useMemo(()=>options.filter(o=>!query.trim()||(o.label+' '+o.value+' '+(o.group??'')).toLowerCase().includes(query.trim().toLowerCase())),[options,query]);
+    const staged=confirmableOption(options,pending);
+    const filtered=useMemo(()=>filterSelectionOptions(options,query),[options,query]);
     return createPortal(<div className='fixed inset-0 flex items-end justify-center bg-black/60 pt-[max(4dvh,12px)] sm:items-center sm:p-5' style={{zIndex:z}} role='presentation' onClick={onCancel}>
         <div ref={panel} tabIndex={-1} role='dialog' aria-modal='true' aria-labelledby={id+'-title'} onClick={e=>e.stopPropagation()} className='flex h-[min(88dvh,760px)] min-h-0 w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-line bg-page text-ink shadow-2xl sm:h-[min(84dvh,720px)] sm:rounded-2xl'>
             <header className='flex shrink-0 items-center justify-between gap-2 border-b border-line p-3'>
