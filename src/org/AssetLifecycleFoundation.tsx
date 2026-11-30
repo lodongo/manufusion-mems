@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Archive, ArrowLeft, ArrowRightLeft, BookOpen, Boxes, Calculator, ChartLine, ClipboardCheck, ClipboardList, FileCheck, FileText, Gauge, Landmark, LayoutDashboard, Menu, PackageCheck, Receipt, Scale, Settings, ShieldCheck, Tag, TrendingDown, Wrench } from 'lucide-react';
+import { useEffect } from 'react';
+import SubmoduleHeader from '../components/SubmoduleHeader';
+import { Archive, ArrowLeft, ArrowRightLeft, BookOpen, Boxes, Calculator, ChartLine, ClipboardCheck, ClipboardList, FileCheck, FileText, Gauge, Landmark, LayoutDashboard, PackageCheck, Receipt, Scale, Settings, ShieldCheck, Tag, TrendingDown, Wrench } from 'lucide-react';
 import { navigate } from '../lib/route';
 import { hasPerm } from '../types';
 
@@ -96,34 +97,10 @@ function permittedAssetSections(permissions: string[]) {
 type AssetSection = ReturnType<typeof permittedAssetSections>[number];
 
 function AssetSubmoduleMenu({ section, current, base }: { section: AssetSection; current?: string; base: Base }) {
-    const [open,setOpen] = useState(false);
-    useEffect(() => { setOpen(false); },[section.path,current]);
-    useEffect(() => {
-        if (!open) return;
-        const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); };
-        window.addEventListener('keydown',close);
-        return () => window.removeEventListener('keydown',close);
-    },[open]);
-    return <div className='relative mb-3 text-ink'>
-        <div className='flex min-h-12 items-center gap-2 border-b border-line pb-2'>
-            <section.Icon className='h-5 w-5 shrink-0 text-brand'/>
-            <h1 className='min-w-0 flex-1 text-base font-bold'>{section.label}</h1>
-            <button type='button' aria-label={'Open '+section.label+' menu'} aria-expanded={open} aria-controls='asset-submodule-menu' onClick={()=>setOpen(!open)} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-panel text-brand'>
-                <Menu className='h-6 w-6'/>
-            </button>
-        </div>
-        {open && <>
-            <button type='button' aria-label='Close submodule menu' onClick={()=>setOpen(false)} className='fixed inset-0 z-20 cursor-default bg-transparent'/>
-            <nav id='asset-submodule-menu' aria-label={section.label+' menu'} className='absolute right-0 top-full z-30 mt-1 max-h-[60vh] w-full max-w-sm overflow-y-auto overscroll-contain rounded-xl border border-line bg-panel p-1 shadow-lg'>
-                {section.entries.map(item => <button type='button' key={item.key} aria-current={current===item.key?'page':undefined} onClick={()=>{
-                    setOpen(false);
-                    navigate(base+'/'+(item.route || section.path+'/'+item.key));
-                }} className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm ${current===item.key?'bg-page font-semibold text-brand':'text-ink hover:bg-page'}`}>
-                    <item.Icon className='h-5 w-5 shrink-0 text-brand'/><span className='min-w-0 flex-1'>{item.label}</span>
-                </button>)}
-            </nav>
-        </>}
-    </div>;
+    return <SubmoduleHeader title={section.label} Icon={section.Icon} items={section.entries} current={current} contextKey={section.path} onSelect={key=>{
+        const item=section.entries.find(entry=>entry.key===key);
+        if(item) navigate(base+'/'+(item.route || section.path+'/'+item.key));
+    }}/>
 }
 
 export function AssetRegisterMenuBack({ base = 'organization_home', permissions, current }: { base?: Base; permissions: string[]; current: 'register' | 'catalog' | 'approvals' }) {
