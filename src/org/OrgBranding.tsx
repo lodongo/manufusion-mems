@@ -3,16 +3,18 @@ import { Building2 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { BRAND_PRESETS, BRAND_SWATCHES, buildBrandTheme } from '../lib/brandTheme';
 import type { OrgBranding as Branding } from '../types';
-import { Alert, Field } from '../components/ui';
+import { Alert, Field, SelectField } from '../components/ui';
+import { useSite } from '../lib/site';
+import { normalizeInterfacePreferences,type InterfacePreferences } from '../shared/interfaceDefaults';
 import BrandPreview from '../components/BrandPreview';
 import { prepareFile } from '../apply/files';
 import { Button, Card, PageTitle, Spinner, useLoad } from '../admin/kit';
 
-export default function OrgBranding({ onSaved }: { onSaved: (branding: Branding) => void }) {
-    const { data, error, loading } = useLoad(() => callBackend<{ name: string; branding: Branding | null }>('/api/org/branding/get'));
+export default function OrgBranding({ onSaved,onInterfaceSaved }: { onSaved: (branding: Branding) => void;onInterfaceSaved:(defaults:InterfacePreferences|null)=>void }) {
+    const { data, error, loading } = useLoad(() => callBackend<{ name: string; branding: Branding | null;interfaceDefaults?:InterfacePreferences|null }>('/api/org/branding/get'));
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load branding.'}</Alert>;
-    return <BrandingForm name={data.name} initial={data.branding} onSaved={onSaved} />;
+    return <div className='space-y-4'><BrandingForm name={data.name} initial={data.branding} onSaved={onSaved}/><OrganizationInterfaceSettings initial={data.interfaceDefaults??null} onSaved={onInterfaceSaved}/></div>;
 }
 
 function BrandingForm({ name, initial, onSaved }: { name: string; initial: Branding | null; onSaved: (branding: Branding) => void }) {
@@ -112,4 +114,37 @@ function BrandingForm({ name, initial, onSaved }: { name: string; initial: Brand
             </Button>
         </div>
     );
+}
+
+function OrganizationInterfaceSettings({initial,onSaved}:{initial:InterfacePreferences|null;onSaved:(value:InterfacePreferences|null)=>void}){
+    const {config}=useSite();
+    const platform=normalizeInterfacePreferences(config.interfaceDefaults);
+    const [inherit,setInherit]=useState(initial===null);
+    const [draft,setDraft]=useState(()=>normalizeInterfacePreferences(initial,platform));
+    const [busy,setBusy]=useState(false);
+    const [notice,setNotice]=useState('');
+    const [error,setError]=useState('');
+    const change=<K extends keyof InterfacePreferences>(key:K,value:InterfacePreferences[K])=>setDraft(d=>({...d,[key]:value}));
+    const save=async()=>{
+        if(busy)return;
+        setBusy(true);setError('');setNotice('');
+        try{
+            const res=await callBackend<{interfaceDefaults:InterfacePreferences|null}>('/api/org/branding/save',{interfaceDefaultsOnly:true,interfaceDefaults:inherit?null:draft});
+            setInherit(res.interfaceDefaults===null);
+            setDraft(normalizeInterfacePreferences(res.interfaceDefaults,platform));
+            onSaved(res.interfaceDefaults);
+            setNotice('Organization interface defaults saved. Branding and themes unchanged.');
+        }catch(e){setError(e instanceof Error?e.message:'Unable to save interface defaults.');}finally{setBusy(false);}
+    };
+    const shown=inherit?platform:draft;
+    return <Card className='space-y-3'>
+        <h2 className='font-semibold text-ink'>Interface & Design System</h2>
+        <p className='text-sm text-muted'>Set presentation defaults for this organization. Personal table overrides remain independent.</p>
+        <label className='flex min-h-11 items-center gap-3 text-sm'><input type='checkbox' checked={inherit} disabled={busy} onChange={e=>{setInherit(e.target.checked);if(!e.target.checked)setDraft({...platform});}}/>Inherit MEMS platform defaults</label>
+        <SelectField label='Table density' value={shown.tableDensity} disabled={inherit||busy} onChange={e=>change('tableDensity',e.target.value as InterfacePreferences['tableDensity'])}><option value='standard'>Standard</option><option value='compact'>Compact</option></SelectField>
+        <SelectField label='Rows per loading batch' value={shown.initialRows} disabled={inherit||busy} onChange={e=>change('initialRows',Number(e.target.value) as InterfacePreferences['initialRows'])}>{[30,60,120].map(v=><option key={v} value={v}>{v}</option>)}</SelectField>
+        <SelectField label='Table tools' value={shown.tableTools} disabled={inherit||busy} onChange={e=>change('tableTools',e.target.value as InterfacePreferences['tableTools'])}><option value='auto'>Automatic</option><option value='compact'>Compact menu</option></SelectField>
+        {error&&<Alert tone='error'>{error}</Alert>}{notice&&<Alert tone='success'>{notice}</Alert>}
+        <Button disabled={busy} busy={busy} onClick={()=>void save()}>Save interface defaults</Button>
+    </Card>;
 }
