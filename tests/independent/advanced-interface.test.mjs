@@ -46,3 +46,11 @@ test('bulk selection is opt-in; adoption uses only permitted cost centres and ex
  assert.match(source('src/org/StructurePage.tsx'),/<MultiSelectField/);
  assert.match(source('src/org/UserSetup.tsx'),/saveInterfacePreferences\(session\.user\.uid,next\)/);
 });
+
+test('freeze offsets reserve measured selection rail inside half-width budget',()=>{
+ const widths={a:150,b:160,c:120};
+ assert.deepEqual({...activePinnedOffsets(['a','b','c'],widths,1000,false,48)},{a:48,b:198,c:358});
+ assert.deepEqual({...activePinnedOffsets(['a','b'],widths,390,true,48)},{});
+ assert.deepEqual({...activePinnedOffsets(['a','b'],widths,420,true,48)},{a:48});
+ assert.deepEqual({...activePinnedOffsets(['a'],widths,1000,false,NaN)},{});
+});
