@@ -5,12 +5,18 @@ import { readFileSync } from 'node:fs';
 const source = (file) => readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
 
 test('search is optional in both global and shared mobile dropdown sheets', () => {
+    const sheet=source('src/components/SelectionSheet.tsx');
     for (const p of ['src/components/SearchableSelect.tsx', 'src/components/GlobalSelectEnhancer.tsx']) {
         const contents = source(p);
-        assert.ok(contents.includes('searchVisible'), p);
-        assert.ok(contents.includes('Search (optional)'), p);
+        assert.match(contents, /import SelectionSheet/ , p);
+        assert.match(contents, /<SelectionSheet\b/, p);
         assert.ok(!contents.includes('autoFocus'), p + ' must not summon phone keyboard');
     }
+    assert.match(sheet,/\[searchVisible,setSearchVisible\]=useState\(false\)/);
+    assert.ok(sheet.includes('Search (optional)'));
+    assert.ok(!sheet.includes('autoFocus'));
+    assert.match(sheet,/if\(searchVisible\)search\.current\?\.focus\(\)/);
+
 });
 
 test('equipment form submits selected eligible asset to backend for one-to-one mapping', () => {
