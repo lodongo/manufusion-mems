@@ -74,7 +74,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     const [typeOk, setTypeOk] = useState(false);
     const [datesOk, setDatesOk] = useState(false);
     const confirm = useConfirm();
-    const permitted=['open','reopen'].includes(mode)?can.calendar_manage:can.close_run;
+    const permitted=mode==='open'?can.calendar_manage:can.close_run;
     const eligible=permitted?eligiblePeriodNumbers(y.periods,mode):[];
     const selected=pick.filter(no=>eligible.includes(no));
     const verb=mode==='open'?'Open':mode==='reopen'?'Reopen':mode==='closed'?'Close':'Lock';
@@ -138,7 +138,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
         <Card title={`${y.label} · ${y.start} to ${y.end}`} right={<CalendarStatus status={calendarYearDisplayStatus(y)} budgetable={calendarBudgetDisplay(y)}/>}>
             {(can.calendar_manage||can.close_run)&&<div className='flex justify-end'><button type='button' className='flex h-11 w-11 items-center justify-center rounded-xl border border-line text-ink' aria-label='Period management menu' aria-expanded={manage} onClick={()=>{setManage(!manage);if(manage)changePick([])}}><Ellipsis className='h-5 w-5'/></button></div>}
             {manage&&(can.calendar_manage||can.close_run)&&<div className='space-y-2 rounded-xl border border-line bg-panel p-3'>
-                <SelectField label='Period management action' value={mode} disabled={checking} onChange={e=>{setMode(e.target.value as BulkPeriodAction);changePick([])}}>{can.close_run&&<option value='closed'>Close periods</option>}{can.calendar_manage&&<><option value='open'>Open eligible periods</option><option value='reopen'>Reopen to Transitioning</option></>}{can.close_run&&<option value='locked'>Lock closed periods</option>}</SelectField>
+                <SelectField label='Period management action' value={mode} disabled={checking} onChange={e=>{setMode(e.target.value as BulkPeriodAction);changePick([])}}>{can.close_run&&<option value='closed'>Close periods</option>}{can.calendar_manage&&<option value='open'>Open eligible periods</option>}{can.close_run&&<><option value='reopen'>Reopen to Transitioning</option><option value='locked'>Lock closed periods</option></>}</SelectField>
                 <p className='text-sm text-ink'>{selected.length} selected · {eligible.length} eligible for {verb.toLowerCase()}</p>
                 <div className='flex flex-wrap gap-2'><Button variant='secondary' disabled={checking||!eligible.length} onClick={()=>changePick(eligible)}>Select all eligible</Button><Button variant='secondary' disabled={checking||!selected.length} onClick={()=>changePick([])}>Clear selection</Button></div>
                 <p className='text-xs text-muted'>Periods close in chronological order. MEMS runs closure routines automatically before requesting approval.</p>
@@ -148,7 +148,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
                     const isActive = active?.fy === y.fy && active.no === p.no;
                     return (
                         <li key={p.no} className={'flex items-center gap-2 px-2'+(isActive?' cal-current-row':'')}>
-                            {manage&&eligible.includes(p.no) && <input type='checkbox' aria-label={`${verb} ${p.name}`} className='h-5 w-5 shrink-0 accent-emerald-500' checked={selected.includes(p.no)} disabled={checking} onChange={() => toggle(p.no)} />}
+                            {manage&&eligible.includes(p.no) && <label className='-m-2 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center'><input type='checkbox' aria-label={`${verb} ${p.name}`} className='h-5 w-5 accent-emerald-500' checked={selected.includes(p.no)} disabled={checking} onChange={() => toggle(p.no)} /></label>}
                             <button type='button' onClick={() => go(`fin_calendar/${y.fy}/${p.no}`)} className='flex min-h-12 min-w-0 flex-1 items-center gap-2 text-left'>
                                 <span className='min-w-0 flex-1'>
                                     <span className='block break-words text-sm text-ink'>
@@ -447,7 +447,7 @@ function PeriodView({ le, fy, no, tab, onTab }: { le: Entity; fy: number; no: nu
                 <Facts rows={[['Dates', `${p.start} to ${p.end}`], ['Kind', p.special ? 'Year-end adjustment period' : 'Normal period'], ['Last trial balance', lastTb ? `${fmtDate(lastTb.at)}, ${lastTb.balanced ? 'balanced' : 'NOT balanced'}` : 'Not run'], ['Last inventory reconciliation', lastRecon ? `${fmtDate(lastRecon.at)}, ${lastRecon.status}` : 'Not run']]} />
                 <div><BudgetLabel enabled={p.budgetEnabled===true}/></div><CalendarGuide/>
                 {data.can.calendar&&p.status==='future'&&<Button onClick={()=>act('open','Propose opening period','Open the period for posting through Finance approval. Earlier periods must be opened in order.')}>Propose open period</Button>}
-                {data.can.calendar&&p.status==='closed'&&<Button variant='secondary' onClick={()=>act('reopen','Propose reopening','Reopening returns this period to Transitioning for approved corrections and period-end routines, not unrestricted posting.')}>Propose reopen to Transitioning</Button>}
+                {data.can.run&&p.status==='closed'&&<Button variant='secondary' onClick={()=>act('reopen','Propose reopening','Reopening returns this period to Transitioning for approved corrections and period-end routines, not unrestricted posting. Periods closed after it must be reopened with it, and the Financial Controller approves.')}>Propose reopen to Transitioning</Button>}
                 {data.can.run && (
                     <div className='flex flex-wrap gap-2'>
                         {p.status === 'open' && <Button variant='secondary' onClick={() => act('closing', 'Start period-end work', 'Routine postings stop; approved period-end corrections can still be posted.')}>Start period-end</Button>}
