@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { AlertTriangle, ArrowLeft, Info, PanelLeft, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Info, PanelLeft, Search, ShieldCheck, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { Alert } from '../components/ui';
@@ -266,7 +266,16 @@ export function SideBar<T extends string>({ items, value, onChange }: { items: A
  * collapses completely once a section is chosen, leaving the content the full width; the sections icon in the action
  * bar opens it again. Open or collapsed is remembered on this device.
  */
-export function Frame<T extends string>({ title, subtitle, onBack, actions, nav, navValue, onNav, children }: { title: string; subtitle?: string; onBack?: () => void; actions?: ReactNode; nav?: Array<NavItem<T>>; navValue?: T; onNav?: (v: T) => void; children: ReactNode }) {
+export type FrameSearch = { value: string; onChange: (v: string) => void; label: string; placeholder?: string };
+export function Frame<T extends string>({ title, subtitle, onBack, actions, nav, navValue, onNav, search, children }: { title: string; subtitle?: string; onBack?: () => void; actions?: ReactNode; nav?: Array<NavItem<T>>; navValue?: T; onNav?: (v: T) => void; search?: FrameSearch; children: ReactNode }) {
+    // Search lives in the fixed header: an icon beside the title opens a search row that stays on top while only the content scrolls.
+    // The row is also shown whenever a filter is active, so a hidden filter can never silently hide rows; closing the row clears it.
+    const [searchOpen, setSearchOpen] = useState(false);
+    const searching = !!search && (searchOpen || search.value !== '');
+    const closeSearch = () => {
+        setSearchOpen(false);
+        search?.onChange('');
+    };
     const side = !!(nav && nav.length > 0 && navValue !== undefined && onNav);
     const [open, setOpenState] = useState<boolean>(readRail);
     const setOpen = (v: boolean) => {
@@ -290,12 +299,43 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
                             {!open && waiting && <span aria-hidden='true' className='absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-amber-400' />}
                         </button>
                     )}
-                    <div className='min-w-0 flex-1'>
-                        <h1 className='truncate text-base font-semibold text-ink sm:text-lg'>{title}</h1>
-                        {(side && current ? `${current.label}${subtitle ? ` · ${subtitle}` : ''}` : subtitle) && <p className='truncate text-xs text-muted'>{side && current ? `${current.label}${subtitle ? ` · ${subtitle}` : ''}` : subtitle}</p>}
+                    <div className='flex min-w-0 flex-1 items-center gap-2'>
+                        <div className='min-w-0'>
+                            <h1 className='truncate text-base font-semibold text-ink sm:text-lg'>{title}</h1>
+                            {(side && current ? `${current.label}${subtitle ? ` · ${subtitle}` : ''}` : subtitle) && <p className='truncate text-xs text-muted'>{side && current ? `${current.label}${subtitle ? ` · ${subtitle}` : ''}` : subtitle}</p>}
+                        </div>
+                        {search && (
+                            <button type='button' aria-expanded={searching} aria-label={searching ? `Close ${search.label.toLowerCase()}` : search.label} title={search.label} onClick={() => (searching ? closeSearch() : setSearchOpen(true))} className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${searching ? 'border-brand text-brand' : 'border-line text-soft'} active:bg-panel`}>
+                                <Search className='h-5 w-5' />
+                            </button>
+                        )}
                     </div>
                     {actions && <div className='flex shrink-0 items-center gap-2'>{actions}</div>}
                 </div>
+                {search && searching && (
+                    <div className='relative mt-2'>
+                        <input
+                            type='search'
+                            autoFocus
+                            autoComplete='off'
+                            enterKeyHint='search'
+                            maxLength={80}
+                            aria-label={search.label}
+                            placeholder={search.placeholder ?? 'Search'}
+                            value={search.value}
+                            onChange={(e) => search.onChange(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Escape') closeSearch();
+                            }}
+                            className='h-11 w-full rounded-xl border border-line bg-page px-3 pr-12 text-sm text-ink'
+                        />
+                        {search.value !== '' && (
+                            <button type='button' aria-label='Clear search' onClick={() => search.onChange('')} className='absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-soft'>
+                                <X className='h-5 w-5' />
+                            </button>
+                        )}
+                    </div>
+                )}
             </header>
             {side ? (
                 <div className='relative flex min-h-0 flex-1'>

@@ -323,12 +323,13 @@ function Mapping({ le,focusRole }: { le: Entity;focusRole?:string }) {
 
 export default function FinGl({ tab, code }: { tab?: string; code?: string }) {
     const ent = useEntity();
+    const [glQuery, setGlQuery] = useState('');
     const t = tab === 'browse' || tab === 'mapping' || tab === 'account' || tab === 'transactions' || tab === 'chart' || tab === 'local' || tab === 'budget' || tab === 'adoption' || tab === 'cost_centers' ? tab : 'adoption';
     const account = t === 'account' && code ? decodeURIComponent(code) : '';
     type Tab = 'adoption' | 'local' | 'budget' | 'cost_centers' | 'chart' | 'browse' | 'mapping' | 'transactions';
     const nav: Array<{value:Tab;label:string;icon:typeof FolderTree}> = [{ value: 'adoption', label: '1. MEMS GL adoption', icon: FolderTree }, { value: 'local', label: '2. Organization GL accounts', icon: ListChecks }, { value: 'budget', label: '3. Budgetable GL accounts', icon: ListChecks }, { value: 'cost_centers', label: '4. Cost center GL accounts', icon: FolderTree }, { value: 'chart', label: 'Entity chart of accounts', icon: ListChecks }, { value: 'mapping', label: 'GL account mapping', icon: Layers }, { value: 'transactions', label: 'Account transactions', icon: Layers }];
     const onNav=(v:Tab)=>go(v==='adoption'?'fin_gl':`fin_gl/${v}`);
-    if(t==='adoption'||t==='local'||t==='budget'||t==='cost_centers'||t==='browse')return <Frame title='GL Accounts' onBack={()=>go('module/FIN')} nav={nav} navValue={t==='browse'?'adoption':t} onNav={onNav}>{t==='cost_centers'?<FinCostCenterGl/>:<FinOrgGl tab={t==='browse'?'adoption':t}/>}</Frame>;
+    if(t==='adoption'||t==='local'||t==='budget'||t==='cost_centers'||t==='browse')return <Frame title='GL Accounts' onBack={()=>go('module/FIN')} nav={nav} navValue={t==='browse'?'adoption':t} onNav={onNav} search={t==='cost_centers'?undefined:{value:glQuery,onChange:setGlQuery,label:'Search GL accounts',placeholder:'Search code, name or category'}}>{t==='cost_centers'?<FinCostCenterGl/>:<FinOrgGl tab={t==='browse'?'adoption':t} query={glQuery}/>}</Frame>;
     return <FinScreen title={account?`GL account ${account}`:'GL Accounts'} subtitle={account?'All parameters, status and movements':undefined} onBack={()=>account?window.history.back():go('module/FIN')} entityState={ent} nav={account?undefined:nav} navValue={t==='account'?undefined:t} onNav={onNav}>
        {le=>account?<AccountView le={le} code={account}/>:t==='mapping'?<Mapping key={le.id+':'+(code??'')} le={le} focusRole={code}/>:t==='transactions'?<FinGlTransactions le={le}/>:<Chart le={le}/>}
     </FinScreen>;
