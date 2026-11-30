@@ -1,0 +1,50 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {performance} from 'node:perf_hooks';
+import {readFileSync} from 'node:fs';
+import {sortByCachedKeys} from '../../src/lib/tablePerformance.ts';
+import {normalizeInterfacePreferences,INTERFACE_DEFAULTS} from '../../src/shared/interfaceDefaults.ts';
+import {readInterfacePreferences} from '../../src/lib/interfacePreferences.ts';
+
+test('legacy clients and missing personal overrides inherit current platform defaults',()=>{
+ const platform={tableDensity:'compact',initialRows:120,tableTools:'compact'};
+ assert.deepEqual(normalizeInterfacePreferences(null,platform),platform);
+ assert.deepEqual(normalizeInterfacePreferences({initialRows:30},platform),{...platform,initialRows:30});
+ assert.deepEqual(normalizeInterfacePreferences({initialRows:9000,tableDensity:'invalid'},platform),platform);
+ assert.deepEqual(normalizeInterfacePreferences(INTERFACE_DEFAULTS,platform),INTERFACE_DEFAULTS);
+ assert.deepEqual(readInterfacePreferences('public',platform),platform);
+});
+test('multi-sort preserves order, ties, original references and source rows',()=>{
+ const input=[{id:1,a:'B',b:3},{id:2,a:'A',b:1},{id:3,a:'A',b:7},{id:4,a:'A',b:7}];
+ const out=sortByCachedKeys(input,[{read:r=>r.a,direction:1},{read:r=>r.b,direction:-1}]);
+ assert.deepEqual(out.map(r=>r.id),[3,4,2,1]);
+ assert.deepEqual(input.map(r=>r.id),[1,2,3,4]);
+ assert.equal(out[0],input[2]);
+});
+for(const count of [1000,10000,50000]){
+ test('synthetic sort parity and bounded key extraction: '+count+' rows',t=>{
+  const rows=Array.from({length:count},(_,i)=>({id:i,a:(i*7919)%997,b:(i*37)%101}));
+  let oldReads=0,newReads=0;
+  const start=performance.now();
+  const expected=[...rows].sort((x,y)=>{oldReads+=2;const a=x.a-y.a;if(a)return a;oldReads+=2;return y.b-x.b;});
+  const oldMs=performance.now()-start;
+  const nextStart=performance.now();
+  const actual=sortByCachedKeys(rows,[{read:r=>{newReads++;return r.a;},direction:1},{read:r=>{newReads++;return r.b;},direction:-1}]);
+  const newMs=performance.now()-nextStart;
+  assert.deepEqual(actual.map(r=>r.id),expected.map(r=>r.id));
+  assert.equal(newReads,count*2);
+  assert.ok(newReads<oldReads);
+  t.diagnostic(JSON.stringify({rows:count,oldReads,newReads,oldMs:Math.round(oldMs*100)/100,newMs:Math.round(newMs*100)/100}));
+ });
+}
+test('platform settings use existing authorized save, and personal settings use account key',()=>{
+ const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+ const backend=read('backend/index.ts');
+ assert.match(backend,/staff\('admin.site.save', 'write'/);
+ assert.match(backend,/validateSite\(ctx.body.config, existing.interfaceDefaults\)/);
+ assert.match(backend,/normalizeInterfacePreferences\(c.interfaceDefaults,existingDefaults\)/);
+ assert.match(read('src/App.tsx'),/<InterfaceDefaultsContext.Provider/);
+ assert.match(read('src/admin/SiteSetupPage.tsx'),/Interface & Design System/);
+ assert.match(read('src/org/UserSetup.tsx'),/Use platform defaults/);
+ assert.match(read('src/lib/interfacePreferences.ts'),/mems.interface.preferences.v1.'\+uid/);
+});
