@@ -1,3 +1,4 @@
+import { InterfaceDefaultsContext, normalizeInterfacePreferences } from './lib/interfacePreferences';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
@@ -296,18 +297,21 @@ function App() {
         );
     };
 
+    const interfaceDefaults=useMemo(()=>normalizeInterfacePreferences(site.config.interfaceDefaults),[site.config.interfaceDefaults]);
     const organizationReady = !!session?.organization && session.user.uid === authUser?.uid
         && sessionState === 'ready' && !!authUser && !session.mustChangePassword && !session.photoRequired
         && session.role !== 'applicant' && route !== 'site';
     const quickFullScreen = route === 'organization_home/quick' || route.startsWith('organization_home/quick/');
     return (
         <SiteContext.Provider value={siteState}>
+        <InterfaceDefaultsContext.Provider value={interfaceDefaults}>
             <GlobalSelectEnhancer />
             <DialogHost />
             <div className={organizationReady ? 'mems-organization-ui' + (quickFullScreen ? '' : ' pb-12') : ''}><Suspense fallback={<Loading />}>{render()}</Suspense></div>
             {organizationReady && session && <HealthTracker session={session} />}
             {organizationReady && !quickFullScreen && <OrganizationFooter />}
             {organizationReady && !quickFullScreen && <TestModeBanner status={session?.testMode} />}
+        </InterfaceDefaultsContext.Provider>
         </SiteContext.Provider>
     );
 }
