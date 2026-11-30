@@ -35,7 +35,8 @@ test('interface defaults preserve baseline and reject arbitrary preference value
 test('bulk selection is opt-in; adoption uses only permitted cost centres and existing save endpoint',()=>{
  const table=source('src/components/RichTable.tsx');
  assert.match(table,/selection\?: \{ keys: readonly string\[\]/);
- assert.match(table,/items\.slice\(0,limit\)\.flatMap/);
+ assert.match(table,/shownItems\.flatMap/);
+ assert.match(table,/items\.slice\(renderWindow\.start,renderWindow\.end\)/);
  assert.match(table,/selection\.canSelect\(r\)/);
  assert.match(table,/if \(!allowExport \|\| !filtered\.length\) return/);
  const mfg=source('src/org/ManufacturingResources.tsx');
