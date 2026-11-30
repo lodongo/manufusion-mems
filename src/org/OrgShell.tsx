@@ -183,7 +183,6 @@ const TITLES: Record<string, string> = {
     modules: 'All modules',
     modules_available: 'Modules not adopted',
     modules_adopted: 'Adopted modules',
-    asset_lifecycle: 'Asset Lifecycle Management',
     assets: 'Asset register',
     asset_approvals: 'Assets awaiting approval',
     asset_dictionary: 'Asset catalog',
@@ -273,13 +272,13 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
             content = <AssetLifecycleFoundation mode='asset' submodule={active==='asset_lifecycle'?undefined:active} selected={id} permissions={data.permissions} base='organization_admin' />;
             break;
         case 'assets':
-            content = <><AssetRegisterMenuBack base='organization_admin'/><AssetRegister view='register' id={id} /></>;
+            content = <><AssetRegisterMenuBack base='organization_admin' permissions={data.permissions} current='register'/><AssetRegister view='register' id={id} /></>;
             break;
         case 'asset_approvals':
-            content = <><AssetRegisterMenuBack base='organization_admin'/><AssetRegister view='approvals' id={id} /></>;
+            content = <><AssetRegisterMenuBack base='organization_admin' permissions={data.permissions} current='approvals'/><AssetRegister view='approvals' id={id} /></>;
             break;
         case 'asset_dictionary':
-            content = <><AssetRegisterMenuBack base='organization_admin'/><AssetRegister view='dictionary' /></>;
+            content = <><AssetRegisterMenuBack base='organization_admin' permissions={data.permissions} current='catalog'/><AssetRegister view='dictionary' /></>;
             break;
         case 'mfg_foundation':
             content = <ProductionFoundation module='MFG' permissions={data.permissions} />;
