@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import {
     Activity, ArrowLeft, BookOpen, Boxes, Calculator, ChevronDown, ChevronRight,
     CircleUser, ClipboardCheck, ClipboardList, Home, Layers, LogOut, Menu,
-    Package, Search, Settings, ShieldCheck, Wrench, X, Star, Clock3, HeartPulse, Table2, Mail, Landmark, LayoutDashboard
+    Package, Search, Settings, ShieldCheck, Wrench, X, Star, Clock3, HeartPulse, Table2, Mail, Landmark
 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
@@ -42,7 +42,7 @@ const LotoSetup = lazy(() => import('./LotoSetup'));
 const SafAdoption = lazy(() => import('./SafSetup').then(m=>({default:m.SafAdoption})));
 const SafPermits = lazy(() => import('./SafSetup').then(m=>({default:m.SafPermits})));
 const AssetRegister = lazy(() => import('./AssetRegister'));
-const AssetLifecycleFoundation = lazy(() => import('./AssetLifecycleFoundation'));
+import AssetLifecycleFoundation, { ASSET_LIFECYCLE_SUBMODULES, AssetRegisterMenuBack, canOpenAssetSubmodule, canOpenExistingAssetRoute } from './AssetLifecycleFoundation';
 const ProcurementCatalog = lazy(() => import('./ProcurementCatalog'));
 const MaterialsMaster = lazy(() => import('./MaterialsMaster'));
 const InventoryOnHand = lazy(() => import('./InventoryOnHand'));
@@ -144,12 +144,9 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Workflows and approval roles', path: 'mnt_workflows', permission: 'ADM.workflows' },
         { label: 'Validate new asset tasks', path: 'mnt_task_validation', permission: 'MNT.activities.edit' },
     ],
-    AST: [
-        { label: 'Asset Lifecycle Management', path: 'asset_lifecycle', permission: 'AST.view', Icon: LayoutDashboard },
-        { label: 'Asset Register', path: 'assets', permission: 'AST.view', Icon: Boxes },
-        { label: 'Awaiting approval', path: 'asset_approvals', permission: 'AST.approve', Icon: ClipboardCheck },
-        { label: 'Asset Catalog', path: 'asset_dictionary', permission: 'AST.view', Icon: BookOpen },
-    ],
+    AST: ASSET_LIFECYCLE_SUBMODULES.map(({path,label,Icon,permission}) => ({
+        path,label,Icon, ...(path === 'asset_register_operate' ? {anyPermission:['AST.view','AST.approve']} : {permission}),
+    })),
     PRC: [
         { label: 'Purchase requirements', path: 'purchase_requirements', everyone: true },
         { label: 'Materials Master', path: 'material_catalog', permission: 'PRC.view' },
@@ -420,14 +417,23 @@ export default function OrgHomePage({
             return docAvailability.data!.enabledSubmodules.includes(link.path.slice(4));
           })} : menu);
     const currentPath = route.startsWith(`${ROUTE}/`) ? route.slice(ROUTE.length + 1) : '';
-    const activeMenu = menus.find((m) =>
+    const assetMenu = menus.find(m => m.module.code === 'AST');
+    const legacyAssetAccess = !!assetMenu && canOpenExistingAssetRoute(section,data.permissions);
+    const legacyLifecycleAccess = !!assetMenu && section === 'asset_lifecycle' && hasPerm(data.permissions,'AST.view');
+    const activeMenu = (legacyAssetAccess || legacyLifecycleAccess ? assetMenu : undefined) ?? menus.find((m) =>
         currentPath === `module/${m.module.code}`
         || currentPath.startsWith(`module/${m.module.code}/`)
         || (m.module.code==='MNT'&&section==='work_assessments'&&(canOpen(data.permissions,{label:'Legacy assessment',path:'work_assessments',prefix:'MNT.assessment.'})||canOpen(data.permissions,{label:'Work orders',path:'work_orders',prefix:'MNT.WO.'})))
         || [...m.links,...m.capabilities].some((link) => !link.path.startsWith('organization_admin') && (currentPath === link.path || currentPath.startsWith(`${link.path}/`)))
     );
     const activeModule = currentPath.startsWith('module/') ? menus.find((m) => m.module.code === currentPath.split('/')[1]) : activeMenu;
-    const allShortcuts = menus.flatMap(m=>[...m.links,...m.capabilities].filter(x=>!x.path.startsWith('organization_admin')).map(x=>({...x,module:m.module.name})));
+    const legacyAssetShortcuts: LinkItem[] = [
+        {label:'Asset Register',path:'assets',permission:'AST.view'},
+        {label:'Asset Catalog',path:'asset_dictionary',permission:'AST.view'},
+        {label:'Awaiting Approval',path:'asset_approvals',permission:'AST.approve'},
+        {label:'Asset Lifecycle Management',path:'asset_lifecycle',permission:'AST.view'},
+    ];
+    const allShortcuts = menus.flatMap(m=>[...m.links,...m.capabilities,...(m.module.code==='AST' ? legacyAssetShortcuts.filter(link=>canOpen(data.permissions,link)) : [])].filter(x=>!x.path.startsWith('organization_admin')).map(x=>({...x,module:m.module.name})));
     const shortcutInfo=(path:string)=>allShortcuts.find(x=>x.path===path);
     const shortcutList=(paths:string[])=>paths.filter(p=>Boolean(shortcutInfo(p))).map(p=>({...shortcutInfo(p)!,path:p}));
     const showProfile = section === 'profile';
@@ -440,7 +446,7 @@ export default function OrgHomePage({
     if (showProfile) content = <ProfilePage session={session} onUpdated={onSessionChange} />;
     else if (section === 'my_setup') content = <UserSetup session={session} onUpdated={onSessionChange} />;
     else if (section === 'keep_alive') content = <UserHealth uid={session.user.uid} />;
-    else if (section === 'my_tables') content = <MyTables selectedId={id} canAdmin={canAdmin} allowedPaths={menus.flatMap((m) => [...m.links, ...m.capabilities].filter((l) => !l.path.startsWith('organization_admin')).map((l) => l.path))} />;
+    else if (section === 'my_tables') content = <MyTables selectedId={id} canAdmin={canAdmin} allowedPaths={allShortcuts.map(l => l.path)} />;
     else if (section === 'quick') content = <QuickWorkspace mode={id} id={sub} uid={session.user.uid} />;
     else if (section === 'mail') content = <OrgMail myEmail={session.user.email} initialId={id==='read'?sub:''} />;
     else if (showActivity) content = <MyActivity />;
@@ -503,10 +509,11 @@ export default function OrgHomePage({
     // Old detail links remain valid; the former list is reachable only as a legacy queue within Work Orders.
     else if (activeMenu?.module.code==='MNT' && section === 'work_assessments') content = id&&/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(id)?<WorkOrders id={id} sub={sub}/>:id?<WorkRequests id={id} sub={sub} area='assessments' />:<WorkOrders id='legacy_assessments'/>;
     else if (activeMenu && section === 'work_orders') content = <WorkOrders id={id} sub={sub} />;
-    else if (activeMenu?.module.code === 'AST' && section === 'asset_lifecycle') content = <AssetLifecycleFoundation mode='asset' selected={id} permissions={data.permissions} />;
-    else if (activeMenu && section === 'assets') content = <AssetRegister view='register' id={id} />;
-    else if (activeMenu && section === 'asset_approvals') content = <AssetRegister view='approvals' id={id} />;
-    else if (activeMenu && section === 'asset_dictionary') content = <AssetRegister view='dictionary' />;
+    else if (activeMenu?.module.code === 'AST' && (legacyLifecycleAccess || canOpenAssetSubmodule(section,data.permissions))) content = <AssetLifecycleFoundation mode='asset' submodule={section === 'asset_lifecycle' ? undefined : section} selected={id} permissions={data.permissions} />;
+    else if (legacyAssetAccess && section === 'assets') content = <><AssetRegisterMenuBack/><AssetRegister view='register' id={id} /></>;
+    else if (legacyAssetAccess && section === 'asset_approvals') content = <><AssetRegisterMenuBack/><AssetRegister view='approvals' id={id} /></>;
+    else if (legacyAssetAccess && section === 'asset_dictionary') content = <><AssetRegisterMenuBack/><AssetRegister view='dictionary' /></>;
+    else if (activeMenu?.module.code === 'PRC' && section === 'asset_dictionary') content = <AssetRegister view='dictionary' />;
     else if (activeMenu && section === 'inventory_on_hand') content = <InventoryOnHand />;
     else if (activeMenu && section === 'purchase_requirements') content = <PurchaseRequirements id={id} sub={sub} no={route.split('/')[4]} />;
     else if (activeMenu && section === 'procurement_setup') content = <ProcurementSetup back='organization_home' />;
@@ -588,7 +595,7 @@ export default function OrgHomePage({
                         key={m.module.code}
                         menu={m}
                         search={search}
-                        activePath={currentPath}
+                        activePath={m.module.code==='AST' && legacyAssetAccess ? 'asset_register_operate' : currentPath}
                         open={expanded[m.module.code] ?? (activeMenu?.module.code === m.module.code)}
                         onToggle={() => setExpanded((prev) => ({ ...prev, [m.module.code]: !(prev[m.module.code] ?? (activeMenu?.module.code === m.module.code)) }))}
                         onSelect={(path) => { setMenuOpen(false); goTo(path); }}
