@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {readFileSync} from 'node:fs';
-import {sortByCachedKeys} from '../../src/lib/tablePerformance.ts';
+import {sortByCachedKeys,sortTableRows} from '../../src/lib/tablePerformance.ts';
 import {normalizeInterfacePreferences,INTERFACE_DEFAULTS} from '../../src/shared/interfaceDefaults.ts';
 import {readInterfacePreferences} from '../../src/lib/interfacePreferences.ts';
 
@@ -66,4 +66,15 @@ test('organization override is inherited by the current session; settings-only a
  assert.match(settings,/org.interface_defaults.update/);
  assert.match(read('backend/index.ts'),/interfaceDefaults: isObj\(org.data.interfaceDefaults\)/);
  assert.match(read('src/App.tsx'),/normalizeInterfacePreferences\(session\?\.organization\?\.interfaceDefaults,normalizeInterfacePreferences\(site.config.interfaceDefaults\)\)/);
+});
+
+test('adaptive sorting keeps cheap paths direct and caches expensive keys only at scale',()=>{
+ const rows=Array.from({length:2000},(_,i)=>({i,value:(i*37)%113}));
+ let reads=0;
+ const direct=sortTableRows(rows,[{read:r=>{reads++;return r.value;},direction:1}]);
+ assert.ok(reads>rows.length);
+ reads=0;
+ const expensive=sortTableRows(rows,[{read:r=>{reads++;return r.value;},direction:1,expensive:true}]);
+ assert.equal(reads,rows.length);
+ assert.deepEqual(expensive,direct);
 });
