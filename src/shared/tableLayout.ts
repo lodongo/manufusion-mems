@@ -41,3 +41,27 @@ export function cycleTableSort(sorts: TableSort[], key: string, append = false):
 export function orderPinnedColumn(order: string[], pinned: string | null): string[] {
     return pinned && order.includes(pinned) ? [pinned, ...order.filter(key=>key!==pinned)] : order;
 }
+
+export const MAX_PIN_COLUMNS = 3;
+export function normalizePinnedColumns(value:unknown,legacy?:unknown):string[]{
+    const input=Array.isArray(value)?value:[legacy];
+    const out:string[]=[];
+    for(const item of input){const key=normalizePinnedColumn(item);if(key&&!out.includes(key))out.push(key);if(out.length>=MAX_PIN_COLUMNS)break;}
+    return out;
+}
+export function orderPinnedColumns(order:readonly string[],pins:readonly string[]):string[]{
+    const selected=pins.filter(key=>order.includes(key));
+    return [...selected,...order.filter(key=>!selected.includes(key))];
+}
+/** Use actual header widths when available; preserve at least half of the workspace for non-frozen columns. */
+export function activePinnedOffsets(pins:readonly string[],widths:Readonly<Record<string,number>>,workspace:number,compact:boolean):Record<string,number>{
+    const out:Record<string,number>=Object.create(null);
+    let left=0;
+    const budget=Math.max(0,workspace/2);
+    for(const key of pins.slice(0,compact?1:MAX_PIN_COLUMNS)){
+        const w=widths[key];
+        if(!Number.isFinite(w)||w<=0||left+w>budget)break;
+        out[key]=left;left+=w;
+    }
+    return out;
+}
