@@ -41,6 +41,8 @@ import {
 } from './finCore';
 import { fin } from './finRoutes';
 import {historicalStockValues} from './historicalStockValuation';
+import {memoized,newRequestMemo,type RequestMemo} from './requestMemo';
+export {newRequestMemo,type RequestMemo};
 
 // ---------------------------------------------------------------------------
 // The journal of a legal entity (read only, colour coded by debit and credit, traced back to its source) and the
@@ -62,8 +64,12 @@ function need(ctx: OrgContext, e: Env, perm: string, what: string) {
     if (!may(ctx, e, perm)) throw new HttpError(403, `${what} needs ${perm} for ${e.le.code} ${e.le.name}.`);
 }
 
-async function balancesOf(orgId: string, leId: string): Promise<Doc[]> {
-    return runQuery({ from: [{ collectionId: 'fin_bal' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`);
+async function balancesOf(orgId: string, leId: string, memo?: RequestMemo): Promise<Doc[]> {
+    return memoized(memo, 'bal:' + leId, () => runQuery({ from: [{ collectionId: 'fin_bal' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`));
+}
+/** Every journal of the legal entity. Shared by the reconciliation and GR/IR steps of one request. */
+function journalsOf(orgId: string, leId: string, memo?: RequestMemo): Promise<Doc[]> {
+    return memoized(memo, 'journals:' + leId, () => runQuery({ from: [{ collectionId: 'fin_journal' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`));
 }
 function pickPeriod(years: Year[], fy: unknown, no: unknown): { year: Year; no: number } {
     const f = Number(fy);
@@ -88,8 +94,8 @@ function neighbours(years: Year[], fy: number, no: number) {
 }
 
 /** Trial balance at the end of a period: opening, movement and closing by account (and cost center). */
-async function trialBalance(orgId: string, leId: string, fy: number, no: number) {
-    const [bals, chart] = await Promise.all([balancesOf(orgId, leId), chartOf(orgId, leId)]);
+async function trialBalance(orgId: string, leId: string, fy: number, no: number, memo?: RequestMemo) {
+    const [bals, chart] = await Promise.all([balancesOf(orgId, leId, memo), memoized(memo, 'chart:' + leId, () => chartOf(orgId, leId))]);
     const rows = new Map<string, { glCode: string; glName: string; statement: string; ccId: string; open: number; dr: number; cr: number }>();
     let priorPl = 0;
     for (const b of bals) {
@@ -124,13 +130,13 @@ async function trialBalance(orgId: string, leId: string, fy: number, no: number)
 }
 
 /** Inventory in the ledger compared with the stock valuation, per warehouse cost center and inventory account. */
-async function inventoryCompare(orgId: string, leId: string, fy: number, no: number, units: Map<string, Unit>) {
-    const [bals, map, stocks] = await Promise.all([balancesOf(orgId, leId), mappingOf(orgId, leId), runQuery({ from: [{ collectionId: 'fin_stock' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`)]);
+async function inventoryCompare(orgId: string, leId: string, fy: number, no: number, units: Map<string, Unit>, memo?: RequestMemo) {
+    const [bals, map, stocks] = await Promise.all([balancesOf(orgId, leId, memo), memoized(memo, 'map:' + leId, () => mappingOf(orgId, leId)), memoized(memo, 'stock:' + leId, () => runQuery({ from: [{ collectionId: 'fin_stock' }], where: fieldEq('leId', leId) }, `organizations/${orgId}`))]);
     const years=await yearsOf(orgId,leId);
     const laterMarkers=years.flatMap(y=>y.periods.filter(p=>(y.fy>fy||(y.fy===fy&&p.no>no))&&!!p.lastStockPostingAt).map(p=>({fy:y.fy,no:p.no,at:p.lastStockPostingAt!})));
     const invAccounts = new Set<string>([map.roles.INVENTORY, ...Object.values(map.byCategory).map((v) => v.INVENTORY ?? '')].filter(Boolean));
     for(const s of stocks)if(str(s.data.glCode))invAccounts.add(str(s.data.glCode));
-    const journals=await runQuery({from:[{collectionId:'fin_journal'}],where:fieldEq('leId',leId)},`organizations/${orgId}`);
+    const journals=await journalsOf(orgId,leId,memo);
     let sub:Map<string,number>;
     try{sub=historicalStockValues({fy,no,stocks:stocks.map(s=>s.data),journals,inventoryAccounts:invAccounts,fallbackGl:map.roles.INVENTORY||'',laterMarkers});}catch(e){throw new HttpError(409,e instanceof Error?e.message:String(e));}
     const ledger = new Map<string, number>();
@@ -327,15 +333,15 @@ async function recordTrialBalance(ctx:OrgContext,leId:string,leCode:string,year:
     await record(ctx,'org.fin.close.tb',`${leCode} ${year.label} ${p.name}`,tb.balanced?'Balanced':'NOT balanced');
     return runId;
 }
-async function recordInventoryReconciliation(ctx:OrgContext,leId:string,leCode:string,units:Map<string,Unit>,year:Year,no:number){
+async function recordInventoryReconciliation(ctx:OrgContext,leId:string,leCode:string,units:Map<string,Unit>,year:Year,no:number,memo?:RequestMemo){
     const p=year.periods.find(x=>x.no===no)!;
-            const cmp = await inventoryCompare(ctx.orgId, leId, year.fy, no, units);
+            const cmp = await inventoryCompare(ctx.orgId, leId, year.fy, no, units, memo);
             // GR/IR: what has been received and accepted but not yet invoiced, per purchase order.
-            const map = await mappingOf(ctx.orgId, leId);
+            const map = await memoized(memo, 'map:' + leId, () => mappingOf(ctx.orgId, leId));
             const grirAcc = map.roles.GRIR;
             const grir = new Map<string, { po: string; amount: number; first: string; last: string }>();
             if (grirAcc) {
-                const docs = await runQuery({ from: [{ collectionId: 'fin_journal' }], where: fieldEq('leId', leId) }, `organizations/${ctx.orgId}`);
+                const docs = await journalsOf(ctx.orgId, leId, memo);
                 for (const d of docs) {
                     if(Number(d.data.fy)>year.fy||(Number(d.data.fy)===year.fy&&Number(d.data.period)>no))continue;
                     const src = o(d.data.source);
@@ -357,7 +363,8 @@ async function recordInventoryReconciliation(ctx:OrgContext,leId:string,leCode:s
             await record(ctx, 'org.fin.close.recon', `${leCode} ${year.label} ${p.name}`, cmp.clean ? 'Inventory agrees with the ledger' : `${cmp.lines.filter((l) => l.diff !== 0).length} difference(s)`);
             return { runId, ...cmp, grir: grirOpen };
 }
-export async function preparePeriodCloseRoutines(ctx:OrgContext,leId:string,fy:number,nos:number[]):Promise<Record<number,string[]>>{
+/** Pass one memo for all periods of a request so ledger data is read once, not once per period. */
+export async function preparePeriodCloseRoutines(ctx:OrgContext,leId:string,fy:number,nos:number[],memo?:RequestMemo):Promise<Record<number,string[]>>{
     const e=await env(ctx,leId);
     need(ctx,e,'FIN.close.run','Preparing period closure');
     const failures:Record<number,string[]>={};
@@ -365,13 +372,13 @@ export async function preparePeriodCloseRoutines(ctx:OrgContext,leId:string,fy:n
         const years=await yearsOf(ctx.orgId,leId),year=years.find(y=>y.fy===fy),p=year?.periods.find(p=>p.no===no);
         if(!year||!p||!['open','closing'].includes(p.status))continue;
         try{
-            await recordInventoryReconciliation(ctx,leId,e.le.code,e.units,year,no);
+            await recordInventoryReconciliation(ctx,leId,e.le.code,e.units,year,no,memo);
         }catch(error){(failures[no]??=[]).push('Inventory reconciliation: '+(error instanceof Error?error.message:String(error)));}
         try{
             // Re-read the year after reconciliation, since both routines use optimistic write guards.
             const current=(await yearsOf(ctx.orgId,leId)).find(y=>y.fy===fy);
             if(!current||!current.periods.some(p=>p.no===no&&['open','closing'].includes(p.status)))throw new HttpError(409,'Period status changed during preparation.');
-            await recordTrialBalance(ctx,leId,e.le.code,current,no,await trialBalance(ctx.orgId,leId,fy,no));
+            await recordTrialBalance(ctx,leId,e.le.code,current,no,await trialBalance(ctx.orgId,leId,fy,no,memo));
         }catch(error){(failures[no]??=[]).push('Trial balance: '+(error instanceof Error?error.message:String(error)));}
     }
     return failures;

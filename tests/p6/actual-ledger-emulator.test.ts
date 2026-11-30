@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
-import {getDoc} from '../../backend/core';
+import {getDoc,writeDoc} from '../../backend/core';
 import {commit,preparePosting,P,HANDLERS,type Write} from '../../backend/finCore';
 import {nowIso} from '../../backend/core';
 import '../../backend/corporateIntercompanyRoutes';
@@ -26,8 +26,16 @@ const voucher=():IcVoucher=>({id:'VABC',agreementId:'AGREE01',sourceReference:'S
  beneficiaryApprovedBy:'approverB',beneficiaryApprovalRef:'FCR00000004',
  providerFunctionalCurrency:'KES',beneficiaryFunctionalCurrency:'KES',providerFxRate:1,beneficiaryFxRate:1,
  providerCostCenterId:'CCA',beneficiaryCostCenterId:'CCB'});
+// A legal-entity chart is a view of the organization-adopted GL catalogue, which comes from the platform GL master.
+// Seed that master with the fixture accounts (an idempotent overwrite: the emulator is shared by every test).
+async function seedGlMaster(codes:string[]){
+ const master='module_workspaces/FIN/catalogs/gl_accounts';
+ await writeDoc(master+'/parts/items_0',{json:JSON.stringify(codes.map(code=>({code,name:code,active:true})))});
+ await writeDoc(master,{status:'active',version:'p6-fixture',loadedAt:'2026-10-01T00:00:00Z',sha256:'p6-fixture-'+codes.join('-'),sections:{items:1},headerJson:'{}'});
+}
 async function fixture(tenant:string){
  const root='organizations/'+tenant;
+ await seedGlMaster(['A120','A410','B510','B220']);
  const writes:Write[]=[];
  for(const [le,cc,accounts] of [
   ['LEA','CCA',[['A120','BS'],['A410','PL']]],
@@ -35,6 +43,8 @@ async function fixture(tenant:string){
  ] as Array<[string,string,string[][]]>){
   writes.push(x(root+'/structure/'+le,{id:le,code:le,name:le,level:'legal_entity',parentId:'',status:'active'}));
   writes.push(x(root+'/structure/'+cc,{id:cc,code:cc,name:cc,level:'cost_center',parentId:le,status:'active'}));
+  // Cost centers post only to accounts explicitly activated for them.
+  writes.push(x(root+'/fin_cc/'+cc,{glConfigured:true,allowedGl:accounts.map(([code])=>code),status:'open'}));
   writes.push(x(root+'/fin_entities/'+le,{leId:le,status:'active',functionalCurrency:'KES'}));
   writes.push(x(root+'/fin_years/'+le+'_2026',{leId:le,fy:2026,label:'2026',start:'2026-01-01',end:'2026-12-31',status:'active',periods:[{no:10,name:'October',start:'2026-10-01',end:'2026-10-31',special:false,status:'open',history:[]}]}));
   for(const [code,statement] of accounts){

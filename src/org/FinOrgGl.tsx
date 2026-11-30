@@ -47,7 +47,7 @@ export default function FinOrgGl({tab}:{tab:Tab}){
  };
  const check=(items:Row[],label:string)=>{
   const n=items.filter(selected).length;
-  return <input type='checkbox' aria-label={label} className='h-5 w-5 shrink-0 accent-emerald-600' checked={items.length>0&&n===items.length} ref={el=>{if(el)el.indeterminate=n>0&&n<items.length}} disabled={!items.some(editable)} onChange={()=>toggle(items,n!==items.length)}/>;
+  return <label className='-m-2 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center'><input type='checkbox' aria-label={label} className='h-5 w-5 accent-emerald-600' checked={items.length>0&&n===items.length} ref={el=>{if(el)el.indeterminate=n>0&&n<items.length}} disabled={!items.some(editable)} onChange={()=>toggle(items,n!==items.length)}/></label>;
  };
  const group=(items:Row[],label:string,key:string)=><div key={key} className='flex w-full min-w-0 min-h-11 items-center gap-2 px-1'>{check(items,label)}<span className='min-w-0 flex-1 break-words text-sm'>{label}</span><span className='shrink-0 text-xs text-muted'>{items.filter(selected).length}/{items.length}</span></div>;
  const by=(items:Row[],key:'classCode'|'categoryCode'|'groupCode')=>Array.from(new Set(items.map(a=>a[key])));

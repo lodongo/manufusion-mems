@@ -221,7 +221,7 @@ function Stock({ le, ccId, onDone,materialId }: { le: Entity; ccId: string; onDo
                     id='fin.stock'
                     tabKey='stock'
                     columns={[
-                        {key:'select',label:'Select',value:i=>openingStockStatus(i)==='ready'&&!excludedSet.has(i.materialId)?'Selected':'',render:i=><input aria-label={`Select ${i.materialNumber}`} type='checkbox' checked={openingStockStatus(i)==='ready'&&!excludedSet.has(i.materialId)} disabled={!data.canPropose||openingStockStatus(i)!=='ready'} onClick={e=>e.stopPropagation()} onChange={e=>setExcluded(old=>e.target.checked?old.filter(id=>id!==i.materialId):[...old,i.materialId])}/>},
+                        {key:'select',label:'Select',value:i=>openingStockStatus(i)==='ready'&&!excludedSet.has(i.materialId)?'Selected':'',render:i=><label className='-m-2 flex h-11 w-11 cursor-pointer items-center justify-center' onClick={e=>e.stopPropagation()}><input aria-label={`Select ${i.materialNumber}`} type='checkbox' className='h-5 w-5' checked={openingStockStatus(i)==='ready'&&!excludedSet.has(i.materialId)} disabled={!data.canPropose||openingStockStatus(i)!=='ready'} onClick={e=>e.stopPropagation()} onChange={e=>setExcluded(old=>e.target.checked?old.filter(id=>id!==i.materialId):[...old,i.materialId])}/></label>},
                         { key: 'm', label: 'Material', value: (i: StockItem) => `${i.materialNumber} ${i.name}` },
                         { key: 'p', label: 'Physical', type: 'number', value: (i) => i.physical },
                         { key: 'vq', label: 'Valued quantity', type: 'number', value: (i) => i.valuedQty },
