@@ -3,15 +3,19 @@ import {createRoot} from 'react-dom/client';
 import {Boxes,BookOpen} from 'lucide-react';
 import '../../src/index.css';
 import {applyTheme,THEME_PRESETS} from '../../src/lib/site';
+import {BRAND_PRESETS} from '../../src/lib/brandTheme';
 import RichTable,{type Column} from '../../src/components/RichTable';
 import SubmoduleHeader from '../../src/components/SubmoduleHeader';
 import MultiSelectField from '../../src/components/MultiSelectField';
 import {SelectField} from '../../src/components/ui';
 import GlobalSelectEnhancer from '../../src/components/GlobalSelectEnhancer';
 
-const theme=new URLSearchParams(location.search).get('theme')==='dark'?THEME_PRESETS[0]:THEME_PRESETS[1];
-applyTheme(theme.theme);
-const rows=Array.from({length:180},(_,i)=>({id:'R'+(i+1),name:'Resource '+(i+1),quantity:180-i,category:'Manufacturing resource category '+(i%4),scope:'Country / Legal entity / Manufacturing site / Department '+(i%5),notes:'Representative resource description and configuration details '+i,eligible:i!==1}));
+const params=new URLSearchParams(location.search);
+const requested=params.get('theme');
+const theme=BRAND_PRESETS.find(p=>p.key===requested)?.theme??(requested==='dark'?THEME_PRESETS[0].theme:THEME_PRESETS[1].theme);
+applyTheme(theme);
+const count=params.get('large')==='1'?50000:180;
+const rows=Array.from({length:count},(_,i)=>({id:'R'+(i+1),name:'Resource '+(i+1),quantity:count-i,category:'Manufacturing resource category '+(i%4),scope:'Country / Legal entity / Manufacturing site / Department '+(i%5),notes:'Representative resource description and configuration details '+i,eligible:i!==1}));
 type Row=typeof rows[number];
 const columns:Column<Row>[]=[
  {key:'name',label:'Resource name',value:r=>r.name},
@@ -35,7 +39,7 @@ function App(){
    <MultiSelectField label='Subcategories' options={options} value={multi} onChange={setMulti}/>
   </div>
   <output data-testid='single'>{single}</output><output data-testid='multi'>{multi.join(',')}</output><output data-testid='selected'>{keys.join(',')}</output>
-  <RichTable<Row> id='browser.acceptance' title='Resource records' rows={rows} columns={columns} rowKey={r=>r.id} height='h-[calc(100dvh-12rem)]' allowExport={false} selection={{keys,onChange:setKeys,canSelect:r=>r.eligible}}/>
+  <RichTable<Row> id='browser.acceptance' title='Resource records' rows={rows} columns={columns} rowKey={r=>r.id} height='h-[calc(100dvh-12rem)]' allowExport={false} rowClassName={r=>r.id==='R1'?'fixture-overstock':r.id==='R2'?'fixture-understock':r.id==='R3'?'fixture-empty':''} selection={{keys,onChange:setKeys,canSelect:r=>r.eligible}}/>
  </main>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);
