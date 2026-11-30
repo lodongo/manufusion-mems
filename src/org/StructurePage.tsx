@@ -1,3 +1,4 @@
+import MultiSelectField from '../components/MultiSelectField';
 import { useEffect, useState } from 'react';
 import { Warehouse, ArrowDown, Briefcase, Building, Building2, ChevronRight, Cog, Eye, FileText, Home, Layers, Lock, Pencil, Plus, Trash2, Wrench, X, Zap } from 'lucide-react';
 import WorkCenterAsset from './WorkCenterAsset';
@@ -1087,7 +1088,6 @@ function NodeForm({
     const [costTypes, setCostTypes] = useState(COST_CENTER_CATEGORIES);
     const [selectedSubcategories, setSelectedSubcategories] = useState<string[]>(() =>
         selectedCostCenterSubcategories(existing?.attributes));
-    const [subcategorySearch, setSubcategorySearch] = useState('');
     const [assetOpts, setAssetOpts] = useState<{ enabled: boolean; assets: Array<{ tag: string; name: string; className: string }> }>({ enabled: true, assets: [] });
     const [matchingAssets, setMatchingAssets] = useState<Array<{ tag: string; name: string; status: string; nodeCode: string }>>([]);
     const [eligibleLoading, setEligibleLoading] = useState(false);
@@ -1230,7 +1230,6 @@ function NodeForm({
         const set = (v: string) => {
             if (f.key === 'costType' && v !== attributes.costType) {
                 setSelectedSubcategories([]);
-                setSubcategorySearch('');
             }
             setAttributes((previous) => f.key === 'costType'
                 ? { ...previous, costType: v, costSubcategory: previous.costType === v ? previous.costSubcategory : '' }
@@ -1277,67 +1276,11 @@ function NodeForm({
             const categoryCode = attributes.costType ?? '';
             const subcategories = costTypes.find((type) => type.code === categoryCode)?.subcategories
                 ?? costCenterSubcategories(categoryCode);
-            const shown = subcategories.filter((subcategory) =>
-                `${subcategory.code} ${subcategory.label}`.toLowerCase().includes(subcategorySearch.toLowerCase().trim()));
-            const selectedLabels = selectedSubcategories.map((code) => ({
-                code, label: subcategories.find((subcategory) => subcategory.code === code)?.label ?? code,
-            }));
-            return (
-                <div key={f.key} className='space-y-3' aria-label='Cost center subcategory multi-selection'>
-                    <div className='flex items-center justify-between gap-2'>
-                        <p id='sn-subcategory-label' className='text-sm font-medium text-ink'>Cost center subcategories *</p>
-                        <span className='text-xs text-soft'>{selectedSubcategories.length} selected</span>
-                    </div>
-                    <p className='text-xs text-soft'>Select every applicable activity within this category. All selections are saved to this cost center.</p>
-                    {!categoryCode ? <p className='rounded-xl border border-line bg-page p-3 text-sm text-muted'>Choose a cost center category first.</p> : (
-                        <>
-                            <input type='search' aria-label='Search cost center subcategories'
-                                value={subcategorySearch} onChange={(event) => setSubcategorySearch(event.target.value)}
-                                placeholder='Find a subcategory...' className='min-h-11 w-full rounded-xl border border-line bg-page px-3 text-base text-ink outline-none focus:border-brand' />
-                            <div className='flex flex-wrap gap-2'>
-                                <button type='button' className='min-h-11 rounded-xl border border-line px-3 text-sm text-ink'
-                                    disabled={!shown.length} onClick={() => setSelectedSubcategories((previous) =>
-                                        [...new Set([...previous, ...shown.map((item) => item.code)])])}>
-                                    Select all shown
-                                </button>
-                                <button type='button' className='min-h-11 rounded-xl border border-line px-3 text-sm text-ink'
-                                    disabled={!selectedSubcategories.length} onClick={() => setSelectedSubcategories([])}>
-                                    Clear selection
-                                </button>
-                            </div>
-                            <div role='group' aria-labelledby='sn-subcategory-label'
-                                className='max-h-64 space-y-1 overflow-y-auto rounded-xl border border-line bg-page p-2'>
-                                {shown.map((subcategory) => (
-                                    <label key={subcategory.code} className='flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 py-2 text-sm text-ink active:bg-panel'>
-                                        <input type='checkbox' className='h-5 w-5 shrink-0 accent-brand' value={subcategory.code}
-                                            checked={selectedSubcategories.includes(subcategory.code)}
-                                            onChange={(event) => setSelectedSubcategories((previous) =>
-                                                event.target.checked
-                                                    ? [...new Set([...previous, subcategory.code])]
-                                                    : previous.filter((code) => code !== subcategory.code))} />
-                                        <span>{subcategory.label}</span>
-                                    </label>
-                                ))}
-                                {!shown.length && <p className='px-2 py-3 text-sm text-muted'>No matching subcategories.</p>}
-                            </div>
-                            {!!selectedLabels.length && (
-                                <div className='flex flex-wrap gap-2' aria-label='Selected cost center subcategories'>
-                                    {selectedLabels.map((subcategory) => (
-                                        <button key={subcategory.code} type='button'
-                                            onClick={() => setSelectedSubcategories((previous) => previous.filter((code) => code !== subcategory.code))}
-                                            title={`Remove ${subcategory.label}`}
-                                            className='flex min-h-10 max-w-full items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-left text-xs text-ink'>
-                                            <span className='break-words'>{subcategory.label}</span>
-                                            <X className='h-3.5 w-3.5 shrink-0' />
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
-                        </>
-                    )}
-                </div>
-            );
+            return <div key={f.key} className='space-y-2' aria-label='Cost center subcategory multi-selection'>
+                {!categoryCode?<p className='rounded-xl border border-line bg-page p-3 text-sm text-muted'>Choose a cost center category first.</p>:<MultiSelectField label='Cost center subcategories' required options={subcategories.map(o=>({value:o.code,label:o.label,disabled:false}))} value={selectedSubcategories} onChange={setSelectedSubcategories} hint='Select every applicable activity within this category. All confirmed selections are saved with this cost center.'/>}
+            </div>;
         }
+
         if (f.type === 'assetClass')
             return (
                 <ClassField
