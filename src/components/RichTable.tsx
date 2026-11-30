@@ -9,7 +9,7 @@ import { buildXlsx, downloadBlob, type Cell } from '../lib/xlsx';
 import { firebaseAuth } from '../firebase';
 import { callBackend } from '../lib/backend';
 import { flush, track } from '../lib/audit';
-import { cycleTableSort, normalizeTableSorts, normalizeColumnWidths, normalizePinnedColumn, orderPinnedColumn, MAX_TABLE_SORTS, MIN_COLUMN_WIDTH, MAX_COLUMN_WIDTH, MAX_PIN_WIDTH, type TableSort } from '../shared/tableLayout';
+import { cycleTableSort, normalizeTableSorts, normalizeColumnWidths, normalizePinnedColumns, orderPinnedColumns, activePinnedOffsets, MAX_PIN_COLUMNS, MAX_TABLE_SORTS, MIN_COLUMN_WIDTH, MAX_COLUMN_WIDTH, MAX_PIN_WIDTH, type TableSort } from '../shared/tableLayout';
 
 // Rich data table used everywhere MEMS shows records:
 // global search, criteria filters, sortable columns, show/hide/reorder columns, group by up to four levels with sum,
@@ -54,6 +54,7 @@ interface View {
     sorts?: TableSort[];
     widths?: Record<string, number>;
     pinned?: string | null;
+    pins?: string[];
     criteria: Criterion[];
     /** Group-by columns, outermost first (up to four). */
     groupBy?: string[];
@@ -308,23 +309,42 @@ export default function RichTable<T>({
     const sorts = useMemo(()=>normalizeTableSorts(view.sorts,view.sort).filter(s=>byKey.has(s.col)),[view.sorts,view.sort,byKey]);
     const widths = useMemo(()=>normalizeColumnWidths(view.widths),[view.widths]);
     const available = useMemo(()=>order.filter(k=>!view.hidden.includes(k)),[order,view.hidden]);
-    const pin = normalizePinnedColumn(view.pinned);
+    const pins=useMemo(()=>normalizePinnedColumns(view.pins,view.pinned),[view.pins,view.pinned]);
     // Custom row backgrounds need a separate sticky-cell treatment; preserve them for now.
-    const pinned = !rowClassName && pin && available.length > 1 && available.includes(pin) ? pin : null;
-    const visible = useMemo(()=>orderPinnedColumn(available,pinned).map(k=>byKey.get(k) as Column<T>),[available,pinned,byKey]);
+    const eligiblePins=useMemo(()=>rowClassName?[]:pins.filter(k=>available.includes(k)).slice(0,Math.max(0,available.length-1)),[rowClassName,pins,available]);
+    const visible = useMemo(()=>orderPinnedColumns(available,eligiblePins).map(k=>byKey.get(k) as Column<T>),[available,eligiblePins,byKey]);
+    const [measured,setMeasured]=useState<{width:number;columns:Record<string,number>}>({width:0,columns:{}});
+    const pinSignature=JSON.stringify(eligiblePins);
+    useEffect(()=>{
+        const el=scroller.current;if(!el)return;
+        const measure=()=>{
+            const columns:Record<string,number>=Object.create(null);
+            el.querySelectorAll<HTMLElement>('thead th[data-table-column]').forEach(th=>{const key=th.dataset.tableColumn;if(key)columns[key]=th.getBoundingClientRect().width;});
+            const next={width:el.clientWidth,columns};
+            setMeasured(old=>old.width===next.width&&JSON.stringify(old.columns)===JSON.stringify(next.columns)?old:next);
+        };
+        measure();
+        if(typeof ResizeObserver==='undefined'){window.addEventListener('resize',measure);return()=>window.removeEventListener('resize',measure);}
+        const observer=new ResizeObserver(measure);observer.observe(el);
+        el.querySelectorAll('thead th[data-table-column]').forEach(th=>observer.observe(th));
+        return()=>observer.disconnect();
+    },[pinSignature,visible,rows.length]);
+    const offsets=activePinnedOffsets(eligiblePins,measured.columns,measured.width,compact);
+    const isPinned=(key:string)=>Object.prototype.hasOwnProperty.call(offsets,key);
+    const updatePins=(next:string[])=>setView(v=>({...v,pins:next,pinned:next[0]??null}));
     const columnStyle = (key: string): CSSProperties => {
         const requested=resizePreview?.key===key?resizePreview.width:widths[key];
-        const fixed = key===pinned ? Math.min(requested ?? 160,MAX_PIN_WIDTH) : requested;
-        return { ...(fixed ? {width:fixed,minWidth:fixed,maxWidth:fixed} : {}), ...(key===pinned?{position:'sticky',left:0}: {}) };
+        const fixed = eligiblePins.includes(key) ? Math.min(requested ?? 160,MAX_PIN_WIDTH) : requested;
+        return { ...(fixed ? {width:fixed,minWidth:fixed,maxWidth:fixed} : {}), ...(isPinned(key)?{position:'sticky',left:offsets[key]}: {}) };
     };
-    const pinClass = (key: string, kind: 'head'|'row'|'total'|'group') => key!==pinned?'':kind==='head'||kind==='total'?' !z-20 bg-panel border-r border-line':kind==='group'?' z-[5] bg-page border-r border-line':' z-[5] bg-panel border-r border-line';
+    const pinClass = (key: string, kind: 'head'|'row'|'total'|'group') => !isPinned(key)?'':kind==='head'||kind==='total'?' !z-20 bg-panel border-r border-line':kind==='group'?' z-[5] bg-page border-r border-line':' z-[5] bg-panel border-r border-line';
     const setSorts = (next: TableSort[])=>setView(v=>({...v,sorts:next,sort:next[0]??null}));
     const setWidth = (key:string,width:number|null)=>setView(v=>{
         const next={...normalizeColumnWidths(v.widths)};
         if(width===null) delete next[key]; else if(Number.isFinite(width)) next[key]=Math.max(MIN_COLUMN_WIDTH,Math.min(MAX_COLUMN_WIDTH,Math.round(width)));
         return {...v,widths:next};
     });
-    const boundWidth=(key:string,n:number)=>Math.max(MIN_COLUMN_WIDTH,Math.min(key===pinned?MAX_PIN_WIDTH:MAX_COLUMN_WIDTH,Math.round(n)));
+    const boundWidth=(key:string,n:number)=>Math.max(MIN_COLUMN_WIDTH,Math.min(eligiblePins.includes(key)?MAX_PIN_WIDTH:MAX_COLUMN_WIDTH,Math.round(n)));
     const beginResize=(event:ReactPointerEvent<HTMLButtonElement>,key:string)=>{
         if(event.button!==0)return;
         event.preventDefault();event.stopPropagation();
@@ -438,7 +458,7 @@ export default function RichTable<T>({
         setView((v) => {
             const isHidden = v.hidden.includes(key);
             if (!isHidden && order.length - v.hidden.length <= 1) return v;
-            return { ...v, hidden: isHidden ? v.hidden.filter((k) => k !== key) : [...v.hidden, key], pinned: !isHidden && v.pinned===key?null:v.pinned };
+            return { ...v, hidden: isHidden ? v.hidden.filter((k) => k !== key) : [...v.hidden, key], pins: normalizePinnedColumns(v.pins,v.pinned).filter(p=>isHidden||p!==key), pinned: normalizePinnedColumns(v.pins,v.pinned).filter(p=>isHidden||p!==key)[0]??null };
         });
 
     const exportExcel = () => {
@@ -478,7 +498,8 @@ export default function RichTable<T>({
                     sort: normalizeTableSorts(template.sorts,template.sort)[0] ?? null,
                     sorts: normalizeTableSorts(template.sorts,template.sort),
                     widths: {...normalizeColumnWidths(template.widths)},
-                    pinned: normalizePinnedColumn(template.pinned),
+                    pinned: normalizePinnedColumns(template.pins,template.pinned)[0]??null,
+                    pins: normalizePinnedColumns(template.pins,template.pinned),
                     criteria: template.criteria,
                     groupBy: template.groupBy ?? [],
                     valueCols: template.valueCols ?? null,
@@ -604,7 +625,8 @@ export default function RichTable<T>({
                                     criteria: v.criteria.filter((c) => !removed.includes(c.col)),
                                     sorts: normalizeTableSorts(v.sorts,v.sort).filter(s=>!removed.includes(s.col)),
                                     sort: normalizeTableSorts(v.sorts,v.sort).filter(s=>!removed.includes(s.col))[0]??null,
-                                    pinned: v.pinned && removed.includes(v.pinned)?null:v.pinned,
+                                    pins: normalizePinnedColumns(v.pins,v.pinned).filter(p=>!removed.includes(p)),
+                                    pinned: normalizePinnedColumns(v.pins,v.pinned).filter(p=>!removed.includes(p))[0]??null,
                                 };
                             })
                         }
@@ -613,7 +635,7 @@ export default function RichTable<T>({
                 {panel === 'columns' && (
                     <div className='max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-slate-800 bg-slate-950 p-2'>
                         <div className='mb-1 flex items-center justify-between px-1'>
-                            <p className='text-xs text-slate-400'>Show, hide, move, set width or freeze one column. {rowClassName?'Freezing is disabled to preserve custom row colors.':''}</p>
+                            <p className='text-xs text-slate-400'>Show, hide, move, resize or freeze up to three columns. On narrow screens fewer stay frozen to leave space for data. {rowClassName?'Freezing is disabled to preserve custom row colors.':''}</p>
                             <button type='button' onClick={() => setView((v) => ({ ...defaults, formulas: v.formulas, groupBy: v.groupBy, valueCols: v.valueCols }))} className='flex min-h-11 items-center gap-1 text-xs text-emerald-300'>
                                 <RotateCcw className='h-3 w-3' />
                                 Reset
@@ -639,7 +661,7 @@ export default function RichTable<T>({
                                     <div className='flex flex-wrap items-center gap-2 pl-2 text-xs'>
                                         <label className='flex items-center gap-2 text-soft'>Width (px)<input type='number' aria-label={'Width of '+c.label} min={MIN_COLUMN_WIDTH} max={MAX_COLUMN_WIDTH} step={8} key={k+'-'+(widths[k]??'auto')} defaultValue={widths[k]??''} placeholder='Auto' onBlur={e=>{const n=e.target.value;setWidth(k,n===''?null:Number(n));}} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();}}} className='h-11 w-24 rounded-lg border border-line bg-panel px-2 text-ink'/></label>
                                         <button type='button' className='min-h-11 px-2 text-brand' onClick={()=>setWidth(k,null)}>Auto</button>
-                                        <button type='button' aria-pressed={pin===k} disabled={!!rowClassName||hidden||available.length<2} title={rowClassName?'Freezing is unavailable on tables with custom row colors':undefined} onClick={()=>setView(v=>({...v,pinned:v.pinned===k?null:k}))} className='flex min-h-11 items-center gap-1 rounded-lg px-2 text-brand disabled:opacity-40'>{pin===k?<PinOff className='h-4 w-4'/>:<Pin className='h-4 w-4'/>}{pin===k?'Unfreeze':'Freeze'}</button>
+                                        <button type='button' aria-pressed={pins.includes(k)} disabled={!!rowClassName||hidden||(!pins.includes(k)&&pins.length>=Math.min(MAX_PIN_COLUMNS,available.length-1))} title={rowClassName?'Freezing is unavailable on tables with custom row colors':undefined} onClick={()=>updatePins(pins.includes(k)?pins.filter(p=>p!==k):[...pins,k])} className='flex min-h-11 items-center gap-1 rounded-lg px-2 text-brand disabled:opacity-40'>{pins.includes(k)?<PinOff className='h-4 w-4'/>:<Pin className='h-4 w-4'/>}{pins.includes(k)?'Unfreeze '+(pins.indexOf(k)+1)+(isPinned(k)?'':' (saved)'):'Freeze'}</button>
                                     </div></li>
                                 );
                             })}
@@ -684,7 +706,7 @@ export default function RichTable<T>({
                                         <button
                                             type='button'
                                             onClick={() => {
-                                                setView({ ...defaults, order: t.order, hidden: t.hidden, sort: t.sort, sorts:t.sorts, widths:t.widths??{},pinned:t.pinned??null, criteria: t.criteria, groupBy: t.groupBy ?? [], valueCols: t.valueCols ?? null, formulas: t.formulas ?? [] });
+                                                setView({ ...defaults, order: t.order, hidden: t.hidden, sort: t.sort, sorts:t.sorts, widths:t.widths??{},pinned:t.pinned??null,pins:normalizePinnedColumns(t.pins,t.pinned), criteria: t.criteria, groupBy: t.groupBy ?? [], valueCols: t.valueCols ?? null, formulas: t.formulas ?? [] });
                                                 setPanel('');
                                             }}
                                             className='min-w-0 flex-1 truncate rounded-lg px-2 py-1.5 text-left text-sm text-white active:bg-slate-800'
@@ -828,7 +850,7 @@ export default function RichTable<T>({
                         <thead>
                             <tr>
                                 {visible.map((c) => (
-                                    <th key={c.key} scope='col' aria-sort={sorts[0]?.col===c.key?(sorts[0].dir==='asc'?'ascending':'descending'):undefined} style={columnStyle(c.key)} className={'sticky top-0 z-10 border-b border-line bg-panel px-3 py-2 text-left font-medium text-muted'+pinClass(c.key,'head')}>
+                                    <th key={c.key} data-table-column={c.key} scope='col' aria-sort={sorts[0]?.col===c.key?(sorts[0].dir==='asc'?'ascending':'descending'):undefined} style={columnStyle(c.key)} className={'sticky top-0 z-10 border-b border-line bg-panel px-3 py-2 text-left font-medium text-muted'+pinClass(c.key,'head')}>
                                         <button type='button' onClick={e => toggleSort(c.key,e.shiftKey)} title='Sort; Shift+click to add a sort column' className='flex min-h-11 max-w-full items-center gap-1 pr-2 text-xs uppercase tracking-wide'>
                                             {c.label}
                                             {sorts.some(s=>s.col===c.key) ? <><span className='text-brand'>{sorts.findIndex(s=>s.col===c.key)+1}</span>{sorts.find(s=>s.col===c.key)?.dir==='asc'?<ArrowUp className='h-3 w-3 shrink-0 text-brand'/>:<ArrowDown className='h-3 w-3 shrink-0 text-brand'/>}</>:<ArrowUpDown className='h-3 w-3 shrink-0 opacity-40'/>}
