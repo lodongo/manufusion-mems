@@ -1,4 +1,7 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { useModalLifecycle } from './useModalLifecycle';
+import { useWorkspaceHeight } from './useWorkspaceLayout';
 import { AlertTriangle, ArrowLeft, HelpCircle, Loader2, X } from 'lucide-react';
 
 // ---------------------------------------------------------------------------
@@ -43,10 +46,12 @@ export function Screen({
     /** The body does not scroll or pad itself: the screen places one full-height child (a table or a scrolling grid) that scrolls on its own. */
     bodyFlush?: boolean;
 }) {
+    const frame=useRef<HTMLDivElement>(null);
+    const height=useWorkspaceHeight(frame);
     return (
-        <div className='flex h-[calc(100dvh-7rem)] flex-col'>
-            <header className='shrink-0 space-y-2 border-b border-line bg-page pb-3'>
-                <div className='flex items-center gap-2'>
+        <div ref={frame} style={height?{height}:undefined} className='flex h-[calc(100dvh-7rem)] min-w-0 max-w-full flex-col'>
+            <header className='shrink-0 min-w-0 space-y-2 border-b border-line bg-page pb-2'>
+                <div className='flex flex-wrap items-center gap-2'>
                     {onBack && (
                         <button type='button' aria-label='Back' onClick={onBack} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-soft active:bg-panel'>
                             <ArrowLeft className='h-5 w-5' />
@@ -57,11 +62,11 @@ export function Screen({
                         <h1 className='truncate text-base font-semibold text-ink sm:text-lg'>{title}</h1>
                         {subtitle && <p className='truncate text-xs text-muted'>{subtitle}</p>}
                     </div>
-                    {actions && <div className='flex shrink-0 items-center gap-2'>{actions}</div>}
+                    {actions && <div className='flex min-w-0 max-w-full flex-wrap items-center gap-2'>{actions}</div>}
                 </div>
-                {toolbar}
+                {toolbar&&<div className='min-w-0 max-w-full'>{toolbar}</div>}
             </header>
-            <div className={bodyFlush ? `min-h-0 flex-1 overflow-hidden ${bodyClassName}` : `min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain py-3 ${bodyClassName}`}>{children}</div>
+            <div className={bodyFlush ? `min-h-0 min-w-0 flex-1 overflow-hidden ${bodyClassName}` : `min-h-0 min-w-0 flex-1 space-y-3 overflow-auto overscroll-contain py-3 ${bodyClassName}`}>{children}</div>
         </div>
     );
 }
@@ -144,18 +149,16 @@ export function ConfirmSheet({
     const [typed, setTyped] = useState('');
     const [ticked, setTicked] = useState(false);
     const baseId = useId();
+    const panel=useRef<HTMLDivElement>(null);
+    const cancelRef=useRef<HTMLButtonElement>(null);
+    const z=useModalLifecycle(open&&!!options,panel,()=>{if(!busy)onCancel();},cancelRef);
 
     useEffect(() => {
         if (!open) return;
         setReason('');
         setTyped('');
         setTicked(false);
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape' && !busy) onCancel();
-        };
-        window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+
     }, [open, options?.title]);
 
     if (!open || !options) return null;
@@ -165,10 +168,10 @@ export function ConfirmSheet({
     const ready = reasonOk && phraseOk && tickOk && !busy;
     const danger = options.tone === 'danger';
 
-    return (
-        <div className='fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4' role='presentation'>
-            <button type='button' aria-label='Cancel' className='absolute inset-0 bg-black/60' onClick={() => !busy && onCancel()} />
-            <div role='dialog' aria-modal='true' aria-labelledby={`${baseId}-title`} className={'relative flex max-h-[90dvh] w-full flex-col rounded-t-2xl bg-panel sm:max-w-md sm:rounded-2xl '+(options.testOverride?'border-2 border-blue-500':'border border-line')}>
+    return createPortal(
+        <div style={{zIndex:z}} className='fixed inset-0 flex items-end justify-center sm:items-center sm:p-4' role='presentation'>
+            <button type='button' aria-label='Cancel' tabIndex={-1} className='absolute inset-0 bg-black/60' onClick={() => !busy && onCancel()} />
+            <div ref={panel} tabIndex={-1} role='dialog' aria-modal='true' aria-labelledby={`${baseId}-title`} className={'relative flex max-h-[90dvh] w-full flex-col rounded-t-2xl bg-panel sm:max-w-md sm:rounded-2xl '+(options.testOverride?'border-2 border-blue-500':'border border-line')}>
                 <div className='flex items-start gap-3 border-b border-line p-4'>
                     {danger && <AlertTriangle className='mt-0.5 h-5 w-5 shrink-0 text-red-400' />}
                     <h2 id={`${baseId}-title`} className='min-w-0 flex-1 text-base font-semibold text-ink'>
@@ -225,7 +228,7 @@ export function ConfirmSheet({
                     )}
                 </div>
                 <div className='flex gap-2 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]'>
-                    <button type='button' disabled={busy} onClick={onCancel} className='flex h-12 flex-1 items-center justify-center rounded-xl border border-line text-sm font-semibold text-soft'>
+                    <button ref={cancelRef} type='button' disabled={busy} onClick={onCancel} className='flex h-12 flex-1 items-center justify-center rounded-xl border border-line text-sm font-semibold text-soft'>
                         Cancel
                     </button>
                     <button
@@ -239,7 +242,7 @@ export function ConfirmSheet({
                     </button>
                 </div>
             </div>
-        </div>
+        </div>, document.body
     );
 }
 
