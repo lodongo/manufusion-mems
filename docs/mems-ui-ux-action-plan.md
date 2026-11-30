@@ -27,8 +27,8 @@ Baseline: develop commit 7e637bfdb47e8383ae2d27b1859aa841b54d2b25. This is a sou
 
 | Phase | Work and deliverable | Acceptance gate | Status at initiation |
 |---|---|---|---|
-| 01 Existing interface audit | Component inventory, per-module gap register, visual baseline, prioritized backlog | Verified source paths, current behavior and severity; separate unknowns from defects | In progress: selected source review complete |
-| 02 Permanent standards | Versioned constitution and developer guidance in GitHub | Theme-preservation and Figma independence documented; review rules referenced in repository | Baseline established |
+| 01 Existing interface audit | Component inventory, per-module gap register, visual baseline, prioritized backlog | Verified source paths, current behavior and severity; separate unknowns from defects | Targeted source audit and backlog delivered; live/complete census pending |
+| 02 Permanent standards | Versioned constitution and developer guidance in GitHub | Theme-preservation and Figma independence documented; review rules referenced in repository | Baseline established and developer guidance committed |
 | 03 Figma design library | Create MEMS Enterprise Design System with semantic token mapping and editable reusable components | Existing themes mirrored, no new compulsory palette; mobile/desktop references; fictional data only | Pending |
 | 04 Navigation | Shared submodule header and hamburger selection, consistent actions; pilot AST | Compact header, icons, access, back/forward/deep links, favorites, original register and menus preserved | Pending project rollout; AST source prototype exists |
 | 05 Table engine | Audit and enhance RichTable, preserve APIs/templates; pilot Inventory and Finance | Verified baseline features, accepted new capabilities, performance and permissions; reconcile totals/export results | Pending |
@@ -69,4 +69,4 @@ For each issue record module, screen, source path, current behavior, proposed ch
 
 ## 6. Current delivery status
 
-The permanent standards and action plan are documentation-only. This phase does not alter application code, themes, database records, transaction handlers or approvals. The full audit, Figma creation, runtime changes, automated design enforcement and deployment verification remain outstanding.
+The permanent standards, action plan and [Phase 01 targeted interface audit](mems-ui-ux-interface-audit.md) are documentation-only. The source audit records the representative module inventory, RichTable capabilities and 14 prioritized remediation items. Comprehensive consumer census, live visual baseline, accessibility checks and performance measurements remain open. Phase 03 may begin with the verified source baseline for theme-role, navigation and table prototypes; rollout remains gated by pilot testing. No application code, themes, database records, transaction handlers or approvals changed. Figma library creation, automated enforcement and deployment verification remain outstanding.
