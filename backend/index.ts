@@ -792,6 +792,7 @@ export const handler = router(recordWiredRoutes({
                         code: str(org.data.code),
                         rejectionReason: str(org.data.rejectionReason),
                         branding: await brandingOut(org),
+                        interfaceDefaults: isObj(org.data.interfaceDefaults)?normalizeInterfacePreferences(org.data.interfaceDefaults):null,
                         emailVerified: org.data.creatorEmailVerified === true || claims.emailVerified,
                     };
                 }
