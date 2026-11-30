@@ -431,7 +431,6 @@ export default function OrgHomePage({
         {label:'Asset Register',path:'assets',permission:'AST.view'},
         {label:'Asset Catalog',path:'asset_dictionary',permission:'AST.view'},
         {label:'Awaiting Approval',path:'asset_approvals',permission:'AST.approve'},
-        {label:'Asset Lifecycle Management',path:'asset_lifecycle',permission:'AST.view'},
     ];
     const allShortcuts = menus.flatMap(m=>[...m.links,...m.capabilities,...(m.module.code==='AST' ? legacyAssetShortcuts.filter(link=>canOpen(data.permissions,link)) : [])].filter(x=>!x.path.startsWith('organization_admin')).map(x=>({...x,module:m.module.name})));
     const shortcutInfo=(path:string)=>allShortcuts.find(x=>x.path===path);
@@ -510,9 +509,9 @@ export default function OrgHomePage({
     else if (activeMenu?.module.code==='MNT' && section === 'work_assessments') content = id&&/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(id)?<WorkOrders id={id} sub={sub}/>:id?<WorkRequests id={id} sub={sub} area='assessments' />:<WorkOrders id='legacy_assessments'/>;
     else if (activeMenu && section === 'work_orders') content = <WorkOrders id={id} sub={sub} />;
     else if (activeMenu?.module.code === 'AST' && (legacyLifecycleAccess || canOpenAssetSubmodule(section,data.permissions))) content = <AssetLifecycleFoundation mode='asset' submodule={section === 'asset_lifecycle' ? undefined : section} selected={id} permissions={data.permissions} />;
-    else if (legacyAssetAccess && section === 'assets') content = <><AssetRegisterMenuBack/><AssetRegister view='register' id={id} /></>;
-    else if (legacyAssetAccess && section === 'asset_approvals') content = <><AssetRegisterMenuBack/><AssetRegister view='approvals' id={id} /></>;
-    else if (legacyAssetAccess && section === 'asset_dictionary') content = <><AssetRegisterMenuBack/><AssetRegister view='dictionary' /></>;
+    else if (legacyAssetAccess && section === 'assets') content = <><AssetRegisterMenuBack permissions={data.permissions} current='register'/><AssetRegister view='register' id={id} /></>;
+    else if (legacyAssetAccess && section === 'asset_approvals') content = <><AssetRegisterMenuBack permissions={data.permissions} current='approvals'/><AssetRegister view='approvals' id={id} /></>;
+    else if (legacyAssetAccess && section === 'asset_dictionary') content = <><AssetRegisterMenuBack permissions={data.permissions} current='catalog'/><AssetRegister view='dictionary' /></>;
     else if (activeMenu?.module.code === 'PRC' && section === 'asset_dictionary') content = <AssetRegister view='dictionary' />;
     else if (activeMenu && section === 'inventory_on_hand') content = <InventoryOnHand />;
     else if (activeMenu && section === 'purchase_requirements') content = <PurchaseRequirements id={id} sub={sub} no={route.split('/')[4]} />;
