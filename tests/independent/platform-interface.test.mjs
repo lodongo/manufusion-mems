@@ -45,6 +45,25 @@ test('platform settings use existing authorized save, and personal settings use 
  assert.match(backend,/normalizeInterfacePreferences\(c.interfaceDefaults,existingDefaults\)/);
  assert.match(read('src/App.tsx'),/<InterfaceDefaultsContext.Provider/);
  assert.match(read('src/admin/SiteSetupPage.tsx'),/Interface & Design System/);
- assert.match(read('src/org/UserSetup.tsx'),/Use platform defaults/);
+ assert.match(read('src/org/UserSetup.tsx'),/Use inherited defaults/);
  assert.match(read('src/lib/interfacePreferences.ts'),/mems.interface.preferences.v1.'\+uid/);
+});
+
+test('organization override is inherited by the current session; settings-only action cannot rewrite branding',()=>{
+ const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+ const platform={tableDensity:'compact',initialRows:120,tableTools:'auto'};
+ const organization=normalizeInterfacePreferences({tableDensity:'standard',initialRows:30,tableTools:'compact'},platform);
+ assert.deepEqual(organization,{tableDensity:'standard',initialRows:30,tableTools:'compact'});
+ assert.deepEqual(normalizeInterfacePreferences(null,platform),platform);
+ const backend=read('backend/branding.ts');
+ const start=backend.indexOf('if(ctx.body.interfaceDefaultsOnly===true)');
+ const end=backend.indexOf('const value = readBranding',start);
+ assert.ok(start>0&&end>start);
+ const settings=backend.slice(start,end);
+ assert.match(backend,/orgRoute\('org.branding.save', 'ADM.settings'/);
+ assert.match(settings,/updateFields\(`organizations\/\$\{ctx.orgId\}`,\{interfaceDefaults\}\)/);
+ assert.doesNotMatch(settings,/branding:|buildTheme\(/);
+ assert.match(settings,/org.interface_defaults.update/);
+ assert.match(read('backend/index.ts'),/interfaceDefaults: isObj\(org.data.interfaceDefaults\)/);
+ assert.match(read('src/App.tsx'),/normalizeInterfacePreferences\(session\?\.organization\?\.interfaceDefaults,normalizeInterfacePreferences\(site.config.interfaceDefaults\)\)/);
 });
