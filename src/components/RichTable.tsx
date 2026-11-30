@@ -266,7 +266,7 @@ export default function RichTable<T>({
     };
     const [mobileSnapshot, setMobileSnapshot] = useState<View | null>(null);
     const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
-    const [limit, setLimit] = useState(PAGE);
+    const [limit, setLimit] = useState<number>(PAGE);
     const scroller = useRef<HTMLDivElement>(null);
     const frame = useRef<HTMLDivElement>(null);
     const toolsPanel = useRef<HTMLElement>(null);
