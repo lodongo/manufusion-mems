@@ -43,9 +43,10 @@ export function Button({
         <button
             {...rest}
             disabled={busy || disabled}
+            aria-busy={busy || undefined}
             data-test-override={testOverride ? 'true' : undefined}
             title={testOverride ? 'Development test override available — normal status and data checks still apply' : rest.title}
-            className={`flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold disabled:opacity-50 ${VARIANTS[variant]} ${testOverride && !disabled ? 'border-2 border-blue-500 ring-1 ring-blue-500/50 ring-offset-2 ring-offset-transparent' : ''} ${className}`}
+            className={`flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 ${VARIANTS[variant]} ${testOverride && !disabled ? 'border-2 border-blue-500 ring-1 ring-blue-500/50 ring-offset-2 ring-offset-transparent' : ''} ${className}`}
         >
             {busy && <Loader2 className='h-4 w-4 animate-spin' />}
             {children}
@@ -75,7 +76,7 @@ export function Toggle({ checked, onChange, disabled, label }: { checked: boolea
             aria-label={label}
             disabled={disabled}
             onClick={() => onChange(!checked)}
-            className={`relative h-6 w-11 shrink-0 rounded-full transition before:absolute before:-inset-2.5 before:content-[''] disabled:opacity-50 ${checked ? 'bg-emerald-500' : 'bg-slate-700'}`}
+            className={`relative h-6 w-11 shrink-0 rounded-full transition before:absolute before:-inset-2.5 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 ${checked ? 'bg-emerald-500' : 'bg-slate-700'}`}
         >
             <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-slate-200 shadow transition-all ${checked ? 'left-[22px]' : 'left-0.5'}`} />
         </button>
