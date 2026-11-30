@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 
 const layers: symbol[] = [];
 let bodyOverflow = '';
+let sequence = 0;
 const FOCUSABLE = 'button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])';
 
 function focusables(root: HTMLElement) {
@@ -19,7 +20,7 @@ export function useModalLifecycle(active: boolean, panel: RefObject<HTMLElement|
         const previous=document.activeElement instanceof HTMLElement ? document.activeElement : null;
         if(layers.length===0){bodyOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}
         layers.push(id);
-        setDepth(layers.length);
+        setDepth(++sequence);
         const top=()=>layers[layers.length-1]===id;
         const root=panel.current;
         const start=()=>initial?.current ?? focusables(root)[0] ?? root;
@@ -47,7 +48,7 @@ export function useModalLifecycle(active: boolean, panel: RefObject<HTMLElement|
             window.removeEventListener('keydown',key,true);
             document.removeEventListener('focusin',focus);
             const index=layers.indexOf(id);if(index>=0)layers.splice(index,1);
-            if(!layers.length)document.body.style.overflow=bodyOverflow;
+            if(!layers.length){document.body.style.overflow=bodyOverflow;sequence=0;}
             if(wasTop && previous?.isConnected)previous.focus();
         };
     },[active,panel,initial]);
