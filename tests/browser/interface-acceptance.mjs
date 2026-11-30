@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import {mkdir} from 'node:fs/promises';
+await mkdir('artifacts/interface',{recursive:true});
 const browser=await chromium.launch({headless:true});
 try{
- for(const theme of ['light','dark'])for(const width of [360,390,768,1280,1440]){
+ const presets=['crimson','azure','violet','olive','slate','sunrise','aqua','plum','steel','evergreen','coral','royal','forest','rose','sand','graphite','midnight','teal','burgundy','copper','emerald','daylight','ocean','savanna'];
+ for(const theme of presets)for(const width of ['daylight','emerald'].includes(theme)?[360,390,768,1280,1440]:[390,1440]){
   const context=await browser.newContext({viewport:{width,height:900}});
   try{
    await context.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
@@ -31,6 +34,12 @@ try{
    assert.equal(await table.getByRole('checkbox',{name:'Select record R2',exact:true}).isDisabled(),true);
    await table.getByRole('checkbox',{name:'Select record R1',exact:true}).check();
    assert.equal(await page.getByTestId('selected').textContent(),'R1');
+   if(width>=1280){
+    await page.waitForFunction(()=>Number.parseFloat(document.querySelector('th[data-table-column="name"]').style.left)>0);
+    const color=await table.locator('tbody tr').first().evaluate(row=>{const cell=row.querySelector('td.mems-frozen-row-cell');return {row:getComputedStyle(row).backgroundColor,cell:getComputedStyle(cell,'::after').backgroundColor,base:getComputedStyle(cell,'::before').backgroundColor,position:getComputedStyle(cell).position};});
+    assert.equal(color.row,color.cell,'frozen status paint retains row tint');assert.notEqual(color.base,'rgba(0, 0, 0, 0)','opaque backing');assert.equal(color.position,'sticky');
+   }
+   if(['daylight','emerald'].includes(theme))await page.screenshot({path:'artifacts/interface/'+theme+'-'+width+'.png',fullPage:true});
    await page.getByRole('button',{name:'Quantity',exact:true}).click();
    await page.waitForFunction(()=>document.querySelector('th[data-table-column="quantity"]')?.getAttribute('aria-sort')==='ascending');
    assert.equal(await table.locator('tbody tr').first().getByRole('checkbox').getAttribute('aria-label'),'Select record R180');
@@ -45,4 +54,26 @@ try{
    console.log(JSON.stringify({theme,width,status:'passed'}));
   }finally{await context.close();}
  }
+ const context=await browser.newContext({viewport:{width:1280,height:900}});
+ try{
+  await context.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:4173/tests/browser/interface-fixture.html?theme=daylight&large=1');
+  const table=page.getByRole('region',{name:'Resource records records'});
+  await table.locator('tbody tr').first().waitFor();
+  assert.equal(await table.locator('tbody tr').count(),60);
+  await table.getByRole('checkbox',{name:'Select record R1',exact:true}).check();
+  await page.getByRole('button',{name:'Next page',exact:true}).click();
+  assert.equal(await table.locator('tbody tr').count(),60);
+  assert.equal(await table.locator('tbody tr').first().getByRole('checkbox').getAttribute('aria-label'),'Select record R61');
+  assert.equal(await page.getByTestId('selected').textContent(),'R1');
+  assert.ok(await page.getByText('1 selected · 1 outside shown rows',{exact:true}).isVisible());
+  await page.getByRole('button',{name:'Last page',exact:true}).click();
+  assert.equal(await table.locator('tbody tr').count(),20);
+  await page.getByLabel('Search visible columns').fill('Resource 50000');
+  await page.waitForFunction(()=>document.querySelectorAll('tbody tr').length===1);
+  assert.ok(await table.getByRole('checkbox',{name:'Select record R50000',exact:true}).isVisible());
+  console.log(JSON.stringify({rows:50000,renderedMaximum:60,scope:'fictional browser fixture',status:'passed'}));
+  await page.screenshot({path:'artifacts/interface/large-table-filtered.png',fullPage:true});
+ }finally{await context.close();}
 }finally{await browser.close();}
