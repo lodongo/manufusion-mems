@@ -11,6 +11,7 @@ import {
     commit,
     createRequest,
     entityOf,
+    hashKey,
     leOf,
     mappingOf,
     nameOf,
@@ -39,7 +40,8 @@ import {
     type Unit,
     type Year,
 } from './finCore';
-import { fin } from './finRoutes';
+import { applyPeriods, fin } from './finRoutes';
+import {carryForwardIssues,sameAdjustment,type DiffLine} from './periodCloseChain';
 import {historicalStockValues} from './historicalStockValuation';
 import {memoized,newRequestMemo,type RequestMemo} from './requestMemo';
 export {newRequestMemo,type RequestMemo};
@@ -363,26 +365,118 @@ async function recordInventoryReconciliation(ctx:OrgContext,leId:string,leCode:s
             await record(ctx, 'org.fin.close.recon', `${leCode} ${year.label} ${p.name}`, cmp.clean ? 'Inventory agrees with the ledger' : `${cmp.lines.filter((l) => l.diff !== 0).length} difference(s)`);
             return { runId, ...cmp, grir: grirOpen };
 }
-/** Pass one memo for all periods of a request so ledger data is read once, not once per period. */
-export async function preparePeriodCloseRoutines(ctx:OrgContext,leId:string,fy:number,nos:number[],memo?:RequestMemo):Promise<Record<number,string[]>>{
+/** What the automatic close routines did for one period, for the readiness review and the approval request. */
+export type CloseRoutine={code:'carry_forward'|'inventory'|'trial_balance';label:string;status:'done'|'resolved'|'failed';detail:string};
+export type CloseDetail=Record<number,{routines:CloseRoutine[];diffs:DiffLine[];reconRunId:string}>;
+
+/** Previous normal period across years (year-end adjustment periods are not part of the chain). */
+function previousPeriod(years:Year[],fy:number,no:number):{fy:number;no:number}|null{
+    const flat=years.filter(y=>y.status!=='draft').sort((a,b)=>a.fy-b.fy).flatMap(y=>y.periods.filter(p=>!p.special).map(p=>({fy:y.fy,no:p.no})));
+    const i=flat.findIndex(x=>x.fy===fy&&x.no===no);
+    return i>0?flat[i-1]:null;
+}
+/** Starting balance routine: proves every opening balance equals the previous closing balance and records it. */
+async function recordCarryForward(ctx:OrgContext,leId:string,leCode:string,year:Year,no:number,memo?:RequestMemo){
+    const p=year.periods.find(x=>x.no===no)!;
+    const years=await yearsOf(ctx.orgId,leId);
+    const prev=previousPeriod(years,year.fy,no);
+    const cur=await trialBalance(ctx.orgId,leId,year.fy,no,memo);
+    const before=prev?await trialBalance(ctx.orgId,leId,prev.fy,prev.no,memo):null;
+    const issues=carryForwardIssues(before?before.rows:null,cur.rows,!!prev&&prev.fy===year.fy);
+    const at=nowIso(),runId=`CF_${leId}_${year.fy}_${no}_${Date.now()}`;
+    await commit([{path:P(ctx.orgId).run(runId),exists:false,fields:{key:`${leId}_${year.fy}_${no}`,kind:'carry_forward',leId,fy:year.fy,no,consistent:!issues.length,issues,previous:prev?`${prev.fy}-${prev.no}`:'',openingTotal:cur.totals.open/100,previousClosingTotal:before?before.totals.close/100:0,accounts:cur.rows.filter(r=>r.open!==0).length,at,by:ctx.uid,byName:nameOf(ctx.me)} as unknown as Obj}]);
+    await record(ctx,'org.fin.close.carryforward',`${leCode} ${year.label} ${p.name}`,issues.length?issues.join(' '):`Opening balances carried forward from ${prev?'FY '+prev.fy+' P'+prev.no:'go-live'}`);
+    return {runId,issues,accounts:cur.rows.filter(r=>r.open!==0).length};
+}
+/**
+ * Automatic close routines, in order, for each period: starting (opening) balances carried forward, inventory
+ * reconciled at period end, trial balance recorded. Pass one memo for all periods of a request so ledger data is
+ * read once, not once per period. `asApprover` is used only inside an approved close request, which authorizes it.
+ */
+export async function preparePeriodCloseRoutines(ctx:OrgContext,leId:string,fy:number,nos:number[],memo?:RequestMemo,detail?:CloseDetail,asApprover=false):Promise<Record<number,string[]>>{
     const e=await env(ctx,leId);
-    need(ctx,e,'FIN.close.run','Preparing period closure');
+    if(!asApprover)need(ctx,e,'FIN.close.run','Preparing period closure');
     const failures:Record<number,string[]>={};
     for(const no of [...nos].sort((a,b)=>a-b)){
         const years=await yearsOf(ctx.orgId,leId),year=years.find(y=>y.fy===fy),p=year?.periods.find(p=>p.no===no);
         if(!year||!p||!['open','closing'].includes(p.status))continue;
+        const d:CloseDetail[number]|null=detail?(detail[no]={routines:[],diffs:[],reconRunId:''}):null;
         try{
-            await recordInventoryReconciliation(ctx,leId,e.le.code,e.units,year,no,memo);
-        }catch(error){(failures[no]??=[]).push('Inventory reconciliation: '+(error instanceof Error?error.message:String(error)));}
+            const cf=await recordCarryForward(ctx,leId,e.le.code,year,no,memo);
+            if(cf.issues.length){(failures[no]??=[]).push(...cf.issues.map(x=>'Starting balance: '+x));d?.routines.push({code:'carry_forward',label:'Starting balances carried forward',status:'failed',detail:cf.issues.join(' ')});}
+            else d?.routines.push({code:'carry_forward',label:'Starting balances carried forward',status:'done',detail:cf.accounts+' account balance(s) agree with the previous closing balance.'});
+        }catch(error){const m=error instanceof Error?error.message:String(error);(failures[no]??=[]).push('Starting balance: '+m);d?.routines.push({code:'carry_forward',label:'Starting balances carried forward',status:'failed',detail:m});}
+        try{
+            const rc=await recordInventoryReconciliation(ctx,leId,e.le.code,e.units,year,no,memo);
+            const diffs=rc.lines.filter(l=>l.diff!==0).map(l=>({ccId:l.ccId,glCode:l.glCode,diffC:Math.round(l.diff*100)}));
+            if(d){d.diffs=diffs;d.reconRunId=rc.runId;d.routines.push({code:'inventory',label:'Inventory reconciled to the ledger',status:diffs.length?'resolved':'done',detail:diffs.length?diffs.length+' difference(s) between stock valuation and the ledger.':'Stock valuation agrees with the ledger.'});}
+        }catch(error){const m=error instanceof Error?error.message:String(error);(failures[no]??=[]).push('Inventory reconciliation: '+m);d?.routines.push({code:'inventory',label:'Inventory reconciled to the ledger',status:'failed',detail:m});}
         try{
             // Re-read the year after reconciliation, since both routines use optimistic write guards.
             const current=(await yearsOf(ctx.orgId,leId)).find(y=>y.fy===fy);
             if(!current||!current.periods.some(p=>p.no===no&&['open','closing'].includes(p.status)))throw new HttpError(409,'Period status changed during preparation.');
-            await recordTrialBalance(ctx,leId,e.le.code,current,no,await trialBalance(ctx.orgId,leId,fy,no,memo));
-        }catch(error){(failures[no]??=[]).push('Trial balance: '+(error instanceof Error?error.message:String(error)));}
+            const tb=await trialBalance(ctx.orgId,leId,fy,no,memo);
+            await recordTrialBalance(ctx,leId,e.le.code,current,no,tb);
+            d?.routines.push({code:'trial_balance',label:'Trial balance recorded',status:tb.balanced?'done':'failed',detail:tb.balanced?'Debits equal credits.':'The trial balance does not balance.'});
+        }catch(error){const m=error instanceof Error?error.message:String(error);(failures[no]??=[]).push('Trial balance: '+m);d?.routines.push({code:'trial_balance',label:'Trial balance recorded',status:'failed',detail:m});}
     }
     return failures;
 }
+
+/** Inventory differences of a period now, in cents (stock minus ledger). */
+export async function inventoryDiffs(orgId:string,leId:string,fy:number,no:number,units:Map<string,Unit>):Promise<DiffLine[]>{
+    const cmp=await inventoryCompare(orgId,leId,fy,no,units);
+    return cmp.lines.filter(l=>l.diff!==0).map(l=>({ccId:l.ccId,glCode:l.glCode,diffC:Math.round(l.diff*100)}));
+}
+/** Journal lines that bring inventory to the stock valuation; the other side goes to the reconciliation difference account. */
+function adjustmentLines(diffs:readonly {ccId:string;glCode:string;diffC:number;ccCode?:string}[],diffAcc:string,units?:Map<string,Unit>):PostLine[]{
+    const lines:PostLine[]=[];
+    for(const l of diffs){
+        if(!l.diffC)continue;
+        const amt=Math.abs(l.diffC)/100,code=l.ccCode||units?.get(l.ccId)?.code||l.ccId;
+        lines.push({side:l.diffC>0?'D':'C',glCode:l.glCode,ccId:l.ccId,amount:amt,description:`Inventory brought to stock valuation (${code})`});
+        lines.push({side:l.diffC>0?'C':'D',glCode:diffAcc,ccId:l.ccId,amount:amt,description:'Reconciliation difference'});
+    }
+    return lines;
+}
+
+// A consecutive close with inventory adjustments: approved level by level under the finance chart of authority.
+// On approval, period by period in order: confirm the residual difference is exactly the one approved, post it into
+// that period, rerun the close routines, and finally close every period together.
+registerHandler('period.closerun', {
+    label: 'Close periods with period-end adjustments',
+    approvePerm: 'FIN.close.approve',
+    valued: true,
+    apply: async (ctx, req, id) => {
+        const leId=str(req.leId),p=o(req.payload),fy=Number(p.fy);
+        const nos=(Array.isArray(p.nos)?(p.nos as unknown[]):[]).map(Number).sort((a,b)=>a-b);
+        const adjustments=objs(p.adjustments).map(a=>({no:Number(a.no),lines:objs(a.lines).map(l=>({ccId:str(l.ccId),ccCode:str(l.ccCode),glCode:str(l.glCode),diffC:Number(l.diffC)}))}));
+        const e=await env(ctx,leId);
+        // Posting adjustments is a ledger posting: the approver needs posting approval as well as close approval.
+        if(adjustments.some(a=>a.lines.length))need(ctx,e,'FIN.post.approve','Approving period-end inventory adjustments');
+        const map=await mappingOf(ctx.orgId,leId);
+        const diffAcc=roleAccount(map,'RECON_DIFF');
+        const ent=await entityOf(ctx.orgId,leId);
+        const posted:string[]=[];
+        for(const no of nos){
+            const adj=adjustments.find(a=>a.no===no);
+            const sourceKey=`CLOSE_${id}_${fy}_${no}`;
+            if(adj&&adj.lines.length&&!(await getDoc(P(ctx.orgId).postkey(hashKey(sourceKey))))){
+                const found=await inventoryDiffs(ctx.orgId,leId,fy,no,e.units);
+                if(!sameAdjustment(found,adj.lines))throw new HttpError(409,`P${String(no).padStart(2,'0')}: stock or the ledger changed since this close was proposed. Reject it and run the close again.`);
+                const r=await post(ctx,{leId,type:'INV_RECON',period:{fy,no},docCurrency:ent.functionalCurrency,fxRate:1,lines:adjustmentLines(adj.lines,diffAcc,e.units),narrative:`Period-end inventory adjustment, close request ${id}`,source:{kind:'reconciliation',id,ref:id,route:''},trace:{request:id},sourceKey,approvalRef:id});
+                posted.push(r.id);
+            }
+            const fresh=newRequestMemo();
+            const failures=await preparePeriodCloseRoutines(ctx,leId,fy,[no],fresh,undefined,true);
+            if(failures[no]?.length)throw new HttpError(409,`P${String(no).padStart(2,'0')}: ${failures[no].join(' ')}`);
+            const left=await inventoryDiffs(ctx.orgId,leId,fy,no,e.units);
+            if(left.length)throw new HttpError(409,`P${String(no).padStart(2,'0')}: inventory still differs from the ledger after the approved adjustment. Reject and run the close again.`);
+        }
+        const out=await applyPeriods(ctx,leId,fy,nos,'closed',id);
+        return {...out,journals:posted} as unknown as Obj;
+    },
+});
 
 export const finLedgerRoutes = {
     // Journal of one period (the current period by default). The screen loads earlier periods as the person scrolls.

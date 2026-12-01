@@ -17,9 +17,10 @@ test('the deploy job waits for both the independent and the maintenance governan
     const check=workflows.find(([f])=>f==='check.yml')[1];
     const job=check.slice(check.indexOf('deploy-on-green:'));
     assert.match(job,/needs: code-check/);
-    assert.match(job,/context=="mems\/maintenance-phase2-validation"/);
-    assert.match(job,/failure\|error\) echo "::error::Maintenance governance validation is \$state/);
-    assert.ok(job.indexOf('Wait for maintenance governance validation')<job.indexOf('Dispatch the verified current develop branch'));
+    assert.match(job,/for gate in mems\/maintenance-phase2-validation mems\/browser-interface-acceptance; do/);
+    assert.match(job,/select\(\.context==\$gate\)/);
+    assert.match(job,/failure\|error\) echo "::error::\$gate is \$state/);
+    assert.ok(job.indexOf('Wait for required validation of this commit')<job.indexOf('Dispatch the verified current develop branch'));
     assert.match(job,/Skipping stale CI commit/,'only the current develop head deploys');
     const maintenance=workflows.find(([f])=>f==='maintenance-phase2-validation.yml')[1];
     assert.match(maintenance,/context: 'mems\/maintenance-phase2-validation'/,'the maintenance workflow publishes the status the gate reads');

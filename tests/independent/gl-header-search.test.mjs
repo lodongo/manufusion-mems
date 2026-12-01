@@ -21,7 +21,7 @@ test('actionable notices survive the card removal and only take space when prese
 test('search is an icon beside the title in the fixed header, not a box inside the list card',()=>{
  assert.ok(!org.includes("aria-label='Search GL accounts'"),'no in-card search box');
  assert.ok(org.includes("export default function FinOrgGl({tab,query=''}:{tab:Tab;query?:string})"));
- assert.ok(org.includes('const q=query,matches='),'the list filters by the header query');
+ assert.ok(org.includes('const q=direct||query,matches='),'the list filters by the direct finder or the header query');
  assert.ok(kit.includes('export type FrameSearch'));
  assert.ok(kit.includes("import { AlertTriangle, ArrowLeft, Info, PanelLeft, Search, ShieldCheck, X } from 'lucide-react';"));
  const header=kit.slice(kit.indexOf('<header'),kit.indexOf('</header>'));

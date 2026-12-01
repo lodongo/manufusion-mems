@@ -55,7 +55,7 @@ test('reopening a closed period needs the period-end right and the Financial Con
  assert.match(routes,/function periodPermission\(y: Year, nos: number\[\], to: string\): string \{\s*if \(nos\.some\(no => reopensClosedPeriod\(to, y\.periods\.find\(p => p\.no === no\)\?\.status \?\? ''\)\)\) return 'FIN\.close\.run';/);
  assert.equal((routes.match(/need\(ctx, ?e, ?periodPermission\(y, ?nos, ?to\)/g)||[]).length,2,'preview and submit use the same permission');
  assert.ok(routes.includes("type: reopening ? 'period.reopen' : to === 'open' ? 'period.open' : 'period.close'"));
- assert.ok(routes.includes("'period.reopen', 'period.close', 'recon.post'"),'pending reopen requests show on the calendar');
+ assert.ok(routes.includes("'period.reopen', 'period.close', 'period.closerun', 'recon.post'"),'pending reopen and close requests show on the calendar');
  assert.ok(routes.includes('laterClosedPeriods(years,fy,no,reopening)'),'later closed periods are checked');
  assert.ok(!/need\(ctx, ?e, \['open','reopen'\]\.includes\(to\)/.test(routes),'no calendar-only permission for reopening remains');
 });
@@ -71,7 +71,8 @@ test('period routes read ledger data once per request, not once per period',()=>
  const routes=read('backend/finRoutes.ts'),ledger=read('backend/finLedger.ts');
  assert.equal((routes.match(/const memo=newRequestMemo\(\);/g)||[]).length,2,'one memo for preview and one for submit');
  assert.ok(!/preparePeriodCloseRoutines\(ctx,e\.le\.id,fy,\[no\]\)/.test(routes),'no unshared close preparation remains');
- assert.equal((routes.match(/preparePeriodCloseRoutines\(ctx,e\.le\.id,fy,\[no\],memo\)/g)||[]).length,2);
+ assert.equal((routes.match(/preparePeriodCloseRoutines\(ctx,leId,fy,\[no\],memo,detail\)/g)||[]).length,1,'preview and submit share one close chain');
+ assert.equal((routes.match(/closeChain\(ctx,e\.le\.id,y,fy,nos,memo,/g)||[]).length,2);
  assert.ok(routes.includes("memoized(memo, 'requests:' + leId"),'pending requests are read once');
  assert.ok(ledger.includes("memoized(memo, 'bal:' + leId")&&ledger.includes("memoized(memo, 'journals:' + leId"));
  assert.ok(ledger.includes('const journals=await journalsOf(orgId,leId,memo);'),'stock reconciliation reuses the journals');
@@ -81,7 +82,7 @@ test('period routes read ledger data once per request, not once per period',()=>
 
 test('the memo only holds read-only data: close routines write run records and the year, never journals or balances',()=>{
  const ledger=read('backend/finLedger.ts');
- const start=ledger.indexOf('export async function preparePeriodCloseRoutines'),end=ledger.indexOf('export const finLedgerRoutes');
+ const start=ledger.indexOf('export async function preparePeriodCloseRoutines'),end=ledger.indexOf('export async function inventoryDiffs');
  const body=ledger.slice(start,end);
  assert.ok(!/post\(|preparePosting\(|paths\.journal|fin_bal/.test(body),'no posting inside close preparation');
 });
