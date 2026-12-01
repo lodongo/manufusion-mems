@@ -41,3 +41,26 @@ test('guardrails: shared confirmation lifecycle and existing consequential actio
     assert.match(source('src/org/HrShell.tsx'),/allowExport=\{false\}/);
     assert.match(source('src/org/ProductionFoundation.tsx'),/if\(tab\)changeTab\(tab\.key\)/);
 });
+
+test('visible layout adoption retains stable table ids, authorized row routes and restricted exports',()=>{
+ const table=source('src/components/RichTable.tsx');
+ assert.match(table,/mobileRecordFields\?: readonly string\[\]/);
+ assert.match(table,/narrow&&!preferTable&&!.+groupBy.+&&!selection/);
+ assert.match(table,/visible\.find\(col=>col.key===k\)/);
+ assert.match(table,/shownItems\.flatMap\(it=>it.kind==='row'/);
+ assert.match(table,/onClick=\{\(\)=>onRowClick\(r\)\}/);
+ assert.match(table,/Switch to full table/);
+ assert.match(table,/Filtered totals/);
+ for(const p of ['InventoryOnHand','WorkRequests','WorkOrders','PurchaseOrders','FinGl','AssetRegister','HrShell','ProcurementDashboard'])assert.match(source('src/org/'+p+'.tsx'),/mobileRecordFields=\{/);
+ const inventory=source('src/org/InventoryOnHand.tsx');
+ assert.match(inventory,/id='inv.onhand'/);
+ assert.match(inventory,/onRowClick=\{setDetail\}/);
+ const hr=source('src/org/HrShell.tsx');
+ assert.match(hr,/id="hr-employees-v3".*allowExport=\{false\}/);
+ const orders=source('src/org/PurchaseOrders.tsx');
+ assert.match(orders,/options.data\?\.can.journals&&<button/);
+ assert.match(orders,/options.data\?\.can.settings&&<button/);
+ assert.match(orders,/options.data\?\.can.manage\?<Button/);
+ assert.match(source('src/org/FinGl.tsx'),/<Frame compactNav title='GL Accounts'/);
+ assert.match(source('src/org/WorkRequests.tsx'),/can.WR_review \|\| can.WR_close/);
+});
