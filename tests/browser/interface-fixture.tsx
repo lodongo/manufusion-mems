@@ -9,6 +9,9 @@ import SubmoduleHeader from '../../src/components/SubmoduleHeader';
 import MultiSelectField from '../../src/components/MultiSelectField';
 import {SelectField} from '../../src/components/ui';
 import GlobalSelectEnhancer from '../../src/components/GlobalSelectEnhancer';
+import {WorkspaceViewPicker} from '../../src/components/WorkspaceViewPicker';
+import {Screen} from '../../src/components/screen';
+import {Frame} from '../../src/org/finKit';
 
 const params=new URLSearchParams(location.search);
 const requested=params.get('theme');
@@ -42,4 +45,15 @@ function App(){
   <RichTable<Row> id='browser.acceptance' title='Resource records' rows={rows} columns={columns} rowKey={r=>r.id} height='h-[calc(100dvh-12rem)]' allowExport={false} rowClassName={r=>r.id==='R1'?'fixture-overstock':r.id==='R2'?'fixture-understock':r.id==='R3'?'fixture-empty':''} selection={{keys,onChange:setKeys,canSelect:r=>r.eligible}}/>
  </main>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+function OperationalPilot(){
+ const [view,setView]=useState('all');
+ const [detail,setDetail]=useState('');
+ const options=[{value:'all',label:'All records',count:rows.length},{value:'ready',label:'Ready for review',count:rows.filter(r=>r.eligible).length}];
+ const list=rows.filter(r=>view==='all'||r.eligible);
+ return <main className='min-w-0 p-3 text-ink' style={{maxWidth:'100vw'}}><GlobalSelectEnhancer/><Screen title='Operational pilot' bodyClassName='flex flex-col' toolbar={<WorkspaceViewPicker label='Record views' value={view} options={options} onChange={setView}/>}><output data-testid='detail'>{detail}</output><RichTable<Row> id='browser.operational' title={options.find(o=>o.value===view)?.label} rows={list} columns={columns} rowKey={r=>r.id} onRowClick={r=>setDetail(r.id)} height='flex-1 min-h-[16rem]' mobileRecordFields={['name','category','quantity','scope']} allowExport={false} rowClassName={r=>r.id==='R1'?'fixture-overstock':''}/></Screen></main>;
+}
+function FinancePilot(){
+ const [section,setSection]=useState('adoption');
+ return <main className='min-w-0 p-3 text-ink' style={{maxWidth:'100vw'}}><Frame compactNav title='GL Accounts' nav={[{value:'adoption',label:'MEMS GL adoption',icon:Boxes},{value:'mapping',label:'GL account mapping',icon:BookOpen}]} navValue={section} onNav={setSection}><output data-testid='finance-section'>{section}</output><p>Authorized finance workspace</p></Frame></main>;
+}
+createRoot(document.getElementById('root')!).render(params.get('pilot')==='records'?<OperationalPilot/>:params.get('pilot')==='finance'?<FinancePilot/>:<App/>);
