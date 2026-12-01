@@ -66,7 +66,7 @@ function Chart({le}:{le:Entity}){
  const {data,error,loading}=useLoad(()=>callBackend<ChartData>(`${FIN_API}/chart/list`,{leId:le.id}),[le.id]);
  if(loading&&!data)return <Spinner/>;
  if(error||!data)return <Alert tone='error'>{error||'Could not load chart.'}</Alert>;
- return <RichTable id='fin.chart' title={`Inherited organization chart · FY ${data.fy}`} columns={COLS} rows={data.accounts} rowKey={a=>a.code} onRowClick={a=>go(`fin_gl/account/${encodeURIComponent(a.code)}`)} empty='No adopted accounts.' fileName={`chart-of-accounts-${le.code}`} height='h-[calc(100dvh-22rem)]'/>;
+ return <RichTable mobileRecordFields={['code','name','st','stmt','bal','post']} id='fin.chart' title={`Inherited organization chart · FY ${data.fy}`} columns={COLS} rows={data.accounts} rowKey={a=>a.code} onRowClick={a=>go(`fin_gl/account/${encodeURIComponent(a.code)}`)} empty='No adopted accounts.' fileName={`chart-of-accounts-${le.code}`} height='h-[calc(100dvh-22rem)]'/>;
 }
 
 interface AccountData {
