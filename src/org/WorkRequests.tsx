@@ -246,7 +246,7 @@ function RequestList({ setup, area }: { setup: MntSetup; area: 'requests' | 'ass
                     id={area === 'assessments' ? 'mnt.assessments' : `mnt.wr.${tab}`}
                     tabKey={tab}
                     title={area === 'assessments' ? 'Legacy assessments' : tabs.find(([value])=>value===tab)?.[1]??'Work requests'}
-                    mobileRecordFields={['code','title','status','asset','priority','created']}
+                    mobileRecordFields={['code','title','status','asset','priority','at']}
                     fileName={area === 'assessments' ? 'work_assessments' : `work_requests_${tab}`}
                     columns={columns}
                     rows={data?.rows ?? []}
