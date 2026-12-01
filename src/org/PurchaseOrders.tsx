@@ -383,7 +383,7 @@ function RequisitionList() {
                     ))
                 )
             ) : (
-                <RichTable id='prc.requisitions' title={views.find(v=>v.value===view)?.label??'Requisitions'} mobileRecordFields={['number','title','status','vendor','total','valid']} columns={RQ_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${RQ_BASE}/${r.id}`)} empty='No requisitions here.' fileName='purchase-requisitions' height='flex-1 min-h-[16rem]' rowClassName={(r) => (r.expired ? 'bg-red-500/10' : '')} />
+                <RichTable id='prc.requisitions' title={views.find(v=>v.value===view)?.label??'Requisitions'} mobileRecordFields={['number','req','status','vendor','total','valid']} columns={RQ_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${RQ_BASE}/${r.id}`)} empty='No requisitions here.' fileName='purchase-requisitions' height='flex-1 min-h-[16rem]' rowClassName={(r) => (r.expired ? 'bg-red-500/10' : '')} />
             )}
             {confirm.sheet}
         </Screen>
@@ -734,7 +734,7 @@ function OrderList() {
                     <FinanceSettings onDone={setNotice} />
                 </>
             )}
-            <RichTable id='prc.orders' title={views.find(v=>v.value===view)?.label??'Purchase orders'} mobileRecordFields={['number','title','status','vendor','total','delivery']} columns={PO_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO_BASE}/${r.id}`)} empty='No orders here.' fileName='purchase-orders' height={showNew||showSettings?'h-[calc(100dvh-18rem)]':'flex-1 min-h-[16rem]'} rowClassName={(r) => (r.expired ? 'bg-red-500/10' : r.overdue ? 'bg-amber-500/10' : r.acknowledged ? 'bg-emerald-500/10' : '')} actions={<Button variant='secondary' onClick={reload}>Refresh</Button>} />
+            <RichTable id='prc.orders' title={views.find(v=>v.value===view)?.label??'Purchase orders'} mobileRecordFields={['number','vendor','status','total','wait','ack']} columns={PO_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO_BASE}/${r.id}`)} empty='No orders here.' fileName='purchase-orders' height={showNew||showSettings?'h-[calc(100dvh-18rem)]':'flex-1 min-h-[16rem]'} rowClassName={(r) => (r.expired ? 'bg-red-500/10' : r.overdue ? 'bg-amber-500/10' : r.acknowledged ? 'bg-emerald-500/10' : '')} actions={<Button variant='secondary' onClick={reload}>Refresh</Button>} />
         </Screen>
     );
 }
