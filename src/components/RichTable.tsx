@@ -202,6 +202,7 @@ export default function RichTable<T>({
     onMenuOpenChange,
     hideMenuButton = false,
     selection,
+    mobileRecordFields,
 }: {
     /** Unique id used to remember templates for this table. */
     id: string;
@@ -229,6 +230,8 @@ export default function RichTable<T>({
     onMenuOpenChange?: (open: boolean) => void;
     /** The screen shows the menu button itself, so the search box takes the whole width. */
     hideMenuButton?: boolean;
+    /** Opt-in record summary on narrow screens. Uses existing visible columns, renderers and filtered rows. */
+    mobileRecordFields?: readonly string[];
     /** Explicitly opt in. Caller owns eligibility, selected keys and all business actions. */
     selection?: { keys: readonly string[]; onChange: (keys:string[])=>void; canSelect:(row:T)=>boolean; disabled?:boolean };
 }) {
@@ -275,6 +278,8 @@ export default function RichTable<T>({
     const toolsClose = useRef<HTMLButtonElement>(null);
     const narrow = useCompactWorkspace(frame,COMPACT_WORKSPACE_WIDTH);
     const compact = narrow||interfacePrefs.tableTools==='compact';
+    const [preferTable,setPreferTable]=useState(false);
+    const recordMode=!!mobileRecordFields?.length&&narrow&&!preferTable&&!(view.groupBy??[]).length&&!selection;
     const [resizePreview,setResizePreview]=useState<{key:string;width:number}|null>(null);
     const resizeStart=useRef<{key:string;x:number;width:number;latest:number}|null>(null);
 
@@ -337,7 +342,7 @@ export default function RichTable<T>({
         const observer=new ResizeObserver(measure);observer.observe(el);
         el.querySelectorAll('thead th[data-table-column],thead th[data-table-selection]').forEach(th=>observer.observe(th));
         return()=>observer.disconnect();
-    },[pinSignature,visible,rows.length,search,view.criteria,view.groupBy,!!selection]);
+    },[pinSignature,visible,rows.length,search,view.criteria,view.groupBy,!!selection,recordMode]);
     const offsets=activePinnedOffsets(eligiblePins,measured.columns,measured.width,narrow,selection?(measured.leading||measured.width):0);
     const freezeSelection=!!selection&&Object.keys(offsets).length>0;
     const selectionPinClass=freezeSelection?' sticky left-0 z-[6] mems-frozen-row-cell border-r border-line':'';
@@ -435,6 +440,8 @@ export default function RichTable<T>({
     const items = useMemo<FlatItem<T>[]>(() => (groupBy.length ? flatten(groups, expanded) : filtered.map((row) => ({ kind: 'row' as const, row, level: 0 }))), [groupBy, groups, expanded, filtered]);
     const totals = useMemo(() => aggregate(filtered, valueKeys, getValue), [filtered, valueKeys, byKey]); // eslint-disable-line react-hooks/exhaustive-deps
     const visibleValues = visible.filter((c) => valueKeys.includes(c.key));
+    const summaryColumns=(mobileRecordFields??[]).flatMap(k=>{const c=visible.find(col=>col.key===k);return c?[c]:[];});
+    const recordColumns=summaryColumns.length?summaryColumns:visible.slice(0,4);
     // Large ungrouped lists use bounded pages. Grouped views retain their existing expansion semantics.
     const renderWindow=tableRenderWindow(items.length,groupBy.length>0,PAGE,limit,pageIndex);
     const shownItems=items.slice(renderWindow.start,renderWindow.end);
@@ -799,7 +806,7 @@ export default function RichTable<T>({
                 document.body
             )}
             {/* Action bar: always visible */}
-            <div className='shrink-0 space-y-2 border-b border-slate-800 p-2'>
+            <div className='shrink-0 space-y-1 border-b border-line p-2'>
                 <div className='flex items-center gap-2'>
                     <div className='relative min-w-0 flex-1'>
                         <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500' />
@@ -850,6 +857,7 @@ export default function RichTable<T>({
                         {groupBy.length ? ` · ${groups.length} groups` : ''}
                         {sorts.length ? ` · sorted by ${sorts.map(s=>(byKey.get(s.col)?.label??s.col)+(s.dir==='asc'?' ↑':' ↓')).join(', ')}` : ''}
                     </p>
+                    {mobileRecordFields?.length&&narrow&&!groupBy.length&&!selection&&<button type='button' aria-label={recordMode?'Switch to full table':'Switch to record view'} onClick={()=>{setPreferTable(recordMode);scroller.current?.scrollTo({top:0,left:0});}} className='flex min-h-11 shrink-0 items-center gap-1 rounded-lg border border-line px-2 text-xs font-semibold text-brand'><Columns3 className='h-4 w-4'/>{recordMode?'Table':'Records'}</button>}
                     {actions && <div className='flex max-w-full flex-wrap items-center gap-2'>{actions}</div>}
                 </div>
 
@@ -861,6 +869,19 @@ export default function RichTable<T>({
             <div ref={scroller} onScroll={onScroll} role='region' aria-label={(title||'Data table')+' records'} tabIndex={0} className='min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'>
                 {items.length === 0 ? (
                     <p className='py-10 text-center text-sm text-slate-500'>{rows.length ? 'No rows match your search or filters.' : empty}</p>
+                ) : recordMode ? (
+                    <div className='divide-y divide-line' data-testid='mobile-record-list'>
+                        {shownItems.flatMap(it=>it.kind==='row'?[it.row]:[]).map(r=><article key={rowKey(r)} className={'min-w-0 px-3 '+(dense?'py-2':'py-3')+' '+(rowClassName?.(r)??'')}>
+                            <div className='flex items-start gap-2'>
+                                <div className='min-w-0 flex-1'>
+                                    {recordColumns.slice(0,2).map((c,i)=><div key={c.key} className={'break-words '+(i===0?'text-xs font-semibold text-brand':'mt-0.5 text-sm font-semibold text-ink')}><span className='sr-only'>{c.label}: </span>{c.render?c.render(r):String(c.value(r)??'—')}</div>)}
+                                </div>
+                                {onRowClick&&<button type='button' aria-label={'Open record '+rowKey(r)} onClick={()=>onRowClick(r)} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><ChevronRight className='h-5 w-5'/></button>}
+                            </div>
+                            <dl className='mt-2 grid grid-cols-2 gap-x-3 gap-y-2'>{recordColumns.slice(2).map(c=><div key={c.key} className='min-w-0'><dt className='text-xs text-muted'>{c.label}</dt><dd className='break-words text-sm text-ink'>{c.render?c.render(r):String(c.value(r)??'—')}</dd></div>)}</dl>
+                        </article>)}
+                        {visibleValues.length>0&&<div className='border-t border-line bg-page p-3'><p className='mb-2 text-xs font-semibold text-soft'>Filtered totals · {totals.rows} records</p><dl className='grid grid-cols-2 gap-2'>{visibleValues.map(c=><div key={c.key} className='min-w-0'><dt className='break-words text-xs text-muted'>{c.label}</dt><dd className='break-words text-sm text-ink'><AggCell agg={totals.values[c.key]} strong/></dd></div>)}</dl></div>}
+                    </div>
                 ) : (
                     <table data-density={dense?'compact':'standard'} className={'w-full min-w-max border-separate border-spacing-0 '+(dense?'text-xs':'text-sm')}>
                         <thead>
