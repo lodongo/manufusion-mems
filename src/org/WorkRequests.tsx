@@ -1,3 +1,5 @@
+import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
+import {Screen} from '../components/screen';
 import {ExpectedDateHelp} from './MntExpectedDates';
 import MntTestDeletion from './MntTestDeletion';
 import MntApprovalProgress from './MntApprovalProgress';
@@ -233,14 +235,7 @@ function RequestList({ setup, area }: { setup: MntSetup; area: 'requests' | 'ass
     const columns = useColumns();
     const tabs: Array<[Tab, string]> = [...((can.WR_review || can.WR_close) ? ([['review', 'To review']] as Array<[Tab, string]>) : []), ['open', 'Open'], ['mine', 'Mine'], ['all', 'All']];
     return (
-        <div className='space-y-3'>
-            {area === 'requests' && <div className='flex gap-1 overflow-x-auto rounded-xl border border-slate-800 p-1'>
-                {tabs.map(([k, label]) => (
-                    <button key={k} type='button' onClick={() => setTab(k)} className={`h-11 shrink-0 rounded-lg px-3 text-sm ${tab === k ? 'bg-emerald-500 text-onbrand' : 'text-slate-300'}`}>
-                        {label}
-                    </button>
-                ))}
-            </div>}
+        <Screen title={area==='assessments'?'Legacy assessments':'Work requests'} bodyClassName='flex flex-col' toolbar={area==='requests'?<WorkspaceViewPicker label='Work request views' value={tab} onChange={setTab} options={tabs.map(([value,label])=>({value,label}))}/>:undefined}>
             {data?.testDeletionEnabled&&<MntTestDeletion kind={area==='assessments'?'assessment':'request'} onDeleted={reload}/>}
             {area === 'assessments' && <p className='text-sm text-soft'>Previously created standalone assessments only. New assessments are completed inside Work Orders.</p>}
             {error && <Alert tone='error'>{error}</Alert>}
@@ -250,14 +245,15 @@ function RequestList({ setup, area }: { setup: MntSetup; area: 'requests' | 'ass
                 <RichTable
                     id={area === 'assessments' ? 'mnt.assessments' : `mnt.wr.${tab}`}
                     tabKey={tab}
-                    title={area === 'assessments' ? 'Legacy assessments' : 'Work requests'}
+                    title={area === 'assessments' ? 'Legacy assessments' : tabs.find(([value])=>value===tab)?.[1]??'Work requests'}
+                    mobileRecordFields={['code','title','status','asset','priority','created']}
                     fileName={area === 'assessments' ? 'work_assessments' : `work_requests_${tab}`}
                     columns={columns}
                     rows={data?.rows ?? []}
                     rowKey={(r) => r.code}
                     onRowClick={(r) => navigate(`organization_admin/${area === 'assessments' ? (r.code.startsWith('WO')?'work_orders':'work_assessments') : 'work_requests'}/${r.code}`)}
                     empty={area === 'assessments' ? 'No work requests are ready for technical assessment.' : tab === 'review' ? 'Nothing is waiting for your review.' : 'No work requests here.'}
-                    height='h-[calc(100dvh-12rem)]'
+                    height='flex-1 min-h-[16rem]'
                     actions={
                         can.WR_create && area === 'requests' ? (
                             <Button onClick={() => navigate('organization_admin/work_requests/new')}>
@@ -268,7 +264,7 @@ function RequestList({ setup, area }: { setup: MntSetup; area: 'requests' | 'ass
                     }
                 />
             )}
-        </div>
+        </Screen>
     );
 }
 
