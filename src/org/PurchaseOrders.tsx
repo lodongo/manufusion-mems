@@ -1,3 +1,4 @@
+import {RefreshCw} from 'lucide-react';
 import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
 import { useMemo, useState, type ReactNode } from 'react';
 import { CheckCircle2, FileDown, Paperclip, Info, Plus, Printer, Send, Settings, ShieldAlert, XCircle, AlertTriangle, BarChart3, BookOpen } from 'lucide-react';
@@ -688,28 +689,7 @@ function OrderList() {
             title='Purchase orders'
             bodyClassName={!showNew&&!showSettings?'flex flex-col':''}
             onBack={() => navigate('organization_home')}
-            actions={
-                <>
-                    <Button variant='secondary' aria-label='Procurement dashboard' onClick={() => navigate('organization_home/procurement_dashboard')}>
-                        <BarChart3 className='h-4 w-4' />
-                    </Button>
-                    {options.data?.can.journals && (
-                        <Button variant='secondary' aria-label='Journals' onClick={() => navigate('organization_home/finance_journals')}>
-                            <BookOpen className='h-4 w-4' />
-                        </Button>
-                    )}
-                    {options.data?.can.settings && (
-                        <Button variant='secondary' aria-label='Order settings' onClick={() => setShowSettings(!showSettings)}>
-                            <Settings className='h-4 w-4' />
-                        </Button>
-                    )}
-                    {options.data?.can.manage && (
-                        <Button aria-label='New order with a specification' onClick={() => setShowNew(!showNew)}>
-                            <Plus className='h-4 w-4' />
-                        </Button>
-                    )}
-                </>
-            }
+            actions={options.data?.can.manage?<Button aria-label='New order with a specification' onClick={()=>setShowNew(!showNew)}><Plus className='h-4 w-4'/> New</Button>:undefined}
             toolbar={<WorkspaceViewPicker label='Order views' value={view} options={views} onChange={setView}/>}
         >
             {notice && <Alert tone='success'>{notice}</Alert>}
@@ -734,7 +714,13 @@ function OrderList() {
                     <FinanceSettings onDone={setNotice} />
                 </>
             )}
-            <RichTable id='prc.orders' title={views.find(v=>v.value===view)?.label??'Purchase orders'} mobileRecordFields={['number','vendor','status','total','wait','ack']} columns={PO_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO_BASE}/${r.id}`)} empty='No orders here.' fileName='purchase-orders' height={showNew||showSettings?'h-[calc(100dvh-18rem)]':'flex-1 min-h-[16rem]'} rowClassName={(r) => (r.expired ? 'bg-red-500/10' : r.overdue ? 'bg-amber-500/10' : r.acknowledged ? 'bg-emerald-500/10' : '')} actions={<Button variant='secondary' onClick={reload}>Refresh</Button>} />
+            <RichTable id='prc.orders' title={views.find(v=>v.value===view)?.label??'Purchase orders'} mobileRecordFields={['number','vendor','status','total','wait','ack']} columns={PO_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO_BASE}/${r.id}`)} empty='No orders here.' fileName='purchase-orders' height={showNew||showSettings?'h-[calc(100dvh-18rem)]':'flex-1 min-h-[16rem]'} rowClassName={(r) => (r.expired ? 'bg-red-500/10' : r.overdue ? 'bg-amber-500/10' : r.acknowledged ? 'bg-emerald-500/10' : '')} menuTitle='Purchase order tools' menuTop={close=><div className='space-y-1'>
+                <p className='px-2 text-xs font-semibold text-muted'>Order workspace</p>
+                <button type='button' onClick={()=>{close();navigate('organization_home/procurement_dashboard');}} className='flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-ink hover:bg-page'><BarChart3 className='h-5 w-5 text-brand'/>Procurement dashboard</button>
+                {options.data?.can.journals&&<button type='button' onClick={()=>{close();navigate('organization_home/finance_journals');}} className='flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-ink hover:bg-page'><BookOpen className='h-5 w-5 text-brand'/>Journals</button>}
+                {options.data?.can.settings&&<button type='button' onClick={()=>{close();setShowSettings(v=>!v);}} className='flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-ink hover:bg-page'><Settings className='h-5 w-5 text-brand'/>{showSettings?'Hide order settings':'Order settings'}</button>}
+                <button type='button' onClick={()=>{close();reload();}} className='flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-ink hover:bg-page'><RefreshCw className='h-5 w-5 text-brand'/>Refresh</button>
+            </div>} />
         </Screen>
     );
 }
