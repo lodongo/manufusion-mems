@@ -76,4 +76,44 @@ try{
   console.log(JSON.stringify({rows:50000,renderedMaximum:60,scope:'fictional browser fixture',status:'passed'}));
   await page.screenshot({path:'artifacts/interface/large-table-filtered.png',fullPage:true});
  }finally{await context.close();}
+ for(const theme of ['daylight','emerald'])for(const width of [390,1440]){
+  const ctx=await browser.newContext({viewport:{width,height:900}});
+  try{
+   await ctx.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
+   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const base='http://127.0.0.1:4173/tests/browser/interface-fixture.html?theme='+theme;
+   await page.goto(base+'&pilot=records');
+   await page.getByRole('button',{name:'Choose Record views'}).waitFor();
+   await page.getByRole('button',{name:'Choose Record views'}).click();
+   await page.getByRole('button',{name:/Ready for review/}).click();
+   await page.getByRole('region',{name:'Ready for review records'}).waitFor();
+   if(width===390){
+    const list=page.getByTestId('mobile-record-list');
+    await list.waitFor();
+    assert.ok(await list.locator('article').count()>0);
+    assert.ok(await list.getByText('Quantity',{exact:true}).first().isVisible());
+    assert.equal(await list.getByRole('button',{name:'Open record R2',exact:true}).count(),0);
+    await list.getByRole('button',{name:'Open record R1',exact:true}).click();
+    assert.equal(await page.getByTestId('detail').textContent(),'R1');
+    await page.getByRole('button',{name:'Switch to full table'}).click();
+    await page.getByRole('region',{name:'Ready for review records'}).locator('tbody tr').first().waitFor();
+    await page.getByRole('button',{name:'Switch to record view'}).click();
+    await list.waitFor();
+   }else{
+    await page.getByRole('region',{name:'Ready for review records'}).locator('tbody tr').first().waitFor();
+    assert.equal(await page.getByTestId('mobile-record-list').count(),0);
+   }
+   const sizing=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+   assert.ok(sizing.s<=sizing.w+2,'operational workspace overflow');
+   await page.screenshot({path:'artifacts/interface/operational-'+theme+'-'+width+'.png',fullPage:true});
+   await page.goto(base+'&pilot=finance');
+   await page.getByRole('button',{name:'Choose Finance sections'}).click();
+   await page.getByRole('button',{name:'GL account mapping',exact:true}).click();
+   assert.equal(await page.getByTestId('finance-section').textContent(),'mapping');
+   assert.equal(await page.getByRole('navigation',{name:'Sections',exact:true}).count(),0);
+   await page.screenshot({path:'artifacts/interface/finance-'+theme+'-'+width+'.png',fullPage:true});
+   assert.deepEqual(errors,[]);
+   console.log(JSON.stringify({theme,width,pilot:'operational and finance layout',status:'passed'}));
+  }finally{await ctx.close();}
+ }
 }finally{await browser.close();}
