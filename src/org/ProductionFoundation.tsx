@@ -1330,7 +1330,7 @@ export default function ProductionFoundation({module,permissions,phase}:{module:
         finally{setBusy(false);}
     };
     return <div className='space-y-4'>
-        {phase?<SubmoduleHeader title={module==='PLN'?(PLN_SUBMODULES.find(s=>s.phase===phase)?.label??'Production Planning & MRP'):'Manufacturing'} Icon={Factory} contextKey={phase} current={active} items={visibleTabs.map(t=>({key:t.key,label:t.shortLabel,Icon:STAGE_ICONS[t.key]??LayoutGrid}))} onSelect={key=>{const tab=visibleTabs.find(t=>t.key===key);if(tab)changeTab(tab.key);}}/>:<PageTitle title={module==='PLN'?'Production Planning & MRP':'Manufacturing'} action={null}/>}
+        {phase?<SubmoduleHeader title={module==='PLN'?(PLN_SUBMODULES.find(s=>s.phase===phase)?.label??'Production Planning & MRP'):'Manufacturing'} Icon={Factory} contextKey={phase} current={active} items={visibleTabs.length>1?visibleTabs.map(t=>({key:t.key,label:t.shortLabel,Icon:STAGE_ICONS[t.key]??LayoutGrid})):[]} onSelect={key=>{const tab=visibleTabs.find(t=>t.key===key);if(tab)changeTab(tab.key);}}/>:<PageTitle title={module==='PLN'?'Production Planning & MRP':'Manufacturing'} action={null}/>}
         {/* One row: a menu of every stage (grouped by phase) and the stages of the current phase as quick tabs. */}
         {!phase&&<nav aria-label='Production configuration menu' className='flex items-center gap-1 rounded-xl border border-line bg-panel p-1.5'>
             {!phase&&<button type='button' aria-haspopup='menu' aria-expanded={stageMenu} aria-label='All stages' title='All stages'

@@ -38,8 +38,8 @@ jobs:
       - run: node --import tsx --test tests/independent/*.test.mjs automation/test/*.test.mjs
 
   # The ONLY automatic route to the development deployment. A develop commit deploys once,
-  # and only when this validation AND "Maintenance governance validation" (commit status
-  # mems/maintenance-phase2-validation) have both passed for that exact commit.
+  # and only when this validation, maintenance governance and browser interface acceptance
+  # have all passed for that exact commit.
   # GitHub's workflow_dispatch exception allows GITHUB_TOKEN to start it.
   # This does NOT expand Google Cloud WIF credentials or give MEMS website visitors deploy keys.
   deploy-on-green:
@@ -55,22 +55,34 @@ jobs:
       group: mems-dev-green-dispatch
       cancel-in-progress: true
     steps:
-      - name: Wait for maintenance governance validation of this commit
+      - name: Wait for required validation of this commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           for attempt in $(seq 1 70); do
-            state="$(gh api "repos/lodongo/manufusion-mems/commits/$GITHUB_SHA/status" \
-              --jq '[.statuses[] | select(.context=="mems/maintenance-phase2-validation") | .state][0] // "missing"')"
-            case "$state" in
-              success) echo "Maintenance governance validation passed for $GITHUB_SHA"; exit 0 ;;
-              failure|error) echo "::error::Maintenance governance validation is $state for $GITHUB_SHA. Not deploying."; exit 1 ;;
-            esac
-            echo "Maintenance governance validation is $state (check $attempt/70); waiting 30s"
+            current="$(gh api repos/lodongo/manufusion-mems/branches/develop --jq '.commit.sha')"
+            if [ "$current" != "$GITHUB_SHA" ]; then
+              echo "Superseded by $current; the dispatch step will skip."
+              exit 0
+            fi
+            statuses="$(gh api "repos/lodongo/manufusion-mems/commits/$GITHUB_SHA/status")"
+            ready=true
+            for gate in mems/maintenance-phase2-validation mems/browser-interface-acceptance; do
+              state="$(jq -r --arg gate "$gate" '[.statuses[] | select(.context==$gate) | .state][0] // "missing"' <<< "$statuses")"
+              case "$state" in
+                success) ;;
+                failure|error) echo "::error::$gate is $state for $GITHUB_SHA. Not deploying."; exit 1 ;;
+                *) ready=false; echo "$gate is $state (check $attempt/70)" ;;
+              esac
+            done
+            if [ "$ready" = true ]; then
+              echo "Both required validations passed for $GITHUB_SHA"
+              exit 0
+            fi
             sleep 30
           done
-          echo "::error::Maintenance governance validation did not finish within 35 minutes. Not deploying."
+          echo "::error::Required validation did not finish within 35 minutes. Not deploying."
           exit 1
       - name: Dispatch the verified current develop branch
         env:
@@ -83,4 +95,4 @@ jobs:
             exit 0
           fi
           gh api -X POST repos/lodongo/manufusion-mems/actions/workflows/deploy-development.yml/dispatches -f ref=develop
-          echo "Triggered manual-gated development deployment for $GITHUB_SHA"
+          echo "Automatically triggered verified development deployment for $GITHUB_SHA"

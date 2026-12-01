@@ -119,6 +119,17 @@ jobs:
           cat "$RUNNER_TEMP/mems-startup.log"
           exit 1
 
+      - name: Confirm this is still the latest development revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current="$(gh api repos/lodongo/manufusion-mems/branches/develop --jq '.commit.sha')"
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "::error::Development revision superseded by $current; refusing stale deployment."
+            exit 1
+          fi
+
       - name: Build, push and deploy MEMS development service
         id: deploy
         shell: bash

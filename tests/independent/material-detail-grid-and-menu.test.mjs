@@ -45,7 +45,7 @@ test('Material detail: the boxes are a two-column grid that scrolls on its own',
     assert.match(ui, /className='h-full overflow-y-auto overscroll-contain py-2'/, 'the grid is its own scroll area');
     assert.match(ui, /<Screen[\s\S]*bodyFlush[\s\S]*toolbar=/, 'the page body does not scroll; header and tabs stay put');
     assert.match(screen, /bodyFlush = false/);
-    assert.match(screen, /bodyFlush \? `min-h-0 flex-1 overflow-hidden/);
+    assert.match(screen, /bodyFlush \? `min-h-0 min-w-0 flex-1 overflow-hidden/);
     assert.match(ui, /function FieldBox\(/);
     assert.match(ui, /aria-label=\{`Help: \$\{title\}`\}/, 'each box keeps its help, opened in a sheet');
     assert.match(ui, /dense=\{editing\}/, 'wide fields do not leave holes in the edit grid');

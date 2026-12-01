@@ -23,12 +23,12 @@ test('RichTable: menuTop puts screen choices and every table tool behind one men
     const table = read('src/components/RichTable.tsx');
     assert.match(table, /menuTop\?: \(close: \(\) => ReactNode\)|menuTop\?: \(close: \(\) => void\) => ReactNode/);
     assert.match(table, /const unified = !!menuTop;/);
-    assert.match(table, /\$\{unified \? '' : 'sm:hidden'\}/, 'the menu button and sheet are shown on every screen size when unified');
-    assert.match(table, /\{!unified && <div className='hidden items-center gap-2 sm:flex'>/, 'no second row of tool icons beside the menu button');
-    assert.match(table, /\{!unified && <div className='hidden sm:block'>\{panelContent\}<\/div>\}/);
+    assert.match(table, /\{!hideMenuButton && \(compact\|\|unified\) && \(/, 'the unified menu is available regardless of workspace width unless an external trigger is supplied');
+    assert.match(table, /\{!unified && !compact && <div className='flex shrink-0 items-center gap-1'>/, 'desktop inline tools are shown only for non-unified, non-compact workspaces');
+    assert.match(table, /\{!unified && !compact && !mobileToolsOpen && <div[^>]+>\{panelContent\}<\/div>\}/);
     assert.match(table, /menuTop\(\(\) => closeMobile\(false\)\)/, 'choosing something can close the menu');
     // Tables that do not pass menuTop keep the earlier behaviour.
-    assert.match(table, /sm:hidden/);
+    assert.match(table, /const compact\s*=/, 'responsive behavior is determined by workspace compactness');
     assert.match(table, /Export Excel/);
     assert.match(table, /track\('export', 'table\.export'/, 'Excel download is still audited');
 });

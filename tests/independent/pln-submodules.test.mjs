@@ -31,13 +31,16 @@ test('the side menu and routing use the submodules; the module overview is the l
     assert.ok(home.includes('link.anyPermission.some('), 'a submodule opens on any of its permissions');
     assert.ok(home.includes("activeMenu?.module.code==='PLN' && plnPhaseOfPath(section)") && home.includes("phase={plnPhaseOfPath(section)}"));
     assert.ok(!home.includes("(section==='module'&&activeModule?.module.code==='PLN')"), 'the module overview lists the submodules rather than opening one screen');
-    assert.ok(home.includes("link.hint &&"), 'each overview tile says what its submodule is for');
+    assert.ok(home.includes('hint:link.hint'), 'module overview forwards the description to the shared menu');
+    const header=read('src/components/SubmoduleHeader.tsx');
+    assert.match(header, /item\.hint&&<span[^>]*>\{item\.hint\}/, 'the shared menu renders the description');
 });
 
 test('a submodule shows only its own screens, keeps the set-up order and can move to another submodule', () => {
     const ui = read('src/org/ProductionFoundation.tsx');
     assert.ok(ui.includes('permitted(t)&&(!phase||t.phase===phase)'));
-    assert.ok(ui.includes('{(!phase||visibleTabs.length>1)&&<nav aria-label=\'Production configuration menu\''), 'no tab row for a submodule with one screen');
+    assert.ok(ui.includes("{!phase&&<nav aria-label='Production configuration menu'"), 'submodules do not render the whole-module tab row');
+    assert.ok(ui.includes('items={visibleTabs.length>1?visibleTabs.map('), 'single-screen submodules have no redundant switcher');
     assert.ok(ui.includes('{!phase&&<button type=\'button\' aria-haspopup=\'menu\''), 'the all-stages menu is only for the whole module');
     assert.ok(ui.includes('const activeLocked=enforceSetup&&!loading&&prerequisiteNames(active).length>0'), 'opening a stage whose earlier steps are not saved is blocked');
     assert.ok(ui.includes('{activeLocked?null:'), 'a locked stage shows no screens');
