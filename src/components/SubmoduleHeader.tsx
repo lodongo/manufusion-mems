@@ -1,3 +1,4 @@
+import { NavigationIcon } from './NavigationIcon';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Menu, type LucideIcon } from 'lucide-react';
 
@@ -62,7 +63,7 @@ export default function SubmoduleHeader({ title, Icon, items, current, onSelect,
             buttons[next]?.focus();
         }}>
             {items.map(item=><button type='button' key={item.key} disabled={item.disabled} aria-current={current===item.key?'page':undefined} onClick={()=>{close();onSelect(item.key);}} className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 ${current===item.key?'bg-page font-semibold text-brand':'text-ink hover:bg-page'}`}>
-                <item.Icon aria-hidden className='h-5 w-5 shrink-0 text-brand'/><span className='min-w-0 flex-1 break-words'>{item.label}{item.hint&&<span className='mt-0.5 block text-xs font-normal text-muted'>{item.hint}</span>}</span>{current===item.key&&<span className='h-2 w-2 shrink-0 rounded-full bg-brand' aria-hidden/>}
+                <NavigationIcon path={item.key} label={item.label} fallback={item.Icon} code={contextKey} compact/><span className='min-w-0 flex-1 break-words'>{item.label}{item.hint&&<span className='mt-0.5 block text-xs font-normal text-muted'>{item.hint}</span>}</span>{current===item.key&&<span className='h-2 w-2 shrink-0 rounded-full bg-brand' aria-hidden/>}
             </button>)}
         </nav>}
     </div>;

@@ -1,3 +1,4 @@
+import { NavigationIcon, moduleVisual, submoduleVisual } from '../components/NavigationIcon';
 import SubmoduleHeader from '../components/SubmoduleHeader';
 import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import {
@@ -234,7 +235,7 @@ function moduleMenus(data: OrgContextData, canAdmin: boolean): ModuleMenu[] {
 }
 
 function iconFor(code: string): typeof Boxes {
-    return ({ MNT: Wrench, AST: Boxes, PRC: Package, FIN: Calculator, ADM: ShieldCheck } as Record<string, typeof Boxes>)[code] ?? Layers;
+    return moduleVisual(code)[0];
 }
 
 function goTo(path: string) {
@@ -250,7 +251,7 @@ function ModuleWorkspace({ menu, selectedFeature }: { menu: ModuleMenu; selected
     const unique=links.filter((link,i)=>links.findIndex(x=>x.path===link.path)===i);
     return <div className='min-w-0 space-y-3'>
         <button type='button' onClick={()=>selectedFeature===undefined?toHome():toHome('module/'+menu.module.code)} className='flex min-h-11 items-center gap-2 text-sm text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><ArrowLeft className='h-4 w-4'/>{selectedFeature===undefined?'Organization home':menu.module.name}</button>
-        <SubmoduleHeader title={feature?.label??menu.module.name} Icon={Icon} contextKey={menu.module.code} current={feature?.path} items={unique.map(link=>({key:link.path,label:link.label,Icon:link.Icon??Icon,hint:link.hint}))} onSelect={goTo}/>
+        <SubmoduleHeader title={feature?.label??menu.module.name} Icon={Icon} contextKey={menu.module.code} current={feature?.path} items={unique.map(link=>({key:link.path,label:link.label,Icon:submoduleVisual(link.path,link.label,link.Icon,menu.module.code)[0],hint:link.hint}))} onSelect={goTo}/>
         {feature?<Card><h2 className='font-semibold text-ink'>Configured functional area</h2><p className='mt-2 text-sm text-muted'>This capability is included in the MEMS module catalogue. A dedicated operational screen has not yet been activated for it. Use the workspace menu to open available operational screens.</p></Card>:unique.length?<p className='text-sm text-muted'>Choose an authorized workspace from the menu above.</p>:<Card><Empty>There are no workspaces configured for this module.</Empty></Card>}
     </div>;
 }
@@ -265,35 +266,35 @@ function MenuSection({ menu, open, activePath, search, onToggle, onSelect, favor
     favorites: string[];
     onFavorite: (path: string) => void;
 }) {
-    const Icon = iconFor(menu.module.code);
     const term = search.trim().toLowerCase();
     const links = [...menu.links, ...menu.capabilities].filter((link) => !term || link.label.toLowerCase().includes(term));
     if (term && !menu.module.name.toLowerCase().includes(term) && !menu.module.code.toLowerCase().includes(term) && !links.length) return null;
     const expanded = term ? true : open;
+    const moduleActive = activePath === `module/${menu.module.code}` || activePath.startsWith(`module/${menu.module.code}/`) || [...menu.links,...menu.capabilities].some(link=>activePath===link.path||activePath.startsWith(link.path+'/'));
     return (
         <div className='mb-1'>
             <button
                 type='button'
                 aria-expanded={expanded}
                 onClick={onToggle}
-                className={`flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left transition ${activePath.startsWith(`module/${menu.module.code}`) ? 'bg-emerald-500/10 text-emerald-200' : 'text-slate-200 hover:bg-slate-800'}`}
+                className={`flex min-h-[56px] w-full items-center gap-3 rounded-xl border px-2 py-1.5 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${moduleActive ? 'border-brand/25 bg-brand/10 text-ink' : 'border-transparent text-ink hover:bg-page'}`}
             >
-                <Icon className='h-5 w-5 shrink-0 text-emerald-400' />
+                <NavigationIcon code={menu.module.code} label={menu.module.name}/>
                 <span className='min-w-0 flex-1'>
-                    <span className='block truncate text-sm font-semibold'>{menu.module.name}</span>
+                    <span className='block break-words text-sm font-semibold leading-tight'>{menu.module.name}</span>
                     <span className='font-mono text-[11px] text-muted'>{menu.module.code}</span>
                 </span>
                 {expanded ? <ChevronDown className='h-4 w-4 text-muted' /> : <ChevronRight className='h-4 w-4 text-muted' />}
             </button>
             {expanded && (
-                <div className='ml-5 border-l border-slate-700 py-1 pl-3'>
-                    {menu.module.code!=='HRM' && <button onClick={() => onSelect(menu.module.code==='DOC'?'doc_register':`module/${menu.module.code}`)} className={`mb-0.5 flex min-h-11 w-full items-center rounded-lg px-3 text-left text-xs ${activePath === `module/${menu.module.code}` ? 'bg-emerald-500/10 text-emerald-300' : 'text-slate-400 hover:bg-slate-800'}`}>
-                        {menu.module.code==='DOC'?'Documents':'Module overview'}
+                <div className='ml-4 border-l border-line py-1 pl-2'>
+                    {menu.module.code!=='HRM' && <button onClick={() => onSelect(menu.module.code==='DOC'?'doc_register':`module/${menu.module.code}`)} className={`mb-0.5 flex min-h-11 w-full items-center gap-2 rounded-xl px-2 py-1 text-left text-sm ${activePath === `module/${menu.module.code}` ? 'bg-brand/10 font-semibold text-brand' : 'text-soft hover:bg-page'}`}>
+                        <NavigationIcon path={'module/'+menu.module.code} label='Module overview' compact/>{menu.module.code==='DOC'?'Documents':'Module overview'}
                     </button>}
                     {menu.module.code === 'FIN' && !/^fin_gl(?:\/(?:adoption|local|budget|cost_centers|browse))?$/.test(activePath) && <FinEntityMenu onPick={() => onSelect(activePath.startsWith('fin_') ? activePath.split('/')[0] : 'fin_gl')} />}
                     {links.map(link => (
-                        <div key={link.path} className='flex min-h-10 items-center gap-1 rounded-lg'>
-                            <button onClick={() => onSelect(link.path)} className={`min-w-0 flex-1 rounded-lg px-3 py-2 text-left text-sm ${activePath === link.path || activePath.startsWith(`${link.path}/`) ? 'bg-emerald-500/10 font-medium text-emerald-300' : 'text-slate-300 hover:bg-slate-800'}`}><span className='flex items-center gap-2'>{link.Icon && <link.Icon className='h-4 w-4 shrink-0' />}<span>{link.label}</span></span></button>
+                        <div key={link.path} className={`flex min-h-11 items-center gap-1 rounded-xl ${activePath === link.path || activePath.startsWith(link.path+'/') ? 'bg-brand/10' : 'hover:bg-page'}`}>
+                            <button onClick={() => onSelect(link.path)} className={`min-w-0 flex-1 rounded-xl px-2 py-1.5 text-left text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${activePath === link.path || activePath.startsWith(`${link.path}/`) ? 'font-semibold text-brand' : 'text-ink'}`}><span className='flex items-center gap-2'><NavigationIcon path={link.path} label={link.label} fallback={link.Icon} code={menu.module.code} compact/><span className='min-w-0 break-words leading-tight'>{link.label}</span></span></button>
                             <button type='button' aria-label={favorites.includes(link.path)?'Remove favorite':'Add favorite'} onClick={()=>onFavorite(link.path)} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-amber-400 hover:bg-slate-800'><Star className='h-5 w-5' fill={favorites.includes(link.path)?'currentColor':'none'}/></button>
                         </div>
                     ))}
@@ -509,7 +510,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'gl_accounts') content = <ProcurementCatalog kind='gl_accounts' />;
     else if (currentPath==='favorites'||currentPath==='recent') content = <div className='space-y-4'>            <section className='rounded-2xl border border-line bg-panel p-4 text-ink'>
                 <h2 className='text-lg font-bold text-ink'>Favorites & Recent</h2><p className='mt-1 text-sm text-soft'>Open a submodule in one tap. Use the star beside its title to add or remove a favorite.</p>
-                {(['favorites','recent'] as const).filter(kind=>currentPath!=='favorites'&&currentPath!=='recent'||currentPath===kind).map(kind=><div key={kind} className='mt-4'><h3 className='mb-2 flex items-center gap-2 text-sm font-semibold text-ink'>{kind==='favorites'?<Star className='h-4 w-4'/>:<Clock3 className='h-4 w-4'/>}{kind==='favorites'?'Favorites':'Recently opened'}</h3>{shortcutList(shortcuts[kind]).length?<div className='grid gap-2 sm:grid-cols-2'>{shortcutList(shortcuts[kind]).map(item=><div key={item.path} className='flex items-center gap-2 rounded-xl border border-line bg-page p-2'><button onClick={()=>goTo(item.path)} className='min-w-0 flex-1 p-2 text-left'><span className='block truncate text-sm font-semibold text-ink'>{item.label}</span><span className='block truncate text-xs text-muted'>{item.module}</span></button><button aria-label={shortcuts.favorites.includes(item.path)?'Remove favorite':'Add favorite'} onClick={()=>toggleFavorite(item.path)} className='rounded-lg p-2 text-amber-600'><Star className='h-5 w-5' fill={shortcuts.favorites.includes(item.path)?'currentColor':'none'}/></button></div>)}</div>:<p className='text-sm text-muted'>{kind==='favorites'?'No favorites yet. Open a submodule and tap its star.':'Submodules you open will appear here.'}</p>}</div>)}
+                {(['favorites','recent'] as const).filter(kind=>currentPath!=='favorites'&&currentPath!=='recent'||currentPath===kind).map(kind=><div key={kind} className='mt-4'><h3 className='mb-2 flex items-center gap-2 text-sm font-semibold text-ink'>{kind==='favorites'?<Star className='h-4 w-4'/>:<Clock3 className='h-4 w-4'/>}{kind==='favorites'?'Favorites':'Recently opened'}</h3>{shortcutList(shortcuts[kind]).length?<div className='grid gap-2 sm:grid-cols-2'>{shortcutList(shortcuts[kind]).map(item=><div key={item.path} className='flex items-center gap-2 rounded-xl border border-line bg-page p-2'><button onClick={()=>goTo(item.path)} className='min-w-0 flex-1 p-2 text-left'><span className='flex items-center gap-2 text-sm font-semibold text-ink'><NavigationIcon path={item.path} label={item.label} compact/><span className='min-w-0 break-words'>{item.label}</span></span><span className='block truncate text-xs text-muted'>{item.module}</span></button><button aria-label={shortcuts.favorites.includes(item.path)?'Remove favorite':'Add favorite'} onClick={()=>toggleFavorite(item.path)} className='rounded-lg p-2 text-amber-600'><Star className='h-5 w-5' fill={shortcuts.favorites.includes(item.path)?'currentColor':'none'}/></button></div>)}</div>:<p className='text-sm text-muted'>{kind==='favorites'?'No favorites yet. Open a submodule and tap its star.':'Submodules you open will appear here.'}</p>}</div>)}
                 {hasWorkflow&&<button onClick={()=>toHome('my_workflow')} className='mt-4 text-sm font-semibold text-[rgb(var(--c-brand))]'>Open My Workflow</button>}
             </section></div>;
     else if (currentPath) content = <Alert tone='error'>This workspace is not available to your user role or is not enabled for your organization.</Alert>;
@@ -541,7 +542,7 @@ export default function OrgHomePage({
             </div>
             <nav aria-label='Organization modules and submodules' className='min-h-0 flex-1 overflow-y-auto overscroll-contain p-3'>
                 <button onClick={() => toHome()} className={`mb-3 flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm ${!currentPath ? 'bg-emerald-500/10 font-medium text-emerald-300' : 'text-slate-300 hover:bg-slate-800'}`}>
-                    <Home className='h-[18px] w-[18px]' /> Organization home
+                    <NavigationIcon path='home' label='Organization home' fallback={Home} compact/> Organization home
                 </button>
                 <label className='mb-3 flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3'>
                     <Search className='h-4 w-4 text-muted' />
@@ -581,7 +582,7 @@ export default function OrgHomePage({
                         <button type='button' onClick={()=>setPersonalEditing(false)} className='min-h-11 w-full rounded-lg border border-line text-sm text-ink'>Done</button>
                     </div>}
                     {personalItems.filter(item=>personalVisible.includes(item.key)).map(item=><button key={item.key} type='button' onClick={()=>{setMenuOpen(false);if(item.path==='organization_admin')navigate(item.path);else toHome(item.path);}} className='flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-slate-300 hover:bg-slate-800'>
-                        <item.Icon className='h-[18px] w-[18px] shrink-0'/><span className='min-w-0 truncate'>{item.label}</span>
+                        <NavigationIcon path={item.path} label={item.label} fallback={item.Icon} compact/><span className='min-w-0 truncate'>{item.label}</span>
                     </button>)}
                 </div>}
                 <button onClick={onSignOut} className='flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-slate-300 hover:bg-slate-800'><LogOut className='h-[18px] w-[18px]'/> Log out</button>

@@ -1,3 +1,4 @@
+import { NavigationIcon } from '../components/NavigationIcon';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ChevronRight, ClipboardCheck, ShieldCheck, Star, Clock3, Wrench, Boxes, UserCircle, Settings, Table2, Mail } from 'lucide-react';
 import { defaultHomeLayout, type HomeKey, type HomeLayout, type HomeLayoutResponse } from '../lib/homeLayout';
@@ -269,8 +270,8 @@ export default function OrgUserHome({
                         <div key={m.code} className='rounded-xl border border-line bg-page'>
                             <button type='button' onClick={() => open(`module/${m.code}`)}
                                 className='flex min-h-12 w-full items-center justify-between gap-2 px-3 text-left'>
-                                <span className='min-w-0'>
-                                    <span className='block truncate text-sm font-semibold text-ink'>{m.name}</span>
+                                <NavigationIcon code={m.code} label={m.name}/><span className='min-w-0 flex-1'>
+                                    <span className='block break-words text-sm font-semibold text-ink'>{m.name}</span>
                                     <span className='font-mono text-[11px] text-muted'>{m.code}</span>
                                 </span>
                                 <ChevronRight className='h-4 w-4 shrink-0 text-muted' />
@@ -279,7 +280,7 @@ export default function OrgUserHome({
                                 <div className='flex flex-wrap gap-1 border-t border-line p-2'>
                                     {m.links.slice(0, layout.sizes.modules === 'wide' ? 6 : 3).map((l) => (
                                         <button key={l.path} type='button' onClick={() => open(l.path)}
-                                            className='min-h-11 rounded-lg bg-panel px-2 text-xs text-soft'>{l.label}</button>
+                                            className='flex min-h-11 items-center gap-1.5 rounded-lg bg-panel px-2 text-left text-xs text-soft'><NavigationIcon code={m.code} path={l.path} label={l.label} compact/>{l.label}</button>
                                     ))}
                                 </div>
                             )}

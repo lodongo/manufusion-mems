@@ -1,3 +1,4 @@
+import { NavigationIcon } from '../components/NavigationIcon';
 import { useState } from 'react';
 import { Eye, Lock, Puzzle, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -147,7 +148,7 @@ export default function OrgModules({ view }: { view: ModulesView }) {
                     {modules.map((m) => (
                         <div key={m.code} className={`rounded-2xl border-2 bg-slate-900 p-3 ${borderFor(m)}`}>
                             <div className='flex items-start gap-3'>
-                                {m.mandatory ? <Lock className='mt-0.5 h-5 w-5 shrink-0 text-slate-500' /> : <Puzzle className='mt-0.5 h-5 w-5 shrink-0 text-emerald-400' />}
+                                <NavigationIcon code={m.code} label={m.name}/>
                                 <div className='min-w-0 flex-1'>
                                     <p className='truncate text-sm font-medium text-white'>{m.name}</p>
                                     <p className='truncate text-xs text-slate-500'>

@@ -1,3 +1,4 @@
+import { NavigationIcon } from '../components/NavigationIcon';
 import { useState, type FormEvent } from 'react';
 import { FileText, Folder, Lock, Plus, Trash2, Upload, Zap } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -125,7 +126,7 @@ export default function ModulesPage({ code, tab, canWrite, isSuper = false }: { 
                         <button key={m.code} onClick={() => navigate(`admin/modules/${m.code}`)} className='block w-full text-left'>
                             <Card tone={m.initialized ? undefined : 'danger'}>
                                 <div className='flex items-start gap-3'>
-                                    <span className='flex h-11 w-14 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 font-mono text-sm font-bold text-emerald-300'>{m.code}</span>
+                                    <span className='flex shrink-0 flex-col items-center gap-0.5'><NavigationIcon code={m.code} label={m.name}/><span className='font-mono text-[10px] text-muted'>{m.code}</span></span>
                                     <div className='min-w-0 flex-1'>
                                         <p className='truncate font-medium text-white'>{m.name}</p>
                                         <p className='text-xs text-slate-500'>{m.category}</p>

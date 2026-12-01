@@ -1,3 +1,4 @@
+import { NavigationIcon } from './NavigationIcon';
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight, type LucideIcon } from 'lucide-react';
 
@@ -60,7 +61,7 @@ export default function SideNav({ groups, active, onSelect, collapsible = false 
                                                     active === key ? 'bg-emerald-500/10 font-medium text-emerald-300' : 'text-slate-300 hover:bg-slate-800/60 active:bg-slate-800'
                                                 }`}
                                             >
-                                                <Icon className='h-[18px] w-[18px] shrink-0' />
+                                                <NavigationIcon path={key} label={label} fallback={Icon} compact/>
                                                 <span className='truncate'>{label}</span>
                                             </button>
                                         </li>
