@@ -1,7 +1,7 @@
 import GlInfo from './GlInfo';
 import GlHierarchyAdd from './GlHierarchyAdd';
-import {ChevronDown,ChevronRight,Plus} from 'lucide-react';
-import {useEffect,useState,type ReactNode} from 'react';
+import {ArrowLeft,ChevronRight,Plus} from 'lucide-react';
+import {useEffect,useState} from 'react';
 import {callBackend} from '../lib/backend';
 import {Alert} from '../components/ui';
 import {Button,Spinner,useLoad} from '../admin/kit';
@@ -11,24 +11,11 @@ import {resolveOrgGl,validateOrgGl,type GlRow,type GlSelection,type GlHierarchy,
 type Tab='adoption'|'local'|'budget';
 type Data={masterVersion:string;version:number;master:GlRow[];selection:GlSelection;canEdit:boolean;canClean?:boolean;legacyIssues?:Array<{kind:string;id:string;description:string}>;cleanupBlocked?:string;approvalRef:string};
 type Row=ReturnType<typeof resolveOrgGl>[number];
-/** Actions occupy the header row only; expanded descendants use the entire branch width.
- *  Each stage (1 Category, 2 Subcategory, 3 Family) has its own light tint and edge colour (gl-stage-N in index.css). */
-function GlBranch({label,level,action,children}:{label:string;level:1|2|3;action:ReactNode;children:ReactNode}){
- const [open,setOpen]=useState(false);
- return <section className={'gl-stage-'+level+' w-full min-w-0 border-t border-line'}>
-  <div className='gl-head flex w-full min-w-0 items-center gap-1 rounded-lg'>
-   <button type='button' aria-expanded={open} onClick={()=>setOpen(v=>!v)} className='flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-2 text-left'>
-    {open?<ChevronDown className='h-4 w-4 shrink-0'/>:<ChevronRight className='h-4 w-4 shrink-0'/>}
-    <span className='min-w-0 flex-1 break-words text-sm leading-snug'><span className='block text-xs text-muted'>{level===1?'Category':level===2?'Subcategory':'Family'}</span><span className={level===1?'font-semibold':'font-medium'}>{label}</span></span>
-   </button>{action}
-  </div>
-  {open&&<div className='gl-body w-full min-w-0'>{children}</div>}
- </section>;
-}
 /** The search text comes from the fixed page header (icon beside the title) so it stays reachable while only the list scrolls. */
 export default function FinOrgGl({tab,query=''}:{tab:Tab;query?:string}){
  const {data,error,loading,reload}=useLoad(()=>callBackend<Data>(FIN_API+'/chart/org/get',{}),[]);
  const [draft,setDraft]=useState<GlSelection|null>(null),[msg,setMsg]=useState(''),[addPath,setAddPath]=useState<Partial<GlHierarchy>|null>(null);
+ const [nav,setNav]=useState<string[]>([]),[direct,setDirect]=useState('');
  const confirm=useConfirm();
  useEffect(()=>{if(data)setDraft(data.selection)},[data]);
  if(loading&&!data)return <Spinner/>;
@@ -53,7 +40,7 @@ export default function FinOrgGl({tab,query=''}:{tab:Tab;query?:string}){
  };
  const group=(items:Row[],label:string,key:string)=><div key={key} className='flex w-full min-w-0 min-h-11 items-center gap-2 px-1'>{check(items,label)}<span className='min-w-0 flex-1 break-words text-sm'>{label}</span><span className='shrink-0 text-xs text-muted'>{items.filter(selected).length}/{items.length}</span></div>;
  const by=(items:Row[],key:'classCode'|'categoryCode'|'groupCode')=>Array.from(new Set(items.map(a=>a[key])));
- const q=query,matches=(a:Row)=>!q.trim()||[a.code,a.name,a.className,a.categoryName,a.groupName].join(' ').toLowerCase().includes(q.trim().toLowerCase());
+ const q=direct||query,matches=(a:Row)=>!q.trim()||[a.code,a.name,a.className,a.categoryName,a.groupName].join(' ').toLowerCase().includes(q.trim().toLowerCase());
  const row=(a:Row)=><div key={a.code} className='flex w-full min-w-0 min-h-11 items-center gap-2 border-t border-line px-1 py-2'>{tab!=='local'&&check([a],a.code+' '+a.name)}<span className='min-w-0 flex-1 break-words text-sm leading-snug'><span className='block font-mono text-xs text-brand'>{a.code}</span>{a.name}{a.local?' · Local':''}{!a.active?' · Retired':''}</span>{(!a.local||d.selection.locals.some(l=>l.code===a.code))&&<GlInfo code={a.code} name={a.name}/>}</div>;
  const changed=JSON.stringify(s)!==JSON.stringify(d.selection);
  const plus=(path:Partial<GlHierarchy>,label:string)=>d.canEdit&&tab!=='budget'?<button type='button' aria-label={label} title={label} onClick={()=>setAddPath(path)} className='gl-plus ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-brand'><Plus className='h-5 w-5'/></button>:null;
@@ -85,16 +72,21 @@ export default function FinOrgGl({tab,query=''}:{tab:Tab;query?:string}){
   <Card title={tab==='budget'?'Select budget GL accounts':tab==='local'?'Browse organization accounts':'Select MEMS GL accounts'}>
     <div className='gl-stage-0 gl-head flex items-center gap-2 rounded-xl pr-1'><div className='min-w-0 flex-1'>{tab==='local'?<p className='px-2 text-sm'>{eligible.length} accounts</p>:group(eligible,'All accounts','all')}</div>{plus({},'Add GL category or account')}</div>
     <div className='max-h-[60dvh] min-h-32 w-full min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-line p-1'>
-    {q.trim()?eligible.filter(matches).map(row):by(eligible,'classCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(cl=>{
-     const a=eligible.filter(x=>x.classCode===cl);
-     return <GlBranch key={cl} level={1} label={cl+' · '+(a[0].className||cl)} action={plus(pathOf(a[0],1),'Add GL subcategory or account under '+(a[0].className||cl))}>{tab!=='local'&&group(a,'All in '+(a[0].className||cl),cl)}{by(a,'categoryCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(cat=>{
-      const b=a.filter(x=>x.categoryCode===cat);
-      return <GlBranch key={cat} level={2} label={cat+' · '+(b[0].categoryName||cat)} action={plus(pathOf(b[0],2),'Add GL family or account under '+(b[0].categoryName||cat))}>{tab!=='local'&&group(b,'All in '+(b[0].categoryName||cat),cat)}{by(b,'groupCode').sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(g=>{
-       const c=b.filter(x=>x.groupCode===g);
-       return <GlBranch key={g} level={3} label={g+' · '+(c[0].groupName||g)} action={plus(pathOf(c[0],3),'Add GL account under '+(c[0].groupName||g))}>{tab!=='local'&&group(c,'All in '+(c[0].groupName||g),g)}{c.map(row)}</GlBranch>;
-      })}</GlBranch>;
-     })}</GlBranch>;
-    })}
+    <input type='search' className='mb-2 w-full rounded-xl border border-line bg-page p-3 text-sm' placeholder='Find a GL account directly' value={direct} onChange={e=>setDirect(e.target.value)}/>
+    <div className='mb-2 flex flex-wrap gap-1'><button type='button' className='text-sm text-brand' onClick={()=>{setNav([]);setDirect('')}}>All accounts</button>{nav.map((code,i)=><button type='button' key={i} className='text-sm text-brand' onClick={()=>{setNav(nav.slice(0,i+1));setDirect('')}}> / {code}</button>)}</div>
+    {!!nav.length&&<Button variant='secondary' onClick={()=>{setNav(nav.slice(0,-1));setDirect('')}}><ArrowLeft className='h-4 w-4'/> Previous level</Button>}
+    {q.trim()?eligible.filter(matches).map(row):(()=>{
+      const keys=['classCode','categoryCode','groupCode'] as const;
+      const names=['className','categoryName','groupName'] as const;
+      const scoped=eligible.filter(a=>nav.every((code,i)=>a[keys[i]]===code));
+      const depth=nav.length;
+      if(depth===3)return <>{tab!=='local'&&group(scoped,'All in family','family')}{scoped.map(row)}</>;
+      const key=keys[depth],name=names[depth];
+      return by(scoped,key).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(code=>{
+        const items=scoped.filter(a=>a[key]===code),label=items[0][name]||code;
+        return <div key={code} className='mt-2 flex min-h-14 items-center gap-2 rounded-xl border border-line bg-panel p-3'>{tab!=='local'&&check(items,label)}<button type='button' className='flex min-w-0 flex-1 items-center gap-2 text-left' onClick={()=>setNav([...nav,code])}><span className='min-w-0 flex-1'><span className='block text-xs text-brand'>{code} · {['Category','Subcategory','Family'][depth]}</span><span className='block text-sm font-medium'>{label}</span><span className='block text-xs text-muted'>{items.filter(selected).length}/{items.length}</span></span><ChevronRight className='h-4 w-4 shrink-0'/></button>{plus(pathOf(items[0],depth+1),'Add under '+label)}</div>;
+      });
+    })()}
     </div>
   </Card>
   {d.canEdit&&<div className='sticky bottom-0 flex gap-2 rounded-xl border border-line bg-panel p-3'><Button variant='secondary' disabled={!changed} onClick={()=>setDraft(d.selection)}>Discard changes</Button><Button disabled={!changed} onClick={save}>Save for approval</Button></div>}
