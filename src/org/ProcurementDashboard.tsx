@@ -106,7 +106,7 @@ function Records({ drill, filters, currency }: { drill: Drill; filters: { nodeId
         <DashboardPanel title={`${drill.title}${data ? ` (${data.count})` : ''}`}>
             {loading && !data && <Spinner />}
             {error && <Alert tone='error'>{error}</Alert>}
-            {data && <RichTable id={`prc.dash.${drill.dataset}`} columns={cols} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => goto(drill.dataset, r.id)} empty='Nothing matches.' fileName={`procurement-${drill.dataset}`} height='h-[28rem]' rowClassName={(r) => (r.overdue ? 'bg-red-500/10' : '')} />}
+            {data && <RichTable mobileRecordFields={['number','title','status','vendor','value','cc','age']} id={`prc.dash.${drill.dataset}`} columns={cols} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => goto(drill.dataset, r.id)} empty='Nothing matches.' fileName={`procurement-${drill.dataset}`} height='h-[28rem]' rowClassName={(r) => (r.overdue ? 'bg-red-500/10' : '')} />}
         </DashboardPanel>
     );
 }
