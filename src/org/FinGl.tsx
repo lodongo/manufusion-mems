@@ -64,9 +64,12 @@ const COLS: Array<Column<Acc>> = [
 
 function Chart({le}:{le:Entity}){
  const {data,error,loading}=useLoad(()=>callBackend<ChartData>(`${FIN_API}/chart/list`,{leId:le.id}),[le.id]);
+ const [nav,setNav]=useState<string[]>([]),[q,setQ]=useState('');
  if(loading&&!data)return <Spinner/>;
  if(error||!data)return <Alert tone='error'>{error||'Could not load chart.'}</Alert>;
- return <RichTable mobileRecordFields={['code','name','st','stmt','bal','post']} id='fin.chart' title={`Inherited organization chart · FY ${data.fy}`} columns={COLS} rows={data.accounts} rowKey={a=>a.code} onRowClick={a=>go(`fin_gl/account/${encodeURIComponent(a.code)}`)} empty='No adopted accounts.' fileName={`chart-of-accounts-${le.code}`} height='h-[calc(100dvh-22rem)]'/>;
+ const keys=['className','categoryName','groupName'] as const;
+ const scoped=data.accounts.filter(a=>q.trim()?[a.code,a.name,a.className,a.categoryName,a.groupName].join(' ').toLowerCase().includes(q.trim().toLowerCase()):nav.every((v,i)=>a[keys[i]]===v));
+ return <div className='space-y-3'><Card title='Entity chart of accounts'><input type='search' className='w-full rounded-xl border border-line bg-page p-3 text-sm' placeholder='Find a GL account directly' value={q} onChange={e=>setQ(e.target.value)}/><div className='flex flex-wrap gap-1'><button type='button' className='text-sm text-brand' onClick={()=>{setNav([]);setQ('')}}>All accounts</button>{nav.map((v,i)=><button type='button' key={i} className='text-sm text-brand' onClick={()=>{setNav(nav.slice(0,i+1));setQ('')}}> / {v||'Unclassified'}</button>)}</div>{!!nav.length&&<Button variant='secondary' onClick={()=>{setNav(nav.slice(0,-1));setQ('')}}><ArrowLeft className='h-4 w-4'/> Previous level</Button>}</Card>{!q.trim()&&nav.length<3?Array.from(new Set(scoped.map(a=>a[keys[nav.length]]))).sort().map(v=><button type='button' key={v} onClick={()=>setNav([...nav,v])} className='flex min-h-14 w-full items-center gap-2 rounded-xl border border-line bg-panel p-3 text-left'><span className='min-w-0 flex-1'><span className='block text-xs text-brand'>{['Category','Subcategory','Family'][nav.length]}</span><span className='block text-sm font-medium'>{v||'Unclassified'}</span><span className='block text-xs text-muted'>{scoped.filter(a=>a[keys[nav.length]]===v).length} accounts</span></span><ChevronRight className='h-4 w-4'/></button>):<RichTable mobileRecordFields={['code','name','st','stmt','bal','post']} id='fin.chart' title={`Inherited organization chart · FY ${data.fy}`} columns={COLS} rows={scoped} rowKey={a=>a.code} onRowClick={a=>go(`fin_gl/account/${encodeURIComponent(a.code)}`)} empty='No adopted accounts.' fileName={`chart-of-accounts-${le.code}`} height='h-[calc(100dvh-22rem)]'/>}</div>;
 }
 
 interface AccountData {
@@ -331,6 +334,6 @@ export default function FinGl({ tab, code }: { tab?: string; code?: string }) {
     const onNav=(v:Tab)=>go(v==='adoption'?'fin_gl':`fin_gl/${v}`);
     if(t==='adoption'||t==='local'||t==='budget'||t==='cost_centers'||t==='browse')return <Frame compactNav title='GL Accounts' onBack={()=>go('module/FIN')} nav={nav} navValue={t==='browse'?'adoption':t} onNav={onNav} search={t==='cost_centers'?undefined:{value:glQuery,onChange:setGlQuery,label:'Search GL accounts',placeholder:'Search code, name or category'}}>{t==='cost_centers'?<FinCostCenterGl/>:<FinOrgGl tab={t==='browse'?'adoption':t} query={glQuery}/>}</Frame>;
     return <FinScreen compactNav title={account?`GL account ${account}`:'GL Accounts'} subtitle={account?'All parameters, status and movements':undefined} onBack={()=>account?window.history.back():go('module/FIN')} entityState={ent} nav={account?undefined:nav} navValue={t==='account'?undefined:t} onNav={onNav}>
-       {le=>account?<AccountView le={le} code={account}/>:t==='mapping'?<Mapping key={le.id+':'+(code??'')} le={le} focusRole={code}/>:t==='transactions'?<FinGlTransactions le={le}/>:<Chart le={le}/>}
+       {le=>account?<AccountView le={le} code={account}/>:t==='mapping'?<Mapping key={le.id+':'+(code??'')} le={le} focusRole={code}/>:t==='transactions'?<FinGlTransactions le={le}/>:<Chart key={le.id} le={le}/>}
     </FinScreen>;
 }
