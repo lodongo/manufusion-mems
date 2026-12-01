@@ -1,5 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
-import {useWorkspaceHeight} from '../components/useWorkspaceLayout';
+import { useMemo, useState } from 'react';
 import { Check, RefreshCw } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert } from '../components/ui';
@@ -153,8 +152,6 @@ const COLUMNS = (selectedCurrency: string, rates: Record<string, number>, mixedL
 ];
 
 export default function InventoryOnHand() {
-    const frame=useRef<HTMLDivElement>(null);
-    const height=useWorkspaceHeight(frame);
     const { data, loading, error, reload } = useLoad(() => callBackend<{ items: Item[]; warehouses: Warehouse[]; currencies: Array<{code:string;rate:number}> }>('/api/org/inventory/on-hand'));
     const [warehouse, setWarehouse] = useState('all');
     const [displayCurrency, setDisplayCurrency] = useState('');
@@ -189,7 +186,7 @@ export default function InventoryOnHand() {
     const row = 'flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-sm hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 disabled:opacity-40';
 
     return (
-        <div ref={frame} style={height?{height}:undefined} className='flex h-[calc(100dvh-7rem)] min-w-0 min-h-0 flex-col'>
+        <div className='flex h-[calc(100dvh-7rem)] min-w-0 min-h-0 flex-col'>
             {loading && <Spinner />}
             {!loading && error && (
                 <div className='space-y-3'>
