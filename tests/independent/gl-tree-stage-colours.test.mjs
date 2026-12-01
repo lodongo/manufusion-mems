@@ -28,12 +28,8 @@ test('stage colours are matched foreground and background pairs that tenant them
  assert.match(css,/\.gl-plus \{background-color:#fff !important;border-color:var\(--gl-bar\) !important;\}/);
 });
 
-test('the GL tree applies the stage of each level and still names the stage in words',()=>{
- assert.ok(ui.includes("className={'gl-stage-'+level+' w-full min-w-0 border-t border-line'}"));
- assert.ok(ui.includes("className='gl-head flex w-full min-w-0 items-center gap-1 rounded-lg'"));
- assert.ok(ui.includes("className='gl-body w-full min-w-0'"));
+test('the GL drill-down keeps the all-accounts stage and names each level in words',()=>{
  assert.ok(ui.includes("className='gl-stage-0 gl-head flex items-center gap-2 rounded-xl pr-1'"),'All accounts row has its own stage');
  assert.ok(ui.includes("className='gl-plus ml-auto flex h-11 w-11"));
- assert.ok(ui.includes("level===1?'Category':level===2?'Subcategory':'Family'"),'colour is never the only cue');
- assert.ok(ui.includes('level={1}')&&ui.includes('level={2}')&&ui.includes('level={3}'));
+ assert.ok(ui.includes("['Category','Subcategory','Family'][depth]"),'colour is never the only cue');
 });

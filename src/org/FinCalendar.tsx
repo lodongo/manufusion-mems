@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {eligiblePeriodNumbers,type BulkPeriodAction} from '../../backend/calendarPeriodSelection';
+import {closeThrough} from '../../backend/periodCloseChain';
 import {calendarYearDisplayStatus,calendarBudgetDisplay,budgetPeriodEnabled} from '../../backend/calendarYearControls';
 import { CalendarCheck, ChevronRight, ClipboardCheck, Ellipsis, Coins, Lock, Plus, RefreshCw, Table2 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -40,7 +41,9 @@ interface YearRow {
     mismatch?:string;ruleId?:string;ruleVersion?:number;budgetEnabled?:boolean;budgetHistory?:Array<{at:string;byName:string;no:number;enabled:boolean;reason:string}>;
     periods: PeriodRow[];
 }
-type CloseReadiness={ready:boolean;periods:Array<{no:number;name:string;problems:string[];deferred?:boolean}>};
+type CloseRoutineRow={code:string;label:string;status:'done'|'resolved'|'failed';detail:string};
+type CloseAdjustment={total:number;lines:Array<{ccId:string;ccCode:string;glCode:string;amount:number}>};
+type CloseReadiness={ready:boolean;adjustmentTotal?:number;periods:Array<{no:number;name:string;problems:string[];deferred?:boolean;routines?:CloseRoutineRow[];adjustment?:CloseAdjustment|null}>};
 type StatusResult={id?:string;ok?:boolean;ready?:boolean;periods?:CloseReadiness['periods']};
 interface CalData {
     settings: unknown;
@@ -69,6 +72,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     const [manage,setManage]=useState(false);
     const [mode,setMode]=useState<BulkPeriodAction>(()=>can.close_run&&y.periods.some(p=>['open','closing'].includes(p.status))?'closed':can.calendar_manage?'open':'closed');
     const [review,setReview]=useState<CloseReadiness|null>(null),[checking,setChecking]=useState(false);
+    const [autoResolve,setAutoResolve]=useState(true);
     const [preview, setPreview] = useState<null | { start: string; end: string; label: string; weeks: number | null; calendarType: string; calendarNote: string; periods: Array<{ no: number; name: string; start: string; end: string; weeks: number | null; special: boolean }> }>(null);
     const [err, setErr] = useState('');
     const [typeOk, setTypeOk] = useState(false);
@@ -79,9 +83,10 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
     const selected=pick.filter(no=>eligible.includes(no));
     const verb=mode==='open'?'Open':mode==='reopen'?'Reopen':mode==='closed'?'Close':'Lock';
     const changePick=(nos:number[])=>{setPick(nos);setReview(null);setErr('')};
-    const toggle=(no:number)=>changePick(selected.includes(no)?selected.filter(n=>n!==no):[...selected,no].sort((a,b)=>a-b));
-    const inspect=async()=>{setChecking(true);setReview(null);setErr('');try{setReview(await callBackend<NonNullable<typeof review>>(FIN_API+'/calendar/period/preview-status',{leId:le.id,fy:y.fy,nos:selected,to:mode}));}catch(e){setErr(errText(e))}finally{setChecking(false)}};
-    const submit=()=>confirm.ask({title:verb+' '+selected.length+' periods',message:'Selected periods: '+selected.map(no=>'P'+String(no).padStart(2,'0')).join(', ')+'. MEMS automatically runs the required reconciliation and trial balances for closure. MEMS stops at the first unresolved period so later periods are not reconciled against an incorrect opening balance. When all selected periods pass, one approval request applies the changes together.',confirmLabel:mode==='closed'?'Run checks & request approval':'Propose '+verb.toLowerCase(),reason:{label:'Reason',minLength:10}},async reason=>{setChecking(true);setErr('');try{const result=await callBackend<StatusResult>(FIN_API+'/calendar/period/status',{leId:le.id,fy:y.fy,nos:selected,to:mode,reason,returnReadiness:true});if(result.ready===false){setReview({ready:false,periods:result.periods??[]});return;}changePick([]);setManage(false);onDone('Proposed '+verb.toLowerCase()+' for approval.');}catch(e){setErr(errText(e));throw e;}finally{setChecking(false);}});
+    // Closing is consecutive: ticking a period selects every earlier period not yet closed; unticking drops later ones.
+    const toggle=(no:number)=>mode==='closed'?changePick(selected.includes(no)?selected.filter(n=>n<no):closeThrough(y.periods,no).filter(n=>eligible.includes(n))):changePick(selected.includes(no)?selected.filter(n=>n!==no):[...selected,no].sort((a,b)=>a-b));
+    const inspect=async()=>{setChecking(true);setReview(null);setErr('');try{setReview(await callBackend<NonNullable<typeof review>>(FIN_API+'/calendar/period/preview-status',{leId:le.id,fy:y.fy,nos:selected,to:mode,autoResolve}));}catch(e){setErr(errText(e))}finally{setChecking(false)}};
+    const submit=()=>confirm.ask({title:verb+' '+selected.length+' periods',message:'Selected periods: '+selected.map(no=>'P'+String(no).padStart(2,'0')).join(', ')+'. '+(mode==='closed'?'MEMS closes them in order and runs every routine automatically: starting balances carried forward from the previous closing balance, inventory reconciled at period end and the trial balance recorded.'+(autoResolve?' Inventory differences become one calculated adjustment per period, approved with the close under the chart of authority and posted on approval.':'')+' MEMS stops only at a problem it cannot resolve. One approval request then closes all selected periods.':'One approval request applies the changes together.'),confirmLabel:mode==='closed'?'Run checks & request approval':'Propose '+verb.toLowerCase(),reason:{label:'Reason',minLength:10}},async reason=>{setChecking(true);setErr('');try{const result=await callBackend<StatusResult>(FIN_API+'/calendar/period/status',{leId:le.id,fy:y.fy,nos:selected,to:mode,reason,returnReadiness:true,autoResolve});if(result.ready===false){setReview({ready:false,periods:result.periods??[]});return;}changePick([]);setManage(false);onDone('Proposed '+verb.toLowerCase()+' for approval.');}catch(e){setErr(errText(e));throw e;}finally{setChecking(false);}});
     if (y.status === 'draft')
         return (
             <Card title={`${y.label}: not initialised`} right={<CalendarStatus status='draft'/>}>
@@ -141,7 +146,9 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
                 <SelectField label='Period management action' value={mode} disabled={checking} onChange={e=>{setMode(e.target.value as BulkPeriodAction);changePick([])}}>{can.close_run&&<option value='closed'>Close periods</option>}{can.calendar_manage&&<option value='open'>Open eligible periods</option>}{can.close_run&&<><option value='reopen'>Reopen to Transitioning</option><option value='locked'>Lock closed periods</option></>}</SelectField>
                 <p className='text-sm text-ink'>{selected.length} selected · {eligible.length} eligible for {verb.toLowerCase()}</p>
                 <div className='flex flex-wrap gap-2'><Button variant='secondary' disabled={checking||!eligible.length} onClick={()=>changePick(eligible)}>Select all eligible</Button><Button variant='secondary' disabled={checking||!selected.length} onClick={()=>changePick([])}>Clear selection</Button></div>
-                <p className='text-xs text-muted'>Periods close in chronological order. MEMS runs closure routines automatically before requesting approval.</p>
+                {mode==='closed'&&eligible.length>0&&<SelectField label='Close consecutively through' value={selected.length?String(selected[selected.length-1]):''} disabled={checking} onChange={e=>changePick(e.target.value?closeThrough(y.periods,Number(e.target.value)).filter(n=>eligible.includes(n)):[])}><option value=''>Choose the last period to close</option>{eligible.map(no=><option key={no} value={no}>{y.periods.find(p=>p.no===no)?.name??'P'+no}</option>)}</SelectField>}
+                {mode==='closed'&&<label className='flex min-h-11 items-start gap-3 rounded-xl border border-line p-3 text-sm text-ink'><input type='checkbox' className='mt-0.5 h-5 w-5 accent-emerald-500' checked={autoResolve} disabled={checking} onChange={e=>{setAutoResolve(e.target.checked);setReview(null)}}/><span>Resolve routines automatically: carry starting balances forward and calculate inventory adjustments for approval with the close.</span></label>}
+                <p className='text-xs text-muted'>Periods close consecutively from the first period not yet closed. MEMS runs the closure routines automatically, then requests approval.</p>
             </div>}
             <ul className='divide-y divide-line overflow-hidden rounded-xl border border-line'>
                 {y.periods.map((p) => {
@@ -174,7 +181,7 @@ function YearCard({ le, y, active, can, onDone }: { le: Entity; y: YearRow; acti
                 </button>
             )}
             {err&&<Alert tone='error'>{err}</Alert>}
-            {review&&<div className='space-y-2 rounded-xl border border-line p-3'><p className='font-semibold text-sm text-ink'>Period readiness</p>{review.periods.some(p=>p.deferred)&&<Alert tone='info'>Resolve the first outstanding period and retry the same selection. {review.periods.filter(p=>p.deferred).length} later period(s) are deferred, not failed. No duplicate adjustment is needed merely because a difference carries forward.</Alert>}{review.periods.filter(p=>!p.deferred).map(p=><div key={p.no} className={p.problems.length?'mems-warning rounded-lg p-2 text-sm':'rounded-lg border border-line p-2 text-sm text-ink'}><p className='font-medium'>{p.name} · {p.problems.length?'Action required':'Ready'}</p>{p.problems.map((problem,i)=><p key={i} className='mt-1'>{problem}</p>)}{p.problems.length>0&&<button type='button' className='min-h-11 text-ink underline' onClick={()=>go('fin_calendar/'+y.fy+'/'+p.no)}>Open period checks →</button>}</div>)}</div>}
+            {review&&<div className='max-h-[60vh] space-y-2 overflow-y-auto overscroll-contain rounded-xl border border-line p-3'><p className='font-semibold text-sm text-ink'>Period readiness{review.adjustmentTotal?' · adjustments '+fmt(review.adjustmentTotal):''}</p>{review.periods.some(p=>p.deferred)&&<Alert tone='info'>MEMS stopped at a problem it cannot resolve automatically. Resolve it and run the same selection again; {review.periods.filter(p=>p.deferred).length} later period(s) are waiting, not failed.</Alert>}{review.periods.filter(p=>!p.deferred).map(p=><div key={p.no} className={p.problems.length?'mems-warning rounded-lg p-2 text-sm':'rounded-lg border border-line p-2 text-sm text-ink'}><p className='font-medium'>{p.name} · {p.problems.length?'Action required':p.adjustment?'Ready with adjustment':'Ready'}</p>{(p.routines??[]).map(r=><p key={r.code} className='mt-1 flex items-start gap-2'><span aria-hidden className={'mt-0.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full '+(r.status==='failed'?'bg-red-500':r.status==='resolved'?'bg-amber-500':'bg-emerald-500')}/><span><span className='font-medium'>{r.label}</span>: {r.detail}</span></p>)}{p.adjustment&&<div className='mt-1 rounded-lg border border-line p-2'><p className='text-xs font-semibold'>Adjustment posted on approval · {fmt(p.adjustment.total)}</p>{p.adjustment.lines.map(l=><p key={l.ccId+l.glCode} className='font-mono text-[11px]'>{l.ccCode} · {l.glCode} · {l.amount>0?'+':''}{fmt(l.amount)}</p>)}</div>}{p.problems.map((problem,i)=><p key={i} className='mt-1'>{problem}</p>)}{p.problems.length>0&&<button type='button' className='min-h-11 text-ink underline' onClick={()=>go('fin_calendar/'+y.fy+'/'+p.no)}>Open period checks →</button>}</div>)}</div>}
             {manage&&permitted&&selected.length>0&&<div className='flex flex-wrap gap-2 rounded-xl border border-line bg-panel p-3'><Button variant='secondary' disabled={checking} onClick={inspect}>{checking?'Checking…':'Check readiness (optional)'}</Button><Button disabled={checking} onClick={submit}><CalendarCheck className='h-4 w-4'/> {checking?'Checking…':mode==='closed'?'Close '+selected.length+' periods':'Propose '+verb.toLowerCase()+' '+selected.length+' periods'}</Button></div>}
             {confirm.sheet}
         </Card>
@@ -452,7 +459,7 @@ function PeriodView({ le, fy, no, tab, onTab }: { le: Entity; fy: number; no: nu
                     <div className='flex flex-wrap gap-2'>
                         {p.status === 'open' && <Button variant='secondary' onClick={() => act('closing', 'Start period-end work', 'Routine postings stop; approved period-end corrections can still be posted.')}>Start period-end</Button>}
                         
-                        {work && <Button onClick={() => act('closed', 'Propose closing the period', 'MEMS runs and records the trial balance and inventory reconciliation automatically. If the checklist passes, the request goes to Finance approval; otherwise exceptions must be resolved.')}>Propose close</Button>}
+                        {work && <Button onClick={() => act('closed', 'Propose closing the period', 'MEMS carries the starting balances forward, reconciles inventory and records the trial balance automatically. Inventory differences become a calculated adjustment approved with the close. Earlier periods not yet closed must be closed first or together.')}>Propose close</Button>}
                         {p.status === 'closed' && <Button variant='danger' onClick={() => act('locked', 'Propose locking the period', 'A locked period can never be reopened. Earlier periods must be locked first; the last period of the year needs the year-end close.')}>Propose lock</Button>}
                         
                     </div>

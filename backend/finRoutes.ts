@@ -9,6 +9,7 @@ import {ruleLibrary,updateRule,calendarConfig} from './calendarRules';
 import {sameCalendarPeriods,budgetPeriodEnabled,budgetYearEnabled} from './calendarYearControls';
 import {laterClosedPeriods,normalizedPeriodSelection,reopensClosedPeriod,sequentialCloseReadiness} from './calendarPeriodSelection';
 import {memoized,newRequestMemo,type RequestMemo} from './requestMemo';
+import {chainAdjustments,consecutiveCloseProblem,type PeriodDiffs} from './periodCloseChain';
 import {financeLocalDate,requestedPeriodStatus} from './calendarLifecycle';
 import {advanceFinancePeriods} from './finCore';
 import {forceDeletableCalendarRecord,calendarDependencyFingerprint,forceDeleteYearReview} from './calendarResetDependencies';
@@ -75,6 +76,7 @@ import {
     systemAccounts,
     today,
     unitsOf,
+    round2,
     visibleEntities,
     withLock,
     yearsOf,
@@ -158,7 +160,7 @@ function periodPermission(y: Year, nos: number[], to: string): string {
 }
 
 /** Checks one change of period status; returns the reasons it cannot happen. */
-async function periodProblems(orgId: string, leId: string, years: Year[], fy: number, nos: number[], to: string, byPeriod?:Record<number,string[]>, memo?: RequestMemo): Promise<string[]> {
+async function periodProblems(orgId: string, leId: string, years: Year[], fy: number, nos: number[], to: string, byPeriod?:Record<number,string[]>, memo?: RequestMemo, autoResolve=false): Promise<string[]> {
     const y = years.find((x) => x.fy === fy);
     if (!y || y.status === 'draft') return ['The financial year is not initialised.'];
     const out: string[] = [];
@@ -194,7 +196,8 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
             const recon = runs.filter((r) => str(r.data.kind) === 'inventory').sort((a, b) => str(b.data.at).localeCompare(str(a.data.at)))[0];
             if (!recon) out.push(`${p.name}: Inventory reconciliation has not been recorded by close preparation.`);
             else if(laterStock&&recon.data.valuationBasis!=='period_end_reconstructed')out.push(p.name+': refresh period-end stock valuation through close preparation.');
-            else if (recon.data.clean !== true && str(recon.data.status) !== 'adjusted') {
+            // With automatic resolution the differences become an adjustment approved with the close itself.
+            else if (!autoResolve && recon.data.clean !== true && str(recon.data.status) !== 'adjusted') {
                 const lines=objs(recon.data.lines).filter(l=>Number(l.diff)!==0);
                 const gross=lines.reduce((sum,l)=>sum+Math.abs(Number(l.diff)||0),0);
                 const detail=lines.slice(0,3).map(l=>`${str(l.ccCode)||str(l.ccId)} / ${str(l.glCode)}: ledger ${Number(l.ledger)}, stock ${Number(l.stock)}, difference ${Number(l.diff)}`).join('; ');
@@ -224,7 +227,32 @@ async function periodProblems(orgId: string, leId: string, years: Year[], fy: nu
     return out;
 }
 
-async function applyPeriods(ctx: OrgContext, leId: string, fy: number, nos: number[], to: string, reqId: string) {
+/**
+ * Consecutive close: runs the close routines period by period (starting balances, inventory reconciliation, trial
+ * balance) and, with automatic resolution, turns inventory differences into the adjustment each period needs once the
+ * earlier ones are posted. Stops at the first period with a problem that cannot be resolved automatically.
+ */
+async function closeChain(ctx:OrgContext,leId:string,y:Year,fy:number,nos:number[],memo:RequestMemo,autoResolve:boolean){
+    const ledger=await import('./finLedger');
+    const detail:import('./finLedger').CloseDetail={};
+    const diffs:PeriodDiffs[]=[];
+    const result=await sequentialCloseReadiness(nos,async(no,prefix)=>{
+        const routines=await ledger.preparePeriodCloseRoutines(ctx,leId,fy,[no],memo,detail);
+        diffs.push({no,lines:detail[no]?.diffs??[]});
+        const issues=await periodProblems(ctx.orgId,leId,await yearsOf(ctx.orgId,leId),fy,prefix,'closed',undefined,memo,autoResolve);
+        return [...(routines[no]??[]),...issues];
+    });
+    const adjustments=autoResolve?chainAdjustments(diffs):[];
+    const units=await unitsOf(ctx.orgId);
+    const periods=result.periods.map(p=>{
+        const a=adjustments.find(x=>x.no===p.no);
+        return {...p,name:y.periods.find(x=>x.no===p.no)?.name??'Period '+p.no,routines:detail[p.no]?.routines??[],
+            adjustment:a&&a.lines.length?{total:a.totalC/100,lines:a.lines.map(l=>({ccId:l.ccId,ccCode:units.get(l.ccId)?.code??l.ccId,glCode:l.glCode,amount:l.diffC/100}))}:null};
+    });
+    return {ready:result.ready,periods,adjustments:adjustments.filter(a=>a.lines.length).map(a=>({no:a.no,totalC:a.totalC,lines:a.lines.map(l=>({...l,ccCode:units.get(l.ccId)?.code??l.ccId}))}))};
+}
+
+export async function applyPeriods(ctx: OrgContext, leId: string, fy: number, nos: number[], to: string, reqId: string) {
     const years = await yearsOf(ctx.orgId, leId);
     const problems = await periodProblems(ctx.orgId, leId, years, fy, nos, to);
     if (problems.length) throw new HttpError(409, problems.join(' '));
@@ -420,7 +448,16 @@ for (const [type, label, perm] of [
         approvePerm: perm,
         apply: async (ctx, req, id) => {
             const p = o(req.payload);
-            return applyPeriods(ctx, str(req.leId), Number(p.fy), (Array.isArray(p.nos) ? (p.nos as unknown[]) : []).map(Number), str(p.to), id);
+            const nos=(Array.isArray(p.nos) ? (p.nos as unknown[]) : []).map(Number);
+            if(type==='period.close'&&str(p.to)==='closed'){
+                // Refresh the close routines at approval so evidence is current; the approval authorizes them.
+                const ledger=await import('./finLedger');
+                for(const no of [...nos].sort((a,b)=>a-b)){
+                    const failures=await ledger.preparePeriodCloseRoutines(ctx,str(req.leId),Number(p.fy),[no],newRequestMemo(),undefined,true);
+                    if(failures[no]?.length)throw new HttpError(409,'P'+String(no).padStart(2,'0')+': '+failures[no].join(' '));
+                }
+            }
+            return applyPeriods(ctx, str(req.leId), Number(p.fy), nos, str(p.to), id);
         },
     });
 }
@@ -837,7 +874,7 @@ export const finRoutes = {
             const e = await env(ctx, ctx.body.leId);
             needView(ctx, e);
             await advanceFinancePeriods(ctx.orgId,e.le.id);
-            const [ent, years, pending] = await Promise.all([entityOf(ctx.orgId, e.le.id), yearsOf(ctx.orgId, e.le.id), pendingFor(ctx, e.le.id, ['year.init', 'period.open', 'period.reopen', 'period.close', 'recon.post', 'realloc.post', 'yearend.close','calendar.budget'])]);
+            const [ent, years, pending] = await Promise.all([entityOf(ctx.orgId, e.le.id), yearsOf(ctx.orgId, e.le.id), pendingFor(ctx, e.le.id, ['year.init', 'period.open', 'period.reopen', 'period.close', 'period.closerun', 'recon.post', 'realloc.post', 'yearend.close','calendar.budget'])]);
             const now = periodAt(years, financeLocalDate(new Date(),ent.settings?.timeZone));
             const cy = new Date().getUTCFullYear();
             const have = new Set(years.map((y) => y.fy));
@@ -979,13 +1016,10 @@ export const finRoutes = {
         need(ctx,e,periodPermission(y,nos,to),'Reviewing period status changes');
         const memo=newRequestMemo();
         if(to==='closed'){
-            const ledger=await import('./finLedger');
-            const result=await sequentialCloseReadiness(nos,async(no,prefix)=>{
-                const routines=await ledger.preparePeriodCloseRoutines(ctx,e.le.id,fy,[no],memo);
-                const issues=await periodProblems(ctx.orgId,e.le.id,await yearsOf(ctx.orgId,e.le.id),fy,prefix,to,undefined,memo);
-                return [...(routines[no]??[]),...issues];
-            });
-            return {...result,periods:result.periods.map(p=>({...p,name:y.periods.find(x=>x.no===p.no)?.name??'Period '+p.no}))};
+            const order=consecutiveCloseProblem(y.periods,nos);
+            if(order)throw new HttpError(409,order);
+            const chain=await closeChain(ctx,e.le.id,y,fy,nos,memo,ctx.body.autoResolve!==false);
+            return {ready:chain.ready,periods:chain.periods,adjustmentTotal:chain.adjustments.reduce((t,a)=>t+a.totalC,0)/100};
         }
         const byPeriod:Record<number,string[]>={};
         const problems=await periodProblems(ctx.orgId,e.le.id,years,fy,nos,to,byPeriod,memo);
@@ -1022,22 +1056,25 @@ export const finRoutes = {
             const reason = reasonOf(ctx.body);
             const byPeriod:Record<number,string[]>={};
             const memo=newRequestMemo();
-            const ledger=to==='closed'?await import('./finLedger'):null;
-            const readiness=ledger?await sequentialCloseReadiness(nos,async(no,prefix)=>{
-                const routines=await ledger.preparePeriodCloseRoutines(ctx,e.le.id,fy,[no],memo);
-                const issues=await periodProblems(ctx.orgId,e.le.id,await yearsOf(ctx.orgId,e.le.id),fy,prefix,to,undefined,memo);
-                return [...(routines[no]??[]),...issues];
-            }):null;
-            const problems=readiness?readiness.periods.flatMap(p=>p.problems):await periodProblems(ctx.orgId,e.le.id,years,fy,nos,to,byPeriod,memo);
+            const autoResolve=ctx.body.autoResolve!==false;
+            if(to==='closed'){const order=consecutiveCloseProblem(y.periods,nos);if(order)throw new HttpError(409,order);}
+            const chain=to==='closed'?await closeChain(ctx,e.le.id,y,fy,nos,memo,autoResolve):null;
+            const problems=chain?chain.periods.flatMap(p=>p.problems):await periodProblems(ctx.orgId,e.le.id,years,fy,nos,to,byPeriod,memo);
             if (problems.length) {
-                const rows=readiness?.periods??nos.map(no=>({no,problems:byPeriod[no]??[]}));
-                if(ctx.body.returnReadiness===true)return {ready:false,periods:rows.map(p=>({...p,name:y.periods.find(x=>x.no===p.no)?.name??'Period '+p.no}))};
+                const rows=chain?.periods??nos.map(no=>({no,problems:byPeriod[no]??[],name:y.periods.find(x=>x.no===no)?.name??'Period '+no}));
+                if(ctx.body.returnReadiness===true)return {ready:false,periods:rows};
                 throw new HttpError(409, problems.join(' '));
             }
             // Revalidate the full selection against fresh records before creating an approval.
             if(to==='closed'){
-                const finalProblems=await periodProblems(ctx.orgId,e.le.id,await yearsOf(ctx.orgId,e.le.id),fy,nos,to,undefined,memo);
+                const finalProblems=await periodProblems(ctx.orgId,e.le.id,await yearsOf(ctx.orgId,e.le.id),fy,nos,to,undefined,memo,autoResolve);
                 if(finalProblems.length)throw new HttpError(409,finalProblems.join(' '));
+            }
+            if(chain&&chain.adjustments.length){
+                const names=nos.map(n=>y.periods.find(p=>p.no===n)?.name??String(n));
+                const amount=round2(chain.adjustments.reduce((t,a)=>t+a.totalC,0)/100);
+                const summary=chain.adjustments.map(a=>'P'+String(a.no).padStart(2,'0')+': '+a.lines.map(l=>`${l.ccCode} ${l.glCode} ${l.diffC>0?'increase':'decrease'} ${(Math.abs(l.diffC)/100).toFixed(2)}`).join(', ')).join('; ');
+                return createRequest(ctx,{leId:e.le.id,type:'period.closerun',title:`${e.le.code} ${y.label}: close ${names.join(', ')} with inventory adjustments ${amount}`,summary:`Routines run: starting balances carried forward, inventory reconciled, trial balance recorded. Adjustments on approval: ${summary}`,payload:{fy,nos,to:'closed',adjustments:chain.adjustments.map(a=>({no:a.no,total:a.totalC/100,lines:a.lines.map(l=>({ccId:l.ccId,ccCode:l.ccCode,glCode:l.glCode,diffC:l.diffC}))}))} as unknown as Obj,reason,amount,scopeKey:`period_${e.le.id}_${fy}`});
             }
             const names = nos.map((n) => y.periods.find((p) => p.no === n)?.name ?? String(n));
             return createRequest(ctx, { leId: e.le.id, type: reopening ? 'period.reopen' : to === 'open' ? 'period.open' : 'period.close', title: `${e.le.code} ${y.label}: ${to === 'reopen' ? 'reopen to Transitioning' : to === 'open' ? 'open' : to === 'closed' ? 'close' : 'lock'} ${names.join(', ')}`, summary: `${names.join(', ')} to ${to==='reopen'?'Transitioning':PERIOD_STATUS[to]}.`, payload: { fy, nos, to }, reason, scopeKey: `period_${e.le.id}_${fy}` });
