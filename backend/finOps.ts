@@ -49,6 +49,7 @@ import {OPENING_STOCK_BATCH_LIMIT,openingStockValue,openingStockBatchWrites} fro
 import { standardCostContext } from './materialStandardCost';
 import {migrationQuantities,migrationKey,openingEligibility,openingBatch} from './openingBalanceManagement';
 import { mroFinancialContext, originalMroIssueAccounts } from './mroGlDetermination';
+import {externalCostNature} from './maintenanceExternalProcurement';
 
 // ---------------------------------------------------------------------------
 // Operational events that post to the journal of a legal entity:
@@ -253,7 +254,7 @@ async function maintenanceServiceProvenance(orgId:string,poLine:Obj,amount:numbe
         purchaseOrderLineNo:Number(poLine.no),requirementId:reqId,requirementLineNo:lineNo,
         workOrderId:woId,taskId,maintenanceTypeCode:strategy?.maintenanceTypeCode||'',
         maintenanceTypeSource:strategy?.source||'UNCLASSIFIED',
-        costNatureCode:'EXTERNAL_SERVICE',expenseGlCode:str(poLine.glCode),
+        costNatureCode:externalCostNature(str(reference.resourceKind)),expenseGlCode:str(poLine.glCode),
         amount,classificationAsOf:'SERVICE_ACCEPTANCE'
     };
 }

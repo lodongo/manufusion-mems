@@ -1034,7 +1034,7 @@ export default function MntWorkOrder({ code }: { code: string }) {
                                         </section>
                                     );
                                 })}
-                                {task.externalResource?.type&&<section className="rounded-xl border border-line p-3 space-y-2"><h3 className="font-semibold">External specialist support</h3><p className="text-sm">{task.externalResource.persons} people · {task.externalResource.hours??'—'} hours per person</p><p className="text-sm text-soft">{task.externalResource.notes}</p>{task.externalResource.skillRequirements?.map((r:MntData)=><p key={r.skillCode} className="text-sm">{r.skillLabel||r.skillCode} · {r.level}</p>)}<p className="text-xs text-soft">Confirm provider, availability and booking evidence in the Planning Readiness Checklist.</p></section>}{!task.services?.length&&!task.externalResource?.type && <p>No external services for this task.</p>}
+                                {task.externalResource?.type&&<section className="rounded-xl border border-line p-3 space-y-2"><h3 className="font-semibold">External specialist support</h3><p className="text-sm">{task.externalResource.persons} people · {task.externalResource.hours??'—'} hours per person</p><p className="text-sm text-soft">{task.externalResource.notes}</p>{task.externalResource.skillRequirements?.map((r:MntData)=><p key={r.skillCode} className="text-sm">{r.skillLabel||r.skillCode} · {r.level}</p>)}<p className="text-xs text-soft">Bought at planning: raise the purchase requirement, link the approved order, then confirm availability in the Planning Readiness Checklist.</p></section>}{!task.services?.length&&!task.externalResource?.type && <p>No external services for this task.</p>}
                             </div>
                         )}
                         {tab === 'Personnel' && (
@@ -1059,7 +1059,7 @@ export default function MntWorkOrder({ code }: { code: string }) {
                                     )}
                             </div>
                         )}
-                        {(tab==='Tools'||tab==='Equipment')&&<MntResourceBooking key={task.id+':'+tab} code={code} kind={tab} task={task as any} planning={planning} canPlan={!!can.plan&&!execution.startedAt&&['planning','plan_ready','released','scheduled','in_progress'].includes(wo.status)} onRun={run}/>}
+                        {(tab==='Tools'||tab==='Equipment')&&<MntResourceBooking key={task.id+':'+tab} code={code} kind={tab} task={task as any} planning={planning} canPlan={!!can.plan&&!execution.startedAt&&['planning','plan_ready','released','scheduled','in_progress'].includes(wo.status)} onRun={run} onRefresh={reload}/>}
                         {tab === 'Execution' && (
                             <div className="space-y-4">
                                 {!retrospective&&<MntPersonalTime key={wo.code+':'+task.id} woCode={wo.code} taskId={task.id}/>}
