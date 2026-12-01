@@ -243,6 +243,7 @@ function AssetList({ approvals }: { approvals: boolean }) {
         <div>
             <p className='mb-2 text-xs text-slate-500'>{data.scope === 'all' ? 'Showing the whole organization.' : 'Showing only assets inside your assigned scope.'}</p>
             <RichTable
+                mobileRecordFields={['tag','name','status','location','class','completeness']}
                 id={approvals ? 'assets.approvals' : 'assets.register'}
                 title={approvals ? 'Awaiting approval' : 'Asset register'}
                 fileName={approvals ? 'MEMS_assets_awaiting_approval' : 'MEMS_asset_register'}
