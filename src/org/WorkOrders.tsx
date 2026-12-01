@@ -8,7 +8,8 @@ import { Alert, Field, SelectField } from '../components/ui';
 import MntTaskAssessment from './MntTaskAssessment';
 import MntWorkOrder from './MntWorkOrder';
 import { PlanningWindows, ReadinessReport } from './MntReadinessBoard';
-import { Segmented } from '../components/screen';
+import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
+import {Screen} from '../components/screen';
 import RichTable, { type Column } from '../components/RichTable';
 import { restoredTableTab } from '../lib/tableTabs';
 import { Badge, Button, Card, Spinner, TextArea, useLoad } from '../admin/kit';
@@ -232,8 +233,7 @@ function OrderList({ setup }: { setup: MntSetup }) {
         ['all', 'All'],
     ];
     return (
-        <div className='space-y-3'>
-            <Segmented label='Work order views' value={tab} onChange={setTab} options={tabs.map(([value, label]) => ({ value, label }))} />
+        <Screen title='Work orders' bodyClassName={listTab?'flex flex-col':''} toolbar={<WorkspaceViewPicker label='Work order views' value={tab} onChange={setTab} options={tabs.map(([value,label])=>({value,label}))}/>} >
             {tab === 'readiness' && <ReadinessReport />}
             {tab === 'windows' && <PlanningWindows />}
             {!!data?.legacyAssessmentCount&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders/legacy_assessments')}>Legacy assessments ({data.legacyAssessmentCount})</Button>}
@@ -245,18 +245,19 @@ function OrderList({ setup }: { setup: MntSetup }) {
                 <RichTable
                     id={`mnt.wo.${tab}`}
                     tabKey={tab}
-                    title='Work orders'
+                    title={tabs.find(([value])=>value===tab)?.[1]??'Work orders'}
+                    mobileRecordFields={['code','title','status','waitingFor','asset','priority']}
                     fileName={`work_orders_${tab}`}
                     columns={columns}
                     rows={data?.rows ?? []}
                     rowKey={(r) => r.code}
                     onRowClick={(r) => navigate(`organization_admin/work_orders/${r.code}`)}
                     empty={tab==='assessment'?'No work orders awaiting assessment or assessment approval.':'No work orders here.'}
-                    height='h-[calc(100dvh-12rem)]'
+                    height='flex-1 min-h-[16rem]'
 
                 />
             )}
-        </div>
+        </Screen>
     );
 }
 
