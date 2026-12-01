@@ -1,3 +1,4 @@
+import {ArrowLeft,ChevronRight} from 'lucide-react';
 import {useEffect,useMemo,useState} from 'react';
 import {callBackend} from '../lib/backend';
 import {Alert} from '../components/ui';
@@ -13,6 +14,7 @@ export default function FinEntityAccounts({le,entities}:{le:Entity;entities:Enti
   const {data,error,loading,reload}=useLoad(()=>callBackend<Config>(`${FIN_API}/chart/scope/get`,{leId:le.id}),[le.id]);
   const [codes,setCodes]=useState<string[]>([]);
   const [q,setQ]=useState('');
+  const [nav,setNav]=useState<string[]>([]);
   const [showAllIndustries,setShowAllIndustries]=useState(true);
   const [from,setFrom]=useState('');
   const [msg,setMsg]=useState('');
@@ -21,7 +23,6 @@ export default function FinEntityAccounts({le,entities}:{le:Entity;entities:Enti
   useEffect(()=>{if(data)setCodes(data.selected);},[data]);
   const selected=useMemo(()=>new Set(codes),[codes]);
   const eligible=data?.eligible||[];
-  const classes=useMemo(()=>Array.from(new Map(eligible.map(a=>[a.classCode,a.className||a.classCode])).entries()),[data]);
   const state=(items:Account[]):Tri=>{
     const n=items.filter(a=>selected.has(a.code)).length;
     return n===0?'none':n===items.length?'all':'some';
@@ -65,41 +66,20 @@ export default function FinEntityAccounts({le,entities}:{le:Entity;entities:Enti
       <Button variant='secondary' disabled={!changed} onClick={()=>setCodes(data.selected)}>Discard edits</Button>
     </div>
     <div className='max-h-[65dvh] space-y-2 overflow-y-auto overscroll-contain'>
-      {classes.map(([classCode,className])=>{
-        const all=choices.filter(a=>a.classCode===classCode);
-        if(!all.length)return null;
-        return <details key={classCode} className='rounded-xl border border-line bg-panel p-3'>
-          <summary className='flex cursor-pointer items-center gap-2'>
-            {check(all,`Select class ${className}`)}
-            <span className='flex-1 font-semibold text-ink'>{classCode} · {className}</span>
-            <span className='text-xs text-muted'>{all.filter(a=>selected.has(a.code)).length}/{all.length}</span>
-          </summary>
-          {Array.from(new Map(all.map(a=>[a.categoryCode,a.categoryName||a.categoryCode])).entries()).map(([cat,catName])=>{
-            const catItems=all.filter(a=>a.categoryCode===cat);
-            return <details key={cat} className='ml-3 mt-2 rounded-lg border border-line p-2'>
-              <summary className='flex cursor-pointer items-center gap-2'>
-                {check(catItems,`Select category ${catName}`)}
-                <span className='flex-1 text-sm font-medium text-ink'>{cat} · {catName}</span>
-                <span className='text-xs text-muted'>{catItems.filter(a=>selected.has(a.code)).length}/{catItems.length}</span>
-              </summary>
-              {Array.from(new Map(catItems.map(a=>[a.groupCode,a.groupName||a.groupCode])).entries()).map(([grp,grpName])=>{
-                const grpItems=catItems.filter(a=>a.groupCode===grp);
-                return <details key={grp} className='ml-3 mt-2 rounded-lg border border-line p-2'>
-                  <summary className='flex cursor-pointer items-center gap-2'>
-                    {check(grpItems,`Select group ${grpName}`)}
-                    <span className='flex-1 text-sm text-ink'>{grp} · {grpName}</span>
-                    <span className='text-xs text-muted'>{grpItems.filter(a=>selected.has(a.code)).length}/{grpItems.length}</span>
-                  </summary>
-                  {grpItems.map(a=><label key={a.code} className='ml-3 flex min-h-9 items-center gap-2 text-sm'>
-                    <input type='checkbox' checked={selected.has(a.code)} disabled={!data.can.gl_manage} onChange={e=>setCodes(cur=>e.target.checked?Array.from(new Set([...cur,a.code])):cur.filter(c=>c!==a.code))}/>
-                    <span className='font-mono text-xs text-muted'>{a.code}</span><span className='text-ink'>{a.name}</span>{a.recommended===false&&<span className='text-xs text-muted'>Industry not matched · manual adoption</span>}
-                  </label>)}
-                </details>;
-              })}
-            </details>;
-          })}
-        </details>;
-      })}
+      <div className='flex flex-wrap gap-1'><button type='button' className='text-sm text-brand' onClick={()=>{setNav([]);setQ('')}}>All accounts</button>{nav.map((code,i)=><button type='button' key={i} className='text-sm text-brand' onClick={()=>{setNav(nav.slice(0,i+1));setQ('')}}> / {code}</button>)}</div>
+      {!!nav.length&&<Button variant='secondary' onClick={()=>{setNav(nav.slice(0,-1));setQ('')}}><ArrowLeft className='h-4 w-4'/> Previous level</Button>}
+      {(()=>{
+        const keys=['classCode','categoryCode','groupCode'] as const;
+        const names=['className','categoryName','groupName'] as const;
+        const depth=nav.length;
+        const scoped=q.trim()?choices:choices.filter(a=>nav.every((code,i)=>a[keys[i]]===code));
+        if(q.trim()||depth===3)return <>{scoped.map(a=><label key={a.code} className='flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel p-3 text-sm'>{check([a],a.code+' '+a.name)}<span className='min-w-0 flex-1'><span className='block text-xs text-brand'>{a.code}</span>{a.name}{a.recommended===false&&<span className='block text-xs text-muted'>Industry not matched · manual adoption</span>}</span></label>)}</>;
+        const key=keys[depth],name=names[depth];
+        return Array.from(new Set(scoped.map(a=>a[key]))).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(code=>{
+          const items=scoped.filter(a=>a[key]===code),label=items[0][name]||code;
+          return <div key={code} className='flex min-h-14 items-center gap-2 rounded-xl border border-line bg-panel p-3'>{check(items,'Select '+label)}<button type='button' className='flex min-w-0 flex-1 items-center gap-2 text-left' onClick={()=>setNav([...nav,code])}><span className='min-w-0 flex-1'><span className='block text-xs text-brand'>{code} · {['Category','Subcategory','Family'][depth]}</span><span className='block text-sm font-medium'>{label}</span><span className='block text-xs text-muted'>{items.filter(a=>selected.has(a.code)).length}/{items.length}</span></span><ChevronRight className='h-4 w-4 shrink-0'/></button></div>;
+        });
+      })()}
       {!choices.length&&<p className='p-4 text-sm text-muted'>No accounts match this search.</p>}
     </div>
     {data.can.gl_manage&&<Card title='Copy legal entity account selection as a draft'>
