@@ -1,3 +1,4 @@
+import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
 import { useMemo, useState, type ReactNode } from 'react';
 import { CheckCircle2, FileDown, Paperclip, Info, Plus, Printer, Send, Settings, ShieldAlert, XCircle, AlertTriangle, BarChart3, BookOpen } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -361,7 +362,7 @@ function RequisitionList() {
     ];
 
     return (
-        <Screen title='Purchase requisitions' subtitle='From recommended quotation to confirmed requisition' onBack={() => navigate('organization_home')} toolbar={<Segmented label='Requisition views' value={view} options={views} onChange={setView} />}>
+        <Screen title='Purchase requisitions' onBack={() => navigate('organization_home')} bodyClassName={view==='waiting'?'':'flex flex-col'} toolbar={<WorkspaceViewPicker label='Requisition views' value={view} options={views} onChange={setView}/>}>
             {notice && <Alert tone='success'>{notice}</Alert>}
             {view === 'waiting' ? (
                 data.waiting.length === 0 ? (
@@ -382,7 +383,7 @@ function RequisitionList() {
                     ))
                 )
             ) : (
-                <RichTable id='prc.requisitions' title='Requisitions' columns={RQ_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${RQ_BASE}/${r.id}`)} empty='No requisitions here.' fileName='purchase-requisitions' height='h-[calc(100dvh-18rem)]' rowClassName={(r) => (r.expired ? 'bg-red-500/10' : '')} />
+                <RichTable id='prc.requisitions' title={views.find(v=>v.value===view)?.label??'Requisitions'} mobileRecordFields={['number','title','status','vendor','total','valid']} columns={RQ_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${RQ_BASE}/${r.id}`)} empty='No requisitions here.' fileName='purchase-requisitions' height='flex-1 min-h-[16rem]' rowClassName={(r) => (r.expired ? 'bg-red-500/10' : '')} />
             )}
             {confirm.sheet}
         </Screen>
@@ -685,7 +686,7 @@ function OrderList() {
     return (
         <Screen
             title='Purchase orders'
-            subtitle='Validate, approve, send and receive'
+            bodyClassName={!showNew&&!showSettings?'flex flex-col':''}
             onBack={() => navigate('organization_home')}
             actions={
                 <>
@@ -709,7 +710,7 @@ function OrderList() {
                     )}
                 </>
             }
-            toolbar={<Segmented label='Order views' value={view} options={views} onChange={setView} />}
+            toolbar={<WorkspaceViewPicker label='Order views' value={view} options={views} onChange={setView}/>}
         >
             {notice && <Alert tone='success'>{notice}</Alert>}
             {showNew && <SpecOrderForm onClose={() => setShowNew(false)} />}
@@ -733,7 +734,7 @@ function OrderList() {
                     <FinanceSettings onDone={setNotice} />
                 </>
             )}
-            <RichTable id='prc.orders' title='Purchase orders' columns={PO_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO_BASE}/${r.id}`)} empty='No orders here.' fileName='purchase-orders' height='h-[calc(100dvh-18rem)]' rowClassName={(r) => (r.expired ? 'bg-red-500/10' : r.overdue ? 'bg-amber-500/10' : r.acknowledged ? 'bg-emerald-500/10' : '')} actions={<Button variant='secondary' onClick={reload}>Refresh</Button>} />
+            <RichTable id='prc.orders' title={views.find(v=>v.value===view)?.label??'Purchase orders'} mobileRecordFields={['number','title','status','vendor','total','delivery']} columns={PO_COLUMNS} rows={data.rows} rowKey={(r) => r.id} onRowClick={(r) => navigate(`${PO_BASE}/${r.id}`)} empty='No orders here.' fileName='purchase-orders' height={showNew||showSettings?'h-[calc(100dvh-18rem)]':'flex-1 min-h-[16rem]'} rowClassName={(r) => (r.expired ? 'bg-red-500/10' : r.overdue ? 'bg-amber-500/10' : r.acknowledged ? 'bg-emerald-500/10' : '')} actions={<Button variant='secondary' onClick={reload}>Refresh</Button>} />
         </Screen>
     );
 }
