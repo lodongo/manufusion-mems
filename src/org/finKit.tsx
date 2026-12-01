@@ -5,6 +5,7 @@ import { navigate } from '../lib/route';
 import { Alert } from '../components/ui';
 import { Spinner } from '../admin/kit';
 import { Screen } from '../components/screen';
+import { WorkspaceViewPicker } from '../components/WorkspaceViewPicker';
 import { useWorkspaceHeight } from '../components/useWorkspaceLayout';
 
 // Shared pieces of the Finance screens. Finance is configured PER LEGAL ENTITY. The legal entity is chosen in the main
@@ -268,7 +269,7 @@ export function SideBar<T extends string>({ items, value, onChange }: { items: A
  * bar opens it again. Open or collapsed is remembered on this device.
  */
 export type FrameSearch = { value: string; onChange: (v: string) => void; label: string; placeholder?: string };
-export function Frame<T extends string>({ title, subtitle, onBack, actions, nav, navValue, onNav, search, children }: { title: string; subtitle?: string; onBack?: () => void; actions?: ReactNode; nav?: Array<NavItem<T>>; navValue?: T; onNav?: (v: T) => void; search?: FrameSearch; children: ReactNode }) {
+export function Frame<T extends string>({ title, subtitle, onBack, actions, nav, navValue, onNav, search, compactNav=false, children }: { title: string; subtitle?: string; onBack?: () => void; actions?: ReactNode; nav?: Array<NavItem<T>>; navValue?: T; onNav?: (v: T) => void; search?: FrameSearch; compactNav?: boolean; children: ReactNode }) {
     // Search lives in the fixed header: an icon beside the title opens a search row that stays on top while only the content scrolls.
     // The row is also shown whenever a filter is active, so a hidden filter can never silently hide rows; closing the row clears it.
     const [searchOpen, setSearchOpen] = useState(false);
@@ -285,7 +286,7 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
         setOpenState(v);
         saveRail(v);
     };
-    const current = side ? nav!.find((n) => n.value === navValue) : undefined;
+    const current = side && !compactNav ? nav!.find((n) => n.value === navValue) : undefined;
     const waiting = side ? nav!.some((n) => (n.count ?? 0) > 0) : false;
     return (
         <div ref={frame} style={height?{height}:undefined} className='flex h-[calc(100dvh-7rem)] min-w-0 max-w-full flex-col'>
@@ -296,7 +297,7 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
                             <ArrowLeft className='h-5 w-5' />
                         </button>
                     )}
-                    {side && (
+                    {side && !compactNav && (
                         <button type='button' aria-expanded={open} aria-label={open ? 'Hide the sections' : `Show the sections (now: ${current?.label ?? ''})`} onClick={() => setOpen(!open)} className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${open ? 'border-brand bg-emerald-500/10 text-emerald-300' : 'border-line text-soft'} active:bg-panel`}>
                             <PanelLeft className='h-5 w-5' />
                             {!open && waiting && <span aria-hidden='true' className='absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-amber-400' />}
@@ -339,8 +340,9 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
                         )}
                     </div>
                 )}
+                {side&&compactNav&&<div className='mt-2'><WorkspaceViewPicker label='Finance sections' value={navValue!} options={nav!} onChange={onNav!}/></div>}
             </header>
-            {side ? (
+            {side && !compactNav ? (
                 <div className='relative flex min-h-0 min-w-0 flex-1'>
                     {open && (
                         <>
@@ -367,7 +369,7 @@ export function Frame<T extends string>({ title, subtitle, onBack, actions, nav,
 }
 
 /** Finance screen: the legal entity chosen in the menu, as a badge in the action bar; optional side bar of sections. */
-export function FinScreen<T extends string>({ title, subtitle, onBack, actions, nav, navValue, onNav, entityState, children }: { title: string; subtitle?: string; onBack?: () => void; actions?: ReactNode; nav?: Array<NavItem<T>>; navValue?: T; onNav?: (v: T) => void; entityState: ReturnType<typeof useEntity>; children: (le: Entity) => ReactNode }) {
+export function FinScreen<T extends string>({ title, subtitle, onBack, actions, nav, navValue, onNav, compactNav=false, entityState, children }: { title: string; subtitle?: string; onBack?: () => void; actions?: ReactNode; nav?: Array<NavItem<T>>; navValue?: T; onNav?: (v: T) => void; compactNav?:boolean; entityState: ReturnType<typeof useEntity>; children: (le: Entity) => ReactNode }) {
     const { entities, le, error } = entityState;
     if (error && !entities) return <Alert tone='error'>{error}</Alert>;
     if (!entities) return <Spinner />;
@@ -391,6 +393,7 @@ export function FinScreen<T extends string>({ title, subtitle, onBack, actions, 
             nav={nav}
             navValue={navValue}
             onNav={onNav}
+            compactNav={compactNav}
         >
             {le ? children(le) : <Spinner />}
         </Frame>
