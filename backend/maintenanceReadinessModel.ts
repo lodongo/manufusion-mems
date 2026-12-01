@@ -207,9 +207,12 @@ export function readinessModel(input: ReadinessInput) {
     // Specialist: the evidence is system-linked; a service request is linked when the task has a service requirement.
     push('specialist', tasks.filter((t) => str(object(t.externalResource).type)).map((t) => {
         const p = object(plan[str(t.id)]);
-        const svc = items.find((i) => i.kind === 'service' && str(i.taskId) === str(t.id) && object(i.procurement).requirementId);
+        const bought = object(p.externalSpecialist);
         const steps: Step[] = [];
-        if (svc) steps.push(sys('pr', 'Service request raised', true, started, str(object(svc.procurement).createdAt), now, { type: 'requirement', id: str(object(svc.procurement).requirementId), number: str(object(svc.procurement).requirementId) }));
+        // The specialist is bought at planning: purchase requirement, then the approved purchase order, then availability.
+        const req = str(bought.requirementId);
+        steps.push(sys('pr', 'Specialist purchase requirement raised', !!req, started, str(bought.raisedAt), now, req ? { type: 'requirement', id: req, number: req } : undefined));
+        steps.push(sys('po', 'Purchase order linked', str(bought.status) === 'secured' && !!str(bought.poId), started, str(bought.securedAt), now));
         steps.push(sys('evidence', 'Specialist secured with availability evidence', !!str(object(p.externalSpecialist).at), started, str(object(p.externalSpecialist).at), now));
         return { id: str(t.id), label: `${str(object(t.externalResource).type)} · ${str(t.description)}`, state: 'waiting' as StepState, steps };
     }));

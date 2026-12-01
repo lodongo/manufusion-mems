@@ -19,6 +19,7 @@ import { audit } from './audit';
 import { commit, materialIn, physicalOf, stockValOf, withLock, type Write } from './finCore';
 import { catalogItemSpec } from './procurement';
 import { createMaintenanceRequirement } from './purchaseRequirements';
+import {externalPlanKey,externalResourceId,externalTechnical,externalOrderProblem,externalSecured,externalClosureProblem,type ExternalKind} from './maintenanceExternalProcurement';
 import { PROCUREMENT_UNITS } from './procurementUnits';
 import { postMaintenanceReturn } from './finOps';
 import { maintenancePermission, requireMaintenanceRole, configuredMaintenanceRole, requireWorkOrderAssessor } from './maintenanceAccess';
@@ -362,7 +363,7 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
             if (shortage > 0) problems.push(`${str(t.description)}: secure ${shortage} ${str(spare.uom)} of ${str(spare.description)}.`);
             if (status === 'supply_closed') problems.push(`${str(t.description)}: requirement ${requirementId} for ${str(spare.description)} was cancelled or rejected; secure the spare again.`);
         }
-        if(object(t.externalResource).type&&!object(planning.externalSpecialist).at)problems.push(`${str(t.description)}: secure external specialist and record availability evidence.`);
+        if(object(t.externalResource).type&&!object(planning.externalSpecialist).at)problems.push(`${str(t.description)}: buy the external specialist (purchase requirement, approved order) and record availability evidence.`);
         for (const s of rows(t.services)) {
             const p = object(planning[str(s.id)]);
             const procurement = str(p.requirementId) ? trace.get(str(p.requirementId)) : undefined;
@@ -571,11 +572,51 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         previous = object(p[str(b.resourceId)]);
     let state: Obj = { ...previous },
         result: Obj = {};
+    // Specialists and hired tools/equipment from the assessment are bought through procurement (manager approval and
+    // chart of authority), so their cost is posted on service acceptance like any other service.
+    if(action==='procure_external'||action==='secure_external'){
+        const kind:ExternalKind=str(b.kind)==='hire'?'hire':'specialist';
+        const tool=kind==='hire'?rows(task.toolRequirements).find(x=>x.id===str(b.resourceId)):null;
+        if(kind==='specialist'&&!str(object(task.externalResource).type))throw new HttpError(400,'This task does not require an external specialist.');
+        if(kind==='hire'&&!tool)throw new HttpError(400,'Select an assessed tool or equipment requirement.');
+        const planKey=externalPlanKey(kind,str(tool?.id)),entry=object(p[planKey]);
+        if(action==='procure_external'){
+            if(str(entry.requirementId))throw new HttpError(409,'A purchase requirement is already raised for this resource ('+str(entry.requirementId)+'). Change it through Procurement.');
+            if(kind==='specialist'&&object(p.externalSpecialist).at)throw new HttpError(409,'The external specialist is already confirmed.');
+            if(kind==='hire'&&object(object(p.resourceBookings)[str(tool!.id)]).at)throw new HttpError(409,'Release the current booking before procuring a hire.');
+            const catalogCode=requiredText(b.catalogCode,'Service catalogue entry',3,60);
+            const spec=await catalogItemSpec('services',catalogCode);if(!spec)throw new HttpError(400,'Choose a service from the MEMS catalogue.');
+            const executionDate=requiredText(b.dateRequired,'Date required',10,10);
+            const budget=b.budget===undefined||b.budget===null||b.budget===''?null:Number(b.budget);
+            if(budget!==null&&(!Number.isFinite(budget)||budget<0))throw new HttpError(400,'Enter a valid non-negative estimate.');
+            const description=kind==='specialist'?'External specialist: '+str(object(task.externalResource).type):'Hire: '+str(tool!.name)+' × '+(Number(tool!.quantity)||1);
+            const resourceId=externalResourceId(kind,str(tool?.id));
+            const requirementId=await createMaintenanceRequirement(ctx,{
+                type:'service',source:'catalogue',requirement:description,technical:externalTechnical(kind,task,tool??{},{id:wo.id,window:resourceWindow(wo.data)}),
+                categoryCode:spec.categoryCode,subcategoryCode:spec.subcategoryCode,familyCode:spec.familyCode,itemCode:spec.code,attributes:object(b.attributes),
+                quantity:1,dateRequired:executionDate,urgency:['low','medium','high'].includes(str(b.urgency))?b.urgency:'medium',
+                costCenterId:str(wo.data.costCenterId),glCode:b.glCode,budget,
+            },{
+                key:maintenanceKey(wo.id,str(task.id),resourceId),woCode:wo.id,taskId:task.id,resourceId,resourceKind:kind,description,quantity:1,serviceCode:spec.code,
+                assessedRequirement:kind==='specialist'?object(task.externalResource):tool,assessmentVersion:Number(wo.data.assessmentTasksVersion)||1,
+                executionDate,costCenterId:str(wo.data.costCenterId),planningGroup:planningGroup(wo),
+            });
+            await saveWo(ctx,wo,{taskPlanning:{...planning,[str(task.id)]:{...p,[planKey]:{...entry,kind,requirementId,executionDate,expectedCost:budget,status:'awaiting_procurement',raisedAt:nowIso(),raisedBy:ctx.uid}}}},'task.external.procure',kind+':'+requirementId);
+            return {ok:true,requirementId};
+        }
+        const po=str(b.poId)?await getDoc(`${root(ctx)}/procurement_orders/${identifier(b.poId)}`):null;
+        const problem=externalOrderProblem(po,b.lineNo,str(entry.requirementId));if(problem)throw new HttpError(409,problem);
+        const line=rows(po!.data.lines).find(l=>Number(l.no)===Number(b.lineNo))!;
+        await saveWo(ctx,wo,{taskPlanning:{...planning,[str(task.id)]:{...p,[planKey]:{...entry,poId:po!.id,lineNo:Number(line.no),vendorId:str(po!.data.vendorId),vendorName:str(po!.data.vendorName),cost:Number(line.net)||Number(line.total)||0,status:'secured',securedAt:nowIso(),securedBy:ctx.uid}}}},'task.external.secured',kind+':'+po!.id);
+        return {ok:true};
+    }
     if(action==='confirm_external_specialist'){
         const ext=object(task.externalResource);if(!ext.type)throw new HttpError(400,'This task does not require an external specialist.');
+        const bought=object(p.externalSpecialist),po=str(bought.poId)?await getDoc(`${root(ctx)}/procurement_orders/${identifier(bought.poId)}`):null;
+        if(!externalSecured(bought,!!po&&['open','sent','partial','full'].includes(str(po.data.status))))throw new HttpError(409,'Raise the purchase requirement for the specialist and link its approved purchase order before confirming availability.');
         const persons=Number(b.persons);if(!Number.isInteger(persons)||persons<Number(ext.persons)||persons>50)throw new HttpError(400,'Confirm sufficient specialist personnel.');
         const date=requiredText(b.availableDate,'Confirmed availability date',10,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw new HttpError(400,'Choose a valid availability date.');
-        const externalSpecialist={provider:requiredText(b.provider,'Specialist provider'),reference:requiredText(b.reference,'Booking / contract / order reference'),persons,availableDate:date,note:requiredText(b.note,'Confirmation evidence',5),at:nowIso(),by:ctx.uid,name:name(ctx)};
+        const externalSpecialist={...bought,provider:str(bought.vendorName)||str(po!.data.vendorName),reference:po!.id,persons,availableDate:date,note:requiredText(b.note,'Confirmation evidence',5),at:nowIso(),by:ctx.uid,name:name(ctx)};
         await saveWo(ctx,wo,{taskPlanning:{...planning,[str(task.id)]:{...p,externalSpecialist}}},'task.external_specialist.confirmed',str(task.id));return {ok:true};
     }
     if (action === 'allocate') {
@@ -651,7 +692,13 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                 const orders=await listDocs(root(ctx)+'/work_orders');
                 for(const tag of assetTags){if(!/^AST-\d{6}$/.test(tag))throw new HttpError(400,'Invalid asset tag.');const a=await getDoc(root(ctx)+'/assets/'+tag);if(!a||a.data.classCode!==r.assetClassCode||a.data.siteId!==wo.data.siteId||!(await assetUsable(a)))throw new HttpError(400,'Asset '+tag+' is not eligible.');const clash=bookingConflict(orders,wo.id,str(task.id),str(r.id),tag,window.start,window.end);if(clash)throw new HttpError(409,tag+' is already booked for '+clash+' during these dates.');}
             }else if(source!=='external'&&(source!=='legacy'||r.assetClassCode))throw new HttpError(400,'Choose registered asset or confirmed external supply.');
-            const reference=source==='registered'?'':requiredText(b.reference,'Confirmed availability reference',5);
+            let reference=source==='registered'?'':source==='legacy'?requiredText(b.reference,'Confirmed availability reference',5):'';
+            if(source==='external'){
+                // External hire is bought: the booking needs the approved purchase order raised for it.
+                const hire=object(p[externalPlanKey('hire',str(r.id))]),po=str(hire.poId)?await getDoc(`${root(ctx)}/procurement_orders/${identifier(hire.poId)}`):null;
+                if(!externalSecured(hire,!!po&&['open','sent','partial','full'].includes(str(po.data.status))))throw new HttpError(409,'Raise the hire purchase requirement and link its approved purchase order before booking external supply.');
+                reference=po!.id;
+            }
             resourceBookings[str(r.id)]={source,assetTags:source==='registered'?assetTags:[],quantity:qty,reference,...window,at:nowIso(),by:ctx.uid};
         }
         await saveWo(ctx,wo,{taskPlanning:{...planning,[str(task.id)]:{...p,resourceBookings}}},action==='book_task_resource'?'task.resource.booked':'task.resource.released',str(r.id));return {ok:true};
@@ -1579,6 +1626,9 @@ async function ensureClosureResources(ctx:OrgContext,wo:Doc){
             const servicePlan=object(plan[str(service.id)]),po=orders.find(x=>x.id===servicePlan.poId);
             if(!po||!rows(po.data.receipts).some(receipt=>receipt.status==='accepted'))throw new HttpError(409,'Complete procurement service acceptance for '+str(service.description)+'.');
         }
+        // Specialists and hires bought through procurement: their service must be accepted, which posts the cost.
+        const externals:Array<[string,Obj]>=[['external specialist '+str(object(task.externalResource).type),object(plan.externalSpecialist)],...rows(task.toolRequirements).map(r=>['hire of '+str(r.name),object(plan[externalPlanKey('hire',str(r.id))])] as [string,Obj])];
+        for(const [label,entry] of externals){const problem=externalClosureProblem(label,entry,orders.find(x=>x.id===str(entry.poId))??null);if(problem)throw new HttpError(409,problem);}
     }
 }
 async function earlyClosureCommitments(ctx:OrgContext,wo:Doc){
@@ -2415,10 +2465,10 @@ export async function maintenanceOperations(ctx: OrgContext) {
         )
             {const result=await windowAction(ctx,action);if(action!=='preview_window'&&action!=='save_window'&&b.windowId){const w=await getDoc(root(ctx)+'/maintenance_windows/'+str(b.windowId));for(const id of texts(w?.data.workOrderIds))await syncOrderAfter(ctx,id,'window.'+action);}return result;}
         const wo = await order(ctx, b.code);
-        if(object(wo.data.earlyClosureRequest).at&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','lock_schedule','review_risk','submit_cost','confirm_readiness','reassess','return_to_planning'].includes(action))throw new HttpError(409,'Work order is pending early closure. Resource and scope changes are locked.');
+        if(object(wo.data.earlyClosureRequest).at&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','lock_schedule','review_risk','submit_cost','confirm_readiness','reassess','return_to_planning'].includes(action))throw new HttpError(409,'Work order is pending early closure. Resource and scope changes are locked.');
         let result;
         if(isRequestClosureOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);
-        else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','confirm_external_specialist','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);
+        else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);
         else if (['lock_schedule', 'review_risk', 'submit_cost', 'confirm_readiness'].includes(action))result=await planningAction(ctx, wo, action);
         else result=await executeMaintenanceAction(ctx, wo, action);
         await syncOrderAfter(ctx,wo.id,action);return result;
