@@ -55,6 +55,7 @@ export const STATUS: Record<string, { label: string; tone: 'brand' | 'warn' | 'd
     on_hold: { label: 'On hold', tone: 'muted' },
     closed: { label: 'Closed', tone: 'brand' },
     restore_pending: { label: 'Restore pending', tone: 'warn' },
+    in_project: { label: 'In Project Management', tone: 'brand' },
 };
 export const StatusBadge = ({ status }: { status: string }) => <Badge tone={STATUS[status]?.tone ?? 'muted'}>{STATUS[status]?.label ?? status}</Badge>;
 

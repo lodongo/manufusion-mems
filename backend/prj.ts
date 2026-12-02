@@ -1,0 +1,982 @@
+// ---------------------------------------------------------------------------
+// Project Management (PRJ) routes.
+//
+// organizations/{org}/prj_projects/{PRJ_YYYY_NNNNNN}                 the project: charter, team, WBS, schedule, baselines, budget, phase
+// organizations/{org}/prj_projects/{id}/versions/{NNNNNN}           every committed version of the project (full snapshot)
+// organizations/{org}/prj_entries/{projectId}__{CODE-NNNN}          register entries (contracts, variations, claims, payment
+//                                                                   certificates, HSE, quality, legal, RAID, reports, tenders,
+//                                                                   scorecards…), each with its own history
+// organizations/{org}/prj_settings/main                             scorecard weights
+//
+// Projects come from an approved Asset Acquisition (managed-project route) or are chartered here (budget through finance
+// review and the chart of authority). Eight phases with gate reviews decided by someone other than the project manager;
+// every money decision (contract award, variation, claim, payment certificate, retention, change request) goes through
+// the chart of authority; independent checks on safety, quality and legal closures. Test-mode relaxations for the
+// organization super admin are recorded and flagged (blue border).
+// ---------------------------------------------------------------------------
+import { HttpError, fieldEq, getDoc, isObj, listDocs, nowIso, runQuery, str, writeDoc, type Doc, type Fields, type Plain } from './core';
+import { audit } from './audit';
+import { orgRoute, type OrgContext } from './guards';
+import { allowedAt } from './scopeGuard';
+import { allowedNodeIds, nextOrgCounter } from './positions';
+import { bypass } from './testModeCore';
+import { can } from './procurementSetup';
+import { getAuthority } from './procurementPolicy';
+import { approvalRoute, myPositions, type Step } from './purchaseOrders';
+import { orgUsers } from './org';
+import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
+import { baselineVariance, cpm, earnedValue, makeBaseline, resourceLoad, type Baseline } from './astProjectsModel';
+import {
+    AST_STAGE_OF_PHASE, DEFAULT_CONTRACTOR_WEIGHTS, DEFAULT_WEIGHTS, PERM, PRICES_OPEN, PRJ_ID, PRJ_LIST_KEYS, PRJ_PHASES, RATING, SPEC_BY_TYPE, nextPhase, phaseIndex, prjNumber,
+    type ActionSpec, type PrjPerm, type RegisterSpec,
+} from './prjSpec';
+import {
+    budgetView, cleanEntry, cleanField, cleanTasks, cleanTender, cleanWbs, commitmentCheck, complianceStats, computed, contractView, gateChecks, hseStats, ipcCalc, phaseDeliverableCodes,
+    qualityStats, retentionAmount, scoreProject, tenderEvaluation, type Bid, type Entry, type Lookups, type PrjLists,
+} from './prjModel';
+
+type Obj = Record<string, unknown>;
+const o = (v: unknown): Obj => (isObj(v) ? v : {});
+const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
+const n = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+const today = () => nowIso().slice(0, 10);
+const root = (org: string) => `organizations/${org}`;
+const projPath = (org: string, id: string) => `${root(org)}/prj_projects/${id}`;
+const entPath = (org: string, pid: string, code: string) => `${root(org)}/prj_entries/${pid}__${code}`;
+const nameOf = (ctx: OrgContext) => `${str(ctx.me.data.firstName)} ${str(ctx.me.data.lastName)}`.trim() || ctx.actor.email;
+const record = (ctx: OrgContext, action: string, target: string, details = '', override = false) =>
+    audit([{ category: 'data', action: `org.prj.${action}`, actor: ctx.actor, meta: ctx.meta, target: { label: target }, details: `${override ? '[test-mode override] ' : ''}${details}`.slice(0, 500), orgId: ctx.orgId }]);
+const bad = (e: unknown): never => { if (e instanceof HttpError) throw e; throw new HttpError(400, e instanceof Error ? e.message : 'Invalid data.'); };
+function reasonOf(body: Obj, what: string) {
+    const r = str(body.reason ?? body.note).trim();
+    if (r.length < 10 || r.length > 1000) throw new HttpError(400, `${what} (10 to 1,000 characters).`);
+    return r;
+}
+const confirmed = (body: Obj, what: string) => { if (body.confirmed !== true) throw new HttpError(400, what); };
+export function requirePrj(ctx: OrgContext) {
+    if (o(ctx.org.data.modules).PRJ !== true) throw new HttpError(403, 'Project Management (PRJ) is not enabled for your organization. Adopt and enable it under Modules.');
+}
+const LIVE = ['active', 'on_hold', 'gate_review'];
+
+// ----- Lists and settings -----
+
+export async function prjLists(): Promise<PrjLists & { loaded: boolean }> {
+    const docs = await Promise.all(PRJ_LIST_KEYS.map((k) => getDoc(`module_workspaces/PRJ/metadata/${k}`)));
+    let loaded = true;
+    const out = {} as PrjLists;
+    PRJ_LIST_KEYS.forEach((k, i) => {
+        const db = objs(docs[i]?.data.items);
+        if (!db.length) loaded = false;
+        const items = db.length ? db : ((DEFAULT_MODULE_METADATA.PRJ ?? []).find((l) => l.key === k)?.items ?? []) as unknown as Obj[];
+        out[k] = items.filter((x) => x.active !== false).map((x) => ({ code: str(x.code), label: str(x.label), category: str(x.category), description: str(x.description), color: str(x.color), selectable: x.selectable !== false }));
+    });
+    return { ...out, loaded };
+}
+async function settingsOf(orgId: string) {
+    const d = (await getDoc(`${root(orgId)}/prj_settings/main`))?.data ?? {};
+    const w = o(d.weights), cw = o(d.contractorWeights);
+    return { weights: Object.keys(w).length ? (w as Record<string, number>) : DEFAULT_WEIGHTS, contractorWeights: Object.keys(cw).length ? (cw as Record<string, number>) : DEFAULT_CONTRACTOR_WEIGHTS, version: n(d.version), updatedByName: str(d.updatedByName), updatedAt: str(d.updatedAt) };
+}
+
+// ----- Versioned project commit -----
+
+async function commit(ctx: OrgContext, path: string, prior: Doc | null, next: Obj, action: string, note = '', override = false) {
+    const version = (Number(prior?.data.version) || 0) + 1;
+    const at = nowIso();
+    const entry = { at, by: ctx.uid, byName: nameOf(ctx), action, note: note.slice(0, 400), version, override };
+    const data = { ...next, version, updatedAt: at, history: [...objs(prior?.data.history), entry].slice(-400) } as Fields;
+    const ok = prior ? await writeDoc(path, data, { updateTime: prior.updateTime }) : await writeDoc(path, data, { exists: false });
+    if (!ok) throw new HttpError(409, 'Someone else changed this project. Reload and try again.');
+    const snapshot: Obj = {};
+    for (const [k, v] of Object.entries(data)) if (k !== 'history') snapshot[k] = v;
+    await writeDoc(`${path}/versions/${String(version).padStart(6, '0')}`, { version, at, by: ctx.uid, byName: nameOf(ctx), action, note: note.slice(0, 400), override, phase: str(next.phase), status: str(next.status), snapshot: snapshot as Plain } as Fields, { exists: false });
+    return version;
+}
+
+// ----- Loading -----
+
+const toEntry = (d: Doc): Entry & { updateTime: string } => ({ id: d.id, projectId: str(d.data.projectId), type: str(d.data.type), code: str(d.data.code), status: str(d.data.status), data: o(d.data.data),
+    createdBy: str(d.data.createdBy), createdByName: str(d.data.createdByName), createdAt: str(d.data.createdAt), updatedBy: str(d.data.updatedBy), updatedAt: str(d.data.updatedAt),
+    approval: isObj(d.data.approval) ? d.data.approval : null, history: objs(d.data.history), updateTime: d.updateTime });
+async function entriesOf(orgId: string, pid: string) {
+    return (await runQuery({ from: [{ collectionId: 'prj_entries' }], where: fieldEq('projectId', pid) }, root(orgId))).map(toEntry);
+}
+async function loadProject(ctx: OrgContext, id: string) {
+    if (!PRJ_ID.test(id)) throw new HttpError(400, 'Choose a project.');
+    const path = projPath(ctx.orgId, id);
+    const doc = await getDoc(path);
+    if (!doc) throw new HttpError(404, 'Project not found.');
+    return { path, doc };
+}
+async function viewScope(ctx: OrgContext): Promise<Set<string> | 'all'> {
+    return ctx.role === 'org_super_admin' ? 'all' : allowedNodeIds(ctx.orgId, ctx.me, true);
+}
+async function canSee(ctx: OrgContext, d: Obj) {
+    const scope = await viewScope(ctx);
+    if (scope === 'all' || scope.has(str(d.nodeId)) || str(d.createdBy) === ctx.uid || str(o(d.manager).uid) === ctx.uid || objs(d.team).some((t) => str(t.uid) === ctx.uid)) return true;
+    return [PERM.approve, PERM.finance, PERM.score].some((x) => can(ctx, x)) && str(d.status) !== 'draft';
+}
+async function vendorsMap(orgId: string) {
+    return new Map((await listDocs(`${root(orgId)}/vendors`)).filter((v) => str(v.data.status) === 'approved').map((v) => [v.id, str(v.data.legalName) || str(v.data.tradingName) || v.id]));
+}
+
+// ----- Rights -----
+
+type Rights = Record<PrjPerm, boolean> & { isManager: boolean; onTeam: boolean; sponsor: boolean };
+async function rights(ctx: OrgContext, p: Obj): Promise<Rights> {
+    const node = str(p.nodeId);
+    const keys = Object.keys(PERM) as PrjPerm[];
+    const vals = await Promise.all(keys.map(async (k) => (['view', 'setup', 'performance', 'create'].includes(k) ? can(ctx, PERM[k]) : can(ctx, PERM[k]) && (await allowedAt(ctx, [PERM[k]], node, 'write')))));
+    const r = Object.fromEntries(keys.map((k, i) => [k, vals[i]])) as Record<PrjPerm, boolean>;
+    const isManager = str(o(p.manager).uid) === ctx.uid;
+    return { ...r, isManager, onTeam: isManager || objs(p.team).some((t) => str(t.uid) === ctx.uid), sponsor: str(o(p.sponsor).uid) === ctx.uid };
+}
+/** Whether a person holds a register permission on this project. `manage` also needs a place on the project team. */
+const holds = (rt: Rights, perm: PrjPerm) => (perm === 'manage' ? rt.manage && rt.onTeam : rt[perm]);
+
+const pendingStep = (a: Obj | null | undefined) => objs(o(a).steps).find((s) => str(s.status) === 'pending');
+/** Approving one level of an entry waiting at the chart of authority. */
+export function entryApproverCheck(ctx: OrgContext, e: { status: string; createdBy: string; updatedBy: string; approval?: Obj | null }, approveHere: boolean): { ok: boolean; why: string; override: boolean } {
+    if (e.status !== 'pending_approval' || !approveHere) return { ok: false, why: '', override: false };
+    const step = pendingStep(e.approval);
+    if (!step) return { ok: false, why: '', override: false };
+    let why = '';
+    if (!myPositions(ctx.me).includes(str(step.positionCode))) why = `Level ${str(step.level)} is approved by ${str(step.positionTitle)}.`;
+    else if ([e.createdBy, e.updatedBy, str(o(e.approval).requestedBy)].includes(ctx.uid)) why = 'You prepared or submitted this, so someone else must approve it.';
+    else if (objs(o(e.approval).steps).some((s) => str(s.status) === 'approved' && str(s.by) === ctx.uid)) why = 'You approved an earlier level, so a different person must approve this one.';
+    if (!why) return { ok: true, why: '', override: false };
+    return ctx.testMode === true ? { ok: true, why: '', override: true } : { ok: false, why, override: false };
+}
+/** Deciding a phase gate or the charter budget: never the project manager, the requester or an earlier approver. */
+export function projectGateCheck(ctx: OrgContext, d: Obj, approveHere: boolean): { ok: boolean; why: string; override: boolean } {
+    const s = str(d.status);
+    if (!['gate_review', 'charter_approval'].includes(s) || !approveHere) return { ok: false, why: '', override: false };
+    let why = '';
+    if ([str(o(d.gate).requestedBy), str(o(d.manager).uid)].includes(ctx.uid) || (s === 'charter_approval' && str(d.createdBy) === ctx.uid)) why = 'You manage this project or requested the decision, so someone else must decide.';
+    else if (s === 'charter_approval') {
+        const step = pendingStep(o(d.charterApproval));
+        if (!step) return { ok: false, why: '', override: false };
+        if (!myPositions(ctx.me).includes(str(step.positionCode))) why = `Level ${str(step.level)} is approved by ${str(step.positionTitle)}.`;
+        else if (str(o(o(d.charterApproval).finance).by) === ctx.uid) why = 'You gave the finance review, so someone else must approve.';
+        else if (objs(o(d.charterApproval).steps).some((x) => str(x.status) === 'approved' && str(x.by) === ctx.uid)) why = 'You approved an earlier level, so a different person must approve this one.';
+    }
+    if (!why) return { ok: true, why: '', override: false };
+    return ctx.testMode === true ? { ok: true, why: '', override: true } : { ok: false, why, override: false };
+}
+export function projectFinanceCheck(ctx: OrgContext, d: Obj): { ok: boolean; override: boolean } {
+    if (str(d.status) !== 'charter_finance' || !can(ctx, PERM.finance)) return { ok: false, override: false };
+    if (![str(d.createdBy), str(o(d.manager).uid)].includes(ctx.uid)) return { ok: true, override: false };
+    return ctx.testMode === true ? { ok: true, override: true } : { ok: false, override: false };
+}
+export function projectRestoreCheck(ctx: OrgContext, d: Obj, approveHere: boolean): { ok: boolean; override: boolean } {
+    if (str(d.status) !== 'restore_pending' || !approveHere) return { ok: false, override: false };
+    if (str(o(d.restore).requestedBy) !== ctx.uid && str(o(d.manager).uid) !== ctx.uid) return { ok: true, override: false };
+    return ctx.testMode === true ? { ok: true, override: true } : { ok: false, override: false };
+}
+/** Confirming a scorecard: independent of the person who proposed it and of the project manager. */
+export function scoreCheck(ctx: OrgContext, e: { status: string; createdBy: string }, p: Obj, scoreHere: boolean): { ok: boolean; override: boolean } {
+    if (e.status !== 'proposed' || !scoreHere) return { ok: false, override: false };
+    if (![e.createdBy, str(o(p.manager).uid)].includes(ctx.uid)) return { ok: true, override: false };
+    return ctx.testMode === true ? { ok: true, override: true } : { ok: false, override: false };
+}
+
+interface ActionFlag { key: string; label: string; override: boolean; why?: string }
+/** The actions this person may take on an entry now. */
+function entryActions(ctx: OrgContext, p: Obj, e: Entry, rt: Rights): { edit: boolean; editOverride: boolean; actions: ActionFlag[] } {
+    const spec = SPEC_BY_TYPE[e.type];
+    const out: ActionFlag[] = [];
+    const live = LIVE.includes(str(p.status));
+    if (!live) return { edit: false, editOverride: false, actions: [] };
+    const test = ctx.testMode === true;
+    const touched = [e.createdBy, e.updatedBy].includes(ctx.uid);
+    if (e.status === 'pending_approval') {
+        const chk = entryApproverCheck(ctx, e, rt.approve);
+        if (chk.ok) out.push({ key: 'approve_step', label: `Approve level ${str(pendingStep(e.approval)?.level)}`, override: chk.override }, { key: 'return_approval', label: 'Return', override: chk.override }, { key: 'reject_approval', label: 'Reject', override: chk.override });
+        else if (chk.why && rt.approve) out.push({ key: '', label: '', override: false, why: chk.why });
+    }
+    if (!spec) return { edit: false, editOverride: false, actions: out };
+    for (const a of spec.actions) {
+        if (!a.from.includes(e.status)) continue;
+        let ok = holds(rt, a.perm), ov = false;
+        if (ok && a.independent && touched) { ok = false; if (test) { ok = true; ov = true; } }
+        if (!ok && test && rt[a.perm]) { ok = true; ov = true; }
+        if (ok) out.push({ key: a.key, label: a.label, override: ov });
+    }
+    let edit = spec.editIn.includes(e.status) && holds(rt, spec.edit), editOverride = false;
+    if (!edit && spec.editIn.includes(e.status) && test && rt[spec.edit]) { edit = true; editOverride = true; }
+    return { edit, editOverride, actions: out };
+}
+
+async function lookups(ctx: OrgContext, p: Obj, all: Entry[], lists: PrjLists): Promise<Lookups> {
+    return { lists, wbs: new Set(objs(p.wbs).map((w) => str(w.code))), contracts: new Map(all.filter((e) => e.type === 'contract' && e.status !== 'rejected').map((e) => [e.code, e])), entries: new Map(all.map((e) => [e.code, e])), vendors: await vendorsMap(ctx.orgId) };
+}
+async function newCode(orgId: string, pid: string, prefix: string) {
+    return `${prefix}-${String(await nextOrgCounter(orgId, `prj_${pid}_${prefix}`)).padStart(4, '0')}`;
+}
+async function writeEntry(ctx: OrgContext, pid: string, e: Entry, prior: (Entry & { updateTime: string }) | null, action: string, note = '', override = false) {
+    const at = nowIso();
+    const history = [...(prior?.history ?? []), { at, by: ctx.uid, byName: nameOf(ctx), action, note: note.slice(0, 400), status: e.status, override }].slice(-200);
+    const data = { projectId: pid, type: e.type, code: e.code, status: e.status, data: e.data as Plain, approval: (e.approval ?? null) as Plain, createdBy: e.createdBy, createdByName: e.createdByName, createdAt: e.createdAt,
+        updatedBy: ctx.uid, updatedByName: nameOf(ctx), updatedAt: at, history: history as unknown as Plain } as Fields;
+    const ok = prior ? await writeDoc(entPath(ctx.orgId, pid, e.code), data, { updateTime: prior.updateTime }) : await writeDoc(entPath(ctx.orgId, pid, e.code), data, { exists: false });
+    if (!ok) throw new HttpError(409, 'Someone else changed this entry. Reload and try again.');
+    await record(ctx, `entry.${action}`, `${pid} ${e.code}`, note, override);
+}
+const amountOf = (spec: RegisterSpec | null, e: Entry, all: Entry[], lists: PrjLists, weights: Record<string, number>) => {
+    const key = spec?.amount ?? 'amount';
+    const c = computed(e, all, lists, weights);
+    return Math.abs(n(c[key] ?? e.data[key] ?? o(e.data.calc)[key]));
+};
+
+// ----- Project from an approved acquisition -----
+
+export async function createProjectFromAcquisition(ctx: OrgContext, astId: string, d: Obj): Promise<string> {
+    if (o(ctx.org.data.modules).PRJ !== true) throw new HttpError(409, 'Enable Project Management (PRJ) before approving a managed project.');
+    const year = Number(today().slice(0, 4));
+    const id = prjNumber(year, await nextOrgCounter(ctx.orgId, `prjProject${year}`));
+    const est = o(d.costEstimate), bc = o(d.businessCase), as = o(d.assessment);
+    const approved = n(o(d.budget).approved);
+    const contingency = Math.min(approved, Math.round(approved * n(est.contingencyPct) / (100 + n(est.contingencyPct)) * 100) / 100);
+    const rec = objs(est.options).find((x) => str(x.code) === str(est.recommended));
+    await commit(ctx, projPath(ctx.orgId, id), null, {
+        name: str(d.name), description: str(d.description), nodeId: str(d.nodeId), nodeCode: str(d.nodeCode), nodeName: str(d.nodeName), nodePath: str(d.nodePath), currency: str(d.currency),
+        source: { kind: 'ast', id: astId }, phase: 'initiation', status: 'active', phaseDates: { initiation: { start: today() } },
+        budget: { base: approved, contingency, line: str(o(d.budget).line) },
+        charter: { objectives: str(o(bc.sections)['PBC-001']), scope: `${rec ? `Recommended option: ${str(rec.label)}. ` : ''}${str(o(as.sections)['PRS-001'])}`.slice(0, 4000), outOfScope: '',
+            deliverables: '', successCriteria: objs(d.benefits).map((b) => `${str(b.code)} ${str(b.description)}`).join('\n').slice(0, 2000), constraints: str(as.conditions), assumptions: '', governance: str(o(bc.sections)['PBC-005']).slice(0, 2000),
+            start: str(bc.targetStart), finish: '' },
+        sponsor: null, manager: null, team: [], wbs: [], schedule: { tasks: [] }, baselines: [], checklist: {}, gates: [],
+        createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: nowIso(),
+    }, `created from acquisition ${astId} after investment approval`);
+    await record(ctx, 'project.create', `${id} ${str(d.name)}`, `from ${astId}; budget ${approved}`);
+    return id;
+}
+async function mirror(ctx: OrgContext, p: Obj, patch: { stage?: string; status?: string; prjPhase?: string; prjStatus?: string; note: string }) {
+    if (str(o(p.source).kind) !== 'ast') return;
+    const { mirrorFromProject } = await import('./astProjects');
+    await mirrorFromProject(ctx, str(o(p.source).id), patch).catch(() => undefined);
+}
+
+// ----- Project view -----
+
+async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
+    const d = doc.data;
+    const [lists, all, rt, st, users] = await Promise.all([prjLists(), entriesOf(ctx.orgId, doc.id), rights(ctx, d), settingsOf(ctx.orgId), orgUsers(ctx.orgId)]);
+    const t = today();
+    const tasks = objs(o(d.schedule).tasks) as unknown as Parameters<typeof cpm>[0];
+    const baselines = objs(d.baselines) as unknown as Baseline[];
+    const active = baselines.find((b) => b.code === baselineCode) ?? baselines[baselines.length - 1];
+    const budget = budgetView(d, all);
+    let schedule = null, evm = null, resources: ReturnType<typeof resourceLoad> = [];
+    try { schedule = { cpm: cpm(tasks), variance: baselineVariance(tasks, active), baseline: active?.code ?? '' }; evm = tasks.length ? earnedValue(tasks, active, budget.actual, t) : null; resources = resourceLoad(tasks); } catch { /* incomplete schedule */ }
+    const open = PRICES_OPEN;
+    const entries = all.map((e) => {
+        const flags = entryActions(ctx, d, e, rt);
+        const data = e.type === 'tender' && !open.includes(e.status) ? { ...e.data, bids: objs(e.data.bids).map((b) => ({ ...b, price: null })) } : e.data;
+        return { ...e, data, history: (e.history ?? []).slice(-30), computed: computed(e, all, lists, st.contractorWeights), ...flags };
+    });
+    const checks = gateChecks(d, all, lists, t);
+    const s = str(d.status);
+    const gate = projectGateCheck(ctx, d, rt.approve), fin = projectFinanceCheck(ctx, d), rst = projectRestoreCheck(ctx, d, rt.approve);
+    const test = ctx.testMode === true;
+    const mgr = rt.manage && rt.isManager;
+    const live = LIVE.includes(s);
+    const flag = (normal: boolean, viaTest: boolean) => (normal ? { ok: true, override: false } : viaTest && test ? { ok: true, override: true } : { ok: false, override: false });
+    const can2 = {
+        editCharter: flag((s === 'draft' && (str(d.createdBy) === ctx.uid || mgr)) || (s === 'active' && str(d.phase) === 'initiation' && mgr), rt.manage && (s === 'draft' || s === 'active')),
+        editPlan: flag(mgr && s === 'active', rt.manage && s === 'active'),
+        assign: flag(rt.approve && live && str(o(d.manager).uid) !== ctx.uid, rt.approve && live),
+        submitCharter: flag(s === 'draft' && (str(d.createdBy) === ctx.uid || mgr), s === 'draft' && rt.create),
+        finance: { ok: fin.ok, override: fin.override },
+        decide: { ok: gate.ok, override: gate.override, why: !gate.ok && rt.approve && ['gate_review', 'charter_approval'].includes(s) ? projectGateCheck({ ...ctx, testMode: false } as OrgContext, d, true).why : '' },
+        requestGate: flag(mgr && s === 'active', rt.manage && s === 'active'),
+        withdrawGate: flag(s === 'gate_review' && str(o(d.gate).requestedBy) === ctx.uid, false),
+        hold: flag(rt.approve && s === 'active', false), resume: flag(rt.approve && s === 'on_hold', false), cancel: flag(rt.approve && (live || s === 'draft'), false),
+        requestRestore: flag(rt.restore && rt.onTeam && s === 'active' && Number(d.version) > 1, rt.restore && s === 'active' && Number(d.version) > 1),
+        decideRestore: { ok: rst.ok, override: rst.override }, withdrawRestore: flag(s === 'restore_pending' && str(o(d.restore).requestedBy) === ctx.uid, false),
+        proposeScore: flag(rt.manage && rt.onTeam && live, rt.manage && live),
+    };
+    const scoreFlags = Object.fromEntries(all.filter((e) => e.type === 'scorecard').map((e) => [e.code, scoreCheck(ctx, e, d, rt.score)]));
+    const astSrc = str(o(d.source).kind) === 'ast' ? await getDoc(`${root(ctx.orgId)}/ast_projects/${str(o(d.source).id)}`) : null;
+    const bens = astSrc ? objs(astSrc.data.benefits) : [];
+    return {
+        project: { id: doc.id, ...d, history: objs(d.history).slice(-150) }, entries, budget, schedule, evm, resources, checks, rights: rt, can: can2, scoreFlags,
+        hse: hseStats(all, lists, t), quality: qualityStats(all), compliance: complianceStats(all, t), myUid: ctx.uid, testMode: test,
+        benefits: astSrc ? bens.map((b) => ({ code: str(b.code), description: str(b.description), status: str(b.status), target: b.target, actual: b.actual, unit: str(b.unit) })) : null,
+        contracts: all.filter((e) => e.type === 'contract').map((c) => ({ ...contractView(c, all), title: str(c.data.title), vendor: str(c.data.vendor), status: c.status, parent: str(c.data.parent) })),
+        users: users.filter((u) => str(u.data.status) !== 'disabled').map((u) => ({ id: u.id, name: `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email) })),
+    };
+}
+
+// ----- Entry chart-of-authority submission -----
+
+async function startApproval(ctx: OrgContext, p: Obj, e: Entry, a: ActionSpec, amount: number) {
+    if (str(p.status) !== 'active' && !bypass(ctx, 'prj.entry.project_not_active')) throw new HttpError(409, 'Money decisions need an active project (not on hold or at a gate).');
+    const route = await approvalRoute(ctx.orgId, ctx.me, amount, await getAuthority(ctx.orgId), ctx.testMode === true);
+    if (route.problems.length && !bypass(ctx, 'prj.entry.authority_route')) throw new HttpError(409, route.problems.join(' '));
+    if (!route.steps.length) throw new HttpError(409, 'The chart of authority gives no approval level for this amount. Ask the chart of authority administrator to set the bands.');
+    return { steps: route.steps, authorityVersion: route.authorityVersion, amount, to: a.to, from: e.status, requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: nowIso() } as Obj;
+}
+
+/** Side effects once an entry reaches a status: contract taking-over from certificates, contract from an awarded tender. */
+async function afterStatus(ctx: OrgContext, pid: string, e: Entry, all: Entry[], lists: PrjLists) {
+    if (e.type === 'certificate' && e.status === 'issued' && str(e.data.contract)) {
+        const label = lists.prjCertificates.find((x) => x.code === str(e.data.certType))?.label ?? '';
+        const con = all.find((x) => x.code === str(e.data.contract)) as (Entry & { updateTime: string }) | undefined;
+        const to = /taking-over/i.test(label) && con?.status === 'active' ? 'taken_over' : /performance certificate/i.test(label) && con?.status === 'taken_over' ? 'performance_certified' : '';
+        if (con && to) await writeEntry(ctx, pid, { ...con, status: to }, con, `status ${to}`, `${e.code} ${label}`);
+    }
+    if (e.type === 'tender' && e.status === 'awarded') {
+        const bid = objs(e.data.bids).find((b) => str(b.id) === str(e.data.recommended));
+        if (!bid) return;
+        const code = await newCode(ctx.orgId, pid, 'CON');
+        const d = e.data;
+        const data: Obj = { title: str(d.title), kind: 'main', parent: '', vendor: str(bid.vendor), form: str(d.form), method: str(d.method), wbs: str(d.wbs), sum: n(bid.price), start: today(), completion: str(d.completion) || today(),
+            retentionPct: 5, retentionLimitPct: 5, perfSecurityPct: 10, advancePct: 0, advanceRecoveryPct: 25, ldPerDay: 0, ldCapPct: 10, dnpDays: 365, noticeDays: 28, paymentDays: 56, scope: str(d.scope), tender: e.code };
+        const now = nowIso();
+        await writeEntry(ctx, pid, { id: '', projectId: pid, type: 'contract', code, status: 'active', data, createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: { ...o(e.approval), via: e.code } },
+            null, 'created', `awarded through tender ${e.code}; contract terms default to FIDIC values — review them`);
+    }
+}
+
+// ----- Routes -----
+
+export const prjRoutes = {
+    'POST /api/org/prj/reference': [
+        orgRoute('org.prj.reference', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { hierarchy } = await import('./astProjects');
+            const [lists, nodes, vendors, users, st] = await Promise.all([prjLists(), hierarchy(ctx), vendorsMap(ctx.orgId), orgUsers(ctx.orgId), settingsOf(ctx.orgId)]);
+            const { loaded, ...rest } = lists;
+            return {
+                lists: rest, metadataLoaded: loaded, phases: PRJ_PHASES, nodes, vendors: [...vendors].map(([id, name]) => ({ id, name })), settings: st,
+                users: users.filter((u) => str(u.data.status) !== 'disabled').map((u) => ({ id: u.id, name: `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email) })),
+                currency: (str(ctx.org.data.currencyCode) || 'USD').toUpperCase(), testMode: ctx.testMode === true, myUid: ctx.uid,
+                can: Object.fromEntries(Object.entries(PERM).map(([k, v]) => [k, can(ctx, v)])),
+            };
+        }),
+    ],
+    'POST /api/org/prj/list': [
+        orgRoute('org.prj.list', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const docs = await listDocs(`${root(ctx.orgId)}/prj_projects`);
+            const out = [];
+            const lists = await prjLists();
+            for (const x of docs) {
+                if (!(await canSee(ctx, x.data))) continue;
+                const d = x.data, b = o(d.budget), ls = o(d.lastScore);
+                const all = await entriesOf(ctx.orgId, x.id);
+                const bv = budgetView(d, all);
+                const tasks = objs(o(d.schedule).tasks) as unknown as Parameters<typeof cpm>[0];
+                let ev: ReturnType<typeof earnedValue> | null = null;
+                try { ev = tasks.length ? earnedValue(tasks, objs(d.baselines).slice(-1)[0] as unknown as Baseline | undefined, bv.actual, today()) : null; } catch { ev = null; }
+                const lastRpt = all.filter((e) => e.type === 'report').sort((a, b2) => str(a.data.periodEnd).localeCompare(str(b2.data.periodEnd))).pop();
+                const summary = { committed: bv.committed, actual: bv.actual, percent: ev?.percentComplete ?? 0, spi: ev?.spi ?? null, cpi: ev?.cpi ?? null, ltifr: hseStats(all, lists, today()).ltifr, openNcr: qualityStats(all).ncrOpen, overrun: bv.overrun };
+                const lr = { overall: str(lastRpt?.data.overall) };
+                out.push({ id: x.id, name: str(d.name), phase: str(d.phase), status: str(d.status), nodeCode: str(d.nodeCode), nodeName: str(d.nodeName), source: str(o(d.source).id), manager: str(o(d.manager).name), sponsor: str(o(d.sponsor).name),
+                    base: n(b.base), contingency: n(b.contingency), currency: str(d.currency), score: n(ls.total) || null, rating: str(ls.rating), health: str(lr.overall), version: n(d.version), updatedAt: str(d.updatedAt),
+                    working: bv.working, pendingApprovals: all.filter((e) => e.status === 'pending_approval').length, ...summary });
+            }
+            return { projects: out.sort((a, b) => b.id.localeCompare(a.id)), myUid: ctx.uid };
+        }),
+    ],
+    'POST /api/org/prj/get': [
+        orgRoute('org.prj.get', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { doc } = await loadProject(ctx, str(ctx.body.id));
+            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Project not found in your scope.');
+            return projectView(ctx, doc, str(ctx.body.baseline));
+        }),
+    ],
+    'POST /api/org/prj/versions': [
+        orgRoute('org.prj.versions', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { path, doc } = await loadProject(ctx, str(ctx.body.id));
+            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Project not found in your scope.');
+            const n2 = Number(ctx.body.version);
+            if (Number.isInteger(n2) && n2 > 0) {
+                const v = await getDoc(`${path}/versions/${String(n2).padStart(6, '0')}`);
+                if (!v) throw new HttpError(404, 'Version not found.');
+                return { version: n2, snapshot: o(v.data.snapshot) };
+            }
+            const vs = await listDocs(`${path}/versions`);
+            return { current: n(doc.data.version), versions: vs.map((v) => ({ version: n(v.data.version), at: str(v.data.at), byName: str(v.data.byName), action: str(v.data.action), note: str(v.data.note), phase: str(v.data.phase), status: str(v.data.status), override: v.data.override === true })).sort((a, b) => b.version - a.version) };
+        }),
+    ],
+
+    // ----- Charter, team, WBS, schedule, baselines, phase checklist -----
+    'POST /api/org/prj/create': [
+        orgRoute('org.prj.create', 'PRJ.create', async (ctx) => {
+            requirePrj(ctx);
+            const b = o(ctx.body);
+            const name = str(b.name).trim(), description = str(b.description).trim(), nodeId = str(b.nodeId);
+            if (name.length < 5 || name.length > 120) throw new HttpError(400, 'Give the project a name of 5 to 120 characters.');
+            if (description.length < 30 || description.length > 3000) throw new HttpError(400, 'Describe the project in 30 to 3,000 characters.');
+            if (!(await allowedAt(ctx, [PERM.create], nodeId, 'write'))) throw new HttpError(403, 'You can only charter projects for cost centers in your scope.');
+            const node = await getDoc(`${root(ctx.orgId)}/structure/${nodeId}`);
+            if (!node || str(node.data.level) !== 'cost_center') throw new HttpError(400, 'Choose a cost center.');
+            const base = Number(b.base), contingency = Number(b.contingency ?? 0);
+            if (!(base > 0) || !(contingency >= 0) || contingency >= base) throw new HttpError(400, 'Give the budget (more than 0) and the contingency inside it.');
+            const { pathOf } = await import('./astProjects');
+            const year = Number(today().slice(0, 4));
+            const id = prjNumber(year, await nextOrgCounter(ctx.orgId, `prjProject${year}`));
+            await commit(ctx, projPath(ctx.orgId, id), null, {
+                name, description, nodeId, nodeCode: str(node.data.code), nodeName: str(node.data.name), nodePath: await pathOf(ctx.orgId, nodeId), currency: (str(ctx.org.data.currencyCode) || 'USD').toUpperCase(),
+                source: { kind: 'direct', id: '' }, phase: 'initiation', status: 'draft', phaseDates: {}, budget: { base: Math.round(base * 100) / 100, contingency: Math.round(contingency * 100) / 100, line: '' },
+                charter: {}, sponsor: null, manager: null, team: [], wbs: [], schedule: { tasks: [] }, baselines: [], checklist: {}, gates: [], createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: nowIso(),
+            }, 'project chartered (draft)');
+            await record(ctx, 'project.create', `${id} ${name}`, `direct; budget ${base}`);
+            return { id };
+        }),
+    ],
+    'POST /api/org/prj/save': [
+        orgRoute('org.prj.save', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { path, doc } = await loadProject(ctx, str(ctx.body.id));
+            const view = await projectView(ctx, doc);
+            const what = str(ctx.body.what);
+            const d = doc.data;
+            const lists = await prjLists();
+            let next: Obj, note = '', override = false;
+            if (what === 'charter') {
+                if (!view.can.editCharter.ok) throw new HttpError(403, 'The charter is written by the project manager during initiation (or by its author while a draft).');
+                override = view.can.editCharter.override;
+                const c = o(ctx.body.charter);
+                const t = (k: string, min: number, max: number, label: string) => { const v = str(c[k]).trim(); if (v.length < min || v.length > max) throw new HttpError(400, `${label}: ${min} to ${max} characters.`); return v; };
+                const charter = { objectives: t('objectives', 20, 3000, 'Objectives'), scope: t('scope', 20, 4000, 'Scope'), outOfScope: t('outOfScope', 0, 2000, 'Out of scope'), deliverables: t('deliverables', 10, 3000, 'Deliverables'),
+                    successCriteria: t('successCriteria', 10, 2000, 'Success criteria'), constraints: t('constraints', 0, 2000, 'Constraints'), assumptions: t('assumptions', 0, 2000, 'Assumptions'), governance: t('governance', 10, 2000, 'Governance'),
+                    start: str(c.start), finish: str(c.finish) };
+                if (charter.start && charter.finish && charter.finish < charter.start) throw new HttpError(400, 'The finish must be after the start.');
+                next = { ...d, charter };
+                note = 'charter saved';
+            } else if (what === 'wbs') {
+                if (!view.can.editPlan.ok) throw new HttpError(403, 'Only the project manager maintains the work breakdown structure.');
+                override = view.can.editPlan.override;
+                let wbs;
+                try { wbs = cleanWbs(ctx.body.wbs, lists, view.budget.working); } catch (e) { return bad(e); }
+                const used = new Set(view.entries.flatMap((e) => [str(e.data.wbs)]).filter(Boolean));
+                const gone = [...used].filter((c) => !wbs.some((w) => w.code === c));
+                if (gone.length) throw new HttpError(409, `WBS ${gone.join(', ')} is used by entries and cannot be removed.`);
+                next = { ...d, wbs };
+                note = `${wbs.length} WBS elements`;
+            } else if (what === 'schedule') {
+                if (!view.can.editPlan.ok) throw new HttpError(403, 'Only the project manager maintains the schedule.');
+                override = view.can.editPlan.override;
+                let tasks;
+                try { tasks = cleanTasks(ctx.body.tasks, lists, new Set(objs(d.wbs).map((w) => str(w.code)))); } catch (e) { return bad(e); }
+                next = { ...d, schedule: { tasks } };
+                note = `${tasks.length} tasks`;
+            } else if (what === 'baseline') {
+                if (!view.can.editPlan.ok) throw new HttpError(403, 'Only the project manager sets baselines.');
+                override = view.can.editPlan.override;
+                const reason = reasonOf(ctx.body, 'Give the reason for this baseline');
+                const prev = objs(d.baselines) as unknown as Baseline[];
+                let b: Baseline;
+                try { b = makeBaseline(str(ctx.body.name), objs(o(d.schedule).tasks) as unknown as Parameters<typeof makeBaseline>[1], view.budget.working, prev, { name: nameOf(ctx), at: nowIso() }); } catch (e) { return bad(e); }
+                next = { ...d, baselines: [...prev, { ...b, reason }] };
+                note = `baseline ${b.code}: ${reason}`;
+            } else if (what === 'tick') {
+                if (!view.can.editPlan.ok) throw new HttpError(403, 'Only the project manager updates the phase checklist.');
+                override = view.can.editPlan.override;
+                const phase = str(d.phase), code = str(ctx.body.deliverable), done = ctx.body.done === true, ev = str(ctx.body.note).trim();
+                if (!phaseDeliverableCodes(lists, phase).includes(code)) throw new HttpError(400, 'Not a deliverable of this phase.');
+                if (done && ev.length < 5) throw new HttpError(400, 'Say where the evidence is (document, reference) in at least 5 characters.');
+                const cl = o(d.checklist);
+                next = { ...d, checklist: { ...cl, [phase]: { ...o(cl[phase]), [code]: { done, note: ev.slice(0, 300), by: ctx.uid, byName: nameOf(ctx), at: nowIso() } } } };
+                note = `${done ? 'completed' : 'reopened'} ${code}: ${ev}`;
+            } else throw new HttpError(400, 'Unknown change.');
+            await commit(ctx, path, doc, next, `${what} updated`, note, override);
+            await record(ctx, `project.${what}`, `${doc.id} ${str(d.name)}`, note, override);
+            return { ok: true };
+        }),
+    ],
+    'POST /api/org/prj/assign': [
+        orgRoute('org.prj.assign', 'PRJ.approve', async (ctx) => {
+            requirePrj(ctx);
+            const { path, doc } = await loadProject(ctx, str(ctx.body.id));
+            const view = await projectView(ctx, doc);
+            if (!view.can.assign.ok) throw new HttpError(403, 'The sponsor and project team are appointed by a Project Sponsor at this cost center (not the project manager).');
+            const users = new Map(view.users.map((u) => [u.id, u.name]));
+            const pick = (uid: unknown, what: string) => { const id = str(uid); if (!users.has(id)) throw new HttpError(400, `Choose the ${what}.`); return { uid: id, name: users.get(id)! }; };
+            const sponsor = pick(ctx.body.sponsor, 'sponsor'), manager = pick(ctx.body.manager, 'project manager');
+            if (sponsor.uid === manager.uid && !bypass(ctx, 'prj.sponsor_is_manager')) throw new HttpError(400, 'The sponsor and the project manager must be different people.');
+            const team = objs(ctx.body.team).slice(0, 40).map((t) => ({ ...pick(t.uid, 'team member'), role: str(t.role).slice(0, 60) || 'Team member' }));
+            const note = reasonOf(ctx.body, 'Give the reason for this appointment');
+            await commit(ctx, path, doc, { ...doc.data, sponsor, manager, team }, `team appointed: sponsor ${sponsor.name}, manager ${manager.name}, ${team.length} members`, note, view.can.assign.override);
+            await record(ctx, 'project.assign', `${doc.id} ${str(doc.data.name)}`, `${sponsor.name}; ${manager.name}; ${team.length}`, view.can.assign.override);
+            return { ok: true };
+        }),
+    ],
+    'POST /api/org/prj/settings': [
+        orgRoute('org.prj.settings', 'PRJ.setup', async (ctx) => {
+            requirePrj(ctx);
+            const cur = await settingsOf(ctx.orgId);
+            if (ctx.body.save !== true) return cur;
+            const lists = await prjLists();
+            const check = (raw: unknown, keys: string[], what: string) => {
+                const w = o(raw), out: Record<string, number> = {};
+                for (const k of keys) { const v = Number(w[k]); if (!Number.isFinite(v) || v < 0 || v > 100) throw new HttpError(400, `${what}: weights 0 to 100.`); out[k] = Math.round(v * 100) / 100; }
+                if (Math.abs(Object.values(out).reduce((a, v) => a + v, 0) - 100) > 0.01) throw new HttpError(400, `${what}: the weights must total 100.`);
+                return out;
+            };
+            const weights = check(ctx.body.weights, lists.prjScoreDimensions.filter((x) => x.selectable).map((x) => x.code), 'Project scorecard');
+            const contractorWeights = check(ctx.body.contractorWeights, lists.prjContractorDimensions.filter((x) => x.selectable).map((x) => x.code), 'Contractor scorecard');
+            const note = reasonOf(ctx.body, 'Give the reason for the change');
+            const prior = await getDoc(`${root(ctx.orgId)}/prj_settings/main`);
+            const version = cur.version + 1;
+            const ok = await writeDoc(`${root(ctx.orgId)}/prj_settings/main`, { weights, contractorWeights, version, updatedBy: ctx.uid, updatedByName: nameOf(ctx), updatedAt: nowIso(), note, history: [...objs(prior?.data.history), { version, at: nowIso(), byName: nameOf(ctx), note, weights, contractorWeights }].slice(-50) } as Fields, prior ? { updateTime: prior.updateTime } : { exists: false });
+            if (!ok) throw new HttpError(409, 'Someone else changed the settings. Reload and try again.');
+            await record(ctx, 'settings', 'scorecard weights', `v${version}: ${note}`);
+            return { ok: true };
+        }),
+    ],
+
+    // ----- Register entries -----
+    'POST /api/org/prj/entry-save': [
+        orgRoute('org.prj.entry-save', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { doc } = await loadProject(ctx, str(ctx.body.id));
+            const p = doc.data;
+            if (!LIVE.includes(str(p.status))) throw new HttpError(409, 'Entries are recorded while the project is live.');
+            const spec = SPEC_BY_TYPE[str(ctx.body.type)];
+            if (!spec) throw new HttpError(400, 'Choose a register.');
+            const [lists, all, rt, st] = await Promise.all([prjLists(), entriesOf(ctx.orgId, doc.id), rights(ctx, p), settingsOf(ctx.orgId)]);
+            const lk = await lookups(ctx, p, all, lists);
+            let data: Obj;
+            try { data = cleanEntry(spec, ctx.body.data, lk); } catch (e) { return bad(e); }
+            const code = str(ctx.body.code);
+            let override = false;
+            if (code) {
+                const prior = all.find((e) => e.code === code && e.type === spec.type);
+                if (!prior) throw new HttpError(404, 'Entry not found.');
+                const fl = entryActions(ctx, p, prior, rt);
+                if (!fl.edit) throw new HttpError(403, `This ${spec.label.toLowerCase()} can no longer be changed here, or you do not hold the right to change it.`);
+                override = fl.editOverride;
+                const next: Entry = { ...prior, data: { ...prior.data, ...data } };
+                if (spec.type === 'ipc') { const con = lk.contracts.get(str(data.contract))!; try { next.data.calc = ipcCalc(con, data, all.filter((e) => e.type === 'ipc' && e.code !== code)); } catch (e) { return bad(e); } }
+                if (spec.type === 'retention') next.data.amount = retentionAmount(lk.contracts.get(str(data.contract))!, all, str(data.release));
+                await writeEntry(ctx, doc.id, next, prior as Entry & { updateTime: string }, 'edited', spec.label, override);
+                return { ok: true, code };
+            }
+            if (!holds(rt, spec.create)) { if (ctx.testMode === true && rt[spec.create]) override = true; else throw new HttpError(403, `Recording a ${spec.label.toLowerCase()} needs the ${PERM[spec.create]} right at this project${spec.create === 'manage' ? ' and a place on its team' : ''}.`); }
+            if (spec.type === 'ipc') {
+                const con = lk.contracts.get(str(data.contract))!;
+                if (!['active', 'taken_over', 'performance_certified'].includes(con.status)) throw new HttpError(409, 'Payment certificates are issued on a signed contract.');
+                if (all.some((e) => e.type === 'ipc' && str(e.data.contract) === con.code && ['draft', 'pending_approval'].includes(e.status))) throw new HttpError(409, 'Finish the open certificate of this contract first.');
+                try { data.calc = ipcCalc(con, data, all.filter((e) => e.type === 'ipc')); } catch (e) { return bad(e); }
+                const view = contractView(con, all);
+                if (n(o(data.calc).grossToDate) > view.revisedSum * 1.0 + 0.005 && !bypass(ctx, 'prj.ipc.over_contract')) throw new HttpError(409, `The gross value (${n(o(data.calc).grossToDate)}) exceeds the revised contract amount (${view.revisedSum}). Approve a variation first.`);
+            }
+            if (spec.type === 'retention') { try { data.amount = retentionAmount(lk.contracts.get(str(data.contract))!, all, str(data.release)); } catch (e) { return bad(e); } if (!(n(data.amount) > 0)) throw new HttpError(409, 'No retention is held to release.'); }
+            if (['variation', 'claim', 'ipc', 'retention', 'bond'].includes(spec.type) && str(data.contract) && ['terminated', 'closed'].includes(lk.contracts.get(str(data.contract))?.status ?? '')) throw new HttpError(409, 'The contract is closed or terminated.');
+            const newC = await newCode(ctx.orgId, doc.id, spec.prefix);
+            const now = nowIso();
+            const e: Entry = { id: '', projectId: doc.id, type: spec.type, code: newC, status: spec.initial, data, createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: null };
+            await writeEntry(ctx, doc.id, e, null, 'created', `${spec.label}${amountOf(spec, e, all, lists, st.contractorWeights) ? ` ${amountOf(spec, e, all, lists, st.contractorWeights)}` : ''}`, override);
+            return { ok: true, code: newC };
+        }),
+    ],
+    'POST /api/org/prj/entry-act': [
+        orgRoute('org.prj.entry-act', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { doc } = await loadProject(ctx, str(ctx.body.id));
+            const p = doc.data;
+            const [lists, all, rt, st] = await Promise.all([prjLists(), entriesOf(ctx.orgId, doc.id), rights(ctx, p), settingsOf(ctx.orgId)]);
+            const e = all.find((x) => x.code === str(ctx.body.code));
+            if (!e) throw new HttpError(404, 'Entry not found.');
+            const spec = SPEC_BY_TYPE[e.type] ?? null;
+            const key = str(ctx.body.action);
+            const fl = entryActions(ctx, p, e, rt);
+            const flag = fl.actions.find((x) => x.key === key && x.key);
+            if (!flag) throw new HttpError(403, fl.actions.find((x) => x.why)?.why || 'You cannot take this action on this entry now.');
+            const override = flag.override;
+            const now = nowIso();
+            let next: Entry = { ...e, data: { ...e.data } }, note = '';
+            if (key === 'approve_step' || key === 'return_approval' || key === 'reject_approval') {
+                const ap = o(e.approval);
+                if (override) bypass(ctx, 'prj.entry.approver');
+                if (key === 'approve_step') {
+                    confirmed(ctx.body, 'Confirm you reviewed the amount, the documents and the budget.');
+                    note = str(ctx.body.reason).slice(0, 300);
+                    const step = pendingStep(ap)!;
+                    const steps = objs(ap.steps).map((s) => (s === step ? { ...s, status: 'approved', by: ctx.uid, byName: nameOf(ctx), at: now, note, override } : s));
+                    const done = steps.every((s) => str(s.status) === 'approved');
+                    next = { ...next, approval: { ...ap, steps }, status: done ? str(ap.to) : 'pending_approval' };
+                    if (done && e.type === 'tender') next.data.awardedAt = now;
+                } else {
+                    note = reasonOf(ctx.body, key === 'reject_approval' ? 'Give the reason for rejecting' : 'Say what must change');
+                    next = { ...next, approval: { ...ap, closed: key, closedBy: ctx.uid, closedAt: now, note }, status: key === 'reject_approval' ? (e.type === 'claim' ? 'declined' : e.type === 'tender' ? 'recommended' : 'rejected') : str(ap.from) || 'draft' };
+                }
+            } else {
+                const a = spec?.actions.find((x) => x.key === key);
+                if (!a) throw new HttpError(400, 'Unknown action.');
+                if (a.reason === 'required') note = reasonOf(ctx.body, 'Give the reason');
+                else note = str(ctx.body.reason).slice(0, 500);
+                if (a.confirm) confirmed(ctx.body, a.confirm);
+                if (a.fields?.length) {
+                    const lk = await lookups(ctx, p, all, lists);
+                    try { for (const f of a.fields) next.data[f.key] = cleanField(f, o(ctx.body.values)[f.key], lk); } catch (er) { return bad(er); }
+                }
+                if (a.independent && [e.createdBy, e.updatedBy].includes(ctx.uid)) bypass(ctx, `prj.${e.type}.${key}.independent`);
+                if (a.coa) {
+                    const amount = amountOf(spec, next, all, lists, st.contractorWeights);
+                    if ((e.type === 'contract' || (e.type === 'variation' && n(next.data.cost) > 0) || (e.type === 'claim' && str(next.data.party) === 'contractor')) && !e.data.tender) {
+                        const add = e.type === 'contract' ? n(next.data.sum) : e.type === 'variation' ? n(next.data.cost) : n(next.data.agreedAmount);
+                        const why = commitmentCheck(p, all.filter((x) => x.code !== e.code), add);
+                        if (why && !bypass(ctx, 'prj.budget.commitment')) throw new HttpError(409, why);
+                    }
+                    if (e.type === 'ipc') { const con = all.find((x) => x.code === str(e.data.contract))!; next.data.calc = ipcCalc(con, next.data, all.filter((x) => x.type === 'ipc' && x.code !== e.code)); }
+                    next = { ...next, status: 'pending_approval', approval: await startApproval(ctx, p, e, a, e.type === 'ipc' ? Math.abs(n(o(next.data.calc).netDue)) : amount) };
+                } else next = { ...next, status: a.to };
+            }
+            await writeEntry(ctx, doc.id, next, e as Entry & { updateTime: string }, key, note, override);
+            if (next.status !== e.status) await afterStatus(ctx, doc.id, next, all, lists);
+            return { ok: true, status: next.status };
+        }),
+    ],
+
+    // ----- Tenders: issue, bids, sealed two-envelope evaluation by a committee, recommendation, award -----
+    'POST /api/org/prj/tender': [
+        orgRoute('org.prj.tender', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { doc } = await loadProject(ctx, str(ctx.body.id));
+            const p = doc.data;
+            if (!LIVE.includes(str(p.status))) throw new HttpError(409, 'Tenders run while the project is live.');
+            const [lists, all, rt] = await Promise.all([prjLists(), entriesOf(ctx.orgId, doc.id), rights(ctx, p)]);
+            const act = str(ctx.body.action);
+            const test = ctx.testMode === true;
+            const need = (ok: boolean, what: string) => { if (!ok) { if (test) { bypass(ctx, `prj.tender.${act}`); return true; } throw new HttpError(403, what); } return false; };
+            const now = nowIso();
+            if (act === 'save') {
+                let t;
+                try { t = cleanTender(ctx.body.tender, lists, new Set(objs(p.wbs).map((w) => str(w.code)))); } catch (e) { return bad(e); }
+                const vendors = await vendorsMap(ctx.orgId);
+                if (t.invited.some((v) => !vendors.has(v))) throw new HttpError(400, 'Invite approved vendors only.');
+                const code = str(ctx.body.code);
+                if (code) {
+                    const prior = all.find((x) => x.code === code && x.type === 'tender');
+                    if (!prior || prior.status !== 'draft') throw new HttpError(409, 'Only a draft tender can be changed.');
+                    const ov = need(rt.commercial, 'Tenders are prepared by the Commercial Manager.');
+                    if (t.committee.includes(prior.createdBy)) throw new HttpError(400, 'The person who prepared the tender cannot sit on its evaluation committee.');
+                    await writeEntry(ctx, doc.id, { ...prior, data: { ...prior.data, ...t } }, prior as Entry & { updateTime: string }, 'edited', t.title, ov);
+                    return { ok: true, code };
+                }
+                const ov = need(rt.commercial, 'Tenders are prepared by the Commercial Manager.');
+                if (t.committee.includes(ctx.uid)) throw new HttpError(400, 'You prepare this tender, so you cannot sit on its evaluation committee.');
+                const nc = await newCode(ctx.orgId, doc.id, 'TEN');
+                await writeEntry(ctx, doc.id, { id: '', projectId: doc.id, type: 'tender', code: nc, status: 'draft', data: { ...t, bids: [], declarations: {} }, createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: null }, null, 'created', t.title, ov);
+                return { ok: true, code: nc };
+            }
+            const e = all.find((x) => x.code === str(ctx.body.code) && x.type === 'tender') as (Entry & { updateTime: string }) | undefined;
+            if (!e) throw new HttpError(404, 'Tender not found.');
+            const d = { ...e.data };
+            const bids = objs(d.bids) as unknown as Bid[];
+            const committee = (Array.isArray(d.committee) ? d.committee : []).map(str);
+            let status = e.status, note = '', ov = false, approval = e.approval ?? null;
+            if (act === 'issue') {
+                if (e.status !== 'draft') throw new HttpError(409, 'Only a draft tender is issued.');
+                ov = need(rt.commercial, 'Tenders are issued by the Commercial Manager.');
+                if (str(d.closingDate) <= today() && !bypass(ctx, 'prj.tender.closing_past')) throw new HttpError(409, 'The closing date must be in the future.');
+                status = 'issued'; note = `issued; closes ${str(d.closingDate)}`;
+            } else if (act === 'bid') {
+                if (!['issued', 'closed'].includes(e.status)) throw new HttpError(409, 'Bids are recorded while the tender is issued or just closed.');
+                ov = need(rt.commercial, 'Bids are opened and recorded by the Commercial Manager (with a witness).');
+                const vendors = await vendorsMap(ctx.orgId);
+                const b = o(ctx.body.bid), vendor = str(b.vendor), receivedAt = str(b.receivedAt), price = Number(b.price);
+                if (!vendors.has(vendor)) throw new HttpError(400, 'Choose an approved vendor.');
+                if (bids.some((x) => x.vendor === vendor)) throw new HttpError(409, 'This bidder already has a bid recorded.');
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(receivedAt)) throw new HttpError(400, 'Give the date the bid was received.');
+                if (!(price > 0)) throw new HttpError(400, 'Record the tender sum from the financial envelope (it stays sealed until the financial opening).');
+                const witness = str(b.witness).trim();
+                if (witness.length < 3) throw new HttpError(400, 'Name the witness to the bid opening.');
+                bids.push({ id: `BID-${String(bids.length + 1).padStart(2, '0')}`, vendor, vendorName: vendors.get(vendor)!, receivedAt, late: receivedAt > str(d.closingDate), bidBond: b.bidBond === true, price: Math.round(price * 100) / 100, scores: {}, witness } as unknown as Bid);
+                d.bids = bids as unknown as Plain;
+                note = `bid from ${vendors.get(vendor)} recorded${receivedAt > str(d.closingDate) ? ' (late: excluded)' : ''}; witness ${witness}`;
+            } else if (act === 'close') {
+                if (e.status !== 'issued') throw new HttpError(409, 'Only an issued tender is closed.');
+                ov = need(rt.commercial, 'Tenders are closed by the Commercial Manager.');
+                if (str(d.closingDate) > today() && !bypass(ctx, 'prj.tender.close_early')) throw new HttpError(409, 'The tender closes on its closing date.');
+                if (!bids.filter((b) => !b.late).length) throw new HttpError(409, 'No valid bid was received. Cancel or re-issue the tender.');
+                status = 'closed'; note = `closed with ${bids.filter((b) => !b.late).length} valid bids`;
+            } else if (act === 'declare' || act === 'score') {
+                if (!['closed', 'technical_evaluation'].includes(e.status)) throw new HttpError(409, 'The technical evaluation runs after the tender closes.');
+                if (!committee.includes(ctx.uid)) { if (!test) throw new HttpError(403, 'Only the appointed evaluation committee scores this tender.'); ov = true; bypass(ctx, 'prj.tender.committee'); }
+                ov = need(rt.tender, 'Scoring needs the Tender Committee right.') || ov;
+                const decl = o(d.declarations);
+                if (act === 'declare') {
+                    const conflict = ctx.body.conflict === true;
+                    const text = str(ctx.body.reason).trim();
+                    if (conflict && text.length < 10) throw new HttpError(400, 'Describe the conflict of interest.');
+                    decl[ctx.uid] = { conflict, text: text.slice(0, 500), at: now, name: nameOf(ctx) };
+                    d.declarations = decl as Plain;
+                    note = conflict ? `conflict of interest declared by ${nameOf(ctx)}: ${text}` : `no conflict of interest declared by ${nameOf(ctx)}`;
+                } else {
+                    const mine = o(decl[ctx.uid]);
+                    if (!mine.at) throw new HttpError(409, 'Declare any conflict of interest before scoring.');
+                    if (mine.conflict === true && !bypass(ctx, 'prj.tender.conflict')) throw new HttpError(403, 'You declared a conflict of interest, so you cannot score this tender.');
+                    const crit = objs(d.criteria).map((c) => str(c.code));
+                    const sc = o(ctx.body.scores);
+                    for (const b of bids.filter((x) => !x.late)) {
+                        const row = o(sc[b.id]), out: Record<string, number> = {};
+                        for (const c of crit) { const v = Number(row[c]); if (!Number.isFinite(v) || v < 0 || v > 10) throw new HttpError(400, `${b.vendorName}: score every criterion 0 to 10.`); out[c] = v; }
+                        b.scores = { ...(b.scores ?? {}), [ctx.uid]: out };
+                    }
+                    d.bids = bids as unknown as Plain;
+                    status = 'technical_evaluation'; note = `technical scores entered by ${nameOf(ctx)}`;
+                }
+            } else if (act === 'open_financial') {
+                if (e.status !== 'technical_evaluation') throw new HttpError(409, 'Financial envelopes are opened after the technical evaluation.');
+                ov = need(rt.commercial && !committee.includes(ctx.uid), 'The Commercial Manager (not a committee member) opens the financial envelopes.');
+                const ev = tenderEvaluation(d);
+                const voters = committee.filter((m) => o(o(d.declarations)[m]).conflict !== true);
+                if (!ev.rows.every((r) => r.scoredBy >= voters.length) && !bypass(ctx, 'prj.tender.incomplete_scores')) throw new HttpError(409, 'Every committee member without a conflict must score every bid first.');
+                status = 'financial_opened'; note = 'financial envelopes opened';
+            } else if (act === 'recommend') {
+                if (e.status !== 'financial_opened') throw new HttpError(409, 'Recommend after the financial opening.');
+                ov = need(rt.commercial, 'The award recommendation is made by the Commercial Manager.');
+                const ev = tenderEvaluation(d);
+                const id = str(ctx.body.bid);
+                const row = ev.rows.find((r) => r.id === id);
+                if (!row || !row.qualified) throw new HttpError(400, 'Recommend a technically qualified bid.');
+                const why = str(ctx.body.reason).trim();
+                if (ev.best && ev.best.id !== id && why.length < 30) throw new HttpError(400, 'You recommend a bid that is not the best evaluated: justify it (30+ characters).');
+                const completion = str(ctx.body.completion);
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(completion)) throw new HttpError(400, 'Give the time for completion of the contract.');
+                const add = commitmentCheck(p, all, n(row.price));
+                if (add && !bypass(ctx, 'prj.budget.commitment')) throw new HttpError(409, add);
+                d.recommended = id; d.recommendation = why.slice(0, 1000); d.completion = completion; d.evaluation = ev as unknown as Plain;
+                status = 'recommended'; note = `recommended ${row.vendorName} at ${row.price} (combined ${row.combined})`;
+            } else if (act === 'submit_award') {
+                if (e.status !== 'recommended') throw new HttpError(409, 'Submit the recommendation for award approval.');
+                ov = need(rt.commercial, 'The award is submitted by the Commercial Manager.');
+                confirmed(ctx.body, 'Confirm the evaluation report and recommendation are complete.');
+                const bid = bids.find((b) => b.id === str(d.recommended))!;
+                approval = await startApproval(ctx, p, e, { key: 'submit_award', label: '', from: ['recommended'], to: 'awarded', perm: 'commercial' }, n(bid.price));
+                status = 'pending_approval'; note = `award of ${bid.vendorName} at ${bid.price} submitted for approval`;
+            } else if (act === 'cancel') {
+                if (['awarded', 'cancelled'].includes(e.status)) throw new HttpError(409, 'This tender cannot be cancelled.');
+                ov = need(rt.approve, 'A tender is cancelled by a Project Sponsor.');
+                note = reasonOf(ctx.body, 'Give the reason for cancelling the tender');
+                status = 'cancelled';
+            } else throw new HttpError(400, 'Unknown tender action.');
+            await writeEntry(ctx, doc.id, { ...e, data: d, status, approval }, e, act, note, ov);
+            return { ok: true };
+        }),
+    ],
+
+    // ----- Project scorecards -----
+    'POST /api/org/prj/scorecard': [
+        orgRoute('org.prj.scorecard', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { path, doc } = await loadProject(ctx, str(ctx.body.id));
+            const p = doc.data;
+            const [lists, all, rt, st] = await Promise.all([prjLists(), entriesOf(ctx.orgId, doc.id), rights(ctx, p), settingsOf(ctx.orgId)]);
+            const act = str(ctx.body.action);
+            const now = nowIso();
+            if (act === 'propose') {
+                let ov = false;
+                if (!(rt.manage && rt.onTeam)) { if (ctx.testMode === true && rt.manage) ov = true; else throw new HttpError(403, 'Scorecards are proposed by the project team.'); }
+                const kind = str(ctx.body.kind);
+                if (!['monthly', 'gate', 'pir'].includes(kind)) throw new HttpError(400, 'Choose the kind of review.');
+                if (kind === 'pir' && str(p.phase) !== 'closeout') throw new HttpError(409, 'The post-implementation review is done at close-out.');
+                const astSrc = str(o(p.source).kind) === 'ast' ? await getDoc(`${root(ctx.orgId)}/ast_projects/${str(o(p.source).id)}`) : null;
+                const bens = astSrc ? objs(astSrc.data.benefits) : [];
+                const sc = scoreProject(p, all, lists, st.weights, today(), astSrc ? { total: bens.length, verified: bens.filter((b) => str(b.status) === 'PBS-002').length } : null);
+                const commentary = str(ctx.body.reason).trim();
+                if (commentary.length < 20) throw new HttpError(400, 'Add the project manager\'s commentary (20+ characters).');
+                const code = await newCode(ctx.orgId, doc.id, 'SCR');
+                await writeEntry(ctx, doc.id, { id: '', projectId: doc.id, type: 'scorecard', code, status: 'proposed', createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: null,
+                    data: { kind, phase: str(p.phase), periodEnd: today(), dims: sc.dims as unknown as Plain, total: sc.total, rating: RATING(sc.total), coverage: sc.coverage, weights: st.weights as Plain, weightsVersion: st.version, commentary: commentary.slice(0, 2000),
+                        managerUid: str(o(p.manager).uid), managerName: str(o(p.manager).name) } }, null, 'proposed', `${kind} ${sc.total}%`, ov);
+                return { ok: true, code, total: sc.total };
+            }
+            const e = all.find((x) => x.code === str(ctx.body.code) && x.type === 'scorecard') as (Entry & { updateTime: string }) | undefined;
+            if (!e) throw new HttpError(404, 'Scorecard not found.');
+            const chk = scoreCheck(ctx, e, p, rt.score);
+            if (!chk.ok) throw new HttpError(403, 'Scorecards are confirmed by a Performance Reviewer who did not propose them and does not manage the project.');
+            if (chk.override) bypass(ctx, 'prj.scorecard.reviewer');
+            if (act === 'return') {
+                const note = reasonOf(ctx.body, 'Say what must change');
+                await writeEntry(ctx, doc.id, { ...e, status: 'returned', data: { ...e.data, returnNote: note } }, e, 'returned', note, chk.override);
+                return { ok: true };
+            }
+            if (act !== 'confirm') throw new HttpError(400, 'Unknown action.');
+            const adj = o(ctx.body.adjustments);
+            const dims = objs(e.data.dims).map((dm) => {
+                const a = o(adj[str(dm.code)]);
+                if (a.score === undefined || a.score === '' || a.score === null) return dm;
+                const v = Number(a.score), why = str(a.reason).trim();
+                if (!Number.isFinite(v) || v < 0 || v > 100) throw new HttpError(400, `${str(dm.label)}: adjusted score 0 to 100.`);
+                if (why.length < 10) throw new HttpError(400, `${str(dm.label)}: give the reason for the adjustment.`);
+                return { ...dm, computedScore: dm.score, score: v, adjustReason: why };
+            });
+            const scored = dims.filter((dm) => dm.score !== null && n(dm.weight) > 0);
+            const wsum = scored.reduce((a, dm) => a + n(dm.weight), 0);
+            const total = wsum ? Math.round(scored.reduce((a, dm) => a + n(dm.weight) * n(dm.score), 0) / wsum * 100) / 100 : 0;
+            const note = str(ctx.body.reason).slice(0, 500);
+            await writeEntry(ctx, doc.id, { ...e, status: 'confirmed', data: { ...e.data, dims: dims as unknown as Plain, total, rating: RATING(total), confirmedBy: ctx.uid, confirmedByName: nameOf(ctx), confirmedAt: now, reviewNote: note } }, e, 'confirmed', `${total}%`, chk.override);
+            const fresh = await getDoc(path);
+            if (fresh) await writeDoc(path, { ...fresh.data, lastScore: { total, rating: RATING(total), kind: str(e.data.kind), at: now, code: e.code } } as Fields, { updateTime: fresh.updateTime });
+            return { ok: true, total };
+        }),
+    ],
+    'POST /api/org/prj/performance': [
+        orgRoute('org.prj.performance', 'PRJ.performance.view', async (ctx) => {
+            requirePrj(ctx);
+            const [cards, scores, vendors, lists, st] = await Promise.all([
+                runQuery({ from: [{ collectionId: 'prj_entries' }], where: fieldEq('type', 'scorecard') }, root(ctx.orgId)),
+                runQuery({ from: [{ collectionId: 'prj_entries' }], where: fieldEq('type', 'contractorScore') }, root(ctx.orgId)), vendorsMap(ctx.orgId), prjLists(), settingsOf(ctx.orgId)]);
+            const managers = new Map<string, { uid: string; name: string; scores: number[]; projects: Set<string>; last: string }>();
+            for (const c of cards.map(toEntry).filter((x) => x.status === 'confirmed')) {
+                const uid = str(c.data.managerUid);
+                if (!uid) continue;
+                const m = managers.get(uid) ?? { uid, name: str(c.data.managerName), scores: [], projects: new Set(), last: '' };
+                m.scores.push(n(c.data.total)); m.projects.add(c.projectId); if (str(c.data.confirmedAt) > m.last) m.last = str(c.data.confirmedAt);
+                managers.set(uid, m);
+            }
+            const contractorRows = await contractorPerformance(ctx.orgId, scores.map(toEntry), vendors, lists, st.contractorWeights);
+            return { managers: [...managers.values()].map((m) => ({ uid: m.uid, name: m.name, reviews: m.scores.length, projects: m.projects.size, average: Math.round(m.scores.reduce((a, v) => a + v, 0) / m.scores.length * 10) / 10, rating: RATING(m.scores.reduce((a, v) => a + v, 0) / m.scores.length), last: m.last })), contractors: contractorRows };
+        }),
+    ],
+    'POST /api/org/prj/contractor-performance': [
+        orgRoute('org.prj.contractor-performance', 'PRC.srm.view', async (ctx) => {
+            requirePrj(ctx);
+            const [scores, vendors, lists, st] = await Promise.all([runQuery({ from: [{ collectionId: 'prj_entries' }], where: fieldEq('type', 'contractorScore') }, root(ctx.orgId)), vendorsMap(ctx.orgId), prjLists(), settingsOf(ctx.orgId)]);
+            const rows = await contractorPerformance(ctx.orgId, scores.map(toEntry), vendors, lists, st.contractorWeights);
+            const v = str(ctx.body.vendor);
+            return { contractors: v ? rows.filter((r) => r.vendor === v) : rows };
+        }),
+    ],
+
+    // ----- Project status: charter approval, phase gates, hold, cancel, restore -----
+    'POST /api/org/prj/action': [
+        orgRoute('org.prj.action', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const { path, doc } = await loadProject(ctx, str(ctx.body.id));
+            const d = doc.data;
+            const view = await projectView(ctx, doc);
+            const c = view.can;
+            const act = str(ctx.body.action);
+            const s = str(d.status), phase = str(d.phase), now = nowIso();
+            let note = '', override = false;
+            const save = (fields: Obj, a: string, nt = '') => commit(ctx, path, doc, { ...d, ...fields }, a, nt, override);
+            const need = (f: { ok: boolean; override: boolean }, why: string) => { if (!f.ok) throw new HttpError(403, why); override = f.override; if (override) bypass(ctx, `prj.project.${act}`); };
+            const label = `${doc.id} ${str(d.name)}`;
+            if (act === 'submit_charter') {
+                need(c.submitCharter, 'The charter is submitted by its author or the project manager.');
+                const ch = o(d.charter);
+                if (str(ch.objectives).length < 20 || str(ch.scope).length < 20 || str(ch.successCriteria).length < 10) throw new HttpError(409, 'Complete the charter (objectives, scope, success criteria) first.');
+                confirmed(ctx.body, 'Confirm the charter and budget are complete.');
+                await save({ status: 'charter_finance', charterApproval: { requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: now, amount: n(o(d.budget).base) } }, 'charter submitted for finance review');
+            } else if (act === 'finance_confirm' || act === 'finance_return') {
+                need(c.finance, 'The finance review is given by a Project Finance Controller who did not prepare the charter.');
+                if (act === 'finance_return') { note = reasonOf(ctx.body, 'Say what must change'); await save({ status: 'draft', charterApproval: null, returnReason: note }, 'returned by finance', note); }
+                else {
+                    const line = str(ctx.body.budgetLine).trim();
+                    if (line.length < 3 || line.length > 80) throw new HttpError(400, 'Allocate the budget line.');
+                    note = reasonOf(ctx.body, 'Record the finance review (funding, capital or expense treatment)');
+                    confirmed(ctx.body, 'Confirm budget, contingency, funding and accounting treatment are checked.');
+                    const creator = (await orgUsers(ctx.orgId)).find((u) => u.id === str(d.createdBy)) ?? null;
+                    const route = await approvalRoute(ctx.orgId, creator, n(o(d.budget).base), await getAuthority(ctx.orgId), ctx.testMode === true);
+                    if (route.problems.length && !bypass(ctx, 'prj.charter.authority_route')) throw new HttpError(409, route.problems.join(' '));
+                    if (!route.steps.length) throw new HttpError(409, 'The chart of authority gives no approval level for this budget.');
+                    await save({ status: 'charter_approval', budget: { ...o(d.budget), line }, charterApproval: { ...o(d.charterApproval), finance: { by: ctx.uid, byName: nameOf(ctx), at: now, line, note, override }, steps: route.steps as unknown as Plain, authorityVersion: route.authorityVersion } }, 'finance review confirmed', `${line}: ${note}`);
+                }
+            } else if (act === 'approve_gate' || act === 'return_gate' || act === 'reject') {
+                need(c.decide, c.decide.why || 'Gates are decided by a Project Sponsor at this cost center who does not manage the project.');
+                if (act !== 'approve_gate') {
+                    note = reasonOf(ctx.body, 'Say what must change');
+                    if (s === 'charter_approval') await save(act === 'reject' ? { status: 'rejected', charterApproval: { ...o(d.charterApproval), closed: 'rejected', note } } : { status: 'draft', charterApproval: null, returnReason: note }, act === 'reject' ? 'charter rejected' : 'charter returned', note);
+                    else await save({ status: 'active', gate: null, returnReason: note }, 'gate returned', note);
+                } else {
+                    confirmed(ctx.body, 'Confirm you reviewed the evidence and agree the project moves on.');
+                    note = str(ctx.body.note).slice(0, 400);
+                    if (s === 'charter_approval') {
+                        const ap = o(d.charterApproval);
+                        const step = pendingStep(ap)!;
+                        const steps = objs(ap.steps).map((x) => (x === step ? { ...x, status: 'approved', by: ctx.uid, byName: nameOf(ctx), at: now, note, override } : x));
+                        const done = steps.every((x) => str(x.status) === 'approved');
+                        await save({ charterApproval: { ...ap, steps } as Plain, ...(done ? { status: 'active', phaseDates: { initiation: { start: today() } } } : {}) }, done ? 'charter and budget approved: project active' : `approved ${str(step.level)} (${str(step.positionTitle)})`, note);
+                    } else {
+                        const g = o(d.gate), to = str(g.to);
+                        const pd = o(d.phaseDates);
+                        const passed = { ...g, decidedBy: ctx.uid, decidedByName: nameOf(ctx), decidedAt: now, note, override };
+                        const summary = { committed: view.budget.committed, actual: view.budget.actual, percent: view.evm?.percentComplete ?? 0, spi: view.evm?.spi ?? null, cpi: view.evm?.cpi ?? null, ltifr: view.hse.ltifr, openNcr: view.quality.ncrOpen };
+                        if (to === 'closed') {
+                            await save({ status: 'closed', gate: null, gates: [...objs(d.gates), passed], phaseDates: { ...pd, [phase]: { ...o(pd[phase]), end: today() } }, closedAt: now, summary }, 'project closed after close-out', note);
+                            await mirror(ctx, d, { stage: 'acceptance', status: 'closed', prjPhase: 'closeout', prjStatus: 'closed', note: 'project closed; acquisition complete' });
+                        } else {
+                            await save({ phase: to, status: 'active', gate: null, gates: [...objs(d.gates), passed], returnReason: '', phaseDates: { ...pd, [phase]: { ...o(pd[phase]), end: today() }, [to]: { start: today() } }, summary }, `gate passed: now ${to}`, note);
+                            await mirror(ctx, d, { stage: AST_STAGE_OF_PHASE[to as keyof typeof AST_STAGE_OF_PHASE], prjPhase: to, prjStatus: 'active', note: `phase ${to}` });
+                        }
+                    }
+                }
+            } else if (act === 'request_gate') {
+                need(c.requestGate, 'Gates are requested by the project manager.');
+                const missing = view.checks.filter((x) => !x.ok);
+                if (missing.length && !bypass(ctx, 'prj.gate.readiness')) throw new HttpError(409, `Not ready: ${missing.map((x) => x.label).join('; ')}.`);
+                if (missing.length) override = true;
+                confirmed(ctx.body, 'Confirm the phase is complete and the evidence is in MEMS.');
+                note = str(ctx.body.note).slice(0, 400);
+                const to = nextPhase(phase) ?? 'closed';
+                await save({ status: 'gate_review', gate: { from: phase, to, requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: now, note, atVersion: n(d.version), checks: view.checks as unknown as Plain } }, `requested gate ${phase} → ${to}`, note);
+            } else if (act === 'withdraw_gate') {
+                need(c.withdrawGate, 'Only the person who requested the gate can withdraw it.');
+                await save({ status: 'active', gate: null }, 'gate request withdrawn');
+            } else if (act === 'hold' || act === 'resume' || act === 'cancel') {
+                need(act === 'hold' ? c.hold : act === 'resume' ? c.resume : c.cancel, 'Holding, resuming or cancelling needs a Project Sponsor at this cost center.');
+                note = reasonOf(ctx.body, 'Give the reason');
+                await save({ status: act === 'hold' ? 'on_hold' : act === 'resume' ? 'active' : 'cancelled', gate: null }, act === 'hold' ? 'put on hold' : act === 'resume' ? 'resumed' : 'cancelled', note);
+                if (act === 'cancel') await mirror(ctx, d, { status: 'cancelled', prjStatus: 'cancelled', note: `project cancelled: ${note}` });
+            } else if (act === 'request_restore') {
+                need(c.requestRestore, 'Going back to an older version needs the Project Restore right and a place on the team.');
+                const version = Number(ctx.body.version), target = str(ctx.body.phase);
+                if (!Number.isInteger(version) || version < 1 || version >= n(d.version)) throw new HttpError(400, 'Choose an older version.');
+                if (phaseIndex(target) < 0 || phaseIndex(target) > phaseIndex(phase)) throw new HttpError(400, 'Choose a phase up to the current one.');
+                if (!(await getDoc(`${path}/versions/${String(version).padStart(6, '0')}`))) throw new HttpError(404, 'Version not found.');
+                note = reasonOf(ctx.body, 'Give the reason for going back');
+                confirmed(ctx.body, 'Confirm the charter, WBS and schedule will be replaced by the older version once approved; register entries are kept.');
+                await save({ status: 'restore_pending', restore: { version, phase: target, requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: now, reason: note } }, `requested restore of version ${version}, restart at ${target}`, note);
+            } else if (act === 'withdraw_restore') {
+                need(c.withdrawRestore, 'Only the person who requested the restore can withdraw it.');
+                await save({ status: 'active', restore: null }, 'restore withdrawn');
+            } else if (act === 'approve_restore' || act === 'decline_restore') {
+                need(c.decideRestore, 'A Project Sponsor who did not request it decides the restore.');
+                const r = o(d.restore);
+                if (act === 'decline_restore') { note = reasonOf(ctx.body, 'Give the reason'); await save({ status: 'active', restore: null }, 'restore declined', note); }
+                else {
+                    confirmed(ctx.body, 'Confirm the project goes back to the older version.');
+                    const v = await getDoc(`${path}/versions/${String(n(r.version)).padStart(6, '0')}`);
+                    if (!v) throw new HttpError(404, 'The version no longer exists.');
+                    const snap = o(v.data.snapshot);
+                    const target = str(r.phase);
+                    const pd = o(d.phaseDates), kept: Obj = {};
+                    for (const k of PRJ_PHASES) if (phaseIndex(k) < phaseIndex(target) && pd[k]) kept[k] = pd[k];
+                    kept[target] = { start: today() };
+                    await save({ charter: snap.charter ?? d.charter, wbs: snap.wbs ?? d.wbs, schedule: snap.schedule ?? d.schedule, phase: target, status: 'active', restore: null, phaseDates: kept, restores: [...objs(d.restores), { ...r, approvedBy: ctx.uid, approvedByName: nameOf(ctx), approvedAt: now }] },
+                        `restored version ${n(r.version)}; restarted at ${target}`, str(ctx.body.note));
+                    await mirror(ctx, d, { stage: AST_STAGE_OF_PHASE[target as keyof typeof AST_STAGE_OF_PHASE], prjPhase: target, note: `restored to phase ${target}` });
+                }
+            } else throw new HttpError(400, 'Unknown action.');
+            await record(ctx, `project.${act}`, label, note, override);
+            return { ok: true };
+        }),
+    ],
+};
+
+async function contractorPerformance(orgId: string, scores: Entry[], vendors: Map<string, string>, lists: PrjLists, weights: Record<string, number>) {
+    const { contractorScorePct } = await import('./prjModel');
+    const byVendor = new Map<string, { vendor: string; name: string; scores: number[]; projects: Set<string> }>();
+    const contractCache = new Map<string, Entry | null>();
+    for (const s of scores.filter((x) => x.status === 'confirmed')) {
+        const key = `${s.projectId}__${str(s.data.contract)}`;
+        if (!contractCache.has(key)) { const c = await getDoc(`${root(orgId)}/prj_entries/${key}`); contractCache.set(key, c ? toEntry(c) : null); }
+        const con = contractCache.get(key);
+        const vendor = str(con?.data.vendor);
+        if (!vendor) continue;
+        const row = byVendor.get(vendor) ?? { vendor, name: vendors.get(vendor) ?? vendor, scores: [], projects: new Set() };
+        row.scores.push(contractorScorePct(o(s.data.scores), lists, weights)); row.projects.add(s.projectId);
+        byVendor.set(vendor, row);
+    }
+    return [...byVendor.values()].map((r) => { const avg = r.scores.reduce((a, v) => a + v, 0) / r.scores.length; return { vendor: r.vendor, name: r.name, reviews: r.scores.length, projects: r.projects.size, average: Math.round(avg * 10) / 10, rating: RATING(avg) }; });
+}

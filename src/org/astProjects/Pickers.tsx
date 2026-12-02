@@ -9,35 +9,52 @@ import { BENEFIT, usable, type Benefit, type HNode, type Reference } from './typ
 
 const LEVEL: Record<string, string> = { legal_entity: 'Legal entity', site: 'Site', department: 'Department', cost_center: 'Cost center' };
 
-export function CostCenterPicker({ nodes, value, onChange }: { nodes: HNode[]; value: string; onChange: (id: string) => void }) {
+export function CostCenterPicker({ nodes, value, onChange, label = 'Cost center' }: { nodes: HNode[]; value: string; onChange: (id: string) => void; label?: string }) {
     const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
     const pathTo = (id: string) => { const out: HNode[] = []; let n = byId.get(id); while (n) { out.unshift(n); n = byId.get(n.parentId); } return out; };
+    const [open, setOpen] = useState(!value);
     const [trail, setTrail] = useState<HNode[]>(() => (value ? pathTo(value).slice(0, -1) : []));
     const parent = trail[trail.length - 1]?.id ?? '';
     const children = nodes.filter((n) => n.parentId === parent);
     const chosen = value ? byId.get(value) : undefined;
     const hasChildren = (id: string) => nodes.some((n) => n.parentId === id);
-    return <div className='space-y-2'>
-        <p className='text-sm font-medium text-ink'>Cost center</p>
-        <nav aria-label='Organization level' className='flex flex-wrap items-center gap-1 text-xs'>
-            <button type='button' onClick={() => setTrail([])} className='min-h-9 rounded-lg px-2 font-semibold text-brand'>Top</button>
-            {trail.map((t, i) => <span key={t.id} className='flex items-center gap-1'><ChevronRight aria-hidden className='h-3 w-3 text-muted' />
+    const pick = (id: string) => { onChange(id); setOpen(false); };
+    // Closed: one compact line with the chosen cost center and its path; the list is never left hanging open.
+    if (!open) return <div className='space-y-1'>
+        <p className='text-sm font-medium text-ink'>{label}</p>
+        <button type='button' onClick={() => { setTrail(value ? pathTo(value).slice(0, -1) : []); setOpen(true); }} aria-label={`${label}: ${chosen ? `${chosen.code} ${chosen.name}` : 'choose'}. Change`}
+            className='flex min-h-11 w-full items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-left'>
+            <span className='min-w-0 flex-1'>
+                {chosen ? <><span className='block truncate text-sm text-ink'><b className='font-mono text-xs'>{chosen.code}</b> · {chosen.name}</span>
+                    <span className='block truncate text-[11px] text-muted'>{pathTo(chosen.id).slice(0, -1).map((x) => x.code).join(' › ')}</span></>
+                    : <span className='text-sm text-muted'>Choose…</span>}
+            </span>
+            <span className='shrink-0 text-xs font-semibold text-brand'>Change</span>
+        </button>
+    </div>;
+    return <div className='space-y-2 rounded-xl border border-line p-2'>
+        <div className='flex items-center justify-between gap-2'>
+            <p className='text-sm font-medium text-ink'>{label}</p>
+            {chosen && <button type='button' onClick={() => setOpen(false)} className='min-h-9 rounded-lg px-2 text-xs font-semibold text-brand'>Keep {chosen.code}</button>}
+        </div>
+        <nav aria-label='Organization level' className='flex items-center gap-1 overflow-x-auto overscroll-x-contain whitespace-nowrap text-xs'>
+            <button type='button' onClick={() => setTrail([])} className='min-h-9 shrink-0 rounded-lg px-2 font-semibold text-brand'>Top</button>
+            {trail.map((t, i) => <span key={t.id} className='flex shrink-0 items-center gap-1'><ChevronRight aria-hidden className='h-3 w-3 text-muted' />
                 <button type='button' onClick={() => setTrail(trail.slice(0, i + 1))} className='min-h-9 rounded-lg px-2 font-semibold text-brand'>{t.code}</button></span>)}
         </nav>
-        {chosen && <p className='rounded-lg border border-brand bg-brand/10 p-2 text-sm text-ink'>Selected: <b>{chosen.code}</b> · {chosen.name}</p>}
-        <ul className='max-h-64 space-y-1 overflow-y-auto overscroll-contain rounded-xl border border-line p-1' aria-label='Choose a level'>
+        <ul className='max-h-56 space-y-1 overflow-y-auto overscroll-contain' aria-label='Choose a level'>
             {children.length === 0 && <li className='p-2 text-sm text-muted'>Nothing below this level in your view.</li>}
-            {children.map((n) => <li key={n.id} className='flex items-center gap-1'>
+            {children.map((n) => <li key={n.id}>
                 {n.level === 'cost_center'
-                    ? <button type='button' disabled={!n.selectable} onClick={() => onChange(n.id)} className={`flex min-h-11 flex-1 items-center gap-2 rounded-lg px-2 text-left text-sm ${value === n.id ? 'bg-brand text-onbrand' : 'text-ink hover:bg-page'} disabled:opacity-50`}>
+                    ? <button type='button' disabled={!n.selectable} onClick={() => pick(n.id)} className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm ${value === n.id ? 'bg-brand text-onbrand' : 'text-ink hover:bg-page'} disabled:opacity-50`}>
                         <span className='font-mono text-xs'>{n.code}</span><span className='min-w-0 flex-1 truncate'>{n.name}</span>{!n.selectable && <span className='text-[10px]'>view only</span>}
                     </button>
-                    : <button type='button' onClick={() => setTrail([...trail, n])} disabled={!hasChildren(n.id)} className='flex min-h-11 flex-1 items-center gap-2 rounded-lg px-2 text-left text-sm text-ink hover:bg-page disabled:opacity-50'>
+                    : <button type='button' onClick={() => setTrail([...trail, n])} disabled={!hasChildren(n.id)} className='flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm text-ink hover:bg-page disabled:opacity-50'>
                         <span className='text-[10px] uppercase text-muted'>{LEVEL[n.level] ?? n.level.replace(/_/g, ' ')}</span><span className='font-mono text-xs'>{n.code}</span><span className='min-w-0 flex-1 truncate'>{n.name}</span><ChevronRight aria-hidden className='h-4 w-4 text-muted' />
                     </button>}
             </li>)}
         </ul>
-        <p className='text-xs text-muted'>Starts at the highest level you can view; open each level down to the cost center.</p>
+        <p className='text-xs text-muted'>Starts at the highest level you can view; open each level down to the cost center. The list closes once you choose.</p>
     </div>;
 }
 

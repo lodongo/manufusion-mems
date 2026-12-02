@@ -1,20 +1,19 @@
 // ---------------------------------------------------------------------------
-// Asset Acquisition & Projects (AST) routes: project lifecycle management from idea to handover.
+// Asset Acquisition (AST) routes: the investment lifecycle from idea to commercial acceptance.
 //
-// organizations/{orgId}/ast_projects/{IDEA_YYYY_NNNNNN}            the project (latest version)
+// organizations/{orgId}/ast_projects/{IDEA_YYYY_NNNNNN}            the acquisition (latest version)
 // organizations/{orgId}/ast_projects/{id}/versions/{NNNNNN}       every committed version: full snapshot, who, when, why
 //
-// Numbering: ideas IDEA_YYYY_NNNNNN; on passing the first gate the project also gets PRJ_YYYY_NNNNNN.
-// Status: draft | active | gate_review | gate_finance | gate_approval | restore_pending | on_hold | rejected | cancelled | closed
+// Stages: idea · screening · technical · estimate · business_case · approval · sourcing · award · delivery · handover · acceptance
+// Status: draft | active | gate_review | gate_finance | gate_approval | restore_pending | on_hold | in_project | rejected | cancelled | closed
 //
-// Rights come only from security roles (AST.projects.*). The idea owner may shape the idea (draft and bucket
-// list) and request its first gate; beyond the idea the owner has no special right: they cannot change status,
-// progress or cancel the project. Every decision is maker-checker. Test-mode relaxations for the organization
-// super admin are recorded, audited and flagged to the screen (blue border).
+// The business case chooses the delivery route. A direct acquisition continues here through sourcing to acceptance with
+// Procurement documents as evidence. A managed project is created in Project Management (PRJ) once the budget is
+// approved (status in_project); the remaining stages then mirror the PRJ phases and are controlled there.
 //
-// Versions: every change commits a new version. Any version can be viewed and compared. Going back to an older
-// version and restarting at any stage up to the current one is requested (AST.projects.restore) and approved by
-// someone else (AST.projects.approve). Financial records, verified benefits, history and numbering never roll back.
+// Rights come only from security roles (AST.projects.*). The idea owner shapes the idea and submits it; beyond the idea
+// the owner has no special right. Every decision is maker-checker; money goes through finance review and the chart of
+// authority. Test-mode relaxations for the organization super admin are recorded, audited and flagged (blue border).
 // ---------------------------------------------------------------------------
 import { HttpError, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc, type Fields, type Plain } from './core';
 import { audit } from './audit';
@@ -31,9 +30,8 @@ import { requireAst, scopeOf } from './astLifecycle';
 import { planningSettings } from './astPlanning';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import {
-    BENEFIT_STATUS, FINANCIAL_GATE, LIST_KEYS, PROJECT_ID, RESTORABLE, STAGE_KEYS, baselineVariance, budgetOf, cleanBenefits, cleanCostEntry, cleanCostPlan, cleanIdea, cleanRaid,
-    cleanReview, cleanSchedule, cleanStatusReport, cpm, deliverablesOf, earnedValue, ideaNumber, makeBaseline, nextStage, projectNumber, resourceLoad, reviewBudget, stageIndex,
-    stageLabel, usable, type Baseline, type Benefit, type CostEntry, type Lists, type Raid, type Review, type Task,
+    APPROVAL_STAGE, BENEFIT_STATUS, FINANCIAL_GATE, LIST_KEYS, PROJECT_ID, RESTORABLE, STAGE_KEYS, budgetOf, cleanAssessment, cleanBenefits, cleanBusinessCase, cleanCostEntry, cleanEstimate,
+    cleanIdea, cleanScreening, deliverablesOf, estimateBudget, ideaNumber, nextStage, normalize, stageIndex, stageLabel, usable, type Benefit, type CostEntry, type Estimate, type Lists,
 } from './astProjectsModel';
 
 export const PP = {
@@ -59,6 +57,8 @@ const confirmed = (body: Obj, what: string) => { if (body.confirmed !== true) th
 const bad = (e: unknown): never => { if (e instanceof HttpError) throw e; throw new HttpError(400, e instanceof Error ? e.message : 'Invalid data.'); };
 const ACTIVE = ['active', 'on_hold'];
 const GATES = ['gate_review', 'gate_finance', 'gate_approval'];
+const prjEnabled = (ctx: OrgContext) => o(ctx.org.data.modules).PRJ === true;
+const routeKind = (d: Obj) => str(o(d.businessCase).routeKind);
 
 // ----- Lists from MEMS Asset Management metadata -----
 
@@ -68,8 +68,11 @@ export async function projectLists(): Promise<Lists & { loaded: boolean }> {
     const out = {} as Lists;
     LIST_KEYS.forEach((k, i) => {
         const db = objs(docs[i]?.data.items);
-        if (!db.length) loaded = false;
-        const items = db.length ? db : ((DEFAULT_MODULE_METADATA.AST ?? []).find((l) => l.key === k)?.items ?? []) as unknown as Obj[];
+        const fallback = ((DEFAULT_MODULE_METADATA.AST ?? []).find((l) => l.key === k)?.items ?? []) as unknown as Obj[];
+        // A list loaded under an older model (other stage codes) falls back to the defaults until MEMS admin reloads it.
+        const stale = k === 'projectStages' && db.length > 0 && db.length !== fallback.length;
+        if (!db.length || stale) loaded = false;
+        const items = db.length && !stale ? db : fallback;
         out[k] = items.filter((x) => x.active !== false).map((x) => ({ code: str(x.code), label: str(x.label), category: str(x.category), description: str(x.description), color: str(x.color), selectable: x.selectable !== false }));
     });
     return { ...out, loaded };
@@ -82,14 +85,14 @@ function snapshotOf(d: Obj): Plain {
     for (const [k, v] of Object.entries(d)) if (k !== 'history') out[k] = v;
     return out as Plain;
 }
-/** Writes the next version of a project and keeps a full snapshot of it. Fails if anyone changed it meanwhile. */
+/** Writes the next version and keeps a full snapshot of it. Fails if anyone changed it meanwhile. */
 async function commit(ctx: OrgContext, path: string, prior: Doc | null, next: Obj, action: string, note = '', override = false) {
     const version = (Number(prior?.data.version) || 0) + 1;
     const at = nowIso();
     const entry = { at, by: ctx.uid, byName: nameOf(ctx), action, note: note.slice(0, 400), version, override };
     const data = { ...next, version, updatedAt: at, history: [...objs(prior?.data.history), entry].slice(-300) } as Fields;
     const ok = prior ? await writeDoc(path, data, { updateTime: prior.updateTime }) : await writeDoc(path, data, { exists: false });
-    if (!ok) throw new HttpError(409, 'Someone else changed this project. Reload and try again.');
+    if (!ok) throw new HttpError(409, 'Someone else changed this record. Reload and try again.');
     await writeDoc(`${path}/versions/${String(version).padStart(6, '0')}`, { version, at, by: ctx.uid, byName: nameOf(ctx), action, note: note.slice(0, 400), override,
         stage: str(next.stage), status: str(next.status), snapshot: snapshotOf(data as Obj) } as Fields, { exists: false });
     return version;
@@ -109,7 +112,7 @@ export function projectGateCheck(ctx: OrgContext, d: Obj, approveHere: boolean):
     const s = str(d.status);
     if ((s !== 'gate_review' && s !== 'gate_approval') || !approveHere) return { ok: false, why: '', override: false };
     let why = '';
-    if (gateMakers(d).includes(ctx.uid)) why = 'You proposed this project or requested this gate, so someone else must decide.';
+    if (gateMakers(d).includes(ctx.uid)) why = 'You proposed this idea or requested this gate, so someone else must decide.';
     else if (s === 'gate_approval') {
         const step = currentStep(d);
         if (!step) return { ok: false, why: '', override: false };
@@ -137,10 +140,20 @@ const AUTO: Record<string, (d: Obj, lists: Lists) => boolean> = {
     'PDL-01-01': (d) => !!(str(d.name) && str(d.nodeId) && str(d.projectType) && str(d.impact) && (str(d.assetGroup) || str(d.assetCategory))),
     'PDL-01-02': (d) => objs(d.benefits).length > 0,
     'PDL-01-03': (d) => Number.isFinite(Number(o(d.budget).rough)),
-    'PDL-02-01': (d, l) => usable(l.projectReviewSections).every((x) => str(o(o(d.review).sections)[x.code]).length >= 10),
-    'PDL-02-02': (d) => objs(o(d.review).options).length >= 2 && !!str(o(d.review).recommended),
-    'PDL-02-03': (d) => !!str(o(d.review).estimateClass),
-    'PDL-02-04': (d) => str(o(o(d.review).sections)['PRS-005']).length >= 10 && str(o(o(d.review).sections)['PRS-009']).length >= 10,
+    'PDL-02-01': (d, l) => usable(l.projectScreeningCriteria).every((x) => Number(o(o(d.screening).scores)[x.code]) >= 1),
+    'PDL-02-02': (d) => !!str(o(d.screening).recommendation),
+    'PDL-03-01': (d, l) => usable(l.projectReviewSections).every((x) => str(o(o(d.assessment).sections)[x.code]).length >= 10),
+    'PDL-03-02': (d) => !!str(o(d.assessment).feasibility),
+    'PDL-03-03': (d) => str(o(o(d.assessment).sections)['PRS-005']).length >= 10 && str(o(o(d.assessment).sections)['PRS-009']).length >= 10,
+    'PDL-04-01': (d) => objs(o(d.costEstimate).options).length >= 2 && !!str(o(d.costEstimate).recommended),
+    'PDL-04-02': (d) => !!str(o(d.costEstimate).estimateClass),
+    'PDL-04-03': (d) => objs(o(d.costEstimate).breakdown).length > 0,
+    'PDL-05-01': (d, l) => usable(l.projectBusinessCaseSections).every((x) => str(o(o(d.businessCase).sections)[x.code]).length >= 30),
+    'PDL-05-02': (d) => !!str(o(d.businessCase).route) && str(o(d.businessCase).routeReason).length >= 30,
+    'PDL-05-03': (d) => !!str(o(d.businessCase).fundingSource),
+    'PDL-06-01': (d) => !!str(o(d.budget).line),
+    'PDL-08-02': (d) => budgetOf(d).committed > 0,
+    'PDL-11-02': (d) => { const b = budgetOf(d); return b.actual > 0 && b.actual >= b.committed - 0.01; },
 };
 function deliverables(d: Obj, lists: Lists) {
     const stage = str(d.stage);
@@ -157,7 +170,7 @@ function deliverables(d: Obj, lists: Lists) {
 async function flagsFor(ctx: OrgContext, d: Obj) {
     const s = str(d.status), stage = str(d.stage), node = str(d.nodeId), si = stageIndex(stage);
     const owner = str(d.createdBy) === ctx.uid;
-    const inIdea = s === 'draft' || (stage === 'bucket' && s === 'active');
+    const inIdea = s === 'draft';
     const [manage, review, progress, approve, verify, restore, propose] = await Promise.all([PP.manage, PP.review, PP.progress, PP.approve, PP.verify, PP.restore, PP.propose].map((p) => rightAt(ctx, p, node)));
     const finance = can(ctx, PP.finance);
     const gate = projectGateCheck(ctx, d, approve);
@@ -167,21 +180,25 @@ async function flagsFor(ctx: OrgContext, d: Obj) {
     const override: Record<string, boolean> = {};
     const flag = (k: string, normal: boolean, viaOverride: boolean) => { if (!normal && viaOverride && ctx.testMode === true) { override[k] = true; return true; } return normal; };
     const live = ACTIVE.includes(s);
+    const active = s === 'active';
+    const direct = routeKind(d) === 'direct';
     const f = {
         editIdea: flag('editIdea', ownerIdea, inIdea && propose),
-        submitIdea: flag('submitIdea', s === 'draft' && owner && propose, s === 'draft' && propose),
+        submitIdea: flag('submitIdea', inIdea && owner && propose, inIdea && propose),
         editBenefits: flag('editBenefits', ownerIdea || (!inIdea && manage && live), inIdea && propose),
         verifyBenefits: s !== 'draft' && verify && !owner,
-        editReview: review && s === 'active' && stage === 'technical_review',
-        editPlan: manage && live && si >= 1,
-        tick: (manage || ownerIdea) && s === 'active',
-        costEntry: finance && live && si >= 2,
-        requestGate: s === 'active' && ((stage === 'bucket' && owner) || progress),
+        editScreening: review && active && stage === 'screening',
+        editAssessment: review && active && stage === 'technical',
+        editEstimate: review && active && stage === 'estimate',
+        editBusinessCase: manage && active && stage === 'business_case',
+        tick: manage && active && (si < stageIndex(APPROVAL_STAGE) || direct),
+        costEntry: finance && live && direct && si >= stageIndex('sourcing'),
+        requestGate: active && progress && stage !== 'idea',
         withdrawGate: GATES.includes(s) && str(o(d.gate).requestedBy) === ctx.uid,
         decideGate: gate.ok, finance: fin.ok,
-        hold: approve && s === 'active' && !inIdea, resume: approve && s === 'on_hold',
-        cancel: (approve && !inIdea && live) || (owner && inIdea),
-        requestRestore: restore && live && Number(d.version) > 1,
+        hold: approve && active, resume: approve && s === 'on_hold',
+        cancel: (approve && live) || ownerIdea,
+        requestRestore: restore && live && Number(d.version) > 1 && !str(d.prjId),
         decideRestore: rst.ok, withdrawRestore: s === 'restore_pending' && str(o(d.restore).requestedBy) === ctx.uid,
         decideWhy: (s === 'gate_review' || s === 'gate_approval') && approve && !gate.ok ? gate.why : '',
     };
@@ -192,10 +209,11 @@ async function flagsFor(ctx: OrgContext, d: Obj) {
 }
 
 async function load(ctx: OrgContext, id: string) {
-    if (!PROJECT_ID.test(id)) throw new HttpError(400, 'Choose a project.');
+    if (!PROJECT_ID.test(id)) throw new HttpError(400, 'Choose an idea or project.');
     const p = `${col(ctx.orgId)}/${id}`;
-    const doc = await getDoc(p);
-    if (!doc) throw new HttpError(404, 'Project not found.');
+    const raw = await getDoc(p);
+    if (!raw) throw new HttpError(404, 'Not found.');
+    const doc: Doc = { ...raw, data: normalize(raw.data) as Fields };
     return { p, doc };
 }
 async function viewScope(ctx: OrgContext): Promise<Set<string> | 'all'> {
@@ -207,17 +225,17 @@ async function canSee(ctx: OrgContext, d: Obj) {
     return [PP.approve, PP.finance, PP.verify].some((x) => can(ctx, x)) && str(d.status) !== 'draft';
 }
 
-// ----- Organization hierarchy for the cost center picker -----
+// ----- Organization hierarchy for the cost center picker (also used by Project Management) -----
 
 const LOWER = new Set(['work_center', 'equipment', 'assembly']);
-async function hierarchy(ctx: OrgContext) {
+export async function hierarchy(ctx: OrgContext) {
     const [nodes, view, write] = await Promise.all([listDocs(`organizations/${ctx.orgId}/structure`), viewScope(ctx), scopeOf(ctx)]);
     const keep = nodes.filter((n) => n.data.active !== false && str(n.data.status) !== 'inactive' && !LOWER.has(str(n.data.level)) && (view === 'all' || view.has(n.id)));
     const ids = new Set(keep.map((n) => n.id));
     return keep.map((n) => ({ id: n.id, parentId: ids.has(str(n.data.parentId)) ? str(n.data.parentId) : '', level: str(n.data.level), code: str(n.data.code), name: str(n.data.name),
         selectable: str(n.data.level) === 'cost_center' && (write === 'all' || write.has(n.id)) })).sort((a, b) => a.code.localeCompare(b.code));
 }
-async function pathOf(orgId: string, nodeId: string) {
+export async function pathOf(orgId: string, nodeId: string) {
     const parts: string[] = [];
     let id = nodeId;
     for (let i = 0; i < 12 && id; i++) {
@@ -227,6 +245,19 @@ async function pathOf(orgId: string, nodeId: string) {
         id = str(n.data.parentId);
     }
     return parts.join(' › ');
+}
+
+/** Project Management reports a phase change of a project created from this acquisition: the stage mirrors it. */
+export async function mirrorFromProject(ctx: OrgContext, astId: string, patch: { stage?: string; status?: string; prjPhase?: string; prjStatus?: string; note: string }) {
+    if (!PROJECT_ID.test(astId)) return;
+    const { p, doc } = await load(ctx, astId);
+    const d = doc.data;
+    if (str(d.status) !== 'in_project' && str(d.status) !== 'closed') return;
+    const next: Obj = { ...d, prjPhase: patch.prjPhase ?? d.prjPhase, prjStatus: patch.prjStatus ?? d.prjStatus };
+    if (patch.stage && STAGE_KEYS.includes(patch.stage as never)) next.stage = patch.stage;
+    if (patch.status) next.status = patch.status;
+    if (patch.status === 'closed') next.closedAt = nowIso();
+    await commit(ctx, p, doc, next, `project ${str(d.prjId)}: ${patch.note}`);
 }
 
 // ----- Routes -----
@@ -244,7 +275,7 @@ export const astProjectRoutes = {
             } catch { /* catalog not loaded */ }
             const { loaded, ...rest } = lists;
             return {
-                lists: rest, metadataLoaded: loaded, stageKeys: STAGE_KEYS, nodes, groups, categories,
+                lists: rest, metadataLoaded: loaded, stageKeys: STAGE_KEYS, nodes, groups, categories, prjEnabled: prjEnabled(ctx),
                 currency: (str(ctx.org.data.currencyCode) || 'USD').toUpperCase(), discountRatePct: settings.discountRatePct, thisYear: thisYear(), testMode: ctx.testMode === true,
                 can: Object.fromEntries(Object.entries(PP).map(([k, v]) => [k, can(ctx, v)])),
             };
@@ -255,25 +286,18 @@ export const astProjectRoutes = {
             requireAst(ctx);
             const [docs, scope] = await Promise.all([listDocs(col(ctx.orgId)), viewScope(ctx)]);
             const wide = [PP.approve, PP.finance, PP.verify].some((x) => can(ctx, x));
-            const t = today();
             return {
                 myUid: ctx.uid,
-                projects: docs.filter((d) => scope === 'all' || scope.has(str(d.data.nodeId)) || str(d.data.createdBy) === ctx.uid || (wide && str(d.data.status) !== 'draft')).map((d) => {
-                    const b = budgetOf(d.data);
-                    const tasks = objs(o(d.data.schedule).tasks) as unknown as Task[];
-                    let ev = { percentComplete: 0, spi: null as number | null, cpi: null as number | null };
-                    try { ev = earnedValue(tasks, objs(d.data.baselines).slice(-1)[0] as unknown as Baseline | undefined, b.actual, t); } catch { /* incomplete schedule */ }
-                    const lastStatus = objs(d.data.statusReports).slice(-1)[0];
-                    const raid = objs(d.data.raid).filter((x) => str(x.status) === 'open');
-                    const s = str(d.data.status);
+                projects: docs.map((x) => ({ id: x.id, data: normalize(x.data) })).filter((x) => scope === 'all' || scope.has(str(x.data.nodeId)) || str(x.data.createdBy) === ctx.uid || (wide && str(x.data.status) !== 'draft')).map(({ id, data: d }) => {
+                    const b = budgetOf(d);
+                    const s = str(d.status);
                     return {
-                        id: d.id, projectNumber: str(d.data.projectNumber), name: str(d.data.name), stage: str(d.data.stage), status: s, version: Number(d.data.version) || 1,
-                        nodeCode: str(d.data.nodeCode), nodeName: str(d.data.nodeName), projectType: str(d.data.projectTypeLabel), impact: str(d.data.impactLabel), assetType: str(d.data.assetTypeLabel),
-                        desiredYear: Number(d.data.desiredYear) || null, rough: b.rough, approved: b.approved, committed: b.committed, actual: b.actual, currency: str(d.data.currency),
-                        proposedBy: str(d.data.createdByName), createdAt: str(d.data.createdAt), updatedAt: str(d.data.updatedAt), health: str(lastStatus?.overall), percentComplete: ev.percentComplete,
-                        spi: ev.spi, cpi: ev.cpi, openRaid: raid.length, criticalRaid: raid.filter((x) => str(x.severity) === 'PSV-004').length,
-                        benefits: objs(d.data.benefits).length, benefitsVerified: objs(d.data.benefits).filter((x) => str(x.status) === BENEFIT_STATUS.verified).length,
-                        waitingFor: s === 'gate_approval' ? str(currentStep(d.data)?.positionTitle) : s === 'gate_finance' ? 'Finance review' : s === 'gate_review' ? 'Gate decision' : s === 'restore_pending' ? 'Restore approval' : '',
+                        id, projectNumber: str(d.prjId) || str(d.projectNumber), name: str(d.name), stage: str(d.stage), status: s, version: Number(d.version) || 1, route: routeKind(d), prjId: str(d.prjId), prjPhase: str(d.prjPhase),
+                        nodeCode: str(d.nodeCode), nodeName: str(d.nodeName), projectType: str(d.projectTypeLabel), impact: str(d.impactLabel), assetType: str(d.assetTypeLabel),
+                        desiredYear: Number(d.desiredYear) || null, rough: b.rough, estimate: b.technical, approved: b.approved, committed: b.committed, actual: b.actual, currency: str(d.currency),
+                        proposedBy: str(d.createdByName), createdAt: str(d.createdAt), updatedAt: str(d.updatedAt), screenPct: Number(o(d.screening).totalPct) || null,
+                        benefits: objs(d.benefits).length, benefitsVerified: objs(d.benefits).filter((x) => str(x.status) === BENEFIT_STATUS.verified).length,
+                        waitingFor: s === 'gate_approval' ? str(currentStep(d)?.positionTitle) : s === 'gate_finance' ? 'Finance review' : s === 'gate_review' ? 'Gate decision' : s === 'restore_pending' ? 'Restore approval' : '',
                     };
                 }).sort((a, b) => b.id.localeCompare(a.id)),
             };
@@ -283,25 +307,20 @@ export const astProjectRoutes = {
         orgRoute('org.ast.projects.get', 'AST.projects.view', async (ctx) => {
             requireAst(ctx);
             const { doc } = await load(ctx, str(ctx.body.id));
-            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Project not found in your scope.');
+            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Not found in your scope.');
             const d = doc.data;
             const [lists, settings] = await Promise.all([projectLists(), planningSettings(ctx.orgId)]);
-            const review = o(d.review);
-            const tasks = objs(o(d.schedule).tasks) as unknown as Task[];
-            const baselines = objs(d.baselines) as unknown as Baseline[];
-            const active = baselines.find((b) => b.code === str(ctx.body.baseline)) ?? baselines[baselines.length - 1];
-            const budget = budgetOf(d);
-            let schedule = null, evm = null, resources: ReturnType<typeof resourceLoad> = [];
-            try {
-                schedule = { cpm: cpm(tasks), variance: baselineVariance(tasks, active), baseline: active?.code ?? '' };
-                evm = earnedValue(tasks, active, budget.actual, today());
-                resources = resourceLoad(tasks);
-            } catch { /* an incomplete schedule is shown without analysis */ }
+            const est = o(d.costEstimate);
+            let prj: Obj | null = null;
+            if (str(d.prjId)) {
+                const pd = await getDoc(`organizations/${ctx.orgId}/prj_projects/${str(d.prjId)}`);
+                if (pd) prj = { id: pd.id, phase: str(pd.data.phase), status: str(pd.data.status), manager: str(o(pd.data.manager).name), score: Number(o(pd.data.lastScore).total) || null, scoreAt: str(o(pd.data.lastScore).at) };
+            }
             return {
                 project: { id: doc.id, ...d, history: objs(d.history).slice(-100) },
-                deliverables: deliverables(d, lists), budget,
-                analysis: objs(review.options).length ? reviewBudget(review as unknown as Review, Number(review.discountRatePct) || settings.discountRatePct) : null,
-                schedule, evm, resources, can: await flagsFor(ctx, d), myUid: ctx.uid,
+                deliverables: deliverables(d, lists), budget: budgetOf(d), prj,
+                analysis: objs(est.options).length ? estimateBudget(est as unknown as Estimate, Number(est.discountRatePct) || settings.discountRatePct) : null,
+                can: await flagsFor(ctx, d), myUid: ctx.uid,
             };
         }),
     ],
@@ -309,7 +328,7 @@ export const astProjectRoutes = {
         orgRoute('org.ast.projects.versions', 'AST.projects.view', async (ctx) => {
             requireAst(ctx);
             const { p, doc } = await load(ctx, str(ctx.body.id));
-            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Project not found in your scope.');
+            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Not found in your scope.');
             const vs = await listDocs(`${p}/versions`);
             return { current: Number(doc.data.version) || 1, versions: vs.map((v) => ({ version: Number(v.data.version), at: str(v.data.at), byName: str(v.data.byName), action: str(v.data.action), note: str(v.data.note), stage: str(v.data.stage), status: str(v.data.status), override: v.data.override === true })).sort((a, b) => b.version - a.version) };
         }),
@@ -318,23 +337,23 @@ export const astProjectRoutes = {
         orgRoute('org.ast.projects.version', 'AST.projects.view', async (ctx) => {
             requireAst(ctx);
             const { p, doc } = await load(ctx, str(ctx.body.id));
-            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Project not found in your scope.');
+            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Not found in your scope.');
             const n = Number(ctx.body.version);
             if (!Number.isInteger(n) || n < 1) throw new HttpError(400, 'Choose a version.');
             const v = await getDoc(`${p}/versions/${String(n).padStart(6, '0')}`);
             if (!v) throw new HttpError(404, 'Version not found.');
-            return { version: n, at: str(v.data.at), byName: str(v.data.byName), action: str(v.data.action), note: str(v.data.note), snapshot: o(v.data.snapshot) };
+            return { version: n, at: str(v.data.at), byName: str(v.data.byName), action: str(v.data.action), note: str(v.data.note), snapshot: normalize(o(v.data.snapshot)) };
         }),
     ],
 
-    // ----- The idea (owner during draft and bucket list) -----
+    // ----- The idea (owner while it is a draft) -----
     'POST /api/org/ast/projects/save-idea': [
         orgRoute('org.ast.projects.save-idea', 'AST.projects.propose', async (ctx) => {
             requireAst(ctx);
             const lists = await projectLists();
             let idea: ReturnType<typeof cleanIdea>;
             try { idea = cleanIdea(ctx.body.idea, lists, thisYear()); } catch (e) { return bad(e); }
-            if (!(await allowedAt(ctx, [PP.propose], idea.nodeId, 'write'))) throw new HttpError(403, 'You can only log projects for cost centers in your scope.');
+            if (!(await allowedAt(ctx, [PP.propose], idea.nodeId, 'write'))) throw new HttpError(403, 'You can only log ideas for cost centers in your scope.');
             const node = await getDoc(`organizations/${ctx.orgId}/structure/${idea.nodeId}`);
             if (!node || str(node.data.level) !== 'cost_center') throw new HttpError(400, 'Choose a cost center.');
             let assetTypeLabel = '';
@@ -357,7 +376,7 @@ export const astProjectRoutes = {
             if (id) {
                 const { p, doc } = await load(ctx, id);
                 const f = await flagsFor(ctx, doc.data);
-                if (!f.editIdea) throw new HttpError(403, 'Only the idea owner can change the idea, and only while it is a draft or on the bucket list.');
+                if (!f.editIdea) throw new HttpError(403, 'Only the idea owner can change the idea, and only while it is a draft.');
                 let benefits: Benefit[];
                 try { benefits = cleanBenefits(ctx.body.benefits, objs(doc.data.benefits) as unknown as Benefit[], lists, by); } catch (e) { return bad(e); }
                 await commit(ctx, p, doc, { ...doc.data, ...fields, benefits: benefits as unknown as Plain, budget: { ...o(doc.data.budget), rough: idea.estimate } }, 'idea edited', '', !!f.override.editIdea);
@@ -369,9 +388,8 @@ export const astProjectRoutes = {
             const year = thisYear();
             const seq = await nextOrgCounter(ctx.orgId, `astIdea${year}`);
             const newId = ideaNumber(year, seq);
-            await commit(ctx, `${col(ctx.orgId)}/${newId}`, null, { ...fields, benefits: benefits as unknown as Plain, stage: 'bucket', status: 'draft', budget: { rough: idea.estimate, technical: 0, approved: 0 },
-                stageDates: {}, checklist: {}, raid: [], statusReports: [], costPlan: [], costEntries: [], baselines: [], schedule: { stages: [], tasks: [] },
-                createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now }, 'idea logged');
+            await commit(ctx, `${col(ctx.orgId)}/${newId}`, null, { ...fields, benefits: benefits as unknown as Plain, stage: 'idea', status: 'draft', budget: { rough: idea.estimate, technical: 0, approved: 0 },
+                stageDates: { idea: { start: today() } }, checklist: {}, costEntries: [], createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now }, 'idea logged');
             await record(ctx, 'idea.create', `${newId} ${idea.name}`, `${idea.projectTypeLabel}; ${idea.impactLabel}; ${idea.estimate}`);
             return { id: newId };
         }),
@@ -383,7 +401,7 @@ export const astProjectRoutes = {
             requireAst(ctx);
             const { p, doc } = await load(ctx, str(ctx.body.id));
             const f = await flagsFor(ctx, doc.data);
-            if (!f.editBenefits) throw new HttpError(403, 'You cannot change the benefit points of this project.');
+            if (!f.editBenefits) throw new HttpError(403, 'You cannot change the benefit points of this record.');
             const lists = await projectLists();
             let benefits: Benefit[];
             try { benefits = cleanBenefits(ctx.body.benefits, objs(doc.data.benefits) as unknown as Benefit[], lists, { uid: ctx.uid, name: nameOf(ctx), at: nowIso() }); } catch (e) { return bad(e); }
@@ -397,7 +415,7 @@ export const astProjectRoutes = {
             requireAst(ctx);
             const { p, doc } = await load(ctx, str(ctx.body.id));
             const f = await flagsFor(ctx, doc.data);
-            if (!f.verifyBenefits) throw new HttpError(403, 'You cannot verify the benefits of this project (Benefits Verifier right at its cost center, and not its proposer).');
+            if (!f.verifyBenefits) throw new HttpError(403, 'You cannot verify these benefits (Benefits Verifier right at the cost center, and not the proposer).');
             const list = objs(doc.data.benefits) as unknown as Benefit[];
             const code = str(ctx.body.code);
             const b = list.find((x) => x.code === code);
@@ -418,127 +436,67 @@ export const astProjectRoutes = {
         }),
     ],
 
-    // ----- Technical review -----
-    'POST /api/org/ast/projects/save-review': [
-        orgRoute('org.ast.projects.save-review', 'AST.projects.review', async (ctx) => {
+    // ----- Appraisal: screening, technical assessment, cost estimate, business case -----
+    'POST /api/org/ast/projects/save-screening': [
+        orgRoute('org.ast.projects.save-screening', 'AST.projects.review', async (ctx) => {
             requireAst(ctx);
             const { p, doc } = await load(ctx, str(ctx.body.id));
-            const f = await flagsFor(ctx, doc.data);
-            if (!f.editReview) throw new HttpError(403, 'The technical review is edited by a Technical Reviewer at this cost center while the project is in technical review.');
-            const lists = await projectLists();
-            let review: Review;
-            try { review = cleanReview(ctx.body.review, lists); } catch (e) { return bad(e); }
+            if (!(await flagsFor(ctx, doc.data)).editScreening) throw new HttpError(403, 'Screening is done by a Technical Reviewer at this cost center while the idea is in screening.');
+            if (str(doc.data.createdBy) === ctx.uid && ctx.testMode !== true) throw new HttpError(403, 'You proposed this idea, so someone else must screen it.');
+            let sc;
+            try { sc = cleanScreening(ctx.body.screening, await projectLists()); } catch (e) { return bad(e); }
+            await commit(ctx, p, doc, { ...doc.data, screening: { ...sc, by: ctx.uid, byName: nameOf(ctx), at: nowIso() } as unknown as Plain }, `screening saved (${sc.totalPct}%, ${sc.recommendation})`, sc.comments.slice(0, 200));
+            await record(ctx, 'screening.save', `${doc.id} ${str(doc.data.name)}`, `${sc.totalPct}%; ${sc.recommendation}`);
+            return { ok: true };
+        }),
+    ],
+    'POST /api/org/ast/projects/save-assessment': [
+        orgRoute('org.ast.projects.save-assessment', 'AST.projects.review', async (ctx) => {
+            requireAst(ctx);
+            const { p, doc } = await load(ctx, str(ctx.body.id));
+            if (!(await flagsFor(ctx, doc.data)).editAssessment) throw new HttpError(403, 'The technical assessment is written by a Technical Reviewer at this cost center during that stage.');
+            let a;
+            try { a = cleanAssessment(ctx.body.assessment, await projectLists()); } catch (e) { return bad(e); }
+            await commit(ctx, p, doc, { ...doc.data, assessment: { ...a, assessedBy: ctx.uid, assessedByName: nameOf(ctx), assessedAt: nowIso() } as unknown as Plain }, 'technical assessment saved', a.feasibility);
+            await record(ctx, 'assessment.save', `${doc.id} ${str(doc.data.name)}`, a.feasibility);
+            return { ok: true };
+        }),
+    ],
+    'POST /api/org/ast/projects/save-estimate': [
+        orgRoute('org.ast.projects.save-estimate', 'AST.projects.review', async (ctx) => {
+            requireAst(ctx);
+            const { p, doc } = await load(ctx, str(ctx.body.id));
+            if (!(await flagsFor(ctx, doc.data)).editEstimate) throw new HttpError(403, 'The cost estimate is prepared by a Technical Reviewer at this cost center during that stage.');
+            let est: Estimate;
+            try { est = cleanEstimate(ctx.body.estimate, await projectLists()); } catch (e) { return bad(e); }
             const settings = await planningSettings(ctx.orgId);
-            const b = reviewBudget(review, settings.discountRatePct);
-            const d = doc.data;
-            await commit(ctx, p, doc, { ...d, review: { ...review, discountRatePct: settings.discountRatePct, reviewedBy: ctx.uid, reviewedByName: nameOf(ctx), reviewedAt: nowIso() } as unknown as Plain,
-                budget: { ...o(d.budget), technical: b.budget }, leadBy: str(d.leadBy) || ctx.uid, leadByName: str(d.leadByName) || nameOf(ctx) }, 'technical review saved', `budget ${b.budget}`);
-            await record(ctx, 'review.save', `${doc.id} ${str(d.name)}`, `${review.feasibility}; capex ${b.capex} + contingency ${b.contingency}`);
+            const b = estimateBudget(est, settings.discountRatePct);
+            await commit(ctx, p, doc, { ...doc.data, costEstimate: { ...est, discountRatePct: settings.discountRatePct, estimatedBy: ctx.uid, estimatedByName: nameOf(ctx), estimatedAt: nowIso() } as unknown as Plain,
+                budget: { ...o(doc.data.budget), technical: b.budget } }, 'cost estimate and cost-benefit analysis saved', `budget ${b.budget}`);
+            await record(ctx, 'estimate.save', `${doc.id} ${str(doc.data.name)}`, `capex ${b.capex} + contingency ${b.contingency}`);
             return { ok: true, budget: b };
         }),
     ],
+    'POST /api/org/ast/projects/save-business-case': [
+        orgRoute('org.ast.projects.save-business-case', 'AST.projects.manage', async (ctx) => {
+            requireAst(ctx);
+            const { p, doc } = await load(ctx, str(ctx.body.id));
+            if (!(await flagsFor(ctx, doc.data)).editBusinessCase) throw new HttpError(403, 'The business case is written by a Project Manager (Assets) at this cost center during that stage.');
+            let bc;
+            try { bc = cleanBusinessCase(ctx.body.businessCase, await projectLists()); } catch (e) { return bad(e); }
+            if (bc.routeKind === 'project' && !prjEnabled(ctx)) throw new HttpError(409, 'A managed project needs the Project Management (PRJ) module. Enable it under Modules, or choose a direct acquisition.');
+            await commit(ctx, p, doc, { ...doc.data, businessCase: { ...bc, by: ctx.uid, byName: nameOf(ctx), at: nowIso() } as unknown as Plain }, `business case saved (${bc.routeKind === 'project' ? 'managed project' : 'direct acquisition'})`, bc.routeReason.slice(0, 200));
+            await record(ctx, 'business-case.save', `${doc.id} ${str(doc.data.name)}`, `${bc.route}; ${bc.fundingSource}`);
+            return { ok: true };
+        }),
+    ],
 
-    // ----- Planning: schedule, baselines, RAID, status reports, cost plan, cost entries, checklist -----
-    'POST /api/org/ast/projects/save-schedule': [
-        orgRoute('org.ast.projects.save-schedule', 'AST.projects.manage', async (ctx) => {
-            requireAst(ctx);
-            const { p, doc } = await load(ctx, str(ctx.body.id));
-            if (!(await flagsFor(ctx, doc.data)).editPlan) throw new HttpError(403, 'Only a Project Manager at this cost center plans the schedule, from technical review onwards.');
-            let schedule;
-            try { schedule = cleanSchedule(ctx.body.schedule, await projectLists()); } catch (e) { return bad(e); }
-            await commit(ctx, p, doc, { ...doc.data, schedule: schedule as unknown as Plain }, 'schedule updated', `${schedule.tasks.length} tasks`);
-            await record(ctx, 'schedule.save', `${doc.id} ${str(doc.data.name)}`, `${schedule.stages.length} stages, ${schedule.tasks.length} tasks`);
-            return { ok: true };
-        }),
-    ],
-    'POST /api/org/ast/projects/baseline': [
-        orgRoute('org.ast.projects.baseline', 'AST.projects.manage', async (ctx) => {
-            requireAst(ctx);
-            const { p, doc } = await load(ctx, str(ctx.body.id));
-            if (!(await flagsFor(ctx, doc.data)).editPlan) throw new HttpError(403, 'Only a Project Manager at this cost center sets baselines.');
-            const reason = reasonOf(ctx.body, 'Give the reason for this baseline');
-            const prev = objs(doc.data.baselines) as unknown as Baseline[];
-            const tasks = objs(o(doc.data.schedule).tasks) as unknown as Task[];
-            let b: Baseline;
-            try { b = makeBaseline(str(ctx.body.name), tasks, budgetOf(doc.data).approved || tasks.reduce((a, t) => a + t.budget, 0), prev, { name: nameOf(ctx), at: nowIso() }); } catch (e) { return bad(e); }
-            await commit(ctx, p, doc, { ...doc.data, baselines: [...prev, { ...b, reason }] as unknown as Plain }, `baseline ${b.code} set`, reason);
-            await record(ctx, 'baseline', `${doc.id} ${b.code}`, `${b.name}; finish ${b.finish}; ${reason}`);
-            return { ok: true, code: b.code };
-        }),
-    ],
-    'POST /api/org/ast/projects/save-raid': [
-        orgRoute('org.ast.projects.save-raid', 'AST.projects.manage', async (ctx) => {
-            requireAst(ctx);
-            const { p, doc } = await load(ctx, str(ctx.body.id));
-            if (!(await flagsFor(ctx, doc.data)).editPlan) throw new HttpError(403, 'Only a Project Manager at this cost center keeps the RAID log.');
-            const lists = await projectLists();
-            const list = objs(doc.data.raid) as unknown as Raid[];
-            const code = str(ctx.body.code);
-            const now = nowIso();
-            let next: Raid[], note: string;
-            if (str(ctx.body.action) === 'close') {
-                const r = list.find((x) => x.code === code);
-                if (!r || r.status !== 'open') throw new HttpError(409, 'Only an open entry can be closed.');
-                const why = reasonOf(ctx.body, 'Say how it was resolved');
-                next = list.map((x) => (x.code === code ? { ...x, status: 'closed' as const, closedNote: why, updatedAt: now } : x));
-                note = `${code} closed: ${why}`;
-            } else {
-                let clean;
-                try { clean = cleanRaid(ctx.body.entry, lists); } catch (e) { return bad(e); }
-                if (code) {
-                    const r = list.find((x) => x.code === code);
-                    if (!r || r.status !== 'open') throw new HttpError(409, 'Only an open entry can be changed.');
-                    next = list.map((x) => (x.code === code ? { ...x, ...clean, updatedAt: now } : x));
-                    note = `${code} updated`;
-                } else {
-                    if (list.length >= 500) throw new HttpError(400, 'The RAID log holds up to 500 entries.');
-                    const n = list.reduce((m, x) => Math.max(m, Number(x.code.slice(5)) || 0), 0) + 1;
-                    const nc = `RAID-${String(n).padStart(3, '0')}`;
-                    next = [...list, { code: nc, ...clean, status: 'open', closedNote: '', byName: nameOf(ctx), at: now, updatedAt: now }];
-                    note = `${nc} added`;
-                }
-            }
-            await commit(ctx, p, doc, { ...doc.data, raid: next as unknown as Plain }, `RAID log: ${note}`);
-            await record(ctx, 'raid', `${doc.id} ${str(doc.data.name)}`, note);
-            return { ok: true };
-        }),
-    ],
-    'POST /api/org/ast/projects/status-report': [
-        orgRoute('org.ast.projects.status-report', 'AST.projects.manage', async (ctx) => {
-            requireAst(ctx);
-            const { p, doc } = await load(ctx, str(ctx.body.id));
-            if (!(await flagsFor(ctx, doc.data)).editPlan) throw new HttpError(403, 'Only a Project Manager at this cost center publishes status reports.');
-            let clean;
-            try { clean = cleanStatusReport(ctx.body.report, await projectLists()); } catch (e) { return bad(e); }
-            confirmed(ctx.body, 'Confirm the report is a true picture of the project today.');
-            const list = objs(doc.data.statusReports);
-            if (list.length >= 260) throw new HttpError(400, 'A project keeps up to 260 status reports.');
-            const code = `SR-${String(list.length + 1).padStart(3, '0')}`;
-            await commit(ctx, p, doc, { ...doc.data, statusReports: [...list, { code, date: today(), ...clean, byName: nameOf(ctx), at: nowIso() }] as unknown as Plain }, `status report ${code} published`, clean.summary.slice(0, 120));
-            await record(ctx, 'status-report', `${doc.id} ${code}`, `overall ${clean.overall}`);
-            return { ok: true, code };
-        }),
-    ],
-    'POST /api/org/ast/projects/save-costplan': [
-        orgRoute('org.ast.projects.save-costplan', 'AST.projects.manage', async (ctx) => {
-            requireAst(ctx);
-            const { p, doc } = await load(ctx, str(ctx.body.id));
-            if (!(await flagsFor(ctx, doc.data)).editPlan) throw new HttpError(403, 'Only a Project Manager at this cost center keeps the cost plan.');
-            let plan;
-            try { plan = cleanCostPlan(ctx.body.plan, await projectLists()); } catch (e) { return bad(e); }
-            const total = plan.reduce((a, x) => a + x.amount, 0);
-            const approved = budgetOf(doc.data).approved;
-            if (approved > 0 && total > approved + 0.005) throw new HttpError(409, `The cost plan (${total.toFixed(2)}) cannot exceed the approved budget (${approved.toFixed(2)}). A higher budget needs a new budget approval.`);
-            await commit(ctx, p, doc, { ...doc.data, costPlan: plan as unknown as Plain }, 'cost plan updated', `total ${total.toFixed(2)}`);
-            await record(ctx, 'costplan.save', `${doc.id} ${str(doc.data.name)}`, `${plan.length} lines, total ${total.toFixed(2)}`);
-            return { ok: true };
-        }),
-    ],
+    // ----- Direct acquisition: commitments and actuals, stage checklist -----
     'POST /api/org/ast/projects/cost-entry': [
         orgRoute('org.ast.projects.cost-entry', 'AST.case.finance', async (ctx) => {
             requireAst(ctx);
             const { p, doc } = await load(ctx, str(ctx.body.id));
-            if (!(await flagsFor(ctx, doc.data)).costEntry) throw new HttpError(403, 'Commitments and actuals are recorded by the Capital Finance Reviewer once the budget is approved.');
+            if (!(await flagsFor(ctx, doc.data)).costEntry) throw new HttpError(403, 'Commitments and actuals of a direct acquisition are recorded by the Capital Finance Reviewer once the budget is approved.');
             const list = objs(doc.data.costEntries) as unknown as CostEntry[];
             const now = nowIso();
             let next: CostEntry[], note: string;
@@ -553,7 +511,9 @@ export const astProjectRoutes = {
             } else {
                 let clean;
                 try { clean = cleanCostEntry(ctx.body.entry, await projectLists(), list); } catch (e) { return bad(e); }
-                if (list.length >= 2000) throw new HttpError(400, 'Up to 2,000 cost entries per project.');
+                if (list.length >= 2000) throw new HttpError(400, 'Up to 2,000 cost entries.');
+                const b = budgetOf(doc.data);
+                if (clean.kind === 'commitment' && b.committed + clean.amount > b.approved + 0.005 && !bypass(ctx, 'ast.acquisition.over_budget')) throw new HttpError(409, `This commitment would exceed the approved budget (${b.approved}). A higher budget needs a new approval.`);
                 const nc = `CE-${String(list.length + 1).padStart(4, '0')}`;
                 next = [...list, { ...clean, code: nc, byName: nameOf(ctx), at: now, reversedBy: '' }];
                 note = `${nc} ${clean.kind} ${clean.amount} ${clean.reference}`;
@@ -568,7 +528,7 @@ export const astProjectRoutes = {
             requireAst(ctx);
             const { p, doc } = await load(ctx, str(ctx.body.id));
             const d = doc.data;
-            if (!(await flagsFor(ctx, d)).tick) throw new HttpError(403, 'Only a Project Manager at this cost center (or the idea owner during the idea) updates the stage checklist.');
+            if (!(await flagsFor(ctx, d)).tick) throw new HttpError(403, 'Only a Project Manager (Assets) at this cost center updates the stage checklist.');
             const lists = await projectLists();
             const stage = str(d.stage);
             const code = str(ctx.body.deliverable);
@@ -576,16 +536,16 @@ export const astProjectRoutes = {
             if (!item || AUTO[code]) throw new HttpError(400, 'This deliverable is not ticked by hand in this stage.');
             const done = ctx.body.done === true;
             const note = str(ctx.body.note).trim();
-            if (done && note.length < 5) throw new HttpError(400, 'Say where the evidence is (document, reference) in at least 5 characters.');
+            if (done && note.length < 3) throw new HttpError(400, 'Give the evidence: document number (requisition, PO, goods receipt, asset tag, invoice) or where it is.');
             const checklist = o(d.checklist);
             await commit(ctx, p, doc, { ...d, checklist: { ...checklist, [stage]: { ...o(checklist[stage]), [code]: { done, note: note.slice(0, 300), by: ctx.uid, byName: nameOf(ctx), at: nowIso() } } } },
                 `${done ? 'completed' : 'reopened'}: ${item.label}`, note);
-            await record(ctx, 'checklist', `${doc.id} ${str(d.name)}`, `${stage}.${code}=${done}`);
+            await record(ctx, 'checklist', `${doc.id} ${str(d.name)}`, `${stage}.${code}=${done}; ${note}`);
             return { ok: true };
         }),
     ],
 
-    // ----- Status changes: gates, hold, cancel, restore -----
+    // ----- Status changes: submission, gates, hold, cancel, restore -----
     'POST /api/org/ast/projects/action': [
         orgRoute('org.ast.projects.action', 'AST.projects.view', async (ctx) => {
             requireAst(ctx);
@@ -599,14 +559,17 @@ export const astProjectRoutes = {
             const stageDates = o(d.stageDates);
             let note = '', override = false;
             const save = (fields: Obj, act: string, n = '') => commit(ctx, p, doc, { ...d, ...fields }, act, n, override);
+            const into = (k: string) => ({ ...stageDates, [stage]: { ...o(stageDates[stage]), end: today() }, [k]: { start: today() } });
 
             if (action === 'submit_idea') {
-                if (!f.submitIdea) throw new HttpError(403, 'Only the idea owner can put the idea on the bucket list.');
+                if (!f.submitIdea) throw new HttpError(403, 'Only the idea owner submits the idea.');
                 override = !!f.override.submitIdea;
+                const missing = deliverables(d, lists).filter((x) => !x.done);
+                if (missing.length) throw new HttpError(409, `Complete the idea first: ${missing.map((x) => x.label).join('; ')}.`);
                 confirmed(ctx.body, 'Confirm the idea is described as fully as you can at this stage.');
-                await save({ status: 'active', stageDates: { ...stageDates, bucket: { start: today() } }, submittedAt: now }, 'added to the bucket list');
+                await save({ status: 'active', stage: 'screening', stageDates: into('screening'), submittedAt: now }, 'submitted: on the bucket list for screening');
             } else if (action === 'request_gate') {
-                if (!f.requestGate) throw new HttpError(403, stage === 'bucket' ? 'The idea owner or a person with the Project Progress right requests the first gate.' : 'Requesting the next stage needs the Project Progress right at this cost center.');
+                if (!f.requestGate) throw new HttpError(403, 'Requesting the next stage needs the Project Progress right at this cost center.');
                 const missing = deliverables(d, lists).filter((x) => !x.done);
                 if (missing.length && !bypass(ctx, 'ast.project.deliverables')) throw new HttpError(409, `Complete the stage first: ${missing.map((x) => x.label).join('; ')}.`);
                 if (missing.length) override = true;
@@ -614,37 +577,41 @@ export const astProjectRoutes = {
                 note = str(ctx.body.note).slice(0, 300);
                 const to = nextStage(stage);
                 const gate = { from: stage, to: to ?? 'closed', requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: now, note, atVersion: Number(d.version) || 1 };
+                if (stage === 'screening' && str(o(d.screening).recommendation) === 'reject') note = `${note} (screening recommends rejection)`.trim();
                 if (stage === FINANCIAL_GATE) {
-                    const feas = lists.projectFeasibility.find((x) => x.code === str(o(d.review).feasibility));
-                    if (feas?.category === 'blocks') throw new HttpError(409, `The technical review concludes "${feas.label}". Cancel the project or revise the review.`);
+                    const feas = lists.projectFeasibility.find((x) => x.code === str(o(d.assessment).feasibility));
+                    if (feas?.category === 'blocks') throw new HttpError(409, `The technical assessment concludes "${feas.label}". Cancel the idea or revise the assessment.`);
+                    if (routeKind(d) === 'project' && !prjEnabled(ctx)) throw new HttpError(409, 'A managed project needs the Project Management (PRJ) module. Enable it under Modules, or change the delivery route.');
                     const amount = Number(o(d.budget).technical) || 0;
                     const route = await approvalRoute(ctx.orgId, ctx.me, amount, await getAuthority(ctx.orgId), ctx.testMode === true);
                     if (route.problems.length && !bypass(ctx, 'ast.project.authority_route')) throw new HttpError(409, route.problems.join(' '));
                     if (!route.steps.length) throw new HttpError(409, 'The chart of authority gives no approval level for this budget. Ask the chart of authority administrator to set the bands.');
-                    await save({ status: 'gate_finance', gate: { ...gate, amount } }, `requested gate to ${stageLabel(lists, to!)}`, note);
+                    await save({ status: 'gate_finance', stage: APPROVAL_STAGE, stageDates: into(APPROVAL_STAGE), gate: { ...gate, to: 'sourcing', amount } }, 'business case submitted for investment approval', note);
                 } else await save({ status: 'gate_review', gate }, `requested gate to ${to ? stageLabel(lists, to) : 'close-out'}`, note);
             } else if (action === 'withdraw_gate') {
                 if (!f.withdrawGate) throw new HttpError(403, 'Only the person who requested the gate can withdraw it.');
-                await save({ status: 'active', gate: null }, 'gate request withdrawn');
+                const back = str(o(d.gate).from);
+                await save({ status: 'active', gate: null, ...(stage === APPROVAL_STAGE ? { stage: back, stageDates: { ...stageDates, [APPROVAL_STAGE]: {} } } : {}) }, 'gate request withdrawn');
             } else if (action === 'finance_confirm' || action === 'finance_return') {
                 if (!f.finance) throw new HttpError(403, 'You cannot give the finance review (Capital Finance Reviewer right, and not the proposer or requester).');
                 override = !!f.override.finance;
                 if (override) bypass(ctx, 'ast.project.finance_maker');
                 if (action === 'finance_return') {
                     note = reasonOf(ctx.body, 'Say what finance needs changed');
-                    await save({ status: 'active', gate: null, returnReason: note }, 'returned by finance', note);
+                    await save({ status: 'active', stage: FINANCIAL_GATE, gate: null, returnReason: note }, 'returned by finance', note);
                 } else {
-                    const fit = str(ctx.body.budgetFit);
-                    if (!['in_budget', 'needs_budget'].includes(fit)) throw new HttpError(400, 'Say whether the budget is in the capital plan.');
-                    note = reasonOf(ctx.body, 'Record the finance review (funding, capital or expense treatment, budget line)');
+                    const fit = str(ctx.body.budgetFit), line = str(ctx.body.budgetLine).trim();
+                    if (!['in_budget', 'needs_budget'].includes(fit)) throw new HttpError(400, 'Say whether the amount is in the capital budget.');
+                    if (line.length < 3 || line.length > 80) throw new HttpError(400, 'Allocate the budget line (capital budget code, GL or project code).');
+                    note = reasonOf(ctx.body, 'Record the finance review (funding, capital or expense treatment)');
                     confirmed(ctx.body, 'Confirm the estimate, contingency, accounting treatment and funding have been checked.');
                     const gate = o(d.gate);
                     const requester = (await orgUsers(ctx.orgId)).find((u) => u.id === str(gate.requestedBy)) ?? null;
                     const route = await approvalRoute(ctx.orgId, requester, Number(gate.amount) || 0, await getAuthority(ctx.orgId), ctx.testMode === true);
                     if (route.problems.length && !bypass(ctx, 'ast.project.authority_route')) throw new HttpError(409, route.problems.join(' '));
                     if (!route.steps.length) throw new HttpError(409, 'The chart of authority gives no approval level for this budget.');
-                    await save({ status: 'gate_approval', gate: { ...gate, finance: { by: ctx.uid, byName: nameOf(ctx), at: now, outcome: fit, note, override }, steps: route.steps, authorityVersion: route.authorityVersion } as unknown as Plain },
-                        'finance review confirmed', `${fit === 'in_budget' ? 'In capital plan' : 'Needs budget'}: ${note}`);
+                    await save({ status: 'gate_approval', budget: { ...o(d.budget), line }, gate: { ...gate, finance: { by: ctx.uid, byName: nameOf(ctx), at: now, outcome: fit, line, note, override }, steps: route.steps, authorityVersion: route.authorityVersion } as unknown as Plain },
+                        'finance review confirmed; budget line allocated', `${fit === 'in_budget' ? 'In capital budget' : 'Needs budget'} · ${line}: ${note}`);
                 }
             } else if (action === 'approve_gate' || action === 'return_gate' || action === 'reject') {
                 if (!f.decideGate) throw new HttpError(403, f.decideWhy || 'You cannot decide this gate (Project Gate Approver right at this cost center).');
@@ -652,10 +619,11 @@ export const astProjectRoutes = {
                 if (override) bypass(ctx, 'ast.project.gate_approver');
                 const gate = o(d.gate);
                 if (action !== 'approve_gate') {
-                    note = reasonOf(ctx.body, action === 'reject' ? 'Give the reason for rejecting the project' : 'Say what must change');
-                    await save(action === 'reject' ? { status: 'rejected', gate: null, returnReason: note, closedAt: now } : { status: 'active', gate: null, returnReason: note }, action === 'reject' ? 'project rejected' : 'gate returned', note);
+                    note = reasonOf(ctx.body, action === 'reject' ? 'Give the reason for rejecting' : 'Say what must change');
+                    const back = stage === APPROVAL_STAGE ? { stage: FINANCIAL_GATE } : {};
+                    await save(action === 'reject' ? { status: 'rejected', gate: null, returnReason: note, closedAt: now } : { status: 'active', gate: null, returnReason: note, ...back }, action === 'reject' ? 'rejected' : 'gate returned', note);
                 } else {
-                    confirmed(ctx.body, 'Confirm you have reviewed the stage deliverables and agree the project moves on.');
+                    confirmed(ctx.body, 'Confirm you have reviewed the stage deliverables and agree it moves on.');
                     note = str(ctx.body.note).slice(0, 300);
                     if (s === 'gate_approval') {
                         const cur = currentStep(d)!;
@@ -669,33 +637,33 @@ export const astProjectRoutes = {
                     }
                     const to = str(gate.to);
                     const passed = { ...gate, decidedBy: ctx.uid, decidedByName: nameOf(ctx), decidedAt: now, note, override };
-                    const closeStage = { ...stageDates, [stage]: { ...o(stageDates[stage]), end: today() } };
-                    const extra: Obj = {};
-                    if (stage === 'bucket' && !str(d.projectNumber)) {
-                        const year = thisYear();
-                        extra.projectNumber = projectNumber(year, await nextOrgCounter(ctx.orgId, `astProject${year}`));
-                    }
-                    if (stage === FINANCIAL_GATE) { extra.budget = { ...o(d.budget), approved: Number(gate.amount) || 0 }; extra.budgetApprovedAt = now; }
-                    if (to === 'closed') await save({ status: 'closed', gate: null, gates: [...objs(d.gates), passed], stageDates: closeStage, closedAt: now, returnReason: '' }, 'project closed after handover', note);
-                    else await save({ ...extra, stage: to, status: 'active', gate: null, gates: [...objs(d.gates), passed], returnReason: '', stageDates: { ...closeStage, [to]: { start: today() } } },
-                        `gate passed: now ${stageLabel(lists, to)}${extra.projectNumber ? ` (project ${String(extra.projectNumber)})` : ''}`, note);
+                    if (stage === APPROVAL_STAGE) {
+                        const budget = { ...o(d.budget), approved: Number(gate.amount) || 0 };
+                        const base = { stage: 'sourcing', gate: null, gates: [...objs(d.gates), passed], returnReason: '', stageDates: into('sourcing'), budget, budgetApprovedAt: now };
+                        if (routeKind(d) === 'project') {
+                            const { createProjectFromAcquisition } = await import('./prj');
+                            const prjId = await createProjectFromAcquisition(ctx, doc.id, { ...d, budget });
+                            await save({ ...base, status: 'in_project', prjId, projectNumber: prjId, prjPhase: 'initiation', prjStatus: 'active' }, `investment approved; project ${prjId} created in Project Management`, note);
+                        } else await save({ ...base, status: 'active' }, 'investment approved; direct acquisition goes to sourcing', note);
+                    } else if (to === 'closed') await save({ status: 'closed', gate: null, gates: [...objs(d.gates), passed], stageDates: { ...stageDates, [stage]: { ...o(stageDates[stage]), end: today() } }, closedAt: now, returnReason: '' }, 'closed after commercial acceptance', note);
+                    else await save({ stage: to, status: 'active', gate: null, gates: [...objs(d.gates), passed], returnReason: '', stageDates: into(to) }, `gate passed: now ${stageLabel(lists, to)}`, note);
                 }
             } else if (action === 'hold' || action === 'resume') {
-                if (!(action === 'hold' ? f.hold : f.resume)) throw new HttpError(403, 'Putting a project on hold or resuming it needs the Project Gate Approver right at this cost center.');
+                if (!(action === 'hold' ? f.hold : f.resume)) throw new HttpError(403, 'Putting on hold or resuming needs the Project Gate Approver right at this cost center.');
                 note = reasonOf(ctx.body, 'Give the reason');
-                await save({ status: action === 'hold' ? 'on_hold' : 'active' }, action === 'hold' ? 'put on hold' : 'resumed', note);
+                await save({ status: action === 'hold' ? 'on_hold' : 'active' }, action === 'hold' ? 'put on hold (parked)' : 'resumed', note);
             } else if (action === 'cancel') {
-                if (!f.cancel) throw new HttpError(403, 'Beyond the idea, only a Project Gate Approver at this cost center can cancel the project.');
+                if (!f.cancel) throw new HttpError(403, 'Beyond the idea, only a Project Gate Approver at this cost center can cancel.');
                 note = reasonOf(ctx.body, 'Give the reason for cancelling');
                 await save({ status: 'cancelled', gate: null, closedAt: now }, 'cancelled', note);
             } else if (action === 'request_restore') {
-                if (!f.requestRestore) throw new HttpError(403, 'Going back to an older version needs the Project Restore right at this cost center, on a live project.');
+                if (!f.requestRestore) throw new HttpError(403, 'Going back to an older version needs the Project Restore right at this cost center, on a live record that is not run in Project Management.');
                 const version = Number(ctx.body.version);
                 if (!Number.isInteger(version) || version < 1 || version >= (Number(d.version) || 1)) throw new HttpError(400, 'Choose an older version.');
                 const v = await getDoc(`${p}/versions/${String(version).padStart(6, '0')}`);
                 if (!v) throw new HttpError(404, 'Version not found.');
                 const target = str(ctx.body.stage);
-                if (!STAGE_KEYS.includes(target as never) || stageIndex(target) > stageIndex(stage)) throw new HttpError(400, 'Choose a stage up to the current one to restart at.');
+                if (!STAGE_KEYS.includes(target as never) || target === 'idea' || target === APPROVAL_STAGE || stageIndex(target) > stageIndex(stage)) throw new HttpError(400, 'Choose a stage up to the current one to restart at (not the idea or the approval itself).');
                 note = reasonOf(ctx.body, 'Give the reason for going back');
                 confirmed(ctx.body, 'Confirm you understand later work will be replaced by the older version once approved.');
                 await save({ status: 'restore_pending', restore: { version, stage: target, fromStatus: s, requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: now, reason: note } },
@@ -712,11 +680,11 @@ export const astProjectRoutes = {
                     note = reasonOf(ctx.body, 'Give the reason for declining');
                     await save({ status: str(r.fromStatus) || 'active', restore: null }, 'restore declined', note);
                 } else {
-                    confirmed(ctx.body, 'Confirm the project goes back to the older version and restarts at the chosen stage.');
+                    confirmed(ctx.body, 'Confirm the record goes back to the older version and restarts at the chosen stage.');
                     note = str(ctx.body.note).slice(0, 300);
                     const v = await getDoc(`${p}/versions/${String(Number(r.version)).padStart(6, '0')}`);
                     if (!v) throw new HttpError(404, 'The version to restore no longer exists.');
-                    const snap = o(v.data.snapshot);
+                    const snap = normalize(o(v.data.snapshot));
                     const target = str(r.stage);
                     const restored: Obj = {};
                     for (const k of RESTORABLE) if (k in snap) restored[k] = snap[k];
@@ -726,13 +694,13 @@ export const astProjectRoutes = {
                     const checklist = o(d.checklist);
                     const keptChecks: Obj = {};
                     for (const k of Object.keys(checklist)) if (stageIndex(k) < stageIndex(target)) keptChecks[k] = checklist[k];
-                    const reopensBudget = stageIndex(target) <= stageIndex(FINANCIAL_GATE);
-                    const review = o(restored.review ?? d.review);
-                    const technical = objs(review.options).length ? reviewBudget(review as unknown as Review, Number(review.discountRatePct) || 12).budget : Number(o(d.budget).technical) || 0;
+                    const reopens = stageIndex(target) <= stageIndex(FINANCIAL_GATE);
+                    const est = o(restored.costEstimate ?? d.costEstimate);
+                    const technical = objs(est.options).length ? estimateBudget(est as unknown as Estimate, Number(est.discountRatePct) || 12).budget : Number(o(d.budget).technical) || 0;
                     await save({ ...restored, stage: target, status: 'active', gate: null, restore: null, stageDates: keptStages, checklist: keptChecks,
-                        budget: { ...o(d.budget), technical, ...(reopensBudget ? { approved: 0 } : {}) },
-                        restores: [...objs(d.restores), { ...r, approvedBy: ctx.uid, approvedByName: nameOf(ctx), approvedAt: now, note, override, budgetReopened: reopensBudget }] },
-                        `restored version ${Number(r.version)}; restarted at ${stageLabel(lists, target)}${reopensBudget ? '; budget approval reopened' : ''}`, note);
+                        budget: { ...o(d.budget), technical, ...(reopens ? { approved: 0, line: '' } : {}) },
+                        restores: [...objs(d.restores), { ...r, approvedBy: ctx.uid, approvedByName: nameOf(ctx), approvedAt: now, note, override, budgetReopened: reopens }] },
+                        `restored version ${Number(r.version)}; restarted at ${stageLabel(lists, target)}${reopens ? '; budget approval reopened' : ''}`, note);
                 }
             } else throw new HttpError(400, 'Unknown action.');
             await record(ctx, action, label, note, override);

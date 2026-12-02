@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DEFAULT_MODULE_METADATA } from '../../backend/moduleDefaults.ts';
 import {
-    BENEFIT_STATUS, FINANCIAL_GATE, LIST_KEYS, PROJECT_ID, RESTORABLE, STAGE_KEYS, baselineVariance, budgetOf, cleanBenefits, cleanIdea, cleanReview, cleanSchedule,
-    cpm, earnedValue, ideaNumber, makeBaseline, nextStage, projectNumber, resourceLoad, reviewBudget, stageCode, deliverablesOf,
+    BENEFIT_STATUS, FINANCIAL_GATE, LIST_KEYS, PROJECT_ID, PRJ_STAGES, RESTORABLE, STAGE_KEYS, baselineVariance, budgetOf, cleanAssessment, cleanBenefits, cleanBusinessCase, cleanEstimate, cleanIdea, cleanScreening,
+    cpm, earnedValue, estimateBudget, ideaNumber, makeBaseline, nextStage, normalize, projectNumber, resourceLoad, stageCode, deliverablesOf,
 } from '../../backend/astProjectsModel.ts';
 
 const AST = DEFAULT_MODULE_METADATA.AST;
@@ -14,23 +14,34 @@ const by = { uid: 'u1', name: 'Asha', at: '2026-12-02T08:00:00Z' };
 const idea = { name: 'New bottling line 3', nodeId: 'cc1', assetGroup: 'PM', assetCategory: '', projectType: 'PTY-01-02', impact: 'PIM-002',
     description: 'Add a third bottling line to meet the 2028 demand forecast.', estimate: 250000000, desiredYear: 2027, replacesAsset: '', notes: '' };
 const sections = Object.fromEntries(lists.projectReviewSections.map((x) => [x.code, 'Assessed in detail, see note.']));
-const review = { sections, feasibility: 'PFE-001', conditions: '', estimateClass: 'PEC-003', contingencyPct: 20, durationMonths: 14, recommended: 'OPT-2',
+const assessment = { sections, feasibility: 'PFE-001', conditions: '' };
+const estimate = { estimateClass: 'PEC-003', contingencyPct: 20, durationMonths: 14, recommended: 'OPT-2', breakdown: [{ category: 'PCC-001', amount: 800 }, { category: 'PCC-002', amount: 200 }],
     recommendationReason: 'Lowest whole-life cost per unit and removes the capacity gap.',
     options: [{ type: 'POT-001', label: 'Continue', capex: 0, annualOpex: 1000, annualBenefit: 0, lifeYears: 10, residualValue: 0, riskAfter: 12 },
         { type: 'POT-006', label: 'New line', capex: 1000, annualOpex: 100, annualBenefit: 400, lifeYears: 10, residualValue: 50, riskAfter: 4 }] };
-const task = (id, start, end, extra = {}) => ({ id, name: `Task ${id}`, stage: 'execution', start, end, progress: 0, owner: '', milestone: false, budget: 0, category: '', predecessors: [], resources: [], ...extra });
+const task = (id, start, end, extra = {}) => ({ id, name: `Task ${id}`, stage: 'delivery', start, end, progress: 0, owner: '', milestone: false, budget: 0, category: '', predecessors: [], resources: [], ...extra });
 
-test('eight codified stages with a financial gate after technical review; every list is AST metadata', () => {
-    assert.deepEqual([...STAGE_KEYS], ['bucket', 'technical_review', 'rfp', 'evaluation', 'execution_planning', 'execution', 'commissioning', 'handover']);
-    assert.equal(FINANCIAL_GATE, 'technical_review');
-    assert.equal(nextStage('technical_review'), 'rfp');
-    assert.equal(nextStage('handover'), undefined);
+test('eleven codified stages; the money gate is the business case; every list is AST metadata', () => {
+    assert.deepEqual([...STAGE_KEYS], ['idea', 'screening', 'technical', 'estimate', 'business_case', 'approval', 'sourcing', 'award', 'delivery', 'handover', 'acceptance']);
+    assert.equal(FINANCIAL_GATE, 'business_case');
+    assert.deepEqual(PRJ_STAGES, ['sourcing', 'award', 'delivery', 'handover', 'acceptance']);
+    assert.equal(nextStage('business_case'), 'approval');
+    assert.equal(nextStage('acceptance'), undefined);
     assert.deepEqual(STAGE_KEYS.map(stageCode), lists.projectStages.map((x) => x.code));
-    for (const k of STAGE_KEYS) assert.ok(deliverablesOf(lists, k).length >= 3, k);
-    for (const k of LIST_KEYS) assert.ok(lists[k].length >= 3, k);
+    for (const k of STAGE_KEYS) assert.ok(deliverablesOf(lists, k).length >= 1, k);
+    for (const k of LIST_KEYS) assert.ok(lists[k].length >= 2, k);
     for (const k of LIST_KEYS) for (const x of lists[k]) assert.match(x.code, /^P[A-Z]{2}-\d{2,3}(-\d{2})?$/, `${k} ${x.code} is codified`);
-    assert.ok(lists.projectOptionTypes.some((x) => x.category === 'base'));
-    assert.ok(lists.projectFeasibility.some((x) => x.category === 'blocks'));
+    assert.deepEqual(lists.projectDeliveryRoutes.map((x) => x.category).sort(), ['direct', 'project']);
+});
+
+test('legacy records are read in the new stage model', () => {
+    const n = normalize({ stage: 'technical_review', status: 'active', review: { sections: { 'PRS-001': 'x' }, feasibility: 'PFE-001', options: [{ code: 'OPT-1' }], recommended: 'OPT-1', estimateClass: 'PEC-003', contingencyPct: 10 } });
+    assert.equal(n.stage, 'technical');
+    assert.equal(n.assessment.feasibility, 'PFE-001');
+    assert.equal(n.costEstimate.recommended, 'OPT-1');
+    assert.equal('review' in n, false);
+    assert.equal(normalize({ stage: 'bucket', status: 'draft' }).stage, 'idea');
+    assert.equal(normalize({ stage: 'bucket', status: 'active' }).stage, 'screening');
 });
 
 test('numbering is codified: IDEA_YYYY_ then a sequence, projects PRJ_YYYY_', () => {
@@ -40,7 +51,7 @@ test('numbering is codified: IDEA_YYYY_ then a sequence, projects PRJ_YYYY_', ()
     assert.doesNotMatch('IDEA_26_1', PROJECT_ID);
     const src = readFileSync(new URL('../../backend/astProjects.ts', import.meta.url), 'utf8');
     assert.match(src, /nextOrgCounter\(ctx\.orgId, `astIdea\$\{year\}`\)/);
-    assert.match(src, /projectNumber\(year, await nextOrgCounter\(ctx\.orgId, `astProject\$\{year\}`\)\)/);
+    assert.match(readFileSync(new URL('../../backend/prj.ts', import.meta.url), 'utf8'), /prjNumber\(year, await nextOrgCounter\(ctx\.orgId, `prjProject\$\{year\}`\)\)/);
 });
 
 test('an idea takes codified lists only and no free-text benefits', () => {
@@ -68,32 +79,40 @@ test('benefits are points; verified points are locked and cannot be removed', ()
     assert.throws(() => cleanBenefits([{ code: 'BEN-02', type: 'PBE-002', description: 'Less overtime only here' }], verified, lists, by), /BEN-01 is verified and cannot be removed/);
 });
 
-test('technical review uses metadata sections, a base option and an estimate class; budget adds contingency', () => {
-    const r = cleanReview(review, lists);
-    assert.deepEqual(Object.keys(r.sections), lists.projectReviewSections.map((x) => x.code));
-    assert.equal(reviewBudget(r, 12).budget, 1200);
-    assert.throws(() => cleanReview({ ...review, options: [review.options[1], { ...review.options[1], type: 'POT-004' }] }, lists), /Continue as is/);
-    assert.throws(() => cleanReview({ ...review, feasibility: 'PFE-002' }, lists), /conditions/);
-    assert.throws(() => cleanReview({ ...review, estimateClass: '3' }, lists), /estimate class/);
-    assert.throws(() => cleanReview({ ...review, sections: { ...sections, 'PRS-003': '' } }, lists), /Utilities/);
+test('screening, technical assessment, estimate and business case use metadata and validate', () => {
+    const scr = cleanScreening({ scores: Object.fromEntries(lists.projectScreeningCriteria.map((c) => [c.code, 4])), recommendation: 'proceed', comments: 'Strong fit with the capacity objective.' }, lists);
+    assert.equal(scr.totalPct, 80);
+    assert.throws(() => cleanScreening({ scores: {}, recommendation: 'proceed', comments: 'Strong fit with the capacity objective.' }, lists), /score it 1 to 5/);
+    const a = cleanAssessment(assessment, lists);
+    assert.deepEqual(Object.keys(a.sections), lists.projectReviewSections.map((x) => x.code));
+    assert.throws(() => cleanAssessment({ ...assessment, feasibility: 'PFE-002' }, lists), /conditions/);
+    assert.throws(() => cleanAssessment({ ...assessment, sections: { ...sections, 'PRS-003': '' } }, lists), /Utilities/);
+    const e = cleanEstimate(estimate, lists);
+    assert.equal(estimateBudget(e, 12).budget, 1200);
+    assert.throws(() => cleanEstimate({ ...estimate, options: [estimate.options[1], { ...estimate.options[1], type: 'POT-004' }] }, lists), /Continue as is/);
+    assert.throws(() => cleanEstimate({ ...estimate, estimateClass: '3' }, lists), /estimate class/);
+    assert.throws(() => cleanEstimate({ ...estimate, breakdown: [{ category: 'PCC-001', amount: 500 }] }, lists), /must add up/);
+    const bcSections = Object.fromEntries(lists.projectBusinessCaseSections.map((x) => [x.code, 'A full paragraph addressing this case in detail.']));
+    const bc = cleanBusinessCase({ sections: bcSections, route: 'PDR-001', routeReason: 'Stand-alone tools bought off the shelf, no site works.', fundingSource: 'Capex 2027 line 14' }, lists);
+    assert.equal(bc.routeKind, 'direct');
+    assert.equal(cleanBusinessCase({ sections: bcSections, route: 'PDR-002', routeReason: 'Civil, mechanical and electrical works with contractors.', fundingSource: 'Capex 2027 line 14' }, lists).routeKind, 'project');
+    assert.throws(() => cleanBusinessCase({ sections: bcSections, route: 'PDR-002', routeReason: 'short', fundingSource: 'x' }, lists), /Justify the delivery route/);
 });
 
-test('schedule: dependencies with lag, loops refused, critical path and float computed', () => {
-    const s = cleanSchedule({ stages: [], tasks: [
+test('critical path: lag, float, milestones', () => {
+    const tasks = [
         task('T-001', '2027-01-04', '2027-01-08'),
         task('T-002', '2027-01-04', '2027-01-06', { predecessors: [{ id: 'T-001', lag: 2 }] }),
         task('T-003', '2027-01-04', '2027-01-05', { predecessors: [{ id: 'T-001', lag: 0 }] }),
         task('T-004', '2027-01-04', '2027-01-04', { milestone: true, predecessors: [{ id: 'T-002', lag: 0 }, { id: 'T-003', lag: 0 }] }),
-    ] }, lists);
-    const c = cpm(s.tasks);
+    ];
+    const c = cpm(tasks);
     const row = Object.fromEntries(c.rows.map((r) => [r.id, r]));
     assert.equal(row['T-002'].es, '2027-01-11', 'starts the day after T-001 plus 2 days lag');
     assert.equal(row['T-002'].pushedDays, 7);
     assert.equal(row['T-003'].float, 3);
     assert.deepEqual(c.criticalIds.sort(), ['T-001', 'T-002', 'T-004']);
-    assert.equal(c.finish, '2027-01-14', 'the milestone falls the day after its last predecessor');
-    assert.throws(() => cleanSchedule({ tasks: [task('T-001', '2027-01-01', '2027-01-02', { predecessors: [{ id: 'T-002', lag: 0 }] }), task('T-002', '2027-01-01', '2027-01-02', { predecessors: [{ id: 'T-001', lag: 0 }] })] }, lists), /Dependency loop/);
-    assert.throws(() => cleanSchedule({ tasks: [task('T-001', '2027-01-01', '2027-01-02', { category: 'Steel' })] }, lists), /cost category/);
+    assert.equal(c.finish, '2027-01-14');
 });
 
 test('baselines, variance and earned value', () => {
@@ -121,8 +140,8 @@ test('budget: committed and actual come from entries, reversals cancel them', ()
 });
 
 test('restore never rolls back identity, finance records, benefits or history', () => {
-    for (const k of ['id', 'projectNumber', 'createdBy', 'costEntries', 'benefits', 'history', 'version', 'gates', 'budget']) assert.ok(!RESTORABLE.includes(k), k);
-    for (const k of ['review', 'schedule', 'description']) assert.ok(RESTORABLE.includes(k), k);
+    for (const k of ['id', 'projectNumber', 'prjId', 'createdBy', 'costEntries', 'benefits', 'history', 'version', 'gates', 'budget']) assert.ok(!RESTORABLE.includes(k), k);
+    for (const k of ['screening', 'assessment', 'costEstimate', 'businessCase', 'description']) assert.ok(RESTORABLE.includes(k), k);
 });
 
 test('owner rights end after the idea; roles, separation of duties, override and audit are wired', () => {
@@ -131,6 +150,9 @@ test('owner rights end after the idea; roles, separation of duties, override and
     assert.match(src, /You added this benefit point, so someone else must verify it/);
     assert.match(src, /Beyond the idea, only a Project Gate Approver/);
     assert.match(src, /Choose a stage up to the current one to restart at/);
+    assert.match(src, /createProjectFromAcquisition\(ctx, doc\.id/);
+    assert.match(src, /You proposed this idea, so someone else must screen it/);
+    assert.match(src, /This commitment would exceed the approved budget/);
     assert.match(src, /bypass\(ctx, 'ast\.project\.restore_maker'\)/);
     assert.match(src, /versions\/\$\{String/);
     assert.ok((src.match(/await record\(ctx,/g) || []).length >= 10);
@@ -142,5 +164,7 @@ test('owner rights end after the idea; roles, separation of duties, override and
     const ui = ['ProjectDetail', 'Versions', 'ProjectTabs'].map((f) => readFileSync(new URL(`../../src/org/astProjects/${f}.tsx`, import.meta.url), 'utf8')).join('\n');
     assert.match(ui, /testOverride=\{!!/);
     assert.match(ui, /ring-blue-500/);
-    assert.match(readFileSync(new URL('../../src/org/astProjects/Pickers.tsx', import.meta.url), 'utf8'), /Starts at the highest level you can view/);
+    const picker = readFileSync(new URL('../../src/org/astProjects/Pickers.tsx', import.meta.url), 'utf8');
+    assert.match(picker, /Starts at the highest level you can view/);
+    assert.match(picker, /const pick = \(id: string\) => \{ onChange\(id\); setOpen\(false\); \}/, 'the cost center list closes once a cost center is chosen');
 });

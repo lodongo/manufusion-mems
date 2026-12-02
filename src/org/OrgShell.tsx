@@ -51,6 +51,7 @@ const SecurityKnowledgeBase = lazy(() => import('./SecurityKnowledgeBase'));
 const OrgAudit = lazy(() => import('./OrgAudit'));
 const PlannedPage = lazy(() => import('./PlannedPage'));
 const ProductionFoundation = lazy(() => import('./ProductionFoundation'));
+const ProjectManagement = lazy(() => import('./prj/ProjectManagement'));
 
 type MenuItem = NavItem & { perm?: string; module?: string };
 
@@ -78,6 +79,14 @@ const MENU: Array<{ title: string; items: MenuItem[] }> = [
         items: ASSET_SUBMODULES.map(({path,label,Icon,permission}) => ({
             key:path,label,Icon,perm:permission,module:'AST',
         })),
+    },
+    {
+        title: 'Project Management (PRJ)',
+        items: [
+            { key: 'prj_projects', label: 'Projects', Icon: ClipboardList, perm: 'PRJ.view', module: 'PRJ' },
+            { key: 'prj_performance', label: 'Performance', Icon: LayoutDashboard, perm: 'PRJ.performance.view', module: 'PRJ' },
+            { key: 'prj_setup', label: 'Setup', Icon: Settings, perm: 'PRJ.setup', module: 'PRJ' },
+        ],
     },
     {
         title: 'Safety (SAF)',
@@ -276,6 +285,11 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
             break;
         case 'pln_foundation':
             content = <ProductionFoundation module='PLN' permissions={data.permissions} />;
+            break;
+        case 'prj_projects':
+        case 'prj_performance':
+        case 'prj_setup':
+            content = <ProjectManagement submodule={active} selected={id} />;
             break;
         case 'material_catalog':
             content = <ProcurementCatalog key='materials' kind='materials' />;
