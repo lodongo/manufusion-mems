@@ -479,23 +479,28 @@ const astCases: Adapter = {
 };
 
 const astProjects: Adapter = {
-    key: 'ast.project', module: 'Assets', label: 'Asset project gate', link: 'asset_acquisition', linkLabel: 'Assets › Asset Acquisition & Projects',
-    collection: (org) => `${root(org)}/ast_projects`, statuses: ['gate_review', 'gate_finance', 'gate_approval'],
+    key: 'ast.project', module: 'Assets', label: 'Asset project', link: 'asset_acquisition', linkLabel: 'Assets › Asset Acquisition & Projects',
+    collection: (org) => `${root(org)}/ast_projects`, statuses: ['gate_review', 'gate_finance', 'gate_approval', 'restore_pending'],
     routes: /^org\.ast\.projects/,
-    ref: (id) => id, title: (id, d) => `Project ${id} · ${str(d.name)}`,
+    ref: (id, d) => str(d.projectNumber) || id, title: (id, d) => `Project ${str(d.projectNumber) || id} · ${str(d.name)}`,
     by: lastBy,
     async stage(env, id, d) {
-        const { projectFinanceCheck, projectGateCheck } = await import('./astProjects');
+        const { projectFinanceCheck, projectGateCheck, projectRestoreCheck } = await import('./astProjects');
         const gate = o(d.gate);
-        const details = [{ label: 'Stage', value: `${str(gate.from)} → ${str(gate.to)}` }, { label: 'Cost center', value: str(d.nodeCode) }];
         const s = str(d.status);
-        if (s === 'gate_finance') return stage(`finance|${str(gate.requestedAt)}`, 'Finance review of the project budget', rule(env, (p) => projectFinanceCheck(p.ctx, d)), { details });
+        const details = [{ label: 'Cost center', value: str(d.nodeCode) }, { label: 'Version', value: String(d.version ?? '') }];
+        const approveAt = (p: Parameters<Parameters<typeof rule>[1]>[0]) => env.at(p, 'AST.projects.approve', str(d.nodeId));
+        if (s === 'restore_pending') {
+            const r = o(d.restore);
+            return stage(`restore|${str(r.requestedAt)}`, `Approve going back to version ${str(r.version)} and restarting at ${str(r.stage)}`, rule(env, async (p) => projectRestoreCheck(p.ctx, d, await approveAt(p)).ok), { details });
+        }
+        if (s === 'gate_finance') return stage(`finance|${str(gate.requestedAt)}`, 'Finance review of the project budget', rule(env, (p) => projectFinanceCheck(p.ctx, d).ok), { details });
         if (s === 'gate_approval') {
             const step = pendingStep(gate.steps);
             if (!step) return null;
-            return stage(`level|${str(step.level)}|${str(gate.requestedAt)}`, `Approve the project budget at level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, async (p) => projectGateCheck(p.ctx, d, await env.at(p, 'AST.projects.approve', str(d.nodeId))).ok), { details });
+            return stage(`level|${str(step.level)}|${str(gate.requestedAt)}`, `Approve the project budget at level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, async (p) => projectGateCheck(p.ctx, d, await approveAt(p)).ok), { details });
         }
-        return stage(`gate|${str(gate.from)}|${str(gate.requestedAt)}`, 'Decide the project stage gate', rule(env, async (p) => projectGateCheck(p.ctx, d, await env.at(p, 'AST.projects.approve', str(d.nodeId))).ok), { details });
+        return stage(`gate|${str(gate.from)}|${str(gate.requestedAt)}`, `Decide the project gate ${str(gate.from)} → ${str(gate.to)}`, rule(env, async (p) => projectGateCheck(p.ctx, d, await approveAt(p)).ok), { details });
     },
 };
 
