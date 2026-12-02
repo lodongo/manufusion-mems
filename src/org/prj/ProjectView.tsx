@@ -6,19 +6,17 @@ import { Decision, History, Panel, fmtDate, money, type DecisionAction } from '.
 import { GROUPS, PROJECT_STATUSES, SCORECARD_STATUSES, SCORE_KINDS } from '../../../backend/prjSpec';
 import { GROUP_TYPES, RegisterGroup } from './Registers';
 import Tenders from './Tender';
+import { ClosureTrackers, CostDashboard, KpiDashboard, ProgressDashboard, RiskPanel } from './Dashboards';
 import { Charter, PhaseChecklist, SchedulePanel, WbsEditor } from './Plan';
 import { loadProject, phaseName, prjCall, type Detail, type Entry, type Reference } from './types';
 
 // One project: overview and gates, charter and team, WBS, schedule, cost control, tenders, then the registers for
 // contracts, HSE, quality, legal, control and close-out, performance scorecards, versions and history.
 
-type Tab = 'overview' | 'charter' | 'wbs' | 'schedule' | 'cost' | 'tenders' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
+type Tab = 'overview' | 'progress' | 'cost' | 'closure' | 'actions' | 'risk' | 'charter' | 'wbs' | 'schedule' | 'tenders' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
 const TONE = { brand: 'brand', warn: 'warn', danger: 'danger', muted: 'muted' } as const;
 export const ProjectStatus = ({ status }: { status: string }) => { const s = PROJECT_STATUSES[status] ?? [status, 'muted']; return <Badge tone={TONE[s[1]]}>{s[0]}</Badge>; };
 
-function Tile({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: 'danger' | 'warn' }) {
-    return <div className='min-w-0 rounded-xl border border-line bg-panel p-3'><p className='text-xs text-muted'>{label}</p><p className={`mt-1 text-lg font-bold tabular-nums ${tone === 'danger' ? 'text-danger' : tone === 'warn' ? 'text-warn' : 'text-ink'}`}>{value}</p>{sub && <p className='text-[11px] text-soft'>{sub}</p>}</div>;
-}
 
 export default function ProjectView({ id, refData, onClose }: { id: string; refData: Reference; onClose: () => void }) {
     const [baseline, setBaseline] = useState('');
@@ -29,8 +27,9 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     const d = data, p = d.project;
     const count = (types: string[]) => d.entries.filter((e) => types.includes(e.type)).length;
     const tabs: Array<{ key: Tab; label: string }> = [
-        { key: 'overview', label: 'Overview & gates' }, { key: 'charter', label: 'Charter & team' }, { key: 'wbs', label: `WBS & sub-projects (${p.wbs.length})` }, { key: 'schedule', label: 'Schedule & Gantt' },
-        { key: 'cost', label: 'Cost control' }, { key: 'tenders', label: `Tenders (${count(['tender'])})` },
+        { key: 'overview', label: 'Dashboard, KPIs & gates' }, { key: 'progress', label: 'Progress dashboard' }, { key: 'cost', label: 'Cost dashboard' },
+        { key: 'closure', label: 'Closure trackers' }, { key: 'actions', label: `Action tracker (${count(['action'])})` }, { key: 'risk', label: 'Risk breakdown' },
+        { key: 'charter', label: 'Charter & team' }, { key: 'wbs', label: `WBS & sub-projects (${p.wbs.length})` }, { key: 'schedule', label: 'Schedule & Gantt' }, { key: 'tenders', label: `Tenders (${count(['tender'])})` },
         ...(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).map((g) => ({ key: g as Tab, label: `${GROUPS[g]} (${count(GROUP_TYPES(g))})` })),
         { key: 'performance', label: 'Performance & scorecards' }, { key: 'versions', label: `Versions (v${p.version})` }, { key: 'history', label: 'History' },
     ];
@@ -46,9 +45,13 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         {tab === 'charter' && <Charter refData={refData} d={d} reload={reload} />}
         {tab === 'wbs' && <WbsEditor refData={refData} d={d} reload={reload} />}
         {tab === 'schedule' && <SchedulePanel refData={refData} d={d} reload={reload} baseline={baseline} setBaseline={setBaseline} />}
-        {tab === 'cost' && <CostControl d={d} />}
+        {tab === 'progress' && <ProgressDashboard d={d} />}
+        {tab === 'cost' && <CostDashboard d={d} />}
+        {tab === 'closure' && <ClosureTrackers d={d} />}
+        {tab === 'actions' && <RegisterGroup key='actions' types={['action']} refData={refData} d={d} reload={reload} />}
+        {tab === 'risk' && <RiskPanel d={d} />}
         {tab === 'tenders' && <Tenders refData={refData} d={d} reload={reload} />}
-        {(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).includes(tab as 'hse') && <RegisterGroup key={tab} types={GROUP_TYPES(tab)} refData={refData} d={d} reload={reload} intro={tab === 'hse' ? <HseStrip d={d} /> : tab === 'quality' ? <QualityStrip d={d} /> : undefined} />}
+        {(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).includes(tab as 'hse') && <RegisterGroup key={tab} types={GROUP_TYPES(tab).filter((t) => t !== 'action')} refData={refData} d={d} reload={reload} intro={tab === 'hse' ? <HseStrip d={d} /> : tab === 'quality' ? <QualityStrip d={d} /> : undefined} />}
         {tab === 'performance' && <Performance refData={refData} d={d} reload={reload} />}
         {tab === 'versions' && <Versions refData={refData} d={d} reload={reload} />}
         {tab === 'history' && <Panel title='History'><History rows={[...p.history].reverse().map((h) => ({ ...h, action: `${h.version ? `v${h.version} · ` : ''}${h.override ? '[override] ' : ''}${h.action}` }))} /></Panel>}
@@ -67,7 +70,7 @@ function Phases({ refData, phase, status }: { refData: Reference; phase: string;
 }
 
 const HseStrip = ({ d }: { d: Detail }) => <div className='grid shrink-0 grid-cols-4 gap-1 text-center text-[11px]'>
-    {[['LTIFR', d.hse.ltifr ?? '—'], ['TRIR', d.hse.trir ?? '—'], ['Days since LTI', d.hse.daysSinceLti ?? '—'], ['Hours', d.hse.hours.toLocaleString()]].map(([l, v]) => <div key={String(l)} className='rounded-lg border border-line p-1'><p className='text-muted'>{l}</p><p className='font-semibold text-ink'>{String(v)}</p></div>)}
+    {[['LTIFR', d.hse.ltifr ?? '—'], ['TRIR', d.hse.trir ?? '—'], ['Near misses', d.kpi.nearMiss.nearMisses], ['Days since LTI', d.hse.daysSinceLti ?? '—']].map(([l, v]) => <div key={String(l)} className='rounded-lg border border-line p-1'><p className='text-muted'>{l}</p><p className='font-semibold text-ink'>{String(v)}</p></div>)}
 </div>;
 const QualityStrip = ({ d }: { d: Detail }) => <div className='grid shrink-0 grid-cols-4 gap-1 text-center text-[11px]'>
     {[['Open NCR', d.quality.ncrOpen], ['Major open', d.quality.ncrMajorOpen], ['First-pass ITP', d.quality.itpFirstPassPct === null ? '—' : `${d.quality.itpFirstPassPct}%`], ['Punch A open', d.quality.punchAOpen]].map(([l, v]) => <div key={String(l)} className='rounded-lg border border-line p-1'><p className='text-muted'>{l}</p><p className='font-semibold text-ink'>{String(v)}</p></div>)}
@@ -75,13 +78,8 @@ const QualityStrip = ({ d }: { d: Detail }) => <div className='grid shrink-0 gri
 
 function Overview({ refData, d, reload }: { refData: Reference; d: Detail; reload: () => void }) {
     const p = d.project, c = d.can, b = d.budget, cur = p.currency;
-    const [line, setLine] = useState('');
     const act = (key: string, body: Record<string, unknown>) => prjCall('action', { id: p.id, action: key, ...body }).then(reload);
     const actions: DecisionAction[] = [];
-    if (c.submitCharter.ok) actions.push({ key: 'submit_charter', label: 'Submit charter and budget', confirm: 'The charter and budget are complete.', override: c.submitCharter.override });
-    if (c.finance.ok) actions.push({ key: 'finance_confirm', label: 'Confirm finance review', reason: 'required', confirm: 'Budget, contingency, funding and accounting treatment checked.', override: c.finance.override,
-        extra: <Field id='pj-line' label='Budget line' maxLength={80} value={line} onChange={(e) => setLine(e.target.value)} />, extraValue: () => ({ budgetLine: line }), valid: () => (line.trim().length < 3 ? 'Allocate the budget line.' : '') },
-        { key: 'finance_return', label: 'Return', variant: 'secondary', reason: 'required', override: c.finance.override });
     if (c.requestGate.ok) actions.push({ key: 'request_gate', label: p.phase === 'closeout' ? 'Request project close' : 'Request next phase', reason: 'optional', confirm: 'The phase is complete and the evidence is in MEMS.', override: c.requestGate.override });
     if (c.withdrawGate.ok) actions.push({ key: 'withdraw_gate', label: 'Withdraw gate request', variant: 'secondary' });
     if (c.decide.ok) actions.push({ key: 'approve_gate', label: p.status === 'charter_approval' ? 'Approve budget at my level' : 'Approve gate', reason: 'optional', confirm: 'I reviewed the evidence.', override: c.decide.override },
@@ -93,16 +91,7 @@ function Overview({ refData, d, reload }: { refData: Reference; d: Detail; reloa
     const mine = d.entries.filter((e) => e.actions.some((a) => a.key === 'approve_step'));
     return <div className='space-y-3'>
         {p.returnReason && ['active', 'draft'].includes(p.status) && <Alert tone='warn'>Returned: {p.returnReason}</Alert>}
-        <div className='grid grid-cols-2 gap-2'>
-            <Tile label='Working budget' value={money(b.working, cur, true)} sub={`base ${money(b.base, cur, true)}; contingency left ${money(b.contingencyLeft, cur, true)}`} />
-            <Tile label='Committed' value={money(b.committed, cur, true)} sub={`headroom ${money(b.headroom, cur, true)}`} tone={b.headroom < 0 ? 'danger' : undefined} />
-            <Tile label='Forecast final cost' value={money(b.forecast, cur, true)} sub={b.overrun ? 'over the working budget' : 'within budget'} tone={b.overrun ? 'danger' : undefined} />
-            <Tile label='Progress' value={`${d.evm?.percentComplete ?? 0}%`} sub={`SPI ${d.evm?.spi ?? '—'} · CPI ${d.evm?.cpi ?? '—'}`} tone={(d.evm?.spi ?? 1) < 0.9 || (d.evm?.cpi ?? 1) < 0.9 ? 'warn' : undefined} />
-            <Tile label='Safety' value={`LTIFR ${d.hse.ltifr ?? '—'}`} sub={`${d.hse.lti} LTI · ${d.hse.openIncidents} open incidents`} tone={d.hse.fatalities || d.hse.lti ? 'danger' : undefined} />
-            <Tile label='Quality' value={`${d.quality.ncrOpen} open NCR`} sub={`${d.quality.ncrMajorOpen} major · first-pass ${d.quality.itpFirstPassPct ?? '—'}%`} tone={d.quality.ncrMajorOpen ? 'warn' : undefined} />
-            <Tile label='Compliance' value={`${d.compliance.expired.length} expired`} sub={`${d.compliance.expiring.length} expiring in 30 days · ${d.compliance.disputesOpen} disputes`} tone={d.compliance.expired.length ? 'danger' : d.compliance.expiring.length ? 'warn' : undefined} />
-            <Tile label='Last score' value={p.lastScore ? `${p.lastScore.total}%` : '—'} sub={p.lastScore ? `${p.lastScore.rating} · ${p.lastScore.kind} · ${fmtDate(p.lastScore.at)}` : 'No confirmed scorecard'} />
-        </div>
+        <KpiDashboard d={d} />
         {p.gate && <Panel title={`Gate: ${phaseName(refData, p.gate.from)} → ${p.gate.to === 'closed' ? 'project close' : phaseName(refData, p.gate.to)}`} note={`Requested by ${p.gate.requestedByName} on ${fmtDate(p.gate.requestedAt)}`}>{p.gate.note && <p className='text-sm text-ink'>{p.gate.note}</p>}</Panel>}
         {p.charterApproval?.steps?.length ? <Panel title='Charter budget approval' note={p.charterApproval.finance ? `Finance: ${p.charterApproval.finance.byName} · ${p.charterApproval.finance.line}` : undefined}>
             <ol className='space-y-1'>{p.charterApproval.steps.map((s) => <li key={s.level} className={`flex items-center gap-2 text-xs ${s.override ? 'rounded p-1 ring-2 ring-blue-500' : ''}`}>{s.status === 'approved' ? <CheckCircle2 aria-hidden className='h-4 w-4 text-brand' /> : <Circle aria-hidden className='h-4 w-4 text-muted' />}<span className='text-ink'>{s.level} · {s.positionTitle}</span>{s.byName && <span className='text-muted'>{s.byName}</span>}</li>)}</ol>
@@ -114,28 +103,6 @@ function Overview({ refData, d, reload }: { refData: Reference; d: Detail; reloa
         {pending.length > 0 && <p className='text-xs text-soft'>{pending.length} entries have actions open across the registers.</p>}
         {p.gates.length > 0 && <Panel title='Gates passed'><ul className='space-y-1'>{p.gates.map((g, i) => <li key={i} className={`text-xs text-soft ${g.override ? 'rounded p-1 ring-2 ring-blue-500' : ''}`}>{phaseName(refData, g.from)} → {g.to === 'closed' ? 'closed' : phaseName(refData, g.to)} · {g.decidedByName} · {fmtDate(g.decidedAt)}</li>)}</ul></Panel>}
         {d.testMode && <p className='text-xs text-muted'>Blue-outlined actions are available only through the test-mode override and are logged.</p>}
-    </div>;
-}
-
-function CostControl({ d }: { d: Detail }) {
-    const b = d.budget, cur = d.project.currency, e = d.evm;
-    const rows: Array<[string, number, string?]> = [['Base budget (approved)', b.base], ['Contingency held', b.contingency], ['Contingency drawn', b.drawn], ['Budget changes approved', b.added], ['Working budget', b.working, 'b'], ['WBS budgets', b.wbsBudget],
-        ['Committed (contracts incl. variations and agreed claims)', b.committed], ['Actual (certified work + other costs)', b.actual], ['Paid', b.paid], ['Retention held', b.retentionHeld], ['Pending contracts', b.pendingContracts], ['Pending variations', b.pendingVariations], ['Claims exposure', b.claimsExposure], ['Forecast final cost', b.forecast, 'b'], ['Headroom', b.headroom, b.headroom < 0 ? 'r' : 'b']];
-    return <div className='space-y-3'>
-        <Panel title='Budget and commitments' note='New commitments must fit the working budget; more money needs an approved change request.'>
-            <dl className='space-y-1 text-sm'>{rows.map(([l, v, s]) => <div key={l} className='flex justify-between gap-2'><dt className='text-soft'>{l}</dt><dd className={`tabular-nums ${s === 'b' ? 'font-semibold text-ink' : s === 'r' ? 'font-semibold text-danger' : 'text-ink'}`}>{money(v, cur)}</dd></div>)}</dl>
-        </Panel>
-        {e && <Panel title='Earned value (ISO 21508)' note={e.baselined ? 'Against the active baseline.' : 'No baseline yet: measured against the current plan.'}>
-            <dl className='grid grid-cols-3 gap-2 text-sm'>{([['% complete', `${e.percentComplete}%`], ['SPI', e.spi ?? '—'], ['CPI', e.cpi ?? '—'], ['PV', money(e.pv, cur, true)], ['EV', money(e.ev, cur, true)], ['AC', money(e.ac, cur, true)], ['BAC', money(e.bac, cur, true)], ['EAC', money(e.eac, cur, true)], ['VAC', money(e.vac, cur, true)]] as const).map(([l, v]) => <div key={l}><dt className='text-xs text-muted'>{l}</dt><dd className='font-semibold text-ink'>{String(v)}</dd></div>)}</dl>
-        </Panel>}
-        <Panel title={`Contracts (${d.contracts.length})`}>
-            <ul className='space-y-2'>{d.contracts.map((c) => <li key={c.code} className='rounded-lg border border-line p-2 text-xs'>
-                <p className='font-semibold text-ink'>{c.code} · {c.title}{c.parent ? ` (sub of ${c.parent})` : ''} · {c.status.replace(/_/g, ' ')}</p>
-                <p className='text-soft'>Amount {money(c.sum, cur)} → revised {money(c.revisedSum, cur)} · variations {money(c.variations, cur)} · EOT {c.eotDays} days → {c.revisedCompletion}</p>
-                <p className='text-soft'>Certified {money(c.grossCertified, cur)} · paid {money(c.paid, cur)} · retention held {money(c.retentionHeld, cur)} · open claims {c.claimsOpen}</p>
-            </li>)}</ul>
-            {!d.contracts.length && <p className='text-sm text-muted'>No contracts yet.</p>}
-        </Panel>
     </div>;
 }
 

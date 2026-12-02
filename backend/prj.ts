@@ -34,6 +34,7 @@ import {
     budgetView, cleanEntry, cleanField, cleanTasks, cleanTender, cleanWbs, commitmentCheck, complianceStats, computed, contractView, gateChecks, hseStats, ipcCalc, phaseDeliverableCodes,
     qualityStats, retentionAmount, scoreProject, tenderEvaluation, type Bid, type Entry, type Lookups, type PrjLists,
 } from './prjModel';
+import { closureStats, costView, progressSnapshot, projectKpis } from './prjKpi';
 
 type Obj = Record<string, unknown>;
 const o = (v: unknown): Obj => (isObj(v) ? v : {});
@@ -57,6 +58,7 @@ export function requirePrj(ctx: OrgContext) {
     if (o(ctx.org.data.modules).PRJ !== true) throw new HttpError(403, 'Project Management (PRJ) is not enabled for your organization. Adopt and enable it under Modules.');
 }
 const LIVE = ['active', 'on_hold', 'gate_review'];
+const r2v = (x: number) => Math.round(x * 100) / 100;
 
 // ----- Lists and settings -----
 
@@ -126,7 +128,7 @@ type Rights = Record<PrjPerm, boolean> & { isManager: boolean; onTeam: boolean; 
 async function rights(ctx: OrgContext, p: Obj): Promise<Rights> {
     const node = str(p.nodeId);
     const keys = Object.keys(PERM) as PrjPerm[];
-    const vals = await Promise.all(keys.map(async (k) => (['view', 'setup', 'performance', 'create'].includes(k) ? can(ctx, PERM[k]) : can(ctx, PERM[k]) && (await allowedAt(ctx, [PERM[k]], node, 'write')))));
+    const vals = await Promise.all(keys.map(async (k) => (['view', 'setup', 'performance'].includes(k) ? can(ctx, PERM[k]) : can(ctx, PERM[k]) && (await allowedAt(ctx, [PERM[k]], node, 'write')))));
     const r = Object.fromEntries(keys.map((k, i) => [k, vals[i]])) as Record<PrjPerm, boolean>;
     const isManager = str(o(p.manager).uid) === ctx.uid;
     return { ...r, isManager, onTeam: isManager || objs(p.team).some((t) => str(t.uid) === ctx.uid), sponsor: str(o(p.sponsor).uid) === ctx.uid };
@@ -198,6 +200,8 @@ function entryActions(ctx: OrgContext, p: Obj, e: Entry, rt: Rights): { edit: bo
     for (const a of spec.actions) {
         if (!a.from.includes(e.status)) continue;
         let ok = holds(rt, a.perm), ov = false;
+        // An action is marked done by its owner (or the project manager); someone else verifies it.
+        if (e.type === 'action' && a.key === 'complete' && str(e.data.owner) !== ctx.uid && !rt.isManager) { ok = false; if (test && rt.view) { ok = true; ov = true; } }
         if (ok && a.independent && touched) { ok = false; if (test) { ok = true; ov = true; } }
         if (!ok && test && rt[a.perm]) { ok = true; ov = true; }
         if (ok) out.push({ key: a.key, label: a.label, override: ov });
@@ -208,7 +212,8 @@ function entryActions(ctx: OrgContext, p: Obj, e: Entry, rt: Rights): { edit: bo
 }
 
 async function lookups(ctx: OrgContext, p: Obj, all: Entry[], lists: PrjLists): Promise<Lookups> {
-    return { lists, wbs: new Set(objs(p.wbs).map((w) => str(w.code))), contracts: new Map(all.filter((e) => e.type === 'contract' && e.status !== 'rejected').map((e) => [e.code, e])), entries: new Map(all.map((e) => [e.code, e])), vendors: await vendorsMap(ctx.orgId) };
+    return { lists, wbs: new Set(objs(p.wbs).map((w) => str(w.code))), contracts: new Map(all.filter((e) => e.type === 'contract' && e.status !== 'rejected').map((e) => [e.code, e])), entries: new Map(all.map((e) => [e.code, e])), vendors: await vendorsMap(ctx.orgId),
+        users: new Map((await orgUsers(ctx.orgId)).filter((u) => str(u.data.status) !== 'disabled').map((u) => [u.id, `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email)])) };
 }
 async function newCode(orgId: string, pid: string, prefix: string) {
     return `${prefix}-${String(await nextOrgCounter(orgId, `prj_${pid}_${prefix}`)).padStart(4, '0')}`;
@@ -227,6 +232,19 @@ const amountOf = (spec: RegisterSpec | null, e: Entry, all: Entry[], lists: PrjL
     const c = computed(e, all, lists, weights);
     return Math.abs(n(c[key] ?? e.data[key] ?? o(e.data.calc)[key]));
 };
+
+// ----- Daily progress snapshots (trend and S-curve) -----
+
+function withSnapshot(p: Obj, all: Entry[]) {
+    const snap = progressSnapshot(p, all, today());
+    return [...objs(p.progressLog).filter((x) => str(x.date) !== snap.date), snap].slice(-400) as unknown as Plain;
+}
+async function logProgress(ctx: OrgContext, pid: string, all: Entry[]) {
+    const path = projPath(ctx.orgId, pid);
+    const doc = await getDoc(path);
+    if (!doc) return;
+    await writeDoc(path, { ...doc.data, progressLog: withSnapshot(doc.data, all) } as Fields, { updateTime: doc.updateTime }).catch(() => false);
+}
 
 // ----- Project from an approved acquisition -----
 
@@ -286,7 +304,6 @@ async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
         editCharter: flag((s === 'draft' && (str(d.createdBy) === ctx.uid || mgr)) || (s === 'active' && str(d.phase) === 'initiation' && mgr), rt.manage && (s === 'draft' || s === 'active')),
         editPlan: flag(mgr && s === 'active', rt.manage && s === 'active'),
         assign: flag(rt.approve && live && str(o(d.manager).uid) !== ctx.uid, rt.approve && live),
-        submitCharter: flag(s === 'draft' && (str(d.createdBy) === ctx.uid || mgr), s === 'draft' && rt.create),
         finance: { ok: fin.ok, override: fin.override },
         decide: { ok: gate.ok, override: gate.override, why: !gate.ok && rt.approve && ['gate_review', 'charter_approval'].includes(s) ? projectGateCheck({ ...ctx, testMode: false } as OrgContext, d, true).why : '' },
         requestGate: flag(mgr && s === 'active', rt.manage && s === 'active'),
@@ -302,6 +319,8 @@ async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
     return {
         project: { id: doc.id, ...d, history: objs(d.history).slice(-150) }, entries, budget, schedule, evm, resources, checks, rights: rt, can: can2, scoreFlags,
         hse: hseStats(all, lists, t), quality: qualityStats(all), compliance: complianceStats(all, t), myUid: ctx.uid, testMode: test,
+        kpi: (() => { const k = projectKpis(d, all, lists, t); return { groups: k.groups, health: k.health, progress: k.progress, risk: k.risk, nearMiss: k.nearMiss }; })(),
+        closure: closureStats(all, t), cost: costView(d, all, t),
         benefits: astSrc ? bens.map((b) => ({ code: str(b.code), description: str(b.description), status: str(b.status), target: b.target, actual: b.actual, unit: str(b.unit) })) : null,
         contracts: all.filter((e) => e.type === 'contract').map((c) => ({ ...contractView(c, all), title: str(c.data.title), vendor: str(c.data.vendor), status: c.status, parent: str(c.data.parent) })),
         users: users.filter((u) => str(u.data.status) !== 'disabled').map((u) => ({ id: u.id, name: `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email) })),
@@ -388,6 +407,65 @@ export const prjRoutes = {
             return projectView(ctx, doc, str(ctx.body.baseline));
         }),
     ],
+    'POST /api/org/prj/portfolio': [
+        orgRoute('org.prj.portfolio', 'PRJ.view', async (ctx) => {
+            requirePrj(ctx);
+            const [docs, lists, users] = await Promise.all([listDocs(`${root(ctx.orgId)}/prj_projects`), prjLists(), orgUsers(ctx.orgId)]);
+            const t = today();
+            const nameById = new Map(users.map((u) => [u.id, `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email)]));
+            type PRow = { [k: string]: unknown; live: boolean; health: number | null; phase: string; working: number; committed: number; actual: number; forecast: number; tasks: { total: number; overdue: number; completed: number; inProgress: number };
+                milestonesOverdue: number; highRisks: number; actionsOpen: number; actionsOverdue: number; nearMisses: number; pendingApprovals: number };
+            const projects: PRow[] = [], milestones: Array<{ project: string; projectName: string; id: string; name: string; date: string; overdue: boolean }> = [], risks: Array<{ project: string; projectName: string; score: number; code: string }> = [];
+            const workload = new Map<string, { name: string; hours: number; actions: number; overdue: number }>();
+            for (const x of docs) {
+                const d = x.data;
+                if (!(await canSee(ctx, d))) continue;
+                const all = await entriesOf(ctx.orgId, x.id);
+                const k = projectKpis(d, all, lists, t);
+                const b = budgetView(d, all);
+                const live = LIVE.includes(str(d.status));
+                const ast = str(o(d.source).kind) === 'ast' ? await getDoc(`${root(ctx.orgId)}/ast_projects/${str(o(d.source).id)}`) : null;
+                const sc = o(o(ast?.data.screening).scores);
+                const value = (n(sc['PSC-001']) + n(sc['PSC-003'])) / 2 || null, urgency = n(sc['PSC-002']) || null;
+                const lastRpt = all.filter((e) => e.type === 'report').sort((a, b2) => str(a.data.periodEnd).localeCompare(str(b2.data.periodEnd))).pop();
+                const red = k.groups.flatMap((g) => g.kpis).filter((kp) => kp.rating === 'bad').map((kp) => kp.label);
+                projects.push({ id: x.id, name: str(d.name), phase: str(d.phase), status: str(d.status), manager: str(o(d.manager).name), currency: str(d.currency), health: k.health, rag: str(lastRpt?.data.overall),
+                    working: b.working, committed: b.committed, actual: b.actual, forecast: b.forecast, variance: r2v(b.working - b.forecast), percent: k.evm?.percentComplete ?? 0, spi: k.evm?.spi ?? null, cpi: k.evm?.cpi ?? null,
+                    tasks: k.progress.tasks, milestonesOverdue: k.progress.milestones.overdue, openRisks: k.risk.open, highRisks: k.risk.high, ltifr: hseStats(all, lists, t).ltifr, nearMisses: k.nearMiss.nearMisses,
+                    actionsOpen: all.filter((e) => e.type === 'action' && ['open', 'done'].includes(e.status)).length, actionsOverdue: all.filter((e) => e.type === 'action' && e.status === 'open' && str(e.data.due) < t).length,
+                    pendingApprovals: all.filter((e) => e.status === 'pending_approval').length, score: n(o(d.lastScore).total) || null, value, urgency, redKpis: red.slice(0, 5), live });
+                if (!live) continue;
+                for (const m of objs(o(d.schedule).tasks).filter((tk) => tk.milestone === true && n(tk.progress) < 100)) milestones.push({ project: x.id, projectName: str(d.name), id: str(m.id), name: str(m.name), date: str(m.start), overdue: str(m.start) < t });
+                for (const r of k.risk.top.filter((r2) => r2.score >= 12)) risks.push({ project: x.id, projectName: str(d.name), ...r });
+                for (const tk of objs(o(d.schedule).tasks)) for (const rs of objs(tk.resources)) {
+                    const a = str(tk.start), e2 = str(tk.end);
+                    if (!a || !e2 || e2 < t) continue;
+                    const key = str(rs.name).toLowerCase();
+                    const w = workload.get(key) ?? { name: str(rs.name), hours: 0, actions: 0, overdue: 0 };
+                    w.hours += n(rs.hours) * (n(tk.progress) < 100 ? (100 - n(tk.progress)) / 100 : 0);
+                    workload.set(key, w);
+                }
+                for (const e of all.filter((e2) => e2.type === 'action' && e2.status === 'open')) {
+                    const nm = nameById.get(str(e.data.owner)) ?? str(e.data.owner);
+                    const key = nm.toLowerCase();
+                    const w = workload.get(key) ?? { name: nm, hours: 0, actions: 0, overdue: 0 };
+                    w.actions += 1; if (str(e.data.due) < t) w.overdue += 1;
+                    workload.set(key, w);
+                }
+            }
+            const live = projects.filter((p) => p.live);
+            const sum = (f: (p: PRow) => number) => r2v(live.reduce((a, p) => a + f(p), 0));
+            return {
+                projects, totals: { projects: projects.length, live: live.length, working: sum((p) => p.working), committed: sum((p) => p.committed), actual: sum((p) => p.actual), forecast: sum((p) => p.forecast),
+                    tasks: sum((p) => p.tasks.total), tasksOverdue: sum((p) => p.tasks.overdue), tasksDone: sum((p) => p.tasks.completed), tasksInProgress: sum((p) => p.tasks.inProgress), milestonesOverdue: sum((p) => p.milestonesOverdue),
+                    highRisks: sum((p) => p.highRisks), actionsOpen: sum((p) => p.actionsOpen), actionsOverdue: sum((p) => p.actionsOverdue), nearMisses: sum((p) => p.nearMisses), pendingApprovals: sum((p) => p.pendingApprovals),
+                    health: live.filter((p) => p.health !== null).length ? r2v(live.reduce((a, p) => a + (p.health ?? 0), 0) / live.filter((p) => p.health !== null).length) : null },
+                byPhase: PRJ_PHASES.map((ph) => ({ phase: ph, count: live.filter((p) => p.phase === ph).length })),
+                milestones: milestones.sort((a, b) => a.date.localeCompare(b.date)).filter((m) => m.overdue || m.date <= `${Number(t.slice(0, 4)) + 1}${t.slice(4)}`).slice(0, 25),
+                risks: risks.sort((a, b) => b.score - a.score).slice(0, 15), workload: [...workload.values()].map((w) => ({ ...w, hours: Math.round(w.hours) })).sort((a, b) => b.hours + b.actions * 8 - (a.hours + a.actions * 8)).slice(0, 15),
+            };
+        }),
+    ],
     'POST /api/org/prj/versions': [
         orgRoute('org.prj.versions', 'PRJ.view', async (ctx) => {
             requirePrj(ctx);
@@ -405,30 +483,6 @@ export const prjRoutes = {
     ],
 
     // ----- Charter, team, WBS, schedule, baselines, phase checklist -----
-    'POST /api/org/prj/create': [
-        orgRoute('org.prj.create', 'PRJ.create', async (ctx) => {
-            requirePrj(ctx);
-            const b = o(ctx.body);
-            const name = str(b.name).trim(), description = str(b.description).trim(), nodeId = str(b.nodeId);
-            if (name.length < 5 || name.length > 120) throw new HttpError(400, 'Give the project a name of 5 to 120 characters.');
-            if (description.length < 30 || description.length > 3000) throw new HttpError(400, 'Describe the project in 30 to 3,000 characters.');
-            if (!(await allowedAt(ctx, [PERM.create], nodeId, 'write'))) throw new HttpError(403, 'You can only charter projects for cost centers in your scope.');
-            const node = await getDoc(`${root(ctx.orgId)}/structure/${nodeId}`);
-            if (!node || str(node.data.level) !== 'cost_center') throw new HttpError(400, 'Choose a cost center.');
-            const base = Number(b.base), contingency = Number(b.contingency ?? 0);
-            if (!(base > 0) || !(contingency >= 0) || contingency >= base) throw new HttpError(400, 'Give the budget (more than 0) and the contingency inside it.');
-            const { pathOf } = await import('./astProjects');
-            const year = Number(today().slice(0, 4));
-            const id = prjNumber(year, await nextOrgCounter(ctx.orgId, `prjProject${year}`));
-            await commit(ctx, projPath(ctx.orgId, id), null, {
-                name, description, nodeId, nodeCode: str(node.data.code), nodeName: str(node.data.name), nodePath: await pathOf(ctx.orgId, nodeId), currency: (str(ctx.org.data.currencyCode) || 'USD').toUpperCase(),
-                source: { kind: 'direct', id: '' }, phase: 'initiation', status: 'draft', phaseDates: {}, budget: { base: Math.round(base * 100) / 100, contingency: Math.round(contingency * 100) / 100, line: '' },
-                charter: {}, sponsor: null, manager: null, team: [], wbs: [], schedule: { tasks: [] }, baselines: [], checklist: {}, gates: [], createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: nowIso(),
-            }, 'project chartered (draft)');
-            await record(ctx, 'project.create', `${id} ${name}`, `direct; budget ${base}`);
-            return { id };
-        }),
-    ],
     'POST /api/org/prj/save': [
         orgRoute('org.prj.save', 'PRJ.view', async (ctx) => {
             requirePrj(ctx);
@@ -464,7 +518,11 @@ export const prjRoutes = {
                 override = view.can.editPlan.override;
                 let tasks;
                 try { tasks = cleanTasks(ctx.body.tasks, lists, new Set(objs(d.wbs).map((w) => str(w.code)))); } catch (e) { return bad(e); }
-                next = { ...d, schedule: { tasks } };
+                const prevFinish = new Map(objs(o(d.schedule).tasks).map((t) => [str(t.id), str(t.actualFinish)]));
+                const tday = today();
+                const withFinish = tasks.map((t) => (t.progress >= 100 ? { ...t, actualFinish: prevFinish.get(t.id) || tday } : t));
+                next = { ...d, schedule: { tasks: withFinish } };
+                next.progressLog = withSnapshot({ ...next }, view.entries as unknown as Entry[]);
                 note = `${tasks.length} tasks`;
             } else if (what === 'baseline') {
                 if (!view.can.editPlan.ok) throw new HttpError(403, 'Only the project manager sets baselines.');
@@ -631,6 +689,7 @@ export const prjRoutes = {
             }
             await writeEntry(ctx, doc.id, next, e as Entry & { updateTime: string }, key, note, override);
             if (next.status !== e.status) await afterStatus(ctx, doc.id, next, all, lists);
+            if (next.status !== e.status && ['ipc', 'cost', 'contract', 'variation'].includes(e.type)) await logProgress(ctx, doc.id, all.map((x) => (x.code === next.code ? next : x)));
             return { ok: true, status: next.status };
         }),
     ],
@@ -862,27 +921,7 @@ export const prjRoutes = {
             const save = (fields: Obj, a: string, nt = '') => commit(ctx, path, doc, { ...d, ...fields }, a, nt, override);
             const need = (f: { ok: boolean; override: boolean }, why: string) => { if (!f.ok) throw new HttpError(403, why); override = f.override; if (override) bypass(ctx, `prj.project.${act}`); };
             const label = `${doc.id} ${str(d.name)}`;
-            if (act === 'submit_charter') {
-                need(c.submitCharter, 'The charter is submitted by its author or the project manager.');
-                const ch = o(d.charter);
-                if (str(ch.objectives).length < 20 || str(ch.scope).length < 20 || str(ch.successCriteria).length < 10) throw new HttpError(409, 'Complete the charter (objectives, scope, success criteria) first.');
-                confirmed(ctx.body, 'Confirm the charter and budget are complete.');
-                await save({ status: 'charter_finance', charterApproval: { requestedBy: ctx.uid, requestedByName: nameOf(ctx), requestedAt: now, amount: n(o(d.budget).base) } }, 'charter submitted for finance review');
-            } else if (act === 'finance_confirm' || act === 'finance_return') {
-                need(c.finance, 'The finance review is given by a Project Finance Controller who did not prepare the charter.');
-                if (act === 'finance_return') { note = reasonOf(ctx.body, 'Say what must change'); await save({ status: 'draft', charterApproval: null, returnReason: note }, 'returned by finance', note); }
-                else {
-                    const line = str(ctx.body.budgetLine).trim();
-                    if (line.length < 3 || line.length > 80) throw new HttpError(400, 'Allocate the budget line.');
-                    note = reasonOf(ctx.body, 'Record the finance review (funding, capital or expense treatment)');
-                    confirmed(ctx.body, 'Confirm budget, contingency, funding and accounting treatment are checked.');
-                    const creator = (await orgUsers(ctx.orgId)).find((u) => u.id === str(d.createdBy)) ?? null;
-                    const route = await approvalRoute(ctx.orgId, creator, n(o(d.budget).base), await getAuthority(ctx.orgId), ctx.testMode === true);
-                    if (route.problems.length && !bypass(ctx, 'prj.charter.authority_route')) throw new HttpError(409, route.problems.join(' '));
-                    if (!route.steps.length) throw new HttpError(409, 'The chart of authority gives no approval level for this budget.');
-                    await save({ status: 'charter_approval', budget: { ...o(d.budget), line }, charterApproval: { ...o(d.charterApproval), finance: { by: ctx.uid, byName: nameOf(ctx), at: now, line, note, override }, steps: route.steps as unknown as Plain, authorityVersion: route.authorityVersion } }, 'finance review confirmed', `${line}: ${note}`);
-                }
-            } else if (act === 'approve_gate' || act === 'return_gate' || act === 'reject') {
+            if (act === 'approve_gate' || act === 'return_gate' || act === 'reject') {
                 need(c.decide, c.decide.why || 'Gates are decided by a Project Sponsor at this cost center who does not manage the project.');
                 if (act !== 'approve_gate') {
                     note = reasonOf(ctx.body, 'Say what must change');

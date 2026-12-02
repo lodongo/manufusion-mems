@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Plus, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { Screen } from '../../components/screen';
 import { Alert, Field } from '../../components/ui';
 import RichTable, { type Column } from '../../components/RichTable';
-import { Button, Spinner, TextArea, useLoad } from '../../admin/kit';
+import { Spinner, useLoad } from '../../admin/kit';
 import { Decision, Panel, money } from '../astPlanning/common';
-import { CostCenterPicker } from '../astProjects/Pickers';
 import { DEFAULT_CONTRACTOR_WEIGHTS, DEFAULT_WEIGHTS, PROJECT_STATUSES } from '../../../backend/prjSpec';
 import ProjectView, { ProjectStatus } from './ProjectView';
+import { PortfolioDashboard } from './Dashboards';
 import { PRJ_SUBMODULES } from './submodules';
 import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference, type Row } from './types';
 
@@ -18,16 +18,16 @@ import { loadProjects, loadReference, phaseName, prjCall, usable, type Reference
 export default function ProjectManagement({ submodule, selected }: { submodule: string; selected?: string }) {
     const refQ = useLoad(loadReference, []);
     const [key, setKey] = useState(0);
-    const [open, setOpen] = useState<string | 'new' | null>(selected && /^PRJ_\d{4}_\d{6}$/.test(selected) ? selected : null);
+    const [open, setOpen] = useState<string | null>(selected && /^PRJ_\d{4}_\d{6}$/.test(selected) ? selected : null);
     const ref = refQ.data;
     const title = PRJ_SUBMODULES.find((s) => s.path === submodule)?.label ?? 'Projects';
     const actions = <button type='button' aria-label='Refresh' onClick={() => { refQ.reload(); setKey((k) => k + 1); }} className='flex h-11 w-11 items-center justify-center rounded-xl border border-line text-soft active:bg-panel'><RefreshCw className={`h-5 w-5 ${refQ.loading ? 'animate-spin' : ''}`} /></button>;
     let body = null;
     if (ref) {
-        if (submodule === 'prj_performance') body = <PerformanceView refData={ref} />;
+        if (open && open !== 'new') body = <ProjectView id={open} refData={ref} onClose={() => { setOpen(null); setKey((k) => k + 1); }} />;
+        else if (submodule === 'prj_dashboard') body = <PortfolioDashboard key={key} refData={ref} onOpen={setOpen} />;
+        else if (submodule === 'prj_performance') body = <PerformanceView refData={ref} />;
         else if (submodule === 'prj_setup') body = <SetupView refData={ref} onSaved={refQ.reload} />;
-        else if (open === 'new') body = <NewProject refData={ref} onDone={(id) => setOpen(id)} onCancel={() => setOpen(null)} />;
-        else if (open) body = <ProjectView id={open} refData={ref} onClose={() => { setOpen(null); setKey((k) => k + 1); }} />;
         else body = <Register key={key} refData={ref} onOpen={setOpen} />;
     }
     const flush = submodule === 'prj_projects' && !open && !!ref;
@@ -36,7 +36,7 @@ export default function ProjectManagement({ submodule, selected }: { submodule: 
     </Screen>;
 }
 
-function Register({ refData, onOpen }: { refData: Reference; onOpen: (id: string | 'new') => void }) {
+function Register({ refData, onOpen }: { refData: Reference; onOpen: (id: string) => void }) {
     const q = useLoad(loadProjects, []);
     const cur = refData.currency;
     const cols = useMemo<Array<Column<Row>>>(() => [
@@ -63,34 +63,7 @@ function Register({ refData, onOpen }: { refData: Reference; onOpen: (id: string
     if (q.loading && !q.data) return <Spinner />;
     if (q.error) return <Alert tone='error'>{q.error}</Alert>;
     return <RichTable id='prj.register' title='Project register' fileName='MEMS_projects' columns={cols} rows={q.data?.projects ?? []} rowKey={(r) => r.id} height='h-full' onRowClick={(r) => onOpen(r.id)}
-        mobileRecordFields={['id', 'name', 'status', 'percent', 'score']} empty='No projects yet. Projects come from approved acquisitions (managed-project route) or are chartered here.'
-        actions={refData.can.create ? <Button onClick={() => onOpen('new')}><Plus className='h-4 w-4' />Charter project</Button> : null} />;
-}
-
-function NewProject({ refData, onDone, onCancel }: { refData: Reference; onDone: (id: string) => void; onCancel: () => void }) {
-    const [f, setF] = useState({ name: '', description: '', nodeId: '', base: '', contingency: '' });
-    const [busy, setBusy] = useState(false);
-    const [error, setError] = useState('');
-    const save = async () => {
-        setError('');
-        if (f.name.trim().length < 5 || f.description.trim().length < 30 || !f.nodeId || !(Number(f.base) > 0)) return setError('Give a name (5+), description (30+), cost center and budget.');
-        setBusy(true);
-        try { const r = await prjCall<{ id: string }>('create', { ...f, base: Number(f.base), contingency: Number(f.contingency || 0) }); onDone(r.id); }
-        catch (err) { setError(err instanceof Error ? err.message : 'Could not save.'); } finally { setBusy(false); }
-    };
-    return <div className='space-y-3'>
-        <Panel title='Charter a project' note='For projects that do not come from Asset Acquisition. The budget goes through finance review and the chart of authority before work starts.'>
-            <Field id='np-n' label='Project name' maxLength={120} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
-            <CostCenterPicker nodes={refData.nodes} value={f.nodeId} onChange={(nodeId) => setF({ ...f, nodeId })} />
-            <TextArea id='np-d' label='Description' rows={4} maxLength={3000} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} />
-            <div className='grid grid-cols-2 gap-2'>
-                <Field id='np-b' label={`Budget (${refData.currency})`} type='number' inputMode='decimal' value={f.base} onChange={(e) => setF({ ...f, base: e.target.value })} />
-                <Field id='np-c' label='of which contingency' type='number' inputMode='decimal' value={f.contingency} onChange={(e) => setF({ ...f, contingency: e.target.value })} />
-            </div>
-        </Panel>
-        {error && <Alert tone='error'>{error}</Alert>}
-        <div className='flex gap-2'><Button className='flex-1' busy={busy} onClick={save}>Create charter draft</Button><Button variant='secondary' onClick={onCancel}>Cancel</Button></div>
-    </div>;
+        mobileRecordFields={['id', 'name', 'status', 'percent', 'score']} empty='No projects yet. Projects are promoted from Asset Acquisition when an idea on the managed-project route is approved.' />;
 }
 
 function PerformanceView({ refData }: { refData: Reference }) {

@@ -20,7 +20,7 @@ const usable = (l: Item[]) => l.filter((x) => x.selectable);
 // ----- Entries -----
 
 export interface Entry { id: string; projectId: string; type: string; code: string; status: string; data: Obj; createdBy: string; createdByName: string; createdAt: string; updatedBy: string; updatedAt: string; approval?: Obj | null; history?: Obj[] }
-export interface Lookups { lists: PrjLists; wbs: Set<string>; contracts: Map<string, Entry>; entries: Map<string, Entry>; vendors: Map<string, string> }
+export interface Lookups { lists: PrjLists; wbs: Set<string>; contracts: Map<string, Entry>; entries: Map<string, Entry>; vendors: Map<string, string>; users?: Map<string, string> }
 
 /** Validates one field of an entry. Returns the clean value. */
 export function cleanField(f: FieldSpec, raw: unknown, lk: Lookups): unknown {
@@ -53,7 +53,8 @@ export function cleanField(f: FieldSpec, raw: unknown, lk: Lookups): unknown {
         case 'wbs': { const v = s(raw); if (!lk.wbs.has(v)) fail(`${label}: choose an element of the work breakdown structure.`); return v; }
         case 'contract': { const v = s(raw); if (!lk.contracts.has(v)) fail(`${label}: choose a contract of this project.`); return v; }
         case 'vendor': { const v = s(raw); if (!lk.vendors.has(v)) fail(`${label}: choose an approved vendor.`); return v; }
-        case 'entry': { const v = s(raw); const e = lk.entries.get(v); if (!e || e.type !== f.entryType) fail(`${label}: choose from this project.`); return v; }
+        case 'entry': { const v = s(raw); const e = lk.entries.get(v); if (!e || (f.entryType && e.type !== f.entryType)) fail(`${label}: choose from this project.`); return v; }
+        case 'user': { const v = s(raw); if (!lk.users?.has(v)) fail(`${label}: choose a person of the organization.`); return v; }
     }
     return fail(`${label}: unsupported field.`);
 }

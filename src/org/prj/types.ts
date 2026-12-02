@@ -42,7 +42,7 @@ export interface Detail {
     schedule: null | { cpm: { rows: Array<{ id: string; es: string; ef: string; float: number; critical: boolean; pushedDays: number }>; finish: string; criticalIds: string[] }; variance: Array<{ id: string; finishVar: number | null }>; baseline: string };
     resources: Array<{ name: string; type: string; total: number; peak: number; overWeeks: number; weeks: Array<{ week: string; hours: number; over: boolean }> }>;
     rights: Record<PrjPerm, boolean> & { isManager: boolean; onTeam: boolean; sponsor: boolean };
-    can: Record<'editCharter' | 'editPlan' | 'assign' | 'submitCharter' | 'finance' | 'decide' | 'requestGate' | 'withdrawGate' | 'hold' | 'resume' | 'cancel' | 'requestRestore' | 'decideRestore' | 'withdrawRestore' | 'proposeScore', Flag>;
+    can: Record<'editCharter' | 'editPlan' | 'assign' | 'finance' | 'decide' | 'requestGate' | 'withdrawGate' | 'hold' | 'resume' | 'cancel' | 'requestRestore' | 'decideRestore' | 'withdrawRestore' | 'proposeScore', Flag>;
     scoreFlags: Record<string, Flag>;
     hse: { hours: number; incidents: number; recordable: number; lti: number; fatalities: number; ltifr: number | null; trir: number | null; daysSinceLti: number | null; openIncidents: number; inspectionScore: number | null; inductions: number };
     quality: { ncrOpen: number; ncrMajorOpen: number; ncrTotal: number; itpTotal: number; itpDone: number; itpFirstPassPct: number | null; punchAOpen: number; punchOpen: number; submittalsOpen: number; submittalsRejected: number };
@@ -50,6 +50,32 @@ export interface Detail {
     contracts: Array<{ code: string; title: string; vendor: string; status: string; parent: string; sum: number; revisedSum: number; variations: number; eotDays: number; revisedCompletion: string; grossCertified: number; netCertified: number; paid: number; retentionHeld: number; claimsOpen: number }>;
     benefits: null | Array<{ code: string; description: string; status: string; target: number | null; actual: number | null; unit: string }>;
     users: Array<{ id: string; name: string }>; myUid: string; testMode: boolean;
+    kpi: { groups: KpiGroup[]; health: number | null; progress: Progress; risk: RiskBreakdown; nearMiss: NearMiss };
+    closure: ClosureRow[]; cost: CostView;
+}
+export type Rating = 'good' | 'warn' | 'bad' | 'na';
+export interface Kpi { code: string; label: string; value: number | null; unit: '%' | 'ratio' | 'days' | 'count' | 'money' | 'score' | 'rate'; rating: Rating; target: string; definition: string }
+export interface KpiGroup { group: string; kpis: Kpi[] }
+export interface ClosureRow { type: string; label: string; total: number; open: number; closed: number; overdue: number; closureRate: number | null; onTimeRate: number | null; avgDaysToClose: number | null; oldestOpenDays: number | null }
+export interface Progress {
+    tasks: { total: number; notStarted: number; inProgress: number; completed: number; overdue: number }; milestones: { total: number; done: number; onTime: number; overdue: number };
+    taskCompletionRate: number | null; milestoneOnTimeRate: number | null; wbs: Array<{ code: string; name: string; tasks: number; percent: number }>; weeks: Array<{ week: string; completed: number; due: number }>;
+    upcoming: Array<{ id: string; name: string; end: string; milestone: boolean; progress: number }>; late: Array<{ id: string; name: string; end: string; milestone: boolean; progress: number; daysLate: number }>;
+    log: Array<{ date: string; pv: number; ev: number; ac: number; percent: number; spi: number | null; cpi: number | null }>;
+}
+export interface RiskBreakdown { heat: number[][]; residual: number[][]; byCategory: Array<{ code: string; label: string; open: number; high: number; closed: number }>; byType: Array<{ code: string; label: string; open: number; closed: number }>; total: number; open: number; high: number; exposure: number; responseReadiness: number | null; closureRate: number | null; top: Array<{ code: string; title: string; score: number; owner: string; due: string }> }
+export interface NearMiss { byType: Array<{ code: string; label: string; category: string; count: number }>; nearMisses: number; recordable: number; firstAid: number; ratio: number | null; weeks: Array<{ week: string; near: number; all: number }> }
+export interface CostView {
+    budget: Budget; utilization: number | null; byWbs: Array<{ code: string; name: string; budget: number; committed: number; actual: number; variance: number }>;
+    byContract: Array<{ code: string; title: string; sum: number; revisedSum: number; certified: number; paid: number; retention: number; variationPct: number }>;
+    cashflow: Array<{ month: string; paid: number; certified: number; cumPaid: number; cumCertified: number }>; curve: Array<{ month: string; pv: number; ev: number | null; ac: number | null }>;
+}
+export interface Portfolio {
+    projects: Array<{ id: string; name: string; phase: string; status: string; manager: string; currency: string; health: number | null; rag: string; working: number; committed: number; actual: number; forecast: number; variance: number; percent: number; spi: number | null; cpi: number | null;
+        tasks: Progress['tasks']; milestonesOverdue: number; openRisks: number; highRisks: number; ltifr: number | null; nearMisses: number; actionsOpen: number; actionsOverdue: number; pendingApprovals: number; score: number | null; value: number | null; urgency: number | null; redKpis: string[]; live: boolean }>;
+    totals: { projects: number; live: number; working: number; committed: number; actual: number; forecast: number; tasks: number; tasksOverdue: number; tasksDone: number; tasksInProgress: number; milestonesOverdue: number; highRisks: number; actionsOpen: number; actionsOverdue: number; nearMisses: number; pendingApprovals: number; health: number | null };
+    byPhase: Array<{ phase: string; count: number }>; milestones: Array<{ project: string; projectName: string; id: string; name: string; date: string; overdue: boolean }>;
+    risks: Array<{ project: string; projectName: string; code: string; title: string; score: number; owner: string; due: string }>; workload: Array<{ name: string; hours: number; actions: number; overdue: number }>;
 }
 
 export const loadReference = () => callBackend<Reference>('/api/org/prj/reference');

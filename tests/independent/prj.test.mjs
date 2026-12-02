@@ -128,3 +128,50 @@ test('PRJ wiring: routes guarded, roles and separation of duties, adapters, navi
     assert.match(readFileSync(new URL('../../backend/index.ts', import.meta.url), 'utf8'), /\.\.\.prjRoutes,/);
     assert.match(readFileSync(new URL('../../src/org/OrgHomePage.tsx', import.meta.url), 'utf8'), /PRJ: PRJ_SUBMODULES/);
 });
+
+test('KPIs, closure trackers, near misses and risk breakdown come from the records', async () => {
+    const { closureStats, nearMissTracker, riskBreakdown, projectKpis, progressView, costView } = await import('../../backend/prjKpi.ts');
+    const today = '2026-12-02';
+    const nm = lists.prjIncidentTypes.find((x) => x.label === 'Near miss').code, lti = lists.prjIncidentTypes.find((x) => /Lost time/.test(x.label)).code;
+    const hist = (status, at) => [{ at: '2026-11-01T00:00:00Z', status: 'open' }, { at, status }];
+    const all = [
+        E('action', 'ACN-0001', 'verified', { title: 'Fix guard', due: '2026-11-10', owner: 'u1' }, { createdAt: '2026-11-01T00:00:00Z', history: hist('verified', '2026-11-08T00:00:00Z') }),
+        E('action', 'ACN-0002', 'verified', { title: 'Train crew', due: '2026-11-05', owner: 'u1' }, { createdAt: '2026-11-01T00:00:00Z', history: hist('verified', '2026-11-20T00:00:00Z') }),
+        E('action', 'ACN-0003', 'open', { title: 'Barricade', due: '2026-11-30', owner: 'u2' }, { createdAt: '2026-11-15T00:00:00Z' }),
+        E('action', 'ACN-0004', 'open', { title: 'Inspect', due: '2026-12-20', owner: 'u2' }, { createdAt: '2026-11-25T00:00:00Z' }),
+        E('incident', 'INC-0001', 'closed', { incidentType: nm, date: '2026-11-20' }), E('incident', 'INC-0002', 'closed', { incidentType: nm, date: '2026-11-21' }), E('incident', 'INC-0003', 'investigating', { incidentType: lti, date: '2026-11-22' }),
+        E('raid', 'RSK-0001', 'open', { raidType: 'PRT-001', category: 'PRK-003', title: 'Late filler', probability: 4, impact: 4, action: 'Expedite', due: '2026-12-31', owner: 'P' }),
+        E('raid', 'RSK-0002', 'closed', { raidType: 'PRT-001', category: 'PRK-003', title: 'Rain', probability: 2, impact: 2 }),
+    ];
+    const cl = closureStats(all, today);
+    const a = cl.find((r) => r.type === 'action');
+    assert.equal(a.total, 4); assert.equal(a.closed, 2); assert.equal(a.closureRate, 50); assert.equal(a.overdue, 1); assert.equal(a.onTimeRate, 50); assert.equal(a.avgDaysToClose, 13);
+    const n = nearMissTracker(all, lists, today);
+    assert.equal(n.nearMisses, 2); assert.equal(n.recordable, 1); assert.equal(n.ratio, 2);
+    const r = riskBreakdown(all, lists, today);
+    assert.equal(r.heat[1][3], 1, 'probability 4, impact 4'); assert.equal(r.high, 1); assert.equal(r.closureRate, 50); assert.equal(r.responseReadiness, 100);
+    const p = { budget: { base: 1000, contingency: 100 }, wbs: [{ code: '1', name: 'Civil', budget: 900 }], schedule: { tasks: [
+        { id: 'T-001', wbs: '1', start: '2026-11-01', end: '2026-11-20', progress: 100, milestone: false, budget: 500, predecessors: [], resources: [], actualFinish: '2026-11-25' },
+        { id: 'T-002', wbs: '1', start: '2026-11-21', end: '2026-11-30', progress: 40, milestone: false, budget: 400, predecessors: [], resources: [] }] }, baselines: [], checklist: {}, phaseDates: { initiation: { start: '2026-09-01' } } };
+    const pv = progressView(p, today);
+    assert.equal(pv.tasks.overdue, 1); assert.equal(pv.taskCompletionRate, 0, 'the completed task finished late');
+    const k = projectKpis(p, all, lists, today);
+    const kpi = (code) => k.groups.flatMap((g) => g.kpis).find((x) => x.code === code);
+    assert.equal(kpi('ACR').value, 50); assert.equal(kpi('ACR').rating, 'bad');
+    assert.equal(kpi('AOD').value, 1);
+    assert.equal(kpi('NMR').value, 2); assert.equal(kpi('HRE').value, 1);
+    assert.equal(kpi('CCR').value, 0, 'no progress report in three months');
+    assert.equal(kpi('QPR').rating, 'na', 'no inspections yet: not guessed');
+    assert.ok(k.health > 0 && k.health <= 100);
+    assert.ok(costView(p, all, today).curve.length >= 2);
+});
+
+test('projects are only promoted through the acquisition project route; actions are owned and verified', () => {
+    const src = readFileSync(new URL('../../backend/prj.ts', import.meta.url), 'utf8');
+    assert.ok(!src.includes("'org.prj.create'"), 'no direct chartering');
+    assert.ok(!readFileSync(new URL('../../backend/permissionPolicy.ts', import.meta.url), 'utf8').includes('PRJ.create'));
+    assert.match(src, /createProjectFromAcquisition/);
+    assert.match(src, /An action is marked done by its owner/);
+    assert.ok(SPEC_BY_TYPE.action.actions.find((a) => a.key === 'verify').independent);
+    assert.match(src, /'org\.prj\.portfolio'/);
+});
