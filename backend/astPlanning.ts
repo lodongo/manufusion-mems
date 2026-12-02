@@ -144,7 +144,7 @@ function decide(ctx: OrgContext, d: Obj, perm: string) {
 export const astPlanningRoutes = {
     // ===== Overview and settings =====
     'POST /api/org/ast/planning/overview': [
-        orgRoute('org.ast.planning.overview', null, async (ctx) => {
+        orgRoute('org.ast.planning.overview', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const [settings, needs, crit, plans, cases, strategy, assets] = await Promise.all([
                 planningSettings(ctx.orgId), listDocs(`${root(ctx.orgId)}/${COL.needs}`), listDocs(`${root(ctx.orgId)}/${COL.crit}`),
@@ -178,7 +178,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/settings/save': [
-        orgRoute('org.ast.planning.settings.save', P.setup, async (ctx) => {
+        orgRoute('org.ast.planning.settings.save', 'AST.planning.setup', async (ctx) => {
             requireAst(ctx);
             const reason = reasonOf(ctx.body, 10, 'Give the reason for the change');
             confirmed(ctx.body, 'Confirm that the new settings re-rank criticality and forecasts from now on.');
@@ -196,7 +196,7 @@ export const astPlanningRoutes = {
 
     // ===== Strategy and objectives =====
     'POST /api/org/ast/planning/strategy/get': [
-        orgRoute('org.ast.planning.strategy.get', null, async (ctx) => {
+        orgRoute('org.ast.planning.strategy.get', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const d = await getDoc(path(ctx.orgId, 'strategy', 'current'));
             const data = d?.data ?? {};
@@ -205,7 +205,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/strategy/save': [
-        orgRoute('org.ast.planning.strategy.save', P.manage, async (ctx) => {
+        orgRoute('org.ast.planning.strategy.save', 'AST.planning.manage', async (ctx) => {
             requireAst(ctx);
             let clean;
             try { clean = cleanStrategy(ctx.body.strategy, thisYear()); } catch (e) { throw new HttpError(400, (e as Error).message); }
@@ -219,7 +219,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/strategy/action': [
-        orgRoute('org.ast.planning.strategy.action', null, async (ctx) => {
+        orgRoute('org.ast.planning.strategy.action', 'AST.planning.view', async (ctx) => {
             requireAst(ctx);
             const action = str(ctx.body.action);
             const p = path(ctx.orgId, 'strategy', 'current');
@@ -253,7 +253,7 @@ export const astPlanningRoutes = {
 
     // ===== Criticality =====
     'POST /api/org/ast/planning/criticality/list': [
-        orgRoute('org.ast.planning.criticality.list', null, async (ctx) => {
+        orgRoute('org.ast.planning.criticality.list', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const [assets, crit, st] = await Promise.all([assetsInScope(ctx), listDocs(`${root(ctx.orgId)}/${COL.crit}`), lifecycleStatuses()]);
             const byTag = new Map(crit.map((c) => [c.id, c.data]));
@@ -276,7 +276,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/criticality/get': [
-        orgRoute('org.ast.planning.criticality.get', null, async (ctx) => {
+        orgRoute('org.ast.planning.criticality.get', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const tag = str(ctx.body.tag);
             if (!ID.tag.test(tag)) throw new HttpError(400, 'Choose an asset.');
@@ -302,7 +302,7 @@ export const astPlanningRoutes = {
     ],
     /** Live score while the assessor rates (no save). */
     'POST /api/org/ast/planning/criticality/score': [
-        orgRoute('org.ast.planning.criticality.score', null, async (ctx) => {
+        orgRoute('org.ast.planning.criticality.score', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const r = o(ctx.body.ratings);
             const ratings: Ratings = {};
@@ -311,7 +311,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/criticality/save': [
-        orgRoute('org.ast.planning.criticality.save', P.manage, async (ctx) => {
+        orgRoute('org.ast.planning.criticality.save', 'AST.planning.manage', async (ctx) => {
             requireAst(ctx);
             const tag = str(ctx.body.tag);
             if (!ID.tag.test(tag)) throw new HttpError(400, 'Choose an asset.');
@@ -334,7 +334,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/criticality/action': [
-        orgRoute('org.ast.planning.criticality.action', null, async (ctx) => {
+        orgRoute('org.ast.planning.criticality.action', 'AST.planning.view', async (ctx) => {
             requireAst(ctx);
             const tag = str(ctx.body.tag), action = str(ctx.body.action);
             if (!ID.tag.test(tag)) throw new HttpError(400, 'Choose an asset.');
@@ -379,7 +379,7 @@ export const astPlanningRoutes = {
 
     // ===== Needs register =====
     'POST /api/org/ast/planning/needs/list': [
-        orgRoute('org.ast.planning.needs.list', null, async (ctx) => {
+        orgRoute('org.ast.planning.needs.list', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const [docs, scope] = await Promise.all([listDocs(`${root(ctx.orgId)}/${COL.needs}`), scopeOf(ctx)]);
             const wide = can(ctx, P.approve) || can(ctx, P.finance);
@@ -387,7 +387,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/needs/save': [
-        orgRoute('org.ast.planning.needs.save', P.manage, async (ctx) => {
+        orgRoute('org.ast.planning.needs.save', 'AST.planning.manage', async (ctx) => {
             requireAst(ctx);
             const b = ctx.body;
             const id = str(b.id);
@@ -432,7 +432,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/needs/action': [
-        orgRoute('org.ast.planning.needs.action', null, async (ctx) => {
+        orgRoute('org.ast.planning.needs.action', 'AST.planning.view', async (ctx) => {
             requireAst(ctx);
             const id = str(ctx.body.id), action = str(ctx.body.action);
             if (!ID.need.test(id)) throw new HttpError(400, 'Choose a need.');
@@ -474,7 +474,7 @@ export const astPlanningRoutes = {
 
     // ===== Lifecycle plans per asset class =====
     'POST /api/org/ast/planning/plans/list': [
-        orgRoute('org.ast.planning.plans.list', null, async (ctx) => {
+        orgRoute('org.ast.planning.plans.list', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const [assets, plans] = await Promise.all([assetsInScope(ctx), listDocs(`${root(ctx.orgId)}/${COL.plans}`)]);
             let classes = new Map<string, { name: string; life: number | null; group: string }>();
@@ -499,7 +499,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/plans/save': [
-        orgRoute('org.ast.planning.plans.save', P.manage, async (ctx) => {
+        orgRoute('org.ast.planning.plans.save', 'AST.planning.manage', async (ctx) => {
             requireAst(ctx);
             const code = str(ctx.body.classCode);
             if (!ID.cls.test(code)) throw new HttpError(400, 'Choose an asset class.');
@@ -517,7 +517,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/plans/action': [
-        orgRoute('org.ast.planning.plans.action', null, async (ctx) => {
+        orgRoute('org.ast.planning.plans.action', 'AST.planning.view', async (ctx) => {
             requireAst(ctx);
             const code = str(ctx.body.classCode), action = str(ctx.body.action);
             if (!ID.cls.test(code)) throw new HttpError(400, 'Choose an asset class.');
@@ -552,7 +552,7 @@ export const astPlanningRoutes = {
 
     // ===== Renewal forecast =====
     'POST /api/org/ast/planning/forecast': [
-        orgRoute('org.ast.planning.forecast', null, async (ctx) => {
+        orgRoute('org.ast.planning.forecast', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const year = thisYear();
             const local = (str(ctx.org.data.currencyCode) || 'USD').toUpperCase();
@@ -608,7 +608,7 @@ export const astPlanningRoutes = {
 
     // ===== Business cases and capital plan =====
     'POST /api/org/ast/planning/cases/list': [
-        orgRoute('org.ast.planning.cases.list', null, async (ctx) => {
+        orgRoute('org.ast.planning.cases.list', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const [docs, scope] = await Promise.all([listDocs(`${root(ctx.orgId)}/${COL.cases}`), scopeOf(ctx)]);
             const wide = can(ctx, P.approve) || can(ctx, P.finance);
@@ -622,7 +622,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/cases/get': [
-        orgRoute('org.ast.planning.cases.get', null, async (ctx) => {
+        orgRoute('org.ast.planning.cases.get', 'AST.planning.view', async (ctx) => {
             needView(ctx);
             const id = str(ctx.body.id);
             if (!ID.case.test(id)) throw new HttpError(400, 'Choose a business case.');
@@ -638,7 +638,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/cases/save': [
-        orgRoute('org.ast.planning.cases.save', P.manage, async (ctx) => {
+        orgRoute('org.ast.planning.cases.save', 'AST.planning.manage', async (ctx) => {
             requireAst(ctx);
             const b = ctx.body;
             let options;
@@ -685,7 +685,7 @@ export const astPlanningRoutes = {
         }),
     ],
     'POST /api/org/ast/planning/cases/action': [
-        orgRoute('org.ast.planning.cases.action', null, async (ctx) => {
+        orgRoute('org.ast.planning.cases.action', 'AST.planning.view', async (ctx) => {
             requireAst(ctx);
             const id = str(ctx.body.id), action = str(ctx.body.action);
             if (!ID.case.test(id)) throw new HttpError(400, 'Choose a business case.');
