@@ -20,6 +20,8 @@ Finance › Budgeting & Financial Planning.
   - **Budget**: editable on GL rows only.
 - The grid shows FY totals across each row (suggested, budget and variance) and subtotals for each family, sub-category, category and the whole grid. Amounts are shown in the entity's functional currency.
 - Saving from the grid saves that GL worksheet with the new phasing `amounts`. The entered period amounts become the allocations exactly, and blanks count as zero. Drivers, adjustments and RE estimates in the worksheet are kept. The calculated ceiling remains a reference figure.
+- **Budget by period or by GL account** (toggle, remembered per browser): by period, each period's budget is typed. By GL account, one annual budget per GL is typed and spread over the periods in the shape of the suggested figures (or evenly), exactly to the minor unit (`weightedBudgetPhasing`); the spread is saved as period amounts.
+- The grid is its own scroll region (both directions, touch included); the header rows, GL column and total row are frozen (sticky cells). Browser acceptance (`tests/browser/budget-grid-acceptance.mjs`, fictional data) checks scrolling, touch swipes, frozen panes, no page overflow and exact spreading at 360/390/1280 px in light and dark themes.
 - Selectable cost centers are limited to those within the person's budget responsibility: the owner or a scoped `FIN.setup.manage`. A super user, including in test mode, gets this through `permAt`. Viewers with only `FIN.view` are no longer offered cost centers in preparation.
 - Grid data is an additive mode of the existing `budget-draft/accounts` route (`grid: true`). It uses one `fin_bal` query and one `budget_gl_drafts` query per cost center.
 

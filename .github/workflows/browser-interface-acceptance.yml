@@ -53,6 +53,7 @@ jobs:
           done
           curl -fsS http://127.0.0.1:4173/tests/browser/interface-fixture.html >/dev/null
           node tests/browser/interface-acceptance.mjs
+          node tests/browser/budget-grid-acceptance.mjs
       - name: Publish fictional interface evidence
         if: always()
         uses: actions/upload-artifact@v4

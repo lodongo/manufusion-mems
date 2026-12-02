@@ -6,6 +6,8 @@ import {Button,Spinner,useLoad} from '../admin/kit';
 import {useConfirm} from '../components/screen';
 import {Card} from './finKit';
 import type {CutoffMode,ResolvedCutoff} from '../../backend/budgetCycleSetup';
+import {cutoffSummary} from './budgetCutoffText';
+export {cutoffSummary};
 
 type BasePeriod={no:number;name:string;status:string;special:boolean};
 type YearSetup={fy:number;label:string;baseFy:number;baseLabel:string;basePeriods:BasePeriod[];version:number;resolved:ResolvedCutoff;
@@ -13,13 +15,6 @@ type YearSetup={fy:number;label:string;baseFy:number;baseLabel:string;basePeriod
 type SetupData={canEdit:boolean;years:YearSetup[]};
 const code=(no:number)=>'R'+String(no).padStart(2,'0');
 const modeLabel:Record<CutoffMode,string>={rolling:'Rolling — latest closed reference period',fixed:'Fixed reference period'};
-
-/** One-line explanation of which reference periods feed suggestions. Shared with the preparation screens. */
-export function cutoffSummary(r:{mode:CutoffMode;cutoff:number;configured?:boolean;provisional?:boolean},periods:readonly {no:number;name:string}[]){
- const last=periods.length?periods[periods.length-1].no:0,at=periods.find(p=>p.no===r.cutoff);
- const text=r.cutoff===0?'No actuals — RE for every reference period':r.cutoff>=last?'Actuals for every reference period':'Actuals '+code(periods[0].no)+'–'+code(r.cutoff)+(at?' (to '+at.name+')':'')+', RE '+code(r.cutoff+1)+'–'+code(last);
- return text+' · '+(r.mode==='rolling'?'rolling':'fixed')+(r.configured===false?' (default)':'')+(r.provisional?' · includes periods not yet closed (provisional actuals)':'');
-}
 
 /** Visual strip of reference periods; text labels carry the meaning, colour only reinforces it. */
 export function CutoffStrip({periods,cutoff,lastClosed,onPick,disabled}:{periods:readonly BasePeriod[];cutoff:number;lastClosed:number;onPick?:(no:number)=>void;disabled?:boolean}){

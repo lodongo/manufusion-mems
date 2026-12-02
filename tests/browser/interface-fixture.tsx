@@ -12,6 +12,7 @@ import GlobalSelectEnhancer from '../../src/components/GlobalSelectEnhancer';
 import {WorkspaceViewPicker} from '../../src/components/WorkspaceViewPicker';
 import {Screen} from '../../src/components/screen';
 import {Frame} from '../../src/org/finKit';
+import {BudgetGridView,type GridData} from '../../src/org/BudgetGridView';
 
 const params=new URLSearchParams(location.search);
 const requested=params.get('theme');
@@ -56,4 +57,19 @@ function FinancePilot(){
  const [section,setSection]=useState('adoption');
  return <main className='min-w-0 p-3 text-ink' style={{maxWidth:'100vw'}}><Frame compactNav title='GL Accounts' nav={[{value:'adoption',label:'MEMS GL adoption',icon:Boxes},{value:'mapping',label:'GL account mapping',icon:BookOpen}]} navValue={section} onNav={setSection}><output data-testid='finance-section'>{section}</output><p>Authorized finance workspace</p></Frame></main>;
 }
-createRoot(document.getElementById('root')!).render(params.get('pilot')==='records'?<OperationalPilot/>:params.get('pilot')==='finance'?<FinancePilot/>:<App/>);
+function BudgetPilot(){
+ // Fictional budget grid: 3 categories, 12 periods, signed minor units (KES).
+ const [section,setSection]=useState('preparation');
+ const periods=Array.from({length:12},(_,i)=>({no:i+1,name:'P'+String(i+1).padStart(2,'0')+' · '+['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'][i]+' 2027',status:'future'}));
+ const groups=[['5000','Personnel costs','5100','Salaries & wages','5110','Basic pay'],['6000','Operating expenses','6100','Utilities','6110','Power & energy'],['7000','Administrative expenses','7100','Office & communication','7110','Communication']];
+ const grid:GridData['grid']=Array.from({length:15},(_,i)=>{const g=groups[i%3];return {code:String(5101+i*7),name:'Fictional budget account '+(i+1),normalBalance:'debit',statement:'PL',classCode:g[0],className:g[1],categoryCode:g[2],categoryName:g[3],groupCode:g[4],groupName:g[5],version:i%4===0?1:0,updatedAt:'',phasing:i%4===0?'amounts':'',inputs:null,
+  suggested:periods.map(p=>({no:p.no,kind:p.no<=5?'actual' as const:'re' as const,source:p.no<=5?'ledger' as const:'manual' as const,amountMinor:(100000+i*25000+p.no*1000)*100})),budget:i%4===0?periods.map(p=>({no:p.no,amountMinor:(110000+i*25000)*100})):null};});
+ const data:GridData={planning:{source:'organization',accounts:[]},base:periods.map(p=>({...p,status:p.no<=5?'closed':'open'})),target:periods,currency:'KES',canEdit:true,cutoff:{mode:'rolling',cutoff:5,lastClosed:5,configured:true,provisional:false},grid};
+ const [saved,setSaved]=useState('');
+ return <main className='min-w-0 p-3 text-ink' style={{maxWidth:'100vw'}}><Frame title='Budgeting & Financial Planning' subtitle='Actuals + RE' nav={[{value:'preparation',label:'Budget preparation',icon:Boxes},{value:'setup',label:'Budget setup',icon:BookOpen}]} navValue={section} onNav={setSection}>
+  <output data-testid='budget-saved'>{saved}</output>
+  <BudgetGridView data={data} ccLabel='CC-1100 · Fictional production line' onReload={()=>undefined} onOpenWorksheet={gl=>setSaved('open:'+gl)}
+   onSave={async(r,inputs)=>{setSaved(r.code+':'+(inputs.amounts??[]).map(a=>a.amount).join('|'));return {version:r.version+1,updatedAt:'2027-01-01T00:00:00Z',inputs,allocations:(inputs.amounts??[]).map(a=>({periodId:String(a.no),amountMinor:Math.round(Number(a.amount)*100)}))};}}/>
+ </Frame></main>;
+}
+createRoot(document.getElementById('root')!).render(params.get('pilot')==='records'?<OperationalPilot/>:params.get('pilot')==='finance'?<FinancePilot/>:params.get('pilot')==='budget'?<BudgetPilot/>:<App/>);
