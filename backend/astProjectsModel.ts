@@ -1,20 +1,15 @@
 // ---------------------------------------------------------------------------
-// Asset Acquisition & Projects (AST): project lifecycle rules (pure, no database).
+// Asset Acquisition (AST): the investment lifecycle from idea to commercial acceptance (pure rules, no database).
 //
-// Stage-gate lifecycle (PMI / PRINCE2 / AACE), eight stages with fixed codes PST-01..PST-08:
-//   bucket · technical_review · rfp · evaluation · execution_planning · execution · commissioning · handover
-// Every option list (types, impacts, benefit types, stages, deliverables, review sections, feasibility, estimate
-// classes, option types, RAID types, severity, cost categories, resource types, RAG, status dimensions) is MEMS
-// Asset Management metadata, codified, maintained in MEMS admin. The code validates every value against it.
+// Eleven stages with fixed codes PST-01..PST-11 (stage-gate practice: PMI, PRINCE2, AACE front-end loading, HM Treasury
+// Five Case Model for the business case, ISO 55000 for the asset decision):
+//   idea · screening · technical · estimate · business_case · approval · sourcing · award · delivery · handover · acceptance
+// The business case chooses the delivery route: a direct acquisition (tools, trucks, small equipment: no project) runs
+// sourcing to acceptance here with the Procurement documents as evidence; a managed project is created in Project
+// Management (PRJ) at budget approval and these stages only mirror the PRJ phases.
 //
-// Project management (modelled on Primavera P6 / MS Project / PPM practice):
-//   - schedule: tasks with finish-to-start predecessors and lag, milestones, budgets and resource assignments;
-//     critical path (CPM forward/backward pass, total float); named baselines and variance against the baseline.
-//   - cost: budget by cost category, commitments and actuals (reversible, never deleted), earned value
-//     (PV, EV, AC, SPI, CPI, EAC, ETC, VAC).
-//   - resources: weekly load per resource against capacity; overload weeks flagged.
-//   - transparency: RAID log (risks, assumptions, issues, decisions, actions, dependencies) and RAG status reports.
-//   - benefits register: benefit points with measure, baseline and target, verified by an independent person.
+// Every option list is MEMS Asset Management metadata, codified and maintained in MEMS admin.
+// Shared scheduling and earned-value rules (CPM, baselines, EVM, resource load) live here and are reused by PRJ.
 // ---------------------------------------------------------------------------
 import { analyseOption, type CaseOption } from './astPlanningModel';
 
@@ -26,34 +21,54 @@ const arr = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter((x) => x && type
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const fail = (m: string): never => { throw new Error(m); };
 
-export const STAGE_KEYS = ['bucket', 'technical_review', 'rfp', 'evaluation', 'execution_planning', 'execution', 'commissioning', 'handover'] as const;
+export const STAGE_KEYS = ['idea', 'screening', 'technical', 'estimate', 'business_case', 'approval', 'sourcing', 'award', 'delivery', 'handover', 'acceptance'] as const;
 export type StageKey = (typeof STAGE_KEYS)[number];
-export const stageCode = (k: string) => `PST-0${STAGE_KEYS.indexOf(k as StageKey) + 1}`;
+export const stageCode = (k: string) => `PST-${String(STAGE_KEYS.indexOf(k as StageKey) + 1).padStart(2, '0')}`;
 export const stageKey = (code: string) => STAGE_KEYS[Number(code.slice(4)) - 1] as StageKey | undefined;
 export const stageIndex = (k: string) => STAGE_KEYS.indexOf(k as StageKey);
 export const nextStage = (k: string) => STAGE_KEYS[stageIndex(k) + 1] as StageKey | undefined;
-/** The gate that commits money: finance review and chart-of-authority approval. */
-export const FINANCIAL_GATE: StageKey = 'technical_review';
-/** Number given when an idea passes its first gate and becomes a project. */
+/** The gate that commits money: requested from the business case, decided by finance review and the chart of authority. */
+export const FINANCIAL_GATE: StageKey = 'business_case';
+export const APPROVAL_STAGE: StageKey = 'approval';
+/** Stages that a managed project runs in Project Management (PRJ); here they only mirror its phase. */
+export const PRJ_STAGES: StageKey[] = ['sourcing', 'award', 'delivery', 'handover', 'acceptance'];
 export const ideaNumber = (year: number, seq: number) => `IDEA_${year}_${String(seq).padStart(6, '0')}`;
 export const projectNumber = (year: number, seq: number) => `PRJ_${year}_${String(seq).padStart(6, '0')}`;
 export const PROJECT_ID = /^(IDEA_\d{4}_\d{6}|PRJ-\d{6})$/;
 
 export interface Item { code: string; label: string; category: string; description: string; color: string; selectable: boolean }
-export type ListKey = 'projectTypes' | 'projectImpacts' | 'projectBenefits' | 'projectStages' | 'projectDeliverables' | 'projectReviewSections' | 'projectFeasibility'
-    | 'projectEstimateClasses' | 'projectOptionTypes' | 'projectRaidTypes' | 'projectSeverity' | 'projectCostCategories' | 'projectResourceTypes' | 'projectRag' | 'projectStatusDimensions';
-export const LIST_KEYS: ListKey[] = ['projectTypes', 'projectImpacts', 'projectBenefits', 'projectStages', 'projectDeliverables', 'projectReviewSections', 'projectFeasibility',
-    'projectEstimateClasses', 'projectOptionTypes', 'projectRaidTypes', 'projectSeverity', 'projectCostCategories', 'projectResourceTypes', 'projectRag', 'projectStatusDimensions'];
+export type ListKey = 'projectTypes' | 'projectImpacts' | 'projectBenefits' | 'projectStages' | 'projectDeliverables' | 'projectScreeningCriteria' | 'projectReviewSections'
+    | 'projectFeasibility' | 'projectEstimateClasses' | 'projectOptionTypes' | 'projectBusinessCaseSections' | 'projectDeliveryRoutes' | 'projectCostCategories';
+export const LIST_KEYS: ListKey[] = ['projectTypes', 'projectImpacts', 'projectBenefits', 'projectStages', 'projectDeliverables', 'projectScreeningCriteria', 'projectReviewSections',
+    'projectFeasibility', 'projectEstimateClasses', 'projectOptionTypes', 'projectBusinessCaseSections', 'projectDeliveryRoutes', 'projectCostCategories'];
 export type Lists = Record<ListKey, Item[]>;
 
 /** Active, selectable entries only. */
 export const usable = (list: Item[]) => list.filter((x) => x.selectable);
-function pick(list: Item[], code: unknown, what: string): Item {
+export function pick(list: Item[], code: unknown, what: string): Item {
     const c = s(code);
     return usable(list).find((x) => x.code === c) ?? fail(`Choose ${what} from the list.`);
 }
 export const stageLabel = (lists: Lists, k: string) => lists.projectStages.find((x) => x.code === stageCode(k))?.label || k;
 export const deliverablesOf = (lists: Lists, k: string) => usable(lists.projectDeliverables).filter((x) => x.category === stageCode(k));
+
+/** Records written under the eight-stage model of version 2 are read in the eleven-stage model. */
+const LEGACY_STAGE: Record<string, StageKey> = { technical_review: 'technical', rfp: 'sourcing', evaluation: 'award', execution_planning: 'delivery', execution: 'delivery', commissioning: 'delivery', handover: 'handover' };
+export function normalize(d: Obj): Obj {
+    const st = s(d.stage);
+    if (STAGE_KEYS.includes(st as StageKey) && !d.review) return d;
+    const out: Obj = { ...d };
+    if (st === 'bucket') out.stage = s(d.status) === 'draft' ? 'idea' : 'screening';
+    else if (LEGACY_STAGE[st]) out.stage = LEGACY_STAGE[st];
+    const rv = obj(d.review);
+    if (Object.keys(rv).length) {
+        if (!d.assessment) out.assessment = { sections: obj(rv.sections), feasibility: s(rv.feasibility), conditions: s(rv.conditions), assessedBy: s(rv.reviewedBy), assessedByName: s(rv.reviewedByName), assessedAt: s(rv.reviewedAt) };
+        if (!d.costEstimate && arr(rv.options).length) out.costEstimate = { options: rv.options, recommended: s(rv.recommended), recommendationReason: s(rv.recommendationReason), estimateClass: s(rv.estimateClass),
+            contingencyPct: Number(rv.contingencyPct) || 0, durationMonths: Number(rv.durationMonths) || 1, breakdown: [], discountRatePct: Number(rv.discountRatePct) || 0 };
+        delete out.review;
+    }
+    return out;
+}
 
 // ----- Benefits register -----
 
@@ -100,12 +115,12 @@ export interface Idea { name: string; nodeId: string; assetGroup: string; assetC
 export function cleanIdea(raw: unknown, lists: Lists, thisYear: number): Idea & { projectTypeLabel: string; impactLabel: string } {
     const o = obj(raw);
     const name = s(o.name), description = s(o.description), notes = s(o.notes);
-    if (name.length < 5 || name.length > 120) fail('Give the project a name of 5 to 120 characters.');
+    if (name.length < 5 || name.length > 120) fail('Give the idea a name of 5 to 120 characters.');
     if (!/^[A-Za-z0-9_-]{1,120}$/.test(s(o.nodeId))) fail('Choose the cost center.');
     if (!s(o.assetCategory) && !s(o.assetGroup)) fail('Choose the asset type.');
     const type = pick(lists.projectTypes, o.projectType, 'the project type (capex classification)');
     const impact = pick(lists.projectImpacts, o.impact, 'the impact');
-    if (description.length < 30 || description.length > 3000) fail('Describe the project in 30 to 3,000 characters.');
+    if (description.length < 30 || description.length > 3000) fail('Describe the idea in 30 to 3,000 characters.');
     if (notes.length > 1000) fail('Other information can be up to 1,000 characters.');
     const estimate = Number(o.estimate);
     if (!Number.isFinite(estimate) || estimate < 0 || estimate > 1e13) fail('Enter a rough cost estimate (0 or more).');
@@ -118,9 +133,48 @@ export function cleanIdea(raw: unknown, lists: Lists, thisYear: number): Idea & 
         impact: impact.code, impactLabel: impact.label, description, estimate: r2(estimate), desiredYear, replacesAsset, notes };
 }
 
-// ----- Stage 2: technical review -----
+// ----- Stage 2: screening -----
 
-export interface Review { sections: Record<string, string>; feasibility: string; conditions: string; options: CaseOption[]; recommended: string; recommendationReason: string; estimateClass: string; contingencyPct: number; durationMonths: number }
+export const SCREEN_RECOMMENDATIONS = { proceed: 'Proceed to technical assessment', park: 'Park for a later cycle', reject: 'Reject' } as const;
+export interface Screening { scores: Record<string, number>; totalPct: number; recommendation: keyof typeof SCREEN_RECOMMENDATIONS; comments: string }
+export function cleanScreening(raw: unknown, lists: Lists): Screening {
+    const o = obj(raw), sc = obj(o.scores);
+    const crit = usable(lists.projectScreeningCriteria);
+    if (!crit.length) fail('No screening criteria are set up in Asset Management metadata.');
+    const scores: Record<string, number> = {};
+    for (const c of crit) {
+        const v = Number(sc[c.code]);
+        if (!Number.isInteger(v) || v < 1 || v > 5) fail(`${c.label}: score it 1 to 5.`);
+        scores[c.code] = v;
+    }
+    const recommendation = s(o.recommendation) as Screening['recommendation'];
+    if (!(recommendation in SCREEN_RECOMMENDATIONS)) fail('Give the screening recommendation.');
+    const comments = s(o.comments);
+    if (comments.length < 20 || comments.length > 2000) fail('Explain the screening in 20 to 2,000 characters.');
+    const totalPct = Math.round((Object.values(scores).reduce((a, v) => a + v, 0) / (crit.length * 5)) * 1000) / 10;
+    return { scores, totalPct, recommendation, comments };
+}
+
+// ----- Stage 3: technical assessment -----
+
+export interface Assessment { sections: Record<string, string>; feasibility: string; conditions: string }
+export function cleanAssessment(raw: unknown, lists: Lists): Assessment {
+    const o = obj(raw), sec = obj(o.sections);
+    const sections: Record<string, string> = {};
+    for (const x of usable(lists.projectReviewSections)) {
+        const t = s(sec[x.code]);
+        if (t.length < 10 || t.length > 3000) fail(`${x.label}: write 10 to 3,000 characters (write "Not applicable" and why, if it does not apply).`);
+        sections[x.code] = t;
+    }
+    const feas = pick(lists.projectFeasibility, o.feasibility, 'the feasibility conclusion');
+    const conditions = s(o.conditions);
+    if (feas.category === 'conditions' && conditions.length < 10) fail('State the conditions for feasibility.');
+    return { sections, feasibility: feas.code, conditions: conditions.slice(0, 1000) };
+}
+
+// ----- Stage 4: cost estimate and cost-benefit analysis -----
+
+export interface Estimate { options: CaseOption[]; recommended: string; recommendationReason: string; estimateClass: string; contingencyPct: number; durationMonths: number; breakdown: Array<{ category: string; amount: number }> }
 
 export function cleanProjectOptions(raw: unknown, lists: Lists): CaseOption[] {
     const list = arr(raw);
@@ -144,21 +198,11 @@ export function cleanProjectOptions(raw: unknown, lists: Lists): CaseOption[] {
     return out;
 }
 
-export function cleanReview(raw: unknown, lists: Lists): Review {
+export function cleanEstimate(raw: unknown, lists: Lists): Estimate {
     const o = obj(raw);
-    const sec = obj(o.sections);
-    const sections: Record<string, string> = {};
-    for (const x of usable(lists.projectReviewSections)) {
-        const t = s(sec[x.code]);
-        if (t.length < 10 || t.length > 3000) fail(`${x.label}: write 10 to 3,000 characters (write "Not applicable" and why, if it does not apply).`);
-        sections[x.code] = t;
-    }
-    const feas = pick(lists.projectFeasibility, o.feasibility, 'the feasibility conclusion');
-    const conditions = s(o.conditions);
-    if (feas.category === 'conditions' && conditions.length < 10) fail('State the conditions for feasibility.');
     const options = cleanProjectOptions(o.options, lists);
     const recommended = s(o.recommended);
-    if (!options.some((x) => x.code === recommended)) fail('Choose the recommended option.');
+    const rec = options.find((x) => x.code === recommended) ?? fail('Choose the recommended option.');
     const recommendationReason = s(o.recommendationReason);
     if (recommendationReason.length < 30 || recommendationReason.length > 2000) fail('Explain the recommendation in 30 to 2,000 characters.');
     const ec = pick(lists.projectEstimateClasses, o.estimateClass, 'the estimate class');
@@ -166,85 +210,65 @@ export function cleanReview(raw: unknown, lists: Lists): Review {
     if (!Number.isFinite(contingencyPct) || contingencyPct < 0 || contingencyPct > 100) fail('Contingency must be 0 to 100 percent.');
     const durationMonths = Number(o.durationMonths);
     if (!Number.isInteger(durationMonths) || durationMonths < 1 || durationMonths > 120) fail('Estimated duration must be 1 to 120 months.');
-    return { sections, feasibility: feas.code, conditions, options, recommended, recommendationReason, estimateClass: ec.code, contingencyPct: r2(contingencyPct), durationMonths };
+    const seen = new Set<string>();
+    const breakdown = arr(o.breakdown).map((x) => {
+        const c = pick(lists.projectCostCategories, x.category, 'the cost category of each breakdown line');
+        if (seen.has(c.code)) fail(`${c.label} appears twice in the breakdown.`);
+        seen.add(c.code);
+        const amount = Number(x.amount);
+        if (!Number.isFinite(amount) || amount < 0 || amount > 1e13) fail(`${c.label}: the amount must be 0 or more.`);
+        return { category: c.code, amount: r2(amount) };
+    });
+    if (breakdown.length > 20) fail('Up to 20 breakdown lines.');
+    const sum = breakdown.reduce((a, x) => a + x.amount, 0);
+    if (breakdown.length && Math.abs(sum - rec.capex) > Math.max(1, rec.capex * 0.01)) fail(`The cost breakdown (${r2(sum)}) must add up to the capital cost of the recommended option (${rec.capex}).`);
+    return { options, recommended, recommendationReason, estimateClass: ec.code, contingencyPct: r2(contingencyPct), durationMonths, breakdown };
 }
 
-export function reviewBudget(r: Review, ratePct: number) {
+export function estimateBudget(r: Pick<Estimate, 'options' | 'recommended' | 'contingencyPct'>, ratePct: number) {
     const rec = r.options.find((x) => x.code === r.recommended);
     const capex = rec?.capex ?? 0;
     const contingency = r2((capex * (Number(r.contingencyPct) || 0)) / 100);
     return { capex, contingency, budget: r2(capex + contingency), analysis: r.options.map((x) => analyseOption(x, ratePct)) };
 }
 
-// ----- Schedule -----
+// ----- Stage 5: business case and delivery route -----
 
-export interface Assignment { type: string; name: string; hours: number }
-export interface Task { id: string; name: string; stage: string; start: string; end: string; progress: number; owner: string; milestone: boolean; budget: number; category: string; predecessors: Array<{ id: string; lag: number }>; resources: Assignment[] }
-export interface StagePlan { stage: string; start: string; end: string }
-export interface Schedule { stages: StagePlan[]; tasks: Task[] }
-
-export function cleanSchedule(raw: unknown, lists: Lists): Schedule {
-    const o = obj(raw);
-    const stages: StagePlan[] = [];
-    for (const v of arr(o.stages)) {
-        const stage = s(v.stage), start = s(v.start), end = s(v.end);
-        if (!STAGE_KEYS.includes(stage as StageKey)) fail('Unknown stage in the plan.');
-        if (!start && !end) continue;
-        if (!DATE.test(start) || !DATE.test(end) || end < start) fail(`${stageLabel(lists, stage)}: give a start and an end date on or after it.`);
-        stages.push({ stage, start, end });
+export interface BusinessCase { sections: Record<string, string>; route: string; routeKind: 'direct' | 'project'; routeReason: string; fundingSource: string; targetStart: string }
+export function cleanBusinessCase(raw: unknown, lists: Lists): BusinessCase {
+    const o = obj(raw), sec = obj(o.sections);
+    const sections: Record<string, string> = {};
+    for (const x of usable(lists.projectBusinessCaseSections)) {
+        const t = s(sec[x.code]);
+        if (t.length < 30 || t.length > 4000) fail(`${x.label}: write 30 to 4,000 characters.`);
+        sections[x.code] = t;
     }
-    stages.sort((a, b) => stageIndex(a.stage) - stageIndex(b.stage));
-    for (let i = 1; i < stages.length; i++) if (stages[i].start < stages[i - 1].start) fail(`${stageLabel(lists, stages[i].stage)} cannot start before ${stageLabel(lists, stages[i - 1].stage)}.`);
-    const raw2 = arr(o.tasks);
-    if (raw2.length > 400) fail('A project can hold up to 400 tasks.');
-    const ids = new Set<string>();
-    const cats = usable(lists.projectCostCategories), rtypes = usable(lists.projectResourceTypes);
-    const tasks: Task[] = raw2.map((v, i) => {
-        const id = s(v.id);
-        if (!/^T-\d{3}$/.test(id) || ids.has(id)) fail(`Task ${i + 1}: invalid or duplicate id.`);
-        ids.add(id);
-        const name = s(v.name), stage = s(v.stage), start = s(v.start), owner = s(v.owner).slice(0, 80);
-        const milestone = v.milestone === true;
-        const end = milestone ? start : s(v.end);
-        if (name.length < 3 || name.length > 120) fail(`Task ${i + 1}: name of 3 to 120 characters.`);
-        if (!STAGE_KEYS.includes(stage as StageKey)) fail(`${name}: choose its stage.`);
-        if (!DATE.test(start) || !DATE.test(end) || end < start) fail(`${name}: give a start and an end date on or after it.`);
-        const progress = Number(v.progress);
-        if (!Number.isInteger(progress) || progress < 0 || progress > 100) fail(`${name}: progress must be 0 to 100.`);
-        const budget = Number(v.budget ?? 0);
-        if (!Number.isFinite(budget) || budget < 0) fail(`${name}: the budget must be 0 or more.`);
-        const category = s(v.category);
-        if (category && !cats.some((x) => x.code === category)) fail(`${name}: choose a cost category from the list.`);
-        const predecessors = arr(v.predecessors).map((p) => {
-            const lag = Number(p.lag ?? 0);
-            if (!Number.isInteger(lag) || lag < -365 || lag > 365) fail(`${name}: lag must be a whole number of days (-365 to 365).`);
-            return { id: s(p.id), lag };
-        });
-        const resources = arr(v.resources).slice(0, 20).map((r) => {
-            const type = s(r.type), rn = s(r.name).slice(0, 80), hours = Number(r.hours);
-            if (!rtypes.some((x) => x.code === type)) fail(`${name}: choose the resource type from the list.`);
-            if (rn.length < 2) fail(`${name}: name each resource (person, crew or company).`);
-            if (!Number.isFinite(hours) || hours <= 0 || hours > 100000) fail(`${name}: give the hours for ${rn}.`);
-            return { type, name: rn, hours: r2(hours) };
-        });
-        return { id, name, stage, start, end, progress, owner, milestone, budget: r2(budget), category, predecessors, resources };
-    });
-    for (const t of tasks) for (const p of t.predecessors) if (p.id === t.id || !ids.has(p.id)) fail(`${t.name}: each predecessor must be another task in the list.`);
-    topoOrder(tasks); // throws on a loop
-    return { stages, tasks };
+    const route = pick(lists.projectDeliveryRoutes, o.route, 'the delivery route');
+    if (route.category !== 'direct' && route.category !== 'project') fail('The delivery route in metadata must be of kind "direct" or "project".');
+    const routeReason = s(o.routeReason), fundingSource = s(o.fundingSource), targetStart = s(o.targetStart);
+    if (routeReason.length < 30 || routeReason.length > 1000) fail('Justify the delivery route in 30 to 1,000 characters.');
+    if (fundingSource.length < 3 || fundingSource.length > 120) fail('Name the funding source (capital budget line, loan, grant…).');
+    if (targetStart && !DATE.test(targetStart)) fail('Choose a valid target start date.');
+    return { sections, route: route.code, routeKind: route.category as BusinessCase['routeKind'], routeReason, fundingSource, targetStart };
 }
 
+// ----- Scheduling, baselines, earned value and resource load (shared with Project Management) -----
+
+export interface Assignment { type: string; name: string; hours: number }
+export interface SchedTask { id: string; start: string; end: string; progress: number; milestone: boolean; budget: number; predecessors: Array<{ id: string; lag: number }>; resources: Assignment[] }
+export interface Task extends SchedTask { name: string; stage: string; owner: string; category: string }
+
 /** Tasks ordered so every predecessor comes first; a dependency loop is an error. */
-export function topoOrder(tasks: Task[]): Task[] {
+export function topoOrder<T extends SchedTask>(tasks: T[]): T[] {
     const by = new Map(tasks.map((t) => [t.id, t]));
     const state = new Map<string, number>();
-    const out: Task[] = [];
-    const visit = (t: Task, path: string[]) => {
+    const out: T[] = [];
+    const visit = (t: T, path: string[]) => {
         const st = state.get(t.id);
         if (st === 2) return;
         if (st === 1) fail(`Dependency loop: ${[...path, t.id].join(' → ')}.`);
         state.set(t.id, 1);
-        for (const p of t.predecessors) visit(by.get(p.id)!, [...path, t.id]);
+        for (const p of t.predecessors) { const q = by.get(p.id); if (q) visit(q, [...path, t.id]); }
         state.set(t.id, 2);
         out.push(t);
     };
@@ -253,19 +277,19 @@ export function topoOrder(tasks: Task[]): Task[] {
 }
 
 const DAY = 86_400_000;
-const dnum = (d: string) => Math.round(Date.parse(d + 'T00:00:00Z') / DAY);
-const dstr = (n: number) => new Date(n * DAY).toISOString().slice(0, 10);
+export const dnum = (d: string) => Math.round(Date.parse(d + 'T00:00:00Z') / DAY);
+export const dstr = (n: number) => new Date(n * DAY).toISOString().slice(0, 10);
 
 export interface CpmRow { id: string; es: string; ef: string; ls: string; lf: string; float: number; critical: boolean; pushedDays: number }
 /** Critical path method: early dates respect each task's planned start and its predecessors (finish-to-start + lag). */
-export function cpm(tasks: Task[]): { rows: CpmRow[]; finish: string; criticalIds: string[] } {
+export function cpm(tasks: SchedTask[]): { rows: CpmRow[]; finish: string; criticalIds: string[] } {
     if (!tasks.length) return { rows: [], finish: '', criticalIds: [] };
     const order = topoOrder(tasks);
     const dur = new Map(tasks.map((t) => [t.id, t.milestone ? 0 : dnum(t.end) - dnum(t.start) + 1]));
     const es = new Map<string, number>(), ef = new Map<string, number>();
     for (const t of order) {
         let start = dnum(t.start);
-        for (const p of t.predecessors) start = Math.max(start, ef.get(p.id)! + (dur.get(p.id)! === 0 ? 0 : 1) + p.lag);
+        for (const p of t.predecessors) if (ef.has(p.id)) start = Math.max(start, ef.get(p.id)! + (dur.get(p.id)! === 0 ? 0 : 1) + p.lag);
         es.set(t.id, start);
         ef.set(t.id, start + Math.max(0, dur.get(t.id)! - 1));
     }
@@ -286,10 +310,8 @@ export function cpm(tasks: Task[]): { rows: CpmRow[]; finish: string; criticalId
     return { rows, finish: dstr(finish), criticalIds: rows.filter((r) => r.critical).map((r) => r.id) };
 }
 
-// ----- Baselines -----
-
 export interface Baseline { code: string; name: string; at: string; byName: string; tasks: Array<{ id: string; start: string; end: string; budget: number }>; budget: number; finish: string }
-export function makeBaseline(name: string, tasks: Task[], budget: number, previous: Baseline[], by: { name: string; at: string }): Baseline {
+export function makeBaseline(name: string, tasks: SchedTask[], budget: number, previous: Baseline[], by: { name: string; at: string }): Baseline {
     const n = s(name);
     if (n.length < 3 || n.length > 60) fail('Name the baseline in 3 to 60 characters.');
     if (!tasks.length) fail('Plan the tasks before setting a baseline.');
@@ -297,59 +319,14 @@ export function makeBaseline(name: string, tasks: Task[], budget: number, previo
     const c = cpm(tasks);
     return { code: `BL-${String(previous.length + 1).padStart(2, '0')}`, name: n, at: by.at, byName: by.name, tasks: tasks.map((t) => ({ id: t.id, start: t.start, end: t.end, budget: t.budget })), budget: r2(budget), finish: c.finish };
 }
-export function baselineVariance(tasks: Task[], b: Baseline | undefined) {
+export function baselineVariance(tasks: SchedTask[], b: Baseline | undefined) {
     if (!b) return [];
     const by = new Map(b.tasks.map((t) => [t.id, t]));
     return tasks.map((t) => { const x = by.get(t.id); return { id: t.id, inBaseline: !!x, startVar: x ? dnum(t.start) - dnum(x.start) : null, finishVar: x ? dnum(t.end) - dnum(x.end) : null, budgetVar: x ? r2(t.budget - x.budget) : null }; });
 }
 
-// ----- Cost: plan, commitments, actuals, earned value -----
-
-export interface CostLine { category: string; amount: number; note: string }
-export function cleanCostPlan(raw: unknown, lists: Lists): CostLine[] {
-    const list = arr(raw);
-    if (list.length > 40) fail('Up to 40 cost plan lines.');
-    const seen = new Set<string>();
-    return list.map((o) => {
-        const cat = pick(lists.projectCostCategories, o.category, 'the cost category');
-        if (seen.has(cat.code)) fail(`${cat.label} appears twice; give one line per category.`);
-        seen.add(cat.code);
-        const amount = Number(o.amount);
-        if (!Number.isFinite(amount) || amount < 0 || amount > 1e13) fail(`${cat.label}: the amount must be 0 or more.`);
-        return { category: cat.code, amount: r2(amount), note: s(o.note).slice(0, 200) };
-    });
-}
-
-export interface CostEntry { code: string; kind: 'commitment' | 'actual'; category: string; amount: number; date: string; reference: string; description: string; byName: string; at: string; reverses: string; reversedBy: string }
-export function cleanCostEntry(raw: unknown, lists: Lists, existing: CostEntry[]): Omit<CostEntry, 'code' | 'byName' | 'at' | 'reversedBy'> {
-    const o = obj(raw);
-    const kind = s(o.kind);
-    if (kind !== 'commitment' && kind !== 'actual') fail('Choose commitment or actual.');
-    const cat = pick(lists.projectCostCategories, o.category, 'the cost category');
-    const amount = Number(o.amount);
-    if (!Number.isFinite(amount) || amount <= 0 || amount > 1e13) fail('The amount must be more than 0.');
-    const date = s(o.date), reference = s(o.reference), description = s(o.description);
-    if (!DATE.test(date)) fail('Choose the date.');
-    if (reference.length < 3 || reference.length > 60) fail('Give the document reference (PO, invoice, contract) in 3 to 60 characters.');
-    if (description.length < 5 || description.length > 300) fail('Describe the entry in 5 to 300 characters.');
-    if (existing.some((e) => e.reference.toLowerCase() === reference.toLowerCase() && e.kind === kind && !e.reversedBy && !e.reverses)) fail(`${reference} is already recorded as a ${kind}. Reverse it first if it was wrong.`);
-    return { kind: kind as CostEntry['kind'], category: cat.code, amount: r2(amount), date, reference, description, reverses: '' };
-}
-const signed = (e: CostEntry) => (e.reverses ? -e.amount : e.amount);
-export function costTotals(entries: CostEntry[]) {
-    const t = { committed: 0, actual: 0, byCategory: {} as Record<string, { committed: number; actual: number }> };
-    for (const e of entries) {
-        const v = signed(e);
-        const c = (t.byCategory[e.category] ??= { committed: 0, actual: 0 });
-        if (e.kind === 'commitment') { t.committed += v; c.committed += v; } else { t.actual += v; c.actual += v; }
-    }
-    t.committed = r2(t.committed); t.actual = r2(t.actual);
-    for (const k of Object.keys(t.byCategory)) t.byCategory[k] = { committed: r2(t.byCategory[k].committed), actual: r2(t.byCategory[k].actual) };
-    return t;
-}
-
-/** Earned value at a date. Planned value spreads each baseline task budget evenly over its baseline dates. */
-export function earnedValue(tasks: Task[], baseline: Baseline | undefined, actualCost: number, today: string) {
+/** Earned value at a date (ISO 21508). Planned value spreads each baseline task budget evenly over its baseline dates. */
+export function earnedValue(tasks: SchedTask[], baseline: Baseline | undefined, actualCost: number, today: string) {
     const bTasks = baseline?.tasks ?? tasks.map((t) => ({ id: t.id, start: t.start, end: t.end, budget: t.budget }));
     const bac = r2(bTasks.reduce((a, t) => a + t.budget, 0));
     const now = dnum(today);
@@ -359,8 +336,8 @@ export function earnedValue(tasks: Task[], baseline: Baseline | undefined, actua
         const share = now < a ? 0 : now >= b ? 1 : (now - a + 1) / (b - a + 1);
         pv += t.budget * share;
     }
-    const budgetOf = new Map(bTasks.map((t) => [t.id, t.budget]));
-    const ev = tasks.reduce((a, t) => a + (budgetOf.get(t.id) ?? t.budget) * (t.progress / 100), 0);
+    const budgetOfTask = new Map(bTasks.map((t) => [t.id, t.budget]));
+    const ev = tasks.reduce((a, t) => a + (budgetOfTask.get(t.id) ?? t.budget) * (t.progress / 100), 0);
     const ac = actualCost;
     const spi = pv > 0 ? ev / pv : null, cpi = ac > 0 ? ev / ac : null;
     const eac = cpi && cpi > 0 ? ac + (bac - ev) / cpi : bac;
@@ -368,10 +345,8 @@ export function earnedValue(tasks: Task[], baseline: Baseline | undefined, actua
     return { bac, pv: r2(pv), ev: r2(ev), ac: r2(ac), sv: r2(ev - pv), cv: r2(ev - ac), spi: round(spi), cpi: round(cpi), eac: r2(eac), etc: r2(Math.max(0, eac - ac)), vac: r2(bac - eac), percentComplete: bac > 0 ? Math.round((ev / bac) * 1000) / 10 : 0, baselined: !!baseline };
 }
 
-// ----- Resources -----
-
 /** Weekly hours per resource (hours spread evenly over each task's days); weeks over capacity are flagged. */
-export function resourceLoad(tasks: Task[], capacityHoursPerWeek = 40) {
+export function resourceLoad(tasks: SchedTask[], capacityHoursPerWeek = 40) {
     const weekOf = (n: number) => { const d = new Date(n * DAY); const day = (d.getUTCDay() + 6) % 7; return dstr(n - day); };
     const load = new Map<string, { key: string; name: string; type: string; weeks: Map<string, number>; total: number }>();
     for (const t of tasks) {
@@ -391,48 +366,46 @@ export function resourceLoad(tasks: Task[], capacityHoursPerWeek = 40) {
     }).sort((a, b) => b.overWeeks - a.overWeeks || b.total - a.total);
 }
 
-// ----- RAID log and status reports -----
+// ----- Cost: commitments and actuals of a direct acquisition -----
 
-export interface Raid { code: string; type: string; title: string; description: string; severity: string; owner: string; dueDate: string; mitigation: string; status: 'open' | 'closed'; closedNote: string; byName: string; at: string; updatedAt: string }
-export function cleanRaid(raw: unknown, lists: Lists) {
+export interface CostEntry { code: string; kind: 'commitment' | 'actual'; category: string; amount: number; date: string; reference: string; description: string; byName: string; at: string; reverses: string; reversedBy: string }
+export function cleanCostEntry(raw: unknown, lists: Lists, existing: CostEntry[]): Omit<CostEntry, 'code' | 'byName' | 'at' | 'reversedBy'> {
     const o = obj(raw);
-    const type = pick(lists.projectRaidTypes, o.type, 'the entry type');
-    const severity = pick(lists.projectSeverity, o.severity, 'the severity');
-    const title = s(o.title), description = s(o.description), owner = s(o.owner), dueDate = s(o.dueDate), mitigation = s(o.mitigation);
-    if (title.length < 5 || title.length > 120) fail('Give the entry a title of 5 to 120 characters.');
-    if (description.length < 10 || description.length > 1000) fail('Describe it in 10 to 1,000 characters.');
-    if (owner.length < 2 || owner.length > 80) fail('Name the owner.');
-    if (dueDate && !DATE.test(dueDate)) fail('Choose a valid due date.');
-    if (mitigation.length > 1000) fail('The response can be up to 1,000 characters.');
-    return { type: type.code, severity: severity.code, title, description, owner, dueDate, mitigation };
+    const kind = s(o.kind);
+    if (kind !== 'commitment' && kind !== 'actual') fail('Choose commitment or actual.');
+    const cat = pick(lists.projectCostCategories, o.category, 'the cost category');
+    const amount = Number(o.amount);
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 1e13) fail('The amount must be more than 0.');
+    const date = s(o.date), reference = s(o.reference), description = s(o.description);
+    if (!DATE.test(date)) fail('Choose the date.');
+    if (reference.length < 3 || reference.length > 60) fail('Give the document reference (PO, invoice, payment) in 3 to 60 characters.');
+    if (description.length < 5 || description.length > 300) fail('Describe the entry in 5 to 300 characters.');
+    if (existing.some((e) => e.reference.toLowerCase() === reference.toLowerCase() && e.kind === kind && !e.reversedBy && !e.reverses)) fail(`${reference} is already recorded as a ${kind}. Reverse it first if it was wrong.`);
+    return { kind: kind as CostEntry['kind'], category: cat.code, amount: r2(amount), date, reference, description, reverses: '' };
+}
+const signed = (e: CostEntry) => (e.reverses ? -e.amount : e.amount);
+export function costTotals(entries: CostEntry[]) {
+    const t = { committed: 0, actual: 0, byCategory: {} as Record<string, { committed: number; actual: number }> };
+    for (const e of entries) {
+        const v = signed(e);
+        const c = (t.byCategory[e.category] ??= { committed: 0, actual: 0 });
+        if (e.kind === 'commitment') { t.committed += v; c.committed += v; } else { t.actual += v; c.actual += v; }
+    }
+    t.committed = r2(t.committed); t.actual = r2(t.actual);
+    for (const k of Object.keys(t.byCategory)) t.byCategory[k] = { committed: r2(t.byCategory[k].committed), actual: r2(t.byCategory[k].actual) };
+    return t;
 }
 
-export interface StatusReport { code: string; date: string; overall: string; dimensions: Record<string, string>; summary: string; achievements: string; nextSteps: string; escalations: string; byName: string; at: string }
-export function cleanStatusReport(raw: unknown, lists: Lists) {
-    const o = obj(raw);
-    const overall = pick(lists.projectRag, o.overall, 'the overall health');
-    const dims = obj(o.dimensions);
-    const dimensions: Record<string, string> = {};
-    for (const d of usable(lists.projectStatusDimensions)) dimensions[d.code] = pick(lists.projectRag, dims[d.code], `the health of ${d.label.toLowerCase()}`).code;
-    const summary = s(o.summary), achievements = s(o.achievements), nextSteps = s(o.nextSteps), escalations = s(o.escalations);
-    if (summary.length < 20 || summary.length > 2000) fail('Write the summary in 20 to 2,000 characters.');
-    for (const [v, w] of [[achievements, 'Achievements'], [nextSteps, 'Next steps'], [escalations, 'Escalations']] as const) if (v.length > 2000) fail(`${w} can be up to 2,000 characters.`);
-    const red = lists.projectRag.find((x) => /red/i.test(x.label))?.code;
-    if (red && (overall.code === red || Object.values(dimensions).includes(red)) && escalations.length < 10) fail('A red rating needs an escalation: say what help is needed.');
-    return { overall: overall.code, dimensions, summary, achievements, nextSteps, escalations };
-}
-
-// ----- Budget view -----
-
+/** Budget view. Invoices are paid against commitments, so the exposure is the larger of committed and actual. */
 export function budgetOf(p: Obj) {
     const b = obj(p.budget);
     const n = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
     const totals = costTotals(arr(p.costEntries) as unknown as CostEntry[]);
     const approved = n(b.approved);
-    const plan = arr(p.costPlan).reduce((a, x) => a + n(x.amount), 0);
-    return { rough: n(b.rough), technical: n(b.technical), approved, plan: r2(plan), committed: totals.committed, actual: totals.actual, remaining: r2(approved - totals.committed - totals.actual), consumedPct: approved > 0 ? Math.round(((totals.committed + totals.actual) / approved) * 1000) / 10 : 0, byCategory: totals.byCategory };
+    const exposure = Math.max(totals.committed, totals.actual);
+    return { rough: n(b.rough), technical: n(b.technical), approved, committed: totals.committed, actual: totals.actual, remaining: r2(approved - exposure), consumedPct: approved > 0 ? Math.round((exposure / approved) * 1000) / 10 : 0, byCategory: totals.byCategory };
 }
 
-/** Top-level fields that a version restore brings back. Financial records, verified benefits, history and identity are never rolled back. */
+/** Top-level fields that a version restore brings back. Financial records, verified benefits, history, identity and the PRJ link never roll back. */
 export const RESTORABLE = ['name', 'nodeId', 'nodeCode', 'nodeName', 'nodePath', 'assetGroup', 'assetCategory', 'assetTypeLabel', 'projectType', 'projectTypeLabel', 'impact', 'impactLabel',
-    'description', 'estimate', 'desiredYear', 'replacesAsset', 'notes', 'review', 'schedule', 'raid', 'costPlan'] as const;
+    'description', 'estimate', 'desiredYear', 'replacesAsset', 'notes', 'screening', 'assessment', 'costEstimate', 'businessCase'] as const;

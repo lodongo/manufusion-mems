@@ -479,10 +479,10 @@ const astCases: Adapter = {
 };
 
 const astProjects: Adapter = {
-    key: 'ast.project', module: 'Assets', label: 'Asset project', link: 'asset_acquisition', linkLabel: 'Assets › Asset Acquisition & Projects',
+    key: 'ast.project', module: 'Assets', label: 'Asset acquisition', link: 'asset_acquisition', linkLabel: 'Assets › Asset Acquisition',
     collection: (org) => `${root(org)}/ast_projects`, statuses: ['gate_review', 'gate_finance', 'gate_approval', 'restore_pending'],
     routes: /^org\.ast\.projects/,
-    ref: (id, d) => str(d.projectNumber) || id, title: (id, d) => `Project ${str(d.projectNumber) || id} · ${str(d.name)}`,
+    ref: (id) => id, title: (id, d) => `Acquisition ${id} · ${str(d.name)}`,
     by: lastBy,
     async stage(env, id, d) {
         const { projectFinanceCheck, projectGateCheck, projectRestoreCheck } = await import('./astProjects');
@@ -500,7 +500,69 @@ const astProjects: Adapter = {
             if (!step) return null;
             return stage(`level|${str(step.level)}|${str(gate.requestedAt)}`, `Approve the project budget at level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, async (p) => projectGateCheck(p.ctx, d, await approveAt(p)).ok), { details });
         }
-        return stage(`gate|${str(gate.from)}|${str(gate.requestedAt)}`, `Decide the project gate ${str(gate.from)} → ${str(gate.to)}`, rule(env, async (p) => projectGateCheck(p.ctx, d, await approveAt(p)).ok), { details });
+        return stage(`gate|${str(gate.from)}|${str(gate.requestedAt)}`, `Decide the acquisition gate ${str(gate.from)} → ${str(gate.to)}`, rule(env, async (p) => projectGateCheck(p.ctx, d, await approveAt(p)).ok), { details });
+    },
+};
+
+// ----- Project Management (PRJ) -----
+
+const PRJ_LINK = { link: 'prj_projects', linkLabel: 'Projects › Project register' };
+const prjProjects: Adapter = {
+    key: 'prj.project', module: 'Projects', label: 'Project', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_projects`, statuses: ['charter_finance', 'charter_approval', 'gate_review', 'restore_pending'],
+    routes: /^org\.prj\./,
+    ref: (id) => id, title: (id, d) => `Project ${id} · ${str(d.name)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const { projectFinanceCheck, projectGateCheck, projectRestoreCheck } = await import('./prj');
+        const s = str(d.status);
+        const details = [{ label: 'Cost center', value: str(d.nodeCode) }, { label: 'Phase', value: str(d.phase) }];
+        const approveAt = (p: Parameters<Parameters<typeof rule>[1]>[0]) => env.at(p, 'PRJ.approve', str(d.nodeId));
+        if (s === 'charter_finance') return stage(`finance|${str(o(d.charterApproval).requestedAt)}`, 'Finance review of the project charter budget', rule(env, (p) => projectFinanceCheck(p.ctx, d).ok), { details });
+        if (s === 'charter_approval') {
+            const step = pendingStep(o(d.charterApproval).steps);
+            if (!step) return null;
+            return stage(`charter|${str(step.level)}|${str(o(d.charterApproval).requestedAt)}`, `Approve the project budget at level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, async (p) => projectGateCheck(p.ctx, d, await approveAt(p)).ok), { details });
+        }
+        if (s === 'restore_pending') return stage(`restore|${str(o(d.restore).requestedAt)}`, `Approve going back to version ${str(o(d.restore).version)}`, rule(env, async (p) => projectRestoreCheck(p.ctx, d, await approveAt(p)).ok), { details });
+        const g = o(d.gate);
+        return stage(`gate|${str(g.from)}|${str(g.requestedAt)}`, `Decide the phase gate ${str(g.from)} → ${str(g.to)}`, rule(env, async (p) => projectGateCheck(p.ctx, d, await approveAt(p)).ok), { details });
+    },
+};
+const prjEntries: Adapter = {
+    key: 'prj.entry', module: 'Projects', label: 'Project register entry', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_entries`, statuses: ['pending_approval', 'proposed', 'pending', 'closed', 'technical_evaluation'],
+    routes: /^org\.prj\./,
+    ref: (id, d) => `${str(d.projectId)} ${str(d.code)}`, title: (id, d) => `${str(d.projectId)} · ${str(d.code)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const s = str(d.status), type = str(d.type);
+        const proj = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`);
+        if (!proj) return null;
+        const node = str(proj.data.nodeId);
+        const details = [{ label: 'Project', value: `${proj.id} ${str(proj.data.name)}` }, { label: 'Entry', value: `${type} ${str(d.code)}` }];
+        const entry = { status: s, createdBy: str(d.createdBy), updatedBy: str(d.updatedBy), approval: o(d.approval) };
+        if (s === 'pending_approval') {
+            const { entryApproverCheck } = await import('./prj');
+            const step = pendingStep(o(d.approval).steps);
+            if (!step) return null;
+            return stage(`level|${str(step.level)}|${str(o(d.approval).requestedAt)}`, `Approve ${type} ${str(d.code)} at level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, async (p) => entryApproverCheck(p.ctx, entry, await env.at(p, 'PRJ.approve', node)).ok), { details: [...details, { label: 'Amount', value: String(o(d.approval).amount ?? '') }] });
+        }
+        if (s === 'proposed' && (type === 'scorecard' || type === 'contractorScore')) {
+            const { scoreCheck } = await import('./prj');
+            return stage(`score|${str(d.updatedAt).slice(0, 16)}`, `Confirm or return the ${type === 'scorecard' ? 'project' : 'contractor'} scorecard ${str(d.code)}`, rule(env, async (p) => scoreCheck(p.ctx, entry, proj.data, await env.at(p, 'PRJ.score', node)).ok), { details });
+        }
+        if (s === 'pending' && type === 'certificate') return stage(`issue|${str(d.updatedAt).slice(0, 16)}`, `Issue or return completion certificate ${str(d.code)}`, rule(env, async (p) => p.uid !== str(d.createdBy) && p.uid !== str(d.updatedBy) && (await env.at(p, 'PRJ.approve', node))), { details });
+        if ((s === 'closed' || s === 'technical_evaluation') && type === 'tender') {
+            const data = o(d.data);
+            const committee = ids(data.committee);
+            const decl = o(data.declarations);
+            const scored = new Set(objs(data.bids).flatMap((b) => Object.keys(o(b.scores))));
+            const waiting = committee.filter((m) => !scored.has(m) && o(decl[m]).conflict !== true);
+            if (!waiting.length) return null;
+            return stage(`tender|${s}|${waiting.length}`, `Declare conflicts of interest and score the bids of tender ${str(d.code)}`, only(env, ...waiting), { details });
+        }
+        return null;
     },
 };
 
@@ -556,7 +618,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, documents, governance, hrRules,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, prjProjects, prjEntries, documents, governance, hrRules,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

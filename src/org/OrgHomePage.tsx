@@ -9,6 +9,7 @@ import {
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { PLN_SUBMODULES, plnPhaseOfPath } from './plnSubmodules';
+import { PRJ_SUBMODULES, isPrjPath } from './prj/submodules';
 import { hasPerm, type Session } from '../types';
 import { firebaseAuth } from '../firebase';
 import { Alert } from '../components/ui';
@@ -88,6 +89,7 @@ const WarehouseOverview = lazy(() => import('./WarehouseOverview'));
 const DocumentRegistryPage = lazy(() => import('./DocumentRegistryPage'));
 const MyDocSignatures = lazy(() => import('./MyDocSignatures'));
 const ProductionFoundation = lazy(() => import('./ProductionFoundation'));
+const ProjectManagement = lazy(() => import('./prj/ProjectManagement'));
 
 type Module = OrgContextData['modules'][number];
 type LinkItem = { label: string; path: string; permission?: string; anyPermission?: string[]; prefix?: string; everyone?: boolean; hint?: string; Icon?: typeof Boxes };
@@ -147,6 +149,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Validate new asset tasks', path: 'mnt_task_validation', permission: 'MNT.activities.edit' },
     ],
     AST: ASSET_SUBMODULES.map(({path,label,Icon,permission,note}) => ({ path,label,Icon,permission,hint:note })),
+    PRJ: PRJ_SUBMODULES.map((s) => ({ label: s.label, path: s.path, permission: s.permission, hint: s.hint })),
     PRC: [
         { label: 'Purchase requirements', path: 'purchase_requirements', everyone: true },
         { label: 'Materials Master', path: 'material_catalog', permission: 'PRC.view' },
@@ -207,7 +210,7 @@ function moduleMenus(data: OrgContextData, canAdmin: boolean): ModuleMenu[] {
             const links = (MODULE_LINKS[module.code] ?? []).filter((link) => canOpen(data.permissions, link));
             // GL-linked contracts are owned by their operational modules, while
             // financial visibility remains subject to legal-entity permissions.
-            const contractOwners = new Set(['FIN','INV','MNT','AST','PRC','PAY','SAL','LOG','MFG','QLT','CST']);
+            const contractOwners = new Set(['FIN','INV','MNT','AST','PRC','PAY','SAL','LOG','MFG','QLT','CST','PRJ']);
             if(contractOwners.has(module.code) && hasAny(data.permissions,'FIN'))
                 links.push({label:'GL-linked transaction handlers',path:`fin_transactions/${module.code}`,prefix:'FIN.'});
             const capabilities = (module.code === 'INV' ? ['Dashboard','On Hand List','Invoices','Stock Take','Stock Movements','Alerts','Setup'] : [] as string[]).map((label, index) => ({
@@ -421,6 +424,7 @@ export default function OrgHomePage({
       ]} />;
     else if (activeMenu?.module.code==='MFG' && (section==='mfg_foundation' || (section==='module'&&activeModule?.module.code==='MFG'))) content = <ProductionFoundation module='MFG' permissions={data.permissions} />;
     else if (activeMenu?.module.code==='PLN' && plnPhaseOfPath(section)) content = <ProductionFoundation module='PLN' phase={plnPhaseOfPath(section)} permissions={data.permissions} />;
+    else if (activeMenu?.module.code==='PRJ' && isPrjPath(section)) content = <ProjectManagement submodule={section} selected={id} />;
     else if (section === 'module' && activeModule && activeModule.module.code==='DOC') content = <DocumentRegistryPage mode='register' canConfigure={hasPerm(data.permissions,'ADM.document_config')} canReview={hasPerm(data.permissions,'ADM.document_review')} />;
     else if (section === 'module' && activeModule && activeModule.module.code==='INV' && sub==='feature' && route.split('/')[4]==='0') content = <InventoryDashboard />;
     else if (section === 'module' && activeModule && activeModule.module.code==='INV' && sub==='feature' && route.split('/')[4]==='3') content = <StockTake />;

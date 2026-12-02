@@ -40,7 +40,7 @@ export default function IdeaForm({ refData, project, onDone, onCancel, override 
     };
     return <div className='space-y-3'>
         {!refData.metadataLoaded && <Alert tone='info'>Some project lists use the MEMS defaults until MEMS admin loads them under Asset Management metadata.</Alert>}
-        <Panel title={project ? `Edit ${project.id}` : 'Log a project idea'} note='The original idea only. Technical specifications and the business case come in technical review.'>
+        <Panel title={project ? `Edit ${project.id}` : 'Log an idea'} note='The original idea only. Technical specifications, costs and the business case come in the appraisal stages.'>
             <Field id='prj-name' label='Project name' maxLength={120} value={f.name} onChange={(e) => set('name', e.target.value)} />
             <CostCenterPicker nodes={refData.nodes} value={f.nodeId} onChange={(id) => set('nodeId', id)} />
             <SelectField id='prj-group' label='Asset type' value={f.assetGroup} onChange={(e) => setF((x) => ({ ...x, assetGroup: e.target.value, assetCategory: '' }))} hint={refData.groups.length ? 'Broad asset group from the asset catalog.' : 'Load the asset catalog first.'}>

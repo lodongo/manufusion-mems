@@ -13,8 +13,8 @@ import { projectCall, stageName, stageNo, type Detail, type Reference, type Vers
 type Snap = Record<string, unknown>;
 const FIELDS: Array<[string, string]> = [
     ['name', 'Name'], ['stage', 'Stage'], ['status', 'Status'], ['nodeCode', 'Cost center'], ['projectTypeLabel', 'Project type'], ['impactLabel', 'Impact'], ['assetTypeLabel', 'Asset type'],
-    ['description', 'Description'], ['estimate', 'Rough estimate'], ['desiredYear', 'Desired year'], ['benefits', 'Benefit points'], ['review', 'Technical review'], ['schedule', 'Schedule'],
-    ['baselines', 'Baselines'], ['costPlan', 'Cost plan'], ['raid', 'RAID log'], ['statusReports', 'Status reports'], ['checklist', 'Stage checklist'], ['budget', 'Budget'],
+    ['description', 'Description'], ['estimate', 'Rough estimate'], ['desiredYear', 'Desired year'], ['benefits', 'Benefit points'], ['screening', 'Screening'], ['assessment', 'Technical assessment'],
+    ['costEstimate', 'Cost estimate & CBA'], ['businessCase', 'Business case & route'], ['checklist', 'Stage checklist'], ['costEntries', 'Commitments and actuals'], ['budget', 'Budget'],
 ];
 const short = (v: unknown) => {
     if (v === undefined || v === null || v === '') return '—';
@@ -78,12 +78,12 @@ export default function Versions({ d, refData, reload }: { d: Detail; refData: R
                 <p className='font-semibold text-ink'>{x.label}</p><p className='text-danger'>v{diff.a}: {x.before}</p><p className='text-ink'>v{diff.b}: {x.after}</p></li>)}</ul>
                 : <p className='text-sm text-muted'>No differences in the tracked parts.</p>)}
         </Panel>
-        {can.requestRestore && <Panel title='Go back to an older version' note='Approved by another Project Gate Approver. Later work is replaced; finance entries, verified benefits and history stay. Restarting at or before technical review reopens budget approval.'>
+        {can.requestRestore && <Panel title='Go back to an older version' note='Approved by another Project Gate Approver. Later work is replaced; finance entries, verified benefits and history stay. Restarting at or before the business case reopens the investment approval.'>
             <SelectField id='rs-v' label='Version' value={restoreV} onChange={(e) => setRestoreV(e.target.value)}>
                 <option value=''>Choose…</option>{versions.filter((v) => v.version < p.version).map((v) => <option key={v.version} value={v.version}>v{v.version} · {fmtDate(v.at)} · {v.action.slice(0, 50)}</option>)}
             </SelectField>
             <SelectField id='rs-stage' label='Restart at stage' value={restoreStage} onChange={(e) => setRestoreStage(e.target.value)}>
-                <option value=''>Choose…</option>{refData.stageKeys.filter((_, i) => i <= maxStage).map((k) => <option key={k} value={k}>{stageNo(refData, k)}. {stageName(refData, k)}</option>)}
+                <option value=''>Choose…</option>{refData.stageKeys.filter((k, i) => i <= maxStage && k !== 'idea' && k !== 'approval').map((k) => <option key={k} value={k}>{stageNo(refData, k)}. {stageName(refData, k)}</option>)}
             </SelectField>
             <Decision actions={[{ key: 'request_restore', label: 'Request restore', reason: 'required', confirm: 'Later work will be replaced by the older version once approved.', valid: () => (!restoreV || !restoreStage ? 'Choose the version and the stage.' : ''), extraValue: () => ({ version: Number(restoreV), stage: restoreStage }) }]}
                 run={(key, body) => act(key, body)} />
