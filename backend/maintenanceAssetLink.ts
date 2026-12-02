@@ -7,7 +7,7 @@ export interface MaintenanceLinkedAsset {
     status:string;
     workCenterId:string;
 }
-const validStatuses=new Set(['active','change_pending','pending_approval']);
+const validStatuses=new Set(['active','change_pending','lifecycle_pending','pending_approval']);
 export function resolveMaintenanceEquipmentAsset(unitId:string,equipmentAssetTag:string,assets:MaintenanceLinkedAsset[]):string {
     if(!unitId)throw new Error('This assembly is not under an equipment unit. Configure its equipment location first.');
     const reverse=assets.filter(a=>a.workCenterId===unitId&&!['disposed','deleted','rejected'].includes(a.status));

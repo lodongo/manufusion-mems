@@ -32,6 +32,7 @@ import { allowedNodeIds, nextOrgCounter } from './positions';
 import { allowedAt } from './scopeGuard';
 import { assertUtilitySourceUnlinked } from './astUtilities';
 import { identicalAssetEquipmentClass, assetIsAssignable, unitIsAssignable } from './assetEquipmentRules';
+import { allowedTargets, lifecycleOf } from './astLifecycleModel';
 
 // ---------------------------------------------------------------------------
 // Asset Management (AST)
@@ -273,7 +274,7 @@ async function loadVersion(vid: string, base: string = VERSIONS): Promise<Loaded
 
 const loadedStamp = new Map<string, string>();
 
-async function activeDictionary(): Promise<Loaded> {
+export async function activeDictionary(): Promise<Loaded> {
     const pointer = await getDoc(POINTER);
     const vid = str(pointer?.data.activeVid);
     if (!vid) throw new HttpError(400, 'The asset catalog has not been loaded yet. A MEMS administrator uploads it under MEMS Admin, Asset catalog.');
@@ -649,6 +650,7 @@ function assetOut(doc: Doc, full = false) {
         workCenterId: str(d.workCenterId),
         workCenterCode: str(d.workCenterCode),
         status: str(d.status) || 'draft',
+        lifecycleStatus: str(d.lifecycleStatus),
         createdAt: str(d.createdAt),
         createdByName: str(d.createdByName),
         updatedAt: str(d.updatedAt),
@@ -914,7 +916,7 @@ export async function releaseUnitAsset(ctx: OrgContext, unit: Doc): Promise<void
     const asset = await getDoc(`${assetCol(ctx.orgId)}/${tag}`);
     if (!asset) return;
     const status = str(asset.data.status);
-    if (['pending_approval', 'change_pending', 'disposal_pending'].includes(status)) throw new HttpError(400, `${tag} is waiting for approval. Have it decided before deleting the equipment unit.`);
+    if (['pending_approval', 'change_pending', 'disposal_pending', 'lifecycle_pending'].includes(status)) throw new HttpError(400, `${tag} is waiting for approval. Have it decided before deleting the equipment unit.`);
     if (['draft', 'rejected'].includes(status) && !str(asset.data.approvedAt)) {
         await deleteDoc(`${assetCol(ctx.orgId)}/${tag}`);
         await rec(ctx, 'data', 'org.assets.delete', `${tag} ${str(asset.data.name)}`, `Draft removed with equipment unit ${str(unit.data.code)}`, ctx.orgId);
@@ -1455,7 +1457,7 @@ export const assetRoutes = {
             if (existing) {
                 if(siteId!==str(existing.data.siteId))await assertUtilitySourceUnlinked(ctx.orgId,tag);
                 const status = str(existing.data.status);
-                if (status === 'pending_approval' || status === 'change_pending' || status === 'disposal_pending') throw new HttpError(400, 'This asset is waiting for approval and cannot be changed now.');
+                if (status === 'pending_approval' || status === 'change_pending' || status === 'disposal_pending' || status === 'lifecycle_pending') throw new HttpError(400, 'This asset is waiting for approval and cannot be changed now.');
                 if (status === 'disposed') throw new HttpError(400, 'Disposed assets cannot be changed.');
                 if (status === 'active') {
                     // Changes to an approved asset are held for approval and applied only when approved.
@@ -1565,9 +1567,26 @@ export const assetRoutes = {
                 return { status: 'disposal_pending' };
             }
 
+            if (action === 'request_lifecycle') {
+                // Lifecycle changes are maker-checker: proposed here, applied only when another approver agrees.
+                await need('AST.edit');
+                if (status !== 'active') throw new HttpError(400, 'Only approved assets with nothing waiting for approval can change lifecycle status.');
+                if (note.length < 10) throw new HttpError(400, 'Give the reason for the lifecycle change (at least 10 characters).');
+                if (ctx.body.confirmed !== true) throw new HttpError(400, 'Confirm the lifecycle change before sending it for approval.');
+                const { lifecycleStatuses } = await import('./astLifecycle');
+                const { statuses } = await lifecycleStatuses();
+                const current = lifecycleOf(doc.data, statuses);
+                const targetCode = str(ctx.body.lifecycleStatus).toUpperCase();
+                const target = allowedTargets(current, statuses).find((x) => x.code === targetCode);
+                if (!target) throw new HttpError(400, `This asset cannot move from ${current?.label ?? 'its current status'} to that status. Choose one of the allowed next statuses.`);
+                await updateFields(path, { status: 'lifecycle_pending', pending: { lifecycleStatus: target.code, lifecycleLabel: target.label, lifecycleFrom: current?.code ?? '', lifecycleFromLabel: current?.label ?? '' }, pendingNote: note, submittedBy: ctx.uid, submittedByName: displayName(ctx), submittedAt: now, updatedAt: now, history: withHistory(doc, ctx, 'lifecycle_requested', `${current?.label ?? ''} → ${target.label}: ${note}`) });
+                await rec(ctx, 'data', 'org.assets.lifecycle_requested', label, `${current?.code ?? ''} → ${target.code}: ${note}`, ctx.orgId);
+                return { status: 'lifecycle_pending' };
+            }
+
             if (action === 'withdraw') {
                 if (str(doc.data.submittedBy) !== ctx.uid) throw new HttpError(403, 'Only the person who submitted can withdraw.');
-                const back = status === 'pending_approval' ? 'draft' : status === 'change_pending' || status === 'disposal_pending' ? 'active' : '';
+                const back = status === 'pending_approval' ? 'draft' : status === 'change_pending' || status === 'disposal_pending' || status === 'lifecycle_pending' ? 'active' : '';
                 if (!back) throw new HttpError(400, 'Nothing is waiting for approval.');
                 await updateFields(path, { status: back, pending: null, pendingNote: '', updatedAt: now, history: withHistory(doc, ctx, 'withdrawn', note) });
                 await rec(ctx, 'data', 'org.assets.withdrawn', label, `Back to ${back}`, ctx.orgId);
@@ -1576,7 +1595,7 @@ export const assetRoutes = {
 
             if (action === 'approve' || action === 'reject') {
                 await need('AST.approve');
-                if (!['pending_approval', 'change_pending', 'disposal_pending'].includes(status)) throw new HttpError(400, 'Nothing is waiting for approval.');
+                if (!['pending_approval', 'change_pending', 'disposal_pending', 'lifecycle_pending'].includes(status)) throw new HttpError(400, 'Nothing is waiting for approval.');
                 // Segregation of duties: nobody approves their own submission or an asset they created.
                 if (str(doc.data.submittedBy) === ctx.uid || (status === 'pending_approval' && str(doc.data.createdBy) === ctx.uid)) {
                     throw new HttpError(403, 'You cannot approve or reject your own submission. Another approver must decide.');
@@ -1587,6 +1606,17 @@ export const assetRoutes = {
                     await updateFields(path, { status: back, pending: null, updatedAt: now, history: withHistory(doc, ctx, 'rejected', note) });
                     await rec(ctx, 'data', 'org.assets.rejected', label, note, ctx.orgId);
                     return { status: back };
+                }
+                if (status === 'lifecycle_pending') {
+                    const p = isObj(doc.data.pending) ? doc.data.pending : {};
+                    const { lifecycleStatuses } = await import('./astLifecycle');
+                    const { statuses } = await lifecycleStatuses();
+                    const current = lifecycleOf({ ...doc.data, status: 'active' }, statuses);
+                    const target = allowedTargets(current, statuses).find((x) => x.code === str(p.lifecycleStatus));
+                    if (!target) throw new HttpError(409, 'The requested lifecycle status is no longer allowed for this asset. Reject the request so it can be raised again.');
+                    await updateFields(path, { status: 'active', lifecycleStatus: target.code, lifecycleStatusAt: now, pending: null, pendingNote: '', approvedBy: ctx.uid, approvedByName: displayName(ctx), approvedAt: now, updatedAt: now, history: withHistory(doc, ctx, 'lifecycle_approved', `${current?.label ?? ''} → ${target.label}${note ? ': ' + note : ''}`) });
+                    await rec(ctx, 'data', 'org.assets.lifecycle_approved', label, `${current?.code ?? ''} → ${target.code}`, ctx.orgId);
+                    return { status: 'active', lifecycleStatus: target.code };
                 }
                 if (status === 'pending_approval') {
                     await updateFields(path, { status: 'active', approvedBy: ctx.uid, approvedByName: displayName(ctx), approvedAt: now, updatedAt: now, history: withHistory(doc, ctx, 'approved', note) });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ASSET_SUBMODULES, canOpenAssetSubmodule, isAssetWorkspace, isRetiredAssetPath, retiredAssetTarget } from '../../src/org/AssetLifecycleFoundation.tsx';
+import { ASSET_SUBMODULES, canOpenAssetSubmodule, isAssetWorkspace, isRetiredAssetPath, retiredAssetTarget } from '../../src/org/assetSubmodules.ts';
 
 test('every Asset Management menu item is its own submodule and the grouped submodules are gone', () => {
     assert.equal(ASSET_SUBMODULES.length, 22);

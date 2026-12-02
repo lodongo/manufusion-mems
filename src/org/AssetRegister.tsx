@@ -5,6 +5,7 @@ import AssetTechnicalDossier from './AssetTechnicalDossier';
 import AssetUtilitySupplies from './AssetUtilitySupplies';
 import {ManufacturingResourceDetail} from './ManufacturingResources';
 import TroubleshootingContext from './TroubleshootingContext';
+import AssetLifecycleControl, { LifecycleChip, lifecycleOf, loadLifecycleReference } from './AssetLifecycleControl';
 import { workspaceNavigate as navigate } from '../lib/route';
 import { fetchReference } from '../lib/reference';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -16,7 +17,8 @@ import { Badge, Button, Card, PageTitle, Spinner, TextArea, useLoad } from '../a
 // MEMS asset master data, is located in the organization design, has its attributes confirmed by the person
 // submitting it and is approved by someone else (maker-checker).
 
-type Status = 'draft' | 'pending_approval' | 'active' | 'rejected' | 'change_pending' | 'disposal_pending' | 'disposed';
+type Status = 'draft' | 'pending_approval' | 'active' | 'rejected' | 'change_pending' | 'disposal_pending' | 'lifecycle_pending' | 'disposed';
+const AWAITING: Status[] = ['pending_approval', 'change_pending', 'disposal_pending', 'lifecycle_pending'];
 
 interface AssetRow {
     tag: string;
@@ -35,6 +37,7 @@ interface AssetRow {
     workCenterId: string;
     workCenterCode: string;
     status: Status;
+    lifecycleStatus?: string;
     createdAt: string;
     createdByName: string;
     updatedAt: string;
@@ -69,6 +72,7 @@ export const STATUS: Record<Status, { label: string; tone: 'brand' | 'warn' | 'd
     rejected: { label: 'Rejected', tone: 'danger' },
     change_pending: { label: 'Change awaiting approval', tone: 'warn' },
     disposal_pending: { label: 'Disposal awaiting approval', tone: 'warn' },
+    lifecycle_pending: { label: 'Lifecycle change awaiting approval', tone: 'warn' },
     disposed: { label: 'Disposed', tone: 'muted' },
 };
 
@@ -84,6 +88,8 @@ const ACTION_LABELS: Record<string, string> = {
     change_approved: 'Change approved',
     disposal_requested: 'Disposal requested',
     disposal_approved: 'Disposal approved',
+    lifecycle_requested: 'Lifecycle change requested',
+    lifecycle_approved: 'Lifecycle change approved',
     linked: 'Linked to equipment unit',
     unlinked: 'Unlinked from equipment unit',
 };
@@ -217,12 +223,15 @@ function OrgDictionary() {
 
 function AssetList({ approvals }: { approvals: boolean }) {
     const { data, error, loading } = useLoad(() => callBackend<ListData>('/api/org/assets/list'));
-    const rows = useMemo(() => (data?.assets ?? []).filter((a) => !approvals || ['pending_approval', 'change_pending', 'disposal_pending'].includes(a.status)), [data, approvals]);
+    const lifecycle = useLoad(loadLifecycleReference, []);
+    const statuses = lifecycle.data?.statuses;
+    const rows = useMemo(() => (data?.assets ?? []).filter((a) => !approvals || AWAITING.includes(a.status)), [data, approvals]);
     const columns = useMemo<Array<Column<AssetRow>>>(
         () => [
             { key: 'tag', label: 'Asset tag', value: (r) => r.tag, className: 'font-mono whitespace-nowrap' },
             { key: 'name', label: 'Name', value: (r) => r.name },
             { key: 'status', label: 'Status', value: (r) => STATUS[r.status]?.label ?? r.status, render: (r) => <Badge tone={STATUS[r.status]?.tone ?? 'muted'}>{STATUS[r.status]?.label ?? r.status}</Badge> },
+            { key: 'lifecycle', label: 'Lifecycle status', value: (r) => (statuses ? lifecycleOf(r, statuses)?.label ?? '' : ''), render: (r) => (statuses ? <LifecycleChip status={lifecycleOf(r, statuses)} /> : '') },
             { key: 'class', label: 'Asset class', value: (r) => `${r.classCode} ${r.className}` },
             { key: 'location', label: 'Location', value: (r) => `${r.nodeCode} ${r.nodeName}` },
             { key: 'workCenter', label: 'Equipment unit', value: (r) => r.workCenterCode },
@@ -235,7 +244,7 @@ function AssetList({ approvals }: { approvals: boolean }) {
             { key: 'updatedAt', label: 'Updated', type: 'date', value: (r) => r.updatedAt.slice(0, 10) },
             { key: 'dictionary', label: 'Dictionary', value: (r) => r.dictionaryVersion, hidden: true },
         ],
-        []
+        [statuses]
     );
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the asset register.'}</Alert>;
@@ -294,7 +303,7 @@ export function AssetDetail({ tag, back, onBack, startEditing = false }: { tag: 
     const a = data.asset;
     const can = data.can;
     const mine = a.submittedBy === data.myUid || (a.status === 'pending_approval' && a.createdBy === data.myUid);
-    const awaiting = ['pending_approval', 'change_pending', 'disposal_pending'].includes(a.status);
+    const awaiting = AWAITING.includes(a.status);
     const goBack = () => (onBack ? onBack() : navigate(`organization_admin/${back ?? 'assets'}`));
     const equipmentId=a.workCenterId||(a.nodeLevel==='work_center'?a.nodeId:'');
     const panes=<div role='tablist' aria-label='Asset configuration' className='flex gap-2 overflow-x-auto rounded-xl border border-line bg-panel p-2'>
@@ -387,6 +396,7 @@ export function AssetDetail({ tag, back, onBack, startEditing = false }: { tag: 
                     {cls.data?.usefulLifeYears && <Item label='Typical useful life' value={lifeText(cls.data.usefulLifeYears)} />}
                 </dl>
                 {a.description && <p className='mt-2 text-sm text-slate-300'>{a.description}</p>}
+                <AssetLifecycleControl asset={a} canEdit={can.edit} onChanged={reload} />
                 {awaiting && (
                     <div className='mt-3 rounded-xl border border-amber-500/40 bg-amber-500/5 p-3 text-sm text-amber-200'>
                         {STATUS[a.status].label} · submitted by {a.submittedByName}

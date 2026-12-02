@@ -411,10 +411,10 @@ const maintenance = (kind: 'wr' | 'wo'): Adapter => ({
 
 const assets: Adapter = {
     key: 'ast.asset', module: 'Assets', label: 'Asset register change',
-    collection: (org) => `${root(org)}/assets`, statuses: ['pending_approval', 'change_pending', 'disposal_pending'],
+    collection: (org) => `${root(org)}/assets`, statuses: ['pending_approval', 'change_pending', 'disposal_pending', 'lifecycle_pending'],
     routes: /^org\.assets\./,
     link: 'asset_approvals', linkLabel: 'Assets › Awaiting approval',
-    ref: (id) => id, title: (id, d) => `${str(d.status) === 'disposal_pending' ? 'Disposal' : str(d.status) === 'change_pending' ? 'Change' : 'New asset'} ${id} · ${str(d.name)}`,
+    ref: (id) => id, title: (id, d) => `${str(d.status) === 'disposal_pending' ? 'Disposal' : str(d.status) === 'change_pending' ? 'Change' : str(d.status) === 'lifecycle_pending' ? `Lifecycle change to ${str(o(d.pending).lifecycleLabel)}` : 'New asset'} ${id} · ${str(d.name)}`,
     by: lastBy,
     async stage(env, id, d) {
         const s = str(d.status);
