@@ -186,6 +186,7 @@ import { billingRoutes } from './billing';
 import { assetRoutes } from './assets';
 import { astLifecycleRoutes, AST_PROTECTED_METADATA } from './astLifecycle';
 import { astPlanningRoutes } from './astPlanning';
+import { astProjectRoutes } from './astProjects';
 import {skillRoutes} from './skills';
 import { procurementRoutes } from './procurement';
 import { supplierRelationshipRoutes } from './supplierRelationshipTemplate';
@@ -1754,6 +1755,7 @@ export const handler = router(recordWiredRoutes({
     ...assetRoutes,
     ...astLifecycleRoutes,
     ...astPlanningRoutes,
+    ...astProjectRoutes,
     ...skillRoutes,
     ...procurementRoutes,
     ...supplierRelationshipRoutes,

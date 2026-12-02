@@ -478,6 +478,27 @@ const astCases: Adapter = {
     },
 };
 
+const astProjects: Adapter = {
+    key: 'ast.project', module: 'Assets', label: 'Asset project gate', link: 'asset_acquisition', linkLabel: 'Assets › Asset Acquisition & Projects',
+    collection: (org) => `${root(org)}/ast_projects`, statuses: ['gate_review', 'gate_finance', 'gate_approval'],
+    routes: /^org\.ast\.projects/,
+    ref: (id) => id, title: (id, d) => `Project ${id} · ${str(d.name)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const { projectFinanceCheck, projectGateCheck } = await import('./astProjects');
+        const gate = o(d.gate);
+        const details = [{ label: 'Stage', value: `${str(gate.from)} → ${str(gate.to)}` }, { label: 'Cost center', value: str(d.nodeCode) }];
+        const s = str(d.status);
+        if (s === 'gate_finance') return stage(`finance|${str(gate.requestedAt)}`, 'Finance review of the project budget', rule(env, (p) => projectFinanceCheck(p.ctx, d)), { details });
+        if (s === 'gate_approval') {
+            const step = pendingStep(gate.steps);
+            if (!step) return null;
+            return stage(`level|${str(step.level)}|${str(gate.requestedAt)}`, `Approve the project budget at level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, async (p) => projectGateCheck(p.ctx, d, await env.at(p, 'AST.projects.approve', str(d.nodeId))).ok), { details });
+        }
+        return stage(`gate|${str(gate.from)}|${str(gate.requestedAt)}`, 'Decide the project stage gate', rule(env, async (p) => projectGateCheck(p.ctx, d, await env.at(p, 'AST.projects.approve', str(d.nodeId))).ok), { details });
+    },
+};
+
 const documents: Adapter = {
     key: 'doc.document', module: 'Documents', label: 'Controlled document',
     collection: (org) => `${root(org)}/drkms_documents`, statuses: ['in_review', 'technical_verified'],
@@ -530,7 +551,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, documents, governance, hrRules,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, documents, governance, hrRules,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

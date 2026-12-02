@@ -12,7 +12,7 @@ const asset = (key: string, label: string, Icon: typeof Boxes, note: string, rou
 export const ASSET_SUBMODULES: readonly AssetSubmodule[] = [
     asset('dashboard','Asset Lifecycle Dashboard',LayoutDashboard,'Asset base quantity and value by category and lifecycle stage.'),
     asset('planning','Asset Strategy & Planning',ClipboardList,'Strategy, needs, criticality, lifecycle plans, renewal forecast and business cases.',undefined,'AST.planning.view'),
-    asset('acquisition','Asset Acquisition & Projects',PackageCheck,'Acquisition, CAPEX projects and handover from Procurement.'),
+    asset('acquisition','Asset Acquisition & Projects',PackageCheck,'Project pipeline from bucket list and technical review to RFP, delivery and handover.',undefined,'AST.projects.view'),
     asset('commissioning','Installation & Commissioning',FileCheck,'Acceptance, commissioning and readiness for use.'),
     asset('register','Asset Register',Boxes,'Existing asset master, technical records and hierarchy.','assets'),
     asset('catalog','Asset Catalog',BookOpen,'Existing classification and asset reference data.','asset_dictionary'),
