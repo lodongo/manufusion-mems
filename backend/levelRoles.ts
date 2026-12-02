@@ -49,7 +49,7 @@ const MNT_REQUEST = ['MNT.WR.create', 'MNT.WR.edit', 'MNT.WR.cancel'];
 // ----- Inventory -----
 const INV_VIEW = ['INV.view', 'INV.req.view', 'INV.warehouse.view', 'INV.bin.view', 'INV.bin.history', 'INV.replenishment.view', 'INV_ST_001', 'INV_ST_007', 'INV_ST_011', 'INV.criticality.view', 'INV.forecast.view', 'INV.audit.view'];
 const WHS_VIEW = ['WHS.view', 'WHS.warehouse.view', 'WHS.bin.view', 'WHS.bin.history'];
-const AST_VIEW = ['AST.view', 'AST.catalog.view', 'AST.utilities.view', 'AST.planning.view'];
+const AST_VIEW = ['AST.view', 'AST.catalog.view', 'AST.utilities.view', 'AST.planning.view', 'AST.projects.view'];
 const SAF_VIEW = ['SAF.view', 'SAF.risk.view'];
 const PLN_VIEW = ['PLN.view', 'MFG.view'];
 const FIN_VIEW = ['FIN.view', 'FIN.gl.view', 'FIN.journal.view', 'FIN.ap.view'];
@@ -98,8 +98,8 @@ const DEFINITIONS: LevelRole[] = [
 
     // Assets
     L('AST', 'Asset', 1, 'Viewer', 'Read-only view of assets, the asset catalog and equipment utilities.', AST_VIEW, 'Never changes assets.'),
-    L('AST', 'Asset', 2, 'Clerk', 'Registers and edits assets and equipment utilities; raises asset needs, rates criticality and prepares lifecycle plans and business cases.', [...AST_VIEW, 'AST.create', 'AST.edit', 'AST.utilities.edit', 'AST.planning.manage'], 'Never approves the changes, needs, criticality or business cases they prepare.'),
-    L('AST', 'Asset', 3, 'Manager', 'Independently approves asset changes, screens needs, approves criticality, lifecycle plans and strategy, and approves business cases at their chart-of-authority level.', [...AST_VIEW, 'AST.approve', 'AST.planning.approve'], 'Never creates or edits the assets, needs or cases they approve.'),
+    L('AST', 'Asset', 2, 'Clerk', 'Registers and edits assets and equipment utilities; raises asset needs, rates criticality and prepares lifecycle plans and business cases.', [...AST_VIEW, 'AST.create', 'AST.edit', 'AST.utilities.edit', 'AST.planning.manage', 'AST.projects.propose', 'AST.projects.manage'], 'Never approves the changes, needs, criticality or business cases they prepare.'),
+    L('AST', 'Asset', 3, 'Manager', 'Independently approves asset changes, screens needs, approves criticality, lifecycle plans and strategy, and approves business cases at their chart-of-authority level.', [...AST_VIEW, 'AST.approve', 'AST.planning.approve', 'AST.projects.approve'], 'Never creates or edits the assets, needs or cases they approve.'),
     L('AST', 'Asset', 4, 'Administrator', 'Administers asset settings, the criticality matrix and appraisal rates, and deletes assets.', [...AST_VIEW, 'AST.admin', 'AST.delete', 'AST.planning.setup'], 'Never approves asset changes, assessments or business cases through this role.'),
 
     // Safety
@@ -111,7 +111,7 @@ const DEFINITIONS: LevelRole[] = [
     L('FIN', 'Finance', 1, 'Viewer', 'Reads finance setup, chart of accounts and the journal of their legal entities.', FIN_VIEW, 'Never proposes or approves anything.'),
     L('FIN', 'Finance', 2, 'Accountant', 'Runs period-end: trial balance, reconciliation, reallocations, opening stock valuation; proposes close and lock; records supplier invoices for matching and approval.', [...FIN_VIEW, 'FIN.close.run', 'FIN.ap.capture'], 'Never approves period close, adjustments or postings.'),
     L('FIN', 'Finance', 3, 'Officer', 'Proposes chart of accounts, account mapping, GL account transactions, cost center finance settings, taxes and the financial calendar; prepares supplier payments.', [...FIN_VIEW, 'FIN.gl.manage', 'FIN.mapping.manage', 'FIN.gltxn.manage', 'FIN.cc.manage', 'FIN.tax.manage', 'FIN.calendar.manage', 'FIN.ap.pay'], 'Never approves what it proposes, never approves postings or payments.'),
-    L('FIN', 'Finance', 4, 'Controller', 'Independently approves finance proposals, period close and lock, the year-end, system postings, supplier invoices, payments and receipt corrections at their chart-of-authority level; gives the finance review of asset business cases.', [...FIN_VIEW, 'FIN.gl.approve', 'FIN.setup.approve', 'FIN.calendar.approve', 'FIN.mapping.approve', 'FIN.tax.approve', 'FIN.cc.approve', 'FIN.gltxn.approve', 'FIN.close.approve', 'FIN.post.approve', 'FIN.ap.approve', 'FIN.ap.payapprove', 'FIN.receipt.approve', 'AST.planning.view', 'AST.case.finance'], 'Never proposes, runs period-end or issues stock.'),
+    L('FIN', 'Finance', 4, 'Controller', 'Independently approves finance proposals, period close and lock, the year-end, system postings, supplier invoices, payments and receipt corrections at their chart-of-authority level; gives the finance review of asset business cases.', [...FIN_VIEW, 'FIN.gl.approve', 'FIN.setup.approve', 'FIN.calendar.approve', 'FIN.mapping.approve', 'FIN.tax.approve', 'FIN.cc.approve', 'FIN.gltxn.approve', 'FIN.close.approve', 'FIN.post.approve', 'FIN.ap.approve', 'FIN.ap.payapprove', 'FIN.receipt.approve', 'AST.planning.view', 'AST.projects.view', 'AST.case.finance'], 'Never proposes, runs period-end or issues stock.'),
     L('FIN', 'Finance', 5, 'Administrator', 'Proposes finance setup, the finance chart of authority and legal entity go-live.', [...FIN_VIEW, 'FIN.setup.manage'], 'Never approves finance setup or postings.'),
 
     // Human resources

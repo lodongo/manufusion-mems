@@ -48,6 +48,12 @@ export const STATUS: Record<string, { label: string; tone: 'brand' | 'warn' | 'd
     in_appraisal: { label: 'In appraisal', tone: 'warn' },
     approved: { label: 'Approved', tone: 'brand' },
     cancelled: { label: 'Cancelled', tone: 'muted' },
+    active: { label: 'In progress', tone: 'brand' },
+    gate_review: { label: 'Gate approval', tone: 'warn' },
+    gate_finance: { label: 'Finance review', tone: 'warn' },
+    gate_approval: { label: 'Budget approval', tone: 'warn' },
+    on_hold: { label: 'On hold', tone: 'muted' },
+    closed: { label: 'Closed', tone: 'brand' },
 };
 export const StatusBadge = ({ status }: { status: string }) => <Badge tone={STATUS[status]?.tone ?? 'muted'}>{STATUS[status]?.label ?? status}</Badge>;
 
