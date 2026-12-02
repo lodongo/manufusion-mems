@@ -162,7 +162,7 @@ async function canSee(ctx: OrgContext, d: Obj) {
 
 export const astProjectRoutes = {
     'POST /api/org/ast/projects/reference': [
-        orgRoute('org.ast.projects.reference', null, async (ctx) => {
+        orgRoute('org.ast.projects.reference', 'AST.projects.view', async (ctx) => {
             requireAst(ctx);
             if (!anyRight(ctx)) throw new HttpError(403, 'You need an Asset Projects role.');
             const [types, impacts, benefits, scope, nodes, settings] = await Promise.all([metaList('projectTypes'), metaList('projectImpacts'), metaList('projectBenefits'), scopeOf(ctx), listDocs(`organizations/${ctx.orgId}/structure`), planningSettings(ctx.orgId)]);
@@ -183,7 +183,7 @@ export const astProjectRoutes = {
         }),
     ],
     'POST /api/org/ast/projects/list': [
-        orgRoute('org.ast.projects.list', null, async (ctx) => {
+        orgRoute('org.ast.projects.list', 'AST.projects.view', async (ctx) => {
             requireAst(ctx);
             if (!anyRight(ctx)) throw new HttpError(403, 'You need an Asset Projects role.');
             const [docs, scope] = await Promise.all([listDocs(col(ctx.orgId)), scopeOf(ctx)]);
@@ -203,7 +203,7 @@ export const astProjectRoutes = {
         }),
     ],
     'POST /api/org/ast/projects/get': [
-        orgRoute('org.ast.projects.get', null, async (ctx) => {
+        orgRoute('org.ast.projects.get', 'AST.projects.view', async (ctx) => {
             requireAst(ctx);
             const { doc } = await loadProject(ctx, str(ctx.body.id));
             if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Project not found in your scope.');
@@ -215,7 +215,7 @@ export const astProjectRoutes = {
         }),
     ],
     'POST /api/org/ast/projects/save-idea': [
-        orgRoute('org.ast.projects.save-idea', PP.propose, async (ctx) => {
+        orgRoute('org.ast.projects.save-idea', 'AST.projects.propose', async (ctx) => {
             requireAst(ctx);
             let idea;
             try { idea = cleanIdea(ctx.body.idea, thisYear()); } catch (e) { throw new HttpError(400, (e as Error).message); }
@@ -268,7 +268,7 @@ export const astProjectRoutes = {
         }),
     ],
     'POST /api/org/ast/projects/save-review': [
-        orgRoute('org.ast.projects.save-review', PP.manage, async (ctx) => {
+        orgRoute('org.ast.projects.save-review', 'AST.projects.manage', async (ctx) => {
             requireAst(ctx);
             const { p, doc } = await loadProject(ctx, str(ctx.body.id));
             const d = doc.data;
@@ -285,7 +285,7 @@ export const astProjectRoutes = {
         }),
     ],
     'POST /api/org/ast/projects/save-schedule': [
-        orgRoute('org.ast.projects.save-schedule', PP.manage, async (ctx) => {
+        orgRoute('org.ast.projects.save-schedule', 'AST.projects.manage', async (ctx) => {
             requireAst(ctx);
             const { p, doc } = await loadProject(ctx, str(ctx.body.id));
             const d = doc.data;
@@ -298,7 +298,7 @@ export const astProjectRoutes = {
         }),
     ],
     'POST /api/org/ast/projects/tick': [
-        orgRoute('org.ast.projects.tick', PP.manage, async (ctx) => {
+        orgRoute('org.ast.projects.tick', 'AST.projects.manage', async (ctx) => {
             requireAst(ctx);
             const { p, doc } = await loadProject(ctx, str(ctx.body.id));
             const d = doc.data;
@@ -317,7 +317,7 @@ export const astProjectRoutes = {
         }),
     ],
     'POST /api/org/ast/projects/action': [
-        orgRoute('org.ast.projects.action', null, async (ctx) => {
+        orgRoute('org.ast.projects.action', 'AST.projects.view', async (ctx) => {
             requireAst(ctx);
             const action = str(ctx.body.action);
             const { p, doc } = await loadProject(ctx, str(ctx.body.id));
