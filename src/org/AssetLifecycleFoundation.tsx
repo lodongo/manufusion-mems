@@ -7,61 +7,98 @@ import { hasPerm } from '../types';
 type Entry = { key: string; label: string; Icon: typeof Boxes; note: string; route?: string; permission?: string };
 type Group = { title: string; entries: Entry[] };
 
-export const ASSET_LIFECYCLE_SUBMODULES = [
-    { path:'asset_plan_acquire', label:'Plan & Acquire', Icon:PackageCheck, permission:'AST.view' },
-    { path:'asset_register_operate', label:'Register & Operate', Icon:Boxes, permission:'AST.view' },
-    { path:'asset_value_review', label:'Value & Review', Icon:Calculator, permission:'AST.view' },
-    { path:'asset_retire_dispose', label:'Retire & Dispose', Icon:Archive, permission:'AST.view' },
-    { path:'asset_governance', label:'Governance', Icon:Settings, permission:'AST.view' },
-] as const;
+export type AssetSubmodule = { path: string; key: string; label: string; Icon: typeof Boxes; note: string; permission: string; existing: boolean };
 
+// Every Asset Management workspace is its own submodule in the side menu.
+// Navigation only: the existing asset register remains the master record.
+// No lifecycle state, financial journal, approval or valuation is created here.
+const asset = (key: string, label: string, Icon: typeof Boxes, note: string, route?: string, permission = 'AST.view'): AssetSubmodule =>
+    ({ path: route || 'asset_'+key, key, label, Icon, note, permission, existing: !!route });
+
+export const ASSET_SUBMODULES: readonly AssetSubmodule[] = [
+    asset('dashboard','Asset Lifecycle Dashboard',LayoutDashboard,'Portfolio and lifecycle visibility.'),
+    asset('planning','Asset Strategy & Planning',ClipboardList,'Asset needs, investment planning and replacement strategy.'),
+    asset('acquisition','Asset Acquisition & Projects',PackageCheck,'Acquisition, CAPEX projects and handover from Procurement.'),
+    asset('commissioning','Installation & Commissioning',FileCheck,'Acceptance, commissioning and readiness for use.'),
+    asset('register','Asset Register',Boxes,'Existing asset master, technical records and hierarchy.','assets'),
+    asset('catalog','Asset Catalog',BookOpen,'Existing classification and asset reference data.','asset_dictionary'),
+    asset('approvals','Awaiting Approval',ClipboardCheck,'Existing asset approval queue.','asset_approvals','AST.approve'),
+    asset('custody','Asset Assignment & Custody',ShieldCheck,'Responsibility, location and custody of assets.'),
+    asset('condition','Asset Condition Assessment',ClipboardCheck,'Condition, criticality, inspection and remaining life.'),
+    asset('performance','Asset Performance & Reliability',Gauge,'Performance and maintenance interfaces; Maintenance Management owns work execution.'),
+    asset('maintenance','Asset Care & Maintenance',Wrench,'Lifecycle interface to Maintenance Management, without duplicating work orders.'),
+    asset('verification','Asset Verification & Audit',FileText,'Physical verification and asset register reconciliation.'),
+    asset('transfers','Asset Transfers & Movements',ArrowRightLeft,'Internal relocation, custody and inter-entity transfer.'),
+    asset('improvement','Asset Modification & Life Extension',Wrench,'Upgrades, refurbishment and changes to useful life.'),
+    asset('valuation','Asset Valuation',Calculator,'Market value, selling costs and valuation evidence; financial assessment belongs to Finance.'),
+    asset('impairment','Impairment Assessment',TrendingDown,'Identify impairment indicators and refer assessments to Finance.'),
+    asset('revaluation','Asset Revaluation Review',ChartLine,'Valuation evidence and coordination with Finance.'),
+    asset('held_for_sale','Assets Held for Sale',Tag,'Proposed classification and sale readiness, subject to Finance review.'),
+    asset('decommissioning','Decommissioning',ShieldCheck,'Safe withdrawal, isolation and decommissioning planning.'),
+    asset('disposal','Asset Disposal & Retirement',Archive,'Sale, scrap, retirement and closure; existing register disposal process remains unchanged.'),
+    asset('history','Asset Lifecycle History',BookOpen,'Lifecycle events, records and audit history.'),
+    asset('setup','Asset Management Setup',Settings,'Future policies, permissions and workflow configuration.'),
+];
+
+/** Any Asset Management submodule (planned workspace or existing register screen) the user may open. */
 export function canOpenAssetSubmodule(path: string, permissions: string[]) {
-    return ASSET_LIFECYCLE_SUBMODULES.some(item => item.path === path) &&
-        (hasPerm(permissions,'AST.view') || (path === 'asset_register_operate' && hasPerm(permissions,'AST.approve')));
+    const item = ASSET_SUBMODULES.find(entry => entry.path === path);
+    return !!item && hasPerm(permissions,item.permission);
+}
+
+/** Planned lifecycle workspaces rendered by this component (not the existing register screens). */
+export function isAssetWorkspace(path: string) {
+    return ASSET_SUBMODULES.some(entry => entry.path === path && !entry.existing);
 }
 
 export function canOpenExistingAssetRoute(path: string, permissions: string[]) {
-    return (path === 'assets' || path === 'asset_dictionary') ? hasPerm(permissions,'AST.view') :
-        path === 'asset_approvals' && hasPerm(permissions,'AST.approve');
+    const item = ASSET_SUBMODULES.find(entry => entry.path === path && entry.existing);
+    return !!item && hasPerm(permissions,item.permission);
 }
 
+// Retired grouping submodules. Old favourites and links are forwarded to the new submodule.
+const RETIRED_GROUPS: Record<string, string[]> = {
+    asset_lifecycle: ASSET_SUBMODULES.map(entry => entry.key),
+    asset_plan_acquire: ['dashboard','planning','acquisition','commissioning'],
+    asset_register_operate: ['register','catalog','approvals','custody','condition','performance','maintenance','verification','transfers','improvement'],
+    asset_value_review: ['valuation','impairment','revaluation'],
+    asset_retire_dispose: ['held_for_sale','decommissioning','disposal'],
+    asset_governance: ['history','setup'],
+};
 
-// Navigation only: the existing asset register remains the master record.
-// No lifecycle state, financial journal, approval or valuation is created here.
-const assetGroups: Group[] = [
-    { title: '01 · Plan & acquire', entries: [
-        { key:'dashboard', label:'Asset Lifecycle Dashboard', Icon:LayoutDashboard, note:'Portfolio and lifecycle visibility.' },
-        { key:'planning', label:'Asset Strategy & Planning', Icon:ClipboardList, note:'Asset needs, investment planning and replacement strategy.' },
-        { key:'acquisition', label:'Asset Acquisition & Projects', Icon:PackageCheck, note:'Acquisition, CAPEX projects and handover from Procurement.' },
-        { key:'commissioning', label:'Installation & Commissioning', Icon:FileCheck, note:'Acceptance, commissioning and readiness for use.' },
-    ]},
-    { title: '02 · Register & operate', entries: [
-        { key:'register', label:'Asset Register', Icon:Boxes, note:'Existing asset master, technical records and hierarchy.', route:'assets', permission:'AST.view' },
-        { key:'catalog', label:'Asset Catalog', Icon:BookOpen, note:'Existing classification and asset reference data.', route:'asset_dictionary', permission:'AST.view' },
-        { key:'approvals', label:'Awaiting Approval', Icon:ClipboardCheck, note:'Existing asset approval queue.', route:'asset_approvals', permission:'AST.approve' },
-        { key:'custody', label:'Asset Assignment & Custody', Icon:ShieldCheck, note:'Responsibility, location and custody of assets.' },
-        { key:'condition', label:'Asset Condition Assessment', Icon:ClipboardCheck, note:'Condition, criticality, inspection and remaining life.' },
-        { key:'performance', label:'Asset Performance & Reliability', Icon:Gauge, note:'Performance and maintenance interfaces; Maintenance Management owns work execution.' },
-        { key:'maintenance', label:'Asset Care & Maintenance', Icon:Wrench, note:'Lifecycle interface to Maintenance Management, without duplicating work orders.' },
-        { key:'verification', label:'Asset Verification & Audit', Icon:FileText, note:'Physical verification and asset register reconciliation.' },
-        { key:'transfers', label:'Asset Transfers & Movements', Icon:ArrowRightLeft, note:'Internal relocation, custody and inter-entity transfer.' },
-        { key:'improvement', label:'Asset Modification & Life Extension', Icon:Wrench, note:'Upgrades, refurbishment and changes to useful life.' },
-    ]},
-    { title: '03 · Value & review', entries: [
-        { key:'valuation', label:'Asset Valuation', Icon:Calculator, note:'Market value, selling costs and valuation evidence; financial assessment belongs to Finance.' },
-        { key:'impairment', label:'Impairment Assessment', Icon:TrendingDown, note:'Identify impairment indicators and refer assessments to Finance.' },
-        { key:'revaluation', label:'Asset Revaluation Review', Icon:ChartLine, note:'Valuation evidence and coordination with Finance.' },
-    ]},
-    { title: '04 · Retire & dispose', entries: [
-        { key:'held_for_sale', label:'Assets Held for Sale', Icon:Tag, note:'Proposed classification and sale readiness, subject to Finance review.' },
-        { key:'decommissioning', label:'Decommissioning', Icon:ShieldCheck, note:'Safe withdrawal, isolation and decommissioning planning.' },
-        { key:'disposal', label:'Asset Disposal & Retirement', Icon:Archive, note:'Sale, scrap, retirement and closure; existing register disposal process remains unchanged.' },
-    ]},
-    { title: '05 · Governance', entries: [
-        { key:'history', label:'Asset Lifecycle History', Icon:BookOpen, note:'Lifecycle events, records and audit history.' },
-        { key:'setup', label:'Asset Management Setup', Icon:Settings, note:'Future policies, permissions and workflow configuration.' },
-    ]},
-];
+export function isRetiredAssetPath(path: string) {
+    return Object.prototype.hasOwnProperty.call(RETIRED_GROUPS,path);
+}
+
+/** Where an old grouped link should land; undefined when the user may open none of it. */
+export function retiredAssetTarget(path: string, selected: string | undefined, permissions: string[]) {
+    const keys = RETIRED_GROUPS[path];
+    if (!keys) return undefined;
+    const allowed = ASSET_SUBMODULES.filter(entry => keys.includes(entry.key) && hasPerm(permissions,entry.permission));
+    return (allowed.find(entry => entry.key === selected) || allowed[0])?.path;
+}
+
+type Base = 'organization_home' | 'organization_admin';
+
+function RetiredAssetRedirect({ path, selected, permissions, base }: { path: string; selected?: string; permissions: string[]; base: Base }) {
+    const target = retiredAssetTarget(path,selected,permissions);
+    useEffect(() => {
+        if (target) window.location.replace('#'+base+'/'+target);
+    },[base,target]);
+    return target ? null : <p className='text-sm text-soft'>Workspace not available.</p>;
+}
+
+function AssetWorkspace({ path, permissions }: { path: string; permissions: string[] }) {
+    const entry = ASSET_SUBMODULES.find(item => item.path === path && !item.existing);
+    if (!entry || !hasPerm(permissions,entry.permission)) return <p className='text-sm text-soft'>Workspace not available.</p>;
+    return <div className='space-y-3 text-ink'>
+        <SubmoduleHeader title={entry.label} Icon={entry.Icon} items={[]} onSelect={() => undefined} contextKey={entry.path}/>
+        <section className='space-y-2'>
+            <p className='text-sm text-soft'>{entry.note}</p>
+            <p className='text-xs text-muted'>Planned workspace. Detailed functionality is not yet enabled.</p>
+        </section>
+    </div>;
+}
 
 const financeGroups: Group[] = [
     { title:'01 · Recognize & account', entries:[
@@ -85,53 +122,12 @@ const financeGroups: Group[] = [
     ]},
 ];
 
-type Base = 'organization_home' | 'organization_admin';
-
-function permittedAssetSections(permissions: string[]) {
-    return assetGroups.map((group,index) => ({
-        ...group, ...ASSET_LIFECYCLE_SUBMODULES[index],
-        entries: group.entries.filter(entry => hasPerm(permissions,entry.permission || 'AST.view')),
-    })).filter(group => canOpenAssetSubmodule(group.path,permissions) && group.entries.length);
-}
-
-type AssetSection = ReturnType<typeof permittedAssetSections>[number];
-
-function AssetSubmoduleMenu({ section, current, base }: { section: AssetSection; current?: string; base: Base }) {
-    return <SubmoduleHeader title={section.label} Icon={section.Icon} items={section.entries} current={current} contextKey={section.path} onSelect={key=>{
-        const item=section.entries.find(entry=>entry.key===key);
-        if(item) navigate(base+'/'+(item.route || section.path+'/'+item.key));
-    }}/>
-}
-
-export function AssetRegisterMenuBack({ base = 'organization_home', permissions, current }: { base?: Base; permissions: string[]; current: 'register' | 'catalog' | 'approvals' }) {
-    const section = permittedAssetSections(permissions).find(group => group.path === 'asset_register_operate');
-    return section ? <AssetSubmoduleMenu section={section} base={base} current={current}/> : null;
-}
-
-function AssetSubmoduleWorkspace({ selected, submodule, permissions, base }: { selected?: string; submodule?: string; permissions: string[]; base: Base }) {
-    const sections = permittedAssetSections(permissions);
-    const section = sections.find(group => group.path === submodule || (!submodule && !!selected && group.entries.some(item => item.key === selected))) || (!submodule ? sections[0] : undefined);
-    const entry = section?.entries.find(item => item.key === selected);
-    useEffect(() => {
-        if (!submodule && section) navigate(base+'/'+(entry?.route || section.path+(entry?'/'+entry.key:'')));
-    },[base,submodule,section?.path,entry?.key,entry?.route]);
-    if (!section) return <p className='text-sm text-soft'>Workspace not available.</p>;
-    if (!submodule) return null;
-    const Icon = entry?.Icon;
-    return <div className='space-y-3 text-ink'>
-        <AssetSubmoduleMenu section={section} current={entry?.key} base={base}/>
-        {selected && entry && !entry.route ? <section className='space-y-2'>
-            <h2 className='flex items-center gap-2 text-base font-semibold'>{Icon && <Icon className='h-5 w-5 text-brand'/>}{entry.label}</h2>
-            <p className='text-sm text-soft'>{entry.note}</p>
-            <p className='text-xs text-muted'>Planned workspace. Detailed functionality is not yet enabled.</p>
-        </section> : selected ? <p className='text-sm text-soft'>Workspace not available. Select an option from the menu.</p> : null}
-    </div>;
-}
-
 export default function AssetLifecycleFoundation({ mode, selected, submodule, permissions, base = 'organization_home' }: {
     mode: 'asset' | 'finance'; selected?: string; submodule?: string; permissions: string[]; base?: Base;
 }) {
-    if (mode === 'asset') return <AssetSubmoduleWorkspace selected={selected} submodule={submodule} permissions={permissions} base={base}/>;
+    if (mode === 'asset') return submodule && isRetiredAssetPath(submodule)
+        ? <RetiredAssetRedirect path={submodule} selected={selected} permissions={permissions} base={base}/>
+        : <AssetWorkspace path={submodule || ''} permissions={permissions}/>;
     const root = 'fin_assets';
     const title = 'Fixed Asset Accounting';
     const entry = financeGroups.flatMap(group=>group.entries).find(item=>item.key===selected);

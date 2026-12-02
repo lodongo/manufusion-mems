@@ -14,7 +14,7 @@ import type { OrgContextData } from './types';
 
 // Module screens load on demand so the first page opens quickly on mobile networks.
 const AssetRegister = lazy(() => import('./AssetRegister'));
-import AssetLifecycleFoundation, { ASSET_LIFECYCLE_SUBMODULES, AssetRegisterMenuBack, canOpenAssetSubmodule, canOpenExistingAssetRoute } from './AssetLifecycleFoundation';
+import AssetLifecycleFoundation, { ASSET_SUBMODULES, canOpenAssetSubmodule, isAssetWorkspace, isRetiredAssetPath } from './AssetLifecycleFoundation';
 const MaterialWorkflow = lazy(() => import('./MaterialWorkflow'));
 const TransactionGovernance = lazy(() => import('./TransactionGovernance'));
 const TransactionBlueprints = lazy(() => import('./TransactionBlueprints'));
@@ -75,7 +75,7 @@ const MENU: Array<{ title: string; items: MenuItem[] }> = [
     },
     {
         title: 'Asset Management (AST)',
-        items: ASSET_LIFECYCLE_SUBMODULES.map(({path,label,Icon,permission}) => ({
+        items: ASSET_SUBMODULES.map(({path,label,Icon,permission}) => ({
             key:path,label,Icon,perm:permission,module:'AST',
         })),
     },
@@ -238,9 +238,8 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
     const allowedSetup = new Set(['structure', 'positions', 'profile', 'my_setup', 'keep_alive', 'activity', 'security_docs']);
     const groups: NavGroup[] = MENU.map((g) => ({ title: g.title, items: g.items.filter((m) => (!basicsOnly || allowedSetup.has(m.key)) && (m.module === 'AST' ? canOpenAssetSubmodule(m.key,data.permissions) : (!m.perm || (m.perm.endsWith('.') ? data.permissions.some((p) => p === '*' || p.startsWith(m.perm as string)) : hasPerm(data.permissions, m.perm)))) && (!m.module || enabledCodes.has(m.module))) }));
     const items = groups.flatMap((g) => g.items);
-    const legacyAssetAccess = !basicsOnly && enabledCodes.has('AST') && canOpenExistingAssetRoute(section,data.permissions);
-    const legacyLifecycleAccess = !basicsOnly && enabledCodes.has('AST') && section==='asset_lifecycle' && (hasPerm(data.permissions,'AST.view') || hasPerm(data.permissions,'AST.approve'));
-    const active = items.some((m) => m.key === section) || legacyAssetAccess || legacyLifecycleAccess ? section : '';
+    const retiredAssetAccess = !basicsOnly && enabledCodes.has('AST') && isRetiredAssetPath(section);
+    const active = items.some((m) => m.key === section) || retiredAssetAccess ? section : '';
     const canDesign = hasPerm(data.permissions, 'ADM.structure');
 
     let content;
@@ -263,22 +262,14 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
         case 'subscription':
             content = <OrgSubscription />;
             break;
-        case 'asset_plan_acquire':
-        case 'asset_register_operate':
-        case 'asset_value_review':
-        case 'asset_retire_dispose':
-        case 'asset_governance':
-        case 'asset_lifecycle':
-            content = <AssetLifecycleFoundation mode='asset' submodule={active==='asset_lifecycle'?undefined:active} selected={id} permissions={data.permissions} base='organization_admin' />;
-            break;
         case 'assets':
-            content = <><AssetRegisterMenuBack base='organization_admin' permissions={data.permissions} current='register'/><AssetRegister view='register' id={id} /></>;
+            content = <AssetRegister view='register' id={id} />;
             break;
         case 'asset_approvals':
-            content = <><AssetRegisterMenuBack base='organization_admin' permissions={data.permissions} current='approvals'/><AssetRegister view='approvals' id={id} /></>;
+            content = <AssetRegister view='approvals' id={id} />;
             break;
         case 'asset_dictionary':
-            content = <><AssetRegisterMenuBack base='organization_admin' permissions={data.permissions} current='catalog'/><AssetRegister view='dictionary' /></>;
+            content = <AssetRegister view='dictionary' />;
             break;
         case 'mfg_foundation':
             content = <ProductionFoundation module='MFG' permissions={data.permissions} />;
@@ -409,6 +400,9 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
         default:
             content = <OrgOverview ctx={data} hasBranding={!!session.organization?.branding?.preset && !!session.organization?.branding?.displayName} />;
     }
+    if (isAssetWorkspace(active) || (retiredAssetAccess && active === section)) {
+        content = <AssetLifecycleFoundation mode='asset' submodule={active} selected={id} permissions={data.permissions} base='organization_admin' />;
+    }
 
     if (basicsOnly && section && !allowedSetup.has(section)) {
         content = <SetupGuide progress={setup.data!} />;
@@ -421,7 +415,7 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
                 <OrgBrandMark branding={session.organization?.branding} fallbackName={data.organization.name} />
                 <UserChip session={session} roleLabel={data.roleName || ROLE_LABELS[data.role]} onClick={() => go('profile')} />
             </div>
-            <SideNav groups={groups} active={legacyAssetAccess?'asset_register_operate':active} onSelect={go} />
+            <SideNav groups={groups} active={active} onSelect={go} />
             <div className='space-y-0.5 border-t border-slate-800 p-2'>
                 <button onClick={() => navigate('organization_home')} className='flex h-11 w-full items-center gap-3 rounded-lg px-3 text-sm text-slate-300 active:bg-slate-800'>
                     <Home className='h-[18px] w-[18px]' />
