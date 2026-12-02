@@ -1,5 +1,5 @@
-import {Fragment,useMemo,useState,type ReactElement} from 'react';
-import {ChevronDown,ChevronRight,Save,Wand2,FileText,Check} from 'lucide-react';
+import {Fragment,useEffect,useMemo,useState,type ReactElement} from 'react';
+import {ChevronDown,ChevronRight,Save,Wand2,FileText,Check,Maximize2,Minimize2} from 'lucide-react';
 import {Alert} from '../components/ui';
 import {Button} from '../admin/kit';
 import {fmt} from './finKit';
@@ -24,6 +24,9 @@ const sourceNames:Record<string,string>={cc_budget:'Approved for budgeting at co
 const levelNames=['Category','Sub-category','Family'];
 const MODE_KEY='mems.fin.budgetGrid.mode';
 const readMode=():Mode=>{try{return localStorage.getItem(MODE_KEY)==='gl'?'gl':'period'}catch{return 'period'}};
+const FULL_KEY='mems.fin.budgetGrid.fullscreen';
+/** Budgeting opens in full screen by default; the choice is remembered per browser. */
+const readFull=()=>{try{return localStorage.getItem(FULL_KEY)!=='off'}catch{return true}};
 /** Exact minor → decimal string, no floating point. */
 export function decimalOf(minor:number,digits:number){
  const neg=minor<0,s=String(Math.abs(minor)).padStart(digits+1,'0');
@@ -69,6 +72,11 @@ export function BudgetGridView({data,ccLabel,onSave,onReload,onOpenWorksheet}:{d
  const [edits,setEdits]=useState<Record<string,Record<number,string>>>({});
  const [annual,setAnnual]=useState<Record<string,string>>({}),[spread,setSpread]=useState<Record<string,Spread>>({});
  const [depth,setDepth]=useState(3),[open,setOpen]=useState<Record<string,boolean>>({});
+ const [full,setFullState]=useState(readFull);
+ const setFull=(v:boolean)=>{setFullState(v);try{localStorage.setItem(FULL_KEY,v?'on':'off')}catch{/* preference only */}};
+ // Full screen: Escape exits; the page behind does not scroll.
+ useEffect(()=>{if(!full)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setFull(false)};const prev=document.body.style.overflow;document.body.style.overflow='hidden';window.addEventListener('keydown',key);return()=>{window.removeEventListener('keydown',key);document.body.style.overflow=prev}},[full]);
+ const openWorksheet=(gl:string)=>{setFull(false);onOpenWorksheet(gl)};
  const [busy,setBusy]=useState<Record<string,boolean>>({}),[errors,setErrors]=useState<Record<string,string>>({}),[notice,setNotice]=useState('');
  const tree=useMemo(()=>buildTree(rows),[rows]);
  const savedMinor=(r:GridRow,no:number)=>r.budget?.find(x=>x.no===no)?.amountMinor??0;
@@ -116,7 +124,7 @@ export function BudgetGridView({data,ccLabel,onSave,onReload,onOpenWorksheet}:{d
 
  // Layout: the grid is its own scroll region in both directions; header rows, GL column and total row stay frozen.
  const td='border-b border-line px-2 py-1.5 text-right tabular-nums whitespace-nowrap';
- const nameCol='sticky left-0 border-b border-r border-line text-left w-[11rem] min-w-[11rem] max-w-[11rem] sm:w-[18rem] sm:min-w-[18rem] sm:max-w-[18rem]';
+ const nameCol='sticky left-0 border-b border-r border-line text-left align-top w-[12.5rem] min-w-[12.5rem] max-w-[12.5rem] sm:w-[22rem] sm:min-w-[22rem] sm:max-w-[22rem]';
  const headCell='sticky z-20 bg-page text-ink border-b border-line';
  const inputCls=(ok:boolean)=>`h-9 w-full min-w-[6.5rem] rounded-lg border bg-page px-2 text-right tabular-nums text-ink disabled:opacity-60 ${ok?'border-line':'border-danger'}`;
  const glMode=mode==='gl';
@@ -125,14 +133,14 @@ export function BudgetGridView({data,ccLabel,onSave,onReload,onOpenWorksheet}:{d
  const periodCells=(t:{sug:number[];bud:number[]})=>periods.map((p,i)=><Fragment key={p.no}><td className={td+' text-muted'}>{money(t.sug[i])}</td><td className={td+' border-r'}>{money(t.bud[i])}</td></Fragment>);
 
  const renderNode=(n:Node):ReactElement=>{
-  const rs=leaves(n),t=totals(rs),openNow=isOpen(n),pad=['pl-1','pl-3 sm:pl-5','pl-5 sm:pl-9'][n.level];
+  const rs=leaves(n),t=totals(rs),openNow=isOpen(n),pad=['pl-1','pl-2 sm:pl-4','pl-4 sm:pl-8'][n.level];
   const bg=n.level===0?'bg-page font-bold':n.level===1?'bg-page font-semibold':'bg-panel font-semibold';
   return <Fragment key={n.id}>
    <tr className={bg+(n.level===0?' [&>*]:border-t-2 [&>*]:border-t-line':'')}>
     <th scope='row' className={`${nameCol} z-10 ${bg} ${pad} py-1 pr-2`}>
-     <button type='button' className='flex min-h-9 w-full items-center gap-1.5 rounded-lg text-left' aria-expanded={openNow} onClick={()=>setOpen(o=>({...o,[n.id]:!openNow}))}>
-      {openNow?<ChevronDown className='h-4 w-4 shrink-0' aria-hidden='true'/>:<ChevronRight className='h-4 w-4 shrink-0' aria-hidden='true'/>}
-      <span className='hidden w-14 shrink-0 text-xs text-muted sm:inline'>{n.code}</span><span className='truncate'>{n.name}</span><span className='sr-only'>{levelNames[n.level]} {n.code}</span>
+     <button type='button' className='flex min-h-9 w-full items-start gap-1.5 rounded-lg text-left' aria-expanded={openNow} onClick={()=>setOpen(o=>({...o,[n.id]:!openNow}))}>
+      {openNow?<ChevronDown className='mt-0.5 h-4 w-4 shrink-0' aria-hidden='true'/>:<ChevronRight className='mt-0.5 h-4 w-4 shrink-0' aria-hidden='true'/>}
+      <span className='flex min-w-0 flex-col sm:flex-row sm:gap-2'><span className='text-xs font-normal text-muted sm:w-16 sm:shrink-0'>{n.code}</span><span className='whitespace-normal break-words'>{n.name}</span></span><span className='sr-only'>{levelNames[n.level]}</span>
      </button>
     </th>
     {glMode?<>{totalCells(sum(t.sug),sum(t.bud))}<td className={td}/>{periodCells(t)}</>:<>{periodCells(t)}{totalCells(sum(t.sug),sum(t.bud))}</>}
@@ -147,9 +155,9 @@ export function BudgetGridView({data,ccLabel,onSave,onReload,onOpenWorksheet}:{d
   const annualOk=annual[r.code]===undefined||minorOf(annual[r.code],digits)!==null;
   return <Fragment key={r.code}>
    <tr className='bg-panel'>
-    <th scope='row' className={`${nameCol} z-10 bg-panel py-1 pl-7 pr-2 font-normal sm:pl-14`}>
-     <button type='button' className='flex min-h-9 w-full items-center gap-1.5 rounded-lg text-left hover:underline' onClick={()=>onOpenWorksheet(r.code)} title={r.code+' · '+r.name+' — open GL worksheet'}>
-      <span className='w-12 shrink-0 text-xs text-muted sm:w-14'>{r.code}</span><span className='truncate'>{r.name}</span>
+    <th scope='row' className={`${nameCol} z-10 bg-panel py-1 pl-6 pr-2 font-normal sm:pl-12`}>
+     <button type='button' className='flex min-h-9 w-full flex-col rounded-lg text-left hover:underline sm:flex-row sm:items-start sm:gap-2' onClick={()=>openWorksheet(r.code)} title='Open GL worksheet'>
+      <span className='text-xs text-muted sm:w-16 sm:shrink-0 sm:pt-0.5'>{r.code}</span><span className='whitespace-normal break-words'>{r.name}</span>
      </button>
     </th>
     {glMode?<>
@@ -180,29 +188,33 @@ export function BudgetGridView({data,ccLabel,onSave,onReload,onOpenWorksheet}:{d
  const footPeriods=periods.map((p,i)=><Fragment key={p.no}><td className={footCell+' text-muted'}>{money(all.sug[i])}</td><td className={footCell+' border-r'}>{money(all.bud[i])}</td></Fragment>);
  const footTotals=<><td className={footCell+' text-muted'}>{money(allS)}</td><td className={footCell}>{money(allB)}</td><td className={footCell+' border-r'}>{allV.pct}</td></>;
 
- return <div className='min-w-0 max-w-full space-y-3'>
+ const custom=Object.keys(open).length>0;
+ const depthSelect=<label className='flex items-center gap-1.5 text-sm'><span className='hidden text-muted sm:inline'>Show</span><select aria-label='Show rows down to' value={custom?'custom':String(depth)} onChange={e=>{if(e.target.value!=='custom'){setDepth(Number(e.target.value));setOpen({})}}} className='h-10 rounded-lg border border-line bg-panel px-2 text-sm text-ink'>{['Categories','Sub-categories','Families','GL accounts'].map((l,i)=><option key={l} value={i}>{l}</option>)}{custom&&<option value='custom'>As expanded</option>}</select></label>;
+ const modeSwitch=<div className='inline-flex rounded-xl border border-line bg-page p-1' role='radiogroup' aria-label='Budget by'>
+  {([['period','period'],['gl','GL account']] as [Mode,string][]).map(([m,l])=><button key={m} type='button' role='radio' aria-checked={mode===m} aria-label={'By '+l} onClick={()=>setMode(m)} className={`min-h-9 whitespace-nowrap rounded-lg px-2.5 text-sm font-semibold ${mode===m?'bg-brand text-onbrand':'text-ink'}`}><span className='hidden sm:inline'>By </span>{m==='period'?'Period':'GL account'}</button>)}
+ </div>;
+ const saveButton=data.canEdit&&<Button className='h-10 px-3' disabled={!dirtyRows.length||dirtyRows.some(invalid)} onClick={()=>void saveAll()}><Save className='h-4 w-4' aria-hidden='true'/>Save ({dirtyRows.length})</Button>;
+ const fullButton=<Button variant='secondary' className='h-10 px-3' onClick={()=>setFull(!full)} aria-pressed={full} aria-label={full?'Exit full screen':'Full screen'} title={full?'Exit full screen (Esc)':'Full screen'}>{full?<Minimize2 className='h-4 w-4' aria-hidden='true'/>:<Maximize2 className='h-4 w-4' aria-hidden='true'/>}<span className='hidden sm:inline'>{full?'Exit full screen':'Full screen'}</span></Button>;
+ return <div className={full?'fixed inset-0 !m-0 z-[35] flex flex-col gap-2 bg-page p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-3':'min-w-0 max-w-full space-y-3'} role={full?'dialog':undefined} aria-modal={full||undefined} aria-label={full?'Budget grid, full screen':undefined} data-testid='budget-grid-root'>
+  {full?<div className='flex shrink-0 flex-col gap-2 lg:flex-row lg:items-center'>
+   <div className='flex min-w-0 items-start gap-2 lg:flex-1'>
+    <div className='min-w-0 flex-1'><p className='text-sm font-bold leading-tight'>{ccLabel}</p><p className='text-xs text-muted'>Budget {money(allB)} · suggested {money(allS)} · {allV.pct} · {savedCount(rows)}/{rows.length} saved</p></div>
+    <div className='flex shrink-0 gap-2 lg:hidden'>{saveButton}{fullButton}</div>
+   </div>
+   <div className='flex flex-wrap items-center gap-2'>{modeSwitch}{depthSelect}<span className='hidden gap-2 lg:flex'>{saveButton}{fullButton}</span></div>
+  </div>:<>
   <div className='grid grid-cols-2 gap-2 xl:grid-cols-4'>
    {[['Suggested · FY ('+data.currency+')',money(allS)],['Budget · FY ('+data.currency+')',money(allB)],['Budget vs suggested',allV.pct+(allV.amt?' ('+allV.amt+')':'')],['GL worksheets saved',savedCount(rows)+' of '+rows.length]].map(([l,v])=><div key={l} className='min-w-0 rounded-xl border border-line bg-panel p-3'><p className='text-xs text-muted'>{l}</p><p className='break-all text-base font-bold tabular-nums sm:text-lg'>{v}</p></div>)}
   </div>
   <p className='text-sm'><strong>Suggested from reference year:</strong> {cutoffSummary(data.cutoff,data.base)}. <span className='text-muted'>Change it under Budget setup.</span></p>
-  <div className='flex flex-wrap items-center gap-2'>
-   <div className='inline-flex rounded-xl border border-line bg-page p-1' role='radiogroup' aria-label='Budget by'>
-    {([['period','By period'],['gl','By GL account']] as [Mode,string][]).map(([m,l])=><button key={m} type='button' role='radio' aria-checked={mode===m} onClick={()=>setMode(m)} className={`min-h-10 rounded-lg px-3 text-sm font-semibold ${mode===m?'bg-brand text-onbrand':'text-ink'}`}>{l}</button>)}
-   </div>
-   <span className='text-xs text-muted'>{glMode?'One annual budget per GL, spread over the periods like the suggested figures or evenly.':'Enter the budget for each period of each GL.'}</span>
-  </div>
-  <div className='flex flex-wrap items-center justify-between gap-2'>
-   <div className='flex flex-wrap items-center gap-1.5' role='group' aria-label='Show rows down to'>
-    <span className='text-sm text-muted'>Show down to</span>
-    {['Categories','Sub-categories','Families','GL accounts'].map((l,i)=>{const on=depth===i&&!Object.keys(open).length;return <button key={l} type='button' aria-pressed={on} onClick={()=>{setDepth(i);setOpen({})}} className={`min-h-9 rounded-full border px-3 text-sm ${on?'border-brand bg-brand text-onbrand':'border-line bg-panel text-ink'}`}>{l}</button>})}
-   </div>
-   {data.canEdit&&<Button disabled={!dirtyRows.length||dirtyRows.some(invalid)} onClick={()=>void saveAll()}><Save className='h-4 w-4' aria-hidden='true'/>Save changed ({dirtyRows.length})</Button>}
-  </div>
+  <div className='flex flex-wrap items-center gap-2'>{modeSwitch}{depthSelect}{saveButton}{fullButton}</div>
+  <p className='text-xs text-muted'>{glMode?'One annual budget per GL, spread over the periods like the suggested figures or evenly.':'Enter the budget for each period of each GL.'}</p>
+  </>}
   {!data.canEdit&&<Alert tone='info'>View only. Only the cost center owner or a scoped Finance setup manager can edit these budgets.</Alert>}
   {notice&&<Alert tone='success'>{notice}</Alert>}
   {!rows.length?<Alert tone='warn'>No GL accounts are approved for budgeting on this cost center. Review GL adoption.</Alert>:
   <div role='region' aria-label={'Budget grid for '+ccLabel} tabIndex={0} data-testid='budget-grid-scroll'
-   className='relative w-full max-w-full overflow-auto overscroll-contain rounded-xl border border-line bg-panel [touch-action:pan-x_pan-y]' style={{maxHeight:'min(70dvh,44rem)'}}>
+   className={`relative w-full max-w-full overflow-auto overscroll-contain rounded-xl border border-line bg-panel [touch-action:pan-x_pan-y] ${full?'min-h-0 flex-1':''}`} style={full?undefined:{maxHeight:'min(70dvh,44rem)'}}>
    <table className='w-max border-separate border-spacing-0 text-sm' aria-label={'Budget by '+(glMode?'GL account':'period')+' for '+ccLabel}>
     <thead>
      <tr>
@@ -222,7 +234,7 @@ export function BudgetGridView({data,ccLabel,onSave,onReload,onOpenWorksheet}:{d
     </tfoot>
    </table>
   </div>}
-  <p className='text-xs text-muted'>{sourceNames[data.planning.source]||data.planning.source} · {rows.length} GL accounts. Scroll the grid sideways and down; the GL column, headings and totals stay in place. Budget is entered only on GL rows; families, sub-categories and categories are subtotals. Saving records the period amounts as the GL's budget phasing. Suggested figures are reference only: RE periods come from each GL worksheet's documented estimates. Drafts do not authorize expenditure.</p>
-  <Button variant='secondary' onClick={onReload}><FileText className='h-4 w-4' aria-hidden='true'/>Reload from server</Button>
+  {!full&&<><p className='text-xs text-muted'>{sourceNames[data.planning.source]||data.planning.source} · {rows.length} GL accounts. Scroll the grid sideways and down; the GL column, headings and totals stay in place. Budget is entered only on GL rows; families, sub-categories and categories are subtotals. Saving records the period amounts as the GL's budget phasing. Suggested figures are reference only: RE periods come from each GL worksheet's documented estimates. Drafts do not authorize expenditure.</p>
+  <Button variant='secondary' onClick={onReload}><FileText className='h-4 w-4' aria-hidden='true'/>Reload from server</Button></>}
  </div>;
 }

@@ -9,6 +9,16 @@ try{
   await ctx.addInitScript(()=>localStorage.setItem('mems.fin.rail','collapsed'));const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:4173/tests/browser/interface-fixture.html?theme='+theme+'&pilot=budget');
   const grid=page.getByTestId('budget-grid-scroll');await grid.waitFor();
+  // Opens in full screen: covers the viewport; long GL names wrap instead of being cut off.
+  const root=await page.getByTestId('budget-grid-root').boundingBox();
+  assert.ok(root.x<=1&&root.y<=1&&root.width>=width-1,'full screen '+JSON.stringify(root));
+  const longName=page.getByText('Repairs and maintenance – plant machinery and mechanical equipment (fictional)',{exact:true});
+  const fits=await longName.evaluate(el=>({sw:el.scrollWidth,cw:el.clientWidth,ws:getComputedStyle(el).whiteSpace,to:getComputedStyle(el).textOverflow}));
+  assert.ok(fits.sw<=fits.cw+1&&fits.ws==='normal'&&fits.to!=='ellipsis','GL name shown in full '+JSON.stringify(fits));
+  await page.keyboard.press('Escape');
+  assert.equal(await page.getByRole('dialog',{name:'Budget grid, full screen'}).count(),0,'Escape leaves full screen');
+  await page.getByRole('button',{name:'Full screen'}).click();
+  await page.getByRole('dialog',{name:'Budget grid, full screen'}).waitFor();
   const m=await grid.evaluate(el=>({cw:el.clientWidth,sw:el.scrollWidth,ch:el.clientHeight,sh:el.scrollHeight}));
   assert.ok(m.sw>m.cw+200,'grid wider than viewport '+JSON.stringify(m));
   const nameBefore=await page.locator('tbody th').first().boundingBox();
