@@ -184,6 +184,7 @@ import { moduleDefaultRoutes, pendingDefaultKeys, seedModuleMetadata } from './m
 import { subscriptionRoutes } from './subscriptions';
 import { billingRoutes } from './billing';
 import { assetRoutes } from './assets';
+import { astLifecycleRoutes, AST_PROTECTED_METADATA } from './astLifecycle';
 import {skillRoutes} from './skills';
 import { procurementRoutes } from './procurement';
 import { supplierRelationshipRoutes } from './supplierRelationshipTemplate';
@@ -1252,6 +1253,7 @@ export const handler = router(recordWiredRoutes({
             const raw = (isObj(ctx.body.list) ? ctx.body.list : {}) as Record<string, unknown>;
             const key = str(raw.key).trim();
             if(code==='SAF'&&['hazards','hazardousEnergy','externalEnergySources','mitigationHierarchy','hazardMitigations','injuryNatures','safetyDevices'].includes(key))throw new HttpError(400,'This unified safety master is maintained through controlled catalogue updates and shared color configuration.');
+            if (code === 'AST' && AST_PROTECTED_METADATA.includes(key)) throw new HttpError(400, 'Asset lifecycle lists are maintained under Modules › AST › Lifecycle & ISO 55000.');
             if (!/^[a-z][a-zA-Z0-9_]{1,39}$/.test(key)) throw new HttpError(400, 'The list key must start with a lower-case letter and use letters, numbers or underscores (2 to 40).');
             const title = text(raw, 'title', 2, 60, 'Enter a list title (2 to 60 characters).');
             const description = text(raw, 'description', 0, 300, 'Description can be up to 300 characters.');
@@ -1329,6 +1331,7 @@ export const handler = router(recordWiredRoutes({
             const key = str(ctx.body.key);
             if(code==='SAF'&&['hazards','hazardousEnergy','externalEnergySources','statutoryInspections','mitigationHierarchy','hazardMitigations','injuryNatures','safetyDevices'].includes(key))throw new HttpError(400,'The controlled shared safety catalogue cannot be deleted. Use adoption instead.');
             if (!/^[A-Z]{3}$/.test(code) || !/^[a-z][a-zA-Z0-9_]{1,39}$/.test(key)) throw new HttpError(400, 'Invalid metadata list.');
+            if (code === 'AST' && AST_PROTECTED_METADATA.includes(key)) throw new HttpError(400, 'Asset lifecycle lists cannot be deleted. Disable entries instead.');
             if ((code === 'INV' && (key === 'materialClassifications' || key === 'storageLocationTypes')) ||  (code === 'PRC' && (key === 'unitsOfMeasure' || STOCK_META_BY_KEY.has(key))) || (code === 'HRM' && key === 'skillsMaster')) throw new HttpError(400, 'This controlled reference list cannot be deleted. Disable individual entries instead.');
             await deleteDoc(`module_workspaces/${code}/metadata/${key}`);
             await record(ctx, 'admin', 'module.metadata.delete', `${code}.${key}`);
@@ -1748,6 +1751,7 @@ export const handler = router(recordWiredRoutes({
     ...billingRoutes,
     ...subscriptionRoutes,
     ...assetRoutes,
+    ...astLifecycleRoutes,
     ...skillRoutes,
     ...procurementRoutes,
     ...supplierRelationshipRoutes,

@@ -15,6 +15,7 @@ import MfgContainerMetadataBrowser, {type MfgContainerMetadataRow} from './MfgCo
 import MfgPackagingMetadataBrowser, {type PackagingMetadataRow} from './MfgPackagingMetadataBrowser';
 import UtilityBrowser, { type Utility } from './UtilityBrowser';
 import AssetDictionaryAdmin from './AssetDictionaryAdmin';
+import AstLifecycleAdmin from './AstLifecycleAdmin';
 import ProcurementUnits, { type UomEntry } from './ProcurementUnits';
 import { appConfirm } from '../components/dialogs';
 import DocScanningCard from './DocScanningCard';
@@ -151,7 +152,7 @@ export default function ModulesPage({ code, tab, canWrite, isSuper = false }: { 
     );
 }
 
-type Tab = 'overview' | 'setup' | 'metadata' | 'files' | 'dictionary' | 'tools' | 'task_catalogue' | 'srm_template';
+type Tab = 'overview' | 'setup' | 'metadata' | 'files' | 'dictionary' | 'tools' | 'task_catalogue' | 'srm_template' | 'lifecycle';
 
 function ModuleDetail({
     module,
@@ -175,7 +176,7 @@ function ModuleDetail({
     onSaved: (code?: string) => void;
 }) {
     const isNew = !module;
-    const active: Tab = isNew ? 'setup' : tab === 'setup' || tab === 'metadata' || tab === 'files' || ((tab === 'dictionary' || tab === 'srm_template') && module?.code === 'PRC') || ((tab === 'tools'||tab === 'task_catalogue') && module?.code === 'MNT') ? tab : 'overview';
+    const active: Tab = isNew ? 'setup' : tab === 'setup' || tab === 'metadata' || tab === 'files' || ((tab === 'dictionary' || tab === 'srm_template') && module?.code === 'PRC') || ((tab === 'tools'||tab === 'task_catalogue') && module?.code === 'MNT') || (tab === 'lifecycle' && module?.code === 'AST') ? tab : 'overview';
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
 
@@ -223,6 +224,7 @@ function ModuleDetail({
                         { key: 'overview', label: 'Overview' },
                         { key: 'setup', label: 'Setup' },
                         { key: 'metadata', label: 'Metadata' },
+                        ...(module.code === 'AST' ? [{ key: 'lifecycle' as Tab, label: 'Lifecycle & ISO 55000' }] : []),
                         ...(module.code === 'MNT' ? [{key:'tools' as Tab,label:'Tools & equipment'},{key:'task_catalogue' as Tab,label:'Tasks Catalogue'}] : []),
                         ...(module.code === 'PRC' ? [{ key: 'dictionary' as Tab, label: 'Asset catalog' }, {key:'srm_template' as Tab,label:'Supplier relationship evaluation'}] : []),
                         { key: 'files', label: 'Files' },
@@ -233,6 +235,7 @@ function ModuleDetail({
             {active === 'overview' && module?.code === 'DOC' && <div className='mt-4'><DocScanningCard isSuper={isSuper} /></div>}
             {active === 'setup' && <ModuleForm module={module} all={all} categories={categories} kesPerUsd={kesPerUsd} canWrite={canWrite} onSaved={onSaved} />}
             {(active === 'metadata' || active === 'files') && module && <Workspace module={module} view={active} canWrite={canWrite} isSuper={isSuper} />}
+            {active === 'lifecycle' && module?.code === 'AST' && (module.initialized ? <AstLifecycleAdmin canWrite={canWrite} isSuper={isSuper} /> : <Card tone='danger'><p className='text-sm text-slate-300'>Initialise AST first.</p></Card>)}
             {active === 'task_catalogue' && module?.code === 'MNT' && <MntTaskCatalogueAdmin canWrite={canWrite}/>}
             {active === 'tools' && module?.code === 'MNT' && <MntToolCatalogueAdmin canWrite={canWrite}/>}
             {active === 'srm_template' && module?.code === 'PRC' && <SupplierRelationshipAdmin canWrite={canWrite}/>}
@@ -395,7 +398,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
             {data.metadata.length === 0 ? (
                 <Empty>No metadata lists yet.</Empty>
             ) : (
-                data.metadata.filter(list => !(module.code === 'PRC' && list.key === 'stockingPolicies') && !(module.code === 'HRM' && list.key === 'skillsMaster')).map((list) => (
+                data.metadata.filter(list => !(module.code === 'AST' && ['lifecycleStatuses', 'amPrinciples', 'lifecycleValuation'].includes(list.key)) && !(module.code === 'PRC' && list.key === 'stockingPolicies') && !(module.code === 'HRM' && list.key === 'skillsMaster')).map((list) => (
                     <button key={list.key} onClick={() => setEditing(list)} className='block w-full text-left'>
                         <Card>
                             <div className='flex items-start justify-between gap-3'>
