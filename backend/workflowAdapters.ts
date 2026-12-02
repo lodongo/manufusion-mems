@@ -422,6 +422,62 @@ const assets: Adapter = {
     },
 };
 
+// ----- Asset Strategy & Planning -----
+
+const AST_LINK = { link: 'asset_planning', linkLabel: 'Assets › Asset Strategy & Planning' };
+const astNeeds: Adapter = {
+    key: 'ast.need', module: 'Assets', label: 'Asset need', ...AST_LINK,
+    collection: (org) => `${root(org)}/ast_needs`, statuses: ['submitted', 'returned'],
+    routes: /^org\.ast\.planning\.needs/,
+    ref: (id) => id, title: (id, d) => `Asset need ${id} · ${str(d.title)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const details = [{ label: 'Type', value: str(d.type) }, { label: 'Priority', value: str(d.priorityBand) }, { label: 'Location', value: str(d.nodeCode) }];
+        if (str(d.status) === 'returned') return stage(`returned|${str(d.updatedAt).slice(0, 16)}`, 'Revise the returned asset need', only(env, str(d.createdBy)), { details });
+        return stage(`screen|${str(d.submittedAt)}`, 'Screen the asset need: accept, return or reject', rule(env, async (p) => p.uid !== str(d.submittedBy) && p.uid !== str(d.createdBy) && (await env.at(p, 'AST.planning.approve', str(d.nodeId)))), { details });
+    },
+};
+const astCriticality: Adapter = {
+    key: 'ast.criticality', module: 'Assets', label: 'Asset criticality assessment', ...AST_LINK,
+    collection: (org) => `${root(org)}/ast_criticality`, statuses: ['pending_review', 'returned'],
+    routes: /^org\.ast\.planning\.criticality/,
+    ref: (id) => id, title: (id, d) => `Criticality of ${id} · ${str(d.assetName)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const details = [{ label: 'Class', value: str(o(d.result).cls) }, { label: 'Risk', value: String(o(d.result).risk ?? '') }];
+        if (str(d.status) === 'returned') return stage(`returned|${str(d.updatedAt).slice(0, 16)}`, 'Re-rate the returned criticality assessment', only(env, str(d.assessedBy)), { details });
+        return stage(`review|${str(d.submittedAt)}`, 'Review and approve the criticality assessment', rule(env, async (p) => p.uid !== str(d.submittedBy) && p.uid !== str(d.assessedBy) && (await env.at(p, 'AST.planning.approve', str(d.nodeId)))), { details });
+    },
+};
+const astOrgWide = (key: string, label: string, coll: string, route: RegExp, title: (id: string, d: Obj) => string): Adapter => ({
+    key, module: 'Assets', label, ...AST_LINK,
+    collection: (org) => `${root(org)}/${coll}`, statuses: ['pending_approval', 'returned'], routes: route,
+    ref: (id) => id, title, by: lastBy,
+    async stage(env, id, d) {
+        if (str(d.status) === 'returned') return stage(`returned|${str(d.updatedAt).slice(0, 16)}`, `Revise the returned ${label.toLowerCase()}`, only(env, str(d.preparedBy)));
+        return stage(`approve|${str(d.submittedAt)}`, `Approve or return the ${label.toLowerCase()}`, rule(env, (p) => p.uid !== str(d.submittedBy) && p.uid !== str(d.preparedBy) && env.holds(p, 'AST.planning.approve')));
+    },
+});
+const astPlans = astOrgWide('ast.lifecycle_plan', 'Asset lifecycle plan', 'ast_lifecycle_plans', /^org\.ast\.planning\.plans/, (id, d) => `Lifecycle plan ${id} · ${str(d.className)}`);
+const astStrategy = astOrgWide('ast.strategy', 'Asset management strategy', 'ast_strategy', /^org\.ast\.planning\.strategy/, () => 'Asset management policy and objectives');
+const astCases: Adapter = {
+    key: 'ast.case', module: 'Assets', label: 'Asset business case', ...AST_LINK,
+    collection: (org) => `${root(org)}/ast_cases`, statuses: ['finance_review', 'pending_approval', 'returned'],
+    routes: /^org\.ast\.planning\.cases/,
+    ref: (id) => id, title: (id, d) => `Business case ${id} · ${str(d.title)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const { caseApproverCheck, caseFinanceCheck } = await import('./astPlanning');
+        const details = [{ label: 'Amount', value: `${str(d.currency)} ${(Number(d.amount) || 0).toLocaleString('en-US')}` }, { label: 'Year', value: String(d.plannedYear ?? '') }];
+        const s = str(d.status);
+        if (s === 'returned') return stage(`returned|${str(d.updatedAt).slice(0, 16)}`, 'Revise the returned business case', only(env, str(d.createdBy)), { details });
+        if (s === 'finance_review') return stage(`finance|${str(d.submittedAt)}`, 'Finance review of the business case', rule(env, (p) => caseFinanceCheck(p.ctx, d)), { details });
+        const step = pendingStep(o(d.approval).steps);
+        if (!step) return null;
+        return stage(`level|${str(step.level)}|${str(o(d.approval).startedAt)}`, `Approve level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, (p) => caseApproverCheck(p.ctx, d).ok), { details });
+    },
+};
+
 const documents: Adapter = {
     key: 'doc.document', module: 'Documents', label: 'Controlled document',
     collection: (org) => `${root(org)}/drkms_documents`, statuses: ['in_review', 'technical_verified'],
@@ -474,7 +530,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, documents, governance, hrRules,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, documents, governance, hrRules,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

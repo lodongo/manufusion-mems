@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import SubmoduleHeader from '../components/SubmoduleHeader';
 import AssetLifecycleDashboard from './AssetLifecycleDashboard';
 import AssetLifecycleSetup from './AssetLifecycleSetup';
+import AssetStrategyPlanning from './astPlanning/AssetStrategyPlanning';
 import { Archive, ArrowLeft, ArrowRightLeft, BookOpen, Boxes, Calculator, ChartLine, ClipboardCheck, ClipboardList, FileCheck, FileText, Gauge, Landmark, LayoutDashboard, PackageCheck, Receipt, Scale, Settings, ShieldCheck, Tag, TrendingDown, Wrench } from 'lucide-react';
 import { navigate } from '../lib/route';
 import { hasPerm } from '../types';
@@ -27,6 +28,7 @@ function AssetWorkspace({ path, permissions, base }: { path: string; permissions
     if (!entry || !hasPerm(permissions,entry.permission)) return <p className='text-sm text-soft'>Workspace not available.</p>;
     if (entry.key === 'dashboard') return <AssetLifecycleDashboard base={base}/>;
     if (entry.key === 'setup') return <AssetLifecycleSetup/>;
+    if (entry.key === 'planning') return <AssetStrategyPlanning base={base}/>;
     return <div className='space-y-3 text-ink'>
         <SubmoduleHeader title={entry.label} Icon={entry.Icon} items={[]} onSelect={() => undefined} contextKey={entry.path}/>
         <section className='space-y-2'>

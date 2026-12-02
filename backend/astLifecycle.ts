@@ -45,7 +45,7 @@ async function principles(): Promise<{ principles: Principle[]; loaded: boolean;
 }
 
 type AttrInfo = { code: string; name: string; domain: string; dataType: string };
-async function catalogAttributes(): Promise<AttrInfo[]> {
+export async function catalogAttributes(): Promise<AttrInfo[]> {
     try {
         const d = await activeDictionary();
         return [...d.attributes.values()].map((a) => ({ code: str(a.code), name: str(a.name), domain: str(a.domain), dataType: str(a.dataType) }));
@@ -55,7 +55,7 @@ async function catalogAttributes(): Promise<AttrInfo[]> {
 }
 
 /** Configured value attributes, or detected ones when MEMS admin has not chosen yet. */
-async function valuation(attrs?: AttrInfo[]): Promise<{ cfg: ValueAttributes; configured: boolean; detected: ValueAttributes }> {
+export async function valuation(attrs?: AttrInfo[]): Promise<{ cfg: ValueAttributes; configured: boolean; detected: ValueAttributes }> {
     const all = attrs ?? (await catalogAttributes());
     const detected = detectValueAttributes(all);
     const doc = await getDoc(PATHS.valuation);
@@ -76,7 +76,7 @@ function cleanValuation(raw: unknown, attrs: AttrInfo[]): ValueAttributes {
 
 // ----- Currencies -----
 
-async function currencyTable() {
+export async function currencyTable() {
     const doc = await getDoc('reference/currencies');
     const per = new Map<string, number>([['USD', 1]]);
     const names = new Map<string, string>([['USD', 'US Dollar']]);
@@ -97,12 +97,12 @@ async function currencyTable() {
 
 // ----- Helpers for organization routes -----
 
-function requireAst(ctx: OrgContext) {
+export function requireAst(ctx: OrgContext) {
     const map = isObj(ctx.org.data.modules) ? ctx.org.data.modules : {};
     if (map.AST !== true) throw new HttpError(403, 'Asset Management (AST) is not enabled for your organization. Adopt and enable it under Modules.');
 }
 
-async function scopeOf(ctx: OrgContext): Promise<Set<string> | 'all'> {
+export async function scopeOf(ctx: OrgContext): Promise<Set<string> | 'all'> {
     return ctx.role === 'org_super_admin' ? 'all' : allowedNodeIds(ctx.orgId, ctx.me);
 }
 
