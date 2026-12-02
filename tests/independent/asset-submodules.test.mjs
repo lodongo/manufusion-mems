@@ -25,7 +25,8 @@ test('permissions decide each submodule on its own', () => {
 
 test('old grouped links forward to the new submodule without widening access', () => {
     assert.ok(isRetiredAssetPath('asset_plan_acquire'));
-    assert.equal(retiredAssetTarget('asset_plan_acquire','planning',['AST.view']), 'asset_planning');
+    assert.equal(retiredAssetTarget('asset_plan_acquire','planning',['AST.view','AST.planning.view']), 'asset_planning');
+    assert.equal(retiredAssetTarget('asset_plan_acquire','planning',['AST.view']), 'asset_dashboard', 'planning needs its own permission');
     assert.equal(retiredAssetTarget('asset_plan_acquire',undefined,['AST.view']), 'asset_dashboard');
     assert.equal(retiredAssetTarget('asset_register_operate','approvals',['AST.approve']), 'asset_approvals');
     assert.equal(retiredAssetTarget('asset_register_operate','register',['AST.approve']), 'asset_approvals');
