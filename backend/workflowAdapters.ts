@@ -509,7 +509,7 @@ const astProjects: Adapter = {
 const PRJ_LINK = { link: 'prj_projects', linkLabel: 'Projects › Project register' };
 const prjProjects: Adapter = {
     key: 'prj.project', module: 'Projects', label: 'Project', ...PRJ_LINK,
-    collection: (org) => `${root(org)}/prj_projects`, statuses: ['charter_finance', 'charter_approval', 'gate_review', 'restore_pending'],
+    collection: (org) => `${root(org)}/prj_projects`, statuses: ['gate_review', 'restore_pending'],
     routes: /^org\.prj\./,
     ref: (id) => id, title: (id, d) => `Project ${id} · ${str(d.name)}`,
     by: lastBy,
@@ -531,7 +531,7 @@ const prjProjects: Adapter = {
 };
 const prjEntries: Adapter = {
     key: 'prj.entry', module: 'Projects', label: 'Project register entry', ...PRJ_LINK,
-    collection: (org) => `${root(org)}/prj_entries`, statuses: ['pending_approval', 'proposed', 'pending', 'closed', 'technical_evaluation'],
+    collection: (org) => `${root(org)}/prj_entries`, statuses: ['pending_approval', 'proposed', 'pending', 'closed', 'technical_evaluation', 'open', 'done'],
     routes: /^org\.prj\./,
     ref: (id, d) => `${str(d.projectId)} ${str(d.code)}`, title: (id, d) => `${str(d.projectId)} · ${str(d.code)}`,
     by: lastBy,
@@ -552,6 +552,8 @@ const prjEntries: Adapter = {
             const { scoreCheck } = await import('./prj');
             return stage(`score|${str(d.updatedAt).slice(0, 16)}`, `Confirm or return the ${type === 'scorecard' ? 'project' : 'contractor'} scorecard ${str(d.code)}`, rule(env, async (p) => scoreCheck(p.ctx, entry, proj.data, await env.at(p, 'PRJ.score', node)).ok), { details });
         }
+        if (type === 'action' && s === 'open') return stage(`action|${str(o(d.data).due)}|${str(d.updatedAt).slice(0, 10)}`, `Complete action ${str(d.code)} by ${str(o(d.data).due)}: ${str(o(d.data).title)}`, only(env, str(o(d.data).owner)), { details });
+        if (type === 'action' && s === 'done') return stage(`verify|${str(d.updatedAt).slice(0, 16)}`, `Verify action ${str(d.code)}: ${str(o(d.data).title)}`, rule(env, async (p) => p.uid !== str(d.updatedBy) && p.uid !== str(o(d.data).owner) && (await env.at(p, 'PRJ.manage', node))), { details });
         if (s === 'pending' && type === 'certificate') return stage(`issue|${str(d.updatedAt).slice(0, 16)}`, `Issue or return completion certificate ${str(d.code)}`, rule(env, async (p) => p.uid !== str(d.createdBy) && p.uid !== str(d.updatedBy) && (await env.at(p, 'PRJ.approve', node))), { details });
         if ((s === 'closed' || s === 'technical_evaluation') && type === 'tender') {
             const data = o(d.data);

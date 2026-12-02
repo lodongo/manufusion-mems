@@ -83,6 +83,7 @@ const MENU: Array<{ title: string; items: MenuItem[] }> = [
     {
         title: 'Project Management (PRJ)',
         items: [
+            { key: 'prj_dashboard', label: 'Portfolio dashboard', Icon: LayoutDashboard, perm: 'PRJ.view', module: 'PRJ' },
             { key: 'prj_projects', label: 'Projects', Icon: ClipboardList, perm: 'PRJ.view', module: 'PRJ' },
             { key: 'prj_performance', label: 'Performance', Icon: LayoutDashboard, perm: 'PRJ.performance.view', module: 'PRJ' },
             { key: 'prj_setup', label: 'Setup', Icon: Settings, perm: 'PRJ.setup', module: 'PRJ' },
@@ -286,6 +287,7 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
         case 'pln_foundation':
             content = <ProductionFoundation module='PLN' permissions={data.permissions} />;
             break;
+        case 'prj_dashboard':
         case 'prj_projects':
         case 'prj_performance':
         case 'prj_setup':

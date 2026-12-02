@@ -29,13 +29,13 @@ export const PRJ_LIST_KEYS: PrjListKey[] = ['prjPhases', 'prjPhaseDeliverables',
     'prjIncidentTypes', 'prjNcrDispositions', 'prjInspectionPoints', 'prjDocTypes', 'prjDocStatus', 'prjPermitTypes', 'prjInsuranceTypes', 'prjBondTypes', 'prjRiskCategories',
     'prjRiskResponses', 'prjRaidTypes', 'prjChangeTypes', 'prjCertificates', 'prjScoreDimensions', 'prjContractorDimensions', 'prjCostCategories', 'prjResourceTypes', 'prjRag', 'prjMeetingTypes'];
 
-export type PrjPerm = 'view' | 'create' | 'manage' | 'commercial' | 'tender' | 'hse' | 'quality' | 'legal' | 'finance' | 'approve' | 'score' | 'restore' | 'setup' | 'performance';
+export type PrjPerm = 'view' | 'manage' | 'commercial' | 'tender' | 'hse' | 'quality' | 'legal' | 'finance' | 'approve' | 'score' | 'restore' | 'setup' | 'performance';
 export const PERM: Record<PrjPerm, string> = {
-    view: 'PRJ.view', create: 'PRJ.create', manage: 'PRJ.manage', commercial: 'PRJ.commercial', tender: 'PRJ.tender', hse: 'PRJ.hse', quality: 'PRJ.quality', legal: 'PRJ.legal',
+    view: 'PRJ.view', manage: 'PRJ.manage', commercial: 'PRJ.commercial', tender: 'PRJ.tender', hse: 'PRJ.hse', quality: 'PRJ.quality', legal: 'PRJ.legal',
     finance: 'PRJ.finance', approve: 'PRJ.approve', score: 'PRJ.score', restore: 'PRJ.restore', setup: 'PRJ.setup', performance: 'PRJ.performance.view',
 };
 
-export type FieldKind = 'text' | 'long' | 'money' | 'num' | 'int' | 'pct' | 'date' | 'list' | 'choice' | 'bool' | 'contract' | 'wbs' | 'vendor' | 'entry';
+export type FieldKind = 'text' | 'long' | 'money' | 'num' | 'int' | 'pct' | 'date' | 'list' | 'choice' | 'bool' | 'contract' | 'wbs' | 'vendor' | 'entry' | 'user';
 export interface FieldSpec {
     key: string; label: string; kind: FieldKind; required?: boolean; min?: number; max?: number; hint?: string;
     list?: PrjListKey; choices?: Array<[string, string]>; entryType?: string; dflt?: string | number | boolean;
@@ -429,6 +429,28 @@ export const REGISTERS: RegisterSpec[] = [
     },
 
     // ----- Control and communication -----
+    // ----- Action tracker: every follow-up action from any register, owned, dated and independently verified -----
+    {
+        type: 'action', label: 'Action', plural: 'Action tracker', group: 'control', prefix: 'ACN', standard: 'Corrective and preventive actions (ISO 9001 10.2, ISO 45001 10.2, ISO 21502 issue management)', title: 'title',
+        create: 'view', edit: 'manage', editIn: ['open'], initial: 'open',
+        fields: [
+            { key: 'title', label: 'Action', kind: 'text', required: yes, min: 5, max: 160 },
+            { key: 'source', label: 'Raised from (incident, NCR, inspection, risk, meeting…)', kind: 'entry' },
+            { key: 'category', label: 'Kind', kind: 'choice', required: yes, choices: [['corrective', 'Corrective'], ['preventive', 'Preventive'], ['improvement', 'Improvement'], ['follow_up', 'Follow-up']] },
+            { key: 'priority', label: 'Priority', kind: 'choice', required: yes, choices: [['high', 'High'], ['medium', 'Medium'], ['low', 'Low']] },
+            { key: 'owner', label: 'Owner', kind: 'user', required: yes },
+            { key: 'due', label: 'Due', kind: 'date', required: yes },
+            { key: 'description', label: 'What must be done', kind: 'long', max: 2000 },
+        ],
+        statuses: { open: ['Open', 'warn'], done: ['Done: awaiting verification', 'warn'], verified: ['Verified and closed', 'brand'], cancelled: ['Cancelled', 'muted'] },
+        actions: [
+            { key: 'complete', label: 'Mark done', from: ['open'], to: 'done', perm: 'view', fields: [{ key: 'evidence', label: 'Evidence of completion', kind: 'long', required: yes, min: 10, max: 2000 }] },
+            { key: 'verify', label: 'Verify and close', from: ['done'], to: 'verified', perm: 'manage', independent: yes, reason: 'optional', confirm: 'I checked the action is effective.' },
+            { key: 'reopen', label: 'Reopen (not effective)', from: ['done'], to: 'open', perm: 'manage', reason: 'required', variant: 'secondary' },
+            { key: 'cancel', label: 'Cancel', from: ['open'], to: 'cancelled', perm: 'manage', reason: 'required', variant: 'secondary' },
+        ],
+        columns: ['code', 'title', 'priority', 'owner', 'due', 'source', 'status'], mobile: ['code', 'title', 'due', 'status'],
+    },
     {
         type: 'raid', label: 'RAID entry', plural: 'Risks, issues & actions (RAID)', group: 'control', prefix: 'RSK', standard: 'ISO 31000 risk management; probability x impact (1 to 5)', title: 'title',
         create: 'manage', edit: 'manage', editIn: ['open'], initial: 'open',
