@@ -54,6 +54,7 @@ export const STATUS: Record<string, { label: string; tone: 'brand' | 'warn' | 'd
     gate_approval: { label: 'Budget approval', tone: 'warn' },
     on_hold: { label: 'On hold', tone: 'muted' },
     closed: { label: 'Closed', tone: 'brand' },
+    restore_pending: { label: 'Restore pending', tone: 'warn' },
 };
 export const StatusBadge = ({ status }: { status: string }) => <Badge tone={STATUS[status]?.tone ?? 'muted'}>{STATUS[status]?.label ?? status}</Badge>;
 
@@ -74,7 +75,8 @@ export function Panel({ title, note, children, action }: { title: string; note?:
     </section>;
 }
 
-export interface DecisionAction { key: string; label: string; variant?: 'primary' | 'secondary' | 'danger'; reason?: 'required' | 'optional'; confirm?: string; extra?: ReactNode; extraValue?: () => Record<string, unknown>; valid?: () => string }
+export interface DecisionAction { key: string; label: string; variant?: 'primary' | 'secondary' | 'danger'; reason?: 'required' | 'optional'; confirm?: string; extra?: ReactNode; extraValue?: () => Record<string, unknown>; valid?: () => string; /** Available only through the test-mode / super-admin override: shown with a blue border. */ override?: boolean }
+export const OVERRIDE = 'border-2 border-blue-500';
 
 /** One decision at a time: choose it, give the reason (when required), tick the confirmation, then send. */
 export function Decision({ actions, run }: { actions: DecisionAction[]; run: (key: string, body: Record<string, unknown>) => Promise<void> }) {
@@ -99,8 +101,9 @@ export function Decision({ actions, run }: { actions: DecisionAction[]; run: (ke
         } catch (err) { setError(err instanceof Error ? err.message : 'The action failed.'); } finally { setBusy(false); }
     };
     return <div className='space-y-3'>
-        {!a && <div className='flex flex-wrap gap-2'>{actions.map((x) => <Button key={x.key} variant={x.variant ?? 'primary'} onClick={() => { setOpen(x.key); setError(''); }}>{x.label}</Button>)}</div>}
-        {a && <div className='space-y-3 rounded-xl border border-line p-3'>
+        {!a && <div className='flex flex-wrap gap-2'>{actions.map((x) => <Button key={x.key} variant={x.variant ?? 'primary'} testOverride={x.override} onClick={() => { setOpen(x.key); setError(''); }}>{x.label}</Button>)}</div>}
+        {!a && actions.some((x) => x.override) && <p className='text-xs text-muted'>Blue-outlined actions are available only through the test-mode override and are logged.</p>}
+        {a && <div className={`space-y-3 rounded-xl p-3 ${a.override ? OVERRIDE : 'border border-line'}`}>
             <p className='text-sm font-semibold text-ink'>{a.label}</p>
             {a.extra}
             {a.reason && <TextArea id={'decision-' + a.key} label={a.reason === 'required' ? 'Reason (required)' : 'Note (optional)'} rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />}

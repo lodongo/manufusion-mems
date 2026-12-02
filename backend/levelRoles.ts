@@ -98,8 +98,8 @@ const DEFINITIONS: LevelRole[] = [
 
     // Assets
     L('AST', 'Asset', 1, 'Viewer', 'Read-only view of assets, the asset catalog and equipment utilities.', AST_VIEW, 'Never changes assets.'),
-    L('AST', 'Asset', 2, 'Clerk', 'Registers and edits assets and equipment utilities; raises asset needs, rates criticality and prepares lifecycle plans and business cases.', [...AST_VIEW, 'AST.create', 'AST.edit', 'AST.utilities.edit', 'AST.planning.manage', 'AST.projects.propose', 'AST.projects.manage'], 'Never approves the changes, needs, criticality or business cases they prepare.'),
-    L('AST', 'Asset', 3, 'Manager', 'Independently approves asset changes, screens needs, approves criticality, lifecycle plans and strategy, and approves business cases at their chart-of-authority level.', [...AST_VIEW, 'AST.approve', 'AST.planning.approve', 'AST.projects.approve'], 'Never creates or edits the assets, needs or cases they approve.'),
+    L('AST', 'Asset', 2, 'Clerk', 'Registers and edits assets and equipment utilities; raises asset needs, rates criticality and prepares lifecycle plans and business cases.', [...AST_VIEW, 'AST.create', 'AST.edit', 'AST.utilities.edit', 'AST.planning.manage', 'AST.projects.propose', 'AST.projects.manage', 'AST.projects.review', 'AST.projects.progress', 'AST.projects.restore'], 'Never approves the changes, needs, criticality or business cases they prepare.'),
+    L('AST', 'Asset', 3, 'Manager', 'Independently approves asset changes, screens needs, approves criticality, lifecycle plans and strategy, and approves business cases at their chart-of-authority level.', [...AST_VIEW, 'AST.approve', 'AST.planning.approve', 'AST.projects.approve', 'AST.projects.verify'], 'Never creates or edits the assets, needs or cases they approve.'),
     L('AST', 'Asset', 4, 'Administrator', 'Administers asset settings, the criticality matrix and appraisal rates, and deletes assets.', [...AST_VIEW, 'AST.admin', 'AST.delete', 'AST.planning.setup'], 'Never approves asset changes, assessments or business cases through this role.'),
 
     // Safety
