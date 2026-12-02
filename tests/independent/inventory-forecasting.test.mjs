@@ -198,3 +198,68 @@ test('UI: Forecasting tab after Criticality Analysis, simulation off on load, cr
     assert.match(ui, /I understand these levels were worked out from simulated data/);
     assert.match(read('src/org/CriticalityAnalysis.tsx'), /label: 'Forecasting setup'/);
 });
+
+// ----- Statistical safeguards (bias, worst-case lead time, periodic review, cover guardrails) -----
+const flat = (n, v) => Array.from({ length: n }, (_, i) => ({ month: `2027-${String(i + 1).padStart(2, '0')}`, base: v, events: 0, total: v, lower: 0, upper: 0, labels: [] }));
+const exactSetup = () => ({ ...defaultForecastSetup(), wholeUnits: false, distribution: 'normal' });
+test('six formulas reproduce the textbook example (d 100, σD 20, σe 25, L 10, σL 2, 95%)', () => {
+    // Monthly units: L = 304.4 days = 10 months, σL = 60.88 days = 2 months.
+    const l = levelsFrom(flat(12, 100), 25, { setup: exactSetup(), externalLeadDays: 304.4, internalLeadDays: 0, leadSigmaDays: 60.88, criticalityClass: 'C', demandSpread: 20, errorPoints: 0 });
+    const f = Object.fromEntries(l.stats.formulas.map((x) => [x.id, x.value]));
+    assert.ok(Math.abs(f[3] - 104.0) < 0.1 && Math.abs(f[4] - 329.0) < 0.1 && Math.abs(f[5] - 345.0) < 0.1 && Math.abs(f[6] - 130.0) < 0.1, JSON.stringify(f));
+    assert.ok(Math.abs(l.safetyStock - 353.74) < 0.05, 'MEMS combines forecast error and lead-time spread');
+    assert.ok(Math.abs(l.minimumLevel - (1000 + 353.74)) < 0.1);
+    assert.ok(l.stats.leadSharePct > 80, 'lead-time spread dominates this example');
+});
+test('worst-case lead time does not add lead-time spread again', () => {
+    const base = { externalLeadDays: 60.88, internalLeadDays: 0, leadSigmaDays: 15, criticalityClass: 'C' };
+    const avg = levelsFrom(flat(6, 50), 10, { setup: exactSetup(), ...base });
+    const worst = levelsFrom(flat(6, 50), 10, { setup: { ...exactSetup(), leadTimeStatistic: 'worst' }, ...base, leadFromActuals: true });
+    assert.equal(worst.stats.sigmaLeadSource, 'excluded_worst_case');
+    assert.equal(worst.sigmaLeadDays, 0);
+    assert.ok(worst.safetyStock < avg.safetyStock);
+    const materialLead = levelsFrom(flat(6, 50), 10, { setup: { ...exactSetup(), leadTimeStatistic: 'worst' }, ...base, leadFromActuals: false });
+    assert.equal(materialLead.stats.sigmaLeadSource, 'orders', 'material lead time is not a worst case: spread stays');
+});
+test('forecast bias: significant under-forecast moves to demand, over-forecast is not counted as variability', () => {
+    const common = { externalLeadDays: 60.88, internalLeadDays: 0, leadSigmaDays: 0, criticalityClass: 'C', errorPoints: 12 };
+    // rmse 25 with bias +15 (under-forecast), MAE 16 → tracking signal 11.25 > 4
+    const under = levelsFrom(flat(6, 100), 25, { setup: exactSetup(), ...common, bias: 15, mae: 16 });
+    assert.equal(under.stats.biasCorrected, true);
+    assert.equal(under.stats.sigmaSource, 'errors_without_bias');
+    assert.ok(Math.abs(under.sigma - 20) < 1e-6, 'σ = √(25² − 15²) = 20');
+    assert.ok(Math.abs(under.demandPerMonth - 115) < 1e-6);
+    // insignificant under-forecast keeps the full RMSE
+    const small = levelsFrom(flat(6, 100), 25, { setup: exactSetup(), ...common, bias: 2, mae: 20 });
+    assert.equal(small.stats.biasCorrected, false);
+    assert.equal(small.sigma, 25);
+    // over-forecast: bias removed from σ, demand unchanged
+    const over = levelsFrom(flat(6, 100), 25, { setup: exactSetup(), ...common, bias: -15, mae: 16 });
+    assert.ok(Math.abs(over.sigma - 20) < 1e-6);
+    assert.equal(over.demandPerMonth, 100);
+    // switched off: legacy behaviour
+    const off = levelsFrom(flat(6, 100), 25, { setup: { ...exactSetup(), biasCorrection: false }, ...common, bias: 15, mae: 16 });
+    assert.equal(off.sigma, 25);
+    assert.equal(off.demandPerMonth, 100);
+});
+test('periodic review protects lead time + review period', () => {
+    const a = { externalLeadDays: 30.44, internalLeadDays: 0, leadSigmaDays: 0, criticalityClass: 'C' };
+    const cont = levelsFrom(flat(6, 100), 20, { setup: exactSetup(), ...a });
+    const rev = levelsFrom(flat(6, 100), 20, { setup: exactSetup(), ...a, reviewDays: 30.44 * 3 });
+    assert.ok(Math.abs(rev.stats.protectionMonths - 4) < 1e-3);
+    assert.ok(Math.abs(rev.safetyStock - cont.safetyStock * 2) < 0.05, '√4 = 2 × √1');
+    assert.ok(Math.abs(rev.reorderPoint - (400 + rev.safetyStock)) < 0.1);
+});
+test('days-of-cover floor and cap bound the statistical safety stock', () => {
+    const a = { externalLeadDays: 30.44, internalLeadDays: 0, leadSigmaDays: 0, criticalityClass: 'A' };
+    const setup = (min, max) => ({ ...exactSetup(), ssCover: { ...defaultForecastSetup().ssCover, A: { min, max } } });
+    const floored = levelsFrom(flat(6, 30.44), 1, { setup: setup(10, 0), ...a });
+    assert.equal(floored.stats.guardrail, 'floor');
+    assert.ok(Math.abs(floored.safetyStock - 10) < 1e-6, '10 days × 1 a day');
+    const capped = levelsFrom(flat(6, 30.44), 100, { setup: setup(0, 5), ...a });
+    assert.equal(capped.stats.guardrail, 'cap');
+    assert.ok(Math.abs(capped.safetyStock - 5) < 1e-6);
+    assert.throws(() => readForecastSetup({ ...defaultForecastSetup(), ssCover: { A: { min: 20, max: 10 } } }), /floor must not exceed/);
+    assert.equal(readForecastSetup({ ...defaultForecastSetup() }).biasCorrection, true);
+    assert.throws(() => readForecastSetup({ ...defaultForecastSetup(), trackingSignalLimit: 1 }), /Tracking signal/);
+});

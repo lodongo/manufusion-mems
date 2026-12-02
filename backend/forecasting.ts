@@ -22,7 +22,7 @@ import { bypass } from './testModeCore';
 // Purchase orders, procurement policy and finance are loaded when used: the material update route (procurement.ts)
 // imports this module, and a static import back into that graph would create an initialization cycle.
 const po = () => import('./purchaseOrders');
-import { LEVEL_FIELDS, METHODS, classify, defaultForecastSetup, effectiveSource, historyMonthsOf, leadTimeFrom, readEvents, readForecastSetup, readSimOptions, runForecast, simulate, type ForecastSetup, type Instance, type LeadSample, type Method, type SimOptions } from './forecastModel';
+import { LEVEL_FIELDS, METHODS, classify, defaultForecastSetup, effectiveSource, historyMonthsOf, leadTimeFrom, levelExtras, readEvents, readForecastSetup, readSimOptions, runForecast, simulate, type ForecastSetup, type Instance, type LeadSample, type Method, type SimOptions } from './forecastModel';
 import { getCriticalitySetup } from './criticality';
 import { onDemand as belowCutoff } from './criticalityModel';
 
@@ -247,6 +247,8 @@ export function forecastFor(setup: ForecastSetup, instances: Instance[], inputs:
         unitPrice: m.unitPrice,
         moq: m.moq,
         orderMultiple: m.orderMultiple,
+        // Periodic review (RP15) protects lead time + review period; worst-case lead time and observed extremes.
+        ...levelExtras({ strategy: str(m.info.replenishmentStrategy), reviewPeriodDays: Number(m.info.reviewPeriodDays) || null }, m.lead),
     });
 }
 
@@ -369,7 +371,7 @@ export const forecastingRoutes = {
                 methods: METHODS,
                 instances,
                 saved: { masked: Array.isArray(f.masked) ? f.masked : [], events: Array.isArray(f.events) ? f.events : [], method: str(f.method) || 'setup', pastMonths: f.pastMonths ?? null, futureMonths: f.futureMonths ?? null, updatedAt: str(f.updatedAt), updatedBy: str(f.updatedBy), reason: str(f.reason) },
-                material: { criticalityClass: m.criticalityClass, criticalityCell: m.criticalityCell, cutoff: m.cutoff, strategyMode: m.strategyMode, onDemand: m.onDemand, unitPrice: m.unitPrice, unitCost: m.unitCost, moq: m.moq, orderMultiple: m.orderMultiple, current: m.current, strategy: str(m.info.replenishmentStrategy), materialExternalDays: Number(m.info.leadTimeDays) || null, materialInternalDays: Number(m.info.internalLeadTimeDays) || null },
+                material: { criticalityClass: m.criticalityClass, criticalityCell: m.criticalityCell, cutoff: m.cutoff, strategyMode: m.strategyMode, onDemand: m.onDemand, unitPrice: m.unitPrice, unitCost: m.unitCost, moq: m.moq, orderMultiple: m.orderMultiple, current: m.current, strategy: str(m.info.replenishmentStrategy), materialExternalDays: Number(m.info.leadTimeDays) || null, materialInternalDays: Number(m.info.internalLeadTimeDays) || null, reviewPeriodDays: Number(m.info.reviewPeriodDays) || null },
                 lead: m.lead,
                 leadSamples: m.samples.slice(0, 50),
                 stock: m.stock,

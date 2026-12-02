@@ -21,6 +21,15 @@
  * A material bought on demand (RP07, or at or below the criticality cutoff when the strategy follows the analysis)
  * holds no stock: its levels are zero and the forecast only shows the expected demand.
  * Supply: available stock plus open supply, less the forecast demand, projects when the reorder point is reached.
+ *
+ * Statistical safeguards (see levelsFrom):
+ *   - Forecast bias: σ is the spread of the one-step errors around their mean, so a systematic bias is not counted
+ *     as variability. A significant under-forecast (tracking signal beyond the limit) is added to demand instead;
+ *     an insignificant under-forecast keeps the full RMSE (conservative); an over-forecast already inflates demand.
+ *   - Worst-case lead time already contains the lead-time risk: its spread σL is not added again.
+ *   - Periodic review (RP15): protection covers lead time + review period (L+R) in demand and in √.
+ *   - Optional safety-stock floor and cap in days of cover per criticality class (policy guardrails).
+ *   - Max-minus-average (Dmax·Lmax − d·L) and the six textbook formulas are reported for comparison only.
  */
 
 import { CONSUMPTION_TYPES, RETURN_TYPES } from './replenishmentPlan';
@@ -100,6 +109,11 @@ export interface ForecastSetup {
     /** Insurance spares: classes that keep a minimum even with no forecast demand, and that minimum. */
     insuranceClasses: string[];
     insuranceMinQty: number;
+    /** Forecast bias: remove it from σ and correct demand when the tracking signal exceeds the limit. */
+    biasCorrection: boolean;
+    trackingSignalLimit: number;
+    /** Safety stock floor and cap in days of cover per criticality class; 0 = none. */
+    ssCover: Record<'A' | 'B' | 'C' | 'D' | 'none', { min: number; max: number }>;
     /** Purchase on demand (PD, RP07): never for protected classes; only with few issue months and a short lead time. */
     pd: { protectedClasses: string[]; maxIssueMonthsPerYear: number; maxLeadDays: number };
     /** Background recommendations: weekly sweep and after every issue. */
@@ -138,6 +152,9 @@ export function defaultForecastSetup(): ForecastSetup {
         slowMonths: 12,
         insuranceClasses: ['A'],
         insuranceMinQty: 1,
+        biasCorrection: true,
+        trackingSignalLimit: 4,
+        ssCover: { A: { min: 0, max: 0 }, B: { min: 0, max: 0 }, C: { min: 0, max: 0 }, D: { min: 0, max: 0 }, none: { min: 0, max: 0 } },
         pd: { protectedClasses: ['A', 'B'], maxIssueMonthsPerYear: 2, maxLeadDays: 30 },
         autoWeekly: true,
         autoOnIssue: true,
@@ -219,6 +236,21 @@ export function readForecastSetup(v: unknown): ForecastSetup {
                 deadStockMonths, slowMonths,
                 insuranceClasses: classes(v.insuranceClasses, d.insuranceClasses),
                 insuranceMinQty: num(v.insuranceMinQty ?? d.insuranceMinQty, 'Insurance minimum', 0, 1000),
+                biasCorrection: v.biasCorrection !== false,
+                trackingSignalLimit: num(v.trackingSignalLimit ?? d.trackingSignalLimit, 'Tracking signal limit', 2, 10),
+                ssCover: (() => {
+                    const src = isObj(v.ssCover) ? v.ssCover : {};
+                    const out = {} as ForecastSetup['ssCover'];
+                    for (const c of ['A', 'B', 'C', 'D', 'none'] as const) {
+                        const x = isObj(src[c]) ? (src[c] as Record<string, unknown>) : {};
+                        const label = c === 'none' ? 'unassessed' : 'class ' + c;
+                        const min = num(x.min ?? 0, 'Safety stock floor (days) for ' + label, 0, 365, true);
+                        const max = num(x.max ?? 0, 'Safety stock cap (days) for ' + label, 0, 365, true);
+                        if (max > 0 && min > max) throw new Error('Safety stock floor must not exceed the cap for ' + label);
+                        out[c] = { min, max };
+                    }
+                    return out;
+                })(),
                 pd: {
                     protectedClasses: classes((pd as Record<string, unknown>).protectedClasses, d.pd.protectedClasses),
                     maxIssueMonthsPerYear: num((pd as Record<string, unknown>).maxIssueMonthsPerYear ?? d.pd.maxIssueMonthsPerYear, 'PD: issue months per year', 0, 12, true),
@@ -609,6 +641,15 @@ export function leadTimeFrom(samples: LeadSample[], setup: Pick<ForecastSetup, '
     };
 }
 
+/** Inputs derived from the strategy and the lead-time history; shared by the server and the material screen. */
+export function levelExtras(material: { strategy: string; reviewPeriodDays: number | null }, lead: Pick<LeadTime, 'externalSource' | 'external' | 'internal' | 'internalDays'>) {
+    return {
+        reviewDays: material.strategy === 'RP15' && Number(material.reviewPeriodDays) > 0 ? Math.trunc(Number(material.reviewPeriodDays)) : null,
+        leadFromActuals: lead.externalSource === 'actual',
+        worstLeadDays: lead.external.worst !== null ? lead.external.worst + (lead.internal.worst ?? lead.internalDays ?? 0) : null,
+    };
+}
+
 // ----- Forecast and levels -----
 
 export interface ForecastInput {
@@ -632,6 +673,12 @@ export interface ForecastInput {
     onDemand?: string;
     /** Available stock and open supply (requirements, requisitions, orders not yet received). */
     stock?: { available: number; openSupply: number } | null;
+    /** Periodic review (RP15): days between reviews, added to the protection interval. */
+    reviewDays?: number | null;
+    /** Lead time came from actual purchase orders (so a worst-case statistic already includes the spread). */
+    leadFromActuals?: boolean;
+    /** Longest observed total lead time in days, for the max-minus-average comparison. */
+    worstLeadDays?: number | null;
 }
 
 export interface FutureRow {
@@ -663,6 +710,8 @@ export interface Levels {
     sigmaLeadDays: number;
     onDemand: boolean;
     notes: string[];
+    /** Statistical breakdown for the material dashboard (comparison values are never applied). */
+    stats?: LevelStats;
 }
 
 /** Demand over the next `months` (fractional) from the future rows, extending with the last month beyond the horizon. */
@@ -705,7 +754,46 @@ export function countQuantile(meanDemand: number, variance: number, p: number): 
     return Math.ceil(meanDemand + inverseNormal(p) * Math.sqrt(variance));
 }
 
-export function levelsFrom(future: FutureRow[], sigma: number, a: { setup: ForecastSetup; externalLeadDays: number; internalLeadDays: number; leadSigmaDays?: number | null; criticalityClass?: string; unitPrice?: number | null; moq?: number | null; orderMultiple?: number | null; onDemand?: string; pattern?: string }): Levels {
+export interface LevelStats {
+    criticalityClass: string;
+    /** Demand per month: forecast, bias added, used. */
+    demandForecast: number;
+    biasPerMonth: number | null;
+    trackingSignal: number | null;
+    trackingSignalLimit: number;
+    biasCorrected: boolean;
+    biasDirection: 'none' | 'under' | 'over';
+    /** σ: RMSE of one-step errors, error spread without bias, demand spread, and the one used. */
+    rmse: number | null;
+    errorSpread: number | null;
+    demandSpread: number | null;
+    sigmaUsed: number;
+    sigmaSource: 'errors' | 'errors_without_bias' | 'demand_spread';
+    errorPoints: number;
+    reviewDays: number;
+    protectionMonths: number;
+    sigmaLeadMeasuredDays: number | null;
+    sigmaLeadUsedDays: number;
+    sigmaLeadSource: 'orders' | 'percent' | 'excluded_worst_case';
+    /** Variance terms of the combined formula and their shares of the safety stock. */
+    demandTerm: number;
+    leadTerm: number;
+    demandSharePct: number;
+    leadSharePct: number;
+    distribution: 'normal' | 'poisson' | 'negative_binomial';
+    ssStatistical: number;
+    floorQty: number | null;
+    capQty: number | null;
+    floorDays: number;
+    capDays: number;
+    guardrail: 'none' | 'floor' | 'cap';
+    coverDaysOfSafetyStock: number | null;
+    maxMinusAverage: number | null;
+    /** The six textbook formulas for this material, for comparison (units). */
+    formulas: Array<{ id: number; name: string; value: number | null; basis: string }>;
+}
+
+export function levelsFrom(future: FutureRow[], sigma: number, a: { setup: ForecastSetup; externalLeadDays: number; internalLeadDays: number; leadSigmaDays?: number | null; criticalityClass?: string; unitPrice?: number | null; moq?: number | null; orderMultiple?: number | null; onDemand?: string; pattern?: string; bias?: number | null; mae?: number | null; errorPoints?: number; demandSpread?: number | null; reviewDays?: number | null; leadFromActuals?: boolean; worstLeadDays?: number | null; maxMonthlyDemand?: number | null }): Levels {
     const s = a.setup;
     const cls = (['A', 'B', 'C', 'D'].includes(String(a.criticalityClass)) ? a.criticalityClass : 'none') as keyof ForecastSetup['serviceLevels'];
     const serviceLevel = s.serviceLevels[cls];
@@ -714,23 +802,94 @@ export function levelsFrom(future: FutureRow[], sigma: number, a: { setup: Forec
     const internal = Math.max(0, Number(a.internalLeadDays) || 0);
     const leadDays = external + internal;
     const L = leadDays / 30.44;
+    const reviewDays = Math.max(0, Number(a.reviewDays) || 0);
+    const P = L + reviewDays / 30.44; // protection interval: lead time (+ review period for periodic review)
     const notes: string[] = [];
     if (!external) notes.push('No supplier lead time: no received purchase orders in the look-back and none set on the material (Inventory Information).');
-    const d = future.length ? mean(future.map((f) => f.total)) : 0;
+    if (reviewDays) notes.push(`Periodic review: safety stock and reorder point protect lead time + review period (${r3(leadDays)} + ${reviewDays} days).`);
+    const dForecast = future.length ? mean(future.map((f) => f.total)) : 0;
+
+    // Forecast bias (errors = actual − forecast; positive = under-forecast).
+    const points = Number(a.errorPoints) || 0;
+    const rmse = points >= 3 ? sigma : null;
+    const bias = points >= 3 && a.bias !== null && a.bias !== undefined && Number.isFinite(a.bias) ? Number(a.bias) : null;
+    const mae = Number(a.mae) || 0;
+    const trackingSignal = bias !== null && mae > 0 ? (bias * points) / mae : null;
+    const significant = trackingSignal !== null && Math.abs(trackingSignal) > s.trackingSignalLimit;
+    const errorSpread = rmse !== null && bias !== null ? Math.sqrt(Math.max(0, rmse * rmse - bias * bias)) : null;
+    let sigmaUsed = sigma;
+    let sigmaSource: LevelStats['sigmaSource'] = rmse !== null ? 'errors' : 'demand_spread';
+    let biasAdd = 0;
+    const direction: LevelStats['biasDirection'] = bias === null || bias === 0 ? 'none' : bias > 0 ? 'under' : 'over';
+    if (s.biasCorrection && bias !== null && errorSpread !== null) {
+        if (bias < 0) {
+            sigmaUsed = errorSpread;
+            sigmaSource = 'errors_without_bias';
+            if (significant) notes.push(`Forecast runs high (bias ${r3(bias)} a month, tracking signal ${r3(trackingSignal!)}): the bias is not counted as variability; demand is already overstated.`);
+        } else if (bias > 0 && significant) {
+            sigmaUsed = errorSpread;
+            sigmaSource = 'errors_without_bias';
+            biasAdd = bias;
+            notes.push(`Forecast runs low (bias +${r3(bias)} a month, tracking signal ${r3(trackingSignal!)} beyond ±${s.trackingSignalLimit}): the bias is added to demand instead of to the safety stock.`);
+        }
+    }
+    const d = dForecast + biasAdd;
+
+    // Lead-time spread: actual orders, else a % of the lead time; a worst-case lead time already covers it.
     const actualSpread = a.leadSigmaDays !== null && a.leadSigmaDays !== undefined && Number.isFinite(a.leadSigmaDays);
-    const sigmaL = actualSpread ? (a.leadSigmaDays as number) / 30.44 : L * (s.leadTimeVariabilityPct / 100);
-    let ss = z * Math.sqrt(L * sigma * sigma + d * d * sigmaL * sigmaL);
-    const dlt = demandOver(future, L);
-    let rop = dlt + ss;
+    const measuredSigmaL = actualSpread ? (a.leadSigmaDays as number) / 30.44 : L * (s.leadTimeVariabilityPct / 100);
+    const worstExcludes = s.leadTimeStatistic === 'worst' && a.leadFromActuals !== false && leadDays > 0;
+    const sigmaL = worstExcludes ? 0 : measuredSigmaL;
+    if (worstExcludes && measuredSigmaL > 0) notes.push('Worst-case lead time already covers late deliveries: the lead-time spread is not added again to the safety stock.');
+
+    const demandTerm = P * sigmaUsed * sigmaUsed;
+    const leadTerm = d * d * sigmaL * sigmaL;
+    const variance = demandTerm + leadTerm;
+    let ss = z * Math.sqrt(variance);
+    const dlt = demandOver(future, P) + biasAdd * P;
+    let distribution: LevelStats['distribution'] = 'normal';
     // Slow and intermittent spares: the normal approximation misstates the tail of lead-time demand. Use the count
     // distribution with the same mean and variance (Poisson, or negative binomial when demand is overdispersed).
-    const variance = L * sigma * sigma + d * d * sigmaL * sigmaL;
     const countModel = s.distribution !== 'normal' && s.wholeUnits && dlt > 0 && (['intermittent', 'lumpy'].includes(String(a.pattern)) || dlt < 10);
     if (countModel) {
-        rop = countQuantile(dlt, Math.max(variance, dlt), serviceLevel / 100);
-        ss = Math.max(0, rop - dlt);
-        notes.push(`Reorder point from the ${variance > dlt * 1.0001 ? 'negative binomial' : 'Poisson'} distribution of lead-time demand (slow or intermittent demand).`);
+        const rop0 = countQuantile(dlt, Math.max(variance, dlt), serviceLevel / 100);
+        ss = Math.max(0, rop0 - dlt);
+        distribution = variance > dlt * 1.0001 ? 'negative_binomial' : 'poisson';
+        notes.push(`Reorder point from the ${distribution === 'negative_binomial' ? 'negative binomial' : 'Poisson'} distribution of lead-time demand (slow or intermittent demand).`);
     }
+    const ssStatistical = ss;
+    // Policy guardrails in days of cover.
+    const cover = s.ssCover?.[cls] ?? { min: 0, max: 0 };
+    const perDay = d / 30.44;
+    const floorQty = cover.min > 0 && perDay > 0 ? perDay * cover.min : null;
+    const capQty = cover.max > 0 && perDay > 0 ? perDay * cover.max : null;
+    let guardrail: LevelStats['guardrail'] = 'none';
+    if (floorQty !== null && ss < floorQty) {
+        ss = floorQty;
+        guardrail = 'floor';
+        notes.push(`Safety stock raised to the class ${cls === 'none' ? 'default' : cls} floor of ${cover.min} days of cover.`);
+    } else if (capQty !== null && ss > capQty) {
+        ss = capQty;
+        guardrail = 'cap';
+        notes.push(`Safety stock limited to the class ${cls === 'none' ? 'default' : cls} cap of ${cover.max} days of cover.`);
+    }
+    const rop = dlt + ss;
+
+    // Comparison: max-minus-average and the six textbook formulas (never applied).
+    const Lmax = Number(a.worstLeadDays) > 0 ? Number(a.worstLeadDays) / 30.44 : null;
+    const Dmax = Number(a.maxMonthlyDemand) > 0 ? Number(a.maxMonthlyDemand) : null;
+    const maxMinusAverage = Lmax !== null && Dmax !== null ? Math.max(0, Dmax * Lmax - d * L) : null;
+    if (maxMinusAverage !== null && maxMinusAverage > 0 && ssStatistical > maxMinusAverage * 1.5) notes.push(`Statistical safety stock (${r3(ssStatistical)}) is well above the historical worst case Dmax×Lmax − d×L (${r3(maxMinusAverage)}): check for outliers or an unstable forecast.`);
+    const sd = a.demandSpread !== null && a.demandSpread !== undefined && Number.isFinite(a.demandSpread) ? Number(a.demandSpread) : null;
+    const total = demandTerm + leadTerm;
+    const formulas: LevelStats['formulas'] = [
+        { id: 1, name: 'Days of cover', value: floorQty !== null ? r3(floorQty) : null, basis: floorQty !== null ? `${cover.min} days × ${r3(perDay)} a day (class floor)` : 'No days-of-cover floor set for this class' },
+        { id: 2, name: 'Max minus average', value: maxMinusAverage !== null ? r3(maxMinusAverage) : null, basis: maxMinusAverage !== null ? `Dmax ${r3(Dmax!)} × Lmax ${r3(Lmax!)} − d ${r3(d)} × L ${r3(L)} (months)` : 'Needs observed maximum demand and lead time' },
+        { id: 3, name: 'Demand variability', value: sd !== null ? r3(z * sd * Math.sqrt(P)) : null, basis: `z ${r3(z)} × σD ${sd !== null ? r3(sd) : '—'} × √${r3(P)}` },
+        { id: 4, name: 'Lead time variability', value: r3(z * d * measuredSigmaL), basis: `z ${r3(z)} × d ${r3(d)} × σL ${r3(measuredSigmaL)} (months)` },
+        { id: 5, name: 'Both combined (demand spread)', value: sd !== null ? r3(z * Math.sqrt(P * sd * sd + d * d * measuredSigmaL * measuredSigmaL)) : null, basis: `z × √(P·σD² + d²·σL²)` },
+        { id: 6, name: 'Forecast error', value: r3(z * sigmaUsed * Math.sqrt(P)), basis: `z ${r3(z)} × σe ${r3(sigmaUsed)} × √${r3(P)}` },
+    ];
     let roq: number;
     let roqBasis: string;
     const annual = d * 12;
@@ -740,7 +899,7 @@ export function levelsFrom(future: FutureRow[], sigma: number, a: { setup: Forec
         roqBasis = `EOQ √(2 × ${r3(annual)} × ${s.orderingCost} / (${s.holdingPct}% × ${price}))`;
     } else {
         if (s.roqMethod === 'eoq') notes.push('EOQ needs the unit price, the ordering cost and demand; the cover period is used instead.');
-        roq = demandOver(future, s.coverDays / 30.44);
+        roq = demandOver(future, s.coverDays / 30.44) + biasAdd * (s.coverDays / 30.44);
         roqBasis = `Forecast demand over ${s.coverDays} days`;
     }
     const moq = Number(a.moq) || 0;
@@ -762,9 +921,43 @@ export function levelsFrom(future: FutureRow[], sigma: number, a: { setup: Forec
     // Insurance spares: critical classes keep a minimum even when no demand is forecast (a failure is rare but costly).
     const insured = !a.onDemand && s.insuranceClasses?.includes(String(a.criticalityClass)) && s.insuranceMinQty > 0;
     const sigmaLeadDays = r3(sigmaL * 30.44);
+    const stats: LevelStats = {
+        criticalityClass: cls,
+        demandForecast: r3(dForecast),
+        biasPerMonth: bias !== null ? r3(bias) : null,
+        trackingSignal: trackingSignal !== null ? r3(trackingSignal) : null,
+        trackingSignalLimit: s.trackingSignalLimit,
+        biasCorrected: biasAdd > 0,
+        biasDirection: direction,
+        rmse: rmse !== null ? r3(rmse) : null,
+        errorSpread: errorSpread !== null ? r3(errorSpread) : null,
+        demandSpread: sd !== null ? r3(sd) : null,
+        sigmaUsed: r3(sigmaUsed),
+        sigmaSource,
+        errorPoints: points,
+        reviewDays,
+        protectionMonths: r3(P),
+        sigmaLeadMeasuredDays: actualSpread ? r3(a.leadSigmaDays as number) : null,
+        sigmaLeadUsedDays: sigmaLeadDays,
+        sigmaLeadSource: worstExcludes ? 'excluded_worst_case' : actualSpread ? 'orders' : 'percent',
+        demandTerm: r3(demandTerm),
+        leadTerm: r3(leadTerm),
+        demandSharePct: total > 0 ? r3((demandTerm / total) * 100) : 0,
+        leadSharePct: total > 0 ? r3((leadTerm / total) * 100) : 0,
+        distribution,
+        ssStatistical: r3(ssStatistical),
+        floorQty: floorQty !== null ? r3(floorQty) : null,
+        capQty: capQty !== null ? r3(capQty) : null,
+        floorDays: cover.min,
+        capDays: cover.max,
+        guardrail,
+        coverDaysOfSafetyStock: perDay > 0 ? r3(ss / perDay) : null,
+        maxMinusAverage: maxMinusAverage !== null ? r3(maxMinusAverage) : null,
+        formulas,
+    };
     if (a.onDemand) {
         // Bought on demand: no stock is held, so no safety stock, reorder point, minimum or maximum.
-        return { serviceLevel, z: Math.round(z * 1000) / 1000, externalLeadDays: external, internalLeadDays: internal, leadDays, leadMonths: r3(L), demandPerMonth: r3(d), sigma: r3(sigma), demandDuringLead: r3(dlt), safetyStock: 0, reorderPoint: 0, reorderQuantity: 0, minimumLevel: 0, maximumLevel: 0, roqBasis: 'Bought on demand: ordered for each need', sigmaLeadDays, onDemand: true, notes: [a.onDemand] };
+        return { serviceLevel, z: Math.round(z * 1000) / 1000, externalLeadDays: external, internalLeadDays: internal, leadDays, leadMonths: r3(L), demandPerMonth: r3(d), sigma: r3(sigmaUsed), demandDuringLead: r3(dlt), safetyStock: 0, reorderPoint: 0, reorderQuantity: 0, minimumLevel: 0, maximumLevel: 0, roqBasis: 'Bought on demand: ordered for each need', sigmaLeadDays, onDemand: true, notes: [a.onDemand], stats };
     }
     const insuranceMin = insured && reorderPoint < s.insuranceMinQty ? s.insuranceMinQty : 0;
     if (insuranceMin) notes.push(`Insurance spare: class ${a.criticalityClass} keeps at least ${s.insuranceMinQty} in stock even with little or no forecast demand.`);
@@ -776,7 +969,7 @@ export function levelsFrom(future: FutureRow[], sigma: number, a: { setup: Forec
         leadDays,
         leadMonths: r3(L),
         demandPerMonth: r3(d),
-        sigma: r3(sigma),
+        sigma: r3(sigmaUsed),
         demandDuringLead: r3(dlt),
         safetyStock: insuranceMin ? Math.max(safetyStock, insuranceMin) : safetyStock,
         reorderPoint: insuranceMin || reorderPoint,
@@ -787,6 +980,7 @@ export function levelsFrom(future: FutureRow[], sigma: number, a: { setup: Forec
         sigmaLeadDays,
         onDemand: false,
         notes,
+        stats,
     };
 }
 
@@ -869,6 +1063,14 @@ export function runForecast(input: ForecastInput) {
         orderMultiple: input.orderMultiple,
         onDemand: input.onDemand,
         pattern: pattern.pattern,
+        bias: best.bias,
+        mae: best.mae,
+        errorPoints: best.points,
+        demandSpread: series.length >= 2 ? stdev(series) : null,
+        reviewDays: input.reviewDays,
+        leadFromActuals: input.leadFromActuals,
+        worstLeadDays: input.worstLeadDays,
+        maxMonthlyDemand: series.length ? Math.max(...series) : null,
     });
     const projection = input.stock ? projectStock(future, input.stock, levels.onDemand ? 0 : levels.reorderPoint) : null;
     return {

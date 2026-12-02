@@ -53,3 +53,25 @@ try{
   await ctx.close();
  }
 }finally{await browser.close();}
+
+// Material forecasting statistical dashboard (fictional material): renders, no page overflow, six formulas listed.
+{
+ const browser2=await chromium.launch({headless:true});
+ try{
+  for(const theme of ['daylight','emerald'])for(const width of [360,1280]){
+   const ctx=await browser2.newContext({viewport:{width,height:900}});
+   await ctx.addInitScript(()=>localStorage.setItem('mems.fin.rail','collapsed'));
+   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto('http://127.0.0.1:4173/tests/browser/interface-fixture.html?theme='+theme+'&pilot=forecast');
+   const dash=page.getByText('Statistical dashboard',{exact:true});await dash.waitFor();
+   assert.equal(await page.getByRole('region',{name:'Six safety-stock formulas for this material'}).locator('li').count(),7);
+   assert.ok(await page.getByText('MEMS (applied)').isVisible());
+   const sizes=await page.evaluate(()=>{const el=[...document.querySelectorAll('div')].find(d=>getComputedStyle(d).overflowY==='auto'&&d.scrollWidth>0);return {w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,inner:el?el.scrollWidth-el.clientWidth:0};});
+   assert.ok(sizes.s<=sizes.w+2&&sizes.inner<=2,'forecast dashboard overflow '+JSON.stringify(sizes));
+   await page.screenshot({path:'artifacts/interface/forecast-stats-'+theme+'-'+width+'.png',fullPage:true});
+   assert.deepEqual(errors,[]);
+   console.log(JSON.stringify({theme,width,pilot:'forecast statistics',status:'passed'}));
+   await ctx.close();
+  }
+ }finally{await browser2.close();}
+}

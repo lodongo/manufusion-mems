@@ -21,6 +21,7 @@ import { Segmented, messageOf, useConfirm } from '../components/screen';
 import { Badge, Button, Card, Spinner, Toggle, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { MassEvaluation } from './ForecastRecommendations';
+import { ForecastStatistics } from './ForecastStatistics';
 import {
     LEVEL_FIELDS,
     METHODS,
@@ -30,6 +31,7 @@ import {
     SIM_DISTRIBUTIONS,
     SIM_PROFILES,
     effectiveSource,
+    levelExtras,
     readForecastSetup,
     runForecast,
     simulate,
@@ -86,7 +88,7 @@ interface ForecastData {
     setupVersion: number;
     instances: Instance[];
     saved: { masked: Array<{ id: string; reason?: string; at?: string }>; events: PlannedEvent[]; method: string; pastMonths: number | null; futureMonths: number | null; updatedAt: string; reason: string };
-    material: { criticalityClass: string; criticalityCell: string; cutoff: string; strategyMode: string; onDemand: string; unitPrice: number | null; unitCost: number; moq: number | null; orderMultiple: number | null; current: Record<string, number | null>; strategy: string; materialExternalDays: number | null; materialInternalDays: number | null };
+    material: { criticalityClass: string; criticalityCell: string; cutoff: string; strategyMode: string; onDemand: string; unitPrice: number | null; unitCost: number; moq: number | null; orderMultiple: number | null; current: Record<string, number | null>; strategy: string; materialExternalDays: number | null; materialInternalDays: number | null; reviewPeriodDays?: number | null };
     lead: LeadTime;
     leadSamples: Array<{ po: string; start: string; startBasis: string; requirementAt: string; deliveredOn: string; internalDays: number | null; externalDays: number | null }>;
     stock: { available: number; openSupply: number; physical: number; openRefs: string[] } | null;
@@ -479,6 +481,7 @@ export function MaterialForecast({ materialId, warehouseId, onChanged }: { mater
             unitPrice: data.material.unitPrice,
             moq: data.material.moq,
             orderMultiple: data.material.orderMultiple,
+            ...levelExtras({ strategy: data.material.strategy, reviewPeriodDays: data.material.reviewPeriodDays ?? null }, data.lead),
         });
     }, [data, setup, instances, activeMasked, events, method, pastMonths, futureMonths, now, minPast]);
 
@@ -894,6 +897,7 @@ export function MaterialForecast({ materialId, warehouseId, onChanged }: { mater
                 </div>
             </Card>
 
+            <ForecastStatistics result={result} setup={setup} lead={data.lead} />
         </div>
     );
 }
@@ -1145,6 +1149,32 @@ export function ForecastSetupForm() {
                     ))}
                 </div>
                 <p className='text-xs text-muted'>The chance of not running out during the lead time. Higher for critical classes; "None" is for materials without an approved criticality assessment.</p>
+            </Card>
+
+            <Card className='space-y-3'>
+                <p className='text-sm font-semibold text-ink'>Safety stock floor and cap (days of cover)</p>
+                <div className='grid grid-cols-[3rem_1fr_1fr] items-end gap-1.5'>
+                    <span className='text-xs text-muted'>Class</span>
+                    <span className='text-xs text-muted'>Floor (days)</span>
+                    <span className='text-xs text-muted'>Cap (days)</span>
+                    {(['A', 'B', 'C', 'D', 'none'] as const).map((c) => (
+                        <div key={c} className='contents'>
+                            <span className='text-sm font-semibold'>{c === 'none' ? 'None' : c}</span>
+                            <Field id={`fc-ssmin-${c}`} label={`Floor days, class ${c}`} hideLabel inputMode='numeric' maxLength={3} disabled={!edit} value={String(form.ssCover?.[c]?.min ?? 0)} onChange={(e) => set({ ssCover: { ...form.ssCover, [c]: { ...form.ssCover?.[c], min: e.target.value } } })} />
+                            <Field id={`fc-ssmax-${c}`} label={`Cap days, class ${c}`} hideLabel inputMode='numeric' maxLength={3} disabled={!edit} value={String(form.ssCover?.[c]?.max ?? 0)} onChange={(e) => set({ ssCover: { ...form.ssCover, [c]: { ...form.ssCover?.[c], max: e.target.value } } })} />
+                        </div>
+                    ))}
+                </div>
+                <p className='text-xs text-muted'>Policy guardrails on the statistical safety stock, in days of forecast demand. 0 means none. A floor protects critical spares with little history; a cap stops an unstable forecast from overstocking.</p>
+            </Card>
+
+            <Card className='space-y-3'>
+                <p className='text-sm font-semibold text-ink'>Forecast bias</p>
+                <label className='flex min-h-[44px] items-center gap-3'>
+                    <Toggle checked={form.biasCorrection !== false} onChange={(v) => edit && set({ biasCorrection: v })} label='Correct forecast bias' />
+                    <span className='text-sm text-soft'>Do not count a systematic bias as variability; add a significant under-forecast to demand</span>
+                </label>
+                {numField('trackingSignalLimit', 'Tracking signal limit (±)', { mode: 'decimal', hint: '4 is usual; cumulative error ÷ MAE' })}
             </Card>
 
             <Card className='space-y-3'>

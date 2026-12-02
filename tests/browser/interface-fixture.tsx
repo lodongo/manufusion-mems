@@ -13,6 +13,8 @@ import {WorkspaceViewPicker} from '../../src/components/WorkspaceViewPicker';
 import {Screen} from '../../src/components/screen';
 import {Frame} from '../../src/org/finKit';
 import {BudgetGridView,type GridData} from '../../src/org/BudgetGridView';
+import {ForecastStatistics} from '../../src/org/ForecastStatistics';
+import {defaultForecastSetup,leadTimeFrom,runForecast,type Instance} from '../../backend/forecastModel';
 
 const params=new URLSearchParams(location.search);
 const requested=params.get('theme');
@@ -72,4 +74,12 @@ function BudgetPilot(){
    onSave={async(r,inputs)=>{setSaved(r.code+':'+(inputs.amounts??[]).map(a=>a.amount).join('|'));return {version:r.version+1,updatedAt:'2027-01-01T00:00:00Z',inputs,allocations:(inputs.amounts??[]).map(a=>({periodId:String(a.no),amountMinor:Math.round(Number(a.amount)*100)}))};}}/>
  </Frame></main>;
 }
-createRoot(document.getElementById('root')!).render(params.get('pilot')==='records'?<OperationalPilot/>:params.get('pilot')==='finance'?<FinancePilot/>:params.get('pilot')==='budget'?<BudgetPilot/>:<App/>);
+function ForecastPilot(){
+ // Fictional material: 24 months of issues with a rising, noisy pattern; 6 fictional purchase orders.
+ const instances:Instance[]=Array.from({length:24},(_,i)=>{const d=new Date(Date.UTC(2025,i,12));return {id:'I'+i,at:d.toISOString(),kind:'issue' as const,qty:Math.round(40+i*1.5+((i*37)%17)-8),type:'GOODS_ISSUE',reference:'FIX-'+i};});
+ const setup={...defaultForecastSetup(),levelMode:'forecast' as const,ssCover:{...defaultForecastSetup().ssCover,B:{min:5,max:60}}};
+ const lead=leadTimeFrom([20,26,31,24,40,22].map((e,i)=>({po:'PO'+i,start:'',startBasis:'approved' as const,requirementAt:'',deliveredOn:'',internalDays:5,externalDays:e})),setup,{externalDays:25,internalDays:5});
+ const result=runForecast({instances,masked:[],setup,events:[],now:'2027-01-05T08:00:00Z',externalLeadDays:lead.externalDays,internalLeadDays:lead.internalDays,leadSigmaDays:lead.sigmaDays,criticalityClass:'B',stock:{available:120,openSupply:0},leadFromActuals:true,worstLeadDays:45});
+ return <main className='min-w-0 p-3 text-ink' style={{maxWidth:'100vw'}}><Frame title='Material forecasting' subtitle='Fictional material'><ForecastStatistics result={result} setup={setup} lead={lead}/></Frame></main>;
+}
+createRoot(document.getElementById('root')!).render(params.get('pilot')==='records'?<OperationalPilot/>:params.get('pilot')==='finance'?<FinancePilot/>:params.get('pilot')==='budget'?<BudgetPilot/>:params.get('pilot')==='forecast'?<ForecastPilot/>:<App/>);
