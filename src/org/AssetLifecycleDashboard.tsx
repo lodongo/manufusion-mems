@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, Boxes, RefreshCw, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, RefreshCw, ShieldCheck } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { Screen, Segmented } from '../components/screen';
@@ -31,7 +31,7 @@ interface Dash {
     statuses: LifecycleStatusRef[];
     principles: Array<{ code: string; label: string; group: string; description: string; iso: string }>;
 }
-type View = 'overview' | 'categories' | 'stages' | 'assets' | 'iso';
+type View = 'overview' | 'categories' | 'stages' | 'assets';
 
 const PREF = 'mems.ast.dashboard.reportingCurrency';
 const readPref = () => { try { return localStorage.getItem(PREF) || ''; } catch { return ''; } };
@@ -141,7 +141,6 @@ export default function AssetLifecycleDashboard({ base = 'organization_home' }: 
         { value: 'categories', label: 'By category', count: data?.byGroup.length },
         { value: 'stages', label: 'By stage' },
         { value: 'assets', label: 'Assets', count: data?.assets.length },
-        { value: 'iso', label: 'ISO 55000' },
     ]} />;
 
     const subtitle = data ? `${data.scope === 'all' ? 'Whole organization' : 'Your assigned scope'} · ${L} and ${R}${data.currency.asOf ? ` · rates ${new Date(data.currency.asOf).toLocaleDateString()}` : ''}` : undefined;
@@ -166,7 +165,6 @@ export default function AssetLifecycleDashboard({ base = 'organization_home' }: 
                 </div>
                 {data.truncated && <p className='shrink-0 py-1 text-xs text-muted'>Showing the first 5,000 assets. Totals include all assets.</p>}
             </div>}
-            {view === 'iso' && <IsoFramework data={data} />}
         </>}
     </Screen>;
 }
@@ -221,36 +219,5 @@ function Overview({ data, statusOf, phaseOf, onStage, onCategories }: { data: Da
             {issues.length ? <ul className='mt-2 list-disc space-y-1 pl-5 text-sm text-ink'>{issues.map((i) => <li key={i}>{i}</li>)}</ul> : <p className='mt-1 text-sm text-soft'>All registered assets have a status and a convertible recorded value.</p>}
             <p className='mt-2 text-xs text-muted'>Value basis: recorded value from asset catalog attribute{data.valueBasis.attributes.length === 1 ? '' : 's'} {data.valueBasis.attributes.join(', ') || 'none found'}{data.valueBasis.configured ? '' : ' (detected automatically; MEMS admin can confirm)'}. Converted at the latest MEMS exchange rates. This is not a book value; depreciation belongs to Fixed Asset Accounting.</p>
         </section>
-    </div>;
-}
-
-function IsoFramework({ data }: { data: Dash }) {
-    const groups = [...new Set(data.principles.map((p) => p.group))];
-    return <div className='space-y-3'>
-        <section className='rounded-xl border border-line bg-panel p-3'>
-            <h2 className='flex items-center gap-2 text-sm font-semibold text-ink'><Boxes aria-hidden className='h-4 w-4 text-brand' />Lifecycle phases and statuses</h2>
-            <p className='mb-2 text-xs text-muted'>Universal MEMS lifecycle, maintained by MEMS admin and aligned to ISO 55001/55002 and IEC 60300-1.</p>
-            <ol className='space-y-2'>
-                {data.phases.map((p, i) => {
-                    const sts = data.statuses.filter((s) => s.phase === p.code && s.active);
-                    return <li key={p.code} className='rounded-lg border border-line p-2'>
-                        <p className='text-sm font-semibold text-ink'>{i + 1}. {p.label}</p>
-                        <p className='text-xs text-soft'>{p.hint}</p>
-                        <p className='text-xs text-muted'>{p.iso}</p>
-                        {sts.length > 0 && <ul className='mt-1 space-y-0.5'>{sts.map((s) => <li key={s.code} className='flex items-start gap-1.5 text-xs text-ink'>
-                            <span aria-hidden className='mt-1 h-2 w-2 shrink-0 rounded-full' style={{ background: s.color }} /><span><span className='font-semibold'>{s.label}</span> · {s.description}</span>
-                        </li>)}</ul>}
-                    </li>;
-                })}
-            </ol>
-        </section>
-        {groups.map((g) => <section key={g} className='rounded-xl border border-line bg-panel p-3'>
-            <h2 className='text-sm font-semibold text-ink'>{g}</h2>
-            <dl className='mt-2 space-y-2'>{data.principles.filter((p) => p.group === g).map((p) => <div key={p.code}>
-                <dt className='text-sm font-semibold text-ink'>{p.label} <span className='font-normal text-muted'>· {p.iso}</span></dt>
-                <dd className='text-sm text-soft'>{p.description}</dd>
-            </div>)}</dl>
-        </section>)}
-        <p className='text-xs text-muted'>How MEMS applies these: lifecycle changes need a reason and a second approver (ISO 55001 5.3, 8.2); every change is audited (7.6, 9.2); asset information gaps are shown on the dashboard (7.6, 9.1).</p>
     </div>;
 }
