@@ -338,7 +338,6 @@ export default function MntTaskAssessment({code,initial,onSaved,editable,recordT
     <span className='min-w-0 flex-1'>
      <span className='block font-mono text-xs font-semibold tracking-wide text-brand'>{codeOf(t,i)}{t.templateStatus==='existing'?' · approved template':''}</span>
      <strong className='block break-words text-sm text-ink'>{t.title||t.description||'Untitled task'}</strong>
-     {t.title&&t.description&&<span className='mt-0.5 block line-clamp-2 text-xs text-muted'>{t.description}</span>}
      <span className='mt-2 flex flex-wrap gap-1 text-xs text-soft'>
       <span className='inline-flex items-center gap-1 rounded-lg bg-page px-2 py-1'><Clock className='h-3 w-3'/>{t.hours||0}h</span>
       <span className='inline-flex items-center gap-1 rounded-lg bg-page px-2 py-1'><Users className='h-3 w-3'/>{t.persons||0}</span>

@@ -60,3 +60,17 @@ test('the shared safety editor has no subtask matching requirement and reviews g
 test('work assessment exposes program review tabs, cost and resource summary and explicit planning handoff',()=>{const ui=src('MntTaskAssessment.tsx');assert.match(ui,/Safety Review/);assert.match(ui,/LOTO Program/);assert.match(ui,/Short Intervention Program/);assert.match(ui,/FinalAssessmentSummary/);assert.match(ui,/Assessment commitment and planning handoff/);assert.match(ui,/Commit assessment/);assert.match(ui,/Submit for planning/);assert.match(ui,/setInterval\(refresh,15000\)/);assert.match(ui,/border-emerald-500/);const api=readFileSync('backend/maintenance.ts','utf8');assert.match(api,/case 'commit_task_assessment'/);assert.match(api,/case 'submit_committed_assessment'/);assert.match(api,/committedDraft.tasks/);});
 
 test('Assessment safety review and PDF are scoped to selected tasks, with conditional program tabs and described mitigation',()=>{const ui=src('MntTaskAssessment.tsx'),pdf=src('assessmentSummaryPdf.ts');assert.match(ui,/assembleTaskRiskReport\(\{\.\.\.data,tasks:\[record\]\}/);assert.match(ui,/scope.loto.length\?\[\['loto'/);assert.match(ui,/scope.short.length\?\[\['short'/);assert.match(ui,/row.mitigation.map/);assert.match(ui,/Download assessment summary PDF/);assert.match(pdf,/if\(energy\)/);assert.match(pdf,/if\(devices\)/);assert.match(pdf,/scope.rows.map/);assert.match(pdf,/r.mitigation.join/);});
+
+test('assessment task cards omit the long description and preserve task title and summary chips',()=>{
+ const ui=src('MntTaskAssessment.tsx');
+ const start=ui.indexOf("if(current===null)return");
+ const end=ui.indexOf("if(!editable)return",start);
+ assert.ok(start>=0&&end>start);
+ const list=ui.slice(start,end);
+ assert.doesNotMatch(list,/\{t\.description\}/);
+ assert.match(list,/t\.title\|\|t\.description\|\|'Untitled task'/);
+ assert.match(list,/onClick=\{\(\)=>openTask\(i\)\}/);
+ assert.match(list,/t\.spares\?\.length/);
+ assert.match(list,/t\.services\?\.length/);
+ assert.match(ui,/legacySteps\(task\.subtasks,task\.description\)/);
+});
