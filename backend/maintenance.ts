@@ -4,7 +4,7 @@ import {verifyCatalogueReferences,resolveGenericTaskScope,genericTaskForSite,tas
 import {maintenanceToolCatalogueRoutes} from './maintenanceToolCatalogue';
 import {assessmentSparePrice} from './maintenanceSparePrice';
 import {assessmentExecutionRoles,assessmentSkills} from './maintenanceAssessmentResources';
-import {expectedDates,newExpectedDates,protectExpectedDates,expectedDatesLocked,editExpectedDates,expectedDateCompletionPatch,validateExpectedWindow} from './maintenanceExpectedDates';
+import {expectedDates,newExpectedDates,protectExpectedDates,expectedDatesLocked,editExpectedDates,expectedDateCompletionPatch,validateExpectedWindow,protectAssessmentSchedule} from './maintenanceExpectedDates';
 import {maintenanceAnalyticsRoutes} from './maintenanceAnalytics';
 import {maintenanceCostRoutes} from './maintenanceCost';
 import {maintenanceReliabilityRoutes} from './maintenanceReliability';
@@ -18,7 +18,7 @@ import {shortWorkOrderStatus} from './maintenanceWorkflowState';
 import {requireStageApproval} from './maintenanceStageApproval';
 import {decideMaintenanceFlow,flowPlain} from './maintenanceApprovalFlow';
 import {approvalInput} from './maintenanceApprovalFlowCore';
-import {getMaintenanceCycle,validateCycleDates,cycleRestricted,validateStartDateMove} from './maintenanceCycle';
+import {getMaintenanceCycle,validateCycleDates,cycleRestricted} from './maintenanceCycle';
 import {responsibilityData,responsibilityFor,groupFields,locationGroup,resolvedReviewDoc,closureExecutionPeople,approvalPreviewFor} from './maintenanceResponsibility';
 import { storage } from './platform/sdk';
 import { commit, withLock, stockValOf, materialIn } from './finCore';
@@ -43,7 +43,7 @@ import { canAnywhere, canAt, scopeOf,nodePath, type Scope } from './access';
 import { searchCatalog,serviceCatalogHierarchy } from './procurement';
 import {MAINTENANCE_GATES,maintenanceGateReadiness,MAINTENANCE_WORKFLOW_SCHEMA,RETIRED_MAINTENANCE_KEYS,currentMaintenanceMappings} from './maintenanceWorkflowConfig';
 import {stableJson} from './scopeGuard';
-import {commitmentMetrics,commitmentElapsed,proposedEnd} from './maintenanceCommitment';
+import {commitmentMetrics,commitmentElapsed} from './maintenanceCommitment';
 import {validateAssessmentTasks,summarizeAssessmentTasks,assessmentTaskSummaries,type AssessedTask} from './maintenanceTaskAssessment';
 import {defaultMaintenanceRiskMatrix,finalizeAssessedTaskRisks,type RiskMatrix} from './maintenanceTaskRisk';
 
@@ -2388,7 +2388,8 @@ export const maintenanceRoutes = {
                     const previous=object(d.assessmentDraft),next:Obj={...previous,updatedAt:now,updatedBy:ctx.uid,updatedByName:displayName(ctx)};
                     if(b.header!==undefined){
                         const raw=object(b.header),header:Obj={};
-                        for(const k of ['technicalEvaluation','natureCode','severityCode','maintenanceTypeCode','priorityCode','assemblyId','note','expectedStart','expectedEnd','scheduledStart','scheduledEnd','dateChangeReason'])if(raw[k]!==undefined)header[k]=str(raw[k]).slice(0,k==='technicalEvaluation'?3000:k==='note'?1000:k==='dateChangeReason'?500:120);
+                        protectAssessmentSchedule(d,raw);
+                        for(const k of ['technicalEvaluation','natureCode','severityCode','maintenanceTypeCode','priorityCode','assemblyId','note','expectedStart','expectedEnd'])if(raw[k]!==undefined)header[k]=str(raw[k]).slice(0,k==='technicalEvaluation'?3000:k==='note'?1000:k==='dateChangeReason'?500:120);
                         header.solutionCodes=strs(raw.solutionCodes).slice(0,5);
                         if(expectedDatesLocked(d))protectExpectedDates(d,header);
                         next.header=header;delete next.commit;
@@ -2410,13 +2411,9 @@ export const maintenanceRoutes = {
                     if(d.executionMode!=='confirmed_request')throw new HttpError(409,'Technical classification belongs to a confirmed Work Order.');
                     const evaluation=str(b.technicalEvaluation).trim().slice(0,3000);if(evaluation.length<20)throw new HttpError(400,'Write at least 20 characters of technical evaluation.');
                     const nature=pickGrouped(l.failureModes,str(b.natureCode),'failure mode')!,crit=pick(l.criticality,str(b.severityCode),'severity')!,mtype=d.breakIn===true&&str(d.parentWoCode)?BREAK_IN_TYPE:pick(l.maintenanceTypes,str(b.maintenanceTypeCode),'maintenance type')!,prio=pick(l.priorities,str(b.priorityCode),'priority',false);
-                    const start=b.scheduledStart===undefined?str(d.scheduledStart):str(b.scheduledStart),end=b.scheduledEnd===undefined?str(d.scheduledEnd):str(b.scheduledEnd),dateChanged=start!==str(d.scheduledStart)||end!==str(d.scheduledEnd),typeChanged=mtype.code!==str(d.maintenanceTypeCode),cycle=await getMaintenanceCycle(ctx);
-                    validateCycleDates(mtype.code,start,end,cycle,d);
-                    const startMoves=validateStartDateMove(d,start);
-                    const dateReason=str(b.dateChangeReason).trim().slice(0,500);if(dateChanged&&dateReason.length<10)throw new HttpError(400,'Explain the changed dates during assessment (at least 10 characters).');
-                    const baseline=editExpectedDates(d,b,mtype.code,cycle);
-                    const datePatch:Obj=dateChanged?{...baseline,scheduledStart:start,scheduledEnd:end,startDateMoves:startMoves,dateChanges:[...objs(d.dateChanges),{at:now,by:ctx.uid,name:displayName(ctx),fromStart:str(d.scheduledStart),fromEnd:str(d.scheduledEnd),toStart:start,toEnd:end,reason:dateReason,source:'assessment'}],scheduleLock:null}:baseline;
-                    if(typeChanged||start!==str(d.scheduledStart))datePatch.currentCycleAdmission={startDay:cycle.startDay,timeZone:cycle.timeZone,earliest:cycleRestricted(mtype.code)?cycle.nextStart:cycle.today,at:now,version:cycle.version};
+                    protectAssessmentSchedule(d,b);
+                    const cycle=await getMaintenanceCycle(ctx);
+                    const datePatch:Obj=editExpectedDates(d,b,mtype.code,cycle);
                     const codes=[...new Set(strs(b.solutionCodes))];if(!codes.length||codes.length>5)throw new HttpError(400,'Choose one to five solution categories.');const solutions=codes.map(c=>pickGrouped(l.solutions,c,'solution category')!).map(x=>({code:x.code,label:x.label,group:x.group}));
                     const assemblyPatch:Record<string,Plain>={};const assembly=b.assemblyId===undefined?str(d.assemblyId):str(b.assemblyId);if(assembly!==str(d.assemblyId)){if(objs(d.assessmentTasks).length)throw new HttpError(409,'The assembly cannot change after tasks are assessed.');const place=await assemblyContext(ctx,assembly||str(d.unitId),P.assessment_edit,!assembly);if((assembly&&!place.assembly)||place.unit?.id!==str(d.unitId)||place.defaultAssetTag!==str(d.assetTag))throw new HttpError(409,'Choose an assembly of the original equipment and asset.');Object.assign(assemblyPatch,{assemblyId:place.assembly?.id||'',assemblyCode:place.assembly?.code||'',assemblyName:place.assembly?.name||'',path:place.path.map(x=>x.id)});}
                     const draftAfterHeader={...object(d.assessmentDraft)};delete draftAfterHeader.header;delete draftAfterHeader.commit;
@@ -2480,19 +2477,15 @@ export const maintenanceRoutes = {
                         if(stableJson(input.reviewedMetrics)!==stableJson(metrics))throw new HttpError(409,'Resources, durations or current cost estimates changed. Refresh the assessment and review the latest figures before committing.');
                         const overlapBasis=str(input.overlapBasis).trim().slice(0,1000);
                         if(overlap>0&&overlapBasis.length<10)throw new HttpError(400,'Explain the basis for concurrent work.');
-                        const start=str(input.scheduledStart),end=str(input.scheduledEnd);
-                        validateCycleDates(type,start,end,cycle,d);const moves=validateStartDateMove(d,start);
-                        const minimumEnd=proposedEnd(start,elapsed.days);if(!minimumEnd||end<minimumEnd)throw new HttpError(400,'Scheduled date range is shorter than the expected elapsed hours.');
-                        const baseline=editExpectedDates(d,input,type,cycle),changed=start!==str(d.scheduledStart)||end!==str(d.scheduledEnd),reason=str(input.dateChangeReason).trim().slice(0,500);
-                        if(changed&&reason.length<10)throw new HttpError(400,'Explain the scheduled date change (at least 10 characters).');
-                        const datePatch:Obj=changed?{...baseline,scheduledStart:start,scheduledEnd:end,startDateMoves:moves,dateChanges:[...objs(d.dateChanges),{at:now,by:ctx.uid,name:displayName(ctx),fromStart:str(d.scheduledStart),fromEnd:str(d.scheduledEnd),toStart:start,toEnd:end,reason,source:'assessment_commitment'}],scheduleLock:null}:baseline;
-                        if(start!==str(d.scheduledStart))datePatch.currentCycleAdmission={startDay:cycle.startDay,timeZone:cycle.timeZone,earliest:cycleRestricted(type)?cycle.nextStart:cycle.today,at:now,version:cycle.version};
-                        const commitment={at:now,by:ctx.uid,name:displayName(ctx),taskCount:tasks.length,...baseline,scheduledStart:start,scheduledEnd:end,overlapHours:overlap,hoursPerDay,overlapBasis,elapsedHours:elapsed.elapsedHours,estimatedCalendarDays:elapsed.days,metrics};
+                        protectAssessmentSchedule(d,input);
+                        const baseline=editExpectedDates(d,input,type,cycle);
+                        const datePatch:Obj={...baseline,expectedDatesLockedAt:str(d.expectedDatesLockedAt)||now};
+                        const commitment={at:now,by:ctx.uid,name:displayName(ctx),taskCount:tasks.length,...baseline,overlapHours:overlap,hoursPerDay,overlapBasis,elapsedHours:elapsed.elapsedHours,estimatedCalendarDays:elapsed.days,metrics};
                         const next={...object(d.assessmentDraft),tasks:rawTasks as Plain,updatedAt:now,updatedBy:ctx.uid,commit:commitment};
                         if(JSON.stringify(next).length>240000)throw new HttpError(400,'Assessment draft is too large. Split the work scope.');
                         await done({...datePatch,assessmentDraft:next},'Assessment committed for planning handoff','mnt.wo.assessment_committed','Validated assessment snapshot, not authorization for execution');return {ok:true,committedAt:now};
                     }
-                    if(action==='submit_committed_assessment'){const current=commitmentMetrics(tasks,str(ctx.org.data.currencyCode));if(!isObj(commitRecord.metrics)||stableJson(current)!==stableJson(commitRecord.metrics)||str(commitRecord.scheduledStart)!==str(d.scheduledStart)||str(commitRecord.scheduledEnd)!==str(d.scheduledEnd))throw new HttpError(409,'Assessment dates, resources or cost estimates changed. Reopen and recommit before submitting.');}
+                    if(action==='submit_committed_assessment'){const current=commitmentMetrics(tasks,str(ctx.org.data.currencyCode));if(!isObj(commitRecord.metrics)||stableJson(current)!==stableJson(commitRecord.metrics)||str(commitRecord.expectedStart)!==expectedDates(d).expectedStart||str(commitRecord.expectedEnd)!==expectedDates(d).expectedEnd)throw new HttpError(409,'Assessment dates, resources or cost estimates changed. Reopen and recommit before submitting.');}
                     for(const t of tasks.filter(x=>x.templateStatus!=='existing')){
                         const id=`${doc.id}_${t.id}_v${version}`;
                         await writeDoc(`organizations/${ctx.orgId}/asset_task_proposals/${id}`,{
@@ -2533,6 +2526,7 @@ export const maintenanceRoutes = {
                 }
                 case 'save_plan': {
                     deny(can.plan, 'You cannot plan this work order.');
+                    protectExpectedDates(d,b);
                     const assessedTasks=objs(d.assessmentTasks);
                     // A converted request already has assessed task scope/resources/risk;
                     // planning cannot silently replace them through the legacy flat form.

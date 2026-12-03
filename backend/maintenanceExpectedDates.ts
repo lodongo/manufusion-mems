@@ -29,4 +29,7 @@ export function editExpectedDates(d:Obj,b:Record<string,unknown>,type:string,cyc
 export function expectedDateCompletionPatch(d:Obj,at:string):Obj{
  return !str(d.expectedDatesLockedAt)&&expectedDatesLocked(d)?{...expectedDates(d),expectedDatesLockedAt:at}:{};
 }
-export function protectExpectedDates(d:Obj,b:Record<string,unknown>){const dates=expectedDates(d);for(const k of ['expectedStart','expectedEnd','initialScheduledStart','initialScheduledEnd'] as const){if(b[k]!==undefined&&str(b[k])!== (k==='expectedStart'||k==='initialScheduledStart'?dates.expectedStart:dates.expectedEnd))throw new HttpError(409,'Expected dates are immutable after Work Order creation. Change scheduled dates instead.');}return dates;}
+export function protectExpectedDates(d:Obj,b:Record<string,unknown>){const dates=expectedDates(d);for(const k of ['expectedStart','expectedEnd','initialScheduledStart','initialScheduledEnd'] as const){if(b[k]!==undefined&&str(b[k])!== (k==='expectedStart'||k==='initialScheduledStart'?dates.expectedStart:dates.expectedEnd))throw new HttpError(409,'Expected dates are immutable after assessment commitment or completion. Change scheduled dates during planning instead.');}return dates;}
+
+/** Assessment defines the risk-mitigation target, never the planning schedule. */
+export function protectAssessmentSchedule(d:Obj,b:Record<string,unknown>){for(const k of ['scheduledStart','scheduledEnd'] as const){if(b[k]!==undefined&&str(b[k])!==str(d[k]))throw new HttpError(409,'Scheduled dates can only be changed during planning. Assessment records expected dates only.');}}
