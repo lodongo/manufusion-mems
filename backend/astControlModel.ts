@@ -14,53 +14,157 @@ export type ControlListKey = 'astVerificationTypes' | 'astVarianceResolutions' |
 export const CONTROL_LIST_KEYS: ControlListKey[] = ['astVerificationTypes', 'astVarianceResolutions', 'astTransferReasons', 'astLabelReasons'];
 
 export const CONTROL_PERM = {
-    verifyView: 'AST.verify.view', verifyManage: 'AST.verify.manage', verifyApprove: 'AST.verify.approve', scan: 'AST.verify.scan', label: 'AST.label.issue',
+    verifyView: 'AST.verify.view', verifyManage: 'AST.verify.manage', verifyApprove: 'AST.verify.approve', scan: 'AST.verify.scan', label: 'AST.label.issue', install: 'AST.label.install',
     transferRequest: 'AST.transfer.request', transferApprove: 'AST.transfer.approve', transferExecute: 'AST.transfer.execute',
 } as const;
 
-// ----- Verification campaigns -----
+// ----- Verification: configurations → sessions → count documents (the stock-take structure) -----
+//
+// A configuration holds the kind of count, its scope, sampling, documents and frequency. A session is planned from a
+// configuration, approved independently and started (the sample is frozen). The sample is split into count documents
+// by register location; each document has 1–3 independent sheets counted by different counters. A document is printed,
+// confirmed printed, counted by scanning, submitted with the signed sheet, then accepted by a supervisor: lines picked
+// for recount (and lines whose sheets disagree) go to a recount document; the rest is posted, through the chart of
+// authority when assets are missing. Posting provides for every asset that was not seen (no count, no verification:
+// the asset is treated as not existing) and releases the provision of any asset found again. The session closes by
+// itself once every document is closed.
 
-export const CAMPAIGN_STATUS: Record<string, [string, 'brand' | 'warn' | 'danger' | 'muted']> = {
+export const SESSION_STATUS: Record<string, [string, 'brand' | 'warn' | 'danger' | 'muted']> = {
     draft: ['Draft', 'muted'], submitted: ['Awaiting approval of the plan', 'warn'], approved: ['Approved, not started', 'brand'], in_progress: ['Counting', 'brand'],
-    counted: ['Counting closed, reconciling', 'warn'], reported: ['Report awaiting approval', 'warn'], pending_approval: ['Report at the chart of authority', 'warn'],
     closed: ['Closed', 'muted'], rejected: ['Rejected', 'danger'], cancelled: ['Cancelled', 'muted'],
+    // Earlier single-document counts.
+    counted: ['Counting closed (earlier format)', 'warn'], reported: ['Report awaiting approval (earlier format)', 'warn'], pending_approval: ['At the chart of authority (earlier format)', 'warn'],
 };
+/** Kept for screens and adapters written against the earlier name. */
+export const CAMPAIGN_STATUS = SESSION_STATUS;
+export const DOC_STATUS: Record<string, [string, 'brand' | 'warn' | 'danger' | 'muted']> = {
+    created: ['Created', 'muted'], printed: ['Printed', 'brand'], counting: ['Counting', 'brand'], submitted: ['Counted, awaiting acceptance', 'warn'], pending_approval: ['At the chart of authority', 'warn'],
+    approved: ['Approved, posting failed', 'danger'], posted: ['Posted and closed', 'muted'], recounted: ['Recounted', 'muted'], cancelled: ['Cancelled', 'muted'],
+};
+export const DOC_CLOSED = ['posted', 'recounted', 'cancelled'];
 export const ITEM_STATUS: Record<string, [string, 'brand' | 'warn' | 'danger' | 'muted']> = {
-    pending: ['Not yet found', 'muted'], found: ['Found as recorded', 'brand'], found_elsewhere: ['Found at another location', 'warn'], found_no_label: ['Found, label missing or unreadable', 'warn'],
-    condition: ['Found, condition worse than recorded', 'warn'], unexpected: ['Found, not in this count', 'warn'], missing: ['Missing', 'danger'],
+    pending: ['Not counted yet', 'muted'], found: ['Found as recorded', 'brand'], found_elsewhere: ['Found at another location', 'warn'], found_no_label: ['Found, label missing or unreadable', 'warn'],
+    condition: ['Found, condition worse than recorded', 'warn'], unexpected: ['Found, not on this document', 'warn'], recount: ['Sheets disagree: recount', 'warn'], missing: ['Not counted: provided for', 'danger'],
 };
-/** Item results that need a supervisor's resolution before the count can be reported. */
-export const EXCEPTIONS = ['found_elsewhere', 'found_no_label', 'condition', 'unexpected', 'missing'];
+/** Item results that need a supervisor's resolution before the document is accepted (missing assets are provided for instead). */
+export const EXCEPTIONS = ['found_elsewhere', 'found_no_label', 'condition', 'unexpected'];
+export const FOUND = ['found', 'found_elsewhere', 'found_no_label', 'condition'];
 
-export interface CampaignPlan {
-    title: string; type: string; scopeNodes: string[]; classes: string[]; criticality: string[]; sampling: 'all' | 'random' | 'criticality'; samplePct: number;
-    blind: boolean; photo: 'every_scan' | 'exceptions'; geo: boolean; start: string; end: string; counters: string[]; supervisors: string[]; objective: string;
+export const FREQUENCY_MONTHS: Record<string, number> = { none: 0, monthly: 1, quarterly: 3, semiannual: 6, annual: 12 };
+export interface VerifyConfig {
+    name: string; type: string; scopeNodes: string[]; classes: string[]; criticality: string[]; sampling: 'all' | 'random' | 'criticality'; samplePct: number;
+    blind: boolean; photo: 'every_scan' | 'exceptions'; geo: boolean; assetsPerDoc: number; sheets: number; docsCreation: 'automatic' | 'manual'; durationDays: number;
+    frequency: 'none' | 'monthly' | 'quarterly' | 'semiannual' | 'annual'; objective: string; counters: string[]; supervisors: string[]; active: boolean;
+}
+export interface CampaignPlan extends Omit<VerifyConfig, 'name' | 'durationDays' | 'frequency' | 'active'> {
+    title: string; start: string; end: string; config: string; configName: string;
 }
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const s = (v: unknown) => (typeof v === 'string' ? v : v === undefined || v === null ? '' : String(v));
 const arr = (v: unknown) => (Array.isArray(v) ? [...new Set(v.map(s).filter(Boolean))] : []);
-
-/** Validates a verification plan (ISO 19011: objective, scope, criteria, team, timing). */
-export function cleanPlan(raw: Record<string, unknown>, ok: { types: string[]; users: Set<string>; nodes: Set<string>; today: string }): CampaignPlan {
-    const p: CampaignPlan = {
-        title: s(raw.title).trim(), type: s(raw.type), scopeNodes: arr(raw.scopeNodes), classes: arr(raw.classes), criticality: arr(raw.criticality).filter((c) => ['A', 'B', 'C', 'D', 'unrated'].includes(c)),
-        sampling: (['all', 'random', 'criticality'].includes(s(raw.sampling)) ? s(raw.sampling) : 'all') as CampaignPlan['sampling'], samplePct: Number(raw.samplePct) || 0,
-        blind: raw.blind === true, photo: s(raw.photo) === 'exceptions' ? 'exceptions' : 'every_scan', geo: raw.geo === true, start: s(raw.start).slice(0, 10), end: s(raw.end).slice(0, 10),
-        counters: arr(raw.counters), supervisors: arr(raw.supervisors), objective: s(raw.objective).trim(),
-    };
-    if (p.title.length < 5 || p.title.length > 120) throw new Error('Give the count a title (5 to 120 characters).');
-    if (!ok.types.includes(p.type)) throw new Error('Choose the type of verification.');
-    if (p.objective.length < 20 || p.objective.length > 2000) throw new Error('State the objective and criteria (20 to 2,000 characters).');
-    if (!p.scopeNodes.length || p.scopeNodes.length > 40 || p.scopeNodes.some((n) => !ok.nodes.has(n))) throw new Error('Choose 1 to 40 locations inside your scope.');
-    if (!DATE.test(p.start) || !DATE.test(p.end) || p.end < p.start) throw new Error('Choose the counting window (start and end dates).');
-    if (p.end < ok.today) throw new Error('The counting window has already ended.');
-    if (p.sampling !== 'all' && (p.samplePct < 5 || p.samplePct > 100)) throw new Error('The sample must be 5% to 100%.');
-    if (!p.counters.length || p.counters.length > 30 || p.counters.some((u) => !ok.users.has(u))) throw new Error('Name 1 to 30 counters.');
-    if (!p.supervisors.length || p.supervisors.length > 10 || p.supervisors.some((u) => !ok.users.has(u))) throw new Error('Name 1 to 10 supervisors.');
-    if (p.counters.some((u) => p.supervisors.includes(u))) throw new Error('A supervisor cannot also count: the supervisor resolves the counters\' findings.');
-    return p;
+const int = (v: unknown, lo: number, hi: number, dflt: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= lo && n <= hi ? n : dflt; };
+export const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+/** The next session date of a periodic configuration: the last start plus its frequency ('' when not periodic). */
+export function nextDue(frequency: string, lastStart: string, created: string): string {
+    const m = FREQUENCY_MONTHS[frequency] ?? 0;
+    if (!m) return '';
+    const base = lastStart || created.slice(0, 10);
+    if (!DATE.test(base)) return '';
+    const d = new Date(`${base}T00:00:00Z`);
+    if (!lastStart) return base;
+    d.setUTCMonth(d.getUTCMonth() + m);
+    return d.toISOString().slice(0, 10);
 }
 
+export interface TeamRules { users: Set<string>; superAdmins: Set<string>; sheets: number }
+/** Counters and supervisors. Only the organization super administrator may be both on the same count (audited); each sheet of a document needs a different counter. */
+export function cleanTeam(counters: string[], supervisors: string[], ok: TeamRules) {
+    if (!counters.length || counters.length > 30 || counters.some((u) => !ok.users.has(u))) throw new Error('Name 1 to 30 counters.');
+    if (!supervisors.length || supervisors.length > 10 || supervisors.some((u) => !ok.users.has(u))) throw new Error('Name 1 to 10 supervisors.');
+    const both = counters.filter((u) => supervisors.includes(u));
+    if (both.some((u) => !ok.superAdmins.has(u))) throw new Error('Only the organization super administrator may be both a counter and a supervisor; the supervisor accepts the counters\' work.');
+    if (counters.length < ok.sheets) throw new Error(`Each sheet of a document is counted by a different person: name at least ${ok.sheets} counters.`);
+    return { dual: both };
+}
+
+/** Validates a configuration (ISO 19011: objective, scope, criteria; COSO: periodic count). */
+export function cleanConfig(raw: Record<string, unknown>, ok: { types: string[]; users: Set<string>; nodes: Set<string>; superAdmins: Set<string> }): VerifyConfig {
+    const c: VerifyConfig = {
+        name: s(raw.name).trim(), type: s(raw.type), scopeNodes: arr(raw.scopeNodes), classes: arr(raw.classes), criticality: arr(raw.criticality).filter((x) => ['A', 'B', 'C', 'D', 'unrated'].includes(x)),
+        sampling: (['all', 'random', 'criticality'].includes(s(raw.sampling)) ? s(raw.sampling) : 'all') as VerifyConfig['sampling'], samplePct: Number(raw.samplePct) || 0,
+        blind: raw.blind === true, photo: s(raw.photo) === 'exceptions' ? 'exceptions' : 'every_scan', geo: raw.geo === true,
+        assetsPerDoc: int(raw.assetsPerDoc, 5, 200, 0), sheets: int(raw.sheets, 1, 3, 0), docsCreation: s(raw.docsCreation) === 'manual' ? 'manual' : 'automatic', durationDays: int(raw.durationDays, 1, 60, 0),
+        frequency: (Object.keys(FREQUENCY_MONTHS).includes(s(raw.frequency)) ? s(raw.frequency) : 'none') as VerifyConfig['frequency'], objective: s(raw.objective).trim(),
+        counters: arr(raw.counters), supervisors: arr(raw.supervisors), active: raw.active !== false,
+    };
+    if (c.name.length < 5 || c.name.length > 120) throw new Error('Name the configuration (5 to 120 characters).');
+    if (!ok.types.includes(c.type)) throw new Error('Choose the type of verification.');
+    if (c.objective.length < 20 || c.objective.length > 2000) throw new Error('State the objective and criteria (20 to 2,000 characters).');
+    if (!c.scopeNodes.length || c.scopeNodes.length > 40 || c.scopeNodes.some((n) => !ok.nodes.has(n))) throw new Error('Choose 1 to 40 locations inside your scope.');
+    if (c.sampling !== 'all' && (c.samplePct < 5 || c.samplePct > 100)) throw new Error('The sample must be 5% to 100%.');
+    if (!c.assetsPerDoc) throw new Error('Assets per count document: 5 to 200.');
+    if (!c.sheets) throw new Error('Sheets per count document: 1 to 3.');
+    if (!c.durationDays) throw new Error('Duration: 1 to 60 days.');
+    cleanTeam(c.counters, c.supervisors, { users: ok.users, superAdmins: ok.superAdmins, sheets: c.sheets });
+    return c;
+}
+
+/** A session plan from a configuration: the window follows the duration; the team may be changed for the session. */
+export function planFromConfig(code: string, c: VerifyConfig, raw: Record<string, unknown>, ok: { users: Set<string>; superAdmins: Set<string>; today: string }): CampaignPlan {
+    const start = s(raw.start).slice(0, 10);
+    if (!DATE.test(start)) throw new Error('Choose the start date.');
+    if (start < ok.today) throw new Error('The session cannot start in the past.');
+    const counters = arr(raw.counters).length ? arr(raw.counters) : c.counters, supervisors = arr(raw.supervisors).length ? arr(raw.supervisors) : c.supervisors;
+    cleanTeam(counters, supervisors, { users: ok.users, superAdmins: ok.superAdmins, sheets: c.sheets });
+    const title = s(raw.title).trim() || `${c.name} · ${start}`;
+    if (title.length < 5 || title.length > 140) throw new Error('Give the session a title (5 to 140 characters).');
+    const { name, durationDays, frequency, active, ...rest } = c;
+    void active; void frequency;
+    return { ...rest, counters, supervisors, title, start, end: addDays(start, durationDays - 1), config: code, configName: name };
+}
+
+/** Earlier single-document plans (kept so they can be read). */
+export function cleanPlan(raw: Record<string, unknown>, ok: { types: string[]; users: Set<string>; nodes: Set<string>; today: string; superAdmins?: Set<string> }): CampaignPlan {
+    const c = cleanConfig({ ...raw, name: raw.title, assetsPerDoc: raw.assetsPerDoc ?? 50, sheets: raw.sheets ?? 1, durationDays: 1 }, { ...ok, superAdmins: ok.superAdmins ?? new Set() });
+    const start = s(raw.start).slice(0, 10), end = s(raw.end).slice(0, 10);
+    if (!DATE.test(start) || !DATE.test(end) || end < start) throw new Error('Choose the counting window (start and end dates).');
+    if (end < ok.today) throw new Error('The counting window has already ended.');
+    const { name, durationDays, frequency, active, ...rest } = c;
+    void durationDays; void frequency; void active;
+    return { ...rest, title: name, start, end, config: '', configName: '' };
+}
+
+export interface DocPlan { code: string; seq: number; nodeId: string; location: string; tags: string[]; sheets: Array<{ key: string; counter: string }> }
+/** Splits the frozen sample into count documents by register location, `perDoc` assets each, and gives each sheet a different counter (round robin). */
+export function planDocs(items: Array<{ tag: string; nodeId: string; location: string }>, perDoc: number, sheets: number, counters: string[], session: string, firstSeq = 1): DocPlan[] {
+    const byNode = new Map<string, { location: string; tags: string[] }>();
+    for (const i of [...items].sort((a, b) => a.location.localeCompare(b.location) || a.tag.localeCompare(b.tag))) {
+        const g = byNode.get(i.nodeId) ?? { location: i.location, tags: [] };
+        g.tags.push(i.tag); byNode.set(i.nodeId, g);
+    }
+    const out: DocPlan[] = [];
+    let seq = firstSeq, slot = 0;
+    for (const [nodeId, g] of byNode) for (let k = 0; k < g.tags.length; k += perDoc) {
+        const keys = ['A', 'B', 'C'].slice(0, Math.max(1, Math.min(3, sheets)));
+        out.push({ code: `${session}_D${String(seq).padStart(3, '0')}`, seq, nodeId, location: g.location, tags: g.tags.slice(k, k + perDoc),
+            sheets: keys.map((key, j) => ({ key, counter: counters[(slot + j) % counters.length] })) });
+        seq++; slot += keys.length;
+    }
+    return out;
+}
+
+const WORST = ['condition', 'found_elsewhere', 'found_no_label', 'found'];
+/** The result of an item on its document from the independent sheets: agreed result, not seen (missing, or found on another document), or a mandatory recount when the sheets disagree. */
+export function evaluateItem(item: { expected: boolean; doc: string; scans: Record<string, { result: string }> }, docCode: string, sheetKeys: string[]): { status: string; recount: boolean } {
+    const keys = Object.keys(item.scans);
+    if (!item.expected) return { status: 'unexpected', recount: false };
+    const own = sheetKeys.map((k) => item.scans[`${docCode}:${k}`]?.result ?? '');
+    const seen = own.filter(Boolean);
+    const elsewhere = keys.some((k) => !k.startsWith(`${docCode}:`));
+    if (!seen.length) return { status: elsewhere ? 'found_elsewhere' : 'missing', recount: false };
+    if (seen.length < sheetKeys.length) return { status: 'recount', recount: true };
+    return { status: WORST.find((w) => seen.includes(w)) ?? seen[0], recount: false };
+}
 /** A repeatable pseudo-random number from a seed (the sample can be re-derived and checked). */
 export function seeded(seed: string) {
     let h = 2166136261;
@@ -93,14 +197,14 @@ export interface ItemLite { status: string; carrying: number | null; resolution:
 export function campaignSummary(items: ItemLite[]) {
     const by = (st: string) => items.filter((i) => i.status === st);
     const expected = items.filter((i) => i.status !== 'unexpected').length;
-    const located = items.filter((i) => !['pending', 'missing', 'unexpected'].includes(i.status)).length;
+    const located = items.filter((i) => FOUND.includes(i.status)).length;
     const exceptions = items.filter((i) => EXCEPTIONS.includes(i.status));
     const missingValue = by('missing').reduce((a, i) => a + (i.carrying ?? 0), 0);
     return {
         expected, located, pending: by('pending').length, found: by('found').length, elsewhere: by('found_elsewhere').length, noLabel: by('found_no_label').length, condition: by('condition').length,
-        unexpected: by('unexpected').length, missing: by('missing').length, missingValue: Math.round(missingValue * 100) / 100,
+        unexpected: by('unexpected').length, recount: by('recount').length, missing: by('missing').length, missingValue: Math.round(missingValue * 100) / 100,
         exceptions: exceptions.length, unresolved: exceptions.filter((i) => !i.resolution).length,
-        // Existence rate: share of the expected assets that were physically seen. Accuracy: share seen exactly as recorded.
+        // Existence: share of the expected assets physically seen. Accuracy: share seen exactly as recorded.
         existencePct: expected ? Math.round((1000 * located) / expected) / 10 : null, accuracyPct: expected ? Math.round((1000 * by('found').length) / expected) / 10 : null,
     };
 }

@@ -25,7 +25,7 @@ import { carryingOf } from './astCare';
 import { gradeOf } from './astCareModel';
 import { relocateAssetFromTransfer } from './assets';
 import { CONTROL_PERM, LEGS, MOVING, TRANSFER_STATUS, TRANSFER_TYPES, currentLeg, needsAuthority, statusAfterLeg, transferType, type TransferKind } from './astControlModel';
-import { acceptScan, auditAst, controlLists, markLabelStale, nameOf, openSession, scanInput, storePhoto, today } from './astLabels';
+import { acceptScan, auditAst, controlLists, markLabelStale, nameOf, openSession, scanInput, storePhoto, superOverride, today } from './astLabels';
 
 type Obj = Record<string, unknown>;
 const o = (v: unknown): Obj => (isObj(v) ? v : {});
@@ -154,6 +154,12 @@ export const astTransferRoutes = {
             for (const a of assets) {
                 if (str(a.data.status) !== 'active') throw new HttpError(409, `${a.id} has a register change, lifecycle change or disposal waiting; it cannot move now.`);
                 if (kind === 'move' && str(a.data.workCenterId)) throw new HttpError(409, `${a.id} is installed on an equipment unit: unlink it in the register first, or lend or repair it.`);
+                // Asset validation: every asset moves on an installed, scanned-back label (each handover is scanned).
+                const l = await getDoc(`${root(ctx.orgId)}/ast_labels/${a.id}`);
+                if (!l || l.data.installed !== true) {
+                    if (superOverride(ctx, 'ast.transfer.unvalidated_asset')) await auditAst(ctx, 'transfer.unvalidated_override', a.id, l ? `label v${Number(l.data.version)} not installed` : 'no label', 'security', true);
+                    else throw new HttpError(409, `${a.id} has no installed, scanned-back label. Issue its label, install it and validate it first (Asset Verification & Audit › Labels).`);
+                }
             }
             if (!(await at(ctx, P.transferRequest, fromNodeId))) throw new HttpError(403, 'Requesting a transfer needs AST.transfer.request where the assets are.');
             const code = str(b.code);
@@ -250,7 +256,7 @@ export const astTransferRoutes = {
         orgRoute('org.ast.transfers.scan', 'AST.view', async (ctx) => {
             requireAst(ctx);
             const input = scanInput(ctx.body);
-            const { session, label } = await acceptScan(ctx, input, 'transfer');
+            const { session, label, override } = await acceptScan(ctx, input, 'transfer');
             const doc = await load(ctx, session.ref);
             const d = doc.data, kind = str(d.kind) as TransferKind, leg = currentLeg(kind, str(d.status));
             if (!leg || leg.key !== session.leg) throw new HttpError(409, 'This leg is already complete. Reload the transfer.');
@@ -262,7 +268,7 @@ export const astTransferRoutes = {
             const grade = gradeOf(str(ctx.body.grade));
             if (!grade) throw new HttpError(400, 'Record the condition at this handover.');
             const photo = await storePhoto(ctx, tag, input.photo, `transfer_${leg.key}`, str(d.code));
-            const nextScans = { ...scans, [leg.key]: { ...legScans, [tag]: { by: ctx.uid, byName: nameOf(ctx), at: nowIso(), grade, note: str(ctx.body.note).trim().slice(0, 500), photo: photo.path, labelVersion: label.version, geo: (input.geo ?? null) as Plain, format: input.format } } };
+            const nextScans = { ...scans, [leg.key]: { ...legScans, [tag]: { by: ctx.uid, byName: nameOf(ctx), at: nowIso(), grade, note: str(ctx.body.note).trim().slice(0, 500), photo: photo.path, labelVersion: label.version, geo: (input.geo ?? null) as Plain, format: input.format, override } } };
             const done = Object.keys(nextScans[leg.key]).length, total = objs(d.assets).length;
             const status = statusAfterLeg(kind, leg.key, done, total, str(d.status));
             await commit(ctx, doc, { scans: nextScans as unknown as Plain, status, ...(status === 'completed' ? { completedAt: nowIso() } : {}) }, 'scanned', `${leg.key} ${tag} (${done}/${total})`);

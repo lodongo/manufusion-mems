@@ -702,6 +702,23 @@ export async function retireAssetFromDisposal(ctx: OrgContext, tag: string, note
 
 /** Moves an asset when its transfer is received at the destination. The transfer was released, accepted and, where it
  *  carries value between cost centers, sites or legal entities, approved through the chart of authority. */
+/** Asset validation: a label installed on the asset and scanned back once (or the super administrator's audited
+ *  override). A newly approved asset is activated by it; an asset already in service records it. */
+export async function validateAssetFromLabel(ctx: OrgContext, tag: string, v: { method: 'scan' | 'override'; labelVersion: number; note: string; override: boolean }): Promise<{ activated: boolean; name: string }> {
+    const path = `${assetCol(ctx.orgId)}/${tag}`;
+    const doc = await getDoc(path);
+    if (!doc) throw new HttpError(404, `${tag} was not found.`);
+    const status = str(doc.data.status);
+    if (!['validation_pending', 'active', 'change_pending', 'lifecycle_pending', 'disposal_pending'].includes(status)) throw new HttpError(409, `${tag} is not an approved asset.`);
+    const now = nowIso(), activated = status === 'validation_pending';
+    const validation = { at: now, by: ctx.uid, byName: displayName(ctx), method: v.method, labelVersion: v.labelVersion, override: v.override, note: v.note.slice(0, 300) };
+    const ok = await writeDoc(path, { ...doc.data, validation, ...(activated ? { status: 'active', activatedAt: now } : {}), updatedAt: now,
+        history: withHistory(doc, ctx, activated ? 'validated_activated' : 'validated', `${v.method === 'scan' ? `label v${v.labelVersion} installed and scanned back` : 'validated without scan-back (override)'}${v.note ? `: ${v.note}` : ''}`) } as Fields, { updateTime: doc.updateTime });
+    if (!ok) throw new HttpError(409, `${tag} changed at the same time. Try again.`);
+    await rec(ctx, v.override ? 'security' : 'data', 'org.assets.validated', `${tag} ${str(doc.data.name)}`, `${v.method}${activated ? '; activated' : ''}${v.override ? ' (override)' : ''}`, ctx.orgId);
+    return { activated, name: str(doc.data.name) };
+}
+
 export async function relocateAssetFromTransfer(ctx: OrgContext, tag: string, toNodeId: string, note: string): Promise<{ from: string; to: string }> {
     const doc = await getDoc(`${assetCol(ctx.orgId)}/${tag}`);
     if (!doc) throw new HttpError(404, `${tag} was not found.`);
@@ -1503,6 +1520,7 @@ export const assetRoutes = {
                 if(siteId!==str(existing.data.siteId))await assertUtilitySourceUnlinked(ctx.orgId,tag);
                 const status = str(existing.data.status);
                 if (status === 'pending_approval' || status === 'change_pending' || status === 'disposal_pending' || status === 'lifecycle_pending') throw new HttpError(400, 'This asset is waiting for approval and cannot be changed now.');
+                if (status === 'validation_pending') throw new HttpError(400, 'This asset is approved and waits for its label to be installed and scanned back. Changes can be requested once it is validated.');
                 if (status === 'disposed') throw new HttpError(400, 'Disposed assets cannot be changed.');
                 if (status === 'active') {
                     // Changes to an approved asset are held for approval and applied only when approved.
@@ -1660,7 +1678,11 @@ export const assetRoutes = {
                     return { status: 'active', lifecycleStatus: target.code };
                 }
                 if (status === 'pending_approval') {
-                    await updateFields(path, { status: 'active', approvedBy: ctx.uid, approvedByName: displayName(ctx), approvedAt: now, updatedAt: now, history: withHistory(doc, ctx, 'approved', note) });
+                    // Approved, not yet active: the asset is activated once its label is installed and scanned back (asset validation).
+                    const validated = isObj(doc.data.validation) && str(doc.data.validation.at);
+                    await updateFields(path, { status: validated ? 'active' : 'validation_pending', approvedBy: ctx.uid, approvedByName: displayName(ctx), approvedAt: now, updatedAt: now, history: withHistory(doc, ctx, 'approved', `${note}${validated ? '' : `${note ? ' · ' : ''}awaiting label installation and scan-back`}`) });
+                    await rec(ctx, 'data', 'org.assets.approved', label, validated ? 'pending approval' : 'pending approval; awaiting label validation', ctx.orgId);
+                    return { status: validated ? 'active' : 'validation_pending' };
                 } else if (status === 'change_pending') {
                     const p = isObj(doc.data.pending) ? doc.data.pending : null;
                     if (!p) throw new HttpError(400, 'The pending change is missing.');
@@ -1761,7 +1783,7 @@ export const assetRoutes = {
                 const previouslyClaimed = new Set(units.filter((u) => u.id !== wc.id && str(u.data.level) === 'work_center' && isObj(u.data.attributes))
                     .map((u) => str((u.data.attributes as Obj).assetTag)).filter(Boolean));
                 candidates = (await listDocs(assetCol(ctx.orgId)))
-                    .filter((d) => ['active', 'draft'].includes(str(d.data.status))
+                    .filter((d) => ['active', 'draft', 'validation_pending'].includes(str(d.data.status))
                         && assetIsAssignable(d.data) && !previouslyClaimed.has(d.id)
                         && unitClass !== null && identicalAssetEquipmentClass(d.data, unitClass)
                         && (!siteId || !str(d.data.siteId) || str(d.data.siteId) === siteId)
@@ -1814,7 +1836,7 @@ export const assetRoutes = {
                 .filter((u) => str(u.data.level) === 'work_center' && isObj(u.data.attributes))
                 .map((u) => str((u.data.attributes as Obj).assetTag)).filter(Boolean));
             const candidates = (await listDocs(assetCol(ctx.orgId)))
-                .filter((a) => ['active', 'draft'].includes(str(a.data.status))
+                .filter((a) => ['active', 'draft', 'validation_pending'].includes(str(a.data.status))
                     && assetIsAssignable(a.data) && !occupied.has(a.id)
                     && identicalAssetEquipmentClass(a.data, equipment)
                     && (!siteId || !str(a.data.siteId) || siteId === str(a.data.siteId))
@@ -1869,7 +1891,7 @@ export const assetRoutes = {
             const cls = classCode ? await unitClassification(ctx, classCode) : null;
             const docs = await listDocs(assetCol(ctx.orgId));
             const assets = docs
-                .filter((d) => ['active','draft'].includes(str(d.data.status)) &&
+                .filter((d) => ['active','draft','validation_pending'].includes(str(d.data.status)) &&
                     (!siteId || !str(d.data.siteId) || str(d.data.siteId) === siteId) &&
                     assetIsAssignable(d.data, nodeId) &&
                     (!cls || identicalAssetEquipmentClass(d.data, cls)))

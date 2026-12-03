@@ -142,7 +142,11 @@ export type ValueEvent =
     /** IFRS 5.19–5.21: later fair value less costs to sell; gains only up to earlier losses. */
     | { kind: 'hfs_remeasure'; date: string; amount: number; ref: string }
     /** IFRS 5.27: no longer held for sale; the lower of the depreciated pre-classification amount and the recoverable amount. */
-    | { kind: 'hfs_end'; date: string; amount: number; ref: string };
+    | { kind: 'hfs_end'; date: string; amount: number; ref: string }
+    /** Not seen at a posted count: the whole carrying amount is provided for (no count, no verification: treated as not existing). */
+    | { kind: 'missing'; date: string; ref: string }
+    /** Seen again at a later posted count: the provision is released to what the carrying amount would have been. */
+    | { kind: 'found'; date: string; ref: string };
 export interface YearRow { year: number; opening: number; additions: number; depreciation: number; impairment: number; revaluation: number; closing: number }
 export interface BookValue {
     cost: number; additions: number; grossCost: number; accumulatedDepreciation: number; accumulatedImpairment: number; revaluation: number; carrying: number;
@@ -151,6 +155,8 @@ export interface BookValue {
     schedule: YearRow[]; additionsList: Array<{ date: string; amount: number; lifeAtAddition: number; ref: string }>;
     /** Held for sale since this date (IFRS 5): not depreciated. */
     heldForSaleSince: string;
+    /** Provision for an asset not seen at a count (net of it, the carrying amount is nil) and since when. */
+    provision: number; provisionSince: string;
 }
 
 /** Runs depreciation from the in-service date to `asOf`, applying additions, impairments, reversals, revaluations and
@@ -160,6 +166,7 @@ export function bookValue(b: Basis, events: ValueEvent[], asOf: string): BookVal
     let ca = b.cost, shadow = b.cost, remaining = b.life, residual = (b.cost * b.residualPct) / 100;
     let accDep = 0, accImp = 0, reval = 0, additions = 0, usefulLife = b.life;
     let hfs: null | { since: string; ca: number; remaining: number } = null;
+    let prov: null | { since: string; ca: number; remaining: number } = null;
     const ddbRate = b.method === 'reducing_balance' ? Math.min(1, 2 / Math.max(0.5, b.life)) : 0;
     const rows = new Map<number, YearRow>();
     const row = (y: number) => { let r = rows.get(y); if (!r) { r = { year: y, opening: 0, additions: 0, depreciation: 0, impairment: 0, revaluation: 0, closing: 0 }; rows.set(y, r); } return r; };
@@ -171,7 +178,7 @@ export function bookValue(b: Basis, events: ValueEvent[], asOf: string): BookVal
             const yEnd = `${Number(t.slice(0, 4)) + 1}-01-01`;
             const stop = yEnd < to ? yEnd : to;
             const dt = Math.max(0, yearsBetween(t, stop));
-            if (dt > 0 && remaining > 0 && !hfs) {
+            if (dt > 0 && remaining > 0 && !hfs && !prov) {
                 const dep = (x: number) => ddbRate ? Math.max(0, Math.min(x - residual, x * (1 - (1 - ddbRate) ** dt))) : Math.max(0, Math.min(x - residual, ((x - residual) * dt) / remaining));
                 const d = dep(ca), ds = dep(shadow);
                 ca -= d; shadow -= ds; accDep += d;
@@ -212,6 +219,16 @@ export function bookValue(b: Basis, events: ValueEvent[], asOf: string): BookVal
             accDep += dep; r.depreciation += dep;
             if (adj >= 0) { accImp += adj; r.impairment += adj; } else { const back = Math.min(-adj, accImp); accImp -= back; r.impairment += adj; }
             ca = next; remaining = Math.max(0, hfs.remaining - dt); hfs = null;
+        } else if (e.kind === 'missing' && !prov && !hfs && ca > 0) {
+            prov = { since: e.date, ca, remaining };
+            r.impairment += ca; ca = 0;
+        } else if (e.kind === 'found' && prov) {
+            const dt = Math.max(0, yearsBetween(prov.since, e.date));
+            const wouldBe = prov.remaining > 0 ? Math.max(Math.min(residual, prov.ca), prov.ca - ((prov.ca - Math.min(residual, prov.ca)) * Math.min(dt, prov.remaining)) / prov.remaining) : prov.ca;
+            // Depreciation for the time it was provided for, then the provision released.
+            const dep = Math.max(0, prov.ca - wouldBe);
+            accDep += dep; shadow -= dep; r.depreciation += dep; r.impairment -= prov.ca;
+            ca = wouldBe; remaining = Math.max(0, prov.remaining - dt); prov = null;
         }
     }
     if (start <= end) run(end);
@@ -229,12 +246,13 @@ export function bookValue(b: Basis, events: ValueEvent[], asOf: string): BookVal
     }
     const age = Math.max(0, yearsBetween(start, end));
     const gross = b.cost + additions;
-    const annual = remaining > 0 && !hfs ? (ddbRate ? ca * ddbRate : (ca - residual) / remaining) : 0;
+    const annual = remaining > 0 && !hfs && !prov ? (ddbRate ? ca * ddbRate : (ca - residual) / remaining) : 0;
     return {
         cost: r2(b.cost), additions: r2(additions), grossCost: r2(gross), accumulatedDepreciation: r2(accDep), accumulatedImpairment: r2(accImp), revaluation: r2(reval), carrying: r2(Math.max(0, ca)),
         carryingNoImpairment: r2(Math.max(0, shadow)), residual: r2(residual), usefulLife: r2(usefulLife), remainingLife: r2(remaining), age: r2(age), annualDepreciation: r2(Math.max(0, annual)),
         consumedPct: gross > 0 ? r2(100 - (Math.max(0, ca) / gross) * 100) : 0, schedule, additionsList: list.map((x) => ({ ...x, amount: r2(x.amount), lifeAtAddition: r2(x.lifeAtAddition) })),
         heldForSaleSince: hfs ? (hfs as { since: string }).since : '',
+        provision: prov ? r2((prov as { ca: number }).ca) : 0, provisionSince: prov ? (prov as { since: string }).since : '',
     };
 }
 

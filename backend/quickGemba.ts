@@ -43,7 +43,7 @@ async function mine(ctx: OrgContext, id: string): Promise<Doc> {
 async function assets(ctx: OrgContext) {
     const scope = ctx.role === 'org_super_admin' ? 'all' : await allowedNodeIds(ctx.orgId, ctx.me);
     return (await listDocs('organizations/' + ctx.orgId + '/assets'))
-        .filter((d) => ['active', 'change_pending', 'lifecycle_pending', 'pending_approval'].includes(str(d.data.status)))
+        .filter((d) => ['active', 'change_pending', 'lifecycle_pending', 'pending_approval', 'validation_pending'].includes(str(d.data.status)))
         .filter((d) => scope === 'all' || scope.has(str(d.data.nodeId)) || scope.has(str(d.data.workCenterId)))
         .map((d) => ({ tag: d.id, name: str(d.data.name), nodeId: str(d.data.nodeId),
             workCenterId: str(d.data.workCenterId), siteId: str(d.data.siteId) }))

@@ -7,6 +7,10 @@
 // organizations/{org}/ast_scan_sessions/{id}   short-lived, user-bound scan sessions
 // organizations/{org}/ast_scan_events/{id}     every scan attempt, accepted or rejected
 //
+// Asset validation: a newly issued label must be installed on the asset and scanned back once (AST.label.install, not
+// by the person who issued it, with a photo of the label on the asset) before it scans anywhere else. A newly approved
+// asset becomes active only then. The organization super administrator (and test mode) may override, audited.
+//
 // Scanning is restricted: AST.verify.scan or AST.transfer.execute at the place, only inside an assigned count or a
 // transfer leg, a session bound to the person (20 minutes, 300 scans, locked after 3 rejections), camera photo of the
 // label decoded on the device, a fresh photo every time (the same picture twice is refused), signed label checked on
@@ -23,7 +27,8 @@ import { storage } from './platform/sdk';
 import { detectImage } from './branding';
 import { signedUrl } from './structure';
 import { requireAst } from './astLifecycle';
-import { assetForCare } from './assets';
+import { assetForCare, validateAssetFromLabel } from './assets';
+import { bypass } from './testModeCore';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import { CONTROL_LIST_KEYS, CONTROL_PERM, type ControlListKey } from './astControlModel';
 import { barPayload, base32, isTag, labelSvg, locCode, parseLabel, qrPayload, signedText, type Symbology } from './astLabelCodes';
@@ -34,8 +39,15 @@ const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
 const root = (org: string) => `organizations/${org}`;
 export const nameOf = (ctx: OrgContext) => `${str(ctx.me.data.firstName)} ${str(ctx.me.data.lastName)}`.trim() || ctx.actor.email;
 export const today = () => nowIso().slice(0, 10);
+/** Test mode, or the organization super administrator: the overrides the AST controls allow (shown with a blue border, audited by the caller as security events). */
+export function superOverride(ctx: OrgContext, rule: string): boolean {
+    if (ctx.testMode === true && bypass(ctx, rule)) return true;
+    return ctx.role === 'org_super_admin';
+}
+export const ASSET_SERVICE = ['active', 'change_pending', 'lifecycle_pending', 'disposal_pending'];
+export const LABELLABLE = [...ASSET_SERVICE, 'validation_pending'];
 export const auditAst = (ctx: OrgContext, action: string, target: string, details = '', category: 'data' | 'security' = 'data', override = false) =>
-    audit([{ category, action: `org.ast.${action}`, actor: ctx.actor, meta: ctx.meta, target: { label: target }, details: `${override ? '[test-mode override] ' : ''}${details}`.slice(0, 500), orgId: ctx.orgId }]);
+    audit([{ category, action: `org.ast.${action}`, actor: ctx.actor, meta: ctx.meta, target: { label: target }, details: `${override ? (ctx.testMode === true ? '[test-mode override] ' : '[super administrator override] ') : ''}${details}`.slice(0, 500), orgId: ctx.orgId }]);
 
 export async function controlLists(): Promise<Record<ControlListKey, Array<{ code: string; label: string; description: string }>> & { loaded: boolean }> {
     const docs = await Promise.all(CONTROL_LIST_KEYS.map((k) => getDoc(`module_workspaces/AST/metadata/${k}`)));
@@ -67,7 +79,7 @@ async function labelKey(orgId: string): Promise<{ orgKey: string; secret: Buffer
 const sign = (secret: Buffer, orgKey: string, tag: string, loc: string, version: number) => base32(createHmac('sha256', secret).update(signedText(orgKey, tag, loc, version)).digest(), 16);
 const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
-export type LabelCheck = { ok: true; tag: string; version: number; loc: string; kind: 'qr' | 'bar'; stale: boolean } | { ok: false; code: 'not_mems' | 'other_org' | 'forged' | 'unknown' | 'revoked'; tag: string; detail: string };
+export type LabelCheck = { ok: true; tag: string; version: number; loc: string; kind: 'qr' | 'bar'; stale: boolean; installed: boolean; issuedBy: string } | { ok: false; code: 'not_mems' | 'other_org' | 'forged' | 'unknown' | 'revoked'; tag: string; detail: string };
 /** Verifies a scanned value against the signing key and the current label of the asset. */
 export async function checkLabel(orgId: string, raw: string): Promise<LabelCheck> {
     const p = parseLabel(raw);
@@ -79,7 +91,7 @@ export async function checkLabel(orgId: string, raw: string): Promise<LabelCheck
     const label = await getDoc(`${root(orgId)}/ast_labels/${p.tag}`);
     if (!label) return { ok: false, code: 'unknown', tag: p.tag, detail: 'No label was issued for this asset.' };
     if (Number(label.data.version) !== p.version) return { ok: false, code: 'revoked', tag: p.tag, detail: `Label v${p.version} was replaced by v${Number(label.data.version)}; remove the old label.` };
-    return { ok: true, tag: p.tag, version: p.version, loc: p.loc, kind: p.kind, stale: label.data.stale === true };
+    return { ok: true, tag: p.tag, version: p.version, loc: p.loc, kind: p.kind, stale: label.data.stale === true, installed: label.data.installed === true, issuedBy: str(label.data.issuedBy) };
 }
 
 async function issueOne(ctx: OrgContext, asset: Doc, reason: string, note: string, orgName: string, symbology: Symbology) {
@@ -91,6 +103,7 @@ async function issueOne(ctx: OrgContext, asset: Doc, reason: string, note: strin
     const sig = sign(secret, orgKey, asset.id, loc, version);
     const now = nowIso();
     const data = { tag: asset.id, version, loc, nodeId: str(asset.data.nodeId), locName: str(asset.data.nodeName), symbology, issuedAt: now, issuedBy: ctx.uid, issuedByName: nameOf(ctx), reason, note, stale: false, staleReason: '', printed: 1,
+        installed: false, installedAt: '', installedBy: '', installedByName: '', installOverride: false,
         history: [...objs(prior?.data.history), { version, at: now, byName: nameOf(ctx), reason, note: note.slice(0, 200), loc }].slice(-50) } as unknown as Fields;
     const ok = prior ? await writeDoc(path, data, { updateTime: prior.updateTime }) : await writeDoc(path, data, { exists: false });
     if (!ok) throw new HttpError(409, `The label of ${asset.id} changed at the same time. Try again.`);
@@ -134,7 +147,7 @@ export async function photosOf(orgId: string, tag: string, max = 30) {
 
 // ----- Restricted scanning -----
 
-export interface ScanSession { id: string; uid: string; purpose: 'verify' | 'transfer'; ref: string; leg: string; atNodeId: string; expiresAt: string; count: number; rejected: number; locked: boolean }
+export interface ScanSession { id: string; uid: string; purpose: 'verify' | 'transfer' | 'install'; ref: string; leg: string; atNodeId: string; expiresAt: string; count: number; rejected: number; locked: boolean }
 export async function openSession(ctx: OrgContext, s: Omit<ScanSession, 'id' | 'uid' | 'expiresAt' | 'count' | 'rejected' | 'locked'>): Promise<ScanSession> {
     await rateLimit('ast-scan-session', ctx.uid, 30, 3600);
     const id = randomId(20), expiresAt = new Date(Date.now() + 20 * 60_000).toISOString();
@@ -152,7 +165,7 @@ export function scanInput(b: Obj): ScanInput {
 }
 
 /** Checks the session and the label of one scan. Rejections are logged as security events and lock the session after three. */
-export async function acceptScan(ctx: OrgContext, input: ScanInput, purpose: ScanSession['purpose']): Promise<{ session: ScanSession; label: Extract<LabelCheck, { ok: true }>; sessionDoc: Doc }> {
+export async function acceptScan(ctx: OrgContext, input: ScanInput, purpose: ScanSession['purpose']): Promise<{ session: ScanSession; label: Extract<LabelCheck, { ok: true }>; sessionDoc: Doc; override: boolean }> {
     await rateLimit('ast-scan', ctx.uid, 40, 60);
     if (!/^[A-Za-z0-9_-]{20}$/.test(input.sessionId)) throw new HttpError(400, 'Open the scanner again.');
     const path = `${root(ctx.orgId)}/ast_scan_sessions/${input.sessionId}`;
@@ -175,9 +188,21 @@ export async function acceptScan(ctx: OrgContext, input: ScanInput, purpose: Sca
         await auditAst(ctx, 'scan.rejected', `${purpose} ${s.ref}`, `${bad.code} ${bad.tag}: ${bad.detail}${locked ? ' (session locked)' : ''}`, 'security');
         throw new HttpError(422, `${bad.detail}${locked ? ' The session is now locked.' : ''}`);
     }
+    const good = check as Extract<LabelCheck, { ok: true }>;
+    // A label scans only once it is installed and scanned back (asset validation), except for the installation scan itself.
+    let override = false;
+    if (!good.installed && purpose !== 'install') {
+        if (superOverride(ctx, 'ast.label.not_installed')) override = true;
+        else {
+            await log('not_installed', good.tag, `v${good.version} not installed`);
+            await auditAst(ctx, 'scan.not_installed', `${purpose} ${s.ref}`, `${good.tag} v${good.version}`, 'security');
+            throw new HttpError(409, `The label v${good.version} of ${good.tag} has not been installed and scanned back yet. Install it and validate it first (Labels › Install & validate).`);
+        }
+    }
     if (!(await writeDoc(path, { ...doc.data, count: s.count + 1 } as Fields, { updateTime: doc.updateTime }))) throw new HttpError(409, 'Scan one label at a time.');
-    await log('accepted', check.tag, `v${check.version} ${check.loc}`);
-    return { session: s, label: check as Extract<LabelCheck, { ok: true }>, sessionDoc: doc };
+    await log(override ? 'accepted_override' : 'accepted', good.tag, `v${good.version} ${good.loc}${override ? ' (label not installed: override)' : ''}`);
+    if (override) await auditAst(ctx, 'scan.not_installed_override', `${purpose} ${s.ref}`, `${good.tag} v${good.version}`, 'security', true);
+    return { session: s, label: good, sessionDoc: doc, override };
 }
 
 // ----- Routes -----
@@ -191,13 +216,18 @@ export const astLabelRoutes = {
             const scope = ctx.role === 'org_super_admin' ? 'all' : await allowedNodeIds(ctx.orgId, ctx.me);
             const [assets, labels] = await Promise.all([listDocs(`${root(ctx.orgId)}/assets`), listDocs(`${root(ctx.orgId)}/ast_labels`)]);
             const byTag = new Map(labels.map((l) => [l.id, l.data]));
-            const rows = assets.filter((a) => ['active', 'change_pending', 'lifecycle_pending', 'disposal_pending'].includes(str(a.data.status)) && (scope === 'all' || scope.has(str(a.data.nodeId)))).map((a) => {
+            const rows = assets.filter((a) => LABELLABLE.includes(str(a.data.status)) && (scope === 'all' || scope.has(str(a.data.nodeId)))).map((a) => {
                 const l = byTag.get(a.id);
                 const moved = !!l && str(l.loc) !== locCode(str(a.data.nodeCode));
-                return { tag: a.id, name: str(a.data.name), className: str(a.data.className), location: `${str(a.data.nodeCode)} ${str(a.data.nodeName)}`.trim(), version: l ? Number(l.version) : 0,
-                    issuedAt: str(l?.issuedAt), issuedByName: str(l?.issuedByName), state: !l ? 'none' : l.stale === true || moved ? 'replace' : 'current', staleReason: moved ? 'The asset has moved since the label was issued.' : str(l?.staleReason), printed: Number(l?.printed) || 0 };
+                const va = o(a.data.validation);
+                return { tag: a.id, name: str(a.data.name), className: str(a.data.className), nodeId: str(a.data.nodeId), location: `${str(a.data.nodeCode)} ${str(a.data.nodeName)}`.trim(), version: l ? Number(l.version) : 0,
+                    issuedAt: str(l?.issuedAt), issuedByName: str(l?.issuedByName), state: !l ? 'none' : l.stale === true || moved ? 'replace' : l.installed === true ? 'current' : 'install',
+                    staleReason: moved ? 'The asset has moved since the label was issued.' : str(l?.staleReason), printed: Number(l?.printed) || 0,
+                    installedAt: str(l?.installedAt), installedByName: str(l?.installedByName), installOverride: l?.installOverride === true,
+                    assetStatus: str(a.data.status), validated: str(va.at) ? (va.override === true ? 'override' : 'scan') : '', validatedAt: str(va.at) };
             }).sort((a, b) => a.tag.localeCompare(b.tag));
-            return { rows, canIssue: can(ctx, CONTROL_PERM.label), lists: (await controlLists()).astLabelReasons };
+            return { rows, canIssue: can(ctx, CONTROL_PERM.label), canInstall: can(ctx, CONTROL_PERM.install), canOverride: ctx.testMode === true || ctx.role === 'org_super_admin', testMode: ctx.testMode === true,
+                lists: (await controlLists()).astLabelReasons };
         }),
     ],
 
@@ -220,7 +250,7 @@ export const astLabelRoutes = {
             for (const tag of tags) {
                 const asset = await assetForCare(ctx, tag);
                 if (!(await allowedAt(ctx, [CONTROL_PERM.label], str(asset.data.nodeId), 'write'))) throw new HttpError(403, `${tag} is outside the places where you may issue labels.`);
-                if (!['active', 'change_pending', 'lifecycle_pending', 'disposal_pending'].includes(str(asset.data.status))) throw new HttpError(409, `${tag} is not an approved asset in service.`);
+                if (!LABELLABLE.includes(str(asset.data.status))) throw new HttpError(409, `${tag} is not an approved asset.`);
                 if (reprint) {
                     const path = `${root(ctx.orgId)}/ast_labels/${tag}`;
                     const l = await getDoc(path);
@@ -234,6 +264,81 @@ export const astLabelRoutes = {
                 } else out.push(await issueOne(ctx, asset, reason, note, orgName, symbology));
             }
             return { labels: out };
+        }),
+    ],
+
+    // ----- Asset validation: install the label and scan it back once -----
+
+    'POST /api/org/ast/labels/install-session': [
+        orgRoute('org.ast.labels.install_session', 'AST.view', async (ctx) => {
+            requireAst(ctx);
+            const atNodeId = str(ctx.body.atNodeId);
+            const node = /^[A-Za-z0-9_-]{1,64}$/.test(atNodeId) ? await getDoc(`${root(ctx.orgId)}/structure/${atNodeId}`) : null;
+            if (!node) throw new HttpError(400, 'Choose where you are installing labels.');
+            let override = false;
+            if (!can(ctx, CONTROL_PERM.install) || !(await allowedAt(ctx, [CONTROL_PERM.install], atNodeId, 'write'))) {
+                if (superOverride(ctx, 'ast.label.install_permission')) override = true;
+                else throw new HttpError(403, 'Installing and scanning back labels needs AST.label.install at this place.');
+            }
+            const sess = await openSession(ctx, { purpose: 'install', ref: 'install', leg: '', atNodeId });
+            if (override) await auditAst(ctx, 'label.install_session_override', atNodeId, 'without AST.label.install', 'security', true);
+            return { sessionId: sess.id, expiresAt: sess.expiresAt, override };
+        }),
+    ],
+
+    'POST /api/org/ast/labels/install-scan': [
+        orgRoute('org.ast.labels.install_scan', 'AST.view', async (ctx) => {
+            requireAst(ctx);
+            const input = scanInput(ctx.body);
+            const { session, label } = await acceptScan(ctx, input, 'install');
+            const lpath = `${root(ctx.orgId)}/ast_labels/${label.tag}`;
+            const [ldoc, asset] = await Promise.all([getDoc(lpath), getDoc(`${root(ctx.orgId)}/assets/${label.tag}`)]);
+            if (!ldoc || !asset) throw new HttpError(404, `${label.tag} was not found.`);
+            if (ldoc.data.installed === true) throw new HttpError(409, `Label v${label.version} of ${label.tag} was already installed and scanned back on ${str(ldoc.data.installedAt).slice(0, 10)} by ${str(ldoc.data.installedByName)}.`);
+            if (!LABELLABLE.includes(str(asset.data.status))) throw new HttpError(409, `${label.tag} is not an approved asset.`);
+            if (label.stale || str(ldoc.data.loc) !== locCode(str(asset.data.nodeCode))) throw new HttpError(409, `${label.tag} has moved since this label was issued: issue a new label.`);
+            // The installer is at the asset's place: the asset sits at or under the place of the session.
+            const nodes = new Map((await listDocs(`${root(ctx.orgId)}/structure`)).map((d) => [d.id, str(d.data.parentId)]));
+            let cur = str(asset.data.nodeId), inside = false;
+            for (let g = 0; cur && g < 30; g++) { if (cur === session.atNodeId) { inside = true; break; } cur = nodes.get(cur) ?? ''; }
+            if (!inside) throw new HttpError(409, `${label.tag} is registered at ${str(asset.data.nodeCode)} ${str(asset.data.nodeName)}, not where you are installing.`);
+            let override = false;
+            // Segregation of duties: the person who issued the label does not confirm its installation.
+            if (label.issuedBy === ctx.uid) { if (superOverride(ctx, 'ast.label.install_own')) override = true; else throw new HttpError(403, 'You issued this label: another person installs it and scans it back.'); }
+            if (!input.photo) throw new HttpError(400, 'Take the photo of the label installed on the asset.');
+            const photo = await storePhoto(ctx, label.tag, input.photo, 'install', `label v${label.version}`);
+            const now = nowIso();
+            const ok = await writeDoc(lpath, { ...ldoc.data, installed: true, installedAt: now, installedBy: ctx.uid, installedByName: nameOf(ctx), installPhoto: photo.path, installGeo: (input.geo ?? null) as Plain, installOverride: override,
+                history: [...objs(ldoc.data.history), { version: label.version, at: now, byName: nameOf(ctx), reason: 'installed', note: 'installed and scanned back', loc: str(ldoc.data.loc) }].slice(-50) } as unknown as Fields, { updateTime: ldoc.updateTime });
+            if (!ok) throw new HttpError(409, 'The label changed at the same time. Scan it again.');
+            const v = await validateAssetFromLabel(ctx, label.tag, { method: 'scan', labelVersion: label.version, note: '', override });
+            await auditAst(ctx, 'label.installed', label.tag, `v${label.version} installed and scanned back${v.activated ? '; asset activated' : ''}`, 'security', override);
+            return { tag: label.tag, name: v.name, version: label.version, activated: v.activated };
+        }),
+    ],
+
+    // The organization super administrator (or test mode) validates assets without the scan-back: audited, shown with a blue border.
+    'POST /api/org/ast/labels/validate-override': [
+        orgRoute('org.ast.labels.validate_override', 'AST.view', async (ctx) => {
+            requireAst(ctx);
+            if (!superOverride(ctx, 'ast.label.validate_without_scan')) throw new HttpError(403, 'Only the organization super administrator (or test mode) validates assets without the scan-back.');
+            const tags = Array.isArray(ctx.body.tags) ? [...new Set(ctx.body.tags.map(str))] : [];
+            if (!tags.length || tags.length > 60 || tags.some((t) => !isTag(t))) throw new HttpError(400, 'Choose 1 to 60 assets.');
+            const reason = str(ctx.body.reason).trim();
+            if (reason.length < 10 || reason.length > 500) throw new HttpError(400, 'Give the reason for validating without the scan-back (10 to 500 characters).');
+            if (ctx.body.confirmed !== true) throw new HttpError(400, 'Confirm the override.');
+            let activated = 0;
+            for (const tag of tags) {
+                const asset = await assetForCare(ctx, tag);
+                if (!LABELLABLE.includes(str(asset.data.status))) throw new HttpError(409, `${tag} is not an approved asset.`);
+                const lpath = `${root(ctx.orgId)}/ast_labels/${tag}`;
+                const l = await getDoc(lpath);
+                if (l && l.data.installed !== true) await writeDoc(lpath, { ...l.data, installed: true, installedAt: nowIso(), installedBy: ctx.uid, installedByName: nameOf(ctx), installOverride: true } as Fields, { updateTime: l.updateTime });
+                const v = await validateAssetFromLabel(ctx, tag, { method: 'override', labelVersion: l ? Number(l.data.version) : 0, note: reason, override: true });
+                if (v.activated) activated++;
+                await auditAst(ctx, 'label.validated_override', tag, reason, 'security', true);
+            }
+            return { ok: true, validated: tags.length, activated };
         }),
     ],
 

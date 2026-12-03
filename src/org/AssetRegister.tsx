@@ -18,7 +18,7 @@ import { Badge, Button, Card, PageTitle, Spinner, SubTabs, TextArea, useLoad } f
 // MEMS asset master data, is located in the organization design, has its attributes confirmed by the person
 // submitting it and is approved by someone else (maker-checker).
 
-type Status = 'draft' | 'pending_approval' | 'active' | 'rejected' | 'change_pending' | 'disposal_pending' | 'lifecycle_pending' | 'disposed';
+type Status = 'draft' | 'pending_approval' | 'active' | 'rejected' | 'change_pending' | 'disposal_pending' | 'lifecycle_pending' | 'validation_pending' | 'disposed';
 const AWAITING: Status[] = ['pending_approval', 'change_pending', 'disposal_pending', 'lifecycle_pending'];
 
 interface AssetRow {
@@ -74,6 +74,7 @@ export const STATUS: Record<Status, { label: string; tone: 'brand' | 'warn' | 'd
     change_pending: { label: 'Change awaiting approval', tone: 'warn' },
     disposal_pending: { label: 'Disposal awaiting approval', tone: 'warn' },
     lifecycle_pending: { label: 'Lifecycle change awaiting approval', tone: 'warn' },
+    validation_pending: { label: 'Approved, awaiting label installation and scan-back', tone: 'warn' },
     disposed: { label: 'Disposed', tone: 'muted' },
 };
 
@@ -309,7 +310,7 @@ export function AssetDetail({ tag, back, onBack, startEditing = false, tab }: { 
     const goBack = () => (onBack ? onBack() : navigate(`organization_admin/${back ?? 'assets'}`));
     const equipmentId=a.workCenterId||(a.nodeLevel==='work_center'?a.nodeId:'');
     // Approved assets carry their care, value and retirement sections; drafts only their core information.
-    const registered = ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'disposed'].includes(a.status);
+    const registered = ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'validation_pending', 'disposed'].includes(a.status);
     const pane: Pane = assetPane && (registered || assetPane === 'core' || assetPane === 'sku') ? assetPane : registered && back !== 'asset_approvals' && !startEditing ? 'dashboard' : 'core';
     const paneTabs: Array<{ key: Pane; label: string }> = [
         ...(registered ? [CARE_SECTIONS[0]] : []), { key: 'core', label: 'Core information & attributes' },

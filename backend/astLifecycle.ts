@@ -133,7 +133,7 @@ export const astLifecycleRoutes = {
             const meta = (d: Awaited<ReturnType<typeof getDoc>>) => ({ loaded: !!d, version: Number(d?.data.version) || 0, updatedAt: str(d?.data.updatedAt), updatedBy: str(d?.data.updatedBy), history: objs(d?.data.history).slice(0, 10) });
             return {
                 phases: LIFECYCLE_PHASES,
-                registerStatuses: ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'disposed'],
+                registerStatuses: ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'validation_pending', 'disposed'],
                 statuses: st.statuses, principles: pr.principles,
                 valuation: { ...val.cfg, configured: val.configured, detected: val.detected },
                 candidates: {

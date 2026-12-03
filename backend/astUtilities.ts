@@ -35,7 +35,7 @@ async function definitions() {
 // An asset can supply many equipment units independently of its own one-to-one equipment attribution.
 const assetCol = (org: string) => 'organizations/'+org+'/assets';
 const TAG_RE = /^AST-\d{6}$/;
-const eligibleStatus = (a: Doc) => ['active','change_pending','lifecycle_pending','draft','pending_approval'].includes(str(a.data.status));
+const eligibleStatus = (a: Doc) => ['active','change_pending','lifecycle_pending','draft','pending_approval','validation_pending'].includes(str(a.data.status));
 const rowsOf = (d: Doc | null) => (Array.isArray(d?.data.items) ? d.data.items : []).filter(isObj);
 const ratingsOf = (a: Doc) => isObj(a.data.utilitySupplyRatings) ? a.data.utilitySupplyRatings : {};
 export function capacityDeterminant(def: Obj) {
