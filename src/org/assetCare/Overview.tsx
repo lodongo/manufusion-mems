@@ -4,6 +4,7 @@ import { ClassChip } from '../astPlanning/common';
 import { Bars, Lines, Tile } from '../prj/Dashboards';
 import { gradeLabel, type CareView } from './types';
 import type { Section } from './AssetCare';
+import AssetIdentity from '../assetControl/AssetIdentity';
 
 // The asset dashboard: lifecycle, criticality, condition, custody, value, maintenance and reliability at a glance, with
 // the alerts that need action. Every tile opens its section.
@@ -32,6 +33,7 @@ export default function AssetOverview({ v, go }: { v: CareView; go: (s: Section)
             <span className='flex items-center gap-1'>Criticality <ClassChip cls={v.criticality.cls} />{v.criticality.reviewDue ? ` review by ${fmtDate(v.criticality.reviewDue)}` : ''}</span>
             <span>{v.asset.className}</span><span>{v.asset.nodeName}</span>{v.asset.workCenterCode && <span>Equipment {v.asset.workCenterCode}</span>}
         </section>
+        <AssetIdentity v={v} />
         {v.alerts.length > 0 && <section aria-label='Alerts' className='space-y-1 rounded-xl border border-line bg-panel p-3'>
             {v.alerts.map((a, i) => { const I = ALERT_ICON[a.tone]; return <button key={i} type='button' onClick={() => go(a.tab as Section)} className={`flex min-h-9 w-full items-start gap-2 text-left text-xs ${ALERT_TONE[a.tone]}`}><I aria-hidden className='mt-0.5 h-4 w-4 shrink-0' />{a.text}</button>; })}
         </section>}

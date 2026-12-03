@@ -117,6 +117,12 @@ export function cleanRecord(spec: RecordSpec, raw: unknown, lk: Lookups): Obj {
         if (h.includes('AHZ-009') && h.length > 1) throw new Error('"None identified" cannot be combined with other hazards.');
         if (s(out.successor) && !/^AST-\d{6}$/.test(s(out.successor))) throw new Error('The replacement asset tag looks like AST-000123.');
     }
+    if (spec.type === 'held_for_sale') {
+        if (future('classificationDate')) throw new Error('The classification date cannot be in the future.');
+        const limit = new Date(`${s(out.classificationDate)}T00:00:00Z`); limit.setUTCFullYear(limit.getUTCFullYear() + 1);
+        if (s(out.expectedSaleDate) < s(out.classificationDate) || s(out.expectedSaleDate) > limit.toISOString().slice(0, 10)) throw new Error('The sale must be expected within one year of classification (IFRS 5.8).');
+        if (Number(out.costsToSell) > Number(out.fairValue)) throw new Error('Costs to sell cannot exceed the fair value.');
+    }
     if (spec.type === 'disposal' && Number(out.costsOfDisposal) > 0 && Number(out.costsOfDisposal) > Number(out.estimatedProceeds) * 10 + 1e6) throw new Error('Check the costs of disposal.');
     return out;
 }
@@ -130,13 +136,21 @@ export type ValueEvent =
     | { kind: 'reversal'; date: string; amount: number; ref: string }
     | { kind: 'revaluation'; date: string; amount: number; ref: string }
     | { kind: 'life'; date: string; remaining: number; ref: string }
-    | { kind: 'extend'; date: string; years: number; ref: string };
+    | { kind: 'extend'; date: string; years: number; ref: string }
+    /** IFRS 5: classified as held for sale (no more depreciation), written down to fair value less costs to sell. */
+    | { kind: 'hfs'; date: string; amount: number; ref: string }
+    /** IFRS 5.19–5.21: later fair value less costs to sell; gains only up to earlier losses. */
+    | { kind: 'hfs_remeasure'; date: string; amount: number; ref: string }
+    /** IFRS 5.27: no longer held for sale; the lower of the depreciated pre-classification amount and the recoverable amount. */
+    | { kind: 'hfs_end'; date: string; amount: number; ref: string };
 export interface YearRow { year: number; opening: number; additions: number; depreciation: number; impairment: number; revaluation: number; closing: number }
 export interface BookValue {
     cost: number; additions: number; grossCost: number; accumulatedDepreciation: number; accumulatedImpairment: number; revaluation: number; carrying: number;
     /** Carrying amount had no impairment been recognised (cap on reversals, IAS 36.117). */
     carryingNoImpairment: number; residual: number; usefulLife: number; remainingLife: number; age: number; annualDepreciation: number; consumedPct: number;
     schedule: YearRow[]; additionsList: Array<{ date: string; amount: number; lifeAtAddition: number; ref: string }>;
+    /** Held for sale since this date (IFRS 5): not depreciated. */
+    heldForSaleSince: string;
 }
 
 /** Runs depreciation from the in-service date to `asOf`, applying additions, impairments, reversals, revaluations and
@@ -145,6 +159,7 @@ export function bookValue(b: Basis, events: ValueEvent[], asOf: string): BookVal
     const start = b.inService.slice(0, 10), end = asOf.slice(0, 10);
     let ca = b.cost, shadow = b.cost, remaining = b.life, residual = (b.cost * b.residualPct) / 100;
     let accDep = 0, accImp = 0, reval = 0, additions = 0, usefulLife = b.life;
+    let hfs: null | { since: string; ca: number; remaining: number } = null;
     const ddbRate = b.method === 'reducing_balance' ? Math.min(1, 2 / Math.max(0.5, b.life)) : 0;
     const rows = new Map<number, YearRow>();
     const row = (y: number) => { let r = rows.get(y); if (!r) { r = { year: y, opening: 0, additions: 0, depreciation: 0, impairment: 0, revaluation: 0, closing: 0 }; rows.set(y, r); } return r; };
@@ -156,7 +171,7 @@ export function bookValue(b: Basis, events: ValueEvent[], asOf: string): BookVal
             const yEnd = `${Number(t.slice(0, 4)) + 1}-01-01`;
             const stop = yEnd < to ? yEnd : to;
             const dt = Math.max(0, yearsBetween(t, stop));
-            if (dt > 0 && remaining > 0) {
+            if (dt > 0 && remaining > 0 && !hfs) {
                 const dep = (x: number) => ddbRate ? Math.max(0, Math.min(x - residual, x * (1 - (1 - ddbRate) ** dt))) : Math.max(0, Math.min(x - residual, ((x - residual) * dt) / remaining));
                 const d = dep(ca), ds = dep(shadow);
                 ca -= d; shadow -= ds; accDep += d;
@@ -183,6 +198,20 @@ export function bookValue(b: Basis, events: ValueEvent[], asOf: string): BookVal
             usefulLife = r2(usefulLife - remaining + e.remaining); remaining = e.remaining;
         } else if (e.kind === 'extend') {
             remaining += e.years; usefulLife += e.years;
+        } else if (e.kind === 'hfs' && !hfs) {
+            hfs = { since: e.date, ca, remaining };
+            const loss = Math.max(0, ca - e.amount); ca -= loss; accImp += loss; r.impairment += loss;
+        } else if (e.kind === 'hfs_remeasure' && hfs) {
+            if (e.amount < ca) { const loss = ca - e.amount; ca -= loss; accImp += loss; r.impairment += loss; }
+            else { const gain = Math.min(e.amount - ca, accImp); ca += gain; accImp -= gain; r.impairment -= gain; }
+        } else if (e.kind === 'hfs_end' && hfs) {
+            const dt = Math.max(0, yearsBetween(hfs.since, e.date));
+            const wouldBe = hfs.remaining > 0 ? Math.max(residual, hfs.ca - ((hfs.ca - residual) * Math.min(dt, hfs.remaining)) / hfs.remaining) : hfs.ca;
+            // Catch-up depreciation for the time held, then the difference to the new amount as impairment or its reversal.
+            const next = Math.min(wouldBe, e.amount), dep = Math.max(0, hfs.ca - wouldBe), adj = ca - dep - next;
+            accDep += dep; r.depreciation += dep;
+            if (adj >= 0) { accImp += adj; r.impairment += adj; } else { const back = Math.min(-adj, accImp); accImp -= back; r.impairment += adj; }
+            ca = next; remaining = Math.max(0, hfs.remaining - dt); hfs = null;
         }
     }
     if (start <= end) run(end);
@@ -200,11 +229,12 @@ export function bookValue(b: Basis, events: ValueEvent[], asOf: string): BookVal
     }
     const age = Math.max(0, yearsBetween(start, end));
     const gross = b.cost + additions;
-    const annual = remaining > 0 ? (ddbRate ? ca * ddbRate : (ca - residual) / remaining) : 0;
+    const annual = remaining > 0 && !hfs ? (ddbRate ? ca * ddbRate : (ca - residual) / remaining) : 0;
     return {
         cost: r2(b.cost), additions: r2(additions), grossCost: r2(gross), accumulatedDepreciation: r2(accDep), accumulatedImpairment: r2(accImp), revaluation: r2(reval), carrying: r2(Math.max(0, ca)),
         carryingNoImpairment: r2(Math.max(0, shadow)), residual: r2(residual), usefulLife: r2(usefulLife), remainingLife: r2(remaining), age: r2(age), annualDepreciation: r2(Math.max(0, annual)),
         consumedPct: gross > 0 ? r2(100 - (Math.max(0, ca) / gross) * 100) : 0, schedule, additionsList: list.map((x) => ({ ...x, amount: r2(x.amount), lifeAtAddition: r2(x.lifeAtAddition) })),
+        heldForSaleSince: hfs ? (hfs as { since: string }).since : '',
     };
 }
 
@@ -521,6 +551,20 @@ export function systemEvidence(x: { grade: number | null; lifecycle: string; lif
     if (prev && last && prev.total > 0 && ((last.total - prev.total) / prev.total) * 100 > x.risePct) out.push({ code: 'AII-008', text: `Maintenance cost rose ${Math.round(((last.total - prev.total) / prev.total) * 100)}% from ${x.thisYear - 2} to ${x.thisYear - 1}.` });
     if (x.fairValue !== null && x.fairValue < x.carrying) out.push({ code: 'AII-001', text: `The current valuation (${x.fairValue}) is below the carrying amount (${x.carrying}).` });
     return out;
+}
+
+// ----- Held for sale (IFRS 5) -----
+
+/** Measurement at classification and now: the lower of carrying amount and fair value less costs to sell (IFRS 5.15). */
+export function hfsCalc(d: Obj, carryingAtClassification: number, today: string) {
+    const fvlcs = r2(Number(d.fairValue) - Number(d.costsToSell));
+    const remeasures = objs(d.remeasurements);
+    const latest = remeasures.length ? r2(Number(remeasures[remeasures.length - 1].fairValue) - Number(remeasures[remeasures.length - 1].costsToSell)) : fvlcs;
+    const writeDown = r2(Math.max(0, carryingAtClassification - fvlcs));
+    const expected = s(objs(d.extensions).slice(-1)[0]?.newExpectedDate) || s(d.expectedSaleDate);
+    const months = Math.max(0, Math.floor(yearsBetween(s(d.classificationDate) || today, today) * 12));
+    return { carrying: r2(carryingAtClassification), fvlcs, latestFvlcs: latest, writeDown, measured: r2(Math.min(carryingAtClassification, fvlcs)), expectedSaleDate: expected,
+        monthsHeld: months, overdue: !!expected && expected < today, extended: objs(d.extensions).length > 0 };
 }
 
 // ----- Maintenance and reliability view -----

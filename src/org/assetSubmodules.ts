@@ -17,9 +17,9 @@ export const ASSET_SUBMODULES: readonly AssetSubmodule[] = [
     asset('register','Asset Register',Boxes,'Asset master and, on each asset: dashboard, custody, condition, maintenance and reliability, modifications, valuation, impairment, decommissioning, disposal and lifecycle history.','assets'),
     asset('catalog','Asset Catalog',BookOpen,'Existing classification and asset reference data.','asset_dictionary'),
     asset('approvals','Awaiting Approval',ClipboardCheck,'Existing asset approval queue.','asset_approvals','AST.approve'),
-    asset('verification','Asset Verification & Audit',FileText,'Physical verification and asset register reconciliation.'),
-    asset('transfers','Asset Transfers & Movements',ArrowRightLeft,'Internal relocation, custody and inter-entity transfer.'),
-    asset('held_for_sale','Assets Held for Sale',Tag,'Proposed classification and sale readiness, subject to Finance review.'),
+    asset('verification','Asset Verification & Audit',FileText,'Planned counts and audits by restricted scanning of signed QR and barcode labels; exceptions, report and approval.'),
+    asset('transfers','Asset Transfers & Movements',ArrowRightLeft,'Moves, loans and repairs with release, acceptance, chart of authority and scanned chain of custody.'),
+    asset('held_for_sale','Assets Held for Sale',Tag,'IFRS 5 classifications: lower of carrying amount and fair value less costs to sell, one-year test, sold or withdrawn.'),
     asset('setup','Asset Management Setup',Settings,'Universal lifecycle statuses, allowed moves and ISO 55000 references.'),
 ];
 

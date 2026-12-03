@@ -32,7 +32,7 @@ import { reliabilityMetrics, type Observation } from './maintenanceReliabilityCo
 import { CARE_LIST_KEYS, CARE_PERM, DEFAULT_CARE_SETTINGS, RECORD_CODE, SPEC, recordCode, type ActionSpec, type CarePerm, type CareSettings, type RecordSpec } from './astCareSpec';
 import {
     bookValue, cleanField, cleanImpairmentInputs, cleanRecord, cleanValuationInputs, gradeOf, impairmentCalc, maintenanceView, r2, revaluationStatus, revenueShare, revenueWeight, systemEvidence,
-    valuationCalc, woCost, yearsBetween, type Basis, type BookValue, type CareLists, type Lookups, type ValueEvent,
+    hfsCalc, valuationCalc, woCost, yearsBetween, type Basis, type BookValue, type CareLists, type Lookups, type ValueEvent,
 } from './astCareModel';
 
 type Obj = Record<string, unknown>;
@@ -223,6 +223,11 @@ function valueEvents(recs: Rec[], settings: CareSettings): ValueEvent[] {
         if (settings.measurement === 'revaluation' && ['approved', 'superseded'].includes(r.status) && r.type === 'valuation' && str(d.purpose) === 'AVP-001' && n(c.concluded) > 0)
             ev.push({ kind: 'revaluation', date: str(d.valuationDate), amount: n(c.concluded), ref: r.code });
         if (settings.conditionLife && r.type === 'condition' && r.status === 'approved' && str(d.date)) ev.push({ kind: 'life', date: str(d.date), remaining: n(d.rul), ref: r.code });
+        if (r.type === 'held_for_sale' && ['classified', 'sold', 'withdrawn'].includes(r.status)) {
+            ev.push({ kind: 'hfs', date: str(d.classificationDate), amount: n(d.fairValue) - n(d.costsToSell), ref: r.code });
+            for (const m of objs(d.remeasurements)) ev.push({ kind: 'hfs_remeasure', date: str(m.date), amount: n(m.fairValue) - n(m.costsToSell), ref: r.code });
+            if (r.status === 'withdrawn' && isObj(d.withdrawal)) ev.push({ kind: 'hfs_end', date: str(d.withdrawal.date), amount: n(d.withdrawal.recoverableAmount), ref: r.code });
+        }
     }
     return ev;
 }
@@ -235,6 +240,14 @@ function valueState(asset: Doc, recs: Rec[], cat: Catalog, settings: CareSetting
     const latest = (type: string, statuses: string[]) => recs.filter((r) => r.type === type && statuses.includes(r.status)).sort((x, y) => str(y.data.date || y.data.valuationDate || y.data.assessmentDate || y.updatedAt).localeCompare(str(x.data.date || x.data.valuationDate || x.data.assessmentDate || x.updatedAt)))[0] ?? null;
     return { basis: b.basis, basisSource: b.source, gaps: b.gaps, book: at(today()), bookAt: at, condition: latest('condition', ['approved']), valuation: latest('valuation', ['approved']), impairment: latest('impairment', ['approved']),
         custody: recs.find((r) => r.type === 'custody' && ['active', 'pending_acceptance', 'return_requested'].includes(r.status)) ?? null };
+}
+
+/** Carrying amounts of the given assets today (null when no basis): used by verification (missing value) and transfers. */
+export async function carryingOf(orgId: string, currency: string, assets: Doc[]): Promise<Map<string, number | null>> {
+    const [recAll, settings, cat, fx] = await Promise.all([listDocs(`${root(orgId)}/${COL}`), careSettings(orgId), catalogOf(orgId), currencyTable()]);
+    const recBy = new Map<string, Rec[]>();
+    for (const d of recAll) { const r = toRec(d); recBy.set(r.assetTag, [...(recBy.get(r.assetTag) ?? []), r]); }
+    return new Map(assets.map((a) => [a.id, valueState(a, recBy.get(a.id) ?? [], cat, settings, currency, fx).book?.carrying ?? null]));
 }
 
 // ----- Structure, revenue and peers -----
@@ -382,6 +395,13 @@ function computeFor(c: Ctx360, type: string, data: Obj, code = ''): Obj {
         const inputs = cleanImpairmentInputs(data.inputs, codes);
         return { ...data, inputs: inputs as unknown as Obj, calc: impairmentCalc(inputs, impairmentContext(c, data)) as unknown as Obj, evidence: evidenceOf(c) as unknown as Obj };
     }
+    if (type === 'held_for_sale') {
+        // Measured once, at classification; later changes come from remeasurements, extensions or withdrawal.
+        if (isObj(data.calc) && code && c.recs.find((r) => r.code === code)?.status !== 'draft') return { ...data, calc: { ...hfsCalc(data, n(data.calc.carrying), today()) } };
+        const b = c.vs.bookAt(str(data.classificationDate) || today()) ?? c.vs.book;
+        if (!b) throw new Error('The carrying amount cannot be computed: add a book value basis first.');
+        return { ...data, calc: hfsCalc(data, b.carrying, today()) };
+    }
     if (type === 'disposal') {
         const b = c.vs.bookAt(str(data.disposedOn) || today()) ?? c.vs.book;
         const carrying = b?.carrying ?? 0;
@@ -396,7 +416,8 @@ function recordView(ctx: OrgContext, c: Ctx360, r: Rec) {
     const live = LIVE_ASSET.includes(str(c.asset.data.status));
     const fl = recordActions(ctx, r, c.rt, live);
     const calc = o(r.data.calc);
-    const computed: Obj = r.type === 'valuation' ? { concluded: n(calc.concluded) } : r.type === 'impairment' ? { verdict: str(calc.verdict), loss: n(calc.loss), recoverable: calc.recoverable ?? null } : r.type === 'disposal' ? { carrying: n(calc.carrying), gainLoss: n(calc.gainLoss) } : {};
+    const computed: Obj = r.type === 'valuation' ? { concluded: n(calc.concluded) } : r.type === 'impairment' ? { verdict: str(calc.verdict), loss: n(calc.loss), recoverable: calc.recoverable ?? null } : r.type === 'disposal' ? { carrying: n(calc.carrying), gainLoss: n(calc.gainLoss) }
+        : r.type === 'held_for_sale' ? { carrying: n(calc.carrying), measured: n(calc.measured), writeDown: n(calc.writeDown) } : {};
     return { code: r.code, type: r.type, status: r.status, data: r.data, approval: r.approval, createdBy: r.createdBy, createdByName: r.createdByName, createdAt: r.createdAt, updatedByName: r.updatedByName, updatedAt: r.updatedAt, history: r.history.slice(-100), computed, ...fl };
 }
 
@@ -416,6 +437,10 @@ function alertsOf(c: Ctx360) {
         const v = c.vs.valuation;
         const rs = revaluationStatus(v ? { date: str(v.data.valuationDate), code: v.code, concluded: n(o(v.data.calc).concluded), carryingAtValuation: n(o(o(v.data.calc).vsCarrying).amount) } : null, { today: today(), settings: c.settings, carryingNow: c.vs.book?.carrying ?? 0, changesSince: [] });
         if (rs.due && c.settings.measurement === 'revaluation') out.push({ tone: 'warn', text: `Revaluation due: ${rs.reasons[0]}`, tab: 'valuation' });
+        for (const h of c.recs.filter((r) => r.type === 'held_for_sale' && r.status === 'classified')) {
+            const hc = hfsCalc(h.data, n(o(h.data.calc).carrying), today());
+            if (hc.overdue) out.push({ tone: 'danger', text: `${h.code}: the expected sale date ${hc.expectedSaleDate} has passed. Extend it with the reasons (IFRS 5.9) or withdraw the classification.`, tab: 'held_for_sale' });
+        }
         const ev = evidenceOf(c);
         const assessedThisYear = c.recs.some((r) => r.type === 'impairment' && r.status !== 'cancelled' && r.createdAt.slice(0, 4) === today().slice(0, 4));
         if (ev.length && !assessedThisYear) out.push({ tone: 'danger', text: `Possible impairment indicators: ${ev.map((x) => x.text).join(' ')}`, tab: 'impairment' });
@@ -487,6 +512,11 @@ async function afterStatus(ctx: OrgContext, c: Ctx360, r: Rec) {
         const label = c.statuses.find((x) => x.code === code)?.label ?? code;
         await setLifecycleFromCare(ctx, c.asset.id, code, label, `${r.code} verified`);
     }
+    if (r.type === 'held_for_sale' && r.status === 'classified') await setLifecycleFromCare(ctx, c.asset.id, 'ALS-012', c.statuses.find((x) => x.code === 'ALS-012')?.label ?? 'Held for disposal', `${r.code} classified as held for sale (IFRS 5)`);
+    if (r.type === 'held_for_sale' && r.status === 'withdrawn') await setLifecycleFromCare(ctx, c.asset.id, 'ALS-005', c.statuses.find((x) => x.code === 'ALS-005')?.label ?? 'In service', `${r.code} withdrawn from sale (IFRS 5.26)`);
+    if (r.type === 'disposal' && r.status === 'disposed') {
+        for (const h of c.recs.filter((x) => x.type === 'held_for_sale' && x.status === 'classified')) await writeRec(ctx, { ...h, status: 'sold', data: { ...h.data, soldBy: r.code } }, h, 'sold', `by ${r.code}`);
+    }
     if (r.type === 'disposal' && r.status === 'disposed') await retireAssetFromDisposal(ctx, c.asset.id, `${r.code}: ${str(r.data.documentRef)}; gain or loss ${n(o(r.data.calc).gainLoss)} ${c.local}`);
 }
 
@@ -504,7 +534,22 @@ export const astCareRoutes = {
     'POST /api/org/ast/care/asset': [
         orgRoute('org.ast.care.asset', 'AST.view', async (ctx) => {
             const c = await build(ctx, str(ctx.body.tag), { maintenance: true });
-            return view(ctx, c);
+            const v = view(ctx, c), tag = c.asset.id, node = str(c.asset.data.nodeId);
+            const { photosOf } = await import('./astLabels');
+            const { locCode } = await import('./astLabelCodes');
+            const [photos, label, verItems, transfers, canPhoto] = await Promise.all([photosOf(ctx.orgId, tag, 12), getDoc(`${root(ctx.orgId)}/ast_labels/${tag}`),
+                runQuery({ from: [{ collectionId: 'ast_verification_items' }], where: fieldEq('tag', tag) }, root(ctx.orgId)), listDocs(`${root(ctx.orgId)}/ast_transfers`),
+                (async () => (can(ctx, 'AST.care.manage') && (await allowedAt(ctx, ['AST.care.manage'], node, 'write'))) || (can(ctx, 'AST.edit') && (await allowedAt(ctx, ['AST.edit'], node, 'write'))))()]);
+            const scans = verItems.map((i) => i.data).filter((i) => str(o(i.scan).at)).sort((a, b) => str(o(b.scan).at).localeCompare(str(o(a.scan).at)));
+            const mine = transfers.map((t) => t.data).filter((t) => objs(t.assets).some((a) => str(a.tag) === tag));
+            const history = [...v.history,
+                ...scans.map((i) => ({ at: str(o(i.scan).at), byName: str(o(i.scan).byName), action: `verified: ${str(i.status).replace(/_/g, ' ')}`, note: str(o(i.scan).atNode), source: 'Verification', ref: str(i.campaign) })),
+                ...mine.flatMap((t) => objs(t.history).map((h) => ({ at: str(h.at), byName: str(h.byName), action: `transfer ${str(h.action)}`, note: str(h.note), source: 'Transfer', ref: str(t.code) })))].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 800);
+            const moved = !!label && str(label.data.loc) !== locCode(str(c.asset.data.nodeCode));
+            return { ...v, history, photos, canPhoto,
+                label: label ? { version: Number(label.data.version), issuedAt: str(label.data.issuedAt), issuedByName: str(label.data.issuedByName), state: label.data.stale === true || moved ? 'replace' : 'current', reason: moved ? 'The asset has moved since the label was issued.' : str(label.data.staleReason) } : { version: 0, issuedAt: '', issuedByName: '', state: 'none', reason: 'No label issued yet.' },
+                verification: scans[0] ? { campaign: str(scans[0].campaign), at: str(o(scans[0].scan).at), byName: str(o(scans[0].scan).byName), status: str(scans[0].status) } : null,
+                transfers: mine.filter((t) => !['completed', 'rejected', 'cancelled'].includes(str(t.status))).map((t) => ({ code: str(t.code), status: str(t.status), to: str(t.toLabel), kind: str(t.kind) })) };
         }),
     ],
 
@@ -545,7 +590,7 @@ export const astCareRoutes = {
                 else throw new HttpError(403, `Recording a ${spec.label.toLowerCase()} needs ${CARE_PERM[spec.create as keyof typeof CARE_PERM]} at the asset's location.`);
             }
             const openOf = (type: string) => c.recs.filter((r) => r.type === type && SPEC[type].open.includes(r.status));
-            if (['custody', 'basis', 'valuation', 'impairment', 'decommission', 'disposal'].includes(spec.type) && openOf(spec.type).length)
+            if (['custody', 'basis', 'valuation', 'impairment', 'decommission', 'disposal', 'held_for_sale'].includes(spec.type) && openOf(spec.type).length)
                 throw new HttpError(409, `${openOf(spec.type)[0].code} is still open. Finish or cancel it first${spec.type === 'custody' ? ' (return the asset before a new custodian takes it)' : ''}.`);
             if (spec.type === 'disposal' && c.recs.some((r) => r.type === 'decommission' && ['in_progress', 'completed'].includes(r.status))) throw new HttpError(409, 'Finish the decommissioning first.');
             if (spec.type === 'valuation') {
@@ -605,7 +650,15 @@ export const astCareRoutes = {
                     if (r.type === 'decommission' && key === 'complete' && str(next.data.completedOn) > today()) throw new HttpError(400, 'The completion date cannot be in the future.');
                 }
                 // Figures are recomputed on today's records before review, approval and disposal.
-                if (['valuation', 'impairment', 'disposal'].includes(r.type)) { try { next.data = computeFor(c, r.type, next.data, r.code); } catch (e) { return bad(e); } }
+                if (['valuation', 'impairment', 'disposal', 'held_for_sale'].includes(r.type)) { try { next.data = computeFor(c, r.type, next.data, r.code); } catch (e) { return bad(e); } }
+                if (r.type === 'held_for_sale' && ['remeasure', 'extend', 'withdraw'].includes(key)) {
+                    const d = next.data, who = { by: ctx.uid, byName: nameOf(ctx), at: now };
+                    const after = (k: string) => { if (str(d[k]) < str(d.classificationDate)) throw new HttpError(400, 'The date cannot be before the classification date.'); if (str(d[k]) > today()) throw new HttpError(400, 'The date cannot be in the future.'); };
+                    if (key === 'remeasure') { after('remeasureDate'); d.remeasurements = [...objs(d.remeasurements), { date: d.remeasureDate, fairValue: d.newFairValue, costsToSell: d.newCostsToSell, note: d.remeasureNote, ...who }]; }
+                    if (key === 'extend') { if (str(d.newExpectedDate) <= str(objs(d.extensions).slice(-1)[0]?.newExpectedDate ?? d.expectedSaleDate)) throw new HttpError(400, 'The new expected date must be later than the current one.'); d.extensions = [...objs(d.extensions), { newExpectedDate: d.newExpectedDate, reason: d.extensionReason, ...who }]; }
+                    if (key === 'withdraw') { after('withdrawDate'); d.withdrawal = { date: d.withdrawDate, recoverableAmount: d.recoverableAmount, reason: d.withdrawReason, ...who }; }
+                    for (const k of ['remeasureDate', 'newFairValue', 'newCostsToSell', 'remeasureNote', 'newExpectedDate', 'extensionReason', 'withdrawDate', 'recoverableAmount', 'withdrawReason']) delete d[k];
+                }
                 if (key === 'accept_review') next.data.review = { by: ctx.uid, byName: nameOf(ctx), at: now, findings: str(next.data.reviewFindings), override };
                 if (r.type === 'impairment' && key === 'submit_review' && str(o(next.data.calc).verdict) === 'insufficient') throw new HttpError(409, 'The test cannot conclude: give a fair value or value-in-use cash flows.');
                 // Retiring or decommissioning changes the asset itself: check it can change before recording the step.
@@ -638,6 +691,28 @@ export const astCareRoutes = {
             if (!ok) throw new HttpError(409, 'Someone else changed the settings. Reload and try again.');
             await record(ctx, 'settings.save', `v${version}`, `${clean.measurement} model, ${clean.method}, revalue every ${clean.revaluationMonths} months: ${reason}`);
             return { ok: true, version };
+        }),
+    ],
+
+    // Assets Held for Sale (AST › Assets Held for Sale): every IFRS 5 classification in scope.
+    'POST /api/org/ast/care/held-for-sale': [
+        orgRoute('org.ast.care.held_for_sale', 'AST.view', async (ctx) => {
+            requireAst(ctx);
+            if (!can(ctx, CARE_PERM.valueView)) throw new HttpError(403, 'Assets held for sale show carrying amounts and fair values: they need AST.value.view.');
+            const scope = ctx.role === 'org_super_admin' ? 'all' : await allowedNodeIds(ctx.orgId, ctx.me);
+            const [recs, assets] = await Promise.all([runQuery({ from: [{ collectionId: COL }], where: fieldEq('type', 'held_for_sale') }, root(ctx.orgId)), listDocs(`${root(ctx.orgId)}/assets`)]);
+            const byTag = new Map(assets.map((a) => [a.id, a]));
+            const rows = recs.map(toRec).filter((r) => r.status !== 'cancelled' && (scope === 'all' || scope.has(r.nodeId))).map((r) => {
+                const a = byTag.get(r.assetTag), c = hfsCalc(r.data, n(o(r.data.calc).carrying), today());
+                return { code: r.code, tag: r.assetTag, name: str(a?.data.name), className: str(a?.data.className), status: r.status, classificationDate: str(r.data.classificationDate), expectedSaleDate: c.expectedSaleDate,
+                    monthsHeld: c.monthsHeld, overdue: r.status === 'classified' && c.overdue, extended: c.extended, carrying: c.carrying, fvlcs: c.latestFvlcs, measured: Math.min(c.carrying, c.latestFvlcs), writeDown: c.writeDown,
+                    askingPrice: n(r.data.askingPrice), channel: str(r.data.channel), soldBy: str(r.data.soldBy) };
+            }).sort((a, b) => b.classificationDate.localeCompare(a.classificationDate));
+            const live = rows.filter((r) => r.status === 'classified');
+            const sum = (k: 'carrying' | 'measured' | 'writeDown' | 'askingPrice') => r2(live.reduce((t, r) => t + r[k], 0));
+            return { currency: (str(ctx.org.data.currencyCode) || 'USD').toUpperCase(), rows, lists: (await careLists()).astSaleChannels,
+                totals: { held: live.length, pending: rows.filter((r) => r.status === 'pending_approval').length, carrying: sum('carrying'), measured: sum('measured'), writeDown: sum('writeDown'), asking: sum('askingPrice'),
+                    overdue: live.filter((r) => r.overdue).length, sold: rows.filter((r) => r.status === 'sold').length, withdrawn: rows.filter((r) => r.status === 'withdrawn').length } };
         }),
     ],
 

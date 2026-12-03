@@ -4,6 +4,9 @@ import AssetLifecycleDashboard from './AssetLifecycleDashboard';
 import AssetLifecycleSetup from './AssetLifecycleSetup';
 import AssetStrategyPlanning from './astPlanning/AssetStrategyPlanning';
 import AssetProjects from './astProjects/AssetProjects';
+import AssetVerification from './assetControl/Verification';
+import AssetTransfers from './assetControl/Transfers';
+import AssetsHeldForSale from './assetControl/HeldForSale';
 import { Archive, ArrowLeft, ArrowRightLeft, BookOpen, Boxes, Calculator, ChartLine, ClipboardCheck, ClipboardList, FileCheck, FileText, Gauge, Landmark, LayoutDashboard, PackageCheck, Receipt, Scale, Settings, ShieldCheck, Tag, TrendingDown, Wrench } from 'lucide-react';
 import { navigate } from '../lib/route';
 import { hasPerm } from '../types';
@@ -24,13 +27,16 @@ function RetiredAssetRedirect({ path, selected, permissions, base }: { path: str
     return target ? null : <p className='text-sm text-soft'>Workspace not available.</p>;
 }
 
-function AssetWorkspace({ path, permissions, base }: { path: string; permissions: string[]; base: Base }) {
+function AssetWorkspace({ path, permissions, base, selected }: { path: string; permissions: string[]; base: Base; selected?: string }) {
     const entry = ASSET_SUBMODULES.find(item => item.path === path && !item.existing);
     if (!entry || !hasPerm(permissions,entry.permission)) return <p className='text-sm text-soft'>Workspace not available.</p>;
     if (entry.key === 'dashboard') return <AssetLifecycleDashboard base={base}/>;
     if (entry.key === 'setup') return <AssetLifecycleSetup/>;
     if (entry.key === 'planning') return <AssetStrategyPlanning base={base}/>;
     if (entry.key === 'acquisition') return <AssetProjects/>;
+    if (entry.key === 'verification') return <AssetVerification base={base} selected={selected}/>;
+    if (entry.key === 'transfers') return <AssetTransfers base={base} selected={selected}/>;
+    if (entry.key === 'held_for_sale') return <AssetsHeldForSale base={base}/>;
     return <div className='space-y-3 text-ink'>
         <SubmoduleHeader title={entry.label} Icon={entry.Icon} items={[]} onSelect={() => undefined} contextKey={entry.path}/>
         <section className='space-y-2'>
@@ -67,7 +73,7 @@ export default function AssetLifecycleFoundation({ mode, selected, submodule, pe
 }) {
     if (mode === 'asset') return submodule && isRetiredAssetPath(submodule)
         ? <RetiredAssetRedirect path={submodule} selected={selected} permissions={permissions} base={base}/>
-        : <AssetWorkspace path={submodule || ''} permissions={permissions} base={base}/>;
+        : <AssetWorkspace path={submodule || ''} permissions={permissions} base={base} selected={selected}/>;
     const root = 'fin_assets';
     const title = 'Fixed Asset Accounting';
     const entry = financeGroups.flatMap(group=>group.entries).find(item=>item.key===selected);
