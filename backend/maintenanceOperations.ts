@@ -1835,6 +1835,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         task = tasksOf(wo).find((t) => t.id === str(b.taskId)),
         e = object(executions[str(b.taskId)]);
     const retrospective=isRequestClosureOrder(wo.data);
+    if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be reopened or modified.');
     if(action==='approve_order_stage'){
         const approval=await approveStage(ctx,wo);
         await saveWo(ctx,wo,{stageApproval:approval,stageApprovalHistory:[...rows(wo.data.stageApprovalHistory),approval]},approval.status==='approved'?'work_order.stage_approved':'work_order.stage_approval_vote',str(approval.note));return {ok:true,pendingApproval:approval.status==='pending'};
@@ -1872,7 +1873,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         }
         return result;
     }
-    if(['closed','cancelled'].includes(str(wo.data.status))&&!(wo.data.status==='closed'&&['report_incident','clear_incident'].includes(action)))throw new HttpError(409,'A closed work order cannot be reopened or modified.');
+
     if(action==='upload_service_report'){
         await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
         if(!task||!['in_progress','blocked','awaiting_feedback','completed'].includes(str(e.status))||!texts(e.performers).includes(ctx.uid)&&!bypass(ctx,'mnt.task.execution_team'))throw new HttpError(403,'Only the allocated execution team can upload the completed service report.');
@@ -2164,6 +2165,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     }
     if (action === 'reassess') {
         await authority(ctx, wo, 'MNT.WO.plan', 'MNT.WO.PLAN');
+        if(str(wo.data.assessmentTasksAt))throw new HttpError(409,'Submitted assessments are immutable. Raise a separate work order for additional scope.');
         if (Object.values(executions).some((e) => object(e).startedAt) || !['planning','plan_ready','released'].includes(str(wo.data.status)))
             throw new HttpError(409, 'Executed history is immutable. Create a break-in sub-order for additional scope.');
         if(Object.keys(object(wo.data.taskWindows)).length||str(wo.data.windowId))throw new HttpError(409,'Remove work from its maintenance window before reassessment.');
@@ -2513,6 +2515,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         )
             {const result=await windowAction(ctx,action);if(action!=='preview_window'&&action!=='save_window'&&b.windowId){const w=await getDoc(root(ctx)+'/maintenance_windows/'+str(b.windowId));for(const id of texts(w?.data.workOrderIds))await syncOrderAfter(ctx,id,'window.'+action);}return result;}
         const wo = await order(ctx, b.code);
+        if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be modified.');
         if(object(wo.data.earlyClosureRequest).at&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','lock_schedule','review_risk','submit_cost','confirm_readiness','reassess','return_to_planning'].includes(action))throw new HttpError(409,'Work order is pending early closure. Resource and scope changes are locked.');
         let result;
         if(isRequestClosureOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);

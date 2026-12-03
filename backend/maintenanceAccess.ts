@@ -61,6 +61,7 @@ export async function requireWorkOrderAssessor(ctx:OrgContext,wo:Doc){
  const d=wo.data,path=maintenancePath(d);
  if(str(d.status)!=='planning'||d.executionMode==='request_closure')throw new HttpError(409,'This work order is not in the assessment/planning stage.');
  if(object(d.earlyClosureRequest).at)throw new HttpError(409,'Early closure is already in progress.');
+ if(str(d.assessmentTasksAt)&&object(d.assessmentReview).status!=='changes_requested')throw new HttpError(409,'Submitted assessment is read-only. It cannot be edited.');
  if(stageApprovalPending(d,'before_assessment'))throw new HttpError(409,'Work order approval is required before assessment.');
  if(['approved','pending'].includes(str(object(d.assessmentReview).status)))throw new HttpError(409,'Assessment has been submitted for approval or approved. Use controlled reassessment where applicable.');
  if(Object.keys(object(d.taskPlanning)).length)throw new HttpError(409,'Task planning has already been recorded. Open controlled reassessment before editing.');
