@@ -682,6 +682,34 @@ async function getAsset(ctx: OrgContext, tag: string, scope?: Set<string> | 'all
     return doc;
 }
 
+/** The asset for the care, value and retirement records (Asset Register › asset), inside the user's scope. */
+export async function assetForCare(ctx: OrgContext, tag: string): Promise<Doc> {
+    return getAsset(ctx, tag);
+}
+
+/** Retires an asset once its disposal record is confirmed (independent confirmation after chart-of-authority approval). */
+export async function retireAssetFromDisposal(ctx: OrgContext, tag: string, note: string): Promise<void> {
+    const doc = await getAsset(ctx, tag);
+    const status = str(doc.data.status);
+    if (status !== 'active') throw new HttpError(409, `${tag} has a register change waiting for approval (${status.replace(/_/g, ' ')}). Have it decided first.`);
+    await assertUtilitySourceUnlinked(ctx.orgId, tag);
+    await unlinkFromWorkCenter(ctx, doc);
+    const now = nowIso();
+    const ok = await writeDoc(`${assetCol(ctx.orgId)}/${tag}`, { ...doc.data, status: 'disposed', lifecycleStatus: 'ALS-013', lifecycleStatusAt: now, workCenterId: '', workCenterCode: '', disposedAt: now, pending: null, pendingNote: '', approvedBy: ctx.uid, approvedByName: displayName(ctx), approvedAt: now, updatedAt: now, history: withHistory(doc, ctx, 'disposal_approved', note) } as Fields, { updateTime: doc.updateTime });
+    if (!ok) throw new HttpError(409, 'The asset changed. Reload and try again.');
+    await rec(ctx, 'data', 'org.assets.disposal_approved', `${tag} ${str(doc.data.name)}`, note, ctx.orgId);
+}
+
+/** Sets the lifecycle status when a decommissioning record is verified (the record itself was independently approved). */
+export async function setLifecycleFromCare(ctx: OrgContext, tag: string, code: string, label: string, note: string): Promise<void> {
+    const doc = await getAsset(ctx, tag);
+    if (str(doc.data.status) !== 'active') throw new HttpError(409, `${tag} has a register change waiting for approval. Have it decided first.`);
+    const now = nowIso();
+    const ok = await writeDoc(`${assetCol(ctx.orgId)}/${tag}`, { ...doc.data, lifecycleStatus: code, lifecycleStatusAt: now, updatedAt: now, history: withHistory(doc, ctx, 'lifecycle_approved', `${label}: ${note}`) } as Fields, { updateTime: doc.updateTime });
+    if (!ok) throw new HttpError(409, 'The asset changed. Reload and try again.');
+    await rec(ctx, 'data', 'org.assets.lifecycle_approved', `${tag} ${str(doc.data.name)}`, `→ ${code}: ${note}`, ctx.orgId);
+}
+
 function withHistory(doc: Doc, ctx: OrgContext, action: string, note = ''): Plain[] {
     const prev = (Array.isArray(doc.data.history) ? doc.data.history : []).filter(isObj) as Plain[];
     const entry: Obj = { at: nowIso(), by: ctx.uid, byName: displayName(ctx), action, note: note.slice(0, 300) };
@@ -1558,13 +1586,9 @@ export const assetRoutes = {
             }
 
             if (action === 'request_disposal') {
-                await need('AST.edit');
-                await assertUtilitySourceUnlinked(ctx.orgId,tag);
-                if (status !== 'active') throw new HttpError(400, 'Only active assets can be proposed for disposal.');
-                if (note.length < 5) throw new HttpError(400, 'Give the reason for disposal (at least 5 characters).');
-                await updateFields(path, { status: 'disposal_pending', pendingNote: note, submittedBy: ctx.uid, submittedByName: displayName(ctx), submittedAt: now, updatedAt: now, history: withHistory(doc, ctx, 'disposal_requested', note) });
-                await rec(ctx, 'data', 'org.assets.disposal_requested', label, note, ctx.orgId);
-                return { status: 'disposal_pending' };
+                // Disposals are now raised on the asset (Disposal & retirement): carrying amount, proceeds, chart of
+                // authority and independent confirmation. Requests already waiting are still decided below.
+                throw new HttpError(409, 'Raise disposals in the asset\'s Disposal & retirement section: it goes through the chart of authority and records the gain or loss.');
             }
 
             if (action === 'request_lifecycle') {

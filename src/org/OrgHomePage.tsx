@@ -466,7 +466,7 @@ export default function OrgHomePage({
     else if (activeMenu?.module.code==='MNT' && section === 'work_assessments') content = id&&/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(id)?<WorkOrders id={id} sub={sub}/>:id?<WorkRequests id={id} sub={sub} area='assessments' />:<WorkOrders id='legacy_assessments'/>;
     else if (activeMenu && section === 'work_orders') content = <WorkOrders id={id} sub={sub} />;
     else if (activeMenu?.module.code === 'AST' && (legacyLifecycleAccess || isAssetWorkspace(section))) content = <AssetLifecycleFoundation mode='asset' submodule={section} selected={id} permissions={data.permissions} />;
-    else if (legacyAssetAccess && section === 'assets') content = <AssetRegister view='register' id={id} />;
+    else if (legacyAssetAccess && section === 'assets') content = <AssetRegister view='register' id={id} tab={sub} />;
     else if (legacyAssetAccess && section === 'asset_approvals') content = <AssetRegister view='approvals' id={id} />;
     else if (legacyAssetAccess && section === 'asset_dictionary') content = <AssetRegister view='dictionary' />;
     else if (activeMenu?.module.code === 'PRC' && section === 'asset_dictionary') content = <AssetRegister view='dictionary' />;

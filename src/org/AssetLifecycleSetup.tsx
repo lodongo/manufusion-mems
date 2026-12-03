@@ -1,5 +1,6 @@
-import { useMemo } from 'react';
-import { Screen } from '../components/screen';
+import { useMemo, useState } from 'react';
+import { Screen, Segmented } from '../components/screen';
+import { CareSettingsPanel } from './assetCare/Portfolio';
 import { Alert } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Spinner, useLoad } from '../admin/kit';
@@ -10,6 +11,7 @@ import { loadLifecycleReference, type LifecycleStatusRef } from './AssetLifecycl
 
 export default function AssetLifecycleSetup() {
     const { data, error, loading } = useLoad(loadLifecycleReference, []);
+    const [view, setView] = useState<'statuses' | 'care'>('statuses');
     const label = useMemo(() => new Map((data?.statuses ?? []).map((s) => [s.code, s.label])), [data]);
     const phase = useMemo(() => new Map((data?.phases ?? []).map((p) => [p.code, p.label])), [data]);
     const columns = useMemo<Array<Column<LifecycleStatusRef>>>(() => [
@@ -23,8 +25,9 @@ export default function AssetLifecycleSetup() {
         { key: 'enabled', label: 'Enabled', value: (r) => (r.active ? 'Yes' : 'No'), hidden: true },
         { key: 'code', label: 'Code', value: (r) => r.code, hidden: true },
     ], [label, phase]);
-    return <Screen title='Asset Management Setup' subtitle='Universal lifecycle statuses (MEMS admin) · ISO 55000 aligned' bodyFlush={!!data}>
-        {loading && !data ? <Spinner /> : error || !data ? <Alert tone='error'>{error || 'Could not load the lifecycle statuses.'}</Alert> :
+    const tabs = <Segmented<'statuses' | 'care'> label='Setup area' value={view} onChange={setView} options={[{ value: 'statuses', label: 'Lifecycle statuses' }, { value: 'care', label: 'Valuation & care settings' }]} />;
+    return <Screen title='Asset Management Setup' subtitle='Lifecycle statuses (MEMS admin, ISO 55000) · valuation and care settings (organization)' toolbar={tabs} bodyFlush={view === 'statuses' && !!data}>
+        {view === 'care' ? <CareSettingsPanel /> : loading && !data ? <Spinner /> : error || !data ? <Alert tone='error'>{error || 'Could not load the lifecycle statuses.'}</Alert> :
             <RichTable id='ast.setup.lifecycle' title='Lifecycle statuses' fileName='MEMS_asset_lifecycle_statuses' columns={columns} rows={data.statuses} rowKey={(r) => r.code}
                 mobileRecordFields={['label', 'phase', 'base', 'next']} height='h-full' />}
     </Screen>;

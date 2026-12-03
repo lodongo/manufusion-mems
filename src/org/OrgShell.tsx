@@ -273,7 +273,7 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
             content = <OrgSubscription />;
             break;
         case 'assets':
-            content = <AssetRegister view='register' id={id} />;
+            content = <AssetRegister view='register' id={id} tab={parts[3]} />;
             break;
         case 'asset_approvals':
             content = <AssetRegister view='approvals' id={id} />;

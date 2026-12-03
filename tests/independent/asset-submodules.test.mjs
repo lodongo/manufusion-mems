@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { ASSET_SUBMODULES, canOpenAssetSubmodule, isAssetWorkspace, isRetiredAssetPath, retiredAssetTarget } from '../../src/org/assetSubmodules.ts';
 
 test('every Asset Management menu item is its own submodule and the grouped submodules are gone', () => {
-    assert.equal(ASSET_SUBMODULES.length, 22);
-    assert.equal(new Set(ASSET_SUBMODULES.map(s => s.path)).size, 22);
+    assert.equal(ASSET_SUBMODULES.length, 11);
+    assert.equal(new Set(ASSET_SUBMODULES.map(s => s.path)).size, 11);
     for (const old of ['asset_plan_acquire','asset_register_operate','asset_value_review','asset_retire_dispose','asset_governance'])
         assert.ok(!ASSET_SUBMODULES.some(s => s.path === old), old+' must not be a submodule');
     assert.deepEqual(ASSET_SUBMODULES.slice(0,4).map(s => s.label), ['Asset Lifecycle Dashboard','Asset Strategy & Planning','Asset Acquisition','Installation & Commissioning']);
@@ -31,4 +31,14 @@ test('old grouped links forward to the new submodule without widening access', (
     assert.equal(retiredAssetTarget('asset_register_operate','approvals',['AST.approve']), 'asset_approvals');
     assert.equal(retiredAssetTarget('asset_register_operate','register',['AST.approve']), 'asset_approvals');
     assert.equal(retiredAssetTarget('asset_governance',undefined,['AST.approve']), undefined);
+});
+
+test('per-asset workspaces live inside each asset; old menu links open the asset register', () => {
+    for (const old of ['custody','condition','performance','maintenance','improvement','valuation','impairment','revaluation','decommissioning','disposal','history']) {
+        assert.ok(!ASSET_SUBMODULES.some(s => s.key === old), old+' is now kept on each asset');
+        assert.ok(isRetiredAssetPath('asset_'+old));
+        assert.equal(retiredAssetTarget('asset_'+old, undefined, ['AST.view']), 'assets');
+        assert.equal(retiredAssetTarget('asset_'+old, undefined, []), undefined, 'no access is widened');
+    }
+    for (const kept of ['verification','transfers','held_for_sale']) assert.ok(ASSET_SUBMODULES.some(s => s.key === kept), kept);
 });

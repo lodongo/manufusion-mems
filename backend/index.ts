@@ -188,6 +188,7 @@ import { astLifecycleRoutes, AST_PROTECTED_METADATA } from './astLifecycle';
 import { astPlanningRoutes } from './astPlanning';
 import { astProjectRoutes } from './astProjects';
 import { prjRoutes } from './prj';
+import { astCareRoutes } from './astCare';
 import {skillRoutes} from './skills';
 import { procurementRoutes } from './procurement';
 import { supplierRelationshipRoutes } from './supplierRelationshipTemplate';
@@ -1758,6 +1759,7 @@ export const handler = router(recordWiredRoutes({
     ...astPlanningRoutes,
     ...astProjectRoutes,
     ...prjRoutes,
+    ...astCareRoutes,
     ...skillRoutes,
     ...procurementRoutes,
     ...supplierRelationshipRoutes,
