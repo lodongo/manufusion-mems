@@ -11,11 +11,11 @@ export const WO_STATES=[
  ['WO100','Awaiting cost submission'],['WO110','Awaiting cost approval'],['WO120','Awaiting readiness confirmation'],
  ['WO125','Awaiting work order approval after readiness'],['WO130','Awaiting scheduling'],['WO140','Awaiting window authorization / safety prerequisites'],['WO145','Awaiting work order approval before execution'],
  ['WO150','Awaiting execution'],['WO160','Execution in progress'],['WO165','Execution blocked'],
- ['WO170','Awaiting execution feedback'],['WO180','Awaiting spares reconciliation'],
+ ['WO170','Awaiting execution feedback'],['WO175','Awaiting closure feedback'],['WO180','Awaiting spares reconciliation'],
  ['WO186','Awaiting outstanding spare receipt / posting'],['WO185','Awaiting service feedback / report'],['WO187','Awaiting service acceptance'],
- ['WO190','Awaiting incident clearance'],['WO200','Awaiting safety sign-off'],['WO210','Awaiting technical closure approval'],['WO220','Awaiting procurement cancellation'],['WO900','Closed'],['WO990','Cancelled']
+ ['WO190','Awaiting incident clearance'],['WO200','Awaiting safety sign-off'],['WO205','Awaiting RCA'],['WO210','Awaiting technical closure approval'],['WO220','Awaiting procurement cancellation'],['WO900','Closed'],['WO990','Cancelled']
 ] as const;
-export const WO_STATUS_SHORT:Record<string,string>={WO015:'DWAU',WO010:'DWA',WO020:'DAA',WO030:'DWS',WO040:'DSE',WO050:'DXS',WO060:'DIL',WO070:'DTC',WO075:'DEQ',WO080:'DRR',WO090:'DPD',WO100:'DCS',WO110:'DCA',WO120:'DRC',WO125:'DRA',WO130:'DSH',WO140:'DWP',WO145:'DEA',WO150:'DWE',WO160:'EXE',WO165:'DEB',WO170:'DWF',WO180:'DSR',WO185:'DSF',WO186:'DGR',WO187:'DSA',WO190:'DIC',WO200:'DSS',WO210:'DOH',WO220:'DWC',WO900:'CLSD',WO990:'CANC'};
+export const WO_STATUS_SHORT:Record<string,string>={WO015:'DWAU',WO010:'DWA',WO020:'DAA',WO030:'DWS',WO040:'DSE',WO050:'DXS',WO060:'DIL',WO070:'DTC',WO075:'DEQ',WO080:'DRR',WO090:'DPD',WO100:'DCS',WO110:'DCA',WO120:'DRC',WO125:'DRA',WO130:'DSH',WO140:'DWP',WO145:'DEA',WO150:'DWE',WO160:'EXE',WO165:'DEB',WO170:'DWF',WO175:'DCF',WO180:'DSR',WO185:'DSF',WO186:'DGR',WO187:'DSA',WO190:'DIC',WO200:'DSS',WO205:'DRCA',WO210:'DOH',WO220:'DWC',WO900:'CLSD',WO990:'CANC'};
 export const shortWorkOrderStatus=(code:string)=>WO_STATUS_SHORT[code]||code;
 export type StateCode=typeof WO_STATES[number][0];
 export type FactSet={approved?:boolean;items?:Obj[];checklist?:Obj[];costStatus?:string;windowStatus?:'missing'|'blocked'|'ready';openIncident?:boolean;closureResource?:{code:'WO185'|'WO186'|'WO187'|'WO180';reason:string}};
@@ -27,12 +27,14 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
  if(object(d.procurementClosureRequest).at&&!object(d.procurementClosureRequest).resolvedAt)return make('WO220','Awaiting procurement confirmation of all linked PO cancellations');
  if(object(d.technicalClosurePending).at){if(f.openIncident)return make('WO190');if(f.closureResource)return make(f.closureResource.code,f.closureResource.reason);return make('WO210');}
  if(!retrospective&&object(d.earlyClosureRequest).at){
+   if(d.closureFeedbackRequired===true&&!object(d.closureFeedback).at)return make('WO175','Record reason and actual closure dates');
    const started=tasks.filter(t=>{const e=object(exec[str(t.id)]);return !!e.startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(str(e.status));});
    if(started.some(t=>object(exec[str(t.id)]).status==='in_progress'))return make('WO160','Complete actual work before early closure');
    if(started.some(t=>object(exec[str(t.id)]).status==='blocked'))return make('WO165','Resolve or record the stopped task');
    if(started.some(t=>object(exec[str(t.id)]).status!=='completed'))return make('WO170','Record actual feedback for work performed');
    if(started.some(t=>object(exec[str(t.id)]).reconciled!==true))return make('WO180','Reconcile actual spares before early closure');
    if(f.openIncident)return make('WO190');
+   if(object(d.closureFeedback).rcaRequired===true&&!object(d.closureRca).at)return make('WO205','Published linked RCA required');
    return make('WO200','Safety sign-off for actual work; unstarted scope will be skipped');
  }
  if(!retrospective&&['planning','plan_ready','released','scheduled'].includes(status)){
@@ -71,6 +73,8 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
  if(f.openIncident)return make('WO190');
  if(f.closureResource)return make(f.closureResource.code,f.closureResource.reason);
  if(tasks.some(t=>rows(t.services).some(s=>!rows(object(object(exec[str(t.id)]).feedback).services).some(v=>v.id===s.id&&v.accepted===true)||!str(object(object(object(d.serviceReports)[str(t.id)])[str(s.id)]).path))))return make('WO185','Complete service feedback and attach reports');
+ if(!object(d.closureFeedback).at&&!retrospective)return make('WO175');
+ if(object(d.closureFeedback).rcaRequired===true&&!object(d.closureRca).at)return make('WO205','Published linked RCA required');
  if(!object(d.safetySignoff).at)return make('WO200');
  return make('WO200','Finalize closure from recorded safety sign-off');
 }

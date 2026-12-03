@@ -720,6 +720,8 @@ await assert.rejects(() => op('safety', 'safety_signoff', { code: wo, note: 'Saf
 const servicePoPath=r+'/procurement_orders/PO00000001-V1';
 await assert.rejects(()=>op('safety','safety_signoff',{code:wo,declaration:'none',noIncidentsConfirmed:true,note:'Safety review complete.'}),/service acceptance/i);
 seed(servicePoPath,{...snapshot(servicePoPath).data,receipts:[{status:'accepted'}]});
+const closureTimes={actualStartAt:new Date(Date.now()-3600000).toISOString(),actualEndAt:new Date(Date.now()-1000).toISOString(),machineStopAt:new Date(Date.now()-3600000).toISOString(),machineStartAt:new Date(Date.now()-1000).toISOString()};
+await op('manager','record_closure_feedback',{code:wo,feedback:{reason:'Completed assessed maintenance scope.',...closureTimes}});
 const beforeNoIncident = snapshot(r + '/work_orders/' + wo);
 await op('safety', 'safety_signoff', {
     code: wo,
@@ -1162,6 +1164,7 @@ await assert.rejects(()=>op('planner','allocate',{code:fastWo,taskId:'DIRECT_COM
 assert.equal(snapshot(r+'/work_orders/'+fastWo).data.taskExecution.DIRECT_COMPLETION.feedback.actualMinutes,25);
 assert.equal(snapshot(r+'/work_orders/'+fastWo).data.taskExecution.DIRECT_COMPLETION.feedback.workPerformed,finalClosure.description);
 assert.equal(snapshot(r+'/work_orders/'+fastWo).data.status,'completed');
+await op('manager','record_closure_feedback',{code:fastWo,feedback:{reason:'Retrospective work completed safely.',...closureTimes}});
 await op('safety','safety_signoff',{code:fastWo,declaration:'none',noIncidentsConfirmed:true,note:'Confirmed actual work incident history and safe condition.'});
 assert.equal(snapshot(r+'/work_orders/'+fastWo).data.status,'closed');
 assert.equal(snapshot(r+'/work_orders/'+fastWo).data.finalCost.pendingLabourValuation,true);
@@ -1174,6 +1177,8 @@ const sub2=await route(maintenanceRoutes,'/api/org/mnt/wo/action','manager',{cod
 assert.equal(sub2.woCode,fastWo+'_2');
 await assert.rejects(()=>op('manager','early_close',{code:sub2.woCode,note:'Close work that is no longer necessary.',confirm:sub2.woCode}),/confirm/i);
 await op('manager','early_close',{code:sub2.woCode,note:'Close work that is no longer necessary.',confirm:sub2.woCode,noCommitmentConfirmed:true});
+assert.notEqual(snapshot(r+'/work_orders/'+sub2.woCode).data.status,'closed');
+await op('manager','record_closure_feedback',{code:sub2.woCode,feedback:{reason:'Close work that is no longer necessary.'}});
 assert.equal(snapshot(r+'/work_orders/'+sub2.woCode).data.status,'closed');assert.equal(snapshot(r+'/work_orders/'+sub2.woCode).data.closureMode,'early');
 const earlyReq=r+'/procurement_requirements/REQ987654321';
 seed(earlyReq,{source:'maintenance',maintenanceSource:{woCode:sub.woCode},status:'pending_approval',lines:[{no:1,quantity:1}]});
@@ -1183,6 +1188,7 @@ await assert.rejects(()=>op('manager','early_close',{code:sub.woCode,note:'Work 
 assert.equal(snapshot(r+'/work_orders/'+sub.woCode).data.status,'planning');
 seed(earlyPo,{status:'draft',lines:[{no:1,requirementId:'REQ987654321',quantity:1,receivedQty:0}]});
 await op('manager','early_close',{code:sub.woCode,note:'Work is no longer required.',confirm:sub.woCode,noCommitmentConfirmed:true});
+await op('manager','record_closure_feedback',{code:sub.woCode,feedback:{reason:'Work is no longer required.'}});
 assert.equal(snapshot(earlyReq).data.status,'cancelled');
 assert.equal(subData.parentWoCode,fastWo);assert.equal(subData.wrCode,directClose.code);assert.equal(subData.maintenanceTypeCode,'MAI-016');assert.equal(subData.status,'planning');assert.deepEqual(snapshot(r+'/work_orders/'+fastWo).data,parentBefore);
 const returned=await createNewWorkRequest({title:'Returned guard report',description:'Guard restored while awaiting requested corrections.'});

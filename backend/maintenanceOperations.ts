@@ -1,4 +1,5 @@
 import {resourceWindow,bookingConflict,resourceAvailability} from './maintenanceResourceBooking';
+import {closureThreshold,validateClosureFeedback,publishedClosureRca,isBreakdown} from './maintenanceClosureFeedback';
 import {assetUsable} from './maintenanceToolCatalogue';
 import {expectedDates,protectExpectedDates,expectedDatesLocked,expectedDateCompletionPatch} from './maintenanceExpectedDates';
 import {summarizeWorkOrderReview} from './maintenanceStatusReview';
@@ -437,6 +438,7 @@ export async function syncWorkOrderState(ctx:OrgContext,doc:Doc,source='refresh'
  let wo=doc;
  for(let attempt=0;attempt<3;attempt++){
   const d=wo.data,status=str(d.status),facts:FactSet={};
+  if(['closed','cancelled'].includes(status))return wo;
   if(!isRequestClosureOrder(d)&&['planning','plan_ready','released','scheduled'].includes(status)){
     const settings=await getDoc(root(ctx)+'/maintenance_workflow_settings/default'),token=configuredMaintenanceRole({...ctx,testMode:false},'MNT.ASSESS.REVIEW',recordPath(wo),settings?.data.approverRoles);
     facts.approved=maintenanceAssessmentReady(d,token);
@@ -1253,7 +1255,7 @@ async function windowAction(ctx: OrgContext, action: string) {
         const summary=windowClosureSummary(w,c.wos);
         if(!summary.ready||w.data.status!=='completed')throw new HttpError(409,'Complete and reconcile all work orders before window safety sign-off.');
         const active=c.wos.filter(wo=>wo.data.status!=='closed');
-        for(const wo of active){await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');await ensureClosureResources(ctx,wo);}
+        for(const wo of active){await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');await ensureClosureResources(ctx,wo);requireClosureFeedback(wo.data);}
         const incidents=(await listDocs(root(ctx)+'/safety_incidents')).filter(i=>c.wos.some(wo=>wo.id===i.data.woCode));
         if(incidents.some(i=>i.data.status!=='cleared'))throw new HttpError(409,'Clear every recorded incident or near miss first.');
         if(active.length&&(incidents.length?b.declaration!=='reported'||b.clearanceConfirmed!==true:b.declaration!=='none'||b.noIncidentsConfirmed!==true))throw new HttpError(400,'Explicitly declare the window incident history.');
@@ -1702,7 +1704,7 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'This order is already final.');
     if(isRequestClosureOrder(wo.data))throw new HttpError(409,'Use safety sign-off to close the retrospective work order.');
     return withLock(ctx.orgId,'maintenance_po_commitment',async()=>{
-        const fresh=await getDoc(root(ctx)+'/work_orders/'+wo.id);if(!fresh||['closed','cancelled'].includes(str(fresh.data.status)))return {ok:true};wo=fresh;
+        const fresh=await getDoc(root(ctx)+'/work_orders/'+wo.id);if(!fresh||['closed','cancelled'].includes(str(fresh.data.status)))return {ok:true};wo={...fresh,data:{...fresh.data,...(safetyFinal?{safetySignoff:object(wo.data.safetySignoff)}:{}),...(technicalFinal?{technicalClosure:object(wo.data.technicalClosure)}:{})}};
         const check=await earlyClosureCommitments(ctx,wo);
         const prior=object(wo.data.earlyClosureRequest),reason=requiredText(safetyFinal||technicalFinal||procurementFinal?prior.reason:ctx.body.note||prior.reason,'Early closure reason',10);
         if(notifyProcurement){
@@ -1711,21 +1713,32 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
             const at=nowIso(),request={at,by:ctx.uid,name:name(ctx),reason,poIds:check.procurement.map(p=>p.id)};
             const writes=closureProcurementWrites(ctx,check,reason,at);
             for(const p of check.procurement){const fields={maintenanceCancellationRequest:{woCode:wo.id,...request},updatedAt:at,history:[...rows(p.data.history),{at,by:ctx.uid,byName:name(ctx),action:'maintenance cancellation requested',note:wo.id+': '+reason,from:str(p.data.status),to:str(p.data.status)}]};writes.push({path:root(ctx)+'/procurement_orders/'+p.id,fields,mask:Object.keys(fields),updateTime:p.updateTime});}
-            const patch={earlyClosureRequest:prior.at?prior:{at,by:ctx.uid,name:name(ctx),reason},procurementClosureRequest:request,updatedAt:at,history:history(ctx,wo.data,'Procurement cancellation requested',reason)};
+            const patch={earlyClosureRequest:prior.at?prior:{at,by:ctx.uid,name:name(ctx),reason},closureFeedbackRequired:true,procurementClosureRequest:request,updatedAt:at,history:history(ctx,wo.data,'Procurement cancellation requested',reason)};
             writes.push({path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime});
             if(writes.length>430)throw new HttpError(409,'Too many linked records; resolve in procurement first.');
             await commit(writes);await event(ctx,'work_order.procurement_cancellation_requested',wo.id,reason);await syncOrderAfter(ctx,wo.id,'work_order.procurement_cancellation_requested');return {ok:true,pendingProcurement:true};
         }
-        if(check.blocked.length){if(procurementFinal)return {ok:true,pendingProcurement:true};throw new HttpError(409,'Early closure is blocked by committed or shared purchase order(s): '+check.blocked.join(', '));}
+        if(check.blocked.length){if(procurementFinal)return {ok:true,pendingProcurement:true};throw new HttpError(409,'Early closure is blocked by committed purchase order(s) or shared orders: '+check.blocked.join(', '));}
         const started=earlyExecutionStarted(wo);
         if(cancel&&object(wo.data.technicalClosurePending).at)throw new HttpError(409,'Resolve the pending technical closure approval before cancellation.');
         if(cancel&&started)throw new HttpError(409,'Record actual work and use early closure after execution starts.');
         if(prepare){
-            if(!started)throw new HttpError(400,'Use direct early closure for work that has not started.');
-            await saveWo(ctx,wo,{earlyClosureRequest:{at:nowIso(),by:ctx.uid,name:name(ctx),reason}},'work_order.early_closure_requested',reason);
-            return {ok:true};
+            if(ctx.body.stopConfirmed!==true&&(ctx.body.confirm!==wo.id||ctx.body.noCommitmentConfirmed!==true))throw new HttpError(400,'Confirm that work has stopped safely or has not started.');
+            if(prior.at)return {ok:true,pendingClosureFeedback:true};
+            const at=nowIso(),execution=object(wo.data.taskExecution),next={...execution};
+            for(const [id,raw] of Object.entries(execution)){const e=object(raw);if(e.startedAt&&['in_progress','blocked'].includes(str(e.status)))next[id]={...e,status:'awaiting_feedback',physicalFinishedAt:at,physicalFinishedBy:ctx.uid,earlyStop:true};}
+            await saveWo(ctx,wo,{earlyClosureRequest:{at,by:ctx.uid,name:name(ctx),reason},closureFeedbackRequired:true,taskExecution:next},'work_order.early_closure_requested',reason);
+            return {ok:true,pendingClosureFeedback:true};
         }
         if(!safetyFinal&&!technicalFinal&&!procurementFinal&&(ctx.body.confirm!==wo.id||!cancel&&ctx.body.noCommitmentConfirmed!==true))throw new HttpError(400,'Confirm the order number and no outstanding PO commitment.');
+        if(!cancel&&!object(wo.data.closureFeedback).at){
+            if(procurementFinal){await saveWo(ctx,wo,{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:nowIso()}},'work_order.procurement_cancellation_resolved',reason);return {ok:true,pendingClosureFeedback:true};}
+            throw new HttpError(409,'Record closure feedback before technical closure.');
+        }
+        if(!cancel&&object(wo.data.closureFeedback).rcaRequired===true&&!object(wo.data.closureRca).at){
+            if(procurementFinal){await saveWo(ctx,wo,{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:nowIso()}},'work_order.procurement_cancellation_resolved',reason);return {ok:true,pendingRca:true};}
+            throw new HttpError(409,'Complete the linked RCA before technical closure.');
+        }
         if(procurementFinal&&started&&!object(wo.data.safetySignoff).at){await saveWo(ctx,wo,{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:nowIso()}},'work_order.procurement_cancellation_resolved',reason);return {ok:true,pendingSafety:true};}
         await ensureEarlyActuals(ctx,wo);
         if(started&&!object(wo.data.safetySignoff).at)throw new HttpError(409,'Complete safety sign-off for the work actually performed.');
@@ -1742,8 +1755,8 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
         for(const link of check.associated)writes.push({path:root(ctx)+'/mnt_supply_links/'+link.id,fields:{status:'released',releasedAt:at,releasedBy:ctx.uid},mask:['status','releasedAt','releasedBy'],updateTime:link.updateTime});
         const labour=tasksOf(wo).reduce((n,t)=>n+(Number(object(object(execution[str(t.id)]).feedback).actualHours)||0)*(Number(t.rate)||0),0);
         const spares=Object.values(execution).reduce<number>((n,e)=>n+rows(object(e).consumption).reduce((v,c)=>v+(Number(c.consumed)||0)*(Number(c.unitCost)||0),0),0);
-        const closure={at,by:ctx.uid,name:name(ctx),note:reason,outcome:started?'work_stopped':'not_started',skippedTaskIds:skipped,previousStatus:str(wo.data.status),noPoCommitment:true};
-        const patch={...(object(wo.data.procurementClosureRequest).at?{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:at}}:{}),...(technicalFinal?{technicalClosure:object(wo.data.technicalClosure),technicalClosurePending:null}:{}),status:cancel?'cancelled':'closed',...(cancel?{cancelledAt:at,cancelledBy:ctx.uid,cancelledByName:name(ctx),cancelReason:reason}:{closedAt:at}),closureMode:'early',...(object(wo.data.safetySignoff).at?{safetySignoff:object(wo.data.safetySignoff)}:{}),earlyClosure:closure,closedBy:ctx.uid,closedByName:name(ctx),finalCost:{labour,spares,services:0,total:labour+spares},updatedAt:at,history:history(ctx,wo.data,cancel?'Work order cancelled before execution':'Work order closed early',reason)};
+        const closure={at,by:ctx.uid,name:name(ctx),note:str(object(wo.data.closureFeedback).reason)||reason,outcome:started?'work_stopped':'not_started',skippedTaskIds:skipped,previousStatus:str(wo.data.status),noPoCommitment:true};
+        const patch={...transitionPatch(wo.data,stateOf({...wo.data,status:cancel?'cancelled':'closed',closureMode:'early'},{}),at,ctx.uid,name(ctx),'work_order.early_closed'),...(object(wo.data.procurementClosureRequest).at?{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:at}}:{}),...(technicalFinal?{technicalClosure:object(wo.data.technicalClosure),technicalClosurePending:null}:{}),status:cancel?'cancelled':'closed',...(cancel?{cancelledAt:at,cancelledBy:ctx.uid,cancelledByName:name(ctx),cancelReason:reason}:{closedAt:at}),closureMode:'early',...(object(wo.data.safetySignoff).at?{safetySignoff:object(wo.data.safetySignoff)}:{}),earlyClosure:closure,closedBy:ctx.uid,closedByName:name(ctx),finalCost:{labour,spares,services:0,total:labour+spares},updatedAt:at,history:history(ctx,wo.data,cancel?'Work order cancelled before execution':'Work order closed early',reason)};
         writes.push({path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime});
         if(writes.length>430)throw new HttpError(409,'Too many linked procurement records; resolve them in procurement first.');
         await releaseMaintenanceReservations(ctx,wo.id);
@@ -1752,6 +1765,10 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
         await syncOrderAfter(ctx,wo.id,cancel?'work_order.cancelled':'work_order.early_closed');
         return {ok:true};
     });
+}
+function requireClosureFeedback(d:Obj){
+    if(!object(d.closureFeedback).at)throw new HttpError(409,'Record closure feedback before technical closure.');
+    if(object(d.closureFeedback).rcaRequired===true&&!object(d.closureRca).at)throw new HttpError(409,'Complete the linked RCA before technical closure.');
 }
 /** Called only after procurement has recorded an authorized cancellation. Rechecks every linked order. */
 export async function finalizeProcurementEarlyClosure(ctx:OrgContext,woCode:string){
@@ -1767,6 +1784,7 @@ async function ensureNoDirectResources(ctx:OrgContext,wo:Doc){
   throw new HttpError(409,'This retrospective order has resource activity. Resolve the discrepancy through controlled maintenance review; do not close it as no-spares/no-services.');
 }
 async function finalizeSafetyClosure(ctx:OrgContext,wo:Doc){
+    requireClosureFeedback(wo.data);
     const executions=object(wo.data.taskExecution),retrospective=isRequestClosureOrder(wo.data);
         const at = nowIso(),
             spares = Object.values(executions).reduce<number>(
@@ -1791,6 +1809,7 @@ async function finalizeSafetyClosure(ctx:OrgContext,wo:Doc){
             wo,
             {
                 status: 'closed',
+                ...transitionPatch(wo.data,stateOf({...wo.data,status:'closed'},{}),at,ctx.uid,name(ctx),'work_order.technical_closed'),
                 closedBy: ctx.uid,
                 closedByName: name(ctx),
                 closedAt: at,
@@ -1842,7 +1861,30 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     }
     if(action==='notify_procurement_cancel')return earlyClose(ctx,wo,false,false,false,false,false,true);
     if(action==='retry_procurement_closure'){await authority(ctx,wo,'MNT.WO.close');return finalizeProcurementEarlyClosure(ctx,wo.id);}
-    if(action==='early_close'||action==='prepare_early_close')return earlyClose(ctx,wo,action==='prepare_early_close');
+    if(action==='early_close'||action==='prepare_early_close')return earlyClose(ctx,wo,true);
+    if(action==='record_closure_feedback'){
+        await authority(ctx,wo,'MNT.WO.close');
+        if(object(wo.data.closureFeedback).at)throw new HttpError(409,'Closure feedback is already recorded and immutable.');
+        if(!object(wo.data.earlyClosureRequest).at&&!['completed','verified'].includes(str(wo.data.status)))throw new HttpError(409,'Complete or stop work before recording closure feedback.');
+        const setting=await getDoc(root(ctx)+'/maintenance_closure_settings/default'),at=nowIso();
+        const feedback={...validateClosureFeedback(wo.data,object(b.feedback),closureThreshold(setting?.data.thresholdMinutes),earlyExecutionStarted(wo)||retrospective,at),at,by:ctx.uid,byName:name(ctx),policyVersion:Number(setting?.data.version)||0};
+        await saveWo(ctx,wo,{closureFeedback:feedback,closureFeedbackRequired:true},'work_order.closure_feedback_recorded',feedback.reason);
+        const current=await getDoc(root(ctx)+'/work_orders/'+wo.id);
+        if(current&&object(current.data.earlyClosureRequest).at&&!earlyExecutionStarted(current)&&!feedback.rcaRequired&&!object(current.data.procurementClosureRequest).at)return earlyClose({...ctx,body:{...b,confirm:wo.id,noCommitmentConfirmed:true,note:feedback.reason}},current);
+        if(current&&object(current.data.procurementClosureRequest).at&&!feedback.rcaRequired)return finalizeProcurementEarlyClosure(ctx,wo.id);
+        return {ok:true,pendingRca:feedback.rcaRequired};
+    }
+    if(action==='confirm_closure_rca'){
+        await authority(ctx,wo,'MNT.WO.close');
+        if(object(wo.data.closureFeedback).rcaRequired!==true||object(wo.data.closureRca).at)throw new HttpError(409,'No outstanding RCA is required.');
+        const id=identifier(b.documentId),document=await getDoc(root(ctx)+'/drkms_documents/'+id);
+        if(!document||!publishedClosureRca(document.data,wo.id))throw new HttpError(409,'Publish an RCA linked to this exact breakdown work order in Documents & Records first.');
+        await saveWo(ctx,wo,{closureRca:{at:nowIso(),by:ctx.uid,byName:name(ctx),documentId:id,title:str(document.data.title)}},'work_order.rca_verified',id);
+        const current=await getDoc(root(ctx)+'/work_orders/'+wo.id);
+        if(current&&object(current.data.procurementClosureRequest).at)return finalizeProcurementEarlyClosure(ctx,wo.id);
+        if(current&&object(current.data.earlyClosureRequest).at&&!earlyExecutionStarted(current))return earlyClose({...ctx,body:{...b,confirm:wo.id,noCommitmentConfirmed:true,note:str(object(current.data.closureFeedback).reason)}},current);
+        return {ok:true};
+    }
     if(action==='cancel_order_legacy')return earlyClose(ctx,wo,false,false,true);
     if(action==='handover')throw new HttpError(409,'Equipment handover is no longer a work order closure step.');
     if(action==='technical_close'){
@@ -2073,7 +2115,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
                 wo={...wo,data:{...wo.data,taskExecution:executions,completedAt:at,completedBy:str(executor.uid),completedByName:str(executor.name),timeLogs:[{id:'DIRECT_COMPLETION',uid:str(executor.uid),name:str(executor.name),date:str(source.performedDate),hours:minutes/60,minutes,note:'Actual work reported on '+str(wo.data.wrCode)}]}};
             }
         }
-        if(object(wo.data.earlyClosureRequest).at)await ensureEarlyActuals(ctx,wo);
+        if(object(wo.data.earlyClosureRequest).at){requireClosureFeedback(wo.data);await ensureEarlyActuals(ctx,wo);}
         for (const t of tasksOf(wo)) {
             const state = object(executions[str(t.id)]);
             if(object(wo.data.earlyClosureRequest).at&&!state.startedAt&&!['completed','in_progress','blocked','awaiting_feedback'].includes(str(state.status)))continue;
@@ -2102,7 +2144,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         const signoff=previousSignoff.at?previousSignoff:{declaration:str(b.declaration),noIncidentsConfirmed:b.noIncidentsConfirmed===true,statement:b.declaration==='none'?'No safety incidents or near misses occurred during this maintenance activity.':str(b.narrative),incidentId:str(b.incidentId),note:str(b.note).trim(),by:ctx.uid,name:name(ctx),at:nowIso()};
         const signed:Doc={...wo,data:{...wo.data,safetySignoff:signoff}};
         if(object(wo.data.earlyClosureRequest).at)return earlyClose(ctx,signed,false,true);
-        closurePrerequisites(signed.data);await ensureClosureResources(ctx,signed);
+        closurePrerequisites(signed.data);await ensureClosureResources(ctx,signed);requireClosureFeedback(signed.data);
         if(technicalClosureApprovalRequired(signed.data)||object(signed.data.technicalClosurePending).at){
             if(!object(signed.data.technicalClosurePending).at)await saveWo(ctx,signed,{safetySignoff:signoff,technicalClosurePending:{at:nowIso(),by:ctx.uid,name:name(ctx),mode:'normal',policyVersion:readMaintenancePolicySnapshot(signed.data.maintenanceGovernance)!.version}},'work_order.safety_signed_technical_pending',str(signoff.note));
             return {ok:true,pendingTechnicalApproval:true};
@@ -2394,6 +2436,9 @@ export async function maintenanceOperations(ctx: OrgContext) {
             wo: { code: wo.id, ...wo.data,...expectedDates(wo.data),expectedDatesLocked:expectedDatesLocked(wo.data),workflowStatusCode:shortWorkOrderStatus(str(wo.data.workflowCode)),...responsibilityFor(routing,wo.data,'wo'),approvalPreview, assessmentReviewCurrent: !!reviewRole && assessmentReviewCurrent(wo.data,reviewRole),assessmentReady:maintenanceAssessmentReady(wo.data,reviewRole),assessmentApprovalRequired:maintenanceAssessmentApprovalRequired(wo.data),orderApprovalStage:approvalStage,orderApprovalLabel:approvalStage?STAGE_LABELS[approvalStage]:'',orderStageApprovalPending:!!approvalStage&&stageApprovalPending(wo.data,approvalStage),orderStageApprovalReached:!!approvalStage&&stageReached(wo.data,approvalStage),technicalClosureApprovalRequired:technicalClosureApprovalRequired(wo.data) },
             assemblyOptions:wo.data.executionMode==='confirmed_request'?await (async()=>{const nodes=(await listDocs(root(ctx)+'/structure')).filter(n=>n.data.status!=='inactive'),by=new Map(nodes.map(n=>[n.id,str(n.data.parentId)]));return nodes.filter(n=>{if(n.data.level!=='assembly')return false;let p=by.get(n.id);for(let i=0;i<14&&p;i++,p=by.get(p))if(p===wo.data.unitId)return true;return false;}).map(n=>({id:n.id,code:str(n.data.code),name:str(n.data.name)}));})():[],
             earlyClosure:earlyCheck?{blocked:earlyCheck.blocked,procurement:earlyCheck.procurement.map(p=>p.id),hard:earlyCheck.hard.map(p=>p.id),uncommitted:earlyCheck.uncommitted.map(p=>p.id),procurementRequested:!!object(wo.data.procurementClosureRequest).at&&!object(wo.data.procurementClosureRequest).resolvedAt,started:earlyExecutionStarted(wo),requested:!!object(wo.data.earlyClosureRequest).at}:null,
+            closureRcaDocuments:object(wo.data.closureFeedback).rcaRequired===true&&!object(wo.data.closureRca).at?(await listDocs(root(ctx)+'/drkms_documents')).filter(doc=>publishedClosureRca(doc.data,wo.id)).map(doc=>({id:doc.id,title:str(doc.data.title)||doc.id})):[],
+            currentUserName:name(ctx),
+            closureBreakdown:isBreakdown(wo.data),
             maintenanceCycle:cycle,
             windowClosureManaged:await windowManagedClosure(ctx,wo),
             startDateMoves:startDateMoves(wo.data),

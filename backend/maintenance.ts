@@ -1,3 +1,4 @@
+import {closureThreshold} from './maintenanceClosureFeedback';
 import {equipmentTaskSafetySnapshot} from './safEquipment';
 import {serviceRequirementLibrary,addServiceRequirement} from './maintenanceServiceRequirementLibrary';
 import {verifyCatalogueReferences,resolveGenericTaskScope,genericTaskForSite,taskCatalogueRoutes} from './maintenanceTaskCatalogue';
@@ -953,6 +954,12 @@ export const maintenanceRoutes = {
     ...maintenanceReliabilityRoutes,
     ...maintenanceCapacityRoutes,
     ...maintenanceTimeRoutes,
+    'POST /api/org/mnt/setup/closure-policy': [orgRoute('org.mnt.setup.closure-policy','ADM.workflows',async ctx=>{
+        requireMnt(ctx);if(ctx.role!=='org_super_admin')throw new HttpError(403,'Organization Super Admin is required.');
+        const path='organizations/'+ctx.orgId+'/maintenance_closure_settings/default',prior=await getDoc(path),version=Number(prior?.data.version)||0;
+        if(ctx.body.save===true){const thresholdMinutes=closureThreshold(ctx.body.thresholdMinutes),reason=clean(ctx.body.reason,500);if(reason.length<10)throw new HttpError(400,'Enter a reason for changing RCA policy.');if(Number(ctx.body.expectedVersion)!==version)throw new HttpError(409,'Policy changed. Reload before saving.');const fields={thresholdMinutes,version:version+1,updatedAt:nowIso(),updatedBy:ctx.uid,reason};await commit([{path,fields,...(prior?{updateTime:prior.updateTime}:{exists:false})}]);await rec(ctx,'mnt.closure_policy.saved','RCA threshold',reason);return fields;}
+        return {thresholdMinutes:closureThreshold(prior?.data.thresholdMinutes),version};
+    })],
     'POST /api/org/mnt/setup/governance': [orgRoute('org.mnt.setup.governance','ADM.workflows',async ctx=>{
         requireMnt(ctx);
         if(ctx.role!=='org_super_admin')throw new HttpError(403,'Organization Super Admin is required for organization-wide maintenance setup.');
@@ -2520,6 +2527,10 @@ export const maintenanceRoutes = {
                         :flow&&flow.status==='pending'?{status:'pending',version:Number(d.assessmentTasksVersion)||0,by:ctx.uid,name:displayName(ctx),at:now,note,jobRole:role.role}:approvedAssessmentSnapshot(d,ctx.uid,displayName(ctx),role.role,now,note,ctx.role==='org_super_admin' && ctx.testMode===true);
                     if(flow)approval.flow=flowPlain(flow);
                     if(flow?.status==='pending'){await done({assessmentReview:approval,assessmentReviewHistory:[...objs(d.assessmentReviewHistory),approval]},'Assessment approval vote recorded','mnt.assessment.approval_vote',note);return {ok:true,pendingApproval:true};}
+                    if(action==='return_assessment'){
+                        const archive='organizations/'+ctx.orgId+'/maintenance_assessment_revisions/'+doc.id+'_'+(Number(d.assessmentTasksVersion)||1);
+                        if(!await getDoc(archive)){await commit([{path:archive,fields:{...d,revisionReason:note,archivedAt:now,archivedBy:ctx.uid},exists:false}]);}
+                    }
                     await done({assessmentReview:approval,...(flow?{assessmentReviewHistory:[...objs(d.assessmentReviewHistory),approval]}:{})},action==='return_assessment'?'Assessment returned for correction':'Work assessment approved',
                         action==='return_assessment'?'mnt.assessment.returned':'mnt.assessment.approved',note);
                     return {ok:true};
