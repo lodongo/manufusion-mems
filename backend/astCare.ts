@@ -207,8 +207,13 @@ function basisOf(asset: Doc, recs: Rec[], cat: Catalog, settings: CareSettings, 
     return { basis: { cost: r2(v.amount * rate), inService: inService > today() ? today() : inService, life, residualPct: 0, method: settings.method, source: 'Asset register value and dates' }, source: plan.approvedAt ? 'Asset register value, lifecycle plan life' : 'Asset register value, catalog life', gaps };
 }
 
-function valueEvents(recs: Rec[], settings: CareSettings): ValueEvent[] {
+function valueEvents(recs: Rec[], settings: CareSettings, asset?: Doc): ValueEvent[] {
     const ev: ValueEvent[] = [];
+    // Provisions for assets not seen at a posted count, and their release when seen again.
+    for (const pr of objs(asset?.data.provisionHistory)) {
+        if (str(pr.date)) ev.push({ kind: 'missing', date: str(pr.date), ref: str(pr.code) });
+        if (str(pr.releasedDate)) ev.push({ kind: 'found', date: str(pr.releasedDate), ref: str(pr.releaseRef) });
+    }
     for (const r of recs) {
         const d = r.data, c = o(d.calc);
         if (r.type === 'modification' && r.status === 'verified') {
@@ -235,7 +240,7 @@ function valueEvents(recs: Rec[], settings: CareSettings): ValueEvent[] {
 interface ValueState { basis: Basis | null; basisSource: string; gaps: string[]; book: BookValue | null; bookAt: (date: string) => BookValue | null; condition: Rec | null; valuation: Rec | null; impairment: Rec | null; custody: Rec | null }
 function valueState(asset: Doc, recs: Rec[], cat: Catalog, settings: CareSettings, local: string, fx: Fx): ValueState {
     const b = basisOf(asset, recs, cat, settings, local, fx);
-    const ev = valueEvents(recs, settings);
+    const ev = valueEvents(recs, settings, asset);
     const at = (date: string) => (b.basis ? bookValue(b.basis, ev, date < b.basis.inService ? b.basis.inService : date) : null);
     const latest = (type: string, statuses: string[]) => recs.filter((r) => r.type === type && statuses.includes(r.status)).sort((x, y) => str(y.data.date || y.data.valuationDate || y.data.assessmentDate || y.updatedAt).localeCompare(str(x.data.date || x.data.valuationDate || x.data.assessmentDate || x.updatedAt)))[0] ?? null;
     return { basis: b.basis, basisSource: b.source, gaps: b.gaps, book: at(today()), bookAt: at, condition: latest('condition', ['approved']), valuation: latest('valuation', ['approved']), impairment: latest('impairment', ['approved']),
@@ -540,15 +545,21 @@ export const astCareRoutes = {
             const [photos, label, verItems, transfers, canPhoto] = await Promise.all([photosOf(ctx.orgId, tag, 12), getDoc(`${root(ctx.orgId)}/ast_labels/${tag}`),
                 runQuery({ from: [{ collectionId: 'ast_verification_items' }], where: fieldEq('tag', tag) }, root(ctx.orgId)), listDocs(`${root(ctx.orgId)}/ast_transfers`),
                 (async () => (can(ctx, 'AST.care.manage') && (await allowedAt(ctx, ['AST.care.manage'], node, 'write'))) || (can(ctx, 'AST.edit') && (await allowedAt(ctx, ['AST.edit'], node, 'write'))))()]);
-            const scans = verItems.map((i) => i.data).filter((i) => str(o(i.scan).at)).sort((a, b) => str(o(b.scan).at).localeCompare(str(o(a.scan).at)));
+            // Every scan of the asset at counts (earlier counts kept one scan per item; documents keep one per sheet).
+            const scans = verItems.flatMap((i) => [...(str(o(i.data.scan).at) ? [o(i.data.scan)] : []), ...Object.values(o(i.data.scans)).map(o)].map((sc) => ({ campaign: str(i.data.campaign), status: str(i.data.status), scan: sc })))
+                .filter((x) => str(x.scan.at)).sort((a, b) => str(b.scan.at).localeCompare(str(a.scan.at)));
             const mine = transfers.map((t) => t.data).filter((t) => objs(t.assets).some((a) => str(a.tag) === tag));
             const history = [...v.history,
-                ...scans.map((i) => ({ at: str(o(i.scan).at), byName: str(o(i.scan).byName), action: `verified: ${str(i.status).replace(/_/g, ' ')}`, note: str(o(i.scan).atNode), source: 'Verification', ref: str(i.campaign) })),
+                ...scans.map((i) => ({ at: str(i.scan.at), byName: str(i.scan.byName), action: `counted: ${str(i.scan.result || i.status).replace(/_/g, ' ')}`, note: str(i.scan.atNode), source: 'Verification', ref: str(i.scan.doc) || i.campaign })),
                 ...mine.flatMap((t) => objs(t.history).map((h) => ({ at: str(h.at), byName: str(h.byName), action: `transfer ${str(h.action)}`, note: str(h.note), source: 'Transfer', ref: str(t.code) })))].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 800);
             const moved = !!label && str(label.data.loc) !== locCode(str(c.asset.data.nodeCode));
             return { ...v, history, photos, canPhoto,
-                label: label ? { version: Number(label.data.version), issuedAt: str(label.data.issuedAt), issuedByName: str(label.data.issuedByName), state: label.data.stale === true || moved ? 'replace' : 'current', reason: moved ? 'The asset has moved since the label was issued.' : str(label.data.staleReason) } : { version: 0, issuedAt: '', issuedByName: '', state: 'none', reason: 'No label issued yet.' },
-                verification: scans[0] ? { campaign: str(scans[0].campaign), at: str(o(scans[0].scan).at), byName: str(o(scans[0].scan).byName), status: str(scans[0].status) } : null,
+                label: label ? { version: Number(label.data.version), issuedAt: str(label.data.issuedAt), issuedByName: str(label.data.issuedByName), state: label.data.stale === true || moved ? 'replace' : label.data.installed === true ? 'current' : 'install', reason: moved ? 'The asset has moved since the label was issued.' : label.data.installed === true ? str(label.data.staleReason) : 'Issued, not yet installed and scanned back.',
+                    installedAt: str(label.data.installedAt), installedByName: str(label.data.installedByName), installOverride: label.data.installOverride === true } : { version: 0, issuedAt: '', issuedByName: '', state: 'none', reason: 'No label issued yet.', installedAt: '', installedByName: '', installOverride: false },
+                validation: (() => { const va = o(c.asset.data.validation); return { status: str(c.asset.data.status) === 'validation_pending' ? 'pending' : str(va.at) ? 'validated' : 'not_validated', at: str(va.at), byName: str(va.byName), method: str(va.method), override: va.override === true, labelVersion: Number(va.labelVersion) || 0 }; })(),
+                provision: (() => { const p = o(c.asset.data.missingProvision); return str(p.code) ? { code: str(p.code), date: str(p.date), amount: can(ctx, 'AST.value.view') ? Number(p.amount) || 0 : null, ref: str(p.ref) } : null; })(),
+                verification: (() => { const lv = o(c.asset.data.lastVerification); if (str(lv.at)) return { campaign: str(lv.session), doc: str(lv.doc), at: str(lv.at), byName: str(lv.byName), status: str(lv.result) };
+                    return scans[0] ? { campaign: scans[0].campaign, doc: str(scans[0].scan.doc), at: str(scans[0].scan.at), byName: str(scans[0].scan.byName), status: scans[0].status } : null; })(),
                 transfers: mine.filter((t) => !['completed', 'rejected', 'cancelled'].includes(str(t.status))).map((t) => ({ code: str(t.code), status: str(t.status), to: str(t.toLabel), kind: str(t.kind) })) };
         }),
     ],

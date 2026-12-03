@@ -56,6 +56,7 @@ function CurrentValue({ v }: { v: CareView }) {
     const rev = val.revenue;
     return <div className='space-y-3'>
         {!b && <Alert tone='warn'>The carrying amount cannot be computed: {val.gaps.join(' ')} Add a book value basis.</Alert>}
+        {b && b.provision > 0 && <Alert tone='error'>Not seen at a posted count since {fmtDate(b.provisionSince)}: its carrying amount of {money(b.provision, cur)} is provided for and it is no longer depreciated. The provision is released when the asset is seen at a later posted count.</Alert>}
         <div className='grid grid-cols-2 gap-2 md:grid-cols-4'>
             <Tile label='Original cost' value={b ? money(b.cost, cur, true) : '—'} sub={b?.additions ? `+ ${money(b.additions, cur, true)} capital additions` : val.basisSource} />
             <Tile label='Carrying amount (book value)' value={b ? money(b.carrying, cur, true) : '—'} sub={b ? `${Math.round(b.consumedPct)}% of cost consumed` : undefined} />

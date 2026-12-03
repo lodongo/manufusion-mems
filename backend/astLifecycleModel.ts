@@ -30,7 +30,7 @@ export const LIFECYCLE_PHASES = [
 export const PHASE_CODES: readonly string[] = LIFECYCLE_PHASES.map((p) => p.code);
 
 /** Register workflow statuses an organization can hold. A lifecycle status may name some as its defaults. */
-export const REGISTER_STATUSES = ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'disposed'] as const;
+export const REGISTER_STATUSES = ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'validation_pending', 'disposed'] as const;
 
 export interface LifecycleStatus {
     code: string;
@@ -60,7 +60,7 @@ export const DEFAULT_LIFECYCLE_STATUSES: LifecycleStatus[] = [
     S('ALS-001', 'Planned', 'plan', '#64748B', false, ['ALS-002', 'ALS-013'], 'Need identified and approved for planning; no commitment yet.', 'ISO 55001 6.2.2 asset management plans'),
     S('ALS-002', 'Under acquisition', 'acquire', '#2563EB', true, ['ALS-003', 'ALS-004', 'ALS-013'], 'Ordered, being built or being received (capital work in progress).', 'ISO 55001 8.1 · 8.3 outsourcing'),
     S('ALS-003', 'Received, awaiting installation', 'acquire', '#0EA5E9', true, ['ALS-004', 'ALS-012'], 'On site and accepted from the supplier, not yet installed.', 'ISO 55001 8.1 operational control'),
-    S('ALS-004', 'Installation & commissioning', 'commission', '#7C3AED', true, ['ALS-005', 'ALS-006', 'ALS-003'], 'Being installed, tested and commissioned before handover.', 'ISO 55001 8.1 · 8.2 management of change'),
+    S('ALS-004', 'Installation & commissioning', 'commission', '#7C3AED', true, ['ALS-005', 'ALS-006', 'ALS-003'], 'Being installed, tested and commissioned before handover.', 'ISO 55001 8.1 · 8.2 management of change', { registerDefaults: ['validation_pending'] }),
     S('ALS-005', 'In service (active use)', 'operate', '#16A34A', true, ['ALS-006', 'ALS-007', 'ALS-008', 'ALS-009', 'ALS-010', 'ALS-011', 'ALS-012'], 'Operating and delivering value.', 'ISO 55001 8.1 · 9.1 monitoring and measurement', { registerDefaults: ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending'] }),
     S('ALS-006', 'Standby (operational reserve)', 'operate', '#059669', true, ['ALS-005', 'ALS-007', 'ALS-008', 'ALS-010', 'ALS-011'], 'Ready to run on demand as a duty or redundancy backup.', 'ISO 55001 6.2.2 · risk-based redundancy'),
     S('ALS-007', 'Idle (available, not used)', 'operate', '#CA8A04', true, ['ALS-005', 'ALS-006', 'ALS-008', 'ALS-010', 'ALS-011', 'ALS-012'], 'Serviceable but not needed by operations; review for redeployment or disposal.', 'ISO 55001 9.1 · ISO 55000 value'),
@@ -188,6 +188,8 @@ export function lifecycleOf(asset: Obj, statuses: LifecycleStatus[]): LifecycleS
     const byDefault = statuses.find((x) => x.registerDefaults.includes(reg)) || null;
     if (reg === 'disposed') return byDefault;
     if (!(REGISTER_STATUSES as readonly string[]).includes(reg)) return null; // draft, pending_approval, rejected: not registered yet
+    // Approved, awaiting label validation: commissioning until the label is installed and scanned back.
+    if (reg === 'validation_pending') return byDefault || statuses.find((x) => x.code === 'ALS-004') || null;
     const own = statuses.find((x) => x.code === s(asset.lifecycleStatus));
     return own || byDefault;
 }

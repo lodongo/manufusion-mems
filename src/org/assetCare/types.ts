@@ -35,8 +35,10 @@ export interface CareView {
     alerts: Array<{ tone: 'warn' | 'danger' | 'info'; text: string; tab: string }>;
     history: Array<{ at: string; byName: string; action: string; note: string; source: string; ref: string }>;
     photos?: Array<{ id: string; kind: string; ref: string; at: string; byName: string; primary: boolean; url: string }>; canPhoto?: boolean;
-    label?: { version: number; issuedAt: string; issuedByName: string; state: 'none' | 'current' | 'replace'; reason: string };
-    verification?: { campaign: string; at: string; byName: string; status: string } | null;
+    label?: { version: number; issuedAt: string; issuedByName: string; state: 'none' | 'install' | 'current' | 'replace'; reason: string; installedAt?: string; installedByName?: string; installOverride?: boolean };
+    validation?: { status: 'pending' | 'validated' | 'not_validated'; at: string; byName: string; method: string; override: boolean; labelVersion: number };
+    provision?: { code: string; date: string; amount: number | null; ref: string } | null;
+    verification?: { campaign: string; doc?: string; at: string; byName: string; status: string } | null;
     transfers?: Array<{ code: string; status: string; to: string; kind: string }>;
 }
 export interface CareReference { lists: Record<string, ListItem[]> & { loaded: boolean }; settings: CareSettings; users: Array<{ id: string; name: string }>; canSetup: boolean; currency: string }

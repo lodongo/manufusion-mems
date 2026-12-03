@@ -24,7 +24,7 @@ interface Data {
 }
 type Tab = 'statuses' | 'principles' | 'valuation';
 
-const REGISTER_LABEL: Record<string, string> = { active: 'Active', change_pending: 'Change awaiting approval', disposal_pending: 'Disposal awaiting approval', lifecycle_pending: 'Lifecycle change awaiting approval', disposed: 'Disposed' };
+const REGISTER_LABEL: Record<string, string> = { active: 'Active', change_pending: 'Change awaiting approval', disposal_pending: 'Disposal awaiting approval', lifecycle_pending: 'Lifecycle change awaiting approval', validation_pending: 'Approved, awaiting label validation', disposed: 'Disposed' };
 const opt = (value: string, label: string) => ({ value, label, disabled: false });
 const nextCode = (prefix: string, codes: string[]) => prefix + String(codes.reduce((m, c) => Math.max(m, Number(c.slice(prefix.length)) || 0), 0) + 1).padStart(3, '0');
 

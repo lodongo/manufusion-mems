@@ -606,32 +606,75 @@ const astRecords: Adapter = {
 // ----- Asset verification counts and asset transfers -----
 
 const astVerifications: Adapter = {
-    key: 'ast.verification', module: 'Assets', label: 'Asset count or audit', link: 'asset_verification', linkLabel: 'Assets › Asset Verification & Audit',
+    key: 'ast.verification', module: 'Assets', label: 'Asset count session', link: 'asset_verification', linkLabel: 'Assets › Asset Verification & Audit',
     collection: (org) => `${root(org)}/ast_verifications`,
-    statuses: ['submitted', 'approved', 'in_progress', 'counted', 'reported', 'pending_approval'],
+    statuses: ['submitted', 'approved'],
     routes: /^org\.ast\.verify\./,
     ref: (id, d) => str(d.code), title: (id, d) => `${str(d.code)} · ${str(o(d.plan).title)}`,
     by: lastBy,
     async stage(env, id, d) {
         const s = str(d.status), plan = o(d.plan), nodes = (Array.isArray(plan.scopeNodes) ? plan.scopeNodes : []).map(String);
-        const sup = (Array.isArray(plan.supervisors) ? plan.supervisors : []).map(String), cnt = (Array.isArray(plan.counters) ? plan.counters : []).map(String);
+        const sup = (Array.isArray(plan.supervisors) ? plan.supervisors : []).map(String);
+        const link = { link: `asset_verification/${str(d.code)}`, linkLabel: `Assets › Verification › ${str(d.code)}` };
+        type Who = Parameters<typeof env.at>[0];
+        const atAll = async (p: Who, perm: string) => (await Promise.all(nodes.map((n) => env.at(p, perm, n)))).every(Boolean);
+        if (s === 'submitted') return stage(`plan|${str(d.updatedAt).slice(0, 16)}`, `Approve the count session plan ${str(d.code)}`, rule(env, async (p) => p.uid !== str(d.createdBy) && p.uid !== str(d.submittedBy) && (await atAll(p, 'AST.verify.approve'))), link);
+        if (s === 'approved') return stage(`start|${str(d.updatedAt).slice(0, 16)}`, `Start the count session ${str(d.code)} on ${str(plan.start)}`, only(env, ...sup), link);
+        return null;
+    },
+};
+
+// Count documents: print and confirm (supervisors), count (the counter of each open sheet), accept (a supervisor who
+// did not count), chart of authority when assets are provided for (the last approval posts), post again after a failure.
+const astVerifyDocs: Adapter = {
+    key: 'ast.verification_doc', module: 'Assets', label: 'Asset count document', link: 'asset_verification', linkLabel: 'Assets › Asset Verification & Audit',
+    collection: (org) => `${root(org)}/ast_verification_docs`,
+    statuses: ['created', 'printed', 'counting', 'submitted', 'pending_approval', 'approved'],
+    routes: /^org\.ast\.verify\./,
+    ref: (id, d) => str(d.code), title: (id, d) => `${str(d.code)} · ${str(d.location)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const s = str(d.status), session = await getDoc(`${root(env.orgId)}/ast_verifications/${str(d.session)}`);
+        if (!session || str(session.data.status) !== 'in_progress') return null;
+        const plan = o(session.data.plan), nodes = (Array.isArray(plan.scopeNodes) ? plan.scopeNodes : []).map(String);
+        const sup = (Array.isArray(plan.supervisors) ? plan.supervisors : []).map(String);
+        const sheets = (Array.isArray(d.sheets) ? d.sheets : []).filter((x): x is Record<string, unknown> => !!x && typeof x === 'object');
+        const counters = sheets.map((x) => str(x.counter));
         const link = { link: `asset_verification/${str(d.code)}`, linkLabel: `Assets › Verification › ${str(d.code)}` };
         const { myPositions } = await import('./purchaseOrders');
         type Who = Parameters<typeof env.at>[0];
         const atAll = async (p: Who, perm: string) => (await Promise.all(nodes.map((n) => env.at(p, perm, n)))).every(Boolean);
-        const outside = (p: { uid: string }) => ![str(d.createdBy), str(d.submittedBy), ...sup, ...cnt, str(o(d.report).by)].includes(p.uid);
-        if (s === 'submitted') return stage(`plan|${str(d.updatedAt).slice(0, 16)}`, `Approve the count plan ${str(d.code)}`, rule(env, async (p) => p.uid !== str(d.createdBy) && p.uid !== str(d.submittedBy) && (await atAll(p, 'AST.verify.approve'))), link);
-        if (s === 'approved') return stage(`start|${str(d.updatedAt).slice(0, 16)}`, `Start the count ${str(d.code)} on ${str(plan.start)}`, only(env, ...sup), link);
-        if (s === 'in_progress') return stage(`count|${str(d.startedAt).slice(0, 16)}`, `Count ${str(d.code)}: scan the assets by ${str(plan.end)}`, only(env, ...cnt), link);
-        if (s === 'counted') return stage(`reconcile|${str(d.countedAt).slice(0, 16)}`, `Resolve the exceptions and report the count ${str(d.code)}`, only(env, ...sup), link);
-        if (s === 'reported') return stage(`report|${str(d.updatedAt).slice(0, 16)}`, `Approve the count report ${str(d.code)}`, rule(env, async (p) => outside(p) && (await atAll(p, 'AST.verify.approve'))), link);
-        if (s === 'pending_approval') {
-            const step = pendingStep(o(d.closeApproval).steps);
-            if (!step) return null;
-            return stage(`level|${str(step.level)}|${str(o(d.closeApproval).requestedAt)}`, `Approve the count ${str(d.code)} with missing assets at level ${str(step.level)} (${str(step.positionTitle)})`,
-                rule(env, async (p) => outside(p) && myPositions(p.user).includes(str(step.positionCode)) && (await atAll(p, 'AST.verify.approve'))), link);
+        const superAdmin = (uid: string) => env.superAdmins.includes(uid);
+        if (s === 'created' || s === 'printed') return stage(`print|${str(d.code)}|${s}`, `Print the count sheets of ${str(d.code)} and confirm printed`, only(env, ...sup), link);
+        if (s === 'counting') {
+            const open = sheets.filter((x) => str(x.status) === 'open').map((x) => str(x.counter));
+            return open.length ? stage(`count|${str(d.countingAt).slice(0, 16)}|${open.join(',')}`, `Count ${str(d.code)} at ${str(d.location)} by ${str(plan.end)}: scan, then submit your signed sheet`, only(env, ...open), link) : null;
         }
+        if (s === 'submitted') return stage(`accept|${str(d.submittedAt).slice(0, 16)}`, `Accept the count ${str(d.code)}: recount, post, or send for approval`,
+            only(env, ...sup.filter((u) => !counters.includes(u) || superAdmin(u))), link);
+        if (s === 'pending_approval') {
+            const step = pendingStep(o(d.approval).steps);
+            if (!step) return null;
+            return stage(`level|${str(step.level)}|${str(o(d.approval).requestedAt)}`, `Approve ${str(d.code)}: assets not seen to provide for, level ${str(step.level)} (${str(step.positionTitle)})`,
+                rule(env, async (p) => ![...counters, str(d.acceptedBy)].includes(p.uid) && myPositions(p.user).includes(str(step.positionCode)) && (await atAll(p, 'AST.verify.approve'))), link);
+        }
+        if (s === 'approved') return stage(`post|${str(d.updatedAt).slice(0, 16)}`, `Post ${str(d.code)} again: ${str(d.postError) || 'posting did not complete'}`, only(env, ...sup), link);
         return null;
+    },
+};
+
+// Asset validation: a newly approved asset is activated once its label is issued, installed and scanned back.
+const astValidation: Adapter = {
+    key: 'ast.validation', module: 'Assets', label: 'Asset label validation', link: 'asset_verification', linkLabel: 'Assets › Asset Verification & Audit › Labels',
+    collection: (org) => `${root(org)}/assets`, statuses: ['validation_pending'],
+    routes: /^org\.(assets|ast\.labels)\./,
+    ref: (id) => id, title: (id, d) => `Validate ${id} · ${str(d.name)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const label = await getDoc(`${root(env.orgId)}/ast_labels/${id}`);
+        const node = str(d.nodeId);
+        if (!label) return stage(`issue|${str(d.approvedAt)}`, `Issue and print the label of ${id}`, rule(env, async (p) => env.at(p, 'AST.label.issue', node)));
+        return stage(`install|${Number(label.data.version)}`, `Install label v${Number(label.data.version)} on ${id} and scan it back`, rule(env, async (p) => p.uid !== str(label.data.issuedBy) && (await env.at(p, 'AST.label.install', node))));
     },
 };
 
@@ -716,7 +759,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, prjProjects, prjEntries, astRecords, astVerifications, astTransfers, documents, governance, hrRules,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

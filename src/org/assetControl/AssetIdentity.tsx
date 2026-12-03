@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ArrowRightLeft, ScanLine, Tag } from 'lucide-react';
+import { ArrowRightLeft, BadgeCheck, CircleAlert, ScanLine, Tag } from 'lucide-react';
 import { Badge } from '../../admin/kit';
-import { fmtDate } from '../astPlanning/common';
+import { fmtDate, money } from '../astPlanning/common';
 import { callBackend } from '../../lib/backend';
 import { navigate } from '../../lib/route';
 import { PhotoButton } from './Scanner';
@@ -17,6 +17,7 @@ export default function AssetIdentity({ v }: { v: CareView }) {
     const [open, setOpen] = useState<Photo | null>(null);
     const primary = photos.find((p) => p.primary) ?? photos[0];
     const label = v.label ?? { version: 0, issuedAt: '', issuedByName: '', state: 'none' as const, reason: '' };
+    const val = v.validation;
     const add = async (data: string) => {
         await callBackend('/api/org/ast/photos/add', { tag: v.asset.tag, data });
         setPhotos((await callBackend<{ photos: Photo[] }>('/api/org/ast/photos/list', { tag: v.asset.tag })).photos);
@@ -30,14 +31,22 @@ export default function AssetIdentity({ v }: { v: CareView }) {
             {v.canPhoto && <PhotoButton onPhoto={add} label={primary ? 'Add a photo' : 'Take the asset photo'} />}
         </div>
         <div className='space-y-2 text-xs'>
+            {val && <div className={`flex items-start gap-2 ${val.override ? 'rounded-lg p-1 ring-2 ring-blue-500' : ''}`}>{val.status === 'validated' ? <BadgeCheck aria-hidden className='mt-0.5 h-4 w-4 shrink-0 text-brand' /> : <CircleAlert aria-hidden className='mt-0.5 h-4 w-4 shrink-0 text-amber-700' />}<div className='min-w-0'>
+                <p className='font-semibold text-ink'>{val.status === 'validated' ? 'Validated' : val.status === 'pending' ? 'Approved, not active: awaiting label validation' : 'Not validated'}</p>
+                <p className='text-soft'>{val.status === 'validated' ? `${fmtDate(val.at)} by ${val.byName}${val.method === 'scan' ? ` · label v${val.labelVersion} installed and scanned back` : ' · without scan-back (override)'}` : 'Issue the label, install it on the asset and scan it back once.'}</p>
+            </div></div>}
+            {v.provision && <div className='flex items-start gap-2 rounded-lg border border-danger/40 p-1'><CircleAlert aria-hidden className='mt-0.5 h-4 w-4 shrink-0 text-danger' /><div className='min-w-0'>
+                <p className='font-semibold text-danger'>Provided for: not seen at {v.provision.ref}</p>
+                <p className='text-soft'>{v.provision.code} · {fmtDate(v.provision.date)}{v.provision.amount !== null ? ` · ${money(v.provision.amount, v.currency)}` : ''} · released when the asset is seen at a posted count.</p>
+            </div></div>}
             <div className='flex items-start gap-2'><Tag aria-hidden className='mt-0.5 h-4 w-4 shrink-0 text-muted' /><div className='min-w-0'>
-                <p className='font-semibold text-ink'>Label {label.state === 'none' ? <Badge tone='muted'>None</Badge> : label.state === 'replace' ? <Badge tone='warn'>Replace v{label.version}</Badge> : <Badge tone='brand'>v{label.version}</Badge>}</p>
-                <p className='text-soft'>{label.state === 'none' ? 'No signed label yet.' : `Issued ${fmtDate(label.issuedAt)} by ${label.issuedByName}.`}{label.state === 'replace' ? ` ${label.reason}` : ''}</p>
+                <p className='font-semibold text-ink'>Label {label.state === 'none' ? <Badge tone='muted'>None</Badge> : label.state === 'replace' ? <Badge tone='warn'>Replace v{label.version}</Badge> : label.state === 'install' ? <Badge tone='warn'>v{label.version} · install & scan back</Badge> : <Badge tone='brand'>v{label.version}</Badge>}</p>
+                <p className='text-soft'>{label.state === 'none' ? 'No signed label yet.' : `Issued ${fmtDate(label.issuedAt)} by ${label.issuedByName}.`}{label.installedAt ? ` Installed ${fmtDate(label.installedAt)} by ${label.installedByName}.` : ''}{label.state === 'replace' || label.state === 'install' ? ` ${label.reason}` : ''}</p>
                 <button type='button' onClick={() => navigate('organization_home/asset_verification')} className='min-h-9 font-semibold text-brand'>Labels and counts</button>
             </div></div>
             <div className='flex items-start gap-2'><ScanLine aria-hidden className='mt-0.5 h-4 w-4 shrink-0 text-muted' /><div className='min-w-0'>
                 <p className='font-semibold text-ink'>Last verified</p>
-                {v.verification ? <button type='button' onClick={() => navigate(`organization_home/asset_verification/${v.verification!.campaign}`)} className='min-h-9 text-left text-brand underline'>{fmtDate(v.verification.at)} by {v.verification.byName} · {v.verification.campaign} · {v.verification.status.replace(/_/g, ' ')}</button>
+                {v.verification ? <button type='button' onClick={() => navigate(`organization_home/asset_verification/${v.verification!.doc || v.verification!.campaign}`)} className='min-h-9 text-left text-brand underline'>{fmtDate(v.verification.at)} by {v.verification.byName} · {v.verification.doc || v.verification.campaign} · {v.verification.status.replace(/_/g, ' ')}</button>
                     : <p className='text-soft'>Not verified by scanning yet.</p>}
             </div></div>
             {(v.transfers ?? []).length > 0 && <div className='flex items-start gap-2'><ArrowRightLeft aria-hidden className='mt-0.5 h-4 w-4 shrink-0 text-amber-700' /><div className='min-w-0'>

@@ -80,7 +80,7 @@ export interface DecisionAction { key: string; label: string; variant?: 'primary
 export const OVERRIDE = 'border-2 border-blue-500';
 
 /** One decision at a time: choose it, give the reason (when required), tick the confirmation, then send. */
-export function Decision({ actions, run }: { actions: DecisionAction[]; run: (key: string, body: Record<string, unknown>) => Promise<void> }) {
+export function Decision({ actions, run, overrideNote = 'Blue-outlined actions are available only through the test-mode override and are logged.' }: { actions: DecisionAction[]; run: (key: string, body: Record<string, unknown>) => Promise<void>; overrideNote?: string }) {
     const [open, setOpen] = useState('');
     const [reason, setReason] = useState('');
     const [ok, setOk] = useState(false);
@@ -103,7 +103,7 @@ export function Decision({ actions, run }: { actions: DecisionAction[]; run: (ke
     };
     return <div className='space-y-3'>
         {!a && <div className='flex flex-wrap gap-2'>{actions.map((x) => <Button key={x.key} variant={x.variant ?? 'primary'} testOverride={x.override} onClick={() => { setOpen(x.key); setError(''); }}>{x.label}</Button>)}</div>}
-        {!a && actions.some((x) => x.override) && <p className='text-xs text-muted'>Blue-outlined actions are available only through the test-mode override and are logged.</p>}
+        {!a && actions.some((x) => x.override) && <p className='text-xs text-muted'>{overrideNote}</p>}
         {a && <div className={`space-y-3 rounded-xl p-3 ${a.override ? OVERRIDE : 'border border-line'}`}>
             <p className='text-sm font-semibold text-ink'>{a.label}</p>
             {a.extra}

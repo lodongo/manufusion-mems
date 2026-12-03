@@ -20,7 +20,7 @@ export interface LifecycleReference {
 
 export const loadLifecycleReference = () => callBackend<LifecycleReference>('/api/org/assets/lifecycle/reference');
 
-const REGISTERED = ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'disposed'];
+const REGISTERED = ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'validation_pending', 'disposed'];
 
 /** Same rule as the server: an approved lifecycle status, else the default for the register status. */
 export function lifecycleOf(asset: { status: string; lifecycleStatus?: string }, statuses: LifecycleStatusRef[]): LifecycleStatusRef | null {
