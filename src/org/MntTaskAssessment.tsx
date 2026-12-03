@@ -16,7 +16,7 @@ import {useEffect,useRef,useState} from 'react';
 import {commitmentMetrics,commitmentElapsed,proposedEnd} from '../../backend/maintenanceCommitment';
 import {callBackend} from '../lib/backend';
 import { Alert, Field, SearchField, TextArea } from '../components/ui';
-import {ChevronRight,ClipboardList,Clock,Package,ShieldAlert,Users,Wrench} from 'lucide-react';
+import {ChevronRight,ClipboardList,Clock,Package,ShieldAlert,Trash2,Users,Wrench} from 'lucide-react';
 import {ChoiceChip,ConfirmBox,OpenItems,StepSection} from './materialCreateUi';
 import {Button,Card,useLoad} from '../admin/kit';
 import {unitLabel,UnitOfMeasureSelect,AddSpare,Attachments,ServiceEditor,SOURCE_LABEL,freeTextProblems,newService,serviceProblems,serviceJustificationLabels,type ServiceHierarchy} from './mntSourcing';
@@ -506,10 +506,10 @@ export default function MntTaskAssessment({code,initial,onSaved,editable,recordT
    </>}
    {activeSection==='Safety Review'&&<SafetyReview tasks={[task]} data={registry.data} workCenterId={equipmentId} refreshKey={registryReload}/>}{activeSection==='Review'&&<><FinalAssessmentSummary tasks={[task]} options={options.data} stock={stock} problems={taskProblems}/><Button disabled={taskProblems(task).length>0} onClick={()=>{setCurrent(null);setReviewAll(true);setAck(false);}}>Review all tasks and commit</Button></>}
    <OpenItems issues={issues[step]}/>
-   <div className='flex flex-wrap gap-2'>
-     <Button variant='secondary' disabled={step===0} onClick={()=>setStep(i=>Math.max(0,i-1))}>← Previous section</Button>
-     <Button variant='secondary' disabled={step===sections.length-1} onClick={()=>setStep(i=>Math.min(sections.length-1,i+1))}>Next section →</Button>
-     <Button variant='danger' className='ml-auto' onClick={()=>{setDirty(true);setTasks(old=>old.filter((_,i)=>i!==current));setCurrent(null);}}>Remove task</Button>
+   <div className='grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2' role='group' aria-label='Task assessment navigation'>
+     <Button type='button' variant='secondary' className='justify-self-start' disabled={step===0} onClick={()=>setStep(i=>Math.max(0,i-1))}>Back</Button>
+     <Button type='button' variant='danger' className='min-w-11' aria-label='Delete task' title='Delete task' onClick={()=>{setDirty(true);setTasks(old=>old.filter((_,i)=>i!==current));setCurrent(null);}}><Trash2 className='h-5 w-5' aria-hidden='true'/></Button>
+     <Button type='button' variant='secondary' className='justify-self-end' disabled={step===sections.length-1} onClick={()=>setStep(i=>Math.min(sections.length-1,i+1))}>Next</Button>
    </div>
   </div>;
 }
