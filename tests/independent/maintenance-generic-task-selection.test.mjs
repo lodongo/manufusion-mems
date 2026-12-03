@@ -15,3 +15,16 @@ test('assessment and service catalogue rows select directly, with fetched detail
   assert.ok(rows.every(r=>r[0].includes('directSelect')));
  }
 });
+
+test('assessment opens the existing task list and only opens the generic catalogue on explicit request',()=>{
+ const ui=read('MntTaskAssessment.tsx'),picker=read('MntGenericTaskPicker.tsx');
+ const instances=[...ui.matchAll(/<GenericTaskPicker[^>]*endpoint='\/api\/org\/mnt\/tasks\/generic'/g)];
+ assert.equal(instances.length,2);
+ assert.ok(instances.every(r=>!/\bdefaultOpen\b/.test(r[0])));
+ assert.match(picker,/defaultOpen=false/);
+ assert.match(picker,/useState\(defaultOpen\)/);
+ assert.match(picker,/if\(!open\)return;/);
+ assert.match(picker,/onClick=\{\(\)=>setOpen\(v=>!v\)\}/);
+ assert.match(picker,/\{open&&<Card/);
+ assert.match(ui,/tasks\.map\(\(t,i\)=>/);
+});
