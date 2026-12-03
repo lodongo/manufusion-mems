@@ -25,14 +25,14 @@ export function Bars({ rows, max, fmt = (v) => String(v), tone = 'bg-brand' }: {
         {r.sub && <p className='text-[10px] text-muted'>{r.sub}</p>}
     </li>)}</ul>;
 }
-function Split({ parts }: { parts: Array<{ label: string; value: number; tone: string }> }) {
+export function Split({ parts }: { parts: Array<{ label: string; value: number; tone: string }> }) {
     const total = parts.reduce((a, p) => a + p.value, 0);
     return <div className='space-y-1'>
         <div className='flex h-3 gap-0.5 overflow-hidden rounded-full bg-page' role='img' aria-label={parts.map((p) => `${p.label} ${p.value}`).join(', ')}>{parts.filter((p) => p.value > 0).map((p) => <div key={p.label} className={p.tone} style={{ width: `${p.value / Math.max(1, total) * 100}%` }} />)}</div>
         <div className='flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-soft'>{parts.map((p) => <span key={p.label} className='flex items-center gap-1'><span aria-hidden className={`inline-block h-2 w-2 rounded-full ${p.tone}`} />{p.label} {p.value}</span>)}</div>
     </div>;
 }
-function Ring({ value, label }: { value: number; label: string }) {
+export function Ring({ value, label }: { value: number; label: string }) {
     const r = 34, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, value));
     return <figure className='flex flex-col items-center'>
         <svg viewBox='0 0 80 80' className='h-24 w-24' role='img' aria-label={`${label} ${v}%`}><circle cx='40' cy='40' r={r} fill='none' strokeWidth='8' className='stroke-line' /><circle cx='40' cy='40' r={r} fill='none' strokeWidth='8' strokeLinecap='round' className='stroke-brand' strokeDasharray={`${c * v / 100} ${c}`} transform='rotate(-90 40 40)' />
@@ -68,7 +68,7 @@ function Heat({ grid, title }: { grid: number[][]; title: string }) {
         <p className='text-[10px] text-muted'>Rows: probability 5 to 1 · columns: impact 1 to 5 · red ≥ 15, amber ≥ 8</p>
     </figure>;
 }
-function Tile({ label, value, sub, rating }: { label: string; value: string; sub?: string; rating?: Rating }) {
+export function Tile({ label, value, sub, rating }: { label: string; value: string; sub?: string; rating?: Rating }) {
     return <div className='min-w-0 rounded-xl border border-line bg-panel p-3'>
         <p className='flex items-center gap-1 text-xs text-muted'>{rating && <span aria-hidden className={`inline-block h-2 w-2 rounded-full ${RATE[rating].dot}`} />}{label}</p>
         <p className={`mt-1 text-lg font-bold tabular-nums ${rating ? RATE[rating].text : 'text-ink'}`}>{value}</p>{sub && <p className='text-[11px] text-soft'>{sub}</p>}

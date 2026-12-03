@@ -68,7 +68,7 @@ export const DEFAULT_LIFECYCLE_STATUSES: LifecycleStatus[] = [
     S('ALS-009', 'Under modification or refurbishment', 'renew', '#DB2777', true, ['ALS-004', 'ALS-005', 'ALS-011'], 'Being upgraded, rebuilt or life-extended.', 'ISO 55001 8.2 management of change'),
     S('ALS-010', 'Mothballed (preserved)', 'preserve', '#475569', true, ['ALS-004', 'ALS-005', 'ALS-011', 'ALS-012'], 'Laid up and preserved for possible later use, with a preservation plan.', 'ISO 55002 lifecycle · ISO 55001 6.1 risk'),
     S('ALS-011', 'Decommissioned', 'decommission', '#B91C1C', true, ['ALS-012', 'ALS-004'], 'Withdrawn, isolated and made safe; no longer able to operate.', 'ISO 55001 8.1 · 8.2'),
-    S('ALS-012', 'Held for disposal', 'dispose', '#9F1239', true, ['ALS-005', 'ALS-007'], 'Approved for sale or scrapping and awaiting disposal. Use Propose disposal to retire it.', 'ISO 55001 8.1 · IEC 60300-1 disposal'),
+    S('ALS-012', 'Held for disposal', 'dispose', '#9F1239', true, ['ALS-005', 'ALS-007'], 'Approved for sale or scrapping and awaiting disposal. Raise the disposal in the Disposal & retirement section of the asset to retire it.', 'ISO 55001 8.1 · IEC 60300-1 disposal'),
     S('ALS-013', 'Disposed or retired', 'dispose', '#1F2937', false, [], 'Sold, scrapped, cancelled or retired. Set only by an approved disposal or a cancelled plan.', 'ISO 55001 8.1 · 7.6 documented information', { systemOnly: true, registerDefaults: ['disposed'] }),
 ];
 

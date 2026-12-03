@@ -6,12 +6,13 @@ import AssetUtilitySupplies from './AssetUtilitySupplies';
 import {ManufacturingResourceDetail} from './ManufacturingResources';
 import TroubleshootingContext from './TroubleshootingContext';
 import AssetLifecycleControl, { LifecycleChip, lifecycleOf, loadLifecycleReference } from './AssetLifecycleControl';
+import AssetCare, { CARE_SECTIONS, isCareSection, type Section } from './assetCare/AssetCare';
 import { workspaceNavigate as navigate } from '../lib/route';
 import { fetchReference } from '../lib/reference';
 import { Alert, Field, SelectField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import AssetDictionaryBrowser, { lifeText, routeText, typeLabel, type AttrDef, type ClassDetail } from '../components/AssetDictionaryBrowser';
-import { Badge, Button, Card, PageTitle, Spinner, TextArea, useLoad } from '../admin/kit';
+import { Badge, Button, Card, PageTitle, Spinner, SubTabs, TextArea, useLoad } from '../admin/kit';
 
 // Organization asset register (AST). Every asset belongs to one class of the organization's own copy of the
 // MEMS asset master data, is located in the organization design, has its attributes confirmed by the person
@@ -95,10 +96,10 @@ const ACTION_LABELS: Record<string, string> = {
 };
 const fmt = (iso: string) => (iso ? new Date(iso).toLocaleString() : '');
 
-export default function AssetRegister({ view, id }: { view: 'register' | 'approvals' | 'dictionary'; id?: string }) {
+export default function AssetRegister({ view, id, tab }: { view: 'register' | 'approvals' | 'dictionary'; id?: string; tab?: string }) {
     if (view === 'dictionary') return <OrgDictionary />;
     if (id === 'new') return <NewAssetWithEquipmentContext key='new' />;
-    if (id && /^AST-\d{6}$/.test(id)) return <AssetDetail key={id} tag={id} back={view === 'approvals' ? 'asset_approvals' : 'assets'} />;
+    if (id && /^AST-\d{6}$/.test(id)) return <AssetDetail key={id} tag={id} back={view === 'approvals' ? 'asset_approvals' : 'assets'} tab={tab} />;
     return <AssetList key={view} approvals={view === 'approvals'} />;
 }
 
@@ -285,7 +286,7 @@ function valueText(a: AttrDef, v: unknown): string {
 
 const hasValue = (v: unknown) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && v.length === 0);
 
-export function AssetDetail({ tag, back, onBack, startEditing = false }: { tag: string; back?: string; onBack?: () => void; startEditing?: boolean }) {
+export function AssetDetail({ tag, back, onBack, startEditing = false, tab }: { tag: string; back?: string; onBack?: () => void; startEditing?: boolean; tab?: string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<{ asset: AssetFull; myUid: string; can: ListData['can'] }>('/api/org/assets/get', { tag }), [tag]);
     const classCode = data?.asset.classCode ?? '';
     const cls = useLoad(async () => (classCode ? callBackend<ClassDetail>('/api/org/assets/dictionary/class', { code: classCode }) : null), [classCode]);
@@ -296,7 +297,8 @@ export function AssetDetail({ tag, back, onBack, startEditing = false }: { tag: 
     const [busy, setBusy] = useState('');
     const [actionError, setActionError] = useState('');
     const [showAll, setShowAll] = useState(false);
-    const [assetPane,setAssetPane]=useState<'core'|'sku'>('core');
+    type Pane = 'core' | 'sku' | Section;
+    const [assetPane,setAssetPane]=useState<Pane|''>(tab && (isCareSection(tab) || tab === 'core' || tab === 'sku') ? tab as Pane : '');
 
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Asset not found.'}</Alert>;
@@ -306,15 +308,19 @@ export function AssetDetail({ tag, back, onBack, startEditing = false }: { tag: 
     const awaiting = AWAITING.includes(a.status);
     const goBack = () => (onBack ? onBack() : navigate(`organization_admin/${back ?? 'assets'}`));
     const equipmentId=a.workCenterId||(a.nodeLevel==='work_center'?a.nodeId:'');
-    const panes=<div role='tablist' aria-label='Asset configuration' className='flex gap-2 overflow-x-auto rounded-xl border border-line bg-panel p-2'>
-        <button type='button' role='tab' aria-selected={assetPane==='core'}
-            className={'min-h-11 rounded-lg border px-3 text-sm font-semibold '+
-                (assetPane==='core'?'border-brand text-brand':'border-line text-ink')}
-            onClick={()=>setAssetPane('core')}>Core information</button>
-        {equipmentId&&<button type='button' role='tab' aria-selected={assetPane==='sku'}
-            className={'min-h-11 rounded-lg border px-3 text-sm font-semibold '+
-                (assetPane==='sku'?'border-brand text-brand':'border-line text-ink')}
-            onClick={()=>setAssetPane('sku')}>SKU allocation</button>}
+    // Approved assets carry their care, value and retirement sections; drafts only their core information.
+    const registered = ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'disposed'].includes(a.status);
+    const pane: Pane = assetPane && (registered || assetPane === 'core' || assetPane === 'sku') ? assetPane : registered && back !== 'asset_approvals' && !startEditing ? 'dashboard' : 'core';
+    const paneTabs: Array<{ key: Pane; label: string }> = [
+        ...(registered ? [CARE_SECTIONS[0]] : []), { key: 'core', label: 'Core information & attributes' },
+        ...(registered ? CARE_SECTIONS.slice(1) : []), ...(equipmentId ? [{ key: 'sku' as Pane, label: 'SKU allocation' }] : []),
+    ];
+    const panes = <SubTabs<Pane> value={pane} tabs={paneTabs} onChange={setAssetPane} />;
+    const header = <div className='rounded-xl border border-line bg-panel p-3'>
+        <div className='flex items-start justify-between gap-2'>
+            <div className='min-w-0'><p className='font-mono text-xs text-brand'>{a.tag}</p><p className='truncate text-base font-semibold text-ink'>{a.name}</p><p className='truncate text-xs text-soft'>{a.classCode} · {a.className}</p></div>
+            <Badge tone={STATUS[a.status]?.tone ?? 'muted'}>{STATUS[a.status]?.label ?? a.status}</Badge>
+        </div>
     </div>;
 
     if (editing && cls.data)
@@ -359,7 +365,14 @@ export function AssetDetail({ tag, back, onBack, startEditing = false }: { tag: 
     const missing = attrs.filter((x) => x.required && !hasValue(a.attributes[x.code]));
     const filled = attrs.filter((x) => hasValue(a.attributes[x.code]));
 
-    if(assetPane==='sku'&&equipmentId)return <div className='space-y-3'>
+    if (pane !== 'core' && pane !== 'sku') return <div className='space-y-3'>
+        <button type='button' onClick={goBack} className='min-h-11 text-sm text-soft'>← {onBack ? 'Back' : back === 'asset_approvals' ? 'Awaiting approval' : 'Asset register'}</button>
+        {header}
+        {panes}
+        <AssetCare key={a.tag} tag={a.tag} section={pane} onSection={setAssetPane} />
+    </div>;
+
+    if(pane==='sku'&&equipmentId)return <div className='space-y-3'>
         <button type='button' onClick={goBack} className='text-sm text-slate-400'>← Asset register</button>
         {panes}
         <AssetManufacturingSkuAllocation workCenterId={equipmentId}/>
@@ -436,9 +449,9 @@ export function AssetDetail({ tag, back, onBack, startEditing = false }: { tag: 
                             Withdraw
                         </Button>
                     )}
-                    {a.status === 'active' && can.edit && (
-                        <Button variant='danger' onClick={() => setActing('request_disposal')}>
-                            Propose disposal
+                    {a.status === 'active' && (
+                        <Button variant='secondary' onClick={() => setAssetPane('disposal')}>
+                            Disposal & retirement
                         </Button>
                     )}
                     {(a.status === 'draft' || a.status === 'rejected') && !a.approvedAt && can.remove && (

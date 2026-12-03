@@ -568,6 +568,41 @@ const prjEntries: Adapter = {
     },
 };
 
+// ----- Asset care, value and retirement records (Asset Register › asset) -----
+
+const astRecords: Adapter = {
+    key: 'ast.record', module: 'Assets', label: 'Asset care and value record', link: 'assets', linkLabel: 'Assets › Asset register',
+    collection: (org) => `${root(org)}/ast_records`,
+    statuses: ['pending_acceptance', 'return_requested', 'submitted', 'returned', 'pending_approval', 'in_review', 'completed'],
+    routes: /^org\.ast\.care\./,
+    ref: (id, d) => `${str(d.assetTag)} ${str(d.code)}`, title: (id, d) => `${str(d.assetTag)} · ${str(d.code)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const s = str(d.status), type = str(d.type), tag = str(d.assetTag), node = str(d.nodeId), data = o(d.data);
+        const link = { link: `assets/${tag}/${type === 'basis' ? 'valuation' : type}`, linkLabel: `Assets › ${tag}` };
+        const details = [{ label: 'Asset', value: tag }, { label: 'Record', value: `${type} ${str(d.code)}` }];
+        const indep = (p: { uid: string }) => p.uid !== str(d.createdBy) && p.uid !== str(d.updatedBy);
+        const { approverPermOf, careApproverCheck } = await import('./astCare');
+        const { CARE_PERM } = await import('./astCareSpec');
+        const permOf = (k: string) => CARE_PERM[k as keyof typeof CARE_PERM];
+        if (s === 'pending_approval') {
+            const step = pendingStep(o(d.approval).steps);
+            if (!step) return null;
+            const rec = { status: s, createdBy: str(d.createdBy), updatedBy: str(d.updatedBy), approval: o(d.approval) };
+            return stage(`level|${str(step.level)}|${str(o(d.approval).requestedAt)}`, `Approve ${type} ${str(d.code)} at level ${str(step.level)} (${str(step.positionTitle)})`, rule(env, async (p) => careApproverCheck(p.ctx, rec, await env.at(p, permOf(approverPermOf(type)), node)).ok), { ...link, details: [...details, { label: 'Amount', value: String(o(d.approval).amount ?? '') }] });
+        }
+        if (type === 'custody' && s === 'pending_acceptance') return stage(`accept|${str(d.updatedAt).slice(0, 16)}`, `Accept custody of ${tag}`, only(env, str(data.custodian)), { ...link, details });
+        if (type === 'custody' && s === 'return_requested') return stage(`return|${str(d.updatedAt).slice(0, 16)}`, `Confirm the return of ${tag}`, rule(env, async (p) => indep(p) && p.uid !== str(data.custodian) && (await env.at(p, 'AST.care.manage', node))), { ...link, details });
+        if (s === 'returned') return stage(`returned|${str(d.updatedAt).slice(0, 16)}`, `Revise the returned ${type} ${str(d.code)}`, only(env, str(d.createdBy)), { ...link, details });
+        if (s === 'submitted' && ['condition', 'decommission'].includes(type)) return stage(`review|${str(d.updatedAt).slice(0, 16)}`, `Approve or return the ${type === 'condition' ? 'condition assessment' : 'decommissioning'} ${str(d.code)}`, rule(env, async (p) => indep(p) && (await env.at(p, 'AST.care.approve', node))), { ...link, details });
+        if (s === 'submitted' && type === 'basis') return stage(`basis|${str(d.updatedAt).slice(0, 16)}`, `Approve or return the book value basis ${str(d.code)}`, rule(env, async (p) => indep(p) && (await env.at(p, 'AST.value.approve', node))), { ...link, details });
+        if (s === 'in_review') return stage(`review|${str(d.updatedAt).slice(0, 16)}`, `${type === 'valuation' ? 'Valuation review' : 'Impairment technical review'} of ${str(d.code)}`, rule(env, async (p) => indep(p) && (await env.at(p, 'AST.value.review', node))), { ...link, details });
+        if (s === 'completed' && ['modification', 'decommission'].includes(type)) return stage(`verify|${str(d.updatedAt).slice(0, 16)}`, `Verify the completed ${type} ${str(d.code)}`, rule(env, async (p) => indep(p) && (await env.at(p, 'AST.care.approve', node))), { ...link, details });
+        if (s === 'completed' && type === 'disposal') return stage(`confirm|${str(d.updatedAt).slice(0, 16)}`, `Confirm the disposal ${str(d.code)} and retire ${tag}`, rule(env, async (p) => indep(p) && (await env.at(p, 'AST.disposal.approve', node))), { ...link, details });
+        return null;
+    },
+};
+
 const documents: Adapter = {
     key: 'doc.document', module: 'Documents', label: 'Controlled document',
     collection: (org) => `${root(org)}/drkms_documents`, statuses: ['in_review', 'technical_verified'],
@@ -620,7 +655,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, prjProjects, prjEntries, documents, governance, hrRules,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, prjProjects, prjEntries, astRecords, documents, governance, hrRules,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

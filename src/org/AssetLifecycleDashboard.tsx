@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ValueCareView } from './assetCare/Portfolio';
 import { AlertTriangle, RefreshCw, ShieldCheck } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
@@ -31,7 +32,7 @@ interface Dash {
     statuses: LifecycleStatusRef[];
     principles: Array<{ code: string; label: string; group: string; description: string; iso: string }>;
 }
-type View = 'overview' | 'categories' | 'stages' | 'assets';
+type View = 'overview' | 'categories' | 'stages' | 'assets' | 'value';
 
 const PREF = 'mems.ast.dashboard.reportingCurrency';
 const readPref = () => { try { return localStorage.getItem(PREF) || ''; } catch { return ''; } };
@@ -141,13 +142,15 @@ export default function AssetLifecycleDashboard({ base = 'organization_home' }: 
         { value: 'categories', label: 'By category', count: data?.byGroup.length },
         { value: 'stages', label: 'By stage' },
         { value: 'assets', label: 'Assets', count: data?.assets.length },
+        { value: 'value', label: 'Value & care' },
     ]} />;
 
     const subtitle = data ? `${data.scope === 'all' ? 'Whole organization' : 'Your assigned scope'} · ${L} and ${R}${data.currency.asOf ? ` · rates ${new Date(data.currency.asOf).toLocaleDateString()}` : ''}` : undefined;
-    const tableView = view === 'categories' || view === 'stages' || view === 'assets';
+    const tableView = view === 'categories' || view === 'stages' || view === 'assets' || view === 'value';
 
     return <Screen title='Asset Lifecycle Dashboard' subtitle={subtitle} actions={actions} toolbar={tabs} bodyFlush={tableView && !!data}>
         {loading && !data ? <Spinner /> : error || !data ? <Alert tone='error'>{error || 'Could not load the dashboard.'}</Alert> : <>
+            {view === 'value' && <ValueCareView base={base} />}
             {view === 'overview' && <Overview data={data} statusOf={statusOf} phaseOf={phaseOf} onStage={(code) => { setStageFilter(code); setView('assets'); }} onCategories={() => setView('categories')} />}
             {view === 'categories' && <RichTable id='ast.dashboard.categories' title='Asset base by broad category' fileName='MEMS_asset_base_by_category' columns={groupCols} rows={data.byGroup} rowKey={(r) => r.key}
                 mobileRecordFields={['name', 'count', 'local', 'reporting']} empty='No assets in the asset base yet.' height='h-full' />}

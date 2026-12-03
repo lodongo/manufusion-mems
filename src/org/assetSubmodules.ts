@@ -1,4 +1,4 @@
-import { Archive, ArrowRightLeft, BookOpen, Boxes, Calculator, ChartLine, ClipboardCheck, ClipboardList, FileCheck, FileText, Gauge, LayoutDashboard, PackageCheck, Settings, ShieldCheck, Tag, TrendingDown, Wrench } from 'lucide-react';
+import { ArrowRightLeft, BookOpen, Boxes, ClipboardCheck, ClipboardList, FileCheck, FileText, LayoutDashboard, PackageCheck, Settings, Tag } from 'lucide-react';
 import { hasPerm } from '../types';
 
 export type AssetSubmodule = { path: string; key: string; label: string; Icon: typeof Boxes; note: string; permission: string; existing: boolean };
@@ -14,23 +14,12 @@ export const ASSET_SUBMODULES: readonly AssetSubmodule[] = [
     asset('planning','Asset Strategy & Planning',ClipboardList,'Strategy, needs, criticality, lifecycle plans, renewal forecast and business cases.',undefined,'AST.planning.view'),
     asset('acquisition','Asset Acquisition',PackageCheck,'Idea, screening, technical assessment, cost-benefit, business case and delivery route, investment approval, sourcing to commercial acceptance; managed projects run in Project Management.',undefined,'AST.projects.view'),
     asset('commissioning','Installation & Commissioning',FileCheck,'Acceptance, commissioning and readiness for use.'),
-    asset('register','Asset Register',Boxes,'Existing asset master, technical records and hierarchy.','assets'),
+    asset('register','Asset Register',Boxes,'Asset master and, on each asset: dashboard, custody, condition, maintenance and reliability, modifications, valuation, impairment, decommissioning, disposal and lifecycle history.','assets'),
     asset('catalog','Asset Catalog',BookOpen,'Existing classification and asset reference data.','asset_dictionary'),
     asset('approvals','Awaiting Approval',ClipboardCheck,'Existing asset approval queue.','asset_approvals','AST.approve'),
-    asset('custody','Asset Assignment & Custody',ShieldCheck,'Responsibility, location and custody of assets.'),
-    asset('condition','Asset Condition Assessment',ClipboardCheck,'Condition, criticality, inspection and remaining life.'),
-    asset('performance','Asset Performance & Reliability',Gauge,'Performance and maintenance interfaces; Maintenance Management owns work execution.'),
-    asset('maintenance','Asset Care & Maintenance',Wrench,'Lifecycle interface to Maintenance Management, without duplicating work orders.'),
     asset('verification','Asset Verification & Audit',FileText,'Physical verification and asset register reconciliation.'),
     asset('transfers','Asset Transfers & Movements',ArrowRightLeft,'Internal relocation, custody and inter-entity transfer.'),
-    asset('improvement','Asset Modification & Life Extension',Wrench,'Upgrades, refurbishment and changes to useful life.'),
-    asset('valuation','Asset Valuation',Calculator,'Market value, selling costs and valuation evidence; financial assessment belongs to Finance.'),
-    asset('impairment','Impairment Assessment',TrendingDown,'Identify impairment indicators and refer assessments to Finance.'),
-    asset('revaluation','Asset Revaluation Review',ChartLine,'Valuation evidence and coordination with Finance.'),
     asset('held_for_sale','Assets Held for Sale',Tag,'Proposed classification and sale readiness, subject to Finance review.'),
-    asset('decommissioning','Decommissioning',ShieldCheck,'Safe withdrawal, isolation and decommissioning planning.'),
-    asset('disposal','Asset Disposal & Retirement',Archive,'Sale, scrap, retirement and closure; existing register disposal process remains unchanged.'),
-    asset('history','Asset Lifecycle History',BookOpen,'Lifecycle events, records and audit history.'),
     asset('setup','Asset Management Setup',Settings,'Universal lifecycle statuses, allowed moves and ISO 55000 references.'),
 ];
 
@@ -55,10 +44,14 @@ const RETIRED_GROUPS: Record<string, string[]> = {
     asset_lifecycle: ASSET_SUBMODULES.map(entry => entry.key),
     asset_plan_acquire: ['dashboard','planning','acquisition','commissioning'],
     asset_register_operate: ['register','catalog','approvals','custody','condition','performance','maintenance','verification','transfers','improvement'],
-    asset_value_review: ['valuation','impairment','revaluation'],
+    asset_value_review: ['register'],
     asset_retire_dispose: ['held_for_sale','decommissioning','disposal'],
     asset_governance: ['history','setup'],
 };
+
+// Workspaces now kept on each asset (Asset Register › asset). Old links and favourites open the register.
+for (const old of ['custody','condition','performance','maintenance','improvement','valuation','impairment','revaluation','decommissioning','disposal','history'])
+    RETIRED_GROUPS['asset_'+old] = ['register'];
 
 export function isRetiredAssetPath(path: string) {
     return Object.prototype.hasOwnProperty.call(RETIRED_GROUPS,path);
