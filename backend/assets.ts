@@ -700,6 +700,23 @@ export async function retireAssetFromDisposal(ctx: OrgContext, tag: string, note
     await rec(ctx, 'data', 'org.assets.disposal_approved', `${tag} ${str(doc.data.name)}`, note, ctx.orgId);
 }
 
+/** Moves an asset when its transfer is received at the destination. The transfer was released, accepted and, where it
+ *  carries value between cost centers, sites or legal entities, approved through the chart of authority. */
+export async function relocateAssetFromTransfer(ctx: OrgContext, tag: string, toNodeId: string, note: string): Promise<{ from: string; to: string }> {
+    const doc = await getDoc(`${assetCol(ctx.orgId)}/${tag}`);
+    if (!doc) throw new HttpError(404, `${tag} was not found.`);
+    if (str(doc.data.status) !== 'active') throw new HttpError(409, `${tag} has a register change waiting for approval. Have it decided first.`);
+    if (str(doc.data.workCenterId)) throw new HttpError(409, `${tag} is installed on an equipment unit; unlink it in the register before moving it.`);
+    const { node, siteId, legalEntityId } = await lineage(ctx.orgId, toNodeId);
+    if (!node || !['site', 'department', 'cost_center'].includes(str(node.data.level))) throw new HttpError(400, 'Assets move to a site, department or cost center.');
+    const now = nowIso(), from = `${str(doc.data.nodeCode)} ${str(doc.data.nodeName)}`.trim(), to = `${str(node.data.code)} ${str(node.data.name)}`.trim();
+    const ok = await writeDoc(`${assetCol(ctx.orgId)}/${tag}`, { ...doc.data, nodeId: toNodeId, nodeCode: str(node.data.code), nodeName: str(node.data.name), nodeLevel: str(node.data.level), siteId, legalEntityId, updatedAt: now,
+        history: withHistory(doc, ctx, 'transferred', `${from} → ${to}: ${note}`) } as Fields, { updateTime: doc.updateTime });
+    if (!ok) throw new HttpError(409, 'The asset changed. Reload and try again.');
+    await rec(ctx, 'data', 'org.assets.transferred', `${tag} ${str(doc.data.name)}`, `${from} → ${to}: ${note}`, ctx.orgId);
+    return { from, to };
+}
+
 /** Sets the lifecycle status when a decommissioning record is verified (the record itself was independently approved). */
 export async function setLifecycleFromCare(ctx: OrgContext, tag: string, code: string, label: string, note: string): Promise<void> {
     const doc = await getAsset(ctx, tag);

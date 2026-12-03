@@ -14,9 +14,9 @@
 // ---------------------------------------------------------------------------
 
 export type CareListKey = 'astCustodyTypes' | 'astConditionGrades' | 'astConditionMethods' | 'astConditionActions' | 'astModificationTypes' | 'astValuationPurposes'
-    | 'astValueBases' | 'astValuePremises' | 'astInspectionTypes' | 'astImpairmentIndicators' | 'astDecomReasons' | 'astHazards' | 'astDisposalMethods';
+    | 'astValueBases' | 'astValuePremises' | 'astInspectionTypes' | 'astImpairmentIndicators' | 'astDecomReasons' | 'astHazards' | 'astDisposalMethods' | 'astSaleChannels';
 export const CARE_LIST_KEYS: CareListKey[] = ['astCustodyTypes', 'astConditionGrades', 'astConditionMethods', 'astConditionActions', 'astModificationTypes', 'astValuationPurposes',
-    'astValueBases', 'astValuePremises', 'astInspectionTypes', 'astImpairmentIndicators', 'astDecomReasons', 'astHazards', 'astDisposalMethods'];
+    'astValueBases', 'astValuePremises', 'astInspectionTypes', 'astImpairmentIndicators', 'astDecomReasons', 'astHazards', 'astDisposalMethods', 'astSaleChannels'];
 
 /** Rights on asset records. `custodian` is the person named on a custody record. */
 export type CarePerm = 'view' | 'care' | 'careApprove' | 'valueView' | 'value' | 'review' | 'valueApprove' | 'disposal' | 'disposalApprove' | 'setup' | 'custodian';
@@ -55,7 +55,7 @@ export interface RecordSpec {
     /** Statuses that count as open work on the asset. */
     open: string[];
 }
-export type CareTab = 'custody' | 'condition' | 'modification' | 'valuation' | 'impairment' | 'decommission' | 'disposal';
+export type CareTab = 'custody' | 'condition' | 'modification' | 'valuation' | 'impairment' | 'decommission' | 'disposal' | 'held_for_sale';
 
 const yes = true;
 const COA: Record<string, [string, Tone]> = { pending_approval: ['Awaiting approval (chart of authority)', 'warn'], rejected: ['Rejected', 'danger'] };
@@ -287,6 +287,47 @@ export const RECORDS: RecordSpec[] = [
             cancel(['draft', 'approved'], 'disposal'),
         ],
         columns: ['code', 'status', 'method', 'plannedDate', 'estimatedProceeds', 'carrying', 'gainLoss'], mobile: ['code', 'method', 'status', 'estimatedProceeds'],
+    },
+    {
+        type: 'held_for_sale', label: 'Held-for-sale classification', plural: 'Held for sale (IFRS 5)', prefix: 'HFS', tab: 'held_for_sale', financial: yes,
+        standard: 'IFRS 5.6–5.14 classification criteria; 5.15–5.25 measured at the lower of carrying amount and fair value less costs to sell, not depreciated while held; 5.26–5.29 changes to a plan of sale',
+        title: 'classificationDate', amount: 'carrying', create: 'disposal', edit: 'disposal', editIn: ['draft'], initial: 'draft', open: ['draft', 'pending_approval', 'classified'],
+        fields: [
+            { key: 'classificationDate', label: 'Classification date', kind: 'date', required: yes },
+            tick('available', 'Available for immediate sale in its present condition (IFRS 5.7)'),
+            tick('committed', 'Management at the right level is committed to a plan to sell (5.8)'),
+            tick('buyerSearch', 'An active programme to find a buyer has started (5.8)'),
+            tick('marketed', 'Actively marketed at a price that is reasonable against its fair value (5.8)'),
+            tick('withinYear', 'The sale is expected to be complete within one year of classification (5.8)'),
+            tick('unlikelyWithdrawn', 'Significant changes to the plan, or its withdrawal, are unlikely (5.8)'),
+            { key: 'channel', label: 'How it is being sold', kind: 'list', list: 'astSaleChannels', required: yes },
+            { key: 'askingPrice', label: 'Asking price', kind: 'money', required: yes, min: 0 },
+            { key: 'fairValue', label: 'Fair value (IFRS 13)', kind: 'money', required: yes, min: 0, hint: 'From the current valuation, bids or market evidence.' },
+            { key: 'costsToSell', label: 'Costs to sell', kind: 'money', required: yes, min: 0 },
+            { key: 'expectedSaleDate', label: 'Expected sale date', kind: 'date', required: yes },
+            { key: 'marketing', label: 'Marketing plan: channels, agent and buyers approached', kind: 'long', required: yes, min: 30, max: 3000 },
+        ],
+        statuses: { draft: ['Draft', 'muted'], ...COA, classified: ['Held for sale', 'brand'], sold: ['Sold', 'muted'], withdrawn: ['Withdrawn, back in use', 'muted'], ...CANCELLED },
+        actions: [
+            { key: 'submit', label: 'Submit for approval', from: ['draft'], to: 'classified', perm: 'disposal', coa: yes, confirm: 'Every IFRS 5 criterion is met and the fair value and costs to sell are supported.' },
+            { key: 'remeasure', label: 'Remeasure fair value', from: ['classified'], to: 'classified', perm: 'disposalApprove', independent: yes, fields: [
+                { key: 'remeasureDate', label: 'Remeasured on', kind: 'date', required: yes },
+                { key: 'newFairValue', label: 'Fair value now', kind: 'money', required: yes, min: 0 },
+                { key: 'newCostsToSell', label: 'Costs to sell now', kind: 'money', required: yes, min: 0 },
+                { key: 'remeasureNote', label: 'Evidence (bids, offers, market)', kind: 'long', required: yes, min: 20, max: 2000 },
+            ] },
+            { key: 'extend', label: 'Extend beyond one year', from: ['classified'], to: 'classified', perm: 'disposalApprove', independent: yes, fields: [
+                { key: 'newExpectedDate', label: 'New expected sale date', kind: 'date', required: yes },
+                { key: 'extensionReason', label: 'Events beyond the entity\'s control and the actions taken (IFRS 5.9, Appendix B)', kind: 'long', required: yes, min: 30, max: 2000 },
+            ] },
+            { key: 'withdraw', label: 'Withdraw: keep the asset in use', from: ['classified'], to: 'withdrawn', perm: 'disposalApprove', independent: yes, fields: [
+                { key: 'withdrawDate', label: 'Decided on', kind: 'date', required: yes },
+                { key: 'recoverableAmount', label: 'Recoverable amount on that date (IAS 36)', kind: 'money', required: yes, min: 0 },
+                { key: 'withdrawReason', label: 'Why the plan changed', kind: 'long', required: yes, min: 30, max: 2000 },
+            ] },
+            cancel(['draft'], 'disposal'),
+        ],
+        columns: ['code', 'status', 'classificationDate', 'expectedSaleDate', 'carrying', 'measured', 'writeDown'], mobile: ['code', 'classificationDate', 'measured', 'status'],
     },
 ];
 export const SPEC: Record<string, RecordSpec> = Object.fromEntries(RECORDS.map((r) => [r.type, r]));

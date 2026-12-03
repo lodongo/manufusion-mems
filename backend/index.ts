@@ -189,6 +189,9 @@ import { astPlanningRoutes } from './astPlanning';
 import { astProjectRoutes } from './astProjects';
 import { prjRoutes } from './prj';
 import { astCareRoutes } from './astCare';
+import { astLabelRoutes } from './astLabels';
+import { astVerifyRoutes } from './astVerify';
+import { astTransferRoutes } from './astTransfers';
 import {skillRoutes} from './skills';
 import { procurementRoutes } from './procurement';
 import { supplierRelationshipRoutes } from './supplierRelationshipTemplate';
@@ -1760,6 +1763,9 @@ export const handler = router(recordWiredRoutes({
     ...astProjectRoutes,
     ...prjRoutes,
     ...astCareRoutes,
+    ...astLabelRoutes,
+    ...astVerifyRoutes,
+    ...astTransferRoutes,
     ...skillRoutes,
     ...procurementRoutes,
     ...supplierRelationshipRoutes,

@@ -603,6 +603,67 @@ const astRecords: Adapter = {
     },
 };
 
+// ----- Asset verification counts and asset transfers -----
+
+const astVerifications: Adapter = {
+    key: 'ast.verification', module: 'Assets', label: 'Asset count or audit', link: 'asset_verification', linkLabel: 'Assets › Asset Verification & Audit',
+    collection: (org) => `${root(org)}/ast_verifications`,
+    statuses: ['submitted', 'approved', 'in_progress', 'counted', 'reported', 'pending_approval'],
+    routes: /^org\.ast\.verify\./,
+    ref: (id, d) => str(d.code), title: (id, d) => `${str(d.code)} · ${str(o(d.plan).title)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const s = str(d.status), plan = o(d.plan), nodes = (Array.isArray(plan.scopeNodes) ? plan.scopeNodes : []).map(String);
+        const sup = (Array.isArray(plan.supervisors) ? plan.supervisors : []).map(String), cnt = (Array.isArray(plan.counters) ? plan.counters : []).map(String);
+        const link = { link: `asset_verification/${str(d.code)}`, linkLabel: `Assets › Verification › ${str(d.code)}` };
+        const { myPositions } = await import('./purchaseOrders');
+        type Who = Parameters<typeof env.at>[0];
+        const atAll = async (p: Who, perm: string) => (await Promise.all(nodes.map((n) => env.at(p, perm, n)))).every(Boolean);
+        const outside = (p: { uid: string }) => ![str(d.createdBy), str(d.submittedBy), ...sup, ...cnt, str(o(d.report).by)].includes(p.uid);
+        if (s === 'submitted') return stage(`plan|${str(d.updatedAt).slice(0, 16)}`, `Approve the count plan ${str(d.code)}`, rule(env, async (p) => p.uid !== str(d.createdBy) && p.uid !== str(d.submittedBy) && (await atAll(p, 'AST.verify.approve'))), link);
+        if (s === 'approved') return stage(`start|${str(d.updatedAt).slice(0, 16)}`, `Start the count ${str(d.code)} on ${str(plan.start)}`, only(env, ...sup), link);
+        if (s === 'in_progress') return stage(`count|${str(d.startedAt).slice(0, 16)}`, `Count ${str(d.code)}: scan the assets by ${str(plan.end)}`, only(env, ...cnt), link);
+        if (s === 'counted') return stage(`reconcile|${str(d.countedAt).slice(0, 16)}`, `Resolve the exceptions and report the count ${str(d.code)}`, only(env, ...sup), link);
+        if (s === 'reported') return stage(`report|${str(d.updatedAt).slice(0, 16)}`, `Approve the count report ${str(d.code)}`, rule(env, async (p) => outside(p) && (await atAll(p, 'AST.verify.approve'))), link);
+        if (s === 'pending_approval') {
+            const step = pendingStep(o(d.closeApproval).steps);
+            if (!step) return null;
+            return stage(`level|${str(step.level)}|${str(o(d.closeApproval).requestedAt)}`, `Approve the count ${str(d.code)} with missing assets at level ${str(step.level)} (${str(step.positionTitle)})`,
+                rule(env, async (p) => outside(p) && myPositions(p.user).includes(str(step.positionCode)) && (await atAll(p, 'AST.verify.approve'))), link);
+        }
+        return null;
+    },
+};
+
+const astTransfers: Adapter = {
+    key: 'ast.transfer', module: 'Assets', label: 'Asset transfer', link: 'asset_transfers', linkLabel: 'Assets › Asset Transfers & Movements',
+    collection: (org) => `${root(org)}/ast_transfers`,
+    statuses: ['pending_release', 'pending_acceptance', 'pending_approval', 'approved', 'in_transit', 'returning', 'on_loan'],
+    routes: /^org\.ast\.transfers\./,
+    ref: (id, d) => str(d.code), title: (id, d) => `${str(d.code)} · ${str(d.fromLabel)} → ${str(d.toLabel)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const s = str(d.status), from = str(d.fromNodeId), to = str(d.toNodeId), kind = str(d.kind);
+        const link = { link: `asset_transfers/${str(d.code)}`, linkLabel: `Assets › Transfers › ${str(d.code)}` };
+        const requesters = [str(d.createdBy), str(d.submittedBy)];
+        const scansBy = (leg: string) => Object.values(o(o(d.scans)[leg])).map((x) => str(o(x).by));
+        const { myPositions } = await import('./purchaseOrders');
+        if (s === 'pending_release') return stage(`release|${str(d.updatedAt).slice(0, 16)}`, `Release ${str(d.code)} from ${str(d.fromLabel)}`, rule(env, async (p) => !requesters.includes(p.uid) && (await env.at(p, 'AST.transfer.approve', from))), link);
+        if (s === 'pending_acceptance') return stage(`accept|${str(d.updatedAt).slice(0, 16)}`, `Accept ${str(d.code)} at ${str(d.toLabel)}`, rule(env, async (p) => ![...requesters, str(o(d.release).by)].includes(p.uid) && (await env.at(p, 'AST.transfer.approve', to))), link);
+        if (s === 'pending_approval') {
+            const step = pendingStep(o(d.approval).steps);
+            if (!step) return null;
+            return stage(`level|${str(step.level)}|${str(o(d.approval).requestedAt)}`, `Approve transfer ${str(d.code)} at level ${str(step.level)} (${str(step.positionTitle)})`,
+                rule(env, async (p) => ![...requesters, str(o(d.release).by), str(o(d.acceptance).by)].includes(p.uid) && myPositions(p.user).includes(str(step.positionCode)) && ((await env.at(p, 'AST.transfer.approve', from)) || (await env.at(p, 'AST.transfer.approve', to)))), link);
+        }
+        if (s === 'approved') return stage(`dispatch|${str(d.updatedAt).slice(0, 16)}`, `Scan out the assets of ${str(d.code)} at ${str(d.fromLabel)}`, rule(env, async (p) => env.at(p, 'AST.transfer.execute', from)), link);
+        if (s === 'in_transit' && kind !== 'repair') return stage(`receive|${str(d.updatedAt).slice(0, 16)}`, `Scan in the assets of ${str(d.code)} at ${str(d.toLabel)}`, rule(env, async (p) => !scansBy('dispatch').includes(p.uid) && (await env.at(p, 'AST.transfer.execute', to))), link);
+        if (s === 'returning') return stage(`return|${str(d.updatedAt).slice(0, 16)}`, `Scan in the returned assets of ${str(d.code)} at ${str(d.fromLabel)}`, rule(env, async (p) => !scansBy('return_dispatch').includes(p.uid) && (await env.at(p, 'AST.transfer.execute', from))), link);
+        if (s === 'on_loan' && str(d.returnDate) && str(d.returnDate) <= new Date().toISOString().slice(0, 10)) return stage(`due|${str(d.returnDate)}`, `${str(d.code)} is due back on ${str(d.returnDate)}`, rule(env, async (p) => env.at(p, 'AST.transfer.execute', kind === 'loan' ? to : from)), link);
+        return null;
+    },
+};
+
 const documents: Adapter = {
     key: 'doc.document', module: 'Documents', label: 'Controlled document',
     collection: (org) => `${root(org)}/drkms_documents`, statuses: ['in_review', 'technical_verified'],
@@ -655,7 +716,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, prjProjects, prjEntries, astRecords, documents, governance, hrRules,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, astProjects, prjProjects, prjEntries, astRecords, astVerifications, astTransfers, documents, governance, hrRules,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };
