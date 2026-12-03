@@ -388,10 +388,12 @@ export async function mutate(ctx: OrgContext, col: 'req' | 'po', id: string, act
         const fresh = await getDoc(path);
         if (!fresh) throw new HttpError(404, col === 'req' ? 'Requisition not found.' : 'Purchase order not found.');
         const d = fresh.data;
-        if(col==='po'&&['confirm','approve'].includes(action)){
+        if(col==='po'&&['confirm','approve','send'].includes(action)){
+            if(o(d.maintenanceCancellationRequest).at)throw new HttpError(409,'Maintenance has requested cancellation. Do not release or send this order.');
             const ids=[...new Set([str(d.requirementId),...(Array.isArray(d.requirementIds)?d.requirementIds.map(str):[]),...objs(d.lines).map(l=>str(l.requirementId))].filter(Boolean))];
             for(const reqId of ids){
                 const req=await getDoc(requirementsPath(ctx.orgId)+'/'+reqId);
+                if(req?.data.status==='cancelled')throw new HttpError(409,'Purchase requirement '+reqId+' has been cancelled.');
                 const woId=str(o(req?.data.maintenanceSource).woCode);
                 if(req?.data.source==='maintenance'&&woId){
                     const wo=await getDoc('organizations/'+ctx.orgId+'/work_orders/'+woId);
@@ -421,7 +423,7 @@ export async function mutate(ctx: OrgContext, col: 'req' | 'po', id: string, act
         if(linked.length)try{const {syncProcurementOrderStates}=await import('./maintenanceOperations');await syncProcurementOrderStates(ctx,linked,'procurement.'+col+'.'+action);}catch(e){console.error('Maintenance status observation failed',id,e);}
         return { ok: true, id, status: str(next.status), ...(c.result ?? {}) } as { ok: boolean; id: string; status: string; done?: boolean; [k: string]: unknown };
     });
-    return col==='po'&&['confirm','approve'].includes(action)?withLock(ctx.orgId,'maintenance_po_commitment',runLocked):runLocked();
+    return col==='po'&&['confirm','approve','send','cancel'].includes(action)?withLock(ctx.orgId,'maintenance_po_commitment',runLocked):runLocked();
 }
 
 // ----- Requisitions -----
@@ -560,7 +562,8 @@ function poRow(d: Obj, id: string, ctx: OrgContext, acc?: Access, priceOk = true
         baseTotal: priceOk ? Number(d.baseTotal) || 0 : null,
         lines: lines.length,
         groups: str(d.groupLabel),
-        waitingFor: str(d.status) === 'pending_approval' && step ? `${step.level} ${step.positionTitle}` : '',
+        maintenanceCancellationRequest: ['open','sent'].includes(str(d.status))?o(d.maintenanceCancellationRequest):{},
+        waitingFor: ['open','sent'].includes(str(d.status))&&o(d.maintenanceCancellationRequest).at?'Procurement cancellation':str(d.status) === 'pending_approval' && step ? `${step.level} ${step.positionTitle}` : '',
         mine: ownerOf(d) === ctx.uid,
         ownerName: str(d.ownerName) || str(d.createdByName),
         canApprove: approverCheck(ctx, d).ok,
@@ -1523,6 +1526,7 @@ export const purchaseOrderRoutes = {
                 mine: docs.filter((x) => x.acc.owner),
                 draft: docs.filter((x) => ['draft', 'validated'].includes(str(x.p.data.status))),
                 inapproval: docs.filter((x) => str(x.p.data.status) === 'pending_approval'),
+                cancellations: docs.filter(x=>['open','sent'].includes(str(x.p.data.status))&&!!o(x.p.data.maintenanceCancellationRequest).at),
                 open: docs.filter((x) => DELIVERING.includes(str(x.p.data.status))),
                 acknowledged: docs.filter((x) => !!str(o(x.p.data.ack).at)),
                 unacknowledged: docs.filter((x) => ['sent', 'partial'].includes(str(x.p.data.status)) && !str(o(x.p.data.ack).at)),
@@ -1624,7 +1628,7 @@ export const purchaseOrderRoutes = {
                     confirm: mgr && valid && !isExpired(d),
                     reopen: mgr && status === 'validated',
                     approve: ap.ok,
-                    send: mgr && (status === 'open' || (status === 'partial' && !!str(d.amendOf) && !str(d.sentAt))),
+                    send: mgr && !o(d.maintenanceCancellationRequest).at && (status === 'open' || (status === 'partial' && !!str(d.amendOf) && !str(d.sentAt))),
                     receive: can(ctx, 'PRC.po.receive') && DELIVERING.includes(status) && poType !== 'service' && !locked,
                     cancel: (mgr && ['draft', 'validated', 'rejected'].includes(status)) || (can(ctx, 'PRC.po.approve') && ['open', 'sent'].includes(status) && !deliveries.length && !acc.owner && !newerInForce),
                     amend: mgr && ['open', 'sent', 'partial'].includes(status) && !newerInForce && !objs(d.receipts).some((r) => str(r.status) === 'submitted'),
@@ -2209,11 +2213,19 @@ export const purchaseOrderRoutes = {
                 const early = can(ctx, 'PRC.po.manage') && owner && ['draft', 'validated', 'rejected'].includes(status);
                 const late = can(ctx, 'PRC.po.approve') && ['open', 'sent'].includes(status) && !objs(d.deliveries).length && !owner;
                 if (!early && !late) throw new HttpError(403, 'You cannot cancel this order now.');
+                const request=o(d.maintenanceCancellationRequest);
+                if(request.at){
+                    if(objs(d.deliveries).length||objs(d.receipts).length||objs(d.lines).some(l=>Number(l.receivedQty)>0||Number(l.invoicedQty)>0)||str(d.firstDeliveryAt)||str(d.deliveredAt)||['partial','full'].includes(str(d.invoiceStatus)))throw new HttpError(409,'Goods, services or invoices exist. Resolve the commitment through normal procurement and maintenance reconciliation.');
+                    if((status==='sent'||str(d.sentAt)||o(d.ack).at)&&ctx.body.supplierNotProcessedConfirmed!==true)throw new HttpError(400,'Confirm the supplier has not processed the order and cancellation is accepted.');
+                }
                 if (late && (await versionsOf(ctx.orgId, baseOf(doc.id))).some((p) => verOf(p.id) > verOf(doc.id) && inForce(str(p.data.status)))) throw new HttpError(409, 'A newer version is open. Cancel that first.');
                 const budget=await preparePoCancellationBudget(ctx,doc.id,d,nowIso());
-                return { patch: { status: 'cancelled', cancelReason: reason,...(budget?.summary||{}) },atomicWrites:budget?.writes,event: 'cancelled', note: reason, label: 'Cancelled' };
+                return { patch: { status: 'cancelled', cancelReason: reason,...(request.at?{maintenanceCancellationAcknowledgement:{at:nowIso(),by:ctx.uid,byName:nameOfUser(ctx.me),reason,supplierNotProcessedConfirmed:ctx.body.supplierNotProcessedConfirmed===true}}:{}),...(budget?.summary||{}) },atomicWrites:budget?.writes,event: 'cancelled', note: reason, label: 'Cancelled' };
             });
             await releaseRequisitions(ctx, doc.data, doc.id, 'order cancelled');
+            const cancelled=await getDoc(ordersPath(ctx.orgId)+'/'+doc.id);
+            const request=o(cancelled?.data.maintenanceCancellationRequest);
+            if(request.at&&str(request.woCode)){const {finalizeProcurementEarlyClosure}=await import('./maintenanceOperations');try{const closure=await finalizeProcurementEarlyClosure(ctx,str(request.woCode));return {...out,maintenanceClosure:closure||null};}catch(e){console.error('PO cancelled; maintenance closure requires retry',doc.id,e);return {...out,maintenanceClosurePending:true,maintenanceClosureNote:'PO cancelled. Maintenance must retry the final closure checks.'};}}
             return out;
         }),
     ],

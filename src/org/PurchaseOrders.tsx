@@ -162,6 +162,7 @@ interface PoRow {
     overdue: boolean;
     groups: string;
     waitingFor: string;
+    maintenanceCancellationRequest?: {at?:string;woCode?:string;reason?:string};
     mine: boolean;
     canApprove: boolean;
     createdByName: string;
@@ -678,6 +679,7 @@ function OrderList() {
         { value: 'mine', label: 'Mine', count: data.counts.mine },
         { value: 'draft', label: 'Draft', count: data.counts.draft },
         { value: 'inapproval', label: 'In approval', count: data.counts.inapproval },
+        { value: 'cancellations', label: 'Cancellation requests', count: data.counts.cancellations },
         { value: 'open', label: 'Open', count: data.counts.open },
         { value: 'unacknowledged', label: 'Awaiting acknowledgement', count: data.counts.unacknowledged },
         { value: 'acknowledged', label: 'Acknowledged', count: data.counts.acknowledged },
@@ -1223,6 +1225,7 @@ function OrderDetail({ id }: { id: string }) {
                 {po.waitingFor && <Badge tone='warn'>Waiting for {po.waitingFor}</Badge>}
                 {po.validation.at && po.status !== 'pending_approval' && <Badge tone={po.validation.fails ? 'danger' : po.validation.warns ? 'warn' : 'brand'}>{po.validation.fails ? `${po.validation.fails} failed` : po.validation.warns ? `${po.validation.warns} warning(s)` : 'Validated'}</Badge>}
             </div>
+            {po.maintenanceCancellationRequest?.at&&<Alert tone='warn'>Maintenance requests cancellation for {po.maintenanceCancellationRequest.woCode}: {po.maintenanceCancellationRequest.reason}. Do not send this order. Verify supplier processing before cancellation. Once the last PO is cancelled, the work order can close automatically, subject to safety and approval checks.</Alert>}
             {po.status === 'returned' && (
                 <Alert tone='warn'>
                     This version was returned by an approver: {po.returnReason}. It is closed. The correction is made in version V{newest}.{' '}
@@ -1344,7 +1347,7 @@ function OrderDetail({ id }: { id: string }) {
                             </>
                         )}
                         {c.cancel && (
-                            <Button variant='danger' onClick={() => withReason(`Cancel ${po.number}`, 'cancel', 'Cancel order', 'The order is closed and its requisitions become available again.', 'Order cancelled.', true)}>
+                            <Button variant='danger' onClick={() => po.maintenanceCancellationRequest?.at?confirm.ask({title:`Cancel ${po.number} for maintenance`,message:'Verify that no goods, services or invoices exist. For a sent PO, obtain supplier confirmation that it has not been processed and cancellation is accepted.',confirmLabel:'Acknowledge and cancel PO',tone:'danger',acknowledge:'I have verified the order has not been processed by the supplier (or was never sent) and can be cancelled.',reason:{label:'Cancellation reason / supplier confirmation reference',minLength:10}},async reason=>call('cancel',{reason,supplierNotProcessedConfirmed:true},'Cancellation acknowledged. Maintenance closure checked.')):withReason(`Cancel ${po.number}`, 'cancel', 'Cancel order', 'The order is closed and its requisitions become available again.', 'Order cancelled.', true)}>
                                 Cancel order
                             </Button>
                         )}
