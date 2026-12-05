@@ -23,6 +23,7 @@ export function unwindowedPmBookings(orders:{id:string;data:Record<string,unknow
  const out:PersonBooking[]=[];
  for(const order of orders){if(order.data.source!=='preventive_maintenance'||!['planning','plan_ready','released','scheduled','in_progress'].includes(String(order.data.status)))continue;
  for(const [taskId,plan] of Object.entries(object(order.data.taskPlanning))){
+  if(['not_executed','partial','completed'].includes(String(object(object(order.data.taskExecution)[taskId]).status)))continue;
   const allocation=object(object(plan).allocation),v=object(allocation.pmVerification),start=Date.parse(String(v.start||'')),end=Date.parse(String(v.end||''));
   if(!v.verifiedAt||!Number.isFinite(start)||!Number.isFinite(end)||end<=start||!Array.isArray(allocation.personnel)||!Array.isArray(v.personnel)||JSON.stringify([...allocation.personnel].sort())!==JSON.stringify([...v.personnel].sort()))continue;
   for(const uid of new Set(allocation.personnel.filter((u):u is string=>typeof u==='string'))){if(bookings.some(b=>b.woCode===order.id&&b.taskId===taskId&&b.uid===uid))continue;out.push({uid,start,end,woCode:order.id,taskId,final:false,windowId:''});}

@@ -4,6 +4,7 @@ import {assetUsable} from './maintenanceToolCatalogue';
 import {expectedDates,protectExpectedDates,expectedDatesLocked,expectedDateCompletionPatch} from './maintenanceExpectedDates';
 import {summarizeWorkOrderReview} from './maintenanceStatusReview';
 import {requiredPmState,verifiedPlan,pmSlotProblems,overlappingEquipmentWindow,type VerifiedInterval} from './maintenancePmWindowCore';
+import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted} from './maintenancePmTaskOutcome';
 import {verifyMachineState,validateMachineException} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
 import {selectionWarnings} from './maintenancePmPersonnelCore';
@@ -92,7 +93,7 @@ function history(ctx: OrgContext, d: Obj, action: string, note = '') {
     return [...rows(d.history), { at: nowIso(), uid: ctx.uid, name: name(ctx), action, note }];
 }
 async function saveWo(ctx: OrgContext, wo: Doc, patch: Obj, action: string, note = '') {
-    const at=nowIso(),stopping=Object.entries(object(patch.taskExecution)).filter(([id,value])=>['blocked','awaiting_feedback','completed'].includes(str(object(value).status))&&object(object(wo.data.taskExecution)[id]).status!==object(value).status).map(([id])=>id);
+    const at=nowIso(),stopping=Object.entries(object(patch.taskExecution)).filter(([id,value])=>['blocked','awaiting_feedback','completed','partial','not_executed'].includes(str(object(value).status))&&object(object(wo.data.taskExecution)[id]).status!==object(value).status).map(([id])=>id);
     const timed:Write[]=[];
     if(stopping.length){const entries=await runQuery({from:[{collectionId:'maintenance_time_bookings'}],where:fieldEq('woCode',wo.id)},root(ctx));for(const d of entries){if(d.data.status!=='running'||!stopping.includes(str(d.data.taskId)))continue;const start=Date.parse(str(d.data.start)),end=Date.parse(at),valid=Number.isFinite(start)&&end>start&&end-start<=36*3600000;timed.push({path:root(ctx)+'/maintenance_time_bookings/'+d.id,fields:{...d.data,end:at,status:valid?(d.data.approvalRequired===true?'pending_approval':'recorded'):'needs_review',stopReason:'physical_activity_state_changed',stoppedAt:at,systemStopped:true,stopNote:action},updateTime:d.updateTime});}}
     await commit([
@@ -257,7 +258,7 @@ export async function enforceMaintenanceTransition(ctx: OrgContext, wo: Doc, act
     if (action === 'close') {
         await requireMaintenanceRole(ctx, 'MNT.SAFETY.SIGNOFF', recordPath(wo));
         closurePrerequisites(wo.data);
-        if(!isRequestClosureOrder(wo.data))for (const t of tasksOf(wo)) await requireApprovedWindow(ctx, wo, str(t.id));
+        if(!isRequestClosureOrder(wo.data))for (const t of tasksOf(wo)) if(!skippedPmTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status))await requireApprovedWindow(ctx, wo, str(t.id));
     }
     if (action === 'cancel')throw new HttpError(409,'Use the controlled cancellation handler.');
     if (action === 'reopen')
@@ -463,12 +464,12 @@ export async function syncWorkOrderState(ctx:OrgContext,doc:Doc,source='refresh'
     }catch(e){console.error('Readiness snapshot failed',wo.id,e);}
   }
   if(!isRequestClosureOrder(d)&&['scheduled','in_progress'].includes(status)){
-    const pending=tasksOf(wo).filter(t=>object(object(d.taskExecution)[str(t.id)]).status!=='completed');
+    const pending=tasksOf(wo).filter(t=>!terminalTask(d.source,object(object(d.taskExecution)[str(t.id)]).status));
     facts.windowStatus='ready';
     for(const t of pending){const tid=str(t.id),win=str(object(object(d.taskExecution)[tid]).windowId)||str(object(d.taskWindows)[tid])||str(d.windowId);if(!win){facts.windowStatus='missing';break;}try{await requireApprovedWindow(ctx,wo,tid);}catch{facts.windowStatus='blocked';}}
   }
   if(object(d.earlyClosureRequest).at&&!['closed','cancelled'].includes(status))facts.openIncident=(await listDocs(root(ctx)+'/safety_incidents')).some(i=>i.data.woCode===wo.id&&i.data.status!=='cleared');
-  if(!object(d.earlyClosureRequest).at&&['completed','verified','in_progress'].includes(status)&&tasksOf(wo).length&&tasksOf(wo).every(t=>object(object(d.taskExecution)[str(t.id)]).status==='completed')){
+  if(!object(d.earlyClosureRequest).at&&['completed','verified','in_progress'].includes(status)&&tasksOf(wo).length&&tasksOf(wo).every(t=>terminalTask(d.source,object(object(d.taskExecution)[str(t.id)]).status))){
     facts.openIncident=(await listDocs(root(ctx)+'/safety_incidents')).some(i=>i.data.woCode===wo.id&&i.data.status!=='cleared');
     if(!isRequestClosureOrder(d)&&tasksOf(wo).every(t=>object(object(d.taskExecution)[str(t.id)]).reconciled===true)){
         try{await ensureClosureResources(ctx,wo);}catch(e){if(!(e instanceof HttpError))throw e;const reason=e.message;facts.closureResource={code:/service report|service feedback/i.test(reason)?'WO185':/service acceptance|service receipt/i.test(reason)?'WO187':/reconcil/i.test(reason)?'WO180':'WO186',reason};}
@@ -1270,7 +1271,7 @@ function windowClosureSummary(w:Doc,wos:Doc[]) {
     const orders=members.map(id=>wos.find(x=>x.id===id));
     const eligible=w.data.model===EQUIPMENT_WINDOW&&members.length>0&&orders.every(wo=>!!wo&&tasksOf(wo).length>0&&tasksOf(wo).every(t=>rows(w.data.tasks).some(s=>s.woCode===wo.id&&s.taskId===t.id)));
     const fully=orders.filter((wo):wo is Doc=>!!wo);
-    return {eligible,ready:eligible&&fully.every(wo=>wo.data.status==='closed'&&wo.data.closureMode==='early'||tasksOf(wo).every(t=>{const e=object(object(wo.data.taskExecution)[str(t.id)]);return e.status==='completed'&&e.reconciled===true;})),
+    return {eligible,ready:eligible&&fully.every(wo=>wo.data.status==='closed'&&wo.data.closureMode==='early'||tasksOf(wo).every(t=>{const e=object(object(wo.data.taskExecution)[str(t.id)]);return terminalTask(wo.data.source,e.status)&&e.reconciled===true;})),
         safety:fully.filter(wo=>wo.data.status==='closed'&&wo.data.closureMode==='early'||!!object(wo.data.safetySignoff).at).length,
         closed:fully.filter(wo=>wo.data.status==='closed').length,total:members.length};
 }
@@ -1377,7 +1378,7 @@ async function windowAction(ctx: OrgContext, action: string) {
 }
 
 async function reconcileTask(ctx: OrgContext, wo: Doc, task: Obj, execution: Obj, confirmOnly = false) {
-    if (execution.status !== 'completed') throw new HttpError(409, 'Record task completion feedback before reconciliation.');
+    if (!taskPerformed(wo.data.source,execution.status)) throw new HttpError(409, 'Record actual task feedback before reconciliation.');
     if (execution.reconciled === true) return { ok: true, reused: true };
     const allIssues = (await listDocs(`${root(ctx)}/goods_issues`)).filter(
         (i) => i.data.workOrderId === wo.id && i.data.taskId === task.id,
@@ -1717,8 +1718,8 @@ async function ensureEarlyActuals(ctx:OrgContext,wo:Doc){
     const executions=object(wo.data.taskExecution);
     for(const task of tasksOf(wo)){
         const e=object(executions[str(task.id)]);
-        if(e.startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(str(e.status))){
-            if(e.status!=='completed'||e.reconciled!==true)throw new HttpError(409,'Record actual feedback and reconcile every started task before early closure.');
+        if(e.startedAt||['in_progress','blocked','awaiting_feedback','completed','partial'].includes(str(e.status))){
+            if(!taskPerformed(wo.data.source,e.status)||e.reconciled!==true)throw new HttpError(409,'Record actual feedback and reconcile every started task before early closure.');
             taskCompletion(task,object(e.feedback));
         }
     }
@@ -1871,7 +1872,7 @@ async function finalizeSafetyClosure(ctx:OrgContext,wo:Doc){
             let complete = true;
             for (const s of rows(window.data.tasks)) {
                 const other = await internalOrder(ctx, s.woCode);
-                if (!(other.data.status==='closed'&&other.data.closureMode==='early')&&object(object(other.data.taskExecution)[str(s.taskId)]).status !== 'completed') complete = false;
+                if (!(other.data.status==='closed'&&other.data.closureMode==='early')&&!terminalTask(other.data.source,object(object(other.data.taskExecution)[str(s.taskId)]).status)) complete = false;
             }
             if (complete)
                 await commit([
@@ -1894,9 +1895,27 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be reopened or modified.');
     const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
     const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
+    if(action==='pm_close_unexecuted'){
+        if(!task||!pmOccurrence)throw new HttpError(400,'Select a called PM task.');
+        await authority(ctx,wo,'MNT.WO.close');
+        if(!['scheduled','in_progress'].includes(str(wo.data.status))||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at||object(wo.data.closureFeedback).at)throw new HttpError(409,'Use the standard closure workflow for this order state.');
+        const tid=str(task.id),reason=str(b.note).trim(),plan=object(object(wo.data.taskPlanning)[tid]);
+        const [issues,links,reservations,times,requirements]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings'),listDocs(root(ctx)+'/procurement_requirements')]);
+        const actualRecords=issues.some(x=>x.data.workOrderId===wo.id&&x.data.taskId===tid)||times.some(x=>x.data.woCode===wo.id&&x.data.taskId===tid)||!!e.feedback||!!e.physicalFinishedAt;
+        const resourceCommitments=rows(task.spares).length>0||rows(task.services).length>0||!!str(object(task.externalResource).type)||rows(task.toolRequirements).length>0||Object.keys(object(plan.resourceBookings)).length>0||Object.values(plan).some(x=>!!str(object(x).requirementId)||!!str(object(x).poId))||links.some(x=>x.data.woCode===wo.id&&x.data.status==='active'&&(str(x.data.taskId)===tid||!str(x.data.taskId)))||reservations.some(x=>x.data.woCode===wo.id&&(str(x.data.taskId)===tid||!str(x.data.taskId))&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||requirements.some(x=>{const s=object(x.data.maintenanceSource);return s.woCode===wo.id&&(s.taskId===tid||!s.taskId);});
+        try{validateUnexecuted({started:!!e.startedAt,status:str(e.status),reason,resourceCommitments,actualRecords,confirmed:b.noWorkConfirmed===true});}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Cannot close unexecuted task');}
+        const windowId=str(object(wo.data.taskWindows)[tid])||str(wo.data.windowId),w=windowId?await getDoc(root(ctx)+'/maintenance_windows/'+identifier(windowId)):null;
+        if(!w||!['scheduled','authorized','in_progress','completed'].includes(str(w.data.status))||!rows(w.data.tasks).some(s=>s.woCode===wo.id&&s.taskId===tid))throw new HttpError(409,'The task must belong to an existing scheduled maintenance window.');
+        const at=nowIso(),entry={...pmException,status:'closed_unexecuted',reason,closedAt:at,closedBy:ctx.uid,closedByName:name(ctx)},next={...executions,[tid]:{...e,status:'not_executed',feedback:{actualHours:0,actualMinutes:0,workPerformed:'No work performed',followUp:reason},outcomeReason:reason,outcomeAt:at,outcomeBy:ctx.uid,reconciled:true,reconciliationMode:'no_resources_or_work',consumption:[],windowId}};
+        const complete=tasksOf(wo).every(t=>terminalTask(wo.data.source,object(next[str(t.id)]).status));
+        await saveWo(ctx,wo,{taskExecution:next,pmTaskExceptions:{...pmExceptions,[tid]:entry},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:tid,...entry}],status:complete?'completed':wo.data.status,...(complete?{completedAt:at,completedBy:ctx.uid}:{})},'pm.task_not_executed',tid+' · '+reason);
+        const current=await getDoc(root(ctx)+'/maintenance_windows/'+w.id);
+        if(current){const members=await Promise.all(rows(current.data.tasks).map(async s=>{const order=await internalOrder(ctx,s.woCode);return terminalTask(order.data.source,object(object(order.data.taskExecution)[str(s.taskId)]).status)||order.data.status==='closed'&&order.data.closureMode==='early';}));if(members.every(Boolean))await commit([{path:root(ctx)+'/maintenance_windows/'+current.id,fields:{status:'completed',executionCompletedAt:at},mask:['status','executionCompletedAt'],updateTime:current.updateTime}]);}
+        return {ok:true};
+    }
     if(action==='pm_report_machine_state'||action==='pm_resolve_machine_state'){
         if(!task||!pmOccurrence)throw new HttpError(400,'Select a called PM occurrence.');
-        if(object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at||e.status==='completed'||e.status==='awaiting_feedback')throw new HttpError(409,'Execution feedback or closure is already in progress; use the normal closure process.');
+        if(object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at||terminalTask(wo.data.source,e.status)||e.status==='awaiting_feedback')throw new HttpError(409,'Execution feedback or closure is already in progress; use the normal closure process.');
         const actual=str(b.actualState),required=str(pmOccurrence.requiredMachineState),reason=str(b.note).trim(),at=nowIso(),tid=str(task.id);
         const allocation=object(object(object(wo.data.taskPlanning)[tid]).allocation);
         if(action==='pm_report_machine_state'){
@@ -2023,7 +2042,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             if (!texts(e.performers).includes(ctx.uid) && !bypass(ctx, 'mnt.task.execution_team')) throw new HttpError(403, 'The task execution team must confirm actual usage.');
             return reconcileTask(ctx, wo, task, e, true);
         }
-        if (e.status === 'completed') throw new HttpError(409, 'Completed task history is immutable.');
+        if (terminalTask(wo.data.source,e.status)) throw new HttpError(409, 'Final task history is immutable.');
         if (action === 'start_task') {
             if(pmOccurrence){try{verifyMachineState(str(pmOccurrence.requiredMachineState),str(b.pmActualMachineState),pmException.status==='open');}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Equipment state not verified');}}
             if(str(task.registryTaskId)){
@@ -2120,7 +2139,9 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             );
             return { ok: true };
         }
-        if(pmOccurrence&&pmException.status==='open')throw new HttpError(409,'Resolve the open PM equipment-state exception before recording completion. Unexecuted work must not be marked complete.');
+        const partial=!!pmOccurrence&&object(b.feedback).pmOutcome==='partial';
+        if(partial&&(!e.startedAt||e.status==='in_progress'||object(b.feedback).pmStopConfirmed!==true||str(object(b.feedback).followUp).trim().length<10))throw new HttpError(409,'Stop physical work safely, record actual work and describe outstanding scope before partial feedback.');
+        if(pmOccurrence&&pmException.status==='open'&&!partial)throw new HttpError(409,'Resolve the open PM equipment-state exception before recording completion. Unexecuted work must not be marked complete.');
         const feedback = await normalClosureFeedback(ctx,wo,task,object(b.feedback));
         if(feedback.closureFieldsVersion===1&&str(e.startedAt)&&str(feedback.dateClosed)<str(e.startedAt).slice(0,10))throw new HttpError(400,'Actual completion date cannot precede task execution.');
         taskCompletion(task, feedback);
@@ -2130,30 +2151,31 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
                 ...executions,
                 [str(task.id)]: {
                     ...e,
-                    status: 'completed',
+                    status: partial?'partial':'completed',
                     feedback: { ...feedback, actualHours: hours },
                     completedAt: nowIso(),
                     completedBy: ctx.uid,
                     reconciled: false,
                 },
             };
-        const complete = tasksOf(wo).every((t) => object(next[str(t.id)]).status === 'completed');
+        const complete = tasksOf(wo).every((t) => terminalTask(wo.data.source,object(next[str(t.id)]).status));
         await saveWo(
             ctx,
             wo,
             {
                 taskExecution: next,
+                ...(partial&&pmException.status==='open'?{pmTaskExceptions:{...pmExceptions,[str(task.id)]:{...pmException,status:'closed_partial',closedAt:nowIso(),closedBy:ctx.uid}},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:str(task.id),status:'closed_partial',at:nowIso(),by:ctx.uid,reason:str(feedback.followUp)}]}:{}),
                 status: complete ? 'completed' : 'in_progress',
                 ...(complete ? { completedAt: nowIso(), completedBy: ctx.uid } : {}),
             },
-            'task.completed',
+            partial?'pm.task_partial':'task.completed',
             str(task.id),
         );
         const current = (await getDoc(`${root(ctx)}/maintenance_windows/${w.id}`))!;
         let windowComplete = true;
         for (const scheduled of rows(current.data.tasks)) {
             const related = await internalOrder(ctx, scheduled.woCode);
-            if (!(related.data.status==='closed'&&related.data.closureMode==='early')&&object(object(related.data.taskExecution)[str(scheduled.taskId)]).status !== 'completed') windowComplete = false;
+            if (!(related.data.status==='closed'&&related.data.closureMode==='early')&&!terminalTask(related.data.source,object(object(related.data.taskExecution)[str(scheduled.taskId)]).status)) windowComplete = false;
         }
         if (windowComplete)
             await commit([
@@ -2183,8 +2205,9 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         for (const t of tasksOf(wo)) {
             const state = object(executions[str(t.id)]);
             if(object(wo.data.earlyClosureRequest).at&&!state.startedAt&&!['completed','in_progress','blocked','awaiting_feedback'].includes(str(state.status)))continue;
-            if (state.status !== 'completed' || state.reconciled !== true)
-                throw new HttpError(409, 'Complete and reconcile every task before safety sign-off.');
+            if (!terminalTask(wo.data.source,state.status) || state.reconciled !== true)
+                throw new HttpError(409, 'Finalize and reconcile every task before safety sign-off.');
+            if(skippedPmTask(wo.data.source,state.status))continue;
             if(!retrospective)await requireApprovedWindow(ctx, wo, str(t.id));
             else taskCompletion(t,object(state.feedback));
         }
@@ -2638,6 +2661,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         const wo = await order(ctx, b.code);
         if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be modified.');
         if(object(wo.data.earlyClosureRequest).at&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','lock_schedule','review_risk','submit_cost','confirm_readiness','reassess','return_to_planning'].includes(action))throw new HttpError(409,'Work order is pending early closure. Resource and scope changes are locked.');
+        if(b.taskId&&terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(b.taskId)]).status)&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))throw new HttpError(409,'Final task resource configuration is immutable.');
         let result;
         if(isRequestClosureOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);
         else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);

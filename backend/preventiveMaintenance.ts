@@ -1,3 +1,4 @@
+import {proposePmWeek} from './maintenancePmPortfolio';
 import {occurrenceOutcome,carryForwardEligible,complianceSummary,type Outcome} from './maintenancePmExecutionCore';
 import {validateShiftDefinitions,rotaAdjustments} from './maintenancePmRotaCore';
 import {capacityContext} from './maintenanceCapacity';
@@ -38,6 +39,33 @@ async function config(ctx:OrgContext){const [d,cycle]=await Promise.all([getDoc(
 async function record(ctx:OrgContext,action:string,id:string,detail:string){await audit([{category:'maintenance',action:'mnt.pm.'+action,actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:id},details:detail}]);}
 function check(fn:()=>void){try{fn();}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid schedule');}}
 export const preventiveMaintenanceRoutes={
+ 'POST /api/org/mnt/pm/portfolio':[orgRoute('org.mnt.pm.portfolio','MNT.view',async ctx=>{
+ enabled(ctx);const cfg=await config(ctx),s=await scopeOf(ctx),b=ctx.body,week=str(b.week)||weeklyWindow(cfg.today,cfg.firstDay,cfg.maturityDays,'').start;
+ check(()=>{civilDate(week);if(weeklyWindow(week,cfg.firstDay,cfg.maturityDays,'').start!==week||Math.abs(+civilDate(week)-+civilDate(cfg.today))>92*86400000)throw Error('Choose a configured maintenance week within 92 days');});
+ const collection=root(ctx)+'/maintenance_pm_production_availability',texts=(x:unknown)=>Array.isArray(x)?x.map(str):[];
+ if(b.action==='propose')return proposePmWeek(ctx,week,cfg.timeZone);
+ if(b.action==='save'||b.action==='withdraw'){
+  admin(ctx);
+  return withLock(ctx.orgId,'maintenance_operations',async()=>{
+   if(b.action==='withdraw'){const id=str(b.id);if(!idOk(id))throw new HttpError(400,'Invalid interval');const d=await getDoc(collection+'/'+id);if(!d||d.data.week!==week||!canAt(ctx,'MNT.admin',texts(d.data.path),s))throw new HttpError(403,'No matching authorized availability interval');const reason=str(b.reason).trim();if(reason.length<10||reason.length>500)throw new HttpError(400,'Record withdrawal reason (10–500 characters)');if(!await writeDoc(collection+'/'+id,{...d.data,status:'withdrawn',withdrawnAt:nowIso(),withdrawnBy:ctx.uid,withdrawalReason:reason},{updateTime:d.updateTime}))throw new HttpError(409,'Availability changed; reload');await record(ctx,'production_availability.withdraw',id,reason);return {ok:true};}
+   const equipmentId=str(b.equipmentId),machineState=str(b.machineState),reference=str(b.reference).trim();
+   if(!idOk(equipmentId)||!['run','non_run'].includes(machineState)||reference.length<10||reference.length>500||b.productionConfirmed!==true)throw new HttpError(400,'Select equipment, required state and confirm documented production availability (reference 10–500 characters).');
+   const equipment=await getDoc(root(ctx)+'/structure/'+equipmentId),path=await nodePath(ctx.orgId,equipmentId);
+   if(!equipment||!['work_center','equipment'].includes(str(equipment.data.level))||equipment.data.status==='inactive'||!canAt(ctx,'MNT.admin',path,s))throw new HttpError(403,'Choose authorized active equipment');
+   const start=Date.parse(str(b.start)),end=Date.parse(str(b.end)),lo=midnight(week,cfg.timeZone),hi=midnight(addDays(week,7),cfg.timeZone);
+   if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||start<lo||end>hi||end<=Date.now())throw new HttpError(400,'Availability interval must be in the selected week and not elapsed');
+   const all=await listDocs(collection);
+   if(all.some(d=>d.data.equipmentId===equipmentId&&d.data.status==='confirmed'&&Date.parse(str(d.data.start))<end&&Date.parse(str(d.data.end))>start))throw new HttpError(409,'Withdraw overlapping documented equipment availability first.');
+   const id=randomUUID();if(!await writeDoc(collection+'/'+id,{equipmentId,equipmentName:str(equipment.data.name),path,week,machineState,start:new Date(start).toISOString(),end:new Date(end).toISOString(),reference,status:'confirmed',confirmedBy:ctx.uid,confirmedAt:nowIso()},{exists:false}))throw new HttpError(409,'Could not save availability');
+   await record(ctx,'production_availability.confirm',id,reference);return {ok:true};
+  });
+ }
+ const nodes=(await listDocs(root(ctx)+'/structure')).filter(n=>['work_center','equipment'].includes(str(n.data.level))&&n.data.status!=='inactive'),equipment=[];
+ for(const n of nodes){const p=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',p,s))equipment.push({id:n.id,label:str(n.data.code)+' · '+str(n.data.name)});}
+ const intervals=(await listDocs(collection)).filter(d=>d.data.week===week&&canAt(ctx,'MNT.view',texts(d.data.path),s)).map(d=>({id:d.id,...d.data}));
+ return {week,timeZone:cfg.timeZone,equipment,intervals,editable:ctx.role==='org_super_admin'};
+ })],
+
  'POST /api/org/mnt/pm/compliance':[orgRoute('org.mnt.pm.compliance','MNT.view',async ctx=>{
  enabled(ctx);const s=await scopeOf(ctx),c=await pmGenerationContext(ctx.orgId),cfg=await config(ctx),week=weeklyWindow(cfg.today,cfg.firstDay,cfg.maturityDays,'');
  const from=str(ctx.body.from)||week.start,through=str(ctx.body.through)||week.end;
@@ -56,7 +84,7 @@ export const preventiveMaintenanceRoutes={
  if(wo&&!canAt(ctx,'MNT.view',texts(wo.data.path),s))continue;
  const entry=wo?array(wo.data.pmOccurrences).find(x=>str(x.id)===str(o.id)):undefined,tid=str(entry?.taskId)||str(o.id).slice(0,48),e=object(object(wo?.data.taskExecution)[tid]),ex=object(object(wo?.data.pmTaskExceptions)[tid]);
  const outcome=occurrenceOutcome({called:d.status==='called',linked:!!wo,orderStatus:str(wo?.data.status),taskStatus:str(e.status),completedAt:str(e.completedAt),exceptionOpen:ex.status==='open',scheduledEnd:end,today:cfg.today,zone:str(d.timeZone)||cfg.timeZone});
- const eligible=!!active&&carryForwardEligible(outcome,str(d.frequencyUnit),Number(d.frequency),end,cfg.today);
+ const eligible=!!active&&!!wo&&['closed','cancelled'].includes(str(wo.data.status))&&carryForwardEligible(outcome,str(d.frequencyUnit),Number(d.frequency),end,cfg.today);
  result.push({id:str(o.id),batchId:b.id,taskName:str(d.taskName),equipmentNumber:str(d.equipmentNumber),windowName:str(d.windowName),dueDate:str(o.dueDate),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,outcome,code:wo?.id||'',taskId:tid,sharedExecution:entry?.sharedExecution===true,actualHours:entry?.sharedExecution===true?null:typeof object(e.feedback).actualHours==='number'?Number(object(e.feedback).actualHours):null,frequencyUnit:str(d.frequencyUnit),frequency:Number(d.frequency),exceptionStatus:str(ex.status),exceptionReason:str(ex.reason),requiredState:str(ex.requiredState),actualState:str(ex.actualState),reportedAt:str(ex.at),carryForwardEligible:eligible,proposedWeek:eligible?c.next:'',originalDueDate:str(o.originalDueDate)||str(o.dueDate),attempt:Number(o.attempt)||0});
  }
  }

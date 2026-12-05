@@ -16,7 +16,8 @@ export function latestCarrySource(scheduleId:string,batches:Row[],orders:Row[],w
  const b=latest[0],occ=arr(b.data.occurrences);if(occ.length!==1)return null;
  const o=occ[0],linked=orders.filter(w=>texts(b.data.workOrderIds).includes(w.id)&&arr(w.data.pmOccurrences).some(p=>p.id===o.id));
  if(linked.length!==1)return null;
- const wo=linked[0],ref=arr(wo.data.pmOccurrences).find(p=>p.id===o.id)!,tid=str(ref.taskId)||str(o.id).slice(0,48),e=obj(obj(wo.data.taskExecution)[tid]),ex=obj(obj(wo.data.pmTaskExceptions)[tid]);
+ const wo=linked[0];if(!['closed','cancelled'].includes(str(wo.data.status)))return null;
+ const ref=arr(wo.data.pmOccurrences).find(p=>p.id===o.id)!,tid=str(ref.taskId)||str(o.id).slice(0,48),e=obj(obj(wo.data.taskExecution)[tid]),ex=obj(obj(wo.data.pmTaskExceptions)[tid]);
  const outcome=occurrenceOutcome({called:true,linked:true,orderStatus:str(wo.data.status),taskStatus:str(e.status),completedAt:str(e.completedAt),exceptionOpen:ex.status==='open',scheduledEnd:str(o.scheduledEnd),today,zone:str(b.data.timeZone)||zone});
  if(!carryForwardEligible(outcome,str(b.data.frequencyUnit),Number(b.data.frequency),str(o.scheduledEnd),today))return null;
  // Incomplete actuals or ambiguous resource reconciliation must use existing closure controls before retry.

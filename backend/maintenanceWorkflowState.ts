@@ -1,4 +1,5 @@
 /** Operational state derived from facts; coarse transaction flags remain internal authorization gates. */
+import {terminalTask} from './maintenancePmTaskOutcome';
 import {str,type Obj} from './core';
 import {object,rows,texts,isRequestClosureOrder} from './maintenanceDomain';
 import {reviewAssessmentPrerequisites} from './maintenanceAssessmentReview';
@@ -28,10 +29,10 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
  if(object(d.technicalClosurePending).at){if(f.openIncident)return make('WO190');if(f.closureResource)return make(f.closureResource.code,f.closureResource.reason);return make('WO210');}
  if(!retrospective&&object(d.earlyClosureRequest).at){
    if(d.closureFeedbackRequired===true&&!object(d.closureFeedback).at)return make('WO175','Record reason and actual closure dates');
-   const started=tasks.filter(t=>{const e=object(exec[str(t.id)]);return !!e.startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(str(e.status));});
+   const started=tasks.filter(t=>{const e=object(exec[str(t.id)]);return !!e.startedAt||['in_progress','blocked','awaiting_feedback','completed','partial'].includes(str(e.status));});
    if(started.some(t=>object(exec[str(t.id)]).status==='in_progress'))return make('WO160','Complete actual work before early closure');
    if(started.some(t=>object(exec[str(t.id)]).status==='blocked'))return make('WO165','Resolve or record the stopped task');
-   if(started.some(t=>object(exec[str(t.id)]).status!=='completed'))return make('WO170','Record actual feedback for work performed');
+   if(started.some(t=>!terminalTask(d.source,object(exec[str(t.id)]).status)))return make('WO170','Record actual feedback for work performed');
    if(started.some(t=>object(exec[str(t.id)]).reconciled!==true))return make('WO180','Reconcile actual spares before early closure');
    if(f.openIncident)return make('WO190');
    if(object(d.closureFeedback).rcaRequired===true&&!object(d.closureRca).at)return make('WO205','Published linked RCA required');

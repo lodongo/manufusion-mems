@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {candidateSlots,rankDemands} from './maintenancePmPortfolioCore';
+const d={id:'T',equipmentId:'EQ',state:'non_run',start:0,end:7200000,duration:1800000,dueAt:null,priority:1};const a={id:'A',equipmentId:'EQ',state:'non_run',start:0,end:7200000,reference:'Approved production interval'};
+test('only documented compatible slots and no equipment overlaps',()=>{assert.equal(candidateSlots(d,[{...a,state:'run'}],[],0).length,0);assert.equal(candidateSlots(d,[a],[{equipmentId:'EQ',start:0,end:3600000}],0)[0].start,3600000);assert.equal(candidateSlots(d,[a],[],0)[0].start,0);});
+test('exact subweekly due time is never silently shifted',()=>{assert.equal(candidateSlots({...d,dueAt:1800000},[a],[],0).length,1);assert.equal(candidateSlots({...d,dueAt:1800000},[a],[{equipmentId:'EQ',start:1800000,end:3600000}],0).length,0);assert.equal(rankDemands(d,{...d,priority:2}),1);});
