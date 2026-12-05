@@ -21,3 +21,6 @@ export function validateFrequency(unit:string,count:number){
 }
 export function canCall(date:string,start:string,firstDay:number,maturityDays:number){return date>=weeklyWindow(start,firstDay,maturityDays,'').maturesOn;}
 export function rescheduleMissed(unit:FrequencyUnit,count:number){return unit==='week'?count>=2:unit==='month'||unit==='year';}
+
+/** Current week is an explicit manual catch-up, regardless of automatic next-week policy. */
+export function manualPmWeekAllowed(today:string,week:string,firstDay:number,maturityDays:number,mode:string,calling:string){const current=weeklyWindow(today,firstDay,maturityDays,''),w=weeklyWindow(week,firstDay,maturityDays,'');return w.start===week&&((mode==='manual'&&week===current.start)||(week===addDays(current.start,7)&&today>=w.maturesOn&&(mode==='observe'?calling==='manual':calling===mode)));}

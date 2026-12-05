@@ -236,7 +236,7 @@ export const preventiveMaintenanceRoutes={
  return [{...(carry||p),status:'forecast'}];
  }).filter(p=>p.blocker!=='Schedule or equipment hierarchy not active'||p.status==='staged'||p.status==='called').filter(p=>p.blocker||(Array.isArray(p.occurrences)&&p.occurrences.length));
  const windows=(await listDocs(root(ctx)+'/maintenance_pm_windows')).filter(d=>d.data.weekStart===week&&Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s)).map(d=>({id:d.id,title:str(d.data.title),equipmentName:str(d.data.equipmentName),weekStart:str(d.data.weekStart),weekEnd:str(d.data.weekEnd),workOrderIds:Array.isArray(d.data.workOrderIds)?d.data.workOrderIds.map(str).filter(id=>stored.some(b=>Array.isArray(b.data.workOrderIds)&&b.data.workOrderIds.includes(id))):[]}));
- return {windows,week,next:c.next,today:c.today,calling:c.calling,timeZone:c.zone,maturesOn:weeklyWindow(week,c.firstDay,c.maturityDays,'').maturesOn,editable:ctx.role==='org_super_admin',canWithdraw:await pmEditable(ctx,'withdraw'),rows};
+ return {windows,week,current:c.current,next:c.next,today:c.today,calling:c.calling,timeZone:c.zone,maturesOn:weeklyWindow(week,c.firstDay,c.maturityDays,'').maturesOn,editable:ctx.role==='org_super_admin',canWithdraw:await pmEditable(ctx,'withdraw'),rows};
  })],
  'POST /api/org/mnt/pm/rota':[orgRoute('org.mnt.pm.rota','ADM.workflows',async ctx=>{
  enabled(ctx);admin(ctx);const b=ctx.body,id=str(b.groupId),week=str(b.week);
@@ -326,6 +326,7 @@ export const preventiveMaintenanceRoutes={
  let next:Policy=prior;
  check(()=>{if(resumeOn)civilDate(resumeOn);if(anchor)civilDate(anchor);next=transition(prior,action,nowIso(),current.today,reason,{resumeOn,anchor,counter,mode:mode as 'continue'|'freeze'|'restart',frozenAnchor});});
  const changes=affected.map(d=>({id:d.id,before:effectiveSchedule(d,policies,current.today),after:effectiveSchedule(d,[...policies.filter(p=>scopeKey(p)!==scopeKey(selected)),next],current.today)}));
+ if(action==='activate'&&taskId&&changes.every(c=>c.before.status==='active'))throw new HttpError(409,'This schedule is already active. No duplicate activation was recorded.');
  if(b.action==='lifecycle_preview')return {affected:affected.length,changes:changes.slice(0,100),truncated:changes.length>100};
  await pmAuthorize(ctx,'lifecycle',location.path,true);
  if(!await commitChecked([{path,data:next,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:path+'/versions/'+String(next.version),data:{before:prior,after:next,at:nowIso(),by:ctx.uid,operation:action,affected:affected.length},precondition:{exists:false}}]))throw new HttpError(409,'Hierarchy changed. Reload.');

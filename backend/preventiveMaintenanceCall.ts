@@ -7,7 +7,7 @@ import {activeWorkGroupPath} from './maintenanceWorkGroupPolicy';
 import {genericTaskForSite} from './maintenanceTaskCatalogue';
 import {newExpectedDates} from './maintenanceExpectedDates';
 import {stageApprovalPending} from './maintenanceStageApproval';
-import {weeklyWindow} from './preventiveMaintenanceCore';
+import {weeklyWindow,manualPmWeekAllowed} from './preventiveMaintenanceCore';
 import {pmGenerationContext,pmCandidate,pmCarryCandidate} from './preventiveMaintenanceGenerationService';
 import {pmWindowId,orderGroups,groupingKey,dedupKey,chunk,sharedPriority} from './preventiveMaintenanceCallCore';
 import type {Occurrence} from './preventiveMaintenanceGeneration';
@@ -20,7 +20,7 @@ async function meta(key:string,code:string){const doc=await getDoc('module_works
 export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automatic',actor:string,deadline=Date.now()+40000,authorize?:()=>Promise<void>){
  return withLock(orgId,'maintenance_pm_lifecycle',async()=>{
  const c=await pmGenerationContext(orgId),w=weeklyWindow(week,c.firstDay,c.maturityDays,'');
- if(w.start!==week||week!==c.next||c.today<w.maturesOn||c.calling!==mode)throw new HttpError(409,'Only matured next-week schedules in the configured calling mode may be called');
+ if(!manualPmWeekAllowed(c.today,week,c.firstDay,c.maturityDays,mode,c.calling))throw new HttpError(409,'Choose current week for manual calling, or the matured next week in the configured mode.');
  if(authorize)await authorize();
  const base=root(orgId),[batches,assets,groups,gov,orders]=await Promise.all([listDocs(base+'/maintenance_pm_batches'),listDocs(base+'/assets'),getDoc(activeWorkGroupPath(orgId)),getDoc(base+'/maintenance_governance_settings/active'),listDocs(base+'/work_orders')]);
  const governance=gov?readMaintenancePolicySnapshot(gov.data):{version:0,activatedAt:nowIso(),policy:defaultMaintenanceGovernance()};
