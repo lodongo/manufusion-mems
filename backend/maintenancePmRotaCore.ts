@@ -46,3 +46,11 @@ export function cycleWeek(cycle:RotaCycle,week:string,members:string[]):Record<s
 export function weeklyRotaHours(rows:Record<string,string[]>,shifts:Record<string,ShiftDefinition>):Record<string,number>{
  return Object.fromEntries(Object.entries(rows).map(([uid,row])=>[uid,row.reduce((n,code)=>n+(shifts[code]?.hours||0),0)]));
 }
+
+/** Rota opt-in is per named assignment; multiple shift roles never duplicate a person. Legacy unclassified members are non-shift until explicitly selected. */
+export function shiftBasedMemberIds(value:unknown):string[]{
+ if(!value||typeof value!=='object'||Array.isArray(value))return [];
+ const ids=new Set<string>();
+ for(const entries of Object.values(value))if(Array.isArray(entries))for(const m of entries)if(m&&typeof m==='object'&&m.shiftBased===true&&typeof m.uid==='string'&&m.uid)ids.add(m.uid);
+ return [...ids];
+}

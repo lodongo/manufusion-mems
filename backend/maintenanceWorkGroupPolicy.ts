@@ -24,7 +24,7 @@ export const DEFAULT_WORK_GROUP_TASKS:Record<string,string[]>={
  'MNT.SPARES.RECONCILE':[P,C,S,T],
  'MNT.WO.close':[L],'MNT.WO.CLOSE_APPROVAL':[L],'MNT.WO.technicalApprove':[L],'MNT.WO.cancel':[L],'MNT.budget.manage':[L,P]
 };
-type Member={uid:string;positionCode:string};
+type Member={uid:string;positionCode:string;shiftBased?:boolean};
 export type ActiveGroup={id:string;code:string;name:string;siteId:string;version:number;costCenterIds:string[];members:Record<string,Member[]>};
 export type ActiveWorkGroups={version:number;masterVersion:number;roleAlignment:Record<string,string[]>;tasks:Record<string,string[]>;groups:ActiveGroup[]};
 export type WorkGroupPolicy={config:ActiveWorkGroups;activePositions:Set<string>;paths:Map<string,string[]>;user:Doc;today:string};
