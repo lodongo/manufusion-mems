@@ -1,4 +1,4 @@
-import {NON_DUTY_CODES} from '../src/lib/maintenanceRotaProjection';
+import {NON_DUTY_CODES} from '../src/shared/maintenanceRotaProjection';
 import {dateAdd} from './maintenanceAnalyticsCore';
 import {validDay,type CalendarAdjustment} from './maintenanceCapacityCore';
 export type ShiftDefinition={start:string;hours:number};

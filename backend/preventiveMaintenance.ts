@@ -8,7 +8,7 @@ import {meterReading,type Meter} from './maintenancePmMeterCore';
 import {commitChecked} from './core';
 import {proposePmWeek} from './maintenancePmPortfolio';
 import {occurrenceOutcome,carryForwardEligible,complianceSummary,type Outcome} from './maintenancePmExecutionCore';
-import {normalizeDutyLimits,NON_DUTY_CODES} from '../src/lib/maintenanceRotaProjection';
+import {normalizeDutyLimits,NON_DUTY_CODES} from '../src/shared/maintenanceRotaProjection';
 import {validateShiftDefinitions,rotaAdjustments,repeatRota,normalizeRotaCycle,cycleWeek,weeklyRotaHours,shiftCodes,shiftBasedMemberIds} from './maintenancePmRotaCore';
 import {capacityContext} from './maintenanceCapacity';
 import {availability,overlap,covered,ruleAt} from './maintenanceCapacityCore';

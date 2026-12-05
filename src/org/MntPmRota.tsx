@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {normalizeDutyLimits,nextDutyCode,projectDutyMonth,type DutyLimits} from '../lib/maintenanceRotaProjection';
+import {normalizeDutyLimits,nextDutyCode,projectDutyMonth,type DutyLimits} from '../shared/maintenanceRotaProjection';
 import {CalendarDays,Clock3,Repeat} from 'lucide-react';
 import {callBackend} from '../lib/backend';
 import {Button,Card} from '../admin/kit';
