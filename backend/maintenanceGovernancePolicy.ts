@@ -100,6 +100,7 @@ export function recordFacts(d:Record<string,unknown>):Partial<Record<ConditionFi
 }
 /** Legacy records retain their review path. Unknown facts or invalid snapshots never bypass review. */
 export function maintenanceAssessmentApprovalRequired(d:Record<string,unknown>):boolean{
+ if(d.source==='preventive_maintenance'&&object(d.pmPlanningScope).source==='published_catalogue')return false;
  if(d.executionMode!=='confirmed_request')return true;
  try{
   const snap=readMaintenancePolicySnapshot(d.maintenanceGovernance);
@@ -112,7 +113,8 @@ export function maintenanceAssessmentApprovalRequired(d:Record<string,unknown>):
 export function configuredOrderApprovalStage(d:Record<string,unknown>):Exclude<WOApprovalStage,'after_assessment'>|null{
  if(d.executionMode!=='confirmed_request')return null;
  const snap=readMaintenancePolicySnapshot(d.maintenanceGovernance);
- if(!snap||maintenanceActivationBlockers(snap.policy).length||snap.policy.workOrderStage==='after_assessment')return null;
+ if(!snap||maintenanceActivationBlockers(snap.policy).length)return null;
+ if(snap.policy.workOrderStage==='after_assessment'){return d.source==='preventive_maintenance'&&object(d.pmPlanningScope).source==='published_catalogue'&&approvalRequirement(snap.policy.workOrder,recordFacts(d))!=='not_required'?'after_readiness':null;}
  const initial=object(d.initialApprovalFacts);
  const facts=snap.policy.workOrderStage==='before_assessment'&&d.initialApprovalFacts!==undefined?Object.fromEntries(Object.entries(initial).filter(([k,v])=>CONDITION_FIELDS.includes(k as ConditionField)&&['string','number','boolean'].includes(typeof v)&&v!=='')) as Partial<Record<ConditionField,string|number|boolean>>:recordFacts(d);
  return approvalRequirement(snap.policy.workOrder,facts)==='not_required'?null:snap.policy.workOrderStage;

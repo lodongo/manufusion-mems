@@ -1,10 +1,11 @@
-export type PmPersonnelPolicy={version:number;roleFilter:boolean;roleCodes:string[];skillMatching:boolean;skillTarget:number};
+export type PmPersonnelPolicy={version:number;roleFilter:boolean;roleCodes:string[];skillMatching:boolean;skillTarget:number;disciplineRoles?:Record<string,string[]>};
 export const defaultPmPersonnelPolicy:PmPersonnelPolicy={version:0,roleFilter:false,roleCodes:[],skillMatching:true,skillTarget:100};
 export function skillMatch(required:string[],actual:string[]){const need=[...new Set(required)],have=new Set(actual),missing=need.filter(x=>!have.has(x));return {required:need.length,covered:need.length-missing.length,missing,match:need.length?100*(need.length-missing.length)/need.length:100};}
 export function roleEligible(p:PmPersonnelPolicy,positions:string[]){return !p.roleFilter||positions.some(x=>p.roleCodes.includes(x));}
 export function validatePolicy(raw:unknown,allowed:string[],version:number):PmPersonnelPolicy{
  const p=raw as PmPersonnelPolicy;if(!p||typeof p.roleFilter!=='boolean'||typeof p.skillMatching!=='boolean'||!Array.isArray(p.roleCodes)||p.roleCodes.some(x=>typeof x!=='string'||!allowed.includes(x))||!Number.isInteger(p.skillTarget)||p.skillTarget<0||p.skillTarget>100||p.roleFilter&&!p.roleCodes.length)throw Error('Select eligible active execution roles and a skills target from 0 to 100%.');
- return {version,roleFilter:p.roleFilter,roleCodes:[...new Set(p.roleCodes)],skillMatching:p.skillMatching,skillTarget:p.skillTarget};
+ const disciplineRoles:Record<string,string[]>={};if(p.disciplineRoles!==undefined){if(!p.disciplineRoles||typeof p.disciplineRoles!=='object'||Array.isArray(p.disciplineRoles)||Object.keys(p.disciplineRoles).length>100)throw Error('Invalid discipline role mapping');for(const [code,roles] of Object.entries(p.disciplineRoles)){if(!/^[A-Za-z0-9_-]{1,100}$/.test(code)||!Array.isArray(roles)||roles.some(r=>typeof r!=='string'||!allowed.includes(r)))throw Error('Select active execution roles for each discipline');disciplineRoles[code]=[...new Set(roles)];}}
+ return {version,roleFilter:p.roleFilter,roleCodes:[...new Set(p.roleCodes)],skillMatching:p.skillMatching,skillTarget:p.skillTarget,...(p.disciplineRoles!==undefined?{disciplineRoles}:{})};
 }
 export function selectionWarnings(ids:string[],people:{id:string;roleEligible:boolean;available:boolean|null;conflict:boolean;remainingTargetHours:number|null;name:string}[],hours:number){
  const warnings:string[]=[],blockers:string[]=[];

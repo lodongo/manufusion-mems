@@ -2593,6 +2593,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if(['closed','cancelled'].includes(str(wo.data.status)))for(const k of ['reconcile','assess','reviewAssessment','plan','execute','safety','close'])permissions[k]=false;
         if(str(wo.data.status)!=='planning'||['approved','pending'].includes(str(object(wo.data.assessmentReview).status))||Object.keys(object(wo.data.taskPlanning)).length)permissions.assess=false;
         if(object(wo.data.assessmentReview).status==='approved'||wo.data.assessmentDraft)permissions.reviewAssessment=false;
+        if(wo.data.source==='preventive_maintenance'&&object(wo.data.pmPlanningScope).source==='published_catalogue'){permissions.assess=false;permissions.reviewAssessment=false;}
         const approvalStage=configuredOrderApprovalStage(wo.data);
         permissions.approveOrderStage=false;
         if(approvalStage&&stageReached(wo.data,approvalStage)&&stageApprovalPending(wo.data,approvalStage)){
@@ -2759,7 +2760,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(localDate(new Date(start),cycle.timeZone)<str(o.scheduledStart)||localDate(new Date(end-1),cycle.timeZone)>str(o.scheduledEnd)||str(o.dueAt)&&Date.parse(str(o.dueAt))!==start)throw new HttpError(409,'Proposal falls outside occurrence due boundaries.');
             if(action==='pm_adopt_proposal'){
                 if(b.pmPersonnelVerified!==true||b.competenciesConfirmed!==true||b.toolsReady!==true)throw new HttpError(400,'Verify proposed team, skills and tool availability before adoption.');
-                if(v.verifiedAt)throw new HttpError(409,'Personnel already verified; use the work order to revise allocation.');
+                if(v.verifiedAt&&b.revise!==true)throw new HttpError(409,'Personnel already verified; choose change allocation to revise.');
                 const result=await resourceAction({...ctx,body:{...b,personnel:texts(b.personnel),pmProposedStart:new Date(start).toISOString(),includeOutsideGroup:false,pmWarningsAcknowledged:false,note:requiredText(b.note,'Allocation evidence',10)}},wo,'allocate');
                 await syncOrderAfter(ctx,wo.id,action);return result;
             }
@@ -2772,6 +2773,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             return windowSave({...ctx,body:{action:'save_window',equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:[{woCode:wo.id,taskId:tid}],date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours,manualOffsets:{[wo.id+'_'+tid]:0},pmAvailabilityId:a.id,pmConfirmedState:str(o.requiredMachineState),pmAvailabilityReason:str(a.data.reference)}});
         }
         const wo = await order(ctx, b.code);
+        if(action==='reassess'&&wo.data.source==='preventive_maintenance'&&object(wo.data.pmPlanningScope).source==='published_catalogue')throw new HttpError(409,'Catalogue PM scope is locked; use planning risk and resource controls.');
         if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be modified.');
         if(object(wo.data.earlyClosureRequest).at&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','lock_schedule','review_risk','submit_cost','confirm_readiness','reassess','return_to_planning'].includes(action))throw new HttpError(409,'Work order is pending early closure. Resource and scope changes are locked.');
         if(wo.data.source==='preventive_maintenance'&&b.taskId&&terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(b.taskId)]).status)&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))throw new HttpError(409,'Final task resource configuration is immutable.');
