@@ -13,7 +13,7 @@ export async function pmDashboard(ctx:OrgContext){
  const policy=await pmPolicy(ctx),c=await pmGenerationContext(ctx.orgId),scope=await scopeOf(ctx),root='organizations/'+ctx.orgId,now=Date.now(),week=weeklyWindow(c.today,c.firstDay,c.maturityDays,'').start,last=addDays(week,-7);
  const [expectations,windows,active]=await Promise.all([listDocs(root+'/maintenance_pm_expectations'),listDocs(root+'/maintenance_windows'),getDoc(activeWorkGroupPath(ctx.orgId))]);
  const groupRows=arr(active?.data.groups),windowMap=new Map(windows.map(w=>[w.id,w.data])),orderMap=new Map(c.orders.map(w=>[w.id,w.data])),seen=new Set<string>(),facts:Fact[]=[];
- const candidates=[...c.batches.filter(b=>b.data.status!=='withdrawn'),...expectations.map(e=>({...e,data:{...e.data,status:'expected'}}))];
+ const candidates:{id:string;data:Obj}[]=[...c.batches.filter(b=>b.data.status!=='withdrawn'),...expectations.map(e=>({id:e.id,data:{...e.data,status:'expected'} as Obj}))];
  for(const b of candidates){
   const d=b.data,wk=str(d.weekStart),path=texts(d.path);if(![week,last].includes(wk)||!canAt(ctx,'MNT.view',path,scope)||policy.rules.dashboard.restricted&&!canAt(ctx,'MNT.PM.dashboard',path,scope))continue;
   for(const o of arr(d.occurrences)){
