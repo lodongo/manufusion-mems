@@ -336,7 +336,7 @@ export const preventiveMaintenanceRoutes={
  let next:Policy=prior;
  check(()=>{if(resumeOn)civilDate(resumeOn);if(anchor)civilDate(anchor);next=transition(prior,action,nowIso(),current.today,reason,{resumeOn,anchor,counter,mode:mode as 'continue'|'freeze'|'restart',frozenAnchor});});
  const changes=affected.map(d=>({id:d.id,before:effectiveSchedule(d,policies,current.today),after:effectiveSchedule(d,[...policies.filter(p=>scopeKey(p)!==scopeKey(selected)),next],current.today)}));
- if(action==='activate'&&taskId&&changes.every(c=>c.before.status==='active'))throw new HttpError(409,'This schedule is already active. No duplicate activation was recorded.');
+ if(action==='activate'&&(changes.every(c=>c.before.status==='active')||prior.state==='active'&&prior.activatedAt&&affected.every(d=>str(prior.activatedAt)>=d.createdAt)))throw new HttpError(409,'This schedule is already active. No duplicate activation was recorded.');
  if(b.action==='lifecycle_preview')return {affected:affected.length,changes:changes.slice(0,100),truncated:changes.length>100};
  await pmAuthorize(ctx,'lifecycle',location.path,true);
  if(!await commitChecked([{path,data:next,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:path+'/versions/'+String(next.version),data:{before:prior,after:next,at:nowIso(),by:ctx.uid,operation:action,affected:affected.length},precondition:{exists:false}}]))throw new HttpError(409,'Hierarchy changed. Reload.');

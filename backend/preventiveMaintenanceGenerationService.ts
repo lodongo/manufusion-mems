@@ -29,7 +29,8 @@ export function pmCandidate(c:Context,d:Context['schedules'][number],week:string
  const advanced=base.anchorMode!=='calendar'||base.triggerMode!=='calendar';
  if(advanced){
   if(e.anchor>w.end)return {...base,occurrences:[],blocker:'',eligible:false};
-  if(week!==c.next)return {...base,occurrences:[],blocker:'Advanced recurrence is evaluated against the next weekly cycle only',eligible:false};
+  if(week!==c.next&&week!==c.current)return {...base,occurrences:[],blocker:'Advanced recurrence is evaluated for current or next maintenance week only',eligible:false};
+  if(week===c.current&&c.batches.some(b=>b.data.scheduleId===d.id&&str(b.data.weekStart)>week&&b.data.status!=='withdrawn'))return {...base,occurrences:[],blocker:'A later batch already exists for this advanced schedule; reconcile it before current-week catch-up',eligible:false};
   const prior=c.batches.filter(b=>b.data.scheduleId===d.id&&str(b.data.weekStart)<week&&b.data.status!=='withdrawn').sort((a,b)=>str(b.data.weekStart).localeCompare(str(a.data.weekStart)));
   const latest=prior[0],last=Array.isArray(latest?.data.occurrences)?latest.data.occurrences.filter(isObj)[0]:undefined;
   let due=e.anchor;
@@ -57,7 +58,8 @@ export function pmCandidate(c:Context,d:Context['schedules'][number],week:string
   return {...base,occurrences:[{id:occurrenceId(d.id,key),dueDate:date,dueAt:null,localTime:null,scheduledStart:w.start,scheduledEnd:w.end,originalDueDate:calendarDue||date,metricEvidence:values}],blocker:'',eligible:c.today>=w.maturesOn};
  }
  if(s.frequencyUnit==='operating_hour'){
-  if(week!==c.next)return {...base,occurrences:[],blocker:'Counter thresholds are evaluated for the next weekly cycle only',eligible:false};
+  if(week!==c.next&&week!==c.current)return {...base,occurrences:[],blocker:'Counter thresholds are evaluated for current or next maintenance week only',eligible:false};
+  if(week===c.current&&c.batches.some(b=>b.data.scheduleId===d.id&&str(b.data.weekStart)>week&&b.data.status!=='withdrawn'))return {...base,occurrences:[],blocker:'A later meter batch already exists; reconcile it before current-week catch-up',eligible:false};
   const meter=c.meters.get(base.equipmentId),baseline=e.resetCounter??d.data.meterBaseline;
   if(typeof baseline!=='number'||!meter||typeof meter.total!=='number'||!str(meter.readAt))return {...base,occurrences:[],blocker:'Configure an operating-hour meter and explicit baseline',eligible:false};
   const prior=c.batches.filter(b=>b.data.scheduleId===d.id&&str(b.data.weekStart)<week&&b.data.status!=='withdrawn').sort((a,b)=>str(b.data.weekStart).localeCompare(str(a.data.weekStart)));
