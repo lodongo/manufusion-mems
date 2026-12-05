@@ -52,6 +52,8 @@ jobs:
         run: node --import tsx --test backend/maintenanceReliabilityCore.test.ts backend/maintenanceCostCore.test.ts backend/maintenanceResourceLeveling.test.ts backend/maintenanceTimesheetCore.test.ts backend/maintenanceStandardHistory.test.ts backend/maintenanceTimeCore.test.ts backend/maintenanceCapacity.test.ts backend/maintenanceAnalytics.test.ts backend/maintenanceApprovalFlow.test.ts backend/maintenanceGovernancePolicy.test.ts backend/maintenanceCleanupAuthorization.test.ts tests/independent/maintenance-gate-access.test.mjs
       - name: Preventive maintenance calendar and hierarchy regression tests
         run: node --import tsx --test backend/preventiveMaintenanceCore.test.ts backend/preventiveMaintenanceLifecycle.test.ts backend/preventiveMaintenanceGeneration.test.ts backend/preventiveMaintenanceCallCore.test.ts backend/maintenancePmPersonnelCore.test.ts backend/maintenancePmRotaCore.test.ts backend/maintenancePmExecutionCore.test.ts backend/preventiveMaintenanceCarryCore.test.ts backend/maintenancePmWindowCore.test.ts backend/preventiveMaintenanceConsolidation.test.ts
+      - name: PM database-fixture calling acceptance
+        run: node --import tsx --test tests/independent/preventive-maintenance-calling.test.mjs
       - name: Shared approval-engine regression tests
         run: npm run test:governance
       - name: SKU bulk containment and optional packaging regression tests
