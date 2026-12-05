@@ -93,9 +93,15 @@ export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automa
  if(authorize)await authorize();
  const batches=c.batches,orders=c.orders,expectations=await listDocs(root(orgId)+'/maintenance_pm_expectations'),expectedIds=new Set(expectations.map(d=>d.id));
  const existing=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>d.id)),existingSchedules=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>str(d.data.scheduleId)));
- let created=0,skipped=0,blocked=0,carried=0,expected=0,complete=true;
- for(const d of c.schedules){
+ // Durable scan cursor for automatic staging/observation. A crash before checkpointing
+ // replays idempotent writes; a completed pass resets for new or changed schedules.
+ const cursorPath=root(orgId)+'/maintenance_pm_generation_progress/'+week+'_'+mode;
+ const prior=mode==='manual'?null:await getDoc(cursorPath);
+ let last=str(prior?.data.cursor),created=0,skipped=0,blocked=0,carried=0,expected=0,complete=true;
+ const candidates=mode==='manual'?c.schedules:[...c.schedules].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0).filter(d=>d.id>last);
+ for(const d of candidates){
   if(Date.now()>deadline-2000){complete=false;break;}
+  last=d.id;
   const regular=pmCandidate(c,d,week);if(existingSchedules.has(d.id)){skipped++;continue;}
   const p=regular.occurrences.length||mode==='observe'?regular:pmCarryCandidate(c,d,week,batches,orders)||regular;if(existing.has(p.id)){skipped++;continue;}
   if(p.blocker){if(p.blocker!=='Schedule or equipment hierarchy not active')blocked++;continue;}if(!p.eligible)continue;
@@ -108,6 +114,7 @@ export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automa
   const old=batches.find(b=>b.id===p.id&&b.data.status==='withdrawn');
   if(await writeDoc(root(orgId)+'/maintenance_pm_batches/'+p.id,{...p,status:'staged',stagedAt:nowIso(),stagedBy:actor,stagingMode:mode,...(old?{revision:Number(old.data.revision)||0}:{})},old?{updateTime:old.updateTime}:{exists:false})){created++;if('kind' in p&&p.kind==='carry_forward')carried++;}else skipped++;
  }
+ if(mode!=='manual'&&!await writeDoc(cursorPath,{cursor:complete?'':last,week,mode,complete,updatedAt:nowIso()}))throw Error('Could not checkpoint PM generation progress; retry safely');
  return {created,skipped,blocked,carried,expected,complete,week};
  });
 }
@@ -120,7 +127,7 @@ export async function sweepPmGeneration(deadline:number){
   try{
    const setup=await getDoc(root(id)+'/maintenance_pm_settings/default');if(!setup||!['automatic','manual'].includes(str(setup.data.calling)))continue;
    const c=await pmGenerationContext(id),w=weeklyWindow(c.next,c.firstDay,c.maturityDays,'');if(c.today<w.maturesOn)continue;
-   const r=await stagePmWeek(id,c.next,c.calling==='automatic'?'automatic':'observe','system:maintenance-pm',deadline);if(c.calling==='automatic'&&r.complete&&Date.now()<deadline-5000){const {callPmWeek}=await import('./preventiveMaintenanceCall');const called=await callPmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);result.called+=called.called;result.orders+=called.orders;result.blocked+=called.blocked;if(!called.complete){result.complete=false;resume=id;break;}}result.organizations++;result.created+=r.created;result.blocked+=r.blocked;if(!r.complete){result.complete=false;resume=id;break;}
+   const r=await stagePmWeek(id,c.next,c.calling==='automatic'?'automatic':'observe','system:maintenance-pm',deadline);if(c.calling==='automatic'&&r.complete&&Date.now()>=deadline-5000){result.complete=false;resume=id;break;}if(c.calling==='automatic'&&r.complete&&Date.now()<deadline-5000){const {callPmWeek}=await import('./preventiveMaintenanceCall');const called=await callPmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);result.called+=called.called;result.orders+=called.orders;result.blocked+=called.blocked;if(!called.complete){result.complete=false;resume=id;break;}}result.organizations++;result.created+=r.created;result.blocked+=r.blocked;if(!r.complete){result.complete=false;resume=id;break;}
   }catch(e){result.failed++;console.warn('PM generation staging failed',id,e);}
  }
  await writeDoc(statePath,{cursor:resume,lastCompletedAt:nowIso(),lastResult:result});
