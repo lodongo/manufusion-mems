@@ -1058,6 +1058,11 @@ function verifiedPmIntervals(wo:Doc,selected?:Set<string>):VerifiedInterval[]{
  return {id:wo.id+'_'+id,requiredState:str(o?.requiredMachineState),start:str(v.start),end:str(v.end)};
  });
 }
+async function confirmedPmInterval(ctx:OrgContext,id:unknown,equipmentId:string,state:string,start:number,end:number){
+ const a=await getDoc(root(ctx)+'/maintenance_pm_production_availability/'+identifier(id));
+ if(!a||a.data.status!=='confirmed'||a.data.equipmentId!==equipmentId||a.data.machineState!==state||!Number.isFinite(start)||!Number.isFinite(end)||end<=start||start<Date.parse(str(a.data.start))||end>Date.parse(str(a.data.end)))throw new HttpError(409,'Production availability has changed or does not cover this exact interval. Regenerate the proposal.');
+ return a;
+}
 async function windowSave(ctx: OrgContext) {
     const b = ctx.body,
         existing = b.windowId ? await currentWindow(ctx, b.windowId) : null;
@@ -1161,6 +1166,7 @@ async function windowSave(ctx: OrgContext) {
     const pmProblems=pmSlotProblems(pmTasks,schedule.tasks.map(t=>({id:t.id,start:Date.parse(start)+t.start*3600000,end:Date.parse(start)+t.finish*3600000})));
     if (b.action === 'preview_window') return { schedule:{...schedule,conflicts:[...schedule.conflicts,...capacity.blockers,...pmProblems]}, neededHours: needed, start, end,capacityWarnings:capacity.warnings,pmRequiredState:pmState };
     if(pmProblems.length)throw new HttpError(409,pmProblems.slice(0,8).join(' '));
+    const pmAvailability=b.pmAvailabilityId&&pmState?await confirmedPmInterval(ctx,b.pmAvailabilityId,equipmentId,pmState,Date.parse(start),Date.parse(end)):null;
     const pmAvailabilityReason=str(b.pmAvailabilityReason).trim();
     if(pmState&&(str(b.pmConfirmedState)!==pmState||pmAvailabilityReason.length<10||pmAvailabilityReason.length>500))throw new HttpError(409,'Confirm the required equipment state is available for the proposed window and record the production coordination reference (10–500 characters).');
     if (needed > durationHours + 1e-6)
@@ -1226,7 +1232,7 @@ async function windowSave(ctx: OrgContext) {
         scheduledAt: nowIso(),
         capacityWarnings:capacity.warnings,
         manualOffsets:offsets,
-        ...(pmState?{pmAvailabilityConfirmation:{state:pmState,reason:pmAvailabilityReason,at:nowIso(),by:ctx.uid,windowStart:start,windowEnd:end}}:{}),
+        ...(pmState?{pmAvailabilityConfirmation:{state:pmState,reason:pmAvailabilityReason,at:nowIso(),by:ctx.uid,windowStart:start,windowEnd:end,...(pmAvailability?{availabilityId:pmAvailability.id}:{})}}:{}),
         capacityOverride:capacity.warnings.length?{by:ctx.uid,at:nowIso(),reason:overrideReason,warnings:capacity.warnings}:null,
         updatedAt: nowIso(),
         history: history(ctx, existing?.data || {}, revision === 1 ? 'Window scheduled' : 'Window revised (revision ' + revision + ')', str(b.reason)),
@@ -1895,6 +1901,23 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be reopened or modified.');
     const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
     const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
+    if(action==='pm_handover'||action==='pm_ack_handover'){
+        if(!task||!pmOccurrence||terminalTask(wo.data.source,e.status)||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an unfinished PM task.');
+        if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+        const tid=str(task.id),ids=texts(object(object(object(wo.data.taskPlanning)[tid]).allocation).personnel),all=object(wo.data.pmHandovers),prior=rows(all[tid]),last=prior.at(-1),at=nowIso();
+        if(!ids.includes(ctx.uid))throw new HttpError(403,'Only assigned personnel may hand over or acknowledge this task.');
+        let entry:Obj;
+        if(action==='pm_ack_handover'){
+            if(!last||last.kind!=='handover'||last.to!==ctx.uid)throw new HttpError(409,'No pending handover addressed to you.');
+            entry={kind:'acknowledgement',handoverAt:last.at,at,by:ctx.uid,byName:name(ctx)};
+        }else{
+            if(e.status==='in_progress')throw new HttpError(409,'Stop physical work safely and record the block before handing over.');
+            if(last?.kind==='handover')throw new HttpError(409,'The previous handover is awaiting acknowledgement.');
+            const to=str(b.to);if(to===ctx.uid||!ids.includes(to)||b.stopConfirmed!==true)throw new HttpError(400,'Choose another assigned employee and confirm physical work is safely stopped.');
+            entry={kind:'handover',to,at,by:ctx.uid,byName:name(ctx),note:requiredText(b.note,'Outstanding work and handover details',10).slice(0,1000),safety:requiredText(b.safetyNote,'Current equipment and safety state',10).slice(0,1000)};
+        }
+        await saveWo(ctx,wo,{pmHandovers:{...all,[tid]:[...prior,entry]}},'pm.'+action,tid);return {ok:true};
+    }
     if(action==='pm_close_unexecuted'){
         if(!task||!pmOccurrence)throw new HttpError(400,'Select a called PM task.');
         await authority(ctx,wo,'MNT.WO.close');
@@ -1902,7 +1925,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         const tid=str(task.id),reason=str(b.note).trim(),plan=object(object(wo.data.taskPlanning)[tid]);
         const [issues,links,reservations,times,requirements]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings'),listDocs(root(ctx)+'/procurement_requirements')]);
         const actualRecords=issues.some(x=>x.data.workOrderId===wo.id&&x.data.taskId===tid)||times.some(x=>x.data.woCode===wo.id&&x.data.taskId===tid)||!!e.feedback||!!e.physicalFinishedAt;
-        const resourceCommitments=rows(task.spares).length>0||rows(task.services).length>0||!!str(object(task.externalResource).type)||rows(task.toolRequirements).length>0||Object.keys(object(plan.resourceBookings)).length>0||Object.values(plan).some(x=>!!str(object(x).requirementId)||!!str(object(x).poId))||links.some(x=>x.data.woCode===wo.id&&x.data.status==='active'&&(str(x.data.taskId)===tid||!str(x.data.taskId)))||reservations.some(x=>x.data.woCode===wo.id&&(str(x.data.taskId)===tid||!str(x.data.taskId))&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||requirements.some(x=>{const s=object(x.data.maintenanceSource);return s.woCode===wo.id&&(s.taskId===tid||!s.taskId);});
+        const resourceCommitments=rows(task.spares).length>0||rows(task.services).length>0||!!str(object(task.externalResource).type)||rows(task.toolRequirements).length>0||Object.keys(object(plan.resourceBookings)).length>0||Object.values(plan).some(x=>!!str(object(x).requirementId)||!!str(object(x).poId))||links.some(x=>x.data.woCode===wo.id&&x.data.status==='active'&&(str(x.data.taskId)===tid||!str(x.data.taskId)))||reservations.some(x=>x.data.workOrderId===wo.id&&(str(x.data.taskId)===tid||!str(x.data.taskId))&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||requirements.some(x=>{const s=object(x.data.maintenanceSource);return s.woCode===wo.id&&(s.taskId===tid||!s.taskId);});
         try{validateUnexecuted({started:!!e.startedAt,status:str(e.status),reason,resourceCommitments,actualRecords,confirmed:b.noWorkConfirmed===true});}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Cannot close unexecuted task');}
         const windowId=str(object(wo.data.taskWindows)[tid])||str(wo.data.windowId),w=windowId?await getDoc(root(ctx)+'/maintenance_windows/'+identifier(windowId)):null;
         if(!w||!['scheduled','authorized','in_progress','completed'].includes(str(w.data.status))||!rows(w.data.tasks).some(s=>s.woCode===wo.id&&s.taskId===tid))throw new HttpError(409,'The task must belong to an existing scheduled maintenance window.');
@@ -2042,8 +2065,9 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             if (!texts(e.performers).includes(ctx.uid) && !bypass(ctx, 'mnt.task.execution_team')) throw new HttpError(403, 'The task execution team must confirm actual usage.');
             return reconcileTask(ctx, wo, task, e, true);
         }
-        if (terminalTask(wo.data.source,e.status)) throw new HttpError(409, 'Final task history is immutable.');
+        if (terminalTask(wo.data.source,e.status)) throw new HttpError(409, 'Completed task history is immutable.');
         if (action === 'start_task') {
+            if(pmOccurrence&&object(w.data.pmAvailabilityConfirmation).availabilityId)await confirmedPmInterval(ctx,object(w.data.pmAvailabilityConfirmation).availabilityId,str(wo.data.unitId),str(pmOccurrence.requiredMachineState),Date.parse(str(w.data.start)),Date.parse(str(w.data.end)));
             if(pmOccurrence){try{verifyMachineState(str(pmOccurrence.requiredMachineState),str(b.pmActualMachineState),pmException.status==='open');}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Equipment state not verified');}}
             if(str(task.registryTaskId)){
                 const current=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),task);
@@ -2658,10 +2682,33 @@ export async function maintenanceOperations(ctx: OrgContext) {
             ].includes(action)
         )
             {const result=await windowAction(ctx,action);if(action!=='preview_window'&&action!=='save_window'&&b.windowId){const w=await getDoc(root(ctx)+'/maintenance_windows/'+str(b.windowId));for(const id of texts(w?.data.workOrderIds))await syncOrderAfter(ctx,id,'window.'+action);}return result;}
+        if(action==='pm_adopt_proposal'||action==='pm_book_proposal'){
+            const wo=await order(ctx,b.code),task=tasksOf(wo).find(t=>t.id===str(b.taskId)),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===str(b.taskId));
+            if(wo.data.source!=='preventive_maintenance'||!task||!o||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an active assessed PM task.');
+            const tid=str(task.id),p=object(object(wo.data.taskPlanning)[tid]),e=object(object(wo.data.taskExecution)[tid]),v=object(object(p.allocation).pmVerification);
+            if(e.startedAt||e.status||str(object(wo.data.taskWindows)[tid]))throw new HttpError(409,'This task is already scheduled or has execution history.');
+            const start=Date.parse(str(b.start)),end=start+Number(task.hours)*3600000;
+            if(start<Date.now()||!Number.isFinite(start)||!Number.isFinite(end)||end<=start)throw new HttpError(409,'Choose a future proposed interval.');
+            const a=await confirmedPmInterval(ctx,b.availabilityId,str(wo.data.unitId),str(o.requiredMachineState),start,end),cycle=await getMaintenanceCycle(ctx);
+            if(localDate(new Date(start),cycle.timeZone)<str(o.scheduledStart)||localDate(new Date(end-1),cycle.timeZone)>str(o.scheduledEnd)||str(o.dueAt)&&Date.parse(str(o.dueAt))!==start)throw new HttpError(409,'Proposal falls outside occurrence due boundaries.');
+            if(action==='pm_adopt_proposal'){
+                if(b.pmPersonnelVerified!==true||b.competenciesConfirmed!==true||b.toolsReady!==true)throw new HttpError(400,'Verify proposed team, skills and tool availability before adoption.');
+                if(v.verifiedAt)throw new HttpError(409,'Personnel already verified; use the work order to revise allocation.');
+                const result=await resourceAction({...ctx,body:{...b,personnel:texts(b.personnel),pmProposedStart:new Date(start).toISOString(),includeOutsideGroup:false,pmWarningsAcknowledged:false,note:requiredText(b.note,'Allocation evidence',10)}},wo,'allocate');
+                await syncOrderAfter(ctx,wo.id,action);return result;
+            }
+            if(wo.data.status!=='released'||str(v.start)!==new Date(start).toISOString()||str(v.end)!==new Date(end).toISOString())throw new HttpError(409,'Confirm full order readiness and verify the same personnel interval before booking.');
+            if(b.productionConfirmed!==true)throw new HttpError(400,'Confirm the documented production interval before booking.');
+            const durationHours=Math.ceil((end-start)/900000)/4;
+            await confirmedPmInterval(ctx,a.id,str(wo.data.unitId),str(o.requiredMachineState),start,start+durationHours*3600000);
+            const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(start)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
+            if(start%60000!==0)throw new HttpError(409,'Align the execution start to a whole minute.');
+            return windowSave({...ctx,body:{action:'save_window',equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:[{woCode:wo.id,taskId:tid}],date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours,manualOffsets:{[wo.id+'_'+tid]:0},pmAvailabilityId:a.id,pmConfirmedState:str(o.requiredMachineState),pmAvailabilityReason:str(a.data.reference)}});
+        }
         const wo = await order(ctx, b.code);
         if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be modified.');
         if(object(wo.data.earlyClosureRequest).at&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','lock_schedule','review_risk','submit_cost','confirm_readiness','reassess','return_to_planning'].includes(action))throw new HttpError(409,'Work order is pending early closure. Resource and scope changes are locked.');
-        if(b.taskId&&terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(b.taskId)]).status)&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))throw new HttpError(409,'Final task resource configuration is immutable.');
+        if(wo.data.source==='preventive_maintenance'&&b.taskId&&terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(b.taskId)]).status)&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))throw new HttpError(409,'Final task resource configuration is immutable.');
         let result;
         if(isRequestClosureOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);
         else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);

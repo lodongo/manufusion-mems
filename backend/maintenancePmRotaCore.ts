@@ -16,3 +16,10 @@ export function rotaAdjustments(week:string,rows:Record<string,string[]>,shifts:
  out.push({scope:'employee:'+uid,kind:'rota',start:date,end:date,status:'approved',shiftStart:s?.start||'00:00',shiftHours:s?.hours||0,rotaUnavailable:code==='LV'||code==='TR'});}
  }return out;
 }
+
+/** Repeat a published pattern; absences/training do not recur automatically. */
+export function repeatRota(rows:Record<string,string[]>,members:string[],rotation:boolean){
+ const order=['A','B','C','D'],out:Record<string,string[]>={};
+ for(const uid of members){const r=rows[uid]||[];out[uid]=Array.from({length:7},(_,i)=>{const c=r[i]||'';return order.includes(c)?rotation?order[(order.indexOf(c)+1)%4]:c:c==='OFF'?'OFF':'';});}
+ return out;
+}

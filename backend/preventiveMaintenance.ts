@@ -1,6 +1,6 @@
 import {proposePmWeek} from './maintenancePmPortfolio';
 import {occurrenceOutcome,carryForwardEligible,complianceSummary,type Outcome} from './maintenancePmExecutionCore';
-import {validateShiftDefinitions,rotaAdjustments} from './maintenancePmRotaCore';
+import {validateShiftDefinitions,rotaAdjustments,repeatRota} from './maintenancePmRotaCore';
 import {capacityContext} from './maintenanceCapacity';
 import {availability,overlap,covered,ruleAt} from './maintenanceCapacityCore';
 import {midnight} from './maintenanceAnalyticsCalendar';
@@ -160,6 +160,7 @@ export const preventiveMaintenanceRoutes={
  const ids=[...new Set(Object.values(members).flatMap(v=>Array.isArray(v)?v.filter(isObj).map(x=>str(x.uid)).filter(Boolean):[]))];
  const path=root(ctx)+'/maintenance_pm_rota/'+id+'_'+week,old=await getDoc(path);
  const response=(data:Obj)=>({...data,members:ids,week,firstDay:current.firstDay});
+ if(b.action==='repeat'){if(old?.data.status==='published')throw new HttpError(409,'Published rota is immutable.');if(week<=current.today)throw new HttpError(409,'Choose a future week.');const prior=await getDoc(root(ctx)+'/maintenance_pm_rota/'+id+'_'+addDays(week,-7));if(!prior||prior.data.status!=='published')throw new HttpError(409,'Publish the immediately preceding week before repeating its pattern.');const source=isObj(prior.data.rows)?prior.data.rows:{};const safeRows=Object.fromEntries(Object.entries(source).filter(([,v])=>Array.isArray(v)).map(([k,v])=>[k,(v as unknown[]).map(str)]));const rows=repeatRota(safeRows,ids,b.rotate===true);return response({version:Number(old?.data.version)||0,rows,shifts:prior.data.shifts||{},status:'draft'});}
  if(!['save','publish'].includes(str(b.action)))return response({version:Number(old?.data.version)||0,rows:isObj(old?.data.rows)?old.data.rows:{},shifts:isObj(old?.data.shifts)?old.data.shifts:{},status:str(old?.data.status)||'draft',publishedAt:str(old?.data.publishedAt)});
  return withLock(ctx.orgId,'maintenance_operations',async()=>{
  const prior=await getDoc(path);
