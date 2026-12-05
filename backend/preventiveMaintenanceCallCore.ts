@@ -18,7 +18,7 @@ export function groupingKey(b:Record<string,unknown>,mode:Consolidation,id:strin
 export function dedupKey(p:Record<string,unknown>,o:Occurrence){
  // Never substitute a different task, assembly, required state, expected result, date or revision.
  // Retry lineage remains independent of ordinary recurrence.
- return JSON.stringify([p.path,p.nodeId,p.discipline,p.activity,p.taskCode,p.releaseId,p.taskVersion,p.durationMinutes,p.machineState,p.endState,p.timeZone,o.dueDate,o.dueAt,o.scheduledStart,o.scheduledEnd,o.meterThreshold??null]);
+ return JSON.stringify([p.path,p.nodeId,p.discipline,p.activity,p.taskCode,p.releaseId,p.taskVersion,p.durationMinutes,p.machineState,p.pmActivityMode||'',p.endState,p.timeZone,o.dueDate,o.dueAt,o.scheduledStart,o.scheduledEnd,o.meterThreshold??null]);
 }
 export function chunk<T>(items:T[],size:number):T[][]{const out:T[][]=[];for(let i=0;i<items.length;i+=size)out.push(items.slice(i,i+size));return out;}
 
