@@ -1,4 +1,4 @@
-import { HttpError, fieldEq, getDoc, listDocs, nowIso, runQuery, str, writeDoc, updateFields, type Doc, type Fields } from './core';
+import { HttpError, isObj, fieldEq, getDoc, listDocs, nowIso, runQuery, str, writeDoc, updateFields, type Doc, type Fields } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
 import { record, orgUsers } from './org';

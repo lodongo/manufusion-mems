@@ -7,7 +7,7 @@ import {requiredPmState,verifiedPlan,pmSlotProblems,overlappingEquipmentWindow,t
 import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted} from './maintenancePmTaskOutcome';
 import {verifyMachineState,validateMachineException} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
-import {selectionWarnings} from './maintenancePmPersonnelCore';
+import {selectionWarnings,rolesCovered} from './maintenancePmPersonnelCore';
 import {capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
 import {levelResources} from './maintenanceResourceLeveling';
 import {getMaintenanceCycle,validateCycleDates,localDate,validateStartDateMove,startDateMoves} from './maintenanceCycle';
@@ -278,7 +278,7 @@ function directHeadcount(task:Obj):number {
 async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
     const items: Obj[] = [],
         problems: string[] = [];
-    const chosen = tasksOf(wo).filter((t) => (!selected || selected.has(str(t.id)))&&!terminalTask(wo.data.source==='preventive_maintenance'?wo.data.source:'ordinary',wo.data.source==='preventive_maintenance'?object(object(wo.data.taskExecution)[str(t.id)]).status:''));
+    const chosen = tasksOf(wo).filter((t) => (!selected || selected.has(str(t.id)))&&(wo.data.source!=='preventive_maintenance'||!terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)));
     const links = new Map(
         (await listDocs(`${root(ctx)}/mnt_supply_links`)).filter((l) => l.data.woCode === wo.id && l.data.status === 'active').map((l) => [l.id, l.data]),
     );
@@ -653,6 +653,8 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             if(!Number.isFinite(start)||!Number.isFinite(end)||hours<=0||hours>72)throw new HttpError(400,'Verify the selected personnel against a proposed activity interval before saving.');
             const recommendation=await personnelRecommendations(ctx,wo,task,start,end,b.includeOutsideGroup===true);
             const verification=selectionWarnings(ids,recommendation.people,hours);
+            const directRoles=new Map<string,number>();for(const r of (Array.isArray(task.subtaskRoles)?rows(task.subtaskRoles.flat()):rows(task.internalRoleRequirements))){const code=str(r.roleCode);if(code)directRoles.set(code,Math.max(directRoles.get(code)||0,Number(r.persons)||0));}for(const r of overheadRoles)directRoles.set(r.roleCode,(directRoles.get(r.roleCode)||0)+r.persons);
+            if(!rolesCovered(recommendation.people.filter(p=>ids.includes(p.id)),[...directRoles].map(([code,count])=>({code,count}))))throw new HttpError(409,'The selected team does not cover each assessed role with distinct qualified employees.');
             if(verification.blockers.length)throw new HttpError(409,verification.blockers.join('; '));
             if(b.pmPersonnelVerified!==true)throw new HttpError(400,'Verify the selected personnel before saving.');
             if(verification.warnings.length&&b.pmWarningsAcknowledged!==true)throw new HttpError(409,verification.warnings.join('; ')+' — acknowledge or choose another team.');
@@ -1099,7 +1101,8 @@ async function windowSave(ctx: OrgContext) {
         await authority(ctx, wo, 'MNT.WO.schedule', groupGateRole(ctx.workGroupPolicy,'MNT.WINDOW.LOCK',recordPath(wo))!==null?'MNT.WINDOW.LOCK':'MNT.WO.PLAN');
         if (str(wo.data.unitId) !== equipmentId) throw new HttpError(400, `${id} is on other equipment (${str(wo.data.unitCode)}).`);
         const inThis = !!existing && texts(existing.data.workOrderIds).includes(id);
-        if (!(str(wo.data.status) === 'released' || (inThis && str(wo.data.status) === 'scheduled')))
+        const pmSplit=wo.data.source==='preventive_maintenance'&&['scheduled','in_progress'].includes(str(wo.data.status))&&!existing&&rows(b.tasks).some(t=>t.woCode===wo.id)&&rows(b.tasks).filter(t=>t.woCode===wo.id).every(t=>!str(object(wo.data.taskWindows)[str(t.taskId)])&&!terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.taskId)]).status)&&!object(object(wo.data.taskExecution)[str(t.taskId)]).startedAt);
+        if (!(str(wo.data.status) === 'released' || pmSplit || (inThis && str(wo.data.status) === 'scheduled')))
             throw new HttpError(409, `${id}: the planner must confirm readiness on the work order first.`);
         if(object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Work order is pending early closure.');
         await requireStageApproval(ctx,wo,'before_assessment');
@@ -1848,7 +1851,7 @@ async function finalizeSafetyClosure(ctx:OrgContext,wo:Doc){
             );
         const services = tasksOf(wo).reduce(
             (n, t) =>
-                n +
+                skippedPmTask(wo.data.source,object(executions[str(t.id)]).status)?n:n +
                 rows(t.services).reduce(
                     (sum, s) => sum + Number(object(object(object(wo.data.taskPlanning)[str(t.id)])[str(s.id)]).cost || 0),
                     0,
@@ -2722,7 +2725,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 const result=await resourceAction({...ctx,body:{...b,personnel:texts(b.personnel),pmProposedStart:new Date(start).toISOString(),includeOutsideGroup:false,pmWarningsAcknowledged:false,note:requiredText(b.note,'Allocation evidence',10)}},wo,'allocate');
                 await syncOrderAfter(ctx,wo.id,action);return result;
             }
-            if(wo.data.status!=='released'||str(v.start)!==new Date(start).toISOString()||str(v.end)!==new Date(end).toISOString())throw new HttpError(409,'Confirm full order readiness and verify the same personnel interval before booking.');
+            if(!['released','scheduled','in_progress'].includes(str(wo.data.status))||str(v.start)!==new Date(start).toISOString()||str(v.end)!==new Date(end).toISOString())throw new HttpError(409,'Confirm full order readiness and verify the same personnel interval before booking.');
             if(b.productionConfirmed!==true)throw new HttpError(400,'Confirm the documented production interval before booking.');
             const durationHours=Math.ceil((end-start)/900000)/4;
             await confirmedPmInterval(ctx,a.id,str(wo.data.unitId),str(o.requiredMachineState),start,start+durationHours*3600000);

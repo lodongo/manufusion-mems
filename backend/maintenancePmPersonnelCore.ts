@@ -32,15 +32,40 @@ export function unwindowedPmBookings(orders:{id:string;data:Record<string,unknow
 }
 
 type Candidate={id:string;positions:string[];missing:string[];roleEligible:boolean;available:boolean|null;conflict:boolean;remainingTargetHours:number|null;skillTargetMet:boolean;inWorkGroup:boolean};
-export function suggestTeam(people:Candidate[],required:string[],headcount:number,roles:{code:string;count:number}[],hours:number){
- if(!Number.isInteger(headcount)||headcount<1||headcount>50)return {ids:[],reason:'Invalid or missing assessed headcount'};
+export type RoleCount={code:string;count:number};
+/** Distinct employees must cover role slots. One multiskilled employee cannot fill two simultaneous roles. */
+export function rolesCovered(people:{id:string;positions:string[]}[],roles:RoleCount[]){
+ const slots=roles.flatMap(r=>Array.from({length:Math.max(0,Math.min(50,Math.floor(r.count)))},()=>r.code));
+ if(slots.length>people.length)return false;
+ slots.sort((a,b)=>people.filter(p=>p.positions.includes(a)).length-people.filter(p=>p.positions.includes(b)).length);
+ const assigned=new Map<string,number>();
+ function place(i:number,seen:Set<string>):boolean{
+  for(const p of people){if(!p.positions.includes(slots[i])||seen.has(p.id))continue;seen.add(p.id);const prior=assigned.get(p.id);if(prior===undefined||place(prior,seen)){assigned.set(p.id,i);return true;}}
+  return false;
+ }
+ return slots.every((_,i)=>place(i,new Set()));
+}
+export function suggestTeam(people:Candidate[],required:string[],headcount:number,roles:RoleCount[],hours:number){
+ if(!Number.isInteger(headcount)||headcount<1||headcount>50||roles.some(r=>!Number.isInteger(r.count)||r.count<0)||roles.reduce((n,r)=>n+r.count,0)>headcount)return {ids:[],reason:'Invalid or missing assessed headcount'};
  const eligible=people.filter(p=>p.roleEligible&&p.available===true&&!p.conflict&&p.remainingTargetHours!==null);
- const picked:Candidate[]=[],remaining=new Set(required);
- const choose=(list:Candidate[])=>list.sort((a,b)=>Number((b.remainingTargetHours||0)>=hours)-Number((a.remainingTargetHours||0)>=hours)||[...remaining].filter(k=>!b.missing.includes(k)).length-[...remaining].filter(k=>!a.missing.includes(k)).length||Number(b.skillTargetMet)-Number(a.skillTargetMet)||Number(b.inWorkGroup)-Number(a.inWorkGroup)||(b.remainingTargetHours||0)-(a.remainingTargetHours||0)||a.id.localeCompare(b.id))[0];
+ const sort=(a:Candidate,b:Candidate,remaining:Set<string>)=>Number((b.remainingTargetHours||0)>=hours)-Number((a.remainingTargetHours||0)>=hours)||[...remaining].filter(k=>!b.missing.includes(k)).length-[...remaining].filter(k=>!a.missing.includes(k)).length||Number(b.skillTargetMet)-Number(a.skillTargetMet)||Number(b.inWorkGroup)-Number(a.inWorkGroup)||(b.remainingTargetHours||0)-(a.remainingTargetHours||0)||a.id.localeCompare(b.id);
+ const picked:Candidate[]=[],remaining=new Set(required),choose=(list:Candidate[])=>list.sort((a,b)=>sort(a,b,remaining))[0];
  const add=(p:Candidate)=>{picked.push(p);for(const k of remaining)if(!p.missing.includes(k))remaining.delete(k);};
+ let failed=false;
  for(const r of [...roles].sort((a,b)=>eligible.filter(p=>p.positions.includes(a.code)).length-eligible.filter(p=>p.positions.includes(b.code)).length||a.code.localeCompare(b.code))){
- for(let i=0;i<r.count;i++){const p=choose(eligible.filter(p=>!picked.includes(p)&&p.positions.includes(r.code)));if(!p)return {ids:[],reason:'No complete role-matched team at this time'};add(p);}}
- while(picked.length<headcount){const p=choose(eligible.filter(p=>!picked.includes(p)));if(!p)return {ids:[],reason:'Insufficient available eligible personnel'};add(p);}
- if(picked.length>headcount||remaining.size)return {ids:[],reason:'No complete team found with all assessed skills; review manually or try another slot'};
- return {ids:picked.map(p=>p.id),reason:'Suggested team; verify before saving'};
+ for(let i=0;i<r.count;i++){const p=choose(eligible.filter(p=>!picked.includes(p)&&p.positions.includes(r.code)));if(!p){failed=true;break;}add(p);}if(failed)break;}
+ while(!failed&&picked.length<headcount){const p=choose(eligible.filter(p=>!picked.includes(p)));if(!p){failed=true;break;}add(p);}
+ const valid=(team:Candidate[])=>team.length===headcount&&rolesCovered(team,roles)&&required.every(k=>team.some(p=>!p.missing.includes(k)));
+ if(!failed&&valid(picked))return {ids:picked.map(p=>p.id),reason:'Suggested team; verify before saving'};
+ // Bounded alternate-team search only if the greedy pass failed.
+ const pool=[...eligible].sort((a,b)=>sort(a,b,new Set(required))),team:Candidate[]=[];let visits=0,answer:Candidate[]|null=null;
+ function search(at:number):boolean{
+  if(++visits>1500)return false;
+  if(team.length===headcount){if(valid(team)){answer=[...team];return true;}return false;}
+  if(pool.length-at<headcount-team.length)return false;
+  for(let i=at;i<=pool.length-(headcount-team.length)&&visits<=1500;i++){team.push(pool[i]);if(search(i+1))return true;team.pop();}
+  return false;
+ }
+ search(0);const result=answer as Candidate[]|null;
+ return result?{ids:result.map(p=>p.id),reason:'Alternative role- and skill-matched team; verify before saving'}:{ids:[],reason:'No complete team found in bounded search; review manually or try another slot'};
 }
