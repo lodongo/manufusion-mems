@@ -395,7 +395,7 @@ export const preventiveMaintenanceRoutes={
  if(!await commitChecked([{path:schedules(ctx)+'/'+id,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:schedules(ctx)+'/'+id+'/versions/'+String(data.version),data:{before:old?.data||{},after:data,at:nowIso(),by:ctx.uid},precondition:{exists:false}}]))throw new HttpError(409,'Schedule changed or not saved');
  await record(ctx,edit?'definition.edit':'draft.create',id,edit?'PM schedule definition revised; existing work history unchanged.':'PM schedule draft; no work order generated.');return {id,...data};
  });
- if(b.action==='tasks'){const loc=await permitted(str(b.nodeId),'MNT.view'),catalogue=await adoptedGenericTasks(ctx,loc.siteId);return {releaseId:catalogue.releaseId,items:catalogue.items};}
+ if(b.action==='tasks'){const loc=await permitted(str(b.nodeId),'MNT.view'),catalogue=await adoptedGenericTasks(ctx,loc.siteId);return {releaseId:catalogue.releaseId,items:catalogue.items,catalogue:catalogue.catalogue};}
  const list=[];for(const n of nodes.filter(x=>x.data.status!=='inactive'&&['work_center','assembly','subassembly','sub_assembly'].includes(str(x.data.level)))){const path=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',path,s))list.push({id:n.id,label:path.map(p=>{const v=nodes.find(x=>x.id===p);return str(v?.data.name)||str(v?.data.code)||p;}).join(' / '),hierarchy:path.map(p=>{const v=nodes.find(x=>x.id===p);return {id:p,label:str(v?.data.name)||str(v?.data.code)||p,code:str(v?.data.code),level:str(v?.data.level)};})});}
  const visible=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const keys=new Set(visible.flatMap(d=>scopesFor(asSchedule(d)).map(scopeKey)));
