@@ -733,7 +733,7 @@ export const finOpsRoutes = {
 export { activePositions, cents };
 
 
-function isClosedTask(wo:Doc,taskId:string){return objs(wo.data.taskExecution&&typeof wo.data.taskExecution==='object'?Object.values(wo.data.taskExecution):[]).some(t=>t.taskId===taskId&&t.status==='completed');}
+function isClosedTask(wo:Doc,taskId:string){const e=isObj(wo.data.taskExecution)&&isObj(wo.data.taskExecution[taskId])?wo.data.taskExecution[taskId]:{};if(wo.data.source==='preventive_maintenance'&&['completed','partial','not_executed'].includes(str(e.status)))return true;return objs(wo.data.taskExecution&&typeof wo.data.taskExecution==='object'?Object.values(wo.data.taskExecution):[]).some(t=>t.taskId===taskId&&t.status==='completed');}
 
 /** Return against the original task issue. Uses the existing finance posting and material journal. */
 export async function postMaintenanceReturn(ctx:OrgContext,issue:Doc,line:Obj,qty:number,key:string){

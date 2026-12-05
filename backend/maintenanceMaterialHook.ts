@@ -38,7 +38,7 @@ async function link(ctx: OrgContext, candidateId: string, materialId: string, de
     const wo = await getDoc(`${root(ctx.orgId)}/work_orders/${str(c.data.woCode)}`);
     const task = wo && rows(wo.data.assessmentTasks).find((t) => str(t.id) === str(c.data.taskId));
     const spare = task && rows(task.spares).find((s) => str(s.id) === str(c.data.spareId));
-    const open = !!wo && !!spare && !['closed', 'cancelled'].includes(str(wo.data.status)) && Number(wo.data.assessmentTasksVersion) === Number(c.data.assessmentVersion);
+    const open = !!wo && !!spare && !['closed', 'cancelled'].includes(str(wo.data.status)) && !(wo.data.source==='preventive_maintenance'&&['completed','partial','not_executed'].includes(str(object(object(wo.data.taskExecution)[str(c.data.taskId)]).status)))&& Number(wo.data.assessmentTasksVersion) === Number(c.data.assessmentVersion);
     const at = nowIso();
     if (decision === 'rejected') {
         const writes: Write[] = [{ path: cPath, fields: { ...c.data, status: 'material_rejected', decidedAt: at }, updateTime: c.updateTime }];

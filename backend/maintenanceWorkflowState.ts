@@ -1,5 +1,5 @@
 /** Operational state derived from facts; coarse transaction flags remain internal authorization gates. */
-import {terminalTask} from './maintenancePmTaskOutcome';
+import {terminalTask,skippedPmTask} from './maintenancePmTaskOutcome';
 import {str,type Obj} from './core';
 import {object,rows,texts,isRequestClosureOrder} from './maintenanceDomain';
 import {reviewAssessmentPrerequisites} from './maintenanceAssessmentReview';
@@ -59,7 +59,7 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
   if(stageApprovalPending(d,'before_execution'))return make('WO145');
   return make('WO150');
  }
- const pending=tasks.filter(t=>object(exec[str(t.id)]).status!=='completed');
+ const pending=tasks.filter(t=>!terminalTask(d.source,object(exec[str(t.id)]).status));
  if(retrospective&&pending.length)return make('WO200','Work feedback recorded on the original request; safety sign-off required');
  if(pending.length){
   if(pending.some(t=>object(exec[str(t.id)]).status==='in_progress'))return make('WO160');
@@ -73,7 +73,7 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
  if(tasks.some(t=>object(exec[str(t.id)]).reconciled!==true))return make('WO180');
  if(f.openIncident)return make('WO190');
  if(f.closureResource)return make(f.closureResource.code,f.closureResource.reason);
- if(tasks.some(t=>rows(t.services).some(s=>!rows(object(object(exec[str(t.id)]).feedback).services).some(v=>v.id===s.id&&v.accepted===true)||!str(object(object(object(d.serviceReports)[str(t.id)])[str(s.id)]).path))))return make('WO185','Complete service feedback and attach reports');
+ if(tasks.some(t=>!skippedPmTask(d.source,object(exec[str(t.id)]).status)&&rows(t.services).some(s=>!rows(object(object(exec[str(t.id)]).feedback).services).some(v=>v.id===s.id&&v.accepted===true)||!str(object(object(object(d.serviceReports)[str(t.id)])[str(s.id)]).path))))return make('WO185','Complete service feedback and attach reports');
  if(!object(d.closureFeedback).at&&!retrospective)return make('WO175');
  if(object(d.closureFeedback).rcaRequired===true&&!object(d.closureRca).at)return make('WO205','Published linked RCA required');
  if(!object(d.safetySignoff).at)return make('WO200');

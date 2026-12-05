@@ -278,7 +278,7 @@ function directHeadcount(task:Obj):number {
 async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
     const items: Obj[] = [],
         problems: string[] = [];
-    const chosen = tasksOf(wo).filter((t) => !selected || selected.has(str(t.id)));
+    const chosen = tasksOf(wo).filter((t) => (!selected || selected.has(str(t.id)))&&!terminalTask(wo.data.source==='preventive_maintenance'?wo.data.source:'ordinary',wo.data.source==='preventive_maintenance'?object(object(wo.data.taskExecution)[str(t.id)]).status:''));
     const links = new Map(
         (await listDocs(`${root(ctx)}/mnt_supply_links`)).filter((l) => l.data.woCode === wo.id && l.data.status === 'active').map((l) => [l.id, l.data]),
     );
@@ -1118,7 +1118,7 @@ async function windowSave(ctx: OrgContext) {
         if (!wos.some((wo) => tasksOf(wo).some((t) => `${wo.id}_${str(t.id)}` === key))) throw new HttpError(400, 'Choose tasks of the selected work orders.');
     for (const wo of wos)
         for (const t of tasksOf(wo)) {
-            if (object(object(wo.data.taskExecution)[str(t.id)]).startedAt) continue;
+            if (object(object(wo.data.taskExecution)[str(t.id)]).startedAt||wo.data.source==='preventive_maintenance'&&terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)) continue;
             // A work order with chosen tasks contributes only those; one without contributes all its tasks.
             const picksHere = [...chosen].some((k) => k.startsWith(wo.id + '_'));
             if (picksHere && !chosen.has(`${wo.id}_${str(t.id)}`)) continue;
@@ -1655,6 +1655,11 @@ async function ensureClosureResources(ctx:OrgContext,wo:Doc){
     }
     for(const task of tasksOf(wo)){
         const e=object(executions[str(task.id)]),plan=object(planning[str(task.id)]),reports=object(object(wo.data.serviceReports)[str(task.id)]);
+        if(skippedPmTask(wo.data.source,e.status)&&e.reconciliationMode==='unused_resources_released'){
+            const check=await earlyClosureCommitments(ctx,wo,str(task.id));
+            if(check.blocked.length||check.uncommitted.length||check.associated.length||check.owned.some(r=>!['cancelled','rejected'].includes(str(r.data.status)))||check.cancellableRequisitions.length||(await listDocs(root(ctx)+'/inventory_reservations')).some(r=>r.data.workOrderId===wo.id&&r.data.taskId===task.id&&(Number(r.data.qty)>0||Number(r.data.issued)>0)))throw new HttpError(409,'Resolve remaining resource commitments on the unexecuted PM task.');
+            continue;
+        }
         for(const spare of rows(task.spares)){
             const p=object(plan[str(spare.id)]),req=str(p.requirementId);
             if(req&&!links.some(l=>l.data.requirementId===req)){
@@ -1688,17 +1693,19 @@ export function closurePurchaseState(po:Obj,exclusive:boolean){
     if(['open','sent'].includes(status))return 'procurement';
     return 'blocked';
 }
-async function earlyClosureCommitments(ctx:OrgContext,wo:Doc){
+async function earlyClosureCommitments(ctx:OrgContext,wo:Doc,taskId?:string){
     const [requirements,links,orders,requisitions]=await Promise.all([listDocs(root(ctx)+'/procurement_requirements'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/procurement_orders'),listDocs(root(ctx)+'/procurement_requisitions')]);
-    const associated=links.filter(x=>x.data.woCode===wo.id&&x.data.status==='active');
-    const owned=requirements.filter(x=>x.data.source==='maintenance'&&object(x.data.maintenanceSource).woCode===wo.id&&!links.some(l=>l.data.requirementId===x.id&&l.data.status==='active'&&l.data.woCode!==wo.id));
+    const matchesTask=(x:Obj)=>!taskId||str(x.taskId)===taskId;
+    const associated=links.filter(x=>x.data.woCode===wo.id&&x.data.status==='active'&&matchesTask(x.data));
+    const sources=requirements.filter(x=>x.data.source==='maintenance'&&object(x.data.maintenanceSource).woCode===wo.id&&matchesTask(object(x.data.maintenanceSource)));
+    const owned=sources.filter(x=>!links.some(l=>l.data.requirementId===x.id&&l.data.status==='active'&&(l.data.woCode!==wo.id||!matchesTask(l.data))));
     const ownIds=new Set(owned.map(x=>x.id));
-    const plan=object(wo.data.taskPlanning),items=Object.values(plan).flatMap(v=>Object.values(object(v))).map(object);
-    const ids=new Set([...requirements.filter(x=>x.data.source==='maintenance'&&object(x.data.maintenanceSource).woCode===wo.id).map(x=>x.id),...associated.map(x=>str(x.data.requirementId)),...items.map(x=>str(x.requirementId))].filter(Boolean));
+    const plan=object(wo.data.taskPlanning),items=(taskId?[object(plan[taskId])]:Object.values(plan)).flatMap(v=>Object.values(object(v))).map(object);
+    const ids=new Set([...sources.map(x=>x.id),...associated.map(x=>str(x.data.requirementId)),...items.map(x=>str(x.requirementId))].filter(Boolean));
     const poIds=new Set(items.map(x=>str(x.poId)).filter(Boolean));
     const reqMap=new Map(requisitions.map(r=>[r.id,str(r.data.requirementId)]));
     const refs=(p:Doc)=>[str(p.data.requirementId),...texts(p.data.requirementIds),...rows(p.data.lines).map(l=>str(l.requirementId)||reqMap.get(str(l.requisitionId))||'')].filter(Boolean);
-    const matched=orders.filter(p=>poIds.has(p.id)||refs(p).some(id=>ids.has(id))||rows(p.data.lines).some(l=>l.workOrderId===wo.id||l.woCode===wo.id));
+    const matched=orders.filter(p=>poIds.has(p.id)||refs(p).some(id=>ids.has(id))||rows(p.data.lines).some(l=>(l.workOrderId===wo.id||l.woCode===wo.id)&&(!taskId||!str(l.taskId)||str(l.taskId)===taskId)));
     const classify=(p:Doc)=>closurePurchaseState(p.data,refs(p).length>0&&refs(p).every(id=>ownIds.has(id))&&rows(p.data.lines).every(l=>ownIds.has(str(l.requirementId)||reqMap.get(str(l.requisitionId))||'')));
     const uncommitted=matched.filter(p=>classify(p)==='uncommitted');
     const procurement=matched.filter(p=>classify(p)==='procurement');
@@ -1708,7 +1715,7 @@ async function earlyClosureCommitments(ctx:OrgContext,wo:Doc){
     const heldIds=new Set(active.flatMap(refs));
     const heldReqs=new Set(active.flatMap(p=>rows(p.data.lines).map(l=>str(l.requisitionId))));
     const cancellableRequisitions=requisitions.filter(r=>ownIds.has(str(r.data.requirementId))&&!heldIds.has(str(r.data.requirementId))&&!heldReqs.has(r.id)&&str(r.data.status)!=='cancelled');
-    return {owned,associated,blocked,procurement,hard,uncommitted,cancellableRequisitions,heldIds};
+    return {owned,associated,blocked,procurement,hard,uncommitted,cancellableRequisitions,heldIds,unownedIds:[...ids].filter(id=>!ownIds.has(id)),missingPoIds:[...poIds].filter(id=>!orders.some(o=>o.id===id))};
 }
 function closureProcurementWrites(ctx:OrgContext,check:Awaited<ReturnType<typeof earlyClosureCommitments>>,reason:string,at:string):Write[]{
     const writes:Write[]=[];
@@ -1922,19 +1929,37 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         if(!task||!pmOccurrence)throw new HttpError(400,'Select a called PM task.');
         await authority(ctx,wo,'MNT.WO.close');
         if(!['scheduled','in_progress'].includes(str(wo.data.status))||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at||object(wo.data.closureFeedback).at)throw new HttpError(409,'Use the standard closure workflow for this order state.');
-        const tid=str(task.id),reason=str(b.note).trim(),plan=object(object(wo.data.taskPlanning)[tid]);
-        const [issues,links,reservations,times,requirements]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings'),listDocs(root(ctx)+'/procurement_requirements')]);
-        const actualRecords=issues.some(x=>x.data.workOrderId===wo.id&&x.data.taskId===tid)||times.some(x=>x.data.woCode===wo.id&&x.data.taskId===tid)||!!e.feedback||!!e.physicalFinishedAt;
-        const resourceCommitments=rows(task.spares).length>0||rows(task.services).length>0||!!str(object(task.externalResource).type)||rows(task.toolRequirements).length>0||Object.keys(object(plan.resourceBookings)).length>0||Object.values(plan).some(x=>!!str(object(x).requirementId)||!!str(object(x).poId))||links.some(x=>x.data.woCode===wo.id&&x.data.status==='active'&&(str(x.data.taskId)===tid||!str(x.data.taskId)))||reservations.some(x=>x.data.workOrderId===wo.id&&(str(x.data.taskId)===tid||!str(x.data.taskId))&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||requirements.some(x=>{const s=object(x.data.maintenanceSource);return s.woCode===wo.id&&(s.taskId===tid||!s.taskId);});
+        return withLock(ctx.orgId,'maintenance_po_commitment',()=>withLock(ctx.orgId,'inventory_movements',async()=>{
+        const tid=str(task.id),reason=str(b.note).trim();
+        const [issues,links,reservations,times,requirements,check]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings'),listDocs(root(ctx)+'/procurement_requirements'),earlyClosureCommitments(ctx,wo,tid)]);
+        const actualRecords=issues.some(x=>x.data.workOrderId===wo.id&&x.data.taskId===tid)||times.some(x=>x.data.woCode===wo.id&&x.data.taskId===tid)||!!e.feedback||!!e.physicalFinishedAt||!!Object.keys(object(object(wo.data.serviceReports)[tid])).length;
+        const scopedReservations=reservations.filter(x=>x.data.workOrderId===wo.id&&x.data.taskId===tid);
+        const ambiguous=links.some(x=>x.data.woCode===wo.id&&x.data.status==='active'&&!str(x.data.taskId))||reservations.some(x=>x.data.workOrderId===wo.id&&!str(x.data.taskId)&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||requirements.some(x=>{const s=object(x.data.maintenanceSource);return s.woCode===wo.id&&!str(s.taskId)&&!['cancelled','rejected'].includes(str(x.data.status));});
+        if(check.blocked.length)throw new HttpError(409,'Committed, shared or received purchase orders prevent this task closure: '+check.blocked.join(', ')+'. Resolve through Procurement first.');
+        const resourceCommitments=ambiguous||check.unownedIds.length>0||check.missingPoIds.length>0||scopedReservations.some(x=>Number(x.data.issued)>0);
         try{validateUnexecuted({started:!!e.startedAt,status:str(e.status),reason,resourceCommitments,actualRecords,confirmed:b.noWorkConfirmed===true});}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Cannot close unexecuted task');}
         const windowId=str(object(wo.data.taskWindows)[tid])||str(wo.data.windowId),w=windowId?await getDoc(root(ctx)+'/maintenance_windows/'+identifier(windowId)):null;
         if(!w||!['scheduled','authorized','in_progress','completed'].includes(str(w.data.status))||!rows(w.data.tasks).some(s=>s.woCode===wo.id&&s.taskId===tid))throw new HttpError(409,'The task must belong to an existing scheduled maintenance window.');
-        const at=nowIso(),entry={...pmException,status:'closed_unexecuted',reason,closedAt:at,closedBy:ctx.uid,closedByName:name(ctx)},next={...executions,[tid]:{...e,status:'not_executed',feedback:{actualHours:0,actualMinutes:0,workPerformed:'No work performed',followUp:reason},outcomeReason:reason,outcomeAt:at,outcomeBy:ctx.uid,reconciled:true,reconciliationMode:'no_resources_or_work',consumption:[],windowId}};
+        const at=nowIso(),entry={...pmException,status:'closed_unexecuted',reason,closedAt:at,closedBy:ctx.uid,closedByName:name(ctx)},writes=closureProcurementWrites(ctx,check,'Task '+tid+': '+reason,at);
+        for(const link of check.associated)writes.push({path:root(ctx)+'/mnt_supply_links/'+link.id,fields:{status:'released',releasedAt:at,releasedBy:ctx.uid},mask:['status','releasedAt','releasedBy'],updateTime:link.updateTime});
+        for(const r of scopedReservations.filter(r=>Number(r.data.qty)>0)){
+            await maintenancePermission(ctx,'INV.issue',await nodePath(ctx.orgId,str(r.data.warehouseId)));
+            await verifyMaintenanceStockLedger(ctx.orgId,str(r.data.warehouseId),str(r.data.materialId));
+            const version=(Number(r.data.version)||0)+1;
+            writes.push({path:root(ctx)+'/inventory_reservations/'+r.id,fields:{...r.data,qty:0,status:'released',version,at},updateTime:r.updateTime},{path:root(ctx)+'/material_journal/MR_'+r.id+'_'+version,fields:{...r.data,type:'MAINTENANCE_RESERVATION_RELEASE',status:'posted',reconciled:true,balancesDelta:{reservedStock:-Number(r.data.qty)},postedAt:at,postedBy:ctx.uid},exists:false});
+        }
+        const next={...executions,[tid]:{...e,status:'not_executed',feedback:{actualHours:0,actualMinutes:0,workPerformed:'No work performed',followUp:reason},outcomeReason:reason,outcomeAt:at,outcomeBy:ctx.uid,reconciled:true,reconciliationMode:'unused_resources_released',resourceClosure:{at,by:ctx.uid,cancelledOrderIds:check.uncommitted.map(x=>x.id),releasedReservationIds:scopedReservations.filter(r=>Number(r.data.qty)>0).map(r=>r.id)},consumption:[],windowId}};
         const complete=tasksOf(wo).every(t=>terminalTask(wo.data.source,object(next[str(t.id)]).status));
-        await saveWo(ctx,wo,{taskExecution:next,pmTaskExceptions:{...pmExceptions,[tid]:entry},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:tid,...entry}],status:complete?'completed':wo.data.status,...(complete?{completedAt:at,completedBy:ctx.uid}:{})},'pm.task_not_executed',tid+' · '+reason);
+        const patch={taskExecution:next,pmTaskExceptions:{...pmExceptions,[tid]:entry},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:tid,...entry}],status:complete?'completed':wo.data.status,...(complete?{completedAt:at,completedBy:ctx.uid}:{}),updatedAt:at,history:history(ctx,wo.data,'pm.task_not_executed',tid+' · '+reason)};
+        writes.push({path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime});
+        if(writes.length>430)throw new HttpError(409,'Too many linked transactions; reconcile resources manually.');
+        await commit(writes);
+        await event(ctx,'pm.task_not_executed',wo.id,tid+' · '+reason);
         const current=await getDoc(root(ctx)+'/maintenance_windows/'+w.id);
         if(current){const members=await Promise.all(rows(current.data.tasks).map(async s=>{const order=await internalOrder(ctx,s.woCode);return terminalTask(order.data.source,object(object(order.data.taskExecution)[str(s.taskId)]).status)||order.data.status==='closed'&&order.data.closureMode==='early';}));if(members.every(Boolean))await commit([{path:root(ctx)+'/maintenance_windows/'+current.id,fields:{status:'completed',executionCompletedAt:at},mask:['status','executionCompletedAt'],updateTime:current.updateTime}]);}
+        await syncOrderAfter(ctx,wo.id,'pm.task_not_executed');
         return {ok:true};
+        }));
     }
     if(action==='pm_report_machine_state'||action==='pm_resolve_machine_state'){
         if(!task||!pmOccurrence)throw new HttpError(400,'Select a called PM occurrence.');

@@ -139,7 +139,7 @@ export function closurePrerequisites(wo: Obj) {
         const e = object(execution[str(t.id)]);
         if (!terminalTask(wo.source,e.status)) throw new HttpError(409, `Finalize task: ${str(t.description)}.`);
         if (!skippedPmTask(wo.source,e.status))taskCompletion(t, object(e.feedback));
-        else if(rows(t.spares).length||rows(t.services).length||rows(t.toolRequirements).length||str(object(t.externalResource).type)||e.startedAt||e.reconciliationMode!=='no_resources_or_work')throw new HttpError(409,'Unexecuted task requires actual resource reconciliation.');
+        else if(e.startedAt||e.reconciliationMode==='unused_resources_released'&&!object(e.resourceClosure).at||e.reconciliationMode!=='unused_resources_released'&&(rows(t.spares).length||rows(t.services).length||rows(t.toolRequirements).length||str(object(t.externalResource).type)||e.reconciliationMode!=='no_resources_or_work'))throw new HttpError(409,'Unexecuted task requires actual resource reconciliation.');
         if (e.reconciled !== true) throw new HttpError(409, 'Reconcile actual spares and BOM for every task.');
     }
     if (!object(wo.safetySignoff).at) throw new HttpError(409, 'Safety sign-off is required.');
