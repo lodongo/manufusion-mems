@@ -3,7 +3,9 @@ import {closureThreshold,validateClosureFeedback,publishedClosureRca,isBreakdown
 import {assetUsable} from './maintenanceToolCatalogue';
 import {expectedDates,protectExpectedDates,expectedDatesLocked,expectedDateCompletionPatch} from './maintenanceExpectedDates';
 import {summarizeWorkOrderReview} from './maintenanceStatusReview';
-import {capacityForWindow,capacityContext,windowTeamAvailability} from './maintenanceCapacity';
+import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
+import {selectionWarnings} from './maintenancePmPersonnelCore';
+import {capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
 import {levelResources} from './maintenanceResourceLeveling';
 import {getMaintenanceCycle,validateCycleDates,localDate,validateStartDateMove,startDateMoves} from './maintenanceCycle';
 import {stateOf,transitionPatch,shortWorkOrderStatus,type FactSet} from './maintenanceWorkflowState';
@@ -283,6 +285,7 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
         for (const r of [...rows(t.spares), ...rows(t.services)]) reqIds.push(str(object(planning[str(r.id)]).requirementId));
     }
     const trace = await procurementTrace(ctx.orgId, reqIds);
+    const pmPolicy=wo.data.source==='preventive_maintenance'?await pmPersonnelPolicy(ctx.orgId):null;
     for (const t of chosen) {
         const planning = object(object(wo.data.taskPlanning)[str(t.id)]),
             allocation = object(planning.allocation);
@@ -291,6 +294,7 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
             allocation.competenciesConfirmed !== true
         )
             problems.push(`${str(t.description)}: allocate qualified personnel and confirm competencies.`);
+        if(pmPolicy){const v=object(allocation.pmVerification);if(!str(v.verifiedAt)||Number(v.policyVersion)!==pmPolicy.version||JSON.stringify(texts(v.personnel).sort())!==JSON.stringify(texts(allocation.personnel).sort()))problems.push(str(t.description)+': verify PM personnel against the current eligibility policy.');}
         const resourceState=resourceAvailability(wo.data,t,planning);
         if(!resourceState.tools)problems.push(str(t.description)+': confirm tools availability.');
         if(!resourceState.equipment)problems.push(str(t.description)+': confirm equipment availability.');
@@ -640,6 +644,17 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         const outside = requireOutsideGroupOptIn(ids, pool.people, b.includeOutsideGroup);
         const executionPool=await capacityContext(ctx);if(executionPool.active&&ids.some(id=>!executionPool.artisans.some(a=>a.id===id)))throw new HttpError(409,'All assigned employees must hold an active maintenance execution role.');
         for (const id of ids) identifier(id);
+        let pmVerification:Obj|null=null;
+        if(wo.data.source==='preventive_maintenance'){
+            const start=Date.parse(str(b.pmProposedStart)),hours=Number(task.hours),end=start+hours*3600000;
+            if(!Number.isFinite(start)||!Number.isFinite(end)||hours<=0||hours>72)throw new HttpError(400,'Verify the selected personnel against a proposed activity interval before saving.');
+            const recommendation=await personnelRecommendations(ctx,wo,task,start,end,b.includeOutsideGroup===true);
+            const verification=selectionWarnings(ids,recommendation.people,hours);
+            if(verification.blockers.length)throw new HttpError(409,verification.blockers.join('; '));
+            if(b.pmPersonnelVerified!==true)throw new HttpError(400,'Verify the selected personnel before saving.');
+            if(verification.warnings.length&&b.pmWarningsAcknowledged!==true)throw new HttpError(409,verification.warnings.join('; ')+' — acknowledge or choose another team.');
+            pmVerification={start:new Date(start).toISOString(),end:new Date(end).toISOString(),personnel:ids,policyVersion:recommendation.policy?.version||0,warnings:verification.warnings,verifiedBy:ctx.uid,verifiedAt:nowIso()};
+        }
         const coveredSkills = new Set<string>();
         for (const id of ids) {
             const employee = await getDoc(`users/${id}`);
@@ -667,6 +682,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                             outsideGroupOptIn: outside.length > 0,
                             toolsReady: b.toolsReady===true,
                             competenciesConfirmed: true,
+                            ...(pmVerification?{pmVerification}:{}),
                             notes: requiredText(b.note, 'Allocation evidence'),
                             by: ctx.uid,
                             at: nowIso(),

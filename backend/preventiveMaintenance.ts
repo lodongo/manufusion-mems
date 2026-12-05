@@ -1,3 +1,6 @@
+import {pmPersonnelPolicy,pmPersonnelPath} from './maintenancePmPersonnelPolicy';
+import {validatePolicy} from './maintenancePmPersonnelCore';
+import {activeWorkGroupPath} from './maintenanceWorkGroupPolicy';
 import {randomUUID,createHash} from 'node:crypto';
 import {getDoc,listDocs,writeDoc,HttpError,nowIso,str,isObj,type Obj} from './core';
 import {orgRoute,type OrgContext} from './guards';
@@ -28,6 +31,24 @@ async function config(ctx:OrgContext){const [d,cycle]=await Promise.all([getDoc(
 async function record(ctx:OrgContext,action:string,id:string,detail:string){await audit([{category:'maintenance',action:'mnt.pm.'+action,actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:id},details:detail}]);}
 function check(fn:()=>void){try{fn();}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid schedule');}}
 export const preventiveMaintenanceRoutes={
+ 'POST /api/org/mnt/pm/personnel-policy':[orgRoute('org.mnt.pm.personnel-policy','MNT.view',async ctx=>{
+ enabled(ctx);admin(ctx);
+ const active=await getDoc(activeWorkGroupPath(ctx.orgId)),tasks=isObj(active?.data.tasks)?active.data.tasks:{},alignment=isObj(active?.data.roleAlignment)?active.data.roleAlignment:{};
+ const strings=(x:unknown)=>Array.isArray(x)?x.map(str).filter(Boolean):[];
+ const titles=strings(tasks['MNT.TASK.FEEDBACK']).filter(t=>strings(tasks['MNT.WO.execute']).includes(t));
+ const eligible=new Set(titles.flatMap(t=>strings(alignment[t])));
+ const roles=(await listDocs(root(ctx)+'/positions')).filter(p=>eligible.has(p.id)&&p.data.status!=='inactive').map(p=>({code:p.id,label:str(p.data.title)||str(p.data.name)||p.id}));
+ const p=await pmPersonnelPolicy(ctx.orgId);
+ if(ctx.body.action!=='save')return {policy:p,roles};
+ return withLock(ctx.orgId,'maintenance_operations',async()=>{
+ const path=pmPersonnelPath(ctx.orgId),prior=await getDoc(path),version=Number(prior?.data.version)||0;if(Number(ctx.body.version)!==version)throw new HttpError(409,'Personnel policy changed. Reload.');
+ const reason=str(ctx.body.reason).trim();if(reason.length<10||reason.length>500)throw new HttpError(400,'Give a reason (10–500 characters)');
+ let next=p;check(()=>{next=validatePolicy(ctx.body.policy,roles.map(r=>r.code),version+1);});
+ if(!await writeDoc(path,{...next,updatedAt:nowIso(),updatedBy:ctx.uid,reason},prior?{updateTime:prior.updateTime}:{exists:false}))throw new HttpError(409,'Personnel policy changed. Reload.');
+ await record(ctx,'personnel_policy.saved','personnel',reason);return {policy:next,roles};
+ });
+ })],
+
  'POST /api/org/mnt/pm/generation':[orgRoute('org.mnt.pm.generation','MNT.view',async ctx=>{
  enabled(ctx);const c=await pmGenerationContext(ctx.orgId),b=ctx.body,week=str(b.week)||c.next,s=await scopeOf(ctx);
  check(()=>{civilDate(week);if(weeklyWindow(week,c.firstDay,c.maturityDays,'').start!==week)throw Error('Choose first day of maintenance week');if(Math.abs(+civilDate(week)-+civilDate(c.next))>366*86400000)throw Error('Choose a week within one year');});
