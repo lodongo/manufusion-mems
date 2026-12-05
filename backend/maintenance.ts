@@ -5,6 +5,7 @@ import {verifyCatalogueReferences,resolveGenericTaskScope,genericTaskForSite,tas
 import {maintenanceToolCatalogueRoutes} from './maintenanceToolCatalogue';
 import {assessmentSparePrice} from './maintenanceSparePrice';
 import {assessmentExecutionRoles,assessmentSkills} from './maintenanceAssessmentResources';
+import {validatePmTaskScope} from './preventiveMaintenanceCallCore';
 import {expectedDates,newExpectedDates,protectExpectedDates,expectedDatesLocked,editExpectedDates,expectedDateCompletionPatch,validateExpectedWindow,protectAssessmentSchedule} from './maintenanceExpectedDates';
 import {maintenanceAnalyticsRoutes} from './maintenanceAnalytics';
 import {maintenanceCostRoutes} from './maintenanceCost';
@@ -2266,6 +2267,7 @@ export const maintenanceRoutes = {
                 ...woOut({...doc,data:d}),
                 ...responsibilityFor(await responsibilityData(ctx,true),d,'wo'),workflowTransitions:objs(d.workflowTransitions),
                 description: str(d.description),
+                pmWindowName:str(d.pmWindowName),pmOccurrences:objs(d.pmOccurrences),pmBatchId:str(d.pmBatchId),
                 failureModeLabel: str(d.failureModeLabel),
                 maintenanceTypeCode: str(d.maintenanceTypeCode),
                 workTypeCode: str(d.workTypeCode),
@@ -2492,6 +2494,7 @@ export const maintenanceRoutes = {
                         if(JSON.stringify(next).length>240000)throw new HttpError(400,'Assessment draft is too large. Split the work scope.');
                         await done({...datePatch,assessmentDraft:next},'Assessment committed for planning handoff','mnt.wo.assessment_committed','Validated assessment snapshot, not authorization for execution');return {ok:true,committedAt:now};
                     }
+                    if(d.source==='preventive_maintenance'){try{validatePmTaskScope(objs(d.pmOccurrences).map(o=>({id:str(o.taskId)||str(o.id),taskCode:str(o.taskCode),releaseId:str(o.releaseId),version:Number(o.version)})),tasks);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'PM scope changed');}}
                     if(action==='submit_committed_assessment'){const current=commitmentMetrics(tasks,str(ctx.org.data.currencyCode));if(!isObj(commitRecord.metrics)||stableJson(current)!==stableJson(commitRecord.metrics)||str(commitRecord.expectedStart)!==expectedDates(d).expectedStart||str(commitRecord.expectedEnd)!==expectedDates(d).expectedEnd)throw new HttpError(409,'Assessment dates, resources or cost estimates changed. Reopen and recommit before submitting.');}
                     for(const t of tasks.filter(x=>x.templateStatus!=='existing')){
                         const id=`${doc.id}_${t.id}_v${version}`;
@@ -2503,6 +2506,7 @@ export const maintenanceRoutes = {
                     }
                     const draftAfterTasks={...object(d.assessmentDraft)};delete draftAfterTasks.tasks;delete draftAfterTasks.commit;
                     const remainingDraft=isObj(draftAfterTasks.header)?draftAfterTasks:null;
+                    
                     const completedAssessment={...d,assessmentDraft:remainingDraft,assessmentTasks:tasks as unknown as Plain,assessmentTasksVersion:version,assessmentTasksAt:now};
                     await done({assessmentDraft:remainingDraft,...expectedDateCompletionPatch(completedAssessment,now),assessmentTasks:tasks as unknown as Plain,taskStandardSnapshots:taskStandardSnapshots as unknown as Plain,tasks:assessmentTaskSummaries(tasks) as unknown as Plain,
                         spares:[],services:[],tools:'',assessmentTasksBy:ctx.uid,assessmentTasksAt:now,

@@ -10,6 +10,7 @@ import {weeklyWindow,validateFrequency,civilDate} from './preventiveMaintenanceC
 import {scopeKey,scopesFor,applies,effectiveSchedule,transition,type Schedule,type Policy,type Scope} from './preventiveMaintenanceLifecycle';
 import {withLock} from './finCore';
 import {pmGenerationContext,pmCandidate,stagePmWeek} from './preventiveMaintenanceGenerationService';
+import {callPmWeek} from './preventiveMaintenanceCall';
 import {normalizedShiftStarts} from './preventiveMaintenanceGeneration';
 
 const root=(ctx:OrgContext)=>'organizations/'+ctx.orgId;
@@ -30,12 +31,14 @@ export const preventiveMaintenanceRoutes={
  'POST /api/org/mnt/pm/generation':[orgRoute('org.mnt.pm.generation','MNT.view',async ctx=>{
  enabled(ctx);const c=await pmGenerationContext(ctx.orgId),b=ctx.body,week=str(b.week)||c.next,s=await scopeOf(ctx);
  check(()=>{civilDate(week);if(weeklyWindow(week,c.firstDay,c.maturityDays,'').start!==week)throw Error('Choose first day of maintenance week');if(Math.abs(+civilDate(week)-+civilDate(c.next))>366*86400000)throw Error('Choose a week within one year');});
+ if(b.action==='call'){admin(ctx);const r=await callPmWeek(ctx.orgId,week,'manual',ctx.uid);await record(ctx,'generation.call',week,JSON.stringify(r));return r;}
  if(b.action==='stage'){admin(ctx);const r=await stagePmWeek(ctx.orgId,week,'manual',ctx.uid);await record(ctx,'generation.stage',week,JSON.stringify(r));return r;}
  const visible=c.schedules.filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const stored=(await listDocs(root(ctx)+'/maintenance_pm_batches')).filter(d=>d.data.weekStart===week&&Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const byId=new Map(stored.map(d=>[d.id,d.data]));
- const rows=visible.map<Obj>(d=>{const p=pmCandidate(c,d,week);const old=byId.get(p.id);return old?{...old,id:p.id,eligible:false,blocker:p.blocker||'',status:'staged'}:{...p,status:'forecast'};}).filter(p=>p.blocker!=='Schedule or equipment hierarchy not active'||p.status==='staged').filter(p=>p.blocker||(Array.isArray(p.occurrences)&&p.occurrences.length));
- return {week,next:c.next,today:c.today,calling:c.calling,timeZone:c.zone,maturesOn:weeklyWindow(week,c.firstDay,c.maturityDays,'').maturesOn,editable:ctx.role==='org_super_admin',rows};
+ const rows=visible.map<Obj>(d=>{const p=pmCandidate(c,d,week);const old=byId.get(p.id);return old?{...old,id:p.id,eligible:false,blocker:p.blocker||'',status:str(old.status)||'staged'}:{...p,status:'forecast'};}).filter(p=>p.blocker!=='Schedule or equipment hierarchy not active'||p.status==='staged'||p.status==='called').filter(p=>p.blocker||(Array.isArray(p.occurrences)&&p.occurrences.length));
+ const windows=(await listDocs(root(ctx)+'/maintenance_pm_windows')).filter(d=>d.data.weekStart===week&&Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s)).map(d=>({id:d.id,title:str(d.data.title),equipmentName:str(d.data.equipmentName),weekStart:str(d.data.weekStart),weekEnd:str(d.data.weekEnd),workOrderIds:Array.isArray(d.data.workOrderIds)?d.data.workOrderIds.map(str).filter(id=>stored.some(b=>Array.isArray(b.data.workOrderIds)&&b.data.workOrderIds.includes(id))):[]}));
+ return {windows,week,next:c.next,today:c.today,calling:c.calling,timeZone:c.zone,maturesOn:weeklyWindow(week,c.firstDay,c.maturityDays,'').maturesOn,editable:ctx.role==='org_super_admin',rows};
  })],
  'POST /api/org/mnt/pm/rota':[orgRoute('org.mnt.pm.rota','ADM.workflows',async ctx=>{
  enabled(ctx);admin(ctx);const b=ctx.body,id=str(b.groupId),week=str(b.week);

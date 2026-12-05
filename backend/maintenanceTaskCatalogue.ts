@@ -60,9 +60,9 @@ async function readRevision(id:string){const d=await getDoc(revision(safeId(id))
 async function published(id?:string){const a=await getDoc(activePath),target=id||str(a?.data.releaseId);if(!target)return null;const d=await readRevision(target);if(d.data.state!=='published')throw new HttpError(409,'Catalogue release is not published.');return d;}
 async function index(id:string){const batches=await listDocs(revision(id)+'/batches');return batches.flatMap(b=>arr(b.data.index));}
 function publicHeader(d:Awaited<ReturnType<typeof readRevision>>){return {releaseId:d.id,catalogueVersion:d.data.catalogueVersion,title:d.data.title,categories:arr(d.data.categories),subcategories:arr(d.data.subcategories),families:arr(d.data.families),count:Number(d.data.expectedCount),state:d.data.state};}
-const orgRoot=(ctx:OrgContext)=>'organizations/'+ctx.orgId;
-const localTasks=(ctx:OrgContext)=>orgRoot(ctx)+'/task_catalogue_variants';
-const adoptionPath=(ctx:OrgContext,siteId='')=>orgRoot(ctx)+'/task_catalogue_adoption/'+(siteId||'organization');
+const orgRoot=(ctx:Pick<OrgContext,'orgId'>)=>'organizations/'+ctx.orgId;
+const localTasks=(ctx:Pick<OrgContext,'orgId'>)=>orgRoot(ctx)+'/task_catalogue_variants';
+const adoptionPath=(ctx:Pick<OrgContext,'orgId'>,siteId='')=>orgRoot(ctx)+'/task_catalogue_adoption/'+(siteId||'organization');
 function enabled(ctx:OrgContext){if(!isObj(ctx.org.data.modules)||ctx.org.data.modules.MNT!==true)throw new HttpError(403,'Maintenance Management is not enabled.');}
 async function authorizeAdoption(ctx:OrgContext,siteId:string){enabled(ctx);if(!siteId){if(ctx.role!=='org_super_admin'&&(!canAnywhere(ctx,'MNT.admin')||await scopeOf(ctx)!=='all'))throw new HttpError(403,'Organization-wide maintenance administration required.');return;}safeId(siteId);const site=await getDoc(orgRoot(ctx)+'/structure/'+siteId);if(!site||site.data.level!=='site'||site.data.status==='inactive')throw new HttpError(400,'Choose an active site.');if(!canAt(ctx,'MNT.admin',await nodePath(ctx.orgId,siteId),await scopeOf(ctx)))throw new HttpError(403,'Site maintenance administration required.');}
 export const adoptFilter=(items:Obj[],a:Obj|undefined)=>{if(!a||a.inherit===true)return items;const families=new Set(codes(a.familyCodes)),tasks=new Set(codes(a.taskCodes));return a.all===true?items:items.filter(t=>families.has(str(t.familyCode))||tasks.has(str(t.code)));};
@@ -117,7 +117,7 @@ export const taskCatalogueRoutes={
 
 // Missing or explicitly inherited scopes use their parent. An explicit empty
 // selection remains empty; a stale site revision never silently expands access.
-export async function resolveGenericTaskScope(ctx:OrgContext,siteId:string){
+export async function resolveGenericTaskScope(ctx:Pick<OrgContext,'orgId'>,siteId:string){
  const [o,s,active]=await Promise.all([getDoc(adoptionPath(ctx)),siteId?getDoc(adoptionPath(ctx,siteId)):Promise.resolve(null),published()]);
  const explicitOrg=o&&o.data.inherit!==true?o:null,explicitSite=s&&s.data.inherit!==true?s:null;
  const d=explicitOrg?await published(str(explicitOrg.data.releaseId)):active;
@@ -130,7 +130,7 @@ export async function resolveGenericTaskScope(ctx:OrgContext,siteId:string){
  return {releaseId:d.id,source:stale?'stale':explicitSite?'site':explicitOrg?'organization':'global',items,catalogue:{...publicHeader(d),count:items.length}};
 }
 export async function adoptedGenericTasks(ctx:OrgContext,siteId:string){return resolveGenericTaskScope(ctx,siteId);}
-export async function genericTaskForSite(ctx:OrgContext,siteId:string,releaseId:string,code:string){
+export async function genericTaskForSite(ctx:Pick<OrgContext,'orgId'>,siteId:string,releaseId:string,code:string){
  const d=await resolveGenericTaskScope(ctx,siteId);
  if(d.releaseId!==safeId(releaseId)||!d.items.some(t=>t.code===code))throw new HttpError(403,'Task is not available under this organization/site catalogue configuration.');
  const t=await getDoc(code.startsWith('ORG-TASK-')?localTasks(ctx)+'/'+safeId(code):revision(releaseId)+'/tasks/'+safeId(code));if(!t)throw new HttpError(404,'Generic task not found.');

@@ -40,7 +40,7 @@ export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automa
  });
 }
 export async function sweepPmGeneration(deadline:number){
- const result={organizations:0,created:0,blocked:0,failed:0,complete:true};
+ const result={organizations:0,created:0,called:0,orders:0,blocked:0,failed:0,complete:true};
  const statePath='system/maintenance_pm_generation_state',prior=await getDoc(statePath),cursor=str(prior?.data.cursor);let resume='';
  const orgs=(await listDocs('organizations')).filter(o=>isObj(o.data.modules)&&o.data.modules.MNT===true&&!['suspended','pending_approval','rejected'].includes(str(o.data.status))).map(o=>o.id).sort();
  for(const id of orgs.filter(id=>!cursor||id>=cursor)){
@@ -48,7 +48,7 @@ export async function sweepPmGeneration(deadline:number){
   try{
    const setup=await getDoc(root(id)+'/maintenance_pm_settings/default');if(setup?.data.calling!=='automatic')continue;
    const c=await pmGenerationContext(id),w=weeklyWindow(c.next,c.firstDay,c.maturityDays,'');if(c.today<w.maturesOn)continue;
-   const r=await stagePmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);result.organizations++;result.created+=r.created;result.blocked+=r.blocked;if(!r.complete){result.complete=false;resume=id;break;}
+   const r=await stagePmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);if(r.complete&&Date.now()<deadline-5000){const {callPmWeek}=await import('./preventiveMaintenanceCall');const called=await callPmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);result.called+=called.called;result.orders+=called.orders;result.blocked+=called.blocked;if(!called.complete){result.complete=false;resume=id;break;}}result.organizations++;result.created+=r.created;result.blocked+=r.blocked;if(!r.complete){result.complete=false;resume=id;break;}
   }catch(e){result.failed++;console.warn('PM generation staging failed',id,e);}
  }
  await writeDoc(statePath,{cursor:resume,lastCompletedAt:nowIso(),lastResult:result});
