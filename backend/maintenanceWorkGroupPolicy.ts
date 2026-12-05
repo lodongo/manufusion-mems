@@ -1,3 +1,4 @@
+import {PM_SECURITY_ACTIVITIES} from './maintenancePmActivityCatalog';
 import {getDoc,listDocs,isObj,str,nowIso,type Doc} from './core';
 import {CURRENT_MNT_ACTIVITIES as MNT_ACTIVITIES} from './maintenanceActivities';
 import {MAINTENANCE_GATES,currentMaintenanceMappings} from './maintenanceWorkflowConfig';
@@ -5,7 +6,7 @@ import {MAINTENANCE_GATES,currentMaintenanceMappings} from './maintenanceWorkflo
 export const WORK_GROUP_TITLES=['Maintenance Lead','Maintenance Planner','Maintenance Clerk','Maintenance Specialist','Maintenance Technician','Operator'] as const;
 const [L,P,C,S,T,O]=WORK_GROUP_TITLES;
 export const externalGates=new Set(['MNT.MAT.CREATE','MNT.SPARES.RESERVE','MNT.SHORTAGE.SOURCE','MNT.WO.COST','MNT.SAFETY.SIGNOFF']);
-export const externalPermissions=new Set(['MNT.admin','MNT.WO.costApprove','MNT.WO.safety','MNT.view','MNT.activities.view']);
+export const externalPermissions=new Set(['MNT.admin','MNT.WO.costApprove','MNT.WO.safety','MNT.view','MNT.activities.view',...PM_SECURITY_ACTIVITIES.map(a=>a.key)]);
 const sharedRequestRights=new Set(['MNT.WR.create','MNT.WR.edit','MNT.WR.cancel']);
 export const managedPermissions=new Set(MNT_ACTIVITIES.map(a=>a.key).filter(k=>!externalPermissions.has(k)&&!sharedRequestRights.has(k)));
 const managedGates=new Set(MAINTENANCE_GATES.filter(g=>g.status==='existing'&&!externalGates.has(g.code)&&g.mode!=='automated').map(g=>g.code));

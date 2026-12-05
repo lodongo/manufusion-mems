@@ -15,6 +15,8 @@ import {getMaintenanceCycle,validateCycleDates,localDate,validateStartDateMove,s
 import {stateOf,transitionPatch,shortWorkOrderStatus,type FactSet} from './maintenanceWorkflowState';
 import {responsibilityData,responsibilityFor,groupFields,approvalPreviewFor} from './maintenanceResponsibility';
 import { createHash } from 'node:crypto';
+import {pmRole} from './maintenancePmGovernance';
+import type {PmAction} from './maintenancePmActivityCatalog';
 import { bypass } from './testModeCore';
 import { stableJson,requireAt,PERMS } from './scopeGuard';
 import {equipmentTaskSafetySnapshot} from './safEquipment';
@@ -562,6 +564,7 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     throw new HttpError(400, 'Unknown planning action.');
 }
 async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
+    if(wo.data.source==='preventive_maintenance'&&action==='allocate')await pmRole(ctx,'allocation',recordPath(wo));
      await requireStageApproval(ctx,wo,'before_assessment');
      const settings=await getDoc(`${root(ctx)}/maintenance_workflow_settings/default`);
      const jobRole=configuredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',recordPath(wo),settings?.data.approverRoles);
@@ -1100,6 +1103,7 @@ async function windowSave(ctx: OrgContext) {
     for (const id of ids) {
         const wo = await order(ctx, id);
         await authority(ctx, wo, 'MNT.WO.schedule', groupGateRole(ctx.workGroupPolicy,'MNT.WINDOW.LOCK',recordPath(wo))!==null?'MNT.WINDOW.LOCK':'MNT.WO.PLAN');
+        if(wo.data.source==='preventive_maintenance')await pmRole(ctx,'booking',recordPath(wo));
         if (str(wo.data.unitId) !== equipmentId) throw new HttpError(400, `${id} is on other equipment (${str(wo.data.unitCode)}).`);
         const inThis = !!existing && texts(existing.data.workOrderIds).includes(id);
         const pmSplit=wo.data.source==='preventive_maintenance'&&['scheduled','in_progress'].includes(str(wo.data.status))&&!existing&&rows(b.tasks).some(t=>t.woCode===wo.id)&&rows(b.tasks).filter(t=>t.woCode===wo.id).every(t=>!str(object(wo.data.taskWindows)[str(t.taskId)])&&!terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.taskId)]).status)&&!object(object(wo.data.taskExecution)[str(t.taskId)]).startedAt);
@@ -1912,11 +1916,15 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be reopened or modified.');
     const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
     const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
+    if(wo.data.source==='preventive_maintenance'){
+      const keys:Record<string,PmAction>={pm_record_observation:'observation',pm_handover:'handover',pm_ack_handover:'handover',pm_report_machine_state:'exception_report',pm_resolve_machine_state:'exception_resolve',pm_close_unexecuted:'task_close',start_task:'execute',finish_task_execution:'execute',complete_task:'execute',block_task:'execute',pause_task:'execute',resume_task:'execute',reconcile_task:'reconcile'};
+      if(keys[action])await pmRole(ctx,keys[action],recordPath(wo));
+    }
     if(action==='pm_record_observation'){
         if(!task||!pmOccurrence)throw new HttpError(400,'Choose a called PM task.');
         if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
         const tid=str(task.id),ids=texts(object(object(object(wo.data.taskPlanning)[tid]).allocation).personnel);
-        if(!ids.includes(ctx.uid))throw new HttpError(403,'Only assigned personnel can submit observations.');
+        if(!ids.includes(ctx.uid)&&!bypass(ctx,'mnt.pm.observation.assignment'))throw new HttpError(403,'Only assigned personnel can submit observations.');
         const all=object(wo.data.pmObservations),prior=rows(all[tid]);
         let v:ReturnType<typeof normalizeObservation>;try{v=normalizeObservation({...b,photoDigest:str(b.photo)?createHash('sha256').update(str(b.photo)).digest('hex'):''},Date.now());if(observationReplay(prior.find(o=>o.mutationId===v.mutationId),v,ctx.uid))return {ok:true,reused:true};}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Invalid observation');}
         if(terminalTask(wo.data.source,e.status)||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Finalized task cannot receive new observations.');
@@ -1938,7 +1946,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         if(!task||!pmOccurrence||terminalTask(wo.data.source,e.status)||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an unfinished PM task.');
         if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
         const tid=str(task.id),ids=texts(object(object(object(wo.data.taskPlanning)[tid]).allocation).personnel),all=object(wo.data.pmHandovers),prior=rows(all[tid]),last=prior.at(-1),at=nowIso();
-        if(!ids.includes(ctx.uid))throw new HttpError(403,'Only assigned personnel may hand over or acknowledge this task.');
+        if(!ids.includes(ctx.uid)&&!bypass(ctx,'mnt.pm.handover.assignment'))throw new HttpError(403,'Only assigned personnel may hand over or acknowledge this task.');
         let entry:Obj;
         if(action==='pm_ack_handover'){
             if(!last||last.kind!=='handover'||last.to!==ctx.uid)throw new HttpError(409,'No pending handover addressed to you.');
@@ -1994,7 +2002,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         const allocation=object(object(object(wo.data.taskPlanning)[tid]).allocation);
         if(action==='pm_report_machine_state'){
             if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,tid))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
-            if(!texts(allocation.personnel).includes(ctx.uid)&&!texts(e.performers).includes(ctx.uid))throw new HttpError(403,'Only assigned personnel may report an execution exception.');
+            if(!texts(allocation.personnel).includes(ctx.uid)&&!texts(e.performers).includes(ctx.uid)&&!bypass(ctx,'mnt.pm.exception.assignment'))throw new HttpError(403,'Only assigned personnel may report an execution exception.');
             if(pmException.status==='open')throw new HttpError(409,'An equipment-state exception is already open for this occurrence.');
             try{validateMachineException(required,actual,reason);}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid equipment state');}
             if(e.status==='in_progress'&&b.stopConfirmed!==true)throw new HttpError(409,'Confirm physical work has stopped safely before reporting.');
@@ -2736,6 +2744,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if(action==='pm_adopt_proposal'||action==='pm_book_proposal'){
             const wo=await order(ctx,b.code),task=tasksOf(wo).find(t=>t.id===str(b.taskId)),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===str(b.taskId));
             if(wo.data.source!=='preventive_maintenance'||!task||!o||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an active assessed PM task.');
+            await pmRole(ctx,action==='pm_adopt_proposal'?'allocation':'booking',recordPath(wo));
             const tid=str(task.id),p=object(object(wo.data.taskPlanning)[tid]),e=object(object(wo.data.taskExecution)[tid]),v=object(object(p.allocation).pmVerification);
             if(e.startedAt||e.status||str(object(wo.data.taskWindows)[tid]))throw new HttpError(409,'This task is already scheduled or has execution history.');
             const start=Date.parse(str(b.start)),end=start+Number(task.hours)*3600000;

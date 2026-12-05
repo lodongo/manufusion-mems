@@ -83,11 +83,12 @@ export function pmCarryCandidate(c:Context,d:Context['schedules'][number],week:s
  if(!source||!sameDefinition(source.batch.data,p))return null;
  return {...p,id:carryBatchId(d.id,week),kind:'carry_forward',sourceBatchId:source.batch.id,sourceWorkOrderId:source.workOrderId,eligible:true,occurrences:[{id:retryId(source.originalId,week),dueDate:week,dueAt:null,localTime:null,scheduledStart:week,scheduledEnd:p.weekEnd,originalOccurrenceId:source.originalId,originalDueDate:source.originalDueDate,attempt:source.attempt}]};
 }
-export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automatic'|'observe',actor:string,deadline=Date.now()+40000){
+export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automatic'|'observe',actor:string,deadline=Date.now()+40000,authorize?:()=>Promise<void>){
  return withLock(orgId,'maintenance_pm_lifecycle',async()=>{
  const c=await pmGenerationContext(orgId),w=weeklyWindow(week,c.firstDay,c.maturityDays,'');
  if(w.start!==week||week!==c.next||c.today<w.maturesOn)throw new HttpError(409,'Only the matured next maintenance week can be staged');
  if(mode==='observe'?c.calling!=='manual':c.calling!==mode)throw new HttpError(409,'PM setup is configured for '+c.calling+' staging');
+ if(authorize)await authorize();
  const batches=c.batches,orders=c.orders,expectations=await listDocs(root(orgId)+'/maintenance_pm_expectations'),expectedIds=new Set(expectations.map(d=>d.id));
  const existing=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>d.id)),existingSchedules=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>str(d.data.scheduleId)));
  let created=0,skipped=0,blocked=0,carried=0,expected=0,complete=true;

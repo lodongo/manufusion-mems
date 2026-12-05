@@ -1,3 +1,4 @@
+import {PM_SECURITY_ACTIVITIES} from './maintenancePmActivityCatalog';
 import { CURRENT_MNT_ACTIVITIES as MNT_ACTIVITIES } from './maintenanceActivities';
 import {RETIRED_MAINTENANCE_KEYS} from './maintenanceWorkflowConfig';
 import { expandPermissions, hasPerm } from './guards';
@@ -83,7 +84,7 @@ const warehouse = (code: string): PermDef[] => [
     p(`${code}.bin.unlink`, 'Warehouse: delink a material from a bin'),
 ];
 
-const SENSITIVE_MNT = new Set(['MNT.WO.safety', 'MNT.WO.release', 'MNT.WO.close', 'MNT.WO.cancel', 'MNT.WR.decline', 'MNT.WR.convert', 'MNT.assessment.review', 'MNT.WO.costApprove', 'MNT.budget.manage']);
+const SENSITIVE_MNT = new Set(['MNT.WO.safety', 'MNT.WO.release', 'MNT.WO.close', 'MNT.WO.cancel', 'MNT.WR.decline', 'MNT.WR.convert', 'MNT.assessment.review', 'MNT.WO.costApprove', 'MNT.budget.manage',...PM_SECURITY_ACTIVITIES.filter(a=>a.key!=='MNT.PM.dashboard').map(a=>a.key)]);
 
 /** Permissions of every module that has working screens or actions. Nothing else is ever offered. */
 export const BUILT_PERMISSIONS: Record<string, PermDef[]> = {

@@ -17,10 +17,11 @@ const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const texts=(v:unknown):string[]=>Array.isArray(v)?v.map(str).filter(Boolean):[];
 const obj=(v:unknown):Obj=>isObj(v)?v:{};
 async function meta(key:string,code:string){const doc=await getDoc('module_workspaces/MNT/metadata/'+key);const items=Array.isArray(doc?.data.items)?arr(doc.data.items):DEFAULT_MODULE_METADATA.MNT.find(x=>x.key===key)?.items||[];const row=items.find(x=>x.code===code&&x.active!==false&&x.selectable!==false);if(!row)throw Error('Active maintenance metadata required: '+key+' '+code);return str(row.label);}
-export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automatic',actor:string,deadline=Date.now()+40000){
+export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automatic',actor:string,deadline=Date.now()+40000,authorize?:()=>Promise<void>){
  return withLock(orgId,'maintenance_pm_lifecycle',async()=>{
  const c=await pmGenerationContext(orgId),w=weeklyWindow(week,c.firstDay,c.maturityDays,'');
  if(w.start!==week||week!==c.next||c.today<w.maturesOn||c.calling!==mode)throw new HttpError(409,'Only matured next-week schedules in the configured calling mode may be called');
+ if(authorize)await authorize();
  const base=root(orgId),[batches,assets,groups,gov,orders]=await Promise.all([listDocs(base+'/maintenance_pm_batches'),listDocs(base+'/assets'),getDoc(activeWorkGroupPath(orgId)),getDoc(base+'/maintenance_governance_settings/active'),listDocs(base+'/work_orders')]);
  const governance=gov?readMaintenancePolicySnapshot(gov.data):{version:0,activatedAt:nowIso(),policy:defaultMaintenanceGovernance()};
  if(!governance||maintenanceActivationBlockers(governance.policy).length)throw new HttpError(409,'Active maintenance governance is invalid');
