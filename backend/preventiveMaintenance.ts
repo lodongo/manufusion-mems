@@ -9,6 +9,8 @@ import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 import {weeklyWindow,validateFrequency,civilDate} from './preventiveMaintenanceCore';
 import {scopeKey,scopesFor,applies,effectiveSchedule,transition,type Schedule,type Policy,type Scope} from './preventiveMaintenanceLifecycle';
 import {withLock} from './finCore';
+import {pmGenerationContext,pmCandidate,stagePmWeek} from './preventiveMaintenanceGenerationService';
+import {normalizedShiftStarts} from './preventiveMaintenanceGeneration';
 
 const root=(ctx:OrgContext)=>'organizations/'+ctx.orgId;
 const settings=(ctx:OrgContext)=>root(ctx)+'/maintenance_pm_settings/default';
@@ -25,6 +27,16 @@ async function config(ctx:OrgContext){const [d,cycle]=await Promise.all([getDoc(
 async function record(ctx:OrgContext,action:string,id:string,detail:string){await audit([{category:'maintenance',action:'mnt.pm.'+action,actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:id},details:detail}]);}
 function check(fn:()=>void){try{fn();}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid schedule');}}
 export const preventiveMaintenanceRoutes={
+ 'POST /api/org/mnt/pm/generation':[orgRoute('org.mnt.pm.generation','MNT.view',async ctx=>{
+ enabled(ctx);const c=await pmGenerationContext(ctx.orgId),b=ctx.body,week=str(b.week)||c.next,s=await scopeOf(ctx);
+ check(()=>{civilDate(week);if(weeklyWindow(week,c.firstDay,c.maturityDays,'').start!==week)throw Error('Choose first day of maintenance week');if(Math.abs(+civilDate(week)-+civilDate(c.next))>366*86400000)throw Error('Choose a week within one year');});
+ if(b.action==='stage'){admin(ctx);const r=await stagePmWeek(ctx.orgId,week,'manual',ctx.uid);await record(ctx,'generation.stage',week,JSON.stringify(r));return r;}
+ const visible=c.schedules.filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
+ const stored=(await listDocs(root(ctx)+'/maintenance_pm_batches')).filter(d=>d.data.weekStart===week&&Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
+ const byId=new Map(stored.map(d=>[d.id,d.data]));
+ const rows=visible.map<Obj>(d=>{const p=pmCandidate(c,d,week);const old=byId.get(p.id);return old?{...old,id:p.id,eligible:false,blocker:p.blocker||'',status:'staged'}:{...p,status:'forecast'};}).filter(p=>p.blocker!=='Schedule or equipment hierarchy not active'||p.status==='staged').filter(p=>p.blocker||(Array.isArray(p.occurrences)&&p.occurrences.length));
+ return {week,next:c.next,today:c.today,calling:c.calling,timeZone:c.zone,maturesOn:weeklyWindow(week,c.firstDay,c.maturityDays,'').maturesOn,editable:ctx.role==='org_super_admin',rows};
+ })],
  'POST /api/org/mnt/pm/rota':[orgRoute('org.mnt.pm.rota','ADM.workflows',async ctx=>{
  enabled(ctx);admin(ctx);const b=ctx.body,id=str(b.groupId),week=str(b.week);
  if(!idOk(id))throw new HttpError(400,'Choose Work Group');check(()=>civilDate(week));
@@ -46,12 +58,15 @@ export const preventiveMaintenanceRoutes={
  'POST /api/org/mnt/pm/setup':[orgRoute('org.mnt.pm.setup','MNT.view',async ctx=>{
  enabled(ctx);const current=await config(ctx),b=ctx.body;
  if(b.action!=='save')return {...current,editable:ctx.role==='org_super_admin'};
+ return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
  admin(ctx);const firstDay=Number(b.firstDay),maturityDays=Number(b.maturityDays),calling=str(b.calling);
  check(()=>{weeklyWindow(current.today,firstDay,maturityDays,'');if(!['manual','automatic'].includes(calling))throw Error('Choose calling method');});
  const old=await getDoc(settings(ctx));if(Number(b.version)!==(Number(old?.data.version)||0))throw new HttpError(409,'Setup changed. Reload.');
+ if(firstDay!==current.firstDay&&(await listDocs(root(ctx)+'/maintenance_pm_batches')).some(d=>str(d.data.weekEnd)>=current.today))throw new HttpError(409,'First day cannot change while staged current or future weeks exist. Reconcile the staged weeks first.');
  const next={version:(Number(old?.data.version)||0)+1,firstDay,maturityDays,calling,updatedAt:nowIso(),updatedBy:ctx.uid};
  if(!await writeDoc(settings(ctx),next,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Setup changed. Reload.');
- await record(ctx,'setup','default','Weekly PM configuration; calling is stored only until release integration is enabled.');return {...current,...next,editable:true};
+ await record(ctx,'setup','default','Weekly PM configuration; automatic/manual staging only; work order calling disabled.');return {...current,...next,editable:true};
+ });
  })],
  'POST /api/org/mnt/pm/configuration':[orgRoute('org.mnt.pm.configuration','MNT.view',async ctx=>{
  enabled(ctx);const b=ctx.body,s=await scopeOf(ctx),nodes=await listDocs(root(ctx)+'/structure');
@@ -76,16 +91,17 @@ export const preventiveMaintenanceRoutes={
  await record(ctx,'hierarchy.'+action,policyId(selected),scopeKey(selected)+' · '+affected.length+' schedule(s) · '+reason);
  return {policy:next,affected:affected.length};
  });
- if(b.action==='save'){
+ if(b.action==='save')return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
  admin(ctx);const loc=await permitted(str(b.nodeId),'MNT.admin'),discipline=str(b.discipline),activity=str(b.activity),code=str(b.taskCode),releaseId=str(b.releaseId),frequencyUnit=str(b.frequencyUnit),frequency=Number(b.frequency),anchor=str(b.anchor),machineState=str(b.machineState),endState=str(b.endState).trim();
  check(()=>{validateFrequency(frequencyUnit,frequency);civilDate(anchor);if(!['run','non_run'].includes(machineState)||!endState||endState.length>300)throw Error('Choose machine state and expected end state');});
+ let shiftStarts:string[]=[];if(frequencyUnit==='shift'&&b.shiftStarts!==undefined)check(()=>{shiftStarts=normalizedShiftStarts(b.shiftStarts);});
  const [ds,as,task]=await Promise.all([references('disciplines'),references('pmActivities'),genericTaskForSite(ctx,loc.siteId,releaseId,code)]);
  if(!ds.some(x=>x.code===discipline)||!as.some(x=>x.code===activity))throw new HttpError(400,'Choose active discipline and PM activity');
  const durationMinutes=Number(task.durationMinutes);if(!Number.isFinite(durationMinutes)||durationMinutes<=0)throw new HttpError(400,'Catalogue task must have a default duration');
- const id=randomUUID().replaceAll('-',''),data:Obj={nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,status:'draft',createdBy:ctx.uid,createdAt:nowIso()};
+ const id=randomUUID().replaceAll('-',''),data:Obj={nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,status:'draft',createdBy:ctx.uid,createdAt:nowIso()};
  if(!await writeDoc(schedules(ctx)+'/'+id,data,{exists:false}))throw new HttpError(409,'Schedule not saved');
  await record(ctx,'draft.create',id,'PM schedule draft; no work order generated.');return {id,...data};
- }
+ });
  if(b.action==='tasks'){const loc=await permitted(str(b.nodeId),'MNT.view'),catalogue=await adoptedGenericTasks(ctx,loc.siteId);return {releaseId:catalogue.releaseId,items:catalogue.items};}
  const list=[];for(const n of nodes.filter(x=>x.data.status!=='inactive'&&['work_center','assembly','subassembly','sub_assembly'].includes(str(x.data.level)))){const path=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',path,s))list.push({id:n.id,label:path.map(p=>{const v=nodes.find(x=>x.id===p);return str(v?.data.name)||str(v?.data.code)||p;}).join(' / ')});}
  const visible=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));

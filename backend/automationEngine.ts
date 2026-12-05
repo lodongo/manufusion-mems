@@ -1,3 +1,4 @@
+import {sweepPmGeneration} from './preventiveMaintenanceGenerationService';
 import { OAuth2Client } from 'google-auth-library';
 import { PROJECT_ID, HttpError, getDoc, googleRequest, listDocs, nowIso, orderDesc, randomId, runQuery, str, writeDoc } from './core';
 import { sweepOrganization } from './replenishment';
@@ -88,10 +89,12 @@ async function status() {
     const fcState = await getDoc(FC_STATE);
     const wfState = await getDoc(WF_STATE);
     const calendarState=await getDoc(CALENDAR_STATE);
+    const pmState=await getDoc('system/maintenance_pm_generation_state');
     return {
         engine: { name: 'MEMS shared automation engine', version: '2.0', registered: JOBS.map((j) => j.id),
             tickMinutes: 5, lastHeartbeat: lastSeen, connected, sharedTrigger: scheduler },
         jobs: [
+            {id:'mnt.pm-generation',label:'Preventive maintenance occurrence staging',category:'Maintenance',enabled:true,schedule:{minutes:5},scheduleText:'Every heartbeat for automatic PM setup; matured next week only',configurable:'none',lastCompletedAt:str(pmState?.data.lastCompletedAt),lastResult:pmState?.data.lastResult??null},
             {id:CALENDAR_JOB_ID,label:'Financial period transition',category:'Finance',enabled:true,schedule:{minutes:5},scheduleText:'Every heartbeat; local midnight with posting-path catch-up',configurable:'none',lastStartedAt:str(calendarState?.data.lastStartedAt),lastCompletedAt:str(calendarState?.data.lastCompletedAt),lastError:str(calendarState?.data.lastError),lastErrorAt:str(calendarState?.data.lastErrorAt),lastResult:calendarState?.data.lastResult??null},
             { id: JOB_ID, label: 'World currency rates (USD base)', category: 'Finance',
                 enabled: settings.enabled, schedule: settings,
@@ -432,6 +435,7 @@ async function executeCalendarTransition(mode:'scheduled'|'manual',deadline:numb
 }
 const JOBS: Job[] = [
     {id:CALENDAR_JOB_ID,due:async()=>true,run:executeCalendarTransition},
+    {id:'mnt.pm-generation',due:async()=>true,run:(_mode,deadline)=>sweepPmGeneration(Math.min(deadline,Date.now()+15000))},
     {
         id: JOB_ID,
         due: async (at) => automationDue(settingsOf(await getDoc('system/fx_config')), str((await getDoc(STATE))?.data.lastCompletedAt), at),
