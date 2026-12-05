@@ -1,3 +1,4 @@
+import {occurrenceOutcome,carryForwardEligible,complianceSummary,type Outcome} from './maintenancePmExecutionCore';
 import {validateShiftDefinitions,rotaAdjustments} from './maintenancePmRotaCore';
 import {capacityContext} from './maintenanceCapacity';
 import {availability,overlap,covered,ruleAt} from './maintenanceCapacityCore';
@@ -37,6 +38,32 @@ async function config(ctx:OrgContext){const [d,cycle]=await Promise.all([getDoc(
 async function record(ctx:OrgContext,action:string,id:string,detail:string){await audit([{category:'maintenance',action:'mnt.pm.'+action,actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:id},details:detail}]);}
 function check(fn:()=>void){try{fn();}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid schedule');}}
 export const preventiveMaintenanceRoutes={
+ 'POST /api/org/mnt/pm/compliance':[orgRoute('org.mnt.pm.compliance','MNT.view',async ctx=>{
+ enabled(ctx);const s=await scopeOf(ctx),c=await pmGenerationContext(ctx.orgId),cfg=await config(ctx),week=weeklyWindow(cfg.today,cfg.firstDay,cfg.maturityDays,'');
+ const from=str(ctx.body.from)||week.start,through=str(ctx.body.through)||week.end;
+ check(()=>{civilDate(from);civilDate(through);if(from>through||+civilDate(through)-+civilDate(from)>92*86400000)throw Error('Choose a range of up to 93 days');});
+ const object=(v:unknown)=>isObj(v)?v:{},array=(v:unknown)=>Array.isArray(v)?v.filter(isObj):[],texts=(v:unknown)=>Array.isArray(v)?v.map(str).filter(Boolean):[];
+ const [batches,orders]=await Promise.all([listDocs(root(ctx)+'/maintenance_pm_batches'),listDocs(root(ctx)+'/work_orders')]);
+ const orderMap=new Map(orders.map(d=>[d.id,d])),scheduleMap=new Map(c.schedules.map(d=>[d.id,d]));
+ const result:(Obj&{outcome:Outcome;scheduledEnd:string})[]=[];
+ for(const b of batches){
+ const d=b.data;if(str(d.weekEnd)<from||str(d.weekStart)>through||!canAt(ctx,'MNT.view',texts(d.path),s))continue;
+ const linked=texts(d.workOrderIds).map(id=>orderMap.get(id)).filter(x=>!!x);
+ const schedule=scheduleMap.get(str(d.scheduleId)),active=schedule&&pmCandidate(c,schedule,c.next).blocker!=='Schedule or equipment hierarchy not active';
+ for(const o of array(d.occurrences)){
+ const start=str(o.scheduledStart),end=str(o.scheduledEnd);if(end<from||start>through)continue;
+ const wo=linked.find(w=>array(w.data.pmOccurrences).some(x=>str(x.id)===str(o.id)));
+ if(wo&&!canAt(ctx,'MNT.view',texts(wo.data.path),s))continue;
+ const entry=wo?array(wo.data.pmOccurrences).find(x=>str(x.id)===str(o.id)):undefined,tid=str(entry?.taskId)||str(o.id).slice(0,48),e=object(object(wo?.data.taskExecution)[tid]),ex=object(object(wo?.data.pmTaskExceptions)[tid]);
+ const outcome=occurrenceOutcome({called:d.status==='called',linked:!!wo,orderStatus:str(wo?.data.status),taskStatus:str(e.status),completedAt:str(e.completedAt),exceptionOpen:ex.status==='open',scheduledEnd:end,today:cfg.today,zone:str(d.timeZone)||cfg.timeZone});
+ const eligible=!!active&&carryForwardEligible(outcome,str(d.frequencyUnit),Number(d.frequency),end,cfg.today);
+ result.push({id:str(o.id),batchId:b.id,taskName:str(d.taskName),equipmentNumber:str(d.equipmentNumber),windowName:str(d.windowName),dueDate:str(o.dueDate),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,outcome,code:wo?.id||'',taskId:tid,actualHours:typeof object(e.feedback).actualHours==='number'?Number(object(e.feedback).actualHours):null,frequencyUnit:str(d.frequencyUnit),frequency:Number(d.frequency),exceptionStatus:str(ex.status),exceptionReason:str(ex.reason),requiredState:str(ex.requiredState),actualState:str(ex.actualState),reportedAt:str(ex.at),carryForwardEligible:eligible,proposedWeek:eligible?c.next:''});
+ }
+ }
+ result.sort((a,b)=>str(a.dueDate).localeCompare(str(b.dueDate))||str(a.id).localeCompare(str(b.id)));
+ return {from,through,today:cfg.today,firstDay:cfg.firstDay,timeZone:cfg.timeZone,summary:complianceSummary(result,cfg.today),rows:result};
+ })],
+
  'POST /api/org/mnt/pm/my-execution':[orgRoute('org.mnt.pm.my-execution','MNT.view',async ctx=>{
  enabled(ctx);
  const s=await scopeOf(ctx),cfg=await config(ctx),week=weeklyWindow(cfg.today,cfg.firstDay,cfg.maturityDays,'');
@@ -53,7 +80,7 @@ export const preventiveMaintenanceRoutes={
    const due=str(o.dueDate),start=str(o.scheduledStart)||str(w.scheduledStart),end=str(o.scheduledEnd)||str(w.scheduledEnd);
    if(end<from||start>through)continue;
    const verification=object(allocation.pmVerification),windowId=str(e.windowId)||str(object(w.taskWindows)[tid])||str(w.windowId),status=str(e.status)||'not_started';
-   result.push({code:d.id,taskId:tid,title:str(t.title)||str(t.description),equipmentName:str(w.unitName),assemblyName:str(w.assemblyName),windowName:str(w.pmWindowName),dueDate:due,dueAt:str(o.dueAt),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,estimatedHours:Number(t.hours)||0,machineState:str(o.requiredMachineState),endState:str(o.endState),status,orderStatus:str(w.status),workflowLabel:str(w.workflowLabel),windowAssigned:!!windowId,proposedStart:str(verification.start),startedAt:str(e.startedAt),completedAt:str(e.completedAt),actualHours:typeof object(e.feedback).actualHours==='number'?Number(object(e.feedback).actualHours):null,blockReason:str(e.blockReason)});
+   result.push({code:d.id,taskId:tid,title:str(t.title)||str(t.description),equipmentName:str(w.unitName),assemblyName:str(w.assemblyName),windowName:str(w.pmWindowName),dueDate:due,dueAt:str(o.dueAt),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,estimatedHours:Number(t.hours)||0,machineState:str(o.requiredMachineState),endState:str(o.endState),status,orderStatus:str(w.status),workflowLabel:str(w.workflowLabel),windowAssigned:!!windowId,proposedStart:str(verification.start),startedAt:str(e.startedAt),completedAt:str(e.completedAt),actualHours:typeof object(e.feedback).actualHours==='number'?Number(object(e.feedback).actualHours):null,blockReason:str(e.blockReason),exceptionStatus:str(object(object(w.pmTaskExceptions)[tid]).status),exceptionReason:str(object(object(w.pmTaskExceptions)[tid]).reason)});
   }
  }
  result.sort((a,b)=>str(a.dueDate).localeCompare(str(b.dueDate))||str(a.dueAt).localeCompare(str(b.dueAt))||str(a.code).localeCompare(str(b.code)));

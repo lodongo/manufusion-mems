@@ -3,6 +3,7 @@ import {closureThreshold,validateClosureFeedback,publishedClosureRca,isBreakdown
 import {assetUsable} from './maintenanceToolCatalogue';
 import {expectedDates,protectExpectedDates,expectedDatesLocked,expectedDateCompletionPatch} from './maintenanceExpectedDates';
 import {summarizeWorkOrderReview} from './maintenanceStatusReview';
+import {verifyMachineState,validateMachineException} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
 import {selectionWarnings} from './maintenancePmPersonnelCore';
 import {capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
@@ -1871,6 +1872,30 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         e = object(executions[str(b.taskId)]);
     const retrospective=isRequestClosureOrder(wo.data);
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be reopened or modified.');
+    const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
+    const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
+    if(action==='pm_report_machine_state'||action==='pm_resolve_machine_state'){
+        if(!task||!pmOccurrence)throw new HttpError(400,'Select a called PM occurrence.');
+        if(object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at||e.status==='completed'||e.status==='awaiting_feedback')throw new HttpError(409,'Execution feedback or closure is already in progress; use the normal closure process.');
+        const actual=str(b.actualState),required=str(pmOccurrence.requiredMachineState),reason=str(b.note).trim(),at=nowIso(),tid=str(task.id);
+        const allocation=object(object(object(wo.data.taskPlanning)[tid]).allocation);
+        if(action==='pm_report_machine_state'){
+            if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,tid))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+            if(!texts(allocation.personnel).includes(ctx.uid)&&!texts(e.performers).includes(ctx.uid))throw new HttpError(403,'Only assigned personnel may report an execution exception.');
+            if(pmException.status==='open')throw new HttpError(409,'An equipment-state exception is already open for this occurrence.');
+            try{validateMachineException(required,actual,reason);}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid equipment state');}
+            if(e.status==='in_progress'&&b.stopConfirmed!==true)throw new HttpError(409,'Confirm physical work has stopped safely before reporting.');
+            const entry={status:'open',type:'equipment_not_in_planned_state',requiredState:required,actualState:actual,reason,at,by:ctx.uid,byName:name(ctx)};
+            await saveWo(ctx,wo,{pmTaskExceptions:{...pmExceptions,[tid]:entry},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:tid,...entry}],...(e.startedAt&&e.status==='in_progress'?{taskExecution:{...executions,[tid]:{...e,status:'blocked',blockReason:'Equipment not in planned state: '+reason,blockedAt:at}}}:{})},'pm.machine_state_exception',tid+' · '+reason);
+            return {ok:true};
+        }
+        await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+        if(pmException.status!=='open')throw new HttpError(409,'No open exception to resolve.');
+        if(actual!==required||reason.length<10||reason.length>1000)throw new HttpError(400,'Confirm the required machine state and explain the resolution (10–1000 characters).');
+        const entry={...pmException,status:'resolved',resolvedAt:at,resolvedBy:ctx.uid,resolvedByName:name(ctx),resolution:reason,resolvedState:actual};
+        await saveWo(ctx,wo,{pmTaskExceptions:{...pmExceptions,[tid]:entry},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:tid,...entry}]},'pm.machine_state_resolved',tid+' · '+reason);
+        return {ok:true};
+    }
     if(action==='approve_order_stage'){
         const approval=await approveStage(ctx,wo);
         await saveWo(ctx,wo,{stageApproval:approval,stageApprovalHistory:[...rows(wo.data.stageApprovalHistory),approval]},approval.status==='approved'?'work_order.stage_approved':'work_order.stage_approval_vote',str(approval.note));return {ok:true,pendingApproval:approval.status==='pending'};
@@ -1980,6 +2005,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         }
         if (e.status === 'completed') throw new HttpError(409, 'Completed task history is immutable.');
         if (action === 'start_task') {
+            if(pmOccurrence){try{verifyMachineState(str(pmOccurrence.requiredMachineState),str(b.pmActualMachineState),pmException.status==='open');}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Equipment state not verified');}}
             if(str(task.registryTaskId)){
                 const current=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),task);
                 if(current.classificationVerdict.exception&&!rows(w.data.safetySteps).some(s=>s.independentSafety===true&&s.taskId===rows(w.data.tasks).find(t=>t.woCode===wo.id&&t.taskId===task.id)?.id&&str(s.completedAt)))throw new HttpError(409,'Independent task-specific Safety authorization is required before starting exceptional work.');
@@ -2030,6 +2056,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
                             startedAt: e.startedAt || nowIso(),
                             startedBy: ctx.uid,
                             performers: texts(allocation.personnel),
+                            ...(pmOccurrence?{pmStateChecks:[...rows(e.pmStateChecks),{requiredState:str(pmOccurrence.requiredMachineState),actualState:str(b.pmActualMachineState),at:nowIso(),by:ctx.uid}]}:{}),
                         },
                     },
                 },
@@ -2073,6 +2100,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             );
             return { ok: true };
         }
+        if(pmOccurrence&&pmException.status==='open')throw new HttpError(409,'Resolve the open PM equipment-state exception before recording completion. Unexecuted work must not be marked complete.');
         const feedback = await normalClosureFeedback(ctx,wo,task,object(b.feedback));
         if(feedback.closureFieldsVersion===1&&str(e.startedAt)&&str(feedback.dateClosed)<str(e.startedAt).slice(0,10))throw new HttpError(400,'Actual completion date cannot precede task execution.');
         taskCompletion(task, feedback);

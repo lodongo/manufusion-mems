@@ -704,6 +704,8 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
         execution = wo.taskExecution?.[task?.id] || {},
         planning = wo.taskPlanning?.[task?.id] || {},
         can = data.permissions;
+    const pmOccurrence=wo.source==='preventive_maintenance'?(wo.pmOccurrences||[]).find((o:MntData)=>(o.taskId||o.id)===task?.id):undefined;
+    const pmException=wo.pmTaskExceptions?.[task?.id];
     const closureStarted=!!wo.startedAt||retrospective||Object.values(wo.taskExecution||{}).some((e:any)=>!!e.startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(e.status));
     const run = async (action: string, body: MntData = {}) => {
         setBusy(true);
@@ -1075,16 +1077,17 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                 <p className="text-xs text-soft">
                                     {retrospective?'Actual work date: '+execution.performedDate+' · '+execution.actualMinutes+' minutes':`Actual start: ${execution.startedAt || 'Pending'} · Completion: ${execution.completedAt || 'Pending'}`}
                                 </p>
+                                {pmOccurrence&&<div className="space-y-2 rounded-lg border border-line p-3"><p className="font-semibold">Required machine state: {pmOccurrence.requiredMachineState==='non_run'?'Non-running':'Running'}</p><p className="text-sm text-soft">Expected result: {pmOccurrence.endState}</p>{pmException?.status==='open'&&<Alert tone="warn">Equipment not in planned state: {pmException.reason}. Do not execute. Planner resolution required.</Alert>}{pmException?.status==='resolved'&&<p className="text-xs text-soft">Exception resolved: {pmException.resolution}</p>}{!['closed','cancelled'].includes(wo.status)&&!wo.safetySignoff&&!wo.earlyClosureRequest&&!['completed','awaiting_feedback'].includes(execution.status)&&<div className="flex flex-wrap gap-2">{can.execute&&pmException?.status!=='open'&&<Button variant="secondary" onClick={()=>open('pm_report_machine_state')}>Equipment not in planned state</Button>}{can.plan&&pmException?.status==='open'&&<Button variant="secondary" onClick={()=>open('pm_resolve_machine_state')}>Resolve equipment exception</Button>}</div>}</div>}
                                 {can.execute && !wo.safetySignoff && !['closed', 'cancelled'].includes(wo.status) && (
                                     <div className="flex flex-wrap gap-2">
                                         
-                                        {!retrospective&&!wo.earlyClosureRequest&&(!execution.status||execution.status==='blocked') && (
-                                            <Button testOverride={!!data.testModeOverride} busy={busy} onClick={() => run('start_task', { taskId: task.id })}>
+                                        {!retrospective&&!wo.earlyClosureRequest&&pmException?.status!=='open'&&(!execution.status||execution.status==='blocked') && (
+                                            <Button testOverride={!!data.testModeOverride} busy={busy} onClick={() => pmOccurrence?open('pm_start_task'):run('start_task', { taskId: task.id })}>
                                                 {execution.status === 'blocked' ? 'Resume task' : 'Start task'}
                                             </Button>
                                         )}
                                         {!retrospective&&execution.status==='in_progress'&&<Button testOverride={!!data.testModeOverride} variant="secondary" busy={busy} onClick={()=>run('finish_task_execution',{taskId:task.id})}>Physical work complete</Button>}
-                                        {!retrospective&&['in_progress', 'blocked','awaiting_feedback'].includes(execution.status) && (
+                                        {!retrospective&&pmException?.status!=='open'&&['in_progress', 'blocked','awaiting_feedback'].includes(execution.status) && (
                                             <>
                                                 <Button testOverride={!!data.testModeOverride} variant="secondary" onClick={() => open('feedback')}>
                                                     Record completion feedback
@@ -1214,6 +1217,11 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                             onRun={run}
                             onClose={() => setDialog(null)}
                         />
+                    ) : ['pm_start_task','pm_report_machine_state','pm_resolve_machine_state'].includes(dialog.kind) ? (
+                        <div className="space-y-3"><p className="text-sm">Required state: {pmOccurrence?.requiredMachineState==='non_run'?'Non-running':'Running'}. Confirm the actual state; this is not an isolation or safety authorization.</p><SelectField label="Observed machine state" value={form.actualState||''} onChange={e=>setForm({...form,actualState:e.target.value})}><option value="">Select observed state</option><option value="run">Running</option><option value="non_run">Non-running</option><option value="unknown">Unknown / cannot verify</option></SelectField>{dialog.kind!=='pm_start_task'&&<TextArea label="Reason / resolution" value={form.note||''} onChange={e=>setForm({...form,note:e.target.value})}/>}
+                        {dialog.kind==='pm_report_machine_state'&&execution.status==='in_progress'&&<label className="flex gap-2 text-sm"><input type="checkbox" checked={!!form.stopConfirmed} onChange={e=>setForm({...form,stopConfirmed:e.target.checked})}/> Physical work has stopped safely.</label>}
+                        {dialog.kind==='pm_start_task'&&form.actualState&&form.actualState!==pmOccurrence?.requiredMachineState&&<Alert tone="warn">Do not start work. Report the machine-state exception instead.</Alert>}
+                        <Button busy={busy} disabled={!form.actualState||(dialog.kind==='pm_start_task'?form.actualState!==pmOccurrence?.requiredMachineState:((form.note||'').trim().length<10|| (dialog.kind==='pm_resolve_machine_state'?form.actualState!==pmOccurrence?.requiredMachineState:form.actualState===pmOccurrence?.requiredMachineState||execution.status==='in_progress'&&!form.stopConfirmed)))} onClick={()=>submitDialog(dialog.kind==='pm_start_task'?'start_task':dialog.kind,{taskId:task.id,pmActualMachineState:form.actualState,actualState:form.actualState,note:form.note||'',stopConfirmed:!!form.stopConfirmed})}>{dialog.kind==='pm_start_task'?'Confirm state and start':dialog.kind==='pm_report_machine_state'?'Record exception':'Resolve exception'}</Button>{dialog.kind==='pm_start_task'&&form.actualState&&form.actualState!==pmOccurrence?.requiredMachineState&&<Button variant="secondary" onClick={()=>{setDialog({kind:'pm_report_machine_state'});setForm({actualState:form.actualState});}}>Report exception</Button>}</div>
                     ) : dialog.kind === 'feedback' ? (
                         <FeedbackForm
                             task={task}
