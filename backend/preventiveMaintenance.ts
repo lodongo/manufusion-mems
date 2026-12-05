@@ -340,6 +340,7 @@ export const preventiveMaintenanceRoutes={
  if(!ds.some(x=>x.code===discipline)||!as.some(x=>x.code===activity))throw new HttpError(400,'Choose active discipline and PM activity');
  const edit=b.action==='edit',id=edit?str(b.id):randomUUID().replaceAll('-','');
  const old=edit&&idOk(id)?await getDoc(schedules(ctx)+'/'+id):null;
+ let changedScope=false;
  if(edit){
  if(!old||!Array.isArray(old.data.path)||!canAt(ctx,'MNT.admin',old.data.path.map(str),s))throw new HttpError(403,'Schedule is unavailable or outside your administration scope.');
  await pmRole(ctx,'schedule',old.data.path.map(str),true);
@@ -348,6 +349,7 @@ export const preventiveMaintenanceRoutes={
  if(used)throw new HttpError(409,'This schedule has generated batches. Its definition is protected; use lifecycle controls and create a replacement schedule for future work.');
  const priorPolicies=(await listDocs(policyCol(ctx))).map(asPolicy);
  const wasActivated=priorPolicies.some(p=>applies(asSchedule(old),p)&&p.activatedAt&&p.activatedAt>=str(old.data.createdAt));
+ changedScope=old.data.nodeId!==loc.n.id||old.data.discipline!==discipline||old.data.activity!==activity;
  if(wasActivated&&(old.data.nodeId!==loc.n.id||old.data.discipline!==discipline||old.data.activity!==activity||old.data.taskCode!==code||old.data.releaseId!==releaseId))throw new HttpError(409,'An activated schedule cannot change its hierarchy or task identity. Deactivate and create a replacement.');
  }
  const durationMinutes=Number(task.durationMinutes);if(!Number.isFinite(durationMinutes)||durationMinutes<=0)throw new HttpError(400,'Catalogue task must have a default duration');
@@ -366,7 +368,7 @@ export const preventiveMaintenanceRoutes={
  const meter=frequencyUnit==='operating_hour'?await getDoc(root(ctx)+'/maintenance_pm_meters/'+loc.equipmentId):null;
  if(frequencyUnit==='operating_hour'&&(!meter||typeof meter.data.total!=='number'))throw new HttpError(409,'Record the equipment operating-hour meter first.');
  await pmAuthorize(ctx,'schedule',loc.path,true);
- const data:Obj={...(meter?{meterBaseline:Number(meter.data.total)}:{}),...(tolerance?{earlyDays,lateDays}:{}),anchorMode,triggerMode,triggerRules:triggerRules.map(r=>({...r})),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:old?str(old.data.createdBy):ctx.uid,createdAt:old?str(old.data.createdAt):nowIso(),version:(Number(old?.data.version)||0)+1,updatedBy:ctx.uid,updatedAt:nowIso()};
+ const data:Obj={...(meter?{meterBaseline:Number(meter.data.total)}:{}),...(tolerance?{earlyDays,lateDays}:{}),anchorMode,triggerMode,triggerRules:triggerRules.map(r=>({...r})),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:old?str(old.data.createdBy):ctx.uid,createdAt:old&&!changedScope?str(old.data.createdAt):nowIso(),...(old?{originalCreatedAt:str(old.data.originalCreatedAt)||str(old.data.createdAt)}:{}),version:(Number(old?.data.version)||0)+1,updatedBy:ctx.uid,updatedAt:nowIso()};
  if(!await commitChecked([{path:schedules(ctx)+'/'+id,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:schedules(ctx)+'/'+id+'/versions/'+String(data.version),data:{before:old?.data||{},after:data,at:nowIso(),by:ctx.uid},precondition:{exists:false}}]))throw new HttpError(409,'Schedule changed or not saved');
  await record(ctx,edit?'definition.edit':'draft.create',id,edit?'PM schedule definition revised; existing work history unchanged.':'PM schedule draft; no work order generated.');return {id,...data};
  });
@@ -378,6 +380,6 @@ export const preventiveMaintenanceRoutes={
  const current=await config(ctx);
  const used=new Set((await listDocs(root(ctx)+'/maintenance_pm_batches')).map(d=>str(d.data.scheduleId)));
  const drafts=visible.map(d=>({...d.data,id:d.id,definitionAnchor:str(d.data.anchor),definitionEditable:!used.has(d.id),...effectiveSchedule(asSchedule(d),policies,current.today)}));
- return {nodes:list,drafts,policies,disciplines:await references('disciplines'),activities:await references('pmActivities'),editable:await pmEditable(ctx,'schedule')||await pmEditable(ctx,'lifecycle'),scheduleEditable:await pmEditable(ctx,'schedule'),lifecycleEditable:await pmEditable(ctx,'lifecycle')};
+ return {nodes:list,drafts,policies,disciplines:await references('disciplines'),activities:await references('pmActivities'),editable:await pmEditable(ctx,'schedule')||await pmEditable(ctx,'lifecycle'),scheduleEditable:await pmEditable(ctx,'schedule'),lifecycleEditable:await pmEditable(ctx,'lifecycle'),testMode:ctx.testMode===true};
  })]
 };
