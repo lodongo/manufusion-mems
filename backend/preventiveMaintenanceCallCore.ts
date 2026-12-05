@@ -21,3 +21,10 @@ export function dedupKey(p:Record<string,unknown>,o:Occurrence){
  return JSON.stringify([p.path,p.nodeId,p.discipline,p.activity,p.taskCode,p.releaseId,p.taskVersion,p.durationMinutes,p.machineState,p.endState,p.timeZone,o.dueDate,o.dueAt,o.scheduledStart,o.scheduledEnd,o.meterThreshold??null]);
 }
 export function chunk<T>(items:T[],size:number):T[][]{const out:T[][]=[];for(let i=0;i<items.length;i+=size)out.push(items.slice(i,i+size));return out;}
+
+/** Approximate interval length is used ONLY to order exact, explicitly shareable evidence. */
+export function sharedPriority(a:{id:string;data:Record<string,unknown>},b:{id:string;data:Record<string,unknown>},mode:string){
+ const weights:Record<string,number>={hour:1/24,shift:1/3,day:1,week:7,month:365.25/12,year:365.25};
+ const n=(v:typeof a)=>(weights[String(v.data.frequencyUnit)]||0)*(Number(v.data.frequency)||0);
+ return (mode==='longer_first'?n(b)-n(a):mode==='shorter_first'?n(a)-n(b):0)||a.id.localeCompare(b.id);
+}

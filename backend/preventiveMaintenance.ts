@@ -1,3 +1,4 @@
+import {validateTolerance} from './maintenancePmLifecycleCore';
 import {signedUrl} from './structure';
 import type {TriggerRule} from './maintenancePmAdvancedCore';
 import {meterReading,type Meter} from './maintenancePmMeterCore';
@@ -39,7 +40,7 @@ function enabled(ctx:OrgContext){if(!isObj(ctx.org.data.modules)||ctx.org.data.m
 const admin=(ctx:OrgContext)=>{if(ctx.role!=='org_super_admin')throw new HttpError(403,'Organization super administrator required for this initial PM setup.');};
 const idOk=(v:string)=>/^[A-Za-z0-9_.-]{1,128}$/.test(v)&&v!=='.'&&v!=='..';
 async function references(key:string){const d=await getDoc('module_workspaces/MNT/metadata/'+key);const def=DEFAULT_MODULE_METADATA.MNT.find(x=>x.key===key);return (Array.isArray(d?.data.items)?d.data.items.filter(isObj):def?.items||[]).filter(x=>x.active!==false&&x.selectable!==false).map(x=>({code:str(x.code),label:str(x.label)}));}
-async function config(ctx:OrgContext){const [d,cycle]=await Promise.all([getDoc(settings(ctx)),getMaintenanceCycle(ctx)]);return {version:Number(d?.data.version)||0,firstDay:Number(d?.data.firstDay??cycle.startDay),maturityDays:Number(d?.data.maturityDays??2),calling:str(d?.data.calling)||'manual',consolidation:str(d?.data.consolidation)||'separate',deduplicate:d?.data.deduplicate===true,timeZone:cycle.timeZone,today:cycle.today};}
+async function config(ctx:OrgContext){const [d,cycle]=await Promise.all([getDoc(settings(ctx)),getMaintenanceCycle(ctx)]);return {version:Number(d?.data.version)||0,firstDay:Number(d?.data.firstDay??cycle.startDay),maturityDays:Number(d?.data.maturityDays??2),calling:str(d?.data.calling)||'manual',consolidation:str(d?.data.consolidation)||'separate',deduplicate:d?.data.deduplicate===true,sharedExecutionPriority:str(d?.data.sharedExecutionPriority)||'stable',timeZone:cycle.timeZone,today:cycle.today};}
 async function record(ctx:OrgContext,action:string,id:string,detail:string){await audit([{category:'maintenance',action:'mnt.pm.'+action,actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:id},details:detail}]);}
 function check(fn:()=>void){try{fn();}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid schedule');}}
 export const preventiveMaintenanceRoutes={
@@ -53,6 +54,7 @@ export const preventiveMaintenanceRoutes={
  const id=createHash('sha256').update(JSON.stringify([equipmentId,code])).digest('hex'),old=await getDoc(col+'/'+id),version=Number(old?.data.version)||0;
  if(Number(b.version)!==version||old&&(old.data.kind!==kind||old.data.unit!==unit))throw new HttpError(409,'Metric changed or unit/type differs; reload');
  const at=nowIso(),value=Number(b.value);let total=value;
+ if(kind!=='counter'&&b.reset===true)throw new HttpError(400,'Only cumulative counters can be reset');
  if(kind==='counter'){if(b.reset===true)admin(ctx);try{total=meterReading(old?{raw:Number(old.data.value),total:Number(old.data.total),readAt:str(old.data.readAt),version}:null,value,at,b.reset===true,reason).total;}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid counter');}}
  const data={equipmentId,code,kind,unit,value,total,readAt:at,version:version+1,reason,by:ctx.uid,reset:b.reset===true};
  if(!await commitChecked([{path:col+'/'+id,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:col+'/'+id+'/readings/'+String(version+1).padStart(10,'0'),data,precondition:{exists:false}}]))throw new HttpError(409,'Metric changed');
@@ -131,6 +133,17 @@ export const preventiveMaintenanceRoutes={
  // Reconstruct only stable calendar rules whose currently applicable policy was already in place before the assessed week.
  // This is an estimate, not historical proof; keep it separate from the official staged-record denominator.
  const generated=new Set(batches.flatMap(b=>array(b.data.occurrences).map(o=>str(o.id)))),missing:Obj[]=[];
+ const expectationDocs=await listDocs(root(ctx)+'/maintenance_pm_expectations'),verifiedMissing=new Set<string>();
+ for(const e of expectationDocs){
+  const d=e.data;if(str(d.weekEnd)<from||str(d.weekStart)>through||!canAt(ctx,'MNT.view',texts(d.path),s))continue;
+  for(const o of array(d.occurrences)){
+   const id=str(o.id),start=str(o.scheduledStart),end=str(o.scheduledEnd);
+   if(!id||generated.has(id)||verifiedMissing.has(id)||end>=cfg.today||end<from||start>through)continue;
+   verifiedMissing.add(id);
+   result.push({id,batchId:e.id,taskName:str(d.taskName),equipmentNumber:str(d.equipmentNumber),windowName:str(d.windowName),dueDate:str(o.dueDate),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,outcome:'not_generated',code:'',taskId:'',actualHours:null,frequencyUnit:str(d.frequencyUnit),frequency:Number(d.frequency),exceptionStatus:'',exceptionReason:'Matured expectation recorded '+str(d.observedAt)+'; no staged occurrence found',requiredState:str(d.machineState),actualState:'',carryForwardEligible:false,proposedWeek:'',originalDueDate:str(o.originalDueDate)||str(o.dueDate),attempt:0});
+  }
+ }
+
  let uncertain=0;const first=weeklyWindow(from,cfg.firstDay,cfg.maturityDays,'').start;
  for(let weekStart=first;weekStart<=through&&weekStart<=cfg.today;weekStart=addDays(weekStart,7)){
   for(const d of c.schedules){
@@ -140,13 +153,13 @@ export const preventiveMaintenanceRoutes={
    const candidate=pmCandidate({...c,today:weekStart},d,weekStart);
    if(candidate.blocker)continue;
    for(const o of candidate.occurrences){
-    if(generated.has(o.id)||o.scheduledEnd>=cfg.today||o.scheduledEnd<from||o.scheduledStart>through)continue;
+    if(generated.has(o.id)||verifiedMissing.has(o.id)||o.scheduledEnd>=cfg.today||o.scheduledEnd<from||o.scheduledStart>through)continue;
     missing.push({id:o.id,taskName:candidate.taskName,equipmentNumber:candidate.equipmentNumber,windowName:candidate.windowName,dueDate:o.dueDate,scheduledEnd:o.scheduledEnd});
    }
   }
  }
  result.sort((a,b)=>str(a.dueDate).localeCompare(str(b.dueDate))||str(a.id).localeCompare(str(b.id)));
- return {from,through,today:cfg.today,firstDay:cfg.firstDay,timeZone:cfg.timeZone,summary:complianceSummary(result,cfg.today),rows:result,missingGeneration:missing.slice(0,500),missingGenerationCount:missing.length,uncertainScheduleWeeks:uncertain};
+ return {from,through,today:cfg.today,firstDay:cfg.firstDay,timeZone:cfg.timeZone,summary:complianceSummary(result,cfg.today),rows:result,missingGeneration:missing.slice(0,500),missingGenerationCount:missing.length,verifiedMissingGenerationCount:verifiedMissing.size,uncertainScheduleWeeks:uncertain};
  })],
 
  'POST /api/org/mnt/pm/my-execution':[orgRoute('org.mnt.pm.my-execution','MNT.view',async ctx=>{
@@ -268,11 +281,11 @@ export const preventiveMaintenanceRoutes={
  enabled(ctx);const current=await config(ctx),b=ctx.body;
  if(b.action!=='save')return {...current,editable:ctx.role==='org_super_admin'};
  return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
- admin(ctx);const firstDay=Number(b.firstDay),maturityDays=Number(b.maturityDays),calling=str(b.calling),consolidation=str(b.consolidation)||current.consolidation,deduplicate=b.deduplicate===undefined?current.deduplicate:b.deduplicate===true;
- check(()=>{weeklyWindow(current.today,firstDay,maturityDays,'');if(!['manual','automatic'].includes(calling))throw Error('Choose calling method');if(!['separate','compatible','activity','frequency'].includes(consolidation))throw Error('Choose a valid consolidation rule');});
+ admin(ctx);const firstDay=Number(b.firstDay),maturityDays=Number(b.maturityDays),calling=str(b.calling),consolidation=str(b.consolidation)||current.consolidation,deduplicate=b.deduplicate===undefined?current.deduplicate:b.deduplicate===true,sharedExecutionPriority=str(b.sharedExecutionPriority)||current.sharedExecutionPriority;
+ check(()=>{weeklyWindow(current.today,firstDay,maturityDays,'');if(!['manual','automatic'].includes(calling))throw Error('Choose calling method');if(!['separate','compatible','activity','frequency'].includes(consolidation))throw Error('Choose a valid consolidation rule');if(!['stable','longer_first','shorter_first'].includes(sharedExecutionPriority))throw Error('Choose shared execution precedence');});
  const old=await getDoc(settings(ctx));if(Number(b.version)!==(Number(old?.data.version)||0))throw new HttpError(409,'Setup changed. Reload.');
  if(firstDay!==current.firstDay&&((await listDocs(root(ctx)+'/maintenance_pm_batches')).some(d=>str(d.data.weekEnd)>=current.today)||(await listDocs(root(ctx)+'/maintenance_pm_rota')).some(d=>d.data.status==='published'&&addDays(str(d.data.week),6)>=current.today)))throw new HttpError(409,'First day cannot change while staged PM batches or published current/future rotas exist.');
- const next={version:(Number(old?.data.version)||0)+1,firstDay,maturityDays,calling,consolidation,deduplicate,updatedAt:nowIso(),updatedBy:ctx.uid};
+ const next={version:(Number(old?.data.version)||0)+1,firstDay,maturityDays,calling,consolidation,deduplicate,sharedExecutionPriority,updatedAt:nowIso(),updatedBy:ctx.uid};
  if(!await writeDoc(settings(ctx),next,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Setup changed. Reload.');
  await record(ctx,'setup','default','Weekly PM configuration updated.');return {...current,...next,editable:true};
  });
@@ -280,23 +293,31 @@ export const preventiveMaintenanceRoutes={
  'POST /api/org/mnt/pm/configuration':[orgRoute('org.mnt.pm.configuration','MNT.view',async ctx=>{
  enabled(ctx);const b=ctx.body,s=await scopeOf(ctx),nodes=await listDocs(root(ctx)+'/structure');
  const permitted=async(id:string,perm:string)=>{if(!idOk(id))throw new HttpError(400,'Choose equipment or assembly');const n=nodes.find(x=>x.id===id);if(!n||n.data.status==='inactive'||!['work_center','assembly','subassembly','sub_assembly'].includes(str(n.data.level)))throw new HttpError(400,'Choose active equipment or assembly');const path=await nodePath(ctx.orgId,id);if(!canAt(ctx,perm,path,s))throw new HttpError(403,'Maintenance permission required at this location');const ancestors=path.map(p=>nodes.find(x=>x.id===p)).filter(x=>!!x);const site=ancestors.find(x=>x?.data.level==='site'),equipment=[...ancestors].reverse().find(x=>x?.data.level==='work_center');if(!site||!equipment)throw new HttpError(400,'Equipment must belong to a site');return {n,path,siteId:site.id,equipmentId:equipment.id,equipmentNumber:str(equipment.data.code)||equipment.id};};
- if(b.action==='lifecycle')return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
+ if(b.action==='lifecycle'||b.action==='lifecycle_preview')return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
  admin(ctx);
  const nodeId=str(b.nodeId),discipline=str(b.discipline),activity=str(b.activity),taskId=str(b.taskId),action=str(b.operation);
  await permitted(nodeId,'MNT.admin');
  if((activity&&!discipline)||(taskId&&!activity))throw new HttpError(400,'Select the hierarchy in order');
  const selected:Scope={nodeId,...(discipline?{discipline}:{}),...(activity?{activity}:{}),...(taskId?{taskId}:{})};
- const all=(await listDocs(schedules(ctx))).map(asSchedule),affected=all.filter(d=>applies(d,selected));
+ const allDocs=await listDocs(schedules(ctx)),all=allDocs.map(asSchedule),affected=all.filter(d=>applies(d,selected));
  if(!affected.length)throw new HttpError(400,'No schedules in this hierarchy');
  for(const d of affected)if(!canAt(ctx,'MNT.admin',await nodePath(ctx.orgId,d.nodeId),s))throw new HttpError(403,'Maintenance administration required for all affected tasks');
  const current=await config(ctx),path=policyCol(ctx)+'/'+policyId(selected),old=await getDoc(path),prior=old?asPolicy(old):{...selected,version:0};
  if(Number(b.version)!==prior.version)throw new HttpError(409,'Hierarchy changed. Reload.');
- const reason=str(b.reason),resumeOn=str(b.resumeOn),anchor=str(b.anchor);
+ const reason=str(b.reason),resumeOn=str(b.resumeOn),anchor=str(b.anchor),mode=str(b.suspensionMode)||'continue';
+ if(!['continue','freeze','restart'].includes(mode))throw new HttpError(400,'Invalid suspension mode');
+ const policies=(await listDocs(policyCol(ctx))).map(asPolicy);
+ const frozen=action==='suspend'&&mode==='freeze';
+ if(frozen&&(!taskId||affected.length!==1||!['week','month','year'].includes(affected[0].frequencyUnit)||allDocs.some(d=>d.id===taskId&&((str(d.data.anchorMode)||'calendar')!=='calendar'||(str(d.data.triggerMode)||'calendar')!=='calendar'))||policies.some(p=>scopeKey(p)!==scopeKey(selected)&&applies(affected[0],p)&&p.state==='suspended'&&(!p.resumeOn||p.resumeOn>current.today))))throw new HttpError(409,'Freeze is supported only for a single fixed-calendar task without overlapping suspension.');
+ if(action==='suspend'&&mode==='restart'&&affected.some(d=>d.frequencyUnit==='operating_hour'))throw new HttpError(400,'Operating-hour schedules require explicit counter reset rather than automatic restart');
+ const frozenAnchor=frozen?effectiveSchedule(affected[0],policies,current.today).anchor:undefined;
  let counter:number|undefined;
  if(b.counter!==null&&b.counter!==undefined&&b.counter!==''){counter=Number(b.counter);if(affected.some(d=>d.frequencyUnit!=='operating_hour'))throw new HttpError(400,'Counter reset requires an operating-hour-only selection');}
  let next:Policy=prior;
- check(()=>{if(resumeOn)civilDate(resumeOn);if(anchor)civilDate(anchor);next=transition(prior,action,nowIso(),current.today,reason,{resumeOn,anchor,counter});});
- if(!await writeDoc(path,next,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Hierarchy changed. Reload.');
+ check(()=>{if(resumeOn)civilDate(resumeOn);if(anchor)civilDate(anchor);next=transition(prior,action,nowIso(),current.today,reason,{resumeOn,anchor,counter,mode:mode as 'continue'|'freeze'|'restart',frozenAnchor});});
+ const changes=affected.map(d=>({id:d.id,before:effectiveSchedule(d,policies,current.today),after:effectiveSchedule(d,[...policies.filter(p=>scopeKey(p)!==scopeKey(selected)),next],current.today)}));
+ if(b.action==='lifecycle_preview')return {affected:affected.length,changes:changes.slice(0,100),truncated:changes.length>100};
+ if(!await commitChecked([{path,data:next,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:path+'/versions/'+String(next.version),data:{before:prior,after:next,at:nowIso(),by:ctx.uid,operation:action,affected:affected.length},precondition:{exists:false}}]))throw new HttpError(409,'Hierarchy changed. Reload.');
  await record(ctx,'hierarchy.'+action,policyId(selected),scopeKey(selected)+' · '+affected.length+' schedule(s) · '+reason);
  return {policy:next,affected:affected.length};
  });
@@ -307,6 +328,8 @@ export const preventiveMaintenanceRoutes={
  const [ds,as,task]=await Promise.all([references('disciplines'),references('pmActivities'),genericTaskForSite(ctx,loc.siteId,releaseId,code)]);
  if(!ds.some(x=>x.code===discipline)||!as.some(x=>x.code===activity))throw new HttpError(400,'Choose active discipline and PM activity');
  const durationMinutes=Number(task.durationMinutes);if(!Number.isFinite(durationMinutes)||durationMinutes<=0)throw new HttpError(400,'Catalogue task must have a default duration');
+ const tolerance=b.useTolerance===true,earlyDays=Number(b.earlyDays),lateDays=Number(b.lateDays);
+ if(tolerance){if(!['week','month','year'].includes(frequencyUnit)||(str(b.anchorMode)||'calendar')!=='calendar'||(str(b.triggerMode)||'calendar')!=='calendar')throw new HttpError(400,'Day tolerances apply to fixed calendar weekly or longer schedules');check(()=>validateTolerance(earlyDays,lateDays));}
  const anchorMode=str(b.anchorMode)||'calendar',triggerMode=str(b.triggerMode)||'calendar';
  if(!['calendar','completion','calling'].includes(anchorMode)||!['calendar','metrics_all','metrics_any','calendar_and','calendar_or'].includes(triggerMode))throw new HttpError(400,'Invalid recurrence policy');
  if((anchorMode!=='calendar'||triggerMode!=='calendar')&&!['week','month','year'].includes(frequencyUnit))throw new HttpError(400,'Advanced rules use weekly or longer calendar units');
@@ -319,7 +342,7 @@ export const preventiveMaintenanceRoutes={
  }}
  const meter=frequencyUnit==='operating_hour'?await getDoc(root(ctx)+'/maintenance_pm_meters/'+loc.equipmentId):null;
  if(frequencyUnit==='operating_hour'&&(!meter||typeof meter.data.total!=='number'))throw new HttpError(409,'Record the equipment operating-hour meter first.');
- const id=randomUUID().replaceAll('-',''),data:Obj={...(meter?{meterBaseline:Number(meter.data.total)}:{}),anchorMode,triggerMode,triggerRules:triggerRules.map(r=>({...r})),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:ctx.uid,createdAt:nowIso()};
+ const id=randomUUID().replaceAll('-',''),data:Obj={...(meter?{meterBaseline:Number(meter.data.total)}:{}),...(tolerance?{earlyDays,lateDays}:{}),anchorMode,triggerMode,triggerRules:triggerRules.map(r=>({...r})),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:ctx.uid,createdAt:nowIso()};
  if(!await writeDoc(schedules(ctx)+'/'+id,data,{exists:false}))throw new HttpError(409,'Schedule not saved');
  await record(ctx,'draft.create',id,'PM schedule draft; no work order generated.');return {id,...data};
  });

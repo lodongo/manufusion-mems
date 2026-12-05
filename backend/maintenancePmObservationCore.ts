@@ -8,6 +8,6 @@ export function normalizeObservation(input:Record<string,unknown>,now:number):Ob
 }
 export function observationReplay(prior:Record<string,unknown>|undefined,next:Observation,uid:string){
  if(!prior)return false;
- if(prior.by!==uid||Object.entries(next).some(([k,v])=>(prior[k]??(k==='photoDigest'?'':undefined))!==v))throw Error('Observation identity already used with different content.');
+ if(prior.by!==uid||Object.entries(next).some(([k,v])=>(prior[k]===undefined&&k==='photoDigest'?'':prior[k])!==v))throw Error('Observation identity already used with different content.');
  return true;
 }

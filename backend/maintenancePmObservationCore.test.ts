@@ -1,3 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {normalizeObservation,observationReplay} from './maintenancePmObservationCore';
 const now=Date.parse('2026-12-05T10:00Z'),x={mutationId:'12345678-1234-1234-1234-123456789abc',note:'Bearing temperature',readingName:'Temperature',readingValue:42,readingUnit:'C',observedAt:'2026-12-05T09:00Z'};
 test('observations validate readings and immutable idempotent replay',()=>{const v=normalizeObservation(x,now);assert.equal(v.readingValue,42);assert.equal(observationReplay({...v,by:'u'},v,'u'),true);assert.throws(()=>observationReplay({...v,by:'u'},{...v,note:'changed'},'u'));assert.throws(()=>normalizeObservation({...x,readingUnit:''},now));assert.throws(()=>normalizeObservation({...x,observedAt:'2026-12-06T00:00Z'},now));});
+
+test('notes-only replay preserves nullable reading and legacy missing photo digest',()=>{const v=normalizeObservation({...x,readingName:'',readingUnit:'',readingValue:null},now);const {photoDigest,...legacy}=v;assert.equal(observationReplay({...legacy,by:'u'},v,'u'),true);});

@@ -1,7 +1,8 @@
+import {withinWeekTolerance} from './maintenancePmLifecycleCore';
 import {createHash} from 'node:crypto';
 import {addDays,civilDate,validateFrequency,weeklyWindow} from './preventiveMaintenanceCore';
 import {midnight,localDay} from './maintenanceAnalyticsCalendar';
-export type Frequency={id:string;anchor:string;frequencyUnit:string;frequency:number;shiftStarts?:string[]};
+export type Frequency={id:string;anchor:string;frequencyUnit:string;frequency:number;shiftStarts?:string[];earlyDays?:number;lateDays?:number};
 export type Occurrence={id:string;dueDate:string;dueAt:string|null;localTime:string|null;scheduledStart:string;scheduledEnd:string;meterThreshold?:number};
 const DAY=86400000,HOUR=3600000;
 export const batchId=(id:string,start:string)=>createHash('sha256').update(JSON.stringify([id,start])).digest('hex');
@@ -25,7 +26,7 @@ export function forecast(f:Frequency,start:string,firstDay:number,maturityDays:n
  const window=weeklyWindow(start,firstDay,maturityDays,'');if(window.start!==start)throw Error('Choose first day of the PM week');
  const anchor=civilDate(f.anchor);validateFrequency(f.frequencyUnit,f.frequency);
  const result:Occurrence[]=[];const endExclusive=addDays(window.end,1);
- const push=(date:string,instant?:number)=>{const sub=['hour','day','shift'].includes(f.frequencyUnit),at=instant===undefined?null:new Date(instant).toISOString(),localTime=instant===undefined?null:new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(instant);result.push({id:occurrenceId(f.id,at||date),dueDate:date,dueAt:at,localTime,scheduledStart:sub?date:start,scheduledEnd:sub?date:window.end});};
+ const push=(date:string,instant?:number)=>{const sub=['hour','day','shift'].includes(f.frequencyUnit),at=instant===undefined?null:new Date(instant).toISOString(),localTime=instant===undefined?null:new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(instant);const bounds=!sub&&f.earlyDays!==undefined&&f.lateDays!==undefined?withinWeekTolerance(date,start,window.end,f.earlyDays,f.lateDays):{scheduledStart:sub?date:start,scheduledEnd:sub?date:window.end};result.push({id:occurrenceId(f.id,at||date),dueDate:date,dueAt:at,localTime,...bounds});};
  if(f.frequencyUnit==='operating_hour')return {occurrences:result,blocker:'Operating-hour counter integration required'};
  if(f.anchor>=endExclusive)return {occurrences:result,blocker:''};
  if(f.frequencyUnit==='hour'){

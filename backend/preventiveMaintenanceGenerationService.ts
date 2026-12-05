@@ -17,13 +17,13 @@ export async function pmGenerationContext(orgId:string,at=new Date()){
  const today=localDate(at,zone),firstDay=Number(settings?.data.firstDay??cycle?.data.startDay??1),maturityDays=Number(settings?.data.maturityDays??2),calling=str(settings?.data.calling)||'manual';
  const current=weeklyWindow(today,firstDay,maturityDays,''),next=addDays(current.start,7),nodeMap=new Map(nodes.map(n=>[n.id,n.data]));
  const raw=str(settings?.data.consolidation),consolidation:Consolidation=raw==='compatible'||raw==='activity'||raw==='frequency'?raw:'separate';
- return {today,firstDay,maturityDays,calling,zone,next,consolidation,deduplicate:settings?.data.deduplicate===true,policies:policies.map(p=>p.data as unknown as Policy),schedules,nodeMap,meters:new Map(meters.map(m=>[m.id,m.data])),batches,orders,metrics:new Map(metrics.map(m=>[m.id,m.data])),at:at.getTime()};
+ return {today,firstDay,maturityDays,calling,zone,next,consolidation,deduplicate:settings?.data.deduplicate===true,sharedExecutionPriority:str(settings?.data.sharedExecutionPriority)||'stable',policies:policies.map(p=>p.data as unknown as Policy),schedules,nodeMap,meters:new Map(meters.map(m=>[m.id,m.data])),batches,orders,metrics:new Map(metrics.map(m=>[m.id,m.data])),at:at.getTime()};
 }
 type Context=Awaited<ReturnType<typeof pmGenerationContext>>;
 function mapped(d:{id:string;data:Obj}):Schedule{return {id:d.id,nodeId:str(d.data.nodeId),path:Array.isArray(d.data.path)?d.data.path.map(str):[],discipline:str(d.data.discipline),activity:str(d.data.activity),createdAt:str(d.data.createdAt),anchor:str(d.data.anchor),frequencyUnit:str(d.data.frequencyUnit)};}
 export function pmCandidate(c:Context,d:Context['schedules'][number],week:string){
  const s=mapped(d),e=effectiveSchedule(s,c.policies,c.today),w=weeklyWindow(week,c.firstDay,c.maturityDays,str(d.data.equipmentNumber)),id=batchId(d.id,week);
- const base={id,scheduleId:d.id,nodeId:s.nodeId,path:s.path,equipmentId:str(d.data.equipmentId),equipmentNumber:str(d.data.equipmentNumber),taskName:str(d.data.taskName),discipline:s.discipline,activity:s.activity,taskCode:str(d.data.taskCode),taskVersion:Number(d.data.taskVersion),releaseId:str(d.data.releaseId),durationMinutes:Number(d.data.durationMinutes),machineState:str(d.data.machineState),endState:str(d.data.endState),frequencyUnit:s.frequencyUnit,frequency:Number(d.data.frequency),allowSharedExecution:d.data.allowSharedExecution===true,anchor:e.anchor,anchorMode:str(d.data.anchorMode)||'calendar',triggerMode:str(d.data.triggerMode)||'calendar',triggerRules:Array.isArray(d.data.triggerRules)?d.data.triggerRules:[],weekStart:w.start,weekEnd:w.end,windowName:w.name,windowKey:w.key,timeZone:c.zone,maturesOn:w.maturesOn};
+ const base={id,scheduleId:d.id,nodeId:s.nodeId,path:s.path,equipmentId:str(d.data.equipmentId),equipmentNumber:str(d.data.equipmentNumber),taskName:str(d.data.taskName),discipline:s.discipline,activity:s.activity,taskCode:str(d.data.taskCode),taskVersion:Number(d.data.taskVersion),releaseId:str(d.data.releaseId),durationMinutes:Number(d.data.durationMinutes),machineState:str(d.data.machineState),endState:str(d.data.endState),frequencyUnit:s.frequencyUnit,frequency:Number(d.data.frequency),allowSharedExecution:d.data.allowSharedExecution===true,anchor:e.anchor,earlyDays:typeof d.data.earlyDays==='number'?d.data.earlyDays:null,lateDays:typeof d.data.lateDays==='number'?d.data.lateDays:null,anchorMode:str(d.data.anchorMode)||'calendar',triggerMode:str(d.data.triggerMode)||'calendar',triggerRules:Array.isArray(d.data.triggerRules)?d.data.triggerRules:[],weekStart:w.start,weekEnd:w.end,windowName:w.name,windowKey:w.key,timeZone:c.zone,maturesOn:w.maturesOn};
  const active=e.status==='active'&&s.path.length>0&&s.path.every((n,i)=>c.nodeMap.has(n)&&c.nodeMap.get(n)?.status!=='inactive'&&(i===0||str(c.nodeMap.get(n)?.parentId)===s.path[i-1]));
  if(!active)return {...base,occurrences:[],blocker:'Schedule or equipment hierarchy not active',eligible:false};
  const advanced=base.anchorMode!=='calendar'||base.triggerMode!=='calendar';
@@ -73,7 +73,7 @@ export function pmCandidate(c:Context,d:Context['schedules'][number],week:string
   const occurrence={id:occurrenceId(d.id,'meter:'+e.anchor+':'+baseline+':'+threshold),dueDate:w.start,dueAt:null,localTime:null,scheduledStart:w.start,scheduledEnd:w.end,meterThreshold:threshold};
   return {...base,...extra,occurrences:[occurrence],blocker:'',eligible:c.today>=w.maturesOn};
  }
- try{const result=forecast({id:d.id,anchor:e.anchor,frequencyUnit:s.frequencyUnit,frequency:Number(d.data.frequency),shiftStarts:Array.isArray(d.data.shiftStarts)?d.data.shiftStarts.map(str):undefined},week,c.firstDay,c.maturityDays,c.zone);return {...base,...result,eligible:!result.blocker&&result.occurrences.length>0&&week===c.next&&c.today>=w.maturesOn};}
+ try{const result=forecast({id:d.id,anchor:e.anchor,frequencyUnit:s.frequencyUnit,frequency:Number(d.data.frequency),shiftStarts:Array.isArray(d.data.shiftStarts)?d.data.shiftStarts.map(str):undefined,earlyDays:typeof d.data.earlyDays==='number'?d.data.earlyDays:undefined,lateDays:typeof d.data.lateDays==='number'?d.data.lateDays:undefined},week,c.firstDay,c.maturityDays,c.zone);return {...base,...result,eligible:!result.blocker&&result.occurrences.length>0&&week===c.next&&c.today>=w.maturesOn};}
  catch(e){return {...base,occurrences:[],blocker:e instanceof Error?e.message:'Invalid recurrence',eligible:false};}
 }
 export function pmCarryCandidate(c:Context,d:Context['schedules'][number],week:string,batches:Awaited<ReturnType<typeof listDocs>>,orders:Awaited<ReturnType<typeof listDocs>>){
@@ -83,23 +83,29 @@ export function pmCarryCandidate(c:Context,d:Context['schedules'][number],week:s
  if(!source||!sameDefinition(source.batch.data,p))return null;
  return {...p,id:carryBatchId(d.id,week),kind:'carry_forward',sourceBatchId:source.batch.id,sourceWorkOrderId:source.workOrderId,eligible:true,occurrences:[{id:retryId(source.originalId,week),dueDate:week,dueAt:null,localTime:null,scheduledStart:week,scheduledEnd:p.weekEnd,originalOccurrenceId:source.originalId,originalDueDate:source.originalDueDate,attempt:source.attempt}]};
 }
-export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automatic',actor:string,deadline=Date.now()+40000){
+export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automatic'|'observe',actor:string,deadline=Date.now()+40000){
  return withLock(orgId,'maintenance_pm_lifecycle',async()=>{
  const c=await pmGenerationContext(orgId),w=weeklyWindow(week,c.firstDay,c.maturityDays,'');
  if(w.start!==week||week!==c.next||c.today<w.maturesOn)throw new HttpError(409,'Only the matured next maintenance week can be staged');
- if(c.calling!==mode)throw new HttpError(409,'PM setup is configured for '+c.calling+' staging');
- const [batches,orders]=await Promise.all([listDocs(root(orgId)+'/maintenance_pm_batches'),listDocs(root(orgId)+'/work_orders')]);
+ if(mode==='observe'?c.calling!=='manual':c.calling!==mode)throw new HttpError(409,'PM setup is configured for '+c.calling+' staging');
+ const batches=c.batches,orders=c.orders,expectations=await listDocs(root(orgId)+'/maintenance_pm_expectations'),expectedIds=new Set(expectations.map(d=>d.id));
  const existing=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>d.id)),existingSchedules=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>str(d.data.scheduleId)));
- let created=0,skipped=0,blocked=0,carried=0,complete=true;
+ let created=0,skipped=0,blocked=0,carried=0,expected=0,complete=true;
  for(const d of c.schedules){
   if(Date.now()>deadline-2000){complete=false;break;}
   const regular=pmCandidate(c,d,week);if(existingSchedules.has(d.id)){skipped++;continue;}
-  const p=regular.occurrences.length?regular:pmCarryCandidate(c,d,week,batches,orders)||regular;if(existing.has(p.id)){skipped++;continue;}
+  const p=regular.occurrences.length||mode==='observe'?regular:pmCarryCandidate(c,d,week,batches,orders)||regular;if(existing.has(p.id)){skipped++;continue;}
   if(p.blocker){if(p.blocker!=='Schedule or equipment hierarchy not active')blocked++;continue;}if(!p.eligible)continue;
+  // Keep first observed eligible definition for this schedule/week. Later configuration does not rewrite the evidence.
+  if(!expectedIds.has(p.id)){
+    const saved=await writeDoc(root(orgId)+'/maintenance_pm_expectations/'+p.id,{...p,observedAt:nowIso(),observedBy:actor,observationMode:mode},{exists:false});
+    if(saved){expectedIds.add(p.id);expected++;}else if(!await getDoc(root(orgId)+'/maintenance_pm_expectations/'+p.id))throw new Error('Could not preserve matured PM expectation');
+  }
+  if(mode==='observe')continue;
   const old=batches.find(b=>b.id===p.id&&b.data.status==='withdrawn');
   if(await writeDoc(root(orgId)+'/maintenance_pm_batches/'+p.id,{...p,status:'staged',stagedAt:nowIso(),stagedBy:actor,stagingMode:mode,...(old?{revision:Number(old.data.revision)||0}:{})},old?{updateTime:old.updateTime}:{exists:false})){created++;if('kind' in p&&p.kind==='carry_forward')carried++;}else skipped++;
  }
- return {created,skipped,blocked,carried,complete,week};
+ return {created,skipped,blocked,carried,expected,complete,week};
  });
 }
 export async function sweepPmGeneration(deadline:number){
@@ -109,9 +115,9 @@ export async function sweepPmGeneration(deadline:number){
  for(const id of orgs.filter(id=>!cursor||id>=cursor)){
   if(Date.now()>deadline-5000){result.complete=false;resume=id;break;}
   try{
-   const setup=await getDoc(root(id)+'/maintenance_pm_settings/default');if(setup?.data.calling!=='automatic')continue;
+   const setup=await getDoc(root(id)+'/maintenance_pm_settings/default');if(!setup||!['automatic','manual'].includes(str(setup.data.calling)))continue;
    const c=await pmGenerationContext(id),w=weeklyWindow(c.next,c.firstDay,c.maturityDays,'');if(c.today<w.maturesOn)continue;
-   const r=await stagePmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);if(r.complete&&Date.now()<deadline-5000){const {callPmWeek}=await import('./preventiveMaintenanceCall');const called=await callPmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);result.called+=called.called;result.orders+=called.orders;result.blocked+=called.blocked;if(!called.complete){result.complete=false;resume=id;break;}}result.organizations++;result.created+=r.created;result.blocked+=r.blocked;if(!r.complete){result.complete=false;resume=id;break;}
+   const r=await stagePmWeek(id,c.next,c.calling==='automatic'?'automatic':'observe','system:maintenance-pm',deadline);if(c.calling==='automatic'&&r.complete&&Date.now()<deadline-5000){const {callPmWeek}=await import('./preventiveMaintenanceCall');const called=await callPmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);result.called+=called.called;result.orders+=called.orders;result.blocked+=called.blocked;if(!called.complete){result.complete=false;resume=id;break;}}result.organizations++;result.created+=r.created;result.blocked+=r.blocked;if(!r.complete){result.complete=false;resume=id;break;}
   }catch(e){result.failed++;console.warn('PM generation staging failed',id,e);}
  }
  await writeDoc(statePath,{cursor:resume,lastCompletedAt:nowIso(),lastResult:result});

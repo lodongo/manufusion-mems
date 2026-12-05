@@ -9,7 +9,7 @@ export function validateMachineException(required:string,actual:string,reason:st
  if(!['run','non_run'].includes(required)||!['run','non_run','unknown'].includes(actual)||actual===required)throw Error('Select the observed state that differs from the required machine state, or unknown.');
  if(reason.trim().length<10||reason.length>1000)throw Error('Enter an explanation of 10–1000 characters.');
 }
-export type Outcome='not_called'|'awaiting_execution'|'in_progress'|'exception_open'|'overdue'|'missed_closed'|'partial'|'completed_on_time'|'completed_late'|'completion_unverified'|'link_missing';
+export type Outcome='not_generated'|'not_called'|'awaiting_execution'|'in_progress'|'exception_open'|'overdue'|'missed_closed'|'partial'|'completed_on_time'|'completed_late'|'completion_unverified'|'link_missing';
 export function occurrenceOutcome(v:{called:boolean;linked:boolean;orderStatus:string;taskStatus:string;completedAt:string;exceptionOpen:boolean;scheduledEnd:string;today:string;zone:string}):Outcome{
  if(!v.called)return 'not_called';
  if(!v.linked)return 'link_missing';

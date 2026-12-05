@@ -9,7 +9,7 @@ import {newExpectedDates} from './maintenanceExpectedDates';
 import {stageApprovalPending} from './maintenanceStageApproval';
 import {weeklyWindow} from './preventiveMaintenanceCore';
 import {pmGenerationContext,pmCandidate,pmCarryCandidate} from './preventiveMaintenanceGenerationService';
-import {pmWindowId,orderGroups,groupingKey,dedupKey,chunk} from './preventiveMaintenanceCallCore';
+import {pmWindowId,orderGroups,groupingKey,dedupKey,chunk,sharedPriority} from './preventiveMaintenanceCallCore';
 import type {Occurrence} from './preventiveMaintenanceGeneration';
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 const root=(id:string)=>'organizations/'+id;
@@ -27,7 +27,7 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
  const activeGroups=arr(groups?.data.groups),typeLabel=await meta('maintenanceTypes','MAI-001');
  const result={called:0,orders:0,blocked:0,complete:true,errors:[] as {batchId:string;reason:string}[]};
 
- const staged=batches.filter(b=>b.data.weekStart===week&&b.data.status==='staged').sort((a,b)=>a.id.localeCompare(b.id));
+ const staged=batches.filter(b=>b.data.weekStart===week&&b.data.status==='staged').sort((a,b)=>sharedPriority(a,b,c.sharedExecutionPriority));
  const groupsByKey=new Map<string,typeof staged>();
  for(const b of staged){const k=groupingKey(b.data,c.consolidation,b.id),g=groupsByKey.get(k)||[];g.push(b);groupsByKey.set(k,g);}
  for(const groupBatches of [...groupsByKey.values()].flatMap(g=>chunk(g,6))){
@@ -36,7 +36,7 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
    const settled=await Promise.allSettled(groupBatches.map(async b=>{
    const d=c.schedules.find(s=>s.id===b.data.scheduleId);if(!d)throw Error('Schedule no longer exists');
    const p=b.data.kind==='carry_forward'?pmCarryCandidate(c,d,week,batches,orders):pmCandidate(c,d,week);if(!p)throw Error('Carry-forward source no longer eligible or schedule changed; reconcile before calling');if(!p.eligible)throw Error(p.blocker||'Schedule is not eligible');
-   const oldOccurrences=arr(b.data.occurrences);if(JSON.stringify(oldOccurrences.map(o=>str(o.id)))!==JSON.stringify(p.occurrences.map(o=>o.id))||b.id!==p.id||(str(b.data.anchorMode)||'calendar')!==p.anchorMode||(str(b.data.triggerMode)||'calendar')!==p.triggerMode||JSON.stringify(b.data.triggerRules||[])!==JSON.stringify(p.triggerRules)||b.data.anchor!==p.anchor||Boolean(b.data.allowSharedExecution)!==p.allowSharedExecution||b.data.machineState!==p.machineState||b.data.taskVersion!==p.taskVersion||b.data.timeZone!==p.timeZone||b.data.releaseId!==p.releaseId||b.data.taskCode!==p.taskCode||b.data.windowKey!==p.windowKey||JSON.stringify(b.data.path)!==JSON.stringify(p.path))throw Error('Staged snapshot changed; reconcile before calling');
+   const oldOccurrences=arr(b.data.occurrences);if(JSON.stringify(oldOccurrences.map(o=>[str(o.id),str(o.scheduledStart),str(o.scheduledEnd)]))!==JSON.stringify(p.occurrences.map(o=>[o.id,o.scheduledStart,o.scheduledEnd]))||b.id!==p.id||(str(b.data.anchorMode)||'calendar')!==p.anchorMode||(str(b.data.triggerMode)||'calendar')!==p.triggerMode||JSON.stringify(b.data.triggerRules||[])!==JSON.stringify(p.triggerRules)||b.data.anchor!==p.anchor||Boolean(b.data.allowSharedExecution)!==p.allowSharedExecution||b.data.machineState!==p.machineState||b.data.taskVersion!==p.taskVersion||b.data.timeZone!==p.timeZone||b.data.releaseId!==p.releaseId||b.data.taskCode!==p.taskCode||b.data.windowKey!==p.windowKey||JSON.stringify(b.data.path)!==JSON.stringify(p.path))throw Error('Staged snapshot changed; reconcile before calling');
    const equipment=c.nodeMap.get(p.equipmentId),assembly=p.nodeId===p.equipmentId?undefined:c.nodeMap.get(p.nodeId);
    const costCenterId=p.path.find(n=>c.nodeMap.get(n)?.level==='cost_center')||'',siteId=p.path.find(n=>c.nodeMap.get(n)?.level==='site')||'',cc=c.nodeMap.get(costCenterId),site=c.nodeMap.get(siteId);
    if(!equipment||!cc||!site)throw Error('Equipment site or cost center not configured');

@@ -1,0 +1,4 @@
+import {addDays,civilDate} from './preventiveMaintenanceCore';
+export function validateTolerance(early:number,late:number){if(!Number.isInteger(early)||!Number.isInteger(late)||early<0||late<0||early>6||late>6)throw Error('Early and late tolerance must be whole days from 0 to 6');}
+export function withinWeekTolerance(due:string,start:string,end:string,early:number,late:number){validateTolerance(early,late);if(due<start||due>end)throw Error('Due date is outside the maintenance week');return {scheduledStart:[start,addDays(due,-early)].sort().at(-1)!,scheduledEnd:[end,addDays(due,late)].sort()[0]};}
+export function frozenReference(anchor:string,suspendedOn:string,resumeOn:string){const days=(+civilDate(resumeOn)-+civilDate(suspendedOn))/86400000;if(days<0)throw Error('Resume date precedes suspension');return addDays(anchor,days);}
