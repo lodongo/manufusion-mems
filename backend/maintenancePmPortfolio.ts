@@ -38,7 +38,7 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string){
   const documented=candidateSlots(verified?{...d,dueAt:verifiedStart}:d,intervals,occupied,now,120),fallback=verified?[]:personnelSlots(d,now,zone,(day)=>midnight(day,zone),addDays).filter(s=>!occupied.some(x=>x.equipmentId===d.equipmentId&&x.start<s.end&&x.end>s.start));const slots=[...documented,...fallback.filter(s=>!documented.some(x=>x.start===s.start))];let found=false;
   for(const slot of slots){
    if(Date.now()>deadline)break;
-   const day=new Date(slot.start).toISOString().slice(0,10);let c=cache.get(day);if(!c){c=await capacityContext(ctx,day);cache.set(day,c);}
+   const day=inZoneDay(slot.start,zone);let c=cache.get(day);if(!c){c=await capacityContext(ctx,day);cache.set(day,c);}
    const prior=unwindowedPmBookings(orders,c.bookings);
    const r=await personnelRecommendations(ctx,d.wo,d.task,slot.start,slot.end,false,{c,policy,week,strictTarget:true,provisional:[...prior,...provisional]});
    const ids=verified?verifiedIds:r.team?.ids||[];if(!ids.length||ids.length<r.requiredPeople||!rolesCovered(r.people.filter(p=>ids.includes(p.id)),r.requiredRoles)||r.requiredSkills.some(k=>!r.people.some(p=>ids.includes(p.id)&&!p.missing.includes(k)))||ids.some(id=>{const p=r.people.find(p=>p.id===id);return !p||!p.roleEligible||p.available!==true||p.conflict||p.remainingTargetHours===null||p.remainingTargetHours+1e-6<d.duration/3600000;}))continue;
