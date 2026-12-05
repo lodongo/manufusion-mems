@@ -17,3 +17,5 @@ Develop only. Phase 1 is configuration, not execution. No scheduler, safety bypa
 3. Integrate existing work order creation and mandatory assessment/readiness, existing equipment window and booking model; transactional retry/reconciliation; approval and resource integrity. Scope-specific safety gate change only after safety review; keep general gates unchanged.
 4. Work group rota integrated with workforce calendar and actual capacity; mobile, near misses, suborders, task outcome and closure; immutable history.
 5. Test fixture covering multi-tenant isolation, year boundaries, maturity, retries, subweekly slots, unexecuted outcomes, suspension, capacity and procurement blockers; deploy develop only after checks.
+
+Phase 1a adds persisted per-group, per-week draft rota entries for saved group members. A/B/C/D are placeholders only; no booking, shift-time calculation, publication, or approval is active. Org super admin required for initial rota setup.

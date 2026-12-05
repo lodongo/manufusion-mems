@@ -1,0 +1,16 @@
+import {useState} from 'react';
+import {callBackend} from '../lib/backend';
+import {Button,Card} from '../admin/kit';
+import {Field,Alert} from '../components/ui';
+type Rota={version:number;rows:Record<string,string[]>;members:string[];week:string;firstDay:number};
+type Staff={uid:string;name:string};
+const codes=['','A','B','C','D','OFF','LV','TR'];
+const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const tone:Record<string,string>={A:'bg-emerald-500/20 text-emerald-500',B:'bg-blue-500/20 text-blue-500',C:'bg-violet-500/20 text-violet-500',D:'bg-cyan-500/20 text-cyan-500',OFF:'bg-page text-soft',LV:'bg-orange-500/20 text-orange-500',TR:'bg-amber-500/20 text-amber-500'};
+export default function MntPmRota({groupId,staff}:{groupId:string;staff:Staff[]}){
+ const [week,setWeek]=useState(''),[data,setData]=useState<Rota|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ async function load(){setBusy(true);setMessage('');setData(null);try{setData(await callBackend<Rota>('/api/org/mnt/pm/rota',{groupId,week}));}catch(e){setMessage(e instanceof Error?e.message:'Load failed');}finally{setBusy(false);}}
+ async function save(){if(!data)return;setBusy(true);setMessage('');try{setData(await callBackend<Rota>('/api/org/mnt/pm/rota',{groupId,week,action:'save',version:data.version,rows:data.rows}));setMessage('Rota draft saved.');}catch(e){setMessage(e instanceof Error?e.message:'Save failed');}finally{setBusy(false);}}
+ function edit(uid:string,i:number){setData(old=>{if(!old)return old;const row=[...(old.rows[uid]||Array(7).fill(''))];row[i]=codes[(codes.indexOf(row[i])+1)%codes.length];return {...old,rows:{...old.rows,[uid]:row}};});}
+ return <Card><div className='space-y-3'><h3 className='font-semibold'>Personnel Rota</h3><Alert tone='info'>Draft rota only. Shift times, rotation templates, approval, HR leave synchronization and automatic personnel bookings will be connected in a later release. Save group membership before configuring the rota.</Alert><Field label='First date of maintenance week' type='date' value={week} onChange={e=>{setWeek(e.target.value);setData(null);setMessage('');}}/><Button disabled={!week||busy} onClick={load}>Load week</Button>{message&&<p className='text-sm text-soft'>{message}</p>}{data&&<><p className='text-xs text-soft'>Touch a cell to cycle through shift codes.</p><div className='overflow-x-auto'><table className='w-full text-xs'><thead><tr><th className='text-left'>Employee</th>{Array.from({length:7},(_,i)=><th key={i} className='p-1'>{days[(data.firstDay+i)%7]}</th>)}</tr></thead><tbody>{data.members.map(uid=><tr key={uid} className='border-b border-line'><td className='py-2 pr-2'>{staff.find(s=>s.uid===uid)?.name||uid}</td>{Array.from({length:7},(_,i)=>{const v=data.rows[uid]?.[i]||'';return <td key={i} className='p-0.5'><button type='button' disabled={busy} onClick={()=>edit(uid,i)} className={'min-h-10 w-full min-w-9 rounded-md font-medium '+(tone[v]||'border border-line text-soft')}>{v||'–'}</button></td>;})}</tr>)}</tbody></table></div><p className='text-xs text-soft'>A / B / C / D: shift placeholders · OFF: Rest · LV: Leave · TR: Training</p>{!data.members.length&&<p className='text-sm text-soft'>No saved group members.</p>}<Button disabled={busy||!data.members.length} onClick={save}>Save rota draft</Button></>}</div></Card>;
+}

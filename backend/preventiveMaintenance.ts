@@ -19,6 +19,24 @@ async function config(ctx:OrgContext){const [d,cycle]=await Promise.all([getDoc(
 async function record(ctx:OrgContext,action:string,id:string,detail:string){await audit([{category:'maintenance',action:'mnt.pm.'+action,actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:id},details:detail}]);}
 function check(fn:()=>void){try{fn();}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid schedule');}}
 export const preventiveMaintenanceRoutes={
+ 'POST /api/org/mnt/pm/rota':[orgRoute('org.mnt.pm.rota','ADM.workflows',async ctx=>{
+ enabled(ctx);admin(ctx);const b=ctx.body,id=str(b.groupId),week=str(b.week);
+ if(!idOk(id))throw new HttpError(400,'Choose Work Group');check(()=>civilDate(week));
+ const group=await getDoc(root(ctx)+'/maintenance_work_groups/'+id);
+ if(!group)throw new HttpError(404,'Work Group not found');
+ const current=await config(ctx);if(weeklyWindow(week,current.firstDay,current.maturityDays,'').start!==week)throw new HttpError(400,'Choose the first date of the configured PM week');
+ const members=isObj(group.data.members)?group.data.members:{};
+ const ids=[...new Set(Object.values(members).flatMap(v=>Array.isArray(v)?v.filter(isObj).map(x=>str(x.uid)).filter(Boolean):[]))];
+ const path=root(ctx)+'/maintenance_pm_rota/'+id+'_'+week,old=await getDoc(path);
+ if(b.action!=='save')return {version:Number(old?.data.version)||0,rows:isObj(old?.data.rows)?old.data.rows:{},members:ids,week,status:'draft',firstDay:current.firstDay};
+ if(Number(b.version)!==(Number(old?.data.version)||0))throw new HttpError(409,'Rota changed. Reload.');
+ if(!isObj(b.rows)||Object.keys(b.rows).length>500)throw new HttpError(400,'Invalid rota');
+ const rows:Obj={};for(const [uid,v] of Object.entries(b.rows)){if(!ids.includes(uid)||!Array.isArray(v)||v.length!==7)throw new HttpError(400,'Each rota row must belong to a saved Work Group member and contain seven days');const codes=v.map(str);if(codes.some(c=>!['','A','B','C','D','OFF','LV','TR'].includes(c)))throw new HttpError(400,'Invalid rota shift code');rows[uid]=codes;}
+ const next={groupId:id,week,rows,version:(Number(old?.data.version)||0)+1,status:'draft',groupVersion:Number(group.data.version)||0,updatedAt:nowIso(),updatedBy:ctx.uid};
+ if(!await writeDoc(path,next,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Rota changed. Reload.');
+ await record(ctx,'rota.draft',id+'_'+week,'Weekly personnel rota draft saved; not published or used for bookings.');return {...next,members:ids,firstDay:current.firstDay};
+ })],
+
  'POST /api/org/mnt/pm/setup':[orgRoute('org.mnt.pm.setup','MNT.view',async ctx=>{
  enabled(ctx);const current=await config(ctx),b=ctx.body;
  if(b.action!=='save')return {...current,editable:ctx.role==='org_super_admin'};

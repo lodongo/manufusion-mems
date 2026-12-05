@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import MntPmRota from './MntPmRota';
 import {Settings2,Users,MapPin,ChevronRight} from 'lucide-react';
 import {callBackend} from '../lib/backend';
 import { Alert, SelectField, Field, TextArea, SearchField } from '../components/ui';
@@ -70,7 +71,8 @@ function GroupSetup({data,group,onBack,reload}:{data:Setup;group:Group;onBack:()
  <Alert tone={data.master.version?'info':'warn'}>{data.master.version?'Role alignment and task assignments are inherited from Master setup (revision '+data.master.version+'). Only cost centers and named employees are maintained here.':'You can save incomplete group drafts before the master is finalized. Align roles in Master setup before assigning names.'}</Alert>
  {(data.active.masterVersion!==data.master.version||draft.activeVersion!==draft.version)&&<Alert tone='warn'>Saved configuration differs from active workflow. Open Master Setup → Approve & activate to apply current role and employee assignments.</Alert>}
  {masterVersion!==data.master.version&&<Alert tone='warn'>Master setup changed. Reopen this group before saving.</Alert>}
- <Tabs items={[{key:'scope',label:'Cost centers'},{key:'people',label:'Named employees'},{key:'preview',label:'Inherited permissions'}]} value={tab} onChange={setTab}/>
+ <Tabs items={[{key:'scope',label:'Cost centers'},{key:'people',label:'Named employees'},{key:'rota',label:'Personnel Rota'},{key:'preview',label:'Inherited permissions'}]} value={tab} onChange={setTab}/>
+ {tab==='rota'&&<MntPmRota groupId={group.id} staff={data.staff}/>}
  {tab==='scope'&&<Card><h3 className='mb-3 font-semibold'>Cost centers ({draft.costCenterIds.length})</h3><div className='space-y-2'>{draft.costCenterIds.map(id=>{const c=data.costCenters.find(x=>x.id===id);return <div key={id} className='flex items-center justify-between gap-2 rounded-lg border border-line p-2 text-sm'><span>{c?.code} · {c?.label||id}{takenCC(id)?' · Conflict':''}</span><button type='button' className='min-h-10 text-rose-500' onClick={()=>edit({costCenterIds:draft.costCenterIds.filter(x=>x!==id)})}>Remove</button></div>;})}
  <SelectField id='wg-group-cc' label='Add cost center' value='' onChange={e=>{if(e.target.value)edit({costCenterIds:unique([...draft.costCenterIds,e.target.value])});}}><option value=''>Choose an available cost center</option>{data.costCenters.filter(c=>c.siteId===draft.siteId&&!draft.costCenterIds.includes(c.id)).map(c=><option key={c.id} value={c.id} disabled={!!takenCC(c.id)}>{c.code} · {c.label}{takenCC(c.id)?' — Assigned to '+takenCC(c.id)?.code:''}</option>)}</SelectField></div><p className='mt-2 text-xs text-soft'>A cost center can belong to only one work group. Remove it from the old group before transferring.</p></Card>}
  {tab==='people'&&<><p className='text-sm text-soft'>All organizational roles are loaded automatically from Master setup and cannot be changed here. Add named employees under each inherited role. Each employee belongs to one work group, but can fill more than one aligned title within it.</p>{data.titles.map((t,i)=>{
