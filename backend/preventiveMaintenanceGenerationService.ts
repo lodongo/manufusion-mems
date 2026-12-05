@@ -88,7 +88,8 @@ export function pmCarryCandidate(c:Context,d:Context['schedules'][number],week:s
 export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automatic'|'observe',actor:string,deadline=Date.now()+40000,authorize?:()=>Promise<void>){
  return withLock(orgId,'maintenance_pm_lifecycle',async()=>{
  const c=await pmGenerationContext(orgId),w=weeklyWindow(week,c.firstDay,c.maturityDays,'');
- if(!manualPmWeekAllowed(c.today,week,c.firstDay,c.maturityDays,mode,c.calling))throw new HttpError(409,'Choose current week for manual staging, or the matured next week in the configured mode.');
+ if(!(mode==='manual'&&week===c.current)&&(mode==='observe'?c.calling!=='manual':c.calling!==mode))throw new HttpError(409,'PM setup is configured for '+c.calling+' staging');
+ if(!manualPmWeekAllowed(c.today,week,c.firstDay,c.maturityDays,mode,c.calling))throw new HttpError(409,'Choose the current maintenance week for manual staging, or the matured next maintenance week.');
  if(authorize)await authorize();
  const batches=c.batches,orders=c.orders,expectations=await listDocs(root(orgId)+'/maintenance_pm_expectations'),expectedIds=new Set(expectations.map(d=>d.id));
  const existing=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>d.id)),existingSchedules=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>str(d.data.scheduleId)));

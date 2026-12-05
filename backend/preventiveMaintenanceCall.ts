@@ -20,7 +20,8 @@ async function meta(key:string,code:string){const doc=await getDoc('module_works
 export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automatic',actor:string,deadline=Date.now()+40000,authorize?:()=>Promise<void>){
  return withLock(orgId,'maintenance_pm_lifecycle',async()=>{
  const c=await pmGenerationContext(orgId),w=weeklyWindow(week,c.firstDay,c.maturityDays,'');
- if(!manualPmWeekAllowed(c.today,week,c.firstDay,c.maturityDays,mode,c.calling))throw new HttpError(409,'Choose current week for manual calling, or the matured next week in the configured mode.');
+ if(!(mode==='manual'&&week===c.current)&&c.calling!==mode)throw new HttpError(409,'PM setup is configured for '+c.calling+' calling');
+ if(!manualPmWeekAllowed(c.today,week,c.firstDay,c.maturityDays,mode,c.calling))throw new HttpError(409,'Choose the current maintenance week for manual calling, or the matured next maintenance week.');
  if(authorize)await authorize();
  const base=root(orgId),[batches,assets,groups,gov,orders]=await Promise.all([listDocs(base+'/maintenance_pm_batches'),listDocs(base+'/assets'),getDoc(activeWorkGroupPath(orgId)),getDoc(base+'/maintenance_governance_settings/active'),listDocs(base+'/work_orders')]);
  const governance=gov?readMaintenancePolicySnapshot(gov.data):{version:0,activatedAt:nowIso(),policy:defaultMaintenanceGovernance()};

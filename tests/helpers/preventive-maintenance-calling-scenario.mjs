@@ -42,4 +42,17 @@ const windows=await listDocs(r+'/maintenance_pm_windows');assert.equal(windows.l
 assert.equal((await callPmWeek(org,week,'manual','fixture')).orders,0);assert.equal((await listDocs(r+'/work_orders')).length,2);
 assert.equal((await listDocs(other+'/work_orders')).length,0);
 assert.equal(occurrenceOutcome({called:true,linked:true,orderStatus:'closed',taskStatus:'',completedAt:'',exceptionOpen:true,scheduledEnd:week,today:week,zone:'UTC'}),'missed_closed');
+// Actual current-week catch-up must not duplicate an existing batch or work order.
+const current=(await pmGenerationContext(org)).current;
+assert.ok(current<week);
+seed(r+'/maintenance_pm_schedules/CURRENT',{...common,anchor:current,allowSharedExecution:false});
+assert.equal((await stagePmWeek(org,current,'manual','fixture')).created,1);
+assert.equal((await stagePmWeek(org,current,'manual','fixture')).created,0);
+const catchup=await callPmWeek(org,current,'manual','fixture');
+assert.equal(catchup.blocked,0,JSON.stringify(catchup));assert.equal(catchup.called,1);assert.equal(catchup.orders,1);
+assert.equal((await callPmWeek(org,current,'manual','fixture')).orders,0);
+assert.equal((await stagePmWeek(org,current,'manual','fixture')).created,0);
+assert.equal((await listDocs(r+'/work_orders')).length,3);
+assert.equal((await listDocs(r+'/maintenance_pm_batches')).filter(b=>b.data.weekStart===current).length,1);
+assert.equal((await listDocs(other+'/work_orders')).length,0);
 console.log('PM staged calling integration passed');
