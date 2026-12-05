@@ -248,6 +248,8 @@ interface Draft {
     timeZone: string;
     manualOffsets?: Record<string,number>;
     capacityOverrideReason?: string;
+    pmConfirmedState?:string;
+    pmAvailabilityReason?:string;
 }
 const ZONE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } })();
 const today = () => new Date().toISOString().slice(0, 10);
@@ -296,7 +298,7 @@ export default function MntWindows() {
     if (error || !data) return <Alert tone="error">{error || 'Maintenance windows unavailable.'}</Alert>;
     const orders: MntData[] = data.orders,
         windows: MntData[] = data.windows;
-    const patch = (next: Partial<Draft>) => setDraft((old) => (old ? { ...old, ...next } : old));
+    const patch = (next: Partial<Draft>) => setDraft((old) => (old ? { ...old, ...(['equipmentId','date','startTime','durationHours','timeZone','workOrderIds','manualOffsets'].some(k=>k in next)?{pmConfirmedState:'',pmAvailabilityReason:''}:{}), ...next } : old));
     const available = (d: Draft) => orders.filter((o) => o.status === 'released' || (d.windowId && o.windowId === d.windowId && ['scheduled'].includes(o.status)));
     const equipmentOptions = (d: Draft) => {
         const seen = new Map<string, string>();
@@ -329,6 +331,7 @@ export default function MntWindows() {
             setBusy(false);
         }
     };
+    async function adoptVerifiedTimes(){if(!draft)return;setBusy(true);setFailure('');try{const p=await mntApi({action:'pm_verified_window_proposal',equipmentId:draft.equipmentId,workOrderIds:draft.workOrderIds});patch({date:p.date,startTime:p.startTime,timeZone:p.timeZone,durationHours:p.durationHours,manualOffsets:p.manualOffsets});}catch(e){setFailure(e instanceof Error?e.message:'Verified PM slot unavailable');}finally{setBusy(false);}}
     const edit = (w?: MntData) => {
         setSelected(null);
         setFailure('');
@@ -401,6 +404,7 @@ export default function MntWindows() {
                             })}
                         </section>
                     )}
+                    {draft.workOrderIds.length>0&&!draft.windowId&&draft.workOrderIds.every(id=>orders.find(o=>o.code===id)?.source==='preventive_maintenance')&&<Button variant="secondary" busy={busy} onClick={adoptVerifiedTimes}>Use verified PM personnel times</Button>}
                     {valid && preview && (
                         <div className="space-y-1">
                             <div className="h-3 overflow-hidden rounded-full bg-panel" aria-label="Window filled">
@@ -411,6 +415,7 @@ export default function MntWindows() {
                             </p>
                             {!!preview.capacityWarnings?.length&&<Alert tone='warn'><div className='space-y-1 text-xs'>{preview.capacityWarnings.map((w:string)=><p key={w}>{w}</p>)}</div></Alert>}
                             {!!preview.schedule?.conflicts?.length&&<Alert tone='error'><div className='space-y-1 text-xs'>{preview.schedule.conflicts.map((w:string)=><p key={w}>{w}</p>)}</div></Alert>}
+                            {preview.pmRequiredState&&<div className="space-y-2 rounded-lg border border-line p-3"><p className="font-semibold text-sm">Production coordination</p><p className="text-sm">Required machine state: {preview.pmRequiredState==='run'?'Running':'Non-running'}. Confirm availability with production before scheduling; this is not a safety or isolation authorization.</p><label className="flex gap-2 text-sm"><input type="checkbox" checked={draft.pmConfirmedState===preview.pmRequiredState} onChange={e=>patch({pmConfirmedState:e.target.checked?preview.pmRequiredState:''})}/> Confirm the equipment is available in the required state for this window</label><MntField label="Production coordination reference / reason" value={draft.pmAvailabilityReason||''} multiline onChange={v=>patch({pmAvailabilityReason:v})}/></div>}
                             {!!preview.capacityWarnings?.length&&<MntField label="Capacity warning acknowledgement *" value={draft.capacityOverrideReason||''} multiline onChange={v=>patch({capacityOverrideReason:v})}/>}
                             <div className='flex flex-wrap gap-2 text-xs'><span>Automatically levelled plan · move earliest starts as needed.</span><button type='button' className='text-teal-500 underline' onClick={()=>patch({manualOffsets:{}})}>Reset offsets</button></div>
                             <Gantt schedule={preview.schedule} start={preview.start} onMove={(id,offset)=>patch({manualOffsets:{...draft.manualOffsets,[id]:Math.round(offset*4)/4}})} />
@@ -421,7 +426,7 @@ export default function MntWindows() {
                     <div className="flex gap-2">
                         <Button
                             busy={busy}
-                            disabled={!valid || !preview || needed > draft.durationHours || (preview.schedule?.conflicts?.length ?? 0) > 0 || (!!draft.windowId && draft.reason.trim().length < 10)|| (!!preview.capacityWarnings?.length&&(draft.capacityOverrideReason||'').trim().length<10)}
+                            disabled={!valid || !preview || needed > draft.durationHours || (preview.schedule?.conflicts?.length ?? 0) > 0 || (!!draft.windowId && draft.reason.trim().length < 10)|| (!!preview.capacityWarnings?.length&&(draft.capacityOverrideReason||'').trim().length<10)|| (!!preview.pmRequiredState&&(draft.pmConfirmedState!==preview.pmRequiredState||(draft.pmAvailabilityReason||'').trim().length<10))}
                             onClick={() => action('save_window', draft)}
                         >
                             {draft.windowId ? 'Save changes' : 'Schedule window'}

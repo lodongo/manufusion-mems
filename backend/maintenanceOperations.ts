@@ -3,6 +3,7 @@ import {closureThreshold,validateClosureFeedback,publishedClosureRca,isBreakdown
 import {assetUsable} from './maintenanceToolCatalogue';
 import {expectedDates,protectExpectedDates,expectedDatesLocked,expectedDateCompletionPatch} from './maintenanceExpectedDates';
 import {summarizeWorkOrderReview} from './maintenanceStatusReview';
+import {requiredPmState,verifiedPlan,pmSlotProblems,overlappingEquipmentWindow,type VerifiedInterval} from './maintenancePmWindowCore';
 import {verifyMachineState,validateMachineException} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
 import {selectionWarnings} from './maintenancePmPersonnelCore';
@@ -1049,6 +1050,13 @@ export function zonedInstant(date: string, time: string, timeZone: string) {
  * the chosen work orders is scheduled; people allocated to several tasks do them one after another. Isolation and
  * permit prerequisites are listed for verification before physical work starts.
  */
+function verifiedPmIntervals(wo:Doc,selected?:Set<string>):VerifiedInterval[]{
+ if(wo.data.source!=='preventive_maintenance')return [];
+ return tasksOf(wo).filter(t=>!selected||selected.has(wo.id+'_'+str(t.id))).map(t=>{
+ const id=str(t.id),o=rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===id),v=object(object(object(object(wo.data.taskPlanning)[id]).allocation).pmVerification);
+ return {id:wo.id+'_'+id,requiredState:str(o?.requiredMachineState),start:str(v.start),end:str(v.end)};
+ });
+}
 async function windowSave(ctx: OrgContext) {
     const b = ctx.body,
         existing = b.windowId ? await currentWindow(ctx, b.windowId) : null;
@@ -1135,6 +1143,13 @@ async function windowSave(ctx: OrgContext) {
         delete sTask._deps;
     }
     if (!selected.length) throw new HttpError(409, 'Every task of these work orders has already started.');
+    const selectedIds=new Set(selected.map(t=>t.id)),pmTasks=wos.flatMap(w=>verifiedPmIntervals(w,selectedIds));
+    let pmState='';
+    try{pmState=requiredPmState(pmTasks);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Invalid PM equipment state');}
+    if(pmState&&wos.some(w=>w.data.source!=='preventive_maintenance'))throw new HttpError(409,'Keep PM and other maintenance work in separate executable windows until their equipment-state requirements are jointly verified.');
+    const equipmentWindows=(await listDocs(root(ctx)+'/maintenance_windows')).filter(d=>d.data.model===EQUIPMENT_WINDOW&&d.data.equipmentId===equipmentId).map(d=>({id:d.id,start:str(d.data.start),end:str(d.data.end),status:str(d.data.status)}));
+    const conflictingWindow=overlappingEquipmentWindow(Date.parse(start),Date.parse(end),equipmentWindows,existing?.id||'');
+    if(conflictingWindow&&(pmState||wos.some(w=>w.data.source==='preventive_maintenance')))throw new HttpError(409,'Equipment already booked in '+conflictingWindow.id+'. Select a non-overlapping execution interval.');
     const constraints=await windowTeamAvailability(ctx,start,durationHours,selected.map(t=>({...t,path:recordPath(wos.find(w=>w.id===t.woCode)!)})) as unknown as Obj[],existing?.id||'');
     const levelled=levelResources(selected,durationHours,constraints),schedule=levelled.schedule;
     selected.splice(0,selected.length,...levelled.tasks);
@@ -1142,7 +1157,11 @@ async function windowSave(ctx: OrgContext) {
     const cycle=await getMaintenanceCycle(ctx);
     for(const t of schedule.tasks){const w=wos.find(x=>x.id===t.woCode);if(!w||!w.data.cycleAdmission)continue;const zone=str(object(w.data.currentCycleAdmission).timeZone)||str(object(w.data.cycleAdmission).timeZone)||cycle.timeZone,a=localDate(new Date(Date.parse(start)+t.start*3600000),zone),z=localDate(new Date(Date.parse(start)+t.finish*3600000-1),zone);if(a<str(w.data.scheduledStart)||z>str(w.data.scheduledEnd))throw new HttpError(409,w.id+': the task falls outside the Work Order start/end dates. Change and reconfirm the plan before scheduling.');}
     const capacity=await capacityForWindow(ctx,start,schedule.tasks.map(t=>({...t,path:texts(wos.find(w=>w.id===t.woCode)?.data.path)})) as unknown as Obj[],existing?.id||'');
-    if (b.action === 'preview_window') return { schedule:{...schedule,conflicts:[...schedule.conflicts,...capacity.blockers]}, neededHours: needed, start, end,capacityWarnings:capacity.warnings };
+    const pmProblems=pmSlotProblems(pmTasks,schedule.tasks.map(t=>({id:t.id,start:Date.parse(start)+t.start*3600000,end:Date.parse(start)+t.finish*3600000})));
+    if (b.action === 'preview_window') return { schedule:{...schedule,conflicts:[...schedule.conflicts,...capacity.blockers,...pmProblems]}, neededHours: needed, start, end,capacityWarnings:capacity.warnings,pmRequiredState:pmState };
+    if(pmProblems.length)throw new HttpError(409,pmProblems.slice(0,8).join(' '));
+    const pmAvailabilityReason=str(b.pmAvailabilityReason).trim();
+    if(pmState&&(str(b.pmConfirmedState)!==pmState||pmAvailabilityReason.length<10||pmAvailabilityReason.length>500))throw new HttpError(409,'Confirm the required equipment state is available for the proposed window and record the production coordination reference (10–500 characters).');
     if (needed > durationHours + 1e-6)
         throw new HttpError(409, `The work needs ${Math.round(needed * 100) / 100} h but the window is ${durationHours} h. Lengthen the window or remove a work order.`);
     if(capacity.blockers.length)throw new HttpError(409,capacity.blockers.slice(0,8).join(' '));
@@ -1206,6 +1225,7 @@ async function windowSave(ctx: OrgContext) {
         scheduledAt: nowIso(),
         capacityWarnings:capacity.warnings,
         manualOffsets:offsets,
+        ...(pmState?{pmAvailabilityConfirmation:{state:pmState,reason:pmAvailabilityReason,at:nowIso(),by:ctx.uid,windowStart:start,windowEnd:end}}:{}),
         capacityOverride:capacity.warnings.length?{by:ctx.uid,at:nowIso(),reason:overrideReason,warnings:capacity.warnings}:null,
         updatedAt: nowIso(),
         history: history(ctx, existing?.data || {}, revision === 1 ? 'Window scheduled' : 'Window revised (revision ' + revision + ')', str(b.reason)),
@@ -2347,6 +2367,17 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if (!spec) throw new HttpError(404, 'Catalogue specification not found.');
         return { spec };
     }
+    if(action==='pm_verified_window_proposal'){
+        const ids=[...new Set(texts(b.workOrderIds))];if(!ids.length||ids.length>30)throw new HttpError(400,'Choose 1 to 30 ready PM work orders.');
+        const wos:Doc[]=[];
+        for(const id of ids){const wo=await order(ctx,id);await authority(ctx,wo,'MNT.WO.schedule',groupGateRole(ctx.workGroupPolicy,'MNT.WINDOW.LOCK',recordPath(wo))!==null?'MNT.WINDOW.LOCK':'MNT.WO.PLAN');if(wo.data.source!=='preventive_maintenance'||wo.data.status!=='released'||str(wo.data.unitId)!==str(b.equipmentId)||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,id+': choose ready PM work orders on the same equipment.');wos.push(wo);}
+        try{
+            const p=verifiedPlan(wos.flatMap(w=>verifiedPmIntervals(w)));
+            const cycle=await getMaintenanceCycle(ctx),timeZone=cycle.timeZone;
+            const parts=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(p.start)),v=(k:string)=>parts.find(x=>x.type===k)?.value||'';
+            return {date:v('year')+'-'+v('month')+'-'+v('day'),startTime:v('hour')+':'+v('minute'),timeZone,durationHours:p.durationHours,manualOffsets:p.offsets,pmRequiredState:p.requiredState};
+        }catch(e){throw new HttpError(409,e instanceof Error?e.message:'No verified PM window proposal');}
+    }
     if (action === 'workspace') {
         const scope = await scopeOf(ctx),
             wos = (await listDocs(`${root(ctx)}/work_orders`)).filter((w) => canAt(ctx, 'MNT.view', recordPath(w), scope)||outsideExecutionAccess(ctx.workGroupPolicy,w));
@@ -2363,6 +2394,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             } catch {}
             items.push({
                 code: w.id,
+                source:str(w.data.source),pmWindowName:str(w.data.pmWindowName),
                 ...responsibilityFor(routing,w.data,'wo'),
                 title: w.data.title,
                 status: w.data.status,
