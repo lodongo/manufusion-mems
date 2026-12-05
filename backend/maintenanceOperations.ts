@@ -2748,6 +2748,32 @@ export async function maintenanceOperations(ctx: OrgContext) {
             ].includes(action)
         )
             {const result=await windowAction(ctx,action);if(action!=='preview_window'&&action!=='save_window'&&b.windowId){const w=await getDoc(root(ctx)+'/maintenance_windows/'+str(b.windowId));for(const id of texts(w?.data.workOrderIds))await syncOrderAfter(ctx,id,'window.'+action);}return result;}
+        if(['pm_direct_plan','pm_planning_risk_setup','pm_planning_risk'].includes(action)){
+            const wo=await order(ctx,b.code),d=wo.data;
+            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            if(d.source!=='preventive_maintenance'||!['planning','plan_ready'].includes(str(d.status))||Object.keys(object(d.taskWindows)).length||str(d.windowId)||object(d.earlyClosureRequest).at||Object.values(object(d.taskExecution)).some(x=>object(x).startedAt||object(x).status))throw new HttpError(409,'Only open unstarted PM work in planning can be changed.');
+            if(action==='pm_direct_plan'){
+                const draft=object(d.assessmentDraft),tasks=rows(draft.tasks),occ=rows(d.pmOccurrences);
+                if(!tasks.length||rows(d.assessmentTasks).length||d.assessmentTasksAt||d.assessedAt||d.technicalEvaluation||Object.keys(object(d.taskPlanning)).length||draft.updatedAt!==d.createdAt||draft.updatedBy!==d.createdBy)throw new HttpError(409,'This is not an untouched generated draft. Preserve the existing assessment work.');
+                if(!occ.length||tasks.some(t=>!occ.some(o=>o.taskId===t.id&&o.taskCode===object(t.catalogueReference).taskCode&&o.releaseId===object(t.catalogueReference).releaseId))||occ.some(o=>!tasks.some(t=>t.id===o.taskId)))throw new HttpError(409,'Catalogue occurrence lineage no longer matches the draft.');
+                const at=nowIso();
+                await saveWo(ctx,wo,{assessmentDraft:null,assessmentTasks:tasks,assessmentTasksVersion:1,assessmentTasksAt:at,assessmentTasksBy:ctx.uid,pmPlanningScope:{source:'published_catalogue',version:1,at,by:ctx.uid},tasks:tasks.map(t=>({id:t.id,description:t.description,disciplineCode:t.disciplineCode,resourceTypeCode:t.resourceTypeCode,persons:t.persons,hours:t.hours,rate:t.rate}))},'pm.catalogue_direct_planning','Untouched generated PM scope moved to planning; risk review and readiness still required.');return {ok:true};
+            }
+            if(object(d.pmPlanningScope).source!=='published_catalogue')throw new HttpError(409,'Use the existing risk assessment for previously assessed work.');
+            const task=tasksOf(wo).find(t=>t.id===str(b.taskId));if(!task)throw new HttpError(404,'Task not found.');
+            const matrix=((await getDoc(root(ctx)+'/saf/risk_matrix'))?.data.configuration||defaultMaintenanceRiskMatrix) as unknown as RiskMatrix,catalogue=await safetyCatalogue(),energy=await getDoc(root(ctx)+'/equipment_stored_energy/'+str(d.unitId)),requiredState=str(rows(d.pmOccurrences).find(o=>o.taskId===task.id)?.requiredMachineState);
+            if(action==='pm_planning_risk_setup')return {matrix,energySources:rows(catalogue.hazardousEnergy),storedEnergy:rows(energy?.data.items).map(x=>({energyCode:str(x.energyCode),notes:str(x.notes)})),energyInitialized:energy?.data.initialized===true,requiredState,risks:rows(task.risk),lotoRequired:task.lotoRequired===true,energySourceCodes:texts(task.energySourceCodes),isolation:str(task.isolation),version:Number(d.assessmentTasksVersion)};
+            if(Number(b.version)!==Number(d.assessmentTasksVersion))throw new HttpError(409,'Risk scope changed. Reload before saving.');
+            if(object(d.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before revising task safety requirements.');
+            if(typeof b.lotoRequired!=='boolean'||b.safetyConfirmed!==true)throw new HttpError(400,'Confirm task-specific isolation requirements and hazards.');
+            if(requiredState==='run'&&b.lotoRequired)throw new HttpError(409,'A task requiring isolation cannot be planned in a running equipment state. Correct the schedule definition.');
+            const energyCodes=[...new Set(texts(b.energySourceCodes))];if(energyCodes.some(code=>!rows(catalogue.hazardousEnergy).some(x=>x.code===code)))throw new HttpError(400,'Select configured hazardous energy sources.');
+            if(b.lotoRequired&&(energy?.data.initialized!==true||!energyCodes.length))throw new HttpError(409,'Complete stored energy configuration and select the sources requiring isolation.');
+            const raw=rows(b.risks);if(!raw.length||raw.length>30)throw new HttpError(400,'Enter each task hazard and its controls.');
+            const hazards=raw.map(r=>{const hazard=requiredText(r.hazard,'Hazard',3,500),impact=requiredText(r.impact,'Impact',3,500),controls=requiredText(r.controls,'Controls',10,1000),before=scoreMaintenanceRisk(matrix,object(r.beforeRatings) as Record<string,number>),after=scoreMaintenanceRisk(matrix,object(r.afterRatings) as Record<string,number>);if(after.tolerability==='Intolerable')throw new HttpError(409,'Residual risk is intolerable. Improve controls before planning.');return {hazard,impact,controls,permit:str(r.permit).slice(0,200),before:before.score+' · '+before.band,after:after.score+' · '+after.band,beforeRatings:before.ratings,afterRatings:after.ratings,beforeScore:before,afterScore:after};});
+            const isolation=requiredText(b.isolation,'Isolation / safe working method',10,1000),at=nowIso(),version=Number(d.assessmentTasksVersion)+1;
+            await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,lotoRequired:b.lotoRequired,liveEquipment:requiredState==='run',energySourceCodes:energyCodes,isolation,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.planning_risk_saved',str(task.title)||str(task.id));return {ok:true};
+        }
         if(action==='pm_adopt_proposal'||action==='pm_book_proposal'){
             const wo=await order(ctx,b.code),task=tasksOf(wo).find(t=>t.id===str(b.taskId)),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===str(b.taskId));
             if(wo.data.source!=='preventive_maintenance'||!task||!o||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an active assessed PM task.');
