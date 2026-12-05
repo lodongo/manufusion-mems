@@ -1,7 +1,7 @@
 import {dateAdd} from './maintenanceAnalyticsCore';
 import {validDay,type CalendarAdjustment} from './maintenanceCapacityCore';
 export type ShiftDefinition={start:string;hours:number};
-export const shiftCodes=['A','B','C','D'] as const;
+export const shiftCodes=['A','B','C','D','E','F','G','H'] as const;
 export function validateShiftDefinitions(raw:unknown):Record<string,ShiftDefinition>{
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Configure shift definitions');
  const out:Record<string,ShiftDefinition>={};
@@ -18,8 +18,31 @@ export function rotaAdjustments(week:string,rows:Record<string,string[]>,shifts:
 }
 
 /** Repeat a published pattern; absences/training do not recur automatically. */
-export function repeatRota(rows:Record<string,string[]>,members:string[],rotation:boolean){
- const order=['A','B','C','D'],out:Record<string,string[]>={};
+export function repeatRota(rows:Record<string,string[]>,members:string[],rotation:boolean,order:string[]=['A','B','C','D']){
+ const out:Record<string,string[]>={};
  for(const uid of members){const r=rows[uid]||[];out[uid]=Array.from({length:7},(_,i)=>{const c=r[i]||'';return order.includes(c)?rotation?order[(order.indexOf(c)+1)%4]:c:c==='OFF'?'OFF':'';});}
  return out;
+}
+
+export type RotaCycle={anchor:string;days:number;rows:Record<string,string[]>};
+export function normalizeRotaCycle(raw:unknown,members:string[],allowed:string[],complete=false):RotaCycle|null{
+ if(raw==null)return null;
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid cyclic rota');
+ const c=raw as RotaCycle;
+ if(!validDay(c.anchor)||!Number.isInteger(c.days)||c.days<1||c.days>56||!c.rows||typeof c.rows!=='object'||Array.isArray(c.rows))throw Error('Choose a reference date and cycle duration of 1–56 days.');
+ const rows:Record<string,string[]>={};
+ for(const [uid,row] of Object.entries(c.rows)){
+  if(!members.includes(uid)||!Array.isArray(row)||row.length!==c.days||row.some(v=>typeof v!=='string'||!['','OFF',...allowed].includes(v)))throw Error('Cyclic pattern must contain only configured shifts or rest, for every cycle day. Use leave/training as dated overrides.');
+  if(complete&&row.includes(''))throw Error('Complete the cyclic pattern before publishing.');
+  rows[uid]=[...row];
+ }
+ return {anchor:c.anchor,days:c.days,rows};
+}
+export function cycleWeek(cycle:RotaCycle,week:string,members:string[]):Record<string,string[]>{
+ if(!validDay(week)||!validDay(cycle.anchor)||!Number.isInteger(cycle.days)||cycle.days<1||cycle.days>56)throw Error('Invalid cycle reference.');
+ const delta=Math.round((Date.parse(week)-Date.parse(cycle.anchor))/86400000);
+ return Object.fromEntries(members.map(uid=>[uid,Array.from({length:7},(_,i)=>cycle.rows[uid]?.[((delta+i)%cycle.days+cycle.days)%cycle.days]||'')]));
+}
+export function weeklyRotaHours(rows:Record<string,string[]>,shifts:Record<string,ShiftDefinition>):Record<string,number>{
+ return Object.fromEntries(Object.entries(rows).map(([uid,row])=>[uid,row.reduce((n,code)=>n+(shifts[code]?.hours||0),0)]));
 }

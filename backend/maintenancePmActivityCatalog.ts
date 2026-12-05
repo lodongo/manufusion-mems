@@ -14,7 +14,7 @@ export const PM_ACTIONS={
  metric:{label:'Record performance / condition readings',global:false,checker:false,route:'metrics',fields:''},
  metric_reset:{label:'Reset performance counter',global:false,checker:true,route:'metrics',fields:'action equipmentId code kind unit value reason version reset'},
  rota_edit:{label:'Create and save rota draft',global:true,checker:false,route:'rota',fields:''},
- rota_publish:{label:'Publish saved rota',global:true,checker:true,route:'rota',fields:'action groupId week version rows shifts reason'},
+ rota_publish:{label:'Publish saved rota',global:true,checker:true,route:'rota',fields:'action groupId week version rows shifts shiftCount cycle reason'},
  allocation:{label:'Allocate or verify PM personnel',global:false,checker:false,route:'',fields:''},
  booking:{label:'Schedule PM execution window',global:false,checker:false,route:'',fields:''},
  execute:{label:'Execute PM task and record actuals',global:false,checker:false,route:'',fields:''},
