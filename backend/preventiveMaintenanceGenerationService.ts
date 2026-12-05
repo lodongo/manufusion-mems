@@ -1,3 +1,4 @@
+import {carryBatchId,retryId,latestCarrySource,sameDefinition} from './preventiveMaintenanceCarryCore';
 import {getDoc,listDocs,writeDoc,str,isObj,nowIso,HttpError,type Obj} from './core';
 import {withLock} from './finCore';
 import {localDate,validZone} from './maintenanceCycle';
@@ -23,20 +24,29 @@ export function pmCandidate(c:Context,d:Context['schedules'][number],week:string
  try{const result=forecast({id:d.id,anchor:e.anchor,frequencyUnit:s.frequencyUnit,frequency:Number(d.data.frequency),shiftStarts:Array.isArray(d.data.shiftStarts)?d.data.shiftStarts.map(str):undefined},week,c.firstDay,c.maturityDays,c.zone);return {...base,...result,eligible:!result.blocker&&result.occurrences.length>0&&week===c.next&&c.today>=w.maturesOn};}
  catch(e){return {...base,occurrences:[],blocker:e instanceof Error?e.message:'Invalid recurrence',eligible:false};}
 }
+export function pmCarryCandidate(c:Context,d:Context['schedules'][number],week:string,batches:Awaited<ReturnType<typeof listDocs>>,orders:Awaited<ReturnType<typeof listDocs>>){
+ const p=pmCandidate(c,d,week);
+ if(p.blocker||p.occurrences.length||week!==c.next||c.today<p.maturesOn)return null;
+ const source=latestCarrySource(d.id,batches,orders,week,c.today,c.zone);
+ if(!source||!sameDefinition(source.batch.data,p))return null;
+ return {...p,id:carryBatchId(d.id,week),kind:'carry_forward',sourceBatchId:source.batch.id,sourceWorkOrderId:source.workOrderId,eligible:true,occurrences:[{id:retryId(source.originalId,week),dueDate:week,dueAt:null,localTime:null,scheduledStart:week,scheduledEnd:p.weekEnd,originalOccurrenceId:source.originalId,originalDueDate:source.originalDueDate,attempt:source.attempt}]};
+}
 export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automatic',actor:string,deadline=Date.now()+40000){
  return withLock(orgId,'maintenance_pm_lifecycle',async()=>{
  const c=await pmGenerationContext(orgId),w=weeklyWindow(week,c.firstDay,c.maturityDays,'');
  if(w.start!==week||week!==c.next||c.today<w.maturesOn)throw new HttpError(409,'Only the matured next maintenance week can be staged');
  if(c.calling!==mode)throw new HttpError(409,'PM setup is configured for '+c.calling+' staging');
- const existing=new Set((await listDocs(root(orgId)+'/maintenance_pm_batches')).filter(d=>d.data.weekStart===week).map(d=>d.id));
- let created=0,skipped=0,blocked=0,complete=true;
+ const [batches,orders]=await Promise.all([listDocs(root(orgId)+'/maintenance_pm_batches'),listDocs(root(orgId)+'/work_orders')]);
+ const existing=new Set(batches.filter(d=>d.data.weekStart===week).map(d=>d.id)),existingSchedules=new Set(batches.filter(d=>d.data.weekStart===week).map(d=>str(d.data.scheduleId)));
+ let created=0,skipped=0,blocked=0,carried=0,complete=true;
  for(const d of c.schedules){
   if(Date.now()>deadline-2000){complete=false;break;}
-  const p=pmCandidate(c,d,week);if(existing.has(p.id)){skipped++;continue;}
+  const regular=pmCandidate(c,d,week);if(existingSchedules.has(d.id)){skipped++;continue;}
+  const p=regular.occurrences.length?regular:pmCarryCandidate(c,d,week,batches,orders)||regular;if(existing.has(p.id)){skipped++;continue;}
   if(p.blocker){if(p.blocker!=='Schedule or equipment hierarchy not active')blocked++;continue;}if(!p.eligible)continue;
-  if(await writeDoc(root(orgId)+'/maintenance_pm_batches/'+p.id,{...p,status:'staged',stagedAt:nowIso(),stagedBy:actor,stagingMode:mode},{exists:false}))created++;else skipped++;
+  if(await writeDoc(root(orgId)+'/maintenance_pm_batches/'+p.id,{...p,status:'staged',stagedAt:nowIso(),stagedBy:actor,stagingMode:mode},{exists:false})){created++;if('kind' in p&&p.kind==='carry_forward')carried++;}else skipped++;
  }
- return {created,skipped,blocked,complete,week};
+ return {created,skipped,blocked,carried,complete,week};
  });
 }
 export async function sweepPmGeneration(deadline:number){

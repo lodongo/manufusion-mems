@@ -19,7 +19,7 @@ import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 import {weeklyWindow,validateFrequency,civilDate} from './preventiveMaintenanceCore';
 import {scopeKey,scopesFor,applies,effectiveSchedule,transition,type Schedule,type Policy,type Scope} from './preventiveMaintenanceLifecycle';
 import {withLock} from './finCore';
-import {pmGenerationContext,pmCandidate,stagePmWeek} from './preventiveMaintenanceGenerationService';
+import {pmGenerationContext,pmCandidate,pmCarryCandidate,stagePmWeek} from './preventiveMaintenanceGenerationService';
 import {callPmWeek} from './preventiveMaintenanceCall';
 import {normalizedShiftStarts} from './preventiveMaintenanceGeneration';
 
@@ -57,7 +57,7 @@ export const preventiveMaintenanceRoutes={
  const entry=wo?array(wo.data.pmOccurrences).find(x=>str(x.id)===str(o.id)):undefined,tid=str(entry?.taskId)||str(o.id).slice(0,48),e=object(object(wo?.data.taskExecution)[tid]),ex=object(object(wo?.data.pmTaskExceptions)[tid]);
  const outcome=occurrenceOutcome({called:d.status==='called',linked:!!wo,orderStatus:str(wo?.data.status),taskStatus:str(e.status),completedAt:str(e.completedAt),exceptionOpen:ex.status==='open',scheduledEnd:end,today:cfg.today,zone:str(d.timeZone)||cfg.timeZone});
  const eligible=!!active&&carryForwardEligible(outcome,str(d.frequencyUnit),Number(d.frequency),end,cfg.today);
- result.push({id:str(o.id),batchId:b.id,taskName:str(d.taskName),equipmentNumber:str(d.equipmentNumber),windowName:str(d.windowName),dueDate:str(o.dueDate),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,outcome,code:wo?.id||'',taskId:tid,actualHours:typeof object(e.feedback).actualHours==='number'?Number(object(e.feedback).actualHours):null,frequencyUnit:str(d.frequencyUnit),frequency:Number(d.frequency),exceptionStatus:str(ex.status),exceptionReason:str(ex.reason),requiredState:str(ex.requiredState),actualState:str(ex.actualState),reportedAt:str(ex.at),carryForwardEligible:eligible,proposedWeek:eligible?c.next:''});
+ result.push({id:str(o.id),batchId:b.id,taskName:str(d.taskName),equipmentNumber:str(d.equipmentNumber),windowName:str(d.windowName),dueDate:str(o.dueDate),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,outcome,code:wo?.id||'',taskId:tid,actualHours:typeof object(e.feedback).actualHours==='number'?Number(object(e.feedback).actualHours):null,frequencyUnit:str(d.frequencyUnit),frequency:Number(d.frequency),exceptionStatus:str(ex.status),exceptionReason:str(ex.reason),requiredState:str(ex.requiredState),actualState:str(ex.actualState),reportedAt:str(ex.at),carryForwardEligible:eligible,proposedWeek:eligible?c.next:'',originalDueDate:str(o.originalDueDate)||str(o.dueDate),attempt:Number(o.attempt)||0});
  }
  }
  result.sort((a,b)=>str(a.dueDate).localeCompare(str(b.dueDate))||str(a.id).localeCompare(str(b.id)));
@@ -112,8 +112,13 @@ export const preventiveMaintenanceRoutes={
  if(b.action==='stage'){admin(ctx);const r=await stagePmWeek(ctx.orgId,week,'manual',ctx.uid);await record(ctx,'generation.stage',week,JSON.stringify(r));return r;}
  const visible=c.schedules.filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const stored=(await listDocs(root(ctx)+'/maintenance_pm_batches')).filter(d=>d.data.weekStart===week&&Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
- const byId=new Map(stored.map(d=>[d.id,d.data]));
- const rows=visible.map<Obj>(d=>{const p=pmCandidate(c,d,week);const old=byId.get(p.id);return old?{...old,id:p.id,eligible:false,blocker:p.blocker||'',status:str(old.status)||'staged'}:{...p,status:'forecast'};}).filter(p=>p.blocker!=='Schedule or equipment hierarchy not active'||p.status==='staged'||p.status==='called').filter(p=>p.blocker||(Array.isArray(p.occurrences)&&p.occurrences.length));
+ const historical=week===c.next?await listDocs(root(ctx)+'/maintenance_pm_batches'):[],orders=week===c.next?await listDocs(root(ctx)+'/work_orders'):[];
+ const rows=visible.flatMap<Obj>(d=>{
+ const p=pmCandidate(c,d,week),existing=stored.filter(b=>b.data.scheduleId===d.id);
+ if(existing.length)return existing.map(b=>({...b.data,id:b.id,eligible:false,blocker:b.data.status==='called'?'':p.blocker||'',status:str(b.data.status)||'staged'}));
+ const carry=pmCarryCandidate(c,d,week,historical,orders);
+ return [{...(carry||p),status:'forecast'}];
+ }).filter(p=>p.blocker!=='Schedule or equipment hierarchy not active'||p.status==='staged'||p.status==='called').filter(p=>p.blocker||(Array.isArray(p.occurrences)&&p.occurrences.length));
  const windows=(await listDocs(root(ctx)+'/maintenance_pm_windows')).filter(d=>d.data.weekStart===week&&Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s)).map(d=>({id:d.id,title:str(d.data.title),equipmentName:str(d.data.equipmentName),weekStart:str(d.data.weekStart),weekEnd:str(d.data.weekEnd),workOrderIds:Array.isArray(d.data.workOrderIds)?d.data.workOrderIds.map(str).filter(id=>stored.some(b=>Array.isArray(b.data.workOrderIds)&&b.data.workOrderIds.includes(id))):[]}));
  return {windows,week,next:c.next,today:c.today,calling:c.calling,timeZone:c.zone,maturesOn:weeklyWindow(week,c.firstDay,c.maturityDays,'').maturesOn,editable:ctx.role==='org_super_admin',rows};
  })],

@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {latestCarrySource,carryBatchId,retryId,sameDefinition} from './preventiveMaintenanceCarryCore';
+const batch={id:'b1',data:{scheduleId:'s',weekStart:'2026-11-23',status:'called',frequencyUnit:'month',frequency:1,workOrderIds:['WO1'],occurrences:[{id:'occ1',dueDate:'2026-11-25',scheduledEnd:'2026-11-29'}]}};
+const wo={id:'WO1',data:{status:'closed',pmOccurrences:[{id:'occ1',taskId:'t1'}],taskExecution:{}}};
+const pick=(bs=[batch],ws=[wo])=>latestCarrySource('s',bs,ws,'2026-12-07','2026-12-05','Africa/Nairobi');
+test('closed unexecuted occurrence produces stable retry identity and original due date',()=>{const p=pick();assert.equal(p?.originalDueDate,'2026-11-25');assert.equal(p?.attempt,1);assert.equal(retryId('occ1','2026-12-07'),retryId('occ1','2026-12-07'));assert.notEqual(carryBatchId('s','2026-12-07'),carryBatchId('s','2026-12-14'));});
+test('no carry-forward for completed, open, missing, or superseded latest records',()=>{assert.equal(pick([batch],[{...wo,data:{...wo.data,status:'planning'}}]),null);assert.equal(pick([batch],[{...wo,data:{...wo.data,taskExecution:{t1:{status:'completed'}}}}]),null);assert.equal(pick([batch],[]),null);assert.equal(pick([batch,{...batch,id:'new',data:{...batch.data,weekStart:'2026-11-30',status:'staged'}}]),null);});
+test('short-frequency tasks and changed definitions cannot carry forward',()=>{assert.equal(pick([{...batch,data:{...batch.data,frequencyUnit:'week',frequency:1}}]),null);assert.equal(sameDefinition({anchor:'2026-01-01'},{anchor:'2026-02-01'}),false);});
