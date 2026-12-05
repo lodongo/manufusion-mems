@@ -127,7 +127,23 @@ export async function sweepPmGeneration(deadline:number){
   try{
    const setup=await getDoc(root(id)+'/maintenance_pm_settings/default');if(!setup||!['automatic','manual'].includes(str(setup.data.calling)))continue;
    const c=await pmGenerationContext(id),w=weeklyWindow(c.next,c.firstDay,c.maturityDays,'');if(c.today<w.maturesOn)continue;
-   const r=await stagePmWeek(id,c.next,c.calling==='automatic'?'automatic':'observe','system:maintenance-pm',deadline);if(c.calling==='automatic'&&r.complete&&Date.now()>=deadline-5000){result.complete=false;resume=id;break;}if(c.calling==='automatic'&&r.complete&&Date.now()<deadline-5000){const {callPmWeek}=await import('./preventiveMaintenanceCall');const called=await callPmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);result.called+=called.called;result.orders+=called.orders;result.blocked+=called.blocked;if(!called.complete){result.complete=false;resume=id;break;}}result.organizations++;result.created+=r.created;result.blocked+=r.blocked;if(!r.complete){result.complete=false;resume=id;break;}
+   const phasePath=root(id)+'/maintenance_pm_generation_progress/'+c.next+'_automatic_phase';
+   const phase=c.calling==='automatic'?await getDoc(phasePath):null;
+   if(c.calling!=='automatic'||phase?.data.phase!=='call'){
+    const r=await stagePmWeek(id,c.next,c.calling==='automatic'?'automatic':'observe','system:maintenance-pm',deadline);
+    result.created+=r.created;result.blocked+=r.blocked;
+    if(!r.complete){result.complete=false;resume=id;break;}
+    if(c.calling==='automatic'&&!await writeDoc(phasePath,{week:c.next,phase:'call',updatedAt:nowIso()}))throw Error('Could not preserve PM call phase');
+   }
+   if(c.calling==='automatic'){
+    if(Date.now()>=deadline-5000){result.complete=false;resume=id;break;}
+    const {callPmWeek}=await import('./preventiveMaintenanceCall');
+    const called=await callPmWeek(id,c.next,'automatic','system:maintenance-pm',deadline);
+    result.called+=called.called;result.orders+=called.orders;result.blocked+=called.blocked;
+    if(!called.complete){result.complete=false;resume=id;break;}
+    if(!await writeDoc(phasePath,{week:c.next,phase:'stage',updatedAt:nowIso()}))throw Error('Could not reset PM call phase');
+   }
+   result.organizations++;
   }catch(e){result.failed++;console.warn('PM generation staging failed',id,e);}
  }
  await writeDoc(statePath,{cursor:resume,lastCompletedAt:nowIso(),lastResult:result});
