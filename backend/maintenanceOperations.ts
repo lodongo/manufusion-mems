@@ -4,6 +4,7 @@ import {assetUsable} from './maintenanceToolCatalogue';
 import {expectedDates,protectExpectedDates,expectedDatesLocked,expectedDateCompletionPatch} from './maintenanceExpectedDates';
 import {summarizeWorkOrderReview} from './maintenanceStatusReview';
 import {requiredPmState,verifiedPlan,pmSlotProblems,overlappingEquipmentWindow,type VerifiedInterval} from './maintenancePmWindowCore';
+import {normalizeObservation,observationReplay} from './maintenancePmObservationCore';
 import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted} from './maintenancePmTaskOutcome';
 import {verifyMachineState,validateMachineException} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
@@ -1911,6 +1912,19 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be reopened or modified.');
     const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
     const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
+    if(action==='pm_record_observation'){
+        if(!task||!pmOccurrence)throw new HttpError(400,'Choose a called PM task.');
+        if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+        const tid=str(task.id),ids=texts(object(object(object(wo.data.taskPlanning)[tid]).allocation).personnel);
+        if(!ids.includes(ctx.uid))throw new HttpError(403,'Only assigned personnel can submit observations.');
+        const all=object(wo.data.pmObservations),prior=rows(all[tid]);
+        let v:ReturnType<typeof normalizeObservation>;try{v=normalizeObservation(b,Date.now());if(observationReplay(prior.find(o=>o.mutationId===v.mutationId),v,ctx.uid))return {ok:true,reused:true};}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Invalid observation');}
+        if(terminalTask(wo.data.source,e.status)||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Finalized task cannot receive new observations.');
+        if(str(b.expectedRevision)!==str(wo.data.updatedAt))throw new HttpError(409,'Work order changed since this draft was opened. Refresh and review the current task before resubmitting.');
+        if(prior.length>=100)throw new HttpError(409,'Observation limit reached. Use the controlled work-order feedback process.');
+        await saveWo(ctx,wo,{pmObservations:{...all,[tid]:[...prior,{...v,by:ctx.uid,byName:name(ctx),receivedAt:nowIso()}]}},'pm.observation.recorded',tid+' · '+v.mutationId);
+        return {ok:true};
+    }
     if(action==='pm_handover'||action==='pm_ack_handover'){
         if(!task||!pmOccurrence||terminalTask(wo.data.source,e.status)||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an unfinished PM task.');
         if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');

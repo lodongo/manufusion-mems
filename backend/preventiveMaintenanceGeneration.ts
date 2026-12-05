@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {addDays,civilDate,validateFrequency,weeklyWindow} from './preventiveMaintenanceCore';
 import {midnight,localDay} from './maintenanceAnalyticsCalendar';
 export type Frequency={id:string;anchor:string;frequencyUnit:string;frequency:number;shiftStarts?:string[]};
-export type Occurrence={id:string;dueDate:string;dueAt:string|null;localTime:string|null;scheduledStart:string;scheduledEnd:string};
+export type Occurrence={id:string;dueDate:string;dueAt:string|null;localTime:string|null;scheduledStart:string;scheduledEnd:string;meterThreshold?:number};
 const DAY=86400000,HOUR=3600000;
 export const batchId=(id:string,start:string)=>createHash('sha256').update(JSON.stringify([id,start])).digest('hex');
 export const occurrenceId=(id:string,key:string)=>createHash('sha256').update(JSON.stringify([id,key])).digest('hex');
