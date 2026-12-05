@@ -1,3 +1,5 @@
+import {signedUrl} from './structure';
+import type {TriggerRule} from './maintenancePmAdvancedCore';
 import {meterReading,type Meter} from './maintenancePmMeterCore';
 import {commitChecked} from './core';
 import {proposePmWeek} from './maintenancePmPortfolio';
@@ -41,6 +43,25 @@ async function config(ctx:OrgContext){const [d,cycle]=await Promise.all([getDoc(
 async function record(ctx:OrgContext,action:string,id:string,detail:string){await audit([{category:'maintenance',action:'mnt.pm.'+action,actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:id},details:detail}]);}
 function check(fn:()=>void){try{fn();}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid schedule');}}
 export const preventiveMaintenanceRoutes={
+ 'POST /api/org/mnt/pm/metrics':[orgRoute('org.mnt.pm.metrics','MNT.view',async ctx=>{
+ enabled(ctx);const b=ctx.body,s=await scopeOf(ctx),col=root(ctx)+'/maintenance_pm_metrics',nodes=(await listDocs(root(ctx)+'/structure')).filter(n=>n.data.level==='work_center'&&n.data.status!=='inactive'),equipment=[];
+ for(const n of nodes){const path=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',path,s))equipment.push({id:n.id,label:str(n.data.code)+' · '+str(n.data.name)});}
+ if(b.action==='save')return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
+ const equipmentId=str(b.equipmentId),code=str(b.code).toUpperCase(),kind=str(b.kind),unit=str(b.unit).trim(),reason=str(b.reason).trim();
+ if(!idOk(equipmentId)||!equipment.some(n=>n.id===equipmentId)||!canAt(ctx,'MNT.WO.plan',await nodePath(ctx.orgId,equipmentId),s))throw new HttpError(403,'Maintenance planning permission required');
+ if(!/^[A-Z0-9_-]{1,40}$/.test(code)||!['counter','condition'].includes(kind)||!unit||unit.length>30||reason.length<5||reason.length>500||b.value===''||b.value==null||!Number.isFinite(Number(b.value))||Math.abs(Number(b.value))>1e12)throw new HttpError(400,'Enter metric code, type, unit, reading and source');
+ const id=createHash('sha256').update(JSON.stringify([equipmentId,code])).digest('hex'),old=await getDoc(col+'/'+id),version=Number(old?.data.version)||0;
+ if(Number(b.version)!==version||old&&(old.data.kind!==kind||old.data.unit!==unit))throw new HttpError(409,'Metric changed or unit/type differs; reload');
+ const at=nowIso(),value=Number(b.value);let total=value;
+ if(kind==='counter'){if(b.reset===true)admin(ctx);try{total=meterReading(old?{raw:Number(old.data.value),total:Number(old.data.total),readAt:str(old.data.readAt),version}:null,value,at,b.reset===true,reason).total;}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid counter');}}
+ const data={equipmentId,code,kind,unit,value,total,readAt:at,version:version+1,reason,by:ctx.uid,reset:b.reset===true};
+ if(!await commitChecked([{path:col+'/'+id,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:col+'/'+id+'/readings/'+String(version+1).padStart(10,'0'),data,precondition:{exists:false}}]))throw new HttpError(409,'Metric changed');
+ await record(ctx,'metric.reading',id,reason);return {id,...data};
+ });
+ const metrics=(await listDocs(col)).filter(d=>equipment.some(e=>e.id===d.data.equipmentId)).map(d=>({id:d.id,...d.data}));
+ return {equipment,metrics,canReset:ctx.role==='org_super_admin'};
+ })],
+
  'POST /api/org/mnt/pm/meters':[orgRoute('org.mnt.pm.meters','MNT.view',async ctx=>{
  enabled(ctx);const b=ctx.body,s=await scopeOf(ctx),col=root(ctx)+'/maintenance_pm_meters',nodes=(await listDocs(root(ctx)+'/structure')).filter(n=>n.data.level==='work_center'&&n.data.status!=='inactive'),equipment=[];
  for(const n of nodes){const path=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',path,s))equipment.push({id:n.id,label:str(n.data.code)+' · '+str(n.data.name)});}
@@ -113,7 +134,7 @@ export const preventiveMaintenanceRoutes={
  let uncertain=0;const first=weeklyWindow(from,cfg.firstDay,cfg.maturityDays,'').start;
  for(let weekStart=first;weekStart<=through&&weekStart<=cfg.today;weekStart=addDays(weekStart,7)){
   for(const d of c.schedules){
-   const schedule=asSchedule(d);if(!canAt(ctx,'MNT.view',schedule.path,s)||schedule.frequencyUnit==='operating_hour'||str(d.data.createdAt).slice(0,10)>weekStart)continue;
+   const schedule=asSchedule(d);if(!canAt(ctx,'MNT.view',schedule.path,s)||schedule.frequencyUnit==='operating_hour'||(str(d.data.anchorMode)||'calendar')!=='calendar'||(str(d.data.triggerMode)||'calendar')!=='calendar'||str(d.data.createdAt).slice(0,10)>weekStart)continue;
    const relevant=c.policies.filter(p=>applies(schedule,p));
    if(relevant.some(p=>str(p.updatedAt||p.activatedAt||p.resetAt).slice(0,10)>weekStart)){uncertain++;continue;}
    const candidate=pmCandidate({...c,today:weekStart},d,weekStart);
@@ -144,11 +165,11 @@ export const preventiveMaintenanceRoutes={
    const due=str(o.dueDate),start=str(o.scheduledStart)||str(w.scheduledStart),end=str(o.scheduledEnd)||str(w.scheduledEnd);
    if(end<from||start>through)continue;
    const verification=object(allocation.pmVerification),windowId=str(e.windowId)||str(object(w.taskWindows)[tid])||str(w.windowId),status=str(e.status)||'not_started';
-   result.push({code:d.id,taskId:tid,revision:str(w.updatedAt),equipmentCode:str(w.unitCode),assetTag:str(w.assetTag),observations:array(object(w.pmObservations)[tid]).slice(-10),title:str(t.title)||str(t.description),equipmentName:str(w.unitName),assemblyName:str(w.assemblyName),windowName:str(w.pmWindowName),dueDate:due,dueAt:str(o.dueAt),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,estimatedHours:Number(t.hours)||0,machineState:str(o.requiredMachineState),endState:str(o.endState),status,orderStatus:str(w.status),workflowLabel:str(w.workflowLabel),windowAssigned:!!windowId,proposedStart:str(verification.start),startedAt:str(e.startedAt),completedAt:str(e.completedAt),actualHours:typeof object(e.feedback).actualHours==='number'?Number(object(e.feedback).actualHours):null,blockReason:str(e.blockReason),exceptionStatus:str(object(object(w.pmTaskExceptions)[tid]).status),exceptionReason:str(object(object(w.pmTaskExceptions)[tid]).reason)});
+   result.push({code:d.id,taskId:tid,revision:str(w.updatedAt),equipmentCode:str(w.unitCode),assetTag:str(w.assetTag),observations:await Promise.all(array(object(w.pmObservations)[tid]).slice(-10).map(async o=>({...o,photoUrl:str(o.photoPath).startsWith(root(ctx)+'/mnt/pm_observations/'+d.id+'/')?await signedUrl(str(o.photoPath)).catch(()=>''):''}))),title:str(t.title)||str(t.description),equipmentName:str(w.unitName),assemblyName:str(w.assemblyName),windowName:str(w.pmWindowName),dueDate:due,dueAt:str(o.dueAt),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,estimatedHours:Number(t.hours)||0,machineState:str(o.requiredMachineState),endState:str(o.endState),status,orderStatus:str(w.status),workflowLabel:str(w.workflowLabel),windowAssigned:!!windowId,proposedStart:str(verification.start),startedAt:str(e.startedAt),completedAt:str(e.completedAt),actualHours:typeof object(e.feedback).actualHours==='number'?Number(object(e.feedback).actualHours):null,blockReason:str(e.blockReason),exceptionStatus:str(object(object(w.pmTaskExceptions)[tid]).status),exceptionReason:str(object(object(w.pmTaskExceptions)[tid]).reason)});
   }
  }
  result.sort((a,b)=>str(a.dueDate).localeCompare(str(b.dueDate))||str(a.dueAt).localeCompare(str(b.dueAt))||str(a.code).localeCompare(str(b.code)));
- return {rows:result,from,through,today:cfg.today,firstDay:cfg.firstDay,timeZone:cfg.timeZone};
+ return {rows:result,from,through,today:cfg.today,firstDay:cfg.firstDay,timeZone:cfg.timeZone,draftScope:createHash('sha256').update(JSON.stringify([ctx.orgId,ctx.uid])).digest('hex')};
  })],
 
  'POST /api/org/mnt/pm/personnel-policy':[orgRoute('org.mnt.pm.personnel-policy','MNT.view',async ctx=>{
@@ -172,6 +193,15 @@ export const preventiveMaintenanceRoutes={
  'POST /api/org/mnt/pm/generation':[orgRoute('org.mnt.pm.generation','MNT.view',async ctx=>{
  enabled(ctx);const c=await pmGenerationContext(ctx.orgId),b=ctx.body,week=str(b.week)||c.next,s=await scopeOf(ctx);
  check(()=>{civilDate(week);if(weeklyWindow(week,c.firstDay,c.maturityDays,'').start!==week)throw Error('Choose first day of maintenance week');if(Math.abs(+civilDate(week)-+civilDate(c.next))>366*86400000)throw Error('Choose a week within one year');});
+ if(b.action==='withdraw'){
+ admin(ctx);return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
+ const id=str(b.id),reason=str(b.reason).trim();if(!idOk(id)||reason.length<10||reason.length>500)throw new HttpError(400,'Choose staged batch and record withdrawal reason');
+ const path=root(ctx)+'/maintenance_pm_batches/'+id,d=await getDoc(path);
+ if(!d||d.data.status!=='staged'||d.data.weekStart!==week||!Array.isArray(d.data.path)||!canAt(ctx,'MNT.admin',d.data.path.map(str),s)||Array.isArray(d.data.workOrderIds)&&d.data.workOrderIds.length)throw new HttpError(409,'Only uncalled staged batches can be withdrawn');
+ const at=nowIso(),revision=(Number(d.data.revision)||0)+1;
+ if(!await commitChecked([{path,data:{...d.data,status:'withdrawn',withdrawnAt:at,withdrawnBy:ctx.uid,withdrawalReason:reason,revision},precondition:{updateTime:d.updateTime}},{path:path+'/revisions/'+String(revision),data:{...d.data,archivedAt:at,withdrawalReason:reason,withdrawnBy:ctx.uid},precondition:{exists:false}}]))throw new HttpError(409,'Batch changed; reload');
+ await record(ctx,'generation.withdraw',id,reason);return {ok:true};
+ });}
  if(b.action==='call'){admin(ctx);const r=await callPmWeek(ctx.orgId,week,'manual',ctx.uid);await record(ctx,'generation.call',week,JSON.stringify(r));return r;}
  if(b.action==='stage'){admin(ctx);const r=await stagePmWeek(ctx.orgId,week,'manual',ctx.uid);await record(ctx,'generation.stage',week,JSON.stringify(r));return r;}
  const visible=c.schedules.filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
@@ -277,9 +307,19 @@ export const preventiveMaintenanceRoutes={
  const [ds,as,task]=await Promise.all([references('disciplines'),references('pmActivities'),genericTaskForSite(ctx,loc.siteId,releaseId,code)]);
  if(!ds.some(x=>x.code===discipline)||!as.some(x=>x.code===activity))throw new HttpError(400,'Choose active discipline and PM activity');
  const durationMinutes=Number(task.durationMinutes);if(!Number.isFinite(durationMinutes)||durationMinutes<=0)throw new HttpError(400,'Catalogue task must have a default duration');
+ const anchorMode=str(b.anchorMode)||'calendar',triggerMode=str(b.triggerMode)||'calendar';
+ if(!['calendar','completion','calling'].includes(anchorMode)||!['calendar','metrics_all','metrics_any','calendar_and','calendar_or'].includes(triggerMode))throw new HttpError(400,'Invalid recurrence policy');
+ if((anchorMode!=='calendar'||triggerMode!=='calendar')&&!['week','month','year'].includes(frequencyUnit))throw new HttpError(400,'Advanced rules use weekly or longer calendar units');
+ const triggerRules:TriggerRule[]=[];
+ if(triggerMode!=='calendar'){
+ const rules=Array.isArray(b.triggerRules)?b.triggerRules.filter(isObj):[];if(!rules.length||rules.length>8||new Set(rules.map(r=>str(r.metricId))).size!==rules.length)throw new HttpError(400,'Choose one to eight distinct metrics');
+ for(const r of rules){const metricId=str(r.metricId),operator=str(r.operator),threshold=Number(r.threshold),maxAgeDays=Number(r.maxAgeDays),m=idOk(metricId)?await getDoc(root(ctx)+'/maintenance_pm_metrics/'+metricId):null;
+ if(!m||m.data.equipmentId!==loc.equipmentId||!['gte','lte','delta'].includes(operator)||!Number.isFinite(threshold)||r.threshold===''||r.threshold==null||!Number.isInteger(maxAgeDays)||maxAgeDays<1||maxAgeDays>365||(operator==='delta'&&(m.data.kind!=='counter'||threshold<=0)))throw new HttpError(400,'Invalid equipment metric rule');
+ triggerRules.push({metricId,operator:operator as TriggerRule['operator'],threshold,baseline:Number(m.data.total),maxAgeDays});
+ }}
  const meter=frequencyUnit==='operating_hour'?await getDoc(root(ctx)+'/maintenance_pm_meters/'+loc.equipmentId):null;
  if(frequencyUnit==='operating_hour'&&(!meter||typeof meter.data.total!=='number'))throw new HttpError(409,'Record the equipment operating-hour meter first.');
- const id=randomUUID().replaceAll('-',''),data:Obj={...(meter?{meterBaseline:Number(meter.data.total)}:{}),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:ctx.uid,createdAt:nowIso()};
+ const id=randomUUID().replaceAll('-',''),data:Obj={...(meter?{meterBaseline:Number(meter.data.total)}:{}),anchorMode,triggerMode,triggerRules:triggerRules.map(r=>({...r})),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:ctx.uid,createdAt:nowIso()};
  if(!await writeDoc(schedules(ctx)+'/'+id,data,{exists:false}))throw new HttpError(409,'Schedule not saved');
  await record(ctx,'draft.create',id,'PM schedule draft; no work order generated.');return {id,...data};
  });

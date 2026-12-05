@@ -1918,11 +1918,20 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         const tid=str(task.id),ids=texts(object(object(object(wo.data.taskPlanning)[tid]).allocation).personnel);
         if(!ids.includes(ctx.uid))throw new HttpError(403,'Only assigned personnel can submit observations.');
         const all=object(wo.data.pmObservations),prior=rows(all[tid]);
-        let v:ReturnType<typeof normalizeObservation>;try{v=normalizeObservation(b,Date.now());if(observationReplay(prior.find(o=>o.mutationId===v.mutationId),v,ctx.uid))return {ok:true,reused:true};}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Invalid observation');}
+        let v:ReturnType<typeof normalizeObservation>;try{v=normalizeObservation({...b,photoDigest:str(b.photo)?createHash('sha256').update(str(b.photo)).digest('hex'):''},Date.now());if(observationReplay(prior.find(o=>o.mutationId===v.mutationId),v,ctx.uid))return {ok:true,reused:true};}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Invalid observation');}
         if(terminalTask(wo.data.source,e.status)||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Finalized task cannot receive new observations.');
         if(str(b.expectedRevision)!==str(wo.data.updatedAt))throw new HttpError(409,'Work order changed since this draft was opened. Refresh and review the current task before resubmitting.');
         if(prior.length>=100)throw new HttpError(409,'Observation limit reached. Use the controlled work-order feedback process.');
-        await saveWo(ctx,wo,{pmObservations:{...all,[tid]:[...prior,{...v,by:ctx.uid,byName:name(ctx),receivedAt:nowIso()}]}},'pm.observation.recorded',tid+' · '+v.mutationId);
+        let photoPath='';
+        const photo=str(b.photo);
+        if(photo){
+          if(photo.length>800000||!/^[A-Za-z0-9+/=]+$/.test(photo))throw new HttpError(400,'JPEG photo exceeds 600 KB.');
+          const buffer=Buffer.from(photo,'base64');
+          if(buffer.length<4||buffer.length>600000||buffer[0]!==255||buffer[1]!==216||buffer[buffer.length-2]!==255||buffer[buffer.length-1]!==217)throw new HttpError(400,'Choose a valid JPEG photo, maximum 600 KB.');
+          photoPath=root(ctx)+'/mnt/pm_observations/'+wo.id+'/'+identifier(tid)+'/'+identifier(v.mutationId)+'-'+maintenanceKey(photo).slice(0,24)+'.jpg';
+          const [ok]=await storage.write([{path:photoPath,content:photo,contentType:'image/jpeg'}]);if(!ok)throw new HttpError(502,'Photo upload failed; retry the observation.');
+        }
+        await saveWo(ctx,wo,{pmObservations:{...all,[tid]:[...prior,{...v,photoPath,by:ctx.uid,byName:name(ctx),receivedAt:nowIso()}]}},'pm.observation.recorded',tid+' · '+v.mutationId);
         return {ok:true};
     }
     if(action==='pm_handover'||action==='pm_ack_handover'){

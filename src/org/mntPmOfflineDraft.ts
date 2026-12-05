@@ -1,0 +1,10 @@
+/** Optional encrypted local draft; no authentication tokens, no automatic replay. */
+const prefix='mems.pm.draft.v1.';
+const enc=new TextEncoder(),dec=new TextDecoder();
+function b64(b:Uint8Array){return btoa(Array.from(b,x=>String.fromCharCode(x)).join(''));}
+function bytes(s:string){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+async function key(pass:string,salt:Uint8Array<ArrayBuffer>){if(pass.length<12)throw Error('Use a passphrase of at least 12 characters');const k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:250000},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+export function hasDraft(scope:string){try{return !!scope&&!!localStorage.getItem(prefix+scope);}catch{return false;}}
+export function discardSaved(scope:string){if(scope)localStorage.removeItem(prefix+scope);}
+export async function saveDraft(scope:string,pass:string,draft:unknown){if(!/^[a-f0-9]{64}$/.test(scope))throw Error('Refresh the authenticated task list first');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await key(pass,salt),data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(scope)},k,enc.encode(JSON.stringify({savedAt:Date.now(),draft})));localStorage.setItem(prefix+scope,JSON.stringify({salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(data))}));}
+export async function restoreDraft(scope:string,pass:string){const raw=localStorage.getItem(prefix+scope);if(!raw)throw Error('No saved draft for this account');const v=JSON.parse(raw),k=await key(pass,bytes(v.salt));let result;try{result=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(v.iv),additionalData:enc.encode(scope)},k,bytes(v.data))));}catch{throw Error('Incorrect passphrase or invalid saved draft');}if(!Number.isFinite(result.savedAt)||Date.now()-result.savedAt>7*86400000){discardSaved(scope);throw Error('Saved draft expired');}return result.draft;}
