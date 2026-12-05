@@ -205,6 +205,7 @@ import { storesReleaseRoutes } from './storesRelease';
 import { requirementAnalyticsRoutes } from './requirementAnalytics';
 import { shortcutRoutes } from './shortcuts';
 import { maintenanceRoutes } from './maintenance';
+import { preventiveMaintenanceRoutes } from './preventiveMaintenance';
 import { maintenanceOperationRoutes } from './maintenanceOperations';
 import { maintenancePlanningRoutes } from './maintenancePlanning';
 import {maintenanceMaterialCandidateRoutes} from './maintenanceMaterialCandidates';
@@ -1779,6 +1780,7 @@ export const handler = router(recordWiredRoutes({
     ...requirementAnalyticsRoutes,
     ...shortcutRoutes,
     ...maintenanceRoutes,
+    ...preventiveMaintenanceRoutes,
     ...maintenanceOperationRoutes,
     ...maintenancePlanningRoutes,
     ...maintenanceMaterialCandidateRoutes,

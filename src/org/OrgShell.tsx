@@ -23,6 +23,7 @@ const ProcurementCatalog = lazy(() => import('./ProcurementCatalog'));
 const WorkRequests = lazy(() => import('./WorkRequests'));
 const WorkOrders = lazy(() => import('./WorkOrders'));
 const MntHome = lazy(() => import('./MntHome'));
+const MntPreventiveMaintenance = lazy(() => import('./MntPreventiveMaintenance'));
 const MntDashboard = lazy(() => import('./MntDashboard'));
 const MntWorkforce = lazy(() => import('./MntWorkforce'));
 const MntWorkGroups = lazy(() => import('./MntWorkGroups'));
@@ -101,6 +102,7 @@ const MENU: Array<{ title: string; items: MenuItem[] }> = [
             { key: 'mnt', label: 'Maintenance workspace', Icon: Wrench, perm: 'MNT.', module: 'MNT' },
             { key: 'work_requests', label: 'Work requests', Icon: Wrench, perm: 'MNT.', module: 'MNT' },
             { key: 'work_orders', label: 'Work orders', Icon: ClipboardList, perm: 'MNT.', module: 'MNT' },
+            { key: 'mnt_preventive_maintenance', label: 'Preventive Maintenance Schedules', Icon: ClipboardCheck, perm: 'MNT.view', module: 'MNT' },
             { key: 'maintenance_windows', label: 'Maintenance windows', Icon: ClipboardList, perm: 'MNT.', module: 'MNT' },
             { key: 'mnt_work_groups', label: 'Work Groups', Icon: Briefcase, perm: 'ADM.workflows', module: 'MNT' },
             { key: 'mnt_setup', label: 'Setup', Icon: Settings, perm: 'ADM.workflows', module: 'MNT' },
@@ -200,6 +202,7 @@ const TITLES: Record<string, string> = {
     service_catalog: 'Service catalog',
     gl_accounts: 'GL account master',
     mnt_dashboard: 'Maintenance Dashboard',
+    mnt_preventive_maintenance: 'Preventive Maintenance Schedules',
     mfg_foundation: 'Manufacturing Masters',
     pln_foundation: 'Production Planning & MRP',
     mnt_workforce: 'Artisan capacity & time',
@@ -316,6 +319,9 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
             break;
         case 'mnt_work_groups':
             content = <MntWorkGroups />;
+            break;
+        case 'mnt_preventive_maintenance':
+            content = <MntPreventiveMaintenance />;
             break;
         case 'maintenance_windows':
             content = <MntWindows />;
