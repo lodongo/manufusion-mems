@@ -8,6 +8,7 @@ import {meterReading,type Meter} from './maintenancePmMeterCore';
 import {commitChecked} from './core';
 import {proposePmWeek} from './maintenancePmPortfolio';
 import {occurrenceOutcome,carryForwardEligible,complianceSummary,type Outcome} from './maintenancePmExecutionCore';
+import {normalizeDutyLimits,NON_DUTY_CODES} from '../src/lib/maintenanceRotaProjection';
 import {validateShiftDefinitions,rotaAdjustments,repeatRota,normalizeRotaCycle,cycleWeek,weeklyRotaHours,shiftCodes,shiftBasedMemberIds} from './maintenancePmRotaCore';
 import {capacityContext} from './maintenanceCapacity';
 import {availability,overlap,covered,ruleAt} from './maintenanceCapacityCore';
@@ -247,14 +248,14 @@ export const preventiveMaintenanceRoutes={
  const ids=shiftBasedMemberIds(group.data.members);
  const path=root(ctx)+'/maintenance_pm_rota/'+id+'_'+week,old=await getDoc(path);
  const response=(data:Obj)=>({...data,members:data.status==='published'?Object.keys(isObj(data.rows)?data.rows:{}):ids,week,firstDay:current.firstDay,weeklyHours:weeklyRotaHours((isObj(data.rows)?data.rows:{}) as Record<string,string[]>,(isObj(data.shifts)?data.shifts:{}) as ReturnType<typeof validateShiftDefinitions>)});
- if(b.action==='repeat'){if(old?.data.status==='published')throw new HttpError(409,'Published rota is immutable.');if(week<=current.today)throw new HttpError(409,'Choose a future week.');const prior=await getDoc(root(ctx)+'/maintenance_pm_rota/'+id+'_'+addDays(week,-7));if(!prior||prior.data.status!=='published')throw new HttpError(409,'Publish the immediately preceding week before repeating its pattern.');const source=isObj(prior.data.rows)?prior.data.rows:{};const safeRows=Object.fromEntries(Object.entries(source).filter(([,v])=>Array.isArray(v)).map(([k,v])=>[k,(v as unknown[]).map(str)]));const count=Number(prior.data.shiftCount)||Math.max(1,...Object.keys(isObj(prior.data.shifts)?prior.data.shifts:{}).map(k=>shiftCodes.indexOf(k as typeof shiftCodes[number])+1));const rows=repeatRota(safeRows,ids,b.rotate===true,shiftCodes.slice(0,count));return response({version:Number(old?.data.version)||0,rows,shifts:prior.data.shifts||{},shiftCount:count,cycle:null,status:'draft'});}
+ if(b.action==='repeat'){if(old?.data.status==='published')throw new HttpError(409,'Published rota is immutable.');if(week<=current.today)throw new HttpError(409,'Choose a future week.');const prior=await getDoc(root(ctx)+'/maintenance_pm_rota/'+id+'_'+addDays(week,-7));if(!prior||prior.data.status!=='published')throw new HttpError(409,'Publish the immediately preceding week before repeating its pattern.');const source=isObj(prior.data.rows)?prior.data.rows:{};const safeRows=Object.fromEntries(Object.entries(source).filter(([,v])=>Array.isArray(v)).map(([k,v])=>[k,(v as unknown[]).map(str)]));const count=Number(prior.data.shiftCount)||Math.max(1,...Object.keys(isObj(prior.data.shifts)?prior.data.shifts:{}).map(k=>shiftCodes.indexOf(k as typeof shiftCodes[number])+1));const rows=repeatRota(safeRows,ids,b.rotate===true,shiftCodes.slice(0,count));return response({version:Number(old?.data.version)||0,rows,shifts:prior.data.shifts||{},shiftCount:count,cycle:null,dutyLimits:old?.data.dutyLimits||prior.data.dutyLimits||{weekly:0,monthly:0},status:'draft'});}
  if(!['save','publish'].includes(str(b.action))){
  const source=!old?(await listDocs(root(ctx)+'/maintenance_pm_rota')).filter(d=>d.data.groupId===id&&d.data.status==='published'&&str(d.data.week)<week).sort((a,b)=>str(b.data.week).localeCompare(str(a.data.week)))[0]:undefined;
  const settings=old?.data||source?.data||{},shifts=isObj(settings.shifts)?settings.shifts:{};
  const count=Number(settings.shiftCount)||Math.max(2,...Object.keys(shifts).map(k=>shiftCodes.indexOf(k as typeof shiftCodes[number])+1));
  let cycle:ReturnType<typeof normalizeRotaCycle>=null;
  if(settings.cycle&&isObj(settings.cycle)&&isObj(settings.cycle.rows)){const raw=settings.cycle;const allowedIds=old?.data.status==='published'?Object.keys(isObj(old.data.rows)?old.data.rows:{}):ids;const memberRows=isObj(raw.rows)?Object.fromEntries(Object.entries(raw.rows).filter(([uid])=>allowedIds.includes(uid))):{};check(()=>{cycle=normalizeRotaCycle({...raw,rows:memberRows},allowedIds,shiftCodes.slice(0,count));});}
- return response({version:Number(old?.data.version)||0,rows:old&&isObj(old.data.rows)?old.data.status==='published'?old.data.rows:Object.fromEntries(Object.entries(old.data.rows).filter(([uid])=>ids.includes(uid))):cycle?cycleWeek(cycle,week,ids):{},shifts,shiftCount:count,cycle:cycle as unknown as Obj|null,status:str(old?.data.status)||'draft',publishedAt:str(old?.data.publishedAt)});
+ return response({version:Number(old?.data.version)||0,rows:old&&isObj(old.data.rows)?old.data.status==='published'?old.data.rows:Object.fromEntries(Object.entries(old.data.rows).filter(([uid])=>ids.includes(uid))):cycle?cycleWeek(cycle,week,ids):{},shifts,shiftCount:count,cycle:cycle as unknown as Obj|null,dutyLimits:settings.dutyLimits||{weekly:0,monthly:0},status:str(old?.data.status)||'draft',publishedAt:str(old?.data.publishedAt)});
  }
  return withLock(ctx.orgId,'maintenance_operations',async()=>{
  const prior=await getDoc(path);
@@ -266,13 +267,14 @@ export const preventiveMaintenanceRoutes={
  const shiftCount=b.shiftCount==null?4:Number(b.shiftCount);
  if(!Number.isInteger(shiftCount)||shiftCount<1||shiftCount>shiftCodes.length)throw new HttpError(400,'Choose 1–8 shifts.');
  const allowed=shiftCodes.slice(0,shiftCount);
- const rows:Obj={};for(const [uid,v] of Object.entries(b.rows)){if(!ids.includes(uid)||!Array.isArray(v)||v.length!==7)throw new HttpError(400,'Each rota row must belong to a saved shift-based named employee and contain seven days');const codes=v.map(str);if(codes.some(c=>!['','OFF','LV','TR',...allowed].includes(c)))throw new HttpError(400,'Invalid rota shift code');rows[uid]=codes;}
+ const rows:Obj={};for(const [uid,v] of Object.entries(b.rows)){if(!ids.includes(uid)||!Array.isArray(v)||v.length!==7)throw new HttpError(400,'Each rota row must belong to a saved shift-based named employee and contain seven days');const codes=v.map(str);if(codes.some(c=>!['',...NON_DUTY_CODES,...allowed].includes(c)))throw new HttpError(400,'Invalid rota shift code');rows[uid]=codes;}
  let shifts:ReturnType<typeof validateShiftDefinitions>={};let cycle:ReturnType<typeof normalizeRotaCycle>=null;check(()=>{shifts=validateShiftDefinitions(b.shifts||{});if(Object.keys(shifts).some(k=>!allowed.some(c=>c===k)))throw Error('Shift definitions exceed the selected shift count.');cycle=normalizeRotaCycle(b.cycle,ids,allowed,b.action==='publish');});
+ let dutyLimits={weekly:0,monthly:0};check(()=>{dutyLimits=normalizeDutyLimits(b.dutyLimits??prior?.data.dutyLimits);});
  const publishing=b.action==='publish',reason=str(b.reason).trim(),at=nowIso();
  if(publishing){
  if(reason.length<10||reason.length>500)throw new HttpError(400,'Enter a publication reason (10–500 characters)');
  const canonical=(v:unknown):string=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':isObj(v)?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v)??'null';
- if(!prior||canonical(prior.data.rows)!==canonical(rows)||canonical(prior.data.shifts)!==canonical(shifts)||Number(prior.data.shiftCount||4)!==shiftCount||canonical(prior.data.cycle??null)!==canonical(cycle))throw new HttpError(409,'Save the rota draft before publishing.');
+ if(!prior||canonical(prior.data.rows)!==canonical(rows)||canonical(prior.data.shifts)!==canonical(shifts)||Number(prior.data.shiftCount||4)!==shiftCount||canonical(prior.data.cycle??null)!==canonical(cycle)||canonical(normalizeDutyLimits(prior.data.dutyLimits))!==canonical(dutyLimits))throw new HttpError(409,'Save the rota draft before publishing.');
  const live=await getDoc(activeWorkGroupPath(ctx.orgId)),active=(Array.isArray(live?.data.groups)?live.data.groups.filter(isObj):[]).find(g=>g.id===id);
  if(!active||Number(active.version)!==Number(group.data.version))throw new HttpError(409,'Publish the saved Work Group first.');
  const c=await capacityContext(ctx,week),team=c.rotaPeople.filter(p=>p.groupId===id);
@@ -293,7 +295,7 @@ export const preventiveMaintenanceRoutes={
  }
  }
  await pmAuthorize(ctx,publishing?'rota_publish':'rota_edit',[]);
- const next={groupId:id,week,rows,shifts,shiftCount,cycle:cycle as unknown as Obj|null,version:(Number(prior?.data.version)||0)+1,status:publishing?'published':'draft',groupVersion:Number(group.data.version)||0,updatedAt:at,updatedBy:ctx.uid,...(publishing?{publishedAt:at,publishedBy:ctx.uid,reason}:{})};
+ const next={groupId:id,week,rows,shifts,shiftCount,cycle:cycle as unknown as Obj|null,dutyLimits,version:(Number(prior?.data.version)||0)+1,status:publishing?'published':'draft',groupVersion:Number(group.data.version)||0,updatedAt:at,updatedBy:ctx.uid,...(publishing?{publishedAt:at,publishedBy:ctx.uid,reason}:{})};
  if(!await writeDoc(path,next,prior?{updateTime:prior.updateTime}:{exists:false}))throw new HttpError(409,'Rota changed. Reload.');
  await record(ctx,publishing?'rota.published':'rota.draft',id+'_'+week,publishing?reason:'Weekly rota draft saved.');return response(next);
  });
