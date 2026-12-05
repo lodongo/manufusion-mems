@@ -30,6 +30,7 @@ const MyActivity = lazy(() => import('./MyActivity'));
 const WorkRequests = lazy(() => import('./WorkRequests'));
 const WorkOrders = lazy(() => import('./WorkOrders'));
 const MntHome = lazy(() => import('./MntHome'));
+const MntPreventiveMaintenance = lazy(() => import('./MntPreventiveMaintenance'));
 const MntDashboard = lazy(() => import('./MntDashboard'));
 const MntWorkforce = lazy(() => import('./MntWorkforce'));
 const MntSetup = lazy(() => import('./MntSetup'));
@@ -142,6 +143,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Maintenance Setup', path: 'mnt_setup', permission: 'ADM.workflows' },
         { label: 'Work requests', path: 'work_requests', prefix: 'MNT.WR.' },
         { label: 'Work orders', path: 'work_orders', prefix: 'MNT.WO.' },
+        { label: 'Preventive Maintenance Schedules', path: 'mnt_preventive_maintenance', permission: 'MNT.view', hint: 'Weekly schedules, personnel planning and assigned PM tasks' },
         { label: 'Maintenance windows', path: 'maintenance_windows', prefix: 'MNT.' },
         { label: 'Budgets & cost approvals', path: 'mnt_budgets', prefix: 'MNT.' },
         { label: 'Work Groups', path: 'mnt_work_groups', permission: 'ADM.workflows' },
@@ -451,6 +453,7 @@ export default function OrgHomePage({
     else if(activeMenu?.module.code==='SAF'&&section==='saf_adoption') content=<SafAdoption/>;
     else if(activeMenu?.module.code==='SAF'&&section==='saf_permits') content=<SafPermits/>;
     else if(activeMenu?.module.code==='SAF'&&section==='saf_loto') content=<LotoSetup/>;
+    else if (activeMenu?.module.code==='MNT' && section === 'mnt_preventive_maintenance') content = <MntPreventiveMaintenance />;
     else if (activeMenu && section === 'maintenance_windows') content = <MntWindows />;
     else if (activeMenu && section === 'mnt_material_candidates') content = <MntMaterialCandidates />;
     else if (activeMenu && section === 'mnt_workforce') content = <MntWorkforce />;

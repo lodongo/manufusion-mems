@@ -679,11 +679,11 @@ import MntPersonalTime from './MntPersonalTime';
 import MntResourceRecommendations from './MntResourceRecommendations';
 import MntStandardHistory from './MntStandardHistory';
 import StepNav from '../components/StepNav';
-export default function MntWorkOrder({ code }: { code: string }) {
+export default function MntWorkOrder({ code,initialTaskId }: { code: string;initialTaskId?:string }) {
     const { data, error, loading, reload } = useLoad(() => mntApi({ action: 'read', code }), [code]);
     const [reviewTab,setReviewTab]=useState<'status'|'details'>('status');
-    const [selected, setSelected] = useState(''),
-        [tab, setTab] = useState('Details'),
+    const [selected, setSelected] = useState(initialTaskId||''),
+        [tab, setTab] = useState(initialTaskId?'Execution':'Details'),
         [assessing, setAssessing] = useState(false),
         [assessmentSection,setAssessmentSection]=useState<'classification'|'tasks'>('classification'),
         [assessmentReviewNote,setAssessmentReviewNote]=useState(''),

@@ -160,7 +160,7 @@ export default function WorkOrders({ id, sub }: { id?: string; sub?: string }) {
     if (!s.enabled) return <NotEnabled />;
     if (id === 'new') return <Alert tone='info'>Confirm a Work Request to create a Work Order. Assessment is the first step inside the order.</Alert>;
     if(id==='legacy_assessments')return <div className="space-y-3"><Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders')}><ArrowLeft size={16}/> Work orders</Button><WorkRequests area="assessments"/></div>;
-    if (id && /^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(id)) return <OrderDetail key={id} code={id} setup={s} />;
+    if (id && /^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(id)) return <OrderDetail key={id+':'+(sub||'')} code={id} setup={s} taskId={sub?.startsWith('task-')?sub.slice(5):undefined}/>;
     return <OrderList setup={s} />;
 }
 
@@ -269,5 +269,5 @@ function OrderList({ setup }: { setup: MntSetup }) {
 
 type Panel = '' | 'plan' | 'safety' | 'release' | 'schedule' | 'time' | 'spare' | 'complete' | 'verify' | 'close' | 'cancel' | 'reopen';
 
-function OrderDetail({code}: {code:string;setup:MntSetup}){return <MntWorkOrder code={code}/>;}
+function OrderDetail({code,taskId}: {code:string;setup:MntSetup;taskId?:string}){return <MntWorkOrder code={code} initialTaskId={taskId}/>;}
 

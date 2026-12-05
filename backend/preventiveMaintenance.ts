@@ -6,7 +6,7 @@ import {unwindowedPmBookings} from './maintenancePmPersonnelCore';
 import {addDays} from './preventiveMaintenanceCore';
 import {pmPersonnelPolicy,pmPersonnelPath} from './maintenancePmPersonnelPolicy';
 import {validatePolicy} from './maintenancePmPersonnelCore';
-import {activeWorkGroupPath} from './maintenanceWorkGroupPolicy';
+import {activeWorkGroupPath,outsideExecutionAccess} from './maintenanceWorkGroupPolicy';
 import {randomUUID,createHash} from 'node:crypto';
 import {getDoc,listDocs,writeDoc,HttpError,nowIso,str,isObj,type Obj} from './core';
 import {orgRoute,type OrgContext} from './guards';
@@ -37,6 +37,29 @@ async function config(ctx:OrgContext){const [d,cycle]=await Promise.all([getDoc(
 async function record(ctx:OrgContext,action:string,id:string,detail:string){await audit([{category:'maintenance',action:'mnt.pm.'+action,actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:id},details:detail}]);}
 function check(fn:()=>void){try{fn();}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid schedule');}}
 export const preventiveMaintenanceRoutes={
+ 'POST /api/org/mnt/pm/my-execution':[orgRoute('org.mnt.pm.my-execution','MNT.view',async ctx=>{
+ enabled(ctx);
+ const s=await scopeOf(ctx),cfg=await config(ctx),week=weeklyWindow(cfg.today,cfg.firstDay,cfg.maturityDays,'');
+ const from=str(ctx.body.from)||week.start,through=str(ctx.body.through)||week.end;
+ check(()=>{civilDate(from);civilDate(through);if(from>through||+civilDate(through)-+civilDate(from)>92*86400000)throw Error('Choose a range of up to 93 days');});
+ const object=(v:unknown)=>isObj(v)?v:{},array=(v:unknown)=>Array.isArray(v)?v.filter(isObj):[],texts=(v:unknown)=>Array.isArray(v)?v.map(str).filter(Boolean):[];
+ const orders=await listDocs(root(ctx)+'/work_orders'),result:Obj[]=[];
+ for(const d of orders){
+  const w=d.data;if(w.source!=='preventive_maintenance'||!canAt(ctx,'MNT.view',texts(w.path),s)&&!outsideExecutionAccess(ctx.workGroupPolicy,d))continue;
+  for(const t of array(w.assessmentTasks)){
+   const tid=str(t.id),allocation=object(object(object(w.taskPlanning)[tid]).allocation),e=object(object(w.taskExecution)[tid]);
+   if(!texts(allocation.personnel).includes(ctx.uid)&&!texts(e.performers).includes(ctx.uid))continue;
+   const o=array(w.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===tid);if(!o)continue;
+   const due=str(o.dueDate),start=str(o.scheduledStart)||str(w.scheduledStart),end=str(o.scheduledEnd)||str(w.scheduledEnd);
+   if(end<from||start>through)continue;
+   const verification=object(allocation.pmVerification),windowId=str(e.windowId)||str(object(w.taskWindows)[tid])||str(w.windowId),status=str(e.status)||'not_started';
+   result.push({code:d.id,taskId:tid,title:str(t.title)||str(t.description),equipmentName:str(w.unitName),assemblyName:str(w.assemblyName),windowName:str(w.pmWindowName),dueDate:due,dueAt:str(o.dueAt),localTime:str(o.localTime),scheduledStart:start,scheduledEnd:end,estimatedHours:Number(t.hours)||0,machineState:str(o.requiredMachineState),endState:str(o.endState),status,orderStatus:str(w.status),workflowLabel:str(w.workflowLabel),windowAssigned:!!windowId,proposedStart:str(verification.start),startedAt:str(e.startedAt),completedAt:str(e.completedAt),actualHours:typeof object(e.feedback).actualHours==='number'?Number(object(e.feedback).actualHours):null,blockReason:str(e.blockReason)});
+  }
+ }
+ result.sort((a,b)=>str(a.dueDate).localeCompare(str(b.dueDate))||str(a.dueAt).localeCompare(str(b.dueAt))||str(a.code).localeCompare(str(b.code)));
+ return {rows:result,from,through,today:cfg.today,firstDay:cfg.firstDay,timeZone:cfg.timeZone};
+ })],
+
  'POST /api/org/mnt/pm/personnel-policy':[orgRoute('org.mnt.pm.personnel-policy','MNT.view',async ctx=>{
  enabled(ctx);admin(ctx);
  const active=await getDoc(activeWorkGroupPath(ctx.orgId)),tasks=isObj(active?.data.tasks)?active.data.tasks:{},alignment=isObj(active?.data.roleAlignment)?active.data.roleAlignment:{};
