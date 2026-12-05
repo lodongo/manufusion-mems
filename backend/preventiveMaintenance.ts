@@ -6,7 +6,7 @@ import {signedUrl} from './structure';
 import type {TriggerRule} from './maintenancePmAdvancedCore';
 import {meterReading,type Meter} from './maintenancePmMeterCore';
 import {commitChecked} from './core';
-import {proposePmWeek} from './maintenancePmPortfolio';
+import {proposePmWeek,pmPlanningDashboard} from './maintenancePmPortfolio';
 import {occurrenceOutcome,carryForwardEligible,complianceSummary,type Outcome} from './maintenancePmExecutionCore';
 import {normalizeDutyLimits,NON_DUTY_CODES,rotaLeaveMap,applyApprovedRotaLeave} from '../src/shared/maintenanceRotaProjection';
 import {validateShiftDefinitions,rotaAdjustments,repeatRota,normalizeRotaCycle,cycleWeek,weeklyRotaHours,shiftCodes,shiftBasedMemberIds} from './maintenancePmRotaCore';
@@ -94,6 +94,7 @@ export const preventiveMaintenanceRoutes={
  check(()=>{civilDate(week);if(weeklyWindow(week,cfg.firstDay,cfg.maturityDays,'').start!==week||Math.abs(+civilDate(week)-+civilDate(cfg.today))>92*86400000)throw Error('Choose a configured maintenance week within 92 days');});
  const collection=root(ctx)+'/maintenance_pm_production_availability',texts=(x:unknown)=>Array.isArray(x)?x.map(str):[];
  if(b.action==='propose')return proposePmWeek(ctx,week,cfg.timeZone);
+ if(b.action==='dashboard')return pmPlanningDashboard(ctx,week,cfg.timeZone);
  if(b.action==='save'||b.action==='withdraw'){
 
   return withLock(ctx.orgId,'maintenance_operations',async()=>{
@@ -202,13 +203,14 @@ export const preventiveMaintenanceRoutes={
  const eligible=new Set(titles.flatMap(t=>strings(alignment[t])));
  const roles=(await listDocs(root(ctx)+'/positions')).filter(p=>eligible.has(p.id)&&p.data.status!=='inactive').map(p=>({code:p.id,label:str(p.data.title)||str(p.data.name)||p.id}));
  const p=await pmPersonnelPolicy(ctx.orgId);
- if(ctx.body.action!=='save')return {policy:p,roles};
+ const disciplines=await references('disciplines');
+ if(ctx.body.action!=='save')return {policy:p,roles,disciplines};
  return withLock(ctx.orgId,'maintenance_operations',async()=>{
  const path=pmPersonnelPath(ctx.orgId),prior=await getDoc(path),version=Number(prior?.data.version)||0;if(Number(ctx.body.version)!==version)throw new HttpError(409,'Personnel policy changed. Reload.');
  const reason=str(ctx.body.reason).trim();if(reason.length<10||reason.length>500)throw new HttpError(400,'Give a reason (10–500 characters)');
  let next=p;check(()=>{next=validatePolicy(ctx.body.policy,roles.map(r=>r.code),version+1);});
  await pmAuthorize(ctx,'personnel',[]);if(!await writeDoc(path,{...next,updatedAt:nowIso(),updatedBy:ctx.uid,reason},prior?{updateTime:prior.updateTime}:{exists:false}))throw new HttpError(409,'Personnel policy changed. Reload.');
- await record(ctx,'personnel_policy.saved','personnel',reason);return {policy:next,roles};
+ await record(ctx,'personnel_policy.saved','personnel',reason);return {policy:next,roles,disciplines};
  });
  })],
 

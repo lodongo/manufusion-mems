@@ -15,3 +15,17 @@ export function candidateSlots(d:Demand,intervals:Availability[],occupied:(Span&
   if(out.length>=limit)break;
  }return out;
 }
+
+export function personnelSlots(d:Demand,now:number,zone:string,midnight:(day:string)=>number,addDays:(day:string,n:number)=>string){
+ if(!Number.isFinite(d.duration)||d.duration<=0||d.duration>72*3600000)return [];
+ const out:Array<Span&{availabilityId:string;reference:string}>=[],lo=Math.max(d.start,now);
+ if(d.dueAt!==null)return d.dueAt>=lo&&d.dueAt+d.duration<=d.end?[{start:d.dueAt,end:d.dueAt+d.duration,availabilityId:'',reference:''}]:[];
+ // Interleave days before exploring later hours, so a busy first day cannot exhaust the search.
+ const day=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(lo)),part=(k:string)=>day.find(p=>p.type===k)?.value||'',first=part('year')+'-'+part('month')+'-'+part('day');
+ for(let h=0;h<24;h++)for(let i=0;i<7;i++){const at=midnight(addDays(first,i))+h*3600000;if(at>=lo&&at+d.duration<=d.end)out.push({start:at,end:at+d.duration,availabilityId:'',reference:''});}
+ return out;
+}
+export type PlanningLeaveConflict={woCode:string;taskId:string;uid:string;from:string;to:string;certainty:'confirmed'|'potential'};
+export function planningLeaveConflicts(bookings:readonly {woCode:string;taskId:string;uid:string;start:number;end:number}[],leave:readonly {uid:string;start:string;end:string}[],localDay:(ms:number)=>string):PlanningLeaveConflict[]{
+ return bookings.filter(b=>Number.isFinite(b.start)&&b.end>b.start).flatMap(b=>leave.filter(l=>l.uid===b.uid&&l.start<=localDay(b.end-1)&&l.end>=localDay(b.start)).map(l=>({woCode:b.woCode,taskId:b.taskId,uid:b.uid,from:l.start,to:l.end,certainty:'confirmed'} as const)));
+}

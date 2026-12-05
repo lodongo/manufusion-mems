@@ -2756,7 +2756,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(e.startedAt||e.status||str(object(wo.data.taskWindows)[tid]))throw new HttpError(409,'This task is already scheduled or has execution history.');
             const start=Date.parse(str(b.start)),end=start+Number(task.hours)*3600000;
             if(start<Date.now()||!Number.isFinite(start)||!Number.isFinite(end)||end<=start)throw new HttpError(409,'Choose a future proposed interval.');
-            const a=await confirmedPmInterval(ctx,b.availabilityId,str(wo.data.unitId),str(o.requiredMachineState),start,end),cycle=await getMaintenanceCycle(ctx);
+            const a=action==='pm_book_proposal'||str(b.availabilityId)?await confirmedPmInterval(ctx,b.availabilityId,str(wo.data.unitId),str(o.requiredMachineState),start,end):null,cycle=await getMaintenanceCycle(ctx);
             if(localDate(new Date(start),cycle.timeZone)<str(o.scheduledStart)||localDate(new Date(end-1),cycle.timeZone)>str(o.scheduledEnd)||str(o.dueAt)&&Date.parse(str(o.dueAt))!==start)throw new HttpError(409,'Proposal falls outside occurrence due boundaries.');
             if(action==='pm_adopt_proposal'){
                 if(b.pmPersonnelVerified!==true||b.competenciesConfirmed!==true||b.toolsReady!==true)throw new HttpError(400,'Verify proposed team, skills and tool availability before adoption.');
@@ -2767,6 +2767,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(!['released','scheduled','in_progress'].includes(str(wo.data.status))||str(v.start)!==new Date(start).toISOString()||str(v.end)!==new Date(end).toISOString())throw new HttpError(409,'Confirm full order readiness and verify the same personnel interval before booking.');
             if(b.productionConfirmed!==true)throw new HttpError(400,'Confirm the documented production interval before booking.');
             const durationHours=Math.ceil((end-start)/900000)/4;
+            if(!a)throw new HttpError(409,'Confirm production availability before booking.');
             await confirmedPmInterval(ctx,a.id,str(wo.data.unitId),str(o.requiredMachineState),start,start+durationHours*3600000);
             const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(start)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
             if(start%60000!==0)throw new HttpError(409,'Align the execution start to a whole minute.');
