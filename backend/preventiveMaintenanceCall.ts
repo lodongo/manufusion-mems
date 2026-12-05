@@ -9,7 +9,7 @@ import {newExpectedDates} from './maintenanceExpectedDates';
 import {stageApprovalPending} from './maintenanceStageApproval';
 import {weeklyWindow} from './preventiveMaintenanceCore';
 import {pmGenerationContext,pmCandidate,pmCarryCandidate} from './preventiveMaintenanceGenerationService';
-import {pmWindowId,orderGroups} from './preventiveMaintenanceCallCore';
+import {pmWindowId,orderGroups,groupingKey,dedupKey,chunk} from './preventiveMaintenanceCallCore';
 import type {Occurrence} from './preventiveMaintenanceGeneration';
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 const root=(id:string)=>'organizations/'+id;
@@ -26,12 +26,17 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
  if(!governance||maintenanceActivationBlockers(governance.policy).length)throw new HttpError(409,'Active maintenance governance is invalid');
  const activeGroups=arr(groups?.data.groups),typeLabel=await meta('maintenanceTypes','MAI-001');
  const result={called:0,orders:0,blocked:0,complete:true,errors:[] as {batchId:string;reason:string}[]};
- for(const b of batches.filter(b=>b.data.weekStart===week&&b.data.status==='staged')){
+
+ const staged=batches.filter(b=>b.data.weekStart===week&&b.data.status==='staged').sort((a,b)=>a.id.localeCompare(b.id));
+ const groupsByKey=new Map<string,typeof staged>();
+ for(const b of staged){const k=groupingKey(b.data,c.consolidation,b.id),g=groupsByKey.get(k)||[];g.push(b);groupsByKey.set(k,g);}
+ for(const groupBatches of [...groupsByKey.values()].flatMap(g=>chunk(g,6))){
   if(Date.now()>deadline-3000){result.complete=false;break;}
   try{
+   const settled=await Promise.allSettled(groupBatches.map(async b=>{
    const d=c.schedules.find(s=>s.id===b.data.scheduleId);if(!d)throw Error('Schedule no longer exists');
    const p=b.data.kind==='carry_forward'?pmCarryCandidate(c,d,week,batches,orders):pmCandidate(c,d,week);if(!p)throw Error('Carry-forward source no longer eligible or schedule changed; reconcile before calling');if(!p.eligible)throw Error(p.blocker||'Schedule is not eligible');
-   const oldOccurrences=arr(b.data.occurrences);if(JSON.stringify(oldOccurrences.map(o=>str(o.id)))!==JSON.stringify(p.occurrences.map(o=>o.id))||b.id!==p.id||b.data.anchor!==p.anchor||b.data.machineState!==p.machineState||b.data.taskVersion!==p.taskVersion||b.data.timeZone!==p.timeZone||b.data.releaseId!==p.releaseId||b.data.taskCode!==p.taskCode||b.data.windowKey!==p.windowKey||JSON.stringify(b.data.path)!==JSON.stringify(p.path))throw Error('Staged snapshot changed; reconcile before calling');
+   const oldOccurrences=arr(b.data.occurrences);if(JSON.stringify(oldOccurrences.map(o=>str(o.id)))!==JSON.stringify(p.occurrences.map(o=>o.id))||b.id!==p.id||b.data.anchor!==p.anchor||Boolean(b.data.allowSharedExecution)!==p.allowSharedExecution||b.data.machineState!==p.machineState||b.data.taskVersion!==p.taskVersion||b.data.timeZone!==p.timeZone||b.data.releaseId!==p.releaseId||b.data.taskCode!==p.taskCode||b.data.windowKey!==p.windowKey||JSON.stringify(b.data.path)!==JSON.stringify(p.path))throw Error('Staged snapshot changed; reconcile before calling');
    const equipment=c.nodeMap.get(p.equipmentId),assembly=p.nodeId===p.equipmentId?undefined:c.nodeMap.get(p.nodeId);
    const costCenterId=p.path.find(n=>c.nodeMap.get(n)?.level==='cost_center')||'',siteId=p.path.find(n=>c.nodeMap.get(n)?.level==='site')||'',cc=c.nodeMap.get(costCenterId),site=c.nodeMap.get(siteId);
    if(!equipment||!cc||!site)throw Error('Equipment site or cost center not configured');
@@ -42,25 +47,49 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
    const disciplineLabel=await meta('disciplines',p.discipline);
    const windowId=pmWindowId(p.equipmentId,week),windowPath=base+'/maintenance_pm_windows/'+windowId,old=await getDoc(windowPath);
    if(old&&(old.data.weekStart!==week||old.data.equipmentId!==p.equipmentId||old.data.status!=='planning'))throw Error('Weekly planning window cannot accept orders');
-   const at=nowIso(),ids:string[]=[],writes:Parameters<typeof commitChecked>[0]=[];
-   for(const occurrences of orderGroups(p.occurrences as Occurrence[])){
+
+    return {b,p,equipment,assembly,costCenterId,siteId,cc,site,group,assetTag,asset,task,disciplineLabel,windowId,windowPath,old};
+   }));
+   const prepared=settled.flatMap((r,i)=>{if(r.status==='fulfilled')return [r.value];result.blocked++;if(result.errors.length<30)result.errors.push({batchId:groupBatches[i].id,reason:r.reason instanceof Error?r.reason.message:'PM validation failed'});return [];});
+   if(!prepared.length)continue;
+   const first=prepared[0],{b,p,equipment,assembly,costCenterId,siteId,cc,site,group,assetTag,asset,disciplineLabel,windowId,windowPath,old}=first;
+   if(prepared.some(x=>x.windowId!==windowId||x.assetTag!==assetTag||x.group.id!==group.id))throw Error('Consolidation scope changed; retry after reconciliation');
+   const at=nowIso(),ids:string[]=[],writes:Parameters<typeof commitChecked>[0]=[],batchOrders=new Map<string,Set<string>>();
+   type Entry={source:typeof first;occ:Occurrence};
+   const byBounds=new Map<string,Entry[]>();
+   for(const source of prepared)for(const occurrences of orderGroups(source.p.occurrences as Occurrence[]))for(const occ of occurrences){
+    const key=occ.scheduledStart+'|'+occ.scheduledEnd,items=byBounds.get(key)||[];items.push({source,occ});byBounds.set(key,items);
+   }
+   for(const entries of byBounds.values())for(const portion of chunk(entries,30)){
     const seq=await nextOrgCounter(orgId,'woSeq');if(seq>99999999)throw Error('Work order numbering exhausted');const code='WO'+String(seq).padStart(8,'0');ids.push(code);
-    const start=occurrences[0].scheduledStart,end=occurrences[0].scheduledEnd;
-    const subtasks=arr(task.subtasks),taskDrafts=occurrences.map((o,i)=>({id:o.id.slice(0,48),code:'ASSMTASK_'+String(i+1),title:str(task.name),description:subtasks.map(t=>str(t.name)).join('\n')||str(task.name),subtasks:subtasks.map(t=>str(t.name)),subtaskDurations:subtasks.map(t=>Number(t.estimatedMinutes)/60),expectedOutcomes:texts(task.expectedOutcomes),catalogueReference:{releaseId:p.releaseId,taskCode:p.taskCode,familyCode:str(task.familyCode),categoryCode:str(task.categoryCode),subcategoryCode:str(task.subcategoryCode),version:p.taskVersion},disciplineCode:p.discipline,resourceTypeCode:'',persons:1,hours:p.durationMinutes/60,rate:0,tools:'',toolRequirements:[],spares:[],services:[],risk:[],templateStatus:'pending_validation',internalRoles:[],internalRoleRequirements:[],skillCodes:texts(task.skillCodes),permitCodes:texts(task.permitCodes),maintenanceTypeCode:'MAI-001',maintenanceTypeLabel:typeLabel,equipmentId:p.equipmentId,assemblyId:assembly?p.nodeId:'',completionCriteria:p.endState,instructions:'PM occurrence '+o.dueDate+(o.localTime?' '+o.localTime:'')+'; required machine state: '+p.machineState+'. Confirm personnel, isolation, applicable checkpoints and resources before submission.',assessmentSetup:{spares:false,services:false,tools:false,equipment:false}}));
+    const start=portion[0].occ.scheduledStart,end=portion[0].occ.scheduledEnd;
+    const taskDrafts:Obj[]=[],pmOccurrences:Obj[]=[],duplicates=new Map<string,string>(),memberIds=new Set<string>();
+    for(const {source,occ:o} of portion){
+     const {p,task,assembly,b}=source;
+     const k=c.deduplicate&&p.allowSharedExecution&&b.data.allowSharedExecution===true&&b.data.kind!=='carry_forward'?dedupKey(p,o):o.id;
+     const existing=duplicates.get(k),taskId=existing||o.id.slice(0,48);
+     if(!existing){
+    const subtasks=arr(task.subtasks),i=taskDrafts.length;taskDrafts.push(({id:taskId,code:'ASSMTASK_'+String(i+1),title:str(task.name),description:subtasks.map(t=>str(t.name)).join('\n')||str(task.name),subtasks:subtasks.map(t=>str(t.name)),subtaskDurations:subtasks.map(t=>Number(t.estimatedMinutes)/60),expectedOutcomes:texts(task.expectedOutcomes),catalogueReference:{releaseId:p.releaseId,taskCode:p.taskCode,familyCode:str(task.familyCode),categoryCode:str(task.categoryCode),subcategoryCode:str(task.subcategoryCode),version:p.taskVersion},disciplineCode:p.discipline,resourceTypeCode:'',persons:1,hours:p.durationMinutes/60,rate:0,tools:'',toolRequirements:[],spares:[],services:[],risk:[],templateStatus:'pending_validation',internalRoles:[],internalRoleRequirements:[],skillCodes:texts(task.skillCodes),permitCodes:texts(task.permitCodes),maintenanceTypeCode:'MAI-001',maintenanceTypeLabel:typeLabel,equipmentId:p.equipmentId,assemblyId:assembly?p.nodeId:'',completionCriteria:p.endState,instructions:'PM occurrence '+o.dueDate+(o.localTime?' '+o.localTime:'')+'; required machine state: '+p.machineState+'. Confirm personnel, isolation, applicable checkpoints and resources before submission.',assessmentSetup:{spares:false,services:false,tools:false,equipment:false}}));
+      duplicates.set(k,taskId);
+     }
+     pmOccurrences.push({...o,taskId,batchId:b.id,scheduleId:p.scheduleId,taskCode:p.taskCode,releaseId:p.releaseId,version:p.taskVersion,requiredMachineState:p.machineState,endState:p.endState,...(existing?{sharedExecution:true}:{})});
+     memberIds.add(b.id);const members=batchOrders.get(b.id)||new Set<string>();members.add(code);batchOrders.set(b.id,members);
+    }
     if(JSON.stringify(taskDrafts).length>200000)throw Error('PM assessment scope too large; split frequency or catalogue task');
-    const pmOccurrences=occurrences.map(o=>({...o,taskId:o.id.slice(0,48),taskCode:p.taskCode,releaseId:p.releaseId,version:p.taskVersion,requiredMachineState:p.machineState,endState:p.endState}));
-    const data:Obj={code,wrCode:'',source:'preventive_maintenance',pmBatchId:b.id,pmCarryForward:b.data.kind==='carry_forward',pmWindowId:windowId,pmWindowName:p.windowName,pmOccurrences:pmOccurrences as unknown as Plain,path:p.path,unitId:p.equipmentId,unitCode:str(equipment.code),unitName:str(equipment.name),assemblyId:assembly?p.nodeId:'',assemblyCode:str(assembly?.code),assemblyName:str(assembly?.name),costCenterId,costCenterCode:str(cc.code),costCenterName:str(cc.name),siteId,siteCode:str(site.code),siteName:str(site.name),assetTag,assetName:str(asset.data.name),assetClass:str(asset.data.className),workGroupId:str(group.id),workGroupCode:str(group.code),workGroupName:str(group.name),workGroupVersion:Number(group.version)||0,title:('PM · '+p.taskName).slice(0,150),description:'Scheduled preventive maintenance for '+p.windowName+'; '+occurrences.length+' occurrence(s).',disciplineCode:p.discipline,disciplineLabel,maintenanceTypeCode:'MAI-001',maintenanceTypeLabel:typeLabel,maintenanceGovernance:governance as unknown as Plain,initialApprovalFacts:{maintenanceType:'MAI-001'},executionMode:'confirmed_request',status:'planning',schemaVersion:2,...newExpectedDates(w.start,w.end),expectedDatesLockedAt:at,scheduledStart:start,scheduledEnd:end,initialScheduledStart:w.start,initialScheduledEnd:w.end,cycleAdmission:{startDay:c.firstDay,timeZone:c.zone,earliest:w.start,at,version:0},assessmentDraft:{tasks:taskDrafts as unknown as Plain,updatedAt:at,updatedBy:actor},assessmentTasks:[],assessmentTasksVersion:0,tasks:[],taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:actor,createdByName:mode==='automatic'?'PM automation':actor,createdAt:at,updatedAt:at,history:[{at,name:'PM schedule calling',action:'Created from matured PM batch',note:b.id}],workflowCode:'WO010',workflowLabel:'Awaiting assessment',workflowSince:at};
+    const occurrences=portion.map(x=>x.occ);
+    const data:Obj={code,wrCode:'',source:'preventive_maintenance',pmBatchId:b.id,pmBatchIds:[...memberIds],pmCarryForward:portion.some(x=>x.source.b.data.kind==='carry_forward'),pmWindowId:windowId,pmWindowName:p.windowName,pmOccurrences:pmOccurrences as unknown as Plain,path:p.path,unitId:p.equipmentId,unitCode:str(equipment.code),unitName:str(equipment.name),assemblyId:assembly?p.nodeId:'',assemblyCode:str(assembly?.code),assemblyName:str(assembly?.name),costCenterId,costCenterCode:str(cc.code),costCenterName:str(cc.name),siteId,siteCode:str(site.code),siteName:str(site.name),assetTag,assetName:str(asset.data.name),assetClass:str(asset.data.className),workGroupId:str(group.id),workGroupCode:str(group.code),workGroupName:str(group.name),workGroupVersion:Number(group.version)||0,title:(memberIds.size>1?'PM · '+str(equipment.name)+' · '+disciplineLabel:'PM · '+p.taskName).slice(0,150),description:'Scheduled preventive maintenance for '+p.windowName+'; '+occurrences.length+' occurrence(s).',disciplineCode:p.discipline,disciplineLabel,maintenanceTypeCode:'MAI-001',maintenanceTypeLabel:typeLabel,maintenanceGovernance:governance as unknown as Plain,initialApprovalFacts:{maintenanceType:'MAI-001'},executionMode:'confirmed_request',status:'planning',schemaVersion:2,...newExpectedDates(w.start,w.end),expectedDatesLockedAt:at,scheduledStart:start,scheduledEnd:end,initialScheduledStart:w.start,initialScheduledEnd:w.end,cycleAdmission:{startDay:c.firstDay,timeZone:c.zone,earliest:w.start,at,version:0},assessmentDraft:{tasks:taskDrafts as unknown as Plain,updatedAt:at,updatedBy:actor},assessmentTasks:[],assessmentTasksVersion:0,tasks:[],taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:actor,createdByName:mode==='automatic'?'PM automation':actor,createdAt:at,updatedAt:at,history:[{at,name:'PM schedule calling',action:'Created from matured PM batch',note:[...memberIds].join(', ')}],workflowCode:'WO010',workflowLabel:'Awaiting assessment',workflowSince:at};
     if(stageApprovalPending(data,'before_assessment')){data.workflowCode='WO015';data.workflowLabel='Awaiting work order approval';}
     data.workflowTransitions=[{from:'',to:data.workflowCode,label:data.workflowLabel,at,by:actor,byName:'PM schedule calling',source:'preventive_maintenance'}];
     writes.push({path:base+'/work_orders/'+code,data,precondition:{exists:false}});
    }
    if(!ids.length)throw Error('No occurrences to call');
    writes.push({path:windowPath,data:{...old?.data,id:windowId,model:'pm_weekly_planning',title:p.windowName,equipmentId:p.equipmentId,equipmentNumber:p.equipmentNumber,equipmentName:str(equipment.name),path:p.path.slice(0,p.path.indexOf(p.equipmentId)+1),weekStart:w.start,weekEnd:w.end,timeZone:c.zone,workOrderIds:[...new Set([...texts(old?.data.workOrderIds),...ids])],status:'planning',updatedAt:at,createdAt:str(old?.data.createdAt)||at},precondition:old?{updateTime:old.updateTime}:{exists:false}});
-   writes.push({path:base+'/maintenance_pm_batches/'+b.id,data:{...b.data,status:'called',calledAt:at,calledBy:actor,workOrderIds:ids,pmWindowId:windowId},precondition:{updateTime:b.updateTime}});
+   for(const x of prepared)writes.push({path:base+'/maintenance_pm_batches/'+x.b.id,data:{...x.b.data,status:'called',calledAt:at,calledBy:actor,workOrderIds:[...(batchOrders.get(x.b.id)||[])],pmWindowId:windowId},precondition:{updateTime:x.b.updateTime}});
    if(!await commitChecked(writes))throw Error('Concurrent call or planning change; retry safely');
-   result.called++;result.orders+=ids.length;
-  }catch(e){result.blocked++;if(result.errors.length<30)result.errors.push({batchId:b.id,reason:e instanceof Error?e.message:'PM call failed'});}
+   result.called+=prepared.length;result.orders+=ids.length;
+  }catch(e){result.blocked+=groupBatches.length;for(const b of groupBatches)if(result.errors.length<30)result.errors.push({batchId:b.id,reason:e instanceof Error?e.message:'PM call failed'});}
  }
+
  return result;
  });
 }

@@ -1,3 +1,4 @@
+import type {Consolidation} from './preventiveMaintenanceCallCore';
 import {carryBatchId,retryId,latestCarrySource,sameDefinition} from './preventiveMaintenanceCarryCore';
 import {getDoc,listDocs,writeDoc,str,isObj,nowIso,HttpError,type Obj} from './core';
 import {withLock} from './finCore';
@@ -12,13 +13,14 @@ export async function pmGenerationContext(orgId:string,at=new Date()){
  const candidate=str(cycle?.data.timeZone)||str(org.data.timeZone)||str(org.data.timezone)||'UTC',zone=validZone(candidate)?candidate:'UTC';
  const today=localDate(at,zone),firstDay=Number(settings?.data.firstDay??cycle?.data.startDay??1),maturityDays=Number(settings?.data.maturityDays??2),calling=str(settings?.data.calling)||'manual';
  const current=weeklyWindow(today,firstDay,maturityDays,''),next=addDays(current.start,7),nodeMap=new Map(nodes.map(n=>[n.id,n.data]));
- return {today,firstDay,maturityDays,calling,zone,next,policies:policies.map(p=>p.data as unknown as Policy),schedules,nodeMap};
+ const raw=str(settings?.data.consolidation),consolidation:Consolidation=raw==='compatible'||raw==='activity'||raw==='frequency'?raw:'separate';
+ return {today,firstDay,maturityDays,calling,zone,next,consolidation,deduplicate:settings?.data.deduplicate===true,policies:policies.map(p=>p.data as unknown as Policy),schedules,nodeMap};
 }
 type Context=Awaited<ReturnType<typeof pmGenerationContext>>;
 function mapped(d:{id:string;data:Obj}):Schedule{return {id:d.id,nodeId:str(d.data.nodeId),path:Array.isArray(d.data.path)?d.data.path.map(str):[],discipline:str(d.data.discipline),activity:str(d.data.activity),createdAt:str(d.data.createdAt),anchor:str(d.data.anchor),frequencyUnit:str(d.data.frequencyUnit)};}
 export function pmCandidate(c:Context,d:Context['schedules'][number],week:string){
  const s=mapped(d),e=effectiveSchedule(s,c.policies,c.today),w=weeklyWindow(week,c.firstDay,c.maturityDays,str(d.data.equipmentNumber)),id=batchId(d.id,week);
- const base={id,scheduleId:d.id,nodeId:s.nodeId,path:s.path,equipmentId:str(d.data.equipmentId),equipmentNumber:str(d.data.equipmentNumber),taskName:str(d.data.taskName),discipline:s.discipline,activity:s.activity,taskCode:str(d.data.taskCode),taskVersion:Number(d.data.taskVersion),releaseId:str(d.data.releaseId),durationMinutes:Number(d.data.durationMinutes),machineState:str(d.data.machineState),endState:str(d.data.endState),frequencyUnit:s.frequencyUnit,frequency:Number(d.data.frequency),anchor:e.anchor,weekStart:w.start,weekEnd:w.end,windowName:w.name,windowKey:w.key,timeZone:c.zone,maturesOn:w.maturesOn};
+ const base={id,scheduleId:d.id,nodeId:s.nodeId,path:s.path,equipmentId:str(d.data.equipmentId),equipmentNumber:str(d.data.equipmentNumber),taskName:str(d.data.taskName),discipline:s.discipline,activity:s.activity,taskCode:str(d.data.taskCode),taskVersion:Number(d.data.taskVersion),releaseId:str(d.data.releaseId),durationMinutes:Number(d.data.durationMinutes),machineState:str(d.data.machineState),endState:str(d.data.endState),frequencyUnit:s.frequencyUnit,frequency:Number(d.data.frequency),allowSharedExecution:d.data.allowSharedExecution===true,anchor:e.anchor,weekStart:w.start,weekEnd:w.end,windowName:w.name,windowKey:w.key,timeZone:c.zone,maturesOn:w.maturesOn};
  const active=e.status==='active'&&s.path.length>0&&s.path.every((n,i)=>c.nodeMap.has(n)&&c.nodeMap.get(n)?.status!=='inactive'&&(i===0||str(c.nodeMap.get(n)?.parentId)===s.path[i-1]));
  if(!active)return {...base,occurrences:[],blocker:'Schedule or equipment hierarchy not active',eligible:false};
  try{const result=forecast({id:d.id,anchor:e.anchor,frequencyUnit:s.frequencyUnit,frequency:Number(d.data.frequency),shiftStarts:Array.isArray(d.data.shiftStarts)?d.data.shiftStarts.map(str):undefined},week,c.firstDay,c.maturityDays,c.zone);return {...base,...result,eligible:!result.blocker&&result.occurrences.length>0&&week===c.next&&c.today>=w.maturesOn};}
