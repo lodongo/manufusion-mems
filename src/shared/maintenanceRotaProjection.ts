@@ -31,3 +31,24 @@ export function projectDutyMonth(uid:string,month:string,week:string,rows:Record
  }
  return {hours,unknownDays};
 }
+
+/** Only operational leave state is exposed to maintenance, not HR type, notes or approval identities. */
+export type RotaLeaveState='planned'|'pending'|'approved';
+export type RotaLeaveMap=Record<string,Record<string,RotaLeaveState>>;
+export function rotaLeaveMap(records:readonly {employeeUid:string;kind:string;status:string;start:string;end:string}[],members:readonly string[],start:string,days:number):RotaLeaveMap{
+ const out:RotaLeaveMap={},rank={planned:1,pending:2,approved:3};
+ for(const r of records){
+  if(!members.includes(r.employeeUid)||!['plan','application'].includes(r.kind)||!['pending','approved'].includes(r.status))continue;
+  const state:RotaLeaveState=r.kind==='application'&&r.status==='approved'?'approved':r.status==='pending'?'pending':'planned';
+  for(let i=0;i<days;i++){const d=new Date((dayIndex(start)+i)*86400000).toISOString().slice(0,10);if(d<r.start||d>r.end)continue;const row=out[r.employeeUid]||(out[r.employeeUid]={});if(!row[d]||rank[state]>rank[row[d]])row[d]=state;}
+ }
+ return out;
+}
+export function dutyDay(week:string,i:number){return new Date((dayIndex(week)+i)*86400000).toISOString().slice(0,10);}
+export function applyApprovedRotaLeave(rows:Record<string,string[]>,members:readonly string[],week:string,leave:RotaLeaveMap){
+ return Object.fromEntries(members.map(uid=>[uid,Array.from({length:7},(_,i)=>leave[uid]?.[dutyDay(week,i)]==='approved'?'LV':rows[uid]?.[i]||'')]));
+}
+export function outlookCycleWeek(cycle:DutyCycle,week:string,members:readonly string[]){
+ const offset=dayIndex(week)-dayIndex(cycle.anchor);
+ return Object.fromEntries(members.map(uid=>[uid,Array.from({length:7},(_,i)=>Number.isFinite(offset)?cycle.rows[uid]?.[mod(offset+i,cycle.days)]||'':'')]));
+}
