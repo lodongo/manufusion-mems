@@ -6,7 +6,7 @@ import {summarizeWorkOrderReview} from './maintenanceStatusReview';
 import {requiredPmState,verifiedPlan,pmSlotProblems,overlappingEquipmentWindow,type VerifiedInterval} from './maintenancePmWindowCore';
 import {normalizeObservation,observationReplay} from './maintenancePmObservationCore';
 import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted} from './maintenancePmTaskOutcome';
-import {verifyMachineState,validateMachineException} from './maintenancePmExecutionCore';
+import {verifyMachineState,validateMachineException,pmFinishTiming} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
 import {selectionWarnings,rolesCovered} from './maintenancePmPersonnelCore';
 import {capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
@@ -2200,7 +2200,10 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         if (!texts(e.performers).includes(ctx.uid) && !bypass(ctx, 'mnt.task.execution_team')) throw new HttpError(403, 'Only this task execution team may record feedback.');
         if(action==='finish_task_execution'){
             if(e.status!=='in_progress')throw new HttpError(409,'Only an active task can be marked physically complete.');
-            await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,status:'awaiting_feedback',physicalFinishedAt:nowIso(),physicalFinishedBy:ctx.uid}}},'task.physical_execution_finished',str(task.id));return {ok:true};
+            const recordedAt=nowIso();
+            let timing:ReturnType<typeof pmFinishTiming>|undefined;
+            if(pmOccurrence){try{timing=pmFinishTiming(str(e.startedAt),b.endMode,b.capturedAt,b.durationMinutes,recordedAt);}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid PM completion time');}}
+            await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,status:'awaiting_feedback',physicalFinishedAt:timing?.actualEndAt||recordedAt,physicalFinishedBy:ctx.uid,...(timing?{pmTiming:{...timing,actualStartAt:str(e.startedAt),recordedBy:ctx.uid}}:{})}}},'task.physical_execution_finished',str(task.id)+(timing?' · '+timing.mode+' · '+timing.actualMinutes+' min · '+timing.actualEndAt:''));return {ok:true};
         }
         if (action === 'block_task') {
             if(e.status==='awaiting_feedback')throw new HttpError(409,'Physical execution has finished; record feedback instead.');
@@ -2225,7 +2228,10 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         const partial=!!pmOccurrence&&object(b.feedback).pmOutcome==='partial';
         if(partial&&(!e.startedAt||e.status==='in_progress'||object(b.feedback).pmStopConfirmed!==true||str(object(b.feedback).followUp).trim().length<10))throw new HttpError(409,'Stop physical work safely, record actual work and describe outstanding scope before partial feedback.');
         if(pmOccurrence&&pmException.status==='open'&&!partial)throw new HttpError(409,'Resolve the open PM equipment-state exception before recording completion. Unexecuted work must not be marked complete.');
-        const feedback = await normalClosureFeedback(ctx,wo,task,object(b.feedback));
+        if(pmOccurrence&&e.status==='in_progress')throw new HttpError(409,'Confirm End task and actual time before submitting PM feedback.');
+        const timing=object(e.pmTiming);
+        const submitted=object(b.feedback);
+        const feedback = await normalClosureFeedback(ctx,wo,task,pmOccurrence&&timing.actualMinutes?{...submitted,durationMinutes:timing.actualMinutes,actualMinutes:timing.actualMinutes,actualHours:Number(timing.actualMinutes)/60}:submitted);
         if(feedback.closureFieldsVersion===1&&str(e.startedAt)&&str(feedback.dateClosed)<str(e.startedAt).slice(0,10))throw new HttpError(400,'Actual completion date cannot precede task execution.');
         taskCompletion(task, feedback);
         for(const service of rows(task.services))if(!str(object(object(object(wo.data.serviceReports)[str(task.id)])[str(service.id)]).path))throw new HttpError(409,'Attach the service report for '+str(service.description)+'.');

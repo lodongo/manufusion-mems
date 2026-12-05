@@ -9,6 +9,22 @@ export function validateMachineException(required:string,actual:string,reason:st
  if(!['run','non_run'].includes(required)||!['run','non_run','unknown'].includes(actual)||actual===required)throw Error('Select the observed state that differs from the required machine state, or unknown.');
  if(reason.trim().length<10||reason.length>1000)throw Error('Enter an explanation of 10–1000 characters.');
 }
+/** Physical completion is distinct from administrative feedback. The start is immutable.
+ * A manual duration represents elapsed minutes anchored to that recorded start. */
+export function pmFinishTiming(startedAt:string,mode:unknown,capturedAt:unknown,minutes:unknown,recordedAt:string){
+ const start=Date.parse(startedAt), now=Date.parse(recordedAt), click=typeof capturedAt==='string'?Date.parse(capturedAt):NaN;
+ if(!Number.isFinite(start)||!Number.isFinite(now)||!Number.isFinite(click)||click<start||click>now||now-click>15*60000)throw Error('End timestamp is invalid or expired. Check the device clock and select End again.');
+ if(mode!=='timestamp'&&mode!=='duration')throw Error('Choose timestamp confirmation or duration in minutes.');
+ let end=click, actualMinutes=Math.max(1,Math.round((click-start)/60000));
+ if(mode==='duration'){
+  if(typeof minutes!=='number'||!Number.isInteger(minutes)||minutes<1||minutes>525600)throw Error('Enter a positive whole-minute duration.');
+  end=start+minutes*60000;
+  if(end>click)throw Error('Duration cannot exceed the elapsed time since the recorded start.');
+  actualMinutes=minutes;
+ }
+ if(actualMinutes>525600)throw Error('Actual duration exceeds the supported limit.');
+ return {actualEndAt:new Date(end).toISOString(),actualMinutes,mode,capturedAt:new Date(click).toISOString(),recordedAt};
+}
 export type Outcome='not_generated'|'not_called'|'awaiting_execution'|'in_progress'|'exception_open'|'overdue'|'missed_closed'|'partial'|'completed_on_time'|'completed_late'|'completion_unverified'|'link_missing';
 export function occurrenceOutcome(v:{called:boolean;linked:boolean;orderStatus:string;taskStatus:string;completedAt:string;exceptionOpen:boolean;scheduledEnd:string;today:string;zone:string}):Outcome{
  if(!v.called)return 'not_called';

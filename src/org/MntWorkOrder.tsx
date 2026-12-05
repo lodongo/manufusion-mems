@@ -7,7 +7,7 @@ import MntSelect from './MntSelect';
 import MntTestDeletion from './MntTestDeletion';
 import MntStatusReview,{MntCompactPoint} from './MntStatusReview';
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowLeft, Package, ShieldCheck, Wrench, CalendarClock, CheckCircle2, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Package, ShieldCheck, Wrench, CalendarClock, CheckCircle2, ChevronDown, Maximize2, Play, Square, Clock3 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { workspaceNavigate as navigate } from '../lib/route';
 import { Alert, SelectField, Field, TextArea } from '../components/ui';
@@ -61,7 +61,7 @@ export function MntCheck({ label, value, onChange }: { label: string; value: boo
 export function MntDialog({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/50 p-3"
             role="dialog"
             aria-modal="true"
             aria-label={title}
@@ -426,7 +426,7 @@ function FeedbackForm({ task, execution, wo, onSubmit }: { task: MntData; execut
     const retrospective=wo.executionMode==='request_closure';
     const setup=useLoad(()=>retrospective?Promise.resolve(null):callBackend<MntSetup>('/api/org/mnt/setup',{}),[retrospective]);
     const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-    const [f, setF] = useState<MntData>({ ...(retrospective?{workPerformed:execution.reportedWork,actualHours:Number(execution.actualMinutes)/60}:{closureFieldsVersion:1,failureModeCode:wo.failureModeCode||wo.natureCode||'',causeCode:wo.causeCode||'',solutionCodes:(wo.solutions||[]).map((s:MntData)=>s.code),dateClosed:today,durationMinutes:''}),services: (task.services || []).map((s: MntData) => ({ id: s.id, accepted: false })) });
+    const [f, setF] = useState<MntData>({ ...(retrospective?{workPerformed:execution.reportedWork,actualHours:Number(execution.actualMinutes)/60}:{closureFieldsVersion:1,failureModeCode:wo.failureModeCode||wo.natureCode||'',causeCode:wo.causeCode||'',solutionCodes:(wo.solutions||[]).map((s:MntData)=>s.code),dateClosed:today,durationMinutes:wo.source==='preventive_maintenance'&&execution.pmTiming?.actualMinutes?String(execution.pmTiming.actualMinutes):''}),services: (task.services || []).map((s: MntData) => ({ id: s.id, accepted: false })) });
     const patch = (k: string, v: any) => setF((old) => ({ ...old, [k]: v }));
     return (
         <div className="space-y-3">
@@ -452,7 +452,7 @@ function FeedbackForm({ task, execution, wo, onSubmit }: { task: MntData; execut
                 <MntField label="What was done? *" value={f.workPerformed} multiline onChange={v=>patch('workPerformed',v)}/>
                 <p className="text-sm"><span className="font-semibold">Type of maintenance: </span>{task.maintenanceTypeLabel||wo.maintenanceTypeLabel||'—'}</p>
                 <MntField label="Closure date *" type="date" value={f.dateClosed} onChange={v=>patch('dateClosed',v)}/>
-                <MntField label="Actual time taken (minutes) *" type="number" value={f.durationMinutes} onChange={v=>patch('durationMinutes',v)}/>
+                {wo.source==='preventive_maintenance'&&execution.pmTiming?.actualMinutes?<div className="rounded-xl border border-line bg-page p-3 text-sm"><p className="text-soft">Confirmed actual duration</p><p className="font-semibold">{execution.pmTiming.actualMinutes} min · {execution.pmTiming.mode==='duration'?'Entered duration':'Confirmed timestamp'}</p></div>:<MntField label="Actual time taken (minutes) *" type="number" value={f.durationMinutes} onChange={v=>patch('durationMinutes',v)}/>}
                 <p className="text-sm"><span className="font-semibold">Closed by: </span>Signed-in employee (recorded automatically)</p>
                 <details className="rounded-xl border border-line p-3"><summary className="cursor-pointer text-sm font-medium">Additional technical details (optional)</summary>
                     {([['findings','Technical findings'],['results','Actual work results'],['measurements','Measurements'],['evidence','Execution evidence / reference']] as const).map(([k,l])=><MntField key={k} label={l} value={f[k]} multiline onChange={v=>patch(k,v)}/>)}
@@ -682,7 +682,10 @@ import MntStandardHistory from './MntStandardHistory';
 import StepNav from '../components/StepNav';
 export default function MntWorkOrder({ code,initialTaskId }: { code: string;initialTaskId?:string }) {
     const { data, error, loading, reload } = useLoad(() => mntApi({ action: 'read', code }), [code]);
-    const [reviewTab,setReviewTab]=useState<'status'|'details'>('status');
+    const [reviewTab,setReviewTab]=useState<'status'|'details'>(initialTaskId?'details':'status');
+    const [pmFull,setPmFull]=useState(!!initialTaskId);
+    const pmFocus=pmFull&&data?.wo?.source==='preventive_maintenance'&&reviewTab==='details';
+    useEffect(()=>{if(!pmFocus)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old;};},[pmFocus]);
     const [selected, setSelected] = useState(initialTaskId||''),
         [tab, setTab] = useState(initialTaskId?'Execution':'Details'),
         [assessing, setAssessing] = useState(false),
@@ -707,6 +710,10 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
         can = data.permissions;
     const pmOccurrence=wo.source==='preventive_maintenance'?(wo.pmOccurrences||[]).find((o:MntData)=>(o.taskId||o.id)===task?.id):undefined;
     const pmException=wo.pmTaskExceptions?.[task?.id];
+    const focused=!!pmOccurrence&&pmFull&&tab==='Execution'&&reviewTab==='details';
+    const pmCanExecute=!!can.execute&&!wo.safetySignoff&&!['closed','cancelled'].includes(wo.status);
+    const pmStamp=(v:unknown)=>v?new Date(String(v)).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short',...(data.maintenanceCycle?.timeZone?{timeZone:data.maintenanceCycle.timeZone}:{})}):'Not recorded';
+    const endPm=()=>{setFailure('');setDialog({kind:'pm_end_task'});setForm({capturedAt:new Date().toISOString(),endMode:'timestamp',durationMinutes:''});};
     const pmHandovers: MntData[]=wo.pmHandovers?.[task?.id]||[],lastHandover=pmHandovers.at(-1);
     const closureStarted=!!wo.startedAt||retrospective||Object.values(wo.taskExecution||{}).some((e:any)=>!!e.startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(e.status));
     const run = async (action: string, body: MntData = {}) => {
@@ -906,7 +913,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                 {retrospective?'Actual work · no prospective plan':`${task.priority || 'normal'} priority · ${task.hours} estimated hours`}
                             </p>
                         </div>
-                        <StepNav label="Task sections" noun="Section" current={tab} onChange={setTab}
+                        <StepNav label="Task sections" noun="Section" current={tab} onChange={v=>{setTab(v);if(v==='Execution'&&pmOccurrence)setPmFull(true);}}
                             steps={(retrospective?['Details','Execution']:['Details', 'Spares', 'Services', 'Personnel', 'Tools', 'Equipment', 'Risk assessment', 'Execution']).map((s) => ({ key: s, label: s }))} />
                         {tab === 'Details' && (retrospective?<p className="whitespace-pre-wrap">{task.description}</p>:<Details task={task}/>)}
                         {tab === 'Risk assessment' && <MntRiskTable risks={task.risk || []} />}
@@ -1070,30 +1077,35 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                         )}
                         {(tab==='Tools'||tab==='Equipment')&&<MntResourceBooking key={task.id+':'+tab} code={code} kind={tab} task={task as any} planning={planning} canPlan={!!can.plan&&!execution.startedAt&&['planning','plan_ready','released','scheduled','in_progress'].includes(wo.status)} onRun={run} onRefresh={reload}/>}
                         {tab === 'Execution' && (
-                            <div className="space-y-4">
-                                {!retrospective&&<MntPersonalTime key={wo.code+':'+task.id} woCode={wo.code} taskId={task.id}/>}
+                            <div className={focused?'fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-page text-ink pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]':'space-y-4'}>
+                                {pmOccurrence&&<div className={focused?'sticky top-0 z-10 border-b border-line bg-panel px-4 py-3 shadow-sm':'rounded-xl border border-line bg-panel p-3'}>
+                                  <div className="mx-auto flex max-w-3xl items-center gap-3"><Button variant="secondary" aria-label={focused?'Exit full screen':'Open full screen'} onClick={()=>setPmFull(v=>!v)}>{focused?<ArrowLeft size={18}/>:<Maximize2 size={18}/>}</Button><div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wide text-brandsoft">Preventive maintenance · {wo.code}</p><h2 className="truncate font-semibold text-lg">{task.title||task.description}</h2><p className="truncate text-xs text-soft">{wo.unitName} · {wo.assemblyName||wo.assetTag}</p></div><span className={'shrink-0 rounded-full px-2 py-1 text-xs font-semibold '+(execution.status==='in_progress'?'bg-emerald-500/15 text-emerald-600':'bg-brand/10 text-brandsoft')}>{(execution.status||'not_started').replaceAll('_',' ')}</span></div>
+                                </div>}
+                                <div className={focused?'mx-auto max-w-3xl space-y-4 px-4 py-4':'space-y-4'}>
+                                {pmOccurrence&&<><section className={'rounded-2xl border bg-panel p-4 space-y-3 '+(data.testModeOverride?'border-2 border-blue-500':'border-line')}><div className="flex items-center justify-between gap-2"><h3 className="flex items-center gap-2 font-semibold"><Clock3 size={18}/> Actual execution time</h3><span className="text-xs text-soft">{Math.round(Number(task.hours||0)*60)} min planned</span></div><div className="grid grid-cols-2 gap-2">{[['Actual start',execution.startedAt],['Actual end',execution.pmTiming?.actualEndAt||execution.physicalFinishedAt||execution.completedAt]].map(([label,value])=><div key={label} className="rounded-xl border border-line bg-page p-3"><p className="text-xs text-soft">{label}</p><p className="mt-1 text-sm font-semibold break-words">{pmStamp(value)}</p></div>)}</div>{execution.pmTiming&&<p className="text-sm font-semibold">{execution.pmTiming.actualMinutes} min · {execution.pmTiming.mode==='duration'?'Entered duration':'Timestamp confirmed'}</p>}<p className="text-xs text-soft">Start and end are saved timestamps, not a running timer. Ending physical work does not submit feedback or close the order.</p></section><details className="rounded-xl border border-line bg-panel p-3"><summary className="cursor-pointer font-semibold text-sm">Task instructions and safety requirements</summary><div className="mt-3 space-y-3"><Details task={task}/><MntRiskTable risks={task.risk||[]}/></div></details>{failure&&focused&&<MntGateHint message={failure}/>}</>}
+                                {!retrospective&&(pmOccurrence?<details className="rounded-xl border border-line bg-panel p-3"><summary className="cursor-pointer text-sm font-semibold">Personal labour time (separate)</summary><MntPersonalTime key={wo.code+':'+task.id} woCode={wo.code} taskId={task.id}/></details>:<MntPersonalTime key={wo.code+':'+task.id} woCode={wo.code} taskId={task.id}/>)} 
                                 <p className="text-sm">
                                     Status: {execution.status?.replaceAll('_', ' ') || 'Not started'}
                                     {execution.blockReason ? ' · ' + execution.blockReason : ''}
                                 </p>
-                                <p className="text-xs text-soft">
+                                {!pmOccurrence&&<p className="text-xs text-soft">
                                     {retrospective?'Actual work date: '+execution.performedDate+' · '+execution.actualMinutes+' minutes':`Actual start: ${execution.startedAt || 'Pending'} · Completion: ${execution.completedAt || 'Pending'}`}
-                                </p>
+                                </p>}
                                 {pmOccurrence&&<div className="space-y-2 rounded-lg border border-line p-3">{pmHandovers.length>0&&<div className="space-y-1"><p className="font-semibold text-sm">Task handover history</p>{pmHandovers.map((h,i)=><p key={i} className="text-xs text-soft">{h.at} · {h.byName} · {h.kind==='handover'?h.note+' · Equipment/safety: '+h.safety:'Acknowledged'}</p>)}</div>}{can.execute&&!['closed','cancelled'].includes(wo.status)&&!wo.safetySignoff&&!wo.earlyClosureRequest&&!['completed','partial','not_executed','in_progress'].includes(execution.status)&&<div className="flex gap-2 flex-wrap">{lastHandover?.kind==='handover'?<Button variant="secondary" onClick={()=>run('pm_ack_handover',{taskId:task.id})}>Acknowledge handover</Button>:<Button variant="secondary" onClick={()=>open('pm_handover')}>Record handover</Button>}</div>}<p className="font-semibold">Required machine state: {pmOccurrence.requiredMachineState==='non_run'?'Non-running':'Running'}</p><p className="text-sm text-soft">Expected result: {pmOccurrence.endState}</p>{pmException?.status==='open'&&<Alert tone="warn">Equipment not in planned state: {pmException.reason}. Do not execute. Planner resolution required.</Alert>}{pmException?.status==='resolved'&&<p className="text-xs text-soft">Exception resolved: {pmException.resolution}</p>}{!['closed','cancelled'].includes(wo.status)&&!wo.safetySignoff&&!wo.earlyClosureRequest&&!['completed','partial','not_executed','awaiting_feedback'].includes(execution.status)&&<div className="flex flex-wrap gap-2">{can.execute&&pmException?.status!=='open'&&<Button variant="secondary" onClick={()=>open('pm_report_machine_state')}>Equipment not in planned state</Button>}{can.plan&&pmException?.status==='open'&&<Button variant="secondary" onClick={()=>open('pm_resolve_machine_state')}>Resolve equipment exception</Button>}{can.close&&!execution.startedAt&&(!execution.status||execution.status==='not_started')&&['scheduled','in_progress'].includes(wo.status)&&<Button variant="secondary" onClick={()=>open('pm_close_unexecuted')}>Close task as not executed</Button>}</div>}</div>}
                                 {can.execute && !wo.safetySignoff && !['closed', 'cancelled'].includes(wo.status) && (
                                     <div className="flex flex-wrap gap-2">
                                         
-                                        {!retrospective&&!wo.earlyClosureRequest&&pmException?.status!=='open'&&(!execution.status||execution.status==='blocked') && (
+                                        {!pmOccurrence&&!retrospective&&!wo.earlyClosureRequest&&pmException?.status!=='open'&&(!execution.status||execution.status==='blocked') && (
                                             <Button testOverride={!!data.testModeOverride} busy={busy} onClick={() => pmOccurrence?open('pm_start_task'):run('start_task', { taskId: task.id })}>
                                                 {execution.status === 'blocked' ? 'Resume task' : 'Start task'}
                                             </Button>
                                         )}
-                                        {!retrospective&&execution.status==='in_progress'&&<Button testOverride={!!data.testModeOverride} variant="secondary" busy={busy} onClick={()=>run('finish_task_execution',{taskId:task.id})}>Physical work complete</Button>}
+                                        {!pmOccurrence&&!retrospective&&execution.status==='in_progress'&&<Button testOverride={!!data.testModeOverride} variant="secondary" busy={busy} onClick={()=>run('finish_task_execution',{taskId:task.id})}>Physical work complete</Button>}
                                         {!retrospective&&(pmException?.status!=='open'||pmOccurrence&&execution.status==='blocked')&&['in_progress', 'blocked','awaiting_feedback'].includes(execution.status) && (
                                             <>
-                                                <Button testOverride={!!data.testModeOverride} variant="secondary" onClick={() => open('feedback')}>
+                                                {!pmOccurrence&&<Button testOverride={!!data.testModeOverride} variant="secondary" onClick={() => open('feedback')}>
                                                     Record completion feedback
-                                                </Button>
+                                                </Button>}
                                                 {execution.status!=='awaiting_feedback'&&<Button testOverride={!!data.testModeOverride} variant="secondary" onClick={() => open('block_task')}>Mark blocked</Button>}
                                             </>
                                         )}
@@ -1143,6 +1155,12 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                             : 'BOM reviewed; no installed component changes'}
                                     </p>
                                 )}
+                                </div>
+                                {pmOccurrence&&pmCanExecute&&<div className={focused?'sticky bottom-0 border-t border-line bg-panel px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]':'rounded-xl border border-line bg-panel p-3'}><div className="mx-auto max-w-3xl flex flex-wrap gap-2">
+                                  {!wo.earlyClosureRequest&&pmException?.status!=='open'&&(!execution.status||['not_started','blocked'].includes(execution.status))&&<Button className="min-h-12 flex-1" testOverride={!!data.testModeOverride} busy={busy} onClick={()=>open('pm_start_task')}><Play size={19}/>{execution.startedAt?'Resume task':'Start task'}</Button>}
+                                  {execution.status==='in_progress'&&<Button className="min-h-12 flex-1" testOverride={!!data.testModeOverride} busy={busy} onClick={endPm}><Square size={18}/>End task</Button>}
+                                  {(execution.status==='awaiting_feedback'&&(pmException?.status!=='open'||!!wo.earlyClosureRequest)||execution.status==='blocked')&&<Button className="min-h-12 flex-1" testOverride={!!data.testModeOverride} busy={busy} onClick={()=>open('feedback')}><CheckCircle2 size={18}/>Record completion feedback</Button>}
+                                </div></div>}
                             </div>
                         )}
                     </Card>
@@ -1204,7 +1222,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
             </details>
             {dialog?.kind==='create_break_in'&&<MntDialog title="Create break-in sub-order" onClose={()=>setDialog(null)}><div className="space-y-3"><p className="text-sm">Parent: {wo.code} · {wo.wrCode||'No original request'} · Break-in Maintenance</p><ExpectedDateHelp/><p className="text-xs text-soft">Scheduled dates initially match expected dates.</p>{[['title','Job title','text'],['description','Additional work required','text'],['scheduledStart','Expected start date','date'],['scheduledEnd','Expected end date','date']].map(([k,l,t])=><MntField key={k} label={l} type={t} multiline={k==='description'} value={form[k]} onChange={v=>setForm(old=>({...old,[k]:v}))}/>)}<Button busy={busy} disabled={!form.title||!form.description||!form.scheduledStart||!form.scheduledEnd||form.scheduledEnd<form.scheduledStart} onClick={async()=>{setBusy(true);setFailure('');try{const result=await callBackend<MntData>('/api/org/mnt/wo/action',{code,action:'create_break_in',...form});setDialog(null);navigate('organization_admin/work_orders/'+result.woCode);}catch(e){setFailure(e instanceof Error?e.message:'Unable to create sub-order');}finally{setBusy(false);}}}>Create sub-order</Button>{failure&&<MntGateHint message={failure}/>}</div></MntDialog>}
             {dialog && dialog.kind!=='create_break_in'&&dialog.kind!=='closure_feedback' && (
-                <MntDialog title={({ secure_spare: 'Secure spare', service_sourcing: 'Supplier for this service', procure: 'Raise purchase requirement', secure_service: 'Confirm service order' } as Record<string, string>)[dialog.kind] || dialog.kind.replaceAll('_', ' ')} onClose={() => setDialog(null)}>
+                <MntDialog title={({ pm_end_task:'Confirm actual end time', secure_spare: 'Secure spare', service_sourcing: 'Supplier for this service', procure: 'Raise purchase requirement', secure_service: 'Confirm service order' } as Record<string, string>)[dialog.kind] || dialog.kind.replaceAll('_', ' ')} onClose={() => setDialog(null)}>
                     {['allocate', 'match_spare', 'candidate', 'procure', 'secure_spare', 'service_sourcing', 'secure_service'].includes(dialog.kind) ? (
                         <ResourceForm
                             kind={dialog.kind}
@@ -1228,6 +1246,8 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                         {dialog.kind==='pm_report_machine_state'&&execution.status==='in_progress'&&<label className="flex gap-2 text-sm"><input type="checkbox" checked={!!form.stopConfirmed} onChange={e=>setForm({...form,stopConfirmed:e.target.checked})}/> Physical work has stopped safely.</label>}
                         {dialog.kind==='pm_start_task'&&form.actualState&&form.actualState!==pmOccurrence?.requiredMachineState&&<Alert tone="warn">Do not start work. Report the machine-state exception instead.</Alert>}
                         <Button busy={busy} disabled={!form.actualState||(dialog.kind==='pm_start_task'?form.actualState!==pmOccurrence?.requiredMachineState:((form.note||'').trim().length<10|| (dialog.kind==='pm_resolve_machine_state'?form.actualState!==pmOccurrence?.requiredMachineState:form.actualState===pmOccurrence?.requiredMachineState||execution.status==='in_progress'&&!form.stopConfirmed)))} onClick={()=>submitDialog(dialog.kind==='pm_start_task'?'start_task':dialog.kind,{taskId:task.id,pmActualMachineState:form.actualState,actualState:form.actualState,note:form.note||'',stopConfirmed:!!form.stopConfirmed})}>{dialog.kind==='pm_start_task'?'Confirm state and start':dialog.kind==='pm_report_machine_state'?'Record exception':'Resolve exception'}</Button>{dialog.kind==='pm_start_task'&&form.actualState&&form.actualState!==pmOccurrence?.requiredMachineState&&<Button variant="secondary" onClick={()=>{setDialog({kind:'pm_report_machine_state'});setForm({actualState:form.actualState});}}>Report exception</Button>}</div>
+                    ) : dialog.kind==='pm_end_task' ? (
+                        <div className="space-y-4"><p className="text-sm">Do you want to confirm this timestamp or enter the duration instead?</p><div className="rounded-xl border border-line bg-page p-3"><p className="text-xs text-soft">Proposed actual end</p><p className="text-lg font-semibold">{pmStamp(form.capturedAt)}</p><p className="text-xs text-soft">Actual start: {pmStamp(execution.startedAt)}</p></div><div role="group" aria-label="End time entry method" className="grid grid-cols-2 gap-2"><Button variant={form.endMode==='timestamp'?'primary':'secondary'} onClick={()=>setForm(v=>({...v,endMode:'timestamp'}))}>Confirm timestamp</Button><Button variant={form.endMode==='duration'?'primary':'secondary'} onClick={()=>setForm(v=>({...v,endMode:'duration'}))}>Enter duration</Button></div>{form.endMode==='duration'&&<><Field label="Actual duration (minutes)" type="number" min={1} step={1} value={form.durationMinutes||''} onChange={e=>setForm(v=>({...v,durationMinutes:e.target.value}))}/><p className="text-xs text-soft">End time is calculated from recorded start plus entered minutes. It cannot be later than the captured end timestamp.</p>{Number.isInteger(Number(form.durationMinutes))&&Number(form.durationMinutes)>0&&execution.startedAt&&<p className="font-medium text-sm">Calculated end: {pmStamp(new Date(Date.parse(execution.startedAt)+Number(form.durationMinutes)*60000).toISOString())}</p>}</>}<Button className="w-full min-h-12" busy={busy} disabled={form.endMode==='duration'&&(!Number.isInteger(Number(form.durationMinutes))||Number(form.durationMinutes)<1||Number(form.durationMinutes)>525600||Date.parse(execution.startedAt)+Number(form.durationMinutes)*60000>Date.parse(form.capturedAt))} onClick={()=>submitDialog('finish_task_execution',{taskId:task.id,endMode:form.endMode,capturedAt:form.capturedAt,...(form.endMode==='duration'?{durationMinutes:Number(form.durationMinutes)}:{})})}>Save actual end</Button><Button className="w-full" variant="secondary" disabled={busy} onClick={()=>setDialog(null)}>Cancel</Button></div>
                     ) : dialog.kind === 'feedback' ? (
                         <FeedbackForm
                             task={task}
