@@ -1,5 +1,6 @@
+import {rotaAdjustments,validateShiftDefinitions} from './maintenancePmRotaCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
-import {roleEligible,skillMatch,unwindowedPmBookings} from './maintenancePmPersonnelCore';
+import {roleEligible,skillMatch,unwindowedPmBookings,suggestTeam} from './maintenancePmPersonnelCore';
 import {getDoc,listDocs,writeDoc,isObj,str,nowIso,HttpError,type Doc,type Obj} from './core';
 import {orgRoute,type OrgContext} from './guards';
 import {canAt,scopeOf} from './access';
@@ -25,7 +26,7 @@ const names=(d:Doc)=>[str(d.data.firstName),str(d.data.lastName)].filter(Boolean
 const settings=(ctx:OrgContext)=>root(ctx)+'/maintenance_workforce_settings/capacity';
 export type Artisan={id:string;name:string;groupId:string;groupName:string;paths:string[][];scopeKeys:string[];skills:string[];positions:string[]};
 export async function capacityContext(ctx:OrgContext,day=nowIso().slice(0,10)){
- const [active,nodes,positions,users,configuration,leaves,windows,calendar]=await Promise.all([getDoc(activeWorkGroupPath(ctx.orgId)),listDocs(root(ctx)+'/structure'),listDocs(root(ctx)+'/positions'),orgUsers(ctx.orgId),getDoc(settings(ctx)),listDocs(root(ctx)+'/hr_leave_requests'),listDocs(root(ctx)+'/maintenance_windows'),listDocs(root(ctx)+'/maintenance_workforce_calendar')]);
+ const [active,nodes,positions,users,configuration,leaves,windows,calendar,rotas]=await Promise.all([getDoc(activeWorkGroupPath(ctx.orgId)),listDocs(root(ctx)+'/structure'),listDocs(root(ctx)+'/positions'),orgUsers(ctx.orgId),getDoc(settings(ctx)),listDocs(root(ctx)+'/hr_leave_requests'),listDocs(root(ctx)+'/maintenance_windows'),listDocs(root(ctx)+'/maintenance_workforce_calendar'),listDocs(root(ctx)+'/maintenance_pm_rota')]);
  const cfg=active?.data as unknown as ActiveWorkGroups|undefined;
  const executionTitles=(cfg?.tasks['MNT.TASK.FEEDBACK']||[]).filter(t=>(cfg?.tasks['MNT.WO.execute']||[]).includes(t));
  const byUser=new Map(users.filter(u=>!['disabled','inactive','suspended','deleted'].includes(str(u.data.status))).map(u=>[u.id,u]));
@@ -40,38 +41,46 @@ export async function capacityContext(ctx:OrgContext,day=nowIso().slice(0,10)){
  const approvedLeave=leaves.filter(l=>l.data.kind==='application'&&l.data.status==='approved').map(l=>({uid:str(l.data.employeeUid),start:str(l.data.start),end:str(l.data.end)}));
  const bookings=windows.filter(w=>!['superseded','cancelled','rejected','draft'].includes(str(w.data.status)) ).flatMap(w=>rows(object(w.data.schedule).tasks).flatMap(t=>{const start=Date.parse(str(w.data.start))+Number(t.start)*3600000,end=Date.parse(str(w.data.start))+Number(t.finish)*3600000;return Number.isFinite(start)&&end>start?texts(t.personnel).map(uid=>({uid,start,end,windowId:w.id,woCode:str(t.woCode),taskId:str(t.taskId),final:!!object(w.data.finalClosure).at})):[];}));
  const adjustments:CalendarAdjustment[]=calendar.flatMap(d=>{const kind=str(d.data.kind);return kind==='holiday'||kind==='unavailable'||kind==='overtime'?[{scope:str(d.data.scope),kind,start:str(d.data.start),end:str(d.data.end),status:str(d.data.status)}]:[];});
+ for(const d of rotas.filter(d=>d.data.status==='published')){try{const entries=rotaAdjustments(str(d.data.week),object(d.data.rows) as Record<string,string[]>,validateShiftDefinitions(d.data.shifts));adjustments.push(...entries);}catch(e){console.warn('Invalid published PM rota',d.id,e);}}
  return {artisans:unique,rules,approvedLeave,bookings,configuration,nodes,adjustments,active:!!cfg};
 }
 export async function windowTeamAvailability(ctx:OrgContext,start:string,durationHours:number,tasks:Obj[],excludeWindow:string){
  const base=Date.parse(start),end=base+durationHours*3600000,c=await capacityContext(ctx,new Date(base).toISOString().slice(0,10)),constraints=new Map<string,Span[]>();
+ const provisional=unwindowedPmBookings(await listDocs(root(ctx)+'/work_orders'),c.bookings);
  for(const task of tasks){let available:Span[]=[{start:base,end}];for(const uid of texts(task.personnel)){const a=c.artisans.find(p=>p.id===uid);const path=texts(task.path),keys=a?[...new Set([...a.scopeKeys.filter(k=>!k.startsWith('group:')&&!k.startsWith('employee:')),...path.filter(id=>c.nodes.some(n=>n.id===id&&n.data.level==='work_center')).map(id=>'node:'+id),...(a.groupId?['group:'+a.groupId]:[]),'employee:'+uid])]:['employee:'+uid],r=ruleAt(c.rules,keys,new Date(base).toISOString().slice(0,10));let net:Span[]=[{start:base,end}];if(r){const zone=r.values.zone,from=inZoneDay(base,zone),through=inZoneDay(end-1,zone);net=availability(c.rules,keys,from,through,c.approvedLeave.filter(l=>l.uid===uid),[],c.adjustments).net;}else{const absent=c.approvedLeave.filter(l=>l.uid===uid).map(l=>({start:Date.parse(l.start+'T00:00:00Z')-14*3600000,end:Date.parse(dateAdd(l.end,1)+'T00:00:00Z')+12*3600000}));net=subtractSpans(net,absent);}
- const free=subtractSpans(net,c.bookings.filter(b=>b.uid===uid&&!b.final&&b.windowId!==excludeWindow));available=mergeSpans(available.flatMap(x=>free.map(y=>({start:Math.max(x.start,y.start),end:Math.min(x.end,y.end)}))));}
+ const free=subtractSpans(net,[...c.bookings.filter(b=>b.windowId!==excludeWindow),...provisional.filter(b=>!(b.woCode===str(task.woCode)&&b.taskId===str(task.taskId)))].filter(b=>b.uid===uid&&!b.final));available=mergeSpans(available.flatMap(x=>free.map(y=>({start:Math.max(x.start,y.start),end:Math.min(x.end,y.end)}))));}
  constraints.set(str(task.id),available.map(s=>({start:(s.start-base)/3600000,end:(s.end-base)/3600000})));}
  return constraints;
 }
 export async function capacityForWindow(ctx:OrgContext,start:string,tasks:Obj[],excludeWindow:string){
  const base=Date.parse(start),c=await capacityContext(ctx,new Date(base).toISOString().slice(0,10)),warnings:string[]=[],blockers:string[]=[];
  const seen:Array<Span&{uid:string;taskId:string}>=[];
+ const provisional=unwindowedPmBookings(await listDocs(root(ctx)+'/work_orders'),c.bookings);
  for(const t of tasks){const span={start:base+Number(t.start)*3600000,end:base+Number(t.finish)*3600000};if(!Number.isFinite(span.start)||!Number.isFinite(span.end)||span.end<=span.start)continue;
  for(const uid of texts(t.personnel)){const person=c.artisans.find(a=>a.id===uid),key=str(t.woCode)+' / '+str(t.taskId),label=person?.name||uid;
- if(c.bookings.some(b=>b.uid===uid&&!b.final&&b.windowId!==excludeWindow&&overlap(b,span))||seen.some(b=>b.uid===uid&&overlap(b,span)))blockers.push(key+': '+label+' has a conflicting scheduled activity.');
+ if([...c.bookings.filter(b=>b.windowId!==excludeWindow),...provisional.filter(b=>!(b.woCode===str(t.woCode)&&b.taskId===str(t.taskId)))].some(b=>b.uid===uid&&!b.final&&overlap(b,span))||seen.some(b=>b.uid===uid&&overlap(b,span)))blockers.push(key+': '+label+' has a conflicting scheduled activity.');
  seen.push({...span,uid,taskId:key});
  if(!person){(c.active?blockers:warnings).push(key+': no active maintenance execution role for '+label+'.');continue;}
  const wc=texts(t.path).filter(id=>c.nodes.some(n=>n.id===id&&n.data.level==='work_center'));const keys=[...new Set([...person.scopeKeys.filter(x=>!x.startsWith('employee:')&&!x.startsWith('group:')),...wc.map(id=>'node:'+id),...(person.groupId?['group:'+person.groupId]:[]),'employee:'+uid])];const first=ruleAt(c.rules,keys,new Date(span.start).toISOString().slice(0,10));if(!first){if(c.approvedLeave.some(l=>l.uid===uid&&l.start<=new Date(span.end-1+14*3600000).toISOString().slice(0,10)&&l.end>=new Date(span.start-12*3600000).toISOString().slice(0,10)))blockers.push(key+': '+label+' has approved leave near this slot. Configure employee timezone before scheduling.');warnings.push(key+': '+label+' has no effective capacity configuration.');continue;}
  const zone=first.values.zone,from=inZoneDay(span.start,zone),through=inZoneDay(span.end-1,zone),av=availability(c.rules,keys,dateAdd(from,-1),through,c.approvedLeave.filter(l=>l.uid===uid),[],c.adjustments);
- if(!covered(span,av.net))blockers.push(key+': '+label+' is outside configured working hours or on approved leave.');const range={start:midnight(from,zone),end:midnight(dateAdd(through,1),zone)},target=availability(c.rules,keys,from,through,c.approvedLeave.filter(l=>l.uid===uid),[],c.adjustments).loadableHours;const scheduled=[...c.bookings.filter(b=>b.uid===uid&&!b.final&&b.windowId!==excludeWindow),...seen.filter(b=>b.uid===uid)].reduce((n,b)=>n+Math.max(0,Math.min(b.end,range.end)-Math.max(b.start,range.start))/3600000,0);if(scheduled>target+1e-6)warnings.push(key+': '+label+' exceeds configured loading target for the affected date(s).');
+ if(!covered(span,av.net))blockers.push(key+': '+label+' is outside configured working hours or on approved leave.');const range={start:midnight(from,zone),end:midnight(dateAdd(through,1),zone)},target=availability(c.rules,keys,from,through,c.approvedLeave.filter(l=>l.uid===uid),[],c.adjustments).loadableHours;const scheduled=[...c.bookings.filter(b=>b.uid===uid&&!b.final&&b.windowId!==excludeWindow),...provisional.filter(b=>b.uid===uid&&!(b.woCode===str(t.woCode)&&b.taskId===str(t.taskId))),...seen.filter(b=>b.uid===uid)].reduce((n,b)=>n+Math.max(0,Math.min(b.end,range.end)-Math.max(b.start,range.start))/3600000,0);if(scheduled>target+1e-6)warnings.push(key+': '+label+' exceeds configured loading target for the affected date(s).');
  }
  }
  return {blockers:[...new Set(blockers)],warnings:[...new Set(warnings)]};
 }
-export async function personnelRecommendations(ctx:OrgContext,wo:Doc,t:Obj,start:number,end:number,includeOutsideGroup:boolean){
+type RecommendationSnapshot={c:Awaited<ReturnType<typeof capacityContext>>;policy:Awaited<ReturnType<typeof pmPersonnelPolicy>>|null;provisional:ReturnType<typeof unwindowedPmBookings>};
+export async function personnelRecommendations(ctx:OrgContext,wo:Doc,t:Obj,start:number,end:number,includeOutsideGroup:boolean,snapshot?:RecommendationSnapshot){
  const code=wo.id,taskId=str(t.id);
- const c=await capacityContext(ctx,new Date(start).toISOString().slice(0,10)),required=texts(t.skillCodes),span={start,end},path=texts(wo.data.path);const policy=wo.data.source==='preventive_maintenance'?await pmPersonnelPolicy(ctx.orgId):null;const groupId=str(wo.data.workGroupId);const inGroup=(a:Artisan)=>a.groupId===groupId&&!!groupId;
- const provisional=unwindowedPmBookings(await listDocs(root(ctx)+'/work_orders'),c.bookings),bookings=[...c.bookings,...provisional];
+ const c=snapshot?.c||await capacityContext(ctx,new Date(start).toISOString().slice(0,10)),required=texts(t.skillCodes),span={start,end},path=texts(wo.data.path);const policy=snapshot?snapshot.policy:wo.data.source==='preventive_maintenance'?await pmPersonnelPolicy(ctx.orgId):null;const groupId=str(wo.data.workGroupId);const inGroup=(a:Artisan)=>a.groupId===groupId&&!!groupId;
+ const provisional=snapshot?.provisional||unwindowedPmBookings(await listDocs(root(ctx)+'/work_orders'),c.bookings),bookings=[...c.bookings,...provisional];
  const people=c.artisans.filter(a=>inGroup(a)||includeOutsideGroup).map(a=>{const scopeKeys=[...new Set([...a.scopeKeys.filter(x=>!x.startsWith('employee:')&&!x.startsWith('group:')),...path.filter(id=>c.nodes.some(n=>n.id===id&&n.data.level==='work_center')).map(id=>'node:'+id),...(a.groupId?['group:'+a.groupId]:[]),'employee:'+a.id])],rule=ruleAt(c.rules,scopeKeys,new Date(start).toISOString().slice(0,10)),missing=required.filter(k=>!a.skills.includes(k)),conflict=bookings.some(b=>b.uid===a.id&&!b.final&&!(b.woCode===code&&b.taskId===taskId)&&overlap(b,span));let available:boolean|null=null,remaining:number|null=null;
  if(rule){const zone=rule.values.zone,from=inZoneDay(start,zone),through=inZoneDay(end-1,zone),av=availability(c.rules,scopeKeys,dateAdd(from,-1),through,c.approvedLeave.filter(l=>l.uid===a.id),[],c.adjustments);available=covered(span,av.net);const range={start:midnight(from,zone),end:midnight(dateAdd(through,1),zone)},net=availability(c.rules,scopeKeys,from,through,c.approvedLeave.filter(l=>l.uid===a.id),[],c.adjustments);const committed=bookings.filter(b=>b.uid===a.id&&!b.final&&!(b.woCode===code&&b.taskId===taskId)&&overlap(b,range)).reduce((n,b)=>n+(Math.min(range.end,b.end)-Math.max(range.start,b.start))/3600000,0);remaining=net.missingDays?null:Math.max(0,net.loadableHours-committed);}
- if(policy){const zone=rule?.values.zone||'UTC',from=inZoneDay(start,zone),through=inZoneDay(end-1,zone);if(from<str(wo.data.scheduledStart)||through>str(wo.data.scheduledEnd))available=false;}const match=skillMatch(required,a.skills);const eligible=!policy||roleEligible(policy,a.positions);return {id:a.id,name:a.name,groupName:a.groupName,inWorkGroup:inGroup(a),required:match.required,covered:match.covered,missing:match.missing,match:match.match,roleEligible:eligible,skillTargetMet:!policy||!policy.skillMatching||match.match>=policy.skillTarget,available,conflict,remainingTargetHours:remaining};}).sort((a,b)=>Number(b.roleEligible&&b.available===true&&!b.conflict)-Number(a.roleEligible&&a.available===true&&!a.conflict)||Number(b.skillTargetMet)-Number(a.skillTargetMet)||Number(b.inWorkGroup)-Number(a.inWorkGroup)||(b.remainingTargetHours??-1)-(a.remainingTargetHours??-1)||(!policy||policy.skillMatching?b.covered-a.covered:0)||a.name.localeCompare(b.name));
- return {people,pm:!!policy,policy,requiredPeople:Number(t.persons)||0,requiredSkills:required,coverage:'Recommendations are advisory. Unknown availability is not confirmation. Existing allocation and schedule checks still apply.'};
+ if(policy){const zone=rule?.values.zone||'UTC',from=inZoneDay(start,zone),through=inZoneDay(end-1,zone);if(from<str(wo.data.scheduledStart)||through>str(wo.data.scheduledEnd))available=false;}const match=skillMatch(required,a.skills);const eligible=!policy||roleEligible(policy,a.positions);return {id:a.id,name:a.name,groupName:a.groupName,positions:a.positions,inWorkGroup:inGroup(a),required:match.required,covered:match.covered,missing:match.missing,match:match.match,roleEligible:eligible,skillTargetMet:!policy||!policy.skillMatching||match.match>=policy.skillTarget,available,conflict,remainingTargetHours:remaining};}).sort((a,b)=>Number(b.roleEligible&&b.available===true&&!b.conflict)-Number(a.roleEligible&&a.available===true&&!a.conflict)||Number(b.skillTargetMet)-Number(a.skillTargetMet)||Number(b.inWorkGroup)-Number(a.inWorkGroup)||(b.remainingTargetHours??-1)-(a.remainingTargetHours??-1)||(!policy||policy.skillMatching?b.covered-a.covered:0)||a.name.localeCompare(b.name));
+ const direct=Array.isArray(t.subtaskRoles)?rows(t.subtaskRoles.flat()):rows(t.internalRoleRequirements),counts=new Map<string,number>();
+ for(const r of direct){const k=str(r.roleCode);if(k)counts.set(k,Math.max(counts.get(k)||0,Number(r.persons)||0));}
+ for(const r of rows(t.overheadRoles)){const k=str(r.roleCode);if(k)counts.set(k,(counts.get(k)||0)+(Number(r.persons)||0));}
+ const requiredPeople=Math.max(Number(t.persons)||0,[...counts.values()].reduce((a,b)=>a+b,0)),team=policy?suggestTeam(people,required,requiredPeople,[...counts].map(([code,count])=>({code,count})),(end-start)/3600000):null;
+ return {people,team,pm:!!policy,policy,requiredPeople,requiredSkills:required,coverage:'Recommendations are advisory. Unknown availability is not confirmation. Existing allocation and schedule checks still apply.'};
 }
 export const maintenanceCapacityRoutes={
  ...maintenanceStandardHistoryRoutes,
@@ -81,6 +90,18 @@ export const maintenanceCapacityRoutes={
  'POST /api/org/mnt/workforce/recommend':[orgRoute('org.mnt.workforce.recommend','MNT.view',async ctx=>{
  enabled(ctx);const code=str(ctx.body.code),taskId=str(ctx.body.taskId),start=Date.parse(str(ctx.body.start)),end=Date.parse(str(ctx.body.end));if(!/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(code)||!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>72*3600000)throw new HttpError(400,'Select a work order and proposed interval of up to 72 hours.');
  const wo=await getDoc(root(ctx)+'/work_orders/'+code);if(!wo||!canAt(ctx,'MNT.WO.plan',texts(wo.data.path),await scopeOf(ctx)))throw new HttpError(403,'Scoped planning authority is required.');const t=rows(wo.data.assessmentTasks).find(t=>t.id===taskId);if(!t)throw new HttpError(404,'Activity not found.');
+ if(ctx.body.findSlot===true){
+ if(wo.data.source!=='preventive_maintenance')throw new HttpError(400,'Slot search is available for PM work orders.');
+ const duration=Number(t.hours)*3600000;if(!Number.isFinite(duration)||duration<=0||duration>72*3600000||Math.abs(duration-(end-start))>1000)throw new HttpError(400,'Use the assessed activity duration.');
+ const policy=await pmPersonnelPolicy(ctx.orgId),orders=await listDocs(root(ctx)+'/work_orders'),cache=new Map<string,RecommendationSnapshot>();
+ for(let at=start;at<=start+12*3600000;at+=30*60000){
+ const day=new Date(at).toISOString().slice(0,10);let snapshot=cache.get(day);
+ if(!snapshot){const c=await capacityContext(ctx,day);snapshot={c,policy,provisional:unwindowedPmBookings(orders,c.bookings)};cache.set(day,snapshot);}
+ const result=await personnelRecommendations(ctx,wo,t,at,at+duration,ctx.body.includeOutsideGroup===true,snapshot);
+ if(result.team?.ids.length)return {...result,proposedStart:new Date(at).toISOString(),proposedEnd:new Date(at+duration).toISOString(),slotFound:true,coverage:result.coverage+' Personnel-only slot proposal; confirm equipment and production availability separately.'};
+ }
+ return {people:[],team:{ids:[],reason:'No complete team found in the next 12 hours'},pm:true,policy,slotFound:false,coverage:'Try a different interval or review capacity. Equipment availability was not evaluated.'};
+ }
  return personnelRecommendations(ctx,wo,t,start,end,ctx.body.includeOutsideGroup===true);
  })],
  'POST /api/org/mnt/workforce/capacity':[orgRoute('org.mnt.workforce.capacity','MNT.view',async ctx=>{

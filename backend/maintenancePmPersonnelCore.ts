@@ -29,3 +29,17 @@ export function unwindowedPmBookings(orders:{id:string;data:Record<string,unknow
  }
  }return out;
 }
+
+type Candidate={id:string;positions:string[];missing:string[];roleEligible:boolean;available:boolean|null;conflict:boolean;remainingTargetHours:number|null;skillTargetMet:boolean;inWorkGroup:boolean};
+export function suggestTeam(people:Candidate[],required:string[],headcount:number,roles:{code:string;count:number}[],hours:number){
+ if(!Number.isInteger(headcount)||headcount<1||headcount>50)return {ids:[],reason:'Invalid or missing assessed headcount'};
+ const eligible=people.filter(p=>p.roleEligible&&p.available===true&&!p.conflict&&p.remainingTargetHours!==null);
+ const picked:Candidate[]=[],remaining=new Set(required);
+ const choose=(list:Candidate[])=>list.sort((a,b)=>Number((b.remainingTargetHours||0)>=hours)-Number((a.remainingTargetHours||0)>=hours)||[...remaining].filter(k=>!b.missing.includes(k)).length-[...remaining].filter(k=>!a.missing.includes(k)).length||Number(b.skillTargetMet)-Number(a.skillTargetMet)||Number(b.inWorkGroup)-Number(a.inWorkGroup)||(b.remainingTargetHours||0)-(a.remainingTargetHours||0)||a.id.localeCompare(b.id))[0];
+ const add=(p:Candidate)=>{picked.push(p);for(const k of remaining)if(!p.missing.includes(k))remaining.delete(k);};
+ for(const r of [...roles].sort((a,b)=>eligible.filter(p=>p.positions.includes(a.code)).length-eligible.filter(p=>p.positions.includes(b.code)).length||a.code.localeCompare(b.code))){
+ for(let i=0;i<r.count;i++){const p=choose(eligible.filter(p=>!picked.includes(p)&&p.positions.includes(r.code)));if(!p)return {ids:[],reason:'No complete role-matched team at this time'};add(p);}}
+ while(picked.length<headcount){const p=choose(eligible.filter(p=>!picked.includes(p)));if(!p)return {ids:[],reason:'Insufficient available eligible personnel'};add(p);}
+ if(picked.length>headcount||remaining.size)return {ids:[],reason:'No complete team found with all assessed skills; review manually or try another slot'};
+ return {ids:picked.map(p=>p.id),reason:'Suggested team; verify before saving'};
+}

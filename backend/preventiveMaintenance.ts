@@ -1,3 +1,9 @@
+import {validateShiftDefinitions,rotaAdjustments} from './maintenancePmRotaCore';
+import {capacityContext} from './maintenanceCapacity';
+import {availability,overlap,covered,ruleAt} from './maintenanceCapacityCore';
+import {midnight} from './maintenanceAnalyticsCalendar';
+import {unwindowedPmBookings} from './maintenancePmPersonnelCore';
+import {addDays} from './preventiveMaintenanceCore';
 import {pmPersonnelPolicy,pmPersonnelPath} from './maintenancePmPersonnelPolicy';
 import {validatePolicy} from './maintenancePmPersonnelCore';
 import {activeWorkGroupPath} from './maintenanceWorkGroupPolicy';
@@ -70,13 +76,42 @@ export const preventiveMaintenanceRoutes={
  const members=isObj(group.data.members)?group.data.members:{};
  const ids=[...new Set(Object.values(members).flatMap(v=>Array.isArray(v)?v.filter(isObj).map(x=>str(x.uid)).filter(Boolean):[]))];
  const path=root(ctx)+'/maintenance_pm_rota/'+id+'_'+week,old=await getDoc(path);
- if(b.action!=='save')return {version:Number(old?.data.version)||0,rows:isObj(old?.data.rows)?old.data.rows:{},members:ids,week,status:'draft',firstDay:current.firstDay};
- if(Number(b.version)!==(Number(old?.data.version)||0))throw new HttpError(409,'Rota changed. Reload.');
+ const response=(data:Obj)=>({...data,members:ids,week,firstDay:current.firstDay});
+ if(!['save','publish'].includes(str(b.action)))return response({version:Number(old?.data.version)||0,rows:isObj(old?.data.rows)?old.data.rows:{},shifts:isObj(old?.data.shifts)?old.data.shifts:{},status:str(old?.data.status)||'draft',publishedAt:str(old?.data.publishedAt)});
+ return withLock(ctx.orgId,'maintenance_operations',async()=>{
+ const prior=await getDoc(path);
+ if(Number(b.version)!==(Number(prior?.data.version)||0))throw new HttpError(409,'Rota changed. Reload.');
+ if(prior?.data.status==='published')throw new HttpError(409,'Published rota is immutable. Future changes require an approved calendar adjustment.');
+ if(week<=current.today)throw new HttpError(409,'Choose a future maintenance week. Started weeks cannot be changed.');
  if(!isObj(b.rows)||Object.keys(b.rows).length>500)throw new HttpError(400,'Invalid rota');
  const rows:Obj={};for(const [uid,v] of Object.entries(b.rows)){if(!ids.includes(uid)||!Array.isArray(v)||v.length!==7)throw new HttpError(400,'Each rota row must belong to a saved Work Group member and contain seven days');const codes=v.map(str);if(codes.some(c=>!['','A','B','C','D','OFF','LV','TR'].includes(c)))throw new HttpError(400,'Invalid rota shift code');rows[uid]=codes;}
- const next={groupId:id,week,rows,version:(Number(old?.data.version)||0)+1,status:'draft',groupVersion:Number(group.data.version)||0,updatedAt:nowIso(),updatedBy:ctx.uid};
- if(!await writeDoc(path,next,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Rota changed. Reload.');
- await record(ctx,'rota.draft',id+'_'+week,'Weekly personnel rota draft saved; not published or used for bookings.');return {...next,members:ids,firstDay:current.firstDay};
+ let shifts:ReturnType<typeof validateShiftDefinitions>={};check(()=>{shifts=validateShiftDefinitions(b.shifts||{});});
+ const publishing=b.action==='publish',reason=str(b.reason).trim(),at=nowIso();
+ if(publishing){
+ if(reason.length<10||reason.length>500)throw new HttpError(400,'Enter a publication reason (10–500 characters)');
+ const canonical=(v:unknown):string=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':isObj(v)?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v)??'null';
+ if(!prior||canonical(prior.data.rows)!==canonical(rows)||canonical(prior.data.shifts)!==canonical(shifts))throw new HttpError(409,'Save the rota draft before publishing.');
+ const live=await getDoc(activeWorkGroupPath(ctx.orgId)),active=(Array.isArray(live?.data.groups)?live.data.groups.filter(isObj):[]).find(g=>g.id===id);
+ if(!active||Number(active.version)!==Number(group.data.version))throw new HttpError(409,'Publish the saved Work Group first.');
+ const c=await capacityContext(ctx,week),team=c.artisans.filter(p=>p.groupId===id);
+ if(!team.length||team.some(p=>!Array.isArray(rows[p.id])))throw new HttpError(400,'Complete all seven days for every eligible execution team member.');
+ let entries:ReturnType<typeof rotaAdjustments>=[];check(()=>{entries=rotaAdjustments(week,rows as Record<string,string[]>,shifts);});
+ const other=(await listDocs(root(ctx)+'/maintenance_pm_rota')).filter(d=>d.id!==id+'_'+week&&d.data.status==='published');
+ if(other.some(d=>str(d.data.week)<=addDays(week,6)&&addDays(str(d.data.week),6)>=week&&Object.keys(isObj(d.data.rows)?d.data.rows:{}).some(uid=>Object.prototype.hasOwnProperty.call(rows,uid))))throw new HttpError(409,'An employee already has a published rota covering these dates.');
+ const commitments=[...c.bookings,...unwindowedPmBookings(await listDocs(root(ctx)+'/work_orders'),c.bookings)];
+ for(const p of team){
+ const r=ruleAt(c.rules,p.scopeKeys,week);if(!r)throw new HttpError(409,p.name+': configure effective working hours before publishing.');
+ const from=addDays(week,-1),through=addDays(week,7),av=availability(c.rules,p.scopeKeys,from,through,c.approvedLeave.filter(l=>l.uid===p.id),[],[...c.adjustments,...entries]);
+ if(av.missingDays)throw new HttpError(409,p.name+': working hours are not configured across the rota boundary.');
+ const bounds={start:midnight(week,r.values.zone),end:midnight(addDays(week,8),r.values.zone)};
+ if(commitments.some(b=>b.uid===p.id&&!b.final&&overlap(b,bounds)&&!covered(b,av.net)))throw new HttpError(409,p.name+': rota conflicts with existing maintenance allocation. Replan it first.');
+ }
+ }
+ const next={groupId:id,week,rows,shifts,version:(Number(prior?.data.version)||0)+1,status:publishing?'published':'draft',groupVersion:Number(group.data.version)||0,updatedAt:at,updatedBy:ctx.uid,...(publishing?{publishedAt:at,publishedBy:ctx.uid,reason}:{})};
+ if(!await writeDoc(path,next,prior?{updateTime:prior.updateTime}:{exists:false}))throw new HttpError(409,'Rota changed. Reload.');
+ await record(ctx,publishing?'rota.published':'rota.draft',id+'_'+week,publishing?reason:'Weekly rota draft saved.');return response(next);
+ });
+
  })],
 
  'POST /api/org/mnt/pm/setup':[orgRoute('org.mnt.pm.setup','MNT.view',async ctx=>{
@@ -86,10 +121,10 @@ export const preventiveMaintenanceRoutes={
  admin(ctx);const firstDay=Number(b.firstDay),maturityDays=Number(b.maturityDays),calling=str(b.calling);
  check(()=>{weeklyWindow(current.today,firstDay,maturityDays,'');if(!['manual','automatic'].includes(calling))throw Error('Choose calling method');});
  const old=await getDoc(settings(ctx));if(Number(b.version)!==(Number(old?.data.version)||0))throw new HttpError(409,'Setup changed. Reload.');
- if(firstDay!==current.firstDay&&(await listDocs(root(ctx)+'/maintenance_pm_batches')).some(d=>str(d.data.weekEnd)>=current.today))throw new HttpError(409,'First day cannot change while staged current or future weeks exist. Reconcile the staged weeks first.');
+ if(firstDay!==current.firstDay&&((await listDocs(root(ctx)+'/maintenance_pm_batches')).some(d=>str(d.data.weekEnd)>=current.today)||(await listDocs(root(ctx)+'/maintenance_pm_rota')).some(d=>d.data.status==='published'&&addDays(str(d.data.week),6)>=current.today)))throw new HttpError(409,'First day cannot change while staged PM batches or published current/future rotas exist.');
  const next={version:(Number(old?.data.version)||0)+1,firstDay,maturityDays,calling,updatedAt:nowIso(),updatedBy:ctx.uid};
  if(!await writeDoc(settings(ctx),next,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Setup changed. Reload.');
- await record(ctx,'setup','default','Weekly PM configuration; automatic/manual staging only; work order calling disabled.');return {...current,...next,editable:true};
+ await record(ctx,'setup','default','Weekly PM configuration updated.');return {...current,...next,editable:true};
  });
  })],
  'POST /api/org/mnt/pm/configuration':[orgRoute('org.mnt.pm.configuration','MNT.view',async ctx=>{
