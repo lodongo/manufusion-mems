@@ -595,9 +595,10 @@ read = await op('planner', 'read', { code: wo });
 assert.equal(item('calibration').status, 'order_inactive');
 assert.equal(read.readiness.ready, false);
 
-// 11. Committed purchase orders protect approved task scope from destructive reassessment.
+// 11. Submitted assessments are immutable; rejection must also preserve committed purchase requirements.
 const beforeReassess=snapshot(r+'/work_orders/'+wo).data;
-await assert.rejects(()=>op('planner','reassess',{code:wo,note:'Scope check after supplier feedback on the gearbox.'}),/Committed purchase orders prevent reassessment/);
+assert.ok(beforeReassess.assessmentTasksAt,'Assessment was submitted before reassessment attempt');
+await assert.rejects(()=>op('planner','reassess',{code:wo,note:'Scope check after supplier feedback on the gearbox.'}),/Submitted assessments are immutable/);
 assert.equal(snapshot(r+'/work_orders/'+wo).data.status,beforeReassess.status);
 assert.deepEqual(snapshot(r+'/work_orders/'+wo).data.taskPlanning,beforeReassess.taskPlanning);
 assert.equal((await requirements()).length,5,'Reassessment refusal preserves existing requirements');

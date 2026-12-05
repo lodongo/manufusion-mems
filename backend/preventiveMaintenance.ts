@@ -1,4 +1,4 @@
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 import {getDoc,listDocs,writeDoc,HttpError,nowIso,str,isObj,type Obj} from './core';
 import {orgRoute,type OrgContext} from './guards';
 import {scopeOf,canAt,nodePath} from './access';
@@ -7,10 +7,16 @@ import {getMaintenanceCycle} from './maintenanceCycle';
 import {adoptedGenericTasks,genericTaskForSite} from './maintenanceTaskCatalogue';
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 import {weeklyWindow,validateFrequency,civilDate} from './preventiveMaintenanceCore';
+import {scopeKey,scopesFor,applies,effectiveSchedule,transition,type Schedule,type Policy,type Scope} from './preventiveMaintenanceLifecycle';
+import {withLock} from './finCore';
 
 const root=(ctx:OrgContext)=>'organizations/'+ctx.orgId;
 const settings=(ctx:OrgContext)=>root(ctx)+'/maintenance_pm_settings/default';
 const schedules=(ctx:OrgContext)=>root(ctx)+'/maintenance_pm_schedules';
+const policyCol=(ctx:OrgContext)=>root(ctx)+'/maintenance_pm_scope_policies';
+const policyId=(v:Scope)=>createHash('sha256').update(scopeKey(v)).digest('hex');
+const asSchedule=(d:{id:string;data:Obj}):Schedule=>({id:d.id,nodeId:str(d.data.nodeId),path:Array.isArray(d.data.path)?d.data.path.map(str):[],discipline:str(d.data.discipline),activity:str(d.data.activity),createdAt:str(d.data.createdAt),anchor:str(d.data.anchor),frequencyUnit:str(d.data.frequencyUnit)});
+const asPolicy=(d:{data:Obj})=>d.data as unknown as Policy;
 function enabled(ctx:OrgContext){if(!isObj(ctx.org.data.modules)||ctx.org.data.modules.MNT!==true)throw new HttpError(403,'Maintenance is not enabled.');}
 const admin=(ctx:OrgContext)=>{if(ctx.role!=='org_super_admin')throw new HttpError(403,'Organization super administrator required for this initial PM setup.');};
 const idOk=(v:string)=>/^[A-Za-z0-9_.-]{1,128}$/.test(v)&&v!=='.'&&v!=='..';
@@ -50,6 +56,26 @@ export const preventiveMaintenanceRoutes={
  'POST /api/org/mnt/pm/configuration':[orgRoute('org.mnt.pm.configuration','MNT.view',async ctx=>{
  enabled(ctx);const b=ctx.body,s=await scopeOf(ctx),nodes=await listDocs(root(ctx)+'/structure');
  const permitted=async(id:string,perm:string)=>{if(!idOk(id))throw new HttpError(400,'Choose equipment or assembly');const n=nodes.find(x=>x.id===id);if(!n||n.data.status==='inactive'||!['work_center','assembly','subassembly','sub_assembly'].includes(str(n.data.level)))throw new HttpError(400,'Choose active equipment or assembly');const path=await nodePath(ctx.orgId,id);if(!canAt(ctx,perm,path,s))throw new HttpError(403,'Maintenance permission required at this location');const ancestors=path.map(p=>nodes.find(x=>x.id===p)).filter(x=>!!x);const site=ancestors.find(x=>x?.data.level==='site'),equipment=[...ancestors].reverse().find(x=>x?.data.level==='work_center');if(!site||!equipment)throw new HttpError(400,'Equipment must belong to a site');return {n,path,siteId:site.id,equipmentId:equipment.id,equipmentNumber:str(equipment.data.code)||equipment.id};};
+ if(b.action==='lifecycle')return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
+ admin(ctx);
+ const nodeId=str(b.nodeId),discipline=str(b.discipline),activity=str(b.activity),taskId=str(b.taskId),action=str(b.operation);
+ await permitted(nodeId,'MNT.admin');
+ if((activity&&!discipline)||(taskId&&!activity))throw new HttpError(400,'Select the hierarchy in order');
+ const selected:Scope={nodeId,...(discipline?{discipline}:{}),...(activity?{activity}:{}),...(taskId?{taskId}:{})};
+ const all=(await listDocs(schedules(ctx))).map(asSchedule),affected=all.filter(d=>applies(d,selected));
+ if(!affected.length)throw new HttpError(400,'No schedules in this hierarchy');
+ for(const d of affected)if(!canAt(ctx,'MNT.admin',await nodePath(ctx.orgId,d.nodeId),s))throw new HttpError(403,'Maintenance administration required for all affected tasks');
+ const current=await config(ctx),path=policyCol(ctx)+'/'+policyId(selected),old=await getDoc(path),prior=old?asPolicy(old):{...selected,version:0};
+ if(Number(b.version)!==prior.version)throw new HttpError(409,'Hierarchy changed. Reload.');
+ const reason=str(b.reason),resumeOn=str(b.resumeOn),anchor=str(b.anchor);
+ let counter:number|undefined;
+ if(b.counter!==null&&b.counter!==undefined&&b.counter!==''){counter=Number(b.counter);if(affected.some(d=>d.frequencyUnit!=='operating_hour'))throw new HttpError(400,'Counter reset requires an operating-hour-only selection');}
+ let next:Policy=prior;
+ check(()=>{if(resumeOn)civilDate(resumeOn);if(anchor)civilDate(anchor);next=transition(prior,action,nowIso(),current.today,reason,{resumeOn,anchor,counter});});
+ if(!await writeDoc(path,next,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Hierarchy changed. Reload.');
+ await record(ctx,'hierarchy.'+action,policyId(selected),scopeKey(selected)+' · '+affected.length+' schedule(s) · '+reason);
+ return {policy:next,affected:affected.length};
+ });
  if(b.action==='save'){
  admin(ctx);const loc=await permitted(str(b.nodeId),'MNT.admin'),discipline=str(b.discipline),activity=str(b.activity),code=str(b.taskCode),releaseId=str(b.releaseId),frequencyUnit=str(b.frequencyUnit),frequency=Number(b.frequency),anchor=str(b.anchor),machineState=str(b.machineState),endState=str(b.endState).trim();
  check(()=>{validateFrequency(frequencyUnit,frequency);civilDate(anchor);if(!['run','non_run'].includes(machineState)||!endState||endState.length>300)throw Error('Choose machine state and expected end state');});
@@ -62,7 +88,11 @@ export const preventiveMaintenanceRoutes={
  }
  if(b.action==='tasks'){const loc=await permitted(str(b.nodeId),'MNT.view'),catalogue=await adoptedGenericTasks(ctx,loc.siteId);return {releaseId:catalogue.releaseId,items:catalogue.items};}
  const list=[];for(const n of nodes.filter(x=>x.data.status!=='inactive'&&['work_center','assembly','subassembly','sub_assembly'].includes(str(x.data.level)))){const path=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',path,s))list.push({id:n.id,label:path.map(p=>{const v=nodes.find(x=>x.id===p);return str(v?.data.name)||str(v?.data.code)||p;}).join(' / ')});}
- const drafts=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s)).map(d=>({...d.data,id:d.id}));
- return {nodes:list,drafts,disciplines:await references('disciplines'),activities:await references('pmActivities'),editable:ctx.role==='org_super_admin'};
+ const visible=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
+ const keys=new Set(visible.flatMap(d=>scopesFor(asSchedule(d)).map(scopeKey)));
+ const policies=(await listDocs(policyCol(ctx))).map(asPolicy).filter(p=>keys.has(scopeKey(p)));
+ const current=await config(ctx);
+ const drafts=visible.map(d=>({...d.data,id:d.id,...effectiveSchedule(asSchedule(d),policies,current.today)}));
+ return {nodes:list,drafts,policies,disciplines:await references('disciplines'),activities:await references('pmActivities'),editable:ctx.role==='org_super_admin'};
  })]
 };
