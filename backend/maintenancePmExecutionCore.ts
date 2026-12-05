@@ -13,13 +13,14 @@ export function validateMachineException(required:string,actual:string,reason:st
  * A manual duration represents elapsed minutes anchored to that recorded start. */
 export function pmFinishTiming(startedAt:string,mode:unknown,capturedAt:unknown,minutes:unknown,recordedAt:string){
  const start=Date.parse(startedAt), now=Date.parse(recordedAt), click=typeof capturedAt==='string'?Date.parse(capturedAt):NaN;
- if(!Number.isFinite(start)||!Number.isFinite(now)||!Number.isFinite(click)||click<start||click>now||now-click>15*60000)throw Error('End timestamp is invalid or expired. Check the device clock and select End again.');
+ if(!Number.isFinite(start)||!Number.isFinite(now)||!Number.isFinite(click)||click<start||click>now+5000||now-click>15*60000)throw Error('End timestamp is invalid or expired. Check the device clock and select End again.');
  if(mode!=='timestamp'&&mode!=='duration')throw Error('Choose timestamp confirmation or duration in minutes.');
- let end=click, actualMinutes=Math.max(1,Math.round((click-start)/60000));
+ const acceptedClick=Math.min(click,now);
+ let end=acceptedClick, actualMinutes=Math.max(1,Math.round((acceptedClick-start)/60000));
  if(mode==='duration'){
   if(typeof minutes!=='number'||!Number.isInteger(minutes)||minutes<1||minutes>525600)throw Error('Enter a positive whole-minute duration.');
   end=start+minutes*60000;
-  if(end>click)throw Error('Duration cannot exceed the elapsed time since the recorded start.');
+  if(end>acceptedClick)throw Error('Duration cannot exceed the elapsed time since the recorded start.');
   actualMinutes=minutes;
  }
  if(actualMinutes>525600)throw Error('Actual duration exceeds the supported limit.');
