@@ -1,3 +1,4 @@
+import {calledScheduleDetails} from './maintenancePmCalledDetails';
 import {pmRotaAllows} from './maintenancePmRotaCore';
 import {pmPrintSnapshot} from './preventiveMaintenancePrintSnapshot';
 import {renderPmPrintPdf} from './preventiveMaintenancePrint';
@@ -3026,7 +3027,15 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const current=object(baseTask.pmCommonResourcePlan),count=batches.reduce((n,x)=>n+rows(x.data.occurrences).length,0);
             const same=!!current.hash&&targets.every(({tasks})=>tasks.every(t=>object(t.pmCommonResourcePlan).hash===current.hash));
             const editable=targets.every(({wo,tasks})=>['planning','plan_ready'].includes(str(wo.data.status))&&!object(wo.data.earlyClosureRequest).at&&tasks.every(t=>!object(object(wo.data.taskExecution)[str(t.id)]).startedAt&&!object(object(wo.data.taskExecution)[str(t.id)]).status&&!str(object(wo.data.taskWindows)[str(t.id)])));
-            if(action==='pm_common_plan_read')return {people:[...new Map((await Promise.all(targets.map(({wo})=>peopleFor(wo)))).flat().map(p=>[p.id,p])).values()],eligiblePersonnel:eligibility,roleReason,workGroups:[...new Set(roleContexts.map(c=>c.group?.code).filter(Boolean))],alignmentVersion:pmPolicy.alignmentVersion||0,code:baseWo.id,taskId:baseTask.id,title:str(baseTask.title),equipmentId:str(baseWo.data.unitId),equipmentName:str(baseWo.data.unitName),machineState:str(first.machineState),frequencyUnit:str(first.frequencyUnit),frequency:Number(first.frequency),minutes,count,roles,editable,configured:same,resources:same?current.resources:null,targets:targets.flatMap(({wo,tasks})=>tasks.map(t=>({code:wo.id,taskId:t.id})))};
+            if(action==='pm_common_plan_read'){
+                const metadataKeys=['maintenanceTypes','disciplines','activities','pmActivities','amActivities','riskLevels'];
+                const [structure,...metadata]=await Promise.all([listDocs(root(ctx)+'/structure'),...metadataKeys.map(key=>getDoc('module_workspaces/MNT/metadata/'+key))]);
+                const labels:Record<string,Record<string,string>>={};
+                for(const [i,key] of metadataKeys.entries()){const defaults=DEFAULT_MODULE_METADATA.MNT.find(x=>x.key===key)?.items||[];labels[key]=Object.fromEntries([...defaults,...rows(metadata[i]?.data.items)].map(x=>[str(x.code),str(x.label)]));}
+                labels.activities={...labels.activities,...labels.pmActivities,...labels.amActivities};
+                const details=calledScheduleDetails(scheduleId,week,batches,targets,structure,labels);
+                return {details,people:[...new Map((await Promise.all(targets.map(({wo})=>peopleFor(wo)))).flat().map(p=>[p.id,p])).values()],eligiblePersonnel:eligibility,roleReason,workGroups:[...new Set(roleContexts.map(c=>c.group?.code).filter(Boolean))],alignmentVersion:pmPolicy.alignmentVersion||0,code:baseWo.id,taskId:baseTask.id,title:str(baseTask.title),equipmentId:str(baseWo.data.unitId),equipmentName:str(baseWo.data.unitName),machineState:str(first.machineState),frequencyUnit:str(first.frequencyUnit),frequency:Number(first.frequency),minutes,count,roles,editable,configured:same,resources:same?current.resources:null,targets:targets.flatMap(({wo,tasks})=>tasks.map(t=>({code:wo.id,taskId:t.id})))};}
+
             if(action==='pm_named_assignments_save'){
                 if(!same)throw new HttpError(409,'Save the common resource plan first.');
                 const submitted=object(b.namedAssignments),writes:Write[]=[];let saved=0;
