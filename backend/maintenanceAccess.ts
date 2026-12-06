@@ -59,6 +59,7 @@ import {stageApprovalPending} from './maintenanceStageApproval';
 /** One edit-authority check for the work order screen, draft and final submission. No saved assessment is required. */
 export async function requireWorkOrderAssessor(ctx:OrgContext,wo:Doc){
  const d=wo.data,path=maintenancePath(d);
+ if(d.source==='preventive_maintenance')throw new HttpError(409,'PM bypasses technical assessment. Use catalogue planning and task safety controls.');
  if(str(d.status)!=='planning'||d.executionMode==='request_closure')throw new HttpError(409,'This work order is not in the assessment/planning stage.');
  if(object(d.earlyClosureRequest).at)throw new HttpError(409,'Early closure is already in progress.');
  if(str(d.assessmentTasksAt)&&object(d.assessmentReview).status!=='changes_requested')throw new HttpError(409,'Submitted assessment is read-only. It cannot be edited.');

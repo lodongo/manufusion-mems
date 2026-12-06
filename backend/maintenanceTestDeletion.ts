@@ -23,7 +23,7 @@ export function hasMaintenanceReference(v:unknown,code:string):boolean{
 }
 async function requireMode(ctx:OrgContext){return requireCleanupAuthorization(ctx);}
 const assertVersion=(doc:Doc)=>{if(!doc.updateTime)throw new HttpError(409,'Record version is missing. Refresh and try again.');return doc.updateTime;};
-const minimal=(d:Doc,kind:Kind)=>({kind,code:d.id,title:str(d.data.title)||str(d.data.taskName)||str(row(d.data.sourceRequest).title),status:str(d.data.status),wrCode:str(d.data.wrCode)||str(d.data.workRequestCode),parentWoCode:str(d.data.parentWoCode),rootWoCode:str(d.data.rootWoCode),createdAt:str(d.data.createdAt),unitCode:str(d.data.unitCode)||str(d.data.equipmentNumber)||str(row(d.data.sourceRequest).unitCode)});
+const minimal=(d:Doc,kind:Kind)=>({kind,code:d.id,title:str(d.data.title)||str(d.data.taskName)||str(row(d.data.sourceRequest).title),status:str(d.data.status),wrCode:str(d.data.wrCode)||str(d.data.workRequestCode),parentWoCode:str(d.data.parentWoCode),rootWoCode:str(d.data.rootWoCode),createdAt:str(d.data.createdAt)||str(d.data.stagedAt),weekStart:str(d.data.weekStart),unitCode:str(d.data.unitCode)||str(d.data.equipmentNumber)||str(row(d.data.sourceRequest).unitCode)});
 export async function listTestMaintenanceDeletion(ctx:OrgContext){
  await requireMode(ctx);
  const [orders,assessments,requests,pmBatches,trail,batches]=await Promise.all([...Object.values(TEST_MAINTENANCE_COLLECTIONS).map(c=>listDocs(root(ctx)+'/'+c)),listDocs(root(ctx)+'/maintenance_deletion_audit'),listDocs(root(ctx)+'/maintenance_cleanup_batches')]);

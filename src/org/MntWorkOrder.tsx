@@ -855,7 +855,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
 
 
                 {can.plan&&wo.status==='released'&&<Button variant="secondary" onClick={()=>open('return_to_planning')}>Return to planning / change dates</Button>}
-                {can.plan &&
+                {wo.source!=='preventive_maintenance'&&can.plan &&
                     !wo.assessmentTasksAt && tasks.length > 0 &&
                     ['planning','plan_ready','released'].includes(wo.status) &&
                     !Object.values(wo.taskExecution || {}).some((e: any) => e.startedAt) && (
@@ -882,10 +882,10 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     </div>
                 </div>}
             </Card>}
-            {!retrospective&&tasks.length>0&&wo.assessmentApprovalRequired===false&&<p className="text-sm text-soft">Independent assessment approval is not required by this work order's governance policy.</p>}
+            {wo.source!=='preventive_maintenance'&&!retrospective&&tasks.length>0&&wo.assessmentApprovalRequired===false&&<p className="text-sm text-soft">Independent assessment approval is not required by this work order's governance policy.</p>}
             {!tasks.length ? (
                 <Card>
-                    <p>Technical task assessment is required before planning and execution.</p>
+                    <p>{wo.source==='preventive_maintenance'?'Catalogue PM planning scope is not initialized. Open the PM planning dashboard to move eligible legacy drafts directly to planning.':'Technical task assessment is required before planning and execution.'}</p>
                     {(wo.tasks?.length || wo.spares?.length) > 0 && (
                         <details className="mt-3">
                             <summary>Previous maintenance record</summary>

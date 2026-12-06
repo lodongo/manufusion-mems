@@ -98,3 +98,9 @@ test('PM does not require assessment or pre-assessment approval; configured WO a
  const policy=defaultMaintenanceGovernance();policy.workOrder.enabled=true;
  for(const stage of ['before_assessment','after_assessment','after_readiness','before_execution'] as const){policy.workOrderStage=stage;const d={source:'preventive_maintenance',executionMode:'confirmed_request',maintenanceGovernance:{version:1,activatedAt:'2026-11-15',policy}};assert.equal(maintenanceAssessmentApprovalRequired(d),false);assert.equal(configuredOrderApprovalStage(d),stage==='before_execution'?'before_execution':'after_readiness');assert.equal(maintenanceAssessmentReady(d),false);}
 });
+
+test('valid catalogue PM scope needs no assessment review, even with a configured assessment-stage approval',()=>{
+ const policy=defaultMaintenanceGovernance();policy.workOrder.enabled=true;policy.workOrderStage='before_assessment';
+ const d={source:'preventive_maintenance',executionMode:'confirmed_request',maintenanceGovernance:{version:1,activatedAt:'2026-11-15',policy},pmPlanningScope:{source:'published_catalogue',version:1,at:'2026-12-06'},assessmentTasksVersion:1,assessmentTasksAt:'2026-12-06',assessmentTasks:[{id:'t',hours:1,persons:1,catalogueReference:{releaseId:'r',taskCode:'c'}}],pmOccurrences:[{taskId:'t',releaseId:'r',taskCode:'c'}]};
+ assert.equal(maintenanceAssessmentReady(d),true);assert.equal(maintenanceAssessmentApprovalRequired(d),false);assert.equal(configuredOrderApprovalStage(d),'after_readiness');assert.equal(maintenanceAssessmentReady({...d,pmOccurrences:[]}),false);
+});
