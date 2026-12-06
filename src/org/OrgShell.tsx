@@ -95,21 +95,6 @@ const MENU: Array<{ title: string; items: MenuItem[] }> = [
         items: [{key:'saf_risk_assessments',label:'Risk Assessments',Icon:ShieldCheck,perm:'SAF.view',module:'SAF'},{ key: 'saf_configuration', label: 'Risk matrix configuration', Icon: ShieldCheck, perm: 'SAF.', module: 'SAF' }, {key:'saf_loto',label:'LOTO',Icon:ShieldCheck,perm:'SAF.',module:'SAF'}],
     },
     {
-        title: 'Maintenance (MNT)',
-        items: [
-            { key: 'mnt_dashboard', label: 'Dashboard', Icon: LayoutDashboard, perm: 'MNT.view', module: 'MNT' },
-            { key: 'mnt_workforce', label: 'Artisan capacity & time', Icon: ClipboardList, perm: 'MNT.view', module: 'MNT' },
-            { key: 'mnt', label: 'Maintenance workspace', Icon: Wrench, perm: 'MNT.', module: 'MNT' },
-            { key: 'work_requests', label: 'Work requests', Icon: Wrench, perm: 'MNT.', module: 'MNT' },
-            { key: 'work_orders', label: 'Work orders', Icon: ClipboardList, perm: 'MNT.', module: 'MNT' },
-            { key: 'mnt_preventive_maintenance', label: 'Preventive Maintenance Schedules', Icon: ClipboardCheck, perm: 'MNT.view', module: 'MNT' },
-            { key: 'maintenance_windows', label: 'Maintenance windows', Icon: ClipboardList, perm: 'MNT.', module: 'MNT' },
-            { key: 'mnt_work_groups', label: 'Work Groups', Icon: Briefcase, perm: 'ADM.workflows', module: 'MNT' },
-            { key: 'mnt_setup', label: 'Setup', Icon: Settings, perm: 'ADM.workflows', module: 'MNT' },
-            { key: 'mnt_budgets', label: 'Budgets & cost approvals', Icon: ClipboardList, perm: 'MNT.', module: 'MNT' },
-        ],
-    },
-    {
         title: 'Manufacturing (MFG)',
         items: [{key:'mfg_foundation',label:'Master Data & Manufacturing Setup',Icon:Boxes,perm:'MFG.view',module:'MFG'}],
     },
@@ -220,6 +205,7 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
     const { data, error, loading } = useLoad(() => callBackend<OrgContextData>('/api/org/context'));
     const setup = useLoad(() => callBackend<SetupProgress>('/api/org/setup/progress'), [session.organization?.id]);
     const [open, setOpen] = useState(false);
+    useEffect(()=>{if(/^organization_admin\/(mnt|mnt_dashboard|mnt_workforce|mnt_setup|mnt_work_groups|mnt_workflows|mnt_budgets|mnt_preventive_maintenance|mnt_task_validation|maintenance_windows|work_requests|work_assessments|work_orders)(\/|$)/.test(route))navigate(route);},[route]);
     const parts = route.split('/');
     const section = parts[0] === 'organization_admin' ? (parts[1] ?? '') : '';
     const id = parts[2];

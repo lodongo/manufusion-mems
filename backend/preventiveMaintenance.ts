@@ -191,7 +191,7 @@ export const preventiveMaintenanceRoutes={
  return withLock(ctx.orgId,'maintenance_operations',async()=>{
  const path=pmPersonnelPath(ctx.orgId),prior=await getDoc(path),version=Number(prior?.data.version)||0;if(Number(ctx.body.version)!==version)throw new HttpError(409,'Personnel policy changed. Reload.');
  const reason=str(ctx.body.reason).trim();if(reason.length<10||reason.length>500)throw new HttpError(400,'Give a reason (10–500 characters)');
- let next=p;check(()=>{next=validatePolicy(ctx.body.policy,roles.map(r=>r.code),version+1);});
+ let next=p;check(()=>{next=validatePolicy(ctx.body.policy,roles.map(r=>r.code),version+1);if(!next.roleFilter)throw Error('PM role eligibility must be explicitly configured.');});
  await pmAuthorize(ctx,'personnel',[]);if(!await writeDoc(path,{...next,updatedAt:nowIso(),updatedBy:ctx.uid,reason},prior?{updateTime:prior.updateTime}:{exists:false}))throw new HttpError(409,'Personnel policy changed. Reload.');
  await record(ctx,'personnel_policy.saved','personnel',reason);return {policy:next,roles,disciplines};
  });

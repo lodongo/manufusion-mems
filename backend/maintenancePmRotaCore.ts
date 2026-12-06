@@ -1,6 +1,6 @@
 import {NON_DUTY_CODES} from '../src/shared/maintenanceRotaProjection';
 import {dateAdd} from './maintenanceAnalyticsCore';
-import {validDay,type CalendarAdjustment} from './maintenanceCapacityCore';
+import {validDay,localInstant,type CalendarAdjustment} from './maintenanceCapacityCore';
 export type ShiftDefinition={start:string;hours:number};
 export const shiftCodes=['A','B','C','D','E','F','G','H'] as const;
 export function validateShiftDefinitions(raw:unknown):Record<string,ShiftDefinition>{
@@ -55,4 +55,19 @@ export function shiftBasedMemberIds(value:unknown):string[]{
  const ids=new Set<string>();
  for(const entries of Object.values(value))if(Array.isArray(entries))for(const m of entries)if(m&&typeof m==='object'&&m.shiftBased===true&&typeof m.uid==='string'&&m.uid)ids.add(m.uid);
  return [...ids];
+}
+
+/** Missing published rota coverage is neutral; explicit OFF, leave and training are not. */
+export function pmRotaAllows(adjustments:CalendarAdjustment[],uid:string,from:string,through:string,zone:string,exactStart?:number,durationHours=0):boolean{
+ if(!validDay(from)||!validDay(through)||from>through)return false;
+ const entries=adjustments.filter(a=>a.kind==='rota'&&a.status==='approved'&&a.scope==='employee:'+uid);
+ const on=(day:string)=>entries.filter(a=>a.start<=day&&a.end>=day);
+ const duty=(a:CalendarAdjustment)=>!a.rotaUnavailable&&Number(a.shiftHours)>0&&!!a.shiftStart;
+ if(exactStart!==undefined){if(!Number.isFinite(exactStart)||!(durationHours>0))return false;const finish=exactStart+durationHours*3600000;
+  for(let day=from;day<=through;day=dateAdd(day,1)){const current=on(day);if(current.length>1||current.some(a=>a.rotaUnavailable))return false;if(current.length===0)continue;
+   const start=localInstant(day,'00:00',zone),end=localInstant(dateAdd(day,1),'00:00',zone),lo=Math.max(start,exactStart),hi=Math.min(end,finish);if(hi<=lo)continue;
+   const spans=[...on(dateAdd(day,-1)),...current].filter(duty).map(a=>{const at=localInstant(a.start,a.shiftStart!,zone);return {start:at,end:at+Number(a.shiftHours)*3600000};}).sort((a,b)=>a.start-b.start);let cursor=lo;for(const span of spans)if(span.start<=cursor&&span.end>cursor)cursor=span.end;if(cursor<hi)return false;
+  }return true;
+ }
+ for(let day=from;day<=through;day=dateAdd(day,1)){const current=on(day);if(!current.length||current.length===1&&duty(current[0]))return true;}return false;
 }

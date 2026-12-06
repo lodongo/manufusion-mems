@@ -24,7 +24,11 @@ const numeric=(field:Field)=>field==='estimatedCost'||field==='riskScore';
 const resource=(field:Field)=>field.startsWith('requires');
 const newStep=():Step=>({stream:'main',level:1,quorum:{mode:'any'},approverUids:[]});
 const dateValue=(v:string)=>v?new Date(v).toISOString().slice(0,16):'';
-export default function MntSetup(){
+export default function MntSetup({section}:{section?:string}){
+ if(section==='approvals')return <MaintenanceApprovalSetup/>;
+ return <div className='space-y-3'><PageTitle title='Maintenance · Setup' subtitle='Authorized configuration only'/>{[{id:'work_groups',label:'Work Groups',detail:'Roles, named employees, PM eligibility and duty rota'},{id:'workflows',label:'Workflows and approval roles',detail:'Maintenance workflow configuration'},{id:'approvals',label:'Maintenance approvals and catalogues',detail:'Governance, tasks, tools and closure rules'},{id:'pm',label:'Preventive maintenance setup',detail:'Cycle, calling and consolidation rules'},{id:'governance',label:'PM governance and approvals',detail:'PM authorization configuration'}].map(x=><button type='button' key={x.id} onClick={()=>workspaceNavigate('organization_home/mnt_setup/'+x.id)} className='w-full rounded-xl border border-line bg-panel p-4 text-left'><b>{x.label}</b><p className='text-xs text-soft'>{x.detail}</p></button>)}</div>;
+}
+function MaintenanceApprovalSetup(){
  const [data,setData]=useState<Data|null>(null),[policy,setPolicy]=useState<Policy|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[reason,setReason]=useState(''),[busy,setBusy]=useState(false),[activationText,setActivationText]=useState('');
  const [adopted,setAdopted]=useState<AdoptedSetup['lists']>(null);
  useEffect(()=>{callBackend<AdoptedSetup>('/api/org/mnt/setup',{}).then(d=>setAdopted(d.lists)).catch(()=>setAdopted(null));},[]);
@@ -36,7 +40,7 @@ export default function MntSetup(){
  const dirty=!!data&&!!policy&&JSON.stringify(data.policy)!==JSON.stringify(policy);
  const activate=async()=>{if(!data||dirty||!data.activationReady)return;setBusy(true);setError('');setNotice('');try{const d=await callBackend<Data>('/api/org/mnt/setup/governance/activate',{expectedVersion:data.version,expectedActiveVersion:data.active?.version||0,confirm:activationText,reason});setData(d);setPolicy(d.policy);setReason('');setActivationText('');setNotice('Active version '+d.active?.version+' will apply only to newly created transactions.');}catch(e){setError(e instanceof Error?e.message:'Activation failed');}finally{setBusy(false);}};
  const save=async()=>{if(!policy||!data)return;setBusy(true);setError('');setNotice('');try{const d=await callBackend<Data>('/api/org/mnt/setup/governance/save',{policy,reason,expectedVersion:data.version});setData(d);setPolicy(d.policy);setReason('');setNotice('Draft revision '+d.version+' saved. No runtime workflow changes have been applied.');}catch(e){setError(e instanceof Error?e.message:'Save failed');}finally{setBusy(false);}};
- return <div className="space-y-4"><PageTitle title="Maintenance Management · Setup" subtitle="Organization-wide governance" action={<Button variant='secondary' onClick={()=>workspaceNavigate('organization_admin/mnt_dashboard')}>Dashboard & KPI targets</Button>}/>
+ return <div className="space-y-4"><PageTitle title="Maintenance Management · Setup" subtitle="Organization-wide governance" action={<Button variant='secondary' onClick={()=>workspaceNavigate('organization_home/mnt_setup')}>Back to Setup</Button>}/>
  <MntTaskCatalogueAdoption/>
  <MntToolAdoption/>
  <ClosurePolicy/>
