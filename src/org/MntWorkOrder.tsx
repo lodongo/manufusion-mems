@@ -696,7 +696,8 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
         [form, setForm] = useState<MntData>({});
     const [assessmentDirty,setAssessmentDirty]=useState(false);
     const focusTask=(data?.wo?.assessmentTasks||[]).find((t:MntData)=>t.id===selected)||data?.wo?.assessmentTasks?.[0];
-    const pmFocus=pmFull&&!assessing&&!error&&tab==='Execution'&&data?.wo?.source==='preventive_maintenance'&&reviewTab==='details'&&!!focusTask&&(data.wo.pmOccurrences||[]).some((o:MntData)=>(o.taskId||o.id)===focusTask.id);
+    const pmFocus=pmFull&&!data?.pmPlanningBlocker&&!assessing&&!error&&tab==='Execution'&&data?.wo?.source==='preventive_maintenance'&&reviewTab==='details'&&!!focusTask&&(data.wo.pmOccurrences||[]).some((o:MntData)=>(o.taskId||o.id)===focusTask.id);
+    useEffect(()=>{if(data?.wo?.source==='preventive_maintenance'&&data.pmPlanningBlocker&&tab==='Execution'&&!focusTask?.id?.startsWith('legacy-')){const e=data.wo.taskExecution?.[focusTask?.id]||{};if(!e.startedAt&&!e.status){setTab('Details');setReviewTab('status');setPmFull(false);}}},[data?.pmPlanningBlocker,tab,focusTask?.id]);
     useEffect(()=>{if(!pmFocus)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old;};},[pmFocus]);
     const leaveAssessment=async()=>{if(assessmentDirty&&!(await appConfirm('There are unsaved assessment changes. Leave without saving them?')))return;setAssessing(false);setAssessmentDirty(false);reload();};
     const screen = useFullScreen(assessing);
@@ -711,8 +712,9 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
         can = data.permissions;
     const pmOccurrence=wo.source==='preventive_maintenance'?(wo.pmOccurrences||[]).find((o:MntData)=>(o.taskId||o.id)===task?.id):undefined;
     const pmException=wo.pmTaskExceptions?.[task?.id];
-    const focused=!!pmOccurrence&&pmFull&&tab==='Execution'&&reviewTab==='details';
+    const focused=!!pmOccurrence&&!data.pmPlanningBlocker&&pmFull&&tab==='Execution'&&reviewTab==='details';
     const pmCanExecute=!!can.execute&&!wo.safetySignoff&&!['closed','cancelled'].includes(wo.status);
+    const pmCanStart=pmCanExecute&&!data.pmPlanningBlocker&&['scheduled','in_progress'].includes(wo.status)&&!!(wo.taskWindows?.[task?.id]||execution.windowId);
     const pmStamp=(v:unknown)=>v&&Number.isFinite(Date.parse(String(v)))?new Date(String(v)).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short',...(data.maintenanceCycle?.timeZone?{timeZone:data.maintenanceCycle.timeZone}:{})}):'Not recorded';
     const endPm=()=>{setFailure('');setDialog({kind:'pm_end_task'});setForm({capturedAt:new Date().toISOString(),endMode:'timestamp',durationMinutes:''});};
     const pmHandovers: MntData[]=wo.pmHandovers?.[task?.id]||[],lastHandover=pmHandovers.at(-1);
@@ -864,6 +866,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                         </Button>
                     )}
             </div>
+            {wo.source==='preventive_maintenance'&&data.pmPlanningBlocker&&<Alert tone='warn'>Planning incomplete · {data.pmPlanningBlocker}</Alert>}
             {data.readinessModel && (
                 <ReadinessOverview code={code} model={data.readinessModel} library={data.manualLibrary || {}} canPlan={!!can.plan} windowId={wo.planningWindowId || ''} onChanged={reload} />
             )}
@@ -915,7 +918,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                             </p>
                         </div>
                         <StepNav label="Task sections" noun="Section" current={tab} onChange={v=>{setTab(v);if(v==='Execution'&&pmOccurrence)setPmFull(true);}}
-                            steps={(retrospective?['Details','Execution']:['Details', 'Spares', 'Services', 'Personnel', 'Tools', 'Equipment', 'Risk assessment', 'Execution']).map((s) => ({ key: s, label: s }))} />
+                            steps={(retrospective?['Details','Execution']:['Details', 'Spares', 'Services', 'Personnel', 'Tools', 'Equipment', 'Risk assessment', 'Execution']).map((s) => ({ key: s, label: s })).filter(s=>s.key!=='Execution'||!pmOccurrence||pmCanStart||!!execution.startedAt||!!execution.status)} />
                         {tab === 'Details' && (retrospective?<p className="whitespace-pre-wrap">{task.description}</p>:<Details task={task}/>)}
                         {tab === 'Risk assessment' && <MntRiskTable risks={task.risk || []} />}
                         {tab === 'Spares' && (
@@ -1158,7 +1161,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                 )}
                                 </div>
                                 {pmOccurrence&&pmCanExecute&&(!wo.earlyClosureRequest||['in_progress','blocked','awaiting_feedback'].includes(execution.status))&&!['completed','partial','not_executed'].includes(execution.status)&&<div className={focused?'sticky bottom-0 border-t border-line bg-panel px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]':'rounded-xl border border-line bg-panel p-3'}><div className="mx-auto max-w-3xl flex flex-wrap gap-2">
-                                  {!wo.earlyClosureRequest&&pmException?.status!=='open'&&(!execution.status||['not_started','blocked'].includes(execution.status))&&<Button className="min-h-12 flex-1" testOverride={!!data.testModeOverride} busy={busy} onClick={()=>open('pm_start_task')}><Play size={19}/>{execution.startedAt?'Resume task':'Start task'}</Button>}
+                                  {pmCanStart&&!wo.earlyClosureRequest&&pmException?.status!=='open'&&(!execution.status||['not_started','blocked'].includes(execution.status))&&<Button className="min-h-12 flex-1" testOverride={!!data.testModeOverride} busy={busy} onClick={()=>open('pm_start_task')}><Play size={19}/>{execution.startedAt?'Resume task':'Start task'}</Button>}
                                   {execution.status==='in_progress'&&<Button className="min-h-12 flex-1" testOverride={!!data.testModeOverride} busy={busy} onClick={endPm}><Square size={18}/>End task</Button>}
                                   {(execution.status==='awaiting_feedback'&&(pmException?.status!=='open'||!!wo.earlyClosureRequest)||execution.status==='blocked')&&<Button className="min-h-12 flex-1" testOverride={!!data.testModeOverride} busy={busy} onClick={()=>open('feedback')}><CheckCircle2 size={18}/>Record completion feedback</Button>}
                                 </div></div>}

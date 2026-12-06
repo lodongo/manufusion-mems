@@ -454,7 +454,7 @@ async function planChecklist(ctx: OrgContext, wo: Doc, ready?: Awaited<ReturnTyp
         {key:'tools',label:'Tools availability',done:!r.problems.some(p=>p.includes('confirm tools availability')),detail:''},
         {key:'equipment',label:'Equipment availability',done:!r.problems.some(p=>p.includes('confirm equipment availability')),detail:''},
         { key: 'schedule', label: 'Schedule dates reviewed and locked', done: !!lock.at && lock.start === wo.data.scheduledStart && lock.end === wo.data.scheduledEnd, detail: `${str(wo.data.scheduledStart) || 'no start'} to ${str(wo.data.scheduledEnd) || 'no end'}` },
-        { key: 'risk', label: 'Risk assessment reviewed from the assessment', done: !!riskReview.at && Number(riskReview.version) === version, detail: str(riskReview.note) },
+        { key: 'risk', label: wo.data.source==='preventive_maintenance'?'PM risk controls reviewed':'Risk assessment reviewed from the assessment', done: !!riskReview.at && Number(riskReview.version) === version, detail: str(riskReview.note) },
         { key: 'cost', label: 'Estimated cost approved (Chart of Authority)', done: cost.current, detail: est.total === 0 ? 'Nothing to approve' : `${cost.status}` },
     ];
     return { items, estimate: est, cost, budget, expectedBudget, expectedDates:expected, problems: r.problems, ready: items.every((i) => i.done) && r.ready };
@@ -512,6 +512,43 @@ export async function syncProcurementOrderStates(ctx:OrgContext,ids:string[],sou
  for(const wo of await listDocs(root(ctx)+'/work_orders'))if(!['closed','cancelled'].includes(str(wo.data.status))&&Object.values(object(wo.data.taskPlanning)).some(t=>Object.values(object(t)).some(r=>reqs.has(str(object(r).requirementId)))))whos.add(wo.id);
  for(const id of whos)await syncOrderAfter(ctx,id,source);}catch(e){console.error('Maintenance procurement status observation failed',source,e);}
 }
+
+// A called weekly PM schedule is a planning obligation, not execution authorization.
+// Check every linked occurrence, including those allocated to split work orders.
+async function pmSchedulePlanningBlocker(ctx:OrgContext,wo:Doc):Promise<string>{
+ if(wo.data.source!=='preventive_maintenance')return '';
+ const base=root(ctx),occ=rows(wo.data.pmOccurrences);
+ if(!occ.length||object(wo.data.pmPlanningScope).source!=='published_catalogue')return 'Catalogue PM planning scope is missing.';
+ const initial=[...new Set(occ.map(o=>str(o.batchId)).filter(Boolean))];
+ if(!initial.length)return 'Called PM batch lineage is missing.';
+ const batches=new Map<string,Doc>(),orderDocs=new Map<string,Doc>([[wo.id,wo]]),windows=new Map<string,Doc|null>();
+ for(const id of initial){const b=await getDoc(base+'/maintenance_pm_batches/'+identifier(id));if(!b||b.data.status!=='called')return 'Called PM batch is missing or inactive.';batches.set(b.id,b);}
+ const pairs=[...new Set([...batches.values()].map(b=>str(b.data.scheduleId)+'|'+str(b.data.weekStart)))];
+ for(const pair of pairs){const [schedule,week]=pair.split('|');for(const b of await runQuery({from:[{collectionId:'maintenance_pm_batches'}],where:fieldEq('scheduleId',schedule)},base))if(b.data.weekStart===week&&b.data.status==='called')batches.set(b.id,b);}
+ const ids=[...new Set([...batches.values()].flatMap(b=>texts(b.data.workOrderIds)))];
+ if(!ids.length)return 'No work orders linked to called PM schedules.';
+ for(let i=0;i<ids.length;i+=16)await Promise.all(ids.slice(i,i+16).map(async id=>{if(!orderDocs.has(id)){const d=await getDoc(base+'/work_orders/'+identifier(id));if(d)orderDocs.set(id,d);}}));
+ for(const b of batches.values())for(const o of rows(b.data.occurrences)){const found=texts(b.data.workOrderIds).some(id=>rows(orderDocs.get(id)?.data.pmOccurrences).some(r=>r.id===o.id&&r.batchId===b.id));if(!found)return 'A called occurrence has no linked work order; reconcile the call.';}
+ for(const id of ids){
+  const doc=orderDocs.get(id);if(!doc||doc.data.source!=='preventive_maintenance')return 'A linked PM work order is missing.';
+  const d=doc.data,tasks=tasksOf(doc),pending=tasks.filter(t=>!terminalTask(d.source,object(object(d.taskExecution)[str(t.id)]).status));
+  if(!tasks.length)return 'A called work order has no planning tasks.';
+  if(!pending.length)continue;
+  if(!['scheduled','in_progress'].includes(str(d.status))||!str(object(d.readiness).at)||object(d.earlyClosureRequest).at)return 'Complete planning and schedule every called occurrence.';
+  if(!object(d.riskReview).at||Number(object(d.riskReview).version)!==Number(d.assessmentTasksVersion)||!object(d.scheduleLock).at||object(d.scheduleLock).start!==d.scheduledStart||object(d.scheduleLock).end!==d.scheduledEnd)return 'Risk review or planning dates are not current.';
+  if(stageApprovalPending(d,'after_readiness')||stageApprovalPending(d,'before_execution'))return 'A required work order approval is pending.';
+  for(const t of pending){
+   const tid=str(t.id),a=object(object(object(d.taskPlanning)[tid]).allocation),e=object(object(d.taskExecution)[tid]);
+   if(!t.pmSafetyReviewedAt||!t.registryTaskId||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
+   if(object(object(d.pmTaskExceptions)[tid]).status==='open')return 'Resolve open equipment-state exceptions.';
+   const wid=str(e.windowId)||str(object(d.taskWindows)[tid]);if(!wid)return 'All called occurrences must be assigned to Maintenance Windows.';
+   if(!windows.has(wid))windows.set(wid,await getDoc(base+'/maintenance_windows/'+identifier(wid)));
+   const w=windows.get(wid);if(!w||!['scheduled','authorized','in_progress','completed'].includes(str(w.data.status))||!rows(w.data.tasks).some(x=>x.woCode===id&&x.taskId===tid))return 'A called occurrence has no current scheduled Maintenance Window.';
+  }
+ }
+ return '';
+}
+
 /** Planner actions on the readiness checklist. */
 async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     if (!['planning', 'plan_ready'].includes(str(wo.data.status))) throw new HttpError(409, 'The work order is no longer in planning.');
@@ -2155,6 +2192,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         }
         if (terminalTask(wo.data.source,e.status)) throw new HttpError(409, 'Completed task history is immutable.');
         if (action === 'start_task') {
+            if(wo.data.source==='preventive_maintenance'){const blocker=await pmSchedulePlanningBlocker(ctx,wo);if(blocker)throw new HttpError(409,blocker);const check=await planChecklist(ctx,wo);if(!check.ready)throw new HttpError(409,'PM planning is no longer fully ready: '+[...check.items.filter(i=>!i.done).map(i=>i.label),...check.problems].slice(0,6).join('; '));}
             if(pmOccurrence&&object(w.data.pmAvailabilityConfirmation).availabilityId)await confirmedPmInterval(ctx,object(w.data.pmAvailabilityConfirmation).availabilityId,str(wo.data.unitId),str(pmOccurrence.requiredMachineState),Date.parse(str(w.data.start)),Date.parse(str(w.data.end)));
             if(pmOccurrence){try{verifyMachineState(str(pmOccurrence.requiredMachineState),str(b.pmActualMachineState),pmException.status==='open');}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Equipment state not verified');}}
             await pmRegistrySafety(ctx,wo,task);
@@ -2649,6 +2687,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         const routing=await responsibilityData(ctx,true),approvalKey=object(wo.data.technicalClosurePending).at?'technicalClosure':approvalStage&&stageReached(wo.data,approvalStage)&&stageApprovalPending(wo.data,approvalStage)||wo.data.workflowCode==='WO020'?'workOrder':null;
         const approvalPreview=approvalKey&&!['closed','cancelled'].includes(str(wo.data.status))?approvalPreviewFor(routing,wo.data,approvalKey,recordPath(wo)):null;
         if(approvalPreview&&!approvalPreview.actions.some(a=>a.actorUid===ctx.uid)){if(approvalKey==='technicalClosure')permissions.technicalApprove=false;else if(approvalStage)permissions.approveOrderStage=false;else permissions.reviewAssessment=false;}
+        const pmPlanningBlocker=wo.data.source==='preventive_maintenance'&&!['closed','cancelled'].includes(str(wo.data.status))?await pmSchedulePlanningBlocker(ctx,wo).catch(()=> 'Could not verify the complete called schedule plan. Refresh before execution.'):'';
         const cycle=await getMaintenanceCycle(ctx),d=wo.data,zone=str(object(d.currentCycleAdmission).timeZone)||str(object(d.cycleAdmission).timeZone)||cycle.timeZone;
         let dueAt:string|null=null;const dueDate=str(d.scheduledEnd);if(!retrospective&&/^\d{4}-\d{2}-\d{2}$/.test(dueDate)){try{const day=new Date(dueDate+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+1);dueAt=zonedInstant(day.toISOString().slice(0,10),'00:00',zone);}catch{/* Invalid historical dates stay unclassified. */}}
         return {
@@ -2665,6 +2704,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             serviceReportUrls:Object.fromEntries(await Promise.all(Object.values(object(wo.data.serviceReports)).flatMap(v=>Object.values(object(v))).map(object).filter(v=>str(v.path)).map(async v=>[str(v.path),await signedUrl(str(v.path)).catch(()=> '')]))),
             statusReview:summarizeWorkOrderReview(d,nowIso(),dueAt),
             readiness: readinessData,
+            pmPlanningBlocker,
             ...await (async()=>{
                 if(retrospective)return {checklist:null,readinessModel:null};
                 const check=await planChecklist(ctx, wo, readinessData);
@@ -2758,6 +2798,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const recipient=str(b.recipient).trim(),entry:PaperEvent={type,revision,by:ctx.uid,at,...(type==='issued'?{recipient}:{})};
             let checks:ReturnType<typeof normalizePaperReturn>|null=null;
             if(type==='issued'){
+                const blocker=await pmSchedulePlanningBlocker(ctx,wo);if(blocker)throw new HttpError(409,blocker);const check=await planChecklist(ctx,wo);if(!check.ready)throw new HttpError(409,'Complete all PM planning and readiness before paper issue.');
                 if(paper.channel==='paper'||Object.values(object(d.taskExecution)).some(x=>!!object(x).startedAt||!!object(x).status)||!['scheduled','released'].includes(str(d.status)))throw new HttpError(409,'Paper issue requires scheduled, unstarted work.');
                 if(!recipient||recipient.length>120||b.custodyConfirmed!==true)throw new HttpError(400,'Confirm physical handover and name the recipient.');
                 const [issues,links,reservations,times]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings')]);
