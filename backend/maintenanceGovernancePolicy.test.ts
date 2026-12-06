@@ -92,3 +92,9 @@ test('version zero is the new-record default; legacy records without snapshots r
  assert.equal(maintenanceAssessmentApprovalRequired({executionMode:'confirmed_request'}),true);
  assert.equal(technicalClosureApprovalRequired(d),false);
 });
+
+
+test('PM does not require assessment or pre-assessment approval; configured WO approval moves to readiness',()=>{
+ const policy=defaultMaintenanceGovernance();policy.workOrder.enabled=true;
+ for(const stage of ['before_assessment','after_assessment','after_readiness','before_execution'] as const){policy.workOrderStage=stage;const d={source:'preventive_maintenance',executionMode:'confirmed_request',maintenanceGovernance:{version:1,activatedAt:'2026-11-15',policy}};assert.equal(maintenanceAssessmentApprovalRequired(d),false);assert.equal(configuredOrderApprovalStage(d),stage==='before_execution'?'before_execution':'after_readiness');assert.equal(maintenanceAssessmentReady(d),false);}
+});

@@ -192,7 +192,7 @@ export function readinessModel(input: ReadinessInput) {
         return [{ id: key, label: item || label, detail: str(c.detail), state: 'waiting', steps: [sys(target, label, c.done === true, started, c.done === true ? str(wo[key + 'ConfirmedAt']) || '' : '', now)] }];
     };
 
-    push('assessment', [{ id: 'assessment', label: 'Work assessment', state: 'waiting', steps: [
+    if(wo.source!=='preventive_maintenance')push('assessment', [{ id: 'assessment', label: 'Work assessment', state: 'waiting', steps: [
         sys('review', 'Assessment completed', rows(wo.assessmentTasks).length > 0, str(wo.createdAt), str(wo.assessedAt) || str(wo.assessmentTasksAt), now),
         sys('approved', 'Assessment approved', input.assessmentApproved, str(wo.assessmentSubmittedAt) || str(wo.assessedAt), str(object(wo.assessmentReview).at), now),
     ] }]);

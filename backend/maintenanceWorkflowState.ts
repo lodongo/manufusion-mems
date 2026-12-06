@@ -40,7 +40,7 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
  }
  if(!retrospective&&['planning','plan_ready','released','scheduled'].includes(status)){
   if(stageApprovalPending(d,'before_assessment'))return make('WO015');
-  if(!f.approved){if(!tasks.length||reviewAssessmentPrerequisites(d,'__workflow__')||object(d.assessmentReview).status==='changes_requested')return make('WO010','Complete or correct assessment');return make('WO020','Independent approval of current assessment');}
+  if(!f.approved){if(d.source==='preventive_maintenance')return make('WO060','Repair or initialize catalogue-derived PM planning scope; no work assessment is required');if(!tasks.length||reviewAssessmentPrerequisites(d,'__workflow__')||object(d.assessmentReview).status==='changes_requested')return make('WO010','Complete or correct assessment');return make('WO020','Independent approval of current assessment');}
   const items=f.items||[],openSpare=items.find(i=>i.spareId&&i.status!=='reserved'),openService=items.find(i=>i.kind==='service'&&i.status!=='secured');
   if(openSpare)return make('WO030',str(openSpare.description)||str(openSpare.status));
   if(openService)return make('WO040',str(openService.description)||str(openService.status));

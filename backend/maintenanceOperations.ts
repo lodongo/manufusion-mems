@@ -520,7 +520,7 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     const settings = await getDoc(`${root(ctx)}/maintenance_workflow_settings/default`);
     const jobRole = configuredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',recordPath(wo),settings?.data.approverRoles);
     if (!maintenanceAssessmentReady(wo.data, jobRole))
-        throw new HttpError(409, 'Approve the latest work assessment through the configured reviewer before planning.');
+        throw new HttpError(409, wo.data.source==='preventive_maintenance'?'Initialize or repair the catalogue-derived PM planning scope; no assessment is required.':'Approve the latest work assessment through the configured reviewer before planning.');
     const b = ctx.body;
     if (action === 'lock_schedule') {
         const start = requiredText(b.scheduledStart, 'Scheduled start', 10, 10),
@@ -587,7 +587,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
      const settings=await getDoc(`${root(ctx)}/maintenance_workflow_settings/default`);
      const jobRole=configuredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',recordPath(wo),settings?.data.approverRoles);
      if(!maintenanceAssessmentReady(wo.data,jobRole))
-         throw new HttpError(409,'Approve the latest work assessment through the configured reviewer before allocating or sourcing resources.');
+         throw new HttpError(409,wo.data.source==='preventive_maintenance'?'Initialize or repair the catalogue-derived PM planning scope; no assessment is required.':'Approve the latest work assessment through the configured reviewer before allocating or sourcing resources.');
     await authority(ctx, wo, 'MNT.WO.plan', 'MNT.WO.PLAN');
     if (!['planning', 'plan_ready', 'released', 'scheduled', 'in_progress'].includes(str(wo.data.status)))
         throw new HttpError(409, 'Resource planning is locked after execution starts.');
@@ -2623,7 +2623,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if(['closed','cancelled'].includes(str(wo.data.status)))for(const k of ['reconcile','assess','reviewAssessment','plan','execute','safety','close'])permissions[k]=false;
         if(str(wo.data.status)!=='planning'||['approved','pending'].includes(str(object(wo.data.assessmentReview).status))||Object.keys(object(wo.data.taskPlanning)).length)permissions.assess=false;
         if(object(wo.data.assessmentReview).status==='approved'||wo.data.assessmentDraft)permissions.reviewAssessment=false;
-        if(wo.data.source==='preventive_maintenance'&&object(wo.data.pmPlanningScope).source==='published_catalogue'){permissions.assess=false;permissions.reviewAssessment=false;}
+        if(wo.data.source==='preventive_maintenance'){permissions.assess=false;permissions.reviewAssessment=false;}
         const approvalStage=configuredOrderApprovalStage(wo.data);
         permissions.approveOrderStage=false;
         if(approvalStage&&stageReached(wo.data,approvalStage)&&stageApprovalPending(wo.data,approvalStage)){

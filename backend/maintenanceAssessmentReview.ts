@@ -45,7 +45,7 @@ export function pmCataloguePlanningReady(record:Record<string,unknown>):boolean{
 }
 /** Completion and approval are separate; never waive the validated assessment. */
 export function maintenanceAssessmentReady(record:Record<string,unknown>,assignedJobRole?:string):boolean{
- if(pmCataloguePlanningReady(record))return true;
+ if(record.source==='preventive_maintenance')return pmCataloguePlanningReady(record);
  if(!maintenanceAssessmentApprovalRequired(record))return !reviewAssessmentPrerequisites(record,'__maintenance_readiness__');
  return !!assignedJobRole&&assessmentReviewCurrent(record,assignedJobRole);
 }
