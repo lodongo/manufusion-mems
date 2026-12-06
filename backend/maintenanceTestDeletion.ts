@@ -109,7 +109,9 @@ async function bulkPlan(ctx:OrgContext){
  const allSchedules=body.allSchedules===true;
  if((!selected.length&&!allSchedules)||selected.length>400||allSchedules&&selected.length)throw new HttpError(400,'Choose 1–400 maintenance records or all PM schedules.');
  const requested=new Set(selected.map(s=>deletionCode(deletionKind(s.kind),s.code)));
+ if(selected.some(s=>s.kind==='pm_schedule')&&selected.some(s=>s.kind!=='pm_schedule'))throw new HttpError(400,'Preview PM schedule definitions separately from other maintenance cleanup selections.');
  const primary=(await Promise.all(rootCollections.map(async ([kind,collection])=>(await listDocs(base+'/'+collection)).filter(d=>patterns[kind].test(d.id)).map(doc=>({collection,doc,kind}))))).flat();
+ for(const s of selected)if(!primary.some(x=>x.kind===s.kind&&x.doc.id===s.code))throw new HttpError(409,'Selected record does not exist in its stated collection. Refresh the selection.');
  if(allSchedules)for(const x of primary)if(x.kind==='pm_schedule')requested.add(x.doc.id);
  if(!requested.size)throw new HttpError(409,'No PM schedules remain.');
  const scheduleIds=new Set(primary.filter(x=>x.kind==='pm_schedule'&&requested.has(x.doc.id)).map(x=>x.doc.id));
