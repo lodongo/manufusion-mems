@@ -9,6 +9,7 @@ import {localDate,validZone} from './maintenanceCycle';
 import {weeklyWindow,addDays,manualPmWeekAllowed} from './preventiveMaintenanceCore';
 import {effectiveSchedule,type Schedule,type Policy} from './preventiveMaintenanceLifecycle';
 import {forecast,batchId} from './preventiveMaintenanceGeneration';
+import {definitionAtWeek} from './preventiveMaintenanceRevision';
 const root=(id:string)=>'organizations/'+id;
 export async function pmGenerationContext(orgId:string,at=new Date()){
  const org=await getDoc(root(orgId));if(!org||!isObj(org.data.modules)||org.data.modules.MNT!==true||['suspended','pending_approval','rejected'].includes(str(org.data.status)))throw new HttpError(403,'Maintenance not enabled');
@@ -22,6 +23,7 @@ export async function pmGenerationContext(orgId:string,at=new Date()){
 type Context=Awaited<ReturnType<typeof pmGenerationContext>>;
 function mapped(d:{id:string;data:Obj}):Schedule{return {id:d.id,nodeId:str(d.data.nodeId),path:Array.isArray(d.data.path)?d.data.path.map(str):[],discipline:str(d.data.discipline),activity:str(d.data.activity),createdAt:str(d.data.createdAt),anchor:str(d.data.anchor),frequencyUnit:str(d.data.frequencyUnit)};}
 export function pmCandidate(c:Context,d:Context['schedules'][number],week:string){
+ d={...d,data:definitionAtWeek(d.data,week)};
  const s=mapped(d),e=effectiveSchedule(s,c.policies,c.today),w=weeklyWindow(week,c.firstDay,c.maturityDays,str(d.data.equipmentNumber)),id=batchId(d.id,week);
  const base={id,scheduleId:d.id,nodeId:s.nodeId,path:s.path,equipmentId:str(d.data.equipmentId),equipmentNumber:str(d.data.equipmentNumber),taskName:str(d.data.taskName),discipline:s.discipline,activity:s.activity,taskCode:str(d.data.taskCode),taskVersion:Number(d.data.taskVersion),releaseId:str(d.data.releaseId),durationMinutes:Number(d.data.durationMinutes),machineState:str(d.data.machineState),pmActivityMode:str(d.data.pmActivityMode),endState:str(d.data.endState),frequencyUnit:s.frequencyUnit,frequency:Number(d.data.frequency),allowSharedExecution:d.data.allowSharedExecution===true,anchor:e.anchor,earlyDays:typeof d.data.earlyDays==='number'?d.data.earlyDays:null,lateDays:typeof d.data.lateDays==='number'?d.data.lateDays:null,anchorMode:str(d.data.anchorMode)||'calendar',triggerMode:str(d.data.triggerMode)||'calendar',triggerRules:Array.isArray(d.data.triggerRules)?d.data.triggerRules:[],weekStart:w.start,weekEnd:w.end,windowName:w.name,windowKey:w.key,timeZone:c.zone,maturesOn:w.maturesOn};
  const active=e.status==='active'&&s.path.length>0&&s.path.every((n,i)=>c.nodeMap.has(n)&&c.nodeMap.get(n)?.status!=='inactive'&&(i===0||str(c.nodeMap.get(n)?.parentId)===s.path[i-1]));

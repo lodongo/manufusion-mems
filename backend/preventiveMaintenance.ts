@@ -32,6 +32,7 @@ import {withLock} from './finCore';
 import {pmGenerationContext,pmCandidate,pmCarryCandidate,stagePmWeek} from './preventiveMaintenanceGenerationService';
 import {callPmWeek} from './preventiveMaintenanceCall';
 import {normalizedShiftStarts} from './preventiveMaintenanceGeneration';
+import {appendDefinitionHistory,fixedCalendarRevision} from './preventiveMaintenanceRevision';
 
 const root=(ctx:OrgContext)=>'organizations/'+ctx.orgId;
 const settings=(ctx:OrgContext)=>root(ctx)+'/maintenance_pm_settings/default';
@@ -363,13 +364,24 @@ export const preventiveMaintenanceRoutes={
  if(!ds.some(x=>x.code===discipline)||!as.some(x=>x.code===activity))throw new HttpError(400,'Choose active discipline and PM activity');
  const edit=b.action==='edit',id=edit?str(b.id):randomUUID().replaceAll('-','');
  const old=edit&&idOk(id)?await getDoc(schedules(ctx)+'/'+id):null;
- let changedScope=false;
+ let changedScope=false,revisionFrom='',revisionReason='';
  if(edit){
  if(!old||!Array.isArray(old.data.path)||!canAt(ctx,'MNT.admin',old.data.path.map(str),s))throw new HttpError(403,'Schedule is unavailable or outside your administration scope.');
  await pmRole(ctx,'schedule',old.data.path.map(str),true);
  if(Number(b.version)!==(Number(old.data.version)||0))throw new HttpError(409,'Schedule changed. Reload before editing.');
- const used=(await listDocs(root(ctx)+'/maintenance_pm_batches')).some(x=>x.data.scheduleId===id);
- if(used)throw new HttpError(409,'This schedule has generated batches. Its definition is protected; use lifecycle controls and create a replacement schedule for future work.');
+ const batches=(await listDocs(root(ctx)+'/maintenance_pm_batches')).filter(x=>x.data.scheduleId===id),expectations=(await listDocs(root(ctx)+'/maintenance_pm_expectations')).filter(x=>x.data.scheduleId===id);
+ const used=batches.length>0||expectations.length>0||!!old.data.effectiveFrom;
+ if(used){
+  const cfg=await config(ctx);revisionFrom=str(b.effectiveFrom);revisionReason=str(b.revisionReason).trim();
+  check(()=>{civilDate(revisionFrom);if(revisionFrom<=cfg.today||weeklyWindow(revisionFrom,cfg.firstDay,cfg.maturityDays,'').start!==revisionFrom)throw Error('Select a future maintenance-week boundary');});
+  if(!fixedCalendarRevision(old.data)||!fixedCalendarRevision({frequencyUnit,anchorMode:str(b.anchorMode)||'calendar',triggerMode:str(b.triggerMode)||'calendar'}))throw new HttpError(409,'Effective-dated revision currently supports fixed calendar schedules only. Preserve meter and relative recurrence evidence.');
+  if(str(old.data.effectiveFrom)>=revisionFrom||str(old.data.effectiveFrom)>cfg.today)throw new HttpError(409,'A future revision is already recorded; wait for its cutover before revising again.');
+  if([...batches,...expectations].some(x=>str(x.data.weekStart)>=revisionFrom))throw new HttpError(409,'Choose a boundary after all recorded batches and matured expectations.');
+  if(revisionReason.length<10||revisionReason.length>500)throw new HttpError(400,'Record revision reason (10–500 characters).');
+  if(old.data.nodeId!==loc.n.id||old.data.discipline!==discipline||old.data.activity!==activity||old.data.taskCode!==code||old.data.releaseId!==releaseId)throw new HttpError(409,'A revision must preserve the schedule hierarchy and catalogue identity.');
+  if(anchor>revisionFrom)throw new HttpError(409,'Reference date cannot be later than the revision boundary.');
+  if(appendDefinitionHistory(old.data).length>30)throw new HttpError(409,'Schedule revision history limit reached; contact maintenance administration.');
+ }
  const priorPolicies=(await listDocs(policyCol(ctx))).map(asPolicy);
  const wasActivated=priorPolicies.some(p=>applies(asSchedule(old),p)&&p.activatedAt&&p.activatedAt>=str(old.data.createdAt));
  changedScope=old.data.nodeId!==loc.n.id||old.data.discipline!==discipline||old.data.activity!==activity;
@@ -394,6 +406,7 @@ export const preventiveMaintenanceRoutes={
  if(frequencyUnit==='operating_hour'&&(!meter||typeof meter.data.total!=='number'))throw new HttpError(409,'Record the equipment operating-hour meter first.');
  await pmAuthorize(ctx,'schedule',loc.path,true);
  const data:Obj={...(meter?{meterBaseline:Number(meter.data.total)}:{}),...(tolerance?{earlyDays,lateDays}:{}),pmActivityMode,anchorMode,triggerMode,triggerRules:triggerRules.map(r=>({...r})),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:old?str(old.data.createdBy):ctx.uid,createdAt:old&&!changedScope?str(old.data.createdAt):nowIso(),...(old?{originalCreatedAt:str(old.data.originalCreatedAt)||str(old.data.createdAt)}:{}),version:(Number(old?.data.version)||0)+1,updatedBy:ctx.uid,updatedAt:nowIso()};
+ if(revisionFrom&&old){data.effectiveFrom=revisionFrom;data.revisionReason=revisionReason;data.priorDefinitions=appendDefinitionHistory(old.data);}
  // A fixed-calendar duplicate would create a second independent occurrence stream.
  // Keep this check inside the lifecycle lock and after target-scope authorization.
  if(anchorMode==='calendar'&&triggerMode==='calendar'&&frequencyUnit!=='operating_hour'){
@@ -403,7 +416,7 @@ export const preventiveMaintenanceRoutes={
  if(duplicate){const why=str(b.duplicateReason).trim();if(why.length<10||why.length>500)throw new HttpError(409,'An identical schedule already exists. Use the existing schedule, or record a 10–500 character reason for an independent duplicate.');data.duplicateOf=duplicate.id;data.duplicateReason=why;}
  }
  if(!await commitChecked([{path:schedules(ctx)+'/'+id,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:schedules(ctx)+'/'+id+'/versions/'+String(data.version),data:{before:old?.data||{},after:data,at:nowIso(),by:ctx.uid},precondition:{exists:false}}]))throw new HttpError(409,'Schedule changed or not saved');
- await record(ctx,edit?'definition.edit':'draft.create',id,(edit?'PM schedule definition revised; existing work history unchanged.':'PM schedule draft; no work order generated.')+(data.duplicateOf?' Independent duplicate of '+str(data.duplicateOf)+': '+str(data.duplicateReason):''));return {id,...data};
+ await record(ctx,edit?'definition.edit':'draft.create',id,(revisionFrom?'Effective '+revisionFrom+' · '+revisionReason+'; historical definition retained.':edit?'PM schedule definition revised; existing work history unchanged.':'PM schedule draft; no work order generated.')+(data.duplicateOf?' Independent duplicate of '+str(data.duplicateOf)+': '+str(data.duplicateReason):''));return {id,...data};
  });
  if(b.action==='tasks'){const loc=await permitted(str(b.nodeId),'MNT.view'),catalogue=await adoptedGenericTasks(ctx,loc.siteId);return {releaseId:catalogue.releaseId,items:catalogue.items,catalogue:catalogue.catalogue};}
  const list=[];for(const n of nodes.filter(x=>x.data.status!=='inactive'&&['work_center','assembly','subassembly','sub_assembly'].includes(str(x.data.level)))){const path=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',path,s))list.push({id:n.id,label:path.map(p=>{const v=nodes.find(x=>x.id===p);return str(v?.data.name)||str(v?.data.code)||p;}).join(' / '),hierarchy:path.map(p=>{const v=nodes.find(x=>x.id===p);return {id:p,label:str(v?.data.name)||str(v?.data.code)||p,code:str(v?.data.code),level:str(v?.data.level)};})});}
@@ -411,8 +424,8 @@ export const preventiveMaintenanceRoutes={
  const keys=new Set(visible.flatMap(d=>scopesFor(asSchedule(d)).map(scopeKey)));
  const policies=(await listDocs(policyCol(ctx))).map(asPolicy).filter(p=>keys.has(scopeKey(p)));
  const current=await config(ctx);
- const used=new Set((await listDocs(root(ctx)+'/maintenance_pm_batches')).map(d=>str(d.data.scheduleId)));
- const drafts=visible.map(d=>({...d.data,id:d.id,definitionAnchor:str(d.data.anchor),definitionEditable:!used.has(d.id),...effectiveSchedule(asSchedule(d),policies,current.today)}));
+ const used=new Set((await Promise.all([listDocs(root(ctx)+'/maintenance_pm_batches'),listDocs(root(ctx)+'/maintenance_pm_expectations')])).flat().map(d=>str(d.data.scheduleId)));
+ const drafts=visible.map(d=>({...d.data,id:d.id,definitionAnchor:str(d.data.anchor),definitionEditable:!used.has(d.id)&&!d.data.effectiveFrom,revisionEligible:fixedCalendarRevision(d.data),...effectiveSchedule(asSchedule(d),policies,current.today)}));
  return {nodes:list,drafts,policies,disciplines:await references('disciplines'),activities:await references('pmActivities'),editable:await pmEditable(ctx,'schedule')||await pmEditable(ctx,'lifecycle'),scheduleEditable:await pmEditable(ctx,'schedule'),lifecycleEditable:await pmEditable(ctx,'lifecycle'),testMode:ctx.testMode===true};
  })]
 };
