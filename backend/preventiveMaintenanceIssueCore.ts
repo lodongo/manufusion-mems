@@ -1,0 +1,57 @@
+import type {Occurrence} from './preventiveMaintenanceGeneration';
+
+export type PmBundlePeriod='separate'|'shift'|'day'|'week';
+export function defaultPmBundlePeriod(unit:string):PmBundlePeriod {
+ if(unit==='hour'||unit==='shift')return 'day';
+ if(['day','week','month','year'].includes(unit))return 'week';
+ return 'separate';
+}
+export type PmBundleBounds={start:string;end:string;key:string};
+/** Occurrence dates and IDs are deliberately immutable; only the enclosing order bounds change.
+ * Advanced/relative and carried occurrences retain their original planning constraints. */
+export function pmBundleBounds(o:Occurrence,unit:string,period:PmBundlePeriod,weekStart:string,weekEnd:string,fixedCalendar:boolean):PmBundleBounds {
+ if(!o.id||!o.scheduledStart||!o.scheduledEnd||o.scheduledStart>o.dueDate||o.scheduledEnd<o.dueDate||weekStart>o.scheduledStart||weekEnd<o.scheduledEnd)throw Error('PM occurrence outside weekly cycle');
+ const original={start:o.scheduledStart,end:o.scheduledEnd,key:o.scheduledStart+'|'+o.scheduledEnd};
+ if(!fixedCalendar||!['hour','shift','day','week','month','year'].includes(unit))return {...original,key:original.key+'|'+o.id};
+ if(period==='separate')return {...original,key:original.key+'|'+o.id};
+ if(period==='shift'){
+  if(unit!=='shift')throw Error('Shift bundling requires a configured shift occurrence');
+  return {...original,key:original.key+'|'+(o.dueAt||o.id)};
+ }
+ if(period==='day')return unit==='hour'||unit==='shift'||unit==='day'?{start:o.dueDate,end:o.dueDate,key:o.dueDate+'|'+o.dueDate}:original;
+ if(period==='week')return {start:weekStart,end:weekEnd,key:weekStart+'|'+weekEnd};
+ throw Error('Unknown PM consolidation period');
+}
+
+const disciplines:Record<string,string>={'DIS-001':'OPS','DIS-002':'MECH','DIS-003':'ELEC','DIS-004':'AUTO','DIS-005':'INST','DIS-006':'ELTR','DIS-007':'MCT','DIS-008':'CIV','DIS-009':'STR','DIS-010':'FAC','DIS-011':'PROC','DIS-012':'CHEM','DIS-013':'IND','DIS-014':'MFG'};
+const frequencyLabels:Record<string,string>={hour:'Hourly',shift:'Shift',day:'Daily',week:'Weekly',month:'Monthly',year:'Yearly',operating_hour:'Operating hours'};
+const clean=(s:string)=>s.trim().replace(/\s+/g,' ');
+const unique=(xs:string[])=>[...new Set(xs.map(clean).filter(Boolean))];
+export function pmOrderTitle(input:{disciplineCode:string;disciplineLabel:string;equipment:string;activities:string[];frequencies:{unit:string;interval:number}[];weekStart:string;start:string;end:string}):string {
+ const discipline=disciplines[input.disciplineCode]||clean(input.disciplineLabel).toUpperCase().slice(0,12)||input.disciplineCode;
+ const activities=unique(input.activities);
+ const frequencies=unique(input.frequencies.map(f=>f.interval===1?(frequencyLabels[f.unit]||f.unit):'Every '+f.interval+' '+(f.unit==='operating_hour'?'operating hour':f.unit)+(f.interval===1?'':'s')));
+ // The configured cycle start is unambiguous even for non-ISO weeks and year boundaries.
+ const period=input.start===input.end?input.start:input.start===input.weekStart?'Week of '+input.weekStart:input.start+' to '+input.end;
+ const tail=' – '+(activities.length===1?activities[0]:activities.length?'Mixed activities':'PM')+' – '+(frequencies.length===1?frequencies[0]:'Mixed frequencies')+' – '+period;
+ const equipment=clean(input.equipment).slice(0,Math.max(8,150-discipline.length-3-tail.length));
+ return discipline+' – '+equipment+tail;
+}
+
+export type PaperEvent={type:'generated'|'printed'|'issued'|'returned';revision:string;by:string;at:string;copies?:number;recipient?:string;reason?:string};
+export type IssueChannel='paper'|'mobile';
+/** Pure transition guard; caller must use authorized, transactional persistence and server timestamps. */
+export function validatePaperEvent(events:readonly PaperEvent[],event:PaperEvent,channel:IssueChannel|null,closed:boolean):void {
+ if(closed)throw Error('Closed work orders are immutable');
+ if(!event.revision.trim()||!event.by.trim()||!Number.isFinite(Date.parse(event.at)))throw Error('Revision, actor and timestamp required');
+ if(channel==='mobile')throw Error('Mobile execution already issued');
+ if(events.some(e=>Date.parse(e.at)>Date.parse(event.at)))throw Error('Paper event timestamps must be chronological');
+ const prior=events.filter(e=>e.revision===event.revision);
+ const generated=prior.some(e=>e.type==='generated'),printed=prior.some(e=>e.type==='printed'),issued=prior.some(e=>e.type==='issued'),returned=prior.some(e=>e.type==='returned');
+ if(returned)throw Error('Paper revision already returned');
+ if(event.type==='generated'){if(generated||events.some(e=>e.type==='issued'&&!events.some(r=>r.revision===e.revision&&r.type==='returned')))throw Error('Active paper revision exists');return;}
+ if(!generated)throw Error('Generate the revision before printing or issuance');
+ if(event.type==='printed'){if(!Number.isSafeInteger(event.copies)||Number(event.copies)<1)throw Error('Positive copy count required');if(printed&&!event.reason?.trim())throw Error('Reprint reason required');return;}
+ if(event.type==='issued'){if(!printed||issued||!event.recipient?.trim())throw Error('Confirmed print and recipient required; duplicate issue forbidden');return;}
+ if(event.type==='returned'&&!issued)throw Error('Only issued documents can be returned');
+}
