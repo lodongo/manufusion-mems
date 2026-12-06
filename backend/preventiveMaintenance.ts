@@ -96,7 +96,7 @@ export const preventiveMaintenanceRoutes={
  check(()=>{civilDate(week);if(weeklyWindow(week,cfg.firstDay,cfg.maturityDays,'').start!==week||Math.abs(+civilDate(week)-+civilDate(cfg.today))>92*86400000)throw Error('Choose a configured maintenance week within 92 days');});
  const collection=root(ctx)+'/maintenance_pm_production_availability',texts=(x:unknown)=>Array.isArray(x)?x.map(str):[];
  const scheduleId=str(b.scheduleId);if(scheduleId&&!/^[a-f0-9]{32}$/.test(scheduleId))throw new HttpError(400,'Invalid PM schedule scope.');
- if(b.action==='propose')return proposePmWeek(ctx,week,cfg.timeZone,str(b.sessionId),b.page===undefined?0:Number(b.page),scheduleId,Array.isArray(b.personnelPool)?[...new Set(b.personnelPool.map(str).filter(Boolean))].slice(0,100).sort():[]);
+ if(b.action==='propose'){const raw=isObj(b.namedAssignments)?b.namedAssignments:null;if(raw&&(!scheduleId||Object.keys(raw).length>2000||Object.entries(raw).some(([id,v])=>!/^WO\d{8}(?:_\d+)?_[A-Za-z0-9_-]{1,80}$/.test(id)||!Array.isArray(v)||v.length>50||v.some(x=>typeof x!=='string'||!x)||new Set(v).size!==v.length)))throw new HttpError(400,'Choose distinct named employees for each called task.');const named=raw?Object.fromEntries(Object.entries(raw).map(([id,v])=>[id,(v as string[]).map(str)])):null;return proposePmWeek(ctx,week,cfg.timeZone,str(b.sessionId),b.page===undefined?0:Number(b.page),scheduleId,Array.isArray(b.personnelPool)?[...new Set(b.personnelPool.map(str).filter(Boolean))].slice(0,100).sort():[],named);}
  if(b.action==='dashboard')return pmPlanningDashboard(ctx,week,cfg.timeZone,scheduleId);
  if(b.action==='save'||b.action==='withdraw'){
 

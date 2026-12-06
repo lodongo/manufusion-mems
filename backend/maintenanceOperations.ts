@@ -1122,11 +1122,6 @@ function verifiedPmIntervals(wo:Doc,selected?:Set<string>):VerifiedInterval[]{
  return {id:wo.id+'_'+id,requiredState:str(o?.requiredMachineState),start:str(v.start),end:str(v.end)};
  });
 }
-async function confirmedPmInterval(ctx:OrgContext,id:unknown,equipmentId:string,state:string,start:number,end:number){
- const a=await getDoc(root(ctx)+'/maintenance_pm_production_availability/'+identifier(id));
- if(!a||a.data.status!=='confirmed'||a.data.equipmentId!==equipmentId||a.data.machineState!==state||!Number.isFinite(start)||!Number.isFinite(end)||end<=start||start<Date.parse(str(a.data.start))||end>Date.parse(str(a.data.end)))throw new HttpError(409,'Production availability has changed or does not cover this exact interval. Regenerate the proposal.');
- return a;
-}
 async function windowSave(ctx: OrgContext) {
     const b = ctx.body,
         existing = b.windowId ? await currentWindow(ctx, b.windowId) : null;
@@ -1233,9 +1228,8 @@ async function windowSave(ctx: OrgContext) {
     const pmProblems=pmSlotProblems(pmTasks,schedule.tasks.map(t=>({id:t.id,start:Date.parse(start)+t.start*3600000,end:Date.parse(start)+t.finish*3600000})));
     if (b.action === 'preview_window') return { schedule:{...schedule,conflicts:[...schedule.conflicts,...capacity.blockers,...pmProblems]}, neededHours: needed, start, end,capacityWarnings:capacity.warnings,pmRequiredState:pmState };
     if(pmProblems.length)throw new HttpError(409,pmProblems.slice(0,8).join(' '));
-    const pmAvailability=b.pmAvailabilityId&&pmState?await confirmedPmInterval(ctx,b.pmAvailabilityId,equipmentId,pmState,Date.parse(start),Date.parse(end)):null;
-    const pmAvailabilityReason=str(b.pmAvailabilityReason).trim();
-    if(pmState&&(str(b.pmConfirmedState)!==pmState||pmAvailabilityReason.length<10||pmAvailabilityReason.length>500))throw new HttpError(409,'Confirm the required equipment state is available for the proposed window and record the production coordination reference (10–500 characters).');
+    // PM windows follow verified maintenance intervals; production scheduling is not a prerequisite.
+    // Required machine state and physical safety authorization remain mandatory at execution.
     if (needed > durationHours + 1e-6)
         throw new HttpError(409, `The work needs ${Math.round(needed * 100) / 100} h but the window is ${durationHours} h. Lengthen the window or remove a work order.`);
     if(capacity.blockers.length)throw new HttpError(409,capacity.blockers.slice(0,8).join(' '));
@@ -1304,7 +1298,7 @@ async function windowSave(ctx: OrgContext) {
         scheduledAt: nowIso(),
         capacityWarnings:capacity.warnings,
         manualOffsets:offsets,
-        ...(pmState?{pmAvailabilityConfirmation:{state:pmState,reason:pmAvailabilityReason,at:nowIso(),by:ctx.uid,windowStart:start,windowEnd:end,...(pmAvailability?{availabilityId:pmAvailability.id}:{})}}:{}),
+        ...(pmState?{pmRequiredMachineState:pmState,pmPlanningBasis:'maintenance_schedule'}:{}),
         capacityOverride:capacity.warnings.length?{by:ctx.uid,at:nowIso(),reason:overrideReason,warnings:capacity.warnings}:null,
         updatedAt: nowIso(),
         history: history(ctx, existing?.data || {}, revision === 1 ? 'Window scheduled' : 'Window revised (revision ' + revision + ')', str(b.reason)),
@@ -2196,7 +2190,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         if (terminalTask(wo.data.source,e.status)) throw new HttpError(409, 'Completed task history is immutable.');
         if (action === 'start_task') {
             if(wo.data.source==='preventive_maintenance'){const blocker=await pmSchedulePlanningBlocker(ctx,wo);if(blocker)throw new HttpError(409,blocker);const check=await planChecklist(ctx,wo);if(!check.ready)throw new HttpError(409,'PM planning is no longer fully ready: '+[...check.items.filter(i=>!i.done).map(i=>i.label),...check.problems].slice(0,6).join('; '));}
-            if(pmOccurrence&&object(w.data.pmAvailabilityConfirmation).availabilityId)await confirmedPmInterval(ctx,object(w.data.pmAvailabilityConfirmation).availabilityId,str(wo.data.unitId),str(pmOccurrence.requiredMachineState),Date.parse(str(w.data.start)),Date.parse(str(w.data.end)));
+
             if(pmOccurrence){try{verifyMachineState(str(pmOccurrence.requiredMachineState),str(b.pmActualMachineState),pmException.status==='open');}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Equipment state not verified');}}
             await pmRegistrySafety(ctx,wo,task);
             if(str(task.registryTaskId)){
@@ -2767,7 +2761,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                     if(a<Date.parse(str(w.data.start))||z>Date.parse(str(w.data.end)))throw new HttpError(409,'Actual paper execution falls outside its authorized window; investigate before recording completion.');
                     try{verifyMachineState(str(o.requiredMachineState),str(v.actualMachineState),object(object(d.pmTaskExceptions)[tid]).status==='open');}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Machine state not verified');}
                     if(v.safetyConfirmed!==true)throw new HttpError(409,'Signed safety confirmation is required for each performed check.');
-                    const av=object(w.data.pmAvailabilityConfirmation);if(av.availabilityId)await confirmedPmInterval(ctx,av.availabilityId,str(d.unitId),str(o.requiredMachineState),a,z);
+
                     const minutes=Number(v.minutes),feedback={workPerformed:str(v.reading),followUp:str(v.comments),actualHours:minutes/60,actualMinutes:minutes,pmOutcome:str(v.outcome),paperEvidenceReference:str(entry.data.signedReference)};
                     taskCompletion(task,feedback);
                     next[tid]={taskId:tid,status:str(v.outcome),windowId:w.id,startedAt:str(v.actualStart),startedBy:artisan,performers:[artisan],physicalFinishedAt:str(v.actualEnd),completedAt:str(v.actualEnd),completedBy:artisan,feedback,pmTiming:{actualStartAt:str(v.actualStart),actualEndAt:str(v.actualEnd),actualMinutes:minutes,mode:'paper',recordedAt:at,recordedBy:ctx.uid},reconciled:true,reconciliationMode:'paper_no_resources',reconciledAt:at,reconciledBy:ctx.uid,consumption:[],paperRevision:revision,pmStateChecks:[{requiredState:str(o.requiredMachineState),actualState:str(v.actualMachineState),at:str(v.actualStart),by:artisan,source:'signed_paper',verifiedBy:ctx.uid}]};
@@ -3023,7 +3017,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const current=object(baseTask.pmCommonResourcePlan),count=batches.reduce((n,x)=>n+rows(x.data.occurrences).length,0);
             const same=!!current.hash&&targets.every(({tasks})=>tasks.every(t=>object(t.pmCommonResourcePlan).hash===current.hash));
             const editable=targets.every(({wo,tasks})=>['planning','plan_ready'].includes(str(wo.data.status))&&!object(wo.data.earlyClosureRequest).at&&tasks.every(t=>!object(object(wo.data.taskExecution)[str(t.id)]).startedAt&&!object(object(wo.data.taskExecution)[str(t.id)]).status&&!str(object(wo.data.taskWindows)[str(t.id)])));
-            if(action==='pm_common_plan_read')return {people:(await workGroupResourcePool(ctx.orgId,baseWo)).people.filter(p=>p.inWorkGroup).map(p=>({id:p.id,name:p.name})),code:baseWo.id,taskId:baseTask.id,title:str(baseTask.title),equipmentId:str(baseWo.data.unitId),equipmentName:str(baseWo.data.unitName),machineState:str(first.machineState),minutes,count,roles,editable,configured:same,resources:same?current.resources:null,targets:targets.flatMap(({wo,tasks})=>tasks.map(t=>({code:wo.id,taskId:t.id})))};
+            if(action==='pm_common_plan_read')return {people:(await workGroupResourcePool(ctx.orgId,baseWo)).people.filter(p=>p.inWorkGroup).map(p=>({id:p.id,name:p.name})),code:baseWo.id,taskId:baseTask.id,title:str(baseTask.title),equipmentId:str(baseWo.data.unitId),equipmentName:str(baseWo.data.unitName),machineState:str(first.machineState),frequencyUnit:str(first.frequencyUnit),frequency:Number(first.frequency),minutes,count,roles,editable,configured:same,resources:same?current.resources:null,targets:targets.flatMap(({wo,tasks})=>tasks.map(t=>({code:wo.id,taskId:t.id})))};
             if(!editable)throw new HttpError(409,'Common resource requirements are locked after readiness release, scheduling or execution.');
             const raw=object(b.resources),roleRows=rows(raw.roles),toolRows=rows(raw.tools),spareRows=rows(raw.spares),serviceRows=rows(raw.services);
             if(raw.toolboxSufficient!==true&&raw.toolboxSufficient!==false)throw new HttpError(400,'Confirm whether the toolbox is sufficient.');
@@ -3070,43 +3064,39 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const wo=await order(ctx,b.code),task=tasksOf(wo).find(t=>t.id===str(b.taskId)),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===str(b.taskId));
             if(wo.data.source!=='preventive_maintenance'||!task||!o||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an active assessed PM task.');
             await pmRole(ctx,action==='pm_adopt_proposal'?'allocation':'booking',recordPath(wo));
-            if(action==='pm_auto_book'&&(!rows(wo.data.pmOccurrences).some(x=>x.taskId===task.id&&x.scheduleId===b.scheduleId)||b.productionConfirmed!==true))throw new HttpError(409,'Confirm this schedule and documented production availability.');
+            if(action==='pm_auto_book'&&!rows(wo.data.pmOccurrences).some(x=>(str(x.taskId)||str(x.id))===str(task.id)&&x.scheduleId===b.scheduleId))throw new HttpError(409,'Choose an occurrence of this called schedule.');
             const tid=str(task.id),p=object(object(wo.data.taskPlanning)[tid]),e=object(object(wo.data.taskExecution)[tid]),v=object(object(p.allocation).pmVerification);
             if(action==='pm_auto_book'&&str(object(wo.data.taskWindows)[tid])){const wid=str(object(wo.data.taskWindows)[tid]);const existing=await getDoc(root(ctx)+'/maintenance_windows/'+identifier(wid));if(existing&&['scheduled','authorized','in_progress','completed'].includes(str(existing.data.status))&&rows(existing.data.tasks).some(t=>t.woCode===wo.id&&t.taskId===tid))return {ok:true,windowId:wid,reused:true};throw new HttpError(409,'Existing window assignment needs reconciliation.');}
             if(e.startedAt||e.status||str(object(wo.data.taskWindows)[tid]))throw new HttpError(409,'This task is already scheduled or has execution history.');
             const start=Date.parse(str(action==='pm_auto_book'?v.start:b.start)),end=start+Number(task.hours)*3600000;
             if(start<Date.now()||!Number.isFinite(start)||!Number.isFinite(end)||end<=start)throw new HttpError(409,'Choose a future proposed interval.');
-            let availabilityId=str(b.availabilityId);
-            if(action==='pm_auto_book'){const intervals=await runQuery({from:[{collectionId:'maintenance_pm_production_availability'}],where:fieldEq('equipmentId',str(wo.data.unitId))},root(ctx));const roundedEnd=start+Math.ceil((end-start)/900000)*900000;const match=intervals.find(x=>x.data.status==='confirmed'&&x.data.machineState===o.requiredMachineState&&Date.parse(str(x.data.start))<=start&&Date.parse(str(x.data.end))>=roundedEnd);if(!match)throw new HttpError(409,'No documented production availability for the verified occurrence interval.');availabilityId=match.id;}
-            const a=action==='pm_book_proposal'||action==='pm_auto_book'||availabilityId?await confirmedPmInterval(ctx,availabilityId,str(wo.data.unitId),str(o.requiredMachineState),start,end):null,cycle=await getMaintenanceCycle(ctx);
+            const cycle=await getMaintenanceCycle(ctx);
             if(localDate(new Date(start),cycle.timeZone)<str(o.scheduledStart)||localDate(new Date(end-1),cycle.timeZone)>str(o.scheduledEnd)||str(o.dueAt)&&Date.parse(str(o.dueAt))!==start)throw new HttpError(409,'Proposal falls outside occurrence due boundaries.');
             if(action==='pm_adopt_proposal'){
-                if(b.pmPersonnelVerified!==true||b.competenciesConfirmed!==true||b.toolsReady!==true)throw new HttpError(400,'Verify proposed team, skills and tool availability before adoption.');
+                if(b.pmPersonnelVerified!==true||b.competenciesConfirmed!==true||(task.toolboxSufficient===true&&b.toolsReady!==true))throw new HttpError(400,'Verify proposed team, skills and tool availability before adoption.');
                 if(v.verifiedAt&&b.revise!==true)throw new HttpError(409,'Personnel already verified; choose change allocation to revise.');
                 const result=await resourceAction({...ctx,body:{...b,personnel:texts(b.personnel),pmProposedStart:new Date(start).toISOString(),includeOutsideGroup:false,pmWarningsAcknowledged:false,note:requiredText(b.note,'Allocation evidence',10)}},wo,'allocate');
                 await syncOrderAfter(ctx,wo.id,action);return result;
             }
             if(!['released','scheduled','in_progress'].includes(str(wo.data.status))||str(v.start)!==new Date(start).toISOString()||str(v.end)!==new Date(end).toISOString())throw new HttpError(409,'Confirm full order readiness and verify the same personnel interval before booking.');
-            if(b.productionConfirmed!==true)throw new HttpError(400,'Confirm the documented production interval before booking.');
             const durationHours=Math.ceil((end-start)/900000)/4;
-            if(!a)throw new HttpError(409,'Confirm production availability before booking.');
             if(action==='pm_auto_book'){
                 // Keep compatible occurrences of the same schedule and order together whenever
-                // the actual production interval, verified personnel times and capacity permit it.
-                const day=localDate(new Date(start),cycle.timeZone),members=tasksOf(wo).flatMap(t=>{const id=str(t.id),occ=rows(wo.data.pmOccurrences).find(x=>x.taskId===id&&x.scheduleId===b.scheduleId),execution=object(object(wo.data.taskExecution)[id]),verification=object(object(object(object(wo.data.taskPlanning)[id]).allocation).pmVerification),from=Date.parse(str(verification.start)),to=Date.parse(str(verification.end));if(!occ||occ.requiredMachineState!==o.requiredMachineState||execution.startedAt||execution.status||str(object(wo.data.taskWindows)[id])||!verification.verifiedAt||!Number.isFinite(from)||!Number.isFinite(to)||to<=from||from<Date.now()||localDate(new Date(from),cycle.timeZone)!==day||from<Date.parse(str(a.data.start))||to>Date.parse(str(a.data.end)))return [];return [{id:wo.id+'_'+id,taskId:id,requiredState:str(occ.requiredMachineState),start:str(verification.start),end:str(verification.end)}];});
+                // verified maintenance intervals and personnel capacity permit it.
+                const day=localDate(new Date(start),cycle.timeZone),members=tasksOf(wo).flatMap(t=>{const id=str(t.id),occ=rows(wo.data.pmOccurrences).find(x=>x.taskId===id&&x.scheduleId===b.scheduleId),execution=object(object(wo.data.taskExecution)[id]),verification=object(object(object(object(wo.data.taskPlanning)[id]).allocation).pmVerification),from=Date.parse(str(verification.start)),to=Date.parse(str(verification.end));if(!occ||occ.requiredMachineState!==o.requiredMachineState||execution.startedAt||execution.status||str(object(wo.data.taskWindows)[id])||!verification.verifiedAt||!Number.isFinite(from)||!Number.isFinite(to)||to<=from||from<Date.now()||localDate(new Date(from),cycle.timeZone)!==day)return [];return [{id:wo.id+'_'+id,taskId:id,requiredState:str(occ.requiredMachineState),start:str(verification.start),end:str(verification.end)}];});
                 let groupBody:Obj|null=null;
                 if(members.length>1&&members.length<=30&&members.some(x=>x.taskId===tid))try{
                     const verified=verifiedPlan(members),groupStart=Date.parse(verified.start),groupEnd=groupStart+verified.durationHours*3600000;
-                    if(groupEnd<=Date.parse(str(a.data.end))){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(groupStart)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
-                    const body:Obj={action:'save_window',title:str(wo.data.pmWindowName)+' · '+day,equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:members.map(x=>({woCode:wo.id,taskId:x.taskId})),date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours:verified.durationHours,manualOffsets:verified.offsets,pmAvailabilityId:a.id,pmConfirmedState:verified.requiredState,pmAvailabilityReason:str(a.data.reference)};
+                    if(Number.isFinite(groupEnd)){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(groupStart)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
+                    const body:Obj={action:'save_window',title:str(wo.data.pmWindowName)+' · '+day,equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:members.map(x=>({woCode:wo.id,taskId:x.taskId})),date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours:verified.durationHours,manualOffsets:verified.offsets,pmConfirmedState:verified.requiredState};
                     const preview=await windowSave({...ctx,body:{...body,action:'preview_window'}});if('schedule' in preview&&preview.schedule&&!preview.schedule.conflicts.length&&!preview.capacityWarnings?.length&&Number(preview.neededHours)<=verified.durationHours+1e-6)groupBody=body;}
                 }catch(e){if(!(e instanceof HttpError)&&!(e instanceof Error))throw e;/* combined preview failed: validate the individual interval normally */}
                 if(groupBody)return windowSave({...ctx,body:groupBody});
             }
-            await confirmedPmInterval(ctx,a.id,str(wo.data.unitId),str(o.requiredMachineState),start,start+durationHours*3600000);
+
             const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(start)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
             if(start%60000!==0)throw new HttpError(409,'Align the execution start to a whole minute.');
-            return windowSave({...ctx,body:{action:'save_window',equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:[{woCode:wo.id,taskId:tid}],date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours,manualOffsets:{[wo.id+'_'+tid]:0},pmAvailabilityId:a.id,pmConfirmedState:str(o.requiredMachineState),pmAvailabilityReason:str(a.data.reference)}});
+            return windowSave({...ctx,body:{action:'save_window',equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:[{woCode:wo.id,taskId:tid}],date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours,manualOffsets:{[wo.id+'_'+tid]:0},pmConfirmedState:str(o.requiredMachineState)}});
         }
         const wo = await order(ctx, b.code);
         if(action==='reassess'&&wo.data.source==='preventive_maintenance')throw new HttpError(409,'Catalogue PM scope is locked; use planning risk and resource controls.');

@@ -419,7 +419,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                             </p>
                             {!!preview.capacityWarnings?.length&&<Alert tone='warn'><div className='space-y-1 text-xs'>{preview.capacityWarnings.map((w:string)=><p key={w}>{w}</p>)}</div></Alert>}
                             {!!preview.schedule?.conflicts?.length&&<Alert tone='error'><div className='space-y-1 text-xs'>{preview.schedule.conflicts.map((w:string)=><p key={w}>{w}</p>)}</div></Alert>}
-                            {preview.pmRequiredState&&<div className="space-y-2 rounded-lg border border-line p-3"><p className="font-semibold text-sm">Production coordination</p><p className="text-sm">Required machine state: {preview.pmRequiredState==='run'?'Running':'Non-running'}. Confirm availability with production before scheduling; this is not a safety or isolation authorization.</p><label className="flex gap-2 text-sm"><input type="checkbox" checked={draft.pmConfirmedState===preview.pmRequiredState} onChange={e=>patch({pmConfirmedState:e.target.checked?preview.pmRequiredState:''})}/> Confirm the equipment is available in the required state for this window</label><MntField label="Production coordination reference / reason" value={draft.pmAvailabilityReason||''} multiline onChange={v=>patch({pmAvailabilityReason:v})}/></div>}
+                            
                             {!!preview.capacityWarnings?.length&&<MntField label="Capacity warning acknowledgement *" value={draft.capacityOverrideReason||''} multiline onChange={v=>patch({capacityOverrideReason:v})}/>}
                             <div className='flex flex-wrap gap-2 text-xs'><span>Automatically levelled plan · move earliest starts as needed.</span><button type='button' className='text-teal-500 underline' onClick={()=>patch({manualOffsets:{}})}>Reset offsets</button></div>
                             <Gantt schedule={preview.schedule} start={preview.start} onMove={(id,offset)=>patch({manualOffsets:{...draft.manualOffsets,[id]:Math.round(offset*4)/4}})} />
@@ -430,7 +430,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                     <div className="flex gap-2">
                         <Button
                             busy={busy}
-                            disabled={!valid || !preview || needed > draft.durationHours || (preview.schedule?.conflicts?.length ?? 0) > 0 || (!!draft.windowId && draft.reason.trim().length < 10)|| (!!preview.capacityWarnings?.length&&(draft.capacityOverrideReason||'').trim().length<10)|| (!!preview.pmRequiredState&&(draft.pmConfirmedState!==preview.pmRequiredState||(draft.pmAvailabilityReason||'').trim().length<10))}
+                            disabled={!valid || !preview || needed > draft.durationHours || (preview.schedule?.conflicts?.length ?? 0) > 0 || (!!draft.windowId && draft.reason.trim().length < 10)|| (!!preview.capacityWarnings?.length&&(draft.capacityOverrideReason||'').trim().length<10)}
                             onClick={() => action('save_window', draft)}
                         >
                             {draft.windowId ? 'Save changes' : 'Schedule window'}
