@@ -317,7 +317,7 @@ export const preventiveMaintenanceRoutes={
  return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
  admin(ctx);const firstDay=Number(b.firstDay),maturityDays=Number(b.maturityDays),calling=str(b.calling),consolidation=str(b.consolidation)||current.consolidation,deduplicate=b.deduplicate===undefined?current.deduplicate:b.deduplicate===true,sharedExecutionPriority=str(b.sharedExecutionPriority)||current.sharedExecutionPriority;
  check(()=>{weeklyWindow(current.today,firstDay,maturityDays,'');if(!['manual','automatic'].includes(calling))throw Error('Choose calling method');if(!['separate','compatible','activity','frequency'].includes(consolidation))throw Error('Choose a valid consolidation rule');if(!['stable','longer_first','shorter_first'].includes(sharedExecutionPriority))throw Error('Choose shared execution precedence');});
- const bundlePeriods=check(()=>pmBundlePolicy(b.bundlePeriods===undefined?current.bundlePeriods:b.bundlePeriods));
+ let bundlePeriods=current.bundlePeriods;check(()=>{bundlePeriods=pmBundlePolicy(b.bundlePeriods===undefined?current.bundlePeriods:b.bundlePeriods);});
  const old=await getDoc(settings(ctx));if(Number(b.version)!==(Number(old?.data.version)||0))throw new HttpError(409,'Setup changed. Reload.');
  if(firstDay!==current.firstDay&&((await listDocs(root(ctx)+'/maintenance_pm_batches')).some(d=>str(d.data.weekEnd)>=current.today)||(await listDocs(root(ctx)+'/maintenance_pm_rota')).some(d=>d.data.status==='published'&&addDays(str(d.data.week),6)>=current.today)))throw new HttpError(409,'First day cannot change while staged PM batches or published current/future rotas exist.');
  await assertCallingMode(ctx,calling);await pmAuthorize(ctx,'setup',[]);
