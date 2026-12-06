@@ -2748,8 +2748,9 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 .map((i) => ({ id: i.id, ...i.data })),
         };
     }
-    // Serializes the read/validate/write sequence across task, window and closure mutations.
-    return withLock(ctx.orgId, 'maintenance_operations', async () => {
+    // Read-only PM previews must not compete with each other for the organization mutation lock.
+    // Every write still reloads current records and uses the existing lock and commit preconditions.
+    const runOperation = async () => {
         ctx.workGroupPolicy=await loadWorkGroupPolicy(ctx.orgId,ctx.me);
         if(action==='pm_paper_reconcile'){
             const wo=await order(ctx,b.code),d=wo.data,paper=object(d.pmPaper);
@@ -3196,7 +3197,9 @@ export async function maintenanceOperations(ctx: OrgContext) {
         else if (['lock_schedule', 'review_risk', 'submit_cost', 'confirm_readiness'].includes(action))result=await planningAction(ctx, wo, action);
         else result=await executeMaintenanceAction(ctx, wo, action);
         await syncOrderAfter(ctx,wo.id,action);return result;
-    });
+    };
+    if(['pm_common_plan_read','pm_reference_safety_setup','pm_planning_risk_setup'].includes(action))return runOperation();
+    return withLock(ctx.orgId,'maintenance_operations',runOperation);
 }
 export const maintenanceOperationRoutes = {
     // prettier-ignore
