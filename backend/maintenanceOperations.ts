@@ -104,15 +104,18 @@ async function pmReferenceSafety(ctx:OrgContext,wo:Doc,task:Obj){
  const mandatory=mode==='execute'&&requiredState==='non_run';
  const outcome=mandatory||verdict.code==='AC03'?'Full LOTO':verdict.code==='AC02'?'Short Intervention':verdict.code==='AC01'?'No additional intervention':'Specialist Safety review required';
  let reason='';if(!verdict.complete)reason='The called catalogue revision has no complete decision-tree answers.';else if(!['check','execute'].includes(mode)||!['run','non_run'].includes(requiredState))reason='Verify the called task classification and machine state.';else if(!['AC01','AC02','AC03'].includes(verdict.code))reason='This decision-tree outcome requires specialist Safety review; it cannot be reduced to a routine PM control.';else if(requiredState==='run'&&outcome!=='No additional intervention')reason='The called running state conflicts with the required intervention.';
- let snapshot:Awaited<ReturnType<typeof equipmentTaskSafetySnapshot>>|null=null;
- if(!reason){const choices=(await pmRegistryChoices(ctx,wo,task)).filter(r=>r.complete),chosen=choices.find(r=>r.id===task.registryTaskId)|| (choices.length===1?choices[0]:undefined);
-  if(!chosen)reason=choices.length?'More than one matching equipment Safety definition; resolve the ambiguity in Safety.':'No completed equipment Safety reference for this catalogue revision. Configure the applicable controls in Safety; no repeat assessment is required in PM.';
+ let snapshot:Awaited<ReturnType<typeof equipmentTaskSafetySnapshot>>|null=null;let masterOnly=false;
+ if(!reason){const allChoices=await pmRegistryChoices(ctx,wo,task),choices=allChoices.filter(r=>r.complete),chosen=choices.find(r=>r.id===task.registryTaskId)|| (choices.length===1?choices[0]:undefined);
+  if(!allChoices.length&&verdict.code==='AC01'&&outcome==='No additional intervention'&&!texts(task.permitCodes).length&&!rows(task.risk).length&&task.lotoRequired!==true&&!str(task.registryTaskId)){masterOnly=true;}
+  else if(!chosen)reason=choices.length?'More than one matching equipment Safety definition; resolve the ambiguity in Safety.':'No completed equipment Safety reference for this catalogue revision. Configure the applicable controls in Safety; no repeat assessment is required in PM.';
   else try{const candidate=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),{...task,registryTaskId:chosen.id,registryVersion:chosen.version});const primary=candidate.classCodes[0];if(primary!==(outcome==='Full LOTO'?'AC03':outcome==='Short Intervention'?'AC02':'AC01')||requiredState==='run'&&(candidate.isolationCodes.length||primary!=='AC01'))throw new Error('Equipment Safety decision differs from the required PM intervention. Resolve in Safety before release.');snapshot=candidate;}catch(e){reason=e instanceof Error?e.message:'Equipment Safety reference not ready.';}
  }
- return {outcome,verdict,requiredState,reason,snapshot};
+ return {outcome,verdict,requiredState,reason,snapshot,masterOnly};
 }
 async function pmRegistrySafety(ctx:OrgContext,wo:Doc,task:Obj){
  if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue')return;
+ if(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(task.id)]).status))return;
+ if(str(task.pmSafetyReviewedAt)&&task.pmMasterSafetyReference){const r=await pmReferenceSafety(ctx,wo,task);if(!r.masterOnly||hash({verdict:r.verdict,state:r.requiredState,ref:task.catalogueReference})!==task.pmMasterSafetyReference)throw new HttpError(409,'Master safety reference or equipment conditions changed. Reconfirm in planning.');return;}
  if(!str(task.pmSafetyReviewedAt)||!str(task.registryTaskId))throw new HttpError(409,'Complete equipment-specific PM safety review in planning before release or execution.');
  const snapshot=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),task);
  if(hash(snapshot)!==hash(task.registrySafety))throw new HttpError(409,'Equipment Safety definition or control program changed. Return to planning and reconfirm the current record.');
@@ -563,7 +566,7 @@ async function pmSchedulePlanningBlocker(ctx:OrgContext,wo:Doc):Promise<string>{
   if(stageApprovalPending(d,'after_readiness')||stageApprovalPending(d,'before_execution'))return 'A required work order approval is pending.';
   for(const t of pending){
    const tid=str(t.id),a=object(object(object(d.taskPlanning)[tid]).allocation),e=object(object(d.taskExecution)[tid]);
-   if(!t.pmSafetyReviewedAt||!t.registryTaskId||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
+   if(!t.pmSafetyReviewedAt||(!t.registryTaskId&&!t.pmMasterSafetyReference)||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
    if(object(object(d.pmTaskExceptions)[tid]).status==='open')return 'Resolve open equipment-state exceptions.';
    const wid=str(e.windowId)||str(object(d.taskWindows)[tid]);if(!wid)return 'All called occurrences must be assigned to Maintenance Windows.';
    if(!windows.has(wid))windows.set(wid,await getDoc(base+'/maintenance_windows/'+identifier(wid)));
@@ -612,7 +615,7 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
         const note = requiredText(b.note, 'Risk review notes', 10, 1000);
         const tasks = tasksOf(wo);
         for(const task of tasks)await pmRegistrySafety(ctx,wo,task);
-        if (!tasks.every((t) => rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
+        if (!tasks.every((t) => (wo.data.source==='preventive_maintenance'&&(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)||!!t.pmMasterSafetyReference))||rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
         await saveWo(ctx, wo, { riskReview: { version: Number(wo.data.assessmentTasksVersion) || 0, at: nowIso(), by: ctx.uid, name: name(ctx), note,
             hazards: tasks.reduce((n, t) => n + rows(t.risk).length, 0), permits: [...new Set(tasks.flatMap((t) => texts(t.permitCodes)))] } }, 'plan.risk_reviewed', note);
         return { ok: true };
@@ -2994,9 +2997,10 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const task=tasksOf(wo).find(t=>t.id===str(b.taskId));if(!task)throw new HttpError(404,'Task not found.');
             if(action==='pm_reference_safety_setup'||action==='pm_reference_safety_confirm'){
                 const reference=await pmReferenceSafety(ctx,wo,task);
-                if(action==='pm_reference_safety_setup')return {outcome:reference.outcome,decision:reference.verdict,requiredState:reference.requiredState,reason:reference.reason,ready:!!reference.snapshot,version:Number(d.assessmentTasksVersion)};
+                if(action==='pm_reference_safety_setup')return {outcome:reference.outcome,decision:reference.verdict,requiredState:reference.requiredState,reason:reference.reason,ready:!!reference.snapshot||reference.masterOnly,version:Number(d.assessmentTasksVersion)};
                 if(Number(b.version)!==Number(d.assessmentTasksVersion)||b.safetyConfirmed!==true)throw new HttpError(409,'Reload and confirm the current safety reference.');
                 if(object(d.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before revising safety controls.');
+                if(reference.masterOnly){const at=nowIso(),version=Number(d.assessmentTasksVersion)+1;await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,pmMasterSafetyReference:hash({verdict:reference.verdict,state:reference.requiredState,ref:t.catalogueReference}),pmReferenceSafetyOutcome:reference.outcome,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid,lotoRequired:false,liveEquipment:reference.requiredState==='run',isolation:'Verify unchanged routine scope, no credible exposure, and normal safe working conditions before starting.'}:t),assessmentTasksVersion:version,riskReview:null,readiness:null},'pm.master_safety_confirmed',reference.outcome);return {ok:true};}
                 if(!reference.snapshot)throw new HttpError(409,reference.reason);
                 const snapshot=reference.snapshot,at=nowIso(),version=Number(d.assessmentTasksVersion)+1;
                 const retained=rows(task.risk).filter(r=>r.registryInherited!==true);
@@ -3055,9 +3059,10 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const peopleFor=async(wo:Doc)=>{const group=groupAt(ctx.workGroupPolicy,recordPath(wo)),allowed=roleContexts.find(c=>c.id===wo.id)?.roles||[],key=JSON.stringify([group?.id||wo.id,allowed.map(r=>r.code)]);const cached=peopleCache.get(key);if(cached)return cached;const pending=workGroupResourcePool(ctx.orgId,wo).then(pool=>pool.people.filter(p=>p.inWorkGroup).map(p=>({id:p.id,name:p.name,roles:allowed.filter(r=>(pmPolicy.standardTitles||[]).some(title=>p.genericTitles.includes(title)&&(group?.members[title]||[]).some(m=>m.uid===p.id&&m.positionCode===r.code)&&(ctx.workGroupPolicy?.config.roleAlignment[title]||[]).includes(r.code))).map(r=>r.code)})).filter(p=>p.roles.length));peopleCache.set(key,pending);return pending;};
             const eligibility:Record<string,{id:string;roles:string[];match:number;operator:boolean}[]>={};
             if(action!=='pm_common_plan_save'){const {timeZone}=await getMaintenanceCycle(ctx),capacity=await capacityContext(ctx,week);for(const {wo,tasks} of targets){const people=await peopleFor(wo);for(const task of tasks){const tid=str(task.id),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===tid&&x.scheduleId===scheduleId);if(!o)continue;const exact=str(o.dueAt)?Date.parse(str(o.dueAt)):undefined,from=exact!==undefined&&Number.isFinite(exact)?localDate(new Date(exact),timeZone):str(o.scheduledStart),through=exact!==undefined&&Number.isFinite(exact)?localDate(new Date(exact+Number(task.hours)*3600000-1),timeZone):str(o.scheduledEnd),discipline=str(task.disciplineCode)||str(wo.data.disciplineCode),group=groupAt(ctx.workGroupPolicy,recordPath(wo));eligibility[wo.id+'_'+tid]=people.filter(p=>pmRotaAllows(capacity.adjustments,p.id,from,through,timeZone,exact,Number(task.hours))&&!capacity.approvedLeave.some(l=>l.uid===p.id&&(exact!==undefined?l.start<=through&&l.end>=from:l.start<=from&&l.end>=through))).map(p=>({id:p.id,match:skillMatch(texts(task.skillCodes),capacity.artisans.find(a=>a.id===p.id)?.skills||[]).match,operator:(group?.members.Operator||[]).some(m=>m.uid===p.id&&(ctx.workGroupPolicy?.config.roleAlignment.Operator||[]).includes(m.positionCode)),roles:p.roles.filter(code=>pmPositionAllowed(pmPolicy,code,discipline)&&pmTitlesForDiscipline(pmPolicy,discipline).some(title=>(group?.members[title]||[]).some(m=>m.uid===p.id&&m.positionCode===code)&&(ctx.workGroupPolicy?.config.roleAlignment[title]||[]).includes(code)))})).filter(p=>p.roles.length);}}}
-            const current=object(baseTask.pmCommonResourcePlan),count=batches.reduce((n,x)=>n+rows(x.data.occurrences).length,0);
-            const same=!!current.hash&&targets.every(({tasks})=>tasks.every(t=>object(t.pmCommonResourcePlan).hash===current.hash));
-            const editable=targets.every(({wo,tasks})=>['planning','plan_ready'].includes(str(wo.data.status))&&!object(wo.data.earlyClosureRequest).at&&tasks.every(t=>!object(object(wo.data.taskExecution)[str(t.id)]).startedAt&&!object(object(wo.data.taskExecution)[str(t.id)]).status&&!str(object(wo.data.taskWindows)[str(t.id)])));
+            const activeTargets=targets.map(({wo,tasks})=>({wo,tasks:tasks.filter(t=>!terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status))})).filter(x=>x.tasks.length);
+            const current=object((activeTargets[0]?.tasks[0]||baseTask).pmCommonResourcePlan),count=batches.reduce((n,x)=>n+rows(x.data.occurrences).length,0);
+            const same=!!current.hash&&activeTargets.every(({tasks})=>tasks.every(t=>object(t.pmCommonResourcePlan).hash===current.hash));
+            const editable=activeTargets.length>0&&activeTargets.every(({wo,tasks})=>['planning','plan_ready'].includes(str(wo.data.status))&&!object(wo.data.earlyClosureRequest).at&&tasks.every(t=>!object(object(wo.data.taskExecution)[str(t.id)]).startedAt&&!object(object(wo.data.taskExecution)[str(t.id)]).status&&!str(object(wo.data.taskWindows)[str(t.id)])));
             if(action==='pm_common_plan_read'){
                 const metadataKeys=['maintenanceTypes','disciplines','activities','pmActivities','amActivities','riskLevels'];
                 const [structure,...metadata]=await Promise.all([listDocs(root(ctx)+'/structure'),...metadataKeys.map(key=>getDoc('module_workspaces/MNT/metadata/'+key))]);
@@ -3092,7 +3097,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const fingerprint=hash(resources);
             if(same&&current.hash===fingerprint)return {ok:true,count,reused:true};
             const writes:Write[]=[];
-            for(const {wo,tasks} of targets){
+            for(const {wo,tasks} of activeTargets){
                 if(object(wo.data.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before editing common resources.');
                 const roleSet=new Set((roleContexts.find(c=>c.id===wo.id)?.roles||[]).map(r=>r.code));if(internalRoleRequirements.some(r=>!roleSet.has(r.roleCode)))throw new HttpError(409,'Required role is not available in every linked work group.');
                 const planning=object(wo.data.taskPlanning),nextPlanning={...planning},selected=new Set(tasks.map(t=>str(t.id)));
@@ -3103,6 +3108,24 @@ export async function maintenanceOperations(ctx: OrgContext) {
             }
             await commit(writes);await event(ctx,'pm.common_resources_saved',baseWo.id,scheduleId+' · '+count+' occurrences');
             return {ok:true,count};
+        }
+        if(action==='pm_close_overdue_unissued'){
+            const wo=await order(ctx,b.code),d=wo.data,tid=identifier(b.taskId),task=tasksOf(wo).find(t=>t.id===tid),occ=rows(d.pmOccurrences).filter(o=>(str(o.taskId)||str(o.id))===tid);
+            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            if(d.source!=='preventive_maintenance'||!task||!occ.length||!occ.some(o=>o.scheduleId===b.scheduleId))throw new HttpError(400,'Select a called PM occurrence.');
+            const executions=object(d.taskExecution),e=object(executions[tid]);
+            if(terminalTask(d.source,e.status))return {ok:true,reused:true};
+            if(!['planning','plan_ready'].includes(str(d.status))||e.status||e.startedAt||str(object(d.taskWindows)[tid])||str(d.windowId)||object(d.pmPaper).issuedAt||Number(object(d.pmPaper).confirmedCopies)>0||object(d.earlyClosureRequest).at||b.noWorkConfirmed!==true)throw new HttpError(409,'Only confirmed unissued, unprinted and unstarted planning tasks can be closed here.');
+            const {timeZone}=await getMaintenanceCycle(ctx),today=localDate(new Date(),timeZone);
+            if(!occ.every(o=>str(o.dueAt)?Number.isFinite(Date.parse(str(o.dueAt)))&&Date.parse(str(o.dueAt))+Number(task.hours)*3600000<=Date.now():!!str(o.scheduledEnd)&&str(o.scheduledEnd)<today))throw new HttpError(409,'Occurrence interval has not elapsed.');
+            return withLock(ctx.orgId,'maintenance_po_commitment',()=>withLock(ctx.orgId,'inventory_movements',async()=>{
+                const [issues,times,reservations,links,windows,check]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/maintenance_time_bookings'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/maintenance_windows'),earlyClosureCommitments(ctx,wo,tid)]);
+                const applies=(x:Obj)=>!str(x.taskId)||x.taskId===tid;
+                if(issues.some(x=>x.data.workOrderId===wo.id&&applies(x.data))||times.some(x=>x.data.woCode===wo.id&&applies(x.data))||reservations.some(x=>x.data.workOrderId===wo.id&&applies(x.data)&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||links.some(x=>x.data.woCode===wo.id&&applies(x.data)&&x.data.status==='active')||windows.some(x=>rows(x.data.tasks).some(t=>t.woCode===wo.id&&t.taskId===tid))||check.blocked.length||check.uncommitted.length||check.unownedIds.length||check.missingPoIds.length||Object.entries(object(object(d.taskPlanning)[tid])).some(([k,v])=>k!=='allocation'&&Object.keys(object(v)).length)||Object.keys(object(object(d.serviceReports)[tid])).length||e.feedback||e.physicalFinishedAt)throw new HttpError(409,'Existing issue, booking, purchase or execution evidence needs reconciliation; zero-hour closure blocked.');
+                const at=nowIso(),reason='Overdue — not printed / not issued; no work performed',next={...executions,[tid]:{status:'not_executed',feedback:{actualHours:0,actualMinutes:0,workPerformed:'No work performed',followUp:reason},outcomeReason:reason,outcomeAt:at,outcomeBy:ctx.uid,reconciled:true,reconciliationMode:'no_resources_or_work',consumption:[],issueStatus:'not_printed'}};
+                const complete=tasksOf(wo).every(t=>terminalTask(d.source,object(next[str(t.id)]).status)),planning={...object(d.taskPlanning)},named={...object(d.pmNamedAssignments)};delete planning[tid];delete named[tid];
+                await saveWo(ctx,wo,{taskExecution:next,taskPlanning:planning,pmNamedAssignments:named,...(complete?{status:'completed',completedAt:at,completedBy:ctx.uid}:{}),riskReview:null,readiness:null},'pm.overdue_unissued_closed',tid+' · '+reason);return {ok:true};
+            }));
         }
         if(action==='pm_finalize_plan'){
             let wo=await order(ctx,b.code);if(wo.data.source!=='preventive_maintenance'||!rows(wo.data.pmOccurrences).some(o=>o.scheduleId===b.scheduleId))throw new HttpError(409,'Choose a work order belonging to this PM schedule.');
