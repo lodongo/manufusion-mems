@@ -1,4 +1,5 @@
-import {str,isObj,listDocs,HttpError,type Doc,type Obj} from './core';
+import {str,isObj,listDocs,getDoc,writeDoc,HttpError,type Doc,type Obj} from './core';
+import {createHash,randomUUID} from 'node:crypto';
 import {type OrgContext} from './guards';
 import {canAt,scopeOf} from './access';
 import {capacityContext,personnelRecommendations} from './maintenanceCapacity';
@@ -12,7 +13,8 @@ import {candidateSlots,rankDemands,type Demand,type Availability} from './mainte
 const arr=(x:unknown)=>Array.isArray(x)?x.filter(isObj):[];
 const obj=(x:unknown)=>isObj(x)?x:{};
 const texts=(x:unknown)=>Array.isArray(x)?x.map(str).filter(Boolean):[];
-export async function proposePmWeek(ctx:OrgContext,week:string,zone:string){
+const objectResult=(x:unknown)=>isObj(x)?x:{};
+export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessionId='',page=0){
  const root='organizations/'+ctx.orgId,scope=await scopeOf(ctx),start=midnight(week,zone),end=midnight(addDays(week,7),zone),now=Date.now(),deadline=now+18000;
  const [orders,windows,raw,policy]=await Promise.all([listDocs(root+'/work_orders'),listDocs(root+'/maintenance_windows'),listDocs(root+'/maintenance_pm_production_availability'),pmPersonnelPolicy(ctx.orgId)]);
  const intervals:Availability[]=raw.filter(d=>d.data.status==='confirmed'&&d.data.week===week&&canAt(ctx,'MNT.view',texts(d.data.path),scope)).map(d=>({id:d.id,equipmentId:str(d.data.equipmentId),state:str(d.data.machineState),start:Date.parse(str(d.data.start)),end:Date.parse(str(d.data.end)),reference:str(d.data.reference)})).filter(x=>Number.isFinite(x.start)&&x.end>x.start);
@@ -30,14 +32,34 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string){
   }
  }
  demands.sort((a,b)=>Number(!!b.verified.verifiedAt)-Number(!!a.verified.verifiedAt)||rankDemands(a,b));
- const cache=new Map<string,Awaited<ReturnType<typeof capacityContext>>>(),provisional:PersonBooking[]=[],rows:Obj[]=[];let checked=0;
- for(const d of demands){
+ const fingerprint=createHash('sha256').update(JSON.stringify([week,zone,demands.map(d=>[d.id,d.wo.updateTime]),windows.map(w=>[w.id,w.updateTime]).sort(),raw.map(w=>[w.id,w.updateTime]).sort(),policy])).digest('hex');
+ if(!Number.isInteger(page)||page<0||page>10000||sessionId&&!/^[0-9a-f-]{36}$/.test(sessionId)||!sessionId&&page!==0)throw new HttpError(400,'Invalid planning continuation');
+ const id=sessionId||randomUUID(),path=root+'/maintenance_pm_proposal_sessions/'+id;
+ let session=await getDoc(path);
+ if(!sessionId){if(!await writeDoc(path,{owner:ctx.uid,week,zone,fingerprint,startedAt:now},{exists:false}))throw new HttpError(409,'Could not create planning session');session=await getDoc(path);}
+ if(!session||session.data.owner!==ctx.uid||session.data.week!==week||session.data.zone!==zone)throw new HttpError(403,'Planning session unavailable');
+ if(session.data.fingerprint!==fingerprint||now-Number(session.data.startedAt)>7200000)throw new HttpError(409,'Planning inputs changed or session expired. Generate fresh proposals.');
+ const planningNow=Number(session.data.startedAt),previous=(await listDocs(path+'/pages')).sort((a,b)=>Number(a.id)-Number(b.id));
+ const replay=previous.find(x=>Number(x.id)===page);if(replay)return replay.data.result;
+ if(previous.length!==page||previous.some((x,i)=>Number(x.id)!==i))throw new HttpError(409,'Continue the current planning page or generate fresh proposals.');
+ const last=previous[page-1]?.data;if(last?.complete===true)throw new HttpError(409,'Planning session complete. Generate fresh proposals if needed.');
+ const cache=new Map<string,Awaited<ReturnType<typeof capacityContext>>>(),provisional:PersonBooking[]=[],rows:Obj[]=[];
+ for(const old of previous)for(const row of arr(objectResult(old.data.result).rows))if(row.status==='proposed'){
+  const demand=demands.find(d=>d.id===row.id),start=Date.parse(str(row.start)),end=Date.parse(str(row.end));if(!demand||!Number.isFinite(start)||!Number.isFinite(end))throw new HttpError(409,'Previous proposal changed. Generate fresh proposals.');
+  for(const person of arr(row.personnel))provisional.push({uid:str(person.id),start,end,woCode:demand.wo.id,taskId:str(demand.task.id),final:false,windowId:''});
+  occupied.push({equipmentId:demand.equipmentId,start,end});
+ }
+ let cursor=Number(last?.nextCursor)||0,slotCursor=Number(last?.nextSlot)||0,checked=0;
+ for(;cursor<demands.length&&checked<20&&Date.now()<deadline;cursor++,slotCursor=0){
+  const d=demands[cursor];
   const base={id:d.id,code:d.wo.id,taskId:str(d.task.id),title:d.title,equipmentName:d.equipmentName,machineState:d.state,ready:d.ready,estimatedHours:Number(d.task.hours)};
-  if(checked>=60||Date.now()>deadline){rows.push({...base,status:'unresolved',reason:'Proposal batch limit reached. Narrow the planning scope or review manually.'});continue;}checked++;
+  checked++;
   const verified=!!d.verified.verifiedAt,verifiedStart=Date.parse(str(d.verified.start)),verifiedIds=texts(d.verified.personnel);
-  const documented=candidateSlots(verified?{...d,dueAt:verifiedStart}:d,intervals,occupied,now,120),fallback=verified?[]:personnelSlots(d,now,zone,(day)=>midnight(day,zone),addDays).filter(s=>!occupied.some(x=>x.equipmentId===d.equipmentId&&x.start<s.end&&x.end>s.start));const slots=[...documented,...fallback.filter(s=>!documented.some(x=>x.start===s.start))];let found=false;
-  for(const slot of slots){
-   if(Date.now()>deadline)break;
+  const documented=candidateSlots(verified?{...d,dueAt:verifiedStart}:d,intervals,occupied,planningNow,120),fallback=verified?[]:personnelSlots(d,planningNow,zone,(day)=>midnight(day,zone),addDays).filter(s=>!occupied.some(x=>x.equipmentId===d.equipmentId&&x.start<s.end&&x.end>s.start));const slots=[...documented,...fallback.filter(s=>!documented.some(x=>x.start===s.start))];let found=false;
+  let paused=false;
+  for(;slotCursor<slots.length;slotCursor++){
+   if(Date.now()>deadline){paused=true;break;}
+   const slot=slots[slotCursor];
    const day=inZoneDay(slot.start,zone);let c=cache.get(day);if(!c){c=await capacityContext(ctx,day);cache.set(day,c);}
    const prior=unwindowedPmBookings(orders,c.bookings);
    const r=await personnelRecommendations(ctx,d.wo,d.task,slot.start,slot.end,false,{c,policy,week,strictTarget:true,provisional:[...prior,...provisional]});
@@ -46,9 +68,12 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string){
    occupied.push({equipmentId:d.equipmentId,start:slot.start,end:slot.end});
    rows.push({...base,status:'proposed',start:new Date(slot.start).toISOString(),end:new Date(slot.end).toISOString(),personnel:ids.map(id=>({id,name:r.people.find(p=>p.id===id)?.name||id})),candidates:r.people.filter(p=>p.available===true&&p.roleEligible&&!p.conflict&&p.remainingTargetHours!==null&&p.remainingTargetHours+1e-6>=d.duration/3600000).map(p=>({id:p.id,name:p.name,match:p.match,remainingHours:p.remainingTargetHours})),availabilityId:slot.availabilityId,reference:slot.reference,verified,reason:slot.availabilityId?'Confirm the proposed team and interval. Readiness and booking remain separate.':'Personnel-only proposal. Confirm production availability before booking.'});found=true;break;
   }
+  if(paused)break;
   if(!found)rows.push({...base,status:'unresolved',reason:!slots.length?'No remaining eligible interval within the occurrence boundaries':'No qualified available team within capacity target in the bounded slot search.'});
  }
- return {week,timeZone:zone,rows,eligible:demands.length,proposed:rows.filter(r=>r.status==='proposed').length,unresolved:rows.filter(r=>r.status==='unresolved').length,checked};
+ const complete=cursor>=demands.length,result={week,timeZone:zone,rows,eligible:demands.length,proposed:rows.filter(r=>r.status==='proposed').length,unresolved:rows.filter(r=>r.status==='unresolved').length,checked:cursor,sessionId:id,nextPage:page+1,complete};
+ const pagePath=path+'/pages/'+String(page);if(!await writeDoc(pagePath,{result,nextCursor:cursor,nextSlot:slotCursor,complete},{exists:false})){const saved=await getDoc(pagePath);if(saved)return saved.data.result;throw new HttpError(409,'Planning checkpoint could not be saved; retry the same page.');}
+ return result;
 }
 
 /** Scoped weekly workload and leave conflicts; no HR notes or leave type are returned. */
