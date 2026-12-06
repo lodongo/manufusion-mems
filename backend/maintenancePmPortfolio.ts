@@ -4,7 +4,7 @@ import {type OrgContext} from './guards';
 import {canAt,scopeOf} from './access';
 import {capacityContext,personnelRecommendations} from './maintenanceCapacity';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
-import {unwindowedPmBookings,rolesCovered,type PersonBooking} from './maintenancePmPersonnelCore';
+import {unwindowedPmBookings,rolesCovered,suggestTeam,type PersonBooking} from './maintenancePmPersonnelCore';
 import {midnight} from './maintenanceAnalyticsCalendar';
 import {availability,ruleAt,inZoneDay} from './maintenanceCapacityCore';
 import {planningLeaveConflicts,personnelSlots} from './maintenancePmPortfolioCore';
@@ -14,7 +14,7 @@ const arr=(x:unknown)=>Array.isArray(x)?x.filter(isObj):[];
 const obj=(x:unknown)=>isObj(x)?x:{};
 const texts=(x:unknown)=>Array.isArray(x)?x.map(str).filter(Boolean):[];
 const objectResult=(x:unknown)=>isObj(x)?x:{};
-export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessionId='',page=0,scheduleId=''){
+export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessionId='',page=0,scheduleId='',personnelPool:string[]=[]){
  const root='organizations/'+ctx.orgId,scope=await scopeOf(ctx),start=midnight(week,zone),end=midnight(addDays(week,7),zone),now=Date.now(),deadline=now+18000;
  const [orders,windows,raw,policy]=await Promise.all([listDocs(root+'/work_orders'),listDocs(root+'/maintenance_windows'),listDocs(root+'/maintenance_pm_production_availability'),pmPersonnelPolicy(ctx.orgId)]);
  const intervals:Availability[]=raw.filter(d=>d.data.status==='confirmed'&&d.data.week===week&&canAt(ctx,'MNT.view',texts(d.data.path),scope)).map(d=>({id:d.id,equipmentId:str(d.data.equipmentId),state:str(d.data.machineState),start:Date.parse(str(d.data.start)),end:Date.parse(str(d.data.end)),reference:str(d.data.reference)})).filter(x=>Number.isFinite(x.start)&&x.end>x.start);
@@ -32,7 +32,7 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessi
   }
  }
  demands.sort((a,b)=>Number(!!b.verified.verifiedAt)-Number(!!a.verified.verifiedAt)||rankDemands(a,b));
- const fingerprint=createHash('sha256').update(JSON.stringify([week,zone,scheduleId,demands.map(d=>[d.id,d.wo.updateTime]),windows.map(w=>[w.id,w.updateTime]).sort(),raw.map(w=>[w.id,w.updateTime]).sort(),policy])).digest('hex');
+ const fingerprint=createHash('sha256').update(JSON.stringify([week,zone,scheduleId,personnelPool,demands.map(d=>[d.id,d.wo.updateTime]),windows.map(w=>[w.id,w.updateTime]).sort(),raw.map(w=>[w.id,w.updateTime]).sort(),policy])).digest('hex');
  if(!Number.isInteger(page)||page<0||page>10000||sessionId&&!/^[0-9a-f-]{36}$/.test(sessionId)||!sessionId&&page!==0)throw new HttpError(400,'Invalid planning continuation');
  const id=sessionId||randomUUID(),path=root+'/maintenance_pm_proposal_sessions/'+id;
  let session=await getDoc(path);
@@ -63,7 +63,7 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessi
    const day=inZoneDay(slot.start,zone);let c=cache.get(day);if(!c){c=await capacityContext(ctx,day);cache.set(day,c);}
    const prior=unwindowedPmBookings(orders,c.bookings);
    const r=await personnelRecommendations(ctx,d.wo,d.task,slot.start,slot.end,false,{c,policy,week,strictTarget:true,provisional:[...prior,...provisional]});
-   const ids=verified?verifiedIds:r.team?.ids||[];if(!ids.length||ids.length<r.requiredPeople||!rolesCovered(r.people.filter(p=>ids.includes(p.id)),r.requiredRoles)||r.requiredSkills.some(k=>!r.people.some(p=>ids.includes(p.id)&&!p.missing.includes(k)))||ids.some(id=>{const p=r.people.find(p=>p.id===id);return !p||!p.roleEligible||p.available!==true||p.conflict||p.remainingTargetHours===null||p.remainingTargetHours+1e-6<d.duration/3600000;}))continue;
+   const eligiblePeople=personnelPool.length?r.people.filter(p=>personnelPool.includes(p.id)&&(p.remainingTargetHours??-1)+1e-6>=d.duration/3600000):r.people;const ids=verified?verifiedIds:personnelPool.length?suggestTeam(eligiblePeople,r.requiredSkills,r.requiredPeople,r.requiredRoles,d.duration/3600000).ids:r.team?.ids||[];if(!ids.length||ids.length<r.requiredPeople||!rolesCovered(r.people.filter(p=>ids.includes(p.id)),r.requiredRoles)||r.requiredSkills.some(k=>!r.people.some(p=>ids.includes(p.id)&&!p.missing.includes(k)))||ids.some(id=>{const p=r.people.find(p=>p.id===id);return !p||!p.roleEligible||p.available!==true||p.conflict||p.remainingTargetHours===null||p.remainingTargetHours+1e-6<d.duration/3600000;}))continue;
    for(const uid of ids)provisional.push({uid,start:slot.start,end:slot.end,woCode:d.wo.id,taskId:str(d.task.id),final:false,windowId:''});
    occupied.push({equipmentId:d.equipmentId,start:slot.start,end:slot.end});
    rows.push({...base,status:'proposed',start:new Date(slot.start).toISOString(),end:new Date(slot.end).toISOString(),personnel:ids.map(id=>({id,name:r.people.find(p=>p.id===id)?.name||id})),candidates:r.people.filter(p=>p.available===true&&p.roleEligible&&!p.conflict&&p.remainingTargetHours!==null&&p.remainingTargetHours+1e-6>=d.duration/3600000).map(p=>({id:p.id,name:p.name,match:p.match,remainingHours:p.remainingTargetHours})),availabilityId:slot.availabilityId,reference:slot.reference,verified,reason:slot.availabilityId?'Confirm the proposed team and interval. Readiness and booking remain separate.':'Personnel-only proposal. Confirm production availability before booking.'});found=true;break;
