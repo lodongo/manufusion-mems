@@ -1,3 +1,6 @@
+import {pmPrintSnapshot} from './preventiveMaintenancePrintSnapshot';
+import {renderPmPrintPdf} from './preventiveMaintenancePrint';
+import {validatePaperEvent,type PaperEvent} from './preventiveMaintenanceIssueCore';
 import {resourceWindow,bookingConflict,resourceAvailability} from './maintenanceResourceBooking';
 import {closureThreshold,validateClosureFeedback,publishedClosureRca,isBreakdown} from './maintenanceClosureFeedback';
 import {assetUsable} from './maintenanceToolCatalogue';
@@ -2686,6 +2689,50 @@ export async function maintenanceOperations(ctx: OrgContext) {
     // Serializes the read/validate/write sequence across task, window and closure mutations.
     return withLock(ctx.orgId, 'maintenance_operations', async () => {
         ctx.workGroupPolicy=await loadWorkGroupPolicy(ctx.orgId,ctx.me);
+        if(['pm_paper_register','pm_paper_generate','pm_paper_printed'].includes(action)){
+            const wo=await order(ctx,b.code),d=wo.data;
+            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            if(d.source!=='preventive_maintenance'||object(d.pmPlanningScope).source!=='published_catalogue')throw new HttpError(409,'Choose a catalogue-generated PM order.');
+            const orderPath=root(ctx)+'/work_orders/'+wo.id,collection=orderPath+'/pm_paper_events',revisionCollection=orderPath+'/pm_paper_documents';
+            const register=(await listDocs(collection)).map(x=>x.data).sort((a,b)=>Number(a.sequence)-Number(b.sequence));
+            if(action==='pm_paper_register')return {revision:str(object(d.pmPaper).revision),events:register};
+            if(['closed','cancelled'].includes(str(d.status))||object(d.earlyClosureRequest).at||object(d.safetySignoff).at)throw new HttpError(409,'Final or closing work orders cannot receive new print events.');
+            if(object(d.pmPaper).channel==='paper'||Object.values(object(d.taskExecution)).some(x=>!!object(x).startedAt||!!object(x).status))throw new HttpError(409,'Use existing execution records; this work order has already entered execution.');
+            for(const task of tasksOf(wo))await pmRegistrySafety(ctx,wo,task);
+            const timeZone=str(object(d.cycleAdmission).timeZone)||(await getMaintenanceCycle(ctx)).timeZone;
+            let snapshot:ReturnType<typeof pmPrintSnapshot>;
+            try{snapshot=pmPrintSnapshot(d,'pending',timeZone);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Incomplete print scope');}
+            const revision=hash(snapshot).slice(0,32);
+            snapshot={...snapshot,revision};
+            const docPath=revisionCollection+'/'+revision;
+            const previous=await getDoc(docPath),at=nowIso(),sequence=register.length+1;
+            if(sequence>500)throw new HttpError(409,'Paper register capacity reached. Contact the maintenance administrator.');
+            const prior=register as unknown as PaperEvent[];
+            const type=action==='pm_paper_generate'?'generated':'printed';
+            const eventData:PaperEvent={type,revision,by:ctx.uid,at,...(type==='printed'?{copies:Number(b.copies),reason:str(b.reason).trim().slice(0,500)}:{})};
+            if(type==='generated'&&previous)return {revision,pdf:str(previous.data.pdf),reused:true,events:register};
+            if(type==='printed'&&(str(b.revision)!==revision||!previous))throw new HttpError(409,'The printable scope changed. Generate the current PDF first.');
+            const mutationId=str(b.mutationId);
+            if(type==='printed'&&!/^[a-zA-Z0-9_-]{12,100}$/.test(mutationId))throw new HttpError(400,'A print confirmation reference is required.');
+            const eventId=type==='generated'?'generated-'+revision:'printed-'+hash([ctx.uid,mutationId]);
+            const existing=await getDoc(collection+'/'+eventId);
+            if(existing){
+                if(existing.data.revision!==revision||Number(existing.data.copies)!==eventData.copies||str(existing.data.reason)!==str(eventData.reason))throw new HttpError(409,'Print confirmation reference already used for different details.');
+                return {ok:true,revision,reused:true,events:register};
+            }
+            try{validatePaperEvent(prior,eventData,null,false);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Invalid print event');}
+            let pdf='';
+            const writes:Write[]=[];
+            if(type==='generated'){
+                try{pdf=Buffer.from(renderPmPrintPdf(snapshot)).toString('base64');}catch(e){throw new HttpError(409,e instanceof Error?e.message:'PDF generation failed');}
+                if(pdf.length>750000)throw new HttpError(409,'Printable document too large; split this work order before generation.');
+                writes.push({path:docPath,fields:{revision,pdf,createdAt:at,createdBy:ctx.uid,checksum:hash(pdf)},exists:false});
+            }
+            const entry={...eventData,sequence,byName:name(ctx)};
+            await commit([...writes,{path:collection+'/'+eventId,fields:entry,exists:false},{path:orderPath,fields:{pmPaper:{...object(d.pmPaper),revision,lastEvent:type,lastEventAt:at,confirmedCopies:type==='printed'?(Number(object(d.pmPaper).confirmedCopies)||0)+Number(b.copies):object(d.pmPaper).revision===revision?Number(object(d.pmPaper).confirmedCopies)||0:0},updatedAt:at},mask:['pmPaper','updatedAt'],updateTime:wo.updateTime}]);
+            await event(ctx,'pm.paper.'+type,wo.id,revision);
+            return {ok:true,revision,...(pdf?{pdf}:{}),events:[...register,entry]};
+        }
         if (action === 'map_line') {
             const equipmentId = identifier(b.equipmentId),
                 lineId = identifier(b.lineId),
