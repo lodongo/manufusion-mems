@@ -10,7 +10,7 @@ import {stageApprovalPending} from './maintenanceStageApproval';
 import {weeklyWindow,manualPmWeekAllowed} from './preventiveMaintenanceCore';
 import {pmGenerationContext,pmCandidate,pmCarryCandidate} from './preventiveMaintenanceGenerationService';
 import {pmWindowId,orderGroups,groupingKey,dedupKey,chunk,sharedPriority,fairCallGroups} from './preventiveMaintenanceCallCore';
-import {pmOrderTitle} from './preventiveMaintenanceIssueCore';
+import {pmOrderTitle,pmBundleBounds,periodForUnit} from './preventiveMaintenanceIssueCore';
 import type {Occurrence} from './preventiveMaintenanceGeneration';
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 const root=(id:string)=>'organizations/'+id;
@@ -59,14 +59,16 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
    const first=prepared[0],{b,p,equipment,assembly,costCenterId,siteId,cc,site,group,assetTag,asset,disciplineLabel,windowId,windowPath,old}=first;
    if(prepared.some(x=>x.windowId!==windowId||x.assetTag!==assetTag||x.group.id!==group.id))throw Error('Consolidation scope changed; retry after reconciliation');
    const at=nowIso(),ids:string[]=[],writes:Parameters<typeof commitChecked>[0]=[],batchOrders=new Map<string,Set<string>>();
-   type Entry={source:typeof first;occ:Occurrence};
+   type Entry={source:typeof first;occ:Occurrence;start:string;end:string};
    const byBounds=new Map<string,Entry[]>();
    for(const source of prepared)for(const occurrences of orderGroups(source.p.occurrences as Occurrence[]))for(const occ of occurrences){
-    const key=occ.scheduledStart+'|'+occ.scheduledEnd,items=byBounds.get(key)||[];items.push({source,occ});byBounds.set(key,items);
+    const fixed=source.b.data.kind!=='carry_forward'&&source.p.anchorMode==='calendar'&&source.p.triggerMode==='calendar'&&['hour','shift','day','week','month','year'].includes(source.p.frequencyUnit);
+    const bounds=fixed?pmBundleBounds(occ,source.p.frequencyUnit,periodForUnit(c.bundlePeriods,source.p.frequencyUnit),w.start,w.end,true):{start:occ.scheduledStart,end:occ.scheduledEnd,key:occ.scheduledStart+'|'+occ.scheduledEnd+'|'+occ.id};
+    const key=bounds.key,items=byBounds.get(key)||[];items.push({source,occ,start:bounds.start,end:bounds.end});byBounds.set(key,items);
    }
    for(const entries of byBounds.values())for(const portion of chunk(entries,30)){
     const seq=await nextOrgCounter(orgId,'woSeq');if(seq>99999999)throw Error('Work order numbering exhausted');const code='WO'+String(seq).padStart(8,'0');ids.push(code);
-    const start=portion[0].occ.scheduledStart,end=portion[0].occ.scheduledEnd;
+    const start=portion[0].start,end=portion[0].end;
     const taskDrafts:Obj[]=[],pmOccurrences:Obj[]=[],duplicates=new Map<string,string>(),memberIds=new Set<string>();
     for(const {source,occ:o} of portion){
      const {p,task,assembly,b}=source;
