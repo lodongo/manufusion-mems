@@ -34,6 +34,7 @@ const MntPreventiveMaintenance = lazy(() => import('./MntPreventiveMaintenance')
 const MntDashboard = lazy(() => import('./MntDashboard'));
 const MntWorkforce = lazy(() => import('./MntWorkforce'));
 const MntSetup = lazy(() => import('./MntSetup'));
+const MntPmSetup = lazy(() => import('./MntPreventiveMaintenance').then(m=>({default:m.MntPmSetup})));
 const MntWindows = lazy(() => import('./MntWindows'));
 const MntMaterialCandidates = lazy(() => import('./MntMaterialCandidates'));
 const MntWorkflowSettings = lazy(() => import('./MntWorkflowSettings'));
@@ -140,14 +141,12 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Dashboard', path: 'mnt_dashboard', permission: 'MNT.view' },
         { label: 'Artisan capacity & time', path: 'mnt_workforce', permission: 'MNT.view' },
         { label: 'Maintenance workspace', path: 'mnt', prefix: 'MNT.' },
-        { label: 'Maintenance Setup', path: 'mnt_setup', permission: 'ADM.workflows' },
+        { label: 'Setup', path: 'mnt_setup', permission: 'ADM.workflows' },
         { label: 'Work requests', path: 'work_requests', prefix: 'MNT.WR.' },
         { label: 'Work orders', path: 'work_orders', prefix: 'MNT.WO.' },
         { label: 'Preventive Maintenance Schedules', path: 'mnt_preventive_maintenance', permission: 'MNT.view', hint: 'Weekly schedules, personnel planning and assigned PM tasks' },
         { label: 'Maintenance windows', path: 'maintenance_windows', prefix: 'MNT.' },
         { label: 'Budgets & cost approvals', path: 'mnt_budgets', prefix: 'MNT.' },
-        { label: 'Work Groups', path: 'mnt_work_groups', permission: 'ADM.workflows' },
-        { label: 'Workflows and approval roles', path: 'mnt_workflows', permission: 'ADM.workflows' },
         { label: 'Validate new asset tasks', path: 'mnt_task_validation', permission: 'MNT.activities.edit' },
     ],
     AST: ASSET_SUBMODULES.map(({path,label,Icon,permission,note}) => ({ path,label,Icon,permission,hint:note })),
@@ -458,7 +457,7 @@ export default function OrgHomePage({
     else if (activeMenu && section === 'mnt_material_candidates') content = <MntMaterialCandidates />;
     else if (activeMenu && section === 'mnt_workforce') content = <MntWorkforce />;
     else if (activeMenu && section === 'mnt_dashboard') content = <MntDashboard sessionKey={(session.organization?.id||'unknown')+'.'+session.user.uid} />;
-    else if (activeMenu && section === 'mnt_setup') content = <MntSetup />;
+    else if (activeMenu && section === 'mnt_setup') content = id==='work_groups'?<MntWorkGroups/>:id==='workflows'?<MntWorkflowSettings/>:id==='pm'?<MntPmSetup/>:id==='governance'?<MntPmSetup governance/>:<MntSetup section={id}/>;
     else if (activeMenu && section === 'mnt') content = <MntHome />;
     else if (activeMenu && section === 'mnt_work_groups') content = <MntWorkGroups />;
     else if (activeMenu && section === 'mnt_workflows') content = <MntWorkflowSettings />;
