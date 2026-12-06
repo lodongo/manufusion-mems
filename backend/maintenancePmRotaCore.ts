@@ -64,7 +64,7 @@ export function pmRotaAllows(adjustments:CalendarAdjustment[],uid:string,from:st
  const on=(day:string)=>entries.filter(a=>a.start<=day&&a.end>=day);
  const duty=(a:CalendarAdjustment)=>!a.rotaUnavailable&&Number(a.shiftHours)>0&&!!a.shiftStart;
  if(exactStart!==undefined){if(!Number.isFinite(exactStart)||!(durationHours>0))return false;const finish=exactStart+durationHours*3600000;
-  for(let day=from;day<=through;day=dateAdd(day,1)){const current=on(day);if(current.length>1)return false;if(current.length===0)continue;
+  for(let day=from;day<=through;day=dateAdd(day,1)){const current=on(day);if(current.length>1||current.some(a=>a.rotaUnavailable))return false;if(current.length===0)continue;
    const start=localInstant(day,'00:00',zone),end=localInstant(dateAdd(day,1),'00:00',zone),lo=Math.max(start,exactStart),hi=Math.min(end,finish);if(hi<=lo)continue;
    const spans=[...on(dateAdd(day,-1)),...current].filter(duty).map(a=>{const at=localInstant(a.start,a.shiftStart!,zone);return {start:at,end:at+Number(a.shiftHours)*3600000};}).sort((a,b)=>a.start-b.start);let cursor=lo;for(const span of spans)if(span.start<=cursor&&span.end>cursor)cursor=span.end;if(cursor<hi)return false;
   }return true;
