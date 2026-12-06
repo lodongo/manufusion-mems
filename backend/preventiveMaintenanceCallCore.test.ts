@@ -7,3 +7,7 @@ test('one parent per equipment and actual week, unique across years',()=>{assert
 test('called catalogue occurrence scope cannot disappear or silently change revision',()=>{const e=[{id:'x',taskCode:'T',releaseId:'R',version:1}];assert.doesNotThrow(()=>validatePmTaskScope(e,[{id:'x',catalogueReference:{taskCode:'T',releaseId:'R',version:1}}]));assert.throws(()=>validatePmTaskScope(e,[]));assert.throws(()=>validatePmTaskScope(e,[{id:'x',catalogueReference:{taskCode:'T',releaseId:'R',version:2}}]));});
 
 test('unattempted call groups precede repeatedly blocked groups without reordering members',()=>{const older={id:'older',data:{callLastBlockedAt:'2026-12-01T00:00:00Z'}},newer={id:'newer',data:{callLastBlockedAt:'2026-12-02T00:00:00Z'}},fresh={id:'fresh',data:{}},fresh2={id:'fresh2',data:{}};assert.deepEqual(fairCallGroups([[newer],[older],[fresh2,fresh]]).map(g=>g.map(x=>x.id)),[['fresh2','fresh'],['older'],['newer']]);});
+
+
+import {groupingKey} from './preventiveMaintenanceCallCore';
+test('PM and AM cannot consolidate',()=>{const b={path:['site','eq'],nodeId:'eq',equipmentId:'eq',discipline:'DIS-002',machineState:'non_run',pmActivityMode:'check',maintenanceTypeCode:'MAI-001'};assert.notEqual(groupingKey(b,'compatible','a'),groupingKey({...b,maintenanceTypeCode:'MAI-005'},'compatible','b'));});
