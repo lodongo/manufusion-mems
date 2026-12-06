@@ -23,5 +23,5 @@ export async function pmPersonnelPolicy(orgId:string):Promise<PmPersonnelPolicy>
   if(!titles.length&&!(legacy&&oldDisc[discipline]?.length))continue;
   disciplineRoles[discipline]=resolve(titles.filter(t=>policy.roleCodes.includes(t))).filter(code=>roleCodes.includes(code)&&(!legacy||oldDisc[discipline]?.includes(code)));
  }
- return {...policy,roleCodes,disciplineRoles,standardTitles:policy.roleCodes,disciplineTitles:policy.disciplineRoles,alignmentVersion};
+ return {...policy,roleCodes,disciplineRoles,standardTitles:policy.roleCodes.filter(t=>executionTitles.some(x=>x===t)),disciplineTitles:policy.disciplineRoles,alignmentVersion};
 }
