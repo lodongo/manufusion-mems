@@ -1,6 +1,7 @@
 import {nextRelativeDue,evaluateTrigger,combineTriggers,type TriggerRule,type Measurement} from './maintenancePmAdvancedCore';
 import {nextMeterThreshold} from './maintenancePmMeterCore';
 import {occurrenceId} from './preventiveMaintenanceGeneration';
+import {pmBundlePolicy} from './preventiveMaintenanceIssueCore';
 import type {Consolidation} from './preventiveMaintenanceCallCore';
 import {carryBatchId,retryId,latestCarrySource,sameDefinition} from './preventiveMaintenanceCarryCore';
 import {getDoc,listDocs,writeDoc,str,isObj,nowIso,HttpError,type Obj} from './core';
@@ -18,7 +19,7 @@ export async function pmGenerationContext(orgId:string,at=new Date()){
  const today=localDate(at,zone),firstDay=Number(settings?.data.firstDay??cycle?.data.startDay??1),maturityDays=Number(settings?.data.maturityDays??2),calling=str(settings?.data.calling)||'manual';
  const current=weeklyWindow(today,firstDay,maturityDays,''),next=addDays(current.start,7),nodeMap=new Map(nodes.map(n=>[n.id,n.data]));
  const raw=str(settings?.data.consolidation),consolidation:Consolidation=raw==='compatible'||raw==='activity'||raw==='frequency'?raw:'separate';
- return {today,firstDay,maturityDays,calling,zone,current:current.start,next,consolidation,deduplicate:settings?.data.deduplicate===true,sharedExecutionPriority:str(settings?.data.sharedExecutionPriority)||'stable',policies:policies.map(p=>p.data as unknown as Policy),schedules,nodeMap,meters:new Map(meters.map(m=>[m.id,m.data])),batches,orders,metrics:new Map(metrics.map(m=>[m.id,m.data])),at:at.getTime()};
+ return {today,firstDay,maturityDays,calling,zone,current:current.start,next,consolidation,bundlePeriods:pmBundlePolicy(settings?.data.bundlePeriods),deduplicate:settings?.data.deduplicate===true,sharedExecutionPriority:str(settings?.data.sharedExecutionPriority)||'stable',policies:policies.map(p=>p.data as unknown as Policy),schedules,nodeMap,meters:new Map(meters.map(m=>[m.id,m.data])),batches,orders,metrics:new Map(metrics.map(m=>[m.id,m.data])),at:at.getTime()};
 }
 type Context=Awaited<ReturnType<typeof pmGenerationContext>>;
 function mapped(d:{id:string;data:Obj}):Schedule{return {id:d.id,nodeId:str(d.data.nodeId),path:Array.isArray(d.data.path)?d.data.path.map(str):[],discipline:str(d.data.discipline),activity:str(d.data.activity),createdAt:str(d.data.createdAt),anchor:str(d.data.anchor),frequencyUnit:str(d.data.frequencyUnit)};}
