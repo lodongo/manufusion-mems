@@ -16,7 +16,7 @@ import {availability,overlap,covered,ruleAt} from './maintenanceCapacityCore';
 import {midnight} from './maintenanceAnalyticsCalendar';
 import {unwindowedPmBookings} from './maintenancePmPersonnelCore';
 import {addDays} from './preventiveMaintenanceCore';
-import {pmPersonnelPolicy,pmPersonnelPath} from './maintenancePmPersonnelPolicy';
+import {pmPersonnelPolicy,pmPersonnelPath,pmPersonnelTitleSetup} from './maintenancePmPersonnelPolicy';
 import {validatePolicy} from './maintenancePmPersonnelCore';
 import {activeWorkGroupPath,outsideExecutionAccess} from './maintenanceWorkGroupPolicy';
 import {randomUUID,createHash} from 'node:crypto';
@@ -180,20 +180,15 @@ export const preventiveMaintenanceRoutes={
 
  'POST /api/org/mnt/pm/personnel-policy':[orgRoute('org.mnt.pm.personnel-policy','MNT.view',async ctx=>{
  enabled(ctx);admin(ctx);
- const active=await getDoc(activeWorkGroupPath(ctx.orgId)),tasks=isObj(active?.data.tasks)?active.data.tasks:{},alignment=isObj(active?.data.roleAlignment)?active.data.roleAlignment:{};
- const strings=(x:unknown)=>Array.isArray(x)?x.map(str).filter(Boolean):[];
- const titles=strings(tasks['MNT.TASK.FEEDBACK']).filter(t=>strings(tasks['MNT.WO.execute']).includes(t));
- const eligible=new Set(titles.flatMap(t=>strings(alignment[t])));
- const roles=(await listDocs(root(ctx)+'/positions')).filter(p=>eligible.has(p.id)&&p.data.status!=='inactive').map(p=>({code:p.id,label:str(p.data.title)||str(p.data.name)||p.id}));
- const p=await pmPersonnelPolicy(ctx.orgId);
+ const {policy:p,roles,legacy}=await pmPersonnelTitleSetup(ctx.orgId);
  const disciplines=await references('disciplines');
- if(ctx.body.action!=='save')return {policy:p,roles,disciplines};
+ if(ctx.body.action!=='save')return {policy:p,roles,disciplines,legacy};
  return withLock(ctx.orgId,'maintenance_operations',async()=>{
  const path=pmPersonnelPath(ctx.orgId),prior=await getDoc(path),version=Number(prior?.data.version)||0;if(Number(ctx.body.version)!==version)throw new HttpError(409,'Personnel policy changed. Reload.');
  const reason=str(ctx.body.reason).trim();if(reason.length<10||reason.length>500)throw new HttpError(400,'Give a reason (10–500 characters)');
- let next=p;check(()=>{next=validatePolicy(ctx.body.policy,roles.map(r=>r.code),version+1);if(!next.roleFilter)throw Error('PM role eligibility must be explicitly configured.');});
- await pmAuthorize(ctx,'personnel',[]);if(!await writeDoc(path,{...next,updatedAt:nowIso(),updatedBy:ctx.uid,reason},prior?{updateTime:prior.updateTime}:{exists:false}))throw new HttpError(409,'Personnel policy changed. Reload.');
- await record(ctx,'personnel_policy.saved','personnel',reason);return {policy:next,roles,disciplines};
+ let next=p;check(()=>{next=validatePolicy(ctx.body.policy,roles.map(r=>r.code),version+1);if(!next.roleFilter)throw Error('PM title eligibility must be explicitly configured.');for(const titles of Object.values(next.disciplineRoles||{}))if(titles.some(t=>!next.roleCodes.includes(t)))throw Error('Discipline titles must also be selected in global PM eligibility.');});
+ await pmAuthorize(ctx,'personnel',[]);if(!await writeDoc(path,{...next,roleBasis:'standard_titles',updatedAt:nowIso(),updatedBy:ctx.uid,reason},prior?{updateTime:prior.updateTime}:{exists:false}))throw new HttpError(409,'Personnel policy changed. Reload.');
+ await record(ctx,'personnel_policy.saved','personnel',reason);return {policy:next,roles,disciplines,legacy:false};
  });
  })],
 
