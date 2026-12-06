@@ -2789,12 +2789,15 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const wo=await order(ctx,b.code),d=wo.data;
             if(action==='pm_paper_register'){try{await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');}catch{await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');}}else await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
             if(d.source!=='preventive_maintenance'||object(d.pmPlanningScope).source!=='published_catalogue')throw new HttpError(409,'Choose a catalogue-generated PM order.');
+            const requestedWindow=str(b.windowId);if(!requestedWindow)throw new HttpError(400,'Open the relevant Maintenance Window to access the PM checklist.');
+            const paperWindow=await getDoc(root(ctx)+'/maintenance_windows/'+identifier(requestedWindow));
+            if(!paperWindow||!canAt(ctx,'MNT.view',texts(paperWindow.data.path),await scopeOf(ctx))||!rows(paperWindow.data.tasks).some(t=>t.woCode===wo.id))throw new HttpError(403,'This work order does not belong to the selected accessible Maintenance Window.');
             const orderPath=root(ctx)+'/work_orders/'+wo.id,collection=orderPath+'/pm_paper_events',revisionCollection=orderPath+'/pm_paper_documents';
             const register=(await listDocs(collection)).map(x=>x.data).sort((a,b)=>Number(a.sequence)-Number(b.sequence));
             if(action==='pm_paper_register')return {revision:str(object(d.pmPaper).revision),events:register,state:object(d.pmPaper),checks:rows(d.pmOccurrences).map(o=>({id:str(o.id),dueDate:str(o.dueDate),localTime:str(o.localTime),taskName:str(tasksOf(wo).find(t=>t.id===o.taskId)?.title),personnel:texts(object(object(object(d.taskPlanning)[str(o.taskId)]).allocation).personnel)}))};
             if(['closed','cancelled'].includes(str(d.status))||object(d.earlyClosureRequest).at||object(d.safetySignoff).at)throw new HttpError(409,'Final or closing work orders cannot receive new print events.');
             if(object(d.pmPaper).channel==='paper'||Object.values(object(d.taskExecution)).some(x=>!!object(x).startedAt||!!object(x).status))throw new HttpError(409,'Use existing execution records; this work order has already entered execution.');
-            for(const task of tasksOf(wo))await pmRegistrySafety(ctx,wo,task);
+            for(const task of tasksOf(wo)){const assigned=await requireApprovedWindow(ctx,wo,str(task.id));if(assigned.id!==requestedWindow)throw new HttpError(409,'This work order spans multiple Maintenance Windows. A whole-order paper checklist cannot be downloaded for a single window.');await pmRegistrySafety(ctx,wo,task);}
             const timeZone=str(object(d.cycleAdmission).timeZone)||(await getMaintenanceCycle(ctx)).timeZone;
             let snapshot:ReturnType<typeof pmPrintSnapshot>;
             try{snapshot=pmPrintSnapshot(d,'pending',timeZone);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Incomplete print scope');}

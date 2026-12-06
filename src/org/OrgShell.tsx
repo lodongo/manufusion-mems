@@ -324,7 +324,7 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
             content = <MntPreventiveMaintenance />;
             break;
         case 'maintenance_windows':
-            content = <MntWindows />;
+            content = <MntWindows key={id||'list'} initialWindowId={id}/>;
             break;
         case 'mnt_budgets':
             content = <MntBudgets />;

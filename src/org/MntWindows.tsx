@@ -1,7 +1,8 @@
 import MntSelect from './MntSelect';
+import MntPmPaperPrint from './MntPmPaperPrint';
 import {MaintenanceResponsibility,workGroupText,responsibleText} from './mntShared';
 import { useEffect, useRef, useState } from 'react';
-import { CalendarClock, Printer, ShieldCheck, Plus, ArrowLeft, RefreshCw } from 'lucide-react';
+import { CalendarClock, Printer, ShieldCheck, Plus, ArrowLeft, RefreshCw, Download } from 'lucide-react';
 import { Alert, Field } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Button, Card, Spinner, useLoad } from '../admin/kit';
@@ -257,7 +258,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 // Maintenance windows: one piece of equipment on one date (start date, start time, duration; the end follows). The
 // planner fills a window with ready work orders of that equipment (readiness confirmed, cost approved). No separate
 // approval. Before physical work starts, the isolation and permit prerequisites are verified by the people doing it.
-export default function MntWindows() {
+export default function MntWindows({initialWindowId}:{initialWindowId?:string}={}) {
     const { data, error, loading, reload } = useLoad(() => mntApi({ action: 'workspace' }));
     const [draft, setDraft] = useState<Draft | null>(null),
         [selected, setSelected] = useState<MntData | null>(null),
@@ -269,6 +270,9 @@ export default function MntWindows() {
         [note, setNote] = useState(''),
         [closureForm,setClosureForm]=useState<MntData>({}),
         [report, setReport] = useState<MntData | null>(null);
+    const [paperCode,setPaperCode]=useState('');
+    useEffect(()=>{if(initialWindowId&&data){setSelected(data.windows.find((w:MntData)=>w.id===initialWindowId)||null);setDraft(null);setPaperCode('');}},[initialWindowId,data]);
+    useEffect(()=>{setPaperCode('');},[selected?.id]);
     const request = useRef(0);
     const valid = !!draft && !!draft.equipmentId && !!draft.date && /^\d{2}:\d{2}$/.test(draft.startTime) && draft.durationHours >= 0.25 && draft.workOrderIds.length > 0;
     useEffect(() => {
@@ -438,7 +442,7 @@ export default function MntWindows() {
                 </Card>
             ) : selected ? (
                 <div className="space-y-4">
-                    <button className="min-h-11 text-sm underline" onClick={() => setSelected(null)}>
+                    <button className="min-h-11 text-sm underline" onClick={() => {setSelected(null);if(initialWindowId)navigate('organization_admin/maintenance_windows');}}>
                         ← All maintenance windows
                     </button>
                     <Card className="space-y-3">
@@ -502,6 +506,7 @@ export default function MntWindows() {
                         </>}
                     </Card>}
                     {selected.status==='completed'&&!selected.closureSummary?.eligible&&<Alert tone="info">This window contains split work orders or older records. Complete their individual sign-offs on the work orders.</Alert>}
+                    {selected.workOrderIds?.some((id:string)=>orders.some(o=>o.code===id&&o.source==='preventive_maintenance'))&&<Card className='space-y-2'><h2 className='font-semibold'>PM paper checklists</h2>{selected.workOrderIds.filter((id:string)=>orders.some(o=>o.code===id&&o.source==='preventive_maintenance')).map((id:string)=><div key={id} className='flex items-center justify-between gap-2 border-t border-line pt-2'><div className='min-w-0'><p className='text-sm font-medium'>{id}</p><p className='text-xs text-soft break-words'>{orders.find(o=>o.code===id)?.title}</p></div><button type='button' aria-label={'Open PM checklist download '+id} title='Download PDF / paper register' className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line text-brand' onClick={()=>setPaperCode(id)}><Download size={20}/></button></div>)}{paperCode&&<MntPmPaperPrint key={selected.id+':'+paperCode} code={paperCode} windowId={selected.id} onClose={()=>setPaperCode('')}/>}</Card>}
                     <Card>
                         <h2 className="mb-3 font-semibold">Work orders</h2>
                         <div className="flex flex-wrap gap-2">

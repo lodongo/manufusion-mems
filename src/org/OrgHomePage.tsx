@@ -454,7 +454,7 @@ export default function OrgHomePage({
     else if(activeMenu?.module.code==='SAF'&&section==='saf_permits') content=<SafPermits/>;
     else if(activeMenu?.module.code==='SAF'&&section==='saf_loto') content=<LotoSetup/>;
     else if (activeMenu?.module.code==='MNT' && section === 'mnt_preventive_maintenance') content = <MntPreventiveMaintenance />;
-    else if (activeMenu && section === 'maintenance_windows') content = <MntWindows />;
+    else if (activeMenu && section === 'maintenance_windows') content = <MntWindows key={id||'list'} initialWindowId={id}/>;
     else if (activeMenu && section === 'mnt_material_candidates') content = <MntMaterialCandidates />;
     else if (activeMenu && section === 'mnt_workforce') content = <MntWorkforce />;
     else if (activeMenu && section === 'mnt_dashboard') content = <MntDashboard sessionKey={(session.organization?.id||'unknown')+'.'+session.user.uid} />;
