@@ -14,7 +14,7 @@ const arr=(x:unknown)=>Array.isArray(x)?x.filter(isObj):[];
 const obj=(x:unknown)=>isObj(x)?x:{};
 const texts=(x:unknown)=>Array.isArray(x)?x.map(str).filter(Boolean):[];
 const objectResult=(x:unknown)=>isObj(x)?x:{};
-export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessionId='',page=0){
+export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessionId='',page=0,scheduleId=''){
  const root='organizations/'+ctx.orgId,scope=await scopeOf(ctx),start=midnight(week,zone),end=midnight(addDays(week,7),zone),now=Date.now(),deadline=now+18000;
  const [orders,windows,raw,policy]=await Promise.all([listDocs(root+'/work_orders'),listDocs(root+'/maintenance_windows'),listDocs(root+'/maintenance_pm_production_availability'),pmPersonnelPolicy(ctx.orgId)]);
  const intervals:Availability[]=raw.filter(d=>d.data.status==='confirmed'&&d.data.week===week&&canAt(ctx,'MNT.view',texts(d.data.path),scope)).map(d=>({id:d.id,equipmentId:str(d.data.equipmentId),state:str(d.data.machineState),start:Date.parse(str(d.data.start)),end:Date.parse(str(d.data.end)),reference:str(d.data.reference)})).filter(x=>Number.isFinite(x.start)&&x.end>x.start);
@@ -23,7 +23,7 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessi
  for(const wo of orders){
   const w=wo.data;if(w.source!=='preventive_maintenance'||!['planning','plan_ready','released','scheduled','in_progress'].includes(str(w.status))||obj(w.earlyClosureRequest).at||!canAt(ctx,'MNT.view',texts(w.path),scope)||!canAt(ctx,'MNT.WO.plan',texts(w.path),scope))continue;
   for(const task of arr(w.assessmentTasks)){
-   const tid=str(task.id),o=arr(w.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===tid),e=obj(obj(w.taskExecution)[tid]),p=obj(obj(w.taskPlanning)[tid]);
+   const tid=str(task.id),o=arr(w.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===tid&&(!scheduleId||o.scheduleId===scheduleId)),e=obj(obj(w.taskExecution)[tid]),p=obj(obj(w.taskPlanning)[tid]);
    if(!o||e.startedAt||e.status||str(obj(w.taskWindows)[tid])||(w.windowId&&!Object.keys(obj(w.taskWindows)).length))continue;
    const a=midnight(str(o.scheduledStart),zone),z=midnight(addDays(str(o.scheduledEnd),1),zone);if(!Number.isFinite(a)||!Number.isFinite(z)||z<=start||a>=end)continue;
    const exact=str(o.dueAt),dueAt=exact?Date.parse(exact):null;
@@ -32,12 +32,12 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessi
   }
  }
  demands.sort((a,b)=>Number(!!b.verified.verifiedAt)-Number(!!a.verified.verifiedAt)||rankDemands(a,b));
- const fingerprint=createHash('sha256').update(JSON.stringify([week,zone,demands.map(d=>[d.id,d.wo.updateTime]),windows.map(w=>[w.id,w.updateTime]).sort(),raw.map(w=>[w.id,w.updateTime]).sort(),policy])).digest('hex');
+ const fingerprint=createHash('sha256').update(JSON.stringify([week,zone,scheduleId,demands.map(d=>[d.id,d.wo.updateTime]),windows.map(w=>[w.id,w.updateTime]).sort(),raw.map(w=>[w.id,w.updateTime]).sort(),policy])).digest('hex');
  if(!Number.isInteger(page)||page<0||page>10000||sessionId&&!/^[0-9a-f-]{36}$/.test(sessionId)||!sessionId&&page!==0)throw new HttpError(400,'Invalid planning continuation');
  const id=sessionId||randomUUID(),path=root+'/maintenance_pm_proposal_sessions/'+id;
  let session=await getDoc(path);
- if(!sessionId){if(!await writeDoc(path,{owner:ctx.uid,week,zone,fingerprint,startedAt:now},{exists:false}))throw new HttpError(409,'Could not create planning session');session=await getDoc(path);}
- if(!session||session.data.owner!==ctx.uid||session.data.week!==week||session.data.zone!==zone)throw new HttpError(403,'Planning session unavailable');
+ if(!sessionId){if(!await writeDoc(path,{owner:ctx.uid,week,zone,scheduleId,fingerprint,startedAt:now},{exists:false}))throw new HttpError(409,'Could not create planning session');session=await getDoc(path);}
+ if(!session||session.data.owner!==ctx.uid||session.data.week!==week||session.data.zone!==zone||str(session.data.scheduleId)!==scheduleId)throw new HttpError(403,'Planning session unavailable');
  if(session.data.fingerprint!==fingerprint||now-Number(session.data.startedAt)>7200000)throw new HttpError(409,'Planning inputs changed or session expired. Generate fresh proposals.');
  const planningNow=Number(session.data.startedAt),previous=(await listDocs(path+'/pages')).sort((a,b)=>Number(a.id)-Number(b.id));
  const replay=previous.find(x=>Number(x.id)===page);if(replay)return replay.data.result;
@@ -77,7 +77,7 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessi
 }
 
 /** Scoped weekly workload and leave conflicts; no HR notes or leave type are returned. */
-export async function pmPlanningDashboard(ctx:OrgContext,week:string,zone:string){
+export async function pmPlanningDashboard(ctx:OrgContext,week:string,zone:string,scheduleId=''){
  const root='organizations/'+ctx.orgId,scope=await scopeOf(ctx),through=addDays(week,6),start=midnight(week,zone),end=midnight(addDays(week,7),zone);
  const [orders,batches,windows,c]=await Promise.all([listDocs(root+'/work_orders'),listDocs(root+'/maintenance_pm_batches'),listDocs(root+'/maintenance_windows'),capacityContext(ctx,week)]);
  const visible=orders.filter(w=>canAt(ctx,'MNT.view',texts(w.data.path),scope)&&!['closed','cancelled'].includes(str(w.data.status))),byId=new Map(visible.map(w=>[w.id,w]));
@@ -89,14 +89,14 @@ export async function pmPlanningDashboard(ctx:OrgContext,week:string,zone:string
   for(const [taskId,p] of Object.entries(obj(w.data.taskPlanning))){const a=obj(obj(p).allocation);for(const uid of texts(a.personnel)){if(bookings.some(b=>b.woCode===w.id&&b.taskId===taskId&&b.uid===uid))continue;for(const l of c.approvedLeave.filter(l=>l.uid===uid&&l.start<=to&&l.end>=from&&l.start<=through&&l.end>=week)){conflicts.push({woCode:w.id,taskId,uid,from:l.start,to:l.end,certainty:'potential'});}}}
  }
  const uniqueConflicts=[...new Map(conflicts.map(x=>[[x.woCode,x.taskId,x.uid,x.from,x.to,x.certainty].join('|'),x])).values()].map(x=>({...x,name:names.get(x.uid)||x.uid,title:str(byId.get(x.woCode)?.data.title),source:str(byId.get(x.woCode)?.data.source)}));
- const rows:Obj[]=[],scheduleRows=batches.filter(b=>b.data.weekStart===week&&b.data.status!=='withdrawn'&&canAt(ctx,'MNT.view',texts(b.data.path),scope));
+ const rows:Obj[]=[],scheduleRows=batches.filter(b=>b.data.weekStart===week&&b.data.status!=='withdrawn'&&(!scheduleId||b.data.scheduleId===scheduleId)&&canAt(ctx,'MNT.view',texts(b.data.path),scope));
  const windowMap=new Map(windows.map(w=>[w.id,w.data]));
  for(const w of visible.filter(w=>w.data.source==='preventive_maintenance')){
-  const d=w.data,occ=arr(d.pmOccurrences).filter(o=>str(o.scheduledStart)<=through&&str(o.scheduledEnd)>=week),tasks=arr(d.assessmentTasks),draft=arr(obj(d.assessmentDraft).tasks);if(!occ.length)continue;
+  const d=w.data,occ=arr(d.pmOccurrences).filter(o=>str(o.scheduledStart)<=through&&str(o.scheduledEnd)>=week&&(!scheduleId||o.scheduleId===scheduleId)),tasks=arr(d.assessmentTasks),draft=arr(obj(d.assessmentDraft).tasks);if(!occ.length)continue;
   for(const taskId of [...new Set(occ.map(o=>str(o.taskId)||str(o.id)))]){const t=tasks.find(t=>t.id===taskId)||draft.find(t=>t.id===taskId)||{},o=occ.find(o=>(str(o.taskId)||str(o.id))===taskId)!,p=obj(obj(d.taskPlanning)[taskId]),a=obj(p.allocation),v=obj(a.pmVerification),e=obj(obj(d.taskExecution)[taskId]),bs=bookings.filter(b=>b.woCode===w.id&&b.taskId===taskId),assigned=[...new Set([...texts(a.personnel),...bs.map(b=>b.uid)])],windowId=str(obj(d.taskWindows)[taskId])||str(d.windowId),window=windowMap.get(windowId);
    const from=bs.length?new Date(Math.min(...bs.map(b=>b.start))).toISOString():str(v.start),to=bs.length?new Date(Math.max(...bs.map(b=>b.end))).toISOString():str(v.end);
    const status=['completed','partial','not_executed'].includes(str(e.status))?'returned':window&&['scheduled','authorized','in_progress','completed'].includes(str(window.status))?'scheduled':from&&assigned.length?'planned':'unplanned';
-   rows.push({id:w.id+'_'+taskId,code:w.id,taskId,title:str(t.title)||str(t.description)||str(d.title),equipmentName:str(d.unitName),workGroupId:str(d.workGroupId),workGroupName:str(d.workGroupName),discipline:str(t.disciplineCode)||str(d.disciplineCode),scheduleIds:[...new Set(occ.filter(x=>(str(x.taskId)||str(x.id))===taskId).map(x=>str(x.scheduleId)))],dueDate:str(o.dueDate),scheduledStart:str(o.scheduledStart),scheduledEnd:str(o.scheduledEnd),estimatedHours:Number(t.hours)||0,personnel:assigned.map(uid=>({id:uid,name:names.get(uid)||uid})),status,start:from,end:to,day:from?inZoneDay(Date.parse(from),zone):'',legacyDraft:!tasks.length&&!!draft.length,canPlan:canAt(ctx,'MNT.WO.plan',texts(d.path),scope),riskPending:!!d.pmPlanningScope&&(!str(t.pmSafetyReviewedAt)||!str(t.registryTaskId)),riskEditable:!!d.pmPlanningScope&&['planning','plan_ready'].includes(str(d.status))&&!windowId&&!e.startedAt&&!e.status,leaveConflict:uniqueConflicts.some(x=>x.woCode===w.id&&x.taskId===taskId)});
+   rows.push({id:w.id+'_'+taskId,code:w.id,taskId,title:str(t.title)||str(t.description)||str(d.title),equipmentName:str(d.unitName),workGroupId:str(d.workGroupId),workGroupName:str(d.workGroupName),discipline:str(t.disciplineCode)||str(d.disciplineCode),scheduleIds:[...new Set(occ.filter(x=>(str(x.taskId)||str(x.id))===taskId).map(x=>str(x.scheduleId)))],dueDate:str(o.dueDate),scheduledStart:str(o.scheduledStart),scheduledEnd:str(o.scheduledEnd),estimatedHours:Number(t.hours)||0,personnel:assigned.map(uid=>({id:uid,name:names.get(uid)||uid})),status,windowId:window&&arr(window.tasks).some(t=>t.woCode===w.id&&t.taskId===taskId)?windowId:'',verified:!!v.verifiedAt,occurrenceCount:occ.filter(x=>(str(x.taskId)||str(x.id))===taskId).length,start:from,end:to,day:from?inZoneDay(Date.parse(from),zone):'',legacyDraft:!tasks.length&&!!draft.length,canPlan:canAt(ctx,'MNT.WO.plan',texts(d.path),scope),riskPending:!!d.pmPlanningScope&&(!str(t.pmSafetyReviewedAt)||!str(t.registryTaskId)),riskEditable:!!d.pmPlanningScope&&['planning','plan_ready'].includes(str(d.status))&&!windowId&&!e.startedAt&&!e.status,leaveConflict:uniqueConflicts.some(x=>x.woCode===w.id&&x.taskId===taskId)});
   }
  }
  const people=c.artisans.filter(a=>a.paths.some(p=>canAt(ctx,'MNT.WO.plan',p,scope))||ctx.role==='org_super_admin').map(a=>{
@@ -104,5 +104,5 @@ export async function pmPlanningDashboard(ctx:OrgContext,week:string,zone:string
   return {id:a.id,name:a.name,groupId:a.groupId,groupName:a.groupName,plannedHours:planned,pmHours:pm,targetHours:av.missingDays?null:av.loadableHours,overplanned:!av.missingDays&&planned>av.loadableHours+1e-6};
  });
  const staged=scheduleRows.filter(b=>b.data.status==='staged'),called=scheduleRows.filter(b=>b.data.status==='called'),unplanned=rows.filter(r=>r.status==='unplanned');
- return {week,through,timeZone:zone,canTestCleanup:ctx.role==='org_super_admin'&&ctx.testMode===true,metrics:{staged:staged.length,called:called.length,stagedSchedules:new Set(staged.map(b=>str(b.data.scheduleId))).size,calledSchedules:new Set(called.map(b=>str(b.data.scheduleId))).size,awaitingPlanning:unplanned.length,planned:rows.filter(r=>r.status==='planned'||r.status==='scheduled').length,leaveConflicts:uniqueConflicts.length,overplanned:people.filter(p=>p.overplanned).length},batches:scheduleRows.map(b=>({id:b.id,scheduleId:str(b.data.scheduleId),title:str(b.data.taskName),equipmentName:str(b.data.equipmentNumber),status:str(b.data.status),occurrences:arr(b.data.occurrences).length})),rows,people,leaveConflicts:uniqueConflicts};
+ return {week,through,timeZone:zone,canTestCleanup:ctx.role==='org_super_admin'&&ctx.testMode===true,metrics:{staged:staged.length,called:called.length,stagedSchedules:new Set(staged.map(b=>str(b.data.scheduleId))).size,calledSchedules:new Set(called.map(b=>str(b.data.scheduleId))).size,awaitingPlanning:unplanned.length,planned:rows.filter(r=>r.status==='planned'||r.status==='scheduled').length,leaveConflicts:uniqueConflicts.length,overplanned:people.filter(p=>p.overplanned).length},batches:scheduleRows.map(b=>({id:b.id,scheduleId:str(b.data.scheduleId),title:str(b.data.taskName),equipmentName:str(b.data.equipmentNumber),status:str(b.data.status),occurrences:arr(b.data.occurrences).length})),rows,people,leaveConflicts:scheduleId?uniqueConflicts.filter(c=>rows.some(r=>r.code===c.woCode&&r.taskId===c.taskId)):uniqueConflicts};
 }

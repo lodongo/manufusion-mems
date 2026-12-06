@@ -95,8 +95,9 @@ export const preventiveMaintenanceRoutes={
  enabled(ctx);const cfg=await config(ctx),s=await scopeOf(ctx),b=ctx.body,week=str(b.week)||weeklyWindow(cfg.today,cfg.firstDay,cfg.maturityDays,'').start;
  check(()=>{civilDate(week);if(weeklyWindow(week,cfg.firstDay,cfg.maturityDays,'').start!==week||Math.abs(+civilDate(week)-+civilDate(cfg.today))>92*86400000)throw Error('Choose a configured maintenance week within 92 days');});
  const collection=root(ctx)+'/maintenance_pm_production_availability',texts=(x:unknown)=>Array.isArray(x)?x.map(str):[];
- if(b.action==='propose')return proposePmWeek(ctx,week,cfg.timeZone,str(b.sessionId),b.page===undefined?0:Number(b.page));
- if(b.action==='dashboard')return pmPlanningDashboard(ctx,week,cfg.timeZone);
+ const scheduleId=str(b.scheduleId);if(scheduleId&&!/^[a-f0-9]{32}$/.test(scheduleId))throw new HttpError(400,'Invalid PM schedule scope.');
+ if(b.action==='propose')return proposePmWeek(ctx,week,cfg.timeZone,str(b.sessionId),b.page===undefined?0:Number(b.page),scheduleId);
+ if(b.action==='dashboard')return pmPlanningDashboard(ctx,week,cfg.timeZone,scheduleId);
  if(b.action==='save'||b.action==='withdraw'){
 
   return withLock(ctx.orgId,'maintenance_operations',async()=>{

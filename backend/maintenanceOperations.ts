@@ -3000,15 +3000,32 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const isolation=requiredText(b.isolation,'Isolation / safe working method',10,1000),at=nowIso(),version=Number(d.assessmentTasksVersion)+1;
             await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,registryTaskId:snapshot.taskId,registryVersion:snapshot.version,registrySafety:snapshot as unknown as Obj,permitCodes:snapshot.permitCodes,lotoRequired:full||energyCodes.length>0,liveEquipment:requiredState==='run',energySourceCodes:energyCodes,isolation,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.planning_risk_saved',str(task.title)||str(task.id));return {ok:true};
         }
-        if(action==='pm_adopt_proposal'||action==='pm_book_proposal'){
+        if(action==='pm_finalize_plan'){
+            let wo=await order(ctx,b.code);if(wo.data.source!=='preventive_maintenance'||!rows(wo.data.pmOccurrences).some(o=>o.scheduleId===b.scheduleId))throw new HttpError(409,'Choose a work order belonging to this PM schedule.');
+            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            if(b.planningConfirmed!==true)throw new HttpError(400,'Confirm the reviewed planning scope.');
+            const note=requiredText(b.note,'Planning review evidence',10,1000);
+            if(['released','scheduled','in_progress'].includes(str(wo.data.status))){const check=await planChecklist(ctx,wo);if(!check.ready)throw new HttpError(409,'Current readiness has outstanding items: '+[...check.items.filter(i=>!i.done).map(i=>i.label),...check.problems].slice(0,5).join('; '));return {ok:true};}
+            if(!['planning','plan_ready'].includes(str(wo.data.status)))throw new HttpError(409,'Work order is not open for planning.');
+            for(const t of tasksOf(wo))await pmRegistrySafety(ctx,wo,t);
+            const ready=await readiness(ctx,wo);if(!ready.ready)throw new HttpError(409,'Complete resources for every task: '+ready.problems.slice(0,5).join('; '));
+            if(!object(wo.data.riskReview).at||Number(object(wo.data.riskReview).version)!==Number(wo.data.assessmentTasksVersion)){await planningAction({...ctx,body:{...b,note}},wo,'review_risk');wo=await order(ctx,b.code);}
+            if(!object(wo.data.scheduleLock).at||object(wo.data.scheduleLock).start!==wo.data.scheduledStart||object(wo.data.scheduleLock).end!==wo.data.scheduledEnd){await planningAction({...ctx,body:{...b,scheduledStart:wo.data.scheduledStart,scheduledEnd:wo.data.scheduledEnd,note}},wo,'lock_schedule');wo=await order(ctx,b.code);}
+            const result=await planningAction(ctx,wo,'confirm_readiness');await syncOrderAfter(ctx,wo.id,action);return result;
+        }
+        if(action==='pm_adopt_proposal'||action==='pm_book_proposal'||action==='pm_auto_book'){
             const wo=await order(ctx,b.code),task=tasksOf(wo).find(t=>t.id===str(b.taskId)),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===str(b.taskId));
             if(wo.data.source!=='preventive_maintenance'||!task||!o||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an active assessed PM task.');
             await pmRole(ctx,action==='pm_adopt_proposal'?'allocation':'booking',recordPath(wo));
+            if(action==='pm_auto_book'&&(!rows(wo.data.pmOccurrences).some(x=>x.taskId===task.id&&x.scheduleId===b.scheduleId)||b.productionConfirmed!==true))throw new HttpError(409,'Confirm this schedule and documented production availability.');
             const tid=str(task.id),p=object(object(wo.data.taskPlanning)[tid]),e=object(object(wo.data.taskExecution)[tid]),v=object(object(p.allocation).pmVerification);
+            if(action==='pm_auto_book'&&str(object(wo.data.taskWindows)[tid])){const wid=str(object(wo.data.taskWindows)[tid]);const existing=await getDoc(root(ctx)+'/maintenance_windows/'+identifier(wid));if(existing&&['scheduled','authorized','in_progress','completed'].includes(str(existing.data.status))&&rows(existing.data.tasks).some(t=>t.woCode===wo.id&&t.taskId===tid))return {ok:true,windowId:wid,reused:true};throw new HttpError(409,'Existing window assignment needs reconciliation.');}
             if(e.startedAt||e.status||str(object(wo.data.taskWindows)[tid]))throw new HttpError(409,'This task is already scheduled or has execution history.');
-            const start=Date.parse(str(b.start)),end=start+Number(task.hours)*3600000;
+            const start=Date.parse(str(action==='pm_auto_book'?v.start:b.start)),end=start+Number(task.hours)*3600000;
             if(start<Date.now()||!Number.isFinite(start)||!Number.isFinite(end)||end<=start)throw new HttpError(409,'Choose a future proposed interval.');
-            const a=action==='pm_book_proposal'||str(b.availabilityId)?await confirmedPmInterval(ctx,b.availabilityId,str(wo.data.unitId),str(o.requiredMachineState),start,end):null,cycle=await getMaintenanceCycle(ctx);
+            let availabilityId=str(b.availabilityId);
+            if(action==='pm_auto_book'){const intervals=await runQuery({from:[{collectionId:'maintenance_pm_production_availability'}],where:fieldEq('equipmentId',str(wo.data.unitId))},root(ctx));const roundedEnd=start+Math.ceil((end-start)/900000)*900000;const match=intervals.find(x=>x.data.status==='confirmed'&&x.data.machineState===o.requiredMachineState&&Date.parse(str(x.data.start))<=start&&Date.parse(str(x.data.end))>=roundedEnd);if(!match)throw new HttpError(409,'No documented production availability for the verified occurrence interval.');availabilityId=match.id;}
+            const a=action==='pm_book_proposal'||action==='pm_auto_book'||availabilityId?await confirmedPmInterval(ctx,availabilityId,str(wo.data.unitId),str(o.requiredMachineState),start,end):null,cycle=await getMaintenanceCycle(ctx);
             if(localDate(new Date(start),cycle.timeZone)<str(o.scheduledStart)||localDate(new Date(end-1),cycle.timeZone)>str(o.scheduledEnd)||str(o.dueAt)&&Date.parse(str(o.dueAt))!==start)throw new HttpError(409,'Proposal falls outside occurrence due boundaries.');
             if(action==='pm_adopt_proposal'){
                 if(b.pmPersonnelVerified!==true||b.competenciesConfirmed!==true||b.toolsReady!==true)throw new HttpError(400,'Verify proposed team, skills and tool availability before adoption.');
