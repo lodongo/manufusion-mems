@@ -5,14 +5,14 @@ import {commit,withLock,type Write} from './finCore';
 import {cleanupEligible,requireCleanupAuthorization,cleanupUseWrite} from './maintenanceCleanupAuthorization';
 import type {OrgContext} from './guards';
 
-export const TEST_MAINTENANCE_COLLECTIONS={order:'work_orders',assessment:'work_assessments',request:'work_requests',pm_batch:'maintenance_pm_batches'} as const;
+export const TEST_MAINTENANCE_COLLECTIONS={order:'work_orders',assessment:'work_assessments',request:'work_requests',pm_batch:'maintenance_pm_batches',pm_schedule:'maintenance_pm_schedules'} as const;
 type Kind=keyof typeof TEST_MAINTENANCE_COLLECTIONS;
-const patterns:Record<Kind,RegExp>={order:/^WO\d{8}(?:_[1-9]\d{0,8})?$/,assessment:/^ASSM_\d{8}$/,request:/^WR\d{8}$/,pm_batch:/^[a-f0-9]{64}$/};
+const patterns:Record<Kind,RegExp>={order:/^WO\d{8}(?:_[1-9]\d{0,8})?$/,assessment:/^ASSM_\d{8}$/,request:/^WR\d{8}$/,pm_batch:/^[a-f0-9]{64}$/,pm_schedule:/^[a-f0-9]{32}$/};
 const row=(v:unknown):Obj=>isObj(v)?v:{};
 const asRows=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const root=(ctx:OrgContext)=>'organizations/'+ctx.orgId;
 export function testDeletionEnabled(ctx:Pick<OrgContext,'role'|'testMode'>){return cleanupEligible(ctx);}
-export function deletionKind(v:unknown):Kind {if(v==='order'||v==='assessment'||v==='request'||v==='pm_batch')return v;throw new HttpError(400,'Choose a maintenance record type.');}
+export function deletionKind(v:unknown):Kind {if(v==='order'||v==='assessment'||v==='request'||v==='pm_batch'||v==='pm_schedule')return v;throw new HttpError(400,'Choose a maintenance record type.');}
 export function deletionCode(kind:Kind,v:unknown){const code=str(v);if(!patterns[kind].test(code))throw new HttpError(400,'Choose a valid maintenance record number.');return code;}
 /** Exact reference matching, not substring matching; audit text and attachments are excluded. */
 export function hasMaintenanceReference(v:unknown,code:string):boolean{
@@ -26,14 +26,14 @@ const assertVersion=(doc:Doc)=>{if(!doc.updateTime)throw new HttpError(409,'Reco
 const minimal=(d:Doc,kind:Kind)=>({kind,code:d.id,title:str(d.data.title)||str(d.data.taskName)||str(row(d.data.sourceRequest).title),status:str(d.data.status),wrCode:str(d.data.wrCode)||str(d.data.workRequestCode),parentWoCode:str(d.data.parentWoCode),rootWoCode:str(d.data.rootWoCode),createdAt:str(d.data.createdAt)||str(d.data.stagedAt),weekStart:str(d.data.weekStart),unitCode:str(d.data.unitCode)||str(d.data.equipmentNumber)||str(row(d.data.sourceRequest).unitCode)});
 export async function listTestMaintenanceDeletion(ctx:OrgContext){
  await requireMode(ctx);
- const [orders,assessments,requests,pmBatches,trail,batches]=await Promise.all([...Object.values(TEST_MAINTENANCE_COLLECTIONS).map(c=>listDocs(root(ctx)+'/'+c)),listDocs(root(ctx)+'/maintenance_deletion_audit'),listDocs(root(ctx)+'/maintenance_cleanup_batches')]);
- return {batches:batches.map(d=>({id:d.id,...d.data})),records:[...orders.filter(d=>patterns.order.test(d.id)).map(d=>minimal(d,'order')),...assessments.filter(d=>patterns.assessment.test(d.id)).map(d=>minimal(d,'assessment')),...requests.filter(d=>patterns.request.test(d.id)).map(d=>minimal(d,'request')),...pmBatches.filter(d=>patterns.pm_batch.test(d.id)&&['staged','called','planned'].includes(str(d.data.status))).map(d=>minimal(d,'pm_batch'))],trail:trail.map(d=>({id:d.id,...d.data})).sort((a,b)=>str((b as Obj).deletedAt).localeCompare(str((a as Obj).deletedAt)))};
+ const [orders,assessments,requests,pmBatches,pmSchedules,trail,batches]=await Promise.all([...Object.values(TEST_MAINTENANCE_COLLECTIONS).map(c=>listDocs(root(ctx)+'/'+c)),listDocs(root(ctx)+'/maintenance_deletion_audit'),listDocs(root(ctx)+'/maintenance_cleanup_batches')]);
+ return {batches:batches.map(d=>({id:d.id,...d.data})),records:[...orders.filter(d=>patterns.order.test(d.id)).map(d=>minimal(d,'order')),...assessments.filter(d=>patterns.assessment.test(d.id)).map(d=>minimal(d,'assessment')),...requests.filter(d=>patterns.request.test(d.id)).map(d=>minimal(d,'request')),...pmBatches.filter(d=>patterns.pm_batch.test(d.id)&&['staged','called','planned'].includes(str(d.data.status))).map(d=>minimal(d,'pm_batch')),...pmSchedules.filter(d=>patterns.pm_schedule.test(d.id)).map(d=>minimal(d,'pm_schedule'))],trail:trail.map(d=>({id:d.id,...d.data})).sort((a,b)=>str((b as Obj).deletedAt).localeCompare(str((a as Obj).deletedAt)))};
 }
 const dependentCollections=['maintenance_time_bookings','maintenance_reliability_observations','drkms_documents','maintenance_windows','goods_issues','inventory_reservations','material_journal','mnt_supply_links','procurement_requirements','procurement_requisitions','procurement_quotations','procurement_orders','fin_requests','fin_journal','safety_incidents','maintenance_material_reconciliations','maintenance_assessment_revisions','bom_revisions','asset_task_proposals','asset_task_template_revisions','material_creation_candidates','vendor_onboarding_requests','stores_issue_vouchers'];
 export async function purgeTestMaintenance(ctx:OrgContext){
  await requireMode(ctx);
  const kind=deletionKind(ctx.body.kind),code=deletionCode(kind,ctx.body.code),reason=str(ctx.body.reason).trim();
- if(kind==='pm_batch')throw new HttpError(409,'Use the bulk cleanup preview for PM batches and linked orders.');
+ if(kind==='pm_batch'||kind==='pm_schedule')throw new HttpError(409,'Use the bulk cleanup preview for PM batches and linked orders.');
  if(ctx.body.confirm!==code||reason.length<10||reason.length>500)throw new HttpError(400,'Type the exact record number and enter a reason of 10–500 characters.');
  // Same lock order as early closure and financial stock issue; no mutation may bypass these guards.
  return withLock(ctx.orgId,'maintenance_operations',()=>withLock(ctx.orgId,'maintenance_po_commitment',()=>withLock(ctx.orgId,'inventory_movements',async()=>{
@@ -106,26 +106,43 @@ async function bulkPlan(ctx:OrgContext){
  const grant=await requireMode(ctx);
  const base=root(ctx),body=ctx.body;
  const selected=Array.isArray(body.records)?body.records.map(row):[];
- if(!selected.length||selected.length>400)throw new HttpError(400,'Choose 1–400 maintenance records.');
+ const allSchedules=body.allSchedules===true;
+ if((!selected.length&&!allSchedules)||selected.length>400||allSchedules&&selected.length)throw new HttpError(400,'Choose 1–400 maintenance records or all PM schedules.');
  const requested=new Set(selected.map(s=>deletionCode(deletionKind(s.kind),s.code)));
  const primary=(await Promise.all(rootCollections.map(async ([kind,collection])=>(await listDocs(base+'/'+collection)).filter(d=>patterns[kind].test(d.id)).map(doc=>({collection,doc,kind}))))).flat();
+ if(allSchedules)for(const x of primary)if(x.kind==='pm_schedule')requested.add(x.doc.id);
+ if(!requested.size)throw new HttpError(409,'No PM schedules remain.');
+ const scheduleIds=new Set(primary.filter(x=>x.kind==='pm_schedule'&&requested.has(x.doc.id)).map(x=>x.doc.id));
+ const historical=scheduleIds.size>0;
  const allPrimary=new Set(primary.map(x=>x.doc.id));
  for(const x of primary)if(requested.has(x.doc.id)&&x.kind==='pm_batch'&&!['staged','called','planned'].includes(str(x.doc.data.status)))throw new HttpError(409,'Only staged, called or planned PM batches may be selected.');
  for(const id of requested)if(!allPrimary.has(id))throw new HttpError(409,'Record no longer exists: '+id+'. Refresh the selection.');
  const family=new Set(requested);
+ // Include every historical call and WO for the explicitly selected definitions, without selecting other definitions.
+ for(const x of primary){if(x.kind==='pm_batch'&&scheduleIds.has(str(x.doc.data.scheduleId)))family.add(x.doc.id);if(x.kind==='order'&&x.doc.data.source==='preventive_maintenance'&&asRows(x.doc.data.pmOccurrences).some(o=>scheduleIds.has(str(o.scheduleId))))family.add(x.doc.id);}
  // Parent, child, original request and assessment comprise a single test case.
  let changed=true;
  while(changed){changed=false;for(const x of primary){
    const d=x.doc.data,linked=[str(d.wrCode),str(d.workRequestCode),str(d.woCode),str(d.assessmentCode),str(d.parentWoCode),str(d.rootWoCode),str(row(d.closure).woCode),x.kind==='order'&&x.doc.id.includes('_')?x.doc.id.split('_')[0]:'',...(x.kind==='pm_batch'&&Array.isArray(d.workOrderIds)?d.workOrderIds.map(str):[]),...(x.kind==='order'&&d.source==='preventive_maintenance'?[str(d.pmBatchId),...(Array.isArray(d.pmBatchIds)?d.pmBatchIds.map(str):[]),...asRows(d.pmOccurrences).map(o=>str(o.batchId))]:[])].filter(id=>allPrimary.has(id));
+   if(historical&&x.kind==='pm_batch'&&(family.has(str(d.sourceBatchId))||family.has(str(d.sourceWorkOrderId)))){if(!family.has(x.doc.id)){family.add(x.doc.id);changed=true;}}
    if(family.has(x.doc.id)||linked.some(id=>family.has(id)))for(const id of [x.doc.id,...linked])if(!family.has(id)){family.add(id);changed=true;}
  }}
  const chosen=primary.filter(x=>family.has(x.doc.id)), remove=new Map<string,BulkDoc>(chosen.map(x=>[keyOf(x),x]));
  const blockers=new Set<string>(),retained=new Set<string>();
  const pmChosen=chosen.filter(x=>x.kind==='pm_batch'),pmOrderIds=new Set(chosen.filter(x=>x.kind==='order'&&x.doc.data.source==='preventive_maintenance').map(x=>x.doc.id));
  for(const x of primary.filter(x=>x.kind==='pm_batch'&&!family.has(x.doc.id)))if(family.has(str(x.doc.data.sourceBatchId))||family.has(str(x.doc.data.sourceWorkOrderId)))blockers.add('Later carry-forward batch references selected PM scope: '+x.doc.id);
- for(const x of pmChosen){if(!['staged','called','planned'].includes(str(x.doc.data.status)))blockers.add('Non-planning PM batch: '+x.doc.id);if(Array.isArray(x.doc.data.workOrderIds)&&x.doc.data.workOrderIds.some(id=>!pmOrderIds.has(str(id))))blockers.add('Missing or non-PM linked work order: '+x.doc.id);}
- for(const x of chosen.filter(x=>pmOrderIds.has(x.doc.id)))if(!['planning','plan_ready','released','scheduled'].includes(str(x.doc.data.status))||Object.values(row(x.doc.data.taskExecution)).some(v=>!!row(v).startedAt||!!row(v).status))blockers.add('PM execution already started or returned: '+x.doc.id);
+ for(const x of pmChosen){if(!historical&&!['staged','called','planned'].includes(str(x.doc.data.status)))blockers.add('Non-planning PM batch: '+x.doc.id);if(Array.isArray(x.doc.data.workOrderIds)&&x.doc.data.workOrderIds.some(id=>allPrimary.has(str(id))&&!pmOrderIds.has(str(id))))blockers.add('Missing or non-PM linked work order: '+x.doc.id);}
+ for(const x of chosen.filter(x=>pmOrderIds.has(x.doc.id)))if(!historical&&(!['planning','plan_ready','released','scheduled'].includes(str(x.doc.data.status))||Object.values(row(x.doc.data.taskExecution)).some(v=>!!row(v).startedAt||!!row(v).status)))blockers.add('PM execution already started or returned: '+x.doc.id);
  const pmWindowUpdates:{doc:Doc;remaining:string[]}[]=[];
+ if(historical){
+  for(const x of chosen.filter(x=>x.kind==='pm_schedule'))for(const doc of await listDocs(base+'/maintenance_pm_schedules/'+x.doc.id+'/versions'))remove.set('maintenance_pm_schedules/'+x.doc.id+'/versions/'+doc.id,{collection:'maintenance_pm_schedules/'+x.doc.id+'/versions',doc});
+  for(const doc of await listDocs(base+'/maintenance_pm_expectations'))if(scheduleIds.has(str(doc.data.scheduleId)))remove.set('maintenance_pm_expectations/'+doc.id,{collection:'maintenance_pm_expectations',doc});
+  for(const doc of await listDocs(base+'/maintenance_pm_scope_policies'))if(scheduleIds.has(str(doc.data.taskId))){remove.set('maintenance_pm_scope_policies/'+doc.id,{collection:'maintenance_pm_scope_policies',doc});for(const v of await listDocs(base+'/maintenance_pm_scope_policies/'+doc.id+'/versions'))remove.set('maintenance_pm_scope_policies/'+doc.id+'/versions/'+v.id,{collection:'maintenance_pm_scope_policies/'+doc.id+'/versions',doc:v});}
+  // Shared order batches are included, but their unrelated schedule definitions are retained.
+  for(const x of pmChosen)if(!scheduleIds.has(str(x.doc.data.scheduleId)))retained.add('Other schedule definition retained; shared call removed: '+str(x.doc.data.scheduleId));
+  // Planning proposal pages are derived caches; discard sessions containing any deleted order.
+  for(const doc of await listDocs(base+'/maintenance_pm_proposal_sessions')){const pages=await listDocs(base+'/maintenance_pm_proposal_sessions/'+doc.id+'/pages');if(pages.some(v=>refs(v.data,family))){remove.set('maintenance_pm_proposal_sessions/'+doc.id,{collection:'maintenance_pm_proposal_sessions',doc});for(const v of pages)remove.set('maintenance_pm_proposal_sessions/'+doc.id+'/pages/'+v.id,{collection:'maintenance_pm_proposal_sessions/'+doc.id+'/pages',doc:v});}}
+ }
  if(pmChosen.length||pmOrderIds.size){
   const windows=await listDocs(base+'/maintenance_pm_windows');
   for(const doc of windows){const ids=Array.isArray(doc.data.workOrderIds)?doc.data.workOrderIds.map(str):[];if(!ids.some(id=>pmOrderIds.has(id)))continue;const remaining=ids.filter(id=>!pmOrderIds.has(id));if(remaining.length)pmWindowUpdates.push({doc,remaining});else remove.set('maintenance_pm_windows/'+doc.id,{collection:'maintenance_pm_windows',doc});}
@@ -188,7 +205,7 @@ export async function purgeBulkTestMaintenance(ctx:OrgContext){
   const plan=await bulkPlan(ctx);if(plan.fingerprint!==ctx.body.fingerprint)throw new HttpError(409,'Records changed since preview. Preview the cleanup again.');
   if(plan.blockers.length)throw new HttpError(409,'Cleanup blocked: '+plan.blockers.slice(0,12).join('; '));
   const base=root(ctx),at=nowIso(),batchId='BULK_'+randomUUID(),name=[str(ctx.me.data.firstName),str(ctx.me.data.lastName)].filter(Boolean).join(' ')||ctx.actor.email;
-  const tombstones:Write[]=plan.chosen.map(x=>({path:base+'/maintenance_deletion_audit/'+x.kind+'_'+x.doc.id+(x.kind==='pm_batch'?'_'+batchId:''),fields:{...minimal(x.doc,x.kind!),action:'permanent_delete',deletedAt:at,deletedBy:ctx.uid,deletedByName:name,reason,orgId:ctx.orgId,testMode:true,environment:'development',batchId,subOrderSequence:Number(x.doc.data.subOrderSequence)||0,recordVersion:assertVersion(x.doc),unlinked:[]},exists:false}));
+  const tombstones:Write[]=plan.chosen.map(x=>({path:base+'/maintenance_deletion_audit/'+x.kind+'_'+x.doc.id+((x.kind==='pm_batch'||x.kind==='pm_schedule')?'_'+batchId:''),fields:{...minimal(x.doc,x.kind!),action:'permanent_delete',deletedAt:at,deletedBy:ctx.uid,deletedByName:name,reason,orgId:ctx.orgId,testMode:true,environment:'development',batchId,subOrderSequence:Number(x.doc.data.subOrderSequence)||0,recordVersion:assertVersion(x.doc),unlinked:[]},exists:false}));
   const writes:Write[]=plan.entries.map(x=>({path:x.collection==='@platform/audit_events'?'audit_events/'+x.doc.id:base+'/'+keyOf(x),delete:true,updateTime:assertVersion(x.doc)}));
   for(const x of plan.pmWindowUpdates)writes.push({path:base+'/maintenance_pm_windows/'+x.doc.id,fields:{workOrderIds:x.remaining,updatedAt:at},mask:['workOrderIds','updatedAt'],updateTime:assertVersion(x.doc)});
   writes.push(...tombstones,{path:base+'/maintenance_cleanup_batches/'+batchId,fields:{batchId,action:'bulk_cleanup',orgId:ctx.orgId,testMode:true,environment:'development',deletedAt:at,deletedBy:ctx.uid,deletedByName:name,reason,counts:plan.counts,deleted:plan.entries.map(x=>keyOf(x)),retained:plan.retained,updatedPmWindows:plan.pmWindowUpdates.map(x=>x.doc.id)},exists:false});

@@ -428,6 +428,6 @@ export const preventiveMaintenanceRoutes={
  const current=await config(ctx);
  const used=new Set((await Promise.all([listDocs(root(ctx)+'/maintenance_pm_batches'),listDocs(root(ctx)+'/maintenance_pm_expectations')])).flat().map(d=>str(d.data.scheduleId)));
  const drafts=visible.map(d=>({...d.data,id:d.id,definitionAnchor:str(d.data.anchor),definitionEditable:!used.has(d.id)&&!d.data.effectiveFrom,revisionEligible:fixedCalendarRevision(d.data),...effectiveSchedule(asSchedule(d),policies,current.today)}));
- return {nodes:list,drafts,policies,disciplines:await references('disciplines'),activities:await references('pmActivities'),editable:await pmEditable(ctx,'schedule')||await pmEditable(ctx,'lifecycle'),scheduleEditable:await pmEditable(ctx,'schedule'),lifecycleEditable:await pmEditable(ctx,'lifecycle'),testMode:ctx.testMode===true};
+ return {nodes:list,drafts,policies,disciplines:await references('disciplines'),activities:await references('pmActivities'),editable:await pmEditable(ctx,'schedule')||await pmEditable(ctx,'lifecycle'),scheduleEditable:await pmEditable(ctx,'schedule'),lifecycleEditable:await pmEditable(ctx,'lifecycle'),testMode:ctx.testMode===true,canTestCleanup:ctx.role==='org_super_admin'&&ctx.testMode===true};
  })]
 };
