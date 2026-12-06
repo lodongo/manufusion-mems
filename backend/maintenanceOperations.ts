@@ -11,7 +11,7 @@ import {expectedDates,protectExpectedDates,expectedDatesLocked,expectedDateCompl
 import {summarizeWorkOrderReview} from './maintenanceStatusReview';
 import {requiredPmState,verifiedPlan,pmSlotProblems,overlappingEquipmentWindow,type VerifiedInterval} from './maintenancePmWindowCore';
 import {normalizeObservation,observationReplay} from './maintenancePmObservationCore';
-import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted} from './maintenancePmTaskOutcome';
+import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted,missedSiblingAllowsPlanning} from './maintenancePmTaskOutcome';
 import {verifyMachineState,validateMachineException,pmFinishTiming} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
 import {selectionWarnings,rolesCovered,pmPositionAllowed,pmTitlesForDiscipline,skillMatch} from './maintenancePmPersonnelCore';
@@ -2991,7 +2991,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 const tid=str(b.taskId),executions=object(d.taskExecution),current=object(executions[tid]);
                 if(current.startedAt||current.status||str(object(d.taskWindows)[tid]))throw new HttpError(409,'This occurrence is already scheduled, started or closed.');
                 // A missed sibling is terminal evidence, not an indication that this occurrence has started.
-                if(Object.entries(executions).some(([id,value])=>{const e=object(value);return id!==tid&&(e.startedAt||e.status)&&!(e.status==='not_executed'&&e.issueStatus==='not_printed'&&e.reconciled===true&&!e.startedAt);})||Object.keys(object(d.taskWindows)).length)throw new HttpError(409,'Other work on this order has already been scheduled or executed. Review its planning state before changing safety.');
+                if(Object.entries(executions).some(([id,value])=>{const e=object(value);return id!==tid&&(e.startedAt||e.status)&&!missedSiblingAllowsPlanning(e);})||Object.keys(object(d.taskWindows)).length)throw new HttpError(409,'Other work on this order has already been scheduled or executed. Review its planning state before changing safety.');
             }else if(Object.keys(object(d.taskWindows)).length||Object.values(object(d.taskExecution)).some(x=>object(x).startedAt||object(x).status))throw new HttpError(409,'Only open unstarted PM work in planning can be changed.');
             if(action==='pm_direct_plan'){
                 const draft=object(d.assessmentDraft),tasks=rows(draft.tasks),occ=rows(d.pmOccurrences);
