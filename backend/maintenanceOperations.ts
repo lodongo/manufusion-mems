@@ -1204,6 +1204,8 @@ async function windowSave(ctx: OrgContext) {
     const label = (kind: string, code: string) => str(rows(catalogue[kind]).find((x) => x.code === code)?.label) || code;
     const needsIsolation = wos.some((wo) => tasksOf(wo).some((t) => t.lotoRequired === true));
     for (const e of await equipmentSafety(ctx, wos)) {
+        // PM inherits the exact equipment registry isolation plan, not blanket legacy stored-energy steps.
+        if(wos.every(w=>w.data.source==='preventive_maintenance'&&object(w.data.pmPlanningScope).source==='published_catalogue'))continue;
         const energy = object(e.storedEnergy);
         if (energy.initialized !== true) {
             if (needsIsolation) throw new HttpError(409, `Complete the stored energy assessment for ${str(e.name)} before scheduling isolation work.`);
@@ -1225,7 +1227,7 @@ async function windowSave(ctx: OrgContext) {
             str(t.isolation),
             ...rows(t.risk).filter((r) => str(r.permit)).map((r) => `${str(r.permit)}: ${str(r.controls)}`),
         ].filter(Boolean);
-        for (const instruction of instructions) steps.push({ id: maintenanceKey(sTask.id, instruction), taskId: sTask.id, instruction, ...(instruction.startsWith('Independent Safety authorization:')?{independentSafety:true,equipmentId:str(wos.find(w=>w.id===sTask.woCode)?.data.unitId)}:{}), completedAt: '', completedBy: '' });
+        for (const instruction of instructions) steps.push({ id: maintenanceKey(sTask.id, instruction, ...(str(t.pmSafetyReviewedAt)?[hash(t.registrySafety),str(t.pmSafetyReviewedAt)]:[])), taskId: sTask.id, instruction, ...(instruction.startsWith('Independent Safety authorization:')?{independentSafety:true,equipmentId:str(wos.find(w=>w.id===sTask.woCode)?.data.unitId)}:{}), completedAt: '', completedBy: '' });
     }
     // Keep verifications already done for unchanged prerequisites.
     const previous = new Map(rows(existing?.data.safetySteps).map((x) => [str(x.id), x]));
