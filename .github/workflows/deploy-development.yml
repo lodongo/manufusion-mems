@@ -18,6 +18,7 @@ jobs:
     permissions:
       contents: read
       statuses: write
+      actions: read
       id-token: write
     env:
       GCP_DEV_PROJECT_ID: ${{ vars.GCP_DEV_PROJECT_ID }}
@@ -70,6 +71,27 @@ jobs:
                 core.setFailed(check + ' must pass for ' + context.sha + '; current: ' + (status?.state ?? 'missing'))
               }
             }
+      - name: Verify independent code-check for this exact revision
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner, repo = context.repo.repo;
+            const runs = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: 387057317, head_sha: context.sha,
+              branch: 'develop', event: 'push', per_page: 20
+            });
+            let verified = false;
+            for (const run of runs.data.workflow_runs) {
+              if (run.head_sha !== context.sha || run.head_branch !== 'develop') continue;
+              const jobs = await github.rest.actions.listJobsForWorkflowRun({
+                owner, repo, run_id: run.id, filter: 'latest', per_page: 100
+              });
+              if (jobs.data.jobs.some(j => j.name === 'code-check' && j.status === 'completed' && j.conclusion === 'success')) {
+                verified = true;
+                break;
+              }
+            }
+            if (!verified) core.setFailed('Independent code-check must pass for the exact develop revision before deployment.');
       - name: Authenticate to Google Cloud without a service account key
         uses: google-github-actions/auth@v3
         with:
@@ -85,14 +107,13 @@ jobs:
           command -v gcloud
           gcloud --version
 
-      - name: Validate application before deployment
+      # Reuse the exact-SHA independent check and build; retain deployment-specific checks.
+      - name: Run deployment-specific checks
         run: |
           npm ci --no-audit --no-fund
-          npm run check
           npm run test:cost-centers
           npm run test:sku-containment
           node --import tsx --test tests/independent/table-layout.test.mjs tests/independent/selection-policy.test.mjs tests/independent/dashboard-ui.test.mjs tests/independent/responsive-ui.test.mjs tests/independent/advanced-interface.test.mjs tests/independent/platform-interface.test.mjs
-          npm run build
 
       - name: Verify backend can boot and serve /health before container push
         shell: bash
@@ -124,7 +145,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          current="$(gh api repos/lodongo/manufusion-mems/branches/develop --jq '.commit.sha')"
+          current=''
+          for attempt in 1 2 3; do
+            if current="$(gh api repos/lodongo/manufusion-mems/branches/develop --jq '.commit.sha')" && [ -n "$current" ]; then break; fi
+            sleep "$((attempt * 2))"
+          done
+          test -n "$current" || { echo 'Unable to verify latest develop revision'; exit 1; }
           if [ "$current" != "$GITHUB_SHA" ]; then
             echo "::error::Development revision superseded by $current; refusing stale deployment."
             exit 1
@@ -132,6 +158,8 @@ jobs:
 
       - name: Build, push and deploy MEMS development service
         id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -175,6 +203,9 @@ jobs:
           docker stop "${SMOKE_ID}" >/dev/null 2>&1 || true
           trap - EXIT
           docker push "${IMAGE}"
+          # Check again after the image build; do not release a superseded commit.
+          current="$(gh api repos/lodongo/manufusion-mems/branches/develop --jq '.commit.sha')"
+          test "$current" = "$GITHUB_SHA" || { echo 'Development revision superseded; refusing stale deployment'; exit 1; }
           gcloud run deploy mems-dev \
             --project="${GCP_DEV_PROJECT_ID}" \
             --region="${GCP_DEV_REGION}" \
