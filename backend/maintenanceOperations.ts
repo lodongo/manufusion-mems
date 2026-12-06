@@ -2729,7 +2729,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 writes.push({path:docPath,fields:{revision,pdf,createdAt:at,createdBy:ctx.uid,checksum:hash(pdf)},exists:false});
             }
             const entry={...eventData,sequence,byName:name(ctx)};
-            await commit([...writes,{path:collection+'/'+eventId,fields:entry,exists:false},{path:orderPath,fields:{pmPaper:{...object(d.pmPaper),revision,lastEvent:type,lastEventAt:at,confirmedCopies:type==='printed'?(Number(object(d.pmPaper).confirmedCopies)||0)+Number(b.copies):object(d.pmPaper).revision===revision?Number(object(d.pmPaper).confirmedCopies)||0:0},updatedAt:at},mask:['pmPaper','updatedAt'],updateTime:wo.updateTime}]);
+            await commit([...writes,{path:collection+'/'+eventId,fields:entry,exists:false},{path:orderPath,fields:{pmPaper:{...object(d.pmPaper),revision,lastEvent:type,lastEventAt:at,confirmedCopies:register.filter(x=>x.type==='printed'&&x.revision===revision).reduce((n,x)=>n+(Number(x.copies)||0),0)+(type==='printed'?Number(b.copies):0)},updatedAt:at},mask:['pmPaper','updatedAt'],updateTime:wo.updateTime}]);
             await event(ctx,'pm.paper.'+type,wo.id,revision);
             return {ok:true,revision,...(pdf?{pdf}:{}),events:[...register,entry]};
         }
