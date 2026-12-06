@@ -71,3 +71,25 @@ export function validatePaperEvent(events:readonly PaperEvent[],event:PaperEvent
  if(event.type==='issued'){if(events.some(e=>e.type==='issued'&&!events.some(r=>r.revision===e.revision&&r.type==='returned'))||!printed||issued||!event.recipient?.trim())throw Error('Confirmed print and recipient required; duplicate issue forbidden');return;}
  if(event.type==='returned'&&!issued)throw Error('Only issued documents can be returned');
 }
+
+export type PaperCheckResult={id:string;outcome:'completed'|'partial'|'not_executed';artisan:string;actualStart:string;actualEnd:string;minutes:number;reading:string;comments:string};
+export function normalizePaperReturn(expectedIds:string[],raw:unknown,issuedAt:string,receivedAt:string):PaperCheckResult[]{
+ if(!Array.isArray(raw)||raw.length!==expectedIds.length||new Set(expectedIds).size!==expectedIds.length)throw Error('Account for every issued check exactly once');
+ const lo=Date.parse(issuedAt),hi=Date.parse(receivedAt);
+ if(!Number.isFinite(lo)||!Number.isFinite(hi)||hi<lo)throw Error('Invalid paper custody interval');
+ const seen=new Set<string>();
+ const read=(v:unknown)=>typeof v==='string'?v.trim():'';
+ return raw.map(value=>{
+  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid paper check');
+  const r=value as Record<string,unknown>,id=read(r.id),outcome=read(r.outcome),artisan=read(r.artisan),actualStart=read(r.actualStart),actualEnd=read(r.actualEnd),minutes=Number(r.minutes),reading=read(r.reading),comments=read(r.comments);
+  if(!expectedIds.includes(id)||seen.has(id)||!artisan||artisan.length>120||reading.length>500||comments.length>2000||!['completed','partial','not_executed'].includes(outcome))throw Error('Invalid or duplicate check feedback');
+  seen.add(id);
+  if(outcome==='not_executed'){
+   if(actualStart||actualEnd||minutes!==0||!comments)throw Error('Unperformed checks need a reason and zero actual time');
+  }else{
+   const a=Date.parse(actualStart),b=Date.parse(actualEnd);
+   if(!/(Z|[+-]\d{2}:\d{2})$/.test(actualStart)||!/(Z|[+-]\d{2}:\d{2})$/.test(actualEnd)||!Number.isFinite(a)||!Number.isFinite(b)||a<lo||b>hi||b<=a||!Number.isInteger(minutes)||minutes<=0||Math.abs(minutes-(b-a)/60000)>1||!reading||outcome==='partial'&&!comments)throw Error('Record valid actual times, results and partial-work comments');
+  }
+  return {id,outcome:outcome as PaperCheckResult['outcome'],artisan,actualStart,actualEnd,minutes,reading,comments};
+ });
+}
