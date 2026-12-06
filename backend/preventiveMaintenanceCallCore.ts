@@ -13,7 +13,7 @@ export function validatePmTaskScope(expected:{id:string;taskCode:string;releaseI
 export type Consolidation='separate'|'compatible'|'activity'|'frequency';
 export function groupingKey(b:Record<string,unknown>,mode:Consolidation,id:string){
  if(mode==='separate')return JSON.stringify([id]);
- return JSON.stringify([b.path,b.nodeId,b.equipmentId,b.discipline,b.machineState,mode==='activity'?b.activity:'',mode==='frequency'?[b.frequencyUnit,b.frequency]:null]);
+ return JSON.stringify([b.path,b.nodeId,b.equipmentId,b.discipline,b.machineState,b.pmActivityMode||'',mode==='activity'?b.activity:'',mode==='frequency'?[b.frequencyUnit,b.frequency]:null]);
 }
 export function dedupKey(p:Record<string,unknown>,o:Occurrence){
  // Never substitute a different task, assembly, required state, expected result, date or revision.

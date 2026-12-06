@@ -10,13 +10,14 @@ import {stageApprovalPending} from './maintenanceStageApproval';
 import {weeklyWindow,manualPmWeekAllowed} from './preventiveMaintenanceCore';
 import {pmGenerationContext,pmCandidate,pmCarryCandidate} from './preventiveMaintenanceGenerationService';
 import {pmWindowId,orderGroups,groupingKey,dedupKey,chunk,sharedPriority,fairCallGroups} from './preventiveMaintenanceCallCore';
+import {pmOrderTitle,pmBundleBounds,periodForUnit} from './preventiveMaintenanceIssueCore';
 import type {Occurrence} from './preventiveMaintenanceGeneration';
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 const root=(id:string)=>'organizations/'+id;
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const texts=(v:unknown):string[]=>Array.isArray(v)?v.map(str).filter(Boolean):[];
 const obj=(v:unknown):Obj=>isObj(v)?v:{};
-async function meta(key:string,code:string){const doc=await getDoc('module_workspaces/MNT/metadata/'+key);const items=Array.isArray(doc?.data.items)?arr(doc.data.items):DEFAULT_MODULE_METADATA.MNT.find(x=>x.key===key)?.items||[];const row=items.find(x=>x.code===code&&x.active!==false&&x.selectable!==false);if(!row)throw Error('Active maintenance metadata required: '+key+' '+code);return str(row.label);}
+async function meta(key:string,code:string,titleOnlyFallback?:string){const doc=await getDoc('module_workspaces/MNT/metadata/'+key);const items=Array.isArray(doc?.data.items)?arr(doc.data.items):DEFAULT_MODULE_METADATA.MNT.find(x=>x.key===key)?.items||[];const row=items.find(x=>x.code===code&&x.active!==false&&x.selectable!==false);if(!row){if(titleOnlyFallback!==undefined)return titleOnlyFallback;throw Error('Active maintenance metadata required: '+key+' '+code);}return str(row.label);}
 export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automatic',actor:string,deadline=Date.now()+40000,authorize?:()=>Promise<void>){
  return withLock(orgId,'maintenance_pm_lifecycle',async()=>{
  const c=await pmGenerationContext(orgId),w=weeklyWindow(week,c.firstDay,c.maturityDays,'');
@@ -47,25 +48,28 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
    const assetTag=resolveMaintenanceEquipmentAsset(p.equipmentId,str(obj(equipment.attributes).assetTag),assets.map(a=>({id:a.id,status:str(a.data.status),workCenterId:str(a.data.workCenterId)})));
    const asset=assets.find(a=>a.id===assetTag)!;if(str(asset.data.siteId)&&asset.data.siteId!==siteId)throw Error('Linked asset belongs to another site');
    const task=await genericTaskForSite({orgId},siteId,p.releaseId,p.taskCode);if(Number(task.version)!==p.taskVersion)throw Error('Task revision changed; reconcile schedule before calling');
-   const disciplineLabel=await meta('disciplines',p.discipline);
+   const disciplineLabel=await meta('disciplines',p.discipline),activityLabel=await meta('pmActivities',p.activity,p.activity==='INSPECT'?'Inspection':p.activity||p.taskName);
    const windowId=pmWindowId(p.equipmentId,week),windowPath=base+'/maintenance_pm_windows/'+windowId,old=await getDoc(windowPath);
    if(old&&(old.data.weekStart!==week||old.data.equipmentId!==p.equipmentId||old.data.status!=='planning'))throw Error('Weekly planning window cannot accept orders');
 
-    return {b,p,equipment,assembly,costCenterId,siteId,cc,site,group,assetTag,asset,task,disciplineLabel,windowId,windowPath,old};
+    return {b,p,equipment,assembly,costCenterId,siteId,cc,site,group,assetTag,asset,task,disciplineLabel,activityLabel,windowId,windowPath,old};
    }));
    const prepared=settled.flatMap((r,i)=>{if(r.status==='fulfilled')return [r.value];result.blocked++;if(result.errors.length<30)result.errors.push({batchId:groupBatches[i].id,reason:r.reason instanceof Error?r.reason.message:'PM validation failed'});return [];});
    if(!prepared.length)continue;
    const first=prepared[0],{b,p,equipment,assembly,costCenterId,siteId,cc,site,group,assetTag,asset,disciplineLabel,windowId,windowPath,old}=first;
    if(prepared.some(x=>x.windowId!==windowId||x.assetTag!==assetTag||x.group.id!==group.id))throw Error('Consolidation scope changed; retry after reconciliation');
    const at=nowIso(),ids:string[]=[],writes:Parameters<typeof commitChecked>[0]=[],batchOrders=new Map<string,Set<string>>();
-   type Entry={source:typeof first;occ:Occurrence};
+   type Entry={source:typeof first;occ:Occurrence;start:string;end:string};
    const byBounds=new Map<string,Entry[]>();
    for(const source of prepared)for(const occurrences of orderGroups(source.p.occurrences as Occurrence[]))for(const occ of occurrences){
-    const key=occ.scheduledStart+'|'+occ.scheduledEnd,items=byBounds.get(key)||[];items.push({source,occ});byBounds.set(key,items);
+    const fixed=source.b.data.kind!=='carry_forward'&&source.p.anchorMode==='calendar'&&source.p.triggerMode==='calendar'&&['hour','shift','day','week','month','year'].includes(source.p.frequencyUnit);
+    const bounds=fixed?pmBundleBounds(occ,source.p.frequencyUnit,periodForUnit(c.bundlePeriods,source.p.frequencyUnit),w.start,w.end,true):{start:occ.scheduledStart,end:occ.scheduledEnd,key:occ.scheduledStart+'|'+occ.scheduledEnd+'|'+occ.id};
+    const safetyKey=JSON.stringify([source.p.machineState,source.p.pmActivityMode,str(obj(source.task.taskClassification).recommendedPrimaryClassCode),texts(source.task.permitCodes).sort()]);
+    const key=JSON.stringify([bounds.key,safetyKey]),items=byBounds.get(key)||[];items.push({source,occ,start:bounds.start,end:bounds.end});byBounds.set(key,items);
    }
    for(const entries of byBounds.values())for(const portion of chunk(entries,30)){
     const seq=await nextOrgCounter(orgId,'woSeq');if(seq>99999999)throw Error('Work order numbering exhausted');const code='WO'+String(seq).padStart(8,'0');ids.push(code);
-    const start=portion[0].occ.scheduledStart,end=portion[0].occ.scheduledEnd;
+    const start=portion[0].start,end=portion[0].end;
     const taskDrafts:Obj[]=[],pmOccurrences:Obj[]=[],duplicates=new Map<string,string>(),memberIds=new Set<string>();
     for(const {source,occ:o} of portion){
      const {p,task,assembly,b}=source;
@@ -80,7 +84,7 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
     }
     if(JSON.stringify(taskDrafts).length>200000)throw Error('PM assessment scope too large; split frequency or catalogue task');
     const occurrences=portion.map(x=>x.occ);
-    const data:Obj={code,wrCode:'',source:'preventive_maintenance',pmBatchId:b.id,pmBatchIds:[...memberIds],pmCarryForward:portion.some(x=>x.source.b.data.kind==='carry_forward'),pmWindowId:windowId,pmWindowName:p.windowName,pmOccurrences:pmOccurrences as unknown as Plain,path:p.path,unitId:p.equipmentId,unitCode:str(equipment.code),unitName:str(equipment.name),assemblyId:assembly?p.nodeId:'',assemblyCode:str(assembly?.code),assemblyName:str(assembly?.name),costCenterId,costCenterCode:str(cc.code),costCenterName:str(cc.name),siteId,siteCode:str(site.code),siteName:str(site.name),assetTag,assetName:str(asset.data.name),assetClass:str(asset.data.className),workGroupId:str(group.id),workGroupCode:str(group.code),workGroupName:str(group.name),workGroupVersion:Number(group.version)||0,title:(memberIds.size>1?'PM · '+str(equipment.name)+' · '+disciplineLabel:'PM · '+p.taskName).slice(0,150),description:'Scheduled preventive maintenance for '+p.windowName+'; '+occurrences.length+' occurrence(s).',disciplineCode:p.discipline,disciplineLabel,maintenanceTypeCode:'MAI-001',maintenanceTypeLabel:typeLabel,maintenanceGovernance:governance as unknown as Plain,initialApprovalFacts:{maintenanceType:'MAI-001'},executionMode:'confirmed_request',status:'planning',schemaVersion:2,...newExpectedDates(w.start,w.end),expectedDatesLockedAt:at,scheduledStart:start,scheduledEnd:end,initialScheduledStart:w.start,initialScheduledEnd:w.end,cycleAdmission:{startDay:c.firstDay,timeZone:c.zone,earliest:w.start,at,version:0},pmPlanningScope:{source:'published_catalogue',version:1,at,by:actor},assessmentTasks:taskDrafts as unknown as Plain,assessmentTasksVersion:1,assessmentTasksAt:at,assessmentTasksBy:actor,tasks:taskDrafts.map(t=>({id:t.id,description:t.description,disciplineCode:t.disciplineCode,resourceTypeCode:t.resourceTypeCode,persons:t.persons,hours:t.hours,rate:t.rate})) as unknown as Plain,taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:actor,createdByName:mode==='automatic'?'PM automation':actor,createdAt:at,updatedAt:at,history:[{at,name:'PM schedule calling',action:'Catalogue scope created directly in planning',note:[...memberIds].join(', ')}],workflowCode:'WO060',workflowLabel:'Awaiting internal labour',workflowSince:at};
+    const data:Obj={code,wrCode:'',source:'preventive_maintenance',pmBatchId:b.id,pmBatchIds:[...memberIds],pmCarryForward:portion.some(x=>x.source.b.data.kind==='carry_forward'),pmWindowId:windowId,pmWindowName:p.windowName,pmOccurrences:pmOccurrences as unknown as Plain,path:p.path,unitId:p.equipmentId,unitCode:str(equipment.code),unitName:str(equipment.name),assemblyId:assembly?p.nodeId:'',assemblyCode:str(assembly?.code),assemblyName:str(assembly?.name),costCenterId,costCenterCode:str(cc.code),costCenterName:str(cc.name),siteId,siteCode:str(site.code),siteName:str(site.name),assetTag,assetName:str(asset.data.name),assetClass:str(asset.data.className),workGroupId:str(group.id),workGroupCode:str(group.code),workGroupName:str(group.name),workGroupVersion:Number(group.version)||0,title:pmOrderTitle({disciplineCode:p.discipline,disciplineLabel,equipment:[str(equipment.code),str(equipment.name)].filter(Boolean).join(' '),activities:portion.map(x=>x.source.activityLabel),frequencies:portion.map(x=>({unit:x.source.p.frequencyUnit,interval:x.source.p.frequency})),weekStart:w.start,start,end}),description:'Scheduled preventive maintenance for '+p.windowName+'; '+occurrences.length+' occurrence(s).',disciplineCode:p.discipline,disciplineLabel,maintenanceTypeCode:'MAI-001',maintenanceTypeLabel:typeLabel,maintenanceGovernance:governance as unknown as Plain,initialApprovalFacts:{maintenanceType:'MAI-001'},executionMode:'confirmed_request',status:'planning',schemaVersion:2,...newExpectedDates(w.start,w.end),expectedDatesLockedAt:at,scheduledStart:start,scheduledEnd:end,initialScheduledStart:w.start,initialScheduledEnd:w.end,cycleAdmission:{startDay:c.firstDay,timeZone:c.zone,earliest:w.start,at,version:0},pmPlanningScope:{source:'published_catalogue',version:1,at,by:actor},assessmentTasks:taskDrafts as unknown as Plain,assessmentTasksVersion:1,assessmentTasksAt:at,assessmentTasksBy:actor,tasks:taskDrafts.map(t=>({id:t.id,description:t.description,disciplineCode:t.disciplineCode,resourceTypeCode:t.resourceTypeCode,persons:t.persons,hours:t.hours,rate:t.rate})) as unknown as Plain,taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:actor,createdByName:mode==='automatic'?'PM automation':actor,createdAt:at,updatedAt:at,history:[{at,name:'PM schedule calling',action:'Catalogue scope created directly in planning',note:[...memberIds].join(', ')}],workflowCode:'WO060',workflowLabel:'Awaiting internal labour',workflowSince:at};
     if(stageApprovalPending(data,'before_assessment')){data.workflowCode='WO015';data.workflowLabel='Awaiting work order approval';}
     data.workflowTransitions=[{from:'',to:data.workflowCode,label:data.workflowLabel,at,by:actor,byName:'PM schedule calling',source:'preventive_maintenance'}];
     writes.push({path:base+'/work_orders/'+code,data,precondition:{exists:false}});
