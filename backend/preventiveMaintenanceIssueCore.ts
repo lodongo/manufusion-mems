@@ -6,6 +6,22 @@ export function defaultPmBundlePeriod(unit:string):PmBundlePeriod {
  if(['day','week','month','year'].includes(unit))return 'week';
  return 'separate';
 }
+export type PmBundlePolicy={hour:PmBundlePeriod;shift:PmBundlePeriod;day:PmBundlePeriod;other:PmBundlePeriod};
+export function pmBundlePolicy(raw:unknown):PmBundlePolicy{
+ const defaults:PmBundlePolicy={hour:'day',shift:'day',day:'week',other:'week'};
+ if(raw===undefined||raw===null)return defaults;
+ if(typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid PM bundle policy');
+ const values=raw as Record<string,unknown>;
+ for(const key of Object.keys(values))if(!Object.prototype.hasOwnProperty.call(defaults,key))throw Error('Invalid PM bundle frequency');
+ for(const key of Object.keys(defaults) as (keyof PmBundlePolicy)[]){
+  const value=values[key];if(value===undefined)continue;
+  const allowed=key==='shift'?['separate','shift','day','week']:key==='other'?['separate','week']:['separate','day','week'];
+  if(typeof value!=='string'||!allowed.includes(value))throw Error('Invalid PM bundle period for '+key);
+  defaults[key]=value as PmBundlePeriod;
+ }
+ return defaults;
+}
+export const periodForUnit=(policy:PmBundlePolicy,unit:string):PmBundlePeriod=>unit==='hour'||unit==='shift'||unit==='day'?policy[unit]:policy.other;
 export type PmBundleBounds={start:string;end:string;key:string};
 /** Occurrence dates and IDs are deliberately immutable; only the enclosing order bounds change.
  * Advanced/relative and carried occurrences retain their original planning constraints. */
