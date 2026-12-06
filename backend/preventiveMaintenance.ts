@@ -94,31 +94,11 @@ export const preventiveMaintenanceRoutes={
  'POST /api/org/mnt/pm/portfolio':[orgRoute('org.mnt.pm.portfolio','MNT.view',async ctx=>{
  enabled(ctx);const cfg=await config(ctx),s=await scopeOf(ctx),b=ctx.body,week=str(b.week)||weeklyWindow(cfg.today,cfg.firstDay,cfg.maturityDays,'').start;
  check(()=>{civilDate(week);if(weeklyWindow(week,cfg.firstDay,cfg.maturityDays,'').start!==week||Math.abs(+civilDate(week)-+civilDate(cfg.today))>92*86400000)throw Error('Choose a configured maintenance week within 92 days');});
- const collection=root(ctx)+'/maintenance_pm_production_availability',texts=(x:unknown)=>Array.isArray(x)?x.map(str):[];
  const scheduleId=str(b.scheduleId);if(scheduleId&&!/^[a-f0-9]{32}$/.test(scheduleId))throw new HttpError(400,'Invalid PM schedule scope.');
  if(b.action==='propose'){const raw=isObj(b.namedAssignments)?b.namedAssignments:null;if(raw&&(!scheduleId||Object.keys(raw).length>2000||Object.entries(raw).some(([id,v])=>!/^WO\d{8}(?:_\d+)?_[A-Za-z0-9_-]{1,80}$/.test(id)||!Array.isArray(v)||v.length>50||v.some(x=>typeof x!=='string'||!x)||new Set(v).size!==v.length)))throw new HttpError(400,'Choose distinct named employees for each called task.');const named=raw?Object.fromEntries(Object.entries(raw).map(([id,v])=>[id,(v as string[]).map(str)])):null;return proposePmWeek(ctx,week,cfg.timeZone,str(b.sessionId),b.page===undefined?0:Number(b.page),scheduleId,Array.isArray(b.personnelPool)?[...new Set(b.personnelPool.map(str).filter(Boolean))].slice(0,100).sort():[],named);}
  if(b.action==='dashboard')return pmPlanningDashboard(ctx,week,cfg.timeZone,scheduleId);
- if(b.action==='save'||b.action==='withdraw'){
-
-  return withLock(ctx.orgId,'maintenance_operations',async()=>{
-   if(b.action==='withdraw'){const id=str(b.id);if(!idOk(id))throw new HttpError(400,'Invalid interval');const d=await getDoc(collection+'/'+id);if(!d||d.data.week!==week||!canAt(ctx,'MNT.admin',texts(d.data.path),s))throw new HttpError(403,'No matching authorized availability interval');const reason=str(b.reason).trim();if(reason.length<10||reason.length>500)throw new HttpError(400,'Record withdrawal reason (10–500 characters)');await pmAuthorize(ctx,'production_withdraw',texts(d.data.path),true);if(!await writeDoc(collection+'/'+id,{...d.data,status:'withdrawn',withdrawnAt:nowIso(),withdrawnBy:ctx.uid,withdrawalReason:reason},{updateTime:d.updateTime}))throw new HttpError(409,'Availability changed; reload');await record(ctx,'production_availability.withdraw',id,reason);return {ok:true};}
-   const equipmentId=str(b.equipmentId),machineState=str(b.machineState),reference=str(b.reference).trim();
-   if(!idOk(equipmentId)||!['run','non_run'].includes(machineState)||reference.length<10||reference.length>500||b.productionConfirmed!==true)throw new HttpError(400,'Select equipment, required state and confirm documented production availability (reference 10–500 characters).');
-   const equipment=await getDoc(root(ctx)+'/structure/'+equipmentId),path=await nodePath(ctx.orgId,equipmentId);
-   if(!equipment||!['work_center','equipment'].includes(str(equipment.data.level))||equipment.data.status==='inactive'||!canAt(ctx,'MNT.admin',path,s))throw new HttpError(403,'Choose authorized active equipment');
-   const start=Date.parse(str(b.start)),end=Date.parse(str(b.end)),lo=midnight(week,cfg.timeZone),hi=midnight(addDays(week,7),cfg.timeZone);
-   if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||start<lo||end>hi||end<=Date.now())throw new HttpError(400,'Availability interval must be in the selected week and not elapsed');
-   const all=await listDocs(collection);
-   if(all.some(d=>d.data.equipmentId===equipmentId&&d.data.status==='confirmed'&&Date.parse(str(d.data.start))<end&&Date.parse(str(d.data.end))>start))throw new HttpError(409,'Withdraw overlapping documented equipment availability first.');
-   await pmAuthorize(ctx,'production',path,true);
-   const id=randomUUID();if(!await writeDoc(collection+'/'+id,{equipmentId,equipmentName:str(equipment.data.name),path,week,machineState,start:new Date(start).toISOString(),end:new Date(end).toISOString(),reference,status:'confirmed',confirmedBy:ctx.uid,confirmedAt:nowIso()},{exists:false}))throw new HttpError(409,'Could not save availability');
-   await record(ctx,'production_availability.confirm',id,reference);return {ok:true};
-  });
- }
- const nodes=(await listDocs(root(ctx)+'/structure')).filter(n=>['work_center','equipment'].includes(str(n.data.level))&&n.data.status!=='inactive'),equipment=[];
- for(const n of nodes){const p=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',p,s))equipment.push({id:n.id,label:str(n.data.code)+' · '+str(n.data.name)});}
- const intervals=(await listDocs(collection)).filter(d=>d.data.week===week&&canAt(ctx,'MNT.view',texts(d.data.path),s)).map(d=>({id:d.id,...d.data}));
- return {week,timeZone:cfg.timeZone,equipment,intervals,editable:await pmEditable(ctx,'production')||await pmEditable(ctx,'production_withdraw')};
+ if(b.action==='save'||b.action==='withdraw')throw new HttpError(410,'Production scheduling is no longer part of PM planning.');
+ return {week,timeZone:cfg.timeZone,equipment:[],intervals:[],editable:false};
  })],
 
  'POST /api/org/mnt/pm/compliance':[orgRoute('org.mnt.pm.compliance','MNT.view',async ctx=>{
