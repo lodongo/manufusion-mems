@@ -28,3 +28,9 @@ export function sharedPriority(a:{id:string;data:Record<string,unknown>},b:{id:s
  const n=(v:typeof a)=>(weights[String(v.data.frequencyUnit)]||0)*(Number(v.data.frequency)||0);
  return (mode==='longer_first'?n(b)-n(a):mode==='shorter_first'?n(a)-n(b):0)||a.id.localeCompare(b.id);
 }
+
+/** Retry groups with unattempted/oldest batches first; retain original shared-execution ordering inside each group. */
+export function fairCallGroups<T extends {data:Record<string,unknown>}>(groups:T[][]):T[][]{
+ const last=(group:T[])=>group.reduce((oldest,b)=>Math.min(oldest,Date.parse(String(b.data.callLastBlockedAt||''))||0),Number.POSITIVE_INFINITY);
+ return [...groups].sort((a,b)=>last(a)-last(b));
+}
