@@ -1,4 +1,4 @@
-export type PmPersonnelPolicy={version:number;roleFilter:boolean;roleCodes:string[];skillMatching:boolean;skillTarget:number;disciplineRoles?:Record<string,string[]>};
+export type PmPersonnelPolicy={version:number;roleFilter:boolean;roleCodes:string[];skillMatching:boolean;skillTarget:number;disciplineRoles?:Record<string,string[]>;standardTitles?:string[];disciplineTitles?:Record<string,string[]>;alignmentVersion?:number};
 export const defaultPmPersonnelPolicy:PmPersonnelPolicy={version:0,roleFilter:false,roleCodes:[],skillMatching:true,skillTarget:100};
 export function skillMatch(required:string[],actual:string[]){const need=[...new Set(required)],have=new Set(actual),missing=need.filter(x=>!have.has(x));return {required:need.length,covered:need.length-missing.length,missing,match:need.length?100*(need.length-missing.length)/need.length:100};}
 export function roleEligible(p:PmPersonnelPolicy,positions:string[]){return !p.roleFilter||positions.some(x=>p.roleCodes.includes(x));}
@@ -69,4 +69,18 @@ export function suggestTeam(people:Candidate[],required:string[],headcount:numbe
  }
  search(0);const result=answer as Candidate[]|null;
  return result?{ids:result.map(p=>p.id),reason:'Alternative role- and skill-matched team; verify before saving'}:{ids:[],reason:'No complete team found in bounded search; review manually or try another slot'};
+}
+
+/** Resolve standard titles through the current published alignment, never through a stale copied role list. */
+export function pmTitleRoles(titles:string[],alignment:Record<string,string[]>,executionTitles:string[],activePositions:string[]){
+ const active=new Set(activePositions);return [...new Set(titles.filter(t=>executionTitles.includes(t)).flatMap(t=>alignment[t]||[]).filter(code=>active.has(code)))];
+}
+export function pmTitlesForDiscipline(p:PmPersonnelPolicy,discipline:string){
+ const global=p.standardTitles||[],specific=p.disciplineTitles?.[discipline];return specific?.length?global.filter(t=>specific.includes(t)):global;
+}
+export function pmPositionAllowed(p:PmPersonnelPolicy,code:string,discipline:string){
+ const specific=p.disciplineRoles?.[discipline];return p.roleCodes.includes(code)&&(specific===undefined||specific.includes(code));
+}
+export function legacyPmTitles(codes:string[],titles:string[],alignment:Record<string,string[]>){
+ return titles.filter(t=>(alignment[t]||[]).some(code=>codes.includes(code)));
 }
