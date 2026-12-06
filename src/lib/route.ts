@@ -24,6 +24,9 @@ export function workspaceNavigate(path: string) {
 
 export function navigate(path: string) {
     if (path) {
+        // Maintenance belongs to Operations, including old bookmarks and internal links.
+        path=path.replace(/^organization_admin\/(mnt|mnt_dashboard|mnt_workforce|mnt_setup|mnt_work_groups|mnt_workflows|mnt_budgets|mnt_preventive_maintenance|mnt_task_validation|maintenance_windows|work_requests|work_assessments|work_orders)(?=\/|$)/,'organization_home/$1');
+        path=path.replace(/^organization_home\/mnt_work_groups(?=\/|$)/,'organization_home/mnt_setup/work_groups').replace(/^organization_home\/mnt_workflows(?=\/|$)/,'organization_home/mnt_setup/workflows');
         if (currentRoute() !== path) window.location.hash = path;
         return;
     }
