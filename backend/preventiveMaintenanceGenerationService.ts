@@ -18,7 +18,7 @@ export async function pmGenerationContext(orgId:string,at=new Date()){
  const candidate=str(cycle?.data.timeZone)||str(org.data.timeZone)||str(org.data.timezone)||'UTC',zone=validZone(candidate)?candidate:'UTC';
  const today=localDate(at,zone),firstDay=Number(settings?.data.firstDay??cycle?.data.startDay??1),maturityDays=Number(settings?.data.maturityDays??2),calling=str(settings?.data.calling)||'manual';
  const current=weeklyWindow(today,firstDay,maturityDays,''),next=addDays(current.start,7),nodeMap=new Map(nodes.map(n=>[n.id,n.data]));
- const raw=str(settings?.data.consolidation),consolidation:Consolidation=raw==='compatible'||raw==='activity'||raw==='frequency'?raw:'separate';
+ const raw=str(settings?.data.consolidation)||'compatible',consolidation:Consolidation=raw==='compatible'||raw==='activity'||raw==='frequency'?raw:'separate';
  return {today,firstDay,maturityDays,calling,zone,current:current.start,next,consolidation,bundlePeriods:pmBundlePolicy(settings?.data.bundlePeriods),deduplicate:settings?.data.deduplicate===true,sharedExecutionPriority:str(settings?.data.sharedExecutionPriority)||'stable',policies:policies.map(p=>p.data as unknown as Policy),schedules,nodeMap,meters:new Map(meters.map(m=>[m.id,m.data])),batches,orders,metrics:new Map(metrics.map(m=>[m.id,m.data])),at:at.getTime()};
 }
 type Context=Awaited<ReturnType<typeof pmGenerationContext>>;
