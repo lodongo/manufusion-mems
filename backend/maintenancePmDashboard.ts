@@ -28,6 +28,7 @@ export async function pmDashboard(ctx:OrgContext){
   }
  }
  const groupId=str(ctx.body.groupId),equipmentId=str(ctx.body.equipmentId),metric=str(ctx.body.metric)||'all',page=Math.max(0,Math.min(10000,Math.floor(Number(ctx.body.page)||0)));
+ const cohorts=new Map<string,Fact[]>();for(const r of facts.filter(r=>r.called)){const key=r.scheduleId+'|'+r.week;cohorts.set(key,[...(cohorts.get(key)||[]),r]);}for(const group of cohorts.values())if(group.some(r=>!r.planned&&!r.returned))for(const r of group)if(!r.returned)r.issued=false;
  const groupFacts=facts.filter(r=>!groupId||r.groupId===groupId),filtered=groupFacts.filter(r=>!equipmentId||r.equipmentId===equipmentId);
  const groupIds=[...new Set(facts.map(r=>r.groupId))],equipmentIds=[...new Set(groupFacts.map(r=>r.equipmentId))];
  const scheduleId=str(ctx.body.scheduleId);

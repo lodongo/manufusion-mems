@@ -495,6 +495,7 @@ export async function syncWorkOrderState(ctx:OrgContext,doc:Doc,source='refresh'
         try{await ensureClosureResources(ctx,wo);}catch(e){if(!(e instanceof HttpError))throw e;const reason=e.message;facts.closureResource={code:/service report|service feedback/i.test(reason)?'WO185':/service acceptance|service receipt/i.test(reason)?'WO187':/reconcil/i.test(reason)?'WO180':'WO186',reason};}
     }
   }
+  if(d.source==='preventive_maintenance'&&status==='scheduled'&&facts.windowStatus==='ready'&&await pmSchedulePlanningBlocker(ctx,wo).catch(()=> 'Planning could not be verified'))facts.windowStatus='missing';
   const state=stateOf(d,facts),patch:Obj={...transitionPatch(d,state,nowIso(),source==='refresh'?'SYSTEM':ctx.uid,source==='refresh'?'System observation':name(ctx),source),...readinessPatch};
   if(!Object.keys(readinessPatch).length&&d.workflowCode===patch.workflowCode&&d.workflowReason===patch.workflowReason&&d.workflowLabel===patch.workflowLabel&&d.workflowSince===patch.workflowSince&&(d.workflowStatusCode===patch.workflowStatusCode||['closed','cancelled'].includes(status)))return wo;
   try{await commit([{path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime}]);return {...wo,data:{...d,...patch}};}
@@ -517,6 +518,7 @@ export async function syncProcurementOrderStates(ctx:OrgContext,ids:string[],sou
 // Check every linked occurrence, including those allocated to split work orders.
 async function pmSchedulePlanningBlocker(ctx:OrgContext,wo:Doc):Promise<string>{
  if(wo.data.source!=='preventive_maintenance')return '';
+ if(!['scheduled','in_progress'].includes(str(wo.data.status)))return 'Complete planning and schedule every called occurrence.';
  const base=root(ctx),occ=rows(wo.data.pmOccurrences);
  if(!occ.length||object(wo.data.pmPlanningScope).source!=='published_catalogue')return 'Catalogue PM planning scope is missing.';
  const initial=[...new Set(occ.map(o=>str(o.batchId)).filter(Boolean))];
@@ -3037,6 +3039,19 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(b.productionConfirmed!==true)throw new HttpError(400,'Confirm the documented production interval before booking.');
             const durationHours=Math.ceil((end-start)/900000)/4;
             if(!a)throw new HttpError(409,'Confirm production availability before booking.');
+            if(action==='pm_auto_book'){
+                // Keep compatible occurrences of the same schedule and order together whenever
+                // the actual production interval, verified personnel times and capacity permit it.
+                const day=localDate(new Date(start),cycle.timeZone),members=tasksOf(wo).flatMap(t=>{const id=str(t.id),occ=rows(wo.data.pmOccurrences).find(x=>x.taskId===id&&x.scheduleId===b.scheduleId),execution=object(object(wo.data.taskExecution)[id]),verification=object(object(object(object(wo.data.taskPlanning)[id]).allocation).pmVerification),from=Date.parse(str(verification.start)),to=Date.parse(str(verification.end));if(!occ||occ.requiredMachineState!==o.requiredMachineState||execution.startedAt||execution.status||str(object(wo.data.taskWindows)[id])||!verification.verifiedAt||!Number.isFinite(from)||!Number.isFinite(to)||to<=from||from<Date.now()||localDate(new Date(from),cycle.timeZone)!==day||from<Date.parse(str(a.data.start))||to>Date.parse(str(a.data.end)))return [];return [{id:wo.id+'_'+id,taskId:id,requiredState:str(occ.requiredMachineState),start:str(verification.start),end:str(verification.end)}];});
+                let groupBody:Obj|null=null;
+                if(members.length>1&&members.length<=30&&members.some(x=>x.taskId===tid))try{
+                    const verified=verifiedPlan(members),groupStart=Date.parse(verified.start),groupEnd=groupStart+verified.durationHours*3600000;
+                    if(groupEnd<=Date.parse(str(a.data.end))){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(groupStart)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
+                    const body:Obj={action:'save_window',title:str(wo.data.pmWindowName)+' · '+day,equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:members.map(x=>({woCode:wo.id,taskId:x.taskId})),date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours:verified.durationHours,manualOffsets:verified.offsets,pmAvailabilityId:a.id,pmConfirmedState:verified.requiredState,pmAvailabilityReason:str(a.data.reference)};
+                    const preview=await windowSave({...ctx,body:{...body,action:'preview_window'}});if('schedule' in preview&&preview.schedule&&!preview.schedule.conflicts.length&&!preview.capacityWarnings?.length&&Number(preview.neededHours)<=verified.durationHours+1e-6)groupBody=body;}
+                }catch(e){if(!(e instanceof HttpError)&&!(e instanceof Error))throw e;/* combined preview failed: validate the individual interval normally */}
+                if(groupBody)return windowSave({...ctx,body:groupBody});
+            }
             await confirmedPmInterval(ctx,a.id,str(wo.data.unitId),str(o.requiredMachineState),start,start+durationHours*3600000);
             const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(start)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
             if(start%60000!==0)throw new HttpError(409,'Align the execution start to a whole minute.');
