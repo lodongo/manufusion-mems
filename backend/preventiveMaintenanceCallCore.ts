@@ -13,12 +13,12 @@ export function validatePmTaskScope(expected:{id:string;taskCode:string;releaseI
 export type Consolidation='separate'|'compatible'|'activity'|'frequency';
 export function groupingKey(b:Record<string,unknown>,mode:Consolidation,id:string){
  if(mode==='separate')return JSON.stringify([id]);
- return JSON.stringify([b.path,b.nodeId,b.equipmentId,b.discipline,b.machineState,b.pmActivityMode||'',mode==='activity'?b.activity:'',mode==='frequency'?[b.frequencyUnit,b.frequency]:null]);
+ return JSON.stringify([b.path,b.nodeId,b.equipmentId,b.discipline,b.maintenanceTypeCode||'MAI-001',b.machineState,b.pmActivityMode||'',mode==='activity'?b.activity:'',mode==='frequency'?[b.frequencyUnit,b.frequency]:null]);
 }
 export function dedupKey(p:Record<string,unknown>,o:Occurrence){
  // Never substitute a different task, assembly, required state, expected result, date or revision.
  // Retry lineage remains independent of ordinary recurrence.
- return JSON.stringify([p.path,p.nodeId,p.discipline,p.activity,p.taskCode,p.releaseId,p.taskVersion,p.durationMinutes,p.machineState,p.pmActivityMode||'',p.endState,p.timeZone,o.dueDate,o.dueAt,o.scheduledStart,o.scheduledEnd,o.meterThreshold??null]);
+ return JSON.stringify([p.path,p.nodeId,p.discipline,p.maintenanceTypeCode||'MAI-001',p.riskLevelCode||'',p.activity,p.taskCode,p.releaseId,p.taskVersion,p.durationMinutes,p.machineState,p.pmActivityMode||'',p.endState,p.timeZone,o.dueDate,o.dueAt,o.scheduledStart,o.scheduledEnd,o.meterThreshold??null]);
 }
 export function chunk<T>(items:T[],size:number):T[][]{const out:T[][]=[];for(let i=0;i<items.length;i+=size)out.push(items.slice(i,i+size));return out;}
 

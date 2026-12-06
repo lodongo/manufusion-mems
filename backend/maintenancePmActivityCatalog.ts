@@ -1,7 +1,7 @@
 /** PM-specific security activities supplement, never replace, canonical maintenance authority. */
 export const PM_ACTIONS={
  setup:{label:'PM setup and calling policy',global:true,checker:true,route:'setup',fields:'action version firstDay maturityDays calling consolidation bundlePeriods deduplicate sharedExecutionPriority'},
- schedule:{label:'Create or edit schedule definition',global:false,checker:true,route:'configuration',fields:'action id version nodeId discipline activity taskCode releaseId frequencyUnit frequency anchor machineState endState allowSharedExecution useTolerance earlyDays lateDays anchorMode triggerMode triggerRules shiftStarts'},
+ schedule:{label:'Create or edit schedule definition',global:false,checker:true,route:'configuration',fields:'action id version nodeId discipline activity maintenanceTypeCode riskLevelCode pmActivityMode duplicateReason effectiveFrom revisionReason taskCode releaseId frequencyUnit frequency anchor machineState endState allowSharedExecution useTolerance earlyDays lateDays anchorMode triggerMode triggerRules shiftStarts'},
  lifecycle:{label:'Activate, suspend, resume or reset schedule',global:false,checker:true,route:'configuration',fields:'action operation nodeId discipline activity taskId version reason suspensionMode resumeOn anchor counter'},
  stage:{label:'Stage matured schedules (manual)',global:true,checker:true,route:'generation',fields:'action week'},
  call:{label:'Call matured schedules (manual)',global:true,checker:true,route:'generation',fields:'action week'},
