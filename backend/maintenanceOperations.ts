@@ -1945,7 +1945,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
     const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
     if(wo.data.source==='preventive_maintenance'){
-      if(object(wo.data.pmPaper).channel==='paper'&&['start_task','finish_task_execution','complete_task','pm_record_observation','pause_task','resume_task','block_task','pm_close_unexecuted','early_close','prepare_early_close','cancel_order_legacy'].includes(action))throw new HttpError(409,'Paper execution is issued; reconcile the controlled returned document before using mobile execution or closure.');
+      if(object(wo.data.pmPaper).channel==='paper'&&object(wo.data.pmPaper).returnVerification!=='reconciled'&&['start_task','finish_task_execution','complete_task','pm_record_observation','pause_task','resume_task','block_task','pm_close_unexecuted','early_close','prepare_early_close','cancel_order_legacy'].includes(action))throw new HttpError(409,'Paper execution is issued; reconcile the controlled returned document before using mobile execution or closure.');
       const keys:Record<string,PmAction>={pm_record_observation:'observation',pm_handover:'handover',pm_ack_handover:'handover',pm_report_machine_state:'exception_report',pm_resolve_machine_state:'exception_resolve',pm_close_unexecuted:'task_close',start_task:'execute',finish_task_execution:'execute',complete_task:'execute',block_task:'execute',pause_task:'execute',resume_task:'execute',reconcile_task:'reconcile'};
       if(keys[action])await pmRole(ctx,keys[action],recordPath(wo));
     }
@@ -2690,6 +2690,58 @@ export async function maintenanceOperations(ctx: OrgContext) {
     // Serializes the read/validate/write sequence across task, window and closure mutations.
     return withLock(ctx.orgId, 'maintenance_operations', async () => {
         ctx.workGroupPolicy=await loadWorkGroupPolicy(ctx.orgId,ctx.me);
+        if(action==='pm_paper_reconcile'){
+            const wo=await order(ctx,b.code),d=wo.data,paper=object(d.pmPaper);
+            await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');
+            await pmRole(ctx,'reconcile',recordPath(wo));
+            if(d.source!=='preventive_maintenance'||['closed','cancelled'].includes(str(d.status))||object(d.earlyClosureRequest).at||object(d.safetySignoff).at||paper.channel!=='paper'||!str(paper.returnedAt))throw new HttpError(409,'Return the open paper work order before independent reconciliation.');
+            const revision=str(b.revision);
+            if(revision!==str(paper.revision)||b.signedDocumentVerified!==true||b.safetyEvidenceVerified!==true||b.noResourcesConfirmed!==true)throw new HttpError(400,'Confirm the current signed document, safety evidence and absence of resource use.');
+            const orderPath=root(ctx)+'/work_orders/'+wo.id,collection=orderPath+'/pm_paper_events';
+            const entry=await getDoc(collection+'/returned-'+revision);
+            if(!entry)throw new HttpError(409,'Returned record not found.');
+            const prior=await getDoc(collection+'/reconciled-'+revision);
+            if(prior)return {ok:true,reused:true};
+            if(entry.data.by===ctx.uid||paper.issuedBy===ctx.uid)throw new HttpError(403,'An independent authorized reviewer must reconcile paper feedback.');
+            const submitted=rows(entry.data.checks),occurrences=rows(d.pmOccurrences),tasks=tasksOf(wo),executions=object(d.taskExecution);
+            if(submitted.length!==occurrences.length||Object.values(executions).some(x=>!!object(x).startedAt||!!object(x).status))throw new HttpError(409,'Paper scope or execution changed. Resolve the conflict before reconciliation.');
+            const [issues,links,reservations,times]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings')]);
+            if(issues.some(x=>x.data.workOrderId===wo.id)||links.some(x=>x.data.woCode===wo.id&&x.data.status==='active')||reservations.some(x=>x.data.workOrderId===wo.id&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||times.some(x=>x.data.woCode===wo.id))throw new HttpError(409,'Resource or time transactions require controlled reconciliation, not paper-only completion.');
+            const next:Obj={},at=nowIso(),windows=new Map<string,Doc>();
+            for(const o of occurrences){
+                const task=tasks.find(t=>t.id===o.taskId),v=submitted.find(x=>x.id===o.id);
+                if(!task||!v)throw new HttpError(409,'Returned check does not match the called occurrence.');
+                const tid=str(task.id),s=object(task.registrySafety);
+                if(task.pmActivityMode!=='check'||texts(s.classCodes)[0]!=='AC01'||task.lotoRequired===true||texts(task.permitCodes).length||rows(task.spares).length||rows(task.services).length||rows(task.toolRequirements).length||str(object(task.externalResource).type))throw new HttpError(409,'This check is not eligible for paper-only reconciliation.');
+                await pmRegistrySafety(ctx,wo,task);
+                const w=await requireApprovedWindow(ctx,wo,tid);windows.set(w.id,w);
+                const allocated=texts(object(object(object(d.taskPlanning)[tid]).allocation).personnel),artisan=str(v.artisan);
+                if(!allocated.includes(artisan))throw new HttpError(409,'Returned check must identify an allocated employee by employee ID.');
+                if(v.outcome==='not_executed'){
+                    next[tid]={taskId:tid,status:'not_executed',windowId:w.id,feedback:{actualHours:0,actualMinutes:0,workPerformed:'No work performed',followUp:str(v.comments)},outcomeReason:str(v.comments),outcomeAt:at,outcomeBy:ctx.uid,reconciled:true,reconciliationMode:'no_resources_or_work',consumption:[],paperRevision:revision};
+                }else{
+                    const a=Date.parse(str(v.actualStart)),z=Date.parse(str(v.actualEnd));
+                    if(a<Date.parse(str(w.data.start))||z>Date.parse(str(w.data.end)))throw new HttpError(409,'Actual paper execution falls outside its authorized window; investigate before recording completion.');
+                    if(object(object(d.pmTaskExceptions)[tid]).status==='open')throw new HttpError(409,'Resolve the reported equipment-state exception before reconciliation.');
+                    const av=object(w.data.pmAvailabilityConfirmation);if(av.availabilityId)await confirmedPmInterval(ctx,av.availabilityId,str(d.unitId),str(o.requiredMachineState),a,z);
+                    const minutes=Number(v.minutes),feedback={workPerformed:str(v.reading),followUp:str(v.comments),actualHours:minutes/60,actualMinutes:minutes,pmOutcome:str(v.outcome),paperEvidenceReference:str(entry.data.signedReference)};
+                    taskCompletion(task,feedback);
+                    next[tid]={taskId:tid,status:str(v.outcome),windowId:w.id,startedAt:str(v.actualStart),startedBy:artisan,performers:[artisan],physicalFinishedAt:str(v.actualEnd),completedAt:str(v.actualEnd),completedBy:artisan,feedback,pmTiming:{actualStartAt:str(v.actualStart),actualEndAt:str(v.actualEnd),actualMinutes:minutes,mode:'paper',recordedAt:at,recordedBy:ctx.uid},reconciled:true,reconciliationMode:'paper_no_resources',reconciledAt:at,reconciledBy:ctx.uid,consumption:[],paperRevision:revision};
+                }
+            }
+            const register=await listDocs(collection),proof={type:'reconciled',revision,sequence:register.length+1,by:ctx.uid,byName:name(ctx),at,signedReference:str(entry.data.signedReference),sourceReturnId:entry.id};
+            const patch={taskExecution:next,status:'completed',completedAt:at,completedBy:ctx.uid,pmPaper:{...paper,lastEvent:'reconciled',lastEventAt:at,returnVerification:'reconciled',reconciledAt:at,reconciledBy:ctx.uid},updatedAt:at,history:history(ctx,d,'pm.paper.reconciled',revision)};
+            const writes:Write[]=[{path:collection+'/reconciled-'+revision,fields:proof,exists:false},{path:orderPath,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime}];
+            for(const w of windows.values()){
+                let complete=true;for(const selected of rows(w.data.tasks)){
+                    const related=selected.woCode===wo.id?{...wo,data:{...d,taskExecution:next}}:await internalOrder(ctx,selected.woCode);
+                    if(!terminalTask(related.data.source,object(object(related.data.taskExecution)[str(selected.taskId)]).status))complete=false;
+                }
+                if(complete)writes.push({path:root(ctx)+'/maintenance_windows/'+w.id,fields:{status:'completed',executionCompletedAt:at},mask:['status','executionCompletedAt'],updateTime:w.updateTime});
+            }
+            await commit(writes);await event(ctx,'pm.paper.reconciled',wo.id,revision);await syncOrderAfter(ctx,wo.id,'pm.paper.reconciled');
+            return {ok:true};
+        }
         if(['pm_paper_issue','pm_paper_return'].includes(action)){
             const wo=await order(ctx,b.code),d=wo.data,paper=object(d.pmPaper);
             await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
@@ -2707,11 +2759,13 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(type==='issued'){
                 if(paper.channel==='paper'||Object.values(object(d.taskExecution)).some(x=>!!object(x).startedAt||!!object(x).status)||!['scheduled','released'].includes(str(d.status)))throw new HttpError(409,'Paper issue requires scheduled, unstarted work.');
                 if(!recipient||recipient.length>120||b.custodyConfirmed!==true)throw new HttpError(400,'Confirm physical handover and name the recipient.');
+                const [issues,links,reservations,times]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings')]);
+                if(issues.some(x=>x.data.workOrderId===wo.id)||links.some(x=>x.data.woCode===wo.id&&x.data.status==='active')||reservations.some(x=>x.data.workOrderId===wo.id&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||times.some(x=>x.data.woCode===wo.id))throw new HttpError(409,'Existing resource or time transactions require mobile execution.');
                 for(const task of tasksOf(wo)){
                     await pmRegistrySafety(ctx,wo,task);
                     // Paper release must not silently bypass exceptional-work authorization.
                     const snapshot=object(task.registrySafety);
-                    if(object(snapshot.classificationVerdict).exception===true)throw new HttpError(409,'Exceptional safety work must use the existing controlled execution workflow.');
+                    if(task.pmActivityMode!=='check'||texts(snapshot.classCodes)[0]!=='AC01'||object(snapshot.classificationVerdict).exception===true||task.lotoRequired===true||texts(task.permitCodes).length||rows(task.spares).length||rows(task.services).length||rows(task.toolRequirements).length||str(object(task.externalResource).type))throw new HttpError(409,'Paper execution is currently limited to routine checks without special permits, isolation or resource commitments. Use the existing controlled execution workflow for other tasks.');
                     await requireApprovedWindow(ctx,wo,str(task.id));
                     const allocation=object(object(object(d.taskPlanning)[str(task.id)]).allocation);
                     if(!texts(allocation.personnel).length)throw new HttpError(409,'Allocate personnel for every check before paper issuance.');
@@ -2720,12 +2774,12 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 const timeZone=str(object(d.cycleAdmission).timeZone)||(await getMaintenanceCycle(ctx)).timeZone;
                 if(hash(pmPrintSnapshot(d,'pending',timeZone)).slice(0,32)!==revision)throw new HttpError(409,'Safety or work scope changed. Regenerate and print the current revision.');
             }else{
-                if(paper.channel!=='paper'||!issued||b.custodyConfirmed!==true)throw new HttpError(409,'Confirm receipt of the issued paper checklist.');
+                if(paper.channel!=='paper'||!issued||b.custodyConfirmed!==true||str(b.signedReference).trim().length<5||str(b.signedReference).length>200)throw new HttpError(409,'Confirm receipt of the issued signed paper checklist and its filing reference.');
                 try{checks=normalizePaperReturn(rows(d.pmOccurrences).map(o=>str(o.id)),b.checks,str(issued.at),at);}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid returned checks');}
             }
             try{validatePaperEvent(register as unknown as PaperEvent[],entry,null,false);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Invalid paper custody event');}
-            const data:Obj={...entry,sequence,byName:name(ctx),...(checks?{checks:checks as unknown as Obj[],verification:'pending_reconciliation'}:{})};
-            const state:Obj={...paper,channel:'paper',lastEvent:type,lastEventAt:at,...(type==='issued'?{issuedAt:at,issuedTo:recipient}:{returnedAt:at,returnVerification:'pending_reconciliation'})};
+            const data:Obj={...entry,sequence,byName:name(ctx),...(checks?{checks:checks as unknown as Obj[],verification:'pending_reconciliation',signedReference:str(b.signedReference).trim()}:{})};
+            const state:Obj={...paper,channel:'paper',lastEvent:type,lastEventAt:at,...(type==='issued'?{issuedAt:at,issuedTo:recipient,issuedBy:ctx.uid}:{returnedAt:at,returnVerification:'pending_reconciliation'})};
             await commit([{path:collection+'/'+eventId,fields:data,exists:false},{path:orderPath,fields:{pmPaper:state,updatedAt:at},mask:['pmPaper','updatedAt'],updateTime:wo.updateTime}]);
             await event(ctx,'pm.paper.'+type,wo.id,revision);
             return {ok:true,revision,events:[...register,data]};
@@ -2736,7 +2790,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(d.source!=='preventive_maintenance'||object(d.pmPlanningScope).source!=='published_catalogue')throw new HttpError(409,'Choose a catalogue-generated PM order.');
             const orderPath=root(ctx)+'/work_orders/'+wo.id,collection=orderPath+'/pm_paper_events',revisionCollection=orderPath+'/pm_paper_documents';
             const register=(await listDocs(collection)).map(x=>x.data).sort((a,b)=>Number(a.sequence)-Number(b.sequence));
-            if(action==='pm_paper_register')return {revision:str(object(d.pmPaper).revision),events:register};
+            if(action==='pm_paper_register')return {revision:str(object(d.pmPaper).revision),events:register,state:object(d.pmPaper),checks:rows(d.pmOccurrences).map(o=>({id:str(o.id),dueDate:str(o.dueDate),localTime:str(o.localTime),taskName:str(tasksOf(wo).find(t=>t.id===o.taskId)?.title),personnel:texts(object(object(object(d.taskPlanning)[str(o.taskId)]).allocation).personnel)}))};
             if(['closed','cancelled'].includes(str(d.status))||object(d.earlyClosureRequest).at||object(d.safetySignoff).at)throw new HttpError(409,'Final or closing work orders cannot receive new print events.');
             if(object(d.pmPaper).channel==='paper'||Object.values(object(d.taskExecution)).some(x=>!!object(x).startedAt||!!object(x).status))throw new HttpError(409,'Use existing execution records; this work order has already entered execution.');
             for(const task of tasksOf(wo))await pmRegistrySafety(ctx,wo,task);
