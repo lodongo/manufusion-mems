@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {forecast} from './preventiveMaintenanceGeneration';
-import {defaultPmBundlePeriod,pmBundleBounds,pmOrderTitle,validatePaperEvent,type PaperEvent} from './preventiveMaintenanceIssueCore';
+import {defaultPmBundlePeriod,pmBundlePolicy,periodForUnit,pmBundleBounds,pmOrderTitle,validatePaperEvent,type PaperEvent} from './preventiveMaintenanceIssueCore';
 
 const start='2026-12-07',end='2026-12-13';
 const occurrences=(unit:string)=>forecast({id:unit,anchor:start,frequencyUnit:unit,frequency:1,shiftStarts:['07:00','15:00','23:00']},start,1,2,'Africa/Nairobi').occurrences;
@@ -39,3 +39,5 @@ test('paper event sequence, reprint reason, mobile conflict, and immutable closu
  assert.doesNotThrow(()=>validatePaperEvent([generated,printed,issued],returned,'paper',false));
  assert.throws(()=>validatePaperEvent([generated,printed,issued],returned,'paper',true));
 });
+
+test('configurable periods validate independently and preserve default values',()=>{const p=pmBundlePolicy({hour:'week',shift:'shift'});assert.equal(periodForUnit(p,'hour'),'week');assert.equal(periodForUnit(p,'shift'),'shift');assert.equal(periodForUnit(p,'day'),'week');assert.throws(()=>pmBundlePolicy({hour:'shift'}));assert.throws(()=>pmBundlePolicy({unknown:'week'}));});
