@@ -9,7 +9,7 @@ import {newExpectedDates} from './maintenanceExpectedDates';
 import {stageApprovalPending} from './maintenanceStageApproval';
 import {weeklyWindow,manualPmWeekAllowed} from './preventiveMaintenanceCore';
 import {pmGenerationContext,pmCandidate,pmCarryCandidate} from './preventiveMaintenanceGenerationService';
-import {pmWindowId,orderGroups,groupingKey,dedupKey,chunk,sharedPriority} from './preventiveMaintenanceCallCore';
+import {pmWindowId,orderGroups,groupingKey,dedupKey,chunk,sharedPriority,fairCallGroups} from './preventiveMaintenanceCallCore';
 import type {Occurrence} from './preventiveMaintenanceGeneration';
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
 const root=(id:string)=>'organizations/'+id;
@@ -32,8 +32,9 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
  const staged=batches.filter(b=>b.data.weekStart===week&&b.data.status==='staged').sort((a,b)=>sharedPriority(a,b,c.sharedExecutionPriority));
  const groupsByKey=new Map<string,typeof staged>();
  for(const b of staged){const k=groupingKey(b.data,c.consolidation,b.id),g=groupsByKey.get(k)||[];g.push(b);groupsByKey.set(k,g);}
- for(const groupBatches of [...groupsByKey.values()].flatMap(g=>chunk(g,6))){
+ for(const groupBatches of fairCallGroups([...groupsByKey.values()].flatMap(g=>chunk(g,6)))){
   if(Date.now()>deadline-3000){result.complete=false;break;}
+  const successful=new Set<string>();
   try{
    const settled=await Promise.allSettled(groupBatches.map(async b=>{
    const d=c.schedules.find(s=>s.id===b.data.scheduleId);if(!d)throw Error('Schedule no longer exists');
@@ -88,8 +89,14 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
    writes.push({path:windowPath,data:{...old?.data,id:windowId,model:'pm_weekly_planning',title:p.windowName,equipmentId:p.equipmentId,equipmentNumber:p.equipmentNumber,equipmentName:str(equipment.name),path:p.path.slice(0,p.path.indexOf(p.equipmentId)+1),weekStart:w.start,weekEnd:w.end,timeZone:c.zone,workOrderIds:[...new Set([...texts(old?.data.workOrderIds),...ids])],status:'planning',updatedAt:at,createdAt:str(old?.data.createdAt)||at},precondition:old?{updateTime:old.updateTime}:{exists:false}});
    for(const x of prepared)writes.push({path:base+'/maintenance_pm_batches/'+x.b.id,data:{...x.b.data,status:'called',calledAt:at,calledBy:actor,workOrderIds:[...(batchOrders.get(x.b.id)||[])],pmWindowId:windowId},precondition:{updateTime:x.b.updateTime}});
    if(!await commitChecked(writes))throw Error('Concurrent call or planning change; retry safely');
+   for(const x of prepared)successful.add(x.b.id);
    result.called+=prepared.length;result.orders+=ids.length;
   }catch(e){result.blocked+=groupBatches.length;for(const b of groupBatches)if(result.errors.length<30)result.errors.push({batchId:b.id,reason:e instanceof Error?e.message:'PM call failed'});}
+  finally{
+   // Persist only retry metadata on unchanged staged batches; never overwrite a concurrent call.
+   const failed=groupBatches.filter(b=>!successful.has(b.id));
+   if(failed.length){const at=nowIso();const saved=await commitChecked(failed.map(b=>({path:base+'/maintenance_pm_batches/'+b.id,data:{...b.data,callLastBlockedAt:at},precondition:{updateTime:b.updateTime}})));if(!saved)throw Error('Could not checkpoint blocked PM calls; retry safely');}
+  }
  }
 
  return result;

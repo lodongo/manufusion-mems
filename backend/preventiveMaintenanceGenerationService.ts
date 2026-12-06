@@ -93,12 +93,12 @@ export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automa
  if(authorize)await authorize();
  const batches=c.batches,orders=c.orders,expectations=await listDocs(root(orgId)+'/maintenance_pm_expectations'),expectedIds=new Set(expectations.map(d=>d.id));
  const existing=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>d.id)),existingSchedules=new Set(batches.filter(d=>d.data.weekStart===week&&d.data.status!=='withdrawn').map(d=>str(d.data.scheduleId)));
- // Durable scan cursor for automatic staging/observation. A crash before checkpointing
+ // Durable scan cursor for manual/automatic staging and observation. A crash before checkpointing
  // replays idempotent writes; a completed pass resets for new or changed schedules.
  const cursorPath=root(orgId)+'/maintenance_pm_generation_progress/'+week+'_'+mode;
- const prior=mode==='manual'?null:await getDoc(cursorPath);
+ const prior=await getDoc(cursorPath);
  let last=str(prior?.data.cursor),created=0,skipped=0,blocked=0,carried=0,expected=0,complete=true;
- const candidates=mode==='manual'?c.schedules:[...c.schedules].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0).filter(d=>d.id>last);
+ const candidates=[...c.schedules].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0).filter(d=>d.id>last);
  for(const d of candidates){
   if(Date.now()>deadline-2000){complete=false;break;}
   last=d.id;
@@ -114,7 +114,7 @@ export async function stagePmWeek(orgId:string,week:string,mode:'manual'|'automa
   const old=batches.find(b=>b.id===p.id&&b.data.status==='withdrawn');
   if(await writeDoc(root(orgId)+'/maintenance_pm_batches/'+p.id,{...p,status:'staged',stagedAt:nowIso(),stagedBy:actor,stagingMode:mode,...(old?{revision:Number(old.data.revision)||0}:{})},old?{updateTime:old.updateTime}:{exists:false})){created++;if('kind' in p&&p.kind==='carry_forward')carried++;}else skipped++;
  }
- if(mode!=='manual'&&!await writeDoc(cursorPath,{cursor:complete?'':last,week,mode,complete,updatedAt:nowIso()}))throw Error('Could not checkpoint PM generation progress; retry safely');
+ if(!await writeDoc(cursorPath,{cursor:complete?'':last,week,mode,complete,updatedAt:nowIso()}))throw Error('Could not checkpoint PM generation progress; retry safely');
  return {created,skipped,blocked,carried,expected,complete,week};
  });
 }
