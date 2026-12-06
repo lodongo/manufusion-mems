@@ -50,7 +50,8 @@ async function plan(ctx:OrgContext){
  for(let i=0;i<owned.length;i+=12)await Promise.all(owned.slice(i,i+12).map(async o=>{
   const d=o.data;
   if(rows(d.sparesUsed).length||rows(d.spares).length||rows(d.services).length||str(obj(d.costApproval).requestId)||str(d.wrCode)||str(d.parentWoCode)||str(d.rootWoCode)||rows(d.assessmentTasks).some(t=>rows(t.spares).length||rows(t.services).length)||Object.values(obj(d.taskPlanning)).some(v=>{const p=obj(v);return Object.keys(obj(p.spares)).length>0||Object.keys(obj(p.services)).length>0;}))blockers.push('Work order '+o.id+' has linked non-PM resources or transactions. Resolve these without deleting unrelated records.');
-  const bookings=await runQuery({from:[{collectionId:'maintenance_time_bookings'}],where:fieldEq('woCode',o.id)},base);
+  const [bookings,suborders,requests]=await Promise.all([runQuery({from:[{collectionId:'maintenance_time_bookings'}],where:fieldEq('woCode',o.id)},base),runQuery({from:[{collectionId:'work_orders'}],where:fieldEq('parentWoCode',o.id)},base),runQuery({from:[{collectionId:'work_requests'}],where:fieldEq('woCode',o.id)},base)]);
+  if(suborders.some(x=>!orderIds.has(x.id))||requests.length)blockers.push('Work order '+o.id+' has a separate maintenance request or sub-order. Resolve it separately.');
   for(const b of bookings)add('maintenance_time_bookings',b);
  }));
  const sorted=[...entries.values()].sort((a,b)=>a.path.localeCompare(b.path));patches.sort((a,b)=>a.path.localeCompare(b.path));blockers.sort();

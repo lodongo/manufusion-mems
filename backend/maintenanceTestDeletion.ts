@@ -106,46 +106,30 @@ async function bulkPlan(ctx:OrgContext){
  const grant=await requireMode(ctx);
  const base=root(ctx),body=ctx.body;
  const selected=Array.isArray(body.records)?body.records.map(row):[];
- const allSchedules=body.allSchedules===true;
- if(allSchedules||selected.some(s=>s.kind==='pm_schedule'))throw new HttpError(400,'Use the dedicated PM Schedule List deletion.');
- if((!selected.length&&!allSchedules)||selected.length>400||allSchedules&&selected.length)throw new HttpError(400,'Choose 1–400 maintenance records or all PM schedules.');
+ if(body.allSchedules===true||selected.some(s=>s.kind==='pm_schedule'))throw new HttpError(400,'Use the dedicated PM Schedule List deletion.');
+ if(!selected.length||selected.length>400)throw new HttpError(400,'Choose 1–400 maintenance records.');
  const requested=new Set(selected.map(s=>deletionCode(deletionKind(s.kind),s.code)));
  if(selected.some(s=>s.kind==='pm_schedule')&&selected.some(s=>s.kind!=='pm_schedule'))throw new HttpError(400,'Preview PM schedule definitions separately from other maintenance cleanup selections.');
  const primary=(await Promise.all(rootCollections.map(async ([kind,collection])=>(await listDocs(base+'/'+collection)).filter(d=>patterns[kind].test(d.id)).map(doc=>({collection,doc,kind}))))).flat();
  for(const s of selected)if(!primary.some(x=>x.kind===s.kind&&x.doc.id===s.code))throw new HttpError(409,'Selected record does not exist in its stated collection. Refresh the selection.');
- if(allSchedules)for(const x of primary)if(x.kind==='pm_schedule')requested.add(x.doc.id);
- if(!requested.size)throw new HttpError(409,'No PM schedules remain.');
- const scheduleIds=new Set(primary.filter(x=>x.kind==='pm_schedule'&&requested.has(x.doc.id)).map(x=>x.doc.id));
- const historical=scheduleIds.size>0;
+
  const allPrimary=new Set(primary.map(x=>x.doc.id));
  for(const x of primary)if(requested.has(x.doc.id)&&x.kind==='pm_batch'&&!['staged','called','planned'].includes(str(x.doc.data.status)))throw new HttpError(409,'Only staged, called or planned PM batches may be selected.');
  for(const id of requested)if(!allPrimary.has(id))throw new HttpError(409,'Record no longer exists: '+id+'. Refresh the selection.');
  const family=new Set(requested);
- // Include every historical call and WO for the explicitly selected definitions, without selecting other definitions.
- for(const x of primary){if(x.kind==='pm_batch'&&scheduleIds.has(str(x.doc.data.scheduleId)))family.add(x.doc.id);if(x.kind==='order'&&x.doc.data.source==='preventive_maintenance'&&asRows(x.doc.data.pmOccurrences).some(o=>scheduleIds.has(str(o.scheduleId))))family.add(x.doc.id);}
  // Parent, child, original request and assessment comprise a single test case.
  let changed=true;
  while(changed){changed=false;for(const x of primary){
    const d=x.doc.data,linked=[str(d.wrCode),str(d.workRequestCode),str(d.woCode),str(d.assessmentCode),str(d.parentWoCode),str(d.rootWoCode),str(row(d.closure).woCode),x.kind==='order'&&x.doc.id.includes('_')?x.doc.id.split('_')[0]:'',...(x.kind==='pm_batch'&&Array.isArray(d.workOrderIds)?d.workOrderIds.map(str):[]),...(x.kind==='order'&&d.source==='preventive_maintenance'?[str(d.pmBatchId),...(Array.isArray(d.pmBatchIds)?d.pmBatchIds.map(str):[]),...asRows(d.pmOccurrences).map(o=>str(o.batchId))]:[])].filter(id=>allPrimary.has(id));
-   if(historical&&x.kind==='pm_batch'&&(family.has(str(d.sourceBatchId))||family.has(str(d.sourceWorkOrderId)))){if(!family.has(x.doc.id)){family.add(x.doc.id);changed=true;}}
    if(family.has(x.doc.id)||linked.some(id=>family.has(id)))for(const id of [x.doc.id,...linked])if(!family.has(id)){family.add(id);changed=true;}
  }}
  const chosen=primary.filter(x=>family.has(x.doc.id)), remove=new Map<string,BulkDoc>(chosen.map(x=>[keyOf(x),x]));
  const blockers=new Set<string>(),retained=new Set<string>();
  const pmChosen=chosen.filter(x=>x.kind==='pm_batch'),pmOrderIds=new Set(chosen.filter(x=>x.kind==='order'&&x.doc.data.source==='preventive_maintenance').map(x=>x.doc.id));
  for(const x of primary.filter(x=>x.kind==='pm_batch'&&!family.has(x.doc.id)))if(family.has(str(x.doc.data.sourceBatchId))||family.has(str(x.doc.data.sourceWorkOrderId)))blockers.add('Later carry-forward batch references selected PM scope: '+x.doc.id);
- for(const x of pmChosen){if(!historical&&!['staged','called','planned'].includes(str(x.doc.data.status)))blockers.add('Non-planning PM batch: '+x.doc.id);if(Array.isArray(x.doc.data.workOrderIds)&&x.doc.data.workOrderIds.some(id=>allPrimary.has(str(id))&&!pmOrderIds.has(str(id))))blockers.add('Missing or non-PM linked work order: '+x.doc.id);}
- for(const x of chosen.filter(x=>pmOrderIds.has(x.doc.id)))if(!historical&&(!['planning','plan_ready','released','scheduled'].includes(str(x.doc.data.status))||Object.values(row(x.doc.data.taskExecution)).some(v=>!!row(v).startedAt||!!row(v).status)))blockers.add('PM execution already started or returned: '+x.doc.id);
+ for(const x of pmChosen){if(!['staged','called','planned'].includes(str(x.doc.data.status)))blockers.add('Non-planning PM batch: '+x.doc.id);if(Array.isArray(x.doc.data.workOrderIds)&&x.doc.data.workOrderIds.some(id=>allPrimary.has(str(id))&&!pmOrderIds.has(str(id))))blockers.add('Missing or non-PM linked work order: '+x.doc.id);}
+ for(const x of chosen.filter(x=>pmOrderIds.has(x.doc.id)))if(!['planning','plan_ready','released','scheduled'].includes(str(x.doc.data.status))||Object.values(row(x.doc.data.taskExecution)).some(v=>!!row(v).startedAt||!!row(v).status))blockers.add('PM execution already started or returned: '+x.doc.id);
  const pmWindowUpdates:{doc:Doc;remaining:string[]}[]=[];
- if(historical){
-  for(const x of chosen.filter(x=>x.kind==='pm_schedule'))for(const doc of await listDocs(base+'/maintenance_pm_schedules/'+x.doc.id+'/versions'))remove.set('maintenance_pm_schedules/'+x.doc.id+'/versions/'+doc.id,{collection:'maintenance_pm_schedules/'+x.doc.id+'/versions',doc});
-  for(const doc of await listDocs(base+'/maintenance_pm_expectations'))if(scheduleIds.has(str(doc.data.scheduleId)))remove.set('maintenance_pm_expectations/'+doc.id,{collection:'maintenance_pm_expectations',doc});
-  for(const doc of await listDocs(base+'/maintenance_pm_scope_policies'))if(scheduleIds.has(str(doc.data.taskId))){remove.set('maintenance_pm_scope_policies/'+doc.id,{collection:'maintenance_pm_scope_policies',doc});for(const v of await listDocs(base+'/maintenance_pm_scope_policies/'+doc.id+'/versions'))remove.set('maintenance_pm_scope_policies/'+doc.id+'/versions/'+v.id,{collection:'maintenance_pm_scope_policies/'+doc.id+'/versions',doc:v});}
-  // Shared order batches are included, but their unrelated schedule definitions are retained.
-  for(const x of pmChosen)if(!scheduleIds.has(str(x.doc.data.scheduleId)))retained.add('Other schedule definition retained; shared call removed: '+str(x.doc.data.scheduleId));
-  // Planning proposal pages are derived caches; discard sessions containing any deleted order.
-  for(const doc of await listDocs(base+'/maintenance_pm_proposal_sessions')){const pages=await listDocs(base+'/maintenance_pm_proposal_sessions/'+doc.id+'/pages');if(pages.some(v=>refs(v.data,family))){remove.set('maintenance_pm_proposal_sessions/'+doc.id,{collection:'maintenance_pm_proposal_sessions',doc});for(const v of pages)remove.set('maintenance_pm_proposal_sessions/'+doc.id+'/pages/'+v.id,{collection:'maintenance_pm_proposal_sessions/'+doc.id+'/pages',doc:v});}}
- }
  if(pmChosen.length||pmOrderIds.size){
   const windows=await listDocs(base+'/maintenance_pm_windows');
   for(const doc of windows){const ids=Array.isArray(doc.data.workOrderIds)?doc.data.workOrderIds.map(str):[];if(!ids.some(id=>pmOrderIds.has(id)))continue;const remaining=ids.filter(id=>!pmOrderIds.has(id));if(remaining.length)pmWindowUpdates.push({doc,remaining});else remove.set('maintenance_pm_windows/'+doc.id,{collection:'maintenance_pm_windows',doc});}
