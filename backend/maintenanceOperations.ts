@@ -37,6 +37,7 @@ import { postMaintenanceReturn } from './finOps';
 import { maintenancePermission, requireMaintenanceRole, configuredMaintenanceRole, requireWorkOrderAssessor } from './maintenanceAccess';
 import {groupAt,groupGateRole,outsideExecutionAccess,loadWorkGroupPolicy,workGroupGateAllowed} from './maintenanceWorkGroupPolicy';
 import { workGroupResourcePool, requireOutsideGroupOptIn } from './maintenanceWorkGroups';
+import {validateAssessmentTasks} from './maintenanceTaskAssessment';
 import { assessmentExecutionRoles } from './maintenanceAssessmentResources';
 import { assessmentReviewCurrent,maintenanceAssessmentReady } from './maintenanceAssessmentReview';
 import {maintenanceAssessmentApprovalRequired,configuredOrderApprovalStage,technicalClosureApprovalRequired,readMaintenancePolicySnapshot} from './maintenanceGovernancePolicy';
@@ -3001,6 +3002,56 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const hazards=riskRows.map(r=>{const hazard=requiredText(r.hazard,'Hazard',3,500),impact=requiredText(r.impact,'Impact',3,500),controls=requiredText(r.controls,'Controls',3,1000),before=scoreMaintenanceRisk(matrix,object(r.beforeRatings) as Record<string,number>),after=scoreMaintenanceRisk(matrix,object(r.afterRatings) as Record<string,number>);if(after.tolerability==='Intolerable')throw new HttpError(409,'Residual risk is intolerable. Improve controls before planning.');return {hazard,impact,controls,permit:str(r.permit).slice(0,200),before:before.score+' · '+before.band,after:after.score+' · '+after.band,beforeRatings:before.ratings,afterRatings:after.ratings,beforeScore:before,afterScore:after,registryInherited:r.registryInherited===true};});
             const isolation=requiredText(b.isolation,'Isolation / safe working method',10,1000),at=nowIso(),version=Number(d.assessmentTasksVersion)+1;
             await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,registryTaskId:snapshot.taskId,registryVersion:snapshot.version,registrySafety:snapshot as unknown as Obj,permitCodes:snapshot.permitCodes,lotoRequired:full||energyCodes.length>0,liveEquipment:requiredState==='run',energySourceCodes:energyCodes,isolation,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.planning_risk_saved',str(task.title)||str(task.id));return {ok:true};
+        }
+
+        if(action==='pm_common_plan_read'||action==='pm_common_plan_save'){
+            const scheduleId=identifier(b.scheduleId),week=str(b.week);
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(week))throw new HttpError(400,'Select a maintenance week.');
+            const batches=(await runQuery({from:[{collectionId:'maintenance_pm_batches'}],where:fieldEq('scheduleId',scheduleId)},root(ctx))).filter(x=>x.data.weekStart===week&&x.data.status==='called');
+            if(!batches.length)throw new HttpError(404,'No called occurrences for this schedule and week.');
+            const first=batches[0].data,minutes=Number(first.durationMinutes);
+            if(!Number.isFinite(minutes)||minutes<=0||batches.some(x=>Number(x.data.durationMinutes)!==minutes||x.data.releaseId!==first.releaseId||x.data.taskVersion!==first.taskVersion||x.data.taskCode!==first.taskCode))throw new HttpError(409,'Called activity revisions or durations differ. Reconcile the schedule before common planning.');
+            const ids=[...new Set(batches.flatMap(x=>texts(x.data.workOrderIds)))],targets:{wo:Doc;tasks:Obj[]}[]=[];
+            if(!ids.length||ids.length>200)throw new HttpError(409,'Missing or excessive called work orders; reconcile the batch.');
+            const batchIds=new Set(batches.map(x=>x.id));
+            for(const id of ids){const wo=await order(ctx,id);await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');const selected=rows(wo.data.pmOccurrences).filter(o=>o.scheduleId===scheduleId&&batchIds.has(str(o.batchId))),taskIds=new Set(selected.map(o=>str(o.taskId)||str(o.id))),tasks=tasksOf(wo).filter(t=>taskIds.has(str(t.id)));
+                if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue'||!tasks.length||tasks.length!==taskIds.size||tasks.some(t=>Math.abs(Number(t.hours)*60-minutes)>1e-6))throw new HttpError(409,'Called activity duration or scope does not match the catalogue snapshot.');
+                if(rows(wo.data.pmOccurrences).some(o=>taskIds.has(str(o.taskId)||str(o.id))&&o.scheduleId!==scheduleId))throw new HttpError(409,'This task shares execution with another schedule. Reconcile shared scope before changing resources.');
+                targets.push({wo,tasks});}
+            for(const batch of batches)for(const occurrence of rows(batch.data.occurrences))if(!targets.some(({wo})=>rows(wo.data.pmOccurrences).some(o=>o.id===occurrence.id&&o.batchId===batch.id)))throw new HttpError(409,'Called occurrence missing from linked work orders.');
+            const baseTask=targets[0].tasks[0],baseWo=targets[0].wo,roles=(await assessmentExecutionRoles(ctx,baseWo)).roles;
+            const current=object(baseTask.pmCommonResourcePlan),count=batches.reduce((n,x)=>n+rows(x.data.occurrences).length,0);
+            const same=!!current.hash&&targets.every(({tasks})=>tasks.every(t=>object(t.pmCommonResourcePlan).hash===current.hash));
+            const editable=targets.every(({wo,tasks})=>['planning','plan_ready'].includes(str(wo.data.status))&&!object(wo.data.earlyClosureRequest).at&&tasks.every(t=>!object(object(wo.data.taskExecution)[str(t.id)]).startedAt&&!object(object(wo.data.taskExecution)[str(t.id)]).status&&!str(object(wo.data.taskWindows)[str(t.id)])));
+            if(action==='pm_common_plan_read')return {code:baseWo.id,taskId:baseTask.id,title:str(baseTask.title),equipmentId:str(baseWo.data.unitId),equipmentName:str(baseWo.data.unitName),machineState:str(first.machineState),minutes,count,roles,editable,configured:same,resources:same?current.resources:null,targets:targets.flatMap(({wo,tasks})=>tasks.map(t=>({code:wo.id,taskId:t.id})))};
+            if(!editable)throw new HttpError(409,'Common resource requirements are locked after readiness release, scheduling or execution.');
+            const raw=object(b.resources),roleRows=rows(raw.roles),toolRows=rows(raw.tools),spareRows=rows(raw.spares),serviceRows=rows(raw.services);
+            if(raw.toolboxSufficient!==true&&raw.toolboxSufficient!==false)throw new HttpError(400,'Confirm whether the toolbox is sufficient.');
+            const allowed=new Map(roles.map(r=>[r.code,r]));
+            if(!roleRows.length||roleRows.length>30||new Set(roleRows.map(r=>str(r.roleCode))).size!==roleRows.length)throw new HttpError(400,'Select the required internal job roles once for this schedule.');
+            const internalRoleRequirements=roleRows.map(r=>{const role=allowed.get(str(r.roleCode)),persons=Number(r.persons);if(!role||!Number.isInteger(persons)||persons<1||persons>50)throw new HttpError(400,'Choose an active job role and whole headcount.');return {roleCode:role.code,roleLabel:role.label,persons,hours:minutes/60};});
+            const persons=internalRoleRequirements.reduce((n,r)=>n+r.persons,0);
+            if(persons>50)throw new HttpError(400,'Maximum 50 people per activity.');
+            const setup={spares:!!spareRows.length,services:!!serviceRows.length,tools:raw.toolboxSufficient===true||toolRows.some(t=>t.kind==='Tools'),equipment:toolRows.some(t=>t.kind==='Equipment')};
+            if(raw.toolboxSufficient===false&&!toolRows.some(t=>t.kind==='Tools'))throw new HttpError(400,'Add the required tools when the toolbox is insufficient.');
+            let validated:ReturnType<typeof validateAssessmentTasks>[number];
+            try{validated=validateAssessmentTasks([{id:'pm_resource_validation',description:'Common PM resource requirements',risk:[],persons:1,hours:Math.max(.25,minutes/60),rate:0,internalRoles:['technician'],spares:spareRows,services:serviceRows.map(v=>({...v,...(v.specialistRequired===true||v.durationHours?{durationHours:minutes/60}:{})})),toolRequirements:toolRows,assessmentSetup:setup,toolboxSufficient:raw.toolboxSufficient}],new Set(['pm_resource_validation']))[0];}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid PM resources.');}
+            for(const spare of validated.spares){if(!['warehouse','material'].includes(spare.source)||!spare.materialId||!spare.warehouseId)throw new HttpError(400,'Select an approved warehouse material for each common spare.');const m=await materialIn(ctx.orgId,identifier(spare.materialId),identifier(spare.warehouseId));if(!m||!['active','approved'].includes(str(m.data.status)))throw new HttpError(409,'Spare material is not approved in the selected warehouse.');}
+            const resources={roles:internalRoleRequirements.map(({roleCode,persons})=>({roleCode,persons})),spares:validated.spares,services:validated.services,tools:validated.toolRequirements||[],toolboxSufficient:raw.toolboxSufficient};
+            const fingerprint=hash(resources);
+            if(same&&current.hash===fingerprint)return {ok:true,count,reused:true};
+            const writes:Write[]=[];
+            for(const {wo,tasks} of targets){
+                if(object(wo.data.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before editing common resources.');
+                const roleSet=new Set((await assessmentExecutionRoles(ctx,wo)).roles.map(r=>r.code));if(internalRoleRequirements.some(r=>!roleSet.has(r.roleCode)))throw new HttpError(409,'Required role is not available in every linked work group.');
+                const planning=object(wo.data.taskPlanning),nextPlanning={...planning},selected=new Set(tasks.map(t=>str(t.id)));
+                for(const t of tasks){const existing=object(planning[str(t.id)]);if(Object.entries(existing).some(([k,v])=>k!=='allocation'&&Object.keys(object(v)).length))throw new HttpError(409,'A linked task already has reserved, sourced or booked resources. Reconcile commitments before changing the common plan.');delete nextPlanning[str(t.id)];}
+                const next=tasksOf(wo).map(t=>selected.has(str(t.id))?{...t,persons,internalRoleRequirements,spares:validated.spares,services:validated.services,toolRequirements:validated.toolRequirements||[],toolboxSufficient:raw.toolboxSufficient,assessmentSetup:setup,pmCommonResourcePlan:{hash:fingerprint,resources,at:nowIso(),by:ctx.uid},hours:Number(t.hours)}:t);
+                const patch:Obj={assessmentTasks:next,assessmentTasksVersion:Number(wo.data.assessmentTasksVersion)+1,taskPlanning:nextPlanning,riskReview:null,readiness:null,...(object(wo.data.costApproval).status==='approved'?{costApproval:{...object(wo.data.costApproval),status:'superseded'}}:{}),tasks:next.map(t=>({id:t.id,description:t.description,disciplineCode:t.disciplineCode,resourceTypeCode:t.resourceTypeCode,persons:t.persons,hours:t.hours,rate:t.rate})),updatedAt:nowIso(),history:history(ctx,wo.data,'pm.common_resources_saved',scheduleId+' · '+count+' called occurrences')};
+                writes.push({path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime});
+            }
+            await commit(writes);await event(ctx,'pm.common_resources_saved',baseWo.id,scheduleId+' · '+count+' occurrences');
+            return {ok:true,count};
         }
         if(action==='pm_finalize_plan'){
             let wo=await order(ctx,b.code);if(wo.data.source!=='preventive_maintenance'||!rows(wo.data.pmOccurrences).some(o=>o.scheduleId===b.scheduleId))throw new HttpError(409,'Choose a work order belonging to this PM schedule.');
