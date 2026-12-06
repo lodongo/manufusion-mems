@@ -17,7 +17,7 @@ const root=(id:string)=>'organizations/'+id;
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const texts=(v:unknown):string[]=>Array.isArray(v)?v.map(str).filter(Boolean):[];
 const obj=(v:unknown):Obj=>isObj(v)?v:{};
-async function meta(key:string,code:string){const doc=await getDoc('module_workspaces/MNT/metadata/'+key);const items=Array.isArray(doc?.data.items)?arr(doc.data.items):DEFAULT_MODULE_METADATA.MNT.find(x=>x.key===key)?.items||[];const row=items.find(x=>x.code===code&&x.active!==false&&x.selectable!==false);if(!row)throw Error('Active maintenance metadata required: '+key+' '+code);return str(row.label);}
+async function meta(key:string,code:string,titleOnlyFallback?:string){const doc=await getDoc('module_workspaces/MNT/metadata/'+key);const items=Array.isArray(doc?.data.items)?arr(doc.data.items):DEFAULT_MODULE_METADATA.MNT.find(x=>x.key===key)?.items||[];const row=items.find(x=>x.code===code&&x.active!==false&&x.selectable!==false);if(!row){if(titleOnlyFallback!==undefined)return titleOnlyFallback;throw Error('Active maintenance metadata required: '+key+' '+code);}return str(row.label);}
 export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automatic',actor:string,deadline=Date.now()+40000,authorize?:()=>Promise<void>){
  return withLock(orgId,'maintenance_pm_lifecycle',async()=>{
  const c=await pmGenerationContext(orgId),w=weeklyWindow(week,c.firstDay,c.maturityDays,'');
@@ -48,7 +48,7 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
    const assetTag=resolveMaintenanceEquipmentAsset(p.equipmentId,str(obj(equipment.attributes).assetTag),assets.map(a=>({id:a.id,status:str(a.data.status),workCenterId:str(a.data.workCenterId)})));
    const asset=assets.find(a=>a.id===assetTag)!;if(str(asset.data.siteId)&&asset.data.siteId!==siteId)throw Error('Linked asset belongs to another site');
    const task=await genericTaskForSite({orgId},siteId,p.releaseId,p.taskCode);if(Number(task.version)!==p.taskVersion)throw Error('Task revision changed; reconcile schedule before calling');
-   const disciplineLabel=await meta('disciplines',p.discipline),activityLabel=await meta('pmActivities',p.activity);
+   const disciplineLabel=await meta('disciplines',p.discipline),activityLabel=await meta('pmActivities',p.activity,p.activity==='INSPECT'?'Inspection':p.activity||p.taskName);
    const windowId=pmWindowId(p.equipmentId,week),windowPath=base+'/maintenance_pm_windows/'+windowId,old=await getDoc(windowPath);
    if(old&&(old.data.weekStart!==week||old.data.equipmentId!==p.equipmentId||old.data.status!=='planning'))throw Error('Weekly planning window cannot accept orders');
 
