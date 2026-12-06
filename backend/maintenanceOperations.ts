@@ -2722,11 +2722,12 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 }else{
                     const a=Date.parse(str(v.actualStart)),z=Date.parse(str(v.actualEnd));
                     if(a<Date.parse(str(w.data.start))||z>Date.parse(str(w.data.end)))throw new HttpError(409,'Actual paper execution falls outside its authorized window; investigate before recording completion.');
-                    if(object(object(d.pmTaskExceptions)[tid]).status==='open')throw new HttpError(409,'Resolve the reported equipment-state exception before reconciliation.');
+                    try{verifyMachineState(str(o.requiredMachineState),str(v.actualMachineState),object(object(d.pmTaskExceptions)[tid]).status==='open');}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Machine state not verified');}
+                    if(v.safetyConfirmed!==true)throw new HttpError(409,'Signed safety confirmation is required for each performed check.');
                     const av=object(w.data.pmAvailabilityConfirmation);if(av.availabilityId)await confirmedPmInterval(ctx,av.availabilityId,str(d.unitId),str(o.requiredMachineState),a,z);
                     const minutes=Number(v.minutes),feedback={workPerformed:str(v.reading),followUp:str(v.comments),actualHours:minutes/60,actualMinutes:minutes,pmOutcome:str(v.outcome),paperEvidenceReference:str(entry.data.signedReference)};
                     taskCompletion(task,feedback);
-                    next[tid]={taskId:tid,status:str(v.outcome),windowId:w.id,startedAt:str(v.actualStart),startedBy:artisan,performers:[artisan],physicalFinishedAt:str(v.actualEnd),completedAt:str(v.actualEnd),completedBy:artisan,feedback,pmTiming:{actualStartAt:str(v.actualStart),actualEndAt:str(v.actualEnd),actualMinutes:minutes,mode:'paper',recordedAt:at,recordedBy:ctx.uid},reconciled:true,reconciliationMode:'paper_no_resources',reconciledAt:at,reconciledBy:ctx.uid,consumption:[],paperRevision:revision};
+                    next[tid]={taskId:tid,status:str(v.outcome),windowId:w.id,startedAt:str(v.actualStart),startedBy:artisan,performers:[artisan],physicalFinishedAt:str(v.actualEnd),completedAt:str(v.actualEnd),completedBy:artisan,feedback,pmTiming:{actualStartAt:str(v.actualStart),actualEndAt:str(v.actualEnd),actualMinutes:minutes,mode:'paper',recordedAt:at,recordedBy:ctx.uid},reconciled:true,reconciliationMode:'paper_no_resources',reconciledAt:at,reconciledBy:ctx.uid,consumption:[],paperRevision:revision,pmStateChecks:[{requiredState:str(o.requiredMachineState),actualState:str(v.actualMachineState),at:str(v.actualStart),by:artisan,source:'signed_paper',verifiedBy:ctx.uid}]};
                 }
             }
             const register=await listDocs(collection),proof={type:'reconciled',revision,sequence:register.length+1,by:ctx.uid,byName:name(ctx),at,signedReference:str(entry.data.signedReference),sourceReturnId:entry.id};
@@ -2786,7 +2787,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         }
         if(['pm_paper_register','pm_paper_generate','pm_paper_printed'].includes(action)){
             const wo=await order(ctx,b.code),d=wo.data;
-            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            if(action==='pm_paper_register'){try{await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');}catch{await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');}}else await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
             if(d.source!=='preventive_maintenance'||object(d.pmPlanningScope).source!=='published_catalogue')throw new HttpError(409,'Choose a catalogue-generated PM order.');
             const orderPath=root(ctx)+'/work_orders/'+wo.id,collection=orderPath+'/pm_paper_events',revisionCollection=orderPath+'/pm_paper_documents';
             const register=(await listDocs(collection)).map(x=>x.data).sort((a,b)=>Number(a.sequence)-Number(b.sequence));
