@@ -57,7 +57,7 @@ export function renderPmPrintPdf(snapshot:PrintSnapshot):Uint8Array{
   autoTable(doc,{...base,startY:40,head:[['Activity / expected end state / estimate',...headings]],body,columnStyles:{0:{cellWidth:72}},rowPageBreak:'avoid'});
  }
  doc.addPage();
- autoTable(doc,{...base,startY:40,head:[['Check ref / due','Actual start / end','Artisan / signature','Comments, abnormalities, action taken']],body:checks.map(c=>[c.ref+'\n'+c.dueDate+(c.localTime?' '+c.localTime:''),'\n\n','\n\n','\n\n']),columnStyles:{0:{cellWidth:40},1:{cellWidth:52},2:{cellWidth:55}},rowPageBreak:'avoid'});
+ autoTable(doc,{...base,startY:40,head:[['Check ref / due','Actual start / end','Artisan / signature','Comments, abnormalities, action taken']],body:checks.map(c=>[c.ref+'\n'+c.dueDate+(c.localTime?' '+c.localTime:''),'Start: __________\nEnd: __________\n','Artisan ID: ________\nSignature: _________','Machine state: __________\nSafety checks confirmed: ____\nComments: __________________\n']),columnStyles:{0:{cellWidth:40},1:{cellWidth:52},2:{cellWidth:55}},rowPageBreak:'avoid'});
  const count=doc.getNumberOfPages();
  for(let p=1;p<=count;p++){
   doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);
