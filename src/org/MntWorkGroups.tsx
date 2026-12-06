@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import MntPmRota from './MntPmRota';
+import {MntPmEligibilitySetup} from './MntPmPersonnel';
 import {Settings2,Users,MapPin,ChevronRight} from 'lucide-react';
 import {callBackend} from '../lib/backend';
 import { Alert, SelectField, Field, TextArea, SearchField } from '../components/ui';
@@ -110,11 +111,13 @@ export default function MntWorkGroups(){
  if(loading&&!data)return <Spinner/>;
  if(error||!data)return <Alert tone='error'>{error||'Work groups could not be loaded.'}</Alert>;
  const group=data.groups.find(g=>g.id===view);
+ if(view==='pm_eligibility')return <div className='space-y-3'><Button variant='secondary' onClick={()=>setView('list')}>Back to Work Groups</Button><MntPmEligibilitySetup/></div>;
  if(view==='master')return <MasterSetup data={data} onBack={()=>setView('list')} reload={reload}/>;
  if(group)return <GroupSetup key={group.id} data={data} group={group} onBack={()=>setView('list')} reload={reload}/>;
  const groups=data.groups.filter(g=>(!site||g.siteId===site)&&(g.code+' '+g.name).toLowerCase().includes(query.trim().toLowerCase()));
  return <div className='space-y-4'><PageTitle title='Work Groups' subtitle='Available site maintenance groups and their assigned teams'/>
  <button type='button' onClick={()=>setView('master')} className='flex w-full items-center gap-3 rounded-xl border border-line bg-panel p-4 text-left'><Settings2 className='shrink-0 text-emerald-500'/><div className='min-w-0 flex-1'><p className='font-semibold'>Master setup</p><p className='text-xs text-soft'>Role alignment · task assignment · create group</p></div><ChevronRight className='shrink-0 text-soft'/></button>
+ <button type='button' onClick={()=>setView('pm_eligibility')} className='flex w-full items-center gap-3 rounded-xl border border-line bg-panel p-4 text-left'><Users className='shrink-0 text-emerald-500'/><div className='flex-1'><p className='font-semibold'>PM allocation eligibility</p><p className='text-xs text-soft'>Configure authorized job roles for PM schedules</p></div><ChevronRight className='text-soft'/></button>
  <div className='grid gap-3 sm:grid-cols-2'><SearchField label='Search work groups' placeholder='Search work groups' value={query} onChange={e=>setQuery(e.target.value)}/><SelectField id='wg-list-site' label='Filter site' value={site} onChange={e=>setSite(e.target.value)}><option value=''>All sites</option>{data.sites.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</SelectField></div>
  <p className='text-sm text-soft'>{groups.length} work group{groups.length===1?'':'s'}</p>
  {!groups.length&&<Card><p>No matching work groups. Create new groups in Master setup.</p></Card>}
