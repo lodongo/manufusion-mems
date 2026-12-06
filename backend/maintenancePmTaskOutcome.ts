@@ -7,3 +7,8 @@ export function validateUnexecuted(v:{started:boolean;status:string;reason:strin
  if(v.resourceCommitments)throw Error('Task has assessed or committed resources. Reconcile through the existing closure workflow first.');
  if(!v.confirmed||v.reason.trim().length<10||v.reason.length>1000)throw Error('Confirm no work was performed and explain the reason (10–1000 characters).');
 }
+
+/** A sibling closed as missed before issue does not lock an otherwise open PM task. */
+export function missedSiblingAllowsPlanning(e:{status?:unknown;issueStatus?:unknown;reconciled?:unknown;startedAt?:unknown}){
+ return e.status==='not_executed'&&e.issueStatus==='not_printed'&&e.reconciled===true&&!e.startedAt;
+}

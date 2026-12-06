@@ -11,7 +11,7 @@ import {expectedDates,protectExpectedDates,expectedDatesLocked,expectedDateCompl
 import {summarizeWorkOrderReview} from './maintenanceStatusReview';
 import {requiredPmState,verifiedPlan,pmSlotProblems,overlappingEquipmentWindow,type VerifiedInterval} from './maintenancePmWindowCore';
 import {normalizeObservation,observationReplay} from './maintenancePmObservationCore';
-import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted} from './maintenancePmTaskOutcome';
+import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted,missedSiblingAllowsPlanning} from './maintenancePmTaskOutcome';
 import {verifyMachineState,validateMachineException,pmFinishTiming} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
 import {selectionWarnings,rolesCovered,pmPositionAllowed,pmTitlesForDiscipline,skillMatch} from './maintenancePmPersonnelCore';
@@ -2985,7 +2985,14 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if(['pm_direct_plan','pm_planning_risk_setup','pm_planning_risk','pm_reference_safety_setup','pm_reference_safety_confirm'].includes(action)){
             const wo=await order(ctx,b.code),d=wo.data;
             await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
-            if(d.source!=='preventive_maintenance'||!['planning','plan_ready'].includes(str(d.status))||Object.keys(object(d.taskWindows)).length||str(d.windowId)||object(d.earlyClosureRequest).at||Object.values(object(d.taskExecution)).some(x=>object(x).startedAt||object(x).status))throw new HttpError(409,'Only open unstarted PM work in planning can be changed.');
+            const referenceAction=action==='pm_reference_safety_setup'||action==='pm_reference_safety_confirm';
+            if(d.source!=='preventive_maintenance'||!['planning','plan_ready'].includes(str(d.status))||str(d.windowId)||object(d.earlyClosureRequest).at||object(d.safetySignoff).at||object(d.closureFeedback).at)throw new HttpError(409,'This PM work order is no longer open for planning.');
+            if(referenceAction){
+                const tid=str(b.taskId),executions=object(d.taskExecution),current=object(executions[tid]);
+                if(current.startedAt||current.status||str(object(d.taskWindows)[tid]))throw new HttpError(409,'This occurrence is already scheduled, started or closed.');
+                // A missed sibling is terminal evidence, not an indication that this occurrence has started.
+                if(Object.entries(executions).some(([id,value])=>{const e=object(value);return id!==tid&&(e.startedAt||e.status)&&!missedSiblingAllowsPlanning(e);})||Object.keys(object(d.taskWindows)).length)throw new HttpError(409,'Other work on this order has already been scheduled or executed. Review its planning state before changing safety.');
+            }else if(Object.keys(object(d.taskWindows)).length||Object.values(object(d.taskExecution)).some(x=>object(x).startedAt||object(x).status))throw new HttpError(409,'Only open unstarted PM work in planning can be changed.');
             if(action==='pm_direct_plan'){
                 const draft=object(d.assessmentDraft),tasks=rows(draft.tasks),occ=rows(d.pmOccurrences);
                 if(!tasks.length||rows(d.assessmentTasks).length||d.assessmentTasksAt||d.assessedAt||d.technicalEvaluation||Object.keys(object(d.taskPlanning)).length||draft.updatedAt!==d.createdAt||draft.updatedBy!==d.createdBy)throw new HttpError(409,'This is not an untouched generated draft. Preserve the existing assessment work.');
@@ -3000,7 +3007,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 if(action==='pm_reference_safety_setup')return {outcome:reference.outcome,decision:reference.verdict,requiredState:reference.requiredState,reason:reference.reason,ready:!!reference.snapshot||reference.masterOnly,version:Number(d.assessmentTasksVersion)};
                 if(Number(b.version)!==Number(d.assessmentTasksVersion)||b.safetyConfirmed!==true)throw new HttpError(409,'Reload and confirm the current safety reference.');
                 if(object(d.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before revising safety controls.');
-                if(reference.masterOnly){const at=nowIso(),version=Number(d.assessmentTasksVersion)+1;await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,pmMasterSafetyReference:hash({verdict:reference.verdict,state:reference.requiredState,ref:t.catalogueReference}),pmReferenceSafetyOutcome:reference.outcome,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid,lotoRequired:false,liveEquipment:reference.requiredState==='run',isolation:'Verify unchanged routine scope, no credible exposure, and normal safe working conditions before starting.'}:t),assessmentTasksVersion:version,riskReview:null,readiness:null},'pm.master_safety_confirmed',reference.outcome);return {ok:true};}
+                if(reference.masterOnly){const at=nowIso(),version=Number(d.assessmentTasksVersion)+1;await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,pmMasterSafetyReference:hash({verdict:reference.verdict,state:reference.requiredState,ref:t.catalogueReference}),pmReferenceSafetyOutcome:reference.outcome,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid,lotoRequired:false,liveEquipment:reference.requiredState==='run',isolation:'Verify unchanged routine scope, no credible exposure, and normal safe working conditions before starting.'}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.master_safety_confirmed',reference.outcome);return {ok:true};}
                 if(!reference.snapshot)throw new HttpError(409,reference.reason);
                 const snapshot=reference.snapshot,at=nowIso(),version=Number(d.assessmentTasksVersion)+1;
                 const retained=rows(task.risk).filter(r=>r.registryInherited!==true);
