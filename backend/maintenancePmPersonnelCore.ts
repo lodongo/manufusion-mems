@@ -84,3 +84,10 @@ export function pmPositionAllowed(p:PmPersonnelPolicy,code:string,discipline:str
 export function legacyPmTitles(codes:string[],titles:string[],alignment:Record<string,string[]>){
  return titles.filter(t=>(alignment[t]||[]).some(code=>codes.includes(code)));
 }
+
+/** Required labour roles come from published alignment, not from the availability of named employees. */
+export function pmPlanningRoleCodes(p:PmPersonnelPolicy,alignment:Record<string,string[]>,executionTitles:string[],activePositions:string[],disciplines:string[]){
+ const selected=p.standardTitles||[];
+ const common=pmTitleRoles(selected,alignment,executionTitles,activePositions).filter(code=>p.roleCodes.includes(code));
+ return common.filter(code=>disciplines.every(d=>pmPositionAllowed(p,code,d)&&pmTitleRoles(pmTitlesForDiscipline(p,d),alignment,executionTitles,activePositions).includes(code)));
+}
