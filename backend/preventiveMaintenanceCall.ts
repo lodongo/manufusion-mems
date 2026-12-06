@@ -64,7 +64,8 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
    for(const source of prepared)for(const occurrences of orderGroups(source.p.occurrences as Occurrence[]))for(const occ of occurrences){
     const fixed=source.b.data.kind!=='carry_forward'&&source.p.anchorMode==='calendar'&&source.p.triggerMode==='calendar'&&['hour','shift','day','week','month','year'].includes(source.p.frequencyUnit);
     const bounds=fixed?pmBundleBounds(occ,source.p.frequencyUnit,periodForUnit(c.bundlePeriods,source.p.frequencyUnit),w.start,w.end,true):{start:occ.scheduledStart,end:occ.scheduledEnd,key:occ.scheduledStart+'|'+occ.scheduledEnd+'|'+occ.id};
-    const key=bounds.key,items=byBounds.get(key)||[];items.push({source,occ,start:bounds.start,end:bounds.end});byBounds.set(key,items);
+    const safetyKey=JSON.stringify([source.p.machineState,source.p.pmActivityMode,str(obj(source.task.taskClassification).recommendedPrimaryClassCode),texts(source.task.permitCodes).sort()]);
+    const key=JSON.stringify([bounds.key,safetyKey]),items=byBounds.get(key)||[];items.push({source,occ,start:bounds.start,end:bounds.end});byBounds.set(key,items);
    }
    for(const entries of byBounds.values())for(const portion of chunk(entries,30)){
     const seq=await nextOrgCounter(orgId,'woSeq');if(seq>99999999)throw Error('Work order numbering exhausted');const code='WO'+String(seq).padStart(8,'0');ids.push(code);
