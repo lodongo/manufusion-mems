@@ -18,6 +18,8 @@ test('daily and weekly duty eligibility respects published OFF and absence',()=>
 test('hourly and shift assignments must fit the local duty interval',()=>{
  assert.equal(pmRotaAllows(rows,uid,week,week,zone,Date.parse('2026-12-07T05:00:00Z'),1),true);
  assert.equal(pmRotaAllows(rows,uid,week,week,zone,Date.parse('2026-12-07T17:00:00Z'),1),false);
- assert.equal(pmRotaAllows(rows,uid,'2026-12-09','2026-12-10',zone,Date.parse('2026-12-09T20:30:00Z'),1),true);
+ assert.equal(pmRotaAllows(rows,uid,'2026-12-09','2026-12-10',zone,Date.parse('2026-12-09T20:30:00Z'),1),false);
+ const overnight=rotaAdjustments(week,{emp:['B','OFF','A','A','A','A','A']},shifts);
+ assert.equal(pmRotaAllows(overnight,uid,'2026-12-07','2026-12-08',zone,Date.parse('2026-12-07T20:30:00Z'),1),true);
  assert.equal(pmRotaAllows(rows,uid,'2026-12-08','2026-12-08',zone,Date.parse('2026-12-08T05:00:00Z'),1),false);
 });
