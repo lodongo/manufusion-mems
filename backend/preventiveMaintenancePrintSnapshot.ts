@@ -10,6 +10,7 @@ export function pmPrintSnapshot(d:Obj,revision:string,timeZone:string):PrintSnap
  if(d.source!=='preventive_maintenance'||!str(d.code)||!str(d.title)||!revision||!timeZone)throw Error('A called PM work order and revision are required');
  const tasks=rows(d.assessmentTasks),occurrences=rows(d.pmOccurrences);
  if(!tasks.length||!occurrences.length||occurrences.length>30)throw Error('Missing or excessive PM scope');
+ if(new Set(occurrences.map(o=>str(o.taskId))).size!==occurrences.length)throw Error('Shared execution requires a reconciled paper reference; use mobile execution for this order until supported.');
  const checks:PrintCheck[]=occurrences.map(o=>{
   const t=tasks.find(x=>x.id===o.taskId),state=str(o.requiredMachineState);
   if(!t||!str(t.pmSafetyReviewedAt)||!str(t.registryTaskId)||!['run','non_run'].includes(state))throw Error('Complete equipment-specific Safety review for every check');
@@ -28,7 +29,7 @@ export function pmPrintSnapshot(d:Obj,revision:string,timeZone:string):PrintSnap
    ...rows(program.shortIntervention).map(p=>'Short Intervention: '+str(p.tag)+' '+str(p.procedure)),
    ...(obj(s.classificationVerdict).exception===true?['Independent Safety authorization required before physical work.']:[]),
   ]);
-  const activity=unique([str(t.title),str(t.description),str(t.instructions)]).join('\n');
+  const instructions=str(t.instructions);const activity=unique([str(t.title),str(t.description),instructions.startsWith('PM occurrence ')?'':instructions]).join('\n');
   const expected=unique([str(o.endState),str(t.completionCriteria),...texts(t.expectedOutcomes)]).join('\n');
   return {id:str(o.id),dueDate:str(o.dueDate),localTime:str(o.localTime)||null,dueAt:str(o.dueAt)||null,activity,expected,estimatedMinutes:Number(t.hours)*60,safety};
  });
