@@ -10,7 +10,7 @@ async function request<T>(method: string, path: string, value?: unknown): Promis
         credentials: 'same-origin',
     });
     let data: unknown;
-    try { data = await response.json(); } catch { data = { error: 'Invalid server response.' }; }
+    try { data = await response.json(); } catch { data = { error: 'Server returned a non-JSON response (HTTP '+response.status+'). '+(response.status===504?'The request timed out. Refresh before retrying.':'Refresh and retry; contact support if this persists.') }; if(response.ok)throw Object.assign(new Error((data as {error:string}).error),{response:{data,status:response.status}}); }
     if (!response.ok) {
         const info = data as { error?: string; message?: string };
         const err = new Error(info?.error || info?.message || 'Server request failed.');

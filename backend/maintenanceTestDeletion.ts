@@ -107,6 +107,7 @@ async function bulkPlan(ctx:OrgContext){
  const base=root(ctx),body=ctx.body;
  const selected=Array.isArray(body.records)?body.records.map(row):[];
  const allSchedules=body.allSchedules===true;
+ if(allSchedules||selected.some(s=>s.kind==='pm_schedule'))throw new HttpError(400,'Use the dedicated PM Schedule List deletion.');
  if((!selected.length&&!allSchedules)||selected.length>400||allSchedules&&selected.length)throw new HttpError(400,'Choose 1–400 maintenance records or all PM schedules.');
  const requested=new Set(selected.map(s=>deletionCode(deletionKind(s.kind),s.code)));
  if(selected.some(s=>s.kind==='pm_schedule')&&selected.some(s=>s.kind!=='pm_schedule'))throw new HttpError(400,'Preview PM schedule definitions separately from other maintenance cleanup selections.');

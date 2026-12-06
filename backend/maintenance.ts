@@ -13,6 +13,7 @@ import {maintenanceReliabilityRoutes} from './maintenanceReliability';
 import {maintenanceCapacityRoutes} from './maintenanceCapacity';
 import {maintenanceTimeRoutes} from './maintenanceTime';
 import {requestTransition,requestTransitionInitial} from './maintenanceAnalyticsCore';
+import {previewPmScheduleDeletion,purgePmScheduleDeletion} from './maintenancePmScheduleDeletion';
 import {testDeletionEnabled,listTestMaintenanceDeletion,purgeTestMaintenance,previewBulkTestMaintenance,purgeBulkTestMaintenance} from './maintenanceTestDeletion';
 import {cleanupAuthorizationStatus,setCleanupAuthorization} from './maintenanceCleanupAuthorization';
 import {defaultMaintenanceGovernance,validateMaintenanceGovernance,MAINTENANCE_APPROVAL_TRANSACTION_CODES,maintenanceActivationBlockers,maintenanceAssessmentApprovalRequired,readMaintenancePolicySnapshot,workRequestApprovalRequired} from './maintenanceGovernancePolicy';
@@ -1016,6 +1017,8 @@ export const maintenanceRoutes = {
     'POST /api/org/mnt/test_deletion/list': [
         orgRoute('org.mnt.test_deletion.list',null,async ctx=>{requireMnt(ctx);return listTestMaintenanceDeletion(ctx);}),
     ],
+    'POST /api/org/mnt/test_deletion/pm_schedule_preview': [orgRoute('org.mnt.test_deletion.pm_schedule_preview',null,async ctx=>{requireMnt(ctx);return previewPmScheduleDeletion(ctx);})],
+    'POST /api/org/mnt/test_deletion/pm_schedule_purge': [orgRoute('org.mnt.test_deletion.pm_schedule_purge',null,async ctx=>{requireMnt(ctx);return purgePmScheduleDeletion(ctx);})],
     'POST /api/org/mnt/test_deletion/bulk_preview': [
         orgRoute('org.mnt.test_deletion.bulk_preview',null,async ctx=>{requireMnt(ctx);return previewBulkTestMaintenance(ctx);}),
     ],
