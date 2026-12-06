@@ -72,7 +72,7 @@ export function validatePaperEvent(events:readonly PaperEvent[],event:PaperEvent
  if(event.type==='returned'&&!issued)throw Error('Only issued documents can be returned');
 }
 
-export type PaperCheckResult={id:string;outcome:'completed'|'partial'|'not_executed';artisan:string;actualStart:string;actualEnd:string;minutes:number;reading:string;comments:string};
+export type PaperCheckResult={id:string;outcome:'completed'|'partial'|'not_executed';artisan:string;actualStart:string;actualEnd:string;minutes:number;reading:string;comments:string;actualMachineState:string;safetyConfirmed:boolean};
 export function normalizePaperReturn(expectedIds:string[],raw:unknown,issuedAt:string,receivedAt:string):PaperCheckResult[]{
  if(!Array.isArray(raw)||raw.length!==expectedIds.length||new Set(expectedIds).size!==expectedIds.length)throw Error('Account for every issued check exactly once');
  const lo=Date.parse(issuedAt),hi=Date.parse(receivedAt);
@@ -81,15 +81,15 @@ export function normalizePaperReturn(expectedIds:string[],raw:unknown,issuedAt:s
  const read=(v:unknown)=>typeof v==='string'?v.trim():'';
  return raw.map(value=>{
   if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid paper check');
-  const r=value as Record<string,unknown>,id=read(r.id),outcome=read(r.outcome),artisan=read(r.artisan),actualStart=read(r.actualStart),actualEnd=read(r.actualEnd),minutes=Number(r.minutes),reading=read(r.reading),comments=read(r.comments);
+  const r=value as Record<string,unknown>,id=read(r.id),outcome=read(r.outcome),artisan=read(r.artisan),actualStart=read(r.actualStart),actualEnd=read(r.actualEnd),minutes=Number(r.minutes),reading=read(r.reading),comments=read(r.comments),actualMachineState=read(r.actualMachineState),safetyConfirmed=r.safetyConfirmed===true;
   if(!expectedIds.includes(id)||seen.has(id)||!artisan||artisan.length>120||reading.length>500||comments.length>2000||!['completed','partial','not_executed'].includes(outcome))throw Error('Invalid or duplicate check feedback');
   seen.add(id);
   if(outcome==='not_executed'){
    if(actualStart||actualEnd||minutes!==0||!comments)throw Error('Unperformed checks need a reason and zero actual time');
   }else{
    const a=Date.parse(actualStart),b=Date.parse(actualEnd);
-   if(!/(Z|[+-]\d{2}:\d{2})$/.test(actualStart)||!/(Z|[+-]\d{2}:\d{2})$/.test(actualEnd)||!Number.isFinite(a)||!Number.isFinite(b)||a<lo||b>hi||b<=a||!Number.isInteger(minutes)||minutes<=0||Math.abs(minutes-(b-a)/60000)>1||!reading||outcome==='partial'&&!comments)throw Error('Record valid actual times, results and partial-work comments');
+   if(!/(Z|[+-]\d{2}:\d{2})$/.test(actualStart)||!/(Z|[+-]\d{2}:\d{2})$/.test(actualEnd)||!Number.isFinite(a)||!Number.isFinite(b)||a<lo||b>hi||b<=a||!Number.isInteger(minutes)||minutes<=0||Math.abs(minutes-(b-a)/60000)>1||!reading||!['run','non_run'].includes(actualMachineState)||!safetyConfirmed||outcome==='partial'&&!comments)throw Error('Record valid actual times, results and partial-work comments');
   }
-  return {id,outcome:outcome as PaperCheckResult['outcome'],artisan,actualStart,actualEnd,minutes,reading,comments};
+  return {id,outcome:outcome as PaperCheckResult['outcome'],artisan,actualStart,actualEnd,minutes,reading,comments,actualMachineState,safetyConfirmed};
  });
 }
