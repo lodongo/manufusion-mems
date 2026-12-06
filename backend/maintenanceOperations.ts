@@ -79,6 +79,20 @@ const name = (ctx: OrgContext) => [str(ctx.me.data.firstName), str(ctx.me.data.l
 const hash = (v: unknown) => createHash('sha256').update(stableJson(v)).digest('hex');
 const tasksOf = (wo: Doc) => rows(wo.data.assessmentTasks);
 const recordPath = (wo: Doc) => texts(wo.data.path);
+async function pmRegistryChoices(ctx:OrgContext,wo:Doc,task:Obj){
+ const ref=object(task.catalogueReference);
+ return (await listDocs(root(ctx)+'/equipment_task_register/'+str(wo.data.unitId)+'/tasks')).filter(r=>{
+  const source=object(r.data.catalogueSource);
+  return source.code===ref.taskCode&&source.releaseId===ref.releaseId&&Number(source.version)===Number(ref.version);
+ }).map(r=>({id:r.id,version:Number(r.data.version),name:str(r.data.name),primary:texts(r.data.classCodes)[0]||'',status:str(r.data.verificationStatus),complete:!!(str(r.data.assessmentCompletedAt)||str(r.data.assessmentVerifiedAt)),hazards:rows(r.data.rows).length}));
+}
+async function pmRegistrySafety(ctx:OrgContext,wo:Doc,task:Obj){
+ if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue')return;
+ if(!str(task.pmSafetyReviewedAt)||!str(task.registryTaskId))throw new HttpError(409,'Complete equipment-specific PM safety review in planning before release or execution.');
+ const snapshot=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),task);
+ if(hash(snapshot)!==hash(task.registrySafety))throw new HttpError(409,'Equipment Safety definition or control program changed. Return to planning and reconfirm the current record.');
+ return snapshot;
+}
 async function event(ctx: OrgContext, action: string, id: string, details = '') {
     await audit([
         {
@@ -533,6 +547,7 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     if (action === 'review_risk') {
         const note = requiredText(b.note, 'Risk review notes', 10, 1000);
         const tasks = tasksOf(wo);
+        for(const task of tasks)await pmRegistrySafety(ctx,wo,task);
         if (!tasks.every((t) => rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
         await saveWo(ctx, wo, { riskReview: { version: Number(wo.data.assessmentTasksVersion) || 0, at: nowIso(), by: ctx.uid, name: name(ctx), note,
             hazards: tasks.reduce((n, t) => n + rows(t.risk).length, 0), permits: [...new Set(tasks.flatMap((t) => texts(t.permitCodes)))] } }, 'plan.risk_reviewed', note);
@@ -1137,6 +1152,7 @@ async function windowSave(ctx: OrgContext) {
                 else if (other && !['superseded'].includes(str(other.data.status)))
                     throw new HttpError(409, `${wo.id}: a task is already in window ${other.id}. Remove the work order from that window first.`);
             }
+            await pmRegistrySafety(ctx,wo,t);
             const personnel = texts(object(object(object(wo.data.taskPlanning)[str(t.id)]).allocation).personnel);
             const hours = Number(t.hours) || 0.25;
             const taskKey=wo.id+'_'+str(t.id),offset=offsets[taskKey]===undefined?0:Number(offsets[taskKey]);if(!Number.isFinite(offset)||offset<0||offset>durationHours||Math.abs(offset*4-Math.round(offset*4))>1e-6)throw new HttpError(400,'Choose a valid quarter-hour earliest start inside the window.');
@@ -1199,10 +1215,13 @@ async function windowSave(ctx: OrgContext) {
     for (const sTask of selected) {
         const t = tasksOf(wos.find((w) => w.id === sTask.woCode)!).find((x) => x.id === sTask.taskId)!;
         const exceptional=object(object(t.registrySafety).classificationVerdict).exception===true;
+        const program=object(object(t.registrySafety).controlPrograms);
         const instructions = [
             ...(exceptional?['Independent Safety authorization: confirm task-specific protective measures, permits and conditions before execution']:[]),
             ...(t.lotoRequired === true ? (rows(object(t.registrySafety).energyPlan).length?rows(object(t.registrySafety).energyPlan).filter(p=>p.state==='isolate').map(p=>'LOTO: isolate, lock, tag and prove zero '+str(p.label)+' · '+str(p.tag)):texts(t.energySourceCodes).map((c) => `LOTO: isolate, lock, tag and prove zero ${label('hazardousEnergy', c)}`)) : []),
             ...(t.liveEquipment === true ? ['Live work: authorized procedure, guarding, exclusion zone and emergency stop ready'] : []),
+            ...rows(program.shortIntervention).map(d=>'Short Intervention: verify '+str(d.tag)+' · '+str(d.label)+' · '+str(d.procedure)),
+            ...texts(t.permitCodes).map(c=>'Verify applicable permit '+c+' and its authorization'),
             str(t.isolation),
             ...rows(t.risk).filter((r) => str(r.permit)).map((r) => `${str(r.permit)}: ${str(r.controls)}`),
         ].filter(Boolean);
@@ -1373,7 +1392,11 @@ async function windowAction(ctx: OrgContext, action: string) {
         }
         const id = str(b.stepId);
         const target=rows(w.data.safetySteps).find(s=>s.id===id);if(!target)throw new HttpError(400,'Choose a safety prerequisite.');
-        if(target.independentSafety===true)await requireAt(ctx,PERMS.riskVerify,str(target.equipmentId),'write','Independent Safety authorization requires a Safety verifier at this equipment.');
+        if(target.independentSafety===true){
+            await requireAt(ctx,PERMS.riskVerify,str(target.equipmentId),'write','Independent Safety authorization requires a Safety verifier at this equipment.');
+            const selected=rows(w.data.tasks).find(t=>t.id===target.taskId);
+            if(selected){const wo=await internalOrder(ctx,selected.woCode),task=tasksOf(wo).find(t=>t.id===selected.taskId);if(wo.data.source==='preventive_maintenance'&&task&&str(task.pmSafetyReviewedBy)===ctx.uid)throw new HttpError(403,'A different Safety verifier must authorize exceptional PM work.');}
+        }
         const steps = rows(w.data.safetySteps).map((s) =>
             s.id === id
                 ? { ...s, completedAt: nowIso(), completedBy: ctx.uid, evidence: requiredText(b.note, 'Safety verification evidence', 5) }
@@ -2128,6 +2151,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         if (action === 'start_task') {
             if(pmOccurrence&&object(w.data.pmAvailabilityConfirmation).availabilityId)await confirmedPmInterval(ctx,object(w.data.pmAvailabilityConfirmation).availabilityId,str(wo.data.unitId),str(pmOccurrence.requiredMachineState),Date.parse(str(w.data.start)),Date.parse(str(w.data.end)));
             if(pmOccurrence){try{verifyMachineState(str(pmOccurrence.requiredMachineState),str(b.pmActualMachineState),pmException.status==='open');}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Equipment state not verified');}}
+            await pmRegistrySafety(ctx,wo,task);
             if(str(task.registryTaskId)){
                 const current=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),task);
                 if(current.classificationVerdict.exception&&!rows(w.data.safetySteps).some(s=>s.independentSafety===true&&s.taskId===rows(w.data.tasks).find(t=>t.woCode===wo.id&&t.taskId===task.id)?.id&&str(s.completedAt)))throw new HttpError(409,'Independent task-specific Safety authorization is required before starting exceptional work.');
@@ -2764,18 +2788,28 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const matrix=((await getDoc(root(ctx)+'/saf/risk_matrix'))?.data.configuration||defaultMaintenanceRiskMatrix) as unknown as RiskMatrix,catalogue=await safetyCatalogue(),energy=await getDoc(root(ctx)+'/equipment_stored_energy/'+str(d.unitId)),requiredState=str(rows(d.pmOccurrences).find(o=>o.taskId===task.id)?.requiredMachineState);
             const pmMode=str(task.pmActivityMode),catalogueSafetyClass=str(task.pmCatalogueSafetyClass),mandatoryFullLoto=pmMode==='execute'&&requiredState==='non_run'||catalogueSafetyClass==='AC03';
             const recommendedSafety=mandatoryFullLoto?'full_loto':catalogueSafetyClass==='AC02'?'short_intervention':catalogueSafetyClass==='AC01'?'no_additional_intervention':'review_required';
-            if(action==='pm_planning_risk_setup')return {pmActivityMode:pmMode||'unclassified',catalogueSafetyClass,recommendedSafety,mandatoryFullLoto,matrix,energySources:rows(catalogue.hazardousEnergy),storedEnergy:rows(energy?.data.items).map(x=>({energyCode:str(x.energyCode),notes:str(x.notes)})),energyInitialized:energy?.data.initialized===true,requiredState,risks:rows(task.risk),lotoRequired:task.lotoRequired===true||mandatoryFullLoto,energySourceCodes:texts(task.energySourceCodes),isolation:str(task.isolation),version:Number(d.assessmentTasksVersion)};
+            const registryChoices=await pmRegistryChoices(ctx,wo,task);
+            if(action==='pm_planning_risk_setup')return {registryChoices,registryTaskId:str(task.registryTaskId),inheritedRisks:rows(task.risk).filter(r=>r.registryInherited===true),pmActivityMode:pmMode||'unclassified',catalogueSafetyClass,recommendedSafety,mandatoryFullLoto,matrix,energySources:rows(catalogue.hazardousEnergy),storedEnergy:rows(energy?.data.items).map(x=>({energyCode:str(x.energyCode),notes:str(x.notes)})),energyInitialized:energy?.data.initialized===true,requiredState,risks:rows(task.risk).filter(r=>r.registryInherited!==true),lotoRequired:task.lotoRequired===true||mandatoryFullLoto,energySourceCodes:texts(task.energySourceCodes),isolation:str(task.isolation),version:Number(d.assessmentTasksVersion)};
             if(Number(b.version)!==Number(d.assessmentTasksVersion))throw new HttpError(409,'Risk scope changed. Reload before saving.');
             if(object(d.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before revising task safety requirements.');
-            if(typeof b.lotoRequired!=='boolean'||b.safetyConfirmed!==true)throw new HttpError(400,'Confirm task-specific isolation requirements and hazards.');
-            if(mandatoryFullLoto&&b.lotoRequired!==true)throw new HttpError(409,'Full LOTO is mandatory for this task classification or catalogue safety decision.');
-            if(requiredState==='run'&&b.lotoRequired)throw new HttpError(409,'A task requiring isolation cannot be planned in a running equipment state. Correct the schedule definition.');
-            const energyCodes=[...new Set(texts(b.energySourceCodes))];if(energyCodes.some(code=>!rows(catalogue.hazardousEnergy).some(x=>x.code===code)))throw new HttpError(400,'Select configured hazardous energy sources.');
-            if(b.lotoRequired&&(energy?.data.initialized!==true||!energyCodes.length))throw new HttpError(409,'Complete stored energy configuration and select the sources requiring isolation.');
-            const raw=rows(b.risks);if(!raw.length||raw.length>30)throw new HttpError(400,'Enter each task hazard and its controls.');
-            const hazards=raw.map(r=>{const hazard=requiredText(r.hazard,'Hazard',3,500),impact=requiredText(r.impact,'Impact',3,500),controls=requiredText(r.controls,'Controls',10,1000),before=scoreMaintenanceRisk(matrix,object(r.beforeRatings) as Record<string,number>),after=scoreMaintenanceRisk(matrix,object(r.afterRatings) as Record<string,number>);if(after.tolerability==='Intolerable')throw new HttpError(409,'Residual risk is intolerable. Improve controls before planning.');return {hazard,impact,controls,permit:str(r.permit).slice(0,200),before:before.score+' · '+before.band,after:after.score+' · '+after.band,beforeRatings:before.ratings,afterRatings:after.ratings,beforeScore:before,afterScore:after};});
+            if(b.safetyConfirmed!==true)throw new HttpError(400,'Confirm the equipment Safety definition and any additional task hazards.');
+            if(!['check','execute'].includes(pmMode))throw new HttpError(409,'PM task classification is unverified. Reconcile the legacy schedule and work scope before release.');
+            const chosen=registryChoices.find(r=>r.id===str(b.registryTaskId)&&r.version===Number(b.registryVersion));
+            if(!chosen||!chosen.complete)throw new HttpError(409,'Select a completed equipment-specific Safety task matching the exact catalogue revision.');
+            const snapshot=await equipmentTaskSafetySnapshot(ctx,str(d.unitId),{...task,registryTaskId:chosen.id,registryVersion:chosen.version});
+            const primary=snapshot.classCodes[0],full=primary==='AC03',short=primary==='AC02',energyCodes=snapshot.isolationCodes;
+            if(mandatoryFullLoto&&!full)throw new HttpError(409,'Full LOTO is mandatory. Reconcile the equipment Safety classification before planning.');
+            if(requiredState==='run'&&(full||energyCodes.length||short))throw new HttpError(409,'Equipment Safety requires a stopped or isolated state. Reconcile the PM machine state and window; do not downgrade the safety decision.');
+            if(short&&!snapshot.controlPrograms.shortIntervention.length)throw new HttpError(409,'Adopt the current approved Short Intervention safeguards.');
+            if(!['run','non_run'].includes(requiredState))throw new HttpError(409,'Verify the required machine state.');
+            if(['AC05','AC22'].includes(primary)&&requiredState!=='run')throw new HttpError(409,'The equipment Safety decision requires live or controlled-motion work. Reconcile the required PM machine state.');
+            const raw=rows(b.risks).filter(r=>str(r.hazard)||str(r.impact)||str(r.controls));if(raw.length>30)throw new HttpError(400,'Enter up to 30 additional task hazards.');
+            const inherited=snapshot.inheritedRisks;
+            if(raw.some(r=>inherited.some(v=>v.hazard.toLowerCase()===str(r.hazard).trim().toLowerCase())))throw new HttpError(400,'Do not duplicate inherited equipment or class hazards. Update the Safety register instead.');
+            const riskRows:Obj[]=[...inherited.map(r=>({...r,registryInherited:true} as unknown as Obj)),...raw.map(r=>({...r,registryInherited:false}))];
+            const hazards=riskRows.map(r=>{const hazard=requiredText(r.hazard,'Hazard',3,500),impact=requiredText(r.impact,'Impact',3,500),controls=requiredText(r.controls,'Controls',3,1000),before=scoreMaintenanceRisk(matrix,object(r.beforeRatings) as Record<string,number>),after=scoreMaintenanceRisk(matrix,object(r.afterRatings) as Record<string,number>);if(after.tolerability==='Intolerable')throw new HttpError(409,'Residual risk is intolerable. Improve controls before planning.');return {hazard,impact,controls,permit:str(r.permit).slice(0,200),before:before.score+' · '+before.band,after:after.score+' · '+after.band,beforeRatings:before.ratings,afterRatings:after.ratings,beforeScore:before,afterScore:after,registryInherited:r.registryInherited===true};});
             const isolation=requiredText(b.isolation,'Isolation / safe working method',10,1000),at=nowIso(),version=Number(d.assessmentTasksVersion)+1;
-            await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,lotoRequired:b.lotoRequired===true,liveEquipment:requiredState==='run',energySourceCodes:energyCodes,isolation,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.planning_risk_saved',str(task.title)||str(task.id));return {ok:true};
+            await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,registryTaskId:snapshot.taskId,registryVersion:snapshot.version,registrySafety:snapshot as unknown as Obj,permitCodes:snapshot.permitCodes,lotoRequired:full||energyCodes.length>0,liveEquipment:requiredState==='run',energySourceCodes:energyCodes,isolation,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.planning_risk_saved',str(task.title)||str(task.id));return {ok:true};
         }
         if(action==='pm_adopt_proposal'||action==='pm_book_proposal'){
             const wo=await order(ctx,b.code),task=tasksOf(wo).find(t=>t.id===str(b.taskId)),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===str(b.taskId));
