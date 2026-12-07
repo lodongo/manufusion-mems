@@ -1,3 +1,4 @@
+import MntPmCommonPlan from './MntPmCommonPlan';
 import MntResourceBooking from './MntResourceBooking';
 import {ToolRequirementReview} from './MntToolCatalogue';
 import {legacySteps,OrderedStepReview} from './MntOrderedSteps';
@@ -867,11 +868,11 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     )}
             </div>
             {wo.source==='preventive_maintenance'&&data.pmPlanningBlocker&&<Alert tone='warn'>Planning incomplete · {data.pmPlanningBlocker}</Alert>}
-            {data.readinessModel && (
+            {data.readinessModel && !(wo.source==='preventive_maintenance'&&wo.pmPlanningScope?.source==='published_catalogue'&&['planning','plan_ready'].includes(wo.status)) && (
                 <ReadinessOverview code={code} model={data.readinessModel} library={data.manualLibrary || {}} canPlan={!!can.plan} windowId={wo.planningWindowId || ''} onChanged={reload} />
             )}
             {tasks.length > 0 && (wo.assessmentReady??wo.assessmentReviewCurrent) && data.checklist && (
-                <MntReadiness code={code} wo={wo} cycle={data.maintenanceCycle} checklist={data.checklist} canPlan={!!can.plan} testModeOverride={!!data.testModeOverride} currency={data.currency || ''} onDone={reload} />
+                wo.source==='preventive_maintenance'&&wo.pmPlanningScope?.source==='published_catalogue'&&['planning','plan_ready'].includes(wo.status)&&can.plan&&wo.initialScheduledStart&&(wo.pmOccurrences||[]).length?<div className='space-y-3'><Card><p className='font-semibold'>Preventive maintenance planning</p><p className='text-xs text-soft'>Plan by called schedule. Routine resources, safety references and dates are handled in the simplified plan.</p>{[...new Set<string>((wo.pmOccurrences||[]).map((o:MntData)=>String(o.scheduleId||'')).filter(Boolean))].map(id=><details key={id} className='mt-2 rounded-lg border border-line p-2'><summary className='font-medium cursor-pointer'>Plan schedule · {id}</summary><MntPmCommonPlan week={wo.initialScheduledStart} scheduleId={id}/></details>)}</Card><details><summary className='text-sm text-soft cursor-pointer'>Advanced readiness / exceptional resource or approval issues</summary><MntReadiness code={code} wo={wo} cycle={data.maintenanceCycle} checklist={data.checklist} canPlan={!!can.plan} testModeOverride={!!data.testModeOverride} currency={data.currency || ''} onDone={reload} /></details></div>:<MntReadiness code={code} wo={wo} cycle={data.maintenanceCycle} checklist={data.checklist} canPlan={!!can.plan} testModeOverride={!!data.testModeOverride} currency={data.currency || ''} onDone={reload} />
             )}
             {!retrospective&&tasks.length>0&&wo.assessmentApprovalRequired!==false&&<Card className={'space-y-3 '+(wo.assessmentReviewCurrent?'border-emerald-500 bg-emerald-500/10':'border-amber-500 bg-amber-500/10')}>
                 <p className="font-semibold">Independent work assessment review · {wo.assessmentReviewCurrent?'Approved':'Action required'}</p>
