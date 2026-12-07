@@ -2868,7 +2868,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             for(const task of tasksOf(wo).filter(t=>paperTaskIds.has(str(t.id)))){const assigned=await requireApprovedWindow(ctx,wo,str(task.id));if(!canAt(ctx,'MNT.view',texts(assigned.data.path),await scopeOf(ctx)))throw new HttpError(403,'A linked Maintenance Window is outside your access scope.');await pmRegistrySafety(ctx,wo,task);}
             const timeZone=str(object(d.cycleAdmission).timeZone)||(await getMaintenanceCycle(ctx)).timeZone;
             let snapshot:ReturnType<typeof pmPrintSnapshot>;
-            try{snapshot=pmPrintSnapshot(d,'pending',timeZone);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Incomplete print scope');}
+            try{snapshot=pmPrintSnapshot(paperScope,'pending',timeZone);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Incomplete print scope');}
             const revision=hash(snapshot).slice(0,32);
             snapshot={...snapshot,revision};
             const docPath=revisionCollection+'/'+revision;
