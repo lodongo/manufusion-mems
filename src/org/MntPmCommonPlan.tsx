@@ -29,7 +29,7 @@ function Editor({common,week,scheduleId,reload,refreshing}:{common:Common;week:s
   if(common.resources)return common.resources;
   const defaults=common.defaultResources||{roles:[],spares:[],services:[],tools:[],toolboxSufficient:true,persons:1};
   const candidates=common.roles.filter(r=>!common.operational||common.operatorRoleCodes?.includes(r.code));
-  const score=(code:string)=>Object.values(common.eligiblePersonnel).reduce((n,ps)=>n+(ps.some(p=>p.roles.includes(code)&&(common.operational?p.operator:(p.match??0)>=Math.max(common.skillTarget??0,100)))?1:0),0);
+  const score=(code:string)=>Object.values(common.eligiblePersonnel).reduce((n,ps)=>n+(ps.some(p=>p.roles.includes(code)&&(!common.operational||p.operator)&&(p.match??0)>=Math.max(common.skillTarget??0,defaults.persons===1?100:0))?1:0),0);
   const role=[...candidates].sort((a,b)=>score(b.code)-score(a.code)||a.label.localeCompare(b.label))[0];
   return {...defaults,roles:defaults.roles.length?defaults.roles:role?[{roleCode:role.code,persons:defaults.persons}]:[]};
  }),[assignments,setAssignments]=useState<Record<string,string[]>>({}),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[dirty,setDirty]=useState(!common.configured),[spareOpen,setSpareOpen]=useState(false),[urls,setUrls]=useState<Record<string,string>>({}),[note,setNote]=useState(''),[confirm,setConfirm]=useState(false),[results,setResults]=useState<{ok:boolean;label:string;reason:string}[]>([]),[revision,setRevision]=useState(0);
