@@ -2712,7 +2712,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         const approvalPreview=approvalKey&&!['closed','cancelled'].includes(str(wo.data.status))?approvalPreviewFor(routing,wo.data,approvalKey,recordPath(wo)):null;
         if(approvalPreview&&!approvalPreview.actions.some(a=>a.actorUid===ctx.uid)){if(approvalKey==='technicalClosure')permissions.technicalApprove=false;else if(approvalStage)permissions.approveOrderStage=false;else permissions.reviewAssessment=false;}
         const pmPendingScheduleIds=[...new Set(rows(wo.data.pmOccurrences).filter(o=>pmNeedsPlanning(wo.data,str(o.taskId)||str(o.id),pmStoredZone(wo.data))).map(o=>str(o.scheduleId)).filter(Boolean))];
-        const pmPlanningBlocker=wo.data.source==='preventive_maintenance'&&!['completed','closed','cancelled'].includes(str(wo.data.status))&&!(rows(wo.data.pmOccurrences).length>0&&tasksOf(wo).every(t=>pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))||terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)))?await pmSchedulePlanningBlocker(ctx,wo).catch(()=> 'Could not verify the complete called schedule plan. Refresh before execution.'):'';
+        const pmPlanningBlocker=wo.data.source==='preventive_maintenance'&&!['completed','closed','cancelled'].includes(str(wo.data.status))&&!(rows(wo.data.pmOccurrences).length>0&&tasksOf(wo).length>0&&tasksOf(wo).every(t=>pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))||terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)))?await pmSchedulePlanningBlocker(ctx,wo).catch(()=> 'Could not verify the complete called schedule plan. Refresh before execution.'):'';
         const cycle=await getMaintenanceCycle(ctx),d=wo.data,zone=str(object(d.currentCycleAdmission).timeZone)||str(object(d.cycleAdmission).timeZone)||cycle.timeZone;
         let dueAt:string|null=null;const dueDate=str(d.scheduledEnd);if(!retrospective&&/^\d{4}-\d{2}-\d{2}$/.test(dueDate)){try{const day=new Date(dueDate+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+1);dueAt=zonedInstant(day.toISOString().slice(0,10),'00:00',zone);}catch{/* Invalid historical dates stay unclassified. */}}
         return {
@@ -3151,6 +3151,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
             if(b.planningConfirmed!==true)throw new HttpError(400,'Confirm the reviewed planning scope.');
             const note=requiredText(b.note,'Planning review evidence',10,1000);
+            if(tasksOf(wo).length&&tasksOf(wo).every(t=>pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))))return {ok:true,overdue:true,reason:'No available calls remain. Original overdue work stays open.'};
             if(['released','scheduled','in_progress'].includes(str(wo.data.status))){const check=await planChecklist(ctx,wo);if(!check.ready)throw new HttpError(409,'Current readiness has outstanding items: '+[...check.items.filter(i=>!i.done).map(i=>i.label),...check.problems].slice(0,5).join('; '));return {ok:true};}
             if(!['planning','plan_ready'].includes(str(wo.data.status)))throw new HttpError(409,'Work order is not open for planning.');
             for(const t of tasksOf(wo).filter(t=>!pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))))await pmRegistrySafety(ctx,wo,t);
