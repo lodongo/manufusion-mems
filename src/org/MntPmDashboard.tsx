@@ -13,7 +13,7 @@ const tiles=[{id:'calledSchedules',label:'Called schedules',Icon:Layers,kind:'ba
 export default function MntPmDashboard(){
  const [groupId,setGroup]=useState(''),[equipmentId,setEquipment]=useState(''),[metric,setMetric]=useState('all'),[page,setPage]=useState(0),[filtersOpen,setFiltersOpen]=useState(false),[scheduleId,setScheduleId]=useState(''),[planning,setPlanning]=useState<{id:string;title:string;week:string}|null>(null);
  const {data,error,loading,reload}=useLoad(()=>callBackend<Data>('/api/org/mnt/pm/dashboard',{groupId,equipmentId,metric,page,scheduleId}),[groupId,equipmentId,metric,page,scheduleId]);
- const label=tiles.find(t=>t.id===metric)?.label||(metric==='unverifiedDeadline'?'Unverified deadlines':'All current-week occurrences');
+ const label=tiles.find(t=>t.id===metric)?.label||(metric==='workOrders'?'Work Orders':metric==='unverifiedDeadline'?'Unverified deadlines':'All current-week occurrences');
  const detail=metric!=='all';
  useEffect(()=>{window.scrollTo(0,0);},[metric,scheduleId,page]);
  function chooseGroup(id:string){setGroup(id);setEquipment('');setPage(0);}
