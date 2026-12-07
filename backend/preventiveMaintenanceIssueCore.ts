@@ -3,12 +3,13 @@ import type {Occurrence} from './preventiveMaintenanceGeneration';
 export type PmBundlePeriod='separate'|'shift'|'day'|'week';
 export function defaultPmBundlePeriod(unit:string):PmBundlePeriod {
  if(unit==='hour'||unit==='shift')return 'day';
- if(['day','week','month','year'].includes(unit))return 'week';
+ if(unit==='day')return 'separate';
+ if(['week','month','year'].includes(unit))return 'week';
  return 'separate';
 }
 export type PmBundlePolicy={hour:PmBundlePeriod;shift:PmBundlePeriod;day:PmBundlePeriod;other:PmBundlePeriod};
 export function pmBundlePolicy(raw:unknown):PmBundlePolicy{
- const defaults:PmBundlePolicy={hour:'day',shift:'day',day:'week',other:'week'};
+ const defaults:PmBundlePolicy={hour:'day',shift:'day',day:'separate',other:'week'};
  if(raw===undefined||raw===null)return defaults;
  if(typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid PM bundle policy');
  const values=raw as Record<string,unknown>;
@@ -17,11 +18,11 @@ export function pmBundlePolicy(raw:unknown):PmBundlePolicy{
   const value=values[key];if(value===undefined)continue;
   const allowed=key==='shift'?['separate','shift','day','week']:key==='other'?['separate','week']:['separate','day','week'];
   if(typeof value!=='string'||!allowed.includes(value))throw Error('Invalid PM bundle period for '+key);
-  defaults[key]=value as PmBundlePeriod;
+  defaults[key]=key==='day'?'separate':value as PmBundlePeriod;
  }
  return defaults;
 }
-export const periodForUnit=(policy:PmBundlePolicy,unit:string):PmBundlePeriod=>unit==='hour'||unit==='shift'||unit==='day'?policy[unit]:policy.other;
+export const periodForUnit=(policy:PmBundlePolicy,unit:string):PmBundlePeriod=>unit==='day'?'separate':unit==='hour'||unit==='shift'?policy[unit]:policy.other;
 export type PmBundleBounds={start:string;end:string;key:string};
 /** Occurrence dates and IDs are deliberately immutable; only the enclosing order bounds change.
  * Advanced/relative and carried occurrences retain their original planning constraints. */
@@ -29,7 +30,7 @@ export function pmBundleBounds(o:Occurrence,unit:string,period:PmBundlePeriod,we
  if(!o.id||!o.scheduledStart||!o.scheduledEnd||o.scheduledStart>o.dueDate||o.scheduledEnd<o.dueDate||weekStart>o.scheduledStart||weekEnd<o.scheduledEnd)throw Error('PM occurrence outside weekly cycle');
  const original={start:o.scheduledStart,end:o.scheduledEnd,key:o.scheduledStart+'|'+o.scheduledEnd};
  if(!fixedCalendar||!['hour','shift','day','week','month','year'].includes(unit))return {...original,key:original.key+'|'+o.id};
- if(period==='separate')return {...original,key:original.key+'|'+o.id};
+ if(unit==='day'||period==='separate')return {...original,key:original.key+'|'+o.id};
  if(period==='shift'){
   if(unit!=='shift')throw Error('Shift bundling requires a configured shift occurrence');
   return {...original,key:original.key+'|'+(o.dueAt||o.id)};
