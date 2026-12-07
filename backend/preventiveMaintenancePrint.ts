@@ -1,5 +1,7 @@
 import {jsPDF} from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import autoTableModule from 'jspdf-autotable';
+// Node ESM can expose the CommonJS package as a namespace rather than its default function.
+const autoTable=typeof autoTableModule==='function'?autoTableModule:(autoTableModule as unknown as {default:typeof autoTableModule}).default;
 
 export type PrintCheck={id:string;dueDate:string;localTime:string|null;dueAt:string|null;activity:string;expected:string;estimatedMinutes:number;safety:string[]};
 export type PrintSnapshot={code:string;title:string;equipment:string;workGroup:string;revision:string;timeZone:string;checks:PrintCheck[]};

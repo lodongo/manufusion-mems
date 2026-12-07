@@ -9,18 +9,18 @@ const unique=(v:string[])=>[...new Set(v.map(x=>x.trim()).filter(Boolean))];
 export function pmPrintSnapshot(d:Obj,revision:string,timeZone:string):PrintSnapshot{
  if(d.source!=='preventive_maintenance'||!str(d.code)||!str(d.title)||!revision||!timeZone)throw Error('A called PM work order and revision are required');
  const tasks=rows(d.assessmentTasks),occurrences=rows(d.pmOccurrences);
- if(!tasks.length||!occurrences.length||occurrences.length>30)throw Error('Missing or excessive PM scope');
+ if(!tasks.length||!occurrences.length||occurrences.length>250)throw Error('Missing or excessive PM scope');
  if(new Set(occurrences.map(o=>str(o.taskId))).size!==occurrences.length)throw Error('Shared execution requires a reconciled paper reference; use mobile execution for this order until supported.');
  const checks:PrintCheck[]=occurrences.map(o=>{
   const t=tasks.find(x=>x.id===o.taskId),state=str(o.requiredMachineState);
-  if(!t||!str(t.pmSafetyReviewedAt)||!str(t.registryTaskId)||!['run','non_run'].includes(state))throw Error('Complete equipment-specific Safety review for every check');
-  const s=obj(t.registrySafety),classification=texts(s.classCodes)[0],isolation=str(t.isolation),program=obj(s.controlPrograms);
-  if(!classification||!isolation||Number(s.version)!==Number(t.registryVersion))throw Error('Current Safety class and safe working method required');
+  if(!t||!str(t.pmSafetyReviewedAt)||(!str(t.registryTaskId)&&!str(t.pmMasterSafetyReference))||!['run','non_run'].includes(state))throw Error('Complete equipment-specific Safety review for every check');
+  const s=obj(t.registrySafety),classification=str(t.pmMasterSafetyReference)?'AC01':texts(s.classCodes)[0],isolation=str(t.isolation),program=obj(s.controlPrograms);
+  if(!classification||!isolation||(!str(t.pmMasterSafetyReference)&&Number(s.version)!==Number(t.registryVersion)))throw Error('Current Safety class and safe working method required');
   const classLabel=classification==='AC03'?'Full LOTO':classification==='AC02'?'Short Intervention':classification==='AC01'?'No additional intervention (follow reviewed safeguards)':classification;
   const safety=unique([
    'Required machine state: '+state,
    'Safety classification: '+classLabel,
-   'Equipment Safety record: '+str(t.registryTaskId)+' rev '+String(t.registryVersion),
+   str(t.pmMasterSafetyReference)?'Activity-master decision tree: AC01':'Equipment Safety record: '+str(t.registryTaskId)+' rev '+String(t.registryVersion),
    'Safe working method: '+isolation,
    'Permits: '+(texts(t.permitCodes).join(', ')||'None recorded in reviewed assessment'),
    ...rows(t.risk).map(r=>'Hazard: '+str(r.hazard)+' | Controls: '+str(r.controls)),

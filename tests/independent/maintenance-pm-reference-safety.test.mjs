@@ -23,7 +23,8 @@ test('PM reference planning reuses exact version and retains equipment safety ch
 test('common planning explains completion blockers and uses role and rota-aware suggestions',()=>{
  const ui=read('src/org/MntPmCommonPlan.tsx'),api=read('backend/maintenanceOperations.ts');
  assert.match(ui,/Completion readiness/);
- assert.match(ui,/Occurrence dates still schedulable/);
+ assert.doesNotMatch(ui,/Occurrence dates still schedulable/);
+ assert.match(ui,/remain open and overdue/);
  assert.match(ui,/Suggest missing personnel/);
  assert.match(ui,/common.operatorRoleCodes/);
  assert.match(api,/pmRotaAllows\(capacity.adjustments/);
