@@ -35,7 +35,7 @@ function Editor({common,week,scheduleId,reload,refreshing}:{common:Common;week:s
  }),[assignments,setAssignments]=useState<Record<string,string[]>>({}),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[dirty,setDirty]=useState(!common.configured),[spareOpen,setSpareOpen]=useState(false),[urls,setUrls]=useState<Record<string,string>>({}),[note,setNote]=useState(''),[confirm,setConfirm]=useState(false),[results,setResults]=useState<{ok:boolean;label:string;reason:string}[]>([]),[revision,setRevision]=useState(0);
  const dashboard=useLoad(()=>callBackend<{rows:Task[];timeZone:string}>('/api/org/mnt/pm/portfolio',{action:'dashboard',week,scheduleId}),[week,scheduleId,revision]);
  const options=useLoad(()=>callBackend<{serviceHierarchy?:ServiceHierarchy;skills:{code:string;label:string;category:string;subcategory:string}[]}>('/api/org/mnt/assessment/options',{code:common.code}),[common.code]);
- const tasks=dashboard.data?.rows||[],pending=tasks.filter(r=>r.status!=='returned'&&!r.windowId&&!r.pastUnassigned),riskTargets=pending.filter(r=>r.riskPending&&r.riskEditable&&r.canPlan);
+ const tasks=dashboard.data?.rows||[],pending=tasks.filter(r=>r.needsPlanning===true),riskTargets=pending.filter(r=>r.riskPending&&r.riskEditable&&r.canPlan);
  type SafetyPreview={outcome:string;requiredState:string;ready:boolean;reason:string;version:number;decision:{code:string;reason:string};programChoices?:{id:string;label:string}[];selectedProgram?:string;referenceHash?:string};
  const [programReferences,setProgramReferences]=useState<Record<string,string>>({});
  const readSafety=(r:Task)=>readOps<SafetyPreview>('pm_reference_safety_setup',{code:r.code,taskId:r.taskId,programReference:programReferences[r.id]||''});
@@ -70,7 +70,7 @@ function Editor({common,week,scheduleId,reload,refreshing}:{common:Common;week:s
    }catch(e){if(attempt===2||!(e instanceof Error)||e.message!=='Planning inputs changed or session expired. Generate fresh proposals.')throw e;}
   }
   const current=await callBackend<{rows:Task[]}>('/api/org/mnt/pm/portfolio',{action:'dashboard',week,scheduleId});
-  const stillPending=new Set(current.rows.filter(r=>!r.pastUnassigned&&r.status!=='returned'&&!r.windowId).map(r=>r.id));
+  const stillPending=new Set(current.rows.filter(r=>r.needsPlanning===true).map(r=>r.id));
   const required=pending.filter(r=>stillPending.has(r.id)),unresolved=required.filter(r=>!proposals.some(p=>p.code===r.code&&p.taskId===r.taskId&&p.status==='proposed'&&p.start&&p.personnel?.length&&JSON.stringify(p.personnel.map(x=>x.id).sort())===JSON.stringify(names(r).sort())));
   if(unresolved.length){setResults(unresolved.map(r=>({ok:false,label:r.code+' · '+r.dueDate,reason:proposals.find(p=>p.code===r.code&&p.taskId===r.taskId)?.reason||'Selected employees are not available within the occurrence interval'})));throw Error('Not all named assignments are feasible. No allocations were changed.');}
   for(const r of required){const p=proposals.find(p=>p.code===r.code&&p.taskId===r.taskId)!;if(p.verified)continue;await ops('pm_adopt_proposal',{code:r.code,taskId:r.taskId,start:p.start,revise:!!r.verified,personnel:p.personnel!.map(x=>x.id),pmPersonnelVerified:true,competenciesConfirmed:true,toolsReady:resources.toolboxSufficient,note:evidence});}
