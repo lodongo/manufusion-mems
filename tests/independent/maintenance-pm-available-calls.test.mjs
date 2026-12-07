@@ -36,7 +36,7 @@ test('one PDF snapshot contains a full weekly hourly order and excludes unassign
 test('dashboard and planner use available scope; no closure action is required',()=>{
  const ui=read('src/org/MntPmCommonPlan.tsx'),dashboard=read('src/org/MntPmDashboard.tsx'),api=read('backend/maintenanceOperations.ts');
  assert.match(ui,/!r.pastUnassigned/);assert.doesNotMatch(ui,/ops\('pm_close_overdue_unissued'/);
- assert.match(dashboard,/r.pendingCount\?\?1/);assert.match(dashboard,/Work Orders/);
+ assert.match(dashboard,/r.pendingCount\?\?0/);assert.match(dashboard,/Work Orders/);
  assert.match(api,/issuedCheckIds:rows\(paperScope.pmOccurrences\)/);
  assert.match(api,/allFinished\?\{status:'completed'/);
  assert.doesNotMatch(api,/whole-order paper checklist cannot be downloaded for a single window/);
