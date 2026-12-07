@@ -93,7 +93,7 @@ async function pmRegistryChoices(ctx:OrgContext,wo:Doc,task:Obj){
   return source.code===ref.taskCode&&source.releaseId===ref.releaseId&&Number(source.version)===Number(ref.version);
  }).map(r=>({id:r.id,version:Number(r.data.version),name:str(r.data.name),primary:texts(r.data.classCodes)[0]||'',status:str(r.data.verificationStatus),complete:!!(str(r.data.assessmentCompletedAt)||str(r.data.assessmentVerifiedAt)),hazards:rows(r.data.rows).length}));
 }
-async function pmReferenceSafety(ctx:OrgContext,wo:Doc,task:Obj){
+async function pmReferenceSafety(ctx:OrgContext,wo:Doc,task:Obj,selectedReference=''){
  const ref=object(task.catalogueReference),code=str(ref.taskCode),release=str(ref.releaseId);
  let answers=object(task.pmCatalogueSafetyAnswers);
  if(!Object.keys(answers).length&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/.test(code)&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/.test(release)){
@@ -104,13 +104,15 @@ async function pmReferenceSafety(ctx:OrgContext,wo:Doc,task:Obj){
  const mandatory=mode==='execute'&&requiredState==='non_run';
  const outcome=mandatory||verdict.code==='AC03'?'Full LOTO':verdict.code==='AC02'?'Short Intervention':verdict.code==='AC01'?'No additional intervention':'Specialist Safety review required';
  let reason='';if(!verdict.complete)reason='The called catalogue revision has no complete decision-tree answers.';else if(!['check','execute'].includes(mode)||!['run','non_run'].includes(requiredState))reason='Verify the called task classification and machine state.';else if(!['AC01','AC02','AC03'].includes(verdict.code))reason='This decision-tree outcome requires specialist Safety review; it cannot be reduced to a routine PM control.';else if(requiredState==='run'&&outcome!=='No additional intervention')reason='The called running state conflicts with the required intervention.';
- let snapshot:Awaited<ReturnType<typeof equipmentTaskSafetySnapshot>>|null=null;let masterOnly=false;
- if(!reason){const allChoices=await pmRegistryChoices(ctx,wo,task),choices=allChoices.filter(r=>r.complete),chosen=choices.find(r=>r.id===task.registryTaskId)|| (choices.length===1?choices[0]:undefined);
+ let snapshot:Awaited<ReturnType<typeof equipmentTaskSafetySnapshot>>|null=null;let masterOnly=false;let programChoices:{id:string;label:string}[]=[];
+ if(!reason){const allChoices=await pmRegistryChoices(ctx,wo,task),expectedClass=outcome==='Full LOTO'?'AC03':outcome==='Short Intervention'?'AC02':'AC01',choices=allChoices.filter(r=>r.complete&&r.primary===expectedClass);
+  programChoices=choices.map(r=>({id:r.id,label:r.name+' · '+outcome+' · revision '+r.version}));
+  const chosen=selectedReference?choices.find(r=>r.id===selectedReference):choices.find(r=>r.id===task.registryTaskId)||(choices.length===1?choices[0]:undefined);
   if(!allChoices.length&&verdict.code==='AC01'&&outcome==='No additional intervention'&&!texts(task.permitCodes).length&&!rows(task.risk).length&&task.lotoRequired!==true&&!str(task.registryTaskId)){masterOnly=true;}
-  else if(!chosen)reason=choices.length?'More than one matching equipment Safety definition; resolve the ambiguity in Safety.':'No completed equipment Safety reference for this catalogue revision. Configure the applicable controls in Safety; no repeat assessment is required in PM.';
+  else if(!chosen)reason=choices.length?'Select the applicable saved equipment Safety program reference.':'No applicable documented '+outcome+' reference for this catalogue revision. Configure the required controls in Safety; no repeat assessment is required in PM.';
   else try{const candidate=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),{...task,registryTaskId:chosen.id,registryVersion:chosen.version});const primary=candidate.classCodes[0];if(primary!==(outcome==='Full LOTO'?'AC03':outcome==='Short Intervention'?'AC02':'AC01')||requiredState==='run'&&(candidate.isolationCodes.length||primary!=='AC01'))throw new Error('Equipment Safety decision differs from the required PM intervention. Resolve in Safety before release.');snapshot=candidate;}catch(e){reason=e instanceof Error?e.message:'Equipment Safety reference not ready.';}
  }
- return {outcome,verdict,requiredState,reason,snapshot,masterOnly};
+ return {outcome,verdict,requiredState,reason,snapshot,masterOnly,programChoices};
 }
 async function pmRegistrySafety(ctx:OrgContext,wo:Doc,task:Obj){
  if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue')return;
@@ -3004,9 +3006,9 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(object(d.pmPlanningScope).source!=='published_catalogue')throw new HttpError(409,'Use the existing risk assessment for previously assessed work.');
             const task=tasksOf(wo).find(t=>t.id===str(b.taskId));if(!task)throw new HttpError(404,'Task not found.');
             if(action==='pm_reference_safety_setup'||action==='pm_reference_safety_confirm'){
-                const reference=await pmReferenceSafety(ctx,wo,task);
-                if(action==='pm_reference_safety_setup')return {outcome:reference.outcome,decision:reference.verdict,requiredState:reference.requiredState,reason:reference.reason,ready:!!reference.snapshot||reference.masterOnly,version:Number(d.assessmentTasksVersion)};
-                if(Number(b.version)!==Number(d.assessmentTasksVersion)||b.safetyConfirmed!==true)throw new HttpError(409,'Reload and confirm the current safety reference.');
+                const reference=await pmReferenceSafety(ctx,wo,task,str(b.programReference));
+                if(action==='pm_reference_safety_setup')return {outcome:reference.outcome,decision:reference.verdict,requiredState:reference.requiredState,reason:reference.reason,ready:!!reference.snapshot||reference.masterOnly,version:Number(d.assessmentTasksVersion),programChoices:reference.programChoices,selectedProgram:reference.snapshot?.taskId||'',referenceHash:hash({snapshot:reference.snapshot,verdict:reference.verdict,state:reference.requiredState,ref:task.catalogueReference})};
+                if(Number(b.version)!==Number(d.assessmentTasksVersion)||b.safetyConfirmed!==true||(b.referenceHash!==undefined&&b.referenceHash!==hash({snapshot:reference.snapshot,verdict:reference.verdict,state:reference.requiredState,ref:task.catalogueReference})))throw new HttpError(409,'Reload and confirm the current safety reference.');
                 if(object(d.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before revising safety controls.');
                 if(reference.masterOnly){const at=nowIso(),version=Number(d.assessmentTasksVersion)+1;await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,pmMasterSafetyReference:hash({verdict:reference.verdict,state:reference.requiredState,ref:t.catalogueReference}),pmReferenceSafetyOutcome:reference.outcome,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid,lotoRequired:false,liveEquipment:reference.requiredState==='run',isolation:'Verify unchanged routine scope, no credible exposure, and normal safe working conditions before starting.'}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.master_safety_confirmed',reference.outcome);return {ok:true};}
                 if(!reference.snapshot)throw new HttpError(409,reference.reason);
