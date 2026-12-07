@@ -2,6 +2,7 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {getDoc,listDocs,runQuery,fieldEq,HttpError,nowIso,str,isObj,type Doc,type Obj} from './core';
 import {commit,withLock,type Write} from './finCore';
+import {hasMaintenanceReference} from './maintenanceTestDeletion';
 import {requireCleanupAuthorization,cleanupUseWrite} from './maintenanceCleanupAuthorization';
 import type {OrgContext} from './guards';
 const rows=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
@@ -49,11 +50,26 @@ async function plan(ctx:OrgContext){
  // Only explicitly owned work-order auxiliary records; never purge procurement, inventory, accounting or other maintenance requests.
  for(let i=0;i<owned.length;i+=12)await Promise.all(owned.slice(i,i+12).map(async o=>{
   const d=o.data;
-  if(rows(d.sparesUsed).length||rows(d.spares).length||rows(d.services).length||str(obj(d.costApproval).requestId)||str(d.wrCode)||str(d.parentWoCode)||str(d.rootWoCode)||rows(d.assessmentTasks).some(t=>rows(t.spares).length||rows(t.services).length)||Object.values(obj(d.taskPlanning)).some(v=>{const p=obj(v);return Object.keys(obj(p.spares)).length>0||Object.keys(obj(p.services)).length>0;}))blockers.push('Work order '+o.id+' has linked non-PM resources or transactions. Resolve these without deleting unrelated records.');
+  // Embedded planned resources are not transactions. Inspect actual linked records separately.
+  if(rows(d.sparesUsed).some(x=>Number(x.qty??x.quantity??x.issuedQty)>0))blockers.push('Work order '+o.id+' has recorded material consumption.');
+  if(str(d.wrCode)||str(d.parentWoCode)||str(d.rootWoCode))blockers.push('Work order '+o.id+' has a separate maintenance lineage.');
+
   const [bookings,suborders,requests]=await Promise.all([runQuery({from:[{collectionId:'maintenance_time_bookings'}],where:fieldEq('woCode',o.id)},base),runQuery({from:[{collectionId:'work_orders'}],where:fieldEq('parentWoCode',o.id)},base),runQuery({from:[{collectionId:'work_requests'}],where:fieldEq('woCode',o.id)},base)]);
   if(suborders.some(x=>!orderIds.has(x.id))||requests.length)blockers.push('Work order '+o.id+' has a separate maintenance request or sub-order. Resolve it separately.');
   for(const b of bookings)add('maintenance_time_bookings',b);
  }));
+ // Never infer a financial transaction merely from an embedded resource row. Check actual downstream documents.
+ const protectedCollections=['goods_issues','inventory_reservations','material_journal','mnt_supply_links','procurement_requirements','procurement_requisitions','procurement_quotations','procurement_orders','fin_requests','fin_journal','stores_issue_vouchers','maintenance_material_reconciliations','safety_incidents','drkms_documents'];
+ const dependent=(await Promise.all(protectedCollections.map(async collection=>({collection,docs:await listDocs(base+'/'+collection)}))));
+ const linkedIds=new Set(orderIds);
+ for(const o of owned){const request=str(obj(o.data.costApproval).requestId);if(request)linkedIds.add(request);for(const v of Object.values(obj(o.data.taskPlanning)))for(const p of Object.values(obj(v))){const req=str(obj(p).requirementId);if(req)linkedIds.add(req);}}
+ for(const {collection,docs} of dependent)for(const doc of docs){
+  const matches=[...orderIds].filter(code=>hasMaintenanceReference(doc.data,code));
+  if(!matches.length&&!linkedIds.has(doc.id)&&![...linkedIds].some(code=>hasMaintenanceReference(doc.data,code)))continue;
+  // Only empty, explicitly order-owned maintenance reconciliation records may be purged.
+  if(collection==='maintenance_material_reconciliations'&&matches.length===1&&!rows(doc.data.consumption).length&&!rows(doc.data.issues).length&&!Number(doc.data.actualCost)){add(collection,doc);continue;}
+  blockers.push('Linked '+collection+' / '+doc.id+' — '+(matches.join(', ')||'referenced transaction')+'; reconcile through the owning module.');
+ }
  const sorted=[...entries.values()].sort((a,b)=>a.path.localeCompare(b.path));patches.sort((a,b)=>a.path.localeCompare(b.path));blockers.sort();
  if(sorted.length+patches.length+2>470)blockers.push('Too many records for a single safe atomic deletion ('+(sorted.length+patches.length+2)+' writes). Select a smaller schedule scope.');
  const fingerprint=createHash('sha256').update(JSON.stringify({all,id,entries:sorted.map(e=>[e.path,e.doc.updateTime]),patches:patches.map(e=>[e.path,e.doc.updateTime,e.fields.workOrderIds]),blockers})).digest('hex');
@@ -64,12 +80,12 @@ export async function previewPmScheduleDeletion(ctx:OrgContext){return view(awai
 export async function purgePmScheduleDeletion(ctx:OrgContext){
  await requireCleanupAuthorization(ctx);
  if(ctx.body.confirm!=='DELETE')throw new HttpError(400,'Type DELETE to confirm permanent PM schedule deletion.');
- return withLock(ctx.orgId,'maintenance_pm_lifecycle',()=>withLock(ctx.orgId,'maintenance_operations',async()=>{
+ return withLock(ctx.orgId,'maintenance_pm_lifecycle',()=>withLock(ctx.orgId,'maintenance_operations',()=>withLock(ctx.orgId,'maintenance_po_commitment',()=>withLock(ctx.orgId,'inventory_movements',async()=>{
   const p=await plan(ctx);if(p.fingerprint!==ctx.body.fingerprint)throw new HttpError(409,'PM records changed. Preview again.');if(p.blockers.length)throw new HttpError(409,p.blockers.slice(0,8).join('; '));
   const receipt='PM_'+randomUUID(),at=nowIso(),base='organizations/'+ctx.orgId;
   const writes:Write[]=p.entries.map(e=>({path:e.path,delete:true,updateTime:e.doc.updateTime}));
   for(const e of p.patches)writes.push({path:e.path,fields:e.fields,mask:Object.keys(e.fields),updateTime:e.doc.updateTime});
   writes.push({path:base+'/maintenance_cleanup_batches/'+receipt,fields:{batchId:receipt,action:'pm_schedule_permanent_delete',orgId:ctx.orgId,testMode:true,environment:'development',deletedAt:at,deletedBy:ctx.uid,deletedByName:[str(ctx.me.data.firstName),str(ctx.me.data.lastName)].filter(Boolean).join(' ')||ctx.actor.email,reason:'PM schedule test cleanup',counts:p.counts,scheduleIds:p.scheduleIds,workOrderIds:p.orderIds,deleted:p.entries.map(e=>e.path.slice(base.length+1)),retained:[]},exists:false},cleanupUseWrite(ctx,await requireCleanupAuthorization(ctx)));
   await commit(writes);return {ok:true,receipt,...view(p)};
- }));
+ }))));
 }
