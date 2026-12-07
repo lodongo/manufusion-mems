@@ -17,7 +17,15 @@ test('the deploy job waits for both the independent and the maintenance governan
     const check=workflows.find(([f])=>f==='check.yml')[1];
     const job=check.slice(check.indexOf('deploy-on-green:'));
     assert.match(job,/needs: code-check/);
-    assert.match(job,/for gate in mems\/maintenance-phase2-validation mems\/browser-interface-acceptance; do/);
+    assert.match(job,/for gate in mems\/maintenance-phase2-validation; do/);
+    assert.doesNotMatch(job,/mems\/browser-interface-acceptance/,'optional browser acceptance must not delay development dispatch');
+    const deploy=workflows.find(([f])=>f==='deploy-development.yml')[1];
+    assert.match(deploy,/const required = \['mems\/maintenance-phase2-validation'\]/);
+    assert.doesNotMatch(deploy,/mems\/browser-interface-acceptance/);
+    assert.match(deploy,/workflow_id: 387057317, head_sha: context.sha/,'require exact-revision independent validation');
+    const browser=workflows.find(([f])=>f==='browser-interface-acceptance.yml')[1];
+    assert.match(browser,/workflow_dispatch:/);
+    assert.doesNotMatch(browser,/^  push:/m);
     assert.match(job,/select\(\.context==\$gate\)/);
     assert.match(job,/failure\|error\) echo "::error::\$gate is \$state/);
     assert.ok(job.indexOf('Wait for required validation of this commit')<job.indexOf('Dispatch the verified current develop branch'));
