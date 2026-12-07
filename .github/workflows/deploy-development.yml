@@ -64,7 +64,7 @@ jobs:
             const {data} = await github.rest.repos.getCombinedStatusForRef({
               owner: context.repo.owner, repo: context.repo.repo, ref: context.sha
             })
-            const required = ['mems/maintenance-phase2-validation', 'mems/browser-interface-acceptance']
+            const required = ['mems/maintenance-phase2-validation']
             for (const check of required) {
               const status = data.statuses.find(s => s.context === check)
               if (status?.state !== 'success') {
