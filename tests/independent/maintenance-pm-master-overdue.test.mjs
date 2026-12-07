@@ -18,6 +18,8 @@ test('overdue unissued task closure preserves missed history and guards real wor
  assert.match(action,/paperEvents.some/);
  assert.match(action,/check.blocked.length/);
  assert.match(action,/Occurrence interval has not elapsed/);
- assert.match(ui,/Close overdue · Not printed \/ Not executed/);
+ assert.doesNotMatch(ui,/Close overdue · Not printed \/ Not executed/);
+ assert.match(ui,/remain open and overdue/);
+ assert.doesNotMatch(ui,/ops\('pm_close_overdue_unissued'/);
  assert.match(api,/const activeTargets=targets.map/);
 });
