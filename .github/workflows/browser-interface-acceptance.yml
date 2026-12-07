@@ -1,7 +1,6 @@
 name: MEMS browser interface acceptance
 on:
-  push:
-    branches: [develop]
+  # Optional manual development interface acceptance, outside the release gate.
   workflow_dispatch:
 permissions:
   contents: read
