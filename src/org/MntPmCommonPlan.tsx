@@ -59,21 +59,30 @@ function Editor({common,week,scheduleId,reload,refreshing}:{common:Common;week:s
   const previews=new Map((safety.data||[]).map(x=>[x.id,x.data]));
   for(const r of riskTargets){const live=await readSafety(r),shown=previews.get(r.id);if(!live.ready||!shown||live.outcome!==shown.outcome||live.requiredState!==shown.requiredState||live.decision.code!==shown.decision.code||live.decision.reason!==shown.decision.reason||live.referenceHash!==shown.referenceHash)throw Error(r.dueDate+': '+(live.reason||'Safety reference changed. Review and confirm again.'));await ops('pm_reference_safety_confirm',{code:r.code,taskId:r.taskId,version:live.version,safetyConfirmed:true,programReference:programReferences[r.id]||live.selectedProgram||'',referenceHash:live.referenceHash});}
   await ops('pm_named_assignments_save',{week,scheduleId,namedAssignments:namedPayload()});
-  let page:Page|undefined;const proposals:Proposal[]=[];
-  for(let i=0;i<100;i++){const next:Page=await callBackend<Page>('/api/org/mnt/pm/portfolio',{week,scheduleId,namedAssignments:namedPayload(),action:'propose',...(page?{sessionId:page.sessionId,page:page.nextPage}:{})});proposals.push(...next.rows);page=next;if(next.complete)break;}
-  if(!page?.complete)throw Error('Planning search did not finish. Retry after resolving capacity.');
-  const required=pending,unresolved=required.filter(r=>!proposals.some(p=>p.code===r.code&&p.taskId===r.taskId&&p.status==='proposed'&&p.start&&p.personnel?.length&&JSON.stringify(p.personnel.map(x=>x.id).sort())===JSON.stringify(names(r).sort())));
+  // Proposal sessions are disposable checkpoints, not allocations. Restart only a rejected search.
+  let proposals:Proposal[]=[];
+  for(let attempt=0;attempt<3;attempt++){
+   let page:Page|undefined;proposals=[];
+   try{
+    for(let i=0;i<100;i++){const next:Page=await callBackend<Page>('/api/org/mnt/pm/portfolio',{week,scheduleId,namedAssignments:namedPayload(),action:'propose',...(page?{sessionId:page.sessionId,page:page.nextPage}:{})});proposals.push(...next.rows);page=next;if(next.complete)break;}
+    if(!page?.complete)throw Error('Planning search did not finish. Retry after resolving capacity.');
+    break;
+   }catch(e){if(attempt===2||!(e instanceof Error)||e.message!=='Planning inputs changed or session expired. Generate fresh proposals.')throw e;}
+  }
+  const current=await callBackend<{rows:Task[]}>('/api/org/mnt/pm/portfolio',{action:'dashboard',week,scheduleId});
+  const stillPending=new Set(current.rows.filter(r=>!r.pastUnassigned&&r.status!=='returned'&&!r.windowId).map(r=>r.id));
+  const required=pending.filter(r=>stillPending.has(r.id)),unresolved=required.filter(r=>!proposals.some(p=>p.code===r.code&&p.taskId===r.taskId&&p.status==='proposed'&&p.start&&p.personnel?.length&&JSON.stringify(p.personnel.map(x=>x.id).sort())===JSON.stringify(names(r).sort())));
   if(unresolved.length){setResults(unresolved.map(r=>({ok:false,label:r.code+' · '+r.dueDate,reason:proposals.find(p=>p.code===r.code&&p.taskId===r.taskId)?.reason||'Selected employees are not available within the occurrence interval'})));throw Error('Not all named assignments are feasible. No allocations were changed.');}
   for(const r of required){const p=proposals.find(p=>p.code===r.code&&p.taskId===r.taskId)!;if(p.verified)continue;await ops('pm_adopt_proposal',{code:r.code,taskId:r.taskId,start:p.start,revise:!!r.verified,personnel:p.personnel!.map(x=>x.id),pmPersonnelVerified:true,competenciesConfirmed:true,toolsReady:resources.toolboxSufficient,note:evidence});}
   const failures:string[]=[];
-  for(const r of pending){
+  for(const r of required){
    for(const spare of resources.spares){try{await ops('secure_spare',{code:r.code,taskId:r.taskId,resourceId:spare.id,warehouseId:spare.warehouseId});}catch(e){failures.push(r.code+' · '+spare.description+': '+(e instanceof Error?e.message:'Supply outstanding'));}}
    for(const tool of resources.tools.filter(t=>t.availability==='available'&&t.requestedAssetTags?.length===t.quantity)){try{await ops('book_task_resource',{code:r.code,taskId:r.taskId,resourceId:tool.id,source:'registered',assetTags:tool.requestedAssetTags});}catch(e){failures.push(r.code+' · '+tool.name+': '+(e instanceof Error?e.message:'Resource unavailable'));}}
   }
-  const released=new Set<string>();for(const code of [...new Set(pending.map(r=>r.code))])try{await ops('pm_finalize_plan',{code,scheduleId,planningConfirmed:true,note:evidence});released.add(code);}catch(e){failures.push(code+': '+(e instanceof Error?e.message:'Readiness outstanding'));}
+  const released=new Set<string>();for(const code of [...new Set(required.map(r=>r.code))])try{await ops('pm_finalize_plan',{code,scheduleId,planningConfirmed:true,note:evidence});released.add(code);}catch(e){failures.push(code+': '+(e instanceof Error?e.message:'Readiness outstanding'));}
   if(failures.length){setResults(failures.map(reason=>({ok:false,label:'Resource / readiness blocker',reason})));throw Error('Planning saved. Resolve the outstanding resource or approval items before windows are created.');}
-  let booked=0;for(const r of pending){try{const out=await callBackend<{windowId:string}>('/api/org/mnt/operations',{action:'pm_auto_book',code:r.code,taskId:r.taskId,scheduleId});booked++;setResults(old=>[...old,{ok:true,label:r.code+' · '+r.dueDate,reason:out.windowId}]);}catch(e){setResults(old=>[...old,{ok:false,label:r.code+' · '+r.dueDate,reason:e instanceof Error?e.message:'Window unavailable'}]);}}
-  if(booked!==pending.length)throw Error(booked+' of '+pending.length+' task records scheduled. Execution remains blocked until all are planned.');
+  let booked=0;for(const r of required){try{const out=await callBackend<{windowId:string}>('/api/org/mnt/operations',{action:'pm_auto_book',code:r.code,taskId:r.taskId,scheduleId});booked++;setResults(old=>[...old,{ok:true,label:r.code+' · '+r.dueDate,reason:out.windowId}]);}catch(e){setResults(old=>[...old,{ok:false,label:r.code+' · '+r.dueDate,reason:e instanceof Error?e.message:'Window unavailable'}]);}}
+  if(booked!==required.length)throw Error(booked+' of '+required.length+' task records scheduled. Execution remains blocked until all are planned.');
  });}
  const count=(rows:Task[])=>rows.reduce((n,r)=>n+(r.occurrenceCount||1),0);
  const overdue=tasks.filter(r=>r.pastUnassigned);
