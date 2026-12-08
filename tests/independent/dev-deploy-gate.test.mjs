@@ -44,6 +44,9 @@ test('the deploy job dispatches only the current develop head after code-check s
     const job=check.slice(check.indexOf('  deploy-on-green:'));
     assert.match(job,/needs: code-check/);
     assert.match(job,/needs\.code-check\.result == 'success'/);
+    assert.match(job,/if: \$\{\{ !cancelled\(\) && github\.event_name == 'push'/,'a reused validation (skipped upstream jobs) must still dispatch the deployment');
+    const warm=check.slice(check.indexOf('  warm-type-cache:'),check.indexOf('  code-check:'));
+    assert.match(warm,/continue-on-error: true/);assert.doesNotMatch(check.slice(check.indexOf('  code-check:')),/warm-type-cache/,'cache warming never gates release');
     assert.match(job,/Skipping stale CI commit/,'only the current develop head deploys');
     assert.doesNotMatch(job,/mems\/browser-interface-acceptance/,'optional browser acceptance must not delay development dispatch');
     const deploy=file('deploy-development.yml');
