@@ -107,13 +107,12 @@ jobs:
           command -v gcloud
           gcloud --version
 
-      # Reuse the exact-SHA independent check and build; retain deployment-specific checks.
+      # Reuse exact-SHA independent and maintenance regression results.
+      # Keep the cost-centre check here until it is included in the independent gate.
       - name: Run deployment-specific checks
         run: |
           npm ci --no-audit --no-fund
           npm run test:cost-centers
-          npm run test:sku-containment
-          node --import tsx --test tests/independent/table-layout.test.mjs tests/independent/selection-policy.test.mjs tests/independent/dashboard-ui.test.mjs tests/independent/responsive-ui.test.mjs tests/independent/advanced-interface.test.mjs tests/independent/platform-interface.test.mjs
 
       - name: Verify backend can boot and serve /health before container push
         shell: bash
