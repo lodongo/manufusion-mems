@@ -48,7 +48,7 @@ export function rolesCovered(people:{id:string;positions:string[]}[],roles:RoleC
 }
 export function suggestTeam(people:Candidate[],required:string[],headcount:number,roles:RoleCount[],hours:number){
  if(!Number.isInteger(headcount)||headcount<1||headcount>50||roles.some(r=>!Number.isInteger(r.count)||r.count<0)||roles.reduce((n,r)=>n+r.count,0)>headcount)return {ids:[],reason:'Invalid or missing assessed headcount'};
- const eligible=people.filter(p=>p.roleEligible&&p.available===true&&!p.conflict&&p.remainingTargetHours!==null);
+ const eligible=people.filter(p=>p.roleEligible&&p.available===true&&!p.conflict);
  const sort=(a:Candidate,b:Candidate,remaining:Set<string>)=>Number((b.remainingTargetHours||0)>=hours)-Number((a.remainingTargetHours||0)>=hours)||[...remaining].filter(k=>!b.missing.includes(k)).length-[...remaining].filter(k=>!a.missing.includes(k)).length||Number(b.skillTargetMet)-Number(a.skillTargetMet)||Number(b.inWorkGroup)-Number(a.inWorkGroup)||(b.remainingTargetHours||0)-(a.remainingTargetHours||0)||a.id.localeCompare(b.id);
  const picked:Candidate[]=[],remaining=new Set(required),choose=(list:Candidate[])=>list.sort((a,b)=>sort(a,b,remaining))[0];
  const add=(p:Candidate)=>{picked.push(p);for(const k of remaining)if(!p.missing.includes(k))remaining.delete(k);};
