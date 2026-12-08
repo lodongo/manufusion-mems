@@ -127,6 +127,35 @@ jobs:
           files="$(ls backend/*.test.ts tests/independent/*.test.mjs automation/test/*.test.mjs | grep -vx 'tests/independent/server-smoke.test.mjs')"
           node --import tsx --test --test-shard=${{ matrix.shard }}/3 $files
 
+  # Reused develop pushes skip the type check, so refresh the incremental type cache for future pull
+  # requests off the critical path. It never gates code-check or the deployment.
+  warm-type-cache:
+    needs: reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.validated == 'true' && github.ref == 'refs/heads/develop' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: .tsbuild
+          key: tsc-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig*.json') }}-${{ github.sha }}
+          restore-keys: tsc-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig*.json') }}-
+      - name: Refresh incremental type information
+        run: |
+          set -euo pipefail
+          mkdir -p .tsbuild
+          npx tsc --noEmit -p tsconfig.json --incremental --tsBuildInfoFile .tsbuild/web.tsbuildinfo & web=$!
+          npx tsc --noEmit -p tsconfig.backend.json --incremental --tsBuildInfoFile .tsbuild/backend.tsbuildinfo & api=$!
+          wait "$web"
+          wait "$api"
+
   # The single result that pull requests, the deploy gate and the deployment workflow rely on.
   code-check:
     needs: [reuse, typecheck, build, tests]
@@ -167,7 +196,9 @@ jobs:
   # This does NOT expand Google Cloud WIF credentials or give MEMS website visitors deploy keys.
   deploy-on-green:
     needs: code-check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop' && github.repository == 'lodongo/manufusion-mems' && needs.code-check.result == 'success'
+    # !cancelled(): when validation was reused, typecheck/build/tests are skipped upstream and the implicit
+    # success() would skip this job; code-check's own result is the gate.
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/develop' && github.repository == 'lodongo/manufusion-mems' && needs.code-check.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
