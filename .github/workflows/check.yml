@@ -6,9 +6,13 @@ on:
     branches: [main, develop]
 permissions:
   contents: read
+concurrency:
+  group: mems-independent-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   code-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,7 +50,7 @@ jobs:
     needs: code-check
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop' && github.repository == 'lodongo/manufusion-mems'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 12
     permissions:
       contents: read
       statuses: read
@@ -60,7 +64,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for attempt in $(seq 1 210); do
+          for attempt in $(seq 1 60); do
             current="$(gh api repos/lodongo/manufusion-mems/branches/develop --jq '.commit.sha')"
             if [ "$current" != "$GITHUB_SHA" ]; then
               echo "Superseded by $current; the dispatch step will skip."
@@ -73,16 +77,22 @@ jobs:
               case "$state" in
                 success) ;;
                 failure|error) echo "::error::$gate is $state for $GITHUB_SHA. Not deploying."; exit 1 ;;
-                *) ready=false; echo "$gate is $state (check $attempt/210)" ;;
+                *) ready=false; echo "$gate is $state (check $attempt/60)" ;;
               esac
             done
             if [ "$ready" = true ]; then
               echo "Required maintenance validation passed for $GITHUB_SHA"
               exit 0
             fi
+            # Fail promptly if the matching validation run ended without publishing a status.
+            run="$(gh api "repos/lodongo/manufusion-mems/actions/workflows/maintenance-phase2-validation.yml/runs?head_sha=$GITHUB_SHA&branch=develop&event=push&per_page=10" --jq '.workflow_runs[0] | if . == null then "missing" elif .status == "completed" then .conclusion else .status end')"
+            case "$run" in
+              failure|cancelled|startup_failure|timed_out|action_required|stale|skipped) echo "::error::Maintenance validation ended with $run; not waiting for a missing status."; exit 1 ;;
+              success) echo "::error::Maintenance validation completed without the required success status. Check status publication."; exit 1 ;;
+            esac
             sleep 10
           done
-          echo "::error::Required validation did not finish within 35 minutes. Not deploying."
+          echo "::error::Required validation did not finish within 10 minutes. Not deploying."
           exit 1
       - name: Dispatch the verified current develop branch
         env:

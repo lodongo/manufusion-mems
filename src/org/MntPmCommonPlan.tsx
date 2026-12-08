@@ -19,11 +19,11 @@ const ops=(action:string,body:Record<string,unknown>)=>callBackend('/api/org/mnt
 async function readOps<T>(action:string,body:Record<string,unknown>):Promise<T>{
  for(let attempt=0;;attempt++){try{return await callBackend<T>('/api/org/mnt/operations',{action,...body});}catch(e){if(attempt>=3||!(e instanceof Error)||e.message!=='This is being updated by someone else. Try again in a moment.')throw e;await new Promise(resolve=>setTimeout(resolve,300*(attempt+1)));}}
 }
-export default function MntPmCommonPlan({week,scheduleId}:{week:string;scheduleId:string}){
+export default function MntPmCommonPlan({week,scheduleId,onDone}:{week:string;scheduleId:string;onDone?:()=>void}){
  const common=useLoad(()=>readOps<Common>('pm_common_plan_read',{week,scheduleId}),[week,scheduleId]);
- return !common.data?(common.error?<div className='space-y-2'><Alert tone='error'>{common.error}</Alert><Button variant='secondary' onClick={common.reload}>Reload planning</Button></div>:<Spinner/>):<><div>{common.error&&<Alert tone='warn'>Planning refresh failed: {common.error} <Button variant='secondary' onClick={common.reload}>Retry refresh</Button></Alert>}</div><Editor key={week+':'+scheduleId} common={common.data} week={week} scheduleId={scheduleId} reload={common.reload} refreshing={common.loading||!!common.error}/></>;
+ return !common.data?(common.error?<div className='space-y-2'><Alert tone='error'>{common.error}</Alert><Button variant='secondary' onClick={common.reload}>Reload planning</Button></div>:<Spinner/>):<><div>{common.error&&<Alert tone='warn'>Planning refresh failed: {common.error} <Button variant='secondary' onClick={common.reload}>Retry refresh</Button></Alert>}</div><Editor key={week+':'+scheduleId} common={common.data} week={week} scheduleId={scheduleId} reload={common.reload} onDone={onDone} refreshing={common.loading||!!common.error}/></>;
 }
-function Editor({common,week,scheduleId,reload,refreshing}:{common:Common;week:string;scheduleId:string;reload:()=>void;refreshing:boolean}){
+function Editor({common,week,scheduleId,reload,refreshing,onDone}:{common:Common;week:string;scheduleId:string;reload:()=>void;refreshing:boolean;onDone?:()=>void}){
  const [tab,setTab]=useState<'planning'|'details'>('planning');
  const [resources,setResources]=useState<Resources>(()=>{
   if(common.resources)return common.resources;
@@ -32,10 +32,10 @@ function Editor({common,week,scheduleId,reload,refreshing}:{common:Common;week:s
   const score=(code:string)=>Object.values(common.eligiblePersonnel).reduce((n,ps)=>n+(ps.some(p=>p.roles.includes(code)&&(!common.operational||p.operator)&&(p.match??0)>=Math.max(common.skillTarget??0,defaults.persons===1?100:0))?1:0),0);
   const role=[...candidates].sort((a,b)=>score(b.code)-score(a.code)||a.label.localeCompare(b.label))[0];
   return {...defaults,roles:defaults.roles.length?defaults.roles:role?[{roleCode:role.code,persons:defaults.persons}]:[]};
- }),[assignments,setAssignments]=useState<Record<string,string[]>>({}),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[dirty,setDirty]=useState(!common.configured),[spareOpen,setSpareOpen]=useState(false),[urls,setUrls]=useState<Record<string,string>>({}),[note,setNote]=useState(''),[confirm,setConfirm]=useState(false),[results,setResults]=useState<{ok:boolean;label:string;reason:string}[]>([]),[revision,setRevision]=useState(0);
+ }),[assignments,setAssignments]=useState<Record<string,string[]>>({}),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[messageError,setMessageError]=useState(false),[dirty,setDirty]=useState(!common.configured),[spareOpen,setSpareOpen]=useState(false),[urls,setUrls]=useState<Record<string,string>>({}),[note,setNote]=useState(''),[confirm,setConfirm]=useState(false),[results,setResults]=useState<{ok:boolean;label:string;reason:string}[]>([]),[revision,setRevision]=useState(0);
  const dashboard=useLoad(()=>callBackend<{rows:Task[];timeZone:string}>('/api/org/mnt/pm/portfolio',{action:'dashboard',week,scheduleId}),[week,scheduleId,revision]);
  const options=useLoad(()=>callBackend<{serviceHierarchy?:ServiceHierarchy;skills:{code:string;label:string;category:string;subcategory:string}[]}>('/api/org/mnt/assessment/options',{code:common.code}),[common.code]);
- const tasks=dashboard.data?.rows||[],pending=tasks.filter(r=>r.status!=='returned'&&!r.windowId&&!r.pastUnassigned),riskTargets=pending.filter(r=>r.riskPending&&r.riskEditable&&r.canPlan);
+ const tasks=dashboard.data?.rows||[],pending=tasks.filter(r=>r.needsPlanning===true&&!r.pastUnassigned),riskTargets=pending.filter(r=>r.riskPending&&r.riskEditable&&r.canPlan);
  type SafetyPreview={outcome:string;requiredState:string;ready:boolean;reason:string;version:number;decision:{code:string;reason:string};programChoices?:{id:string;label:string}[];selectedProgram?:string;referenceHash?:string};
  const [programReferences,setProgramReferences]=useState<Record<string,string>>({});
  const readSafety=(r:Task)=>readOps<SafetyPreview>('pm_reference_safety_setup',{code:r.code,taskId:r.taskId,programReference:programReferences[r.id]||''});
@@ -51,30 +51,40 @@ function Editor({common,week,scheduleId,reload,refreshing}:{common:Common;week:s
  function fillFrom(r:Task,all:boolean){if(!filled(r))return;const source=names(r);if(all&&!window.confirm('Replace the named personnel in all unissued occurrences?'))return;setAssignments(old=>{const next={...old};for(const target of ordered){const row=all?source.map(()=> ''):names(target).map((id,i)=>eligible(target,i,id)?id:'');const used=new Set(row.filter(Boolean));next[target.id]=row.map((v,i)=>{if(v)return v;const x=source[i];if(eligible(target,i,x)&&!used.has(x)){used.add(x);return x;}return '';});}return next;});setConfirm(false);}
  const change=(v:Partial<Resources>)=>{setResources(old=>({...old,...v}));setDirty(true);setConfirm(false);};
  const refresh=()=>{setRevision(n=>n+1);reload();};
- async function run(label:string,fn:()=>Promise<void>){setBusy(true);setMessage('');try{await fn();setMessage(label);refresh();}catch(e){setMessage(e instanceof Error?e.message:'Action failed');refresh();}finally{setBusy(false);setConfirm(false);}}
+ async function run(label:string,fn:()=>Promise<void>){setBusy(true);setMessage('');setMessageError(false);try{await fn();setMessage(label);refresh();return true;}catch(e){setMessageError(true);setMessage(e instanceof Error?e.message:'Action failed');refresh();return false;}finally{setBusy(false);setConfirm(false);}}
  async function save(){await run('Common resources saved for all called occurrences.',async()=>{await ops('pm_common_plan_save',{week,scheduleId,resources});setDirty(false);});}
- async function complete(){await run('All eligible occurrences planned and assigned to Maintenance Windows.',async()=>{
+ async function complete(){const success=await run('All eligible occurrences planned and assigned to Maintenance Windows.',async()=>{
   setResults([]);const evidence=note.trim()||'Planner confirmed displayed safety reference, resources and named personnel for the remaining occurrences.';if(dirty||!common.configured){if(common.defaultsConsistent===false&&!common.configured)throw Error('Existing resource requirements differ between occurrences. Review and reconcile them before continuing.');await ops('pm_common_plan_save',{week,scheduleId,resources});setDirty(false);}
   // Confirm all displayed references with the same planning declaration; re-read each version before saving.
   const previews=new Map((safety.data||[]).map(x=>[x.id,x.data]));
   for(const r of riskTargets){const live=await readSafety(r),shown=previews.get(r.id);if(!live.ready||!shown||live.outcome!==shown.outcome||live.requiredState!==shown.requiredState||live.decision.code!==shown.decision.code||live.decision.reason!==shown.decision.reason||live.referenceHash!==shown.referenceHash)throw Error(r.dueDate+': '+(live.reason||'Safety reference changed. Review and confirm again.'));await ops('pm_reference_safety_confirm',{code:r.code,taskId:r.taskId,version:live.version,safetyConfirmed:true,programReference:programReferences[r.id]||live.selectedProgram||'',referenceHash:live.referenceHash});}
   await ops('pm_named_assignments_save',{week,scheduleId,namedAssignments:namedPayload()});
-  let page:Page|undefined;const proposals:Proposal[]=[];
-  for(let i=0;i<100;i++){const next:Page=await callBackend<Page>('/api/org/mnt/pm/portfolio',{week,scheduleId,namedAssignments:namedPayload(),action:'propose',...(page?{sessionId:page.sessionId,page:page.nextPage}:{})});proposals.push(...next.rows);page=next;if(next.complete)break;}
-  if(!page?.complete)throw Error('Planning search did not finish. Retry after resolving capacity.');
-  const required=pending,unresolved=required.filter(r=>!proposals.some(p=>p.code===r.code&&p.taskId===r.taskId&&p.status==='proposed'&&p.start&&p.personnel?.length&&JSON.stringify(p.personnel.map(x=>x.id).sort())===JSON.stringify(names(r).sort())));
+  // Proposal sessions are disposable checkpoints, not allocations. Restart only a rejected search.
+  let proposals:Proposal[]=[];
+  for(let attempt=0;attempt<3;attempt++){
+   let page:Page|undefined;proposals=[];
+   try{
+    for(let i=0;i<100;i++){const next:Page=await callBackend<Page>('/api/org/mnt/pm/portfolio',{week,scheduleId,namedAssignments:namedPayload(),action:'propose',...(page?{sessionId:page.sessionId,page:page.nextPage}:{})});proposals.push(...next.rows);page=next;if(next.complete)break;}
+    if(!page?.complete)throw Error('Planning search did not finish. Retry after resolving capacity.');
+    break;
+   }catch(e){if(attempt===2||!(e instanceof Error)||e.message!=='Planning inputs changed or session expired. Generate fresh proposals.')throw e;}
+  }
+  const current=await callBackend<{rows:Task[]}>('/api/org/mnt/pm/portfolio',{action:'dashboard',week,scheduleId});
+  const stillPending=new Set(current.rows.filter(r=>r.needsPlanning===true).map(r=>r.id));
+  let required=pending.filter(r=>stillPending.has(r.id));const unresolved=required.filter(r=>!proposals.some(p=>p.code===r.code&&p.taskId===r.taskId&&p.status==='proposed'&&p.start&&p.personnel?.length&&JSON.stringify(p.personnel.map(x=>x.id).sort())===JSON.stringify(names(r).sort())));
   if(unresolved.length){setResults(unresolved.map(r=>({ok:false,label:r.code+' · '+r.dueDate,reason:proposals.find(p=>p.code===r.code&&p.taskId===r.taskId)?.reason||'Selected employees are not available within the occurrence interval'})));throw Error('Not all named assignments are feasible. No allocations were changed.');}
-  for(const r of required){const p=proposals.find(p=>p.code===r.code&&p.taskId===r.taskId)!;if(p.verified)continue;await ops('pm_adopt_proposal',{code:r.code,taskId:r.taskId,start:p.start,revise:!!r.verified,personnel:p.personnel!.map(x=>x.id),pmPersonnelVerified:true,competenciesConfirmed:true,toolsReady:resources.toolboxSufficient,note:evidence});}
+  const expiredDuringAdoption=new Set<string>();for(const r of required){const p=proposals.find(p=>p.code===r.code&&p.taskId===r.taskId)!;if(p.verified)continue;const adopted=await callBackend<{overdue?:boolean}>('/api/org/mnt/operations',{action:'pm_adopt_proposal',code:r.code,taskId:r.taskId,start:p.start,revise:!!r.verified,personnel:p.personnel!.map(x=>x.id),pmPersonnelVerified:true,competenciesConfirmed:true,toolsReady:resources.toolboxSufficient,note:evidence});if(adopted.overdue)expiredDuringAdoption.add(r.id);}
+  required=required.filter(r=>!expiredDuringAdoption.has(r.id));
   const failures:string[]=[];
-  for(const r of pending){
+  for(const r of required){
    for(const spare of resources.spares){try{await ops('secure_spare',{code:r.code,taskId:r.taskId,resourceId:spare.id,warehouseId:spare.warehouseId});}catch(e){failures.push(r.code+' · '+spare.description+': '+(e instanceof Error?e.message:'Supply outstanding'));}}
    for(const tool of resources.tools.filter(t=>t.availability==='available'&&t.requestedAssetTags?.length===t.quantity)){try{await ops('book_task_resource',{code:r.code,taskId:r.taskId,resourceId:tool.id,source:'registered',assetTags:tool.requestedAssetTags});}catch(e){failures.push(r.code+' · '+tool.name+': '+(e instanceof Error?e.message:'Resource unavailable'));}}
   }
-  const released=new Set<string>();for(const code of [...new Set(pending.map(r=>r.code))])try{await ops('pm_finalize_plan',{code,scheduleId,planningConfirmed:true,note:evidence});released.add(code);}catch(e){failures.push(code+': '+(e instanceof Error?e.message:'Readiness outstanding'));}
+  const released=new Set<string>();for(const code of [...new Set(required.map(r=>r.code))])try{await ops('pm_finalize_plan',{code,scheduleId,planningConfirmed:true,note:evidence});released.add(code);}catch(e){failures.push(code+': '+(e instanceof Error?e.message:'Readiness outstanding'));}
   if(failures.length){setResults(failures.map(reason=>({ok:false,label:'Resource / readiness blocker',reason})));throw Error('Planning saved. Resolve the outstanding resource or approval items before windows are created.');}
-  let booked=0;for(const r of pending){try{const out=await callBackend<{windowId:string}>('/api/org/mnt/operations',{action:'pm_auto_book',code:r.code,taskId:r.taskId,scheduleId});booked++;setResults(old=>[...old,{ok:true,label:r.code+' · '+r.dueDate,reason:out.windowId}]);}catch(e){setResults(old=>[...old,{ok:false,label:r.code+' · '+r.dueDate,reason:e instanceof Error?e.message:'Window unavailable'}]);}}
-  if(booked!==pending.length)throw Error(booked+' of '+pending.length+' task records scheduled. Execution remains blocked until all are planned.');
- });}
+  let booked=0;for(const r of required){try{const out=await callBackend<{windowId?:string;overdue?:boolean;reason?:string}>('/api/org/mnt/operations',{action:'pm_auto_book',code:r.code,taskId:r.taskId,scheduleId});booked++;setResults(old=>[...old,{ok:true,label:r.code+' · '+r.dueDate,reason:out.overdue?'Overdue · retained open':out.windowId||'Assigned'}]);}catch(e){setResults(old=>[...old,{ok:false,label:r.code+' · '+r.dueDate,reason:e instanceof Error?e.message:'Window unavailable'}]);}}
+  if(booked!==required.length)throw Error(booked+' of '+required.length+' task records scheduled. Execution remains blocked until all are planned.');
+ });if(success)onDone?.();}
  const count=(rows:Task[])=>rows.reduce((n,r)=>n+(r.occurrenceCount||1),0);
  const overdue=tasks.filter(r=>r.pastUnassigned);
  const checks=[{ok:!refreshing&&!dashboard.loading&&!dashboard.error,label:'Occurrence data loaded',reason:dashboard.error||'Loading occurrence records'},{ok:!!pending.length,label:'Pending occurrences',reason:'No unassigned occurrence is available for planning'},{ok:common.configured||common.defaultsConsistent!==false,label:'Default resources available',reason:'Existing resource requirements differ; reconcile before planning'},{ok:safetyReady,label:'Decision-tree safety reference ready',reason:safety.loading?'Checking the remaining safety references':safety.error||'Review the specific safety blockers above'},{ok:pending.every(r=>r.canPlan),label:'Planning access',reason:'One or more occurrences are outside your planning authorization'},{ok:ordered.every(filled)&&headcount>0,label:'Named personnel assigned',reason:count(ordered.filter(r=>!filled(r)))+' occurrences need eligible named personnel'},{ok:pending.every(r=>!r.leaveConflict),label:'No approved leave conflict',reason:'Reallocate employees on approved leave'},{ok:confirm,label:'Planning confirmation',reason:'Confirm the planning declaration'},{ok:!note.trim()||note.trim().length>=10,label:'Planning evidence',reason:'Optional note must have at least 10 characters, or leave blank for automatic confirmation evidence'}];

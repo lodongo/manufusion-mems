@@ -28,3 +28,11 @@ export function pmPaperPlanningScope(d:Obj,zone:string,now=Date.now()):Obj{
  const omitted=new Set(rows(d.assessmentTasks).filter(t=>pmPastUnassigned(d,str(t.id),zone,now)).map(t=>str(t.id)));
  return {...d,assessmentTasks:rows(d.assessmentTasks).filter(t=>!omitted.has(str(t.id))),pmOccurrences:rows(d.pmOccurrences).filter(o=>!omitted.has(str(o.taskId)||str(o.id)))};
 }
+
+/** The same planning predicate is used by the work-order links, queue, and planner. */
+export function pmNeedsPlanning(d:Obj,taskId:string,zone:string,now=Date.now()){
+ if(d.source!=='preventive_maintenance'||!['planning','plan_ready','released','scheduled','in_progress'].includes(str(d.status))||obj(d.earlyClosureRequest).at||obj(d.safetySignoff).at||obj(d.closureFeedback).at)return false;
+ const e=obj(obj(d.taskExecution)[taskId]),paper=obj(d.pmPaper);
+ if(e.status||e.startedAt||e.windowId||obj(d.taskWindows)[taskId]||(d.windowId&&!Object.keys(obj(d.taskWindows)).length)||paper.issuedAt)return false;
+ return rows(d.pmOccurrences).some(o=>(str(o.taskId)||str(o.id))===taskId)&&!pmPastUnassigned(d,taskId,zone,now);
+}
