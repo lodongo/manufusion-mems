@@ -139,6 +139,22 @@ async function scoreHazardRows(ctx:OrgContext,raw:unknown,matrix:RiskMatrix,prio
 const devicePath=(ctx:OrgContext,id:string)=>root(ctx)+'/equipment_safety_devices/'+id;
 const devicePhotoPrefix=(ctx:OrgContext,id:string)=>root(ctx)+'/saf/equipment_devices/'+id+'/';
 const devicePhotoValid=(ctx:OrgContext,id:string,token:string)=>token.startsWith(devicePhotoPrefix(ctx,id))&&/^[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(token.slice(devicePhotoPrefix(ctx,id).length));
+// A routine PM activity may inherit a documented equipment Full LOTO program directly.
+ // This is not a task assessment or permission to perform physical work.
+export async function equipmentPmLotoSnapshot(ctx:OrgContext,equipmentId:string,verdict:ReturnType<typeof taskClassificationVerdict>):Promise<Awaited<ReturnType<typeof equipmentTaskSafetySnapshot>>>{
+ if(!idRe.test(equipmentId)||!verdict.complete||verdict.exception||!['AC01','AC03'].includes(verdict.code))throw new HttpError(409,'A complete routine activity-master decision is required for direct LOTO adoption.');
+ const [program,baseline,classes,permits,matrixDoc,hazards,controls,node]=await Promise.all([equipmentControlPrograms(ctx,equipmentId),taskClassBaseline(ctx,equipmentId,'AC03'),effectiveSafetyItems(ctx.orgId,'activityClasses'),effectiveSafetyItems(ctx.orgId,'permitTypes'),getDoc(root(ctx)+'/saf/risk_matrix'),effectiveSafetyItems(ctx.orgId,'hazards'),effectiveSafetyItems(ctx.orgId,'controlMeasures'),getDoc(root(ctx)+'/structure/'+equipmentId)]);
+ if(!node||str(node.data.level)!=='work_center')throw new HttpError(409,'Equipment not found in Safety.');
+ if(!program.lotoReady)throw new HttpError(409,'Equipment LOTO Program: '+program.lotoGaps.join('; '));
+ if(!classes.some(x=>x.code==='AC03')||baseline.status==='intolerable')throw new HttpError(409,'Full LOTO class is unavailable or its residual risk is intolerable.');
+ const permitCodes=[...new Set(['SAF_08_01_003',...baseline.permitCodes])];
+ if(permitCodes.some(c=>!permits.some(p=>p.code===c)))throw new HttpError(409,'Required Full LOTO permit is not adopted in Safety.');
+ const matrix=matrixDoc?.data.configuration as unknown as RiskMatrix,rawRows=baseline.rows;
+ if(rawRows.some(r=>!matrix||!isObj(r.before)||!isObj(r.after)||Number(r.before.matrixVersion)!==matrix.version||Number(r.after.matrixVersion)!==matrix.version))throw new HttpError(409,'Full LOTO class risk matrix changed. Re-verify the class baseline in Safety.');
+ const inheritedRisks=rawRows.map(r=>({hazard:stringList(r.hazardCodes).concat(str(r.hazard)).filter((x,i,a)=>x&&a.indexOf(x)===i).map(c=>str(hazards.find(h=>h.code===c)?.label)||c).join('; '),impact:stringList(r.impactLabels).join('; ')||str(r.impact),controls:stringList(r.controls).map(c=>str(controls.find(x=>x.code===c)?.label)||c).join('; '),before:'',after:'',permit:'',beforeRatings:(r.before as Obj).ratings,afterRatings:(r.after as Obj).ratings}));
+ const energyPlan=fullLotoPlan(program.energy).map((p,i)=>({...p,tag:program.energy[i].tag,label:program.energy[i].label}));
+ return {taskId:'',version:program.versions.energyVersion,equipmentId,displayCode:'Equipment Full LOTO Program',classCodes:['AC03'],classificationVerdict:verdict,permitCodes,controlPrograms:{versions:program.versions,lotoMode:program.lotoMode,energy:program.energy,shortIntervention:[]},energyPlan,isolationCodes:[...new Set(program.energy.filter(e=>e.required).map(e=>e.code))],safetyDeviceIds:[],safetyDevices:[],deviceVersion:program.versions.deviceVersion,classBaseline:[baseline],rows:[],inheritedRisks,assessmentCompletedAt:'',assessmentVerifiedAt:'',verificationStatus:'equipment_program',executionAuthorized:false};
+}
 // Authoritative snapshot at work-assessment submission. Never trust client-supplied verification.
 export async function equipmentTaskSafetySnapshot(ctx:OrgContext,equipmentId:string,task:Obj){
  const registryId=str(task.registryTaskId);

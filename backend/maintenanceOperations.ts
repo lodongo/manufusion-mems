@@ -26,7 +26,7 @@ import {pmRole} from './maintenancePmGovernance';
 import type {PmAction} from './maintenancePmActivityCatalog';
 import { bypass } from './testModeCore';
 import { stableJson,requireAt,PERMS } from './scopeGuard';
-import {equipmentTaskSafetySnapshot} from './safEquipment';
+import {equipmentTaskSafetySnapshot,equipmentPmLotoSnapshot} from './safEquipment';
 import { defaultMaintenanceRiskMatrix, scoreMaintenanceRisk, finalizeAssessedTaskRisks, type RiskMatrix } from './maintenanceTaskRisk';
 import { HttpError, getDoc, listDocs, nowIso, str, writeDoc, runQuery, fieldEq, type Doc, type Obj } from './core';
 import { orgRoute, hasPerm, type OrgContext } from './guards';
@@ -110,6 +110,7 @@ async function pmReferenceSafety(ctx:OrgContext,wo:Doc,task:Obj,selectedReferenc
   programChoices=choices.map(r=>({id:r.id,label:r.name+' · '+outcome+' · revision '+r.version}));
   const chosen=selectedReference?choices.find(r=>r.id===selectedReference):choices.find(r=>r.id===task.registryTaskId)||(choices.length===1?choices[0]:undefined);
   if(!allChoices.length&&verdict.code==='AC01'&&outcome==='No additional intervention'&&!texts(task.permitCodes).length&&!rows(task.risk).length&&task.lotoRequired!==true&&!str(task.registryTaskId)){masterOnly=true;}
+  else if(!chosen&&!allChoices.length&&outcome==='Full LOTO'&&requiredState==='non_run'&&!selectedReference&&!verdict.exception&&!str(task.registryTaskId)){try{snapshot=await equipmentPmLotoSnapshot(ctx,str(wo.data.unitId),verdict);}catch(e){reason=e instanceof Error?e.message:'Equipment Full LOTO program unavailable.';}}
   else if(!chosen)reason=choices.length?'Select the applicable saved equipment Safety program reference.':'No applicable documented '+outcome+' reference for this catalogue revision. Configure the required controls in Safety; no repeat assessment is required in PM.';
   else try{const candidate=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),{...task,registryTaskId:chosen.id,registryVersion:chosen.version});const primary=candidate.classCodes[0];if(primary!==(outcome==='Full LOTO'?'AC03':outcome==='Short Intervention'?'AC02':'AC01')||requiredState==='run'&&(candidate.isolationCodes.length||primary!=='AC01'))throw new Error('Equipment Safety decision differs from the required PM intervention. Resolve in Safety before release.');snapshot=candidate;}catch(e){reason=e instanceof Error?e.message:'Equipment Safety reference not ready.';}
  }
@@ -119,6 +120,7 @@ async function pmRegistrySafety(ctx:OrgContext,wo:Doc,task:Obj){
  if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue')return;
  if(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(task.id)]).status))return;
  if(str(task.pmSafetyReviewedAt)&&task.pmMasterSafetyReference){const r=await pmReferenceSafety(ctx,wo,task);if(!r.masterOnly||hash({verdict:r.verdict,state:r.requiredState,ref:task.catalogueReference})!==task.pmMasterSafetyReference)throw new HttpError(409,'Master safety reference or equipment conditions changed. Reconfirm in planning.');return;}
+ if(str(task.pmSafetyReviewedAt)&&task.pmEquipmentProgramReference){const r=await pmReferenceSafety(ctx,wo,task);if(!r.snapshot||r.snapshot.taskId||hash({snapshot:r.snapshot,verdict:r.verdict,state:r.requiredState,ref:task.catalogueReference})!==task.pmEquipmentProgramReference||hash(r.snapshot)!==hash(task.registrySafety))throw new HttpError(409,r.reason||'Equipment Full LOTO program changed. Reconfirm the current reference in planning.');return r.snapshot;}
  if(!str(task.pmSafetyReviewedAt)||!str(task.registryTaskId))throw new HttpError(409,'Complete equipment-specific PM safety review in planning before release or execution.');
  const snapshot=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),task);
  if(hash(snapshot)!==hash(task.registrySafety))throw new HttpError(409,'Equipment Safety definition or control program changed. Return to planning and reconfirm the current record.');
@@ -569,7 +571,7 @@ async function pmSchedulePlanningBlocker(ctx:OrgContext,wo:Doc):Promise<string>{
   if(stageApprovalPending(d,'after_readiness')||stageApprovalPending(d,'before_execution'))return 'A required work order approval is pending.';
   for(const t of pending){
    const tid=str(t.id),a=object(object(object(d.taskPlanning)[tid]).allocation),e=object(object(d.taskExecution)[tid]);
-   if(!t.pmSafetyReviewedAt||(!t.registryTaskId&&!t.pmMasterSafetyReference)||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
+   if(!t.pmSafetyReviewedAt||(!t.registryTaskId&&!t.pmMasterSafetyReference&&!t.pmEquipmentProgramReference)||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
    if(object(object(d.pmTaskExceptions)[tid]).status==='open')return 'Resolve open equipment-state exceptions.';
    const wid=str(e.windowId)||str(object(d.taskWindows)[tid]);if(!wid)return 'All called occurrences must be assigned to Maintenance Windows.';
    if(!windows.has(wid))windows.set(wid,await getDoc(base+'/maintenance_windows/'+identifier(wid)));
@@ -618,7 +620,7 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
         const note = requiredText(b.note, 'Risk review notes', 10, 1000);
         const tasks = tasksOf(wo).filter(t=>!pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data)));
         for(const task of tasks)await pmRegistrySafety(ctx,wo,task);
-        if (!tasks.every((t) => (wo.data.source==='preventive_maintenance'&&(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)||!!t.pmMasterSafetyReference))||rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
+        if (!tasks.every((t) => (wo.data.source==='preventive_maintenance'&&(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)||!!t.pmMasterSafetyReference||!!t.pmEquipmentProgramReference))||rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
         await saveWo(ctx, wo, { riskReview: { version: Number(wo.data.assessmentTasksVersion) || 0, at: nowIso(), by: ctx.uid, name: name(ctx), note,
             hazards: tasks.reduce((n, t) => n + rows(t.risk).length, 0), permits: [...new Set(tasks.flatMap((t) => texts(t.permitCodes)))] } }, 'plan.risk_reviewed', note);
         return { ok: true };
@@ -731,7 +733,8 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             if(current.status==='pending')throw new HttpError(409,'Resolve the pending cost approval before changing overhead resources.');
         }
         const requiredPersons=directPersons+overheadRoles.reduce((n,r)=>n+r.persons,0);
-        if (ids.length < requiredPersons || ids.length > 50) throw new HttpError(400, 'Allocate enough personnel for this task.');
+        if(ids.length<requiredPersons)throw new HttpError(400,'Personnel: '+ids.length+' selected of '+requiredPersons+' required ('+directPersons+' direct, '+(requiredPersons-directPersons)+' overhead). Add '+(requiredPersons-ids.length)+' more distinct employee(s), or remove unnecessary overhead roles.');
+        if(ids.length>50)throw new HttpError(400,'Select no more than 50 distinct employees.');
         const pool = await workGroupResourcePool(ctx.orgId, wo);
         const outside = requireOutsideGroupOptIn(ids, pool.people, b.includeOutsideGroup);
         const executionPool=await capacityContext(ctx);if(executionPool.active&&ids.some(id=>!executionPool.artisans.some(a=>a.id===id)))throw new HttpError(409,'All assigned employees must hold an active maintenance execution role.');
@@ -3020,7 +3023,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 const retained=rows(task.risk).filter(r=>r.registryInherited!==true);
                 const matrix=((await getDoc(root(ctx)+'/saf/risk_matrix'))?.data.configuration||defaultMaintenanceRiskMatrix) as unknown as RiskMatrix;
                 const hazards=[...snapshot.inheritedRisks.map(r=>({...r,registryInherited:true})),...retained].map(r=>{const before=scoreMaintenanceRisk(matrix,object(r.beforeRatings) as Record<string,number>),after=scoreMaintenanceRisk(matrix,object(r.afterRatings) as Record<string,number>);if(after.tolerability==='Intolerable')throw new HttpError(409,'Residual risk is intolerable. Resolve in Safety before planning.');return {...r,before:before.score+' · '+before.band,after:after.score+' · '+after.band,beforeScore:before,afterScore:after};});
-                await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,registryTaskId:snapshot.taskId,registryVersion:snapshot.version,registrySafety:snapshot as unknown as Obj,permitCodes:snapshot.permitCodes,lotoRequired:snapshot.classCodes[0]==='AC03'||snapshot.isolationCodes.length>0,liveEquipment:reference.requiredState==='run',energySourceCodes:snapshot.isolationCodes,isolation:reference.outcome+' — follow current equipment Safety reference and verify before execution.',pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid,pmReferenceSafetyOutcome:reference.outcome}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.reference_safety_confirmed',reference.outcome);return {ok:true};
+                await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,registryTaskId:snapshot.taskId,registryVersion:snapshot.version,pmMasterSafetyReference:'',pmEquipmentProgramReference:snapshot.taskId?'':hash({snapshot,verdict:reference.verdict,state:reference.requiredState,ref:t.catalogueReference}),registrySafety:snapshot as unknown as Obj,permitCodes:snapshot.permitCodes,lotoRequired:snapshot.classCodes[0]==='AC03'||snapshot.isolationCodes.length>0,liveEquipment:reference.requiredState==='run',energySourceCodes:snapshot.isolationCodes,isolation:reference.outcome+' — follow current equipment Safety reference and verify before execution.',pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid,pmReferenceSafetyOutcome:reference.outcome}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.reference_safety_confirmed',reference.outcome);return {ok:true};
             }
             const matrix=((await getDoc(root(ctx)+'/saf/risk_matrix'))?.data.configuration||defaultMaintenanceRiskMatrix) as unknown as RiskMatrix,catalogue=await safetyCatalogue(),energy=await getDoc(root(ctx)+'/equipment_stored_energy/'+str(d.unitId)),requiredState=str(rows(d.pmOccurrences).find(o=>o.taskId===task.id)?.requiredMachineState);
             const pmMode=str(task.pmActivityMode),catalogueSafetyClass=str(task.pmCatalogueSafetyClass),mandatoryFullLoto=pmMode==='execute'&&requiredState==='non_run'||catalogueSafetyClass==='AC03';
