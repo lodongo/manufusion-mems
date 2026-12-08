@@ -5,7 +5,7 @@ import {type OrgContext} from './guards';
 import {canAt,scopeOf} from './access';
 import {capacityContext,personnelRecommendations} from './maintenanceCapacity';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
-import {unwindowedPmBookings,rolesCovered,suggestTeam,type PersonBooking} from './maintenancePmPersonnelCore';
+import {unwindowedPmBookings,rolesCovered,suggestTeam,pmAllocationFindings,type PersonBooking} from './maintenancePmPersonnelCore';
 import {midnight} from './maintenanceAnalyticsCalendar';
 import {availability,ruleAt,inZoneDay} from './maintenanceCapacityCore';
 import {planningLeaveConflicts,personnelSlots} from './maintenancePmPortfolioCore';
@@ -59,7 +59,7 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessi
   const base={id:d.id,code:d.wo.id,taskId:str(d.task.id),title:d.title,equipmentName:d.equipmentName,machineState:d.state,ready:d.ready,estimatedHours:Number(d.task.hours)};
   checked++;
   const verifiedIds=texts(d.verified.personnel),named=namedAssignments?.[d.id],verified=!!d.verified.verifiedAt&&(!namedAssignments||JSON.stringify([...verifiedIds].sort())===JSON.stringify([...(named||[])].sort())),verifiedStart=Date.parse(str(d.verified.start));
-  const slots=personnelSlots(verified?{...d,dueAt:verifiedStart}:d,planningNow,zone,(day)=>midnight(day,zone),addDays).filter(s=>!occupied.some(x=>x.equipmentId===d.equipmentId&&x.start<s.end&&x.end>s.start));let found=false;
+  const slots=personnelSlots(verified?{...d,dueAt:verifiedStart}:d,planningNow,zone,(day)=>midnight(day,zone),addDays).filter(s=>!occupied.some(x=>x.equipmentId===d.equipmentId&&x.start<s.end&&x.end>s.start));let found=false,fallback:{slot:typeof slots[number];r:Awaited<ReturnType<typeof personnelRecommendations>>;ids:string[];warnings:string[]}|null=null;
   let paused=false;
   for(;slotCursor<slots.length;slotCursor++){
    if(Date.now()>deadline){paused=true;break;}
@@ -67,12 +67,21 @@ export async function proposePmWeek(ctx:OrgContext,week:string,zone:string,sessi
    const day=inZoneDay(slot.start,zone);let c=cache.get(day);if(!c){c=await capacityContext(ctx,day);cache.set(day,c);}
    const prior=unwindowedPmBookings(orders,c.bookings);
    const r=await personnelRecommendations(ctx,d.wo,d.task,slot.start,slot.end,false,{c,policy,week,strictTarget:false,provisional:[...prior,...provisional]});
-   const eligiblePeople=personnelPool.length?r.people.filter(p=>personnelPool.includes(p.id)):r.people;const ids=namedAssignments?(named||[]):verified?verifiedIds:personnelPool.length?suggestTeam(eligiblePeople,r.requiredSkills,r.requiredPeople,r.requiredRoles,d.duration/3600000).ids:r.team?.ids||[];if(!ids.length||ids.length<r.requiredPeople||namedAssignments&&(ids.length!==r.requiredPeople||new Set(ids).size!==ids.length)||!rolesCovered(r.people.filter(p=>ids.includes(p.id)),r.requiredRoles)||r.requiredSkills.some(k=>!r.people.some(p=>ids.includes(p.id)&&!p.missing.includes(k)))||ids.some(id=>{const p=r.people.find(p=>p.id===id);return !p||!p.roleEligible||p.available!==true||p.conflict;}))continue;
+   const eligiblePeople=personnelPool.length?r.people.filter(p=>personnelPool.includes(p.id)):r.people;const ids=namedAssignments?(named||[]):verified?verifiedIds:personnelPool.length?suggestTeam(eligiblePeople,r.requiredSkills,r.requiredPeople,r.requiredRoles,d.duration/3600000).ids:r.team?.ids||[];if(!ids.length||ids.length<r.requiredPeople||namedAssignments&&(ids.length!==r.requiredPeople||new Set(ids).size!==ids.length)||!rolesCovered(r.people.filter(p=>ids.includes(p.id)),r.requiredRoles)||r.requiredSkills.some(k=>!r.people.some(p=>ids.includes(p.id)&&!p.missing.includes(k)))||ids.some(id=>{const p=r.people.find(p=>p.id===id);return !p||!p.roleEligible||p.available!==true||p.conflict;})){
+    // The planner's named team is authoritative: keep the first interval where the team is a valid work-group team; feasibility gaps become advisory findings.
+    if(namedAssignments&&ids.length&&!fallback){const f=pmAllocationFindings(ids,r.people,{hours:Number(d.task.hours),requiredRoles:r.requiredRoles,requiredSkills:r.requiredSkills,requiredPeople:r.requiredPeople,namedTeam:true});if(!f.blockers.length)fallback={slot,r,ids,warnings:f.warnings};}
+    continue;
+   }
    for(const uid of ids)provisional.push({uid,start:slot.start,end:slot.end,woCode:d.wo.id,taskId:str(d.task.id),final:false,windowId:''});
    occupied.push({equipmentId:d.equipmentId,start:slot.start,end:slot.end});
    rows.push({...base,status:'proposed',start:new Date(slot.start).toISOString(),end:new Date(slot.end).toISOString(),personnel:ids.map(id=>({id,name:r.people.find(p=>p.id===id)?.name||id})),candidates:r.people.filter(p=>p.available===true&&p.roleEligible&&!p.conflict).map(p=>({id:p.id,name:p.name,match:p.match,remainingHours:p.remainingTargetHours})),availabilityId:slot.availabilityId,reference:slot.reference,verified,reason:'Maintenance interval and named personnel checked against capacity.'});found=true;break;
   }
   if(paused)break;
+  if(!found&&fallback){const {slot,r,ids,warnings}=fallback;
+   for(const uid of ids)provisional.push({uid,start:slot.start,end:slot.end,woCode:d.wo.id,taskId:str(d.task.id),final:false,windowId:''});
+   occupied.push({equipmentId:d.equipmentId,start:slot.start,end:slot.end});
+   rows.push({...base,status:'proposed',advisory:true,warnings,start:new Date(slot.start).toISOString(),end:new Date(slot.end).toISOString(),personnel:ids.map(id=>({id,name:r.people.find(p=>p.id===id)?.name||id})),candidates:[],availabilityId:slot.availabilityId,reference:slot.reference,verified,reason:'Planner allocation accepted'+(warnings.length?'; advisory: '+warnings.join('; '):'.')});found=true;
+  }
   if(!found)rows.push({...base,status:'unresolved',reason:!slots.length?'No remaining eligible interval within the occurrence boundaries':'No available qualified team in this occurrence interval. Check assigned roles, skills, leave, rota or overlapping work; loading targets are advisory.'});
  }
  const complete=cursor>=demands.length,result={week,timeZone:zone,rows,eligible:demands.length,proposed:rows.filter(r=>r.status==='proposed').length,unresolved:rows.filter(r=>r.status==='unresolved').length,checked:cursor,sessionId:id,nextPage:page+1,complete};
