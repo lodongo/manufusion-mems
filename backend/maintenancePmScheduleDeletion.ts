@@ -45,7 +45,7 @@ async function plan(ctx:OrgContext){
  const pmWindows=new Set([...selectedBatches.map(b=>str(b.data.pmWindowId)),...owned.map(o=>str(o.data.pmWindowId))].filter(Boolean));
  const actualWindows=new Set(owned.flatMap(o=>[str(o.data.windowId),...Object.values(obj(o.data.taskWindows)).map(str),...Object.values(obj(o.data.taskExecution)).map(e=>str(obj(e).windowId))]).filter(Boolean));
  const safeId=(s:string)=>/^[A-Za-z0-9_.-]+$/.test(s)&&s!=='.'&&s!=='..';
- for(const wid of pmWindows){if(!safeId(wid))throw new HttpError(409,'Invalid PM window reference.');const d=await getDoc(base+'/maintenance_pm_windows/'+wid);if(!d)continue;const remaining=texts(d.data.workOrderIds).filter(code=>!orderIds.has(code)&&!linked.has(code));if(remaining.length)patches.push({path:base+'/maintenance_pm_windows/'+wid,doc:d,fields:{workOrderIds:remaining,updatedAt:nowIso()}});else add('maintenance_pm_windows',d);}
+ for(const wid of pmWindows){if(!safeId(wid))throw new HttpError(409,'Invalid PM window reference.');const d=await getDoc(base+'/maintenance_pm_windows/'+wid);if(!d)continue;const remaining=texts(d.data.workOrderIds).filter(code=>!orderIds.has(code));if(remaining.length)patches.push({path:base+'/maintenance_pm_windows/'+wid,doc:d,fields:{workOrderIds:remaining,updatedAt:nowIso()}});else add('maintenance_pm_windows',d);}
  for(const wid of actualWindows){if(!safeId(wid))throw new HttpError(409,'Invalid maintenance window reference.');const d=await getDoc(base+'/maintenance_windows/'+wid);if(!d)continue;const tasks=rows(d.data.tasks);if(tasks.some(t=>!orderIds.has(str(t.woCode)))){blockers.push('Shared execution window '+wid+' contains other work. Resolve the shared window first.');continue;}if(tasks.some(t=>orderIds.has(str(t.woCode))))add('maintenance_windows',d);}
  // Only explicitly owned work-order auxiliary records; never purge procurement, inventory, accounting or other maintenance requests.
  for(let i=0;i<owned.length;i+=12)await Promise.all(owned.slice(i,i+12).map(async o=>{
@@ -66,7 +66,10 @@ async function plan(ctx:OrgContext){
  for(const {collection,docs} of dependent)for(const doc of docs){
   const matches=[...orderIds].filter(code=>hasMaintenanceReference(doc.data,code));
   if(!matches.length&&!linkedIds.has(doc.id)&&![...linkedIds].some(code=>hasMaintenanceReference(doc.data,code)))continue;
-  // Only empty, explicitly order-owned maintenance reconciliation records may be purged.
+  // A released supply link is historical; it cannot allocate stock or initiate procurement.
+  // Remove only a link whose direct work-order owner is in this purge, never its shared requirement.
+  if(collection==='mnt_supply_links'&&orderIds.has(str(doc.data.woCode))&&str(doc.data.status)==='released'){add(collection,doc);continue;}
+  // Empty reconciliations are planning artifacts, not actual movements.
   if(collection==='maintenance_material_reconciliations'&&matches.length===1&&!rows(doc.data.consumption).length&&!rows(doc.data.issues).length&&!Number(doc.data.actualCost)){add(collection,doc);continue;}
   blockers.push('Linked '+collection+' / '+doc.id+' — '+(matches.join(', ')||'referenced transaction')+'; reconcile through the owning module.');
  }
