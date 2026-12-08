@@ -237,6 +237,24 @@ function Gantt({ schedule, start, onMove }: { schedule: MntData; start: string; 
     );
 }
 
+// Weekly PM window is a planning container, not a seven-day physical isolation authorization.
+function PmWeeklyPlan({plan,people,onOpenWindow}:{plan:MntData;people:Record<string,string>;onOpenWindow:(id:string)=>void}){
+ const [dayFilter,setDayFilter]=useState(''),[view,setView]=useState<'scope'|'equipment'|'personnel'>('scope');
+ const days=Array.from({length:7},(_,i)=>{const d=new Date(plan.weekStart+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10);});
+ const zone=plan.timeZone||'UTC',activities:MntData[]=plan.activities||[];
+ const local=(value:string)=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(value)),p=(k:string)=>parts.find(x=>x.type===k)?.value||'';return {day:p('year')+'-'+p('month')+'-'+p('day'),minute:Number(p('hour'))*60+Number(p('minute'))};};
+ const segments=(a:MntData,day:string)=>{if(!a.start||!a.end)return null;const from=local(a.start),to=local(a.end);if(day<from.day||day>to.day)return null;const start=day===from.day?from.minute:0,end=day===to.day?to.minute:1440;return end>start?{start,end}:null;};
+ const daily=(day:string)=>activities.filter(a=>segments(a,day)||!a.start&&a.dueDate===day);
+ const fmt=(m:number)=>Math.floor(m/60)+' h '+Math.round(m%60)+' min';
+ const clock=(m:number)=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ const union=(ranges:{start:number;end:number}[])=>{let end=0,total=0;for(const r of [...ranges].sort((a,b)=>a.start-b.start)){total+=Math.max(0,r.end-Math.max(end,r.start));end=Math.max(end,r.end);}return total;};
+ const assigned=[...new Set(activities.flatMap(a=>(a.personnel||[]) as string[]))];
+ return <Card className='space-y-3'><div><h2 className='text-lg font-semibold'>{plan.title}</h2><p className='text-sm text-soft'>{plan.equipmentNumber} · {plan.equipmentName} · {plan.weekStart} – {plan.weekEnd} · {zone}</p><p className='text-xs text-soft'>{plan.workOrderIds.length} work orders · {activities.length} activity records · {activities.filter(a=>a.windowId).length} booked</p></div><div className='flex flex-wrap gap-2'>{plan.workOrderIds.map((id:string)=><Button key={id} variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+id)}>{id}</Button>)}</div><div className='grid grid-cols-3 gap-1'>{(['scope','equipment','personnel'] as const).map(v=><Button key={v} variant={view===v?'primary':'secondary'} onClick={()=>setView(v)}>{v==='scope'?'Daily scope':v==='equipment'?'Equipment loading':'Personnel loading'}</Button>)}</div>
+ <div className='grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1'>{days.map(day=><button key={day} type='button' onClick={()=>setDayFilter(old=>old===day?'':day)} className={'min-h-11 rounded-lg border border-line p-2 text-left text-xs '+(dayFilter===day?'bg-brand text-onbrand':'bg-page')}><b>{day.slice(5)}</b><p>{daily(day).length} activities</p><p>{fmt(union(daily(day).flatMap(a=>{const r=segments(a,day);return r?[r]:[]})))}</p></button>)}</div>
+ {view==='scope'?(dayFilter?days.filter(d=>d===dayFilter):days).map(day=><section key={day} className='border border-line rounded-xl p-3 space-y-2'><h3 className='font-semibold'>{day}</h3><div className='flex justify-between text-xs text-muted'>{[0,6,12,18,24].map(h=><span key={h}>{h}:00</span>)}</div>{daily(day).map(a=>{const r=segments(a,day);return <div key={a.id} className='border-t border-line pt-2 space-y-1'><div className='flex flex-wrap justify-between gap-1 text-sm'><button className='min-h-11 underline text-left' onClick={()=>navigate('organization_admin/work_orders/'+a.woCode)}>{a.woCode} · {a.activity}</button><span>{fmt(a.durationMinutes)} · {a.status.replaceAll('_',' ')}</span></div><p className='text-xs text-soft'>{a.personnel.map((id:string)=>people[id]||id).join(', ')||'Personnel not allocated'}{a.warnings?.length?' · '+a.warnings.join('; '):''}</p>{r?<button type='button' className='relative block min-h-11 w-full rounded bg-page' title={'Open execution window · '+clock(r.start)+'–'+clock(r.end)} onClick={()=>onOpenWindow(a.windowId)}><span className='absolute top-3 h-5 rounded bg-brand' style={{left:r.start/14.4+'%',width:(r.end-r.start)/14.4+'%'}}/></button>:<p className='text-xs text-amber-600'>Not yet booked · no execution slot assigned</p>}</div>;})}{!daily(day).length&&<p className='text-xs text-muted'>No activities</p>}</section>):<div className='overflow-x-auto'><table className='w-full text-sm'><thead><tr><th className='text-left p-2'>{view==='equipment'?'Equipment':'Employee'}</th>{days.map(d=><th key={d} className='p-2 text-right'>{d.slice(5)}</th>)}<th className='p-2 text-right'>Total</th></tr></thead><tbody>{(view==='equipment'?[plan.equipmentName]:assigned).map(id=>{const loads=days.map(day=>{const list=daily(day).filter(a=>view==='equipment'||a.personnel.includes(id)).flatMap(a=>{const r=segments(a,day);return r?[r]:[]});return view==='equipment'?union(list):list.reduce((n,r)=>n+r.end-r.start,0);});return <tr key={id} className='border-t border-line'><td className='p-2'>{view==='equipment'?id:people[id]||id}</td>{loads.map((m,i)=><td key={i} className='p-2 text-right whitespace-nowrap'>{fmt(m)}</td>)}<td className='p-2 text-right whitespace-nowrap font-semibold'>{fmt(loads.reduce((n,m)=>n+m,0))}</td></tr>;})}</tbody></table><p className='text-xs text-soft'>Booked PM hours in this weekly scope only. Equipment loading counts overlapping intervals once; personnel loading sums assigned activity time. Unbooked work is excluded.</p></div>}
+ </Card>;
+}
+
 interface Draft {
     windowId?: string;
     title: string;
@@ -271,6 +289,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
         [closureForm,setClosureForm]=useState<MntData>({}),
         [report, setReport] = useState<MntData | null>(null);
     const [paperCode,setPaperCode]=useState('');
+    const [weeklyId,setWeeklyId]=useState('');
     useEffect(()=>{if(initialWindowId&&data){setSelected(data.windows.find((w:MntData)=>w.id===initialWindowId)||null);setDraft(null);setPaperCode('');}},[initialWindowId,data]);
     useEffect(()=>{setPaperCode('');},[selected?.id]);
     const request = useRef(0);
@@ -302,6 +321,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
     if (error || !data) return <Alert tone="error">{error || 'Maintenance windows unavailable.'}</Alert>;
     const orders: MntData[] = data.orders,
         windows: MntData[] = data.windows;
+    const weeklyPlans:MntData[]=data.pmWeeklyWindows||[],weekly=weeklyPlans.find(w=>w.id===weeklyId);
     const patch = (next: Partial<Draft>) => setDraft((old) => (old ? { ...old, ...(['equipmentId','date','startTime','durationHours','timeZone','workOrderIds','manualOffsets'].some(k=>k in next)?{pmConfirmedState:'',pmAvailabilityReason:''}:{}), ...next } : old));
     const available = (d: Draft) => orders.filter((o) => o.status === 'released' || (d.windowId && o.windowId === d.windowId && ['scheduled'].includes(o.status)));
     const equipmentOptions = (d: Draft) => {
@@ -440,7 +460,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                         </Button>
                     </div>
                 </Card>
-            ) : selected ? (
+            ) : weekly ? (<div className='space-y-3'><Button variant='secondary' onClick={()=>setWeeklyId('')}>Back to Maintenance Windows</Button><PmWeeklyPlan key={weekly.id} plan={weekly} people={data.pmWeeklyPeople||{}} onOpenWindow={id=>{const child=windows.find(w=>w.id===id);if(child){setWeeklyId('');setSelected(child);}}}/></div>) : selected ? (
                 <div className="space-y-4">
                     <button className="min-h-11 text-sm underline" onClick={() => {setSelected(null);if(initialWindowId)navigate('organization_admin/maintenance_windows');}}>
                         ← All maintenance windows
@@ -519,6 +539,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                     </Card>
                 </div>
             ) : (
+                <div className='space-y-3'>{weeklyPlans.length>0&&<Card className='space-y-2'><h2 className='font-semibold'>Weekly preventive maintenance windows</h2>{[...weeklyPlans].sort((a,b)=>b.weekStart.localeCompare(a.weekStart)).map(w=><button key={w.id} type='button' onClick={()=>setWeeklyId(w.id)} className='block w-full rounded-xl border border-line p-3 text-left'><b>{w.title}</b><p className='text-xs text-soft'>{w.weekStart} – {w.weekEnd} · {w.workOrderIds.length} work orders · {w.activities.length} activities · {w.activities.filter((a:MntData)=>a.windowId).length} booked</p></button>)}</Card>}
                 <RichTable
                     id="mnt-windows"
                     title="Maintenance windows"
@@ -528,7 +549,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                     rowKey={(w) => w.id}
                     onRowClick={(w) => setSelected(w)}
                     empty="No maintenance windows yet. Confirm readiness on a work order, then schedule a window."
-                />
+                /></div>
             )}
             {dialog.startsWith('window_close_')&&<MntDialog title="Window safety sign-off & closure" onClose={()=>setDialog('')}>
                 <div className="space-y-3">

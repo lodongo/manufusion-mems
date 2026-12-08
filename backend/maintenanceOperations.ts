@@ -1264,7 +1264,7 @@ async function windowSave(ctx: OrgContext) {
         throw new HttpError(409, `The work needs ${Math.round(needed * 100) / 100} h but the window is ${durationHours} h. Lengthen the window or remove a work order.`);
     if(capacity.blockers.length)throw new HttpError(409,capacity.blockers.slice(0,8).join(' '));
     if (schedule.conflicts.length) throw new HttpError(409, schedule.conflicts.join(' '));
-    const overrideReason=str(b.capacityOverrideReason).trim().slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
+    const overrideReason=(str(b.capacityOverrideReason).trim()||(pmState?'PM planning confirmed; loading target warnings are advisory.':'' )).slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
     // Safety prerequisites to verify before physical work starts (isolation and permits).
     const steps: Obj[] = [],
         catalogue = await safetyCatalogue();
@@ -2618,8 +2618,26 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 taskWindows: object(w.data.taskWindows),
             });
         }
+        // Weekly PM scope exists at calling time; derive actual booking/loading from child execution windows.
+        const weeklyDocs=(await listDocs(root(ctx)+'/maintenance_pm_windows')).filter(w=>canAt(ctx,'MNT.view',texts(w.data.path),scope));
+        const personIds=new Set<string>();
+        const pmWeeklyWindows=weeklyDocs.map(w=>{
+            const orders=wos.filter(o=>o.data.source==='preventive_maintenance'&&o.data.pmWindowId===w.id&&texts(w.data.workOrderIds).includes(o.id));
+            const activities=orders.flatMap(o=>tasksOf(o).flatMap(t=>{
+                const taskId=str(t.id),occ=rows(o.data.pmOccurrences).filter(r=>(str(r.taskId)||str(r.id))===taskId);
+                const allocation=object(object(object(o.data.taskPlanning)[taskId]).allocation),verification=object(allocation.pmVerification),execution=object(object(o.data.taskExecution)[taskId]);
+                const windowId=str(object(o.data.taskWindows)[taskId])||str(execution.windowId),child=windows.find(x=>x.id===windowId&&!['cancelled','superseded','rejected'].includes(str(x.data.status))),slot=rows(object(child?.data.schedule).tasks).find(x=>x.woCode===o.id&&x.taskId===taskId);
+                const start=slot?Date.parse(str(child?.data.start))+Number(slot.start)*3600000:NaN,end=slot?Date.parse(str(child?.data.start))+Number(slot.finish)*3600000:NaN,booked=Number.isFinite(start)&&Number.isFinite(end)&&end>start;
+                const personnel=texts(allocation.personnel);personnel.forEach(id=>personIds.add(id));
+                const first=occ[0];if(!first)return [];
+                return [{id:o.id+'_'+taskId,woCode:o.id,taskId,activity:str(t.title)||str(t.description),dueDate:str(first.dueDate)||str(first.scheduledStart),durationMinutes:Math.round(Number(t.hours)*60),machineState:str(first.requiredMachineState),personnel,windowId:booked?windowId:'',start:booked?new Date(start).toISOString():'',end:booked?new Date(end).toISOString():'',status:str(execution.status)||(booked?'scheduled':pmPastUnassigned(o.data,taskId,str(w.data.timeZone)||'UTC')?'overdue':'awaiting_planning'),warnings:texts(verification.warnings)}];
+            }));
+            return {id:w.id,title:str(w.data.title),equipmentName:str(w.data.equipmentName),equipmentNumber:str(w.data.equipmentNumber),weekStart:str(w.data.weekStart),weekEnd:str(w.data.weekEnd),timeZone:str(w.data.timeZone)||'UTC',workOrderIds:orders.map(o=>o.id),activities};
+        });
+        const people=await Promise.all([...personIds].map(async id=>{const u=await getDoc('users/'+id);return [id,[str(u?.data.firstName),str(u?.data.lastName)].filter(Boolean).join(' ')||id];}));
         return {
             orders: items,
+            pmWeeklyWindows,pmWeeklyPeople:Object.fromEntries(people),
             testModeOverride: ctx.role==='org_super_admin' && ctx.testMode===true,
             windows: windows.map((w) => ({
                 id: w.id,
@@ -3179,7 +3197,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(action==='pm_adopt_proposal'){
                 if(b.pmPersonnelVerified!==true||b.competenciesConfirmed!==true||(task.toolboxSufficient===true&&b.toolsReady!==true))throw new HttpError(400,'Verify proposed team, skills and tool availability before adoption.');
                 if(v.verifiedAt&&b.revise!==true)throw new HttpError(409,'Personnel already verified; choose change allocation to revise.');
-                const result=await resourceAction({...ctx,body:{...b,personnel:texts(b.personnel),pmProposedStart:new Date(start).toISOString(),includeOutsideGroup:false,pmWarningsAcknowledged:false,note:requiredText(b.note,'Allocation evidence',10)}},wo,'allocate');
+                const result=await resourceAction({...ctx,body:{...b,personnel:texts(b.personnel),pmProposedStart:new Date(start).toISOString(),includeOutsideGroup:false,pmWarningsAcknowledged:true,note:requiredText(b.note,'Allocation evidence',10)}},wo,'allocate');
                 await syncOrderAfter(ctx,wo.id,action);return result;
             }
             if(!['released','scheduled','in_progress'].includes(str(wo.data.status))||str(v.start)!==new Date(start).toISOString()||str(v.end)!==new Date(end).toISOString())throw new HttpError(409,'Confirm full order readiness and verify the same personnel interval before booking.');
@@ -3193,7 +3211,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                     const verified=verifiedPlan(members),groupStart=Date.parse(verified.start),groupEnd=groupStart+verified.durationHours*3600000;
                     if(Number.isFinite(groupEnd)){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(groupStart)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
                     const body:Obj={action:'save_window',title:str(wo.data.pmWindowName)+' · '+day,equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:members.map(x=>({woCode:wo.id,taskId:x.taskId})),date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours:verified.durationHours,manualOffsets:verified.offsets,pmConfirmedState:verified.requiredState};
-                    const preview=await windowSave({...ctx,body:{...body,action:'preview_window'}});if('schedule' in preview&&preview.schedule&&!preview.schedule.conflicts.length&&!preview.capacityWarnings?.length&&Number(preview.neededHours)<=verified.durationHours+1e-6)groupBody=body;}
+                    const preview=await windowSave({...ctx,body:{...body,action:'preview_window'}});if('schedule' in preview&&preview.schedule&&!preview.schedule.conflicts.length&&Number(preview.neededHours)<=verified.durationHours+1e-6)groupBody=body;}
                 }catch(e){if(!(e instanceof HttpError)&&!(e instanceof Error))throw e;/* combined preview failed: validate the individual interval normally */}
                 if(groupBody)return windowSave({...ctx,body:groupBody});
             }
