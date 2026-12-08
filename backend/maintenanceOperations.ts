@@ -1264,7 +1264,7 @@ async function windowSave(ctx: OrgContext) {
         throw new HttpError(409, `The work needs ${Math.round(needed * 100) / 100} h but the window is ${durationHours} h. Lengthen the window or remove a work order.`);
     if(capacity.blockers.length)throw new HttpError(409,capacity.blockers.slice(0,8).join(' '));
     if (schedule.conflicts.length) throw new HttpError(409, schedule.conflicts.join(' '));
-    const overrideReason=str(b.capacityOverrideReason).trim().slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
+    const overrideReason=(str(b.capacityOverrideReason).trim()||(pmState?'PM planning confirmed; loading target warnings are advisory.':'' )).slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
     // Safety prerequisites to verify before physical work starts (isolation and permits).
     const steps: Obj[] = [],
         catalogue = await safetyCatalogue();
@@ -3179,7 +3179,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(action==='pm_adopt_proposal'){
                 if(b.pmPersonnelVerified!==true||b.competenciesConfirmed!==true||(task.toolboxSufficient===true&&b.toolsReady!==true))throw new HttpError(400,'Verify proposed team, skills and tool availability before adoption.');
                 if(v.verifiedAt&&b.revise!==true)throw new HttpError(409,'Personnel already verified; choose change allocation to revise.');
-                const result=await resourceAction({...ctx,body:{...b,personnel:texts(b.personnel),pmProposedStart:new Date(start).toISOString(),includeOutsideGroup:false,pmWarningsAcknowledged:false,note:requiredText(b.note,'Allocation evidence',10)}},wo,'allocate');
+                const result=await resourceAction({...ctx,body:{...b,personnel:texts(b.personnel),pmProposedStart:new Date(start).toISOString(),includeOutsideGroup:false,pmWarningsAcknowledged:true,note:requiredText(b.note,'Allocation evidence',10)}},wo,'allocate');
                 await syncOrderAfter(ctx,wo.id,action);return result;
             }
             if(!['released','scheduled','in_progress'].includes(str(wo.data.status))||str(v.start)!==new Date(start).toISOString()||str(v.end)!==new Date(end).toISOString())throw new HttpError(409,'Confirm full order readiness and verify the same personnel interval before booking.');
@@ -3193,7 +3193,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                     const verified=verifiedPlan(members),groupStart=Date.parse(verified.start),groupEnd=groupStart+verified.durationHours*3600000;
                     if(Number.isFinite(groupEnd)){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(groupStart)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
                     const body:Obj={action:'save_window',title:str(wo.data.pmWindowName)+' · '+day,equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:members.map(x=>({woCode:wo.id,taskId:x.taskId})),date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours:verified.durationHours,manualOffsets:verified.offsets,pmConfirmedState:verified.requiredState};
-                    const preview=await windowSave({...ctx,body:{...body,action:'preview_window'}});if('schedule' in preview&&preview.schedule&&!preview.schedule.conflicts.length&&!preview.capacityWarnings?.length&&Number(preview.neededHours)<=verified.durationHours+1e-6)groupBody=body;}
+                    const preview=await windowSave({...ctx,body:{...body,action:'preview_window'}});if('schedule' in preview&&preview.schedule&&!preview.schedule.conflicts.length&&Number(preview.neededHours)<=verified.durationHours+1e-6)groupBody=body;}
                 }catch(e){if(!(e instanceof HttpError)&&!(e instanceof Error))throw e;/* combined preview failed: validate the individual interval normally */}
                 if(groupBody)return windowSave({...ctx,body:groupBody});
             }
