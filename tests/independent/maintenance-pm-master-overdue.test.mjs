@@ -21,5 +21,5 @@ test('overdue unissued task closure preserves missed history and guards real wor
  assert.doesNotMatch(ui,/Close overdue · Not printed \/ Not executed/);
  assert.match(ui,/remain open and overdue/);
  assert.doesNotMatch(ui,/ops\('pm_close_overdue_unissued'/);
- assert.match(api,/const activeTargets=targets.map/);
+ assert.match(api,/activeTargets=targets\.map\(\(\{wo,tasks\}\)=>\(\{wo,tasks:tasks\.filter\(t=>pmNeedsPlanning\(wo\.data,str\(t\.id\),pmStoredZone\(wo\.data\),planningNow\)\)/);
 });
