@@ -15,7 +15,7 @@ import {normalizeObservation,observationReplay} from './maintenancePmObservation
 import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted,missedSiblingAllowsPlanning} from './maintenancePmTaskOutcome';
 import {verifyMachineState,validateMachineException,pmFinishTiming} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
-import {selectionWarnings,rolesCovered,pmPositionAllowed,pmTitlesForDiscipline,skillMatch} from './maintenancePmPersonnelCore';
+import {selectionWarnings,rolesCovered,pmAllocationFindings,pmPositionAllowed,pmTitlesForDiscipline,skillMatch} from './maintenancePmPersonnelCore';
 import {capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
 import {levelResources} from './maintenanceResourceLeveling';
 import {getMaintenanceCycle,validateCycleDates,localDate,validateStartDateMove,startDateMoves} from './maintenanceCycle';
@@ -733,7 +733,9 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             if(current.status==='pending')throw new HttpError(409,'Resolve the pending cost approval before changing overhead resources.');
         }
         const requiredPersons=directPersons+overheadRoles.reduce((n,r)=>n+r.persons,0);
-        if(ids.length<requiredPersons)throw new HttpError(400,'Personnel: '+ids.length+' selected of '+requiredPersons+' required ('+directPersons+' direct, '+(requiredPersons-directPersons)+' overhead). Add '+(requiredPersons-ids.length)+' more distinct employee(s), or remove unnecessary overhead roles.');
+        // A PM team identical to the planner's saved named assignment is authoritative (role slots validated on save).
+        const pmNamed=texts(object(object(wo.data.pmNamedAssignments)[str(task.id)]).personnel),pmNamedTeam=wo.data.source==='preventive_maintenance'&&pmNamed.length>0&&JSON.stringify([...pmNamed].sort())===JSON.stringify([...ids].sort());
+        if(ids.length<requiredPersons&&!(pmNamedTeam&&ids.length>=directPersons))throw new HttpError(400,'Personnel: '+ids.length+' selected of '+requiredPersons+' required ('+directPersons+' direct, '+(requiredPersons-directPersons)+' overhead). Add '+(requiredPersons-ids.length)+' more distinct employee(s), or remove unnecessary overhead roles.');
         if(ids.length>50)throw new HttpError(400,'Select no more than 50 distinct employees.');
         const pool = await workGroupResourcePool(ctx.orgId, wo);
         const outside = requireOutsideGroupOptIn(ids, pool.people, b.includeOutsideGroup);
@@ -744,20 +746,21 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             const start=Date.parse(str(b.pmProposedStart)),hours=Number(task.hours),end=start+hours*3600000;
             if(!Number.isFinite(start)||!Number.isFinite(end)||hours<=0||hours>72)throw new HttpError(400,'Verify the selected personnel against a proposed activity interval before saving.');
             const recommendation=await personnelRecommendations(ctx,wo,task,start,end,b.includeOutsideGroup===true);
-            const verification=selectionWarnings(ids,recommendation.people,hours);
             const directRoles=new Map<string,number>();for(const r of (Array.isArray(task.subtaskRoles)?rows(task.subtaskRoles.flat()):rows(task.internalRoleRequirements))){const code=str(r.roleCode);if(code)directRoles.set(code,Math.max(directRoles.get(code)||0,Number(r.persons)||0));}for(const r of overheadRoles)directRoles.set(r.roleCode,(directRoles.get(r.roleCode)||0)+r.persons);
-            if(!rolesCovered(recommendation.people.filter(p=>ids.includes(p.id)),[...directRoles].map(([code,count])=>({code,count}))))throw new HttpError(409,'The selected team does not cover each assessed role with distinct qualified employees.');
+            // Planner-authoritative: availability, overlapping work, loading, skills and headcount findings are advisory and recorded; work-group identity stays strict.
+            const verification=pmAllocationFindings(ids,recommendation.people,{hours,requiredRoles:[...directRoles].map(([code,count])=>({code,count})),requiredSkills:recommendation.requiredSkills,requiredPeople:requiredPersons,namedTeam:pmNamedTeam});
             if(verification.blockers.length)throw new HttpError(409,verification.blockers.join('; '));
             if(b.pmPersonnelVerified!==true)throw new HttpError(400,'Verify the selected personnel before saving.');
             if(verification.warnings.length&&b.pmWarningsAcknowledged!==true)throw new HttpError(409,verification.warnings.join('; ')+' — acknowledge or choose another team.');
-            pmVerification={start:new Date(start).toISOString(),end:new Date(end).toISOString(),personnel:ids,policyVersion:recommendation.policy?.version||0,warnings:verification.warnings,verifiedBy:ctx.uid,verifiedAt:nowIso()};
+            pmVerification={start:new Date(start).toISOString(),end:new Date(end).toISOString(),personnel:ids,policyVersion:recommendation.policy?.version||0,warnings:verification.warnings,plannerAuthoritative:verification.warnings.length>0,namedTeam:pmNamedTeam,verifiedBy:ctx.uid,verifiedAt:nowIso()};
         }
         const coveredSkills = new Set<string>();
         for (const id of ids) {
             const employee = await getDoc(`users/${id}`);
             texts(employee?.data.skillCodes).forEach((code) => coveredSkills.add(code));
         }
-        if (texts(task.skillCodes).some((code) => !coveredSkills.has(code)))
+        // PM skill gaps are already recorded as advisory findings on the planner-confirmed allocation.
+        if (wo.data.source!=='preventive_maintenance'&&texts(task.skillCodes).some((code) => !coveredSkills.has(code)))
             throw new HttpError(409, 'Allocated employees do not collectively cover the task HRM competencies.');
         if ((typeof object(task.assessmentSetup).equipment!=='boolean'||task.toolboxSufficient===true)&&b.toolsReady!==true||b.competenciesConfirmed!==true)
             throw new HttpError(400, 'Confirm tool availability and personnel competencies.');
@@ -791,7 +794,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                 plannedByName: name(ctx),
             },
             'task.resources.allocated',
-            (pool.group?.code || 'No work group configured') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only'),
+            (pool.group?.code || 'No work group configured') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only')+(pmVerification&&texts(pmVerification.warnings).length?' · Planner-confirmed despite: '+texts(pmVerification.warnings).join('; ').slice(0,600):''),
         );
         return { ok: true };
     }
@@ -1248,13 +1251,14 @@ async function windowSave(ctx: OrgContext) {
     const equipmentWindows=(await listDocs(root(ctx)+'/maintenance_windows')).filter(d=>d.data.model===EQUIPMENT_WINDOW&&d.data.equipmentId===equipmentId).map(d=>({id:d.id,start:str(d.data.start),end:str(d.data.end),status:str(d.data.status)}));
     const conflictingWindow=overlappingEquipmentWindow(Date.parse(start),Date.parse(end),equipmentWindows,existing?.id||'');
     if(conflictingWindow&&(pmState||wos.some(w=>w.data.source==='preventive_maintenance')))throw new HttpError(409,'Equipment already booked in '+conflictingWindow.id+'. Select a non-overlapping execution interval.');
-    const constraints=await windowTeamAvailability(ctx,start,durationHours,selected.map(t=>({...t,path:recordPath(wos.find(w=>w.id===t.woCode)!)})) as unknown as Obj[],existing?.id||'');
+    // PM windows follow the planner-confirmed occurrence intervals and named teams; personnel availability is advisory there.
+    const constraints=pmState?new Map<string,{start:number;end:number}[]>():await windowTeamAvailability(ctx,start,durationHours,selected.map(t=>({...t,path:recordPath(wos.find(w=>w.id===t.woCode)!)})) as unknown as Obj[],existing?.id||'');
     const levelled=levelResources(selected,durationHours,constraints),schedule=levelled.schedule;
     selected.splice(0,selected.length,...levelled.tasks);
     const needed = Math.max(...schedule.tasks.map((t) => t.finish));
     const cycle=await getMaintenanceCycle(ctx);
     for(const t of schedule.tasks){const w=wos.find(x=>x.id===t.woCode);if(!w||!w.data.cycleAdmission)continue;const zone=str(object(w.data.currentCycleAdmission).timeZone)||str(object(w.data.cycleAdmission).timeZone)||cycle.timeZone,a=localDate(new Date(Date.parse(start)+t.start*3600000),zone),z=localDate(new Date(Date.parse(start)+t.finish*3600000-1),zone);if(a<str(w.data.scheduledStart)||z>str(w.data.scheduledEnd))throw new HttpError(409,w.id+': the task falls outside the Work Order start/end dates. Change and reconfirm the plan before scheduling.');}
-    const capacity=await capacityForWindow(ctx,start,schedule.tasks.map(t=>({...t,path:texts(wos.find(w=>w.id===t.woCode)?.data.path)})) as unknown as Obj[],existing?.id||'');
+    const capacity=await capacityForWindow(ctx,start,schedule.tasks.map(t=>({...t,path:texts(wos.find(w=>w.id===t.woCode)?.data.path)})) as unknown as Obj[],existing?.id||'',!!pmState);
     const pmProblems=pmSlotProblems(pmTasks,schedule.tasks.map(t=>({id:t.id,start:Date.parse(start)+t.start*3600000,end:Date.parse(start)+t.finish*3600000})));
     if (b.action === 'preview_window') return { schedule:{...schedule,conflicts:[...schedule.conflicts,...capacity.blockers,...pmProblems]}, neededHours: needed, start, end,capacityWarnings:capacity.warnings,pmRequiredState:pmState };
     if(pmProblems.length)throw new HttpError(409,pmProblems.slice(0,8).join(' '));
@@ -1264,7 +1268,7 @@ async function windowSave(ctx: OrgContext) {
         throw new HttpError(409, `The work needs ${Math.round(needed * 100) / 100} h but the window is ${durationHours} h. Lengthen the window or remove a work order.`);
     if(capacity.blockers.length)throw new HttpError(409,capacity.blockers.slice(0,8).join(' '));
     if (schedule.conflicts.length) throw new HttpError(409, schedule.conflicts.join(' '));
-    const overrideReason=(str(b.capacityOverrideReason).trim()||(pmState?'PM planning confirmed; loading target warnings are advisory.':'' )).slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
+    const overrideReason=(str(b.capacityOverrideReason).trim()||(pmState?'PM planner allocation confirmed; availability, overlap and loading findings are advisory.':'' )).slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
     // Safety prerequisites to verify before physical work starts (isolation and permits).
     const steps: Obj[] = [],
         catalogue = await safetyCatalogue();
@@ -3093,8 +3097,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
             const roleReason=roles.length?'':roleContexts.find(c=>c.reason)?.reason||'No common eligible job role covers all linked occurrences.';
             const peopleCache=new Map<string,Promise<{id:string;name:string;roles:string[]}[]>>();
             const peopleFor=async(wo:Doc)=>{const group=groupAt(ctx.workGroupPolicy,recordPath(wo)),allowed=roleContexts.find(c=>c.id===wo.id)?.roles||[],key=JSON.stringify([group?.id||wo.id,allowed.map(r=>r.code)]);const cached=peopleCache.get(key);if(cached)return cached;const pending=workGroupResourcePool(ctx.orgId,wo).then(pool=>pool.people.filter(p=>p.inWorkGroup).map(p=>({id:p.id,name:p.name,roles:allowed.filter(r=>(pmPolicy.standardTitles||[]).some(title=>p.genericTitles.includes(title)&&(group?.members[title]||[]).some(m=>m.uid===p.id&&m.positionCode===r.code)&&(ctx.workGroupPolicy?.config.roleAlignment[title]||[]).includes(r.code))).map(r=>r.code)})).filter(p=>p.roles.length));peopleCache.set(key,pending);return pending;};
-            const eligibility:Record<string,{id:string;roles:string[];match:number;operator:boolean}[]>={};
-            if(action!=='pm_common_plan_save'){const {timeZone}=await getMaintenanceCycle(ctx),capacity=await capacityContext(ctx,week);for(const {wo,tasks} of activeTargets){const people=await peopleFor(wo);for(const task of tasks){const tid=str(task.id),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===tid&&x.scheduleId===scheduleId);if(!o)continue;const exact=str(o.dueAt)?Date.parse(str(o.dueAt)):undefined,from=exact!==undefined&&Number.isFinite(exact)?localDate(new Date(exact),timeZone):str(o.scheduledStart),through=exact!==undefined&&Number.isFinite(exact)?localDate(new Date(exact+Number(task.hours)*3600000-1),timeZone):str(o.scheduledEnd),discipline=str(task.disciplineCode)||str(wo.data.disciplineCode),group=groupAt(ctx.workGroupPolicy,recordPath(wo));eligibility[wo.id+'_'+tid]=people.filter(p=>pmRotaAllows(capacity.adjustments,p.id,from,through,timeZone,exact,Number(task.hours))&&!capacity.approvedLeave.some(l=>l.uid===p.id&&(exact!==undefined?l.start<=through&&l.end>=from:l.start<=from&&l.end>=through))).map(p=>({id:p.id,match:skillMatch(texts(task.skillCodes),capacity.artisans.find(a=>a.id===p.id)?.skills||[]).match,operator:(group?.members.Operator||[]).some(m=>m.uid===p.id&&(ctx.workGroupPolicy?.config.roleAlignment.Operator||[]).includes(m.positionCode)),roles:p.roles.filter(code=>pmPositionAllowed(pmPolicy,code,discipline)&&pmTitlesForDiscipline(pmPolicy,discipline).some(title=>(group?.members[title]||[]).some(m=>m.uid===p.id&&m.positionCode===code)&&(ctx.workGroupPolicy?.config.roleAlignment[title]||[]).includes(code)))})).filter(p=>p.roles.length);}}}
+            const eligibility:Record<string,{id:string;roles:string[];match:number;operator:boolean;advisory:string[]}[]>={};
+            if(action!=='pm_common_plan_save'){const {timeZone}=await getMaintenanceCycle(ctx),capacity=await capacityContext(ctx,week);for(const {wo,tasks} of activeTargets){const people=await peopleFor(wo);for(const task of tasks){const tid=str(task.id),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===tid&&x.scheduleId===scheduleId);if(!o)continue;const exact=str(o.dueAt)?Date.parse(str(o.dueAt)):undefined,from=exact!==undefined&&Number.isFinite(exact)?localDate(new Date(exact),timeZone):str(o.scheduledStart),through=exact!==undefined&&Number.isFinite(exact)?localDate(new Date(exact+Number(task.hours)*3600000-1),timeZone):str(o.scheduledEnd),discipline=str(task.disciplineCode)||str(wo.data.disciplineCode),group=groupAt(ctx.workGroupPolicy,recordPath(wo));eligibility[wo.id+'_'+tid]=people.map(p=>({p,advisory:[...(pmRotaAllows(capacity.adjustments,p.id,from,through,timeZone,exact,Number(task.hours))?[]:['off duty on the published rota']),...(capacity.approvedLeave.some(l=>l.uid===p.id&&(exact!==undefined?l.start<=through&&l.end>=from:l.start<=from&&l.end>=through))?['approved leave']:[])]})).map(({p,advisory})=>({id:p.id,advisory,match:skillMatch(texts(task.skillCodes),capacity.artisans.find(a=>a.id===p.id)?.skills||[]).match,operator:(group?.members.Operator||[]).some(m=>m.uid===p.id&&(ctx.workGroupPolicy?.config.roleAlignment.Operator||[]).includes(m.positionCode)),roles:p.roles.filter(code=>pmPositionAllowed(pmPolicy,code,discipline)&&pmTitlesForDiscipline(pmPolicy,discipline).some(title=>(group?.members[title]||[]).some(m=>m.uid===p.id&&m.positionCode===code)&&(ctx.workGroupPolicy?.config.roleAlignment[title]||[]).includes(code)))})).filter(p=>p.roles.length);}}}
             const defaultTask=activeTargets[0]?.tasks[0]||baseTask;
             const defaultResourceShape=(t:Obj)=>({roles:rows(t.internalRoleRequirements).map(r=>({roleCode:str(r.roleCode),persons:Number(r.persons)})),spares:rows(t.spares),services:rows(t.services),tools:rows(t.toolRequirements),toolboxSufficient:typeof t.toolboxSufficient==='boolean'?t.toolboxSufficient:!rows(t.toolRequirements).some(r=>r.kind==='Tools'),persons:Number(t.persons)||1});
             const defaults=defaultResourceShape(defaultTask),defaultsConsistent=activeTargets.every(({tasks})=>tasks.every(t=>hash(defaultResourceShape(t))===hash(defaults)));
@@ -3113,11 +3117,11 @@ export async function maintenanceOperations(ctx: OrgContext) {
             if(action==='pm_named_assignments_save'){
                 if(!activeTargets.length)return {ok:true,saved:0};
                 if(!same)throw new HttpError(409,'Save the common resource plan first.');
-                const submitted=object(b.namedAssignments),writes:Write[]=[];let saved=0;
+                const submitted=object(b.namedAssignments),writes:Write[]=[],flagged:string[]=[];let saved=0;
                 for(const {wo,tasks} of activeTargets){const pool=new Set((await workGroupResourcePool(ctx.orgId,wo)).people.filter(p=>p.inWorkGroup).map(p=>p.id)),next={...object(wo.data.pmNamedAssignments)};let changed=false;
-                    for(const task of tasks){const tid=str(task.id),key=wo.id+'_'+tid,e=object(object(wo.data.taskExecution)[tid]);if(e.startedAt||e.status||str(object(wo.data.taskWindows)[tid]))continue;const ids=texts(submitted[key]),eligible=eligibility[key]||[],slots=rows(task.internalRoleRequirements).flatMap(r=>Array.from({length:Number(r.persons)||0},()=>str(r.roleCode)));if(ids.length!==Number(task.persons)||ids.length!==slots.length||new Set(ids).size!==ids.length||ids.some((id,i)=>!pool.has(id)||!eligible.some(p=>p.id===id&&p.roles.includes(slots[i]))))throw new HttpError(400,'Choose distinct employees with configured PM roles who are available on each occurrence date or shift.');next[tid]={personnel:ids,at:nowIso(),by:ctx.uid,commonPlanHash:str(object(task.pmCommonResourcePlan).hash)};changed=true;saved++;}
+                    for(const task of tasks){const tid=str(task.id),key=wo.id+'_'+tid,e=object(object(wo.data.taskExecution)[tid]);if(e.startedAt||e.status||str(object(wo.data.taskWindows)[tid]))continue;const ids=texts(submitted[key]),eligible=eligibility[key]||[],slots=rows(task.internalRoleRequirements).flatMap(r=>Array.from({length:Number(r.persons)||0},()=>str(r.roleCode)));if(ids.length!==Number(task.persons)||ids.length!==slots.length||new Set(ids).size!==ids.length||ids.some((id,i)=>!pool.has(id)||!eligible.some(p=>p.id===id&&p.roles.includes(slots[i]))))throw new HttpError(400,'Choose distinct work-group employees holding the configured PM role for each slot.');const advisories=ids.flatMap(id=>{const e=eligible.find(p=>p.id===id);return e?.advisory?.length?[id+': '+e.advisory.join(', ')]:[];});if(advisories.length)flagged.push(...advisories.map(a=>wo.id+'/'+tid+' '+a));next[tid]={personnel:ids,at:nowIso(),by:ctx.uid,commonPlanHash:str(object(task.pmCommonResourcePlan).hash),...(advisories.length?{plannerConfirmedDespite:advisories}:{})};changed=true;saved++;}
                     if(changed){const patch:Obj={pmNamedAssignments:next,updatedAt:nowIso(),history:history(ctx,wo.data,'pm.named_assignments_saved',scheduleId)};writes.push({path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime});}}
-                if(writes.length){await commit(writes);await event(ctx,'pm.named_assignments_saved',baseWo.id,scheduleId+' · '+saved+' task records');}return {ok:true,saved};
+                if(writes.length){await commit(writes);await event(ctx,'pm.named_assignments_saved',baseWo.id,scheduleId+' · '+saved+' task records'+(flagged.length?' · planner-confirmed despite: '+flagged.join('; ').slice(0,800):''));}return {ok:true,saved,advisories:flagged};
             }
             if(!activeTargets.length)return {ok:true,saved:0};
             if(!editable)throw new HttpError(409,'Common resource requirements are locked after readiness release, scheduling or execution.');

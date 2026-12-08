@@ -18,6 +18,30 @@ export function selectionWarnings(ids:string[],people:{id:string;roleEligible:bo
  return {warnings,blockers};
 }
 
+type FindingPerson={id:string;name:string;roleEligible:boolean;available:boolean|null;conflict:boolean;remainingTargetHours:number|null;missing?:string[];positions:string[]};
+/**
+ * Planner-authoritative PM allocation (product owner decision, 8 Dec 2026): once the planner names the team,
+ * availability (working hours, rota, approved leave), overlapping work, loading targets, skills and headcount
+ * above the direct requirement are advisory findings, recorded with the allocation and the window.
+ * Identity stays strict: every person must be in the work group personnel pool. Role fit is strict unless the
+ * team is exactly the saved named assignment, whose role slots were already validated when it was saved.
+ */
+export function pmAllocationFindings(ids:string[],people:FindingPerson[],o:{hours:number;requiredRoles:RoleCount[];requiredSkills:string[];requiredPeople:number;namedTeam:boolean}){
+ const blockers:string[]=[],warnings:string[]=[],team:FindingPerson[]=[];
+ if(!ids.length)blockers.push('Name the PM team before planning.');
+ if(new Set(ids).size!==ids.length)blockers.push('Each named employee may fill only one slot.');
+ for(const id of [...new Set(ids)]){const p=people.find(x=>x.id===id);if(!p){blockers.push(id+': not in the work group personnel pool');continue;}team.push(p);
+  if(!p.roleEligible)(o.namedTeam?warnings:blockers).push(p.name+': '+(o.namedTeam?'PM role eligibility not confirmed for this interval':'role not eligible for PM execution'));
+  if(p.available!==true)warnings.push(p.name+': '+(p.available===false?'not confirmed available in this interval (working hours, rota or approved leave)':'working hours not verified'));
+  if(p.conflict)warnings.push(p.name+': overlapping scheduled work');
+  if(p.remainingTargetHours!==null&&p.remainingTargetHours+1e-6<o.hours)warnings.push(p.name+': exceeds configured loading target');
+ }
+ if(team.length===new Set(ids).size&&!rolesCovered(team,o.requiredRoles))(o.namedTeam?warnings:blockers).push(o.namedTeam?'Required roles not confirmed for every slot':'The selected team does not cover each assessed role with distinct qualified employees.');
+ const gaps=o.requiredSkills.filter(k=>!team.some(p=>!(p.missing||[]).includes(k)));if(gaps.length)warnings.push('Required skills not covered: '+gaps.join(', '));
+ if(ids.length<o.requiredPeople)warnings.push('Team of '+ids.length+' is below the planned headcount of '+o.requiredPeople);
+ return {blockers:[...new Set(blockers)],warnings:[...new Set(warnings)]};
+}
+
 export type PersonBooking={uid:string;start:number;end:number;woCode:string;taskId:string;final:boolean;windowId:string};
 export function unwindowedPmBookings(orders:{id:string;data:Record<string,unknown>}[],bookings:PersonBooking[]):PersonBooking[]{
  const object=(v:unknown):Record<string,unknown>=>v&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:{};
