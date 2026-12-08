@@ -1,8 +1,9 @@
 import MntSelect from './MntSelect';
 import MntPmPaperPrint from './MntPmPaperPrint';
-import {MaintenanceResponsibility,workGroupText,responsibleText} from './mntShared';
+import {workGroupText,responsibleText} from './mntShared';
+import MntWindowWorkspace from './MntWindowWorkspace';
 import { useEffect, useRef, useState } from 'react';
-import { CalendarClock, Printer, ShieldCheck, Plus, ArrowLeft, RefreshCw, Download } from 'lucide-react';
+import { CalendarClock, Printer, Plus, ArrowLeft, RefreshCw } from 'lucide-react';
 import { Alert, Field } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Button, Card, Spinner, useLoad } from '../admin/kit';
@@ -237,24 +238,6 @@ function Gantt({ schedule, start, onMove }: { schedule: MntData; start: string; 
     );
 }
 
-// Weekly PM window is a planning container, not a seven-day physical isolation authorization.
-function PmWeeklyPlan({plan,people,onOpenWindow}:{plan:MntData;people:Record<string,string>;onOpenWindow:(id:string)=>void}){
- const [dayFilter,setDayFilter]=useState(''),[view,setView]=useState<'scope'|'equipment'|'personnel'>('scope');
- const days=Array.from({length:7},(_,i)=>{const d=new Date(plan.weekStart+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10);});
- const zone=plan.timeZone||'UTC',activities:MntData[]=plan.activities||[];
- const local=(value:string)=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(value)),p=(k:string)=>parts.find(x=>x.type===k)?.value||'';return {day:p('year')+'-'+p('month')+'-'+p('day'),minute:Number(p('hour'))*60+Number(p('minute'))};};
- const segments=(a:MntData,day:string)=>{if(!a.start||!a.end)return null;const from=local(a.start),to=local(a.end);if(day<from.day||day>to.day)return null;const start=day===from.day?from.minute:0,end=day===to.day?to.minute:1440;return end>start?{start,end}:null;};
- const daily=(day:string)=>activities.filter(a=>segments(a,day)||!a.start&&a.dueDate===day);
- const fmt=(m:number)=>Math.floor(m/60)+' h '+Math.round(m%60)+' min';
- const clock=(m:number)=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
- const union=(ranges:{start:number;end:number}[])=>{let end=0,total=0;for(const r of [...ranges].sort((a,b)=>a.start-b.start)){total+=Math.max(0,r.end-Math.max(end,r.start));end=Math.max(end,r.end);}return total;};
- const assigned=[...new Set(activities.flatMap(a=>(a.personnel||[]) as string[]))];
- return <Card className='space-y-3'><div><h2 className='text-lg font-semibold'>{plan.title}</h2><p className='text-sm text-soft'>{plan.equipmentNumber} · {plan.equipmentName} · {plan.weekStart} – {plan.weekEnd} · {zone}</p><p className='text-xs text-soft'>{plan.workOrderIds.length} work orders · {activities.length} activity records · {activities.filter(a=>a.windowId).length} booked</p></div><div className='flex flex-wrap gap-2'>{plan.workOrderIds.map((id:string)=><Button key={id} variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+id)}>{id}</Button>)}</div><div className='grid grid-cols-3 gap-1'>{(['scope','equipment','personnel'] as const).map(v=><Button key={v} variant={view===v?'primary':'secondary'} onClick={()=>setView(v)}>{v==='scope'?'Daily scope':v==='equipment'?'Equipment loading':'Personnel loading'}</Button>)}</div>
- <div className='grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1'>{days.map(day=><button key={day} type='button' onClick={()=>setDayFilter(old=>old===day?'':day)} className={'min-h-11 rounded-lg border border-line p-2 text-left text-xs '+(dayFilter===day?'bg-brand text-onbrand':'bg-page')}><b>{day.slice(5)}</b><p>{daily(day).length} activities</p><p>{fmt(union(daily(day).flatMap(a=>{const r=segments(a,day);return r?[r]:[]})))}</p></button>)}</div>
- {view==='scope'?(dayFilter?days.filter(d=>d===dayFilter):days).map(day=><section key={day} className='border border-line rounded-xl p-3 space-y-2'><h3 className='font-semibold'>{day}</h3><div className='flex justify-between text-xs text-muted'>{[0,6,12,18,24].map(h=><span key={h}>{h}:00</span>)}</div>{daily(day).map(a=>{const r=segments(a,day);return <div key={a.id} className='border-t border-line pt-2 space-y-1'><div className='flex flex-wrap justify-between gap-1 text-sm'><button className='min-h-11 underline text-left' onClick={()=>navigate('organization_admin/work_orders/'+a.woCode)}>{a.woCode} · {a.activity}</button><span>{fmt(a.durationMinutes)} · {a.status.replaceAll('_',' ')}</span></div><p className='text-xs text-soft'>{a.personnel.map((id:string)=>people[id]||id).join(', ')||'Personnel not allocated'}{a.warnings?.length?' · '+a.warnings.join('; '):''}</p>{r?<button type='button' className='relative block min-h-11 w-full rounded bg-page' title={'Open execution window · '+clock(r.start)+'–'+clock(r.end)} onClick={()=>onOpenWindow(a.windowId)}><span className='absolute top-3 h-5 rounded bg-brand' style={{left:r.start/14.4+'%',width:(r.end-r.start)/14.4+'%'}}/></button>:<p className='text-xs text-amber-600'>Not yet booked · no execution slot assigned</p>}</div>;})}{!daily(day).length&&<p className='text-xs text-muted'>No activities</p>}</section>):<div className='overflow-x-auto'><table className='w-full text-sm'><thead><tr><th className='text-left p-2'>{view==='equipment'?'Equipment':'Employee'}</th>{days.map(d=><th key={d} className='p-2 text-right'>{d.slice(5)}</th>)}<th className='p-2 text-right'>Total</th></tr></thead><tbody>{(view==='equipment'?[plan.equipmentName]:assigned).map(id=>{const loads=days.map(day=>{const list=daily(day).filter(a=>view==='equipment'||a.personnel.includes(id)).flatMap(a=>{const r=segments(a,day);return r?[r]:[]});return view==='equipment'?union(list):list.reduce((n,r)=>n+r.end-r.start,0);});return <tr key={id} className='border-t border-line'><td className='p-2'>{view==='equipment'?id:people[id]||id}</td>{loads.map((m,i)=><td key={i} className='p-2 text-right whitespace-nowrap'>{fmt(m)}</td>)}<td className='p-2 text-right whitespace-nowrap font-semibold'>{fmt(loads.reduce((n,m)=>n+m,0))}</td></tr>;})}</tbody></table><p className='text-xs text-soft'>Booked PM hours in this weekly scope only. Equipment loading counts overlapping intervals once; personnel loading sums assigned activity time. Unbooked work is excluded.</p></div>}
- </Card>;
-}
-
 interface Draft {
     windowId?: string;
     title: string;
@@ -367,6 +350,54 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
         );
     };
     const needed = Number(preview?.neededHours || 0);
+    const dialogs = (
+        <>
+            {dialog.startsWith('window_close_')&&<MntDialog title="Window safety sign-off & closure" onClose={()=>setDialog('')}>
+                <div className="space-y-3">
+                    {dialog==='window_close_safety'&&<><div className="block text-sm"><MntSelect label="Incident / near-miss declaration" value={closureForm.declaration||''} onChange={e=>setClosureForm({...closureForm,declaration:e.target.value,noIncidentsConfirmed:false,clearanceConfirmed:false})}><option value="">Choose explicitly</option><option value="none">No incidents or near misses</option><option value="reported">All incidents / near misses reported and cleared</option></MntSelect></div>
+                    {closureForm.declaration&&<label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={closureForm.declaration==='none'?!!closureForm.noIncidentsConfirmed:!!closureForm.clearanceConfirmed} onChange={e=>setClosureForm({...closureForm,[closureForm.declaration==='none'?'noIncidentsConfirmed':'clearanceConfirmed']:e.target.checked})}/>I confirm the window incident declaration.</label>}</>}
+                    <MntField label="Safety notes (optional)" value={closureForm.note} multiline onChange={v=>setClosureForm({...closureForm,note:v})}/>
+                    <Button testOverride={!!data?.testModeOverride} busy={busy} onClick={()=>action(dialog,closureForm)}>Confirm</Button>
+                    {failure&&<MntGateHint message={failure}/>}
+                </div>
+            </MntDialog>}
+            {dialog && !dialog.startsWith('window_close_') && (
+                <MntDialog title="Record safety verification" onClose={() => setDialog('')}>
+                    <div className="space-y-4">
+                        <MntField label="Evidence (what was checked, by whom)" value={note} multiline onChange={setNote} />
+                        <Button testOverride={!!data?.testModeOverride} busy={busy} disabled={note.trim().length < 5} onClick={() => action('safety_prerequisite', { note, stepId: dialog.split(':')[1] })}>
+                            Confirm
+                        </Button>
+                        {failure && <MntGateHint message={failure} />}
+                    </div>
+                </MntDialog>
+            )}
+            {report && <RiskReport report={report} onClose={() => setReport(null)} />}
+        </>
+    );
+    const open = !draft ? weekly || selected : null;
+    if (open) return (
+        <>
+            <MntWindowWorkspace
+                key={(weekly ? 'weekly:' : 'window:') + open.id}
+                kind={weekly ? 'weekly' : 'execution'}
+                record={open}
+                windows={windows}
+                testModeOverride={!!data?.testModeOverride}
+                failure={failure}
+                onBack={() => { if (weekly) setWeeklyId(''); else { setSelected(null); if (initialWindowId) navigate('organization_admin/maintenance_windows'); } }}
+                onChanged={async () => { reload(); if (selected) { const fresh = await mntApi({ action: 'workspace' }); setSelected(fresh.windows.find((w: MntData) => w.id === selected.id) || null); } }}
+                onEditWindow={selected ? () => edit(selected) : undefined}
+                onReport={selected ? () => action('window_report') : undefined}
+                onSafety={(stepId) => setDialog('safety_prerequisite:' + stepId)}
+                onCloseWindow={() => { setClosureForm({}); setDialog('window_close_safety'); }}
+                onPaper={setPaperCode}
+                onOpenWindow={(id) => { const child = windows.find((w) => w.id === id); if (child) { setWeeklyId(''); setSelected(child); } }}
+                paper={selected && paperCode ? <MntPmPaperPrint key={selected.id + ':' + paperCode} code={paperCode} windowId={selected.id} onClose={() => setPaperCode('')} /> : null}
+            />
+            {dialogs}
+        </>
+    );
     return (
         <div className="space-y-4 text-ink">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -460,85 +491,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                         </Button>
                     </div>
                 </Card>
-            ) : weekly ? (<div className='space-y-3'><Button variant='secondary' onClick={()=>setWeeklyId('')}>Back to Maintenance Windows</Button><PmWeeklyPlan key={weekly.id} plan={weekly} people={data.pmWeeklyPeople||{}} onOpenWindow={id=>{const child=windows.find(w=>w.id===id);if(child){setWeeklyId('');setSelected(child);}}}/></div>) : selected ? (
-                <div className="space-y-4">
-                    <button className="min-h-11 text-sm underline" onClick={() => {setSelected(null);if(initialWindowId)navigate('organization_admin/maintenance_windows');}}>
-                        ← All maintenance windows
-                    </button>
-                    <Card className="space-y-3">
-                        <div>
-                            <p className="font-mono text-xs text-muted">
-                                {selected.id} · Revision {selected.revision}
-                            </p>
-                            <h2 className="text-xl font-semibold">{selected.title}</h2>
-                            <p className="mt-1 text-sm text-soft">
-                                {selected.equipmentCode ? `${selected.equipmentCode} · ${selected.equipmentName}` : selected.lineName} · {new Date(selected.start).toLocaleString()} → {new Date(selected.end).toLocaleString()}
-                                {selected.durationHours ? ` · ${selected.durationHours} h` : ''} · {selected.timeZone}
-                            </p>
-                            <p className="mt-1 text-sm capitalize">
-                                {statusLabel(selected)} · {selected.progress || 0}% of tasks completed · planned by {selected.plannedByName}
-                            </p>
-                        </div>
-                        <MaintenanceResponsibility record={selected}/>
-                         {selected.model !== 'equipment_v2' && ['draft', 'awaiting_approval'].includes(selected.status) && (
-                            <Alert tone="info">This older production-line window was never authorized. Create an equipment window for its work orders; this one is then replaced.</Alert>
-                        )}
-                        <Gantt schedule={selected.liveSchedule || selected.schedule} start={selected.start} />
-                        <div className="flex flex-wrap gap-2">
-                            {selected.model === 'equipment_v2' && ['scheduled', 'draft'].includes(selected.status) && (
-                                <Button testOverride={!!data?.testModeOverride} variant="secondary" onClick={() => edit(selected)}>
-                                    Change window
-                                </Button>
-                            )}
-                            <Button variant="secondary" onClick={() => action('window_report')}>
-                                <Printer size={16} />
-                                Print consolidated risk assessment
-                            </Button>
-                        </div>
-                    </Card>
-                    <Card className="space-y-3">
-                        <h2 className="flex items-center gap-2 font-semibold">
-                            <ShieldCheck size={18} />
-                            Safety prerequisites before work starts
-                        </h2>
-                        {(selected.safetySteps || []).map((s: MntData) => (
-                            <div key={s.id} className="space-y-2 rounded-xl border border-line p-3">
-                                <p className="whitespace-pre-wrap text-sm">{s.instruction}</p>
-                                <p className="text-xs text-soft">{s.completedAt ? 'Verified ' + new Date(s.completedAt).toLocaleString() : 'To verify'}</p>
-                                {!s.completedAt && ['authorized', 'scheduled', 'in_progress'].includes(selected.status) && (
-                                    <Button testOverride={!!data?.testModeOverride} variant="secondary" onClick={() => setDialog('safety_prerequisite:' + s.id)}>
-                                        Record verification
-                                    </Button>
-                                )}
-                            </div>
-                        ))}
-                        {!selected.safetySteps?.length && <p className="text-sm text-soft">No isolation or permit prerequisites were identified for this window.</p>}
-                    </Card>
-                    {selected.closureSummary?.eligible&&<Card className="space-y-3">
-                        <h2 className="flex items-center gap-2 font-semibold"><ShieldCheck size={18}/>Maintenance window closure</h2>
-                        {selected.finalClosure?.at?<p className="text-sm">Closed by {selected.finalClosure.name} · {new Date(selected.finalClosure.at).toLocaleString()}</p>:<>
-                            <p className="text-sm text-soft">Safety sign-off closes the work orders in this window. Report and clear individual incidents on their work orders.</p>
-                            { !selected.closureSummary.ready&&<Alert tone="info">Complete and reconcile the tasks of every work order before closing this window.</Alert>}
-                            {[
-                                ['Safety sign-off','safety','window_close_safety'],
-                            ].map(([label,key,kind])=><div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line p-3"><span className="text-sm font-semibold">{label} · {selected.closureSummary[key]}/{selected.closureSummary.total}</span>
-                                {(selected.closureSummary.closed<selected.closureSummary.total||!selected.finalClosure?.at)&&<Button variant="secondary" disabled={!selected.closureSummary.ready} onClick={()=>{setClosureForm({});setDialog(kind);}}>Record</Button>}</div>)}
-                        </>}
-                    </Card>}
-                    {selected.status==='completed'&&!selected.closureSummary?.eligible&&<Alert tone="info">This window contains split work orders or older records. Complete their individual sign-offs on the work orders.</Alert>}
-                    {selected.workOrderIds?.some((id:string)=>orders.some(o=>o.code===id&&o.source==='preventive_maintenance'))&&<Card className='space-y-2'><h2 className='font-semibold'>PM paper checklists</h2>{selected.workOrderIds.filter((id:string)=>orders.some(o=>o.code===id&&o.source==='preventive_maintenance')).map((id:string)=><div key={id} className='flex items-center justify-between gap-2 border-t border-line pt-2'><div className='min-w-0'><p className='text-sm font-medium'>{id}</p><p className='text-xs text-soft break-words'>{orders.find(o=>o.code===id)?.title}</p></div><button type='button' aria-label={'Open PM checklist download '+id} title='Download PDF / paper register' className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line text-brand' onClick={()=>setPaperCode(id)}><Download size={20}/></button></div>)}{paperCode&&<MntPmPaperPrint key={selected.id+':'+paperCode} code={paperCode} windowId={selected.id} onClose={()=>setPaperCode('')}/>}</Card>}
-                    <Card>
-                        <h2 className="mb-3 font-semibold">Work orders</h2>
-                        <div className="flex flex-wrap gap-2">
-                            {selected.workOrderIds.map((id: string) => (
-                                <button key={id} className="min-h-11 rounded-xl border border-line px-4 text-sm underline" onClick={() => navigate('organization_admin/work_orders/' + id)}>
-                                    {id}
-                                </button>
-                            ))}
-                        </div>
-                    </Card>
-                </div>
-            ) : (
+                        ) : (
                 <div className='space-y-3'>{weeklyPlans.length>0&&<Card className='space-y-2'><h2 className='font-semibold'>Weekly preventive maintenance windows</h2>{[...weeklyPlans].sort((a,b)=>b.weekStart.localeCompare(a.weekStart)).map(w=><button key={w.id} type='button' onClick={()=>setWeeklyId(w.id)} className='block w-full rounded-xl border border-line p-3 text-left'><b>{w.title}</b><p className='text-xs text-soft'>{w.weekStart} – {w.weekEnd} · {w.workOrderIds.length} work orders · {w.activities.length} activities · {w.activities.filter((a:MntData)=>a.windowId).length} booked</p></button>)}</Card>}
                 <RichTable
                     id="mnt-windows"
@@ -551,27 +504,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                     empty="No maintenance windows yet. Confirm readiness on a work order, then schedule a window."
                 /></div>
             )}
-            {dialog.startsWith('window_close_')&&<MntDialog title="Window safety sign-off & closure" onClose={()=>setDialog('')}>
-                <div className="space-y-3">
-                    {dialog==='window_close_safety'&&<><div className="block text-sm"><MntSelect label="Incident / near-miss declaration" value={closureForm.declaration||''} onChange={e=>setClosureForm({...closureForm,declaration:e.target.value,noIncidentsConfirmed:false,clearanceConfirmed:false})}><option value="">Choose explicitly</option><option value="none">No incidents or near misses</option><option value="reported">All incidents / near misses reported and cleared</option></MntSelect></div>
-                    {closureForm.declaration&&<label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={closureForm.declaration==='none'?!!closureForm.noIncidentsConfirmed:!!closureForm.clearanceConfirmed} onChange={e=>setClosureForm({...closureForm,[closureForm.declaration==='none'?'noIncidentsConfirmed':'clearanceConfirmed']:e.target.checked})}/>I confirm the window incident declaration.</label>}</>}
-                    <MntField label="Safety notes (optional)" value={closureForm.note} multiline onChange={v=>setClosureForm({...closureForm,note:v})}/>
-                    <Button testOverride={!!data?.testModeOverride} busy={busy} onClick={()=>action(dialog,closureForm)}>Confirm</Button>
-                    {failure&&<MntGateHint message={failure}/>}
-                </div>
-            </MntDialog>}
-            {dialog && !dialog.startsWith('window_close_') && (
-                <MntDialog title="Record safety verification" onClose={() => setDialog('')}>
-                    <div className="space-y-4">
-                        <MntField label="Evidence (what was checked, by whom)" value={note} multiline onChange={setNote} />
-                        <Button testOverride={!!data?.testModeOverride} busy={busy} disabled={note.trim().length < 5} onClick={() => action('safety_prerequisite', { note, stepId: dialog.split(':')[1] })}>
-                            Confirm
-                        </Button>
-                        {failure && <MntGateHint message={failure} />}
-                    </div>
-                </MntDialog>
-            )}
-            {report && <RiskReport report={report} onClose={() => setReport(null)} />}
+            {dialogs}
         </div>
     );
 }
