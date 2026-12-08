@@ -180,6 +180,9 @@ function ResourceForm({
     const [includeOutsideGroup, setIncludeOutsideGroup] = useState(false);
     const [data, setData] = useState<MntData>({
         personnel: previous.personnel || [],
+        competenciesConfirmed: previous.competenciesConfirmed === true,
+        toolsReady: previous.toolsReady === true || task.toolboxSufficient === true,
+        note: previous.note || '',
         overheadRoles: previous.overheadRoles ?? task.overheadRoles ?? [],
         materialId: '',
         warehouseId: '',
@@ -198,6 +201,7 @@ function ResourceForm({
     const executionRoles=useLoad(()=>callBackend<{executionRoles?:Array<{code:string;label:string}>}>('/api/org/mnt/assessment/options',{code}),[code]);
     const directRows: MntData[]=Array.isArray(task.subtaskRoles)?task.subtaskRoles.flat():task.internalRoleRequirements||[];
     const directPeople=Array.isArray(task.subtaskRoles)?Array.from(new Set(directRows.map(r=>r.roleCode))).reduce((n,k)=>n+Math.max(...directRows.filter(r=>r.roleCode===k).map(r=>Number(r.persons)||0)),0):Number(task.persons)||0;
+    const overheadPeople=(data.overheadRoles as MntData[]).reduce((n,r)=>n+(Number(r.persons)||0),0),requiredPeople=directPeople+overheadPeople,selectedPeople=new Set(data.personnel as string[]).size;
     const isGroupMember = (id:string) => people.some(p=>p.id===id && p.inWorkGroup===true);
     const outsideSelected=(data.personnel as string[]).filter(id=>!isGroupMember(id));
     const availablePeople=people.filter(p=>p.inWorkGroup===true||includeOutsideGroup);
@@ -231,6 +235,7 @@ function ResourceForm({
         if (kind === 'service_sourcing' && !data.supplierCategory) return setError('Choose the supplier category.');
         if (kind === 'service_sourcing' && !data.preferredVendorId && (String(data.suggestedVendor || '').trim().length < 3 || String(data.onboardingReason || '').trim().length < (vendors.vendors.length ? 20 : 10)))
             return setError('Give the suggested supplier and the reason for onboarding.');
+        if(kind==='allocate'&&selectedPeople<requiredPeople)return setError(`Select ${requiredPeople-selectedPeople} more employee(s): ${selectedPeople}/${requiredPeople} selected (${directPeople} direct + ${overheadPeople} overhead). Remove unnecessary overhead roles if applicable.`);
         if (kind === 'allocate' && outsideSelected.length && !includeOutsideGroup) return setError('Enable outside-work-group selection to keep the selected outside employees, or remove them.');
         if (kind === 'secure_spare' && needsWarehouse && !data.warehouseId) return setError('Choose the warehouse.');
         if (kind === 'procure' && (!data.glCode || !data.dateRequired)) return setError('Enter the GL account and the date required.');
@@ -243,7 +248,7 @@ function ResourceForm({
             {kind === 'allocate' && (
                 <>
                     <p className="text-sm text-soft">
-                        Required: {directPeople} direct + {(data.overheadRoles as MntData[]).reduce((n,r)=>n+Number(r.persons),0)} overhead people · {task.skills}.
+                        Personnel required: {directPeople} direct + {overheadPeople} overhead = {requiredPeople}. Selected: {selectedPeople}/{requiredPeople}.
                     </p>
                     <section className="rounded-xl border border-line p-3 space-y-3"><h3 className="font-semibold">Additional overhead resources</h3><p className="text-xs text-soft">Planning only. Add supporting roles and time independently of assessed subtasks.</p>{(data.overheadRoles as MntData[]).map((r,i)=><div key={r.roleCode} className="rounded-lg border border-line p-3 space-y-2"><b>{r.roleLabel||r.roleCode}</b><div className="flex flex-wrap gap-3 items-end"><div><span className="block text-xs text-soft">People</span><div className="flex items-center gap-2"><button type="button" aria-label="Decrease overhead headcount" disabled={r.persons<=1} className="min-h-11 min-w-11 rounded-lg border border-line disabled:opacity-40" onClick={()=>patch('overheadRoles',data.overheadRoles.map((x:MntData,j:number)=>j===i?{...x,persons:Math.max(1,x.persons-1)}:x))}>&lt;</button><b>{r.persons}</b><button type="button" aria-label="Increase overhead headcount" disabled={r.persons>=50} className="min-h-11 min-w-11 rounded-lg border border-line disabled:opacity-40" onClick={()=>patch('overheadRoles',data.overheadRoles.map((x:MntData,j:number)=>j===i?{...x,persons:Math.min(50,x.persons+1)}:x))}>&gt;</button></div></div><Field label='Hours per person' disabled={!!task.pmActivityMode||!!task.pmCommonResourcePlan} type="number" min=".25" max="2000" step=".25" value={task.pmActivityMode||task.pmCommonResourcePlan?task.hours:r.hours} onChange={e=>patch('overheadRoles',data.overheadRoles.map((x:MntData,j:number)=>j===i?{...x,hours:Number(e.target.value)}:x))}/></div><div className="flex items-center justify-between text-sm"><span>{(Number(r.persons)*Number(r.hours)).toFixed(1)} person-hours</span><button type="button" className="min-h-11 text-rose-400" onClick={()=>patch('overheadRoles',data.overheadRoles.filter((_:MntData,j:number)=>j!==i))}>Remove</button></div></div>)}<SelectField id="mnt-overhead-role" label="Add overhead role" value="" onChange={e=>{const role=executionRoles.data?.executionRoles?.find(r=>r.code===e.target.value);if(role)patch('overheadRoles',[...data.overheadRoles,{roleCode:role.code,roleLabel:role.label,persons:1,hours:1}]);}}><option value="">Choose work group role</option>{executionRoles.data?.executionRoles?.filter(r=>!data.overheadRoles.some((x:MntData)=>x.roleCode===r.code)).map(r=><option key={r.code} value={r.code}>{r.label}</option>)}</SelectField></section>
                     <div className="rounded-xl border border-line p-3">
@@ -252,6 +257,7 @@ function ResourceForm({
                         <div className="mt-3"><MntCheck label="Include employees outside the work group" value={includeOutsideGroup} onChange={setIncludeOutsideGroup}/></div>
                         {!includeOutsideGroup&&outsideSelected.length>0&&<Alert tone="warn">Previously selected outside-group employees are retained for review only. To save them, explicitly enable outside-group selection again, or remove them below.</Alert>}
                         <MntResourceRecommendations code={code} taskId={task.id} hours={Number(task.hours)||1} outside={includeOutsideGroup} existing={data.personnel} onPick={id=>patch('personnel',[...new Set([...data.personnel,id])])} onPickTeam={ids=>patch('personnel',ids)} onVerification={v=>setData(old=>({...old,pmProposedStart:v.start,pmPersonnelVerified:v.verified,pmWarningsAcknowledged:v.acknowledged}))}/>
+                        <p className={'mt-3 text-sm font-semibold '+(selectedPeople<requiredPeople?'text-amber-600':'text-green-600')}>{selectedPeople}/{requiredPeople} selected{selectedPeople<requiredPeople?' · Add '+(requiredPeople-selectedPeople)+' more':''}</p>
                         <div className="mt-3 space-y-2">{(data.personnel as string[]).map(id=>{const p=people.find(x=>x.id===id);return <div key={id} className="flex items-center justify-between gap-2 rounded-lg border border-line p-2 text-sm"><span>{p?.name||id}{!isGroupMember(id)?' · Outside group':''}</span><button type="button" className="min-h-10 px-2 text-rose-400" onClick={()=>patch('personnel',(data.personnel as string[]).filter(x=>x!==id))}>Remove</button></div>;})}</div>
                         <div className="mt-3"><SelectField id="mnt-allocate-person" label="Add execution personnel" value="" disabled={!availablePeople.some(p=>!data.personnel.includes(p.id))} onChange={e=>{if(e.target.value&&!data.personnel.includes(e.target.value))patch('personnel',[...data.personnel,e.target.value]);}}>
                             <option value="">Choose employee</option>
