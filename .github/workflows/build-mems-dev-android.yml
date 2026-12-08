@@ -1,11 +1,7 @@
 name: Build MEMS DEV Android APK
 
 on:
-  push:
-    branches: [develop]
-    paths:
-      - 'android-dev-wrapper/**'
-      - '.github/workflows/build-mems-dev-android.yml'
+  # Manual only: the APK is built when the product owner asks for it, never on push.
   workflow_dispatch:
 
 jobs:

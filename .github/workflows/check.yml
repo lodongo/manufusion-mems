@@ -1,4 +1,8 @@
 name: MEMS independent validation
+# One fast, parallel gate for pull requests and develop/main pushes.
+#   typecheck | build | tests (3 shards)  ->  code-check (single required result)  ->  deploy-on-green
+# A develop push whose exact source tree already passed on its pull request reuses that result
+# instead of validating the same files twice. Any doubt falls back to full validation.
 on:
   push:
     branches: [main, develop]
@@ -9,10 +13,50 @@ permissions:
 concurrency:
   group: mems-independent-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
+env:
+  # Public, fake Firebase Web-app values for test bundles only.
+  # These are not real credentials, and runtime tests never call Firebase.
+  VITE_FIREBASE_API_KEY: ci-fixture-not-real
+  VITE_FIREBASE_AUTH_DOMAIN: mems-dev-ci.firebaseapp.com
+  VITE_FIREBASE_PROJECT_ID: mems-dev-ci
+  VITE_FIREBASE_STORAGE_BUCKET: mems-dev-ci.firebasestorage.app
+  VITE_FIREBASE_MESSAGING_SENDER_ID: '123456789012'
+  VITE_FIREBASE_APP_ID: 1:123456789012:web:ci-fixture
 jobs:
-  code-check:
+  reuse:
+    # Push only: was this exact git tree already validated by this workflow on its pull request?
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      statuses: read
+      pull-requests: read
+    outputs:
+      validated: ${{ steps.match.outputs.validated }}
+    steps:
+      - id: match
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "validated=false" >> "$GITHUB_OUTPUT"
+          tree="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq '.tree.sha')"
+          for head in $(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[] | select(.merged_at != null) | .head.sha'); do
+            hit="$(gh api "repos/$GITHUB_REPOSITORY/commits/$head/statuses?per_page=100" --jq "[.[] | select(.context == \"mems/validated-tree\" and .state == \"success\" and .description == \"tree:$tree\")] | length")"
+            if [ "${hit:-0}" -gt 0 ]; then
+              echo "Source tree $tree already passed full validation on pull request head $head."
+              echo "validated=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "No pull request validated tree $tree; running full validation."
+
+  typecheck:
+    needs: reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.validated != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,80 +64,110 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      # Public, fake Firebase Web-app values for test bundles only.
-      # These are not real credentials, and runtime tests never call Firebase.
-      - run: npm run build
-        env:
-          VITE_FIREBASE_API_KEY: ci-fixture-not-real
-          VITE_FIREBASE_AUTH_DOMAIN: mems-dev-ci.firebaseapp.com
-          VITE_FIREBASE_PROJECT_ID: mems-dev-ci
-          VITE_FIREBASE_STORAGE_BUCKET: mems-dev-ci.firebasestorage.app
-          VITE_FIREBASE_MESSAGING_SENDER_ID: '123456789012'
-          VITE_FIREBASE_APP_ID: 1:123456789012:web:ci-fixture
-      - run: npm run test:drkms
-      - run: npm run test:hr
-      # Legacy route inventory contains 72 pre-existing unclassified declarations.
-      # Keep static visibility and strict per-P5 endpoint checks; full strict audit is
-      # a separate organization-wide remediation gate, not silently marked passed.
-      - run: npm run audit:routes
-      - run: npm run test:governance
-      - run: npm run test:corporate
-      - run: node --import tsx --test tests/independent/*.test.mjs automation/test/*.test.mjs
+      # Incremental type information from the latest develop run; tsc re-checks every changed file and its dependants.
+      - uses: actions/cache@v4
+        with:
+          path: .tsbuild
+          key: tsc-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig*.json') }}-${{ github.sha }}
+          restore-keys: tsc-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig*.json') }}-
+      - name: Type check web and backend in parallel
+        run: |
+          set -euo pipefail
+          mkdir -p .tsbuild
+          npx tsc --noEmit -p tsconfig.json --incremental --tsBuildInfoFile .tsbuild/web.tsbuildinfo & web=$!
+          npx tsc --noEmit -p tsconfig.backend.json --incremental --tsBuildInfoFile .tsbuild/backend.tsbuildinfo & api=$!
+          wait "$web"
+          wait "$api"
+      - name: Route permission audits
+        run: |
+          npm run audit:routes
+          npm run audit:future-routes
 
-  # The ONLY automatic route to the development deployment. A develop commit deploys once,
-  # and only when this validation, maintenance governance
-  # have passed for that exact commit.
+  build:
+    needs: reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.validated != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+
+  tests:
+    needs: reuse
+    if: ${{ !cancelled() && needs.reuse.outputs.validated != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # Every backend unit suite (DRKMS, HR, governance, corporate finance, cost centres, SKU,
+      # maintenance governance and access, preventive maintenance) plus independent and automation tests.
+      - name: Maintenance governance and access regression tests with the full independent suite
+        run: node --import tsx --test --test-shard=${{ matrix.shard }}/3 backend/*.test.ts tests/independent/*.test.mjs automation/test/*.test.mjs
+
+  # The single result that pull requests, the deploy gate and the deployment workflow rely on.
+  code-check:
+    needs: [reuse, typecheck, build, tests]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - name: Require complete validation
+        run: |
+          set -euo pipefail
+          if [ "${{ needs.reuse.outputs.validated }}" = true ]; then
+            echo "Identical source tree already passed full validation on its pull request."
+            exit 0
+          fi
+          for result in "${{ needs.typecheck.result }}" "${{ needs.build.result }}" "${{ needs.tests.result }}"; do
+            test "$result" = success || { echo "::error::Validation incomplete: typecheck=${{ needs.typecheck.result }} build=${{ needs.build.result }} tests=${{ needs.tests.result }}"; exit 1; }
+          done
+          echo "Type check, build and all test shards passed."
+      - name: Record the validated source tree on the pull request head
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tree="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq '.tree.sha')"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/${{ github.event.pull_request.head.sha }}" \
+            -f state=success -f context=mems/validated-tree -f description="tree:$tree" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
+          echo "Recorded validated tree $tree"
+
+  # The ONLY automatic route to the development deployment: a develop commit deploys once,
+  # and only when code-check passed for that exact commit and it is still the develop head.
   # GitHub's workflow_dispatch exception allows GITHUB_TOKEN to start it.
   # This does NOT expand Google Cloud WIF credentials or give MEMS website visitors deploy keys.
   deploy-on-green:
     needs: code-check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop' && github.repository == 'lodongo/manufusion-mems'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop' && github.repository == 'lodongo/manufusion-mems' && needs.code-check.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 3
     permissions:
       contents: read
-      statuses: read
       actions: write
     concurrency:
       group: mems-dev-green-dispatch
       cancel-in-progress: true
     steps:
-      - name: Wait for required validation of this commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for attempt in $(seq 1 60); do
-            current="$(gh api repos/lodongo/manufusion-mems/branches/develop --jq '.commit.sha')"
-            if [ "$current" != "$GITHUB_SHA" ]; then
-              echo "Superseded by $current; the dispatch step will skip."
-              exit 0
-            fi
-            statuses="$(gh api "repos/lodongo/manufusion-mems/commits/$GITHUB_SHA/status")"
-            ready=true
-            for gate in mems/maintenance-phase2-validation; do
-              state="$(jq -r --arg gate "$gate" '[.statuses[] | select(.context==$gate) | .state][0] // "missing"' <<< "$statuses")"
-              case "$state" in
-                success) ;;
-                failure|error) echo "::error::$gate is $state for $GITHUB_SHA. Not deploying."; exit 1 ;;
-                *) ready=false; echo "$gate is $state (check $attempt/60)" ;;
-              esac
-            done
-            if [ "$ready" = true ]; then
-              echo "Required maintenance validation passed for $GITHUB_SHA"
-              exit 0
-            fi
-            # Fail promptly if the matching validation run ended without publishing a status.
-            run="$(gh api "repos/lodongo/manufusion-mems/actions/workflows/maintenance-phase2-validation.yml/runs?head_sha=$GITHUB_SHA&branch=develop&event=push&per_page=10" --jq '.workflow_runs[0] | if . == null then "missing" elif .status == "completed" then .conclusion else .status end')"
-            case "$run" in
-              failure|cancelled|startup_failure|timed_out|action_required|stale|skipped) echo "::error::Maintenance validation ended with $run; not waiting for a missing status."; exit 1 ;;
-              success) echo "::error::Maintenance validation completed without the required success status. Check status publication."; exit 1 ;;
-            esac
-            sleep 10
-          done
-          echo "::error::Required validation did not finish within 10 minutes. Not deploying."
-          exit 1
       - name: Dispatch the verified current develop branch
         env:
           GH_TOKEN: ${{ github.token }}

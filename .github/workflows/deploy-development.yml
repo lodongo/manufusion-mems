@@ -14,6 +14,7 @@ jobs:
   deploy-development:
     if: github.ref == 'refs/heads/develop' && github.repository == 'lodongo/manufusion-mems'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: development
     permissions:
       contents: read
@@ -49,7 +50,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
 
       - name: Verify development-only target
         run: |
@@ -57,20 +57,8 @@ jobs:
           node scripts/dev-preflight.mjs deploy
           test "${GITHUB_REF}" = 'refs/heads/develop'
 
-      - name: Require successful validation of exact development revision
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const {data} = await github.rest.repos.getCombinedStatusForRef({
-              owner: context.repo.owner, repo: context.repo.repo, ref: context.sha
-            })
-            const required = ['mems/maintenance-phase2-validation']
-            for (const check of required) {
-              const status = data.statuses.find(s => s.context === check)
-              if (status?.state !== 'success') {
-                core.setFailed(check + ' must pass for ' + context.sha + '; current: ' + (status?.state ?? 'missing'))
-              }
-            }
+      # Type check, build, every backend/independent/maintenance suite and route audits already passed
+      # in code-check for this exact revision; the deployment does not repeat them.
       - name: Verify independent code-check for this exact revision
         uses: actions/github-script@v7
         with:
@@ -92,52 +80,6 @@ jobs:
               }
             }
             if (!verified) core.setFailed('Independent code-check must pass for the exact develop revision before deployment.');
-      - name: Authenticate to Google Cloud without a service account key
-        uses: google-github-actions/auth@v3
-        with:
-          project_id: ${{ vars.GCP_DEV_PROJECT_ID }}
-          workload_identity_provider: ${{ vars.GCP_DEV_WIF_PROVIDER }}
-          service_account: ${{ vars.GCP_DEV_DEPLOYER_SA }}
-
-      # ubuntu-latest includes the Google Cloud CLI; avoid reinstalling the SDK.
-      - name: Verify runner-provided Google Cloud CLI
-        shell: bash
-        run: |
-          set -euo pipefail
-          command -v gcloud
-          gcloud --version
-
-      # Reuse exact-SHA independent and maintenance regression results.
-      # Keep the cost-centre check here until it is included in the independent gate.
-      - name: Run deployment-specific checks
-        run: |
-          npm ci --no-audit --no-fund
-          npm run test:cost-centers
-
-      - name: Verify backend can boot and serve /health before container push
-        shell: bash
-        run: |
-          set -euo pipefail
-          export PORT=18080
-          node --import tsx backend/platform/server.ts >"$RUNNER_TEMP/mems-startup.log" 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
-          for i in $(seq 1 35); do
-            if curl --fail --silent http://127.0.0.1:18080/health >"$RUNNER_TEMP/mems-boot-health.json"; then
-              cat "$RUNNER_TEMP/mems-boot-health.json"
-              echo 'Backend HTTP boot smoke test passed'
-              exit 0
-            fi
-            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
-              echo 'Backend process exited before opening port:'
-              cat "$RUNNER_TEMP/mems-startup.log"
-              exit 1
-            fi
-            sleep 1
-          done
-          echo 'Backend did not serve port 18080 in time'
-          cat "$RUNNER_TEMP/mems-startup.log"
-          exit 1
 
       - name: Confirm this is still the latest development revision
         env:
@@ -155,6 +97,13 @@ jobs:
             exit 1
           fi
 
+      - name: Authenticate to Google Cloud without a service account key
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ vars.GCP_DEV_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_DEV_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEV_DEPLOYER_SA }}
+
       - name: Build, push and deploy MEMS development service
         id: deploy
         env:
@@ -162,6 +111,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # ubuntu-latest includes the Google Cloud CLI; no SDK reinstall.
+          command -v gcloud >/dev/null
           IMAGE="${GCP_DEV_REGION}-docker.pkg.dev/${GCP_DEV_PROJECT_ID}/mems-dev/mems:${GITHUB_SHA}"
           gcloud auth configure-docker "${GCP_DEV_REGION}-docker.pkg.dev" --quiet
           docker build \
@@ -174,7 +125,7 @@ jobs:
             --build-arg "VITE_FIREBASE_APP_ID=${VITE_FIREBASE_APP_ID}" \
             -t "${IMAGE}" .
           # Exercise the final production-stage image, not the repository tree.
-          # This catches runtime files missing from Docker COPY (e.g. src/shared).
+          # This catches runtime files missing from Docker COPY (e.g. src/shared) and backend boot failures.
           SMOKE_ID="$(docker run --rm -d -p 127.0.0.1:18081:8080 \
             -e PORT=8080 -e MEMS_FIREBASE_PROJECT_ID="${MEMS_FIREBASE_PROJECT_ID}" \
             -e MEMS_STORAGE_BUCKET="${MEMS_STORAGE_BUCKET}" "${IMAGE}")"
@@ -201,10 +152,14 @@ jobs:
           fi
           docker stop "${SMOKE_ID}" >/dev/null 2>&1 || true
           trap - EXIT
-          docker push "${IMAGE}"
+          docker push --quiet "${IMAGE}"
           # Check again after the image build; do not release a superseded commit.
           current="$(gh api repos/lodongo/manufusion-mems/branches/develop --jq '.commit.sha')"
           test "$current" = "$GITHUB_SHA" || { echo 'Development revision superseded; refusing stale deployment'; exit 1; }
+          # The service URL is stable: set it in the same deploy so each release is one Cloud Run revision.
+          URL="$(gcloud run services describe mems-dev --project="${GCP_DEV_PROJECT_ID}" --region="${GCP_DEV_REGION}" --format='value(status.url)' 2>/dev/null || true)"
+          ENV_VARS="MEMS_FIREBASE_PROJECT_ID=${MEMS_FIREBASE_PROJECT_ID},MEMS_STORAGE_BUCKET=${MEMS_STORAGE_BUCKET},MEMS_DEPLOY_SHA=${GITHUB_SHA},MEMS_ENVIRONMENT=development"
+          if [ -n "$URL" ]; then ENV_VARS="${ENV_VARS},MEMS_PUBLIC_URL=${URL}/"; fi
           gcloud run deploy mems-dev \
             --project="${GCP_DEV_PROJECT_ID}" \
             --region="${GCP_DEV_REGION}" \
@@ -217,15 +172,18 @@ jobs:
             --memory=1Gi \
             --concurrency=20 \
             --timeout=120 \
-            --update-env-vars="MEMS_FIREBASE_PROJECT_ID=${MEMS_FIREBASE_PROJECT_ID},MEMS_STORAGE_BUCKET=${MEMS_STORAGE_BUCKET},MEMS_DEPLOY_SHA=${GITHUB_SHA},MEMS_ENVIRONMENT=development" \
+            --update-env-vars="${ENV_VARS}" \
             --quiet
-          URL="$(gcloud run services describe mems-dev --project="${GCP_DEV_PROJECT_ID}" --region="${GCP_DEV_REGION}" --format='value(status.url)')"
-          test -n "$URL"
-          gcloud run services update mems-dev \
-            --project="${GCP_DEV_PROJECT_ID}" \
-            --region="${GCP_DEV_REGION}" \
-            --update-env-vars="MEMS_PUBLIC_URL=$URL/" \
-            --quiet
+          if [ -z "$URL" ]; then
+            # First deployment only: the service URL did not exist before, so record it once.
+            URL="$(gcloud run services describe mems-dev --project="${GCP_DEV_PROJECT_ID}" --region="${GCP_DEV_REGION}" --format='value(status.url)')"
+            test -n "$URL"
+            gcloud run services update mems-dev \
+              --project="${GCP_DEV_PROJECT_ID}" \
+              --region="${GCP_DEV_REGION}" \
+              --update-env-vars="MEMS_PUBLIC_URL=$URL/" \
+              --quiet
+          fi
           curl --fail --silent --show-error --retry 6 --retry-delay 5 "$URL/health" > "$RUNNER_TEMP/mems-development-health.json"
           node --input-type=module -e '
             import { readFileSync } from "node:fs";
@@ -240,6 +198,7 @@ jobs:
             echo "Project: ${GCP_DEV_PROJECT_ID}"
             echo "Region: ${GCP_DEV_REGION}"
             echo "Cloud Run URL: ${URL}"
+            echo "Revision: ${GITHUB_SHA}"
             echo 'Access: governed by Cloud Run service security settings, managed separately in the Google Cloud Console'
             echo 'No live Firebase project has been used.'
           } >> "$GITHUB_STEP_SUMMARY"
@@ -256,7 +215,6 @@ jobs:
               --project="$GCP_DEV_PROJECT_ID" --freshness=20m --limit=12 \
               --format='value(timestamp,textPayload,jsonPayload.message)' | tail -120
           fi
-
 
       - name: Report development deployment result
         if: always()
