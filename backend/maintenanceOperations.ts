@@ -23,6 +23,7 @@ import {stateOf,transitionPatch,shortWorkOrderStatus,type FactSet} from './maint
 import {responsibilityData,responsibilityFor,groupFields,approvalPreviewFor} from './maintenanceResponsibility';
 import { createHash } from 'node:crypto';
 import {pmRole} from './maintenancePmGovernance';
+import {windowInsight,windowGanttSettings,windowReschedule} from './maintenanceWindowPlanning';
 import type {PmAction} from './maintenancePmActivityCatalog';
 import { bypass } from './testModeCore';
 import { stableJson,requireAt,PERMS } from './scopeGuard';
@@ -2589,6 +2590,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
             return {date:v('year')+'-'+v('month')+'-'+v('day'),startTime:v('hour')+':'+v('minute'),timeZone,durationHours:p.durationHours,manualOffsets:p.offsets,pmRequiredState:p.requiredState};
         }catch(e){throw new HttpError(409,e instanceof Error?e.message:'No verified PM window proposal');}
     }
+    const planningDeps=()=>({windowSave:(c:OrgContext)=>windowSave(c),order,internalOrder,currentWindow,authority,event,history,syncOrderAfter,scheduleGate:(c:OrgContext,wo:Doc)=>groupGateRole(c.workGroupPolicy,'MNT.WINDOW.LOCK',recordPath(wo))!==null?'MNT.WINDOW.LOCK':'MNT.WO.PLAN'});
+    if(action==='window_insight')return windowInsight(ctx,planningDeps());
     if (action === 'workspace') {
         const scope = await scopeOf(ctx),
             wos = (await listDocs(`${root(ctx)}/work_orders`)).filter((w) => canAt(ctx, 'MNT.view', recordPath(w), scope)||outsideExecutionAccess(ctx.workGroupPolicy,w));
@@ -2781,6 +2784,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
     // Every write still reloads current records and uses the existing lock and commit preconditions.
     const runOperation = async () => {
         ctx.workGroupPolicy=await loadWorkGroupPolicy(ctx.orgId,ctx.me);
+        if(action==='window_gantt_settings')return windowGanttSettings(ctx,planningDeps());
+        if(action==='window_reschedule')return windowReschedule(ctx,planningDeps());
         if(action==='pm_paper_reconcile'){
             const wo=await order(ctx,b.code),d=wo.data,paper=object(d.pmPaper);
             await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');

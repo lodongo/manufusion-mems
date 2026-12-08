@@ -532,6 +532,32 @@ await assert.rejects(() => op('engineer', 'approve_engineering', { windowId, not
 await assert.rejects(() => op('planner', 'save_window', { ...windowBody, windowId, durationHours: 9 }), /reason/);
 await op('planner', 'save_window', { ...windowBody, windowId, reason: 'Extend the window by one hour after production review.', durationHours: 9 });
 assert.equal(snapshot(r + '/maintenance_windows/' + windowId).data.end, date + 'T17:00:00.000Z');
+// Window workspace: read-only insight, governed Gantt settings and governed rescheduling.
+{
+    const insight = await op('planner', 'window_insight', { kind: 'execution', windowId });
+    assert.equal(insight.days.length, 7);
+    assert.deepEqual(insight.orders.map((o) => o.code), [wo]);
+    assert.ok(insight.activities.length >= 1 && insight.activities.every((a) => typeof a.start === 'number' && a.windowId === windowId));
+    assert.equal(insight.canReschedule, true);
+    assert.equal(insight.settings.sequence, 'order');
+    await assert.rejects(() => op('planner', 'window_gantt_settings', { kind: 'execution', windowId, settingsVersion: 4, settings: {} }), /reload the window/);
+    const saved = await op('planner', 'window_gantt_settings', { kind: 'execution', windowId, settingsVersion: 0, settings: { personOverlap: 'serialize', lagMinutes: 15, criticalPeople: ['someone_else'] } });
+    assert.equal(saved.settings.personOverlap, 'serialize');
+    assert.deepEqual(saved.settings.criticalPeople, [], 'only people of the window can be registered as critical');
+    assert.equal(snapshot(r + '/maintenance_windows/' + windowId).data.ganttSettingsVersion, 1);
+    const first = [...insight.activities].sort((a, b) => a.start - b.start)[0];
+    const later = new Date(first.start + 30 * 60000).toISOString();
+    await assert.rejects(() => op('planner', 'window_reschedule', { windowId, reason: 'short', moves: [{ woCode: first.woCode, taskId: first.taskId, start: later }] }), /reason/);
+    await assert.rejects(() => op('planner', 'window_reschedule', { windowId, reason: 'Production asked for a later start.', moves: [{ woCode: first.woCode, taskId: first.taskId, start: new Date(first.start + 7 * 60000).toISOString() }] }), /quarter hour/);
+    await assert.rejects(() => op('planner', 'window_reschedule', { windowId, reason: 'Production asked for a later start.', moves: [{ woCode: first.woCode, taskId: 'not_here', start: later }] }), /only activities of this window/);
+    const revision = snapshot(r + '/maintenance_windows/' + windowId).data.revision;
+    await op('planner', 'window_reschedule', { windowId, reason: 'Production asked for a later start.', moves: [{ woCode: first.woCode, taskId: first.taskId, start: later }] });
+    const moved = snapshot(r + '/maintenance_windows/' + windowId).data;
+    assert.ok(moved.revision > revision);
+    const slot = moved.schedule.tasks.find((t) => t.woCode === first.woCode && t.taskId === first.taskId);
+    assert.equal(Date.parse(moved.start) + slot.start * 3600000, Date.parse(later), 'the moved activity starts at the planner time');
+    assert.ok(Date.parse(moved.end) - Date.parse(moved.start) >= moved.schedule.duration * 3600000 - 1, 'the window covers the levelled plan');
+}
 await assert.rejects(() => op('tech', 'start_task', { code: wo, taskId: 'bearings' }), /prerequisites/);
 for (const step of snapshot(r + '/maintenance_windows/' + windowId).data.safetySteps)
     await op('safety', 'safety_prerequisite', {
