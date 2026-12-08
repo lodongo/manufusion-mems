@@ -19,7 +19,7 @@ test('deployment reuses exact revision code-check and retains image smoke and re
  const yaml=read('.github/workflows/deploy-development.yml');
  assert.match(yaml,/workflow_id: 387057317, head_sha: context.sha/);
  assert.match(yaml,/j.name === 'code-check'.*j.conclusion === 'success'/);
- assert.match(yaml,/mems\/maintenance-phase2-validation/);
+ assert.doesNotMatch(yaml,/mems\/maintenance-phase2-validation/);
  assert.doesNotMatch(yaml,/mems\/browser-interface-acceptance/);
  assert.match(yaml,/Cloud Run image HTTP boot verified before upload/);
  assert.match(yaml,/health.revision !== process.env.GITHUB_SHA/);

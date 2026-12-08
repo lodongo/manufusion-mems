@@ -1,5 +1,6 @@
 import {pmBundlePolicy} from './preventiveMaintenanceIssueCore';
-import {pmAuthorize,pmRole,pmEditable,pmGovernanceRoute,assertCallingMode} from './maintenancePmGovernance';
+import {pmAuthorize,pmRole,pmEditable,pmGovernanceRoute,assertCallingMode,pmPolicy} from './maintenancePmGovernance';
+import {PM_VIEW_IDS,pmViewAccess,pmLandingView,pmRoleBadges,pmIsTechnicianOnly,type PmCapabilities} from '../src/shared/pmWorkspace';
 import {bypass} from './testModeCore';
 import {pmDashboard} from './maintenancePmDashboard';
 import {validateTolerance} from './maintenancePmLifecycleCore';
@@ -22,7 +23,7 @@ import {activeWorkGroupPath,outsideExecutionAccess} from './maintenanceWorkGroup
 import {randomUUID,createHash} from 'node:crypto';
 import {getDoc,listDocs,writeDoc,HttpError,nowIso,str,isObj,type Obj} from './core';
 import {orgRoute,type OrgContext} from './guards';
-import {scopeOf,canAt,nodePath} from './access';
+import {scopeOf,canAt,nodePath,canAnywhere} from './access';
 import {audit} from './audit';
 import {getMaintenanceCycle} from './maintenanceCycle';
 import {adoptedGenericTasks,genericTaskForSite} from './maintenanceTaskCatalogue';
@@ -52,6 +53,13 @@ function check(fn:()=>void){try{fn();}catch(e){throw new HttpError(400,e instanc
 export const preventiveMaintenanceRoutes={
  'POST /api/org/mnt/pm/governance':[orgRoute('org.mnt.pm.governance','MNT.view',async ctx=>{enabled(ctx);return pmGovernanceRoute(ctx);})],
  'POST /api/org/mnt/pm/dashboard':[orgRoute('org.mnt.pm.dashboard','MNT.view',async ctx=>{enabled(ctx);return pmDashboard(ctx);})],
+ /** Read-only: menu-level PM capabilities, separation-of-duty badges and the maintenance week. Never authorizes a mutation. */
+ 'POST /api/org/mnt/pm/workspace':[orgRoute('org.mnt.pm.workspace','MNT.view',async ctx=>{
+ enabled(ctx);const admin=ctx.role==='org_super_admin',policy=await pmPolicy(ctx),can=(p:string)=>canAnywhere(ctx,p),setup=await config(ctx),modules=isObj(ctx.org.data.modules)?ctx.org.data.modules:{};
+ const capabilities:PmCapabilities={dashboard:!policy.rules.dashboard.restricted||can('MNT.PM.dashboard'),scheduleEdit:await pmEditable(ctx,'schedule'),lifecycleEdit:await pmEditable(ctx,'lifecycle'),stage:admin,call:admin,withdraw:await pmEditable(ctx,'withdraw'),plan:can('MNT.WO.plan'),safety:can('MNT.WO.safety'),execute:can('MNT.WO.execute'),close:can('MNT.WO.close'),approve:admin||can('MNT.PM.approve'),governance:admin,rota:can('ADM.workflows'),safetyModule:modules.SAF===true&&can('SAF.view'),testMode:admin&&ctx.testMode===true};
+ const current=weeklyWindow(setup.today,setup.firstDay,setup.maturityDays,'').start,next=addDays(current,7),nextMaturesOn=weeklyWindow(next,setup.firstDay,setup.maturityDays,'').maturesOn;
+ return {capabilities,views:Object.fromEntries(PM_VIEW_IDS.map(v=>[v,pmViewAccess(capabilities,v)])),landing:pmLandingView(capabilities),technician:pmIsTechnicianOnly(capabilities),roles:pmRoleBadges(capabilities),cycle:{today:setup.today,timeZone:setup.timeZone,firstDay:setup.firstDay,maturityDays:setup.maturityDays,calling:setup.calling,current,currentEnd:addDays(current,6),next,nextEnd:addDays(next,6),nextMaturesOn}};
+ })],
  'POST /api/org/mnt/pm/metrics':[orgRoute('org.mnt.pm.metrics','MNT.view',async ctx=>{
  enabled(ctx);const b=ctx.body,s=await scopeOf(ctx),col=root(ctx)+'/maintenance_pm_metrics',nodes=(await listDocs(root(ctx)+'/structure')).filter(n=>n.data.level==='work_center'&&n.data.status!=='inactive'),equipment=[];
  for(const n of nodes){const path=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',path,s))equipment.push({id:n.id,label:str(n.data.code)+' · '+str(n.data.name)});}

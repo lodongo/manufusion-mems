@@ -3,15 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 test('development release retains exact revision validation without mandatory browser acceptance',()=>{
- const dispatch=read('.github/workflows/check.yml'),deploy=read('.github/workflows/deploy-development.yml'),browser=read('.github/workflows/browser-interface-acceptance.yml'),maintenance=read('.github/workflows/maintenance-phase2-validation.yml');
- assert.match(dispatch,/for gate in mems\/maintenance-phase2-validation; do/);
+ const dispatch=read('.github/workflows/check.yml'),deploy=read('.github/workflows/deploy-development.yml'),browser=read('.github/workflows/browser-interface-acceptance.yml');
+ assert.match(dispatch,/needs: \[reuse, typecheck, build, tests\]/);
+ assert.match(dispatch,/Maintenance governance and access regression tests/);
  assert.doesNotMatch(deploy,/mems\/browser-interface-acceptance/);
  assert.match(deploy,/workflow_id: 387057317, head_sha: context.sha/);
  assert.match(deploy,/health.revision !== process.env.GITHUB_SHA/);
  assert.doesNotMatch(browser,/^  push:/m);
  assert.match(browser,/workflow_dispatch:/);
- assert.doesNotMatch(maintenance,/run: npm run (check|build)/);
- assert.match(maintenance,/Maintenance governance and access regression tests/);
 });
 test('default resources are preserved and saved on final planning confirmation',()=>{
  const api=read('backend/maintenanceOperations.ts'),ui=read('src/org/MntPmCommonPlan.tsx');

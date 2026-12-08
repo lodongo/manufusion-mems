@@ -39,7 +39,7 @@ cutover authorizations are obtained. No temporary dual-execution architecture is
 - `backend/transactionRegistry.ts`: discovery projection only; all permissions unverified/unconfigured.
 - `backend/governanceCore.ts`: isolated deterministic amount/condition evaluator and quorum calculator.
 - `backend/governanceCore.test.ts`: basic regression scenarios.
-- `.github/workflows/governance-validation.yml`: checks, tests and build, *never deploys*.
+- Governance suites run in `.github/workflows/check.yml` (`code-check`) with every other backend suite; the former separate governance workflow was retired on 2026-12-08.
 
 ## Remaining blocking design/engineering work
 
