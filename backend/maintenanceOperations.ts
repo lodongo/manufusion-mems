@@ -2618,8 +2618,26 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 taskWindows: object(w.data.taskWindows),
             });
         }
+        // Weekly PM scope exists at calling time; derive actual booking/loading from child execution windows.
+        const weeklyDocs=(await listDocs(root(ctx)+'/maintenance_pm_windows')).filter(w=>canAt(ctx,'MNT.view',texts(w.data.path),scope));
+        const personIds=new Set<string>();
+        const pmWeeklyWindows=weeklyDocs.map(w=>{
+            const orders=wos.filter(o=>o.data.source==='preventive_maintenance'&&o.data.pmWindowId===w.id&&texts(w.data.workOrderIds).includes(o.id));
+            const activities=orders.flatMap(o=>tasksOf(o).flatMap(t=>{
+                const taskId=str(t.id),occ=rows(o.data.pmOccurrences).filter(r=>(str(r.taskId)||str(r.id))===taskId);
+                const allocation=object(object(object(o.data.taskPlanning)[taskId]).allocation),verification=object(allocation.pmVerification),execution=object(object(o.data.taskExecution)[taskId]);
+                const windowId=str(object(o.data.taskWindows)[taskId])||str(execution.windowId),child=windows.find(x=>x.id===windowId&&!['cancelled','superseded','rejected'].includes(str(x.data.status))),slot=rows(object(child?.data.schedule).tasks).find(x=>x.woCode===o.id&&x.taskId===taskId);
+                const start=slot?Date.parse(str(child?.data.start))+Number(slot.start)*3600000:NaN,end=slot?Date.parse(str(child?.data.start))+Number(slot.finish)*3600000:NaN,booked=Number.isFinite(start)&&Number.isFinite(end)&&end>start;
+                const personnel=texts(allocation.personnel);personnel.forEach(id=>personIds.add(id));
+                const first=occ[0];if(!first)return [];
+                return [{id:o.id+'_'+taskId,woCode:o.id,taskId,activity:str(t.title)||str(t.description),dueDate:str(first.dueDate)||str(first.scheduledStart),durationMinutes:Math.round(Number(t.hours)*60),machineState:str(first.requiredMachineState),personnel,windowId:booked?windowId:'',start:booked?new Date(start).toISOString():'',end:booked?new Date(end).toISOString():'',status:str(execution.status)||(booked?'scheduled':pmPastUnassigned(o.data,taskId,str(w.data.timeZone)||'UTC')?'overdue':'awaiting_planning'),warnings:texts(verification.warnings)}];
+            }));
+            return {id:w.id,title:str(w.data.title),equipmentName:str(w.data.equipmentName),equipmentNumber:str(w.data.equipmentNumber),weekStart:str(w.data.weekStart),weekEnd:str(w.data.weekEnd),timeZone:str(w.data.timeZone)||'UTC',workOrderIds:orders.map(o=>o.id),activities};
+        });
+        const people=await Promise.all([...personIds].map(async id=>{const u=await getDoc('users/'+id);return [id,[str(u?.data.firstName),str(u?.data.lastName)].filter(Boolean).join(' ')||id];}));
         return {
             orders: items,
+            pmWeeklyWindows,pmWeeklyPeople:Object.fromEntries(people),
             testModeOverride: ctx.role==='org_super_admin' && ctx.testMode===true,
             windows: windows.map((w) => ({
                 id: w.id,
