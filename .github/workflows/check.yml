@@ -59,6 +59,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The future-route audit compares route declarations with the parent commit.
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -96,6 +99,8 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - name: Built server smoke test
+        run: node --import tsx --test tests/independent/server-smoke.test.mjs
 
   tests:
     needs: reuse
@@ -115,8 +120,12 @@ jobs:
       - run: npm ci --no-audit --no-fund
       # Every backend unit suite (DRKMS, HR, governance, corporate finance, cost centres, SKU,
       # maintenance governance and access, preventive maintenance) plus independent and automation tests.
+      # server-smoke needs the built frontend and runs in the build job.
       - name: Maintenance governance and access regression tests with the full independent suite
-        run: node --import tsx --test --test-shard=${{ matrix.shard }}/3 backend/*.test.ts tests/independent/*.test.mjs automation/test/*.test.mjs
+        run: |
+          set -euo pipefail
+          files="$(ls backend/*.test.ts tests/independent/*.test.mjs automation/test/*.test.mjs | grep -vx 'tests/independent/server-smoke.test.mjs')"
+          node --import tsx --test --test-shard=${{ matrix.shard }}/3 $files
 
   # The single result that pull requests, the deploy gate and the deployment workflow rely on.
   code-check:
