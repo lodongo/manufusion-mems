@@ -131,6 +131,15 @@ export function isRequestClosureOrder(wo:Obj):boolean{
  const source=object(wo.directCompletion);
  return wo.executionMode==='request_closure'&&/^WR\d{8}$/.test(str(wo.wrCode))&&source.requestCode===wo.wrCode&&source.noSparesOrServices===true;
 }
+/**
+ * A break-in job already executed on the spot and booked from task feedback as a sub-order. It has no maintenance
+ * window: its spares are issued by stores against the sub-order, then reconciled, cost-approved and safety signed off.
+ */
+export function isExecutedBreakIn(wo:Obj):boolean{
+ return wo.executionMode==='executed_break_in'&&wo.breakIn===true&&/^WO\d{8}$/.test(str(wo.rootWoCode))&&/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(str(wo.parentWoCode));
+}
+/** Orders that record work already done and therefore never run in a maintenance window. */
+export function isWindowFreeOrder(wo:Obj):boolean{return isRequestClosureOrder(wo)||isExecutedBreakIn(wo);}
 export function closurePrerequisites(wo: Obj) {
     const tasks = rows(wo.assessmentTasks),
         execution = object(wo.taskExecution);
@@ -143,5 +152,5 @@ export function closurePrerequisites(wo: Obj) {
         if (e.reconciled !== true) throw new HttpError(409, 'Reconcile actual spares and BOM for every task.');
     }
     if (!object(wo.safetySignoff).at) throw new HttpError(409, 'Safety sign-off is required.');
-    if (!isRequestClosureOrder(wo)&&!wo.windowId) throw new HttpError(409, 'An approved maintenance window is required.');
+    if (!isWindowFreeOrder(wo)&&!wo.windowId) throw new HttpError(409, 'An approved maintenance window is required.');
 }

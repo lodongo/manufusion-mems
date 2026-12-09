@@ -93,6 +93,8 @@ interface Closure {
 }
 interface Detail extends Row {
     description: string;
+    origin?: { kind: string; woCode: string; taskId: string; taskTitle: string } | null;
+    parentWoCode?: string;
     sourceCode: string;
     reviewAssignedName?: string;
     reviewRoleCode?: string;
@@ -789,6 +791,11 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                   {icon}<span>{title}</span></button>)}
               </nav>
               <div className='min-h-0 min-w-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain px-1 py-3 sm:px-4'>
+                {r.origin?.kind==='pm_check'&&<div className='rounded-xl border border-amber-500/50 bg-amber-500/5 p-3 text-sm'>
+                   <p className='font-semibold'>Issue observed on a PM check</p>
+                   <p className='text-soft'>Raised from {r.origin.woCode}{r.origin.taskTitle?' · '+r.origin.taskTitle:''}. Confirming this request creates a sub-order of {r.parentWoCode||r.origin.woCode}.</p>
+                   <Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+r.origin!.woCode)}>Open {r.origin.woCode}</Button>
+                </div>}
                 <MaintenanceResponsibility record={r}/>
                 <MntApprovalProgress preview={r.approvalPreview} evidence={r.requestApproval?.flow}/>
                 {r.requestApproval&&<Card className='space-y-2'><p className='font-semibold'>Work Request approval · {r.requestApproval.status}</p><p className='text-sm text-soft'>Submitted by {r.requestApproval.submittedByName||'reviewer'} · {r.requestApproval.maintenanceTypeLabel} · {r.requestApproval.scheduledStart} to {r.requestApproval.scheduledEnd}</p>{r.requestApproval.decisionNote&&<p className='text-sm text-soft'>{r.requestApproval.decidedByName}: {r.requestApproval.decisionNote}</p>}{can.approveRequest&&<><TextArea label='Decision notes (minimum 10 characters)' rows={3} value={note} onChange={e=>setNote(e.target.value)}/><div className='flex flex-wrap gap-2'><Button busy={busy} disabled={note.trim().length<10} onClick={()=>void run('approve_request')}>Approve and create Work Order</Button><Button variant='secondary' disabled={busy||note.trim().length<10} onClick={()=>void run('return_request_approval')}>Return for correction</Button></div></>}</Card>}

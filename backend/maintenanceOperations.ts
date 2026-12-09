@@ -64,12 +64,16 @@ import { planningGroup } from './maintenanceMaterialHook';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import { storage } from './platform/sdk';
 import { signedUrl } from './structure';
-import { budgetStatus, costApprovalOf, estimateOf, periodOf, submitCost } from './maintenancePlanning';
+import { budgetStatus, costApprovalOf, estimateOf, periodOf, submitBreakInCost, submitCost } from './maintenancePlanning';
+import { bookExecutedBreakIn, breakInCostView, breakInIssueState, raisePmFinding } from './maintenanceBreakIn';
+import { PM_OUTCOMES, pmModeOf, pmOutcomeFor, readBreakIn, readPmIssue } from './maintenancePmFeedback';
 import { MANUAL_LIBRARY, readinessModel, readinessSnapshot } from './maintenanceReadinessModel';
 import { readinessActions } from './maintenanceReadiness';
 import {
     closurePrerequisites,
     isRequestClosureOrder,
+    isExecutedBreakIn,
+    isWindowFreeOrder,
     criticalPath,
     identifier,
     object,
@@ -288,7 +292,7 @@ export async function requireApprovedWindow(ctx: OrgContext, wo: Doc, taskId?: s
     return w;
 }
 export async function enforceMaintenanceTransition(ctx: OrgContext, wo: Doc, action: string) {
-    if(isRequestClosureOrder(wo.data)&&action!=='close')throw new HttpError(409,'Use safety sign-off to close the linked work order. Create a break-in sub-order for additional work.');
+    if(isWindowFreeOrder(wo.data)&&action!=='close')throw new HttpError(409,'Use safety sign-off to close the linked work order. Create a break-in sub-order for additional work.');
     // The task-based engine is authoritative. Old flat-order mutation endpoints cannot bypass it.
     if(['save_plan','save_safety','start','complete','verify','reopen'].includes(action))
         throw new HttpError(409,'Use the Work Order task assessment, readiness, execution feedback and safety sign-off. Additional work uses a break-in sub-order.');
@@ -309,7 +313,7 @@ export async function enforceMaintenanceTransition(ctx: OrgContext, wo: Doc, act
     if (action === 'close') {
         await requireMaintenanceRole(ctx, 'MNT.SAFETY.SIGNOFF', recordPath(wo));
         closurePrerequisites(wo.data);
-        if(!isRequestClosureOrder(wo.data))for (const t of tasksOf(wo)) if(!skippedPmTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status))await requireApprovedWindow(ctx, wo, str(t.id));
+        if(!isWindowFreeOrder(wo.data))for (const t of tasksOf(wo)) if(!skippedPmTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status))await requireApprovedWindow(ctx, wo, str(t.id));
     }
     if (action === 'cancel')throw new HttpError(409,'Use the controlled cancellation handler.');
     if (action === 'reopen')
@@ -514,7 +518,7 @@ export async function syncWorkOrderState(ctx:OrgContext,doc:Doc,source='refresh'
       if(!model.fullyReady&&str(d.readinessAchievedAt))Object.assign(readinessPatch,{readinessAchievedAt:'',readinessLostAt:nowIso()});
     }catch(e){console.error('Readiness snapshot failed',wo.id,e);}
   }
-  if(!isRequestClosureOrder(d)&&['scheduled','in_progress'].includes(status)){
+  if(!isWindowFreeOrder(d)&&['scheduled','in_progress'].includes(status)){
     const pending=tasksOf(wo).filter(t=>!terminalTask(d.source,object(object(d.taskExecution)[str(t.id)]).status)&&!pmPastUnassigned(d,str(t.id),pmStoredZone(d)));
     facts.windowStatus='ready';
     for(const t of pending){const tid=str(t.id),win=str(object(object(d.taskExecution)[tid]).windowId)||str(object(d.taskWindows)[tid])||str(d.windowId);if(!win){facts.windowStatus='missing';break;}try{await requireApprovedWindow(ctx,wo,tid);}catch{facts.windowStatus='blocked';}}
@@ -1383,7 +1387,7 @@ function windowClosureSummary(w:Doc,wos:Doc[]) {
         closed:fully.filter(wo=>wo.data.status==='closed').length,total:members.length};
 }
 async function windowManagedClosure(ctx:OrgContext,wo:Doc){
-    if(isRequestClosureOrder(wo.data)||object(wo.data.earlyClosureRequest).at||wo.data.closureMode==='early'||!wo.data.windowId)return false;
+    if(isWindowFreeOrder(wo.data)||object(wo.data.earlyClosureRequest).at||wo.data.closureMode==='early'||!wo.data.windowId)return false;
     const w=await getDoc(`${root(ctx)}/maintenance_windows/${identifier(wo.data.windowId)}`);
     if(!w)return false;
     const members=await Promise.all(texts(w.data.workOrderIds).map(id=>internalOrder(ctx,id)));
@@ -1714,6 +1718,23 @@ async function actualClosureChoice(key:string,code:unknown,label:string){
     const group=items.find(x=>x.code===item.category);
     return {code:str(item.code),label:str(item.label),group:str(group?.label)||str(item.label)};
 }
+/** PM feedback version 2: outcome by CHECK / EXECUTE classification, actual time from End task, optional follow-ups. */
+async function pmOutcomeFeedback(ctx:OrgContext,wo:Doc,task:Obj,occurrence:Obj,e:Obj,submitted:Obj){
+    const mode=pmModeOf(occurrence,task),{outcome}=pmOutcomeFor(mode,submitted.pmOutcome),timing=object(e.pmTiming);
+    let minutes=Number(timing.actualMinutes);
+    if(!Number.isInteger(minutes)||minutes<=0){minutes=Number(submitted.durationMinutes);if(!Number.isInteger(minutes)||minutes<=0||minutes>525600)throw new HttpError(400,'Enter actual time in whole minutes.');}
+    const cycle=await getMaintenanceCycle(ctx),endAt=str(timing.actualEndAt)||str(e.physicalFinishedAt)||nowIso();
+    const remarks=str(submitted.remarks).trim().slice(0,1000);
+    const issue=outcome==='issue_observed'?readPmIssue(submitted.issue):null;
+    const breakIn=object(submitted.breakIn).done===true?readBreakIn(submitted.breakIn,ctx.uid):null;
+    const feedback:Obj={closureFieldsVersion:2,pmOutcome:outcome,pmOutcomeLabel:PM_OUTCOMES[outcome].label,pmActivityMode:mode||'unclassified',
+        workPerformed:remarks||(issue?PM_OUTCOMES.issue_observed.workDefault+' '+issue.title:PM_OUTCOMES[outcome].workDefault),remarks,
+        followUp:str(submitted.followUp).trim().slice(0,1000),pmStopConfirmed:submitted.pmStopConfirmed===true,
+        actualMinutes:minutes,actualHours:minutes/60,durationMinutes:minutes,dateClosed:localDate(new Date(endAt),cycle.timeZone),closedBy:ctx.uid,closedByName:name(ctx),
+        maintenanceTypeCode:str(task.maintenanceTypeCode)||str(wo.data.maintenanceTypeCode),maintenanceTypeLabel:str(task.maintenanceTypeLabel)||str(wo.data.maintenanceTypeLabel),
+        qualityOutcome:'not_assessed',qualitySource:'pm_outcome',services:rows(submitted.services),...(issue?{issue:issue as unknown as Obj}:{}),breakInDone:!!breakIn};
+    return {feedback,issue:issue as unknown as Obj|null,breakIn};
+}
 async function normalClosureFeedback(ctx:OrgContext,wo:Doc,task:Obj,feedback:Obj):Promise<Obj>{
     if(feedback.closureFieldsVersion!==1)return feedback;
     const failure=await actualClosureChoice('failureModes',feedback.failureModeCode,'failure mode');
@@ -1858,7 +1879,7 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
     else if(safetyFinal)await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');
     else await authority(ctx,wo,cancel?'MNT.WO.cancel':'MNT.WO.close');
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'This order is already final.');
-    if(isRequestClosureOrder(wo.data))throw new HttpError(409,'Use safety sign-off to close the retrospective work order.');
+    if(isWindowFreeOrder(wo.data))throw new HttpError(409,'Use safety sign-off to close work that was already executed (retrospective or break-in).');
     return withLock(ctx.orgId,'maintenance_po_commitment',async()=>{
         const fresh=await getDoc(root(ctx)+'/work_orders/'+wo.id);if(!fresh||['closed','cancelled'].includes(str(fresh.data.status)))return {ok:true};wo={...fresh,data:{...fresh.data,...(safetyFinal?{safetySignoff:object(wo.data.safetySignoff)}:{}),...(technicalFinal?{technicalClosure:object(wo.data.technicalClosure)}:{})}};
         const check=await earlyClosureCommitments(ctx,wo);
@@ -2004,6 +2025,47 @@ async function finalizeSafetyClosure(ctx:OrgContext,wo:Doc){
         }
         return { ok: true };
     }
+/** Executed break-in: once stores has issued every spare used, an executor confirms actual usage (and BOM installs). */
+async function breakInConfirmUsage(ctx:OrgContext,wo:Doc,task:Obj|undefined,e:Obj){
+    if(!task)throw new HttpError(400,'Select the break-in task.');
+    if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+    if(object(wo.data.safetySignoff).at)throw new HttpError(409,'Task execution is locked after safety sign-off or closure.');
+    if(e.status!=='awaiting_issue')throw new HttpError(409,'Actual usage is confirmed once, after stores has issued the spares.');
+    if(!texts(e.performers).includes(ctx.uid)&&!bypass(ctx,'mnt.task.execution_team'))throw new HttpError(403,'Only the people who did the break-in job confirm the spares used.');
+    const state=await breakInIssueState(ctx,wo);
+    if(!state.complete)throw new HttpError(409,state.openVouchers.length?'Stores has not yet issued voucher '+state.openVouchers.join(', ')+'.':'Stores has not yet issued every spare used on this break-in job.');
+    const at=nowIso();
+    await reconcileTask(ctx,wo,task,{...e,status:'completed',completedAt:at,completedBy:ctx.uid},true);
+    const fresh=(await getDoc(root(ctx)+'/work_orders/'+wo.id))!;
+    if(str(fresh.data.status)==='in_progress')await saveWo(ctx,fresh,{status:'completed',completedAt:at,completedBy:ctx.uid,completedByName:name(ctx)},'break_in.usage_confirmed',str(task.id));
+    return {ok:true};
+}
+/** Executed break-in: (re)submit the actual spares cost for Chart of Authority approval (planner; reason required). */
+async function breakInSubmitCost(ctx:OrgContext,wo:Doc){
+    await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+    const ca=object(wo.data.costApproval);
+    if(ca.status==='approved')throw new HttpError(409,'The break-in cost is already approved.');
+    if(ca.status==='pending'&&str(ca.requestId)){
+        const req=await getDoc(root(ctx)+'/fin_requests/'+identifier(ca.requestId));
+        if(req&&!['rejected','withdrawn'].includes(str(req.data.status)))throw new HttpError(409,str(ca.requestId)+' is still waiting for approval.');
+    }
+    const reason=requiredText(ctx.body.reason,'Reason for submitting the break-in cost',10).slice(0,500);
+    // Actual consumption once reconciled, otherwise the booked usage; unit cost from the posted issue, else the booked
+    // average cost, else the live average cost of the material.
+    const booked=rows(object(wo.data.breakInBooking).spares),consumed=Object.values(object(wo.data.taskExecution)).flatMap(x=>rows(object(x).consumption));
+    const source=consumed.length?consumed.map(c=>({materialId:str(c.materialId),warehouseId:str(c.warehouseId),materialNumber:str(c.materialNumber),description:str(c.description),qty:Number(c.consumed),uom:str(c.uom),unitCost:Number(c.unitCost)>0?Number(c.unitCost):null})):booked.map(b=>({materialId:str(b.materialId),warehouseId:str(b.warehouseId),materialNumber:str(b.materialNumber),description:str(b.description),qty:Number(b.qty),uom:str(b.uom),unitCost:Number(b.unitCost)>0?Number(b.unitCost):null}));
+    const lines:Obj[]=[];
+    for(const l of source){
+        let unit=l.unitCost??(Number(booked.find(b=>str(b.materialId)===l.materialId)?.unitCost)||null);
+        if(unit===null){const v=await stockValOf(ctx.orgId,l.warehouseId,l.materialId);unit=v.updateTime&&v.avg>0?v.avg:null;}
+        lines.push({materialNumber:l.materialNumber,description:l.description,qty:l.qty,uom:l.uom,unitCost:unit,value:unit===null?null:Math.round(unit*l.qty*100)/100});
+    }
+    const amount=lines.reduce<number>((n,l)=>n+(Number(l.value)||0),0);
+    if(!(amount>0)){await saveWo(ctx,wo,{costApproval:{status:'not_required',amount:0,lines}},'break_in.cost_not_required',reason);return {ok:true,status:'not_required'};}
+    const costApproval=await submitBreakInCost(ctx,wo,{amount,lines},reason);
+    await saveWo(ctx,wo,{costApproval},'break_in.cost_submitted',costApproval.requestId+' · '+costApproval.amount);
+    return {ok:true,requestId:costApproval.requestId};
+}
 export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action: string) {
     const b = ctx.body,
         executions = object(wo.data.taskExecution),
@@ -2011,6 +2073,20 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         e = object(executions[str(b.taskId)]);
     const retrospective=isRequestClosureOrder(wo.data);
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be reopened or modified.');
+    if(isExecutedBreakIn(wo.data)){
+        // Executed break-in: work is done. Only stores issue (inventory routes), usage confirmation, reconciliation,
+        // Chart of Authority cost approval, incidents, safety sign-off and technical closure remain.
+        if(!['break_in_confirm_usage','break_in_submit_cost','reconcile_task','safety_signoff','report_incident','clear_incident','technical_close','confirm_closure_rca'].includes(action))
+            throw new HttpError(409,'This break-in job was booked as executed work. Stores issue its spares, the executor confirms actual usage, then cost approval and safety sign-off close it.');
+        if(action==='break_in_confirm_usage')return breakInConfirmUsage(ctx,wo,task,e);
+        if(action==='break_in_submit_cost')return breakInSubmitCost(ctx,wo);
+        if(action==='reconcile_task'){
+            await authority(ctx,wo,'MNT.view','MNT.SPARES.RECONCILE');
+            if(!task)throw new HttpError(400,'Select a maintenance task.');
+            if(object(wo.data.safetySignoff).at)throw new HttpError(409,'Task execution is locked after safety sign-off or closure.');
+            return reconcileTask(ctx,wo,task,e);
+        }
+    }
     const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
     const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
     if(wo.data.source==='preventive_maintenance'){
@@ -2331,10 +2407,20 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         if(pmOccurrence&&e.status==='in_progress')throw new HttpError(409,'Confirm End task and actual time before submitting PM feedback.');
         const timing=object(e.pmTiming);
         const submitted=object(b.feedback);
-        const feedback = await normalClosureFeedback(ctx,wo,task,pmOccurrence&&timing.actualMinutes?{...submitted,durationMinutes:timing.actualMinutes,actualMinutes:timing.actualMinutes,actualHours:Number(timing.actualMinutes)/60}:submitted);
+        // PM feedback by CHECK / EXECUTE outcome (version 2); failure classification only for a break-in job done on the spot.
+        const pm=pmOccurrence&&submitted.closureFieldsVersion===2?await pmOutcomeFeedback(ctx,wo,task,pmOccurrence,e,submitted):null;
+        const feedback = pm?pm.feedback:await normalClosureFeedback(ctx,wo,task,pmOccurrence&&timing.actualMinutes?{...submitted,durationMinutes:timing.actualMinutes,actualMinutes:timing.actualMinutes,actualHours:Number(timing.actualMinutes)/60}:submitted);
         if(feedback.closureFieldsVersion===1&&str(e.startedAt)&&str(feedback.dateClosed)<str(e.startedAt).slice(0,10))throw new HttpError(400,'Actual completion date cannot precede task execution.');
         taskCompletion(task, feedback);
         for(const service of rows(task.services))if(!str(object(object(object(wo.data.serviceReports)[str(task.id)])[str(service.id)]).path))throw new HttpError(409,'Attach the service report for '+str(service.description)+'.');
+        if(pm){
+            // Follow-ups are created before the PM task is finalized and are idempotent per task, so a retry never duplicates them.
+            if(pm.issue)feedback.workRequestCode=await raisePmFinding(ctx,wo,task,pmOccurrence,pm.issue);
+            if(pm.breakIn){
+                const booked=await bookExecutedBreakIn(ctx,wo,task,pm.breakIn,{start:str(timing.actualStartAt)||str(e.startedAt),end:str(timing.actualEndAt)||str(e.physicalFinishedAt)||nowIso()},{choice:(list,code,label)=>actualClosureChoice(list,code,label)});
+                feedback.breakInSubOrder=booked.code;feedback.breakInVouchers=booked.vouchers;
+            }
+        }
         const hours = quantity(feedback.actualHours),
             next = {
                 ...executions,
@@ -2397,10 +2483,11 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             if (!terminalTask(wo.data.source,state.status) || state.reconciled !== true)
                 throw new HttpError(409, 'Finalize and reconcile every task before safety sign-off.');
             if(skippedPmTask(wo.data.source,state.status))continue;
-            if(!retrospective)await requireApprovedWindow(ctx, wo, str(t.id));
+            if(!retrospective&&!isExecutedBreakIn(wo.data))await requireApprovedWindow(ctx, wo, str(t.id));
             else taskCompletion(t,object(state.feedback));
         }
         if(retrospective)await ensureNoDirectResources(ctx,wo);
+        if(isExecutedBreakIn(wo.data)){const ca=object(wo.data.costApproval);if(Number(ca.amount)>0&&ca.status!=='approved')throw new HttpError(409,'The actual break-in cost needs Chart of Authority approval before safety sign-off.');}
         if (!tasksOf(wo).length)throw new HttpError(409,'Safety sign-off cannot be applied before the work is recorded.');
         const previousSignoff=object(wo.data.safetySignoff);
         if(!previousSignoff.at)safetyDeclaration(object(b));
@@ -2601,7 +2688,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         const routing=await responsibilityData(ctx,true);
         const items: Obj[] = [];
         for (const w of wos) {
-            if(isRequestClosureOrder(w.data))continue;
+            if(isWindowFreeOrder(w.data))continue;
             let line: Obj = {};
             try {
                 line = await productionLine(ctx, w);
@@ -2668,8 +2755,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
     }
     if (action === 'read') {
         const wo = await syncWorkOrderState(ctx,await order(ctx,b.code)),
-            retrospective=isRequestClosureOrder(wo.data),
-            readinessData = retrospective?{items:[],problems:[],ready:true}:await readiness(ctx, wo),
+            retrospective=isRequestClosureOrder(wo.data),executedBreakIn=isExecutedBreakIn(wo.data),windowFree=retrospective||executedBreakIn,
+            readinessData = windowFree?{items:[],problems:[],ready:true}:await readiness(ctx, wo),
             permissions: Obj = {};
         let assessmentBlockReason='';
         for (const [key, perm, gate] of [
@@ -2705,7 +2792,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
             permissions.execute=false;
             permissions.safety=permissions.safety===true&&!['closed','cancelled'].includes(str(wo.data.status));
         }
-        permissions.earlyClose=permissions.close===true&&!retrospective&&!['closed','cancelled'].includes(str(wo.data.status));
+        if(executedBreakIn)for(const k of ['assess','reviewAssessment','plan'])permissions[k]=false;
+        permissions.earlyClose=permissions.close===true&&!windowFree&&!['closed','cancelled'].includes(str(wo.data.status));
         const earlyCheck=permissions.earlyClose?await earlyClosureCommitments(ctx,wo):null;
         if(object(wo.data.earlyClosureRequest).at){permissions.assess=false;permissions.plan=false;permissions.reviewAssessment=false;permissions.cancel=false;}
         permissions.createBreakIn=permissions.close===true&&['completed','verified','closed'].includes(str(wo.data.status));
@@ -2742,7 +2830,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         const pmPendingScheduleIds=[...new Set(rows(wo.data.pmOccurrences).filter(o=>pmNeedsPlanning(wo.data,str(o.taskId)||str(o.id),pmStoredZone(wo.data))).map(o=>str(o.scheduleId)).filter(Boolean))];
         const pmPlanningBlocker=wo.data.source==='preventive_maintenance'&&!['completed','closed','cancelled'].includes(str(wo.data.status))&&!(rows(wo.data.pmOccurrences).length>0&&tasksOf(wo).length>0&&tasksOf(wo).every(t=>pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))||terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)))?await pmSchedulePlanningBlocker(ctx,wo).catch(()=> 'Could not verify the complete called schedule plan. Refresh before execution.'):'';
         const cycle=await getMaintenanceCycle(ctx),d=wo.data,zone=str(object(d.currentCycleAdmission).timeZone)||str(object(d.cycleAdmission).timeZone)||cycle.timeZone;
-        let dueAt:string|null=null;const dueDate=str(d.scheduledEnd);if(!retrospective&&/^\d{4}-\d{2}-\d{2}$/.test(dueDate)){try{const day=new Date(dueDate+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+1);dueAt=zonedInstant(day.toISOString().slice(0,10),'00:00',zone);}catch{/* Invalid historical dates stay unclassified. */}}
+        let dueAt:string|null=null;const dueDate=str(d.scheduledEnd);if(!windowFree&&/^\d{4}-\d{2}-\d{2}$/.test(dueDate)){try{const day=new Date(dueDate+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+1);dueAt=zonedInstant(day.toISOString().slice(0,10),'00:00',zone);}catch{/* Invalid historical dates stay unclassified. */}}
         return {
             wo: { code: wo.id, ...wo.data,...expectedDates(wo.data),expectedDatesLocked:expectedDatesLocked(wo.data),workflowStatusCode:shortWorkOrderStatus(str(wo.data.workflowCode)),...responsibilityFor(routing,wo.data,'wo'),approvalPreview, assessmentReviewCurrent: !!reviewRole && assessmentReviewCurrent(wo.data,reviewRole),assessmentReady:maintenanceAssessmentReady(wo.data,reviewRole),assessmentApprovalRequired:maintenanceAssessmentApprovalRequired(wo.data),orderApprovalStage:approvalStage,orderApprovalLabel:approvalStage?STAGE_LABELS[approvalStage]:'',orderStageApprovalPending:!!approvalStage&&stageApprovalPending(wo.data,approvalStage),orderStageApprovalReached:!!approvalStage&&stageReached(wo.data,approvalStage),technicalClosureApprovalRequired:technicalClosureApprovalRequired(wo.data) },
             assemblyOptions:wo.data.executionMode==='confirmed_request'?await (async()=>{const nodes=(await listDocs(root(ctx)+'/structure')).filter(n=>n.data.status!=='inactive'),by=new Map(nodes.map(n=>[n.id,str(n.data.parentId)]));return nodes.filter(n=>{if(n.data.level!=='assembly')return false;let p=by.get(n.id);for(let i=0;i<14&&p;i++,p=by.get(p))if(p===wo.data.unitId)return true;return false;}).map(n=>({id:n.id,code:str(n.data.code),name:str(n.data.name)}));})():[],
@@ -2753,13 +2841,21 @@ export async function maintenanceOperations(ctx: OrgContext) {
             maintenanceCycle:cycle,
             windowClosureManaged:await windowManagedClosure(ctx,wo),
             startDateMoves:startDateMoves(wo.data),
-            subOrders:(await listDocs(root(ctx)+'/work_orders')).filter(x=>x.data.parentWoCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status)})),
+            subOrders:(await listDocs(root(ctx)+'/work_orders')).filter(x=>x.data.parentWoCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),origin:str(x.data.origin)||'break_in',sourceTaskId:str(x.data.sourceTaskId)||str(x.data.originTaskId),workflowLabel:str(x.data.workflowLabel)})),
+            pmFindings:wo.data.source==='preventive_maintenance'?(await listDocs(root(ctx)+'/work_requests')).filter(x=>object(x.data.origin).woCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),taskId:str(object(x.data.origin).taskId),woCode:str(x.data.woCode)})):[],
+            executedBreakIn:executedBreakIn?await (async()=>{
+                const issue=await breakInIssueState(ctx,wo),e=Object.values(object(wo.data.taskExecution)).map(object)[0]||{};
+                let costStatus=breakInCostView(wo.data);
+                if(costStatus.status==='pending'&&costStatus.requestId){const req=await getDoc(root(ctx)+'/fin_requests/'+identifier(costStatus.requestId));if(['rejected','withdrawn'].includes(str(req?.data.status)))costStatus={...costStatus,status:str(req?.data.status)};}
+                let canSubmitCost=false;try{await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');canSubmitCost=!['approved','pending','not_required'].includes(costStatus.status)&&!['closed','cancelled'].includes(str(wo.data.status));}catch{/* planners only */}
+                return {issue,cost:costStatus,canConfirmUsage:e.status==='awaiting_issue'&&issue.complete&&(texts(e.performers).includes(ctx.uid)||bypass(ctx,'mnt.task.execution_team')),canSubmitCost,booking:object(wo.data.breakInBooking)};
+            })():null,
             serviceReportUrls:Object.fromEntries(await Promise.all(Object.values(object(wo.data.serviceReports)).flatMap(v=>Object.values(object(v))).map(object).filter(v=>str(v.path)).map(async v=>[str(v.path),await signedUrl(str(v.path)).catch(()=> '')]))),
             statusReview:summarizeWorkOrderReview(d,nowIso(),dueAt),
             readiness: readinessData,
             pmPlanningBlocker,pmPendingScheduleIds,
             ...await (async()=>{
-                if(retrospective)return {checklist:null,readinessModel:null};
+                if(windowFree)return {checklist:null,readinessModel:null};
                 const check=await planChecklist(ctx, wo, readinessData);
                 const win=str(wo.data.planningWindowId)?await getDoc(root(ctx)+'/mnt_planning_windows/'+identifier(wo.data.planningWindowId)):null;
                 const approved=maintenanceAssessmentReady(wo.data,configuredMaintenanceRole({...ctx,testMode:false},'MNT.ASSESS.REVIEW',recordPath(wo),(await getDoc(root(ctx)+'/maintenance_workflow_settings/default'))?.data.approverRoles));
@@ -3235,7 +3331,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if(object(wo.data.earlyClosureRequest).at&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','lock_schedule','review_risk','submit_cost','confirm_readiness','reassess','return_to_planning'].includes(action))throw new HttpError(409,'Work order is pending early closure. Resource and scope changes are locked.');
         if(wo.data.source==='preventive_maintenance'&&b.taskId&&terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(b.taskId)]).status)&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))throw new HttpError(409,'Final task resource configuration is immutable.');
         let result;
-        if(isRequestClosureOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);
+        if(isWindowFreeOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);
         else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);
         else if (['lock_schedule', 'review_risk', 'submit_cost', 'confirm_readiness'].includes(action))result=await planningAction(ctx, wo, action);
         else result=await executeMaintenanceAction(ctx, wo, action);

@@ -27,6 +27,7 @@ import { storage } from './platform/sdk';
 import { commit, withLock, stockValOf, materialIn } from './finCore';
 import { enforceMaintenanceTransition, executeMaintenanceAction,syncWorkOrderState } from './maintenanceOperations';
 import {isRequestClosureOrder} from './maintenanceDomain';
+import {nextSubOrderCode,subOrderBase} from './maintenanceSubOrders';
 import { requireMaintenanceRole, configuredMaintenanceRole, requireWorkOrderAssessor } from './maintenanceAccess';
 import {groupAt,groupGateRole,workGroupGateAllowed,loadWorkGroupPolicy,outsideExecutionAccess} from './maintenanceWorkGroupPolicy';
 import { prepareMaintenanceAssessment } from './maintenanceAssessmentIntegration';
@@ -675,7 +676,7 @@ function woOut(doc: Doc) {
         statusLabel: str(d.workflowLabel)||(isRequestClosureOrder(d)&&status==='in_progress'?'Work completed · awaiting feedback':WO_STATUS[status] ?? status),
         workflowCode:str(d.workflowCode),workflowStatusCode:shortWorkOrderStatus(str(d.workflowCode)),workflowSince:str(d.workflowSince),workflowReason:str(d.workflowReason),readinessPct:typeof object(d.readinessSnapshot).readinessPct==='number'?object(d.readinessSnapshot).readinessPct as number:null,readinessPhase:str(object(d.readinessSnapshot).phase),readinessDelays:Number(object(d.readinessSnapshot).delays)||0,
         executionMode:str(d.executionMode),
-        origin: str(d.parentWoCode)?'break_in':str(d.wrCode) ? 'request' : 'direct',
+        origin: ['pm_finding','pm_break_in'].includes(str(d.origin))?str(d.origin):str(d.parentWoCode)?'break_in':str(d.wrCode) ? 'request' : 'direct',
         parentWoCode:str(d.parentWoCode),rootWoCode:str(d.rootWoCode),
         wrCode: str(d.wrCode),
         ...locationOut(d),
@@ -766,22 +767,36 @@ async function createWo(ctx: OrgContext, base: Obj, wrCode: string): Promise<str
     throw new HttpError(409, 'Could not number the work order. Please try again.');
 }
 
+/**
+ * Number for the order created from a request. A request raised from PM task feedback (issue observed on a check)
+ * carries its PM order as parent: its order is a sub-order of that PM order (WO..._n), never a new number.
+ */
+async function orderNumberFor(ctx:OrgContext,request:Doc):Promise<{code:string;sub:Obj}>{
+ const parentCode=str(request.data.parentWoCode);
+ const parent=/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(parentCode)?await getDoc(woCol(ctx.orgId)+'/'+parentCode):null;
+ if(parent){
+  const next=await nextSubOrderCode(ctx.orgId,parent),origin=isObj(request.data.origin)?request.data.origin:{};
+  return {code:next.code,sub:{parentWoCode:parent.id,rootWoCode:next.rootCode,subOrderSequence:next.sequence,origin:str(origin.kind)==='pm_check'?'pm_finding':'request',originTaskId:str(origin.taskId)}};
+ }
+ const n=await nextOrgCounter(ctx.orgId,'woSeq');
+ if(n>99_999_999)throw new HttpError(400,'Work order numbering is exhausted.');
+ return {code:'WO'+String(n).padStart(8,'0'),sub:{}};
+}
+
 /** Close the request and create exactly one retrospective order in one commit. */
 async function closeRequestWithOrder(ctx:OrgContext,request:Doc,closure:Obj,patch:Obj):Promise<string>{
  if(str(request.data.woCode))throw new HttpError(409,'A work order already exists for this request.');
  const minutes=Number(closure.durationMinutes);
  if(!Number.isInteger(minutes)||minutes<=0||closure.noSparesOrServices!==true||!str(closure.dateClosed)||!str(closure.closedBy))
   throw new HttpError(409,'Record the actual completion date, duration, executor and no-spares/no-services declaration.');
- const now=nowIso(),n=await nextOrgCounter(ctx.orgId,'woSeq');
- if(n>99_999_999)throw new HttpError(400,'Work order numbering is exhausted.');
- const code='WO'+String(n).padStart(8,'0'),id='DIRECT_COMPLETION';
+ const now=nowIso(),{code,sub}=await orderNumberFor(ctx,request),id='DIRECT_COMPLETION';
  const keys=['assemblyId','assemblyCode','assemblyName','unitId','unitCode','unitName','costCenterId','costCenterCode','costCenterName','siteId','siteCode','siteName','assetTag','assetName','assetClass','title','description','criticalityCode','criticalityLabel','criticalityColor','priorityCode','priorityLabel','disciplineCode','disciplineLabel','requestedBy','requestedByName','requestedAt'];
  const base=Object.fromEntries(keys.map(k=>[k,str(request.data[k])]));
  const path=pathOf(request),group=groupFields(ctx.workGroupPolicy,path);
  const executor={uid:str(closure.closedBy),name:str(closure.closedByName),role:str(closure.closedByRole),positionCode:str(closure.closedByPositionCode)};
  const task={id,title:'Work completed at request review',description:str(closure.description),assemblyId:str(request.data.assemblyId),equipmentId:str(request.data.unitId),maintenanceTypeCode:str(closure.maintenanceTypeCode),maintenanceTypeLabel:str(closure.maintenanceTypeLabel),spares:[],services:[],risk:[]};
  const directCompletion={requestCode:request.id,performedDate:str(closure.dateClosed),durationMinutes:minutes,executor,recordedBy:str(closure.recordedBy)||str(closure.by),recordedByName:str(closure.recordedByName)||str(closure.name),recordedAt:str(closure.recordedAt)||str(closure.at),noSparesOrServices:true,reportedWork:str(closure.description),failureModeCode:str(closure.failureModeCode),failureModeLabel:str(closure.failureModeLabel),causeCode:str(closure.causeCode),causeLabel:str(closure.causeLabel),solutions:objs(closure.solutions)};
- const wo:Obj={...base,...group,...await activeMaintenanceSnapshot(ctx),code,wrCode:request.id,path,executionMode:'request_closure',directCompletion,...newExpectedDates(str(closure.dateClosed),str(closure.dateClosed)),scheduledStart:str(closure.dateClosed),scheduledEnd:str(closure.dateClosed),status:'completed',completedAt:now,completedBy:executor.uid,completedByName:executor.name,workflowCode:'WO200',workflowLabel:'Awaiting safety sign-off',workflowSince:now,workflowTransitions:[{from:'',to:'WO200',label:'Awaiting safety sign-off',at:now,by:ctx.uid,byName:displayName(ctx),source:'request_closure'}],schemaVersion:2,maintenanceTypeCode:str(closure.maintenanceTypeCode),maintenanceTypeLabel:str(closure.maintenanceTypeLabel),failureModeCode:str(closure.failureModeCode),failureModeLabel:str(closure.failureModeLabel),solutions:objs(closure.solutions),assessmentTasks:[task],tasks:[{id,description:task.description}],taskPlanning:{},taskExecution:{[id]:{status:'completed',performers:[executor.uid],reportedWork:task.description,performedDate:directCompletion.performedDate,actualMinutes:minutes,feedback:{workPerformed:task.description,actualHours:minutes/60,actualMinutes:minutes,services:[],noSparesOrServicesConfirmed:true,source:'work_request'},completedAt:now,completedBy:executor.uid,feedbackRecordedBy:directCompletion.recordedBy,feedbackRecordedAt:directCompletion.recordedAt,reconciled:true,reconciliationMode:'no_resources_confirmed',reconciledAt:now,reconciledBy:ctx.uid,consumption:[],bomUpdated:false}},spares:[],services:[],sparesUsed:[],timeLogs:[{id,uid:executor.uid,name:executor.name,date:directCompletion.performedDate,hours:minutes/60,minutes,note:'Actual work reported on '+request.id}],assignees:[executor],createdBy:ctx.uid,createdByName:displayName(ctx),createdAt:now,updatedAt:now,history:history(null,ctx,'Retrospective work order created from '+request.id,'Work feedback inherited from request; safety sign-off pending. No planning or window created.')};
+ const wo:Obj={...base,...group,...await activeMaintenanceSnapshot(ctx),code,...sub,wrCode:request.id,path,executionMode:'request_closure',directCompletion,...newExpectedDates(str(closure.dateClosed),str(closure.dateClosed)),scheduledStart:str(closure.dateClosed),scheduledEnd:str(closure.dateClosed),status:'completed',completedAt:now,completedBy:executor.uid,completedByName:executor.name,workflowCode:'WO200',workflowLabel:'Awaiting safety sign-off',workflowSince:now,workflowTransitions:[{from:'',to:'WO200',label:'Awaiting safety sign-off',at:now,by:ctx.uid,byName:displayName(ctx),source:'request_closure'}],schemaVersion:2,maintenanceTypeCode:str(closure.maintenanceTypeCode),maintenanceTypeLabel:str(closure.maintenanceTypeLabel),failureModeCode:str(closure.failureModeCode),failureModeLabel:str(closure.failureModeLabel),solutions:objs(closure.solutions),assessmentTasks:[task],tasks:[{id,description:task.description}],taskPlanning:{},taskExecution:{[id]:{status:'completed',performers:[executor.uid],reportedWork:task.description,performedDate:directCompletion.performedDate,actualMinutes:minutes,feedback:{workPerformed:task.description,actualHours:minutes/60,actualMinutes:minutes,services:[],noSparesOrServicesConfirmed:true,source:'work_request'},completedAt:now,completedBy:executor.uid,feedbackRecordedBy:directCompletion.recordedBy,feedbackRecordedAt:directCompletion.recordedAt,reconciled:true,reconciliationMode:'no_resources_confirmed',reconciledAt:now,reconciledBy:ctx.uid,consumption:[],bomUpdated:false}},spares:[],services:[],sparesUsed:[],timeLogs:[{id,uid:executor.uid,name:executor.name,date:directCompletion.performedDate,hours:minutes/60,minutes,note:'Actual work reported on '+request.id}],assignees:[executor],createdBy:ctx.uid,createdByName:displayName(ctx),createdAt:now,updatedAt:now,history:history(null,ctx,'Retrospective work order created from '+request.id,'Work feedback inherited from request; safety sign-off pending. No planning or window created.')};
  const {reviewRoutingChanged:_changed,reviewRoutingPreviousUid:_previous,...requestData}=request.data;
  await commit([{path:woCol(ctx.orgId)+'/'+code,fields:wo,exists:false},{path:wrCol(ctx.orgId)+'/'+request.id,fields:{...requestData,...patch,...group,...requestTransition(request.data,'closed',now,ctx.uid,displayName(ctx),'request_closure'),status:'closed',closedAt:now,closure:{...closure,woCode:code},woCode:code,updatedAt:now,history:history(request,ctx,'Request closed; '+code+' created','Actual work '+minutes+' minutes; formal Work Order closure pending.')},updateTime:request.updateTime}]);
  await rec(ctx,'mnt.wr.closed_at_review',request.id,'Linked '+code+'; '+minutes+' minutes; '+executor.name);
@@ -793,12 +808,11 @@ async function closeRequestWithOrder(ctx:OrgContext,request:Doc,closure:Obj,patc
 async function confirmRequestWithOrder(ctx:OrgContext,request:Doc,note:string,maintenanceType:ListItem,start:string,end:string):Promise<string>{
  if(workRequestApprovalRequired(request.data,maintenanceType.code)&&object(request.data.requestApproval).status!=='approved')throw new HttpError(409,'Independent Work Request approval is required before conversion.');
  const cycle=await getMaintenanceCycle(ctx);validateExpectedWindow(maintenanceType.code,start,end,cycle,object(request.data.requestApproval).status==='approved'?{maintenanceTypeCode:maintenanceType.code,expectedStart:start,expectedEnd:end}:undefined);
- const now=nowIso(),n=await nextOrgCounter(ctx.orgId,'woSeq');
- if(n>99_999_999)throw new HttpError(400,'Work order numbering is exhausted.');
- const code='WO'+String(n).padStart(8,'0'),path=pathOf(request),group=groupFields(ctx.workGroupPolicy,path);
+ const now=nowIso(),{code,sub}=await orderNumberFor(ctx,request);
+ const path=pathOf(request),group=groupFields(ctx.workGroupPolicy,path);
  const keys=['assemblyId','assemblyCode','assemblyName','unitId','unitCode','unitName','costCenterId','costCenterCode','costCenterName','siteId','siteCode','siteName','assetTag','assetName','assetClass','title','description','criticalityCode','criticalityLabel','criticalityColor','priorityCode','priorityLabel','disciplineCode','disciplineLabel','requestedBy','requestedByName','requestedAt','sourceCode','sourceLabel','sourceGroup'];
  const base=Object.fromEntries(keys.map(k=>[k,str(request.data[k])]));
- const wo:Obj={...base,...group,...await activeMaintenanceSnapshot(ctx),code,wrCode:request.id,path,executionMode:'confirmed_request',status:'planning',schemaVersion:2,maintenanceTypeCode:maintenanceType.code,maintenanceTypeLabel:maintenanceType.label,initialApprovalFacts:{maintenanceType:maintenanceType.code,priority:str(base.priorityCode),criticality:str(base.criticalityCode)},...newExpectedDates(start,end),scheduledStart:start,scheduledEnd:end,initialScheduledStart:start,initialScheduledEnd:end,cycleAdmission:{startDay:cycle.startDay,timeZone:cycle.timeZone,earliest:cycleRestricted(maintenanceType.code)?cycle.nextStart:cycle.today,at:now,version:cycle.version},requestConfirmation:{by:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedBy):ctx.uid,name:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedByName):displayName(ctx),at:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedAt):now,note,...(object(request.data.requestApproval).status==='approved'?{approvedBy:ctx.uid,approvedByName:displayName(ctx),approvedAt:now}:{})},impacts:objs(request.data.impacts),assessmentTasks:[],assessmentTasksVersion:0,tasks:[],taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:ctx.uid,createdByName:displayName(ctx),createdAt:now,updatedAt:now,history:history(null,ctx,'Created by confirmation of '+request.id,note),workflowCode:'WO010',workflowLabel:'Awaiting assessment',workflowSince:now,workflowTransitions:[{from:'',to:'WO010',label:'Awaiting assessment',at:now,by:ctx.uid,byName:displayName(ctx),source:'request_confirmation'}]};
+ const wo:Obj={...base,...group,...await activeMaintenanceSnapshot(ctx),code,...sub,wrCode:request.id,path,executionMode:'confirmed_request',status:'planning',schemaVersion:2,maintenanceTypeCode:maintenanceType.code,maintenanceTypeLabel:maintenanceType.label,initialApprovalFacts:{maintenanceType:maintenanceType.code,priority:str(base.priorityCode),criticality:str(base.criticalityCode)},...newExpectedDates(start,end),scheduledStart:start,scheduledEnd:end,initialScheduledStart:start,initialScheduledEnd:end,cycleAdmission:{startDay:cycle.startDay,timeZone:cycle.timeZone,earliest:cycleRestricted(maintenanceType.code)?cycle.nextStart:cycle.today,at:now,version:cycle.version},requestConfirmation:{by:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedBy):ctx.uid,name:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedByName):displayName(ctx),at:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedAt):now,note,...(object(request.data.requestApproval).status==='approved'?{approvedBy:ctx.uid,approvedByName:displayName(ctx),approvedAt:now}:{})},impacts:objs(request.data.impacts),assessmentTasks:[],assessmentTasksVersion:0,tasks:[],taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:ctx.uid,createdByName:displayName(ctx),createdAt:now,updatedAt:now,history:history(null,ctx,'Created by confirmation of '+request.id,note),workflowCode:'WO010',workflowLabel:'Awaiting assessment',workflowSince:now,workflowTransitions:[{from:'',to:'WO010',label:'Awaiting assessment',at:now,by:ctx.uid,byName:displayName(ctx),source:'request_confirmation'}]};
  const {reviewRoutingChanged:_changed,reviewRoutingPreviousUid:_previous,...requestData}=request.data;
  await commit([{path:woCol(ctx.orgId)+'/'+code,fields:wo,exists:false},{path:wrCol(ctx.orgId)+'/'+request.id,fields:{...requestData,...group,...requestTransition(request.data,'confirmed',now,ctx.uid,displayName(ctx),'request_confirmation',note),analyticsConvertedAt:now,status:'confirmed',reviewDecision:'confirmed',woCode:code,maintenanceTypeCode:maintenanceType.code,maintenanceTypeLabel:maintenanceType.label,reviewCompletedAt:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedAt):now,reviewer:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedBy):ctx.uid,reviewerName:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedByName):displayName(ctx),updatedAt:now,history:history(request,ctx,'Confirmed; '+code+' created',note)},updateTime:request.updateTime}]);
  await rec(ctx,'mnt.wr.confirmed',request.id,code);await rec(ctx,'mnt.wo.created',code,'Confirmed '+request.id);
@@ -928,7 +942,89 @@ async function ensureCurrentAssessmentApproval(ctx:OrgContext,data:Obj) {
         throw new HttpError(409,'Assessment approval is missing or outdated. Assign a reviewer and approve the latest assessment before planning.');
 }
 
-async function activeMaintenanceSnapshot(ctx:OrgContext):Promise<Obj>{
+/**
+ * Raise a work request (WR + 8 digits). Used by the request form and by PM task feedback when a check observes an
+ * issue: the request then records its origin and the PM order as parent, so its confirmation creates a sub-order.
+ * The caller holds the maintenance operations lock and has loaded the work-group policy.
+ */
+export async function createWorkRequestRecord(ctx: OrgContext, b: Record<string, unknown>, opts: { permission?: string; origin?: Obj; parentWoCode?: string } = {}): Promise<{ code: string }> {
+    // The defect must be placed at least at equipment level (assembly preferred), within the person's scope.
+    const place = await assemblyContext(ctx, str(b.assemblyId) || str(b.equipmentId), opts.permission || P.WR_create, true);
+    const loc = placeFields(place, str(b.assetTag));
+    if(ctx.workGroupPolicy&&!groupAt(ctx.workGroupPolicy,loc.path)&&!(ctx.role==='org_super_admin'&&bypass(ctx,'mnt.work_group.new_request.unassigned_cost_center')))throw new HttpError(409,'Activate a Work Group for this cost center before raising new requests.');
+    const finding = await readFinding(await lists(), b);
+    if (finding.title.length < 3 || finding.description.length < 10 || !finding.sourceCode || !finding.impacts.length)
+        throw new HttpError(400, 'Short title (3+ characters), finding description (10+ characters), source of finding and at least one impact are required.');
+    const titleAuto = !finding.title;
+    if (titleAuto) finding.title = autoTitle(loc);
+    const gembaId = str(b.gembaId), observationId = str(b.gembaObservationId);
+    let gembaTypeCode = '', gembaTypeName = '', inheritedPhoto = '';
+    if (gembaId || observationId) {
+        if (!/^[A-Za-z0-9_-]{8,40}$/.test(gembaId) || !/^[A-Za-z0-9_-]{8,40}$/.test(observationId)) throw new HttpError(400, 'Invalid Gemba reference.');
+        const origin = await getDoc('organizations/' + ctx.orgId + '/gembas/' + gembaId);
+        const observation = await getDoc('organizations/' + ctx.orgId + '/gembas/' + gembaId + '/observations/' + observationId);
+        if (!origin || !observation || str(origin.data.ownerUid) !== ctx.uid || str(origin.data.status) !== 'closed'
+            || str(observation.data.reviewStatus) !== 'pending' || str(observation.data.assetTag) !== str(b.assetTag)) {
+            throw new HttpError(403, 'This Gemba observation cannot be transferred to this work request.');
+        }
+        gembaTypeCode = str(origin.data.typeCode); gembaTypeName = str(origin.data.typeName);
+        const sourcePath = str(observation.data.photoPath);
+        const prefix = 'organizations/' + ctx.orgId + '/gemba_photos/' + ctx.uid + '/' + gembaId + '/';
+        inheritedPhoto = sourcePath.startsWith(prefix) ? sourcePath : '';
+    }
+    const provided = strs(b.photos);
+    const fresh = provided.filter(p => p !== inheritedPhoto);
+    const photos = [...readPhotos(ctx, fresh), ...(inheritedPhoto && provided.includes(inheritedPhoto) ? [inheritedPhoto] : [])];
+    const settings = await getDoc(`organizations/${ctx.orgId}/maintenance_workflow_settings/default`);
+    const reviewRole = reviewRoleOf(ctx,settings,loc.path);
+    const reviewer = await automaticWrReviewer(ctx, reviewRole, loc.path);
+    const selectedReviewer = reviewer?.id || '';
+    const reviewerName = reviewer ? [str(reviewer.data.firstName), str(reviewer.data.lastName)].filter(Boolean).join(' ') || str(reviewer.data.email) : '';
+    const now = nowIso();
+    const governanceSnapshot=await activeMaintenanceSnapshot(ctx);
+    for (let attempt = 0; attempt < 3; attempt++) {
+        const n = await nextOrgCounter(ctx.orgId, 'wrSeq');
+        if (n > 99_999_999) throw new HttpError(400, 'Work request numbering is exhausted.');
+        const code = `WR${String(n).padStart(8, '0')}`;
+        const created = await writeDoc(
+            `${wrCol(ctx.orgId)}/${code}`,
+            {
+                code,
+                ...loc,
+                ...groupFields(ctx.workGroupPolicy,loc.path),
+                ...finding,
+                ...governanceSnapshot,
+                ...requestTransitionInitial(governanceSnapshot,now,ctx.uid,displayName(ctx)),
+                titleAuto,
+                status: 'created',
+                reviewProcessVersion: 3,
+                reviewerUid: selectedReviewer, reviewAssignedName: reviewerName,
+                reviewerAssignedAt: selectedReviewer ? now : '',
+                reviewerAssignedBy: selectedReviewer ? 'workflow' : '',
+                reviewRoleCode: reviewRole, reviewAssignmentSource: 'workflow',
+                reviewWorkflowVersion: groupAt(ctx.workGroupPolicy,loc.path)?ctx.workGroupPolicy!.config.version:Number(settings?.data.version) || 0,
+                photos: photos.map((p) => ({ path: p, addedAt: now })),
+                gembaId, gembaObservationId: observationId, gembaTypeCode, gembaTypeName,
+                ...(opts.origin ? { origin: opts.origin, parentWoCode: opts.parentWoCode || '' } : {}),
+                requestedBy: ctx.uid,
+                requestedByName: displayName(ctx),
+                requestedAt: now,
+                history: history(null, ctx, opts.origin ? 'Created from ' + str(opts.origin.woCode) + ' task feedback' : 'Created', reviewerName ? `Workflow assigned review to ${reviewerName}` : reviewRole ? `Routed to workflow role ${reviewRole}` : 'Awaiting workflow role configuration'),
+                createdAt: now,
+                updatedAt: now,
+            },
+            { exists: false }
+        );
+        if (created) {
+            await rec(ctx, 'mnt.wr.created', code, `${finding.title} · ${loc.assemblyCode || loc.unitCode} · ${loc.assetTag}`);
+            if (opts.origin) await rec(ctx, 'mnt.wr.raised_from_task_feedback', code, `${str(opts.origin.woCode)} · task ${str(opts.origin.taskId)} · confirmation creates a sub-order of ${str(opts.parentWoCode)}`);
+            return { code };
+        }
+    }
+    throw new HttpError(409, 'Could not number the work request. Please try again.');
+}
+
+export async function activeMaintenanceSnapshot(ctx:OrgContext):Promise<Obj>{
  const doc=await getDoc('organizations/'+ctx.orgId+'/maintenance_governance_settings/active');
  if(!doc)return {maintenanceGovernance:{version:0,activatedAt:nowIso(),policy:defaultMaintenanceGovernance()} as unknown as Plain};
  const snap=readMaintenancePolicySnapshot(doc.data);
@@ -1467,79 +1563,7 @@ export const maintenanceRoutes = {
         orgRoute('org.mnt.wr.create', null, async (ctx) => withLock(ctx.orgId,'maintenance_operations',async()=>{
             ctx.workGroupPolicy=await loadWorkGroupPolicy(ctx.orgId,ctx.me);
             requireMnt(ctx);
-            const b = ctx.body;
-            // The defect must be placed at least at equipment level (assembly preferred), within the person's scope.
-            const place = await assemblyContext(ctx, str(b.assemblyId) || str(b.equipmentId), P.WR_create, true);
-            const loc = placeFields(place, str(b.assetTag));
-            if(ctx.workGroupPolicy&&!groupAt(ctx.workGroupPolicy,loc.path)&&!(ctx.role==='org_super_admin'&&bypass(ctx,'mnt.work_group.new_request.unassigned_cost_center')))throw new HttpError(409,'Activate a Work Group for this cost center before raising new requests.');
-            const finding = await readFinding(await lists(), b);
-            if (finding.title.length < 3 || finding.description.length < 10 || !finding.sourceCode || !finding.impacts.length)
-                throw new HttpError(400, 'Short title (3+ characters), finding description (10+ characters), source of finding and at least one impact are required.');
-            const titleAuto = !finding.title;
-            if (titleAuto) finding.title = autoTitle(loc);
-            const gembaId = str(b.gembaId), observationId = str(b.gembaObservationId);
-            let gembaTypeCode = '', gembaTypeName = '', inheritedPhoto = '';
-            if (gembaId || observationId) {
-                if (!/^[A-Za-z0-9_-]{8,40}$/.test(gembaId) || !/^[A-Za-z0-9_-]{8,40}$/.test(observationId)) throw new HttpError(400, 'Invalid Gemba reference.');
-                const origin = await getDoc('organizations/' + ctx.orgId + '/gembas/' + gembaId);
-                const observation = await getDoc('organizations/' + ctx.orgId + '/gembas/' + gembaId + '/observations/' + observationId);
-                if (!origin || !observation || str(origin.data.ownerUid) !== ctx.uid || str(origin.data.status) !== 'closed'
-                    || str(observation.data.reviewStatus) !== 'pending' || str(observation.data.assetTag) !== str(b.assetTag)) {
-                    throw new HttpError(403, 'This Gemba observation cannot be transferred to this work request.');
-                }
-                gembaTypeCode = str(origin.data.typeCode); gembaTypeName = str(origin.data.typeName);
-                const sourcePath = str(observation.data.photoPath);
-                const prefix = 'organizations/' + ctx.orgId + '/gemba_photos/' + ctx.uid + '/' + gembaId + '/';
-                inheritedPhoto = sourcePath.startsWith(prefix) ? sourcePath : '';
-            }
-            const provided = strs(b.photos);
-            const fresh = provided.filter(p => p !== inheritedPhoto);
-            const photos = [...readPhotos(ctx, fresh), ...(inheritedPhoto && provided.includes(inheritedPhoto) ? [inheritedPhoto] : [])];
-            const settings = await getDoc(`organizations/${ctx.orgId}/maintenance_workflow_settings/default`);
-            const reviewRole = reviewRoleOf(ctx,settings,loc.path);
-            const reviewer = await automaticWrReviewer(ctx, reviewRole, loc.path);
-            const selectedReviewer = reviewer?.id || '';
-            const reviewerName = reviewer ? [str(reviewer.data.firstName), str(reviewer.data.lastName)].filter(Boolean).join(' ') || str(reviewer.data.email) : '';
-            const now = nowIso();
-            const governanceSnapshot=await activeMaintenanceSnapshot(ctx);
-            for (let attempt = 0; attempt < 3; attempt++) {
-                const n = await nextOrgCounter(ctx.orgId, 'wrSeq');
-                if (n > 99_999_999) throw new HttpError(400, 'Work request numbering is exhausted.');
-                const code = `WR${String(n).padStart(8, '0')}`;
-                const created = await writeDoc(
-                    `${wrCol(ctx.orgId)}/${code}`,
-                    {
-                        code,
-                        ...loc,
-                        ...groupFields(ctx.workGroupPolicy,loc.path),
-                        ...finding,
-                        ...governanceSnapshot,
-                        ...requestTransitionInitial(governanceSnapshot,now,ctx.uid,displayName(ctx)),
-                        titleAuto,
-                        status: 'created',
-                        reviewProcessVersion: 3,
-                        reviewerUid: selectedReviewer, reviewAssignedName: reviewerName,
-                        reviewerAssignedAt: selectedReviewer ? now : '',
-                        reviewerAssignedBy: selectedReviewer ? 'workflow' : '',
-                        reviewRoleCode: reviewRole, reviewAssignmentSource: 'workflow',
-                        reviewWorkflowVersion: groupAt(ctx.workGroupPolicy,loc.path)?ctx.workGroupPolicy!.config.version:Number(settings?.data.version) || 0,
-                        photos: photos.map((p) => ({ path: p, addedAt: now })),
-                        gembaId, gembaObservationId: observationId, gembaTypeCode, gembaTypeName,
-                        requestedBy: ctx.uid,
-                        requestedByName: displayName(ctx),
-                        requestedAt: now,
-                        history: history(null, ctx, 'Created', reviewerName ? `Workflow assigned review to ${reviewerName}` : reviewRole ? `Routed to workflow role ${reviewRole}` : 'Awaiting workflow role configuration'),
-                        createdAt: now,
-                        updatedAt: now,
-                    },
-                    { exists: false }
-                );
-                if (created) {
-                    await rec(ctx, 'mnt.wr.created', code, `${finding.title} · ${loc.assemblyCode || loc.unitCode} · ${loc.assetTag}`);
-                    return { code };
-                }
-            }
-            throw new HttpError(409, 'Could not number the work request. Please try again.');
+            return createWorkRequestRecord(ctx, ctx.body);
         })),
     ],
 
@@ -1679,6 +1703,8 @@ export const maintenanceRoutes = {
                 photos: photoPaths.map((p, i) => ({ token: p, url: urls[i] })).filter((p) => p.url),
                 gembaTypeCode: str(d.gembaTypeCode), gembaTypeName: str(d.gembaTypeName),
                 gembaId: str(d.gembaId), gembaObservationId: str(d.gembaObservationId),
+                origin: isObj(d.origin) ? { kind: str(d.origin.kind), woCode: str(d.origin.woCode), taskId: str(d.origin.taskId), taskTitle: str(d.origin.taskTitle) } : null,
+                parentWoCode: str(d.parentWoCode),
                 assessment: {
                     maintenanceTypeCode: str(d.maintenanceTypeCode),
                     maintenanceTypeLabel: str(d.maintenanceTypeLabel),
@@ -2375,16 +2401,8 @@ export const maintenanceRoutes = {
                 const description=str(b.description).trim().slice(0,2000),title=str(b.title).trim().slice(0,150),start=str(b.scheduledStart),end=str(b.scheduledEnd);
                 if(title.length<3||description.length<10)throw new HttpError(400,'Provide a title and describe the additional work.');
                 const cycle=await getMaintenanceCycle(ctx);validateCycleDates(BREAK_IN_TYPE.code,start,end,cycle);
-                const rootCode=str(d.rootWoCode)||doc.id.split('_')[0];
-                if(!/^WO\d{8}$/.test(rootCode))throw new HttpError(409,'Original work order number is invalid.');
-                const family=(await listDocs(woCol(ctx.orgId))).filter(x=>x.data.rootWoCode===rootCode||x.data.parentWoCode===rootCode||x.id.startsWith(rootCode+'_'));
-                // Existing legacy children retain their identifiers and count in the sequence. No number is reused.
-                const deleted=(await listDocs('organizations/'+ctx.orgId+'/maintenance_deletion_audit')).filter(x=>x.data.kind==='order'&&(x.data.rootWoCode===rootCode||str(x.data.code).startsWith(rootCode+'_')));
-                const sequence=Math.max(family.length+deleted.length,0,...family.map(x=>Number(x.data.subOrderSequence)||Number(x.id.startsWith(rootCode+'_')?x.id.slice(rootCode.length+1):0)||0),...deleted.map(x=>Number(x.data.subOrderSequence)||Number(str(x.data.code).startsWith(rootCode+'_')?str(x.data.code).slice(rootCode.length+1):0)||0))+1;
-                if(sequence>999999999)throw new HttpError(409,'Sub-order numbering is exhausted.');
-                const code=rootCode+'_'+sequence,path=pathOf(doc);
-                const keys=['assemblyId','assemblyCode','assemblyName','unitId','unitCode','unitName','costCenterId','costCenterCode','costCenterName','siteId','siteCode','siteName','assetTag','assetName','assetClass','criticalityCode','criticalityLabel','criticalityColor','priorityCode','priorityLabel','disciplineCode','disciplineLabel','requestedBy','requestedByName','requestedAt'];
-                const base=Object.fromEntries(keys.map(k=>[k,str(d[k])]));
+                const {code,rootCode,sequence}=await nextSubOrderCode(ctx.orgId,doc),path=pathOf(doc);
+                const base=subOrderBase(d);
                 const child:Obj={...base,...groupFields(ctx.workGroupPolicy,path),...await activeMaintenanceSnapshot(ctx),code,title,description,path,wrCode:str(d.wrCode),parentWoCode:doc.id,rootWoCode:rootCode,subOrderSequence:sequence,executionMode:'confirmed_request',breakIn:true,status:'planning',schemaVersion:2,maintenanceTypeCode:BREAK_IN_TYPE.code,maintenanceTypeLabel:BREAK_IN_TYPE.label,initialApprovalFacts:{maintenanceType:BREAK_IN_TYPE.code,priority:str(base.priorityCode),criticality:str(base.criticalityCode)},...newExpectedDates(start,end),scheduledStart:start,scheduledEnd:end,initialScheduledStart:start,initialScheduledEnd:end,startDateMoves:0,cycleAdmission:{startDay:cycle.startDay,timeZone:cycle.timeZone,earliest:cycle.today,at:now,version:cycle.version},assessmentTasks:[],assessmentTasksVersion:0,tasks:[],taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:ctx.uid,createdByName:displayName(ctx),createdAt:now,updatedAt:now,history:history(null,ctx,'Break-in sub-order created from '+doc.id,description),workflowCode:'WO010',workflowLabel:'Awaiting assessment',workflowSince:now,workflowTransitions:[{from:'',to:'WO010',label:'Awaiting assessment',at:now,by:ctx.uid,byName:displayName(ctx),source:'break_in'}]};
                 // The parent (including a closed parent) is never rewritten.
                 await commit([{path:woCol(ctx.orgId)+'/'+code,fields:child,exists:false}]);await rec(ctx,'mnt.wo.break_in_created',code,'Parent '+doc.id+' · '+description);return {ok:true,woCode:code};
