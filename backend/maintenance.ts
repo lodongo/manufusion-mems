@@ -2132,7 +2132,12 @@ export const maintenanceRoutes = {
                     try{
                         const matrixDoc=await getDoc(`organizations/${ctx.orgId}/saf/risk_matrix`);
                         const matrix=(matrixDoc?.data?.configuration||defaultMaintenanceRiskMatrix) as RiskMatrix;
-                        tasks=finalizeAssessedTaskRisks(validateAssessmentTasks(ctx.body.tasks),matrix);
+                        // Test-mode safety bypass (super admin only): a task may be saved without its risk assessment
+                        // and with an intolerable residual risk; each relaxed rule is recorded in the test mode audit.
+                        const safetyOff=await safetyBypassActive(ctx),raw=Array.isArray(ctx.body.tasks)?objs(ctx.body.tasks):[];
+                        const unassessed=safetyOff?raw.filter(t=>!(Array.isArray(t.risk)&&t.risk.length)).map(t=>str(t.id)).filter(Boolean):[];
+                        const allowMissingRisk=unassessed.length>0&&relaxSafety(true,ctx,'assessment.task_risk_missing');
+                        tasks=finalizeAssessedTaskRisks(validateAssessmentTasks(ctx.body.tasks,new Set(allowMissingRisk?unassessed:[])),matrix,safetyOff?()=>relaxSafety(true,ctx,'assessment.intolerable_residual_risk'):undefined);
                     } catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid assessment tasks.');}
                     tasks=await verifiedTaskMaintenanceTypes(tasks);
                     // Every task owns its parts/services/tools/risk. Legacy header-level
@@ -2533,7 +2538,10 @@ export const maintenanceRoutes = {
                     const remainingDraft=isObj(draftAfterTasks.header)?draftAfterTasks:null;
                     
                     const completedAssessment={...d,assessmentDraft:remainingDraft,assessmentTasks:tasks as unknown as Plain,assessmentTasksVersion:version,assessmentTasksAt:now};
-                    await done({assessmentDraft:remainingDraft,...expectedDateCompletionPatch(completedAssessment,now),assessmentTasks:tasks as unknown as Plain,taskStandardSnapshots:taskStandardSnapshots as unknown as Plain,tasks:assessmentTaskSummaries(tasks) as unknown as Plain,
+                    // Test-mode safety bypass: what was bypassed in the assessment is recorded on the order (banner, later checks).
+                    const bypassRules=[...new Set((ctx.bypassed??[]).filter(r=>r.startsWith('mnt.safety_bypass.')))];
+                    const bypassPatch=bypassRules.length?{safetyBypass:{at:now,by:ctx.uid,name:displayName(ctx),stage:'assessment',rules:[...new Set([...strs(object(d.safetyBypass).rules),...bypassRules])].slice(0,40)}}:{};
+                    await done({...bypassPatch,assessmentDraft:remainingDraft,...expectedDateCompletionPatch(completedAssessment,now),assessmentTasks:tasks as unknown as Plain,taskStandardSnapshots:taskStandardSnapshots as unknown as Plain,tasks:assessmentTaskSummaries(tasks) as unknown as Plain,
                         spares:[],services:[],tools:'',assessmentTasksBy:ctx.uid,assessmentTasksAt:now,
                         assessmentTasksVersion:version,assessmentReview:null,safety:null,...(action==='submit_committed_assessment'?{assessmentCommitment:commitRecord}:{})},
                         'Task assessments completed','mnt.wo.task_assessments',

@@ -80,6 +80,23 @@ test('safety bypass is gated to the super admin in test mode and relaxes assessm
     for (const f of ['backend/maintenanceExecution.ts', 'backend/maintenanceClosure.ts']) {
         try { assert.doesNotMatch(src(f), /safetyBypassActive|relaxSafety/, f); } catch (e) { if (e.code !== 'ENOENT') throw e; }
     }
+    // Every safety condition of the equipment snapshot is covered as a whole (no `a || b && !relax()` gaps).
+    const eq = src('backend/safEquipment.ts');
+    assert.doesNotMatch(eq, /\|\|[^()|]*&&!relax\(\)\)throw/, 'no relax() bound only to the last condition');
+    for (const fixed of ["if((!classificationVerdict.complete||!primary||decision.code!==primary)&&!relax())", "if((selectedDevices.length!==deviceIds.length||selectedDevices.some(x=>!str(x.tag)))&&!relax())", "if(missing&&!relax())"]) assert.ok(eq.includes(fixed), fixed);
+    // All work orders, PM included: PM safety review, risk review and readiness; recorded on the order at readiness.
+    assert.match(ops, /catch\(e\)\{if\(e instanceof HttpError&&relaxSafety\(await safetyBypassActive\(ctx\),ctx,'planning\.pm_safety_review'\)\)return null;throw e;\}/);
+    assert.match(ops, /const relaxed = !reviewed && await safetyBypassActive\(ctx\);/, 'readiness item for every order type, not audited on read');
+    assert.doesNotMatch(ops, /wo\.data\.source!=='preventive_maintenance'&&relaxSafety/);
+    assert.match(ops, /note: 'Bypassed in test mode \(safety bypass\)', bypassed: true/);
+    assert.match(ops, /pmSafetyBypassedAt: at/);
+    assert.match(ops, /!!t\.pmSafetyBypassedAt&&await safetyBypassInForce\(ctx\.orgId\)/, 'the PM schedule check honours a recorded bypass only while it is in force');
+    assert.match(ops, /planning\.stored_energy/);
+    assert.match(m, /assessment\.task_risk_missing/);
+    assert.match(m, /safetyBypass:\{at:now,by:ctx\.uid/);
+    const form = src('src/org/MntTaskAssessment.tsx');
+    assert.match(form, /if\(safetyBypass\.applies\)return \[\];/, 'the form does not block what the server accepts under the bypass');
+    assert.match(src('src/org/MntWorkOrder.tsx'), /<MntSafetyBypassBanner applied=\{wo\.safetyBypass\}\/>/);
     const ui = src('src/org/MntSafetyBypass.tsx');
     assert.match(ui, /safety-bypass'/);
     assert.match(ui, /\$\{API\}\/set/);
@@ -124,8 +141,28 @@ test('purchase requirement, order creation, confirmation and approval enforce ve
     const ui = src('src/org/PurchaseOrders.tsx');
     assert.match(ui, /responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION/);
     assert.match(ui, /responsibilityNotice\(/);
-    assert.equal((ui.match(/\.\.\.postingOf\(/g) || []).length, 3, 'new order, consolidate, confirm');
+    assert.equal((ui.match(/\.\.\.postingOf\(/g) || []).length, 4, 'requisition confirm, new order, consolidate, order confirm');
     assert.match(src('src/org/PoConsolidation.tsx'), /\.\.\.postingOf\(full\.lines, rqKey\)/);
     assert.match(src('src/org/PurchaseRequirements.tsx'), /postingVerified: ?true/);
     assert.match(src('src/org/MntExternalProcurement.tsx'), /postingVerified: ?verified/);
+});
+
+test('procurement end to end: receipt, service acceptance, requisition, invoice and payment verification', () => {
+    const po = src('backend/purchaseOrders.ts');
+    assert.match(po, /Verify the cost center and GL account each line posts to before recording the receipt\./, 'every delivery (procurement and warehouse)');
+    assert.match(po, /postingVerification: \{ at, by: ctx\.uid, lines: verified \}/);
+    assert.match(po, /Verify the cost center and GL account of every line before confirming\./, 'requisition confirmation');
+    const svc = src('backend/poFinance.ts');
+    assert.match(svc, /'POST \/api\/org\/procurement\/orders\/service\/posting-preview'/);
+    assert.match(svc, /Verify the cost center and GL account of every line before accepting\./);
+    const ap = src('backend/accountsPayable.ts');
+    for (const what of ["'invoice'", "'payment'"]) assert.ok(ap.includes(`await requirePostingVerified(ctx.body, accounts, ${what})`), what + ' capture');
+    assert.match(ap, /requirePostingVerified\(ctx\.body, await invoiceAccounts\(ctx\.orgId, current\.data\), 'invoice'\)/, 'every invoice approver');
+    assert.match(ap, /requirePostingVerified\(ctx\.body, await paymentAccounts\(ctx\.orgId, current\.data\), 'payment'\)/, 'every payment approver');
+    assert.match(ap, /orgRoute\('org\.fin\.ap\.payments\.accounts', 'FIN\.ap\.view'/);
+    const fin = src('backend/finOps.ts');
+    assert.match(fin, /lineWorkOrderSplit\(ctx\.orgId, l, le\.le\.id, units\)/, 'direct maintenance goods follow the work order split');
+    assert.equal((fin.match(/splitParts\(it\.p, value, doc\)/g) || []).length, 2, 'reversal and re-post credit the shares as posted');
+    for (const [file, call] of [['src/org/PurchaseOrders.tsx', 'receiptPostingOf(postingLines)'], ['src/org/InventoryPendingPos.tsx', 'receiptPostingOf(postingLines)'], ['src/org/PoExtras.tsx', 'receiptPostingOf(posting)'], ['src/org/PoDeliveries.tsx', 'accountsOf(prep.data?.postingAccounts ?? [])']]) assert.ok(src(file).includes(call), file);
+    assert.equal((src('src/org/AccountsPayable.tsx').match(/accountsOf\(/g) || []).length, 3, 'invoice approval, payment preparation and payment approval');
 });

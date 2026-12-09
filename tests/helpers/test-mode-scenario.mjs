@@ -104,9 +104,26 @@ process.env.MEMS_ENVIRONMENT='development';
     assert.deepEqual(relaxedCtx.bypassed, ['mnt.safety_bypass.assessment.loto'], 'each relaxed gate is recorded for the test mode audit');
     assert.equal(relaxSafety(false, admin(true), 'assessment.loto'), false);
     assert.equal(relaxSafety(true, admin(false), 'assessment.loto'), false, 'no relaxation without ctx.testMode');
+    // A task with no equipment safety record: refused normally, accepted as an empty, marked snapshot under the bypass.
+    const { equipmentTaskSafetySnapshot } = await import('../../backend/safEquipment.ts');
+    const { validateAssessmentTasks } = await import('../../backend/maintenanceTaskAssessment.ts');
+    const { safetyBypassInForce } = await import('../../backend/maintenanceSafetyBypass.ts');
+    await assert.rejects(() => equipmentTaskSafetySnapshot(admin(true), 'EQ_1', { title: 'Replace bearing' }), /Select an equipment task in Safety/);
+    await assert.rejects(() => equipmentTaskSafetySnapshot(admin(true), 'EQ_1', { title: 'Replace bearing', registryTaskId: 'TSK_000000001', registryVersion: 1 }), /Add the task to the equipment safety register/);
+    const bypassedSnapshot = await equipmentTaskSafetySnapshot(admin(true), 'EQ_1', { title: 'Replace bearing' }, { allowIncomplete: () => true });
+    assert.equal(bypassedSnapshot.safetyBypassed, true, 'the bypassed snapshot is marked');
+    assert.equal(bypassedSnapshot.taskId, '');
+    assert.deepEqual(bypassedSnapshot.inheritedRisks, []);
+    await assert.rejects(() => equipmentTaskSafetySnapshot(admin(true), 'EQ_1', { title: 'Replace bearing' }, { allowIncomplete: () => false }), /Select an equipment task/, 'no bypass: still refused');
+    // Work request assessment: a task without its risk assessment passes only when the bypass names it.
+    const plainTask = { id: 'T1', description: 'Replace the drive bearing', subtasks: ['Remove guard', 'Replace bearing'], spares: [], services: [], risk: [] };
+    assert.throws(() => validateAssessmentTasks([plainTask]), /complete a risk assessment/);
+    assert.equal(validateAssessmentTasks([plainTask], new Set(['T1'])).length, 1);
+    assert.equal(await safetyBypassInForce(org), true, 'in force for the organization while on');
     // Ending test mode ends the bypass at once, whatever the stored expiry.
     seed(TEST_MODE_DOC, state({ enabled: false })); clearTestModeCache();
     assert.equal(await safetyBypassActive(admin(true)), false);
+    assert.equal(await safetyBypassInForce(org), false, 'recorded bypasses stop counting when test mode ends');
     seed(TEST_MODE_DOC, state()); clearTestModeCache();
     assert.equal(await safetyBypassActive(admin(true)), true);
     // Expired: off.

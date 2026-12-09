@@ -111,6 +111,7 @@ export interface ReceiptLine {
 export async function receiptPlan(orgId: string, po: Obj): Promise<Obj[]> {
     const units = await unitsOf(orgId);
     const cache = new Map<string, LeInfo>();
+    const maps = new Map<string, Awaited<ReturnType<typeof mappingOf>> | null>(), charts = new Map<string, Awaited<ReturnType<typeof chartOf>> | null>();
     const out: Obj[] = [];
     for (const l of objs(po.lines)) {
         const cc = ccOfLine(l);
@@ -137,7 +138,26 @@ export async function receiptPlan(orgId: string, po: Obj): Promise<Obj[]> {
             state = 'blocked';
         }
         const le = leOf(units, cc);
-        out.push({ no: Number(l.no), type: str(l.type), costCenterId: cc, costCenterCode: units.get(cc)?.code ?? cc, costCenterName: units.get(cc)?.name ?? '', glCode: str(l.glCode), glName: str(l.glName), legalEntityId: le?.id ?? '', warehouse: wh, materialId: linked?.id ?? '', materialNumber: str(linked?.data.materialNumber), materialName: str(linked?.data.name), options, finance: state });
+        // Where the receipt posts, for the receiver to verify: the debit account (inventory for stock, asset clearing for
+        // assets, the line's GL otherwise), the GR/IR credit, and a direct maintenance line's work order split.
+        const asset = str(l.type) === 'asset', event = wh ? 'GR_STOCK' : asset ? 'GR_ASSET' : 'GR_DIRECT';
+        let debitGlCode = wh || asset ? '' : str(l.glCode), creditGlCode = '';
+        let split: Array<{ ccId: string; pct: number; code: string; name: string }> | null = null;
+        if (state === 'live' && le) {
+            if (!maps.has(le.id)) maps.set(le.id, await mappingOf(orgId, le.id).catch(() => null));
+            if (!charts.has(le.id)) charts.set(le.id, await chartOf(orgId, le.id).catch(() => null));
+            const map = maps.get(le.id);
+            if (map) {
+                const cat = str(l.categoryCode) || str(linked?.data.categoryCode);
+                try { if (wh && cat) debitGlCode = roleAccount(map, 'INVENTORY', cat, { event, costCenterId: cc }); else if (asset) debitGlCode = roleAccount(map, 'ASSET_CLEARING', '', { event, costCenterId: cc }); } catch { debitGlCode = ''; }
+                try { creditGlCode = roleAccount(map, 'GRIR', '', { event }); } catch { creditGlCode = ''; }
+            }
+            const sp = !wh && !asset ? await lineWorkOrderSplit(orgId, l, le.id, units) : null;
+            if (sp) split = sp.map((x) => ({ ...x, code: units.get(x.ccId)?.code ?? x.ccId, name: units.get(x.ccId)?.name ?? '' }));
+        }
+        const chart = le ? charts.get(le.id) : null;
+        const glName = (code: string) => (code && chart ? str((chart.get(code) as unknown as Obj | undefined)?.name) : '');
+        out.push({ postingEvent: event, debitGlCode, debitGlName: glName(debitGlCode) || (debitGlCode === str(l.glCode) ? str(l.glName) : ''), creditGlCode, creditGlName: glName(creditGlCode), split, no: Number(l.no), type: str(l.type), costCenterId: cc, costCenterCode: units.get(cc)?.code ?? cc, costCenterName: units.get(cc)?.name ?? '', glCode: str(l.glCode), glName: str(l.glName), legalEntityId: le?.id ?? '', warehouse: wh, materialId: linked?.id ?? '', materialNumber: str(linked?.data.materialNumber), materialName: str(linked?.data.name), options, finance: state });
     }
     return out;
 }
@@ -151,7 +171,7 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
     const cache = new Map<string, LeInfo>();
     const rates: Record<string, number> = {};
     const postedLines: Array<{ no: number; leId: string; costCenterId: string; glCode: string; type: string; warehouse: boolean; materialId: string; qty: number; value: number; docValue: number }> = [];
-    type Item = { l: Obj; qty: number; cc: string; wh: boolean; material: Doc | null; le: LeInfo; docValue: number };
+    type Item = { l: Obj; qty: number; cc: string; wh: boolean; material: Doc | null; le: LeInfo; docValue: number; realigned: boolean; split: Array<{ ccId: string; pct: number }> | null };
     const items: Item[] = [];
     for (const g of a.lines) {
         const l = objs(a.po.lines).find((x) => Number(x.no) === g.no);
@@ -166,7 +186,11 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
             material = (str(l.itemCode) ? await materialIn(ctx.orgId, str(l.itemCode), cc) : null) ?? (g.materialId ? await materialIn(ctx.orgId, g.materialId, cc) : null);
             if (!material) throw new HttpError(400, `Line ${g.no} goes into warehouse ${units.get(cc)?.code ?? cc}: choose the warehouse material it is received as.`);
         }
-        items.push({ l: !wh && g.glCode ? { ...l, glCode: g.glCode } : l, qty: g.qty, cc, wh, material, le, docValue: round2(g.qty * (Number(l.netUnitPrice) || 0)) });
+        // Direct (non-stock) goods bought for a corrective work order follow its verified cost center split, unless the
+        // posting was realigned at receipt. The GL account never splits; GR/IR stays on the line's cost center.
+        const realigned = !wh && (!!g.costCenterId || !!g.glCode);
+        const split = !wh && str(l.type) !== 'asset' && !realigned && le.state !== 'not_live' ? await lineWorkOrderSplit(ctx.orgId, l, le.le.id, units) : null;
+        items.push({ l: !wh && g.glCode ? { ...l, glCode: g.glCode } : l, qty: g.qty, cc, wh, material, le, docValue: round2(g.qty * (Number(l.netUnitPrice) || 0)), realigned, split });
     }
     // Stock quantities move in every case. They are written with the posting when finance is live.
     const mj = (it: Item, i: number) => ({ id: safeId(`GR_${a.deliveryId}_${Number(it.l.no)}_${i}`), data: mjEntry(it.material!.id, it.cc, str(it.material!.data.materialNumber), 'GOODS_RECEIPT', it.qty, a.poId, ctx.uid, { deliveryId: a.deliveryId, deliveryNote: a.ref, source: 'purchase_order' }) });
@@ -184,7 +208,7 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
         }
         const rate = await fxRate(str(a.po.currency), info.currency);
         rates[leId] = rate;
-        for (const it of list) postedLines.push({ no: Number(it.l.no), leId, costCenterId: it.cc, glCode: it.wh ? '' : str(it.l.glCode), type: str(it.l.type), warehouse: it.wh, materialId: it.material?.id ?? '', qty: it.qty, value: round2(it.docValue * rate), docValue: it.docValue });
+        for (const it of list) postedLines.push({ no: Number(it.l.no), leId, costCenterId: it.cc, glCode: it.wh ? '' : str(it.l.glCode), type: str(it.l.type), warehouse: it.wh, materialId: it.material?.id ?? '', qty: it.qty, value: round2(it.docValue * rate), docValue: it.docValue , ...(it.split ? { split: it.split } : {}) });
         const map = await mappingOf(ctx.orgId, leId);
         const grirFor=(event:'GR_STOCK'|'GR_DIRECT'|'GR_ASSET')=>roleAccount(map,'GRIR','',{event});
         const groups: Record<string, { lines: PostLine[]; stock: StockMove[]; extra: Write[] }> = {};
@@ -216,7 +240,10 @@ export async function receiveGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
                 g.lines.push({ side: 'C', glCode: grirFor('GR_ASSET'), ccId: it.cc, amount: value, docAmount: it.docValue, description: `GR/IR ${a.poId} delivery ${a.ref}`.slice(0, 200) });
             } else {
                 const g = add('GR_DIRECT');
-                g.lines.push({ side: 'D', glCode: str(it.l.glCode), ccId: it.cc, amount: value, docAmount: it.docValue, description: desc, qty: it.qty });
+                if (it.split) {
+                    const base = splitAmount(value, it.split), docs = splitAmount(it.docValue, it.split);
+                    base.forEach((part, k) => { if (part.amount !== 0) g.lines.push({ side: 'D', glCode: str(it.l.glCode), ccId: part.ccId, amount: part.amount, docAmount: docs[k].amount, description: `${desc} · ${it.split![k].pct}%`.slice(0, 200) }); });
+                } else g.lines.push({ side: 'D', glCode: str(it.l.glCode), ccId: it.cc, amount: value, docAmount: it.docValue, description: desc, qty: it.qty });
                 g.lines.push({ side: 'C', glCode: grirFor('GR_DIRECT'), ccId: it.cc, amount: value, docAmount: it.docValue, description: `GR/IR ${a.poId} delivery ${a.ref}`.slice(0, 200) });
             }
         }
@@ -263,6 +290,23 @@ async function maintenanceServiceProvenance(orgId:string,poLine:Obj,amount:numbe
 }
 
 // ===== Service acceptance =====
+
+/**
+ * Where accepting a service receipt posts, for the cost center owner to verify: each line's cost center and GL account
+ * (Dr, Cr GR/IR), and the verified work order split a maintenance service follows (not under strict budget control).
+ */
+export async function servicePostingPreview(orgId: string, po: Obj, receipt: Obj): Promise<Obj[]> {
+    const units = await unitsOf(orgId);
+    const out: Obj[] = [];
+    for (const x of objs(receipt.lines)) {
+        const l = objs(po.lines).find((y) => Number(y.no) === Number(x.no));
+        if (!l) continue;
+        const cc = ccOfLine(l), le = leOf(units, cc);
+        const sp = le && po.budgetControlled !== true ? await lineWorkOrderSplit(orgId, l, le.id, units) : null;
+        out.push({ no: Number(l.no), item: str(l.itemName) || str(l.requirement), amount: Number(x.amount) || 0, costCenterId: cc, costCenterCode: units.get(cc)?.code ?? cc, costCenterName: units.get(cc)?.name ?? '', glCode: str(l.glCode), glName: str(l.glName), split: sp ? sp.map((y) => ({ ...y, code: units.get(y.ccId)?.code ?? y.ccId, name: units.get(y.ccId)?.name ?? '' })) : null });
+    }
+    return out;
+}
 
 export async function acceptService(ctx: OrgContext, a: { po: Obj; poId: string; receiptId: string; invoiceNo: string; lines: Array<{ no: number; qty: number; amount: number }>; strictBudget?: {postingDate:string;extraForJournal:(journalId:string,accepted:Array<{costCenterId:string;amountMinor:number}>,leId:string,fxRate:number,leCurrency:string)=>Promise<Write[]> } }): Promise<{ journals: string[]; note: string }> {
     const units = await unitsOf(ctx.orgId);
@@ -829,7 +873,25 @@ export async function postMaintenanceReturn(ctx:OrgContext,issue:Doc,line:Obj,qt
 
 // ===== Receipt reversal and re-posting (approved receipt adjustment requests) =====
 
-export interface PostedLine { no: number; leId: string; costCenterId: string; glCode: string; type: string; warehouse: boolean; materialId: string; qty: number; value: number; docValue: number }
+export interface PostedLine { no: number; leId: string; costCenterId: string; glCode: string; type: string; warehouse: boolean; materialId: string; qty: number; value: number; docValue: number; split?: Array<{ ccId: string; pct: number }> }
+
+/** The expense side of a posted direct line: the whole value on its cost center, or its shares when it was split. */
+function splitParts(p: PostedLine, value: number, doc: number) {
+    if (!p.split || p.split.length < 2) return [{ ccId: p.costCenterId, amount: value, docAmount: doc, pct: 100 }];
+    const base = splitAmount(value, p.split), docs = splitAmount(doc, p.split);
+    return base.map((x, i) => ({ ccId: x.ccId, amount: x.amount, docAmount: docs[i].amount, pct: p.split![i].pct })).filter((x) => x.amount !== 0);
+}
+
+/**
+ * The verified cost center split of the corrective work order a purchase order line was bought for (maintenance
+ * purchases only), when every share is in the posting legal entity; otherwise null (the line posts to its own cost center).
+ */
+async function lineWorkOrderSplit(orgId: string, l: Obj, leId: string, units: Map<string, Unit>) {
+    const src = await maintenanceServiceProvenance(orgId, l, 0);
+    if (!src) return null;
+    const split = await workOrderSplit(orgId, str(src.workOrderId));
+    return split && split.length > 1 && split.every((sh) => leOf(units, sh.ccId)?.id === leId) ? split : null;
+}
 
 /**
  * Reverses received quantities of one delivery: Dr GR/IR, Cr inventory (stock leaves the warehouse), the line account
@@ -885,7 +947,7 @@ export async function reverseGoods(ctx: OrgContext, a: { po: Obj; poId: string; 
             } else {
                 const g = add('GR_DIRECT');
                 g.lines.push({ side: 'D', glCode: roleAccount(map, 'GRIR', '', { event: 'GR_DIRECT' }), ccId: it.p.costCenterId, amount: value, docAmount: doc, description: desc });
-                g.lines.push({ side: 'C', glCode: it.p.glCode || str(it.l.glCode), ccId: it.p.costCenterId, amount: value, docAmount: doc, description: desc, qty: -it.qty });
+                for (const part of splitParts(it.p, value, doc)) g.lines.push({ side: 'C', glCode: it.p.glCode || str(it.l.glCode), ccId: part.ccId, amount: part.amount, docAmount: part.docAmount, description: it.p.split ? `${desc} · ${part.pct}%`.slice(0, 200) : desc, ...(it.p.split ? {} : { qty: -it.qty }) });
             }
         }
         for (const [type, g] of Object.entries(groups)) {
@@ -928,7 +990,8 @@ export async function repostGoods(ctx: OrgContext, a: { po: Obj; poId: string; r
                 const toGl = roleAccount(map, 'ASSET_CLEARING', '', { event: 'GR_ASSET', costCenterId: it.c.costCenterId });
                 (groups.GR_ASSET ??= []).push({ side: 'D', glCode: toGl, ccId: it.c.costCenterId, amount: value, docAmount: doc, description: desc }, { side: 'C', glCode: fromGl, ccId: it.p.costCenterId, amount: value, docAmount: doc, description: desc });
             } else {
-                (groups.GR_DIRECT ??= []).push({ side: 'D', glCode: it.c.glCode, ccId: it.c.costCenterId, amount: value, docAmount: doc, description: desc }, { side: 'C', glCode: it.p.glCode || str(it.l.glCode), ccId: it.p.costCenterId, amount: value, docAmount: doc, description: desc });
+                // Re-posting moves the whole line to the new cost center: the original expense is credited as posted (by share when split).
+                (groups.GR_DIRECT ??= []).push({ side: 'D', glCode: it.c.glCode, ccId: it.c.costCenterId, amount: value, docAmount: doc, description: desc }, ...splitParts(it.p, value, doc).map((part) => ({ side: 'C' as const, glCode: it.p.glCode || str(it.l.glCode), ccId: part.ccId, amount: part.amount, docAmount: part.docAmount, description: it.p.split ? `${desc} · ${part.pct}%`.slice(0, 200) : desc })));
             }
         }
         for (const [type, lines] of Object.entries(groups)) {

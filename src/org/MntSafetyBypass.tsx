@@ -11,14 +11,28 @@ type Status = {
 const API = '/api/org/mnt/safety-bypass';
 const when = (v: string) => (v ? new Date(v).toLocaleString() : '—');
 
-/** Red banner on work orders while the test-mode safety bypass is in force. */
-export default function MntSafetyBypassBanner() {
-    const { data } = useLoad(() => callBackend<Status>(`${API}/status`, {}), []);
-    if (!data?.active) return null;
+// One status request per 30 s for the whole page (the banner and the forms share it). The server decides; this only
+// stops the screens from blocking what the server would accept while the bypass applies to the signed-in user.
+let cached: { at: number; promise: Promise<Status> } | null = null;
+const loadStatus = () => {
+    if (!cached || Date.now() - cached.at > 30000) cached = { at: Date.now(), promise: callBackend<Status>(`${API}/status`, {}).catch((e) => { cached = null; throw e; }) };
+    return cached.promise;
+};
+/** Whether the test-mode safety bypass applies to the signed-in user right now (super admin, test mode, in force). */
+export function useSafetyBypass(): { applies: boolean; active: boolean; expiresAt: string } {
+    const { data } = useLoad(loadStatus, []);
+    return { applies: !!data?.appliesToMe, active: !!data?.active, expiresAt: data?.state.expiresAt ?? '' };
+}
+
+/** Red banner on work orders while the test-mode safety bypass is in force, or when it was applied to this order. */
+export default function MntSafetyBypassBanner({ applied }: { applied?: { at?: string; name?: string; rules?: string[] } | null }) {
+    const { data } = useLoad(loadStatus, []);
+    if (!data?.active && !applied?.at) return null;
     return (
-        <div role="alert" className="flex items-start gap-2 rounded-xl border-2 border-red-600 bg-red-600/10 p-3 text-sm">
-            <ShieldOff size={18} aria-hidden className="mt-0.5 shrink-0 text-red-600" />
-            <span><b>Test mode: safety gates of assessment and planning are bypassed</b> until {when(data.state.expiresAt)}{data.appliesToMe ? ' for your requests' : ' for the organization super admin'}. Every bypassed gate is audited. Execution, isolation and safety sign-off are never bypassed.</span>
+        <div role="alert" className="space-y-1 rounded-xl border-2 border-red-600 bg-red-600/10 p-3 text-sm">
+            {applied?.at && <p className="flex items-start gap-2"><ShieldOff size={18} aria-hidden className="mt-0.5 shrink-0 text-red-600" /><span><b>Safety checks of this work order were bypassed in test mode</b> on {when(applied.at)}{applied.name ? ` by ${applied.name}` : ''}{applied.rules?.length ? `: ${applied.rules.map((r) => r.replace('mnt.safety_bypass.', '').replace(/[._]/g, ' ')).join(', ')}` : ''}. Not valid for real work.</span></p>}
+            {data?.active && <p className="flex items-start gap-2"><ShieldOff size={18} aria-hidden className="mt-0.5 shrink-0 text-red-600" />
+            <span><b>Test mode: safety gates of assessment and planning are bypassed</b> until {when(data.state.expiresAt)}{data.appliesToMe ? ' for your requests' : ' for the organization super admin'}. Every bypassed gate is audited. Window safety prerequisites (isolation, permits) and safety sign-off are never bypassed.</span></p>}
         </div>
     );
 }

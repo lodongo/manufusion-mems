@@ -8,6 +8,7 @@ import { fmtDate } from '../admin/format';
 import { messageOf, useConfirm } from '../components/screen';
 import RichTable from '../components/RichTable';
 import { openStored, readUpload, type Upload } from './fileTools';
+import { ReceiptPostingCheck, receiptPostingOf, type ReceiptPostingLine } from './PostingCheck';
 
 // Pieces of the purchase order screens that belong to the second half of the process: the supplier's quotes, the
 // acknowledgement, services rendered and accepted, hand-over to another owner, line changes and who may see what.
@@ -196,21 +197,32 @@ export function ServicePanel({ po, onDone }: { po: PoLite; onDone: (m: string) =
         !files.invoice ? 'The supplier’s invoice' : '',
     ].filter(Boolean);
     const view = (fileId: string) => void openStored(`${API}/orders/file`, { fileId }).catch((e) => setProblem(messageOf(e)));
-    const decide = (r: Receipt, accept: boolean) =>
+    const decide = async (r: Receipt, accept: boolean) => {
+        // Where accepting posts (cost center, GL account, work order split), verified by the cost center owner.
+        let posting: ReceiptPostingLine[] = [];
+        if (accept) {
+            try {
+                posting = (await callBackend<{ lines: ReceiptPostingLine[] }>(`${API}/orders/service/posting-preview`, { id: po.id, receiptId: r.id })).lines;
+            } catch (e) {
+                setProblem(messageOf(e));
+                return;
+            }
+        }
         confirm.ask(
             accept
                 ? {
                       title: `Accept ${r.id}`,
-                      message: `${money(r.amount, po.currency)} of service for ${r.periodFrom} to ${r.periodTo}, invoice ${r.invoiceNo} ${money(r.invoiceAmount, po.currency)}. Accepting reconciles the order and posts a journal to your cost center straight away.`,
+                      message: <div className='space-y-2'><p>{`${money(r.amount, po.currency)} of service for ${r.periodFrom} to ${r.periodTo}, invoice ${r.invoiceNo} ${money(r.invoiceAmount, po.currency)}. Accepting reconciles the order and posts a journal to your cost center straight away.`}</p><ReceiptPostingCheck lines={posting} title='Verify where the service posts' /></div>,
                       confirmLabel: 'Accept and post journal',
-                      acknowledge: 'I opened the signed and stamped timesheet, the report and the invoice and they agree with the service received.',
+                      acknowledge: 'I opened the signed and stamped timesheet, the report and the invoice and they agree with the service received. I verified the cost center and GL account it posts to.',
                   }
                 : { title: `Reject ${r.id}`, message: 'The requester can record the service again with corrected documents.', confirmLabel: 'Reject', tone: 'danger', reason: { label: 'Reason', minLength: 10, placeholder: 'What is wrong' } },
             async (reason) => {
-                const out = await callBackend<{ journalId?: string }>(`${API}/orders/service/${accept ? 'accept' : 'reject'}`, { id: po.id, receiptId: r.id, ...(accept ? { acknowledge: true, verified: true } : { reason }) });
+                const out = await callBackend<{ journalId?: string }>(`${API}/orders/service/${accept ? 'accept' : 'reject'}`, { id: po.id, receiptId: r.id, ...(accept ? { acknowledge: true, verified: true, ...receiptPostingOf(posting) } : { reason }) });
                 onDone(accept ? `Accepted. Journal ${out.journalId} posted.` : 'Receipt rejected.');
             }
         );
+    };
 
     return (
         <div className='space-y-3'>

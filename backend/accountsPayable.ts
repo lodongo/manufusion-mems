@@ -6,10 +6,11 @@ import { getAuthority } from './procurementPolicy';
 import {
     approvalRoute, baseOf, ccOf, cleanText, DELIVERING, invoiceStatusOf, myPositions, mutate, nameOfUser, o, objs, oneLine, ordersPath, outstanding, PLACED, recordDelivery, reqsPath, resolvePo, round, steps as stepsOf, today, type Step,
 } from './purchaseOrders';
-import { checkChosenGl, entityOf, financeState, fxRate, leOf, mappingOf, nextCounter, permAt, post, roleAccount, scopeOf, unitsOf, withLock, type PostLine, type Unit } from './finCore';
+import { chartOf, checkChosenGl, entityOf, financeState, fxRate, leOf, mappingOf, nextCounter, permAt, post, roleAccount, scopeOf, unitsOf, withLock, type PostLine, type Unit } from './finCore';
 import { chargesTotal, taxesTotal } from '../src/shared/procurementCharges';
 import { ADJUST_STATUS, apInvoiceLines, apPaymentLines, deliveryProgress, docNo, DOC_NO, expectedFor, INVOICE_STATUS, invoiceAfterPayment, LIVE_INVOICE, matchChecks, PAY_METHODS, PAYABLE_INVOICE, PAYMENT_STATUS, receiptLive, receiptValue, variancePct, type Check, type DocKind } from './apCore';
 import { repostGoods, reverseGoods, receiptPlan, type PostedLine } from './finOps';
+import { verificationProblems } from '../src/shared/postingVerification';
 import { requirementsPath } from './procurementSetup';
 import { vendorsPath } from './vendors';
 
@@ -65,7 +66,7 @@ async function postedOf(orgId: string, po: Obj, delivery: Obj, units: Map<string
     const saved = objs(delivery.posted);
     const rates: Record<string, number> = {};
     for (const [k, v] of Object.entries(o(delivery.rates))) if (Number(v) > 0) rates[k] = Number(v);
-    if (saved.length) return { posted: saved.map((x) => ({ no: Number(x.no), leId: str(x.leId), costCenterId: str(x.costCenterId), glCode: str(x.glCode), type: str(x.type), warehouse: x.warehouse === true, materialId: str(x.materialId), qty: Number(x.qty) || 0, value: Number(x.value) || 0, docValue: Number(x.docValue) || 0 })), rates };
+    if (saved.length) return { posted: saved.map((x) => ({ no: Number(x.no), leId: str(x.leId), costCenterId: str(x.costCenterId), glCode: str(x.glCode), type: str(x.type), warehouse: x.warehouse === true, materialId: str(x.materialId), qty: Number(x.qty) || 0, value: Number(x.value) || 0, docValue: Number(x.docValue) || 0 , ...(objs(x.split).length > 1 ? { split: objs(x.split).map((sh) => ({ ccId: str(sh.ccId), pct: Number(sh.pct) })) } : {}) })), rates };
     const out: PostedLine[] = [];
     for (const g of objs(delivery.lines)) {
         const l = objs(po.lines).find((x) => Number(x.no) === Number(g.no));
@@ -328,6 +329,42 @@ function invoiceRow(id: string, d: Obj) {
     };
 }
 
+// ----- Posting verification (supplier invoices and payments) -----
+
+export type PostingAccount = { key: string; side: 'D' | 'C'; label: string; glCode: string; glName: string; costCenterId: string; costCenterCode: string; note: string };
+/**
+ * The accounts a supplier invoice or payment posts to, from the legal entity's current mapping, named, for the capturer
+ * and every approver to verify. An unmapped role is shown with an empty account (the posting would be refused).
+ */
+export async function postingAccounts(orgId: string, leId: string, kind: 'invoice' | 'payment', o2: { grirCcs?: string[]; varianceCc?: string; wht?: boolean } = {}): Promise<PostingAccount[]> {
+    if (!leId) return [];
+    const [units, map, chart] = await Promise.all([unitsOf(orgId), mappingOf(orgId, leId).catch(() => null), chartOf(orgId, leId).catch(() => null)]);
+    const event = kind === 'invoice' ? 'AP_INVOICE' : 'AP_PAYMENT';
+    const code = (role: string) => { try { return map ? roleAccount(map, role, '', { event }) : ''; } catch { return ''; } };
+    const row = (key: string, side: 'D' | 'C', label: string, note = '', ccId = ''): PostingAccount => {
+        const gl = code(key);
+        return { key, side, label, glCode: gl, glName: gl && chart ? str((chart.get(gl) as unknown as Obj | undefined)?.name) : '', costCenterId: ccId, costCenterCode: ccId ? units.get(ccId)?.code ?? ccId : '', note };
+    };
+    if (kind === 'invoice') {
+        const ccs = (o2.grirCcs ?? []).map((c) => units.get(c)?.code ?? c).join(', ');
+        return [
+            row('GRIR', 'D', 'GR/IR cleared at the receipt value', ccs ? `cost centers ${ccs}` : ''),
+            row('VAT_INPUT', 'D', 'Input VAT (when the invoice has tax)'),
+            row('PRICE_VARIANCE', 'D', 'Price and charges variance (when the invoice differs from the receipts)', '', o2.varianceCc ?? ''),
+            row('SUPPLIER_PAYABLE', 'C', 'Supplier payable'),
+        ];
+    }
+    return [row('SUPPLIER_PAYABLE', 'D', 'Supplier payable cleared'), row('BANK', 'C', 'Bank (net paid)'), ...(o2.wht ? [row('WHT_PAYABLE', 'C', 'Withholding tax payable')] : [])];
+}
+/** Mandatory verification: the posting the person confirmed must match the accounts as they stand now. */
+async function requirePostingVerified(body: Obj, rows: PostingAccount[], what: string) {
+    if (body.postingVerified !== true) throw new HttpError(400, `Verify the GL accounts and cost centers this ${what} posts to.`);
+    const gaps = verificationProblems(rows.map((r) => ({ key: r.key, costCenterId: r.costCenterId, glCode: r.glCode })), body.posting);
+    if (gaps.length) throw new HttpError(409, `The accounts of this ${what} changed. Review them again. ${gaps.join(' ').replace(/Line ([A-Z_]+)/g, '$1')}`.trim());
+}
+const invoiceAccounts = (orgId: string, d: Obj) => postingAccounts(orgId, str(d.legalEntityId), 'invoice', { grirCcs: objs(d.grir).map((g) => str(g.ccId)), varianceCc: str(d.varianceCc) });
+const paymentAccounts = (orgId: string, d: Obj) => postingAccounts(orgId, str(d.legalEntityId), 'payment', { wht: Number(d.wht) > 0 });
+
 async function finalPostInvoice(ctx: OrgContext, id: string, d: Obj): Promise<Obj> {
     const leId = str(d.legalEntityId);
     const map = await mappingOf(ctx.orgId, leId);
@@ -441,7 +478,7 @@ export const apRoutes = {
                 .map((l) => {
                     const m = mine.find((x) => x.no === Number(l.no))!;
                     const p = plan.find((x) => Number(x.no) === Number(l.no)) ?? {};
-                    return { no: Number(l.no), item: str(l.itemName) || str(l.requirement), itemCode: str(l.itemCode), unit: str(l.unit), ordered: Number(l.quantity) || 0, received: Number(l.receivedQty) || 0, outstanding: outstanding(l), dateRequired: str(l.dateRequired), kind: m.kind, warehouseId: m.warehouseId, warehouseCode: list.find((w) => w.id === m.warehouseId)?.code ?? '', materialId: str(p.materialId), materialNumber: str(p.materialNumber), materialName: str(p.materialName), options: objs(p.options).map((x) => ({ id: str(x.id), number: str(x.number), name: str(x.name) })), finance: str(p.finance), costCenterCode: str(p.costCenterCode) };
+                    return { no: Number(l.no), item: str(l.itemName) || str(l.requirement), itemCode: str(l.itemCode), unit: str(l.unit), ordered: Number(l.quantity) || 0, received: Number(l.receivedQty) || 0, outstanding: outstanding(l), dateRequired: str(l.dateRequired), kind: m.kind, warehouseId: m.warehouseId, warehouseCode: list.find((w) => w.id === m.warehouseId)?.code ?? '', materialId: str(p.materialId), materialNumber: str(p.materialNumber), materialName: str(p.materialName), options: objs(p.options).map((x) => ({ id: str(x.id), number: str(x.number), name: str(x.name) })), finance: str(p.finance), costCenterId: str(p.costCenterId), costCenterCode: str(p.costCenterCode), costCenterName: str(p.costCenterName), debitGlCode: str(p.debitGlCode), debitGlName: str(p.debitGlName), creditGlCode: str(p.creditGlCode), creditGlName: str(p.creditGlName), postingEvent: str(p.postingEvent), split: objs(p.split).map((x) => ({ code: str(x.code), name: str(x.name), pct: Number(x.pct) })) };
                 });
             const nos = new Set(lines.map((l) => l.no));
             const receipts = objs(doc.data.deliveries)
@@ -469,7 +506,8 @@ export const apRoutes = {
             const draft = await draftInvoice(ctx, po, { scope, deliveryId: str(ctx.body.deliveryId), number: '', amount: 0, tax: 0, date: today(), reason: '' });
             if (!(await leAllowed(ctx, 'FIN.ap.capture', draft.leId))) throw new HttpError(403, 'You do not capture invoices for this legal entity.');
             const authority = await getAuthority(ctx.orgId);
-            return { poId: po.id, poNumber: str(po.data.number) || po.id, vendorName: str(po.data.vendorName), currency: str(po.data.currency), scope, orderScopeAllowed: str(po.data.status) === 'full', expected: draft.expected, lines: draft.lines, recNos: draft.deliveries.map(recNoOf), tolerancePct: authority.controls.matchTolerancePct, blocking: draft.checks.filter((c) => c.result === 'fail' && ['match.receipt', 'match.entity', 'match.order'].includes(c.code)) };
+            const accounts = await postingAccounts(ctx.orgId, draft.leId, 'invoice', { grirCcs: draft.grir.map((g) => g.ccId), varianceCc: draft.varianceCc });
+            return { postingAccounts: accounts, poId: po.id, poNumber: str(po.data.number) || po.id, vendorName: str(po.data.vendorName), currency: str(po.data.currency), scope, orderScopeAllowed: str(po.data.status) === 'full', expected: draft.expected, lines: draft.lines, recNos: draft.deliveries.map(recNoOf), tolerancePct: authority.controls.matchTolerancePct, blocking: draft.checks.filter((c) => c.result === 'fail' && ['match.receipt', 'match.entity', 'match.order'].includes(c.code)) };
         }),
     ],
     'POST /api/org/fin/ap/invoices/create': [
@@ -483,6 +521,9 @@ export const apRoutes = {
                 const fresh = await loadOrder(ctx.orgId, po.id);
                 const draft = await draftInvoice(ctx, fresh, v);
                 if (!(await leAllowed(ctx, 'FIN.ap.capture', draft.leId))) throw new HttpError(403, 'You do not capture invoices for this legal entity.');
+                // Mandatory: the capturer verifies the accounts and cost centers the invoice will post to.
+                const accounts = await postingAccounts(ctx.orgId, draft.leId, 'invoice', { grirCcs: draft.grir.map((g) => g.ccId), varianceCc: draft.varianceCc });
+                await requirePostingVerified(ctx.body, accounts, 'invoice');
                 const hard = draft.checks.filter((c) => c.result === 'fail' && ['match.receipt', 'match.entity', 'match.order', 'match.duplicate'].includes(c.code));
                 if (hard.length) throw new HttpError(409, hard.map((c) => c.detail).join(' '));
                 const id = await docNoFor(ctx.orgId, 'INV');
@@ -497,6 +538,7 @@ export const apRoutes = {
                 const terms = Number(fresh.data.paymentTermsDays) || Number((`${str(fresh.data.paymentTermsLabel)} ${str(fresh.data.paymentTermsCode)}`.match(/(\d{1,3})\s*(day|d\b)/i) ?? [])[1]) || Number((str(fresh.data.paymentTermsLabel).match(/net\s*(\d{1,3})/i) ?? [])[1]) || 0;
                 const entity = draft.leId ? await entityOf(ctx.orgId, draft.leId) : null;
                 const inv: Obj = {
+                    postingVerification: { at: nowIso(), by: ctx.uid, accounts: accounts.map((a) => ({ key: a.key, glCode: a.glCode, costCenterId: a.costCenterId })) },
                     id, supplierInvoiceNo: v.number, poId: fresh.id, poBase: baseOf(fresh.id), poNumber: str(fresh.data.number) || fresh.id, vendorId: str(fresh.data.vendorId), vendorName: str(fresh.data.vendorName), currency: str(fresh.data.currency),
                     legalEntityId: draft.leId, leCurrency: str(entity?.functionalCurrency), scope: v.scope, deliveryIds: draft.deliveries.map((x) => str(x.id)), recNos: draft.deliveries.map(recNoOf), lines: draft.lines, goods: draft.goods, expected: draft.expected,
                     amount: v.amount, taxAmount: v.tax, variancePct: variancePct(v.amount, draft.expected.total), varianceReason: v.reason, date: v.date, dueDate: terms ? addDays(v.date, terms) : '', note: v.note, file: { id: str(stored.id), name: str(stored.name) },
@@ -579,6 +621,12 @@ export const apRoutes = {
         orgRoute('org.fin.ap.invoices.decide', 'FIN.ap.approve', async (ctx) => {
             const id = str(ctx.body.id);
             if (!DOC_NO.INV.test(id)) throw new HttpError(404, 'Invoice not found.');
+            // Mandatory: every approving level verifies the accounts and cost centers the invoice posts to, as they stand now.
+            if (str(ctx.body.action) === 'approve') {
+                const current = await getDoc(`${P(ctx.orgId).invoices}/${id}`);
+                if (!current) throw new HttpError(404, 'Invoice not found.');
+                await requirePostingVerified(ctx.body, await invoiceAccounts(ctx.orgId, current.data), 'invoice');
+            }
             const out = await decide(ctx, `${P(ctx.orgId).invoices}/${id}`, 'FIN.ap.approve', (d) => finalPostInvoice(ctx, id, d), async () => ({}), 'Invoice');
             if (out.status === 'rejected') {
                 const d = (await getDoc(`${P(ctx.orgId).invoices}/${id}`))!.data;
@@ -604,6 +652,7 @@ export const apRoutes = {
             await record(ctx, 'org.ap.invoice.view', id, '');
             return {
                 ...invoiceRow(id, d),
+                postingAccounts: await invoiceAccounts(ctx.orgId, d),
                 lines: objs(d.lines),
                 expectedDetail: o(d.expected),
                 varianceReason: str(d.varianceReason),
@@ -641,6 +690,14 @@ export const apRoutes = {
             };
         }),
     ],
+    // The accounts a payment posts to (supplier payable, bank, withholding tax), for the preparer and approvers to verify.
+    'POST /api/org/fin/ap/payments/accounts': [
+        orgRoute('org.fin.ap.payments.accounts', 'FIN.ap.view', async (ctx) => {
+            const leId = str(ctx.body.legalEntityId);
+            if (!(await leAllowed(ctx, 'FIN.ap.view', leId))) throw new HttpError(403, 'You do not work with payables of this legal entity.');
+            return { accounts: await postingAccounts(ctx.orgId, leId, 'payment', { wht: Number(ctx.body.wht) > 0 }) };
+        }),
+    ],
     'POST /api/org/fin/ap/payments/create': [
         orgRoute('org.fin.ap.payments.create', 'FIN.ap.pay', async (ctx) => {
             const alloc = objs(ctx.body.invoices).map((x) => ({ id: str(x.id), amount: r2(Number(x.amount)) }));
@@ -671,12 +728,16 @@ export const apRoutes = {
                 if ((await financeState(ctx.orgId, leId)) !== 'live') throw new HttpError(409, 'Finance is not live for this legal entity, so payments cannot be posted.');
                 const map = await mappingOf(ctx.orgId, leId);
                 for (const role of ['SUPPLIER_PAYABLE', 'BANK', ...(wht > 0 ? ['WHT_PAYABLE'] : [])]) roleAccount(map, role, '', { event: 'AP_PAYMENT' });
+                // Mandatory: the preparer verifies the payable, bank and withholding tax accounts.
+                const accounts = await postingAccounts(ctx.orgId, leId, 'payment', { wht: wht > 0 });
+                await requirePostingVerified(ctx.body, accounts, 'payment');
                 const base = await toOrgCurrency(ctx, gross, str(first.currency));
                 const route = await routeApproval(ctx, base);
                 if (route.problems.length && ctx.testMode !== true) throw new HttpError(409, route.problems.join(' '));
                 const id = await docNoFor(ctx.orgId, 'PAY');
                 const at = nowIso();
                 const pay: Obj = {
+                    postingVerification: { at: nowIso(), by: ctx.uid, accounts: accounts.map((a) => ({ key: a.key, glCode: a.glCode, costCenterId: a.costCenterId })) },
                     id, vendorId: str(first.vendorId), vendorName: str(first.vendorName), currency: str(first.currency), legalEntityId: leId, invoices: alloc, gross, wht, whtNote: cleanText(ctx.body.whtNote).slice(0, 120), net: r2(gross - wht), date, method, reference, note,
                     status: 'pending_approval', approval: { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, problems: route.problems }, amountBase: base,
                     conflictUids: Array.from(new Set(docs.map(({ doc }) => str(doc!.data.createdBy)))),
@@ -708,6 +769,12 @@ export const apRoutes = {
                     } else await writeDoc(`${P(ctx.orgId).invoices}/${doc.id}`, { ...doc.data, reserved, payments, updatedAt: at });
                 }
             };
+            // Mandatory: every approving level verifies the accounts the payment posts to, as they stand now.
+            if (str(ctx.body.action) === 'approve') {
+                const current = await getDoc(`${P(ctx.orgId).payments}/${id}`);
+                if (!current) throw new HttpError(404, 'Payment not found.');
+                await requirePostingVerified(ctx.body, await paymentAccounts(ctx.orgId, current.data), 'payment');
+            }
             return decide(
                 ctx,
                 `${P(ctx.orgId).payments}/${id}`,
@@ -736,7 +803,7 @@ export const apRoutes = {
             return {
                 rows: docs
                     .filter((x) => ctx.role === 'org_super_admin' || permAt(ctx, 'FIN.ap.view', str(x.data.legalEntityId), units, scope))
-                    .map((x) => ({ id: x.id, vendorName: str(x.data.vendorName), currency: str(x.data.currency), gross: Number(x.data.gross) || 0, wht: Number(x.data.wht) || 0, net: Number(x.data.net) || 0, date: str(x.data.date), method: PAY_METHODS[str(x.data.method)] ?? str(x.data.method), reference: str(x.data.reference), invoices: objs(x.data.invoices).map((i) => str(i.id)).join(', '), status: str(x.data.status), statusLabel: PAYMENT_STATUS[str(x.data.status)] ?? str(x.data.status), journalId: str(x.data.journalId), createdByName: str(x.data.createdByName), createdAt: str(x.data.createdAt), canDecide: decider(ctx, x.data, 'FIN.ap.payapprove').ok, steps: stepsOf(x.data), why: decider(ctx, x.data, 'FIN.ap.payapprove').why }))
+                    .map((x) => ({ id: x.id, legalEntityId: str(x.data.legalEntityId), vendorName: str(x.data.vendorName), currency: str(x.data.currency), gross: Number(x.data.gross) || 0, wht: Number(x.data.wht) || 0, net: Number(x.data.net) || 0, date: str(x.data.date), method: PAY_METHODS[str(x.data.method)] ?? str(x.data.method), reference: str(x.data.reference), invoices: objs(x.data.invoices).map((i) => str(i.id)).join(', '), status: str(x.data.status), statusLabel: PAYMENT_STATUS[str(x.data.status)] ?? str(x.data.status), journalId: str(x.data.journalId), createdByName: str(x.data.createdByName), createdAt: str(x.data.createdAt), canDecide: decider(ctx, x.data, 'FIN.ap.payapprove').ok, steps: stepsOf(x.data), why: decider(ctx, x.data, 'FIN.ap.payapprove').why }))
                     .sort((a, b) => b.id.localeCompare(a.id)),
             };
         }),
@@ -819,7 +886,8 @@ export const apRoutes = {
                     if (leOf(units, w.costCenterId)?.id !== p.leId) throw new HttpError(400, `Line ${w.no}: the cost center must be in the same legal entity.`);
                     const glCode = p.type === 'asset' ? '' : w.glCode;
                     if (p.type !== 'asset') await checkChosenGl(ctx.orgId, w.costCenterId, glCode, `Line ${w.no}: `);
-                    if (w.costCenterId === p.costCenterId && (p.type === 'asset' || glCode === p.glCode)) throw new HttpError(400, `Line ${w.no}: nothing changes.`);
+                    // A split line moved onto one cost center (even its own) is a change: the shares are brought together.
+                    if (w.costCenterId === p.costCenterId && (p.type === 'asset' || glCode === p.glCode) && !(p.split && p.split.length > 1)) throw new HttpError(400, `Line ${w.no}: nothing changes.`);
                     const qty = round((Number(g.qty) || 0) - (Number(g.reversedQty) || 0), 4);
                     const pl = objs(d.lines).find((x) => Number(x.no) === w.no);
                     docValue += qty * (Number(pl?.netUnitPrice) || 0);
