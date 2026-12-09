@@ -77,6 +77,7 @@ export default function MntWindowOrder({ insight, scenario, names, woCode, onBac
                     const finished = FINISHED.includes(a.status), started = finished || STARTED.includes(a.status) || !!a.actualStart;
                     const crit = !!s && scenario.critical.has(s.key), float = s ? scenario.float[s.key] || 0 : 0, overlaps = s ? scenario.overlapKeys.get(s.key) || [] : [];
                     const steps = s ? activitySteps(s.start, s.hours, a.steps || [], a.stepHours || []) : (a.steps || []).map((t, j) => ({ index: j + 1, title: t, start: 0, end: 0, hours: 0 }));
+                    const doneSteps = new Map((a.stepsDone || []).map((d) => [d.index, d]));
                     const mine = (a.performers || []).includes(insight.me || '');
                     const verifyBlock = !insight.canVerify ? 'Closure verification needs the technical closure approval role.' : order.safetySigned ? 'Locked after safety sign-off.' : !finished ? 'Verify after the task is finished.' : mine ? 'You performed this task; another authorized person verifies it.' : '';
                     const canMove = canReorder && !started;
@@ -112,17 +113,18 @@ export default function MntWindowOrder({ insight, scenario, names, woCode, onBac
                                 <div className="mt-2">
                                     <button type="button" aria-expanded={open === a.key} onClick={() => setOpen((v) => (v === a.key ? '' : a.key))} className="flex min-h-11 w-full items-center gap-2 text-left">
                                         <span className="flex h-3 min-w-0 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
-                                            {steps.map((st, j) => <span key={j} className={STEP_TONES[j % 3] + ' h-full border-r border-page'} style={{ width: (s && s.hours ? (100 * st.hours) / s.hours : 100 / steps.length) + '%' }} />)}
+                                            {steps.map((st, j) => <span key={j} className={(doneSteps.has(j) ? 'bg-emerald-600' : STEP_TONES[j % 3]) + ' h-full border-r border-page'} style={{ width: (s && s.hours ? (100 * st.hours) / s.hours : 100 / steps.length) + '%' }} />)}
                                         </span>
-                                        <span className="shrink-0 text-xs text-soft">{steps.length} steps</span>
+                                        <span className="shrink-0 text-xs text-soft">{doneSteps.size ? `${doneSteps.size}/${steps.length} done` : `${steps.length} steps`}</span>
                                         <ChevronDown size={16} aria-hidden className={'shrink-0 transition-transform ' + (open === a.key ? 'rotate-180' : '')} />
                                     </button>
                                     {open === a.key && (
                                         <ol className="mt-1 space-y-1 border-l-2 border-brand/40 pl-3">
                                             {steps.map((st) => (
                                                 <li key={st.index} className="text-xs">
-                                                    <span className="font-semibold">{st.index}. {st.title}</span>
-                                                    {s && <span className="block text-soft">{clock(st.start, zone)} → {clock(st.end, zone)} · {Math.round(st.hours * 60)} min</span>}
+                                                    <span className="font-semibold">{doneSteps.has(st.index - 1) ? '✓ ' : ''}{st.index}. {st.title}</span>
+                                                    {s && <span className="block text-soft">Planned {clock(st.start, zone)} → {clock(st.end, zone)} · {Math.round(st.hours * 60)} min</span>}
+                                                    {doneSteps.has(st.index - 1) && <span className="block text-emerald-700">Done by {doneSteps.get(st.index - 1)!.name || '—'} · {doneSteps.get(st.index - 1)!.minutes} min actual</span>}
                                                 </li>
                                             ))}
                                         </ol>
