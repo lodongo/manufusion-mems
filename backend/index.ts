@@ -195,6 +195,7 @@ import { astTransferRoutes } from './astTransfers';
 import {skillRoutes} from './skills';
 import { procurementRoutes } from './procurement';
 import { supplierRelationshipRoutes } from './supplierRelationshipTemplate';
+import { haccpMasterRoutes, HACCP_KEY } from './haccpMaster';
 import { stockTakeRoutes } from './stockTake';
 import { criticalityRoutes } from './criticality';
 import { forecastingRoutes } from './forecasting';
@@ -1260,6 +1261,7 @@ export const handler = router(recordWiredRoutes({
             if (!/^[A-Z]{3}$/.test(code) || !(await getDoc(`module_workspaces/${code}`))) throw new HttpError(400, 'Initialise the module before adding metadata.');
             const raw = (isObj(ctx.body.list) ? ctx.body.list : {}) as Record<string, unknown>;
             const key = str(raw.key).trim();
+            if(code==='QLT'&&key===HACCP_KEY)throw new HttpError(400,'HACCP master is versioned controlled metadata.');
             if(code==='SAF'&&['hazards','hazardousEnergy','externalEnergySources','mitigationHierarchy','hazardMitigations','injuryNatures','safetyDevices'].includes(key))throw new HttpError(400,'This unified safety master is maintained through controlled catalogue updates and shared color configuration.');
             if (code === 'AST' && AST_PROTECTED_METADATA.includes(key)) throw new HttpError(400, 'Asset lifecycle lists are maintained under Modules › AST › Lifecycle & ISO 55000.');
             if (!/^[a-z][a-zA-Z0-9_]{1,39}$/.test(key)) throw new HttpError(400, 'The list key must start with a lower-case letter and use letters, numbers or underscores (2 to 40).');
@@ -1337,6 +1339,7 @@ export const handler = router(recordWiredRoutes({
         staff('admin.modules.metadata.delete', 'write', async (ctx) => {
             const code = str(ctx.body.code);
             const key = str(ctx.body.key);
+            if(code==='QLT'&&key===HACCP_KEY)throw new HttpError(400,'HACCP master cannot be deleted through generic metadata.');
             if(code==='SAF'&&['hazards','hazardousEnergy','externalEnergySources','statutoryInspections','mitigationHierarchy','hazardMitigations','injuryNatures','safetyDevices'].includes(key))throw new HttpError(400,'The controlled shared safety catalogue cannot be deleted. Use adoption instead.');
             if (!/^[A-Z]{3}$/.test(code) || !/^[a-z][a-zA-Z0-9_]{1,39}$/.test(key)) throw new HttpError(400, 'Invalid metadata list.');
             if (code === 'AST' && AST_PROTECTED_METADATA.includes(key)) throw new HttpError(400, 'Asset lifecycle lists cannot be deleted. Disable entries instead.');
@@ -1770,6 +1773,7 @@ export const handler = router(recordWiredRoutes({
     ...skillRoutes,
     ...procurementRoutes,
     ...supplierRelationshipRoutes,
+    ...haccpMasterRoutes,
     ...stockTakeRoutes,
     ...criticalityRoutes,
     ...forecastingRoutes,

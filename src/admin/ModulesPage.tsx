@@ -10,6 +10,7 @@ import DefaultLists from './DefaultLists';
 import {MntTaskCatalogueAdmin} from '../org/MntTaskCatalogue';
 import {MntToolCatalogueAdmin} from '../org/MntToolCatalogue';
 import SupplierRelationshipAdmin from './SupplierRelationshipAdmin';
+import HaccpMetadataBrowser from './HaccpMetadataBrowser';
 import SafMetadataBrowser from './SafMetadataBrowser';
 import MfgContainerMetadataBrowser, {type MfgContainerMetadataRow} from './MfgContainerMetadataBrowser';
 import MfgPackagingMetadataBrowser, {type PackagingMetadataRow} from './MfgPackagingMetadataBrowser';
@@ -314,6 +315,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
 
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the module workspace.'}</Alert>;
+    if (!data.workspace && view==='metadata' && module.code==='QLT') return <HaccpMetadataBrowser canWrite={canWrite}/>;
     if (!data.workspace) return <Card tone='danger'><p className='text-sm text-slate-300'>Initialise this module first.</p></Card>;
 
     if (view === 'files') {
@@ -379,6 +381,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
 
     return (
         <div className='space-y-3'>
+            {module.code==='QLT' && <HaccpMetadataBrowser canWrite={canWrite}/>}
             {canWrite && (data.defaultsAvailable?.length ?? 0) > 0 && <DefaultLists code={module.code} keys={data.defaultsAvailable ?? []} onDone={reload} />}
             {module.code === 'INV' && (
                 <Card className='border-emerald-500/40'>
@@ -398,7 +401,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
             {data.metadata.length === 0 ? (
                 <Empty>No metadata lists yet.</Empty>
             ) : (
-                data.metadata.filter(list => !(module.code === 'AST' && ['lifecycleStatuses', 'amPrinciples', 'lifecycleValuation'].includes(list.key)) && !(module.code === 'PRC' && list.key === 'stockingPolicies') && !(module.code === 'HRM' && list.key === 'skillsMaster')).map((list) => (
+                data.metadata.filter(list => !(module.code==='QLT' && list.key==='haccpMaturity') && !(module.code === 'AST' && ['lifecycleStatuses', 'amPrinciples', 'lifecycleValuation'].includes(list.key)) && !(module.code === 'PRC' && list.key === 'stockingPolicies') && !(module.code === 'HRM' && list.key === 'skillsMaster')).map((list) => (
                     <button key={list.key} onClick={() => setEditing(list)} className='block w-full text-left'>
                         <Card>
                             <div className='flex items-start justify-between gap-3'>

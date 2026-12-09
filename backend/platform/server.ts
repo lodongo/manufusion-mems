@@ -1,6 +1,7 @@
 /** Independent Cloud Run / local HTTP entrypoint for MEMS. */
 import {ensureToolCatalogue} from '../maintenanceToolCatalogue';
 import {ensureSupplierRelationshipTemplate} from '../supplierRelationshipTemplate';
+import {ensureHaccpMaster} from '../haccpMaster';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -96,6 +97,7 @@ async function start(){
  server.listen(port, '0.0.0.0', () => {
   console.log('Independent MEMS HTTP service listening on :' + port);
   if(process.env.MEMS_ENVIRONMENT==='development' && process.env.MEMS_FIREBASE_PROJECT_ID && process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026') {
+   void ensureHaccpMaster().then(s=>console.log('HACCP master database verified: '+s.loaded+', '+s.version)).catch(e=>console.error('HACCP master publication failed; retry from Quality metadata.',e));
    void ensureSupplierRelationshipTemplate().then(s=>console.log('SRM template database verified: '+s.questionCount+' questions, '+s.version)).catch(e=>console.error('SRM template publication failed; retry from MEMS Admin.',e));
   }
  });
