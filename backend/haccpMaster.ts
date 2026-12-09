@@ -100,6 +100,12 @@ async function readRecord(section:string,id:string){
  if(!d||typeof d.data.json!=='string'||hash(d.data.json)!==d.data.sha256)throw new HttpError(404,'HACCP record unavailable or failed integrity check.');
  return JSON.parse(d.data.json);
 }
+let publishedMaster:Row|null=null;
+/** Tenant assessments may only consume the published and verified immutable master. */
+export async function getPublishedHaccpMaster(){
+ if(!(await status()).loaded)throw new HttpError(409,'HACCP master has not been published in MEMS Admin > Quality > Metadata.');
+ return publishedMaster??=validateHaccpMaster(raw());
+}
 export const haccpMasterRoutes={
  'POST /api/admin/quality/haccp/status':[staff('admin.quality.haccp.status','read',async()=>status())],
  'POST /api/admin/quality/haccp/publish':[staff('admin.quality.haccp.publish','write',async ctx=>{

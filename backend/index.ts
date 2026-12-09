@@ -196,6 +196,7 @@ import {skillRoutes} from './skills';
 import { procurementRoutes } from './procurement';
 import { supplierRelationshipRoutes } from './supplierRelationshipTemplate';
 import { haccpMasterRoutes, HACCP_KEY } from './haccpMaster';
+import { haccpAssessmentRoutes } from './haccpAssessment';
 import { stockTakeRoutes } from './stockTake';
 import { criticalityRoutes } from './criticality';
 import { forecastingRoutes } from './forecasting';
@@ -1774,6 +1775,7 @@ export const handler = router(recordWiredRoutes({
     ...procurementRoutes,
     ...supplierRelationshipRoutes,
     ...haccpMasterRoutes,
+    ...haccpAssessmentRoutes,
     ...stockTakeRoutes,
     ...criticalityRoutes,
     ...forecastingRoutes,
