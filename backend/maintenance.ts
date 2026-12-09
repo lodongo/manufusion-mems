@@ -676,7 +676,7 @@ function woOut(doc: Doc) {
         statusLabel: str(d.workflowLabel)||(isRequestClosureOrder(d)&&status==='in_progress'?'Work completed · awaiting feedback':WO_STATUS[status] ?? status),
         workflowCode:str(d.workflowCode),workflowStatusCode:shortWorkOrderStatus(str(d.workflowCode)),workflowSince:str(d.workflowSince),workflowReason:str(d.workflowReason),readinessPct:typeof object(d.readinessSnapshot).readinessPct==='number'?object(d.readinessSnapshot).readinessPct as number:null,readinessPhase:str(object(d.readinessSnapshot).phase),readinessDelays:Number(object(d.readinessSnapshot).delays)||0,
         executionMode:str(d.executionMode),
-        origin: ['pm_finding','pm_break_in'].includes(str(d.origin))?str(d.origin):str(d.parentWoCode)?'break_in':str(d.wrCode) ? 'request' : 'direct',
+        origin: ['pm_finding','pm_break_in','executed_break_in'].includes(str(d.origin))?str(d.origin):str(d.parentWoCode)?'break_in':str(d.wrCode) ? 'request' : 'direct',
         parentWoCode:str(d.parentWoCode),rootWoCode:str(d.rootWoCode),
         wrCode: str(d.wrCode),
         ...locationOut(d),

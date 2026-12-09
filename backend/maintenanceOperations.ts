@@ -13,7 +13,7 @@ import {summarizeWorkOrderReview} from './maintenanceStatusReview';
 import {requiredPmState,verifiedPlan,pmSlotProblems,overlappingEquipmentWindow,type VerifiedInterval} from './maintenancePmWindowCore';
 import {normalizeObservation,observationReplay} from './maintenancePmObservationCore';
 import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted,missedSiblingAllowsPlanning} from './maintenancePmTaskOutcome';
-import {verifyMachineState,validateMachineException,pmFinishTiming} from './maintenancePmExecutionCore';
+import {verifyMachineState,validateMachineException,pmFinishTiming,pmScheduleWindow} from './maintenancePmExecutionCore';
 import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
 import {selectionWarnings,rolesCovered,pmAllocationFindings,pmPositionAllowed,pmTitlesForDiscipline,skillMatch} from './maintenancePmPersonnelCore';
 import {capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
@@ -1403,6 +1403,11 @@ async function windowAction(ctx: OrgContext, action: string) {
     if(action==='window_close_safety'){
         const summary=windowClosureSummary(w,c.wos);
         if(!summary.ready||w.data.status!=='completed')throw new HttpError(409,'Complete and reconcile all work orders before window safety sign-off.');
+        if(object(w.data.ganttSettings).requireClosureVerification===true){
+            // Planner-enabled gate: every executed task of the window needs its role-authorized closure verification.
+            const missing=c.wos.flatMap(wo=>rows(w.data.schedule&&object(w.data.schedule).tasks).filter(t=>t.woCode===wo.id&&!t.safety).map(t=>str(t.taskId)).filter(tid=>['completed','partial'].includes(str(object(object(wo.data.taskExecution)[tid]).status))&&!object(object(wo.data.taskVerification)[tid]).at).map(tid=>wo.id+'/'+tid));
+            if(missing.length)throw new HttpError(409,'Verify the closure of every executed task first: '+missing.slice(0,8).join(', ')+(missing.length>8?' …':''));
+        }
         const active=c.wos.filter(wo=>wo.data.status!=='closed');
         for(const wo of active){await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');await ensureClosureResources(ctx,wo);requireClosureFeedback(wo.data);}
         const incidents=(await listDocs(root(ctx)+'/safety_incidents')).filter(i=>c.wos.some(wo=>wo.id===i.data.woCode));
@@ -1717,6 +1722,11 @@ async function actualClosureChoice(key:string,code:unknown,label:string){
     if(!item||item.selectable===false&&items.some(x=>x.category===item.code&&x.selectable!==false))throw new HttpError(400,'Choose the '+label+' from the maintenance reference list.');
     const group=items.find(x=>x.code===item.category);
     return {code:str(item.code),label:str(item.label),group:str(group?.label)||str(item.label)};
+}
+/** Schedule window of the PM occurrence (hourly slot, shift, day or week) in the order's time zone. */
+async function pmTimingWindow(ctx:OrgContext,wo:Doc,occurrence:Obj){
+    const schedule=str(occurrence.scheduleId)?await getDoc(root(ctx)+'/maintenance_pm_schedules/'+identifier(occurrence.scheduleId)):null;
+    return pmScheduleWindow({unit:str(schedule?.data.frequencyUnit),frequency:Number(schedule?.data.frequency)||1,shiftStarts:texts(schedule?.data.shiftStarts),dueAt:str(occurrence.dueAt)||null,scheduledStart:str(occurrence.scheduledStart),scheduledEnd:str(occurrence.scheduledEnd)},pmStoredZone(wo.data));
 }
 /** PM feedback version 2: outcome by CHECK / EXECUTE classification, actual time from End task, optional follow-ups. */
 async function pmOutcomeFeedback(ctx:OrgContext,wo:Doc,task:Obj,occurrence:Obj,e:Obj,submitted:Obj){
@@ -2090,8 +2100,8 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
     const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
     if(wo.data.source==='preventive_maintenance'){
-      if(object(wo.data.pmPaper).channel==='paper'&&object(wo.data.pmPaper).returnVerification!=='reconciled'&&['start_task','finish_task_execution','complete_task','pm_record_observation','pause_task','resume_task','block_task','pm_close_unexecuted','early_close','prepare_early_close','cancel_order_legacy'].includes(action))throw new HttpError(409,'Paper execution is issued; reconcile the controlled returned document before using mobile execution or closure.');
-      const keys:Record<string,PmAction>={pm_record_observation:'observation',pm_handover:'handover',pm_ack_handover:'handover',pm_report_machine_state:'exception_report',pm_resolve_machine_state:'exception_resolve',pm_close_unexecuted:'task_close',start_task:'execute',finish_task_execution:'execute',complete_task:'execute',block_task:'execute',pause_task:'execute',resume_task:'execute',reconcile_task:'reconcile'};
+      if(object(wo.data.pmPaper).channel==='paper'&&object(wo.data.pmPaper).returnVerification!=='reconciled'&&['start_task','finish_task_execution','pm_adjust_timing','complete_task','pm_record_observation','pause_task','resume_task','block_task','pm_close_unexecuted','early_close','prepare_early_close','cancel_order_legacy'].includes(action))throw new HttpError(409,'Paper execution is issued; reconcile the controlled returned document before using mobile execution or closure.');
+      const keys:Record<string,PmAction>={pm_adjust_timing:'execute',book_break_in:'execute',pm_record_observation:'observation',pm_handover:'handover',pm_ack_handover:'handover',pm_report_machine_state:'exception_report',pm_resolve_machine_state:'exception_resolve',pm_close_unexecuted:'task_close',start_task:'execute',finish_task_execution:'execute',complete_task:'execute',block_task:'execute',pause_task:'execute',resume_task:'execute',reconcile_task:'reconcile'};
       if(keys[action])await pmRole(ctx,keys[action],recordPath(wo));
     }
     if(action==='pm_record_observation'){
@@ -2115,6 +2125,46 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         }
         await saveWo(ctx,wo,{pmObservations:{...all,[tid]:[...prior,{...v,photoPath,by:ctx.uid,byName:name(ctx),receivedAt:nowIso()}]}},'pm.observation.recorded',tid+' · '+v.mutationId);
         return {ok:true};
+    }
+    if(action==='task_closure_verify'){
+        // Role-authorized closure verification of a finished task (technical closure approver; never a performer).
+        if(!task)throw new HttpError(400,'Choose the task to verify.');
+        await authority(ctx,wo,'MNT.WO.technicalApprove','MNT.WO.CLOSE_APPROVAL');
+        if(object(wo.data.safetySignoff).at)throw new HttpError(409,'Closure verification is locked after safety sign-off.');
+        if(!terminalTask(wo.data.source,e.status))throw new HttpError(409,'Verify closure after the task is finished and its feedback is recorded.');
+        if(texts(e.performers).includes(ctx.uid)&&!bypass(ctx,'mnt.task.closure_verification_independence'))throw new HttpError(403,'You performed this task; another authorized person must verify its closure.');
+        const tid=str(task.id),all=object(wo.data.taskVerification),verified=b.verified!==false,note=str(b.note).trim().slice(0,500);
+        if(!verified&&note.length<10)throw new HttpError(400,'Give a reason of at least 10 characters to withdraw a closure verification.');
+        if(verified&&object(all[tid]).at)return {ok:true,reused:true};
+        const next:Obj={...all};
+        if(verified)next[tid]={at:nowIso(),by:ctx.uid,name:name(ctx),note,taskStatus:str(e.status),reconciled:e.reconciled===true};else delete next[tid];
+        await saveWo(ctx,wo,{taskVerification:next},verified?'task.closure_verified':'task.closure_verification_withdrawn',tid+(note?' · '+note:''));
+        return {ok:true};
+    }
+    if(action==='book_break_in'){
+        // A break-in job done on the spot during this task, booked from the maintenance window Gantt.
+        if(!task)throw new HttpError(400,'Choose the task during which the break-in job was done.');
+        if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+        if(object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at||!['scheduled','in_progress','completed'].includes(str(wo.data.status)))throw new HttpError(409,'Book a break-in job on an order that is scheduled, in execution or completed, before safety sign-off.');
+        if(!str(e.startedAt)&&!terminalTask(wo.data.source,e.status))throw new HttpError(409,'Book a break-in job against a task that has started.');
+        const key=str(b.bookingKey);if(!/^[A-Za-z0-9_-]{8,64}$/.test(key))throw new HttpError(400,'Booking reference is missing; reopen the form.');
+        const booked=await bookExecutedBreakIn(ctx,wo,task,readBreakIn(b.breakIn,ctx.uid),{start:str(e.startedAt)||nowIso(),end:nowIso()},{choice:(list,code,label)=>actualClosureChoice(list,code,label)},{key:'window:'+key,origin:'executed_break_in',source:'the maintenance window'});
+        await event(ctx,'break_in.booked',wo.id,str(task.id)+' → '+booked.code);
+        return {ok:true,...booked};
+    }
+    if(action==='pm_adjust_timing'){
+        // Correct the actual start / end / duration before feedback, within the occurrence's schedule window.
+        if(!task||!pmOccurrence)throw new HttpError(400,'Choose a called PM task.');
+        if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+        if(e.status!=='awaiting_feedback'||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Actual time can be corrected after End task and before the PM feedback is submitted.');
+        if(!texts(e.performers).includes(ctx.uid)&&!bypass(ctx,'mnt.task.execution_team'))throw new HttpError(403,'Only this task execution team may correct its actual time.');
+        if(!['start_end','start_duration','end_duration'].includes(str(b.endMode)))throw new HttpError(400,'Enter start and end, start and duration, or end and duration.');
+        const reason=requiredText(b.reason,'Reason for the time correction',10).slice(0,500),at=nowIso();
+        let timing:ReturnType<typeof pmFinishTiming>;
+        try{timing=pmFinishTiming(str(e.startedAt),b.endMode,'',b.durationMinutes,at,{startAt:b.startAt,endAt:b.endAt,window:await pmTimingWindow(ctx,wo,pmOccurrence)});}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid PM time');}
+        const previous=object(e.pmTiming);
+        await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,physicalFinishedAt:timing.actualEndAt,pmTiming:{...timing,recordedBy:ctx.uid,adjustedAt:at,adjustedBy:ctx.uid,adjustedReason:reason,previous:{actualStartAt:str(previous.actualStartAt),actualEndAt:str(previous.actualEndAt),actualMinutes:Number(previous.actualMinutes)||0}}}}},'pm.timing_adjusted',str(task.id)+' · '+str(previous.actualStartAt)+'→'+timing.actualStartAt+' / '+str(previous.actualEndAt)+'→'+timing.actualEndAt+' · '+reason);
+        return {ok:true,timing};
     }
     if(action==='pm_handover'||action==='pm_ack_handover'){
         if(!task||!pmOccurrence||terminalTask(wo.data.source,e.status)||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an unfinished PM task.');
@@ -2378,8 +2428,8 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             if(e.status!=='in_progress')throw new HttpError(409,'Only an active task can be marked physically complete.');
             const recordedAt=nowIso();
             let timing:ReturnType<typeof pmFinishTiming>|undefined;
-            if(pmOccurrence){try{timing=pmFinishTiming(str(e.startedAt),b.endMode,b.capturedAt,b.durationMinutes,recordedAt);}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid PM completion time');}}
-            await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,status:'awaiting_feedback',physicalFinishedAt:timing?.actualEndAt||recordedAt,physicalFinishedBy:ctx.uid,...(timing?{pmTiming:{...timing,actualStartAt:str(e.startedAt),recordedBy:ctx.uid}}:{})}}},'task.physical_execution_finished',str(task.id)+(timing?' · '+timing.mode+' · '+timing.actualMinutes+' min · '+timing.actualEndAt:''));return {ok:true};
+            if(pmOccurrence){try{const window=['start_end','start_duration','end_duration'].includes(str(b.endMode))?await pmTimingWindow(ctx,wo,pmOccurrence):null;timing=pmFinishTiming(str(e.startedAt),b.endMode,b.capturedAt,b.durationMinutes,recordedAt,{startAt:b.startAt,endAt:b.endAt,window});}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid PM completion time');}}
+            await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,status:'awaiting_feedback',physicalFinishedAt:timing?.actualEndAt||recordedAt,physicalFinishedBy:ctx.uid,...(timing?{pmTiming:{...timing,recordedBy:ctx.uid}}:{})}}},'task.physical_execution_finished',str(task.id)+(timing?' · '+timing.mode+' · '+timing.actualStartAt+' → '+timing.actualEndAt+' · '+timing.actualMinutes+' min'+(timing.startCorrected?' · start corrected from '+timing.recordedStartAt:''):''));return {ok:true};
         }
         if (action === 'block_task') {
             if(e.status==='awaiting_feedback')throw new HttpError(409,'Physical execution has finished; record feedback instead.');
@@ -2842,6 +2892,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             windowClosureManaged:await windowManagedClosure(ctx,wo),
             startDateMoves:startDateMoves(wo.data),
             subOrders:(await listDocs(root(ctx)+'/work_orders')).filter(x=>x.data.parentWoCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),origin:str(x.data.origin)||'break_in',sourceTaskId:str(x.data.sourceTaskId)||str(x.data.originTaskId),workflowLabel:str(x.data.workflowLabel)})),
+            pmTimingWindows:wo.data.source==='preventive_maintenance'?Object.fromEntries(await Promise.all(rows(wo.data.pmOccurrences).map(async o=>{const tid=str(o.taskId)||str(o.id);try{const w=await pmTimingWindow(ctx,wo,o);return [tid,{start:new Date(w.start).toISOString(),end:new Date(w.end).toISOString(),label:w.label}];}catch{return [tid,null];}}))):{},
             pmFindings:wo.data.source==='preventive_maintenance'?(await listDocs(root(ctx)+'/work_requests')).filter(x=>object(x.data.origin).woCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),taskId:str(object(x.data.origin).taskId),woCode:str(x.data.woCode)})):[],
             executedBreakIn:executedBreakIn?await (async()=>{
                 const issue=await breakInIssueState(ctx,wo),e=Object.values(object(wo.data.taskExecution)).map(object)[0]||{};

@@ -13,7 +13,7 @@ import {availability,ruleAt,inZoneDay} from './maintenanceCapacityCore';
 import {getMaintenanceCycle,localDate} from './maintenanceCycle';
 import {pmAllocationFindings} from './maintenancePmPersonnelCore';
 import {identifier,object,rows,texts} from './maintenanceDomain';
-import {normalizeGanttSettings} from '../src/shared/maintenanceWindowPlan';
+import {normalizeGanttSettings,taskOrderViolations} from '../src/shared/maintenanceWindowPlan';
 
 type Deps={
  windowSave:(ctx:OrgContext)=>Promise<unknown>;
@@ -58,7 +58,10 @@ export async function windowInsight(ctx:OrgContext,deps:Deps){
   const verified=object(allocation.pmVerification),verifiedAt=Date.parse(str(verified.start));
   const start=slot&&Number.isFinite(base)?base+Number(slot.start)*HOUR:Number.isFinite(verifiedAt)?verifiedAt:null,hours=slot?Math.max(0.25,Number(slot.finish)-Number(slot.start)):Math.max(0.25,Number(t.hours)||0.25);
   const occ=rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===tid);
-  activities.push({key:wo.id+'_'+tid,woCode:wo.id,taskId:tid,title:str(t.title)||str(t.description)||tid,hours,start,personnel:slot?texts(slot.personnel):texts(allocation.personnel),seq,status:str(exec.status)||(exec.startedAt?'in_progress':slot?'scheduled':start?'verified':'unscheduled'),windowId:child?.id||'',dueDate:str(occ?.dueDate)||str(wo.data.scheduledStart),fixedTime:!!str(occ?.dueAt),pm:wo.data.source==='preventive_maintenance'});
+  activities.push({key:wo.id+'_'+tid,woCode:wo.id,taskId:tid,title:str(t.title)||str(t.description)||tid,hours,start,personnel:slot?texts(slot.personnel):texts(allocation.personnel),seq,status:str(exec.status)||(exec.startedAt?'in_progress':slot?'scheduled':start?'verified':'unscheduled'),windowId:child?.id||'',dueDate:str(occ?.dueDate)||str(wo.data.scheduledStart),fixedTime:!!str(occ?.dueAt),pm:wo.data.source==='preventive_maintenance',
+   steps:(Array.isArray(t.subtasks)?t.subtasks:[]).map(x=>typeof x==='string'?x:str(object(x).name)).filter(Boolean).slice(0,100),stepHours:(Array.isArray(t.subtaskDurations)?t.subtaskDurations:[]).map(Number).slice(0,100),
+   dependsOn:texts(t.dependencies).slice(0,50),performers:texts(exec.performers),actualStart:str(object(exec.pmTiming).actualStartAt)||str(exec.startedAt),actualEnd:str(object(exec.pmTiming).actualEndAt)||str(exec.physicalFinishedAt)||str(exec.completedAt),
+   reconciled:exec.reconciled===true,verifiedAt:str(object(object(wo.data.taskVerification)[tid]).at),verifiedBy:str(object(object(wo.data.taskVerification)[tid]).name)});
  });}
  const people=[...new Set(activities.flatMap(a=>texts(a.personnel)))].slice(0,80);
  const c=await capacityContext(ctx,weekStart),from=Date.parse(days[0]+'T00:00:00Z')-14*HOUR,to=Date.parse(days[6]+'T00:00:00Z')+38*HOUR,childIds=new Set(children.map(w=>w.id));
@@ -77,15 +80,21 @@ export async function windowInsight(ctx:OrgContext,deps:Deps){
  const eqKeys=path.map(id=>'node:'+id),equipmentDays:Obj={};
  for(const day of days){let hours:number|null=null,basis='';const rule=ruleAt(c.rules,eqKeys,day);if(rule&&rule.scope!=='org'){try{const av=availability(c.rules,eqKeys,day,day,[],[],c.adjustments);if(!av.missingDays){hours=Math.round(av.netHours*100)/100;basis='Site / work centre calendar';}}catch{/* no rule */}}equipmentDays[day]={availableHours:hours,basis};}
  const otherEquipment=allWindows.filter(w=>str(w.data.equipmentId)===equipmentId&&!childIds.has(w.id)&&ACTIVE_WINDOW.includes(str(w.data.status))).flatMap(w=>{const s=Date.parse(str(w.data.start)),e=Date.parse(str(w.data.end)),seen=canAt(ctx,'MNT.view',texts(w.data.path),scope);return Number.isFinite(s)&&Number.isFinite(e)&&e>from&&s<to?[{start:new Date(s).toISOString(),end:new Date(e).toISOString(),windowId:seen?w.id:'',title:seen?str(w.data.title):'Other maintenance window'}]:[];});
+ const allOrders=await listDocs(root(ctx)+'/work_orders');
  const status=str(doc.data.status),editable=kind==='execution'&&doc.data.model==='equipment_v2'&&!['in_progress','completed','superseded','cancelled','rejected'].includes(status)&&!object(doc.data.finalClosure).at;
  const canPlan=wos.length>0&&wos.every(w=>canAt(ctx,'MNT.WO.schedule',texts(w.data.path),scope)||canAt(ctx,'MNT.WO.plan',texts(w.data.path),scope));
  const canSchedule=wos.length>0&&wos.every(w=>canAt(ctx,'MNT.WO.schedule',texts(w.data.path),scope));
  return {kind,id:doc.id,title:str(doc.data.title),status,timeZone:zone,weekStart,days,start:str(doc.data.start),end:str(doc.data.end),durationHours:Number(doc.data.durationHours)||null,
   equipment:{id:equipmentId,code:str(doc.data.equipmentCode)||str(doc.data.equipmentNumber),name:str(doc.data.equipmentName),days:equipmentDays,other:otherEquipment},
-  orders:wos.map(w=>({code:w.id,title:str(w.data.title),status:str(w.data.status),source:str(w.data.source),priority:str(w.data.priority),scheduledStart:str(w.data.scheduledStart),scheduledEnd:str(w.data.scheduledEnd),tasks:tasksOf(w).length,done:tasksOf(w).filter(t=>['completed','partial','not_executed'].includes(str(object(object(w.data.taskExecution)[str(t.id)]).status))).length,windowIds:[...new Set(Object.values(object(w.data.taskWindows)).map(str).filter(Boolean))]})),
+  orders:wos.map(w=>({code:w.id,title:str(w.data.title),status:str(w.data.status),source:str(w.data.source),priority:str(w.data.priority),scheduledStart:str(w.data.scheduledStart),scheduledEnd:str(w.data.scheduledEnd),tasks:tasksOf(w).length,done:tasksOf(w).filter(t=>['completed','partial','not_executed'].includes(str(object(object(w.data.taskExecution)[str(t.id)]).status))).length,
+  executed:tasksOf(w).filter(t=>['completed','partial'].includes(str(object(object(w.data.taskExecution)[str(t.id)]).status))).length,reconciled:tasksOf(w).filter(t=>object(object(w.data.taskExecution)[str(t.id)]).reconciled===true).length,verified:tasksOf(w).filter(t=>!!str(object(object(w.data.taskVerification)[str(t.id)]).at)).length,
+  safetySigned:!!str(object(w.data.safetySignoff).at),
+  breakIns:allOrders.filter(x=>x.data.parentWoCode===w.id&&x.data.breakIn===true).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),workflowLabel:str(x.data.workflowLabel),executed:x.data.executionMode==='executed_break_in',taskId:str(x.data.sourceTaskId)})),windowIds:[...new Set(Object.values(object(w.data.taskWindows)).map(str).filter(Boolean))]})),
   activities,people:peopleOut,childWindows:children.map(w=>({id:w.id,start:str(w.data.start),end:str(w.data.end),status:str(w.data.status)})),
-  settings:normalizeGanttSettings(doc.data.ganttSettings,people),settingsVersion:Number(doc.data.ganttSettingsVersion)||0,
+  settings:normalizeGanttSettings(doc.data.ganttSettings,people,Object.fromEntries(wos.map(w=>[w.id,tasksOf(w).map(t=>str(t.id))]))),settingsVersion:Number(doc.data.ganttSettingsVersion)||0,
   canReschedule:editable&&canSchedule,canSchedule,canConfigure:canPlan,
+  canVerify:wos.length>0&&wos.some(w=>canAt(ctx,'MNT.WO.technicalApprove',texts(w.data.path),scope)),canBookBreakIn:wos.some(w=>canAt(ctx,'MNT.WO.execute',texts(w.data.path),scope)),
+  me:ctx.uid,
   rules:{reschedule:'Applying re-validates readiness, PM verified intervals, equipment overlap, capacity and safety. One person cannot work two activities of the same window at once.'}};
 }
 
@@ -102,8 +111,11 @@ export async function windowGanttSettings(ctx:OrgContext,deps:Deps){
  const doc=kind==='execution'?await deps.currentWindow(ctx,b.windowId):await weeklyDoc(ctx,b.windowId),scope=await scopeOf(ctx),path=texts(doc.data.path);
  if(!canAt(ctx,'MNT.WO.plan',path,scope)&&!canAt(ctx,'MNT.WO.schedule',path,scope))throw new HttpError(403,'Maintenance planning or scheduling authority is required to change the window plan settings.');
  if(Number(b.settingsVersion)!==(Number(doc.data.ganttSettingsVersion)||0))throw new HttpError(409,'Gantt settings changed; reload the window.');
- const allowed=await windowPeople(ctx,doc,deps);
- const settings=normalizeGanttSettings(b.settings,allowed),version=(Number(doc.data.ganttSettingsVersion)||0)+1;
+ const allowed=await windowPeople(ctx,doc,deps),allowedTasks:Record<string,string[]>={},dependencies:Record<string,Record<string,string[]>>={};
+ for(const id of texts(doc.data.workOrderIds).slice(0,120)){const wo=await deps.internalOrder(ctx,id).catch(()=>null);if(wo){allowedTasks[wo.id]=tasksOf(wo).map(t=>str(t.id));dependencies[wo.id]=Object.fromEntries(tasksOf(wo).map(t=>[str(t.id),texts(t.dependencies)]));}}
+ const settings=normalizeGanttSettings(b.settings,allowed,allowedTasks),version=(Number(doc.data.ganttSettingsVersion)||0)+1;
+ const violations=taskOrderViolations(settings.taskOrder,dependencies);
+ if(violations.length)throw new HttpError(409,'The task sequence breaks technical dependencies: '+violations.slice(0,3).join(' '));
  const collection=kind==='execution'?'maintenance_windows':'maintenance_pm_windows';
  await commit([{path:root(ctx)+'/'+collection+'/'+doc.id,fields:{ganttSettings:settings,ganttSettingsVersion:version,ganttSettingsAt:nowIso(),ganttSettingsBy:ctx.uid},mask:['ganttSettings','ganttSettingsVersion','ganttSettingsAt','ganttSettingsBy'],updateTime:doc.updateTime}]);
  await deps.event(ctx,'window.gantt_settings',doc.id,JSON.stringify(settings).slice(0,900));

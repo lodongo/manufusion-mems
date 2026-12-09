@@ -748,6 +748,38 @@ await assert.rejects(()=>op('safety','safety_signoff',{code:wo,declaration:'none
 seed(servicePoPath,{...snapshot(servicePoPath).data,receipts:[{status:'accepted'}]});
 const closureTimes={actualStartAt:new Date(Date.now()-3600000).toISOString(),actualEndAt:new Date(Date.now()-1000).toISOString(),machineStopAt:new Date(Date.now()-3600000).toISOString(),machineStartAt:new Date(Date.now()-1000).toISOString()};
 await op('manager','record_closure_feedback',{code:wo,feedback:{reason:'Completed assessed maintenance scope.',...closureTimes}});
+// Gantt drill-down: role-authorized closure verification (never by a performer) and a break-in job booked from the window.
+{
+    const order = () => snapshot(r + '/work_orders/' + wo).data, tid = order().assessmentTasks[0].id;
+    const workflowPath = r + '/maintenance_workflow_settings/default', workflowBefore = snapshot(workflowPath).data;
+    await assert.rejects(() => op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true }), /Configure MNT\.WO\.CLOSE_APPROVAL/, 'Verification needs the configured technical closure approver role');
+    seed(workflowPath, { ...workflowBefore, approverRoles: { ...workflowBefore.approverRoles, 'MNT.WO.CLOSE_APPROVAL': 'TM' } });
+    await assert.rejects(() => op('tech', 'task_closure_verify', { code: wo, taskId: tid, verified: true }), (e) => e.status === 403 || /role|authori[sz]|position/i.test(e.message), 'Only the technical closure approver role verifies closure');
+    // Independence: an approver who performed the task cannot verify it.
+    const plain = order();
+    seed(r + '/work_orders/' + wo, { ...plain, taskExecution: { ...plain.taskExecution, [tid]: { ...plain.taskExecution[tid], performers: [...plain.taskExecution[tid].performers, people.manager[0]] } } });
+    await assert.rejects(() => op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true }), /performed this task/);
+    seed(r + '/work_orders/' + wo, plain);
+    assert.ok((order().taskExecution[tid].performers || []).includes(people.tech[0]), 'The technician performed the first task');
+    await op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true, note: 'Checked on site.' });
+    assert.equal(order().taskVerification[tid].by, people.manager[0]);
+    assert.equal((await op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true })).reused, true, 'A repeated tick is idempotent');
+    await assert.rejects(() => op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: false }), /10 characters/);
+    await op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: false, note: 'Guard bolts found loose on re-check.' });
+    assert.equal(order().taskVerification[tid], undefined, 'Withdrawn verification is removed (history keeps the audit)');
+    await op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true, note: 'Bolts re-torqued and re-checked.' });
+    assert.ok((order().history || []).some((h) => /task\.closure_verification_withdrawn/.test(JSON.stringify(h))), 'Withdrawal is audited');
+    const breakIn = { title: 'Re-seat loose guard bolts', workDone: 'Re-seated and torqued the loose guard bolts found during the window.', failureModeCode: first(l.failureModes), causeCode: first(l.rootCauses), solutionCodes: [first(l.solutions)], labour: [{ uid: people.tech[0], minutes: 20 }], spares: [] };
+    await assert.rejects(() => op('tech', 'book_break_in', { code: wo, taskId: tid, bookingKey: 'x', breakIn }), /Booking reference/);
+    await assert.rejects(() => op('manager', 'book_break_in', { code: wo, taskId: tid, bookingKey: 'window-key-0001', breakIn }), /own time|MNT\.TASK\.FEEDBACK|execute/i);
+    const booked = await op('tech', 'book_break_in', { code: wo, taskId: tid, bookingKey: 'window-key-0001', breakIn });
+    assert.match(booked.code, new RegExp('^' + wo + '_\\d+$'), 'The Gantt break-in is an executed sub-order');
+    assert.equal((await op('tech', 'book_break_in', { code: wo, taskId: tid, bookingKey: 'window-key-0001', breakIn })).code, booked.code, 'A retried booking never books twice');
+    const child = snapshot(r + '/work_orders/' + booked.code).data;
+    assert.equal(child.origin, 'executed_break_in'); assert.equal(child.bookingKey, 'window:window-key-0001'); assert.equal(child.parentWoCode, wo);
+    assert.equal(child.executionMode, 'executed_break_in');
+    seed(workflowPath, workflowBefore);
+}
 const beforeNoIncident = snapshot(r + '/work_orders/' + wo);
 await op('safety', 'safety_signoff', {
     code: wo,

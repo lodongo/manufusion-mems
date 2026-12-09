@@ -20,12 +20,17 @@ export type GanttSettings = {
     axisEndHour: number;
     /** People registered by the planner as critical resources for this window. */
     criticalPeople: string[];
+    /** Planner sequence of the tasks inside each work order (work order code → task ids, first to last). */
+    taskOrder: Record<string, string[]>;
+    /** When on, every executed task must carry a role-authorized closure verification before the window is closed. */
+    requireClosureVerification: boolean;
 };
 
 export const DEFAULT_GANTT_SETTINGS: GanttSettings = {
     sequence: 'order', personOverlap: 'flag', lagMinutes: 0, snapMinutes: 15, shiftHours: 8, equipmentHoursPerDay: 24,
-    axisStartHour: 0, axisEndHour: 24, criticalPeople: [],
+    axisStartHour: 0, axisEndHour: 24, criticalPeople: [], taskOrder: {}, requireClosureVerification: false,
 };
+const WO_CODE = /^WO\d{8}(?:_[1-9]\d{0,8})?$/, TASK_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 const clamp = (n: unknown, lo: number, hi: number, fallback: number) => {
     const v = Number(n);
@@ -33,7 +38,7 @@ const clamp = (n: unknown, lo: number, hi: number, fallback: number) => {
 };
 
 /** Validates untrusted settings (request body or stored record) into a safe, complete object. */
-export function normalizeGanttSettings(raw: unknown, allowedPeople?: readonly string[]): GanttSettings {
+export function normalizeGanttSettings(raw: unknown, allowedPeople?: readonly string[], allowedTasks?: Record<string, readonly string[]>): GanttSettings {
     const v = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
     const d = DEFAULT_GANTT_SETTINGS;
     const axisStartHour = Math.round(clamp(v.axisStartHour, 0, 23, d.axisStartHour));
@@ -48,7 +53,28 @@ export function normalizeGanttSettings(raw: unknown, allowedPeople?: readonly st
         equipmentHoursPerDay: clamp(v.equipmentHoursPerDay, 1, 24, d.equipmentHoursPerDay),
         axisStartHour, axisEndHour,
         criticalPeople: [...new Set(people)].filter(p => !allowedPeople || allowedPeople.includes(p)).slice(0, 50),
+        taskOrder: normalizeTaskOrder(v.taskOrder, allowedTasks),
+        requireClosureVerification: v.requireClosureVerification === true,
     };
+}
+function normalizeTaskOrder(raw: unknown, allowed?: Record<string, readonly string[]>): Record<string, string[]> {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out: Record<string, string[]> = {};
+    for (const [wo, list] of Object.entries(raw as Record<string, unknown>).slice(0, 80)) {
+        if (!WO_CODE.test(wo) || !Array.isArray(list) || (allowed && !allowed[wo])) continue;
+        const ids = [...new Set(list.filter((x): x is string => typeof x === 'string' && TASK_ID.test(x)))].filter(id => !allowed || allowed[wo].includes(id)).slice(0, 80);
+        if (ids.length > 1) out[wo] = ids;
+    }
+    return out;
+}
+/** Applies the planner's task sequence (unlisted tasks keep their order, after the listed ones). */
+export function withTaskOrder<T extends { woCode: string; taskId: string; seq: number }>(items: readonly T[], taskOrder: Record<string, string[]>): T[] {
+    return items.map(a => {
+        const list = taskOrder[a.woCode];
+        if (!list) return a;
+        const i = list.indexOf(a.taskId);
+        return { ...a, seq: i >= 0 ? i : 1000 + a.seq };
+    });
 }
 
 export type PlanActivity = {
@@ -76,7 +102,7 @@ export function scheduleActivities(activities: readonly PlanActivity[], settings
     const lag = settings.lagMinutes * MIN;
     // Pushed starts land on the next snap step so every applied start stays on a quarter hour.
     const up = (ms: number) => Math.ceil(ms / (settings.snapMinutes * MIN)) * settings.snapMinutes * MIN;
-    const base = activities
+    const base = withTaskOrder(activities, settings.taskOrder || {})
         .map(a => ({ ...a, desired: edits[a.key] ?? a.start }))
         .filter((a): a is PlanActivity & { desired: number } => a.desired !== null && Number.isFinite(a.desired) && a.hours > 0);
     const out = new Map<string, Scheduled>();
@@ -224,4 +250,81 @@ export function personDayLoad(items: readonly Scheduled[], person: string, day: 
     const from = zonedEpoch(day, 0, zone), to = zonedEpoch(addDays(day, 1), 0, zone);
     const spans = items.filter(a => a.personnel.includes(person)).map(a => ({ start: a.start, end: a.end }));
     return { planned: plannedHours(spans, from, to), busy: busyHours(spans, from, to) };
+}
+
+export type OptimizeMode = 'compress' | 'resolve';
+/**
+ * Optimizes the movable activities and returns planner edits (desired starts).
+ *  - compress: critical-path-first list scheduling from the earliest allowed start, so each work order runs in its
+ *    sequence as early as its people are free (shortest finish).
+ *  - resolve: keeps each activity at or after its current start and moves it only as far as needed to remove
+ *    same-person overlaps and sequence breaches.
+ * Locked activities (started, finished, fixed due time, not in a window) stay put and still occupy their people.
+ */
+export function optimizePlan(activities: readonly PlanActivity[], settings: GanttSettings, opts: { earliest: number; mode: OptimizeMode; locked: (a: PlanActivity) => boolean; floor?: (a: PlanActivity) => number }): Record<string, number> {
+    const step = settings.snapMinutes * MIN, lag = settings.lagMinutes * MIN;
+    const up = (ms: number) => Math.ceil(ms / step) * step;
+    const items = withTaskOrder(activities, settings.taskOrder || {}).filter(a => a.start !== null && a.hours > 0) as Array<PlanActivity & { start: number }>;
+    const busy = new Map<string, Array<{ start: number; end: number }>>();
+    const occupy = (p: string, start: number, end: number) => { const l = busy.get(p) || []; l.push({ start, end }); l.sort((x, y) => x.start - y.start); busy.set(p, l); };
+    const fixed = new Map<string, { start: number; end: number }>();
+    for (const a of items) if (opts.locked(a)) { const end = a.start + a.hours * HOUR; fixed.set(a.key, { start: a.start, end }); for (const p of a.personnel) occupy(p, a.start, end); }
+    // Order chains and critical-path priority (remaining work in the chain from each activity).
+    const chains = new Map<string, Array<PlanActivity & { start: number }>>();
+    for (const a of items) chains.set(a.woCode, [...(chains.get(a.woCode) || []), a]);
+    for (const l of chains.values()) l.sort((x, y) => x.seq - y.seq || x.start - y.start);
+    const pred = new Map<string, string>(), tail = new Map<string, number>();
+    for (const l of chains.values()) {
+        let rest = 0;
+        for (let i = l.length - 1; i >= 0; i--) { rest += l[i].hours; tail.set(l[i].key, rest); if (i > 0 && settings.sequence === 'order') pred.set(l[i].key, l[i - 1].key); }
+    }
+    const done = new Map<string, { start: number; end: number }>(fixed);
+    const fits = (people: string[], start: number, dur: number) => {
+        let t = start;
+        for (let guard = 0; guard < 500; guard++) {
+            const clash = people.flatMap(p => busy.get(p) || []).filter(b => b.start < t + dur && t < b.end).sort((x, y) => y.end - x.end)[0];
+            if (!clash) return t;
+            t = up(clash.end);
+        }
+        return t;
+    };
+    const pending = items.filter(a => !fixed.has(a.key));
+    const floor = up(opts.earliest);
+    for (let guard = 0; pending.length && guard < 10000; guard++) {
+        const ready = pending.filter(a => { const p = pred.get(a.key); return !p || done.has(p); });
+        if (!ready.length) break;
+        ready.sort((x, y) => opts.mode === 'compress' ? (tail.get(y.key)! - tail.get(x.key)! || x.start - y.start) : (x.start - y.start || tail.get(y.key)! - tail.get(x.key)!));
+        const a = ready[0], p = pred.get(a.key), dur = a.hours * HOUR;
+        let t = Math.max(floor, opts.floor ? opts.floor(a) : -Infinity, p ? up(done.get(p)!.end + lag) : -Infinity, opts.mode === 'resolve' ? a.start : -Infinity);
+        t = fits(a.personnel, up(t), dur);
+        done.set(a.key, { start: t, end: t + dur });
+        for (const person of a.personnel) occupy(person, t, t + dur);
+        pending.splice(pending.indexOf(a), 1);
+    }
+    const edits: Record<string, number> = {};
+    for (const a of items) { const d = done.get(a.key); if (d && !fixed.has(a.key) && d.start !== a.start) edits[a.key] = d.start; }
+    return edits;
+}
+
+/**
+ * Task orders that place a task before a task it technically depends on. The governed window save levels by those
+ * dependencies, so such an order could never be applied; it is refused rather than silently overridden.
+ */
+export function taskOrderViolations(taskOrder: Record<string, readonly string[]>, dependencies: Record<string, Record<string, readonly string[]>>): string[] {
+    const out: string[] = [];
+    for (const [wo, ids] of Object.entries(taskOrder || {})) {
+        const pos = new Map(ids.map((id, i) => [id, i])), deps = dependencies[wo] || {};
+        for (const id of ids) for (const dep of deps[id] || []) if (pos.has(dep) && pos.get(dep)! > pos.get(id)!) out.push(`${wo}: task ${id} depends on ${dep}, which must come first.`);
+    }
+    return out;
+}
+
+/** Activity steps (subtasks) laid out in sequence inside the activity, scaled to its duration. */
+export function activitySteps(start: number, hours: number, steps: readonly string[], durations: readonly number[] = []) {
+    if (!steps.length) return [];
+    const weights = steps.map((_, i) => Number(durations[i]) > 0 ? Number(durations[i]) : 0);
+    const total = weights.reduce((n, w) => n + w, 0);
+    const share = weights.map(w => total > 0 ? w / total : 1 / steps.length);
+    let t = start;
+    return steps.map((title, i) => { const len = share[i] * hours * HOUR, item = { index: i + 1, title, start: t, end: t + len, hours: share[i] * hours }; t += len; return item; });
 }
