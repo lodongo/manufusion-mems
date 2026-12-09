@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-    BadgeCheck, ChartGantt, CircleCheck, ClipboardCheck, Download, ListChecks, OctagonAlert, Printer, RefreshCw, RotateCcw, Route, Save,
-    Settings2, ShieldCheck, Sparkles, TriangleAlert, Users, Wallet, Wand2, Wrench,
+    BadgeCheck, CalendarClock, ChartGantt, CircleCheck, ClipboardCheck, Download, ListChecks, OctagonAlert, Printer, RefreshCw, RotateCcw, Route, Save,
+    Settings2, ShieldCheck, Sparkles, TriangleAlert, Undo2, Users, Wallet, Wand2, Wrench,
 } from 'lucide-react';
 import { Screen } from '../components/screen';
 import { Alert, Field, TextArea } from '../components/ui';
@@ -17,6 +17,7 @@ import {
 import { MaintenanceResponsibility } from './mntShared';
 import { MntDialog, mntApi, type MntData } from './MntWorkOrder';
 import MntGateHint from './MntGateHint';
+import { windowColumns } from './mntWindowColumns';
 import MntSelect from './MntSelect';
 import { PmSegments, PmStatusPill } from './mntPmUi';
 import MntWindowGantt from './MntWindowGantt';
@@ -24,7 +25,7 @@ import MntWindowOrder, { BreakInDialog, WithdrawVerificationDialog } from './Mnt
 import { MntWindowEquipment, MntWindowResources } from './MntWindowLoading';
 import { STARTED, clock, dayLabel, fmtH, type InsightActivity, type InsightOrder, type Scenario, type WindowInsight } from './mntWindowTypes';
 
-type Tab = 'pre' | 'orders' | 'gantt' | 'resources' | 'equipment' | 'costs' | 'post';
+type Tab = 'pre' | 'orders' | 'windows' | 'gantt' | 'resources' | 'equipment' | 'costs' | 'post';
 const WINDOW_LOCKED = ['in_progress', 'completed', 'superseded', 'cancelled', 'rejected'];
 const PAST = 'The start would be in the past.';
 
@@ -43,14 +44,17 @@ type Props = {
     onCloseWindow: () => void;
     onPaper: (code: string) => void;
     onOpenWindow: (id: string) => void;
+    /** Weekly PM window: its execution windows (shown inside the weekly window, not in the general list). */
+    executionWindows?: MntData[];
     /** Paper checklist download, rendered by the windows screen (kept window scoped). */
     paper?: ReactNode;
 };
 
 /**
  * Maintenance window workspace: pre-maintenance checklist, mapped orders, Gantt chart, resources loading,
- * equipment loading, costs and post-maintenance checklist. Planning changes are a scenario until applied;
- * applying re-runs the governed window save (audit, authority, PM intervals, safety, capacity).
+ * equipment loading, costs and post-maintenance checklist. Gantt changes (moves, sequence, optimization) save
+ * without a confirmation dialog through the governed window save (audit, authority, PM intervals, safety, capacity),
+ * with an Undo for the last save.
  */
 export default function MntWindowWorkspace(props: Props) {
     const { kind, record, windows, testModeOverride, failure } = props;
@@ -60,11 +64,15 @@ export default function MntWindowWorkspace(props: Props) {
     const [day, setDay] = useState('');
     const [edits, setEdits] = useState<Record<string, number>>({});
     const [draftSettings, setDraftSettings] = useState<GanttSettings | null>(null);
-    const [dialog, setDialog] = useState<'' | 'settings' | 'apply' | 'optimize' | 'critical'>('');
+    const [dialog, setDialog] = useState<'' | 'settings' | 'critical'>('');
+    const [undo, setUndo] = useState<{ label: string; moves: Map<string, { woCode: string; taskId: string; start: string }[]> } | null>(null);
+    const [pending, setPending] = useState(false);
+    const timer = useRef<number | undefined>(undefined);
     const [focusOrder, setFocusOrder] = useState('');
     const [breakInFor, setBreakInFor] = useState<InsightActivity | null>(null), [withdrawFor, setWithdrawFor] = useState<InsightActivity | null>(null);
     const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
-    useEffect(() => { setEdits({}); setDraftSettings(null); setFocusOrder(''); }, [record.id]);
+    useEffect(() => { setEdits({}); setDraftSettings(null); setFocusOrder(''); setUndo(null); }, [record.id]);
+    useEffect(() => () => window.clearTimeout(timer.current), []);
 
     const settings = draftSettings ?? insight?.settings ?? normalizeGanttSettings({});
     const settingsDirty = !!insight && !!draftSettings && JSON.stringify(draftSettings) !== JSON.stringify(insight.settings);
@@ -103,14 +111,76 @@ export default function MntWindowWorkspace(props: Props) {
         track('navigation', 'mnt.window.tab', 'maintenance_window', record.id, next);
     };
     const refresh = async () => { insightLoad.reload(); await props.onChanged(); };
-    const edit = (key: string, start: number | null) => setEdits(old => {
-        const next = { ...old };
-        if (start === null) delete next[key]; else next[key] = start;
-        return next;
-    });
+    /** Movable changes of a plan computed with these settings and edits (locked activities never move). */
+    const changesFor = (planSettings: GanttSettings, planEdits: Record<string, number>) => {
+        const acts = insight?.activities || [], byKey = new Map(acts.map(a => [a.key, a]));
+        return scheduleActivities(acts, planSettings, planEdits).filter(s => { const a = byKey.get(s.key); return !!a && s.start !== a.start && !lockReason(s); });
+    };
+    /** Saves changed starts straight through the governed window save (no confirmation; the Gantt action is the audited reason). */
+    async function persist(list: Scheduled[], source: string, label: string) {
+        window.clearTimeout(timer.current); setPending(false);
+        if (!list.length || !insight) return;
+        const groups = new Map<string, Scheduled[]>();
+        for (const c of list) groups.set(c.windowId, [...(groups.get(c.windowId) || []), c]);
+        setBusy(true); setError('');
+        const done: string[] = [], failed: string[] = [], previous = new Map<string, { woCode: string; taskId: string; start: string }[]>();
+        for (const [windowId, moves] of groups) {
+            try {
+                await mntApi({ action: 'window_reschedule', windowId, source, moves: moves.map(c => ({ woCode: c.woCode, taskId: c.taskId, start: new Date(c.start).toISOString() })) });
+                done.push(windowId);
+                const back = moves.map(c => { const a = insight.activities.find(x => x.key === c.key); return a?.start ? { woCode: c.woCode, taskId: c.taskId, start: new Date(a.start).toISOString() } : null; }).filter((m): m is { woCode: string; taskId: string; start: string } => !!m);
+                if (back.length) previous.set(windowId, back);
+            } catch (e) { failed.push(windowId + ': ' + (e instanceof Error ? e.message : 'refused')); }
+        }
+        setBusy(false);
+        const saved = new Set(list.filter(c => done.includes(c.windowId)).map(c => c.key));
+        setEdits(old => Object.fromEntries(Object.entries(old).filter(([k]) => !saved.has(k))));
+        if (failed.length) { setError(failed.join(' · ')); setEdits({}); }
+        if (done.length) {
+            const n = saved.size;
+            setNotice(`${label} · ${n} activit${n === 1 ? 'y' : 'ies'} saved.`);
+            setUndo(source === 'gantt_undo' || !previous.size ? null : { label, moves: previous });
+            await refresh();
+        }
+    }
+    async function undoLast() {
+        if (!undo) return;
+        const restore = undo; setUndo(null); setBusy(true); setError('');
+        const failed: string[] = [];
+        for (const [windowId, moves] of restore.moves) {
+            const future = moves.filter(m => Date.parse(m.start) >= Date.now());
+            if (!future.length) { failed.push(windowId + ': the previous times are already in the past'); continue; }
+            try { await mntApi({ action: 'window_reschedule', windowId, source: 'gantt_undo', moves: future }); } catch (e) { failed.push(windowId + ': ' + (e instanceof Error ? e.message : 'refused')); }
+        }
+        setBusy(false);
+        if (failed.length) setError('Undo: ' + failed.join(' · ')); else setNotice(`Undone: ${restore.label}.`);
+        await refresh();
+    }
+    const persistRef = useRef(persist); persistRef.current = persist;
+    const changesRef = useRef(applicable); changesRef.current = applicable;
+    /** Saves moves a moment after the planner stops adjusting, so nudges are saved together. */
+    const queueSave = (source: string, label: string, delay = 1200) => {
+        window.clearTimeout(timer.current); setPending(true);
+        timer.current = window.setTimeout(() => { void persistRef.current(changesRef.current, source, label); }, delay);
+    };
+    const edit = (key: string, start: number | null) => {
+        setEdits(old => {
+            const next = { ...old };
+            if (start === null) delete next[key]; else next[key] = start;
+            return next;
+        });
+        if (start === null) { window.clearTimeout(timer.current); setPending(false); } else queueSave('gantt_edit', 'Start changed');
+    };
+    async function applySettings(next: GanttSettings, source: string, label: string) {
+        const list = changesFor(next, edits);
+        setDraftSettings(next);
+        if (!(await saveSettings(next, true))) { setDraftSettings(null); return false; }
+        await persist(list, source, label);
+        return true;
+    }
     const reorder = (woCode: string, taskIds: string[]) => {
-        setDraftSettings(old => { const base = old ?? settings; return { ...base, taskOrder: { ...base.taskOrder, [woCode]: taskIds } }; });
         track('planning', 'mnt.window.task_order', 'maintenance_window', record.id, woCode);
+        void applySettings({ ...settings, taskOrder: { ...settings.taskOrder, [woCode]: taskIds } }, 'gantt_sequence', 'Task sequence of ' + woCode + ' changed');
     };
     async function verify(a: InsightActivity, verified: boolean, note = '') {
         if (!verified && !note) { setError(''); setWithdrawFor(a); return; }
@@ -136,24 +206,6 @@ export default function MntWindowWorkspace(props: Props) {
             return true;
         } catch (e) { setError(e instanceof Error ? e.message : 'Unable to save the plan settings.'); return false; } finally { setBusy(false); }
     }
-    async function apply(reason: string) {
-        // The task sequence is part of the plan: save it first so the applied starts and the saved sequence agree.
-        if (settingsDirty && insight?.canConfigure && !(await saveSettings(settings, true))) return;
-        const groups = new Map<string, Scheduled[]>();
-        for (const c of applicable) groups.set(c.windowId, [...(groups.get(c.windowId) || []), c]);
-        setBusy(true); setError('');
-        const done: string[] = [], failed: string[] = [];
-        for (const [windowId, list] of groups) {
-            try {
-                await mntApi({ action: 'window_reschedule', windowId, reason, moves: list.map(c => ({ woCode: c.woCode, taskId: c.taskId, start: new Date(c.start).toISOString() })) });
-                done.push(windowId);
-            } catch (e) { failed.push(windowId + ': ' + (e instanceof Error ? e.message : 'refused')); }
-        }
-        setBusy(false);
-        if (done.length) setEdits(old => Object.fromEntries(Object.entries(old).filter(([k]) => !applicable.some(c => c.key === k && done.includes(c.windowId)))));
-        if (failed.length) setError(failed.join(' · ')); else setDialog('');
-        if (done.length) { setNotice(`Saved ${done.length} window${done.length === 1 ? '' : 's'}. The window save re-levelled the plan and recorded the audit trail.`); await refresh(); }
-    }
 
     /** Earliest start each activity may take: now, and for PM work the first day of its occurrence interval. */
     const floorOf = (a: PlanActivity) => {
@@ -164,20 +216,33 @@ export default function MntWindowWorkspace(props: Props) {
         const o = insight?.orders.find(x => x.code === a.woCode);
         return o?.source === 'preventive_maintenance' && o.scheduledEnd && insight ? zonedEpoch(addDays(o.scheduledEnd, 1), 0, insight.timeZone) : Infinity;
     };
-    const optimize = (mode: OptimizeMode) => {
+    const optimize = (mode: OptimizeMode): { edits: Record<string, number>; moved: number; finish: number; overlaps: number; critical: number; outside: number; keep: string[] } => {
         const current: PlanActivity[] = (insight?.activities || []).map(a => { const s = scenario.scheduled.find(x => x.key === a.key); return s ? { ...a, start: s.start } : a; });
         const starts = scenario.scheduled.filter(s => !lockReason(s) || lockReason(s) === PAST).map(s => s.start);
         const earliest = Math.max(Date.now(), starts.length ? Math.min(...starts) : Date.now());
         const result = optimizePlan(current, settings, { earliest, mode, floor: floorOf, locked: a => { const r = lockReason(a); return !!r && r !== PAST; } });
+        // PM work that would end after its occurrence interval keeps its place (the window save would refuse it).
+        const first = scheduleActivities(insight?.activities || [], settings, { ...edits, ...result });
+        const keep = first.filter(s => result[s.key] !== undefined && s.end > latestEnd(s)).map(s => s.key);
+        for (const k of keep) delete result[k];
         const next = { ...edits, ...result }, scheduled = scheduleActivities(insight?.activities || [], settings, next);
         const cp = criticalPath(scheduled, settings), overlaps = personOverlaps(scheduled);
-        const outside = scheduled.filter(s => result[s.key] !== undefined && s.end > latestEnd(s)).length;
-        return { edits: next, moved: Object.keys(result).length, finish: cp.finish, overlaps: new Set(overlaps.map(o => o.person)).size, critical: cp.critical.size, outside };
+        return { edits: next, moved: Object.keys(result).length, finish: cp.finish, overlaps: new Set(overlaps.map(o => o.person)).size, critical: cp.critical.size, outside: keep.length, keep };
     };
+    async function runOptimize() {
+        if (!insight) return;
+        setError('');
+        const mode = settings.optimizeMode, before = scenario.finish, r = optimize(mode), list = changesFor(settings, r.edits);
+        track('planning', 'mnt.window.optimize', 'maintenance_window', record.id, mode);
+        if (!list.length) { setNotice('The plan is already optimal: nothing to move.' + (r.outside ? ` ${r.outside} PM activit${r.outside === 1 ? 'y has' : 'ies have'} no room inside its interval.` : '')); return; }
+        const gain = before - r.finish;
+        await persist(list, 'gantt_optimize', (mode === 'compress' ? 'Optimized for shortest finish' : 'Clashes resolved') + (gain > 0 ? ` (${fmtH(gain / 3600000)} earlier)` : '') + (r.overlaps ? ` · ${r.overlaps} still double-booked` : '') + (r.outside ? ` · ${r.outside} PM kept in place` : ''));
+    }
 
     const tabs = [
         { key: 'pre' as const, label: 'Pre-maintenance checklist', Icon: ClipboardCheck },
         { key: 'orders' as const, label: 'Mapped orders', Icon: ListChecks, count: insight?.orders.length ?? (record.workOrderIds || []).length },
+        ...(kind === 'weekly' ? [{ key: 'windows' as const, label: 'Execution windows', Icon: CalendarClock, count: (props.executionWindows || []).length }] : []),
         { key: 'gantt' as const, label: 'Gantt chart', Icon: ChartGantt, count: insight ? scenario.overlapKeys.size || null : null, tone: 'danger' as const },
         { key: 'resources' as const, label: 'Resources loading', Icon: Users, count: insight?.people.length ?? null },
         { key: 'equipment' as const, label: 'Equipment loading', Icon: Wrench },
@@ -206,13 +271,13 @@ export default function MntWindowWorkspace(props: Props) {
                 </>}
                 toolbar={<div className='space-y-2'>
                     <PmSegments label='Maintenance window sections' value={tab} onChange={openTab} items={tabs} />
-                    {planningTab && insight && <ScenarioBar insight={insight} scenario={scenario} applicable={applicable.length} blocked={blocked.length} settingsDirty={settingsDirty} canConfigure={insight.canConfigure} busy={busy}
-                        onReset={() => { setEdits({}); setDraftSettings(null); }} onApply={() => { setError(''); setDialog('apply'); }} onSaveSettings={() => saveSettings(settings)}
-                        onOptimize={() => { setError(''); setDialog('optimize'); }} onCritical={() => setDialog('critical')} />}
+                    {planningTab && insight && <ScenarioBar insight={insight} scenario={scenario} applicable={applicable.length} blocked={blocked.length} settingsDirty={settingsDirty} canConfigure={insight.canConfigure} busy={busy} pending={pending}
+                        onReset={() => { window.clearTimeout(timer.current); setPending(false); setEdits({}); setDraftSettings(null); }} onApply={() => persist(applicable, 'gantt_apply', 'Pending changes saved')}
+                        onSaveSettings={() => applySettings(settings, 'gantt_settings', 'Plan settings applied')} onOptimize={runOptimize} onCritical={() => setDialog('critical')} />}
                 </div>}
             >
                 <div className='flex h-full min-h-0 flex-col'>
-                    {(failure || notice || (error && !dialog)) && <div className='shrink-0 space-y-1 p-2'>{failure && <MntGateHint message={failure} />}{error && !dialog && <MntGateHint message={error} />}{notice && <Alert tone='success'>{notice}</Alert>}</div>}
+                    {(failure || notice || (error && !dialog)) && <div className='shrink-0 space-y-1 p-2'>{failure && <MntGateHint message={failure} />}{error && !dialog && <MntGateHint message={error} />}{notice && <Alert tone='success'><span className='flex flex-wrap items-center justify-between gap-2'><span>{notice}</span>{undo && <Button variant='secondary' busy={busy} onClick={undoLast}><Undo2 size={16} />Undo</Button>}</span></Alert>}</div>}
                     <div className='min-h-0 flex-1'>
                         {insightLoad.error && tab !== 'pre' && tab !== 'post' ? <div className='p-3'><Alert tone='error'>{insightLoad.error}</Alert></div>
                             : !insight && tab !== 'pre' && tab !== 'post' ? <Spinner />
@@ -222,6 +287,7 @@ export default function MntWindowWorkspace(props: Props) {
                                     : tab === 'resources' && insight ? <MntWindowResources insight={insight} scenario={scenario} names={names} onToggleCritical={toggleCritical} canConfigure={insight.canConfigure} />
                                         : tab === 'equipment' && insight ? <MntWindowEquipment insight={insight} scenario={scenario} />
                                             : tab === 'orders' && insight ? <MappedOrders insight={insight} scenario={scenario} names={names} onOpen={code => { setFocusOrder(code); openTab('gantt'); }} />
+                                            : tab === 'windows' ? <ExecutionWindows rows={props.executionWindows || []} onOpen={props.onOpenWindow} />
                                                 : tab === 'costs' && insight ? <WindowCosts codes={insight.orders.map(o => o.code)} />
                                                     : tab === 'pre' ? <PreChecklist {...props} insight={insight} scenario={scenario} onTab={openTab} />
                                                         : <PostChecklist {...props} insight={insight} />}
@@ -229,20 +295,16 @@ export default function MntWindowWorkspace(props: Props) {
                 </div>
             </Screen>
             {dialog === 'settings' && insight && <SettingsDialog insight={insight} settings={settings} names={names} detected={scenario.criticalPeople} busy={busy} error={error}
-                onClose={() => { setDialog(''); setError(''); }} onPreview={next => { setDraftSettings(next); setDialog(''); }} onSave={saveSettings} />}
-            {dialog === 'optimize' && insight && <OptimizeDialog insight={insight} scenario={scenario} optimize={optimize} onClose={() => setDialog('')}
-                onUse={(next, mode) => { setEdits(next); setDialog(''); setNotice('Optimized plan loaded as a scenario. Review it, then Apply to save it through the governed window save.'); track('planning', 'mnt.window.optimize', 'maintenance_window', record.id, mode); }} />}
+                onClose={() => { setDialog(''); setError(''); }} onPreview={next => { setDraftSettings(next); setDialog(''); }} onSave={async next => { if (await applySettings(next, 'gantt_settings', 'Plan settings applied')) setDialog(''); }} />}
             {dialog === 'critical' && insight && <CriticalPathDialog insight={insight} scenario={scenario} names={names} onClose={() => setDialog('')} onOpen={code => { setDialog(''); setFocusOrder(code); openTab('gantt'); }} />}
             {breakInFor && insight && <BreakInDialog activity={breakInFor} me={insight.me || ''} names={names} onClose={() => setBreakInFor(null)}
                 onBooked={code => { setBreakInFor(null); setNotice(`Break-in job booked as executed sub-order ${code}. Issue its spares and confirm usage on the sub-order.`); insightLoad.reload(); }} />}
             {withdrawFor && <WithdrawVerificationDialog activity={withdrawFor} busy={busy} error={error} onClose={() => { setWithdrawFor(null); setError(''); }} onConfirm={note => verify(withdrawFor, false, note)} />}
-            {dialog === 'apply' && insight && <ApplyDialog insight={insight} applicable={applicable} blocked={blocked} lockReason={lockReason} busy={busy} error={error} testModeOverride={testModeOverride}
-                onClose={() => { setDialog(''); setError(''); }} onApply={apply} />}
         </>
     );
 }
 
-function ScenarioBar({ insight, scenario, applicable, blocked, settingsDirty, canConfigure, busy, onReset, onApply, onSaveSettings, onOptimize, onCritical }: { insight: WindowInsight; scenario: Scenario; applicable: number; blocked: number; settingsDirty: boolean; canConfigure: boolean; busy: boolean; onReset: () => void; onApply: () => void; onSaveSettings: () => void; onOptimize: () => void; onCritical: () => void }) {
+function ScenarioBar({ insight, scenario, applicable, blocked, settingsDirty, canConfigure, busy, pending, onReset, onApply, onSaveSettings, onOptimize, onCritical }: { insight: WindowInsight; scenario: Scenario; applicable: number; blocked: number; settingsDirty: boolean; canConfigure: boolean; busy: boolean; pending: boolean; onReset: () => void; onApply: () => void; onSaveSettings: () => void; onOptimize: () => void; onCritical: () => void }) {
     const conflicts = new Set([...scenario.overlapKeys.values()].flat().map(c => c.person)).size;
     const changed = applicable + blocked, edited = Object.keys(scenario.edits).length;
     return (
@@ -251,13 +313,15 @@ function ScenarioBar({ insight, scenario, applicable, blocked, settingsDirty, ca
                 {scenario.scheduled.length > 0 && <span>Finish <b className='text-ink tabular-nums'>{clock(scenario.finish, insight.timeZone)}</b> {dayLabel(localParts(scenario.finish, insight.timeZone).day)}</span>}
                 <span className={conflicts ? 'font-semibold text-red-600' : ''}>{conflicts} {conflicts === 1 ? 'person' : 'people'} double-booked</span>
                 <span>{scenario.critical.size} critical</span>
-                {changed > 0 && <span className='font-semibold text-amber-600'>{changed} change{changed === 1 ? '' : 's'}{edited ? '' : ' from the sequence rule'}</span>}
+                {(pending || busy) && <span className='font-semibold text-brand' role='status'>Saving…</span>}
+                {!pending && !busy && blocked > 0 && <span className='font-semibold text-amber-600'>{blocked} can't move (locked)</span>}
+                {!pending && !busy && applicable > 0 && !edited && <span className='font-semibold text-amber-600'>{applicable} change{applicable === 1 ? '' : 's'} from the plan rules</span>}
             </span>
             {scenario.scheduled.length > 0 && <Button variant='secondary' onClick={onCritical} aria-label='Critical path'><Route size={16} /><span className='hidden sm:inline'>Critical path</span></Button>}
-            {scenario.scheduled.length > 1 && insight.canSchedule && <Button variant='secondary' onClick={onOptimize}><Wand2 size={16} />Optimize</Button>}
+            {scenario.scheduled.length > 1 && insight.canSchedule && <Button variant='secondary' busy={busy} onClick={onOptimize} aria-label={scenario.settings.optimizeMode === 'compress' ? 'Optimize for the shortest finish' : 'Optimize: resolve clashes'}><Wand2 size={16} />Optimize</Button>}
             {(changed > 0 || settingsDirty) && <Button variant='secondary' onClick={onReset} aria-label='Reset scenario'><RotateCcw size={16} /></Button>}
             {settingsDirty && canConfigure && <Button variant='secondary' busy={busy} onClick={onSaveSettings}><Save size={16} />Save settings</Button>}
-            {applicable > 0 && <Button busy={busy} onClick={onApply}>Apply {applicable}</Button>}
+            {applicable > 0 && !pending && <Button busy={busy} onClick={onApply}><Save size={16} />Save {applicable}</Button>}
         </div>
     );
 }
@@ -536,6 +600,7 @@ function SettingsDialog({ insight, settings, names, detected, busy, error, onClo
         <MntDialog title='Gantt plan settings' onClose={onClose}>
             <div className='max-h-[75dvh] space-y-3 overflow-y-auto overscroll-contain'>
                 {choice('Activity sequence', f.sequence, [['order', 'Order sequence (finish-to-start)', 'Each activity of a work order starts after the previous one ends.'], ['free', 'Planned starts', 'Activities keep their own starts; only people overlaps are checked.']], v => setF({ ...f, sequence: v }))}
+                {choice('Optimize goal', f.optimizeMode, [['compress', 'Shortest finish', 'Critical path first: each work order in sequence, as early as its people are free.'], ['resolve', 'Resolve clashes only', 'Never earlier than the current start; moves just enough to remove double-bookings.']], v => setF({ ...f, optimizeMode: v }))}
                 {choice('Same person overlaps', f.personOverlap, [['flag', 'Flag in red', 'Show overlaps so the planner decides.'], ['serialize', 'Resolve automatically', 'Push the later activity until the person is free.']], v => setF({ ...f, personOverlap: v }))}
                 <div className='grid grid-cols-2 gap-2'>
                     <Field label='Gap between activities (min)' type='number' min={0} max={240} step={5} value={f.lagMinutes} error={errors.lag} onChange={e => setF({ ...f, lagMinutes: e.target.value })} />
@@ -567,75 +632,10 @@ function SettingsDialog({ insight, settings, names, detected, busy, error, onClo
                 </fieldset>
                 {error && <MntGateHint message={error} />}
                 {!insight.canConfigure && <Alert tone='info'>You can try settings for your own view. Saving them for everyone needs maintenance planning or scheduling authority.</Alert>}
+                {insight.canConfigure && <p className='text-xs text-soft'>Saving applies the settings to the schedule straight away through the governed window save; use Undo to restore the previous times.</p>}
                 <div className='flex flex-wrap gap-2'>
-                    <Button variant='secondary' disabled={!valid} onClick={() => onPreview(value())}>Use in my view</Button>
+                    {!insight.canConfigure && <Button variant='secondary' disabled={!valid} onClick={() => onPreview(value())}>Use in my view</Button>}
                     {insight.canConfigure && <Button busy={busy} disabled={!valid} onClick={() => onSave(value())}><Save size={16} />Save for this window</Button>}
-                </div>
-            </div>
-        </MntDialog>
-    );
-}
-
-function ApplyDialog({ insight, applicable, blocked, lockReason, busy, error, testModeOverride, onClose, onApply }: { insight: WindowInsight; applicable: Scheduled[]; blocked: Scheduled[]; lockReason: (a: Scheduled) => string; busy: boolean; error: string; testModeOverride: boolean; onClose: () => void; onApply: (reason: string) => void }) {
-    const [reason, setReason] = useState('');
-    const zone = insight.timeZone, trimmed = reason.trim(), invalid = trimmed.length < 10 ? 'Explain the change in at least 10 characters.' : trimmed.length > 500 ? 'Keep the reason under 500 characters.' : '';
-    const original = (key: string) => insight.activities.find(a => a.key === key)?.start ?? null;
-    const windows = [...new Set(applicable.map(a => a.windowId))];
-    return (
-        <MntDialog title='Apply the planning scenario' onClose={onClose}>
-            <div className='max-h-[75dvh] space-y-3 overflow-y-auto overscroll-contain'>
-                <p className='text-sm text-soft'>{applicable.length} activit{applicable.length === 1 ? 'y' : 'ies'} in {windows.length} execution window{windows.length === 1 ? '' : 's'}. Each window is saved through the governed window save: people, PM verified intervals, equipment overlap, capacity and safety are re-checked and the change is audited. If a window is refused, nothing of that window changes.</p>
-                <ul className='space-y-1'>
-                    {applicable.map(a => {
-                        const was = original(a.key);
-                        return <li key={a.key} className='rounded-lg border border-line p-2 text-xs'><b className='font-mono'>{a.woCode}</b> · {a.title}<span className='block text-soft'>{was !== null ? `${dayLabel(localParts(was, zone).day)} ${clock(was, zone)}` : '—'} → <b className='text-ink'>{dayLabel(localParts(a.start, zone).day)} {clock(a.start, zone)}</b> · {fmtH(a.hours)} · {a.windowId}</span></li>;
-                    })}
-                </ul>
-                {blocked.length > 0 && <Alert tone='warn'>{blocked.length} change{blocked.length === 1 ? '' : 's'} cannot be applied: {[...new Set(blocked.map(lockReason))].join(' ')}</Alert>}
-                <TextArea label='Reason for rescheduling *' value={reason} rows={3} maxLength={500} error={reason ? invalid : undefined} hint={`${trimmed.length}/500`} onChange={e => setReason(e.target.value)} />
-                {error && <MntGateHint message={error} />}
-                <Button testOverride={testModeOverride} busy={busy} disabled={!!invalid || !applicable.length} onClick={() => onApply(trimmed)}>Apply to {windows.length} window{windows.length === 1 ? '' : 's'}</Button>
-            </div>
-        </MntDialog>
-    );
-}
-
-function OptimizeDialog({ insight, scenario, optimize, onClose, onUse }: { insight: WindowInsight; scenario: Scenario; optimize: (mode: OptimizeMode) => { edits: Record<string, number>; moved: number; finish: number; overlaps: number; critical: number; outside: number }; onClose: () => void; onUse: (edits: Record<string, number>, mode: OptimizeMode) => void }) {
-    const [mode, setMode] = useState<OptimizeMode>('compress');
-    const result = useMemo(() => optimize(mode), [mode]); // eslint-disable-line react-hooks/exhaustive-deps
-    const zone = insight.timeZone, conflicts = new Set([...scenario.overlapKeys.values()].flat().map(c => c.person)).size;
-    const when = (ms: number) => `${dayLabel(localParts(ms, zone).day)} ${clock(ms, zone)}`;
-    const gain = scenario.finish - result.finish;
-    const metric = (label: string, before: string, after: string, better: boolean) => (
-        <div className='rounded-xl border border-line bg-page p-2 text-xs'>
-            <p className='text-soft'>{label}</p>
-            <p className='tabular-nums'><span className='text-soft'>{before}</span> → <b className={better ? 'text-emerald-600' : 'text-ink'}>{after}</b></p>
-        </div>
-    );
-    return (
-        <MntDialog title='Optimize the plan' onClose={onClose}>
-            <div className='max-h-[75dvh] space-y-3 overflow-y-auto overscroll-contain'>
-                <fieldset className='space-y-1'>
-                    <legend className='text-sm font-semibold text-ink'>Goal</legend>
-                    {([['compress', 'Shortest finish', 'Critical path first: each work order runs in its sequence as early as its people are free.'], ['resolve', 'Resolve clashes only', 'Keeps activities at or after their current start and moves them just enough to remove double-bookings.']] as [OptimizeMode, string, string][]).map(([v, title, hint]) => (
-                        <label key={v} className={'flex min-h-11 items-start gap-2 rounded-xl border p-2 text-sm ' + (mode === v ? 'border-brand bg-brand/5' : 'border-line')}>
-                            <input type='radio' className='mt-1 h-4 w-4' checked={mode === v} onChange={() => setMode(v)} />
-                            <span><span className='block font-medium'>{title}</span><span className='block text-xs text-soft'>{hint}</span></span>
-                        </label>
-                    ))}
-                </fieldset>
-                <div className='grid grid-cols-2 gap-2'>
-                    {metric('Window finish', scenario.scheduled.length ? when(scenario.finish) : '—', result.finish ? when(result.finish) : '—', gain > 0)}
-                    {metric('People double-booked', String(conflicts), String(result.overlaps), result.overlaps < conflicts)}
-                    {metric('Critical activities', String(scenario.critical.size), String(result.critical), result.critical < scenario.critical.size)}
-                    {metric('Activities moved', '0', String(result.moved), false)}
-                </div>
-                {gain > 0 && <Alert tone='success'>Finishes {fmtH(gain / 3600000)} earlier.</Alert>}
-                {result.outside > 0 && <Alert tone='warn'>{result.outside} PM activit{result.outside === 1 ? 'y would' : 'ies would'} end after its occurrence interval; the window save will refuse those moves.</Alert>}
-                <p className='text-xs text-soft'>Started, finished, fixed-time and closed-window activities stay put and keep their people busy. Nothing is saved until you Apply the scenario with a reason.</p>
-                <div className='flex flex-wrap gap-2'>
-                    <Button disabled={!result.moved} onClick={() => onUse(result.edits, mode)}><Wand2 size={16} />Use this plan</Button>
-                    <Button variant='secondary' onClick={onClose}>Cancel</Button>
                 </div>
             </div>
         </MntDialog>
@@ -668,5 +668,15 @@ function CriticalPathDialog({ insight, scenario, names, onClose, onOpen }: { ins
                 {!chain.length && <p className='text-sm text-soft'>No activities are placed in time yet.</p>}
             </div>
         </MntDialog>
+    );
+}
+
+/** Execution windows of a weekly PM window: one per day or slot, each with its own safety, execution and closure. */
+function ExecutionWindows({ rows, onOpen }: { rows: MntData[]; onOpen: (id: string) => void }) {
+    return (
+        <div className='flex h-full min-h-0 flex-col p-2'>
+            <RichTable id='mnt-weekly-execution-windows' title='Execution windows' fileName='weekly_pm_execution_windows' columns={windowColumns} rows={rows} rowKey={w => w.id}
+                onRowClick={w => onOpen(w.id)} empty='No execution windows are booked for this week yet. Book PM work in Scheduling.' />
+        </div>
     );
 }

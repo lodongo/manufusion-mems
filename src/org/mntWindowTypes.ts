@@ -1,7 +1,7 @@
 import type { GanttSettings, PlanActivity, Scheduled } from '../shared/maintenanceWindowPlan';
 import { localParts } from '../shared/maintenanceWindowPlan';
 
-export type InsightActivity = PlanActivity & { dueDate: string; fixedTime: boolean; pm: boolean; steps?: string[]; stepHours?: number[]; dependsOn?: string[]; performers?: string[]; actualStart?: string; actualEnd?: string; reconciled?: boolean; verifiedAt?: string; verifiedBy?: string };
+export type InsightActivity = PlanActivity & { dueDate: string; fixedTime: boolean; pm: boolean; steps?: string[]; stepHours?: number[]; stepsDone?: Array<{ index: number; minutes: number; name: string; at: string }>; stepChecksRequired?: boolean; dependsOn?: string[]; performers?: string[]; actualStart?: string; actualEnd?: string; reconciled?: boolean; verifiedAt?: string; verifiedBy?: string };
 export type InsightSpan = { start: string; end: string };
 export type InsightPerson = {
     id: string; name: string; group: string;

@@ -13,6 +13,7 @@ import { maintenanceSourcingRoutes } from '../../backend/maintenanceSourcing.ts'
 import { storesIssueVoucherRoutes } from '../../backend/storesIssueVouchers.ts';
 import { maintenancePlanningRoutes } from '../../backend/maintenancePlanning.ts';
 import { decideRequest } from '../../backend/finRoutes.ts';
+import { taskSteps } from '../../src/shared/taskSteps.ts';
 
 const org = 'maintenance_fixture',
     r = 'organizations/' + org;
@@ -661,6 +662,28 @@ for (const [index, t] of tasks.entries()) {
                   acknowledge: true,
               })
             : null;
+    // Each step is ticked complete personally by the execution team with the time it took, before completion.
+    {
+        const order = snapshot(r + '/work_orders/' + wo).data, task = (order.assessmentTasks || []).find((x) => x.id === t.id) || t, steps = taskSteps(task);
+        assert.equal(order.taskExecution[t.id].stepChecksRequired, steps.length > 0, 'Step checks are required for digital execution with steps');
+        if (steps.length) {
+            await assert.rejects(() => op('tech', 'complete_task', { code: wo, taskId: t.id, feedback: { workPerformed: 'Done.' } }), /Every step must be checked complete/);
+            await assert.rejects(() => op('tech', 'task_step_check', { code: wo, taskId: t.id, step: steps.length, minutes: 1 }), /Select a step/);
+            await assert.rejects(() => op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, minutes: 0 }), /whole minutes/);
+            await assert.rejects(() => op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, minutes: 600 }), /cannot exceed the time since the task started/);
+            await assert.rejects(() => op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, stepTitle: 'Something else', minutes: 1 }), /steps have changed/);
+            await assert.rejects(() => op('manager', 'task_step_check', { code: wo, taskId: t.id, step: 0, minutes: 1 }), /execution team|MNT\.TASK\.FEEDBACK|execute/i);
+            for (const [i, title] of steps.entries()) await op('tech', 'task_step_check', { code: wo, taskId: t.id, step: i, stepTitle: title, minutes: 1 });
+            assert.equal((await op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, minutes: 1 })).reused, true, 'A repeated tick is idempotent');
+            await op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, done: false });
+            assert.equal(snapshot(r + '/work_orders/' + wo).data.taskExecution[t.id].stepChecks['0'], undefined, 'Unticked by the person who ticked it');
+            await op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, stepTitle: steps[0], minutes: 1 });
+            const checks = snapshot(r + '/work_orders/' + wo).data.taskExecution[t.id].stepChecks;
+            assert.deepEqual(Object.keys(checks).sort(), steps.map((_, i) => String(i)).sort());
+            assert.ok(Object.values(checks).every((c) => c.by === people.tech[0] && c.minutes === 1 && c.done === true), 'Each tick names the person and the time taken');
+            assert.ok((snapshot(r + '/work_orders/' + wo).data.history || []).some((h) => /task\.step_unchecked/.test(JSON.stringify(h))), 'Ticks and unticks are audited');
+        }
+    }
     const feedback = {
         workPerformed: 'Completed assessed maintenance work.',
         findings: 'Components inspected and defects corrected.',

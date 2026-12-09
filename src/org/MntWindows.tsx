@@ -1,6 +1,6 @@
 import MntSelect from './MntSelect';
 import MntPmPaperPrint from './MntPmPaperPrint';
-import {workGroupText,responsibleText} from './mntShared';
+import { windowColumns } from './mntWindowColumns';
 import MntWindowWorkspace from './MntWindowWorkspace';
 import { useEffect, useRef, useState } from 'react';
 import { CalendarClock, Printer, Plus, ArrowLeft, RefreshCw } from 'lucide-react';
@@ -11,31 +11,6 @@ import { workspaceNavigate as navigate } from '../lib/route';
 import { MntDialog, MntField, MntRiskTable, mntApi, type MntData } from './MntWorkOrder';
 import MntGateHint from './MntGateHint';
 
-const statusLabel = (w: MntData) => w.finalClosure?.at?'closed':(w.model === 'equipment_v2' ? '' : 'older line window · ') + String(w.status || '').replaceAll('_', ' ');
-const windowColumns: Array<Column<MntData>> = [
-    {
-        key: 'title',
-        label: 'Window',
-        value: (w) => `${w.title} ${w.id}`,
-        render: (w) => (
-            <span className="block min-w-[10rem]">
-                <span className="block font-semibold text-ink">{w.title}</span>
-                <span className="block font-mono text-xs text-muted">{w.id}</span>
-            </span>
-        ),
-    },
-    {key:'workGroup',label:'Work group',value:workGroupText},
-    {key:'waitingStage',label:'Current action',value:w=>w.responsibility?.stage||''},
-    {key:'waitingFor',label:'Waiting for (role & name)',value:responsibleText},
-    { key: 'equipment', label: 'Equipment', value: (w) => (w.equipmentCode ? `${w.equipmentCode} ${w.equipmentName}` : w.lineName) },
-    { key: 'start', label: 'Start', type: 'date', value: (w) => w.start, render: (w) => new Date(w.start).toLocaleString() },
-    { key: 'duration', label: 'Duration (h)', type: 'number', value: (w) => w.durationHours ?? (Date.parse(w.end) - Date.parse(w.start)) / 3600000 },
-    { key: 'end', label: 'End', type: 'date', value: (w) => w.end, render: (w) => new Date(w.end).toLocaleString(), hidden: true },
-    { key: 'orders', label: 'Work orders', value: (w) => (w.workOrderIds || []).join(', ') },
-    { key: 'status', label: 'Status', value: (w) => statusLabel(w) },
-    { key: 'progress', label: 'Progress %', type: 'number', value: (w) => w.progress || 0 },
-    { key: 'planner', label: 'Planner', value: (w) => w.plannedByName, hidden: true },
-];
 
 function RiskReport({ report, onClose }: { report: MntData; onClose: () => void }) {
     const w = report.window,
@@ -272,7 +247,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
         [closureForm,setClosureForm]=useState<MntData>({}),
         [report, setReport] = useState<MntData | null>(null);
     const [paperCode,setPaperCode]=useState('');
-    const [weeklyId,setWeeklyId]=useState('');
+    const [weeklyId,setWeeklyId]=useState(''),[returnWeekly,setReturnWeekly]=useState('');
     useEffect(()=>{if(initialWindowId&&data){setSelected(data.windows.find((w:MntData)=>w.id===initialWindowId)||null);setDraft(null);setPaperCode('');}},[initialWindowId,data]);
     useEffect(()=>{setPaperCode('');},[selected?.id]);
     const request = useRef(0);
@@ -305,6 +280,10 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
     const orders: MntData[] = data.orders,
         windows: MntData[] = data.windows;
     const weeklyPlans:MntData[]=data.pmWeeklyWindows||[],weekly=weeklyPlans.find(w=>w.id===weeklyId);
+    // Execution windows created for a weekly PM window are shown inside that window, not in the general list.
+    const weeklyChildren=new Map<string,string[]>();
+    for(const plan of weeklyPlans){const ids=new Set<string>((plan.activities||[]).map((a:MntData)=>String(a.windowId||'')).filter(Boolean));const wos=new Set<string>(plan.workOrderIds||[]);for(const w of windows)if((w.workOrderIds||[]).some((id:string)=>wos.has(id)))ids.add(w.id);weeklyChildren.set(plan.id,[...ids].filter(id=>windows.some(w=>w.id===id)));}
+    const inWeekly=new Set([...weeklyChildren.values()].flat()),standalone=windows.filter(w=>!inWeekly.has(w.id));
     const patch = (next: Partial<Draft>) => setDraft((old) => (old ? { ...old, ...(['equipmentId','date','startTime','durationHours','timeZone','workOrderIds','manualOffsets'].some(k=>k in next)?{pmConfirmedState:'',pmAvailabilityReason:''}:{}), ...next } : old));
     const available = (d: Draft) => orders.filter((o) => o.status === 'released' || (d.windowId && o.windowId === d.windowId && ['scheduled'].includes(o.status)));
     const equipmentOptions = (d: Draft) => {
@@ -385,14 +364,15 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                 windows={windows}
                 testModeOverride={!!data?.testModeOverride}
                 failure={failure}
-                onBack={() => { if (weekly) setWeeklyId(''); else { setSelected(null); if (initialWindowId) navigate('organization_admin/maintenance_windows'); } }}
+                onBack={() => { if (weekly) setWeeklyId(''); else { setSelected(null); if (returnWeekly) { setWeeklyId(returnWeekly); setReturnWeekly(''); } else if (initialWindowId) navigate('organization_admin/maintenance_windows'); } }}
                 onChanged={async () => { reload(); if (selected) { const fresh = await mntApi({ action: 'workspace' }); setSelected(fresh.windows.find((w: MntData) => w.id === selected.id) || null); } }}
                 onEditWindow={selected ? () => edit(selected) : undefined}
                 onReport={selected ? () => action('window_report') : undefined}
                 onSafety={(stepId) => setDialog('safety_prerequisite:' + stepId)}
                 onCloseWindow={() => { setClosureForm({}); setDialog('window_close_safety'); }}
                 onPaper={setPaperCode}
-                onOpenWindow={(id) => { const child = windows.find((w) => w.id === id); if (child) { setWeeklyId(''); setSelected(child); } }}
+                onOpenWindow={(id) => { const child = windows.find((w) => w.id === id); if (child) { setReturnWeekly(weekly ? weekly.id : ''); setWeeklyId(''); setSelected(child); } }}
+                executionWindows={weekly ? windows.filter((w) => (weeklyChildren.get(weekly.id) || []).includes(w.id)) : undefined}
                 paper={selected && paperCode ? <MntPmPaperPrint key={selected.id + ':' + paperCode} code={paperCode} windowId={selected.id} onClose={() => setPaperCode('')} /> : null}
             />
             {dialogs}
@@ -492,16 +472,16 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                     </div>
                 </Card>
                         ) : (
-                <div className='space-y-3'>{weeklyPlans.length>0&&<Card className='space-y-2'><h2 className='font-semibold'>Weekly preventive maintenance windows</h2>{[...weeklyPlans].sort((a,b)=>b.weekStart.localeCompare(a.weekStart)).map(w=><button key={w.id} type='button' onClick={()=>setWeeklyId(w.id)} className='block w-full rounded-xl border border-line p-3 text-left'><b>{w.title}</b><p className='text-xs text-soft'>{w.weekStart} – {w.weekEnd} · {w.workOrderIds.length} work orders · {w.activities.length} activities · {w.activities.filter((a:MntData)=>a.windowId).length} booked</p></button>)}</Card>}
+                <div className='space-y-3'>{weeklyPlans.length>0&&<Card className='space-y-2'><h2 className='font-semibold'>Weekly preventive maintenance windows</h2>{[...weeklyPlans].sort((a,b)=>b.weekStart.localeCompare(a.weekStart)).map(w=>{const n=(weeklyChildren.get(w.id)||[]).length;return <button key={w.id} type='button' onClick={()=>setWeeklyId(w.id)} className='block min-h-14 w-full rounded-xl border border-line p-3 text-left'><b>{w.title}</b><p className='text-xs text-soft'>{w.weekStart} – {w.weekEnd} · {w.workOrderIds.length} work orders · {w.activities.length} activities · {w.activities.filter((a:MntData)=>a.windowId).length} booked · {n} execution window{n===1?'':'s'} inside</p></button>;})}</Card>}
                 <RichTable
                     id="mnt-windows"
-                    title="Maintenance windows"
+                    title={weeklyPlans.length ? 'Other maintenance windows' : 'Maintenance windows'}
                     fileName="maintenance_windows"
                     columns={windowColumns}
-                    rows={windows}
+                    rows={standalone}
                     rowKey={(w) => w.id}
                     onRowClick={(w) => setSelected(w)}
-                    empty="No maintenance windows yet. Confirm readiness on a work order, then schedule a window."
+                    empty={weeklyPlans.length ? 'No other windows. Execution windows of weekly PM windows are inside each weekly window above.' : 'No maintenance windows yet. Confirm readiness on a work order, then schedule a window.'}
                 /></div>
             )}
             {dialogs}

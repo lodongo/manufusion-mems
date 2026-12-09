@@ -104,8 +104,9 @@ test('UI: window workspace tabs, Gantt drill-down, loading and governed apply',(
  const ws=read('src/org/MntWindowWorkspace.tsx'),g=read('src/org/MntWindowGantt.tsx'),l=read('src/org/MntWindowLoading.tsx'),w=read('src/org/MntWindows.tsx');
  for(const label of ['Pre-maintenance checklist','Mapped orders','Gantt chart','Resources loading','Equipment loading','Costs','Post-maintenance checklist'])assert.ok(ws.includes(`label: '${label}'`),label);
  assert.match(ws,/track\('navigation', 'mnt.window.tab'/);
- assert.match(ws,/action: 'window_reschedule', windowId, reason/);assert.match(ws,/action: 'window_gantt_settings'/);
- assert.match(ws,/Explain the change in at least 10 characters\./);
+ assert.match(ws,/action: 'window_reschedule', windowId, source, moves/,'Gantt changes save through the governed window save');assert.match(ws,/action: 'window_gantt_settings'/);
+ assert.doesNotMatch(ws,/function ApplyDialog|Reason for rescheduling/,'no confirmation dialog for Gantt changes');
+ assert.match(ws,/action: 'window_reschedule', windowId, source: 'gantt_undo'/,'the last save can be undone');
  assert.match(ws,/id='mnt-window-orders'/);assert.match(ws,/id='mnt-window-costs'/);
  assert.match(ws,/different currencies are never added together/);
  assert.match(g,/role='tablist' aria-label='Gantt period'/);assert.match(g,/insight.days.map/);
@@ -114,6 +115,8 @@ test('UI: window workspace tabs, Gantt drill-down, loading and governed apply',(
  assert.match(g,/<Field label='Start time' type='time'/);assert.match(g,/onPointerDown/);assert.match(g,/ArrowLeft/);
  assert.match(l,/id='mnt-window-resource-loading'/);assert.match(l,/id='mnt-window-equipment-loading'/);
  assert.match(l,/Register /);
+ assert.match(w,/rows=\{standalone\}/,'execution windows of a weekly PM window are not in the general list');assert.match(w,/executionWindows=\{weekly \?/);
+ assert.match(ws,/label: 'Execution windows'/);assert.match(ws,/id='mnt-weekly-execution-windows'/);
  assert.match(w,/<MntWindowWorkspace/);assert.match(w,/windowId=\{selected.id\}/);assert.doesNotMatch(w,/function PmWeeklyPlan/);
  for(const f of [ws,g,l])assert.doesNotMatch(f,/text-\[(9|10|11)px\]/);
 });

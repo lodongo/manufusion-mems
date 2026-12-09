@@ -69,6 +69,7 @@ import { bookExecutedBreakIn, breakInCostView, breakInIssueState, raisePmFinding
 import { PM_OUTCOMES, pmModeOf, pmOutcomeFor, readBreakIn, readPmIssue } from './maintenancePmFeedback';
 import { MANUAL_LIBRARY, readinessModel, readinessSnapshot } from './maintenanceReadinessModel';
 import { readinessActions } from './maintenanceReadiness';
+import { maxStepMinutes, stepProgress, taskSteps } from '../src/shared/taskSteps';
 import {
     closurePrerequisites,
     isRequestClosureOrder,
@@ -2100,8 +2101,8 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
     const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
     const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
     if(wo.data.source==='preventive_maintenance'){
-      if(object(wo.data.pmPaper).channel==='paper'&&object(wo.data.pmPaper).returnVerification!=='reconciled'&&['start_task','finish_task_execution','pm_adjust_timing','complete_task','pm_record_observation','pause_task','resume_task','block_task','pm_close_unexecuted','early_close','prepare_early_close','cancel_order_legacy'].includes(action))throw new HttpError(409,'Paper execution is issued; reconcile the controlled returned document before using mobile execution or closure.');
-      const keys:Record<string,PmAction>={pm_adjust_timing:'execute',book_break_in:'execute',pm_record_observation:'observation',pm_handover:'handover',pm_ack_handover:'handover',pm_report_machine_state:'exception_report',pm_resolve_machine_state:'exception_resolve',pm_close_unexecuted:'task_close',start_task:'execute',finish_task_execution:'execute',complete_task:'execute',block_task:'execute',pause_task:'execute',resume_task:'execute',reconcile_task:'reconcile'};
+      if(object(wo.data.pmPaper).channel==='paper'&&object(wo.data.pmPaper).returnVerification!=='reconciled'&&['start_task','task_step_check','finish_task_execution','pm_adjust_timing','complete_task','pm_record_observation','pause_task','resume_task','block_task','pm_close_unexecuted','early_close','prepare_early_close','cancel_order_legacy'].includes(action))throw new HttpError(409,'Paper execution is issued; reconcile the controlled returned document before using mobile execution or closure.');
+      const keys:Record<string,PmAction>={pm_adjust_timing:'execute',book_break_in:'execute',task_step_check:'execute',pm_record_observation:'observation',pm_handover:'handover',pm_ack_handover:'handover',pm_report_machine_state:'exception_report',pm_resolve_machine_state:'exception_resolve',pm_close_unexecuted:'task_close',start_task:'execute',finish_task_execution:'execute',complete_task:'execute',block_task:'execute',pause_task:'execute',resume_task:'execute',reconcile_task:'reconcile'};
       if(keys[action])await pmRole(ctx,keys[action],recordPath(wo));
     }
     if(action==='pm_record_observation'){
@@ -2335,7 +2336,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             return {ok:true};
         }
     }
-    if (['start_task', 'block_task','finish_task_execution', 'complete_task', 'confirm_consumption', 'reconcile_task'].includes(action)) {
+    if (['start_task', 'task_step_check', 'block_task','finish_task_execution', 'complete_task', 'confirm_consumption', 'reconcile_task'].includes(action)) {
         if (action === 'reconcile_task') {
             await authority(ctx, wo, 'MNT.view', 'MNT.SPARES.RECONCILE');
         } else if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(b.taskId)))await authority(ctx, wo, 'MNT.WO.execute', 'MNT.TASK.FEEDBACK');
@@ -2404,6 +2405,9 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
                             startedAt: e.startedAt || nowIso(),
                             startedBy: ctx.uid,
                             performers: texts(allocation.personnel),
+                            // Each step is checked personally with its time taken (paper executions keep the controlled paper record).
+                            stepChecksRequired: object(wo.data.pmPaper).channel !== 'paper' && taskSteps(task).length > 0,
+                            stepChecks: object(e.stepChecks),
                             ...(pmOccurrence?{pmStateChecks:[...rows(e.pmStateChecks),{requiredState:str(pmOccurrence.requiredMachineState),actualState:str(b.pmActualMachineState),at:nowIso(),by:ctx.uid}]}:{}),
                         },
                     },
@@ -2424,12 +2428,39 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         if (!['in_progress', 'blocked','awaiting_feedback'].includes(str(e.status)))
             throw new HttpError(409, 'Start the task before recording execution results.');
         if (!texts(e.performers).includes(ctx.uid) && !bypass(ctx, 'mnt.task.execution_team')) throw new HttpError(403, 'Only this task execution team may record feedback.');
+        const steps=taskSteps(task),progress=stepProgress(steps,e.stepChecks);
+        if(action==='task_step_check'){
+            // A step is checked complete personally by a member of the execution team, with the time it took.
+            if(e.status!=='in_progress')throw new HttpError(409,'Check steps while the task is in progress, before ending it.');
+            const i=Number(b.step),tid=str(task.id);
+            if(!Number.isInteger(i)||i<0||i>=steps.length)throw new HttpError(400,'Select a step of this task.');
+            if(b.stepTitle!==undefined&&str(b.stepTitle).trim()!==steps[i])throw new HttpError(409,'The task steps have changed. Refresh and check the step again.');
+            const all=object(e.stepChecks),prev=progress.checks[i],done=b.done!==false,others=bypass(ctx,'mnt.task.step_check_owner');
+            if(prev&&prev.by!==ctx.uid&&!others)throw new HttpError(403,'This step was checked by '+(prev.name||'another person')+'; only that person can change it.');
+            const next:Obj={...all};
+            let detail=tid+' · step '+(i+1);
+            if(done){
+                const minutes=Number(b.minutes),max=maxStepMinutes(str(e.startedAt));
+                if(!Number.isInteger(minutes)||minutes<1||minutes>1440)throw new HttpError(400,'Enter the time taken in whole minutes (1–1440).');
+                if(minutes>max)throw new HttpError(400,'The time taken cannot exceed the time since the task started ('+max+' min).');
+                if(prev&&prev.minutes===minutes)return {ok:true,reused:true};
+                next[String(i)]={index:i,title:steps[i],done:true,minutes,at:nowIso(),by:ctx.uid,name:name(ctx),...(prev?{previousMinutes:prev.minutes}:{})};
+                detail+=' · '+minutes+' min'+(prev?' (was '+prev.minutes+')':'');
+            }else{
+                if(!prev)return {ok:true,reused:true};
+                delete next[String(i)];
+            }
+            await saveWo(ctx,wo,{taskExecution:{...executions,[tid]:{...e,stepChecks:next}}},done?'task.step_checked':'task.step_unchecked',detail);
+            return {ok:true};
+        }
         if(action==='finish_task_execution'){
             if(e.status!=='in_progress')throw new HttpError(409,'Only an active task can be marked physically complete.');
+            if(e.stepChecksRequired===true&&progress.open.length&&!(pmOccurrence&&b.stoppedEarly===true))throw new HttpError(409,'Check every step as complete with its time taken ('+progress.open.length+' of '+steps.length+' open)'+(pmOccurrence?', or confirm that work stopped before completion.':', or block the task with a reason.'));
             const recordedAt=nowIso();
             let timing:ReturnType<typeof pmFinishTiming>|undefined;
             if(pmOccurrence){try{const window=['start_end','start_duration','end_duration'].includes(str(b.endMode))?await pmTimingWindow(ctx,wo,pmOccurrence):null;timing=pmFinishTiming(str(e.startedAt),b.endMode,b.capturedAt,b.durationMinutes,recordedAt,{startAt:b.startAt,endAt:b.endAt,window});}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid PM completion time');}}
-            await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,status:'awaiting_feedback',physicalFinishedAt:timing?.actualEndAt||recordedAt,physicalFinishedBy:ctx.uid,...(timing?{pmTiming:{...timing,recordedBy:ctx.uid}}:{})}}},'task.physical_execution_finished',str(task.id)+(timing?' · '+timing.mode+' · '+timing.actualStartAt+' → '+timing.actualEndAt+' · '+timing.actualMinutes+' min'+(timing.startCorrected?' · start corrected from '+timing.recordedStartAt:''):''));return {ok:true};
+            const stopped:Obj=e.stepChecksRequired===true&&progress.open.length>0?{stoppedEarly:{at:recordedAt,by:ctx.uid,openSteps:progress.open.map(i=>i+1)}}:{};
+            await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,...stopped,status:'awaiting_feedback',physicalFinishedAt:timing?.actualEndAt||recordedAt,physicalFinishedBy:ctx.uid,...(timing?{pmTiming:{...timing,recordedBy:ctx.uid}}:{})}}},'task.physical_execution_finished',str(task.id)+(timing?' · '+timing.mode+' · '+timing.actualStartAt+' → '+timing.actualEndAt+' · '+timing.actualMinutes+' min'+(timing.startCorrected?' · start corrected from '+timing.recordedStartAt:''):'')+(progress.total?' · steps '+progress.done+'/'+progress.total+(progress.open.length&&e.stepChecksRequired===true?' · stopped before completion':''):''));return {ok:true};
         }
         if (action === 'block_task') {
             if(e.status==='awaiting_feedback')throw new HttpError(409,'Physical execution has finished; record feedback instead.');
@@ -2455,6 +2486,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         if(partial&&(!e.startedAt||e.status==='in_progress'||object(b.feedback).pmStopConfirmed!==true||str(object(b.feedback).followUp).trim().length<10))throw new HttpError(409,'Stop physical work safely, record actual work and describe outstanding scope before partial feedback.');
         if(pmOccurrence&&pmException.status==='open'&&!partial)throw new HttpError(409,'Resolve the open PM equipment-state exception before recording completion. Unexecuted work must not be marked complete.');
         if(pmOccurrence&&e.status==='in_progress')throw new HttpError(409,'Confirm End task and actual time before submitting PM feedback.');
+        if(e.stepChecksRequired===true&&!partial&&progress.open.length)throw new HttpError(409,'Every step must be checked complete with its time taken before the task is completed ('+progress.open.length+' open)'+(pmOccurrence?'; otherwise record it as stopped before completion.':'.'));
         const timing=object(e.pmTiming);
         const submitted=object(b.feedback);
         // PM feedback by CHECK / EXECUTE outcome (version 2); failure classification only for a break-in job done on the spot.

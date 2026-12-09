@@ -420,7 +420,7 @@ function ActivityEditor({ a, insight, scenario, names, lock, onEdit, onClose }: 
                         {[-60, -s.snapMinutes, s.snapMinutes, 60].map(m => <Button key={m} variant='secondary' onClick={() => nudge(m)} aria-label={(m > 0 ? 'Later by ' : 'Earlier by ') + Math.abs(m) + ' minutes'}>{(m > 0 ? '+' : '−') + (Math.abs(m) === 60 ? '1 h' : Math.abs(m) + ' min')}</Button>)}
                         {edited && <Button variant='secondary' onClick={() => onEdit(a.key, null)}><Undo2 size={16} />Undo</Button>}
                     </div>
-                    <p className='text-xs text-soft'>Saved start {original !== null ? clock(original, zone) + ' ' + dayLabel(localParts(original, zone).day) : 'none'}. Changes stay in this scenario until you apply them; the window save re-checks people, intervals, equipment and safety.</p>
+                    <p className='text-xs text-soft'>Saved start {original !== null ? clock(original, zone) + ' ' + dayLabel(localParts(original, zone).day) : 'none'}. Changes save on their own a moment after you stop adjusting (Undo is offered after each save); the window save re-checks people, intervals, equipment and safety.</p>
                 </div>
             )}
         </section>

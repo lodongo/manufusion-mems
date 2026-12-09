@@ -14,6 +14,7 @@ import {getMaintenanceCycle,localDate} from './maintenanceCycle';
 import {pmAllocationFindings} from './maintenancePmPersonnelCore';
 import {identifier,object,rows,texts} from './maintenanceDomain';
 import {normalizeGanttSettings,taskOrderViolations} from '../src/shared/maintenanceWindowPlan';
+import {stepProgress,taskSteps} from '../src/shared/taskSteps';
 
 type Deps={
  windowSave:(ctx:OrgContext)=>Promise<unknown>;
@@ -59,7 +60,8 @@ export async function windowInsight(ctx:OrgContext,deps:Deps){
   const start=slot&&Number.isFinite(base)?base+Number(slot.start)*HOUR:Number.isFinite(verifiedAt)?verifiedAt:null,hours=slot?Math.max(0.25,Number(slot.finish)-Number(slot.start)):Math.max(0.25,Number(t.hours)||0.25);
   const occ=rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===tid);
   activities.push({key:wo.id+'_'+tid,woCode:wo.id,taskId:tid,title:str(t.title)||str(t.description)||tid,hours,start,personnel:slot?texts(slot.personnel):texts(allocation.personnel),seq,status:str(exec.status)||(exec.startedAt?'in_progress':slot?'scheduled':start?'verified':'unscheduled'),windowId:child?.id||'',dueDate:str(occ?.dueDate)||str(wo.data.scheduledStart),fixedTime:!!str(occ?.dueAt),pm:wo.data.source==='preventive_maintenance',
-   steps:(Array.isArray(t.subtasks)?t.subtasks:[]).map(x=>typeof x==='string'?x:str(object(x).name)).filter(Boolean).slice(0,100),stepHours:(Array.isArray(t.subtaskDurations)?t.subtaskDurations:[]).map(Number).slice(0,100),
+   steps:taskSteps(t),stepHours:(Array.isArray(t.subtaskDurations)?t.subtaskDurations:[]).map(Number).slice(0,100),
+   stepsDone:Object.values(stepProgress(taskSteps(t),exec.stepChecks).checks).map(c=>({index:c.index,minutes:c.minutes,name:c.name,at:c.at})),stepChecksRequired:exec.stepChecksRequired===true,
    dependsOn:texts(t.dependencies).slice(0,50),performers:texts(exec.performers),actualStart:str(object(exec.pmTiming).actualStartAt)||str(exec.startedAt),actualEnd:str(object(exec.pmTiming).actualEndAt)||str(exec.physicalFinishedAt)||str(exec.completedAt),
    reconciled:exec.reconciled===true,verifiedAt:str(object(object(wo.data.taskVerification)[tid]).at),verifiedBy:str(object(object(wo.data.taskVerification)[tid]).name)});
  });}
@@ -126,8 +128,20 @@ export async function windowGanttSettings(ctx:OrgContext,deps:Deps){
  * Applies a planner scenario to one execution window. PM verified intervals move with their activities
  * (same named team; findings advisory), then the normal window save runs. On refusal, PM intervals are restored.
  */
+/**
+ * Gantt changes save without a confirmation dialog: the audit reason names the Gantt action and the user is recorded
+ * by the audit trail. Every other rule of the governed window save still applies.
+ */
+export const GANTT_SOURCES:Record<string,string>={
+ gantt_edit:'Gantt chart: activity start changed by the planner.',
+ gantt_optimize:'Gantt chart: plan optimized (people, sequence and critical path).',
+ gantt_sequence:'Gantt chart: work order task sequence changed.',
+ gantt_settings:'Gantt chart: plan settings applied to the schedule.',
+ gantt_apply:'Gantt chart: pending plan changes saved.',
+ gantt_undo:'Gantt chart: previous plan restored (undo).',
+};
 export async function windowReschedule(ctx:OrgContext,deps:Deps){
- const b=ctx.body,w=await deps.currentWindow(ctx,b.windowId),reason=str(b.reason).trim();
+ const b=ctx.body,w=await deps.currentWindow(ctx,b.windowId),source=str(b.source),reason=str(b.reason).trim()||GANTT_SOURCES[source]||'';
  if(w.data.model!=='equipment_v2')throw new HttpError(409,'Only equipment maintenance windows can be rescheduled here.');
  if(['in_progress','completed','superseded','cancelled','rejected'].includes(str(w.data.status))||object(w.data.finalClosure).at)throw new HttpError(409,'A started, completed or replaced window cannot be rescheduled.');
  if(reason.length<10||reason.length>500)throw new HttpError(400,'Explain the reason for rescheduling (10–500 characters).');
@@ -171,7 +185,7 @@ export async function windowReschedule(ctx:OrgContext,deps:Deps){
   const preview=await deps.windowSave({...ctx,body:{...body,action:'preview_window'}}) as Obj,needed=Math.ceil((Number(preview.neededHours)||0)*4)/4;
   if(needed>72)throw new HttpError(409,'The levelled plan needs '+needed+' h; a maintenance window cannot exceed 72 hours. Split the work into another window.');
   const result=await deps.windowSave({...ctx,body:{...body,durationHours:Math.max(durationHours,needed)}});
-  await deps.event(ctx,'window.rescheduled',w.id,moves.length+' activities · '+reason);
+  await deps.event(ctx,'window.rescheduled',w.id,moves.length+' activities · '+(GANTT_SOURCES[source]?source+' · ':'')+reason);
   for(const id of ids)await deps.syncOrderAfter(ctx,id,'window.rescheduled');
   return result;
  }catch(e){

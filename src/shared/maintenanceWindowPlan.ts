@@ -24,11 +24,13 @@ export type GanttSettings = {
     taskOrder: Record<string, string[]>;
     /** When on, every executed task must carry a role-authorized closure verification before the window is closed. */
     requireClosureVerification: boolean;
+    /** Goal of the Optimize button: shortest finish (critical path first) or resolve clashes without pulling work earlier. */
+    optimizeMode: 'compress' | 'resolve';
 };
 
 export const DEFAULT_GANTT_SETTINGS: GanttSettings = {
     sequence: 'order', personOverlap: 'flag', lagMinutes: 0, snapMinutes: 15, shiftHours: 8, equipmentHoursPerDay: 24,
-    axisStartHour: 0, axisEndHour: 24, criticalPeople: [], taskOrder: {}, requireClosureVerification: false,
+    axisStartHour: 0, axisEndHour: 24, criticalPeople: [], taskOrder: {}, requireClosureVerification: false, optimizeMode: 'compress',
 };
 const WO_CODE = /^WO\d{8}(?:_[1-9]\d{0,8})?$/, TASK_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -55,6 +57,7 @@ export function normalizeGanttSettings(raw: unknown, allowedPeople?: readonly st
         criticalPeople: [...new Set(people)].filter(p => !allowedPeople || allowedPeople.includes(p)).slice(0, 50),
         taskOrder: normalizeTaskOrder(v.taskOrder, allowedTasks),
         requireClosureVerification: v.requireClosureVerification === true,
+        optimizeMode: v.optimizeMode === 'resolve' ? 'resolve' : 'compress',
     };
 }
 function normalizeTaskOrder(raw: unknown, allowed?: Record<string, readonly string[]>): Record<string, string[]> {

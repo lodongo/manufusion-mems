@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs';
 import {DEFAULT_GANTT_SETTINGS,normalizeGanttSettings,scheduleActivities,personOverlaps,criticalPath,withTaskOrder,optimizePlan,taskOrderViolations,activitySteps,zonedEpoch} from '../../src/shared/maintenanceWindowPlan.ts';
 import {pmTimeCheck,pmTimePayload,toZoneInput,fromZoneInput,pmTimeForm} from '../../src/shared/pmTimeEntry.ts';
 import {pmFinishTiming,pmScheduleWindow} from '../../backend/maintenancePmExecutionCore.ts';
+import {taskSteps,stepChecks,stepProgress,suggestStepMinutes,maxStepMinutes} from '../../src/shared/taskSteps.ts';
+import {GANTT_SOURCES} from '../../backend/maintenanceWindowPlanning.ts';
 
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const H=3600000,M=60000,T0=Date.UTC(2027,0,4,6,0);
@@ -16,6 +18,7 @@ test('task sequence: normalized from untrusted input and applied to the order ch
  assert.deepEqual(s.taskOrder,{[W1]:['b','a']},'unknown orders, unknown tasks, duplicates and one-task orders are dropped');
  assert.equal(s.requireClosureVerification,false,'only a real true enables the closure gate');
  assert.equal(normalizeGanttSettings({requireClosureVerification:true}).requireClosureVerification,true);
+ assert.equal(normalizeGanttSettings({}).optimizeMode,'compress');assert.equal(normalizeGanttSettings({optimizeMode:'resolve'}).optimizeMode,'resolve');assert.equal(normalizeGanttSettings({optimizeMode:'x'}).optimizeMode,'compress');
  const acts=[act('a','WO1',0,1,0),act('b','WO1',1,1,1),act('c','WO1',2,1,2)];
  assert.deepEqual(withTaskOrder(acts,{WO1:['b','a']}).map(a=>[a.key,a.seq]),[['a',1],['b',0],['c',1002]]);
  const placed=scheduleActivities(acts,S({taskOrder:{WO1:['c','b','a']}}));
@@ -145,12 +148,54 @@ test('UI: order drill-down, optimizer, critical path, verification checkboxes an
  assert.match(order,/activitySteps\(s\.start, s\.hours, a\.steps/,'steps of each task are laid out in time');
  assert.match(order,/Depends on the task before/);assert.match(order,/action: 'book_break_in'/);assert.match(order,/<BreakInFields/);
  assert.match(ws,/action: 'task_closure_verify'/);assert.match(ws,/<WithdrawVerificationDialog/);
- assert.match(ws,/function OptimizeDialog/);assert.match(ws,/function CriticalPathDialog/);assert.match(ws,/optimizePlan\(current, settings/);
- assert.match(ws,/if \(settingsDirty && insight\?\.canConfigure && !\(await saveSettings\(settings, true\)\)\) return;/,'the sequence is saved before the scenario is applied');
+ assert.match(ws,/async function runOptimize\(\)/);assert.match(ws,/persist\(list, 'gantt_optimize'/,'Optimize saves straight away');assert.doesNotMatch(ws,/function OptimizeDialog/);
+ assert.match(ws,/function CriticalPathDialog/);assert.match(ws,/optimizePlan\(current, settings/);
+ assert.match(ws,/queueSave\('gantt_edit', 'Start changed'\)/,'start edits save after a short pause');assert.match(ws,/'gantt_sequence'/);
+ assert.match(ws,/if \(!\(await saveSettings\(next, true\)\)\) \{ setDraftSettings\(null\); return false; \}\n        await persist\(list, source, label\);/,'the sequence is saved, then the resulting starts');
  assert.match(ws,/requireClosureVerification/);
  assert.match(wo,/<MntPmTiming /);assert.match(wo,/'pm_adjust_timing'/);assert.match(wo,/Correct actual time/);
  assert.match(timing,/\['start_end', 'Start & end'\], \['start_duration', 'Start & duration'\], \['end_duration', 'End & duration'\]/);
  assert.match(timing,/type="datetime-local"/);
  assert.match(fb,/export function BreakInFields/);assert.match(fb,/export function breakInProblems/);
  for(const src of [order,timing])assert.doesNotMatch(src,/<select|<input(?![^>]*type=["']?(checkbox|radio|file))/,'shared form controls');
+});
+
+test('Gantt saves without a confirmation dialog: the Gantt action is the audited reason',()=>{
+ for(const [k,v] of Object.entries(GANTT_SOURCES)){assert.match(k,/^gantt_/);assert.ok(v.length>=10&&v.length<=500,k);}
+ const plan=read('backend/maintenanceWindowPlanning.ts');
+ assert.match(plan,/reason=str\(b\.reason\)\.trim\(\)\|\|GANTT_SOURCES\[source\]\|\|''/,'an unknown source still needs a typed reason');
+ assert.match(plan,/'window\.rescheduled',w\.id,moves\.length\+' activities · '\+\(GANTT_SOURCES\[source\]\?source\+' · ':''\)\+reason/);
+ assert.match(plan,/await deps\.authority\(ctx,wo,'MNT\.WO\.schedule'/,'scheduling authority is still required');
+});
+
+test('task steps: personal checks with time taken',()=>{
+ assert.deepEqual(taskSteps({subtasks:[' Isolate ','',{name:'Inspect'},7,'Restore']}),['Isolate','Inspect','Restore']);
+ assert.deepEqual(taskSteps({description:'Line one\r\n\nLine two'}),['Line one','Line two']);
+ assert.deepEqual(taskSteps({subtasks:[],description:'ignored'}),[]);
+ assert.equal(taskSteps({subtasks:Array.from({length:80},(_,i)=>'s'+i)}).length,60);
+ const steps=['A','B','C'],raw={0:{done:true,title:'A',minutes:5,at:'2027-01-04T06:05:00Z',by:'u1',name:'Ann'},1:{done:true,title:'old text',minutes:3},5:{done:true,title:'X'},2:{done:false,title:'C'}};
+ assert.deepEqual(Object.keys(stepChecks(steps,raw)),['0'],'a check counts only for the same step text and when done');
+ const p=stepProgress(steps,raw);assert.equal(p.done,1);assert.deepEqual(p.open,[1,2]);assert.equal(p.minutes,5);
+ const now=Date.parse('2027-01-04T06:20:00Z');
+ assert.equal(suggestStepMinutes('2027-01-04T06:00:00Z',p.checks,'u1',now),15,'since my last tick');
+ assert.equal(suggestStepMinutes('2027-01-04T06:00:00Z',p.checks,'u2',now),20,'since the task started');
+ assert.equal(maxStepMinutes('2027-01-04T06:00:00Z',now),21);assert.equal(maxStepMinutes('bad',now),1440);
+});
+
+test('backend: step checks are personal, bounded, audited and required before completion',()=>{
+ const ops=read('backend/maintenanceOperations.ts');
+ const check=ops.slice(ops.indexOf("if(action==='task_step_check'){"),ops.indexOf("if(action==='finish_task_execution'){"));
+ assert.match(check,/e\.status!=='in_progress'/);assert.match(check,/minutes>max/);assert.match(check,/only that person can change it/);
+ assert.match(check,/by:ctx\.uid,name:name\(ctx\)/);assert.match(check,/'task\.step_checked':'task\.step_unchecked'/);
+ assert.match(ops,/Only this task execution team may record feedback\.'\);\n        const steps=taskSteps\(task\)/,'only the execution team ticks steps');
+ assert.match(ops,/stepChecksRequired: object\(wo\.data\.pmPaper\)\.channel !== 'paper' && taskSteps\(task\)\.length > 0/);
+ assert.match(ops,/if\(e\.stepChecksRequired===true&&progress\.open\.length&&!\(pmOccurrence&&b\.stoppedEarly===true\)\)/,'End task needs every step, or a PM stop before completion');
+ assert.match(ops,/if\(e\.stepChecksRequired===true&&!partial&&progress\.open\.length\)/,'completion needs every step');
+ assert.match(ops,/\['start_task','task_step_check','finish_task_execution'/,'paper executions keep the paper record');
+ assert.match(ops,/task_step_check:'execute'/);
+ const wo=read('src/org/MntWorkOrder.tsx'),steps=read('src/org/MntTaskSteps.tsx'),order=read('src/org/MntWindowOrder.tsx');
+ assert.match(wo,/<MntTaskSteps steps=\{taskSteps\(task\)\}/);assert.match(wo,/run\('task_step_check'/);assert.match(wo,/Work stopped before all steps were completed/);
+ assert.match(steps,/label="Time taken \(minutes\) \*"/);assert.match(steps,/type="checkbox"/);assert.match(steps,/Mark complete/);
+ assert.doesNotMatch(steps,/<select|<input(?![^>]*type=["']?(checkbox|radio|file))/);
+ assert.match(order,/Done by \{doneSteps\.get/);
 });
