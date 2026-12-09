@@ -35,6 +35,7 @@ import {
     today,
     unitsOf,
     ccFinOf,
+    chartOf,
     type Obj,
     type PostLine,
     type StockMove,
@@ -490,6 +491,49 @@ export async function issueWarehouses(ctx: OrgContext, units: Map<string, Unit>)
  * Posts one goods issue (GI + 8 digits). Callers MUST hold the 'maintenance_operations' and 'inventory_movements'
  * locks. Used by the goods issue screen and by Stores Issue Vouchers (one issue per voucher task group).
  */
+export interface IssuePostingPreview {
+    finance: 'not_live' | 'live' | 'blocked';
+    currency: string;
+    costCenter: { id: string; code: string; name: string; open: boolean };
+    lines: Array<{ key: string; materialId: string; warehouseId: string; qty: number; unitCost: number; value: number; expenseGlCode: string; expenseGlName: string }>;
+    total: number;
+    problems: string[];
+}
+/**
+ * What a goods issue to a work order will post, before it is posted: the work order cost center, the expense GL
+ * account of each line (the same account determination as the goods issue) and its value at moving average.
+ * Nothing is written. Stores issue vouchers ask the planner to confirm this, and stores re-check it at issue.
+ */
+export async function goodsIssuePostingPreview(ctx: OrgContext, wo: Doc, lines: Array<{ key: string; warehouseId: string; materialId: string; taskId: string; qty: number }>): Promise<IssuePostingPreview> {
+    const units = await unitsOf(ctx.orgId);
+    const ccId = str(wo.data.costCenterId), cc = units.get(ccId);
+    const out: IssuePostingPreview = { finance: 'not_live', currency: '', costCenter: { id: ccId, code: cc?.code ?? '', name: cc?.name ?? '', open: false }, lines: [], total: 0, problems: [] };
+    if (!cc || cc.level !== 'cost_center' || cc.status === 'inactive') { out.problems.push('The work order has no active cost center to issue to.'); return out; }
+    out.costCenter.open = (await ccFinOf(ctx.orgId, ccId)).status === 'open';
+    const cache = new Map<string, LeInfo>(), maps = new Map<string, Awaited<ReturnType<typeof mappingOf>>>(), charts = new Map<string, Awaited<ReturnType<typeof chartOf>>>();
+    for (const l of lines.slice(0, 60)) {
+        let info: LeInfo;
+        try { info = await leInfo(ctx.orgId, units, l.warehouseId, cache); } catch (e) { out.problems.push(e instanceof Error ? e.message : 'Finance is not available for this warehouse.'); continue; }
+        if (leOf(units, ccId)?.id !== info.le.id) out.problems.push('Stock can only be issued to a cost center of the same legal entity as the warehouse.');
+        out.finance = info.state; out.currency = info.currency;
+        const m = await materialIn(ctx.orgId, l.materialId, l.warehouseId);
+        let gl = '', name = '', value = 0, unitCost = 0;
+        if (info.state === 'live' && m) {
+            if (!maps.has(info.le.id)) { maps.set(info.le.id, await mappingOf(ctx.orgId, info.le.id)); charts.set(info.le.id, await chartOf(ctx.orgId, info.le.id)); }
+            const map = maps.get(info.le.id)!, mro = mroFinancialContext(wo.data, l.taskId, m.data);
+            const context = { event: 'GI_WO', costCenterId: ccId, categoryCode: str(m.data.categoryCode), maintenanceTypeCode: mro.maintenanceTypeCode || '', costNatureCode: mro.costNatureCode || '' };
+            try { gl = roleAccount(map, 'MAINT_CONSUMPTION', str(m.data.categoryCode), context); name = charts.get(info.le.id)!.get(gl)?.name ?? ''; } catch (e) { out.problems.push(e instanceof Error ? e.message : 'The expense account is not mapped.'); }
+            const v = await stockValOf(ctx.orgId, l.warehouseId, m.id);
+            unitCost = round4(v.avg);
+            value = v.qty + 1e-9 >= l.qty ? issueValue(v, l.qty) : round2(v.avg * l.qty);
+        }
+        out.lines.push({ key: l.key, materialId: l.materialId, warehouseId: l.warehouseId, qty: l.qty, unitCost, value, expenseGlCode: gl, expenseGlName: name });
+    }
+    if (out.finance === 'live' && !out.costCenter.open) out.problems.push(`Cost center ${cc.code} is not open for posting.`);
+    out.total = round2(out.lines.reduce((n, x) => n + x.value, 0));
+    return out;
+}
+
 export async function postGoodsIssue(ctx: OrgContext, body: Record<string, unknown>): Promise<{ ok: true; id: string; journalId: string; finance?: string; reused?: boolean }> {
         const units = await unitsOf(ctx.orgId);
         const wh = str(body.warehouseId);

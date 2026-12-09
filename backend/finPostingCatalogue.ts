@@ -61,6 +61,8 @@ const PATTERNS: Record<string, { match: RegExp[]; not?: RegExp }> = {
     GRIR: { match: [/gr\s*\/?\s*ir/i, /received not invoiced/i, /goods receipt clearing/i, /uninvoiced|unbilled/i, /accrued purchases?/i] },
     CONSUMPTION: { match: [/materials? consum/i, /\bconsumption\b/i, /materials? used/i, /cost of materials/i, /raw materials? (expense|used)/i], not: /maint|repair/i },
     MAINT_CONSUMPTION: { match: [/maintenance (spares|materials?|consum)/i, /repairs? (and|&) maintenance/i, /spare parts? (expense|consum)/i, /\bmaintenance\b/i] },
+    MAINT_LABOUR: { match: [/maintenance labou?r/i, /repairs? labou?r/i, /technician (wages|labou?r)/i], not: /applied|recover|absorb/i },
+    MAINT_LABOUR_APPLIED: { match: [/labou?r (applied|recover|absorb)/i, /(applied|recovered|absorbed) labou?r/i] },
     ASSET_CLEARING: { match: [/assets? clearing/i, /capital work.in.progress|\bcwip\b/i, /assets? under construction/i, /assets? received/i] },
     OPENING_BALANCE: { match: [/opening balance/i, /opening clearing/i, /migration clearing/i, /take.?on/i] },
     PRICE_VARIANCE: { match: [/invoice price variance/i, /purchase price variance/i, /purchase price and charges variance/i], not: /sales|revenue|budget/i },
@@ -167,6 +169,7 @@ export const POSTING_EVENTS: PostingEvent[] = [
     { event: 'INV_RECON', label: 'Inventory reconciliation adjustment', codes: ['FIN-REC-RE', 'FIN-CLS-RN'], debit: ['RECON_DIFF'], credit: ['INVENTORY'], state: 'live', source: 'Approved reconciliation (direction follows the difference)', via: ['/api/org/fin/requests/decide'] },
     { event: 'REALLOC', label: 'Cost center reallocation', codes: ['FIN-CCA-AL', 'FIN-CLS-RN'], debit: ['EXPENSE'], credit: ['EXPENSE'], state: 'live', source: 'Approved reallocation (same account, between cost centers)', via: ['/api/org/fin/requests/decide'] },
     { event: 'YE_CLOSE', label: 'Year-end close of profit and loss', codes: ['FIN-CLS-LK', 'FIN-CLS-AP'], debit: ['P&L_ACCOUNT', 'RETAINED_EARNINGS'], credit: ['RETAINED_EARNINGS', 'P&L_ACCOUNT'], state: 'live', source: 'Approved year-end close (P&L accounts against retained earnings)', via: ['/api/org/fin/requests/decide'] },
+    { event: 'MNT_LABOUR', label: 'Maintenance labour settled to the work order cost center', codes: ['MNT-WOR-CL'], debit: ['MAINT_LABOUR'], credit: ['MAINT_LABOUR_APPLIED'], state: 'live', source: 'Work order technical closure (or safety closure when no technical approval is required)', via: ['/api/org/mnt/operations'] },
     { event: 'AP_INVOICE', label: 'Supplier invoice', codes: ['FIN-APY-PS', 'PRC-MCH-AP'], debit: ['GRIR', 'VAT_INPUT', 'PRICE_VARIANCE'], credit: ['SUPPLIER_PAYABLE'], state: 'live', source: 'Supplier invoice after matching and chart of authority approval', via: ['/api/org/fin/ap/invoices/decide', '/api/org/fin/ap/invoices/reverse'] },
     { event: 'AP_PAYMENT', label: 'Supplier payment', codes: ['FIN-APP-PY'], debit: ['SUPPLIER_PAYABLE'], credit: ['BANK', 'WHT_PAYABLE'], state: 'live', source: 'Supplier payment after chart of authority approval', via: ['/api/org/fin/ap/payments/decide'] },
     // ----- Planned (reserved codes; handlers not built) -----

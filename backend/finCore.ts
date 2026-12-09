@@ -600,6 +600,8 @@ export const ROLES: Array<{ code: string; label: string; statement: 'BS' | 'PL';
     { code: 'WHT_PAYABLE', label: 'Withholding tax payable', statement: 'BS', required: false, note: 'Credited by approved supplier payments for the withholding tax kept back.' },
     { code: 'SUPPLIER_PAYABLE', label: 'Supplier payables (trade creditors)', statement: 'BS', required: false, note: 'Credited by approved supplier invoices, debited by approved payments.' },
     { code: 'BANK', label: 'Bank', statement: 'BS', required: false, note: 'Credited by approved supplier payments.' },
+    { code: 'MAINT_LABOUR', label: 'Maintenance labour (internal)', statement: 'PL', required: false, note: 'Debited at work order closure with its internal labour (actual hours × approved costing rate), on the work order cost center.' },
+    { code: 'MAINT_LABOUR_APPLIED', label: 'Maintenance labour applied (recovery)', statement: 'PL', required: false, note: 'Credited at work order closure: internal labour charged to work orders, offsetting the payroll cost it came from.' },
     { code: 'PRICE_VARIANCE', label: 'Purchase price and charges variance', statement: 'PL', required: false, note: 'Difference between an approved supplier invoice (excluding VAT) and the goods received at the order price: freight, duty, clearing and price differences.' },
 ];
 export const TXNS: Array<{ code: string; label: string; debit: string; credit: string; live: boolean; taxStage: string; source: string }> = [
@@ -614,6 +616,7 @@ export const TXNS: Array<{ code: string; label: string; debit: string; credit: s
     { code: 'INV_RECON', label: 'Inventory reconciliation adjustment', debit: 'INVENTORY / RECON_DIFF', credit: 'RECON_DIFF / INVENTORY', live: true, taxStage: '', source: 'Approved reconciliation' },
     { code: 'REALLOC', label: 'Cost reallocation between cost centers', debit: 'Same account, receiving cost centers', credit: 'Same account, sending cost center', live: true, taxStage: '', source: 'Approved reallocation' },
     { code: 'YE_CLOSE', label: 'Year-end close of profit and loss', debit: 'P&L accounts / RETAINED_EARNINGS', credit: 'RETAINED_EARNINGS / P&L accounts', live: true, taxStage: '', source: 'Approved year-end close' },
+    { code: 'MNT_LABOUR', label: 'Maintenance labour settled to a work order', debit: 'MAINT_LABOUR', credit: 'MAINT_LABOUR_APPLIED', live: true, taxStage: '', source: 'Work order closure' },
     { code: 'AP_INVOICE', label: 'Supplier invoice (Accounts Payable)', debit: 'GRIR + VAT_INPUT ± PRICE_VARIANCE', credit: 'Supplier payable', live: true, taxStage: 'purchase', source: 'Approved supplier invoice' },
     { code: 'AP_PAYMENT', label: 'Supplier payment', debit: 'Supplier payable', credit: 'BANK + WHT_PAYABLE', live: true, taxStage: '', source: 'Approved supplier payment' },
     { code: 'AR_INVOICE', label: 'Customer invoice (Accounts Receivable)', debit: 'Customer receivable', credit: 'Revenue + VAT_OUTPUT', live: false, taxStage: 'sale', source: 'Accounts Receivable (not built yet)' },

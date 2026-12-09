@@ -2,7 +2,8 @@ import { HttpError, getDoc, listDocs, nowIso, str, writeDoc, type Doc, type Obj 
 import { orgRoute, type OrgContext } from './guards';
 import { orgUsers, record } from './org';
 import { materialIn, nextCounter, unitsOf, withLock } from './finCore';
-import { issueWarehouses, postGoodsIssue } from './finOps';
+import { goodsIssuePostingPreview, issueWarehouses, postGoodsIssue, type IssuePostingPreview } from './finOps';
+import { changedAccounts, postingDifferences } from '../src/shared/issuePosting';
 import { maintenancePath, maintenancePermission } from './maintenanceAccess';
 import { canAt, scopeOf } from './access';
 
@@ -16,6 +17,9 @@ import { canAt, scopeOf } from './access';
  *      issue (GI + 8 digits) with its journal, consuming the task reservation. The person collecting must not be
  *      the person issuing (maker-checker).
  *   3. The voucher is issued when every line is issued; it can be cancelled (nothing issued) or short-closed.
+ *   Raising confirms the posting: the work order cost center, the expense GL account of every line and the amount at
+ *   moving average, recomputed on the server. Stores re-check the GL accounts before issuing; if finance changed the
+ *   account determination meanwhile, the planner re-confirms the posting first. The journal posts at issue.
  *
  * Quantities, reservations, warehouse rights, work-order status and stock availability are always validated on the
  * server. Every change is recorded in the audit trail.
@@ -91,6 +95,15 @@ async function available(ctx: OrgContext, wo: Doc) {
     return rows;
 }
 
+/** Posting of voucher lines, keyed by reservation (raise) or voucher line number (issue). */
+async function previewOf(ctx: OrgContext, wo: Doc, lines: Obj[], key: (l: Obj) => string): Promise<IssuePostingPreview> {
+    return goodsIssuePostingPreview(ctx, wo, lines.map((l) => ({ key: key(l), warehouseId: str(l.warehouseId), materialId: str(l.materialId), taskId: str(l.taskId), qty: Number(l.qty) || 0 })));
+}
+const postingRecord = (p: IssuePostingPreview, ctx: OrgContext, by: 'user' | 'system') => ({
+    finance: p.finance, currency: p.currency, costCenterId: p.costCenter.id, costCenterCode: p.costCenter.code, costCenterName: p.costCenter.name,
+    total: p.total, confirmedAt: nowIso(), confirmedBy: ctx.uid, confirmedByName: by === 'system' ? 'System (from the executed break-in booking)' : nameOf(ctx.me),
+});
+
 function out(d: Obj, id: string, flags?: Obj) {
     const lines = objs(d.lines);
     return {
@@ -104,6 +117,7 @@ function out(d: Obj, id: string, flags?: Obj) {
         warehouseCode: str(d.warehouseCode),
         warehouseName: str(d.warehouseName),
         costCenterId: str(d.costCenterId),
+        posting: d.posting ? { ...(d.posting as Obj) } : null,
         requiredDate: str(d.requiredDate),
         requestedByName: str(d.requestedByName),
         receivedBy: str(d.receivedBy),
@@ -118,8 +132,9 @@ function out(d: Obj, id: string, flags?: Obj) {
             no: Number(l.no), taskId: str(l.taskId), taskName: str(l.taskName), materialId: str(l.materialId),
             materialNumber: str(l.materialNumber), materialName: str(l.materialName), uom: str(l.uom),
             qty: Number(l.qty) || 0, issuedQty: Number(l.issuedQty) || 0,
+            expenseGlCode: str(l.expenseGlCode), expenseGlName: str(l.expenseGlName), unitCost: Number(l.unitCost) || 0, value: Number(l.value) || 0,
         })),
-        issues: objs(d.issues).map((x) => ({ goodsIssueId: str(x.goodsIssueId), journalId: str(x.journalId), taskId: str(x.taskId), at: str(x.at), byName: str(x.byName) })),
+        issues: objs(d.issues).map((x) => ({ goodsIssueId: str(x.goodsIssueId), journalId: str(x.journalId), taskId: str(x.taskId), at: str(x.at), byName: str(x.byName), amount: Number(x.amount) || 0 })),
         history: objs(d.history).map((h) => ({ at: str(h.at), byName: str(h.byName), action: str(h.action), note: str(h.note) })),
         ...(flags ? { can: flags } : {}),
     };
@@ -218,6 +233,15 @@ export async function raiseIssueVouchers(ctx: OrgContext, wo: Doc, input: Record
         })
         : rows;
     if (new Set(wanted.map((w) => str(w.reservationId))).size !== wanted.length) throw new HttpError(400, 'A line is listed twice.');
+    // The posting is confirmed by the person raising (internal callers confirm a booking already approved).
+    const preview = await previewOf(ctx, wo, wanted, (l) => str(l.reservationId));
+    if (preview.finance === 'live' && preview.problems.length) throw new HttpError(409, preview.problems.slice(0, 3).join(' '));
+    const system = input.systemConfirm === true;
+    if (!system) {
+        const diff = postingDifferences(input.posting, { ...preview, lines: preview.lines.map((l) => ({ key: l.key, expenseGlCode: l.expenseGlCode, value: l.value })) });
+        if (diff.length) throw new HttpError(409, 'Review the posting again: ' + diff.slice(0, 3).join(' '));
+    }
+    const posted = new Map(preview.lines.map((l) => [l.key, l]));
     const units = await unitsOf(ctx.orgId);
     const byWarehouse = new Map<string, Obj[]>();
     for (const w of wanted) byWarehouse.set(str(w.warehouseId), [...(byWarehouse.get(str(w.warehouseId)) ?? []), w]);
@@ -232,12 +256,14 @@ export async function raiseIssueVouchers(ctx: OrgContext, wo: Doc, input: Record
             costCenterId: str(wo.data.costCenterId), warehouseId: wh, warehouseCode: unit?.code ?? '', warehouseName: unit?.name ?? '',
             requiredDate, note, requestedBy: ctx.uid, requestedByName: nameOf(ctx.me),
             receivedBy, receivedByName: nameOf(receiver),
-            lines: list.map((l, i) => ({ no: (i + 1) * 10, reservationId: str(l.reservationId), taskId: str(l.taskId), taskName: str(l.taskName), spareId: str(l.spareId), materialId: str(l.materialId), materialNumber: str(l.materialNumber), materialName: str(l.materialName), uom: str(l.uom), qty: Number(l.qty), issuedQty: 0 })),
+            posting: { ...postingRecord(preview, ctx, system ? 'system' : 'user'), total: Math.round(list.reduce((n, l) => n + (posted.get(str(l.reservationId))?.value ?? 0), 0) * 100) / 100 },
+            lines: list.map((l, i) => ({ ...(() => { const p = posted.get(str(l.reservationId)); return { expenseGlCode: p?.expenseGlCode ?? '', expenseGlName: p?.expenseGlName ?? '', unitCost: p?.unitCost ?? 0, value: p?.value ?? 0 }; })(), no: (i + 1) * 10, reservationId: str(l.reservationId), taskId: str(l.taskId), taskName: str(l.taskName), spareId: str(l.spareId), materialId: str(l.materialId), materialNumber: str(l.materialNumber), materialName: str(l.materialName), uom: str(l.uom), qty: Number(l.qty), issuedQty: 0 })),
             issues: [], issueSeq: 0, createdAt: at, updatedAt: at, version: 1,
             history: historyOf(undefined, ctx, 'Raised', note),
         };
         if (!await writeDoc(`${col(ctx.orgId)}/${id}`, data, { exists: false })) throw new HttpError(409, 'That voucher number is already in use. Please try again.');
-        await record(ctx, 'org.mnt.siv.create', id, `${wo.id}: ${list.length} line(s) from ${unit?.code ?? wh}, collected by ${nameOf(receiver)}, needed ${requiredDate}`);
+        const total = (data.posting as Obj).total;
+        await record(ctx, 'org.mnt.siv.create', id, `${wo.id}: ${list.length} line(s) from ${unit?.code ?? wh}, collected by ${nameOf(receiver)}, needed ${requiredDate} · posting confirmed: cost center ${preview.costCenter.code}, ${preview.finance === 'live' ? `${preview.currency} ${total}` : 'finance not live'}`.slice(0, 400));
         ids.push(id);
     }
     return { ok: true, ids };
@@ -268,8 +294,61 @@ export const storesIssueVoucherRoutes = {
     'POST /api/org/mnt/siv/create': [
         orgRoute('org.mnt.siv.create', 'MNT.view', async (ctx) => withLock(ctx.orgId, 'maintenance_operations', async () => {
             const wo = await loadWo(ctx, str(ctx.body.code));
-            return raiseIssueVouchers(ctx, wo, ctx.body);
+            return raiseIssueVouchers(ctx, wo, { ...ctx.body, systemConfirm: false });
         })),
+    ],
+
+    /** The posting a voucher would confirm: cost center, expense GL account per line and amount (nothing is written). */
+    'POST /api/org/mnt/siv/posting-preview': [
+        orgRoute('org.mnt.siv.posting_preview', 'MNT.view', async (ctx) => {
+            const wo = await loadWo(ctx, str(ctx.body.code));
+            await maintenancePermission(ctx, 'MNT.view', maintenancePath(wo.data));
+            if (!await canRaise(ctx, wo)) throw new HttpError(403, 'MNT.WO.plan or MNT.WO.execute is required at this location.');
+            const rows = await available(ctx, wo), picked = objs(ctx.body.lines).slice(0, 60);
+            const lines = picked.map((p) => { const r = rows.find((x) => str(x.reservationId) === str(p.reservationId)); return r ? { ...r, qty: Number(p.qty) > 0 ? round4(Number(p.qty)) : Number(r.qty) } : null; }).filter((x) => x !== null) as Obj[];
+            return previewOf(ctx, wo, lines, (l) => str(l.reservationId));
+        }),
+    ],
+
+    /** Re-confirm the posting of an open voucher after finance changed the account determination or prices moved. */
+    'POST /api/org/mnt/siv/reconfirm': [
+        orgRoute('org.mnt.siv.reconfirm', 'MNT.view', (ctx) => withLock(ctx.orgId, 'maintenance_operations', async () => {
+            const id = str(ctx.body.id);
+            if (!ID.test(id)) throw new HttpError(404, 'Voucher not found.');
+            const doc = await getDoc(`${col(ctx.orgId)}/${id}`);
+            if (!doc) throw new HttpError(404, 'Voucher not found.');
+            const wo = await loadWo(ctx, str(doc.data.workOrderId));
+            if (!await canRaise(ctx, wo)) throw new HttpError(403, 'MNT.WO.plan or MNT.WO.execute is required at this location.');
+            if (!OPEN.includes(str(doc.data.status))) throw new HttpError(409, 'Only an open voucher can be re-confirmed.');
+            if (Number(ctx.body.expectedVersion) !== (Number(doc.data.version) || 0)) throw new HttpError(409, 'This voucher changed since you opened it. Reload and try again.');
+            const lines = objs(doc.data.lines).map((l) => ({ ...l, warehouseId: str(doc.data.warehouseId), qty: Math.max(0, (Number(l.qty) || 0) - (Number(l.issuedQty) || 0)) })).filter((l) => l.qty > 0);
+            const preview = await previewOf(ctx, wo, lines, (l) => String(l.no));
+            if (preview.finance === 'live' && preview.problems.length) throw new HttpError(409, preview.problems.slice(0, 3).join(' '));
+            const diff = postingDifferences(ctx.body.posting, { ...preview, lines: preview.lines.map((l) => ({ key: l.key, expenseGlCode: l.expenseGlCode, value: l.value })) });
+            if (diff.length) throw new HttpError(409, 'Review the posting again: ' + diff.slice(0, 3).join(' '));
+            const by = new Map(preview.lines.map((l) => [l.key, l]));
+            const at = nowIso();
+            const ok = await writeDoc(`${col(ctx.orgId)}/${id}`, {
+                ...doc.data, posting: postingRecord(preview, ctx, 'user'), updatedAt: at, version: (Number(doc.data.version) || 0) + 1,
+                lines: objs(doc.data.lines).map((l) => { const p = by.get(String(l.no)); return p ? { ...l, expenseGlCode: p.expenseGlCode, expenseGlName: p.expenseGlName, unitCost: p.unitCost, value: p.value } : l; }),
+                history: historyOf(doc.data, ctx, 'Posting re-confirmed', `${preview.costCenter.code} · ${preview.currency} ${preview.total}`),
+            }, { updateTime: doc.updateTime });
+            if (!ok) throw new HttpError(409, 'The voucher changed meanwhile. Reload and try again.');
+            await record(ctx, 'org.mnt.siv.reconfirm', id, `Posting re-confirmed: ${preview.costCenter.code} · ${preview.currency} ${preview.total}`);
+            return { ok: true };
+        })),
+    ],
+
+    /** Preview for re-confirmation of an open voucher's remaining lines. */
+    'POST /api/org/mnt/siv/reconfirm-preview': [
+        orgRoute('org.mnt.siv.reconfirm_preview', 'MNT.view', async (ctx) => {
+            const doc = ID.test(str(ctx.body.id)) ? await getDoc(`${col(ctx.orgId)}/${str(ctx.body.id)}`) : null;
+            if (!doc) throw new HttpError(404, 'Voucher not found.');
+            const wo = await loadWo(ctx, str(doc.data.workOrderId));
+            if (!await canRaise(ctx, wo)) throw new HttpError(403, 'MNT.WO.plan or MNT.WO.execute is required at this location.');
+            const lines = objs(doc.data.lines).map((l) => ({ ...l, warehouseId: str(doc.data.warehouseId), qty: Math.max(0, (Number(l.qty) || 0) - (Number(l.issuedQty) || 0)) })).filter((l) => l.qty > 0);
+            return previewOf(ctx, wo, lines, (l) => String(l.no));
+        }),
     ],
 
     /** Stores queue: open vouchers of the warehouses this person may issue from (and their own). */
@@ -320,6 +399,15 @@ export const storesIssueVoucherRoutes = {
                 task.set(str(l.materialId), round4((task.get(str(l.materialId)) ?? 0) + g.qty));
                 groups.set(str(l.taskId), task);
             }
+            // The confirmed posting still holds: the GL accounts finance determines now must be the ones confirmed.
+            if (d.posting && str((d.posting as Obj).finance) === 'live') {
+                const wo = await loadWo(ctx, str(d.workOrderId));
+                const issuing = given.map((g) => { const l = lines.find((x) => Number(x.no) === g.no)!; return { ...l, warehouseId: str(d.warehouseId), qty: g.qty }; });
+                const now = await previewOf(ctx, wo, issuing, (l) => String(l.no));
+                const changed = changedAccounts(lines.map((l) => ({ key: String(l.no), expenseGlCode: str(l.expenseGlCode) })), now.lines);
+                if (changed.length) throw new HttpError(409, `The GL account changed since the posting was confirmed (${changed.slice(0, 3).join('; ')}). The planner must re-confirm the voucher posting before stores issue it.`);
+                if (now.costCenter.id !== str((d.posting as Obj).costCenterId)) throw new HttpError(409, 'The work order cost center changed since the posting was confirmed. The planner must re-confirm the voucher posting.');
+            }
             let seq = Number(d.issueSeq) || 0;
             const issues = objs(d.issues);
             const at = nowIso();
@@ -336,7 +424,8 @@ export const storesIssueVoucherRoutes = {
                     const same = gi && objs(gi.data.lines).length === materials.size && objs(gi.data.lines).every((x) => Math.abs((materials.get(str(x.materialId)) ?? -1) - (Number(x.qty) || 0)) < 1e-9);
                     if (!same) throw new HttpError(409, `An earlier attempt already posted ${posted.id} for this voucher with different quantities. Reload the voucher and issue the remainder.`);
                 }
-                issues.push({ goodsIssueId: posted.id, journalId: posted.journalId, taskId, at, by: ctx.uid, byName: nameOf(ctx.me), lines: [...materials].map(([materialId, qty]) => ({ materialId, qty })) });
+                const gi = await getDoc(`organizations/${ctx.orgId}/goods_issues/${posted.id}`);
+                issues.push({ goodsIssueId: posted.id, journalId: posted.journalId, taskId, at, by: ctx.uid, byName: nameOf(ctx.me), amount: Number(gi?.data.total) || 0, lines: [...materials].map(([materialId, qty]) => ({ materialId, qty })) });
             }
             for (const g of given) {
                 const l = lines.find((x) => Number(x.no) === g.no)!;
@@ -350,7 +439,7 @@ export const storesIssueVoucherRoutes = {
                 history: historyOf(d, ctx, done ? 'Issued in full' : 'Issued in part', issues.slice(-groups.size).map((x) => str(x.goodsIssueId)).join(', ')),
             }, { updateTime: doc.updateTime });
             if (!ok) throw new HttpError(409, 'The voucher changed while it was being issued. Reload it: the goods issues already posted are kept and will not be repeated.');
-            await record(ctx, 'org.mnt.siv.issue', id, `${status === 'issued' ? 'Issued in full' : 'Issued in part'}: ${issues.slice(-groups.size).map((x) => str(x.goodsIssueId)).join(', ')} to ${str(d.receivedByName)}`.slice(0, 400));
+            await record(ctx, 'org.mnt.siv.issue', id, `${status === 'issued' ? 'Issued in full' : 'Issued in part'}: ${issues.slice(-groups.size).map((x) => `${str(x.goodsIssueId)}${str(x.journalId) ? ' journal ' + str(x.journalId) : ''}`).join(', ')} to ${str(d.receivedByName)}`.slice(0, 400));
             return { ok: true, status, goodsIssues: issues.slice(-groups.size).map((x) => str(x.goodsIssueId)) };
         }))),
     ],

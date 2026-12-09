@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FileText, PackageCheck, Printer } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -15,13 +15,15 @@ import { ConfirmBox, StepSection } from './materialCreateUi';
  * every quantity, right and status; this screen only offers what it is told is allowed.
  */
 
-export interface VoucherLine { no: number; taskId: string; taskName: string; materialId: string; materialNumber: string; materialName: string; uom: string; qty: number; issuedQty: number }
+export interface VoucherLine { no: number; taskId: string; taskName: string; materialId: string; materialNumber: string; materialName: string; uom: string; qty: number; issuedQty: number; expenseGlCode?: string; expenseGlName?: string; unitCost?: number; value?: number }
+export interface Posting { finance: string; currency: string; costCenterId: string; costCenterCode: string; costCenterName: string; total: number; confirmedAt: string; confirmedByName: string }
+interface Preview { finance: string; currency: string; costCenter: { id: string; code: string; name: string; open: boolean }; lines: Array<{ key: string; qty: number; unitCost: number; value: number; expenseGlCode: string; expenseGlName: string }>; total: number; problems: string[] }
 export interface Voucher {
     id: string; number: string; status: string; statusLabel: string; workOrderId: string; workOrderTitle: string;
     warehouseId: string; warehouseCode: string; warehouseName: string; requiredDate: string; requestedByName: string;
     receivedBy: string; receivedByName: string; note: string; createdAt: string; updatedAt: string; version: number;
-    items: number; outstanding: number; lines: VoucherLine[];
-    issues: Array<{ goodsIssueId: string; journalId: string; taskId: string; at: string; byName: string }>;
+    items: number; outstanding: number; lines: VoucherLine[]; posting?: Posting | null;
+    issues: Array<{ goodsIssueId: string; journalId: string; taskId: string; at: string; byName: string; amount?: number }>;
     history: Array<{ at: string; byName: string; action: string; note: string }>;
     can?: { issue: boolean; cancel: boolean; close: boolean };
     canIssue?: boolean;
@@ -32,6 +34,29 @@ const API = '/api/org/mnt/siv';
 const tone = (s: string): 'brand' | 'muted' | 'danger' | 'warn' => (s === 'issued' ? 'brand' : s === 'partial' ? 'warn' : s === 'cancelled' ? 'danger' : 'muted');
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const today = () => new Date().toISOString().slice(0, 10);
+const money = (c: string, n: number) => `${c} ${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`.trim();
+
+/** The posting to confirm: cost center, GL account per line and amount at moving average (recomputed by the server). */
+function PostingReview({ preview, names, loading, confirmed, onConfirm }: { preview: Preview | null; names: Record<string, string>; loading: boolean; confirmed: boolean; onConfirm: (v: boolean) => void }) {
+    if (loading && !preview) return <Spinner />;
+    if (!preview) return null;
+    const live = preview.finance === 'live';
+    return (
+        <div className='space-y-2 rounded-xl border border-line bg-page p-3' aria-label='Posting to confirm'>
+            <p className='text-sm font-semibold'>Posting to confirm</p>
+            <dl className='grid gap-1 text-sm sm:grid-cols-2'>
+                <div><dt className='text-xs text-muted'>Cost center</dt><dd className='text-ink'>{preview.costCenter.code} {preview.costCenter.name}{live && !preview.costCenter.open ? ' · not open' : ''}</dd></div>
+                <div><dt className='text-xs text-muted'>Amount</dt><dd className='font-semibold text-ink'>{live ? money(preview.currency, preview.total) : 'Finance not live: no journal will post'}</dd></div>
+            </dl>
+            {live && <ul className='space-y-1 text-xs'>
+                {preview.lines.map((l) => <li key={l.key} className='flex flex-wrap justify-between gap-2 border-t border-line pt-1'><span className='min-w-0'>{names[l.key] || l.key} · {l.qty} @ {l.unitCost}</span><span className='font-mono'>GL {l.expenseGlCode || '—'} {l.expenseGlName}</span><span className='tabular-nums'>{money(preview.currency, l.value)}</span></li>)}
+            </ul>}
+            {preview.problems.length > 0 && <Alert tone='warn'>{preview.problems.slice(0, 3).join(' ')}</Alert>}
+            <ConfirmBox checked={confirmed} onChange={onConfirm}>{live ? `Debit maintenance consumption on cost center ${preview.costCenter.code}, GL accounts and amount as shown. The journal posts when stores issue.` : `Issue to cost center ${preview.costCenter.code}. Finance is not live, so no journal will post.`}</ConfirmBox>
+        </div>
+    );
+}
+const postingBody = (p: Preview) => ({ costCenterId: p.costCenter.id, total: p.total, lines: p.lines.map((l) => ({ key: l.key, expenseGlCode: l.expenseGlCode })) });
 
 export async function voucherPdf(v: Voucher) {
     await downloadReportPdf({
@@ -72,6 +97,20 @@ export function WorkOrderVouchers({ code }: { code: string }) {
     const [failure, setFailure] = useState('');
     const [done, setDone] = useState('');
     const [openId, setOpenId] = useState('');
+    const [preview, setPreview] = useState<Preview | null>(null), [previewing, setPreviewing] = useState(false), [postingOk, setPostingOk] = useState(false);
+    const pickedKey = JSON.stringify(picked);
+    useEffect(() => {
+        if (!raising) { setPreview(null); return; }
+        const lines = Object.entries(picked).filter(([, q]) => Number(q) > 0).map(([reservationId, q]) => ({ reservationId, qty: Number(q) }));
+        setPostingOk(false);
+        if (!lines.length) { setPreview(null); return; }
+        let live = true;
+        const t = setTimeout(async () => {
+            setPreviewing(true);
+            try { const p = await callBackend<Preview>(`${API}/posting-preview`, { code, lines }); if (live) setPreview(p); } catch (e) { if (live) { setPreview(null); setFailure(msg(e)); } } finally { if (live) setPreviewing(false); }
+        }, 400);
+        return () => { live = false; clearTimeout(t); };
+    }, [raising, pickedKey, code]); // eslint-disable-line react-hooks/exhaustive-deps
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Stores issue vouchers could not be loaded.'}</Alert>;
     if (openId) return <VoucherDetail id={openId} onBack={() => { setOpenId(''); reload(); }} />;
@@ -84,6 +123,7 @@ export function WorkOrderVouchers({ code }: { code: string }) {
         ...(receivedBy ? [] : ['Choose who collects the materials.']),
         ...(requiredDate && requiredDate >= today() ? [] : ['Enter the date needed (today or later).']),
         ...(confirm ? [] : ['Confirm the materials and the person collecting them.']),
+        ...(preview ? (postingOk ? [] : ['Confirm the cost center, GL account and amount.']) : ['Wait for the posting to load.']),
     ];
     const raise = async () => {
         setTried(true);
@@ -91,7 +131,7 @@ export function WorkOrderVouchers({ code }: { code: string }) {
         if (problems.length) return;
         setBusy(true);
         try {
-            const r = await callBackend<{ ids: string[] }>(`${API}/create`, { code, receivedBy, requiredDate, note, confirm: true, lines: chosen.map((a) => ({ reservationId: a.reservationId, qty: Number(picked[a.reservationId]) })) });
+            const r = await callBackend<{ ids: string[] }>(`${API}/create`, { code, receivedBy, requiredDate, note, confirm: true, posting: postingBody(preview!), lines: chosen.map((a) => ({ reservationId: a.reservationId, qty: Number(picked[a.reservationId]) })) });
             setDone(`${r.ids.join(', ')} raised. Stores will issue the materials against ${r.ids.length === 1 ? 'it' : 'them'}.`);
             setRaising(false); setPicked({}); setConfirm(false); setTried(false); setNote('');
             reload();
@@ -138,6 +178,7 @@ export function WorkOrderVouchers({ code }: { code: string }) {
                         </div>
                         <Field id='siv-note' label='Note for stores (optional)' maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
                         <ConfirmBox checked={confirm} onChange={setConfirm}>The materials, quantities and the person collecting them are correct. Stores cannot issue to the person who issues.</ConfirmBox>
+                        <PostingReview preview={preview} loading={previewing} confirmed={postingOk} onConfirm={setPostingOk} names={Object.fromEntries(data.available.map((a) => [a.reservationId, `${a.materialNumber} ${a.materialName}`]))} />
                         {tried && problems.length > 0 && <Alert tone='warn'>{problems[0]}</Alert>}
                         {failure && <Alert tone='error'>{failure}</Alert>}
                         <div className='flex gap-2'>
@@ -174,9 +215,16 @@ export function VoucherDetail({ id, onBack, stores = false }: { id: string; onBa
     const [busy, setBusy] = useState(false);
     const [failure, setFailure] = useState('');
     const [done, setDone] = useState('');
+    const [recheck, setRecheck] = useState<Preview | null>(null), [recheckOk, setRecheckOk] = useState(false);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Voucher not found.'}</Alert>;
     const v = data;
+    const startRecheck = async () => { setFailure(''); setRecheckOk(false); try { setRecheck(await callBackend<Preview>(`${API}/reconfirm-preview`, { id })); } catch (e) { setFailure(msg(e)); } };
+    const reconfirm = async () => {
+        if (!recheck || !recheckOk) return;
+        setBusy(true); setFailure('');
+        try { await callBackend(`${API}/reconfirm`, { id, expectedVersion: v.version, posting: postingBody(recheck) }); setDone('Posting re-confirmed.'); setRecheck(null); reload(); } catch (e) { setFailure(msg(e)); } finally { setBusy(false); }
+    };
     const left = (l: VoucherLine) => Math.max(0, Math.round((l.qty - l.issuedQty) * 10000) / 10000);
     const value = (l: VoucherLine) => qty[l.no] ?? String(left(l));
     const given = v.lines.filter((l) => left(l) > 0).map((l) => ({ l, q: Number(value(l)) })).filter((x) => x.q > 0);
@@ -231,12 +279,24 @@ export function VoucherDetail({ id, onBack, stores = false }: { id: string; onBa
                     <div key={k} className='min-w-0'><dt className='text-xs text-muted'>{k}</dt><dd className='break-words text-ink'>{x}</dd></div>
                 ))}
             </dl>
+            {v.posting && (
+                <StepSection title='Posting' hint={v.posting.finance === 'live' ? 'Confirmed when the voucher was raised. The journal posts at issue; stores re-check the GL accounts first.' : 'Finance not live: issues do not post a journal.'}>
+                    <dl className='grid gap-2 text-sm sm:grid-cols-3'>
+                        <div><dt className='text-xs text-muted'>Cost center</dt><dd>{v.posting.costCenterCode} {v.posting.costCenterName}</dd></div>
+                        <div><dt className='text-xs text-muted'>Confirmed amount</dt><dd className='font-semibold'>{v.posting.finance === 'live' ? money(v.posting.currency, v.posting.total) : '—'}</dd></div>
+                        <div><dt className='text-xs text-muted'>Confirmed by</dt><dd>{v.posting.confirmedByName} · {fmtDate(v.posting.confirmedAt)}</dd></div>
+                        {v.issues.length > 0 && <div><dt className='text-xs text-muted'>Posted so far</dt><dd className='font-semibold'>{money(v.posting.currency, v.issues.reduce((n, i) => n + (i.amount || 0), 0))}</dd></div>}
+                    </dl>
+                    {!stores && ['open', 'partial'].includes(v.status) && !recheck && <Button variant='secondary' onClick={() => void startRecheck()}>Re-confirm posting</Button>}
+                    {recheck && <div className='mt-2 space-y-2'><PostingReview preview={recheck} loading={false} confirmed={recheckOk} onConfirm={setRecheckOk} names={Object.fromEntries(v.lines.map((l) => [String(l.no), `${l.materialNumber} ${l.materialName}`]))} /><div className='flex gap-2'><Button busy={busy} disabled={!recheckOk} onClick={() => void reconfirm()}>Save confirmation</Button><Button variant='secondary' onClick={() => setRecheck(null)}>Cancel</Button></div></div>}
+                </StepSection>
+            )}
             <StepSection title='Materials' hint={v.can?.issue ? 'Enter what you physically hand over now. The rest stays open on the voucher.' : undefined}>
                 <div className='space-y-2'>
                     {v.lines.map((l) => (
                         <div key={l.no} className='rounded-xl border border-line bg-page p-3'>
                             <p className='text-sm text-ink'><span className='mr-1 font-mono text-xs text-brand'>{l.no}</span><span className='font-mono text-xs'>{l.materialNumber}</span> {l.materialName}</p>
-                            <p className='text-xs text-muted'>{l.taskName} · requested {l.qty} · issued {l.issuedQty} {l.uom}</p>
+                            <p className='text-xs text-muted'>{l.taskName} · requested {l.qty} · issued {l.issuedQty} {l.uom}{l.expenseGlCode ? ` · GL ${l.expenseGlCode}${l.expenseGlName ? ' ' + l.expenseGlName : ''}` : ''}{v.posting?.finance === 'live' && l.value ? ` · ${money(v.posting.currency, l.value)}` : ''}</p>
                             {v.can?.issue && left(l) > 0 && (
                                 <div className='mt-2 max-w-[12rem]'>
                                     <Field id={`siv-issue-${l.no}`} label={`Issue now (${l.uom})`} type='number' inputMode='decimal' min='0' step='any' value={value(l)} error={tried && bad.includes(l) ? `0 to ${left(l)}` : ''} onChange={(e) => setQty((q) => ({ ...q, [l.no]: e.target.value }))} />
@@ -267,7 +327,7 @@ export function VoucherDetail({ id, onBack, stores = false }: { id: string; onBa
             {v.issues.length > 0 && (
                 <StepSection title='Goods issues posted'>
                     <ul className='space-y-1 text-sm'>
-                        {v.issues.map((i) => <li key={i.goodsIssueId} className='flex flex-wrap items-center gap-2'><FileText className='h-4 w-4 text-muted' /><span className='font-mono'>{i.goodsIssueId}</span><span className='text-xs text-muted'>{i.journalId ? `journal ${i.journalId}` : 'not posted (finance not live)'} · {fmtDate(i.at)} · {i.byName}</span></li>)}
+                        {v.issues.map((i) => <li key={i.goodsIssueId} className='flex flex-wrap items-center gap-2'><FileText className='h-4 w-4 text-muted' /><span className='font-mono'>{i.goodsIssueId}</span><span className='text-xs text-muted'>{i.journalId ? `journal ${i.journalId}${i.amount ? ' · ' + money(v.posting?.currency || '', i.amount) : ''}` : 'not posted (finance not live)'} · {fmtDate(i.at)} · {i.byName}</span></li>)}
                     </ul>
                 </StepSection>
             )}

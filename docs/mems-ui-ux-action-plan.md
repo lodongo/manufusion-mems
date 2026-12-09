@@ -252,3 +252,35 @@ Scope: Maintenance windows list, window Gantt saving and task execution steps.
 - **Gantt saves directly:** start edits (saved together a moment after the last nudge), task re-sequencing, plan settings and **Optimize** (goal set in plan settings: shortest finish or resolve clashes) save straight through the governed `window_reschedule` with no reason dialog. The server records the Gantt action as the audit reason (`GANTT_SOURCES`), and scheduling authority, PM intervals, people, capacity and safety are still re-checked. The banner offers **Undo** of the last save.
 - **Personal step checks:** each task step is ticked complete by a member of the execution team with the minutes it took (`task_step_check`; in progress only; time bounded by the time since the task started; only the person who ticked can change it; audited `task.step_checked` / `task.step_unchecked`). Every step must be checked before End task / Physical work complete and before completion. A PM task may end with open steps only by confirming it stopped before completion, which then allows only the *stopped before completion* outcome. Paper executions keep the controlled paper record. The Gantt drill-down shows who did each step and the actual minutes.
 - Tests: [Gantt, closure, timing and steps](../tests/independent/maintenance-gantt-closure-timing.test.mjs), [window workspace](../tests/independent/maintenance-window-workspace.test.mjs) and the end-to-end maintenance scenario (step checks before completion, bounds, ownership, idempotency, audit).
+
+## 23. Corrective maintenance path end to end — 2026-12-09
+
+Scope: work orders other than PM schedules (breakdown, corrective, requested work). No PM behaviour changes.
+
+- **Maintenance path** ([MntWoPath](../src/org/MntWoPath.tsx), [maintenancePath](../src/shared/maintenancePath.ts), [gatherer](../backend/maintenancePath.ts)), at the top of the work order. The path has 12 distinct stages:
+  1. work request
+  2. work order
+  3. assessment
+  4. cost approval (CoA)
+  5. planning and readiness
+  6. maintenance window
+  7. spares issue
+  8. execution
+  9. feedback and reconciliation
+  10. safety sign-off
+  11. technical closure
+  12. financial settlement
+
+  Each stage shows its state (done, current, blocked, warning, pending, skipped), who acted and when. A next-step card names the owner and the action.
+- **Alignment panel:** procurement (requirements and purchase orders awaiting delivery), safety (risk review, permits, hazards, open incidents), the asset (equipment, asset tag, criticality), and people (allocated people and anyone on approved leave during the window).
+- **Plan confirmed → window:** confirming readiness opens the windows page in "Schedule WO…" mode. From there you either attach the order to an open future window of its equipment, with an automatic reason, or create a new window prefilled from the planned date and task hours. The governed window save re-checks people, leave and working hours, overlap, capacity and safety, then returns to the work order.
+- **Stores issue voucher with posting confirmation:** raising a voucher shows the work order cost center, the expense GL account of each line and the amount at moving average. These come from the same account determination as the goods issue (`goodsIssuePostingPreview`). The planner confirms them, and the server refuses a confirmation that no longer matches (`postingDifferences`).
+  - **At issue:** stores re-check the GL accounts and cost center. If finance changed them, the planner re-confirms first (`/siv/reconfirm`).
+  - **Journal:** the goods issue journal (GI_WO) posts immediately at issue. The voucher shows the posted amounts and journals.
+- **Financial settlement at closure:** technical closure, or safety closure when no technical approval is required, and early closure journal the internal labour (`MNT_LABOUR`: debit MAINT_LABOUR, credit MAINT_LABOUR_APPLIED on the work order cost center; actual hours × approved costing rate; one journal per work order).
+  - Materials (GI_WO) and services (SVC_ACCEPT) are already journalled when issued or accepted.
+  - Closure never waits for finance: when labour cannot post (finance not live, accounts not mapped, rate currency), the reason is recorded on the work order and shown as a warning for Finance.
+- Tests: [corrective path](../tests/independent/maintenance-corrective-path.test.mjs); the end-to-end maintenance scenario covers:
+  - voucher posting confirmation and its refusals
+  - the settlement record after closure
+  - the 12-stage path on the closed order
