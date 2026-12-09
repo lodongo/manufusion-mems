@@ -76,6 +76,48 @@ assert.equal(financeTestOverride(financeCtx),false);
 assert.match(cannotDecide(financeCtx,financeRequest,units,scope),/submitted/);
 process.env.MEMS_ENVIRONMENT='development';
 
+// ----- Safety bypass of WO assessment and planning: super admin + test mode only, typed, timed, audited -----
+{
+    const { maintenanceSafetyBypassRoutes: sb, safetyBypassActive, relaxSafety, SAFETY_BYPASS_PHRASE } = await import('../../backend/maintenanceSafetyBypass.ts');
+    const setRoute = sb['POST /api/org/mnt/safety-bypass/set'][0], statusRoute = sb['POST /api/org/mnt/safety-bypass/status'][0];
+    const as = (testMode, body = {}, extra = {}) => ({ ...admin(testMode), ...extra, body });
+    const on = { enabled: true, hours: 24, reason: 'Exercise assessment without safety data', phrase: SAFETY_BYPASS_PHRASE, expectedVersion: 0 };
+    assert.equal(await safetyBypassActive(admin(true)), false, 'off until switched on');
+    await assert.rejects(() => setRoute(as(true, on, { role: 'org_admin' })), /super admin/);
+    await assert.rejects(() => setRoute(as(false, on)), /test mode/i, 'never outside test mode');
+    await assert.rejects(() => setRoute(as(true, { ...on, phrase: 'bypass' })), /Type BYPASS SAFETY/);
+    await assert.rejects(() => setRoute(as(true, { ...on, hours: 25 })), /1 to 24 hours/);
+    await assert.rejects(() => setRoute(as(true, { ...on, hours: 1.5 })), /1 to 24 hours/);
+    await assert.rejects(() => setRoute(as(true, { ...on, reason: 'short' })), /reason/);
+    await assert.rejects(() => setRoute(as(true, { ...on, expectedVersion: 3 })), /changed/);
+    const enabled = await setRoute(as(true, on));
+    assert.ok(Date.parse(enabled.expiresAt) <= Date.parse(future), 'the bypass never outlasts test mode');
+    assert.equal(snapshot(`organizations/${org}/maintenance_settings/safety_bypass`).data.version, 1);
+    assert.equal(await safetyBypassActive(admin(true)), true);
+    assert.equal(await safetyBypassActive(admin(false)), false, 'super admin outside test mode: gates apply');
+    assert.equal(await safetyBypassActive({ ...admin(true), role: 'org_admin' }), false, 'other users: gates apply');
+    const st = await statusRoute(as(true));
+    assert.equal(st.active, true); assert.equal(st.appliesToMe, true);
+    assert.equal((await statusRoute(as(false, {}, { role: 'org_user' }))).appliesToMe, false);
+    const relaxedCtx = admin(true);
+    assert.equal(relaxSafety(true, relaxedCtx, 'assessment.loto'), true);
+    assert.deepEqual(relaxedCtx.bypassed, ['mnt.safety_bypass.assessment.loto'], 'each relaxed gate is recorded for the test mode audit');
+    assert.equal(relaxSafety(false, admin(true), 'assessment.loto'), false);
+    assert.equal(relaxSafety(true, admin(false), 'assessment.loto'), false, 'no relaxation without ctx.testMode');
+    // Ending test mode ends the bypass at once, whatever the stored expiry.
+    seed(TEST_MODE_DOC, state({ enabled: false })); clearTestModeCache();
+    assert.equal(await safetyBypassActive(admin(true)), false);
+    seed(TEST_MODE_DOC, state()); clearTestModeCache();
+    assert.equal(await safetyBypassActive(admin(true)), true);
+    // Expired: off.
+    seed(`organizations/${org}/maintenance_settings/safety_bypass`, { ...snapshot(`organizations/${org}/maintenance_settings/safety_bypass`).data, expiresAt: past });
+    assert.equal(await safetyBypassActive(admin(true)), false);
+    // Switching off needs only the reason (allowed outside test mode, so it can always be stopped).
+    await setRoute(as(false, { enabled: false, reason: 'Testing finished for today', expectedVersion: 1 }));
+    assert.equal(snapshot(`organizations/${org}/maintenance_settings/safety_bypass`).data.enabled, false);
+    assert.equal(await safetyBypassActive(admin(true)), false);
+}
+
 console.log('test mode scenario passed: fail-closed environment gate, expiry, tenant scope, audited bypass, job-role gates and chart-of-authority identity checks');
 
 

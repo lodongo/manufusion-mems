@@ -4,6 +4,7 @@ import { orgUsers, record } from './org';
 import { materialIn, nextCounter, unitsOf, withLock } from './finCore';
 import { goodsIssuePostingPreview, issueWarehouses, postGoodsIssue, type IssuePostingPreview } from './finOps';
 import { changedAccounts, postingDifferences } from '../src/shared/issuePosting';
+import { checkedSplit, splitCostCenters, workOrderSplit } from './maintenancePostingPlan';
 import { maintenancePath, maintenancePermission } from './maintenanceAccess';
 import { canAt, scopeOf } from './access';
 
@@ -242,6 +243,11 @@ export async function raiseIssueVouchers(ctx: OrgContext, wo: Doc, input: Record
         if (diff.length) throw new HttpError(409, 'Review the posting again: ' + diff.slice(0, 3).join(' '));
     }
     const posted = new Map(preview.lines.map((l) => [l.key, l]));
+    // Cost center split (GL never splits): as confirmed, else the work order's verified planning split, else 100%.
+    const woCc = str(wo.data.costCenterId);
+    const split = await checkedSplit(ctx.orgId, woCc, input.split ?? (await workOrderSplit(ctx.orgId, wo.id)) ?? undefined);
+    const ccNames = new Map((await splitCostCenters(ctx.orgId, woCc)).map((c) => [c.id, c]));
+    const splitRecord = split.map((x) => ({ ccId: x.ccId, pct: x.pct, code: ccNames.get(x.ccId)?.code ?? '', name: ccNames.get(x.ccId)?.name ?? '' }));
     const units = await unitsOf(ctx.orgId);
     const byWarehouse = new Map<string, Obj[]>();
     for (const w of wanted) byWarehouse.set(str(w.warehouseId), [...(byWarehouse.get(str(w.warehouseId)) ?? []), w]);
@@ -256,7 +262,7 @@ export async function raiseIssueVouchers(ctx: OrgContext, wo: Doc, input: Record
             costCenterId: str(wo.data.costCenterId), warehouseId: wh, warehouseCode: unit?.code ?? '', warehouseName: unit?.name ?? '',
             requiredDate, note, requestedBy: ctx.uid, requestedByName: nameOf(ctx.me),
             receivedBy, receivedByName: nameOf(receiver),
-            posting: { ...postingRecord(preview, ctx, system ? 'system' : 'user'), total: Math.round(list.reduce((n, l) => n + (posted.get(str(l.reservationId))?.value ?? 0), 0) * 100) / 100 },
+            posting: { ...postingRecord(preview, ctx, system ? 'system' : 'user'), split: splitRecord, total: Math.round(list.reduce((n, l) => n + (posted.get(str(l.reservationId))?.value ?? 0), 0) * 100) / 100 },
             lines: list.map((l, i) => ({ ...(() => { const p = posted.get(str(l.reservationId)); return { expenseGlCode: p?.expenseGlCode ?? '', expenseGlName: p?.expenseGlName ?? '', unitCost: p?.unitCost ?? 0, value: p?.value ?? 0 }; })(), no: (i + 1) * 10, reservationId: str(l.reservationId), taskId: str(l.taskId), taskName: str(l.taskName), spareId: str(l.spareId), materialId: str(l.materialId), materialNumber: str(l.materialNumber), materialName: str(l.materialName), uom: str(l.uom), qty: Number(l.qty), issuedQty: 0 })),
             issues: [], issueSeq: 0, createdAt: at, updatedAt: at, version: 1,
             history: historyOf(undefined, ctx, 'Raised', note),
@@ -306,7 +312,8 @@ export const storesIssueVoucherRoutes = {
             if (!await canRaise(ctx, wo)) throw new HttpError(403, 'MNT.WO.plan or MNT.WO.execute is required at this location.');
             const rows = await available(ctx, wo), picked = objs(ctx.body.lines).slice(0, 60);
             const lines = picked.map((p) => { const r = rows.find((x) => str(x.reservationId) === str(p.reservationId)); return r ? { ...r, qty: Number(p.qty) > 0 ? round4(Number(p.qty)) : Number(r.qty) } : null; }).filter((x) => x !== null) as Obj[];
-            return previewOf(ctx, wo, lines, (l) => str(l.reservationId));
+            const woCc = str(wo.data.costCenterId);
+            return { ...(await previewOf(ctx, wo, lines, (l) => str(l.reservationId))), split: (await workOrderSplit(ctx.orgId, wo.id)) ?? [{ ccId: woCc, pct: 100 }], costCenters: await splitCostCenters(ctx.orgId, woCc) };
         }),
     ],
 
@@ -329,7 +336,7 @@ export const storesIssueVoucherRoutes = {
             const by = new Map(preview.lines.map((l) => [l.key, l]));
             const at = nowIso();
             const ok = await writeDoc(`${col(ctx.orgId)}/${id}`, {
-                ...doc.data, posting: postingRecord(preview, ctx, 'user'), updatedAt: at, version: (Number(doc.data.version) || 0) + 1,
+                ...doc.data, posting: { ...postingRecord(preview, ctx, 'user'), split: objs(((doc.data.posting && typeof doc.data.posting === 'object') ? (doc.data.posting as Obj) : {}).split) }, updatedAt: at, version: (Number(doc.data.version) || 0) + 1,
                 lines: objs(doc.data.lines).map((l) => { const p = by.get(String(l.no)); return p ? { ...l, expenseGlCode: p.expenseGlCode, expenseGlName: p.expenseGlName, unitCost: p.unitCost, value: p.value } : l; }),
                 history: historyOf(doc.data, ctx, 'Posting re-confirmed', `${preview.costCenter.code} · ${preview.currency} ${preview.total}`),
             }, { updateTime: doc.updateTime });
@@ -413,7 +420,9 @@ export const storesIssueVoucherRoutes = {
             const at = nowIso();
             for (const [taskId, materials] of groups) {
                 seq += 1;
+                const confirmedSplit = objs(((d.posting && typeof d.posting === 'object') ? (d.posting as Obj) : {}).split).map((x) => ({ ccId: str(x.ccId), pct: Number(x.pct) }));
                 const posted = await postGoodsIssue(ctx, {
+                    ...(confirmedSplit.length > 1 ? { ccSplit: confirmedSplit } : {}),
                     warehouseId: str(d.warehouseId), workOrderId: str(d.workOrderId), taskId,
                     receivedBy: str(d.receivedBy), ref: `${id}-${seq}`, note: note || `Stores issue voucher ${id}`,
                     lines: [...materials].map(([materialId, qty]) => ({ materialId, qty })), acknowledge: true,

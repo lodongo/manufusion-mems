@@ -455,7 +455,8 @@ for (const t of tasks) await op('planner', 'reserve', { code: wo, taskId: t.id, 
 await op('planner', 'reserve', { code: wo, taskId: 'bearings', resourceId: 'bearing' });
 assert.equal((await physicalOf(org, 'WAREHOUSE', 'BEARING')).available, 8, 'Repeated reservation must not double allocate');
 assert.equal((await physicalOf(org, 'WAREHOUSE', 'SENSOR')).available, 0);
-const req = await op('planner', 'procure', { code: wo, taskId: 'sensors', resourceId: 'sensor', dateRequired: date, glCode: '610000' });
+await assert.rejects(() => op('planner', 'procure', { code: wo, taskId: 'sensors', resourceId: 'sensor', dateRequired: date, glCode: '610000' }), /Verify the cost center and GL account/);
+const req = await op('planner', 'procure', { code: wo, taskId: 'sensors', resourceId: 'sensor', dateRequired: date, glCode: '610000', postingVerified: true });
 assert.equal(snapshot(r + '/procurement_requirements/' + req.requirementId).data.status, 'pending_approval');
 assert.equal(snapshot(r + '/procurement_requirements/' + req.requirementId).data.lines[0].quantity, 2);
 // The existing procurement process supplies the shortage; posted receipt is read from the same stock journal.
@@ -470,12 +471,12 @@ seed(r + '/material_journal/RECEIPT_SENSOR', {
 });
 await op('planner', 'reserve', { code: wo, taskId: 'sensors', resourceId: 'sensor' });
 await assert.rejects(
-    () => op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'rewind', dateRequired: date, glCode: '610000' }),
+    () => op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'rewind', dateRequired: date, glCode: '610000', postingVerified: true }),
     /supplier category/,
     'A service requirement needs confirmed supplier sourcing',
 );
 await op('planner', 'service_sourcing', { code: wo, taskId: 'gearbox', resourceId: 'rewind', supplierCategory: 'VCL-007', preferredVendorId: 'VND000001' });
-const svc = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'rewind', dateRequired: date, glCode: '610000' });
+const svc = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'rewind', dateRequired: date, glCode: '610000', postingVerified: true });
 seed(r + '/procurement_orders/PO00000001-V1', {
     number: 'PO00000001-V1',
     status: 'open',
@@ -519,6 +520,16 @@ await assert.rejects(
 );
 await route(maintenancePlanningRoutes, '/api/org/mnt/cost/decide', 'manager', { id: costReq.requestId, decision: 'approve', acknowledge: true, reason: 'Within the plan.' });
 assert.equal(snapshot(r + '/work_orders/' + wo).data.costApproval.status, 'approved');
+// Posting (cost center split and GL accounts) is verified before readiness can be confirmed.
+await assert.rejects(() => op('planner', 'confirm_readiness', { code: wo }), /Posting verified/);
+const postingView = (await op('planner', 'read', { code: wo })).postingPlanView;
+assert.ok(postingView && postingView.costCenter.id, 'The planning read model carries the posting plan');
+const sparesGl = postingView.spares.map((x) => ({ key: x.key, glCode: x.glCode }));
+await assert.rejects(() => op('planner', 'verify_posting', { code: wo, split: [{ ccId: postingView.costCenter.id, pct: '100' }], spares: sparesGl }), /verified/);
+await assert.rejects(() => op('planner', 'verify_posting', { code: wo, verified: true, split: [{ ccId: postingView.costCenter.id, pct: '99.999999' }], spares: sparesGl }), /5 decimal|100%/);
+await assert.rejects(() => op('planner', 'verify_posting', { code: wo, verified: true, split: [{ ccId: postingView.costCenter.id, pct: '60' }], spares: sparesGl }), /100%/);
+await op('planner', 'verify_posting', { code: wo, verified: true, split: [{ ccId: postingView.costCenter.id, pct: '100' }], spares: sparesGl });
+assert.ok(snapshot(r + '/work_orders/' + wo).data.postingPlan.verifiedAt);
 await op('planner', 'confirm_readiness', { code: wo });
 assert.equal(snapshot(r + '/work_orders/' + wo).data.status, 'released');
 await assert.rejects(() => op('planner', 'save_window', { equipmentId: 'OTHER_LINE', date, startTime: '08:00', durationHours: 8, workOrderIds: [wo] }), /other equipment/);
@@ -603,11 +614,16 @@ for (const [index, t] of tasks.entries()) {
         await assert.rejects(() => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], confirm: true, lines: [{ reservationId: line.reservationId, qty: line.qty }] }), /Confirm the cost center, GL account and amount/);
         await assert.rejects(() => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], confirm: true, posting: { ...posting, costCenterId: 'OTHER_CC' }, lines: [{ reservationId: line.reservationId, qty: line.qty }] }), /The cost center is now/);
         await assert.rejects(() => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], confirm: true, posting: { ...posting, total: posting.total + 5 }, lines: [{ reservationId: line.reservationId, qty: line.qty }] }), /The amount is now/);
-        const made = await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', {
-            code: wo, requiredDate: date, receivedBy: people.tech[0], note: 'Bearing task spares', confirm: true, posting,
-            lines: [{ reservationId: line.reservationId, qty: line.qty }],
-        });
+        // The cost center (never the GL account) can be split by percentage, to 5 decimals, summing to exactly 100%.
+        const other = preview.costCenters.find((c) => c.id !== preview.costCenter.id);
+        assert.ok(other, 'another open cost center of the same legal entity is offered for a split');
+        const raise = (split) => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], note: 'Bearing task spares', confirm: true, posting, split, lines: [{ reservationId: line.reservationId, qty: line.qty }] });
+        await assert.rejects(() => raise([{ ccId: preview.costCenter.id, pct: '60.12345' }, { ccId: other.id, pct: '39.87654' }]), /100%/);
+        await assert.rejects(() => raise([{ ccId: preview.costCenter.id, pct: '60.123456' }, { ccId: other.id, pct: '39.876544' }]), /5 decimal/);
+        await assert.rejects(() => raise([{ ccId: preview.costCenter.id, pct: '60' }, { ccId: 'NOT_A_CC', pct: '40' }]), /cost center/i);
+        const made = await raise([{ ccId: preview.costCenter.id, pct: '60.12345' }, { ccId: other.id, pct: '39.87655' }]);
         const raised = snapshot(r + '/stores_issue_vouchers/' + made.ids[0]).data;
+        assert.deepEqual(raised.posting.split.map((x) => [x.ccId, x.pct]), [[preview.costCenter.id, 60.12345], [other.id, 39.87655]]);
         assert.equal(raised.posting.costCenterId, posting.costCenterId);assert.equal(raised.posting.confirmedBy, people.planner[0]);assert.equal(raised.posting.total, preview.total);
         assert.equal(made.ids.length, 1);
         assert.match(made.ids[0], /^SIV\d{8}$/);
@@ -638,6 +654,7 @@ for (const [index, t] of tasks.entries()) {
         issue = { id: issued.goodsIssues[0] };
         const gi = snapshot(r + '/goods_issues/' + issue.id);
         assert.equal(gi.data.ref, voucher.id + '-1');
+        assert.equal(gi.data.ccSplit?.length, 2, 'the goods issue records the confirmed cost center split');
         assert.equal(gi.data.receivedBy, people.tech[0]);
     } else {
         issue = await route(finOpsRoutes, '/api/org/inv/issue/post', 'stores', {
@@ -908,6 +925,8 @@ async function makeReady(code, approver = 'manager') {
     await op('planner', 'review_risk', { code, note: 'Assessment hazards and controls reviewed for every task.' });
     const c = await op('planner', 'submit_cost', { code, allowance: 100, reason: 'Estimated cost of the planned work.', justification: 'Needed now; the period budget is being set by finance.' });
     await route(maintenancePlanningRoutes, '/api/org/mnt/cost/decide', approver, { id: c.requestId, decision: 'approve', acknowledge: true });
+    const pv = (await op('planner', 'read', { code })).postingPlanView;
+    if (pv) await op('planner', 'verify_posting', { code, verified: true, split: [{ ccId: pv.costCenter.id, pct: '100' }], spares: pv.spares.map((x) => ({ key: x.key, glCode: x.glCode })) });
     await op('planner', 'confirm_readiness', { code });
 }
 const candidateTask = task('coupling', 'Replace coupling', 'GEARBOX', [
@@ -971,7 +990,7 @@ const descriptionQueue = await op('planner', 'candidate', {
 });
 assert.equal(snapshot(r + '/material_creation_candidates/' + descriptionQueue.candidateId).data.status, 'needs_specification');
 await assert.rejects(
-    () => op('planner', 'procure', { code: direct, taskId: 'coupling', resourceId: 'coupling_part', dateRequired: date, glCode: '610000' }),
+    () => op('planner', 'procure', { code: direct, taskId: 'coupling', resourceId: 'coupling_part', dateRequired: date, glCode: '610000', postingVerified: true }),
     /approval/,
 );
 await route(procurementRoutes, '/api/org/procurement/materials/update', 'planner', {
@@ -1026,6 +1045,7 @@ const candidateReq = await op('planner', 'procure', {
     resourceId: 'coupling_part',
     dateRequired: date,
     glCode: '610000',
+    postingVerified: true,
 });
 const duplicateReq = await op('planner', 'procure', {
     code: direct,
@@ -1033,6 +1053,7 @@ const duplicateReq = await op('planner', 'procure', {
     resourceId: 'coupling_part',
     dateRequired: date,
     glCode: '610000',
+    postingVerified: true,
 });
 assert.equal(candidateReq.requirementId, duplicateReq.requirementId);
 seed(r + '/material_journal/SPECIAL_RECEIPT', {

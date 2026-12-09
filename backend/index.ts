@@ -131,6 +131,7 @@ import { roleDocRoutes } from './roleDocs';
 import { documentationRoutes } from './securityDocumentation';
 import { testModeRoutes, testModeSession } from './testMode';
 import { storesIssueVoucherRoutes } from './storesIssueVouchers';
+import { maintenanceSafetyBypassRoutes } from './maintenanceSafetyBypass';
 import { levelRoleRoutes } from './levelRoleRoutes';
 import { hrEmployeeAdminRoutes } from './hrEmployeeAdmin';
 import { workflowTraceRoutes } from './workflowTrace';
@@ -1708,6 +1709,7 @@ export const handler = router(recordWiredRoutes({
     ...documentationRoutes,
     ...testModeRoutes,
     ...storesIssueVoucherRoutes,
+    ...maintenanceSafetyBypassRoutes,
     ...levelRoleRoutes,
     ...hrEmployeeAdminRoutes,
     ...workflowTraceRoutes,

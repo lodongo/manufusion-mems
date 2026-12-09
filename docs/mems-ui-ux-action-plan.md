@@ -284,3 +284,18 @@ Scope: work orders other than PM schedules (breakdown, corrective, requested wor
   - voucher posting confirmation and its refusals
   - the settlement record after closure
   - the 12-stage path on the closed order
+
+## 24. Test-mode safety bypass, posting verification with cost center split, and PO responsibility notice — 2026-12-09
+
+- Safety bypass (Maintenance setup → Safety bypass, TEST MODE ONLY):
+  - Only the organization super admin, only while MEMS test mode is in force (development environment); typed phrase `BYPASS SAFETY`, reason, 1–24 hours, never longer than test mode; switching off is always allowed.
+  - Relaxes, for that super admin's own requests only, the safety gates of work order assessment (machine status, energy sources, permits, LOTO, live work, incomplete equipment safety, intolerable residual risk) and planning (risk review readiness, every-task risk).
+  - Execution, isolation, window safety prerequisites and safety sign-off are never relaxed. Enable/disable is audited; each relaxed gate is recorded in the test mode audit; a red banner shows on work orders while it is on.
+- Posting plan of corrective work orders (planning, before readiness):
+  - The planner verifies the work order cost center and the GL account of each spare; the cost center (never the GL account) can be split by percentage, to 5 decimals, adding up to exactly 100%, across open cost centers of the same legal entity.
+  - New readiness item "Posting verified"; changing the assessment makes it stale.
+  - Goods issue splits the expense debit to the cent (largest remainder); the inventory credit is not split. Service acceptance uses the same split unless strict budget control applies. Stores issue vouchers show and can adjust the split.
+- Mandatory cost center / GL verification:
+  - Maintenance purchase requirements (procure, secure spare, external procurement), purchase requirement submission, order creation from a requisition (new and consolidate) and order confirmation. The server re-checks each line as it stands now and records who verified it.
+- PO approval: a versioned notice of responsibility (Chart of Authority, personal accountability, permanent record, disciplinary consequences) must be accepted; the acceptance is stored with the approval step.
+- Tests: [posting and safety bypass](../tests/independent/maintenance-posting-safety-bypass.test.mjs); the maintenance scenario covers verify_posting, the split on the stores issue voucher and goods issue, and the refusals; the test mode scenario covers the bypass gates.

@@ -16,6 +16,8 @@ import { restoredTableTab } from '../lib/tableTabs';
 import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
+import { RESPONSIBILITY_ACKNOWLEDGEMENT, RESPONSIBILITY_VERSION, responsibilityNotice } from '../shared/postingVerification';
+import { PostingCheck, VERIFY_ACK, poKey, postingOf, rqKey } from './PostingCheck';
 
 // Purchase requisitions (PRQ + 9 digits) and purchase orders (PO + 9 digits).
 //   Requisition: made from a recommended quotation; the person who raised the requirement confirms it (or returns it).
@@ -96,8 +98,11 @@ interface Line {
     warrantyMonths: number;
     dateRequired: string;
     budget: number | null;
+    costCenterId?: string;
+    costCenterCode?: string;
     costCenterName?: string;
     glCode?: string;
+    glName?: string;
     warehouseName?: string;
     categoryName?: string;
     subcategoryName?: string;
@@ -429,10 +434,10 @@ function RequisitionDetail({ id }: { id: string }) {
         }
         confirm.ask(
             fits.length
-                ? { title: 'A matching order exists', message: `${fits.map((f) => f.number).join(', ')} already fit${fits.length === 1 ? 's' : ''} this requisition (see Matching draft orders below). Orders should be consolidated; a separate order needs a reason.`, confirmLabel: 'Create separate order', reason: { label: 'Why a separate order', minLength: 20 } }
-                : { title: 'Create a purchase order', message: `A new draft order will be made from the ${r.items} item(s) of ${r.number}.`, confirmLabel: 'Create order' },
+                ? { title: 'A matching order exists', message: <div className='space-y-2'><p>{`${fits.map((f) => f.number).join(', ')} already fit${fits.length === 1 ? 's' : ''} this requisition (see Matching draft orders below). Orders should be consolidated; a separate order needs a reason.`}</p><PostingCheck lines={r.lines} keyOf={rqKey} /></div>, confirmLabel: 'Create separate order', acknowledge: VERIFY_ACK, reason: { label: 'Why a separate order', minLength: 20 } }
+                : { title: 'Create a purchase order', message: <div className='space-y-2'><p>{`A new draft order will be made from the ${r.items} item(s) of ${r.number}.`}</p><PostingCheck lines={r.lines} keyOf={rqKey} /></div>, confirmLabel: 'Create order', acknowledge: VERIFY_ACK },
             async (reason) => {
-                const out = await callBackend<{ id: string }>(`${API}/orders/create`, { requisitionId: id, mode: 'new', separateReason: reason });
+                const out = await callBackend<{ id: string }>(`${API}/orders/create`, { requisitionId: id, mode: 'new', separateReason: reason, ...postingOf(r.lines, rqKey) });
                 navigate(`${PO_BASE}/${out.id}`);
             }
         );
@@ -526,7 +531,7 @@ function RequisitionDetail({ id }: { id: string }) {
                     </Button>
                 )}
             </div>
-            {picking && <Consolidate id={id} onDone={(poId) => navigate(`${PO_BASE}/${poId}`)} />}
+            {picking && <Consolidate id={id} lines={r.lines} onDone={(poId) => navigate(`${PO_BASE}/${poId}`)} />}
             {revising && r.can.revise && <ReviseForm r={r} onDone={(m) => { setRevising(false); done(m); }} />}
             <Section title='History'>
                 <HistoryList items={r.history} />
@@ -580,7 +585,7 @@ function ReviseForm({ r, onDone }: { r: RqFull; onDone: (m: string) => void }) {
 }
 
 // Draft orders this requisition can join: same vendor, currency, payment terms, buyer group and categories.
-function Consolidate({ id, onDone }: { id: string; onDone: (poId: string) => void }) {
+function Consolidate({ id, lines, onDone }: { id: string; lines: Line[]; onDone: (poId: string) => void }) {
     const { data, error, loading } = useLoad(() => callBackend<{ items: Array<{ id: string; number: string; lines: number; total: number; currency: string; createdByName: string; status: string }> }>(`${API}/requisitions/targets`, { id }), [id]);
     const confirm = useConfirm();
     if (loading && !data) return <Spinner />;
@@ -593,8 +598,8 @@ function Consolidate({ id, onDone }: { id: string; onDone: (poId: string) => voi
                     key={p.id}
                     type='button'
                     onClick={() =>
-                        confirm.ask({ title: `Add to ${p.number}`, message: `The items of this requisition become lines of ${p.number} (${p.lines} line(s), ${money(p.total, p.currency)}). The order must be validated again.`, confirmLabel: 'Add to order' }, async () => {
-                            await callBackend(`${API}/orders/create`, { requisitionId: id, mode: 'consolidate', orderId: p.id });
+                        confirm.ask({ title: `Add to ${p.number}`, message: <div className='space-y-2'><p>{`The items of this requisition become lines of ${p.number} (${p.lines} line(s), ${money(p.total, p.currency)}). The order must be validated again.`}</p><PostingCheck lines={lines} keyOf={rqKey} /></div>, confirmLabel: 'Add to order', acknowledge: VERIFY_ACK }, async () => {
+                            await callBackend(`${API}/orders/create`, { requisitionId: id, mode: 'consolidate', orderId: p.id, ...postingOf(lines, rqKey) });
                             onDone(p.id);
                         })
                     }
@@ -1126,17 +1131,30 @@ function OrderDetail({ id }: { id: string }) {
         confirm.ask(
             {
                 title: waitCheck ? `${po.number} could wait to consolidate` : `Confirm ${po.number}`,
-                message: `${waitCheck ? `${waitCheck.detail} ` : ''}${po.validation.warns > 0 ? `${po.validation.warns} warning(s) need your written reason. ` : ''}The order goes to approval: ${po.approval.steps.length ? po.approval.steps.map((s) => s.level).join(' then ') : 'the levels the chart of authority sets for its value'}. You will not be able to change it unless an approver returns it.`,
+                message: <div className='space-y-2'><p>{`${waitCheck ? `${waitCheck.detail} ` : ''}${po.validation.warns > 0 ? `${po.validation.warns} warning(s) need your written reason. ` : ''}The order goes to approval: ${po.approval.steps.length ? po.approval.steps.map((s) => s.level).join(' then ') : 'the levels the chart of authority sets for its value'}. You will not be able to change it unless an approver returns it.`}</p><PostingCheck lines={po.lines} keyOf={poKey} /></div>,
                 confirmLabel: 'Confirm for approval',
-                acknowledge: waitCheck ? 'I have reviewed the lines and the validation results, and release the order now although it could wait to consolidate.' : 'I have reviewed the lines and the validation results.',
+                acknowledge: (waitCheck ? 'I have reviewed the lines and the validation results, and release the order now although it could wait to consolidate.' : 'I have reviewed the lines and the validation results.') + ' ' + VERIFY_ACK,
                 reason: po.validation.warns > 0 ? { label: waitCheck ? 'Why release now instead of consolidating (and the other warnings)' : 'Why the warnings are acceptable', minLength: 20, placeholder: 'Explain each warning you accept' } : undefined,
             },
-            async (reason) => call('confirm', { acknowledge: true, reason }, 'Confirmed and sent for approval.')
+            async (reason) => call('confirm', { acknowledge: true, reason, ...postingOf(po.lines, poKey) }, 'Confirmed and sent for approval.')
         );
     const approve = () =>
         confirm.ask(
-            { title: `Approve ${po.number}`, message: `${money(po.total, po.currency)} (${money(po.baseTotal, po.orgCurrency)}) from ${po.vendorName}, at level ${po.waitingFor}.`, confirmLabel: 'Approve', acknowledge: 'I have reviewed the lines, the validation results and the amount.' },
-            async () => call('approve', { acknowledge: true }, 'Your approval is recorded.')
+            {
+                title: `Approve ${po.number}`,
+                message: (
+                    <div className='space-y-2'>
+                        <p>{`${money(po.total, po.currency)} (${money(po.baseTotal, po.orgCurrency)}) from ${po.vendorName}, at level ${po.waitingFor}.`}</p>
+                        <div role='note' className='rounded-xl border-2 border-amber-500 bg-amber-500/10 p-3 text-sm'>
+                            <p className='font-semibold'>Notice of responsibility</p>
+                            <p>{responsibilityNotice({ amount: money(po.baseTotal, po.orgCurrency), vendor: po.vendorName, level: po.waitingFor, position: po.approval?.steps?.find((s) => s.status === 'pending')?.positionTitle || '' })}</p>
+                        </div>
+                    </div>
+                ),
+                confirmLabel: 'Approve',
+                acknowledge: `I have reviewed the lines, the validation results and the amount. ${RESPONSIBILITY_ACKNOWLEDGEMENT}`,
+            },
+            async () => call('approve', { acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION }, 'Your approval is recorded.')
         );
     const withReason = (title: string, path: string, label: string, message: string, ok: string, danger = false) =>
         confirm.ask({ title, message, confirmLabel: label, tone: danger ? 'danger' : 'primary', reason: { label: 'Reason', minLength: 10, placeholder: 'Say why' } }, async (reason) => call(path, { reason }, ok));

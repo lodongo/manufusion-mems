@@ -47,6 +47,8 @@ import {commit, withLock} from './finCore';
 import {reservationForIssue,verifyMaintenanceStockLedger} from './maintenanceInventory';
 import { resolveAccountRule } from './finAccountRules';
 import {OPENING_STOCK_BATCH_LIMIT,openingStockValue,openingStockBatchWrites} from '../src/shared/openingStockValuation';
+import { normalizeSplit, splitAmount, splitProblems } from '../src/shared/costSplit';
+import { workOrderSplit } from './maintenancePostingPlan';
 import { standardCostContext } from './materialStandardCost';
 import {migrationQuantities,migrationKey,openingEligibility,openingBatch} from './openingBalanceManagement';
 import { mroFinancialContext, originalMroIssueAccounts } from './mroGlDetermination';
@@ -294,7 +296,15 @@ export async function acceptService(ctx: OrgContext, a: { po: Obj; poId: string;
             acceptedBudgetCosts.push({costCenterId:cc,amountMinor:cents(value)});
             const maintenanceSource=await maintenanceServiceProvenance(ctx.orgId,x.l,value);
             if(maintenanceSource)maintenanceServiceLines.push(maintenanceSource);
-            lines.push({ side: 'D', glCode: str(x.l.glCode), ccId: cc, amount: value, docAmount: x.amount, description: `${a.poId} line ${Number(x.l.no)}: ${str(x.l.itemName) || str(x.l.requirement)}`.slice(0, 200) });
+            // Maintenance services follow the work order's verified cost center split (GL unchanged). Budget-controlled
+            // receipts stay on the committed cost center, whose budget the commitment was checked against.
+            const woSplit = maintenanceSource && !a.strictBudget ? await workOrderSplit(ctx.orgId, str(maintenanceSource.workOrderId)) : null;
+            const splitOk = !!woSplit && woSplit.length > 1 && value > 0 && woSplit.every((sh) => leOf(units, sh.ccId)?.id === leId);
+            const desc = `${a.poId} line ${Number(x.l.no)}: ${str(x.l.itemName) || str(x.l.requirement)}`;
+            if (splitOk) {
+                const doc = splitAmount(x.amount, woSplit!), base = splitAmount(value, woSplit!);
+                base.forEach((part, i) => { if (part.amount !== 0) lines.push({ side: 'D', glCode: str(x.l.glCode), ccId: part.ccId, amount: part.amount, docAmount: doc[i].amount, description: `${desc} · ${woSplit![i].pct}%`.slice(0, 200) }); });
+            } else lines.push({ side: 'D', glCode: str(x.l.glCode), ccId: cc, amount: value, docAmount: x.amount, description: desc.slice(0, 200) });
             lines.push({ side: 'C', glCode: grir, ccId: cc, amount: value, docAmount: x.amount, description: `GR/IR ${a.poId} service ${a.receiptId}, invoice ${a.invoiceNo}`.slice(0, 200) });
         }
         const p = await post(ctx, {
@@ -557,6 +567,13 @@ export async function postGoodsIssue(ctx: OrgContext, body: Record<string, unkno
         if (!cc || cc.level !== 'cost_center' || cc.status === 'inactive') throw new HttpError(400, 'Choose the cost center the stock is issued to.');
         if (!whLe || leOf(units, ccId)?.id !== whLe.id) throw new HttpError(400, 'Stock can only be issued to a cost center of the same legal entity as the warehouse.');
         if ((await ccFinOf(ctx.orgId, ccId)).status !== 'open') throw new HttpError(409, `Cost center ${cc.code} is not open for posting.`);
+        // Work order issues may split the expense across cost centers by percentage (the GL account never splits).
+        const split = woId && Array.isArray(body.ccSplit) ? normalizeSplit(body.ccSplit, ccId) : null;
+        if (split) {
+            const problems = splitProblems(body.ccSplit, (id) => { const u = units.get(id); return !!u && u.level === 'cost_center' && u.status !== 'inactive' && leOf(units, id)?.id === whLe.id; });
+            if (problems.length) throw new HttpError(400, problems.join(' '));
+            for (const x of split) if ((await ccFinOf(ctx.orgId, x.ccId)).status !== 'open') throw new HttpError(409, `Cost center ${units.get(x.ccId)?.code ?? x.ccId} of the split is not open for posting.`);
+        }
         const receivedBy = str(body.receivedBy);
         if (!receivedBy || (receivedBy === ctx.uid && !bypass(ctx, 'inv.issue.receiver_independence'))) throw new HttpError(400, 'Choose the person who received the stock. It cannot be you.');
         const receiver = await getDoc(`users/${receivedBy}`);
@@ -613,7 +630,8 @@ export async function postGoodsIssue(ctx: OrgContext, body: Record<string, unkno
                 if(mroContext)entry.accountDeterminationRuleId=mroRuleId;
                 const desc = `${str(m.data.materialNumber)} ${str(m.data.name)}: ${w.qty}`.slice(0, 200);
                 if (value > 0) {
-                    lines.push({ side: 'D', glCode: exp, ccId, amount: value, description: desc, materialId: m.id, qty: w.qty });
+                    if (split && split.length > 1 && value > 0) for (const part of splitAmount(value, split).filter((x) => x.amount !== 0)) lines.push({ side: 'D', glCode: exp, ccId: part.ccId, amount: part.amount, description: `${desc} · ${split.find((x) => x.ccId === part.ccId)!.pct}%`.slice(0, 200), materialId: m.id });
+                    else lines.push({ side: 'D', glCode: exp, ccId: split?.[0]?.ccId || ccId, amount: value, description: desc, materialId: m.id, qty: w.qty });
                     lines.push({ side: 'C', glCode: inv, ccId: wh, amount: value, description: desc, materialId: m.id, qty: -w.qty });
                 }
                 stock.push({ warehouseId: wh, materialId: m.id, materialNumber: str(m.data.materialNumber), qty: -w.qty, value: -value, expectedUpdateTime: v.updateTime, glCode: inv } as StockMove);
@@ -627,7 +645,7 @@ export async function postGoodsIssue(ctx: OrgContext, body: Record<string, unkno
         }
         let journalId = '';
         const at = nowIso();
-        const issueRecord: Obj = { id: gid, leId: info.le.id, warehouseId: wh, costCenterId: ccId, workOrderId: woId, taskId, ref, note, lines: out as unknown as Fields[keyof Fields], total: round2(out.reduce((s, x) => s + (Number(x.value) || 0), 0)), journalId:'', finance: info.state, issuedBy: ctx.uid, issuedByName: nameOf(ctx.me), receivedBy, receivedByName: nameOf(receiver), at };
+        const issueRecord: Obj = { ...(split && split.length > 1 ? { ccSplit: split as unknown as Obj[] } : {}), id: gid, leId: info.le.id, warehouseId: wh, costCenterId: ccId, workOrderId: woId, taskId, ref, note, lines: out as unknown as Fields[keyof Fields], total: round2(out.reduce((s, x) => s + (Number(x.value) || 0), 0)), journalId:'', finance: info.state, issuedBy: ctx.uid, issuedByName: nameOf(ctx.me), receivedBy, receivedByName: nameOf(receiver), at };
         extra.push({path:`organizations/${ctx.orgId}/goods_issues/${gid}`,fields:issueRecord,exists:false});
         if (map && lines.length) {
             const p = await post(ctx, { leId: info.le.id, type: woId ? 'GI_WO' : 'GI_CC', docCurrency: info.currency, fxRate: 1, lines, narrative: `Goods issue ${gid} from ${units.get(wh)?.code} to ${cc.code}${woId ? ` for ${woId}` : ''}`, source: { kind: 'goods_issue', id: gid, ref: ref, route: woId ? `organization_home/work_orders/${woId}` : '' }, trace: { issueId: gid, warehouseId: wh, costCenterId: ccId, workOrderId: woId, taskId, receivedBy: nameOf(receiver),

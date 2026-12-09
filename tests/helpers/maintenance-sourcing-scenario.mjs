@@ -486,7 +486,7 @@ assert.equal(full.shortage, 0);
 assert.equal((await physicalOf(org, 'WAREHOUSE', 'BEARING')).available, 8);
 await assert.rejects(() => op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'sensor' }), /GL account/);
 assert.equal((await physicalOf(org, 'WAREHOUSE', 'SENSOR')).available, 0, 'The usable sensor is reserved even when the shortage still needs a GL account');
-const partial = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'sensor', glCode: '610000', dateRequired: date });
+const partial = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'sensor', glCode: '610000', postingVerified: true, dateRequired: date });
 assert.equal(partial.kind, 'maintenance');
 assert.equal(partial.shortage, 2);
 const sensorReq = snapshot(r + '/procurement_requirements/' + partial.requirementId).data;
@@ -496,20 +496,20 @@ assert.equal(sensorReq.maintenanceSource.woCode, wo);
 assert.equal(sensorReq.maintenanceSource.taskId, 'drive');
 assert.ok(sensorReq.maintenanceSource.planningGroup.label);
 // Repeating it does not raise a second requirement.
-const again = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'sensor', glCode: '610000', dateRequired: date });
+const again = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'sensor', glCode: '610000', postingVerified: true, dateRequired: date });
 assert.equal(again.requirementId, partial.requirementId);
 assert.equal((await requirements()).length, 1);
 // 6. Registered material without stock: requirement for the full quantity.
-const belt = await op('planner', 'procure', { code: wo, taskId: 'drive', resourceId: 'belt', glCode: '610000', dateRequired: date });
+const belt = await op('planner', 'procure', { code: wo, taskId: 'drive', resourceId: 'belt', glCode: '610000', postingVerified: true, dateRequired: date });
 assert.equal(snapshot(r + '/procurement_requirements/' + belt.requirementId).data.lines[0].quantity, 2);
 // 7. An existing open replenishment covering the shortage is linked, not duplicated.
-const seal = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'seal', glCode: '610000', dateRequired: date });
+const seal = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'seal', glCode: '610000', postingVerified: true, dateRequired: date });
 assert.equal(seal.kind, 'replenishment');
 assert.equal(seal.requirementId, 'REQ000000900');
 assert.equal((await requirements()).length, 2);
 
 // 8. Free-text spare → material creation → approval → requirement pushed automatically and verified by the planner.
-await assert.rejects(() => op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'bracket', glCode: '610000' }), /approval must complete/);
+await assert.rejects(() => op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'bracket', glCode: '610000', postingVerified: true }), /approval must complete/);
 const queued = await op('planner', 'candidate', { code: wo, taskId: 'drive', resourceId: 'bracket', catalogCode: 'SPECIAL-CAT', attributes: {}, note: 'Free-text bracket sent for Materials Master creation.' });
 const draft = await route(maintenanceMaterialCandidateRoutes, '/api/org/mnt/material-candidates/adopt', 'planner', { candidateId: queued.candidateId, catalogCode: 'SPECIAL-CAT', attributes: {} });
 await route(procurementRoutes, '/api/org/procurement/materials/update', 'planner', {
@@ -528,18 +528,18 @@ assert.equal(pushed.lines[0].materialId, draft.materialDraftId);
 assert.equal(snapshot(r + '/work_orders/' + wo).data.taskPlanning.drive.bracket.materialId, draft.materialDraftId, 'Task spare linked to the approved code');
 // Approval now allocates the number and publishes to the warehouse atomically (07cd34f).
 assert.ok(snapshot('organizations/' + org + '/materials/' + draft.materialDraftId).data.pushedAt, 'approval publishes the material');
-const verified = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'bracket', glCode: '610000', dateRequired: date });
+const verified = await op('planner', 'secure_spare', { code: wo, taskId: 'drive', resourceId: 'bracket', glCode: '610000', postingVerified: true, dateRequired: date });
 assert.equal(verified.requirementId, linked.requirementId, 'Planner verifies the pushed requirement instead of raising another');
 assert.equal(snapshot(r + '/procurement_requirements/' + linked.requirementId).data.status, 'pending_approval');
 assert.equal(snapshot(r + '/procurement_requirements/' + linked.requirementId).data.requesterUid, people.planner[0]);
 assert.equal((await requirements()).length, 3);
 
 // 9. Services: sourcing confirmed with a qualified vendor before the requirement; onboarding when none is suitable.
-await assert.rejects(() => op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', glCode: '610000' }), /supplier category/);
+await assert.rejects(() => op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', glCode: '610000', postingVerified: true }), /supplier category/);
 await assert.rejects(() => op('planner', 'service_sourcing', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', supplierCategory: 'VCL-001', preferredVendorId: 'VND000002' }), /approved vendor/);
 await assert.rejects(()=>op('planner','service_sourcing',{code:wo,taskId:'gearbox',resourceId:'overhaul',supplierCategory:'VCL-001',preferredVendorId:'VND000001',shortlistedVendorIds:['VND000002']}),/approved vendor/);
 await op('planner', 'service_sourcing', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', supplierCategory: 'VCL-001', preferredVendorId: 'VND000001' });
-const svc = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', glCode: '610000',dateRequired:date,budget:1200 });
+const svc = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', glCode: '610000', postingVerified: true,dateRequired:date,budget:1200 });
 const svcReq = snapshot(r + '/procurement_requirements/' + svc.requirementId).data;
 assert.equal(svcReq.maintenanceSource.supplierCategory, 'VCL-001');
 assert.deepEqual(svcReq.maintenanceSource.preferredVendor, { id: 'VND000001', name: 'Krones Service' });
@@ -547,7 +547,7 @@ assert.equal(svcReq.maintenanceSource.executionDate, date);
 assert.equal(snapshot(r+'/work_orders/'+wo).data.taskPlanning.gearbox.overhaul.expectedCost,1200);
 assert.match(svcReq.lines[0].technical, /Acceptance: Vibration/);
 assert.equal(svcReq.lines[0].dateRequired, date);
-assert.equal((await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', glCode: '610000' })).requirementId, svc.requirementId);
+assert.equal((await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', glCode: '610000', postingVerified: true })).requirementId, svc.requirementId);
 await assert.rejects(() => op('planner', 'service_sourcing', { code: wo, taskId: 'gearbox', resourceId: 'overhaul', supplierCategory: 'VCL-001', preferredVendorId: 'VND000001' }), /fixed once/);
 await assert.rejects(() => op('planner', 'service_sourcing', { code: wo, taskId: 'gearbox', resourceId: 'calibration', supplierCategory: 'VCL-008' }), /Suggested supplier name|Reason/);
 await op('planner', 'service_sourcing', { code: wo, taskId: 'gearbox', resourceId: 'calibration', supplierCategory: 'VCL-008', suggestedVendor: 'Metrology Lab Ltd', onboardingReason: 'No approved calibration laboratory exists.' });
@@ -558,7 +558,7 @@ await assert.rejects(
     () => route(maintenanceSourcingRoutes, '/api/org/procurement/vendors/onboarding-requests/resolve', 'manager', { id: onboarding.items[0].id, outcome: 'registered', vendorId: 'VND000003', note: 'Registered and approved the laboratory.' }),
     /vendor class/,
 );
-const cal = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'calibration', glCode: '610000' });
+const cal = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'calibration', glCode: '610000', postingVerified: true });
 assert.equal(snapshot(r + '/procurement_requirements/' + cal.requirementId).data.maintenanceSource.supplierOnboardingRequestId, onboarding.items[0].id);
 
 // 10. Procurement progress is reflected on the task, and readiness completes only when everything is satisfied.

@@ -1311,12 +1311,20 @@ function Detail({ id }: { id: string }) {
         confirm.ask(
             {
                 title: data.status === 'draft' ? `Submit ${id}` : `Resubmit ${id}`,
-                message: `${data.lines.length} item${data.lines.length === 1 ? '' : 's'} will go to ${o?.approver.title || 'your manager'} for approval. You cannot change them afterwards unless they are returned to you.`,
+                message: (
+                    <div className='space-y-2'>
+                        <p>{`${data.lines.length} item${data.lines.length === 1 ? '' : 's'} will go to ${o?.approver.title || 'your manager'} for approval. You cannot change them afterwards unless they are returned to you.`}</p>
+                        <p className='text-sm font-semibold'>Verify where each item will be charged</p>
+                        <ul className='max-h-56 space-y-1 overflow-y-auto overscroll-contain text-xs'>
+                            {data.lines.map((l) => <li key={l.no} className='rounded-lg border border-line px-2 py-1'><b>{l.no}.</b> {l.itemName || l.requirement} · cost center <b>{l.costCenterCode} {l.costCenterName}</b> · GL <b className='font-mono'>{l.glCode || '—'}</b> {l.glName}</li>)}
+                        </ul>
+                    </div>
+                ),
                 confirmLabel: 'Submit',
-                acknowledge: 'I confirm that no quotations or prices are included. Procurement obtains quotations offline.',
+                acknowledge: 'No quotations or prices are included (procurement obtains them offline), and I verified the cost center and GL account of every item.',
             },
             async () => {
-                await callBackend(`${API}/submit`, { id, acknowledgeNoQuotes: true });
+                await callBackend(`${API}/submit`, { id, acknowledgeNoQuotes: true, postingVerified: true, posting: data.lines.map((l) => ({ key: String(l.no), costCenterId: l.costCenterId, glCode: l.glCode })) });
                 setNotice('Submitted for approval.');
                 reload();
             }

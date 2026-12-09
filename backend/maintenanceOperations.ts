@@ -72,6 +72,8 @@ import { readinessActions } from './maintenanceReadiness';
 import { maxStepMinutes, stepProgress, taskSteps } from '../src/shared/taskSteps';
 import { workOrderPath } from './maintenancePath';
 import { settleWorkOrder } from './maintenanceSettlement';
+import { relaxSafety, safetyBypassActive } from './maintenanceSafetyBypass';
+import { postingPlanView, verifiedPostingPlan } from './maintenancePostingPlan';
 import {
     closurePrerequisites,
     isRequestClosureOrder,
@@ -492,8 +494,18 @@ async function planChecklist(ctx: OrgContext, wo: Doc, ready?: Awaited<ReturnTyp
         {key:'tools',label:'Tools availability',done:!r.problems.some(p=>p.includes('confirm tools availability')),detail:''},
         {key:'equipment',label:'Equipment availability',done:!r.problems.some(p=>p.includes('confirm equipment availability')),detail:''},
         { key: 'schedule', label: 'Schedule dates reviewed and locked', done: !!lock.at && lock.start === wo.data.scheduledStart && lock.end === wo.data.scheduledEnd, detail: `${str(wo.data.scheduledStart) || 'no start'} to ${str(wo.data.scheduledEnd) || 'no end'}` },
-        { key: 'risk', label: wo.data.source==='preventive_maintenance'?'PM risk controls reviewed':'Risk assessment reviewed from the assessment', done: !!riskReview.at && Number(riskReview.version) === version, detail: str(riskReview.note) },
+        ...await (async () => {
+            const reviewed = !!riskReview.at && Number(riskReview.version) === version;
+            // Test-mode safety bypass (super admin only): the item passes, marked as bypassed and audited.
+            const relaxed = !reviewed && wo.data.source !== 'preventive_maintenance' && relaxSafety(await safetyBypassActive(ctx), ctx, 'planning.risk_review');
+            return [{ key: 'risk', label: wo.data.source==='preventive_maintenance'?'PM risk controls reviewed':'Risk assessment reviewed from the assessment', done: reviewed || relaxed, detail: relaxed ? 'Bypassed in test mode (safety bypass)' : str(riskReview.note) }];
+        })(),
         { key: 'cost', label: 'Estimated cost approved (Chart of Authority)', done: cost.current, detail: est.total === 0 ? 'Nothing to approve' : `${cost.status}` },
+        // Corrective work: the planner verifies the posting (cost center split and spares GL accounts) before release.
+        ...(wo.data.source === 'preventive_maintenance' ? [] : [(() => {
+            const plan = object(wo.data.postingPlan), current = !!plan.verifiedAt && Number(plan.version) === version;
+            return { key: 'posting', label: 'Posting verified (cost center split and GL accounts)', done: current, detail: current ? rows(plan.split).map((x) => `${str(x.code) || str(x.ccId)} ${Number(x.pct)}%`).join(', ') : plan.verifiedAt ? 'The assessment changed: verify again' : 'Verify the cost center and GL accounts' };
+        })()]),
     ];
     return { items, estimate: est, cost, budget, expectedBudget, expectedDates:expected, problems: r.problems, ready: items.every((i) => i.done) && r.ready };
 }
@@ -590,6 +602,10 @@ async function pmSchedulePlanningBlocker(ctx:OrgContext,wo:Doc):Promise<string>{
 }
 
 /** Planner actions on the readiness checklist. */
+/** A purchase requirement raised from planning needs the planner's verification of its cost center and GL account. */
+function requirePostingVerified(b: Record<string, unknown>) {
+    if (b.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of this purchase before raising the requirement.');
+}
 async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     if (!['planning', 'plan_ready'].includes(str(wo.data.status))) throw new HttpError(409, 'The work order is no longer in planning.');
     await authority(ctx, wo, 'MNT.WO.plan', 'MNT.WO.PLAN');
@@ -628,7 +644,7 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
         const note = requiredText(b.note, 'Risk review notes', 10, 1000);
         const tasks = tasksOf(wo).filter(t=>!pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data)));
         for(const task of tasks)await pmRegistrySafety(ctx,wo,task);
-        if (!tasks.every((t) => (wo.data.source==='preventive_maintenance'&&(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)||!!t.pmMasterSafetyReference||!!t.pmEquipmentProgramReference))||rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
+        if (!tasks.every((t) => (wo.data.source==='preventive_maintenance'&&(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)||!!t.pmMasterSafetyReference||!!t.pmEquipmentProgramReference))||rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt)) && !(wo.data.source!=='preventive_maintenance'&&relaxSafety(await safetyBypassActive(ctx),ctx,'planning.task_risk'))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
         await saveWo(ctx, wo, { riskReview: { version: Number(wo.data.assessmentTasksVersion) || 0, at: nowIso(), by: ctx.uid, name: name(ctx), note,
             hazards: tasks.reduce((n, t) => n + rows(t.risk).length, 0), permits: [...new Set(tasks.flatMap((t) => texts(t.permitCodes)))] } }, 'plan.risk_reviewed', note);
         return { ok: true };
@@ -644,6 +660,12 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
         const out = await submitCost(ctx, wo, est, b);
         await saveWo(ctx, wo, { costApproval: out.costApproval, costPlan: out.costPlan, plannedBy: ctx.uid, plannedByName: name(ctx) }, 'plan.cost_submitted', `${out.requestId} · ${est.total}`);
         return { ok: true, requestId: out.requestId };
+    }
+    if (action === 'verify_posting') {
+        if (wo.data.source === 'preventive_maintenance') throw new HttpError(409, 'PM work posts through the stores issue voucher confirmation.');
+        const plan = await verifiedPostingPlan(ctx, wo, b as Obj, name(ctx));
+        await saveWo(ctx, wo, { postingPlan: plan }, 'plan.posting_verified', `${rows(plan.split).map((x) => `${str(x.code)} ${Number(x.pct)}%`).join(', ')} · ${rows(plan.spares).length} spare GL account(s) verified`.slice(0, 300));
+        return { ok: true };
     }
     if (action === 'confirm_readiness') {
         if(groupAt(ctx.workGroupPolicy,recordPath(wo)))await requireMaintenanceRole(ctx,'MNT.WO.RELEASE',recordPath(wo));
@@ -699,6 +721,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             if(budget!==null&&(!Number.isFinite(budget)||budget<0))throw new HttpError(400,'Enter a valid non-negative estimate.');
             const description=kind==='specialist'?'External specialist: '+str(object(task.externalResource).type):'Hire: '+str(tool!.name)+' × '+(Number(tool!.quantity)||1);
             const resourceId=externalResourceId(kind,str(tool?.id));
+            requirePostingVerified(b);
             const requirementId=await createMaintenanceRequirement(ctx,{
                 type:'service',source:'catalogue',requirement:description,technical:externalTechnical(kind,task,tool??{},{id:wo.id,window:resourceWindow(wo.data)}),
                 categoryCode:spec.categoryCode,subcategoryCode:spec.subcategoryCode,familyCode:spec.familyCode,itemCode:spec.code,attributes:object(b.attributes),
@@ -931,8 +954,10 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         if (linkDoc && linkDoc.data.status === 'active' && trace?.open && Number(linkDoc.data.qty) >= shortage) {
             requirementId = str(linkDoc.data.requirementId);
             kind = str(linkDoc.data.kind) === 'replenishment' ? 'replenishment' : 'maintenance';
-            if (kind === 'maintenance' && trace.stage === 'verification')
+            if (kind === 'maintenance' && trace.stage === 'verification') {
+                requirePostingVerified(b);
                 await createMaintenanceRequirement(ctx, { glCode: b.glCode, dateRequired: b.dateRequired || str(spare.requiredDate) || expectedDates(wo.data).expectedStart, urgency: b.urgency, budget: b.budget ?? null }, { key, woCode: wo.id, taskId: task.id, resourceId: spare.id });
+            }
         } else {
             const cover = await openReplenishmentCover(ctx.orgId, materialId, warehouseId, shortage, key);
             if (cover) {
@@ -941,6 +966,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             } else {
                 const uom = PROCUREMENT_UNITS.find((u) => u.active && u.selectable && (u.code === str(spare.uom) || u.code === str(m.data.uom) || u.symbol.toLowerCase() === str(spare.uom).toLowerCase()));
                 if (!str(b.glCode)) throw new HttpError(400, `No open supply covers the shortage of ${shortage}. Choose the GL account and date required to raise the purchase requirement.`);
+                requirePostingVerified(b);
                 requirementId = await createMaintenanceRequirement(
                     ctx,
                     {
@@ -1041,6 +1067,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         ]
             .filter(Boolean)
             .join('\n');
+        requirePostingVerified(b);
         const requirementId = await createMaintenanceRequirement(
             ctx,
             {
@@ -2931,6 +2958,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             startDateMoves:startDateMoves(wo.data),
             subOrders:(await listDocs(root(ctx)+'/work_orders')).filter(x=>x.data.parentWoCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),origin:str(x.data.origin)||'break_in',sourceTaskId:str(x.data.sourceTaskId)||str(x.data.originTaskId),workflowLabel:str(x.data.workflowLabel)})),
             maintenancePath:wo.data.source==='preventive_maintenance'?null:await workOrderPath(ctx,wo),
+            postingPlanView:wo.data.source==='preventive_maintenance'||['closed','cancelled'].includes(str(wo.data.status))?null:await postingPlanView(ctx,wo).catch(()=>null),
             pmTimingWindows:wo.data.source==='preventive_maintenance'?Object.fromEntries(await Promise.all(rows(wo.data.pmOccurrences).map(async o=>{const tid=str(o.taskId)||str(o.id);try{const w=await pmTimingWindow(ctx,wo,o);return [tid,{start:new Date(w.start).toISOString(),end:new Date(w.end).toISOString(),label:w.label}];}catch{return [tid,null];}}))):{},
             pmFindings:wo.data.source==='preventive_maintenance'?(await listDocs(root(ctx)+'/work_requests')).filter(x=>object(x.data.origin).woCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),taskId:str(object(x.data.origin).taskId),woCode:str(x.data.woCode)})):[],
             executedBreakIn:executedBreakIn?await (async()=>{
@@ -3423,7 +3451,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         let result;
         if(isWindowFreeOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);
         else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);
-        else if (['lock_schedule', 'review_risk', 'submit_cost', 'confirm_readiness'].includes(action))result=await planningAction(ctx, wo, action);
+        else if (['lock_schedule', 'review_risk', 'verify_posting', 'submit_cost', 'confirm_readiness'].includes(action))result=await planningAction(ctx, wo, action);
         else result=await executeMaintenanceAction(ctx, wo, action);
         await syncOrderAfter(ctx,wo.id,action);return result;
     };
