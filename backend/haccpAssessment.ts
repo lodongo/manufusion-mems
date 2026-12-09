@@ -42,40 +42,44 @@ function summary(d:Doc){return {id:d.id,...d.data};}
 function selectedCriteria(lib:Row,packs:string[]){return (lib.criteria as Row[]).filter(x=>!x.pack_id||packs.includes(x.pack_id));}
 function assertRevision(d:Doc,v:unknown){if(v!==d.updateTime)throw new HttpError(409,'This record changed. Reload before saving.');}
 function checkedScore(v:unknown){if(typeof v!=='number'||!Number.isInteger(v)||v<0||v>5)throw new HttpError(400,'Select a score from 0 to 5.');return v;}
+/** Criticality defaults to the library gate-candidate flag until an assessor confirms it either way. */
+export function effectiveCritical(c:Row,r:Row){return r.critical==='yes'||(r.critical!=='no'&&c.critical_gate_candidate===true);}
 export function calculateHaccpScore(classifications:Row[],criteria:Row[],results:Row[]){
  const map=new Map(results.map(r=>[r.criterionId,r]));let totalWeight=0,totalScore=0,assessed=0,na=0,mandatory=0,conforming=0,critical=0,pendingCritical=0;const areas=[];
  for(const cl of classifications){
-  let w=0,s=0,count=0,done=0;
+  let w=0,s=0,count=0,done=0,aAssessed=0,aNa=0,aMandatory=0,aConforming=0,aCritical=0;
   for(const c of criteria.filter(x=>x.classification_id===cl.classification_id)){
    count++;const r=map.get(c.criterion_id);if(!r)continue;
-   if(r.status==='na'){na++;done++;continue;}
+   if(r.status==='na'){na++;aNa++;done++;continue;}
    if(r.status!=='assessed')continue;
-   done++;assessed++;w+=c.criticality_weight;s+=r.score*c.criticality_weight;
-   if(r.mandatory==='yes'){mandatory++;if(r.compliance==='conforming')conforming++;}
-   if(r.critical==='yes'&&(r.score<3||r.compliance==='nonconforming'||r.criticalFailure===true))critical++;
+   done++;assessed++;aAssessed++;w+=c.criticality_weight;s+=r.score*c.criticality_weight;
+   if(r.mandatory==='yes'&&['conforming','nonconforming'].includes(r.compliance)){mandatory++;aMandatory++;if(r.compliance==='conforming'){conforming++;aConforming++;}}
+   if(effectiveCritical(c,r)&&(r.score<3||r.compliance==='nonconforming'||r.criticalFailure===true)){critical++;aCritical++;}
    if(c.critical_gate_candidate&&r.critical!=='yes'&&r.critical!=='no')pendingCritical++;
   }
   const maturity=w?s/(w*5)*100:null;
   if(maturity!==null){totalWeight+=cl.weight_percent;totalScore+=maturity*cl.weight_percent;}
-  areas.push({id:cl.classification_id,title:cl.title,weight:cl.weight_percent,maturity,total:count,completed:done});
+  areas.push({id:cl.classification_id,title:cl.title,weight:cl.weight_percent,maturity,total:count,completed:done,assessed:aAssessed,na:aNa,mandatory:aMandatory,conforming:aConforming,critical:aCritical});
  }
- return {maturity:totalWeight?Math.round(totalScore/totalWeight*100)/100:null,coverage:criteria.length?Math.round((assessed+na)/criteria.length*10000)/100:0,assessed,na,total:criteria.length,mandatory,conforming,compliance:mandatory?Math.round(conforming/mandatory*10000)/100:null,critical,pendingCritical,areas,complete:assessed+na===criteria.length&&assessed>0&&pendingCritical===0};
+ // Criticality confirmation is optional during scoring; unconfirmed gate candidates count as critical and stay visible to the reviewer.
+ return {maturity:totalWeight?Math.round(totalScore/totalWeight*100)/100:null,coverage:criteria.length?Math.round((assessed+na)/criteria.length*10000)/100:0,assessed,na,total:criteria.length,mandatory,conforming,compliance:mandatory?Math.round(conforming/mandatory*10000)/100:null,critical,pendingCritical,areas,complete:assessed+na===criteria.length&&assessed>0};
 }
 async function allResults(c:OrgContext,runId:string){const docs=await listDocs(runs(c)+'/'+runId+'/sections');return docs.flatMap(d=>Array.isArray(d.data.results)?d.data.results as Row[]:[]);}
 function freshResult(criterion:Row,previous?:Row){return {criterionId:criterion.criterion_id,status:'unassessed',previous:previous?{status:previous.status,score:previous.score??null,mandatory:previous.mandatory??null,compliance:previous.compliance??null,critical:previous.critical??null,criticalReason:previous.criticalReason??'',criticalFailure:previous.criticalFailure===true,evidence:previous.evidence??'',finding:previous.finding??'',naReason:previous.naReason??''}:null};}
-function inputResult(criterion:Row,input:Row,actor:string,prev:Row){
+const pick=(v:unknown,allowed:string[],label:string)=>{const s=str(v);if(s&&!allowed.includes(s))throw new HttpError(400,'Invalid '+label+'.');return s;};
+/** One tap (a score or N/A) is a complete result. Every other field is optional but still validated for consistency. */
+export function inputResult(_criterion:Row,input:Row,actor:string,prev:Row):Row{
  const status=str(input.status);
- if(status==='na')return {...prev,status,score:null,mandatory:null,compliance:null,critical:null,criticalFailure:false,evidence:required(input.evidence,1000,'N/A evidence'),naReason:required(input.naReason,500,'N/A justification'),finding:'',assessedBy:actor,assessedAt:nowIso()};
- if(status!=='assessed')throw new HttpError(400,'Select assessed or not applicable.');
- const score=checkedScore(input.score),mandatory=str(input.mandatory),compliance=str(input.compliance),critical=str(input.critical);
- if(!['yes','no'].includes(mandatory)||!['yes','no'].includes(critical))throw new HttpError(400,'Confirm mandatory applicability and criticality.');
- if(mandatory==='yes'&&!['conforming','nonconforming'].includes(compliance))throw new HttpError(400,'Select mandatory compliance status.');
- if(mandatory==='yes'&&compliance==='conforming'&&score<3)throw new HttpError(400,'A mandatory criterion below maturity level 3 cannot be marked conforming.');
- if(criterion.critical_gate_candidate&&critical==='no'&&!str(input.criticalReason).trim())throw new HttpError(400,'Explain why the criticality candidate is not critical at this scope.');
+ if(status==='unassessed')return {criterionId:prev.criterionId,status:'unassessed',previous:prev.previous??null,clearedBy:actor,clearedAt:nowIso()};
+ if(status==='na')return {...prev,status,score:null,mandatory:null,compliance:null,critical:null,criticalReason:'',criticalFailure:false,evidence:optional(input.evidence,1000,'Evidence'),naReason:optional(input.naReason,500,'N/A justification'),finding:'',assessedBy:actor,assessedAt:nowIso()};
+ if(status!=='assessed')throw new HttpError(400,'Select a score or not applicable.');
+ const score=checkedScore(input.score),mandatory=pick(input.mandatory,['yes','no'],'mandatory status'),critical=pick(input.critical,['yes','no'],'criticality');
+ let compliance=mandatory==='yes'?pick(input.compliance,['conforming','nonconforming'],'compliance status'):(mandatory==='no'?'not_mandatory':'');
+ // A score below 3 can never be conforming; the stricter outcome wins instead of rejecting the tap.
+ if(compliance==='conforming'&&score<3)compliance='nonconforming';
  const criticalFailure=input.criticalFailure===true;
- if(criticalFailure&&critical!=='yes')throw new HttpError(400,'Confirm criticality if a critical failure is identified.');
- const needsFinding=score<3||compliance==='nonconforming'||criticalFailure;
- return {...prev,status,score,mandatory,compliance:mandatory==='yes'?compliance:'not_mandatory',critical,criticalFailure,criticalReason:optional(input.criticalReason,500,'Criticality rationale'),evidence:required(input.evidence,1000,'Current objective evidence or observed absence of control'),finding:needsFinding?required(input.finding,1000,'Finding'):optional(input.finding,1000,'Finding'),naReason:'',assessedBy:actor,assessedAt:nowIso()};
+ if(criticalFailure&&critical==='no')throw new HttpError(400,'A critical control failure cannot be marked not critical.');
+ return {...prev,status,score,mandatory,compliance,critical:criticalFailure?'yes':critical,criticalFailure,criticalReason:optional(input.criticalReason,500,'Criticality rationale'),evidence:optional(input.evidence,1000,'Evidence'),finding:optional(input.finding,1000,'Finding'),naReason:'',assessedBy:actor,assessedAt:nowIso()};
 }
 export const haccpAssessmentRoutes={
  'POST /api/org/quality/haccp/dashboard':[orgRoute('org.quality.haccp.dashboard','QLT.haccp.view',async c=>{
@@ -146,7 +150,7 @@ export const haccpAssessmentRoutes={
  'POST /api/org/quality/haccp/submit':[orgRoute('org.quality.haccp.submit','QLT.haccp.assess',async c=>{
   const r=await record(c,runs(c),c.body.id,'assess');if(!['in_progress','returned'].includes(str(r.data.status)))throw new HttpError(409,'Assessment is not editable.');
   const lib=await getPublishedHaccpMaster(),score=calculateHaccpScore(lib.classifications,selectedCriteria(lib,r.data.packs as string[]),await allResults(c,r.id));
-  if(!score.complete)throw new HttpError(400,'Complete every criterion or justify N/A before submitting.');
+  if(!score.complete)throw new HttpError(400,'Score or mark N/A every criterion before submitting.');
   const updated={...r.data,score,status:'submitted',submittedBy:c.uid,submittedAt:nowIso(),updatedAt:nowIso(),contributorIds:Array.from(new Set([...(r.data.contributorIds as string[]),c.uid]))};
   if(!await writeDoc(runs(c)+'/'+r.id,updated,{updateTime:r.updateTime}))throw new HttpError(409,'Assessment changed; retry.');
   await event(c,'submit',r.id,'Submitted for independent review');return {status:'submitted'};
