@@ -25,7 +25,7 @@ test('Work Request wizard has four steps, only the place is required, and backen
  const backend=readFileSync(new URL('../../backend/maintenance.ts',import.meta.url),'utf8');
  assert.match(ui,/STEPS = \['Where', 'Details', 'Photos', 'Review'\]/);
  assert.match(ui,/AssemblyPicker allowEquipment/,'A request can be placed on the equipment when the assembly is not known');
- assert.match(backend,/assemblyContext\(ctx, str\(b.assemblyId\) \|\| str\(b.equipmentId\), P.WR_create, true\)/);
+ assert.match(backend,/assemblyContext\(ctx, str\(b.assemblyId\) \|\| str\(b.equipmentId\), opts.permission \|\| P.WR_create, true\)/);
  assert.doesNotMatch(ui,/Failure mode \(optional\)/,'The requester no longer chooses a failure mode');
  assert.match(ui,/MAX_IMPACTS = 5/);
  assert.match(ui,/useFullScreen\(!created\)/,'Raising a request runs full screen on phones');

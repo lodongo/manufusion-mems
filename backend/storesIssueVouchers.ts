@@ -187,6 +187,62 @@ async function cancelVoucher(ctx: OrgContext) {
     return { ok: true };
 }
 
+/**
+ * Raise vouchers from the work order's active reservations: one voucher per warehouse. Used by the voucher route and
+ * by an executed break-in booking (its spares were reserved and must be issued by stores against the sub-order).
+ * The caller holds the maintenance operations lock.
+ */
+export async function raiseIssueVouchers(ctx: OrgContext, wo: Doc, input: Record<string, unknown>): Promise<{ ok: true; ids: string[] }> {
+    await maintenancePermission(ctx, 'MNT.view', maintenancePath(wo.data));
+    if (!await canRaise(ctx, wo)) throw new HttpError(403, 'MNT.WO.plan or MNT.WO.execute is required at this location to raise a stores issue voucher.');
+    if (!ISSUABLE.includes(str(wo.data.status))) throw new HttpError(409, 'Stores issue vouchers are raised for released, scheduled or in-progress work orders.');
+    if (input.confirm !== true) throw new HttpError(400, 'Confirm the materials, quantities and the person collecting them.');
+    const requiredDate = str(input.requiredDate);
+    const today = nowIso().slice(0, 10);
+    if (!DATE.test(requiredDate) || requiredDate < today) throw new HttpError(400, 'Enter the date the materials are needed (today or later).');
+    const receivedBy = str(input.receivedBy);
+    const receiver = /^[A-Za-z0-9_-]{4,128}$/.test(receivedBy) ? await getDoc(`users/${receivedBy}`) : null;
+    if (!receiver || str(receiver.data.orgId) !== ctx.orgId || str(receiver.data.status) === 'disabled') throw new HttpError(400, 'Choose an active person of your organization to collect the materials.');
+    const note = oneLine(input.note, 300);
+    const rows = await available(ctx, wo);
+    if (!rows.length) throw new HttpError(409, 'There is no reserved material left to request. Reserve the task spares first.');
+    const picked = objs(input.lines);
+    if (picked.length > 60) throw new HttpError(400, 'Request up to 60 lines at a time.');
+    const wanted = picked.length
+        ? picked.map((p) => {
+            const row = rows.find((r) => str(r.reservationId) === str(p.reservationId));
+            if (!row) throw new HttpError(409, 'A selected line is no longer reserved or is already on an open voucher. Reload and try again.');
+            const qty = Number(p.qty);
+            if (!(qty > 0) || qty > (Number(row.qty) || 0) + 1e-9) throw new HttpError(400, `${str(row.materialNumber) || 'A line'}: request between 0 and ${Number(row.qty)} ${str(row.uom)}.`);
+            return { ...row, qty: round4(qty) } as Obj;
+        })
+        : rows;
+    if (new Set(wanted.map((w) => str(w.reservationId))).size !== wanted.length) throw new HttpError(400, 'A line is listed twice.');
+    const units = await unitsOf(ctx.orgId);
+    const byWarehouse = new Map<string, Obj[]>();
+    for (const w of wanted) byWarehouse.set(str(w.warehouseId), [...(byWarehouse.get(str(w.warehouseId)) ?? []), w]);
+    const ids: string[] = [];
+    const at = nowIso();
+    for (const [wh, list] of byWarehouse) {
+        const n = await nextCounter(ctx.orgId, 'stores_issue_vouchers', 'seq');
+        const id = `SIV${String(n).padStart(8, '0')}`;
+        const unit = units.get(wh);
+        const data: Obj = {
+            number: id, status: 'open', workOrderId: wo.id, workOrderTitle: str(wo.data.title),
+            costCenterId: str(wo.data.costCenterId), warehouseId: wh, warehouseCode: unit?.code ?? '', warehouseName: unit?.name ?? '',
+            requiredDate, note, requestedBy: ctx.uid, requestedByName: nameOf(ctx.me),
+            receivedBy, receivedByName: nameOf(receiver),
+            lines: list.map((l, i) => ({ no: (i + 1) * 10, reservationId: str(l.reservationId), taskId: str(l.taskId), taskName: str(l.taskName), spareId: str(l.spareId), materialId: str(l.materialId), materialNumber: str(l.materialNumber), materialName: str(l.materialName), uom: str(l.uom), qty: Number(l.qty), issuedQty: 0 })),
+            issues: [], issueSeq: 0, createdAt: at, updatedAt: at, version: 1,
+            history: historyOf(undefined, ctx, 'Raised', note),
+        };
+        if (!await writeDoc(`${col(ctx.orgId)}/${id}`, data, { exists: false })) throw new HttpError(409, 'That voucher number is already in use. Please try again.');
+        await record(ctx, 'org.mnt.siv.create', id, `${wo.id}: ${list.length} line(s) from ${unit?.code ?? wh}, collected by ${nameOf(receiver)}, needed ${requiredDate}`);
+        ids.push(id);
+    }
+    return { ok: true, ids };
+}
+
 export const storesIssueVoucherRoutes = {
     /** Lines that can still go on a voucher for a work order, and the vouchers already raised. */
     'POST /api/org/mnt/siv/for-wo': [
@@ -212,54 +268,7 @@ export const storesIssueVoucherRoutes = {
     'POST /api/org/mnt/siv/create': [
         orgRoute('org.mnt.siv.create', 'MNT.view', async (ctx) => withLock(ctx.orgId, 'maintenance_operations', async () => {
             const wo = await loadWo(ctx, str(ctx.body.code));
-            await maintenancePermission(ctx, 'MNT.view', maintenancePath(wo.data));
-            if (!await canRaise(ctx, wo)) throw new HttpError(403, 'MNT.WO.plan or MNT.WO.execute is required at this location to raise a stores issue voucher.');
-            if (!ISSUABLE.includes(str(wo.data.status))) throw new HttpError(409, 'Stores issue vouchers are raised for released, scheduled or in-progress work orders.');
-            if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm the materials, quantities and the person collecting them.');
-            const requiredDate = str(ctx.body.requiredDate);
-            const today = nowIso().slice(0, 10);
-            if (!DATE.test(requiredDate) || requiredDate < today) throw new HttpError(400, 'Enter the date the materials are needed (today or later).');
-            const receivedBy = str(ctx.body.receivedBy);
-            const receiver = /^[A-Za-z0-9_-]{4,128}$/.test(receivedBy) ? await getDoc(`users/${receivedBy}`) : null;
-            if (!receiver || str(receiver.data.orgId) !== ctx.orgId || str(receiver.data.status) === 'disabled') throw new HttpError(400, 'Choose an active person of your organization to collect the materials.');
-            const note = oneLine(ctx.body.note, 300);
-            const rows = await available(ctx, wo);
-            if (!rows.length) throw new HttpError(409, 'There is no reserved material left to request. Reserve the task spares first.');
-            const picked = objs(ctx.body.lines);
-            if (picked.length > 60) throw new HttpError(400, 'Request up to 60 lines at a time.');
-            const wanted = picked.length
-                ? picked.map((p) => {
-                    const row = rows.find((r) => str(r.reservationId) === str(p.reservationId));
-                    if (!row) throw new HttpError(409, 'A selected line is no longer reserved or is already on an open voucher. Reload and try again.');
-                    const qty = Number(p.qty);
-                    if (!(qty > 0) || qty > (Number(row.qty) || 0) + 1e-9) throw new HttpError(400, `${str(row.materialNumber) || 'A line'}: request between 0 and ${Number(row.qty)} ${str(row.uom)}.`);
-                    return { ...row, qty: round4(qty) } as Obj;
-                })
-                : rows;
-            if (new Set(wanted.map((w) => str(w.reservationId))).size !== wanted.length) throw new HttpError(400, 'A line is listed twice.');
-            const units = await unitsOf(ctx.orgId);
-            const byWarehouse = new Map<string, Obj[]>();
-            for (const w of wanted) byWarehouse.set(str(w.warehouseId), [...(byWarehouse.get(str(w.warehouseId)) ?? []), w]);
-            const ids: string[] = [];
-            const at = nowIso();
-            for (const [wh, list] of byWarehouse) {
-                const n = await nextCounter(ctx.orgId, 'stores_issue_vouchers', 'seq');
-                const id = `SIV${String(n).padStart(8, '0')}`;
-                const unit = units.get(wh);
-                const data: Obj = {
-                    number: id, status: 'open', workOrderId: wo.id, workOrderTitle: str(wo.data.title),
-                    costCenterId: str(wo.data.costCenterId), warehouseId: wh, warehouseCode: unit?.code ?? '', warehouseName: unit?.name ?? '',
-                    requiredDate, note, requestedBy: ctx.uid, requestedByName: nameOf(ctx.me),
-                    receivedBy, receivedByName: nameOf(receiver),
-                    lines: list.map((l, i) => ({ no: (i + 1) * 10, reservationId: str(l.reservationId), taskId: str(l.taskId), taskName: str(l.taskName), spareId: str(l.spareId), materialId: str(l.materialId), materialNumber: str(l.materialNumber), materialName: str(l.materialName), uom: str(l.uom), qty: Number(l.qty), issuedQty: 0 })),
-                    issues: [], issueSeq: 0, createdAt: at, updatedAt: at, version: 1,
-                    history: historyOf(undefined, ctx, 'Raised', note),
-                };
-                if (!await writeDoc(`${col(ctx.orgId)}/${id}`, data, { exists: false })) throw new HttpError(409, 'That voucher number is already in use. Please try again.');
-                await record(ctx, 'org.mnt.siv.create', id, `${wo.id}: ${list.length} line(s) from ${unit?.code ?? wh}, collected by ${nameOf(receiver)}, needed ${requiredDate}`);
-                ids.push(id);
-            }
-            return { ok: true, ids };
+            return raiseIssueVouchers(ctx, wo, ctx.body);
         })),
     ],
 

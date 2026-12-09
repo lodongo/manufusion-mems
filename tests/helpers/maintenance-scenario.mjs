@@ -1352,6 +1352,87 @@ assert.deepEqual(snapshot(r+'/roles/CLEAN_FIXTURE').data.permissions,['MNT.view'
 assert.ok(snapshot(r+'/maintenance_configuration_cleanup/'+cleanup.receipt).data);
 assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration/cleanup','manager',{confirm:true,reason:'Check idempotent configuration cleanup'})).changed,0);
 
+// PM task feedback follow-ups. (1) A break-in job executed on the spot is booked at once as a sub-order: spares
+// reserved and handed to stores on a voucher, issued (maker-checker), usage confirmed by the executor, reconciled by
+// stores, actual cost approved under the Chart of Authority, then safety sign-off. (2) An issue observed on a check
+// raises a work request whose confirmation creates a sub-order of the PM order.
+{
+    const { bookExecutedBreakIn, raisePmFinding } = await import('../../backend/maintenanceBreakIn.ts');
+    const { readBreakIn, readPmIssue, pmOutcomeFor } = await import('../../backend/maintenancePmFeedback.ts');
+    assert.throws(() => pmOutcomeFor('check', 'completed'), /CHECK is recorded/);
+    assert.throws(() => pmOutcomeFor('execute', 'all_well'), /EXECUTE task/);
+    const parent = snapshot(r + '/work_orders/' + wo), pmTask = parent.data.assessmentTasks[0];
+    const tech = people.tech[0], ctx = context('tech');
+    const stock = await physicalOf(org, 'WAREHOUSE', 'SENSOR');
+    assert.ok(stock.available >= 1, 'A sensor is in stock for the break-in job');
+    // A valued material, so the actual cost goes to the Chart of Authority.
+    seed(r + '/fin_stock/WAREHOUSE__SENSOR', { qtyM: stock.physical * 10000, valueC: stock.physical * 250000 });
+    const choice = async (_list, code, label) => { if (!code) throw new Error('Choose the ' + label); return { code: String(code), label: String(code) }; };
+    const input = readBreakIn({ title: 'Replace cracked sensor bracket', workDone: 'Replaced the cracked proximity sensor bracket and re-aligned the sensor.', failureModeCode: first(l.failureModes), causeCode: first(l.rootCauses), solutionCodes: [first(l.solutions)], labour: [{ uid: tech, minutes: 40 }], spares: [{ materialId: 'SENSOR', warehouseId: 'WAREHOUSE', qty: 1 }], toolsNote: 'Torque wrench', serviceNote: '' }, tech);
+    assert.throws(() => readBreakIn({ ...input, labour: [{ uid: people.stores[0], minutes: 10 }] }, tech), /your own time/);
+    const end = new Date(Date.now() - 60000).toISOString();
+    const booked = await bookExecutedBreakIn(ctx, parent, pmTask, input, { start: new Date(Date.now() - 3600000).toISOString(), end }, { choice });
+    assert.match(booked.code, new RegExp('^' + wo + '_\\d+$'), 'Executed break-in is a sub-order of the order');
+    const again = await bookExecutedBreakIn(ctx, parent, pmTask, input, { start: '', end }, { choice });
+    assert.equal(again.code, booked.code); assert.equal(again.reused, true, 'A retried feedback never books twice');
+    const sub = () => snapshot(r + '/work_orders/' + booked.code).data;
+    assert.equal(sub().executionMode, 'executed_break_in'); assert.equal(sub().breakIn, true); assert.equal(sub().parentWoCode, wo);
+    assert.equal(sub().maintenanceTypeCode, 'MAI-016'); assert.equal(sub().failureModeCode, first(l.failureModes));
+    assert.ok(sub().closureFeedback.at, 'Closure feedback is recorded at booking');
+    const tid = sub().assessmentTasks[0].id;
+    await assert.rejects(() => op('tech', 'start_task', { code: booked.code, taskId: tid }), /booked as executed work/);
+    if (input.spares.length) {
+        assert.equal(sub().status, 'in_progress');
+        assert.equal(booked.vouchers.length, 1, 'Stores gets one voucher per warehouse');
+        await op('tech', 'read', { code: booked.code });
+        assert.equal(sub().workflowCode, 'WO186', 'Awaiting stores issue of the spares used');
+        await assert.rejects(() => op('tech', 'break_in_confirm_usage', { code: booked.code, taskId: tid, consumption: [], dispositions: [] }), /not yet issued/);
+        const voucher = await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/get', 'stores', { id: booked.vouchers[0] });
+        assert.equal(voucher.receivedBy, tech);
+        await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/issue', 'stores', { id: voucher.id, expectedVersion: voucher.version, acknowledge: true, lines: voucher.lines.map((x) => ({ no: x.no, qty: x.qty })) });
+        const gi = snapshot(r + '/stores_issue_vouchers/' + voucher.id).data.issues[0].goodsIssueId;
+        await assert.rejects(() => op('stores', 'break_in_confirm_usage', { code: booked.code, taskId: tid, consumption: [], dispositions: [] }), /people who did the break-in|MNT.TASK.FEEDBACK/);
+        await op('tech', 'break_in_confirm_usage', { code: booked.code, taskId: tid, consumption: [{ issueLineId: gi + '_1', spareId: 'bis1', consumed: 1, returned: 0, installed: false, remarks: 'Bracket sensor used on the break-in repair.' }], dispositions: [] });
+        assert.equal(sub().status, 'completed');
+        await op('stores', 'reconcile_task', { code: booked.code, taskId: tid });
+        assert.equal(sub().taskExecution[tid].reconciled, true);
+        let ca = sub().costApproval;
+        if (ca.status === 'not_submitted') {
+            // The technician has no manager mapping in the authority chain: a planner submits the actual cost.
+            assert.ok(ca.amount > 0 && ca.error, 'The submission problem is recorded on the sub-order');
+            await assert.rejects(() => op('planner', 'break_in_submit_cost', { code: booked.code, reason: 'short' }), /10/);
+            await op('planner', 'break_in_submit_cost', { code: booked.code, reason: 'Technician has no authority-chain manager; planner submits the actual cost.' });
+            ca = sub().costApproval;
+        }
+        if (ca.status === 'pending') {
+            await assert.rejects(() => op('safety', 'safety_signoff', { code: booked.code, declaration: 'none', noIncidentsConfirmed: true, note: 'Break-in reviewed.' }), /Chart of Authority/);
+            await assert.rejects(() => route(maintenancePlanningRoutes, '/api/org/mnt/cost/decide', 'tech', { id: ca.requestId, decision: 'approve', acknowledge: true }), /someone else|submitted this request|cannot|approved by/i);
+            await route(maintenancePlanningRoutes, '/api/org/mnt/cost/decide', 'manager', { id: ca.requestId, decision: 'approve', acknowledge: true, reason: 'Actual break-in spares verified.' });
+            assert.equal(sub().costApproval.status, 'approved');
+        } else assert.fail('The valued break-in cost must be submitted for approval: ' + ca.status + ' ' + (ca.error || ''));
+    } else {
+        assert.equal(sub().status, 'completed');
+        assert.equal(sub().taskExecution[tid].reconciled, true);
+    }
+    await op('safety', 'safety_signoff', { code: booked.code, declaration: 'none', noIncidentsConfirmed: true, note: 'Break-in job reviewed: no incidents.' });
+    assert.ok(sub().safetySignoff.at);
+    assert.ok(['closed', 'completed'].includes(sub().status));
+
+    // Issue observed on a check: the work request is raised now; its confirmation creates the next sub-order.
+    const issue = readPmIssue({ title: 'Belt edge fraying', description: 'Belt edge fraying observed during the PM check.', sourceCode: first(l.sources), impactCodes: [first(l.impacts)] });
+    const wrCode = await raisePmFinding(ctx, parent, pmTask, { scheduleId: 'PMS_FIXTURE', id: 'OCC1' }, issue);
+    assert.equal(await raisePmFinding(ctx, parent, pmTask, undefined, issue), wrCode, 'One finding request per PM task');
+    const finding = snapshot(r + '/work_requests/' + wrCode).data;
+    assert.equal(finding.origin.kind, 'pm_check'); assert.equal(finding.parentWoCode, wo);
+    const findingReq = { code: wrCode };
+    await route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...findingReq, action: 'start_review' });
+    const followUp = await route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...findingReq, action: 'confirm_review', maintenanceTypeCode: plannedHeader.maintenanceTypeCode, scheduledStart: futureDate, scheduledEnd: futureDate });
+    assert.match(followUp.woCode, new RegExp('^' + wo + '_\\d+$'), 'Confirmation creates a sub-order of the PM order');
+    assert.notEqual(followUp.woCode, booked.code);
+    const followOrder = snapshot(r + '/work_orders/' + followUp.woCode).data;
+    assert.equal(followOrder.parentWoCode, wo); assert.equal(followOrder.origin, 'pm_finding'); assert.equal(followOrder.wrCode, wrCode);
+}
+
 // The no-incident confirmation also has a separate successful, explicit path.
 import { safetyDeclaration } from '../../backend/maintenanceDomain.ts';
 safetyDeclaration({ declaration: 'none', noIncidentsConfirmed: true });

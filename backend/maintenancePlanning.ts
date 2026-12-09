@@ -20,6 +20,7 @@ import { bypass } from './testModeCore';
 import { cannotDecide, commit, createRequest, leOf, reasonOf, registerHandler, scopeOf as finScope, unitsOf } from './finCore';
 import { decideRequest } from './finRoutes';
 import { scopeOf } from './access';
+import { isExecutedBreakIn } from './maintenanceDomain';
 
 export const BUDGET_REQUEST = 'mnt.budget.set';
 export const COST_REQUEST = 'mnt.wo.cost';
@@ -159,6 +160,7 @@ registerHandler(COST_REQUEST, {
         if (!/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(code)) throw new HttpError(409, 'The cost request is invalid.');
         const wo = await getDoc(`${root(ctx.orgId)}/work_orders/${code}`);
         if (!wo) throw new HttpError(409, 'The work order no longer exists.');
+        if (str(p.kind) === BREAK_IN_COST) return applyBreakInCost(ctx, req, wo, p);
         if (!['planning', 'plan_ready'].includes(str(wo.data.status))) throw new HttpError(409, 'The work order has left planning; its cost can no longer be approved here.');
         const ca = obj(wo.data.costApproval);
         if (str(ca.requestId) !== str(req.id) || Number(ca.version) !== (Number(wo.data.assessmentTasksVersion) || 0))
@@ -178,6 +180,56 @@ registerHandler(COST_REQUEST, {
         return { ok: true };
     },
 });
+
+/** Actual cost of a break-in job executed on the spot (spares used at live average cost). */
+export const BREAK_IN_COST = 'executed_break_in';
+
+async function applyBreakInCost(ctx: OrgContext, req: { id?: unknown }, wo: Doc, p: Record<string, unknown>) {
+    const d = wo.data, ca = obj(d.costApproval);
+    if (!isExecutedBreakIn(d) || ['closed', 'cancelled'].includes(str(d.status))) throw new HttpError(409, 'The break-in sub-order is no longer open for cost approval.');
+    if (str(ca.requestId) !== str(req.id)) throw new HttpError(409, 'The break-in cost was resubmitted after this request. Reject it and decide the current request.');
+    const performers = Object.values(obj(d.taskExecution)).flatMap((e) => (Array.isArray(obj(e).performers) ? (obj(e).performers as unknown[]).map(String) : []));
+    if ((str(ca.submittedBy) === ctx.uid || str(d.createdBy) === ctx.uid || performers.includes(ctx.uid)) && !(ctx.role === 'org_super_admin' && bypass(ctx, 'mnt.wo.cost_independence')))
+        throw new HttpError(403, 'You booked or performed this break-in job, so someone else must approve its cost.');
+    const at = nowIso();
+    await commit([{
+        path: `${root(ctx.orgId)}/work_orders/${wo.id}`,
+        fields: {
+            ...d,
+            costApproval: { ...ca, status: 'approved', approvedBy: ctx.uid, approvedByName: nameOf(ctx), approvedAt: at },
+            updatedAt: at,
+            history: [...rows(d.history), { at, uid: ctx.uid, name: nameOf(ctx), action: 'Break-in cost approved', note: `${str(p.currency)} ${p.amount} · ${req.id}` }],
+        },
+        updateTime: wo.updateTime,
+    }]);
+    await rec(ctx, 'mnt.wo.break_in_cost_approved', wo.id, `${str(p.currency)} ${p.amount} · ${req.id}`);
+    return { ok: true };
+}
+
+/**
+ * Submit the actual cost of an executed break-in job for Chart of Authority approval (same request type, queue and
+ * MNT.WO.costApprove right as planned estimates; the booker and the people who did the work cannot approve it).
+ */
+export async function submitBreakInCost(ctx: OrgContext, wo: Doc, cost: { amount: number; lines: Obj[] }, reason: string) {
+    const ccId = str(wo.data.costCenterId);
+    const units = await unitsOf(ctx.orgId);
+    const le = leOf(units, ccId);
+    if (!le) throw new HttpError(409, 'The sub-order cost center is not under a legal entity, so its cost cannot be approved.');
+    if (!(cost.amount > 0) || cost.amount > MAX_AMOUNT) throw new HttpError(400, 'The break-in cost is zero: nothing needs approval.');
+    const currency = str(ctx.org.data.currencyCode);
+    const amount = Math.round(cost.amount * 100) / 100;
+    const out = await createRequest(ctx, {
+        leId: le.id,
+        type: COST_REQUEST,
+        scopeKey: `mnt_wo_cost_${wo.id}`,
+        title: `${wo.id} ${str(wo.data.title)}: actual break-in cost`.slice(0, 160),
+        summary: `Break-in job executed on ${str(wo.data.parentWoCode)}. Spares used: ${cost.lines.map((l) => `${str(l.materialNumber)} × ${l.qty} = ${currency} ${l.value}`).join('; ') || 'none'}. Total ${currency} ${amount}. Labour is an operational cost only.`,
+        payload: { woCode: wo.id, kind: BREAK_IN_COST, amount, currency, ccId, lines: cost.lines },
+        amount,
+        reason,
+    });
+    return { status: 'pending', requestId: out.id, amount, currency, lines: cost.lines, submittedBy: ctx.uid, submittedByName: nameOf(ctx), submittedAt: nowIso() };
+}
 
 /** Submit the work order estimate for Chart of Authority approval (called by the planning action). */
 export async function submitCost(ctx: OrgContext, wo: Doc, est: Estimate, body: Record<string, unknown>) {
