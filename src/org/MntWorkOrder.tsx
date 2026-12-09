@@ -23,6 +23,8 @@ import MntReadiness from './MntReadiness';
 import MntPmTiming from './MntPmTiming';
 import MntTaskSteps from './MntTaskSteps';
 import MntWoPath from './MntWoPath';
+import MntPostingPlan from './MntPostingPlan';
+import MntSafetyBypassBanner from './MntSafetyBypass';
 import { stepProgress, taskSteps } from '../shared/taskSteps';
 import {pmTimeCheck,pmTimeForm,pmTimePayload,toZoneInput} from '../shared/pmTimeEntry';
 import { ReadinessOverview } from './MntReadinessBoard';
@@ -168,6 +170,7 @@ function ResourceForm({
     people,
     workGroup,
     item = {},
+    costCenterLabel = '',
     onRun,
     onClose,
 }: {
@@ -180,6 +183,7 @@ function ResourceForm({
     people: MntData[];
     workGroup?: MntData | null;
     item?: MntData;
+    costCenterLabel?: string;
     onRun: (action: string, b?: MntData) => Promise<boolean>;
     onClose: () => void;
 }) {
@@ -245,6 +249,7 @@ function ResourceForm({
         if (kind === 'allocate' && outsideSelected.length && !includeOutsideGroup) return setError('Enable outside-work-group selection to keep the selected outside employees, or remove them.');
         if (kind === 'secure_spare' && needsWarehouse && !data.warehouseId) return setError('Choose the warehouse.');
         if (kind === 'procure' && (!data.glCode || !data.dateRequired)) return setError('Enter the GL account and the date required.');
+        if ((kind === 'procure' || (kind === 'secure_spare' && data.glCode)) && data.postingVerified !== true) return setError('Verify the cost center and GL account of this purchase.');
         setBusy(true);
         if (await onRun(kind, { taskId: task.id, resourceId: resource.id, ...data, ...(kind==='allocate'?{includeOutsideGroup}: {}) })) onClose();
         setBusy(false);
@@ -343,7 +348,8 @@ function ResourceForm({
                             </MntSelect></div>
                     )}
                     {expectedStart&&<p className="text-xs text-soft">Original resource availability target: {expectedStart}. A later delivery date does not change this target.</p>}<MntField label={isService?'Planned execution date':'Date required'} type="date" value={data.dateRequired} onChange={(v) => patch('dateRequired', v)} />
-                    <MntField label={kind === 'secure_spare' ? 'GL account (used only if a purchase is needed)' : 'Approved GL account for this purchase'} value={data.glCode} onChange={(v) => patch('glCode', v)} />
+                    <MntField label={kind === 'secure_spare' ? 'GL account (used only if a purchase is needed)' : 'Approved GL account for this purchase'} value={data.glCode} onChange={(v) => { patch('glCode', v); patch('postingVerified', false); }} />
+                    {(kind === 'procure' || data.glCode) && <label className="flex min-h-11 items-start gap-2 rounded-xl border border-line p-2 text-sm"><input type="checkbox" className="mt-0.5 h-5 w-5" checked={data.postingVerified === true} onChange={(e) => patch('postingVerified', e.target.checked)} /><span>I verified the posting of this purchase: cost center <b>{costCenterLabel || "of this work order"}</b> and GL account <b className="font-mono">{data.glCode || '—'}</b>.</span></label>}
                     <div className="block text-sm text-soft"><MntSelect label="Urgency" value={data.urgency} onChange={(e) => patch('urgency', e.target.value)}>
                             <option value="low">Low</option>
                             <option value="medium">Medium</option>
@@ -844,6 +850,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     Maintenance windows
                 </Button>}
             </div>
+            {['planning','plan_ready'].includes(wo.status)&&<MntSafetyBypassBanner/>}
             {data.maintenancePath&&<MntWoPath code={code} path={data.maintenancePath} status={wo.status} canSchedule={!!can.schedule}/>}
             {!!wo.orderApprovalStage&&<Card className="space-y-2"><p className="font-semibold">Work order approval · {wo.orderApprovalLabel}</p><p className="text-sm text-soft">{wo.orderStageApprovalPending?(wo.orderStageApprovalReached?'Awaiting independent approval':'Approval will be available at the configured stage'):'Approved · '+(wo.stageApproval?.name||'')}</p>{can.approveOrderStage&&<><TextArea label='Approval notes (minimum 10 characters)' value={assessmentReviewNote} onChange={e=>setAssessmentReviewNote(e.target.value)}/><Button busy={busy} disabled={assessmentReviewNote.trim().length<10} onClick={async()=>{if(await run('approve_order_stage',{note:assessmentReviewNote}))setAssessmentReviewNote('');}}>Approve work order</Button></>}</Card>}
             {!!wo.technicalClosurePending?.at&&<Card className="space-y-2"><p className="font-semibold">Awaiting technical closure approval</p><p className="text-sm text-soft">Applicable safety sign-off and closure checks recorded. Independent technical approval is required before final closure.</p>{can.technicalApprove&&<><TextArea label='Technical approval notes (minimum 10 characters)' value={assessmentReviewNote} onChange={e=>setAssessmentReviewNote(e.target.value)}/><Button busy={busy} disabled={assessmentReviewNote.trim().length<10} onClick={async()=>{if(await run('technical_close',{note:assessmentReviewNote}))setAssessmentReviewNote('');}}>Approve technical closure</Button></>}</Card>}
@@ -891,6 +898,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
             {data.readinessModel && !(wo.source==='preventive_maintenance'&&wo.pmPlanningScope?.source==='published_catalogue'&&['planning','plan_ready'].includes(wo.status)) && (
                 <ReadinessOverview code={code} model={data.readinessModel} library={data.manualLibrary || {}} canPlan={!!can.plan} windowId={wo.planningWindowId || ''} onChanged={reload} />
             )}
+            {data.postingPlanView&&wo.source!=='preventive_maintenance'&&(wo.assessmentReady??wo.assessmentReviewCurrent)&&['planning','plan_ready','released','scheduled','in_progress'].includes(wo.status)&&<MntPostingPlan key={(data.postingPlanView.plan?.verifiedAt||'')+String(wo.assessmentTasksVersion)} code={code} view={data.postingPlanView} canPlan={!!can.plan&&['planning','plan_ready'].includes(wo.status)} onDone={reload}/>}
             {tasks.length > 0 && (wo.assessmentReady??wo.assessmentReviewCurrent) && data.checklist && (
                 wo.source==='preventive_maintenance'&&wo.pmPlanningScope?.source==='published_catalogue'&&['planning','plan_ready'].includes(wo.status)&&can.plan&&wo.initialScheduledStart&&(wo.pmOccurrences||[]).length?<div className='space-y-3'><Card><p className='font-semibold'>Preventive maintenance planning</p><p className='text-xs text-soft'>Plan by called schedule. Routine resources, safety references and dates are handled in the simplified plan.</p><PmWorkOrderSchedulePicker wo={wo} schedules={data.pmPendingScheduleIds||[]} onDone={reload}/></Card><details><summary className='text-sm text-soft cursor-pointer'>Advanced readiness / exceptional resource or approval issues</summary><MntReadiness code={code} wo={wo} cycle={data.maintenanceCycle} checklist={data.checklist} canPlan={!!can.plan} testModeOverride={!!data.testModeOverride} currency={data.currency || ''} onDone={reload} onReadinessConfirmed={can.schedule&&wo.source!=='preventive_maintenance'?()=>navigate('organization_admin/maintenance_windows/schedule-'+code):undefined} /></details></div>:<MntReadiness code={code} wo={wo} cycle={data.maintenanceCycle} checklist={data.checklist} canPlan={!!can.plan} testModeOverride={!!data.testModeOverride} currency={data.currency || ''} onDone={reload} onReadinessConfirmed={can.schedule&&wo.source!=='preventive_maintenance'?()=>navigate('organization_admin/maintenance_windows/schedule-'+code):undefined} />
             )}
@@ -1263,6 +1271,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                             item={dialog.previous?.item || data.readiness.items.find((x: MntData) => x.taskId === task.id && (x.spareId === dialog.resource?.id || x.serviceId === dialog.resource?.id)) || {}}
                             people={data.people}
                             workGroup={data.workGroup}
+                            costCenterLabel={data.postingPlanView?`${data.postingPlanView.costCenter.code} ${data.postingPlanView.costCenter.name}`.trim():''}
                             onRun={run}
                             onClose={() => setDialog(null)}
                         />

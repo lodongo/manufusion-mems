@@ -1,5 +1,6 @@
 import {closureThreshold} from './maintenanceClosureFeedback';
 import {equipmentTaskSafetySnapshot} from './safEquipment';
+import { relaxSafety, safetyBypassActive } from './maintenanceSafetyBypass';
 import {serviceRequirementLibrary,addServiceRequirement} from './maintenanceServiceRequirementLibrary';
 import {verifyCatalogueReferences,resolveGenericTaskScope,genericTaskForSite,taskCatalogueRoutes} from './maintenanceTaskCatalogue';
 import {maintenanceToolCatalogueRoutes} from './maintenanceToolCatalogue';
@@ -900,18 +901,20 @@ async function verifyAssessedTaskChoices(ctx:OrgContext,record:Doc,tasks:Assesse
     const scope=await scopeOf(ctx);
     const statesSet=new Set(states.map(x=>str(x.code)));
     const energyIds=new Set(energies.map(e=>str(e.code))),permitIds=new Set(permits.map(e=>str(e.code)));
+    // Test mode only: the super admin may relax the safety gates of assessment (recorded per gate in the audit).
+    const safetyOff=await safetyBypassActive(ctx),relax=(rule:string)=>relaxSafety(safetyOff,ctx,rule);
     const oldPaths=new Set([...assessmentFiles(record.data.assessmentTasks),...assessmentFiles(object(record.data.assessmentDraft).tasks)]);
     for(const task of tasks){
         if(task.internalRoleRequirements!==undefined){for(const r of task.internalRoleRequirements){const actual=roleMap.get(r.roleCode);if(!actual)throw new HttpError(400,'Choose an actual execution job role configured in this work group.');r.roleLabel=actual.label;}if(!task.internalRoleRequirements.length&&!task.externalResource&&!task.services.length)throw new HttpError(400,'Choose internal execution roles or an external resource.');}
         if(task.externalResource?.skillRequirements!==undefined){if(!task.externalResource.skillRequirements.length)throw new HttpError(400,'Select at least one external resource skill.');for(const r of task.externalResource.skillRequirements){const actual=skillMap.get(r.skillCode);if(!actual)throw new HttpError(400,'Choose an enabled skill from the MEMS skills catalogue.');r.skillLabel=actual.label;r.category=actual.category;r.subcategory=actual.subcategory;}}
         for(const service of task.services){for(const r of service.skillRequirements||[]){const actual=skillMap.get(r.skillCode);if(!actual)throw new HttpError(400,'Choose an enabled service skill from the MEMS catalogue.');r.skillLabel=actual.label;r.category=actual.category;r.subcategory=actual.subcategory;}if(service.skillRequirements?.length)service.qualifications=service.skillRequirements.map(r=>(r.skillLabel||r.skillCode)+' · '+r.level).join('; ');}
         for(const spare of task.spares){spare.unitCost=null;spare.estimateUnitPrice=null;spare.estimateCurrency='';spare.estimatePurchaseUom='';spare.estimateUomMatches=false;if(spare.materialId&&spare.warehouseId&&(scope==='all'||scope.has(spare.warehouseId))&&await materialIn(ctx.orgId,spare.materialId,spare.warehouseId)){const v=await stockValOf(ctx.orgId,spare.warehouseId,spare.materialId);if(v.updateTime&&v.avg>0)spare.unitCost=v.avg;Object.assign(spare,await assessmentSparePrice(ctx.orgId,spare.warehouseId,spare.materialId,spare.uom));}}
-        if(task.machineStatus&&!statesSet.has(task.machineStatus))throw new HttpError(400,'This machine status is not enabled in organization Safety. Select an adopted status.');
-        if(!task.registrySafety&&task.energySourceCodes?.some(code=>!energyIds.has(code)))
+        if(task.machineStatus&&!statesSet.has(task.machineStatus)&&!relax('assessment.machine_status'))throw new HttpError(400,'This machine status is not enabled in organization Safety. Select an adopted status.');
+        if(!task.registrySafety&&task.energySourceCodes?.some(code=>!energyIds.has(code))&&!relax('assessment.energy_sources'))
             throw new HttpError(400,'Choose hazardous energy sources from the active SAF list.');
-        if(task.permitCodes?.some(code=>!permitIds.has(code)))
+        if(task.permitCodes?.some(code=>!permitIds.has(code))&&!relax('assessment.permits'))
             throw new HttpError(400,'Choose permits from the active SAF permit list.');
-        if(task.lotoRequired&&!task.registrySafety){
+        if(task.lotoRequired&&!task.registrySafety&&!relax('assessment.loto')){
             if(!task.energySourceCodes?.every(code=>task.risk.some(r=>r.energyCode===code)))
                 throw new HttpError(400,'Complete risk assessment for every selected LOTO hazardous energy source.');
             const lotoPermit=permits.find(x=>str(x.code)==='SAF_08_01_003')||permits.find(x=>/loto|lock.?out/i.test(str(x.label)));
@@ -919,7 +922,7 @@ async function verifyAssessedTaskChoices(ctx:OrgContext,record:Doc,tasks:Assesse
             if(!task.permitCodes?.includes(str(lotoPermit.code)))
                 throw new HttpError(400,'Add the SAF LOTO isolation permit for this task.');
         }
-        if(task.liveEquipment&&!task.registrySafety){
+        if(task.liveEquipment&&!task.registrySafety&&!relax('assessment.live_work')){
             if(!task.risk.some(r=>r.energyCode==='LIVE_EQUIPMENT'))
                 throw new HttpError(400,'Assess live-equipment hazards and mitigation for this task.');
             const livePermit=permits.find(x=>str(x.code)==='SAF_08_01_004')||permits.find(x=>/live/i.test(str(x.label)));
@@ -2463,17 +2466,18 @@ export const maintenanceRoutes = {
                     let tasks;
                     try{
                         const m=await getDoc(`organizations/${ctx.orgId}/saf/risk_matrix`);
+                        const safetyOff=await safetyBypassActive(ctx);
                         if(!Array.isArray(rawTasks)||objs(rawTasks).length!==rawTasks.length)throw new HttpError(400,'Add valid assessed tasks.');
                         const snapshots=new Map<string,Awaited<ReturnType<typeof equipmentTaskSafetySnapshot>>>();
                         const linked=await Promise.all(objs(rawTasks).map(async raw=>{
-                            const snapshot=await equipmentTaskSafetySnapshot(ctx,str(doc.data.unitId),raw);snapshots.set(str(raw.id),snapshot);
+                            const snapshot=await equipmentTaskSafetySnapshot(ctx,str(doc.data.unitId),raw,{allowIncomplete:safetyOff?()=>relaxSafety(true,ctx,'assessment.equipment_safety_incomplete'):undefined});snapshots.set(str(raw.id),snapshot);
                             const primary=snapshot.classCodes[0],machineStatus=primary==='AC03'?'full_loto':primary==='AC06'?'partial_isolation':['AC05','AC22'].includes(primary)?'live':'total_shutdown';
                             const inherited=snapshot.inheritedRisks,extras=objs(raw.risk).filter(r=>r.registryInherited!==true&&(str(r.hazard)||str(r.impact)||str(r.controls)));
                             if(extras.some(r=>inherited.some(v=>v.hazard.toLowerCase()===str(r.hazard).toLowerCase())))throw new HttpError(400,'A work hazard duplicates the equipment task risk. Enrich the equipment safety assessment rather than repeat the hazard.');
                             return {...raw,machineStatus,lotoRequired:snapshot.isolationCodes.length>0,liveEquipment:machineStatus==='live',energySourceCodes:snapshot.isolationCodes,permitCodes:snapshot.permitCodes,risk:[...inherited,...extras]};
                         }));
                         tasks=finalizeAssessedTaskRisks(validateAssessmentTasks(linked,new Set(snapshots.keys())),
-                            (m?.data?.configuration||defaultMaintenanceRiskMatrix) as RiskMatrix).map(t=>{const snapshot=snapshots.get(t.id)!;return {...t,risk:t.risk.map((r,i)=>({...r,registryInherited:i<snapshot.inheritedRisks.length})),registryTaskId:snapshot.taskId,registryVersion:snapshot.version,registrySafety:snapshot};});
+                            (m?.data?.configuration||defaultMaintenanceRiskMatrix) as RiskMatrix,safetyOff?()=>relaxSafety(true,ctx,'assessment.intolerable_residual_risk'):undefined).map(t=>{const snapshot=snapshots.get(t.id)!;return {...t,risk:t.risk.map((r,i)=>({...r,registryInherited:i<snapshot.inheritedRisks.length})),registryTaskId:snapshot.taskId,registryVersion:snapshot.version,registrySafety:snapshot};});
                     }catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid task work assessment.');}
                     tasks=d.breakIn===true?tasks.map(t=>({...t,maintenanceTypeCode:'',maintenanceTypeLabel:''})):await verifiedTaskMaintenanceTypes(tasks);
                     await verifyAssessedTaskChoices(ctx,doc,tasks);

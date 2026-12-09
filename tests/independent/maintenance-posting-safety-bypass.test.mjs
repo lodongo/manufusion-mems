@@ -1,0 +1,129 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { SPLIT_TOTAL, isDefaultSplit, normalizeSplit, pctUnits, splitAmount, splitProblems } from '../../src/shared/costSplit.ts';
+import { RESPONSIBILITY_ACKNOWLEDGEMENT, RESPONSIBILITY_VERSION, responsibilityNotice, verificationProblems } from '../../src/shared/postingVerification.ts';
+
+const src = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
+
+test('cost center split: percentages to 5 decimals that add up to exactly 100%', () => {
+    assert.deepEqual(splitProblems(undefined), [], 'no split = 100% to the default cost center');
+    assert.deepEqual(splitProblems([{ ccId: 'A', pct: '60.12345' }, { ccId: 'B', pct: '39.87655' }]), []);
+    assert.deepEqual(splitProblems([{ ccId: 'A', pct: 33.33333 }, { ccId: 'B', pct: 33.33333 }, { ccId: 'C', pct: 33.33334 }]), []);
+    assert.match(splitProblems([{ ccId: 'A', pct: '60.12345' }, { ccId: 'B', pct: '39.87654' }])[0], /exactly 100% \(now 99\.99999%\)/);
+    assert.match(splitProblems([{ ccId: 'A', pct: '60.123456' }, { ccId: 'B', pct: '39.876544' }])[0], /5 decimals/);
+    assert.match(splitProblems([{ ccId: 'A', pct: '0' }, { ccId: 'B', pct: '100' }])[0], /above 0/);
+    assert.match(splitProblems([{ ccId: 'A', pct: '-10' }, { ccId: 'B', pct: '110' }])[0], /percentage/);
+    assert.match(splitProblems([{ ccId: 'A', pct: '50' }, { ccId: 'A', pct: '50' }])[0], /twice/);
+    assert.match(splitProblems([{ ccId: '', pct: '100' }])[0], /cost center/);
+    assert.match(splitProblems([])[0], /at least one/);
+    assert.match(splitProblems(Array.from({ length: 11 }, (_, i) => ({ ccId: 'C' + i, pct: '1' })))[0], /at most 10/);
+    assert.match(splitProblems([{ ccId: 'A', pct: '100' }], (id) => id !== 'A')[0], /not open for posting/);
+    assert.equal(pctUnits('100'), SPLIT_TOTAL);
+    assert.deepEqual(normalizeSplit(undefined, 'WO_CC'), [{ ccId: 'WO_CC', pct: 100 }]);
+    assert.deepEqual(normalizeSplit([{ ccId: 'A', pct: '60.12345' }, { ccId: 'B', pct: '39.87655' }], 'A'), [{ ccId: 'A', pct: 60.12345 }, { ccId: 'B', pct: 39.87655 }]);
+    assert.equal(isDefaultSplit([{ ccId: 'A', pct: 100 }], 'A'), true);
+    assert.equal(isDefaultSplit([{ ccId: 'B', pct: 100 }], 'A'), false);
+});
+
+test('split amounts are to the cent and always add up to the posted amount', () => {
+    const cents = (parts) => Math.round(parts.reduce((a, p) => a + p.amount, 0) * 100);
+    const thirds = [{ ccId: 'A', pct: 33.33333 }, { ccId: 'B', pct: 33.33333 }, { ccId: 'C', pct: 33.33334 }];
+    assert.deepEqual(splitAmount(100, thirds).map((p) => p.amount), [33.33, 33.33, 33.34]);
+    for (const amount of [0.01, 0.02, 1, 99.99, 1234.57, 1e6 + 0.03, -250.75]) {
+        for (const split of [thirds, [{ ccId: 'A', pct: 60.12345 }, { ccId: 'B', pct: 39.87655 }], [{ ccId: 'A', pct: 99.99999 }, { ccId: 'B', pct: 0.00001 }]]) {
+            const parts = splitAmount(amount, split);
+            assert.equal(cents(parts), Math.round(amount * 100), `${amount} split ${JSON.stringify(split)}`);
+            for (const p of parts) assert.ok(Math.abs(p.amount * 100 - Math.round(p.amount * 100)) < 1e-6, 'whole cents');
+        }
+    }
+    assert.deepEqual(splitAmount(0.01, [{ ccId: 'A', pct: 50 }, { ccId: 'B', pct: 50 }]).map((p) => p.amount), [0.01, 0], 'ties go to the earlier share');
+});
+
+test('procurement verification: every line confirmed as it stands now', () => {
+    const lines = [{ key: '1', costCenterId: 'CC1', glCode: '610000' }, { key: '2', costCenterId: 'CC2', glCode: '620000' }];
+    assert.deepEqual(verificationProblems(lines, lines), []);
+    assert.match(verificationProblems(lines, undefined)[0], /Verify/);
+    assert.match(verificationProblems(lines, [lines[0]])[0], /every line/);
+    assert.match(verificationProblems(lines, [lines[0], { ...lines[1], costCenterId: 'OTHER' }])[0], /Line 2: the cost center changed/);
+    assert.match(verificationProblems(lines, [{ ...lines[0], glCode: '999999' }, lines[1]])[0], /Line 1: the GL account changed/);
+});
+
+test('PO approval notice of responsibility is versioned and names the commitment', () => {
+    const text = responsibilityNotice({ amount: 'KES 1,200,000.00', vendor: 'Acme Ltd', level: 'L2', position: 'Plant Manager' });
+    for (const part of ['KES 1,200,000.00', 'Acme Ltd', 'level L2', 'as Plant Manager', 'Chart of Authority', 'personally accountable', 'recorded permanently', 'disciplinary']) assert.ok(text.includes(part), part);
+    assert.equal(RESPONSIBILITY_VERSION, 1);
+    assert.match(RESPONSIBILITY_ACKNOWLEDGEMENT, /personal responsibility/);
+});
+
+test('safety bypass is gated to the super admin in test mode and relaxes assessment and planning only', () => {
+    const b = src('backend/maintenanceSafetyBypass.ts');
+    assert.match(b, /ctx\.role === 'org_super_admin' && ctx\.testMode === true/);
+    assert.match(b, /testModeActiveFor\(ctx\.orgId\)/);
+    assert.match(b, /SAFETY_BYPASS_MAX_HOURS = 24/);
+    assert.match(b, /Math\.min\(Date\.now\(\) \+ hours \* 3600000/, 'never outlasts test mode');
+    assert.match(b, /record\(ctx, on \? 'org\.mnt\.safety_bypass\.enable' : 'org\.mnt\.safety_bypass\.disable'/, 'audited');
+    assert.match(b, /bypass\(ctx, 'mnt\.safety_bypass\.' \+ rule\)/, 'every relaxed gate is in the test mode audit');
+    assert.match(src('backend/index.ts'), /\.\.\.maintenanceSafetyBypassRoutes/);
+    const m = src('backend/maintenance.ts');
+    for (const rule of ['machine_status', 'energy_sources', 'permits', 'loto', 'live_work']) assert.ok(m.includes(`relax('assessment.${rule}')`), rule);
+    assert.match(m, /assessment\.equipment_safety_incomplete/);
+    assert.match(m, /assessment\.intolerable_residual_risk/);
+    assert.match(src('backend/safEquipment.ts'), /safetyBypassed:true/, 'a relaxed snapshot is marked');
+    assert.match(src('backend/maintenanceTaskRisk.ts'), /after\.tolerability==='Intolerable'&&!allowIntolerable\?\.\(\)/);
+    const ops = src('backend/maintenanceOperations.ts');
+    assert.match(ops, /planning\.risk_review/);
+    assert.match(ops, /planning\.task_risk/);
+    // Execution, isolation and safety sign-off are not relaxed by this bypass.
+    for (const f of ['backend/maintenanceExecution.ts', 'backend/maintenanceClosure.ts']) {
+        try { assert.doesNotMatch(src(f), /safetyBypassActive|relaxSafety/, f); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+    }
+    const ui = src('src/org/MntSafetyBypass.tsx');
+    assert.match(ui, /safety-bypass'/);
+    assert.match(ui, /\$\{API\}\/set/);
+    assert.match(ui, /phrase/);
+    assert.match(src('src/org/MntSetup.tsx'), /safety_bypass/);
+    assert.match(src('src/org/MntWorkOrder.tsx'), /MntSafetyBypassBanner/);
+});
+
+test('work order posting plan: verified split and GL accounts before readiness, used at issue and service acceptance', () => {
+    const ops = src('backend/maintenanceOperations.ts');
+    assert.match(ops, /key: 'posting', label: 'Posting verified \(cost center split and GL accounts\)'/);
+    assert.match(ops, /verify_posting/);
+    assert.match(ops, /verifiedPostingPlan\(ctx, wo, b as Obj/);
+    assert.equal((ops.match(/requirePostingVerified\(b\)/g) || []).length, 4, 'every maintenance purchase requirement needs verification');
+    const plan = src('backend/maintenancePostingPlan.ts');
+    assert.match(plan, /body\.verified !== true/);
+    assert.match(plan, /str\(c\.glCode\) !== s\.glCode/, 'each spare GL is re-checked');
+    assert.match(plan, /leOf\(units, u\.id\)\?\.id !== le\.id/, 'split cost centers stay in the legal entity');
+    const fin = src('backend/finOps.ts');
+    assert.match(fin, /splitAmount\(value, split\)/, 'goods issue debit is split; the GL account is the same for every part');
+    assert.match(fin, /lines\.push\(\{ side: 'C', glCode: inv, ccId: wh, amount: value/, 'the inventory credit is not split');
+    assert.match(fin, /workOrderSplit\(/, 'service acceptance uses the verified split');
+    const siv = src('backend/storesIssueVouchers.ts');
+    assert.match(siv, /checkedSplit\(/);
+    assert.match(siv, /ccSplit: /);
+    const ui = src('src/org/CostSplitEditor.tsx');
+    assert.match(ui, /SelectField/);
+    assert.match(ui, /inputMode/);
+    assert.match(src('src/org/MntPostingPlan.tsx'), /action: 'verify_posting'/);
+    assert.match(src('src/org/StoresIssueVouchers.tsx'), /CostSplitEditor/);
+});
+
+test('purchase requirement, order creation, confirmation and approval enforce verification and responsibility', () => {
+    const req = src('backend/purchaseRequirements.ts');
+    assert.match(req, /ctx\.body\.postingVerified !== true\) throw new HttpError\(400, 'Verify the cost center and GL account of every item before submitting\.'\)/);
+    assert.match(req, /postingVerification: \{ at, by: ctx\.uid/);
+    const po = src('backend/purchaseOrders.ts');
+    assert.match(po, /before creating the order/);
+    assert.match(po, /before confirming the order/);
+    assert.match(po, /responsibilityVersion\) !== RESPONSIBILITY_VERSION/);
+    assert.match(po, /responsibility: \{ version: RESPONSIBILITY_VERSION, acceptedAt: at \}/, 'the accepted notice is recorded with the approval step');
+    const ui = src('src/org/PurchaseOrders.tsx');
+    assert.match(ui, /responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION/);
+    assert.match(ui, /responsibilityNotice\(/);
+    assert.equal((ui.match(/\.\.\.postingOf\(/g) || []).length, 3, 'new order, consolidate, confirm');
+    assert.match(src('src/org/PoConsolidation.tsx'), /\.\.\.postingOf\(full\.lines, rqKey\)/);
+    assert.match(src('src/org/PurchaseRequirements.tsx'), /postingVerified: ?true/);
+    assert.match(src('src/org/MntExternalProcurement.tsx'), /postingVerified: ?verified/);
+});

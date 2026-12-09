@@ -15,6 +15,7 @@ import { chargesTotal, rescaleCharges, type Charge } from '../src/shared/procure
 import {preparePoApprovalBudget,preparePoCancellationBudget,parsePoGatePolicy,PO_GATE_PATH} from './corporatePoBudget';
 import { agreementLinker, loadLinkData } from './agreementPerformance';
 import { orderDateOf } from './vendorPerformanceModel';
+import { RESPONSIBILITY_VERSION, verificationProblems } from '../src/shared/postingVerification';
 
 // Purchase requisitions (PRQ + 9 digits) and purchase orders (PO + 9 digits).
 //   organizations/{org}/procurement_requisitions/{PRQ000000001}   one per recommended quotation
@@ -1651,6 +1652,10 @@ export const purchaseOrderRoutes = {
             const mode = str(ctx.body.mode);
             if (!['new', 'consolidate'].includes(mode)) throw new HttpError(400, 'Choose a new order or an existing order.');
             if (str(rqDoc.data.status) !== 'confirmed') throw new HttpError(409, 'Only a requisition confirmed by its requester can be turned into an order.');
+            // Mandatory: the buyer verifies the cost center and GL account of every line the order takes over.
+            if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every line before creating the order.');
+            const verify = verificationProblems(objs(rqDoc.data.lines).map((l, i) => ({ key: String(i + 1), costCenterId: str(l.costCenterId), glCode: str(l.glCode) })), ctx.body.posting);
+            if (verify.length) throw new HttpError(409, verify.join(' '));
             if (str(rqDoc.data.validUntil) && str(rqDoc.data.validUntil) < today()) throw new HttpError(409, `The quote expired on ${str(rqDoc.data.validUntil)}. Suspend the requisition and revise it with a current price first.`);
             const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(rqDoc.data.vendorId)}`);
             if (!vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'The vendor is not an approved vendor.');
@@ -2089,6 +2094,10 @@ export const purchaseOrderRoutes = {
                 if (recheck.length) throw new HttpError(409, `Something changed since validation: ${recheck.map((c) => c.label).join(', ')}. Validate the order again.`);
                 const warns = Number(val.warns) || 0;
                 if (warns > 0 && (ctx.body.acknowledge !== true || reason.length < 20)) throw new HttpError(400, `${warns} warning(s) need your written reason (at least 20 characters) before you confirm.`);
+                // Mandatory: every line's cost center and GL account verified, as they stand now, before approval starts.
+                if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every line before confirming the order.');
+                const verify = verificationProblems(objs(d.lines).map((l) => ({ key: String(Number(l.no)), costCenterId: str(l.costCenterId), glCode: str(l.glCode) })), ctx.body.posting);
+                if (verify.length) throw new HttpError(409, verify.join(' '));
                 // The approval route is worked out again now, on the value and the people of today.
                 const authority = await getAuthority(ctx.orgId);
                 const users = await orgUsers(ctx.orgId);
@@ -2104,6 +2113,7 @@ export const purchaseOrderRoutes = {
                         confirmedBy: ctx.uid,
                         confirmedByName: nameOfUser(ctx.me),
                         validation: { ...val, ackReason: reason },
+                        postingVerification: { at, by: ctx.uid, byName: nameOfUser(ctx.me), lines: objs(d.lines).map((l) => ({ no: Number(l.no), costCenterId: str(l.costCenterId), costCenterCode: str(l.costCenterCode), glCode: str(l.glCode) })) },
                         approval: { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, startedAt: at },
                     },
                     event: 'submitted for approval',
@@ -2118,6 +2128,8 @@ export const purchaseOrderRoutes = {
         orgRoute('org.procurement.orders.approve', 'PRC.po.approve', async (ctx) => {
             const doc = await loadPo(ctx, str(ctx.body.id));
             if (ctx.body.acknowledge !== true) throw new HttpError(400, 'Confirm that you have reviewed the order, its validation results and the amount.');
+            // The approver accepts the notice of personal responsibility (versioned and recorded with the approval).
+            if (ctx.body.responsibilityAcknowledged !== true || Number(ctx.body.responsibilityVersion) !== RESPONSIBILITY_VERSION) throw new HttpError(400, 'Read the notice of responsibility and accept it before approving.');
             const note = oneLine(ctx.body.note, 300);
             let prevId = '';
             const result = await mutate(ctx, 'po', doc.id, 'approve', async (d) => {
@@ -2126,7 +2138,7 @@ export const purchaseOrderRoutes = {
                 if (chk.testMode) bypass(ctx, 'prc.po.approver_authority');
                 const cur = currentStep(d)!;
                 const at = nowIso();
-                const list = steps(d).map((s) => (s.level === cur.level ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at, note } : s));
+                const list = steps(d).map((s) => (s.level === cur.level ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at, note, responsibility: { version: RESPONSIBILITY_VERSION, acceptedAt: at } } : s));
                 const done = list.every((s) => s.status === 'approved');
                 const patch: Obj = { approval: { ...o(d.approval), steps: list } };
                 if (done) {
@@ -2151,7 +2163,7 @@ export const purchaseOrderRoutes = {
                 }
                 const budget=done?await preparePoApprovalBudget(ctx,doc.id,d,at):null;
                 if(budget)Object.assign(patch,budget.summary);
-                return { patch,atomicWrites:budget?.writes,event: `approved ${cur.level} (${cur.positionTitle})`, note, label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
+                return { patch,atomicWrites:budget?.writes,event: `approved ${cur.level} (${cur.positionTitle})`, note: `${note ? note + ' · ' : ''}Responsibility notice v${RESPONSIBILITY_VERSION} accepted`.slice(0, 300), label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
             });
             if (result.done === true) {
                 if (prevId) {

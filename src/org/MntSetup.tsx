@@ -7,6 +7,7 @@ import { Alert, Field, TextArea } from '../components/ui';
 import {callBackend} from '../lib/backend';
 import {workspaceNavigate} from '../lib/route';
 import type {MntSetup as AdoptedSetup} from './mntShared';
+import { SafetyBypassSetup } from './MntSafetyBypass';
 type Key='workRequest'|'workOrder'|'technicalClosure';
 type Field='maintenanceType'|'priority'|'criticality'|'estimatedCost'|'riskScore'|'requiresSpares'|'requiresExternalService'|'requiresExternalSpecialist';
 type Condition={field:Field;op:'eq'|'gte'|'lte';value:string|number|boolean};
@@ -26,7 +27,8 @@ const newStep=():Step=>({stream:'main',level:1,quorum:{mode:'any'},approverUids:
 const dateValue=(v:string)=>v?new Date(v).toISOString().slice(0,16):'';
 export default function MntSetup({section}:{section?:string}){
  if(section==='approvals')return <MaintenanceApprovalSetup/>;
- return <div className='space-y-3'><PageTitle title='Maintenance · Setup' subtitle='Authorized configuration only'/>{[{id:'work_groups',label:'Work Groups',detail:'Roles, named employees, PM eligibility and duty rota'},{id:'workflows',label:'Workflows and approval roles',detail:'Maintenance workflow configuration'},{id:'approvals',label:'Maintenance approvals and catalogues',detail:'Governance, tasks, tools and closure rules'},{id:'pm',label:'Preventive maintenance setup',detail:'Cycle, calling and consolidation rules'},{id:'governance',label:'PM governance and approvals',detail:'PM authorization configuration'}].map(x=><button type='button' key={x.id} onClick={()=>workspaceNavigate('organization_home/mnt_setup/'+x.id)} className='w-full rounded-xl border border-line bg-panel p-4 text-left'><b>{x.label}</b><p className='text-xs text-soft'>{x.detail}</p></button>)}</div>;
+ if(section==='safety_bypass')return <div className='space-y-3'><PageTitle title='Maintenance · Test-mode safety bypass' subtitle='Organization super admin · MEMS test mode only'/><SafetyBypassSetup/></div>;
+ return <div className='space-y-3'><PageTitle title='Maintenance · Setup' subtitle='Authorized configuration only'/>{[{id:'work_groups',label:'Work Groups',detail:'Roles, named employees, PM eligibility and duty rota'},{id:'workflows',label:'Workflows and approval roles',detail:'Maintenance workflow configuration'},{id:'approvals',label:'Maintenance approvals and catalogues',detail:'Governance, tasks, tools and closure rules'},{id:'pm',label:'Preventive maintenance setup',detail:'Cycle, calling and consolidation rules'},{id:'governance',label:'PM governance and approvals',detail:'PM authorization configuration'},{id:'safety_bypass',label:'Test-mode safety bypass',detail:'Temporarily bypass assessment and planning safety gates (super admin, test mode only)'}].map(x=><button type='button' key={x.id} onClick={()=>workspaceNavigate('organization_home/mnt_setup/'+x.id)} className='w-full rounded-xl border border-line bg-panel p-4 text-left'><b>{x.label}</b><p className='text-xs text-soft'>{x.detail}</p></button>)}</div>;
 }
 function MaintenanceApprovalSetup(){
  const [data,setData]=useState<Data|null>(null),[policy,setPolicy]=useState<Policy|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[reason,setReason]=useState(''),[busy,setBusy]=useState(false),[activationText,setActivationText]=useState('');
