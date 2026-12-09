@@ -62,7 +62,7 @@ export function calculateHaccpScore(classifications:Row[],criteria:Row[],results
  return {maturity:totalWeight?Math.round(totalScore/totalWeight*100)/100:null,coverage:criteria.length?Math.round((assessed+na)/criteria.length*10000)/100:0,assessed,na,total:criteria.length,mandatory,conforming,compliance:mandatory?Math.round(conforming/mandatory*10000)/100:null,critical,pendingCritical,areas,complete:assessed+na===criteria.length&&assessed>0&&pendingCritical===0};
 }
 async function allResults(c:OrgContext,runId:string){const docs=await listDocs(runs(c)+'/'+runId+'/sections');return docs.flatMap(d=>Array.isArray(d.data.results)?d.data.results as Row[]:[]);}
-function freshResult(criterion:Row,previous?:Row){return {criterionId:criterion.criterion_id,status:'unassessed',previous:previous?{status:previous.status,score:previous.score??null,mandatory:previous.mandatory??null,compliance:previous.compliance??null,critical:previous.critical??null,evidence:previous.evidence??'',finding:previous.finding??'',naReason:previous.naReason??''}:null};}
+function freshResult(criterion:Row,previous?:Row){return {criterionId:criterion.criterion_id,status:'unassessed',previous:previous?{status:previous.status,score:previous.score??null,mandatory:previous.mandatory??null,compliance:previous.compliance??null,critical:previous.critical??null,criticalReason:previous.criticalReason??'',criticalFailure:previous.criticalFailure===true,evidence:previous.evidence??'',finding:previous.finding??'',naReason:previous.naReason??''}:null};}
 function inputResult(criterion:Row,input:Row,actor:string,prev:Row){
  const status=str(input.status);
  if(status==='na')return {...prev,status,score:null,mandatory:null,compliance:null,critical:null,criticalFailure:false,evidence:required(input.evidence,1000,'N/A evidence'),naReason:required(input.naReason,500,'N/A justification'),finding:'',assessedBy:actor,assessedAt:nowIso()};
@@ -134,7 +134,14 @@ export const haccpAssessmentRoutes={
   const contributors=Array.from(new Set([...(r.data.contributorIds as string[]),c.uid]));
   const now=nowIso(),updated={...r.data,score,contributorIds:contributors,updatedAt:now};
   if(!await commitChecked([{path,data:{classificationId:section,results},precondition:{updateTime:d.updateTime}},{path:runs(c)+'/'+r.id,data:updated,precondition:{updateTime:r.updateTime}}]))throw new HttpError(409,'Another assessor saved changes. Reload before saving.');
-  await event(c,'save',r.id,seen.size+' criteria; critical failures '+score.critical);return {score};
+  await event(c,'save',r.id,seen.size+' criteria; critical failures '+score.critical);
+  // A lightweight post-save snapshot avoids downloading the immutable rubric on every touch.
+  // A failed read must not disguise an already committed score as a failed write.
+  try{
+   const [saved,latest]=await Promise.all([getDoc(path),getDoc(runs(c)+'/'+r.id)]);
+   if(saved&&latest&&Array.isArray(saved.data.results))return {score:latest.data.score,results:saved.data.results,revision:saved.updateTime,runRevision:latest.updateTime,run:summary(latest)};
+  }catch(e){console.warn('HACCP saved; refresh snapshot required',e instanceof Error?e.message:'unknown');}
+  return {score,refreshRequired:true};
  })],
  'POST /api/org/quality/haccp/submit':[orgRoute('org.quality.haccp.submit','QLT.haccp.assess',async c=>{
   const r=await record(c,runs(c),c.body.id,'assess');if(!['in_progress','returned'].includes(str(r.data.status)))throw new HttpError(409,'Assessment is not editable.');
