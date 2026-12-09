@@ -78,7 +78,7 @@ function inputResult(criterion:Row,input:Row,actor:string,prev:Row){
  return {...prev,status,score,mandatory,compliance:mandatory==='yes'?compliance:'not_mandatory',critical,criticalFailure,criticalReason:optional(input.criticalReason,500,'Criticality rationale'),evidence:required(input.evidence,1000,'Current objective evidence or observed absence of control'),finding:needsFinding?required(input.finding,1000,'Finding'):optional(input.finding,1000,'Finding'),naReason:'',assessedBy:actor,assessedAt:nowIso()};
 }
 export const haccpAssessmentRoutes={
- 'POST /api/org/quality/haccp/dashboard':[orgRoute('org.quality.haccp.dashboard',P+'view',async c=>{
+ 'POST /api/org/quality/haccp/dashboard':[orgRoute('org.quality.haccp.dashboard','QLT.haccp.view',async c=>{
   const lib=await getPublishedHaccpMaster();
   const [nodes,programmes,assessments]=await Promise.all([listDocs(root(c)+'/structure'),listDocs(configs(c)),listDocs(runs(c))]);
   const sc=await scopeOf(c),nodeMap=new Map(nodes.map(n=>[n.id,n]));
@@ -87,7 +87,7 @@ export const haccpAssessmentRoutes={
   const configRows=programmes.filter(visible).map(d=>({...summary(d),revision:d.updateTime,canConfigure:canAt(c,P+'configure',path(str(d.data.scopeId)),sc),canAssess:canAt(c,P+'assess',path(str(d.data.scopeId)),sc),canReview:canAt(c,P+'review',path(str(d.data.scopeId)),sc)}));
   return {libraryVersion:lib.metadata.version,sourceStatus:lib.metadata.status,processPacks:lib.process_packs,scopes:nodes.filter(n=>n.data.status!=='inactive'&&canAt(c,P+'view',path(n.id),sc)).map(n=>({id:n.id,name:str(n.data.name)||n.id,level:n.data.level,path:path(n.id).map(k=>str(nodeMap.get(k)?.data.name)||k).join(' / '),canConfigure:canAt(c,P+'configure',path(n.id),sc)})),programmes:configRows,assessments:assessments.filter(visible).map(summary).sort((a:Row,b:Row)=>str(b.startedAt).localeCompare(str(a.startedAt))),today:today()};
  })],
- 'POST /api/org/quality/haccp/configure':[orgRoute('org.quality.haccp.configure',P+'configure',async c=>{
+ 'POST /api/org/quality/haccp/configure':[orgRoute('org.quality.haccp.configure','QLT.haccp.configure',async c=>{
   const b=c.body,lib=await getPublishedHaccpMaster(),scopeId=id(b.scopeId);await scope(c,'configure',scopeId);await scope(c,'view',scopeId);
   const node=await getDoc(root(c)+'/structure/'+scopeId);if(!node||node.data.status==='inactive')throw new HttpError(400,'Select an active organization node.');
   const frequency=str(b.frequency);if(!FREQUENCIES.includes(frequency as any))throw new HttpError(400,'Invalid assessment frequency.');
@@ -103,7 +103,7 @@ export const haccpAssessmentRoutes={
   if(!await writeDoc(path,data,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Programme changed. Reload and retry.');
   await event(c,'configure',key,frequency+'; target '+targetScore+'%; scope '+scopeId);return {id:key};
  })],
- 'POST /api/org/quality/haccp/start':[orgRoute('org.quality.haccp.start',P+'assess',async c=>{
+ 'POST /api/org/quality/haccp/start':[orgRoute('org.quality.haccp.start','QLT.haccp.assess',async c=>{
   const p=await record(c,configs(c),c.body.programmeId,'assess');await scope(c,'view',str(p.data.scopeId));
   if(p.data.activeRunId)throw new HttpError(409,'An assessment is already active for this programme.');
   const lib=await getPublishedHaccpMaster();if(p.data.libraryVersion!==lib.metadata.version)throw new HttpError(409,'Review the new library version in programme setup.');
@@ -114,13 +114,13 @@ export const haccpAssessmentRoutes={
   if(!await commitChecked(writes))throw new HttpError(409,'Another assessment was started or programme changed.');
   await event(c,'start',key,'Previous reviewed assessment: '+(prevId||'none'));return {id:key};
  })],
- 'POST /api/org/quality/haccp/section':[orgRoute('org.quality.haccp.section',P+'view',async c=>{
+ 'POST /api/org/quality/haccp/section':[orgRoute('org.quality.haccp.section','QLT.haccp.view',async c=>{
   const r=await record(c,runs(c),c.body.id,'view');const section=id(c.body.classificationId),lib=await getPublishedHaccpMaster();
   if(r.data.libraryVersion!==lib.metadata.version)throw new HttpError(409,'This historical library version is not available.');
   const d=await getDoc(runs(c)+'/'+r.id+'/sections/'+section);if(!d)throw new HttpError(404,'Classification not found.');
   return {run:summary(r),revision:d.updateTime,runRevision:r.updateTime,classification:lib.classifications.find((x:Row)=>x.classification_id===section),items:lib.items.filter((x:Row)=>x.classification_id===section),criteria:selectedCriteria(lib,r.data.packs as string[]).filter(x=>x.classification_id===section),results:d.data.results,canAssess:await allowed(c,'assess',str(r.data.scopeId)),canReview:await allowed(c,'review',str(r.data.scopeId))};
  })],
- 'POST /api/org/quality/haccp/save':[orgRoute('org.quality.haccp.save',P+'assess',async c=>{
+ 'POST /api/org/quality/haccp/save':[orgRoute('org.quality.haccp.save','QLT.haccp.assess',async c=>{
   const r=await record(c,runs(c),c.body.id,'assess');if(!['in_progress','returned'].includes(str(r.data.status)))throw new HttpError(409,'Assessment is locked for review.');
   const section=id(c.body.classificationId),path=runs(c)+'/'+r.id+'/sections/'+section,d=await getDoc(path);if(!d)throw new HttpError(404,'Classification not found.');assertRevision(d,c.body.revision);
   const lib=await getPublishedHaccpMaster(),criteria=selectedCriteria(lib,r.data.packs as string[]);if(lib.metadata.version!==r.data.libraryVersion)throw new HttpError(409,'Library version changed.');
@@ -136,7 +136,7 @@ export const haccpAssessmentRoutes={
   if(!await commitChecked([{path,data:{classificationId:section,results},precondition:{updateTime:d.updateTime}},{path:runs(c)+'/'+r.id,data:updated,precondition:{updateTime:r.updateTime}}]))throw new HttpError(409,'Another assessor saved changes. Reload before saving.');
   await event(c,'save',r.id,seen.size+' criteria; critical failures '+score.critical);return {score};
  })],
- 'POST /api/org/quality/haccp/submit':[orgRoute('org.quality.haccp.submit',P+'assess',async c=>{
+ 'POST /api/org/quality/haccp/submit':[orgRoute('org.quality.haccp.submit','QLT.haccp.assess',async c=>{
   const r=await record(c,runs(c),c.body.id,'assess');if(!['in_progress','returned'].includes(str(r.data.status)))throw new HttpError(409,'Assessment is not editable.');
   const lib=await getPublishedHaccpMaster(),score=calculateHaccpScore(lib.classifications,selectedCriteria(lib,r.data.packs as string[]),await allResults(c,r.id));
   if(!score.complete)throw new HttpError(400,'Complete every criterion or justify N/A before submitting.');
@@ -144,7 +144,7 @@ export const haccpAssessmentRoutes={
   if(!await writeDoc(runs(c)+'/'+r.id,updated,{updateTime:r.updateTime}))throw new HttpError(409,'Assessment changed; retry.');
   await event(c,'submit',r.id,'Submitted for independent review');return {status:'submitted'};
  })],
- 'POST /api/org/quality/haccp/review':[orgRoute('org.quality.haccp.review',P+'review',async c=>{
+ 'POST /api/org/quality/haccp/review':[orgRoute('org.quality.haccp.review','QLT.haccp.review',async c=>{
   const r=await record(c,runs(c),c.body.id,'review');if(r.data.status!=='submitted')throw new HttpError(409,'Only submitted assessments can be reviewed.');
   if((r.data.contributorIds as string[]).includes(c.uid))throw new HttpError(403,'An independent reviewer must review this assessment.');
   const decision=str(c.body.decision),note=required(c.body.note,2000,'Review comments');
