@@ -595,10 +595,20 @@ for (const [index, t] of tasks.entries()) {
             () => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], lines: [{ reservationId: line.reservationId, qty: line.qty + 1 }], confirm: true }),
             /request between/,
         );
+        // The planner confirms the posting: work order cost center, expense GL account per line and amount.
+        const preview = await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/posting-preview', 'planner', { code: wo, lines: [{ reservationId: line.reservationId, qty: line.qty }] });
+        assert.equal(preview.costCenter.id, snapshot(r + '/work_orders/' + wo).data.costCenterId, 'the posting goes to the work order cost center');
+        assert.equal(preview.lines.length, 1);
+        const posting = { costCenterId: preview.costCenter.id, total: preview.total, lines: preview.lines.map((l) => ({ key: l.key, expenseGlCode: l.expenseGlCode })) };
+        await assert.rejects(() => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], confirm: true, lines: [{ reservationId: line.reservationId, qty: line.qty }] }), /Confirm the cost center, GL account and amount/);
+        await assert.rejects(() => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], confirm: true, posting: { ...posting, costCenterId: 'OTHER_CC' }, lines: [{ reservationId: line.reservationId, qty: line.qty }] }), /The cost center is now/);
+        await assert.rejects(() => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], confirm: true, posting: { ...posting, total: posting.total + 5 }, lines: [{ reservationId: line.reservationId, qty: line.qty }] }), /The amount is now/);
         const made = await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', {
-            code: wo, requiredDate: date, receivedBy: people.tech[0], note: 'Bearing task spares', confirm: true,
+            code: wo, requiredDate: date, receivedBy: people.tech[0], note: 'Bearing task spares', confirm: true, posting,
             lines: [{ reservationId: line.reservationId, qty: line.qty }],
         });
+        const raised = snapshot(r + '/stores_issue_vouchers/' + made.ids[0]).data;
+        assert.equal(raised.posting.costCenterId, posting.costCenterId);assert.equal(raised.posting.confirmedBy, people.planner[0]);assert.equal(raised.posting.total, preview.total);
         assert.equal(made.ids.length, 1);
         assert.match(made.ids[0], /^SIV\d{8}$/);
         const offered = await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/for-wo', 'planner', { code: wo });
@@ -848,6 +858,22 @@ await op('safety2', 'safety_signoff', {
 });
 assert.equal(snapshot(r + '/work_orders/' + wo).data.status, 'closed');
 assert.equal(snapshot(r + '/work_orders/' + wo).data.safetySignoff.by, people.safety2[0]);
+// Financial settlement at closure: internal labour is journalled to the work order cost center (or the reason recorded).
+{
+    const closed = snapshot(r + '/work_orders/' + wo).data, settlement = closed.financialSettlement;
+    assert.ok(settlement && ['posted', 'not_posted', 'nothing'].includes(settlement.status), 'Closure records the financial settlement');
+    if (settlement.status === 'not_posted') assert.ok(settlement.labour.reason.length > 0, 'An unposted settlement names the reason for Finance');
+    if (settlement.status === 'posted') assert.match(settlement.labour.journalId, /\S/);
+    assert.equal(typeof settlement.materials.amount, 'number');
+    const view = await op('planner', 'read', { code: wo });
+    const path = view.maintenancePath;
+    assert.ok(path && path.stages.length === 12, 'The work order shows the 12-stage maintenance path');
+    assert.deepEqual(path.stages.map((x) => x.key), ['request', 'conversion', 'assessment', 'cost', 'planning', 'scheduling', 'spares', 'execution', 'reconciliation', 'safety', 'technical', 'settlement']);
+    for (const k of ['assessment', 'planning', 'scheduling', 'execution', 'reconciliation', 'safety']) assert.equal(path.stages.find((x) => x.key === k).state, 'done', k + ' is done on a closed order');
+    assert.ok(['done', 'warning'].includes(path.stages.find((x) => x.key === 'settlement').state));
+    assert.ok(path.alignment && path.alignment.procurement && path.alignment.people && Array.isArray(path.alignment.people.onLeave), 'Alignment with procurement, safety, asset and people');
+    assert.equal((await maintenanceOperations(context('planner', { action: 'read', code: wo }))).wo.code, wo);
+}
 assert.ok(snapshot(r + '/work_orders/' + wo).data.history.length > 15);
 // Direct creation is forbidden; every additional work order must be converted
 // from a reviewed Work Request. Exercise that API boundary explicitly.

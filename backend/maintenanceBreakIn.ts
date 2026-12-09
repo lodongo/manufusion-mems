@@ -121,7 +121,7 @@ export async function bookExecutedBreakIn(ctx:OrgContext,parent:Doc,task:Obj,inp
    if(Number(reserved.reserved)+1e-9<Number(spare.qty))throw new HttpError(409,str(spare.materialNumber)+': the stock changed and only '+reserved.reserved+' could be reserved. Stores must correct the stock; the sub-order '+code+' is booked and awaits the remaining issue.');
   }
   const fresh=(await getDoc(root(ctx)+'/work_orders/'+code))!;
-  vouchers=(await raiseIssueVouchers(ctx,fresh,{confirm:true,requiredDate:nowIso().slice(0,10),receivedBy:ctx.uid,note:'Break-in job already executed during '+parent.id+'. Issue the spares used to '+code+'.'})).ids;
+  vouchers=(await raiseIssueVouchers(ctx,fresh,{confirm:true,systemConfirm:true,requiredDate:nowIso().slice(0,10),receivedBy:ctx.uid,note:'Break-in job already executed during '+parent.id+'. Issue the spares used to '+code+'.'})).ids;
   // Chart of Authority: the actual spares cost is approved independently before closure.
   const lines=spareLines.map(l=>({materialNumber:l.materialNumber,description:l.description,qty:l.qty,uom:l.uom,unitCost:l.unitCost,value:l.value}));
   const amount=spareLines.reduce((n,l)=>n+(Number(l.value)||0),0);

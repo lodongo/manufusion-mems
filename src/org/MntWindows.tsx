@@ -248,6 +248,7 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
         [report, setReport] = useState<MntData | null>(null);
     const [paperCode,setPaperCode]=useState('');
     const [weeklyId,setWeeklyId]=useState(''),[returnWeekly,setReturnWeekly]=useState('');
+    const scheduleCode=initialWindowId?.startsWith('schedule-')?initialWindowId.slice(9):'';
     useEffect(()=>{if(initialWindowId&&data){setSelected(data.windows.find((w:MntData)=>w.id===initialWindowId)||null);setDraft(null);setPaperCode('');}},[initialWindowId,data]);
     useEffect(()=>{setPaperCode('');},[selected?.id]);
     const request = useRef(0);
@@ -302,6 +303,8 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                 if (r.windowId) {
                     setDraft(null);
                     setSelected(null);
+                    // Scheduled from the work order path: go back to it (next step: stores issue voucher).
+                    if (kind === 'save_window' && scheduleCode && (body.workOrderIds as string[] | undefined)?.includes(scheduleCode)) navigate('organization_admin/work_orders/' + scheduleCode);
                 } else if (selected) {
                     const fresh = await mntApi({ action: 'workspace' });
                     setSelected(fresh.windows.find((w: MntData) => w.id === selected.id) || null);
@@ -329,6 +332,15 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
         );
     };
     const needed = Number(preview?.neededHours || 0);
+    // Opened from a work order whose plan is confirmed: attach it to an open window of its equipment or create one.
+    const scheduleOrder = scheduleCode ? orders.find((o) => o.code === scheduleCode) : undefined;
+    const attachable = scheduleOrder ? windows.filter((w) => w.equipmentId === scheduleOrder.unitId && !['in_progress', 'completed', 'superseded', 'cancelled', 'rejected'].includes(String(w.status)) && Date.parse(w.start) > Date.now() && !(w.workOrderIds || []).includes(scheduleOrder.code)) : [];
+    const attach = (w: MntData) => { edit(w); patch({ workOrderIds: [...(w.workOrderIds || []), scheduleCode], reason: `Attach ${scheduleCode} after its plan was confirmed.` }); };
+    const createFor = (o: MntData) => {
+        const hours = Math.max(0.25, Math.ceil(((o.tasks || []).reduce((n: number, t: MntData) => n + (Number(t.hours) || 0), 0) || 8) * 4) / 4);
+        const start = String(o.scheduledStart || ''), date = /^\d{4}-\d{2}-\d{2}$/.test(start) && start >= today() ? start : today();
+        edit(); patch({ equipmentId: o.unitId, workOrderIds: [o.code], date, durationHours: Math.min(72, hours), title: `${o.unitCode || ''} ${o.code}`.trim() });
+    };
     const dialogs = (
         <>
             {dialog.startsWith('window_close_')&&<MntDialog title="Window safety sign-off & closure" onClose={()=>setDialog('')}>
@@ -403,6 +415,26 @@ export default function MntWindows({initialWindowId}:{initialWindowId?:string}={
                 </div>
             </div>
             {failure && <MntGateHint message={failure} />}
+            {scheduleCode && !draft && !selected && (
+                <Card className="space-y-3" aria-label="Schedule the work order">
+                    <h2 className="font-semibold">Schedule {scheduleCode}</h2>
+                    {!scheduleOrder ? <Alert tone="info">{scheduleCode} is not ready to schedule: the planner confirms readiness first, or it is already in a window.</Alert> : <>
+                        <p className="text-sm text-soft">{scheduleOrder.title} · {scheduleOrder.unitCode} {scheduleOrder.unitName}. Plan confirmed: attach it to an open window of this equipment or create a new one. The window save re-checks people, leave and working hours, equipment overlap, capacity and safety.</p>
+                        {attachable.length > 0 && <div className="space-y-2">
+                            <p className="text-sm font-medium">Attach to an open window</p>
+                            {attachable.map((w) => (
+                                <button key={w.id} type="button" onClick={() => attach(w)} className="flex min-h-14 w-full items-center justify-between gap-2 rounded-xl border border-line p-3 text-left active:bg-page">
+                                    <span className="min-w-0"><span className="block font-semibold">{w.title || w.id}</span><span className="block text-xs text-soft">{new Date(w.start).toLocaleString()} → {new Date(w.end).toLocaleTimeString()} · {(w.workOrderIds || []).length} order(s) · {String(w.status).replaceAll('_', ' ')}</span></span>
+                                    <span className="shrink-0 text-sm font-medium text-brand">Attach</span>
+                                </button>
+                            ))}
+                        </div>}
+                        {!attachable.length && <p className="text-sm text-soft">No open future window exists for this equipment.</p>}
+                        <Button testOverride={!!data?.testModeOverride} onClick={() => createFor(scheduleOrder)}><Plus size={16} />Create a new window</Button>
+                    </>}
+                    <Button variant="secondary" onClick={() => navigate('organization_admin/work_orders/' + scheduleCode)}>Back to {scheduleCode}</Button>
+                </Card>
+            )}
             {draft ? (
                 <Card className="space-y-4">
                     <h2 className="font-semibold">{draft.windowId ? 'Change maintenance window' : 'New maintenance window'}</h2>

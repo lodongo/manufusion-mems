@@ -70,6 +70,8 @@ import { PM_OUTCOMES, pmModeOf, pmOutcomeFor, readBreakIn, readPmIssue } from '.
 import { MANUAL_LIBRARY, readinessModel, readinessSnapshot } from './maintenanceReadinessModel';
 import { readinessActions } from './maintenanceReadiness';
 import { maxStepMinutes, stepProgress, taskSteps } from '../src/shared/taskSteps';
+import { workOrderPath } from './maintenancePath';
+import { settleWorkOrder } from './maintenanceSettlement';
 import {
     closurePrerequisites,
     isRequestClosureOrder,
@@ -1951,6 +1953,7 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
         await commit(writes);
         await event(ctx,cancel?'work_order.cancelled':'work_order.early_closed',wo.id,reason);
         await syncOrderAfter(ctx,wo.id,cancel?'work_order.cancelled':'work_order.early_closed');
+        if(!cancel)await settleWorkOrder(ctx,wo.id);
         return {ok:true};
     });
 }
@@ -2034,7 +2037,9 @@ async function finalizeSafetyClosure(ctx:OrgContext,wo:Doc){
                     },
                 ]);
         }
-        return { ok: true };
+        // Financial settlement: internal labour is journalled to the work order cost center at closure.
+        const settlement = await settleWorkOrder(ctx, wo.id);
+        return { ok: true, settlement: str(object(settlement).status) };
     }
 /** Executed break-in: once stores has issued every spare used, an executor confirms actual usage (and BOM installs). */
 async function breakInConfirmUsage(ctx:OrgContext,wo:Doc,task:Obj|undefined,e:Obj){
@@ -2899,6 +2904,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             }catch{/* no approval authority */}
         }
         permissions.signoff=permissions.safety===true&&wo.data.workflowCode==='WO200'&&!object(wo.data.technicalClosurePending).at;
+        permissions.schedule=!['closed','cancelled'].includes(str(wo.data.status))&&canAt(ctx,'MNT.WO.schedule',recordPath(wo),await scopeOf(ctx));
         permissions.cancel =
             ['planning', 'plan_ready', 'released', 'scheduled'].includes(str(wo.data.status)) &&
             !object(wo.data.earlyClosureRequest).at&&!earlyExecutionStarted(wo)&&!earlyCheck?.blocked.length&&canAt(ctx, 'MNT.WO.cancel', recordPath(wo), await scopeOf(ctx));
@@ -2924,6 +2930,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             windowClosureManaged:await windowManagedClosure(ctx,wo),
             startDateMoves:startDateMoves(wo.data),
             subOrders:(await listDocs(root(ctx)+'/work_orders')).filter(x=>x.data.parentWoCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),origin:str(x.data.origin)||'break_in',sourceTaskId:str(x.data.sourceTaskId)||str(x.data.originTaskId),workflowLabel:str(x.data.workflowLabel)})),
+            maintenancePath:wo.data.source==='preventive_maintenance'?null:await workOrderPath(ctx,wo),
             pmTimingWindows:wo.data.source==='preventive_maintenance'?Object.fromEntries(await Promise.all(rows(wo.data.pmOccurrences).map(async o=>{const tid=str(o.taskId)||str(o.id);try{const w=await pmTimingWindow(ctx,wo,o);return [tid,{start:new Date(w.start).toISOString(),end:new Date(w.end).toISOString(),label:w.label}];}catch{return [tid,null];}}))):{},
             pmFindings:wo.data.source==='preventive_maintenance'?(await listDocs(root(ctx)+'/work_requests')).filter(x=>object(x.data.origin).woCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),taskId:str(object(x.data.origin).taskId),woCode:str(x.data.woCode)})):[],
             executedBreakIn:executedBreakIn?await (async()=>{
