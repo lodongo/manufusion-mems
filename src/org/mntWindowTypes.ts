@@ -1,21 +1,21 @@
 import type { GanttSettings, PlanActivity, Scheduled } from '../shared/maintenanceWindowPlan';
 import { localParts } from '../shared/maintenanceWindowPlan';
 
-export type InsightActivity = PlanActivity & { dueDate: string; fixedTime: boolean; pm: boolean };
+export type InsightActivity = PlanActivity & { dueDate: string; fixedTime: boolean; pm: boolean; steps?: string[]; stepHours?: number[]; dependsOn?: string[]; performers?: string[]; actualStart?: string; actualEnd?: string; reconciled?: boolean; verifiedAt?: string; verifiedBy?: string };
 export type InsightSpan = { start: string; end: string };
 export type InsightPerson = {
     id: string; name: string; group: string;
     days: Record<string, { shiftHours: number | null; loadableHours: number | null; spans: InsightSpan[]; leave: boolean; configured: boolean }>;
     other: Array<InsightSpan & { windowId: string; woCode: string }>;
 };
-export type InsightOrder = { code: string; title: string; status: string; source: string; priority: string; scheduledStart: string; scheduledEnd: string; tasks: number; done: number; windowIds: string[] };
+export type InsightOrder = { code: string; title: string; status: string; source: string; priority: string; scheduledStart: string; scheduledEnd: string; tasks: number; done: number; windowIds: string[]; executed?: number; reconciled?: number; verified?: number; safetySigned?: boolean; breakIns?: Array<{ code: string; title: string; status: string; workflowLabel: string; executed: boolean; taskId: string }> };
 export type WindowInsight = {
     kind: 'execution' | 'weekly'; id: string; title: string; status: string; timeZone: string; weekStart: string; days: string[];
     start: string; end: string; durationHours: number | null;
     equipment: { id: string; code: string; name: string; days: Record<string, { availableHours: number | null; basis: string }>; other: Array<InsightSpan & { windowId: string; title: string }> };
     orders: InsightOrder[]; activities: InsightActivity[]; people: InsightPerson[];
     childWindows: Array<InsightSpan & { id: string; status: string }>;
-    settings: GanttSettings; settingsVersion: number; canReschedule: boolean; canSchedule: boolean; canConfigure: boolean; rules: { reschedule: string };
+    settings: GanttSettings; settingsVersion: number; canReschedule: boolean; canSchedule: boolean; canConfigure: boolean; canVerify?: boolean; canBookBreakIn?: boolean; me?: string; rules: { reschedule: string };
 };
 
 /** The planning scenario shared by the Gantt and the loading tabs. */
@@ -26,6 +26,8 @@ export type Scenario = {
     critical: Set<string>;
     float: Record<string, number>;
     criticalPeople: string[];
+    /** Critical chain from the earliest critical activity to the finish. */
+    chain: string[];
     finish: number;
     edits: Record<string, number>;
     changes: Scheduled[];

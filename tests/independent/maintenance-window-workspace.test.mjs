@@ -86,7 +86,9 @@ test('backend: insight is read-only and scoped, settings and reschedule are gove
  assert.match(plan,/Maintenance planning or scheduling authority is required/);
  assert.match(plan,/Gantt settings changed; reload the window\./);
  assert.match(plan,/deps.event\(ctx,'window.gantt_settings'/);
- assert.match(plan,/const allowed=await windowPeople\(ctx,doc,deps\);/,'critical people are limited to people of the window');
+ assert.match(plan,/const allowed=await windowPeople\(ctx,doc,deps\),allowedTasks/,'critical people are limited to people of the window');
+ assert.match(plan,/normalizeGanttSettings\(b\.settings,allowed,allowedTasks\)/,'task sequences only name tasks of the window orders');
+ assert.match(plan,/taskOrderViolations\(settings\.taskOrder,dependencies\)/,'a task sequence never breaks technical dependencies');
  assert.match(plan,/reason.length<10\|\|reason.length>500/);
  assert.match(plan,/at%QUARTER!==0/);assert.match(plan,/cannot be moved into the past/);
  assert.match(plan,/deps.authority\(ctx,wo,'MNT.WO.schedule',deps.scheduleGate\(ctx,wo\)\)/);

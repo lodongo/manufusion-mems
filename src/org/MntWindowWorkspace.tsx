@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-    BadgeCheck, ChartGantt, CircleCheck, ClipboardCheck, Download, ListChecks, OctagonAlert, Printer, RefreshCw, RotateCcw, Save,
-    Settings2, ShieldCheck, Sparkles, TriangleAlert, Users, Wallet, Wrench,
+    BadgeCheck, ChartGantt, CircleCheck, ClipboardCheck, Download, ListChecks, OctagonAlert, Printer, RefreshCw, RotateCcw, Route, Save,
+    Settings2, ShieldCheck, Sparkles, TriangleAlert, Users, Wallet, Wand2, Wrench,
 } from 'lucide-react';
 import { Screen } from '../components/screen';
 import { Alert, Field, TextArea } from '../components/ui';
@@ -11,7 +11,8 @@ import { callBackend } from '../lib/backend';
 import { track } from '../lib/audit';
 import { workspaceNavigate as navigate } from '../lib/route';
 import {
-    criticalPath, hoursInDay, localParts, normalizeGanttSettings, personDayLoad, personOverlaps, scheduleActivities, type GanttSettings, type Scheduled,
+    addDays, criticalPath, hoursInDay, localParts, normalizeGanttSettings, optimizePlan, personDayLoad, personOverlaps, scheduleActivities, zonedEpoch,
+    type GanttSettings, type OptimizeMode, type PlanActivity, type Scheduled,
 } from '../shared/maintenanceWindowPlan';
 import { MaintenanceResponsibility } from './mntShared';
 import { MntDialog, mntApi, type MntData } from './MntWorkOrder';
@@ -19,11 +20,13 @@ import MntGateHint from './MntGateHint';
 import MntSelect from './MntSelect';
 import { PmSegments, PmStatusPill } from './mntPmUi';
 import MntWindowGantt from './MntWindowGantt';
+import MntWindowOrder, { BreakInDialog, WithdrawVerificationDialog } from './MntWindowOrder';
 import { MntWindowEquipment, MntWindowResources } from './MntWindowLoading';
-import { STARTED, clock, dayLabel, fmtH, type InsightOrder, type Scenario, type WindowInsight } from './mntWindowTypes';
+import { STARTED, clock, dayLabel, fmtH, type InsightActivity, type InsightOrder, type Scenario, type WindowInsight } from './mntWindowTypes';
 
 type Tab = 'pre' | 'orders' | 'gantt' | 'resources' | 'equipment' | 'costs' | 'post';
 const WINDOW_LOCKED = ['in_progress', 'completed', 'superseded', 'cancelled', 'rejected'];
+const PAST = 'The start would be in the past.';
 
 type Props = {
     kind: 'execution' | 'weekly';
@@ -57,9 +60,11 @@ export default function MntWindowWorkspace(props: Props) {
     const [day, setDay] = useState('');
     const [edits, setEdits] = useState<Record<string, number>>({});
     const [draftSettings, setDraftSettings] = useState<GanttSettings | null>(null);
-    const [dialog, setDialog] = useState<'' | 'settings' | 'apply'>('');
+    const [dialog, setDialog] = useState<'' | 'settings' | 'apply' | 'optimize' | 'critical'>('');
+    const [focusOrder, setFocusOrder] = useState('');
+    const [breakInFor, setBreakInFor] = useState<InsightActivity | null>(null), [withdrawFor, setWithdrawFor] = useState<InsightActivity | null>(null);
     const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
-    useEffect(() => { setEdits({}); setDraftSettings(null); }, [record.id]);
+    useEffect(() => { setEdits({}); setDraftSettings(null); setFocusOrder(''); }, [record.id]);
 
     const settings = draftSettings ?? insight?.settings ?? normalizeGanttSettings({});
     const settingsDirty = !!insight && !!draftSettings && JSON.stringify(draftSettings) !== JSON.stringify(insight.settings);
@@ -74,10 +79,10 @@ export default function MntWindowWorkspace(props: Props) {
         }
         const cp = criticalPath(scheduled, settings), byKey = new Map(acts.map(a => [a.key, a]));
         const changes = scheduled.filter(s => { const a = byKey.get(s.key); return !!a && s.start !== a.start; });
-        return { settings, scheduled, overlapKeys, critical: cp.critical, float: cp.float, criticalPeople: cp.criticalPeople, finish: cp.finish, edits, changes };
+        return { settings, scheduled, overlapKeys, critical: cp.critical, float: cp.float, criticalPeople: cp.criticalPeople, chain: cp.chain, finish: cp.finish, edits, changes };
     }, [insight, settings, edits]);
 
-    const lockReason = (a: Scheduled) => {
+    const lockReason = (a: Pick<Scheduled, 'key' | 'windowId' | 'status'> & { start: number | null }) => {
         if (!insight) return 'Loading';
         const source = insight.activities.find(x => x.key === a.key), child = insight.childWindows.find(w => w.id === a.windowId);
         if (!insight.canSchedule) return 'View only: maintenance scheduling authority is required to move activities.';
@@ -86,8 +91,8 @@ export default function MntWindowWorkspace(props: Props) {
         if (child && WINDOW_LOCKED.includes(child.status)) return 'Its execution window is ' + child.status.replaceAll('_', ' ') + '.';
         if (STARTED.includes(a.status)) return 'Started or finished activities cannot move.';
         if (source?.fixedTime) return 'This PM occurrence has a fixed due time.';
-        if (source?.start === null) return 'Not booked yet.';
-        if (a.start < Date.now()) return 'The start would be in the past.';
+        if (source?.start === null || a.start === null) return 'Not booked yet.';
+        if (a.start < Date.now()) return PAST;
         return '';
     };
     const applicable = scenario.changes.filter(c => !lockReason(c));
@@ -103,20 +108,37 @@ export default function MntWindowWorkspace(props: Props) {
         if (start === null) delete next[key]; else next[key] = start;
         return next;
     });
+    const reorder = (woCode: string, taskIds: string[]) => {
+        setDraftSettings(old => { const base = old ?? settings; return { ...base, taskOrder: { ...base.taskOrder, [woCode]: taskIds } }; });
+        track('planning', 'mnt.window.task_order', 'maintenance_window', record.id, woCode);
+    };
+    async function verify(a: InsightActivity, verified: boolean, note = '') {
+        if (!verified && !note) { setError(''); setWithdrawFor(a); return; }
+        setBusy(true); setError('');
+        try {
+            await mntApi({ action: 'task_closure_verify', code: a.woCode, taskId: a.taskId, verified, note });
+            setWithdrawFor(null);
+            setNotice(verified ? `Closure of ${a.woCode} · ${a.title} verified.` : `Closure verification of ${a.woCode} · ${a.title} withdrawn.`);
+            insightLoad.reload();
+        } catch (e) { setError(e instanceof Error ? e.message : 'The closure verification was refused.'); } finally { setBusy(false); }
+    }
     const toggleCritical = (id: string) => setDraftSettings(old => {
         const base = old ?? settings, on = base.criticalPeople.includes(id);
         return { ...base, criticalPeople: on ? base.criticalPeople.filter(p => p !== id) : [...base.criticalPeople, id] };
     });
-    async function saveSettings(next: GanttSettings) {
-        if (!insight) return;
+    async function saveSettings(next: GanttSettings, keepDialog = false) {
+        if (!insight) return false;
         setBusy(true); setError('');
         try {
             await mntApi({ action: 'window_gantt_settings', kind, windowId: record.id, settings: next, settingsVersion: insight.settingsVersion });
-            setDraftSettings(null); setDialog(''); setNotice('Plan settings saved for everyone using this window.');
+            setDraftSettings(null); if (!keepDialog) setDialog(''); setNotice('Plan settings saved for everyone using this window.');
             insightLoad.reload();
-        } catch (e) { setError(e instanceof Error ? e.message : 'Unable to save the plan settings.'); } finally { setBusy(false); }
+            return true;
+        } catch (e) { setError(e instanceof Error ? e.message : 'Unable to save the plan settings.'); return false; } finally { setBusy(false); }
     }
     async function apply(reason: string) {
+        // The task sequence is part of the plan: save it first so the applied starts and the saved sequence agree.
+        if (settingsDirty && insight?.canConfigure && !(await saveSettings(settings, true))) return;
         const groups = new Map<string, Scheduled[]>();
         for (const c of applicable) groups.set(c.windowId, [...(groups.get(c.windowId) || []), c]);
         setBusy(true); setError('');
@@ -132,6 +154,26 @@ export default function MntWindowWorkspace(props: Props) {
         if (failed.length) setError(failed.join(' · ')); else setDialog('');
         if (done.length) { setNotice(`Saved ${done.length} window${done.length === 1 ? '' : 's'}. The window save re-levelled the plan and recorded the audit trail.`); await refresh(); }
     }
+
+    /** Earliest start each activity may take: now, and for PM work the first day of its occurrence interval. */
+    const floorOf = (a: PlanActivity) => {
+        const o = insight?.orders.find(x => x.code === a.woCode);
+        return o?.source === 'preventive_maintenance' && o.scheduledStart && insight ? zonedEpoch(o.scheduledStart, 0, insight.timeZone) : -Infinity;
+    };
+    const latestEnd = (a: PlanActivity) => {
+        const o = insight?.orders.find(x => x.code === a.woCode);
+        return o?.source === 'preventive_maintenance' && o.scheduledEnd && insight ? zonedEpoch(addDays(o.scheduledEnd, 1), 0, insight.timeZone) : Infinity;
+    };
+    const optimize = (mode: OptimizeMode) => {
+        const current: PlanActivity[] = (insight?.activities || []).map(a => { const s = scenario.scheduled.find(x => x.key === a.key); return s ? { ...a, start: s.start } : a; });
+        const starts = scenario.scheduled.filter(s => !lockReason(s) || lockReason(s) === PAST).map(s => s.start);
+        const earliest = Math.max(Date.now(), starts.length ? Math.min(...starts) : Date.now());
+        const result = optimizePlan(current, settings, { earliest, mode, floor: floorOf, locked: a => { const r = lockReason(a); return !!r && r !== PAST; } });
+        const next = { ...edits, ...result }, scheduled = scheduleActivities(insight?.activities || [], settings, next);
+        const cp = criticalPath(scheduled, settings), overlaps = personOverlaps(scheduled);
+        const outside = scheduled.filter(s => result[s.key] !== undefined && s.end > latestEnd(s)).length;
+        return { edits: next, moved: Object.keys(result).length, finish: cp.finish, overlaps: new Set(overlaps.map(o => o.person)).size, critical: cp.critical.size, outside };
+    };
 
     const tabs = [
         { key: 'pre' as const, label: 'Pre-maintenance checklist', Icon: ClipboardCheck },
@@ -165,7 +207,8 @@ export default function MntWindowWorkspace(props: Props) {
                 toolbar={<div className='space-y-2'>
                     <PmSegments label='Maintenance window sections' value={tab} onChange={openTab} items={tabs} />
                     {planningTab && insight && <ScenarioBar insight={insight} scenario={scenario} applicable={applicable.length} blocked={blocked.length} settingsDirty={settingsDirty} canConfigure={insight.canConfigure} busy={busy}
-                        onReset={() => { setEdits({}); setDraftSettings(null); }} onApply={() => { setError(''); setDialog('apply'); }} onSaveSettings={() => saveSettings(settings)} />}
+                        onReset={() => { setEdits({}); setDraftSettings(null); }} onApply={() => { setError(''); setDialog('apply'); }} onSaveSettings={() => saveSettings(settings)}
+                        onOptimize={() => { setError(''); setDialog('optimize'); }} onCritical={() => setDialog('critical')} />}
                 </div>}
             >
                 <div className='flex h-full min-h-0 flex-col'>
@@ -173,10 +216,12 @@ export default function MntWindowWorkspace(props: Props) {
                     <div className='min-h-0 flex-1'>
                         {insightLoad.error && tab !== 'pre' && tab !== 'post' ? <div className='p-3'><Alert tone='error'>{insightLoad.error}</Alert></div>
                             : !insight && tab !== 'pre' && tab !== 'post' ? <Spinner />
-                                : tab === 'gantt' && insight ? <MntWindowGantt insight={insight} scenario={scenario} names={names} day={day} onDay={setDay} onEdit={edit} lockReason={lockReason} />
+                                : tab === 'gantt' && insight && focusOrder ? <MntWindowOrder insight={insight} scenario={scenario} names={names} woCode={focusOrder} onBack={() => setFocusOrder('')}
+                                    canReorder={insight.canConfigure} onReorder={reorder} onVerify={(a, v) => verify(a, v)} onBookBreakIn={a => { setError(''); setBreakInFor(a); }} lockReason={lockReason} />
+                                : tab === 'gantt' && insight ? <MntWindowGantt insight={insight} scenario={scenario} names={names} day={day} onDay={setDay} onEdit={edit} lockReason={lockReason} onFocusOrder={code => { setFocusOrder(code); track('navigation', 'mnt.window.order', 'maintenance_window', record.id, code); }} />
                                     : tab === 'resources' && insight ? <MntWindowResources insight={insight} scenario={scenario} names={names} onToggleCritical={toggleCritical} canConfigure={insight.canConfigure} />
                                         : tab === 'equipment' && insight ? <MntWindowEquipment insight={insight} scenario={scenario} />
-                                            : tab === 'orders' && insight ? <MappedOrders insight={insight} scenario={scenario} names={names} />
+                                            : tab === 'orders' && insight ? <MappedOrders insight={insight} scenario={scenario} names={names} onOpen={code => { setFocusOrder(code); openTab('gantt'); }} />
                                                 : tab === 'costs' && insight ? <WindowCosts codes={insight.orders.map(o => o.code)} />
                                                     : tab === 'pre' ? <PreChecklist {...props} insight={insight} scenario={scenario} onTab={openTab} />
                                                         : <PostChecklist {...props} insight={insight} />}
@@ -185,13 +230,19 @@ export default function MntWindowWorkspace(props: Props) {
             </Screen>
             {dialog === 'settings' && insight && <SettingsDialog insight={insight} settings={settings} names={names} detected={scenario.criticalPeople} busy={busy} error={error}
                 onClose={() => { setDialog(''); setError(''); }} onPreview={next => { setDraftSettings(next); setDialog(''); }} onSave={saveSettings} />}
+            {dialog === 'optimize' && insight && <OptimizeDialog insight={insight} scenario={scenario} optimize={optimize} onClose={() => setDialog('')}
+                onUse={(next, mode) => { setEdits(next); setDialog(''); setNotice('Optimized plan loaded as a scenario. Review it, then Apply to save it through the governed window save.'); track('planning', 'mnt.window.optimize', 'maintenance_window', record.id, mode); }} />}
+            {dialog === 'critical' && insight && <CriticalPathDialog insight={insight} scenario={scenario} names={names} onClose={() => setDialog('')} onOpen={code => { setDialog(''); setFocusOrder(code); openTab('gantt'); }} />}
+            {breakInFor && insight && <BreakInDialog activity={breakInFor} me={insight.me || ''} names={names} onClose={() => setBreakInFor(null)}
+                onBooked={code => { setBreakInFor(null); setNotice(`Break-in job booked as executed sub-order ${code}. Issue its spares and confirm usage on the sub-order.`); insightLoad.reload(); }} />}
+            {withdrawFor && <WithdrawVerificationDialog activity={withdrawFor} busy={busy} error={error} onClose={() => { setWithdrawFor(null); setError(''); }} onConfirm={note => verify(withdrawFor, false, note)} />}
             {dialog === 'apply' && insight && <ApplyDialog insight={insight} applicable={applicable} blocked={blocked} lockReason={lockReason} busy={busy} error={error} testModeOverride={testModeOverride}
                 onClose={() => { setDialog(''); setError(''); }} onApply={apply} />}
         </>
     );
 }
 
-function ScenarioBar({ insight, scenario, applicable, blocked, settingsDirty, canConfigure, busy, onReset, onApply, onSaveSettings }: { insight: WindowInsight; scenario: Scenario; applicable: number; blocked: number; settingsDirty: boolean; canConfigure: boolean; busy: boolean; onReset: () => void; onApply: () => void; onSaveSettings: () => void }) {
+function ScenarioBar({ insight, scenario, applicable, blocked, settingsDirty, canConfigure, busy, onReset, onApply, onSaveSettings, onOptimize, onCritical }: { insight: WindowInsight; scenario: Scenario; applicable: number; blocked: number; settingsDirty: boolean; canConfigure: boolean; busy: boolean; onReset: () => void; onApply: () => void; onSaveSettings: () => void; onOptimize: () => void; onCritical: () => void }) {
     const conflicts = new Set([...scenario.overlapKeys.values()].flat().map(c => c.person)).size;
     const changed = applicable + blocked, edited = Object.keys(scenario.edits).length;
     return (
@@ -202,6 +253,8 @@ function ScenarioBar({ insight, scenario, applicable, blocked, settingsDirty, ca
                 <span>{scenario.critical.size} critical</span>
                 {changed > 0 && <span className='font-semibold text-amber-600'>{changed} change{changed === 1 ? '' : 's'}{edited ? '' : ' from the sequence rule'}</span>}
             </span>
+            {scenario.scheduled.length > 0 && <Button variant='secondary' onClick={onCritical} aria-label='Critical path'><Route size={16} /><span className='hidden sm:inline'>Critical path</span></Button>}
+            {scenario.scheduled.length > 1 && insight.canSchedule && <Button variant='secondary' onClick={onOptimize}><Wand2 size={16} />Optimize</Button>}
             {(changed > 0 || settingsDirty) && <Button variant='secondary' onClick={onReset} aria-label='Reset scenario'><RotateCcw size={16} /></Button>}
             {settingsDirty && canConfigure && <Button variant='secondary' busy={busy} onClick={onSaveSettings}><Save size={16} />Save settings</Button>}
             {applicable > 0 && <Button busy={busy} onClick={onApply}>Apply {applicable}</Button>}
@@ -308,7 +361,7 @@ function PreChecklist({ kind, record, windows, testModeOverride, insight, scenar
 
 type OrderRow = InsightOrder & { activities: number; hours: number; people: string; first: number | null; overlaps: number };
 
-function MappedOrders({ insight, scenario, names }: { insight: WindowInsight; scenario: Scenario; names: Record<string, string> }) {
+function MappedOrders({ insight, scenario, names, onOpen }: { insight: WindowInsight; scenario: Scenario; names: Record<string, string>; onOpen: (code: string) => void }) {
     const rows: OrderRow[] = insight.orders.map(o => {
         const acts = scenario.scheduled.filter(a => a.woCode === o.code);
         return {
@@ -325,6 +378,9 @@ function MappedOrders({ insight, scenario, names }: { insight: WindowInsight; sc
         { key: 'tasks', label: 'Tasks', type: 'number', value: r => r.tasks },
         { key: 'done', label: 'Done', type: 'number', value: r => r.done },
         { key: 'progress', label: 'Progress %', type: 'number', value: r => (r.tasks ? Math.round((100 * r.done) / r.tasks) : 0) },
+        { key: 'reconciled', label: 'Reconciled', type: 'number', value: r => r.reconciled ?? 0 },
+        { key: 'verified', label: 'Closure verified', type: 'number', value: r => r.verified ?? 0 },
+        { key: 'breakIns', label: 'Break-in jobs', type: 'number', value: r => (r.breakIns || []).length, hidden: true },
         { key: 'activities', label: 'Activities planned', type: 'number', value: r => r.activities },
         { key: 'hours', label: 'Planned hours', type: 'number', value: r => Math.round(r.hours * 100) / 100 },
         { key: 'first', label: 'First start', type: 'date', value: r => (r.first ? new Date(r.first).toISOString() : ''), render: r => (r.first ? new Date(r.first).toLocaleString() : '—') },
@@ -337,7 +393,7 @@ function MappedOrders({ insight, scenario, names }: { insight: WindowInsight; sc
     return (
         <div className='h-full p-2'>
             <RichTable id='mnt-window-orders' title='Mapped work orders' fileName={'window_orders_' + insight.id} columns={columns} rows={rows} rowKey={r => r.code} height='h-full'
-                onRowClick={r => navigate('organization_admin/work_orders/' + r.code)} rowClassName={r => (r.overlaps ? 'bg-red-500/5' : '')} empty='No work orders are mapped to this window.' />
+                onRowClick={r => onOpen(r.code)} rowClassName={r => (r.overlaps ? 'bg-red-500/5' : '')} empty='No work orders are mapped to this window.' />
         </div>
     );
 }
@@ -398,7 +454,8 @@ function WindowCosts({ codes }: { codes: string[] }) {
 
 function PostChecklist({ kind, record, windows, testModeOverride, insight, onCloseWindow, onOpenWindow }: Props & { insight: WindowInsight | null }) {
     const acts = insight?.activities || [];
-    const finished = acts.filter(a => ['completed', 'partial', 'not_executed'].includes(a.status)).length;
+    const finishedActs = acts.filter(a => ['completed', 'partial', 'not_executed'].includes(a.status)), finished = finishedActs.length;
+    const verifiedCount = finishedActs.filter(a => a.verifiedAt).length, mustVerify = !!insight?.settings.requireClosureVerification;
     const summary: MntData | undefined = kind === 'execution' ? record.closureSummary : undefined;
     const children: MntData[] = kind === 'weekly' ? (insight?.childWindows || []).map(c => windows.find(w => w.id === c.id) || c) : [];
     return (
@@ -408,6 +465,7 @@ function PostChecklist({ kind, record, windows, testModeOverride, insight, onClo
                 <div className='my-2 h-2 overflow-hidden rounded-full bg-line'><div className='h-full bg-emerald-600' style={{ width: (acts.length ? (100 * finished) / acts.length : record.progress || 0) + '%' }} /></div>
                 <ul>
                     <Check ok={!!acts.length && finished === acts.length} warn label='Every activity executed and reported' detail={`${finished}/${acts.length} activities`} />
+                    <Check ok={!!finished && verifiedCount === finished} warn={!mustVerify} label={mustVerify ? 'Closure verified on every executed task (required)' : 'Closure verified on executed tasks'} detail={`${verifiedCount}/${finished} verified${mustVerify ? ' · window closure waits for all of them' : ''}`} />
                     {kind === 'execution' && summary?.eligible && <Check ok={!!summary.ready} warn label='Tasks completed and reconciled' detail={summary.ready ? 'Ready for safety sign-off' : 'Complete and reconcile the tasks of every work order first'} />}
                     {kind === 'execution' && summary?.eligible && <Check ok={(summary.safety || 0) >= (summary.total || 0) && (summary.total || 0) > 0} warn label='Safety sign-off and incident declaration' detail={`${summary.safety || 0}/${summary.total || 0} work orders`} />}
                     {kind === 'execution' && <Check ok={!!record.finalClosure?.at} warn label='Window closed' detail={record.finalClosure?.at ? `Closed by ${record.finalClosure.name} · ${new Date(record.finalClosure.at).toLocaleString()}` : 'Open'} />}
@@ -426,13 +484,13 @@ function PostChecklist({ kind, record, windows, testModeOverride, insight, onClo
                     <section key={o.code} className='rounded-2xl border border-line bg-panel p-3'>
                         <button type='button' onClick={() => navigate('organization_admin/work_orders/' + o.code)} className='flex min-h-11 w-full items-start justify-between gap-2 text-left'>
                             <span className='min-w-0'><span className='block font-mono text-xs text-brandsoft'>{o.code}</span><span className='block break-words text-sm font-medium text-ink'>{o.title}</span></span>
-                            <PmStatusPill tone={o.done >= o.tasks && o.tasks ? 'success' : o.done ? 'progress' : 'neutral'} label={`${o.done}/${o.tasks} done`} compact />
+                            <PmStatusPill tone={o.done >= o.tasks && o.tasks ? 'success' : o.done ? 'progress' : 'neutral'} label={`${o.done}/${o.tasks} done${o.verified ? ` · ${o.verified} verified` : ''}`} compact />
                         </button>
                         <ul className='mt-1 space-y-1'>
                             {list.map(a => (
                                 <li key={a.key} className='flex items-center justify-between gap-2 border-t border-line pt-1 text-xs'>
                                     <span className='min-w-0 break-words'>{a.seq + 1}. {a.title}</span>
-                                    <span className={'shrink-0 ' + (a.status === 'completed' ? 'text-emerald-600' : a.status === 'in_progress' ? 'text-brand' : 'text-soft')}>{a.status.replaceAll('_', ' ')}</span>
+                                    <span className={'shrink-0 ' + (a.status === 'completed' ? 'text-emerald-600' : a.status === 'in_progress' ? 'text-brand' : 'text-soft')}>{a.status.replaceAll('_', ' ')}{a.verifiedAt ? ' · verified' : ''}</span>
                                 </li>
                             ))}
                         </ul>
@@ -460,7 +518,9 @@ function SettingsDialog({ insight, settings, names, detected, busy, error, onClo
     if (!Number.isInteger(num(f.axisStartHour)) || num(f.axisStartHour) < 0 || num(f.axisStartHour) > 23) errors.axisStart = 'A whole hour from 0 to 23.';
     if (!Number.isInteger(num(f.axisEndHour)) || num(f.axisEndHour) <= num(f.axisStartHour) || num(f.axisEndHour) > 24) errors.axisEnd = 'After the start, up to 24.';
     const valid = !Object.keys(errors).length;
-    const value = (): GanttSettings => normalizeGanttSettings({ ...f, lagMinutes: num(f.lagMinutes), shiftHours: num(f.shiftHours), equipmentHoursPerDay: num(f.equipmentHoursPerDay), axisStartHour: num(f.axisStartHour), axisEndHour: num(f.axisEndHour) }, insight.people.map(p => p.id));
+    const allowedTasks: Record<string, string[]> = {};
+    for (const a of insight.activities) allowedTasks[a.woCode] = [...(allowedTasks[a.woCode] || []), a.taskId];
+    const value = (): GanttSettings => normalizeGanttSettings({ ...f, lagMinutes: num(f.lagMinutes), shiftHours: num(f.shiftHours), equipmentHoursPerDay: num(f.equipmentHoursPerDay), axisStartHour: num(f.axisStartHour), axisEndHour: num(f.axisEndHour) }, insight.people.map(p => p.id), allowedTasks);
     const choice = <T extends string>(label: string, current: T, options: [T, string, string][], set: (v: T) => void) => (
         <fieldset className='space-y-1'>
             <legend className='text-sm font-semibold text-ink'>{label}</legend>
@@ -487,6 +547,10 @@ function SettingsDialog({ insight, settings, names, detected, busy, error, onClo
                     <Field label='Timeline from (hour)' type='number' min={0} max={23} value={f.axisStartHour} error={errors.axisStart} onChange={e => setF({ ...f, axisStartHour: e.target.value })} />
                     <Field label='Timeline to (hour)' type='number' min={1} max={24} value={f.axisEndHour} error={errors.axisEnd} onChange={e => setF({ ...f, axisEndHour: e.target.value })} />
                 </div>
+                <label className='flex min-h-11 items-start gap-2 rounded-xl border border-line p-2 text-sm'>
+                    <input type='checkbox' className='mt-1 h-4 w-4' checked={f.requireClosureVerification} onChange={e => setF({ ...f, requireClosureVerification: e.target.checked })} />
+                    <span><span className='block font-medium'>Require closure verification before window sign-off</span><span className='block text-xs text-soft'>Every executed task must be ticked as verified by an authorized technical approver (not the person who did it).</span></span>
+                </label>
                 <fieldset className='space-y-1'>
                     <legend className='flex w-full items-center justify-between gap-2 text-sm font-semibold text-ink'>Critical people register
                         {detected.some(p => !f.criticalPeople.includes(p)) && <button type='button' onClick={() => setF({ ...f, criticalPeople: [...new Set([...f.criticalPeople, ...detected])] })} className='flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs font-medium text-brand'><Sparkles size={14} aria-hidden />Add {detected.filter(p => !f.criticalPeople.includes(p)).length} on the critical path</button>}
@@ -531,6 +595,77 @@ function ApplyDialog({ insight, applicable, blocked, lockReason, busy, error, te
                 <TextArea label='Reason for rescheduling *' value={reason} rows={3} maxLength={500} error={reason ? invalid : undefined} hint={`${trimmed.length}/500`} onChange={e => setReason(e.target.value)} />
                 {error && <MntGateHint message={error} />}
                 <Button testOverride={testModeOverride} busy={busy} disabled={!!invalid || !applicable.length} onClick={() => onApply(trimmed)}>Apply to {windows.length} window{windows.length === 1 ? '' : 's'}</Button>
+            </div>
+        </MntDialog>
+    );
+}
+
+function OptimizeDialog({ insight, scenario, optimize, onClose, onUse }: { insight: WindowInsight; scenario: Scenario; optimize: (mode: OptimizeMode) => { edits: Record<string, number>; moved: number; finish: number; overlaps: number; critical: number; outside: number }; onClose: () => void; onUse: (edits: Record<string, number>, mode: OptimizeMode) => void }) {
+    const [mode, setMode] = useState<OptimizeMode>('compress');
+    const result = useMemo(() => optimize(mode), [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+    const zone = insight.timeZone, conflicts = new Set([...scenario.overlapKeys.values()].flat().map(c => c.person)).size;
+    const when = (ms: number) => `${dayLabel(localParts(ms, zone).day)} ${clock(ms, zone)}`;
+    const gain = scenario.finish - result.finish;
+    const metric = (label: string, before: string, after: string, better: boolean) => (
+        <div className='rounded-xl border border-line bg-page p-2 text-xs'>
+            <p className='text-soft'>{label}</p>
+            <p className='tabular-nums'><span className='text-soft'>{before}</span> → <b className={better ? 'text-emerald-600' : 'text-ink'}>{after}</b></p>
+        </div>
+    );
+    return (
+        <MntDialog title='Optimize the plan' onClose={onClose}>
+            <div className='max-h-[75dvh] space-y-3 overflow-y-auto overscroll-contain'>
+                <fieldset className='space-y-1'>
+                    <legend className='text-sm font-semibold text-ink'>Goal</legend>
+                    {([['compress', 'Shortest finish', 'Critical path first: each work order runs in its sequence as early as its people are free.'], ['resolve', 'Resolve clashes only', 'Keeps activities at or after their current start and moves them just enough to remove double-bookings.']] as [OptimizeMode, string, string][]).map(([v, title, hint]) => (
+                        <label key={v} className={'flex min-h-11 items-start gap-2 rounded-xl border p-2 text-sm ' + (mode === v ? 'border-brand bg-brand/5' : 'border-line')}>
+                            <input type='radio' className='mt-1 h-4 w-4' checked={mode === v} onChange={() => setMode(v)} />
+                            <span><span className='block font-medium'>{title}</span><span className='block text-xs text-soft'>{hint}</span></span>
+                        </label>
+                    ))}
+                </fieldset>
+                <div className='grid grid-cols-2 gap-2'>
+                    {metric('Window finish', scenario.scheduled.length ? when(scenario.finish) : '—', result.finish ? when(result.finish) : '—', gain > 0)}
+                    {metric('People double-booked', String(conflicts), String(result.overlaps), result.overlaps < conflicts)}
+                    {metric('Critical activities', String(scenario.critical.size), String(result.critical), result.critical < scenario.critical.size)}
+                    {metric('Activities moved', '0', String(result.moved), false)}
+                </div>
+                {gain > 0 && <Alert tone='success'>Finishes {fmtH(gain / 3600000)} earlier.</Alert>}
+                {result.outside > 0 && <Alert tone='warn'>{result.outside} PM activit{result.outside === 1 ? 'y would' : 'ies would'} end after its occurrence interval; the window save will refuse those moves.</Alert>}
+                <p className='text-xs text-soft'>Started, finished, fixed-time and closed-window activities stay put and keep their people busy. Nothing is saved until you Apply the scenario with a reason.</p>
+                <div className='flex flex-wrap gap-2'>
+                    <Button disabled={!result.moved} onClick={() => onUse(result.edits, mode)}><Wand2 size={16} />Use this plan</Button>
+                    <Button variant='secondary' onClick={onClose}>Cancel</Button>
+                </div>
+            </div>
+        </MntDialog>
+    );
+}
+
+function CriticalPathDialog({ insight, scenario, names, onClose, onOpen }: { insight: WindowInsight; scenario: Scenario; names: Record<string, string>; onClose: () => void; onOpen: (code: string) => void }) {
+    const zone = insight.timeZone, byKey = new Map(scenario.scheduled.map(s => [s.key, s]));
+    const chain = scenario.chain.map(k => byKey.get(k)).filter((s): s is Scheduled => !!s);
+    const others = scenario.scheduled.filter(s => scenario.critical.has(s.key) && !scenario.chain.includes(s.key)).sort((a, b) => a.start - b.start);
+    const item = (s: Scheduled, i?: number) => (
+        <li key={s.key}>
+            <button type='button' onClick={() => onOpen(s.woCode)} className='flex min-h-14 w-full items-start gap-2 rounded-xl border border-amber-500/40 bg-panel p-2 text-left'>
+                {i !== undefined && <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xs font-semibold text-amber-700'>{i + 1}</span>}
+                <span className='min-w-0 flex-1'>
+                    <span className='block font-mono text-xs text-brandsoft'>{s.woCode} · task {s.seq + 1}</span>
+                    <span className='block break-words text-sm text-ink'>{s.title}</span>
+                    <span className='block text-xs text-soft'>{dayLabel(localParts(s.start, zone).day)} {clock(s.start, zone)} → {clock(s.end, zone)} · {fmtH(s.hours)} · {s.personnel.map(p => names[p] || p).join(', ') || 'No people'}</span>
+                </span>
+            </button>
+        </li>
+    );
+    return (
+        <MntDialog title='Critical path' onClose={onClose}>
+            <div className='max-h-[75dvh] space-y-3 overflow-y-auto overscroll-contain'>
+                <p className='text-sm text-soft'>Zero-float activities: any delay moves the window finish ({scenario.scheduled.length ? `${dayLabel(localParts(scenario.finish, zone).day)} ${clock(scenario.finish, zone)}` : '—'}). Precedence is the work order sequence plus each person's next activity. Tap an activity to open its work order.</p>
+                {chain.length > 0 && <section className='space-y-1'><h3 className='text-sm font-semibold'>Critical chain</h3><ol className='space-y-1'>{chain.map((s, i) => item(s, i))}</ol></section>}
+                {others.length > 0 && <section className='space-y-1'><h3 className='text-sm font-semibold'>Other zero-float activities</h3><ul className='space-y-1'>{others.map(s => item(s))}</ul></section>}
+                {scenario.criticalPeople.length > 0 && <p className='text-xs text-soft'>People on the critical path: {scenario.criticalPeople.map(p => names[p] || p).join(', ')}</p>}
+                {!chain.length && <p className='text-sm text-soft'>No activities are placed in time yet.</p>}
             </div>
         </MntDialog>
     );

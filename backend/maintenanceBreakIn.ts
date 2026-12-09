@@ -42,10 +42,11 @@ async function rec(ctx:OrgContext,action:string,id:string,details:string){
  await audit([{category:'maintenance',action,actor:ctx.actor,meta:ctx.meta,orgId:ctx.orgId,target:{label:id},details:details.slice(0,900)}]);
 }
 
-/** The break-in sub-order already booked for this PM task, if any (retry safety). */
-export async function bookedBreakIn(ctx:OrgContext,parent:Doc,taskId:string){
- return (await listDocs(root(ctx)+'/work_orders')).find(x=>x.data.parentWoCode===parent.id&&x.data.origin==='pm_break_in'&&str(x.data.sourceTaskId)===taskId)||null;
+/** The break-in sub-order already booked under this booking key, if any (retry safety). */
+export async function bookedBreakIn(ctx:OrgContext,parent:Doc,taskId:string,key='pm:'+taskId){
+ return (await listDocs(root(ctx)+'/work_orders')).find(x=>x.data.parentWoCode===parent.id&&(str(x.data.bookingKey)===key||!str(x.data.bookingKey)&&key==='pm:'+taskId&&x.data.origin==='pm_break_in'&&str(x.data.sourceTaskId)===taskId))||null;
 }
+export type BreakInBooking={key:string;origin:'pm_break_in'|'executed_break_in';source:string};
 /** The work request already raised for an issue observed on this PM task, if any (retry safety). */
 export async function raisedFinding(ctx:OrgContext,parent:Doc,taskId:string){
  return (await listDocs(root(ctx)+'/work_requests')).find(x=>object(x.data.origin).woCode===parent.id&&str(object(x.data.origin).taskId)===taskId&&!['cancelled','declined'].includes(str(x.data.status)))||null;
@@ -62,8 +63,8 @@ export async function raisePmFinding(ctx:OrgContext,parent:Doc,task:Obj,occurren
 }
 
 /** Book a break-in job executed on the spot as a sub-order of the PM order. */
-export async function bookExecutedBreakIn(ctx:OrgContext,parent:Doc,task:Obj,input:BreakInInput,timing:{start:string;end:string},deps:BreakInDeps){
- const taskId=str(task.id),existing=await bookedBreakIn(ctx,parent,taskId);
+export async function bookExecutedBreakIn(ctx:OrgContext,parent:Doc,task:Obj,input:BreakInInput,timing:{start:string;end:string},deps:BreakInDeps,booking:BreakInBooking={key:'pm:'+str(task.id),origin:'pm_break_in',source:'task feedback'}){
+ const taskId=str(task.id),existing=await bookedBreakIn(ctx,parent,taskId,booking.key);
  if(existing)return {code:existing.id,reused:true,vouchers:[] as string[]};
  // Classification of the break-in job (validated against the active lists).
  const failure=await deps.choice('failureModes',input.failureModeCode,'failure mode');
@@ -95,10 +96,10 @@ export async function bookExecutedBreakIn(ctx:OrgContext,parent:Doc,task:Obj,inp
  const feedback:Obj={workPerformed:input.workDone,failureModeCode:failure.code,failureModeLabel:failure.label,failureModeGroup:str(failure.group),causeCode:cause.code,causeLabel:cause.label,causeGroup:str(cause.group),solutions:solutions as unknown as Obj[],maintenanceTypeCode:BREAK_IN_TYPE.code,maintenanceTypeLabel:BREAK_IN_TYPE.label,actualMinutes:elapsed,actualHours:elapsed/60,personMinutes:input.labour.reduce((n,l)=>n+l.minutes,0),labour,dateClosed:date,closedBy:ctx.uid,closedByName:me(ctx),toolsNote:input.toolsNote,serviceNote:input.serviceNote,externalServiceDeclared:!!input.serviceNote,qualityOutcome:'not_assessed',services:[],source:'pm_break_in'};
  const execution:Obj={taskId:tid,status:hasSpares?'awaiting_issue':'completed',performers:labour.map(l=>str(l.uid)),startedAt:start,startedBy:ctx.uid,physicalFinishedAt:end,feedback,feedbackRecordedBy:ctx.uid,feedbackRecordedAt:now,...(hasSpares?{reconciled:false}:{completedAt:now,completedBy:ctx.uid,reconciled:true,reconciliationMode:'no_resources_confirmed',reconciledAt:now,reconciledBy:ctx.uid,consumption:[],bomUpdated:false})};
  const draft:Obj={...subOrderBase(d),executionMode:'executed_break_in',breakIn:true,maintenanceTypeCode:BREAK_IN_TYPE.code,status:hasSpares?'in_progress':'completed',assessmentTasks:[breakTask],taskExecution:{[tid]:execution}};
- const closureFeedback={...validateClosureFeedback(draft,{reason:'Break-in job executed on the spot during '+parent.id+' and booked from task feedback.',actualStartAt:start,actualEndAt:end},null,true,now),at:now,by:ctx.uid,byName:me(ctx),policyVersion:0,source:'pm_break_in'};
+ const closureFeedback={...validateClosureFeedback(draft,{reason:'Break-in job executed on the spot during '+parent.id+' and booked from '+booking.source+'.',actualStartAt:start,actualEndAt:end},null,true,now),at:now,by:ctx.uid,byName:me(ctx),policyVersion:0,source:'pm_break_in'};
  const {activeMaintenanceSnapshot}=await maintenanceApi();
  const state=stateOf({...draft,closureFeedback,costApproval:{}},{});
- const child:Obj={...draft,...groupFields(ctx.workGroupPolicy,path),...await activeMaintenanceSnapshot(ctx),code,title:input.title,description:input.workDone,path,wrCode:'',parentWoCode:parent.id,rootWoCode:rootCode,subOrderSequence:sequence,origin:'pm_break_in',sourceTaskId:taskId,sourceTaskTitle:str(task.title)||str(task.description),
+ const child:Obj={...draft,...groupFields(ctx.workGroupPolicy,path),...await activeMaintenanceSnapshot(ctx),code,title:input.title,description:input.workDone,path,wrCode:'',parentWoCode:parent.id,rootWoCode:rootCode,subOrderSequence:sequence,origin:booking.origin,bookingKey:booking.key,sourceTaskId:taskId,sourceTaskTitle:str(task.title)||str(task.description),
   maintenanceTypeLabel:BREAK_IN_TYPE.label,failureModeCode:failure.code,failureModeLabel:failure.label,causeCode:cause.code,causeLabel:cause.label,solutions:solutions as unknown as Obj[],initialApprovalFacts:{maintenanceType:BREAK_IN_TYPE.code,priority:str(d.priorityCode),criticality:str(d.criticalityCode)},
   ...newExpectedDates(date,date),scheduledStart:date,scheduledEnd:date,initialScheduledStart:date,initialScheduledEnd:date,startDateMoves:0,assessmentTasksVersion:1,tasks:[{id:tid,description:input.title}],taskPlanning:{},spares:[],services:[],sparesUsed:[],
   timeLogs:labour.map(l=>({id:'BREAKIN_'+str(l.uid),uid:str(l.uid),name:str(l.name),date,hours:Number(l.minutes)/60,minutes:Number(l.minutes),note:'Break-in job executed during '+parent.id})),
@@ -106,7 +107,7 @@ export async function bookExecutedBreakIn(ctx:OrgContext,parent:Doc,task:Obj,inp
   breakInBooking:{bookedBy:ctx.uid,bookedByName:me(ctx),bookedAt:now,parentWoCode:parent.id,parentTaskId:taskId,labour,spares:spareLines,toolsNote:input.toolsNote,serviceNote:input.serviceNote},
   costApproval:{status:hasSpares?'not_submitted':'not_required',amount:0},
   createdBy:ctx.uid,createdByName:me(ctx),createdAt:now,updatedAt:now,
-  history:[{at:now,uid:ctx.uid,name:me(ctx),action:'Executed break-in job booked from '+parent.id+' task feedback',note:input.workDone.slice(0,500)}],
+  history:[{at:now,uid:ctx.uid,name:me(ctx),action:'Executed break-in job booked from '+parent.id+' '+booking.source,note:input.workDone.slice(0,500)}],
   workflowCode:state.code,workflowLabel:state.label,workflowSince:now,workflowTransitions:[{from:'',to:state.code,label:state.label,at:now,by:ctx.uid,byName:me(ctx),source:'pm_break_in'}]};
  if(!WO_STATES.some(s=>s[0]===state.code))throw new HttpError(500,'Break-in workflow state is invalid.');
  await commit([{path:root(ctx)+'/work_orders/'+code,fields:child,exists:false}]);

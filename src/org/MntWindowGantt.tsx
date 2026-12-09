@@ -32,6 +32,8 @@ type Props = {
     onEdit: (key: string, start: number | null) => void;
     /** Empty when the activity can be moved, otherwise the reason it is locked. */
     lockReason: (a: Scheduled) => string;
+    /** Opens the work order drill-down (tasks in sequence, steps, closure verification, break-in jobs). */
+    onFocusOrder: (woCode: string) => void;
 };
 
 /**
@@ -59,12 +61,12 @@ export default function MntWindowGantt(props: Props) {
                     );
                 })}
             </div>
-            <div className='min-h-0 flex-1'>{day ? <DayGantt key={day} {...props} /> : <WeekGrid insight={insight} scenario={scenario} onDay={onDay} perDay={perDay} today={today} />}</div>
+            <div className='min-h-0 flex-1'>{day ? <DayGantt key={day} {...props} /> : <WeekGrid insight={insight} scenario={scenario} onDay={onDay} perDay={perDay} today={today} onFocusOrder={props.onFocusOrder} />}</div>
         </div>
     );
 }
 
-function WeekGrid({ insight, scenario, onDay, perDay, today }: { insight: WindowInsight; scenario: Scenario; onDay: (d: string) => void; perDay: Scheduled[][]; today: string }) {
+function WeekGrid({ insight, scenario, onDay, perDay, today, onFocusOrder }: { insight: WindowInsight; scenario: Scenario; onDay: (d: string) => void; perDay: Scheduled[][]; today: string; onFocusOrder: (code: string) => void }) {
     const zone = insight.timeZone, days = insight.days;
     const scheduledKeys = new Set(scenario.scheduled.map(a => a.key));
     const unscheduled = insight.activities.filter(a => !scheduledKeys.has(a.key));
@@ -101,10 +103,12 @@ function WeekGrid({ insight, scenario, onDay, perDay, today }: { insight: Window
                 <tbody>
                     {rows.map(r => (
                         <tr key={r.o.code}>
-                            <th scope='row' className='sticky left-0 z-10 border-b border-r border-line bg-page p-2 text-left align-top font-normal'>
-                                <span className='block font-mono text-xs text-brandsoft'>{r.o.code}</span>
-                                <span className='line-clamp-2 text-sm font-medium text-ink'>{r.o.title}</span>
-                                <span className='text-xs text-soft'>{r.items.length} planned · {r.o.done}/{r.o.tasks} done</span>
+                            <th scope='row' className='sticky left-0 z-10 border-b border-r border-line bg-page p-0 text-left align-top font-normal'>
+                                <button type='button' onClick={() => onFocusOrder(r.o.code)} aria-label={'Open ' + r.o.code + ' tasks, steps and closure'} className='block min-h-14 w-full p-2 text-left hover:bg-panel'>
+                                    <span className='block font-mono text-xs text-brandsoft'>{r.o.code} ›</span>
+                                    <span className='line-clamp-2 text-sm font-medium text-ink'>{r.o.title}</span>
+                                    <span className='text-xs text-soft'>{r.items.length} planned · {r.o.done}/{r.o.tasks} done{r.o.verified ? ` · ${r.o.verified} verified` : ''}</span>
+                                </button>
                             </th>
                             {r.cells.map(c => (
                                 <td key={c.d} className='border-b border-line p-1 align-top'>
@@ -152,7 +156,7 @@ type Row =
     | { type: 'order'; y: number; code: string; title: string; start: number; end: number; hours: number }
     | { type: 'activity'; y: number; a: Scheduled };
 
-function DayGantt({ insight, scenario, names, day, onDay, onEdit, lockReason }: Props) {
+function DayGantt({ insight, scenario, names, day, onDay, onEdit, lockReason, onFocusOrder }: Props) {
     const wide = useWide(), LEFT = wide ? 264 : 150;
     const zone = insight.timeZone, s = scenario.settings;
     const [zoom, setZoom] = useState(wide ? 3 : 2), pxh = ZOOMS[zoom];
@@ -292,12 +296,12 @@ function DayGantt({ insight, scenario, names, day, onDay, onEdit, lockReason }: 
                             );
                             if (r.type === 'order') return (
                                 <div key={'o' + r.code} className='absolute left-0 flex' style={{ top: r.y, height: ORDER_ROW }}>
-                                    <div className='sticky left-0 z-20 flex shrink-0 items-center gap-2 border-b border-r border-line bg-page px-2' style={{ width: LEFT }}>
+                                    <button type='button' onClick={() => onFocusOrder(r.code)} aria-label={'Open ' + r.code + ' tasks, steps and closure'} className='sticky left-0 z-20 flex shrink-0 items-center gap-2 border-b border-r border-line bg-page px-2 text-left hover:bg-panel' style={{ width: LEFT }}>
                                         <span className='min-w-0'>
-                                            <span className='block truncate font-mono text-xs font-semibold text-brandsoft'>{r.code}</span>
+                                            <span className='block truncate font-mono text-xs font-semibold text-brandsoft'>{r.code} ›</span>
                                             <span className='block truncate text-xs text-soft'>{r.title} · {fmtH(r.hours)}</span>
                                         </span>
-                                    </div>
+                                    </button>
                                     <div className='relative shrink-0 border-b border-line bg-brand/5' style={{ width }}>
                                         <span aria-hidden className='absolute top-[17px] h-1.5 rounded-full bg-brand/60' style={{ left: x(r.start), width: Math.max(4, x(r.end) - x(r.start)) }} />
                                         <span className='absolute top-1 whitespace-nowrap text-xs tabular-nums text-soft' style={{ left: Math.min(width - 90, x(r.start)) }}>{clock(r.start, zone)}–{clock(r.end, zone)}</span>

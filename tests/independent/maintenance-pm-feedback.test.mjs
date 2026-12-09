@@ -57,7 +57,7 @@ test('backend: PM feedback v2, executed break-in sub-orders and PM-finding sub-o
  assert.match(bi,/nextSubOrderCode\(ctx\.orgId,parent\)/);assert.match(bi,/executionMode:'executed_break_in',breakIn:true/);
  assert.match(bi,/raiseIssueVouchers\(ctx,fresh,\{confirm:true/);assert.match(bi,/submitBreakInCost\(ctx,fresh/);
  assert.match(bi,/only '\+available\+' is available in the warehouse/);
- assert.match(bi,/bookedBreakIn\(ctx,parent,taskId\)/);assert.match(bi,/raisedFinding\(ctx,parent,taskId\)/);
+ assert.match(bi,/bookedBreakIn\(ctx,parent,taskId,booking\.key\)/);assert.match(bi,/booking:BreakInBooking=\{key:'pm:'\+str\(task\.id\),origin:'pm_break_in'/);assert.match(bi,/raisedFinding\(ctx,parent,taskId\)/);
  assert.match(bi,/'mnt\.wo\.break_in_executed_booked'/);
  assert.match(mnt,/export async function createWorkRequestRecord/);assert.match(mnt,/'mnt\.wr\.raised_from_task_feedback'/);
  assert.match(mnt,/async function orderNumberFor\(ctx:OrgContext,request:Doc\)/);
@@ -72,8 +72,10 @@ test('UI: PM feedback is by outcome; failure classification only for a break-in 
  assert.match(f,/if \(mode === 'check'\) return \['all_well', 'issue_observed'\];/);
  assert.match(f,/if \(mode === 'execute'\) return \['completed'\];/);
  assert.match(f,/closureFieldsVersion: 2/);
- const breakInStart=f.indexOf('{breakIn && ('),failureAt=f.indexOf('title="Failure mode"');
- assert.ok(breakInStart>0&&failureAt>breakInStart,'failure mode is asked only inside the break-in section');
+ assert.match(f,/\{breakIn && <BreakInFields value=\{bi\}/);
+ const fieldsAt=f.indexOf('export function BreakInFields('),failureAt=f.indexOf('title="Failure mode"');
+ assert.ok(fieldsAt>0&&failureAt>fieldsAt,'failure mode is asked only inside the break-in fields');
+ assert.match(f,/if \(breakIn\) problems\.push\(\.\.\.breakInProblems\(bi, currentUserId\)\)/);
  assert.match(f,/Spares used/);assert.match(f,/warehouse-spares\/search/);
  assert.match(wo,/<MntPmFeedback task=\{task\}/);assert.match(wo,/'break_in_confirm_usage'/);assert.match(wo,/'break_in_submit_cost'/);
  assert.match(wo,/<BreakInLifecycle/);assert.match(wo,/feedback: pmOccurrence \? 'PM feedback' : 'Completion feedback'/);

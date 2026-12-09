@@ -42,9 +42,7 @@ export default function MntPmFeedback({ task, execution, wo, occurrence, people,
     const [followUp, setFollowUp] = useState(''), [stopped, setStopped] = useState(false);
     const [issue, setIssue] = useState({ title: '', description: '', sourceCode: '', impactCodes: [] as string[] });
     const [breakIn, setBreakIn] = useState(false);
-    const [bi, setBi] = useState({ title: '', workDone: '', failureModeCode: '', causeCode: '', solutionCodes: [] as string[], toolsNote: '', serviceNote: '' });
-    const [labour, setLabour] = useState<Array<{ uid: string; minutes: string }>>([{ uid: currentUserId, minutes: timed ? String(execution.pmTiming.actualMinutes) : '' }]);
-    const [spares, setSpares] = useState<SpareLine[]>([]);
+    const [bi, setBi] = useState<BreakInState>(() => emptyBreakIn(currentUserId, timed ? String(execution.pmTiming.actualMinutes) : ''));
     const [services, setServices] = useState<Data[]>((task.services || []).map((s: Data) => ({ id: s.id, accepted: false })));
     const [tried, setTried] = useState(false);
     const [reports, setReports] = useState<Data>(wo.serviceReports?.[task.id] || {}), [uploading, setUploading] = useState(false), [uploadError, setUploadError] = useState('');
@@ -79,15 +77,7 @@ export default function MntPmFeedback({ task, execution, wo, occurrence, people,
         if (!issue.sourceCode) problems.push('Choose the source of the finding.');
         if (!issue.impactCodes.length) problems.push('Choose at least one impact.');
     }
-    if (breakIn) {
-        if (bi.title.trim().length < 3) problems.push('Give the break-in job a title.');
-        if (bi.workDone.trim().length < 10) problems.push('Describe the break-in work done (10+ characters).');
-        if (!bi.failureModeCode || !bi.causeCode || !bi.solutionCodes.length) problems.push('Classify the break-in job: failure mode, cause and solution types.');
-        if (!labour.some((l) => l.uid === currentUserId)) problems.push('Include your own break-in time.');
-        if (labour.some((l) => !l.uid || !(Number.isInteger(Number(l.minutes)) && Number(l.minutes) >= 1 && Number(l.minutes) <= 1440))) problems.push('Enter each person\'s break-in time in whole minutes.');
-        if (new Set(labour.map((l) => l.uid)).size !== labour.length) problems.push('A person is listed twice.');
-        if (spares.some((s) => !(Number(s.qty) > 0) || (s.available !== null && Number(s.qty) > s.available))) problems.push('Enter a quantity used for each spare, within the stock available.');
-    }
+    if (breakIn) problems.push(...breakInProblems(bi, currentUserId));
     for (const [i, s] of (task.services || []).entries()) {
         if (!services[i]?.accepted || ['provider', 'scopeDelivered', 'results', 'acceptance', 'outstandingIssues', 'completedAt'].some((k) => !String(services[i]?.[k] || '').trim())) problems.push('Complete the service feedback for ' + s.description + '.');
         if (!reports[s.id]) problems.push('Attach the service report for ' + s.description + '.');
@@ -101,7 +91,7 @@ export default function MntPmFeedback({ task, execution, wo, occurrence, people,
                 closureFieldsVersion: 2, pmOutcome: outcome, remarks: remarks.trim(), ...(timed ? {} : { durationMinutes: Number(minutes) }),
                 ...(outcome === 'partial' ? { followUp: followUp.trim(), pmStopConfirmed: stopped } : {}),
                 ...(outcome === 'issue_observed' ? { issue: { ...issue, title: issue.title.trim(), description: issue.description.trim() } } : {}),
-                ...(breakIn ? { breakIn: { done: true, ...bi, labour: labour.map((l) => ({ uid: l.uid, minutes: Number(l.minutes) })), spares: spares.map((s) => ({ materialId: s.materialId, warehouseId: s.warehouseId, qty: Number(s.qty) })) } } : {}),
+                ...(breakIn ? { breakIn: breakInPayload(bi) } : {}),
                 services: services.map((s) => ({ ...s, completedAt: s.completedAt ? new Date(s.completedAt).toISOString() : '' })),
             },
         });
@@ -158,33 +148,7 @@ export default function MntPmFeedback({ task, execution, wo, occurrence, people,
                     <Button variant={breakIn ? 'secondary' : 'primary'} onClick={() => setBreakIn(false)}>No</Button>
                     <Button variant={breakIn ? 'primary' : 'secondary'} onClick={() => setBreakIn(true)}>Yes, book it</Button>
                 </div>
-                {breakIn && (
-                    <div className="space-y-3">
-                        <Field label="Break-in job title *" maxLength={150} value={bi.title} error={tried && bi.title.trim().length < 3 ? 'At least 3 characters' : undefined} onChange={(e) => setBi({ ...bi, title: e.target.value })} />
-                        <TextArea label="What was done? *" rows={3} maxLength={2000} value={bi.workDone} error={tried && bi.workDone.trim().length < 10 ? 'At least 10 characters' : undefined} onChange={(e) => setBi({ ...bi, workDone: e.target.value })} />
-                        <ChoicePicker title="Failure mode" required groups={lists.failureModes} selected={bi.failureModeCode ? [bi.failureModeCode] : []} onToggle={(v) => setBi({ ...bi, failureModeCode: bi.failureModeCode === v ? '' : v })} />
-                        <ChoicePicker title="Failure cause" required groups={lists.rootCauses} selected={bi.causeCode ? [bi.causeCode] : []} onToggle={(v) => setBi({ ...bi, causeCode: bi.causeCode === v ? '' : v })} />
-                        <ChoicePicker title="Solution types" required multi max={5} groups={lists.solutions} selected={bi.solutionCodes} onToggle={(v) => setBi({ ...bi, solutionCodes: bi.solutionCodes.includes(v) ? bi.solutionCodes.filter((x) => x !== v) : bi.solutionCodes.length < 5 ? [...bi.solutionCodes, v] : bi.solutionCodes })} />
-                        <fieldset className="space-y-2 rounded-xl border border-line p-3">
-                            <legend className="px-1 text-sm font-semibold">People and time *</legend>
-                            {labour.map((l, i) => (
-                                <div key={i} className="grid grid-cols-[1fr_6.5rem_auto] items-end gap-2">
-                                    <MntSelect label={i ? 'Person' : 'Person (you)'} value={l.uid} disabled={i === 0} onChange={(e) => setLabour((v) => v.map((x, j) => (j === i ? { ...x, uid: e.target.value } : x)))}>
-                                        <option value="">Choose</option>
-                                        {team.filter((p) => p.id === l.uid || !labour.some((x) => x.uid === p.id)).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                                    </MntSelect>
-                                    <Field label="Minutes" type="number" min={1} max={1440} step={1} inputMode="numeric" value={l.minutes} onChange={(e) => setLabour((v) => v.map((x, j) => (j === i ? { ...x, minutes: e.target.value } : x)))} />
-                                    <button type="button" aria-label="Remove person" disabled={i === 0} onClick={() => setLabour((v) => v.filter((_, j) => j !== i))} className="mb-1 flex h-11 w-11 items-center justify-center rounded-lg border border-line disabled:opacity-30"><Minus size={18} /></button>
-                                </div>
-                            ))}
-                            {labour.length < 20 && <Button variant="secondary" onClick={() => setLabour((v) => [...v, { uid: '', minutes: v[0]?.minutes || '' }])}><Plus size={16} />Add person</Button>}
-                        </fieldset>
-                        <SparesUsed lines={spares} onChange={setSpares} />
-                        <Field label="Tools or equipment used (optional)" maxLength={500} value={bi.toolsNote} onChange={(e) => setBi({ ...bi, toolsNote: e.target.value })} />
-                        <TextArea label="External service used (optional)" hint="Flagged for procurement reconciliation." rows={2} maxLength={1000} value={bi.serviceNote} onChange={(e) => setBi({ ...bi, serviceNote: e.target.value })} />
-                        <p className="text-xs text-soft">Spares used go to stores on an issue voucher in your name; you confirm actual usage after stores issues them. The actual cost is approved under the Chart of Authority before safety sign-off.</p>
-                    </div>
-                )}
+                {breakIn && <BreakInFields value={bi} onChange={setBi} lists={lists} team={team} tried={tried} />}
             </section>
             {(task.services || []).map((s: Data, i: number) => (
                 <fieldset key={s.id} className="space-y-2 rounded-2xl border border-line p-3">
@@ -203,6 +167,53 @@ export default function MntPmFeedback({ task, execution, wo, occurrence, people,
             <Button className="min-h-12 w-full" disabled={uploading} onClick={submit}>{outcome === 'issue_observed' ? 'Submit and raise work request' : breakIn ? 'Submit and book break-in job' : 'Submit PM feedback'}</Button>
             <p className="text-xs text-soft">Closed by: {currentUserName || 'signed-in employee'} (recorded automatically).</p>
         </div>
+    );
+}
+
+export type BreakInState = { title: string; workDone: string; failureModeCode: string; causeCode: string; solutionCodes: string[]; toolsNote: string; serviceNote: string; labour: Array<{ uid: string; minutes: string }>; spares: SpareLine[] };
+export const emptyBreakIn = (me: string, minutes = ''): BreakInState => ({ title: '', workDone: '', failureModeCode: '', causeCode: '', solutionCodes: [], toolsNote: '', serviceNote: '', labour: [{ uid: me, minutes }], spares: [] });
+/** Client checks mirroring the server rules for a break-in job. */
+export function breakInProblems(v: BreakInState, me: string): string[] {
+    const out: string[] = [];
+    if (v.title.trim().length < 3) out.push('Give the break-in job a title.');
+    if (v.workDone.trim().length < 10) out.push('Describe the break-in work done (10+ characters).');
+    if (!v.failureModeCode || !v.causeCode || !v.solutionCodes.length) out.push('Classify the break-in job: failure mode, cause and solution types.');
+    if (!v.labour.some((l) => l.uid === me)) out.push('Include your own break-in time.');
+    if (v.labour.some((l) => !l.uid || !(Number.isInteger(Number(l.minutes)) && Number(l.minutes) >= 1 && Number(l.minutes) <= 1440))) out.push('Enter each person\'s break-in time in whole minutes.');
+    if (new Set(v.labour.map((l) => l.uid)).size !== v.labour.length) out.push('A person is listed twice.');
+    if (v.spares.some((s) => !(Number(s.qty) > 0) || (s.available !== null && Number(s.qty) > s.available))) out.push('Enter a quantity used for each spare, within the stock available.');
+    return out;
+}
+export const breakInPayload = (v: BreakInState) => ({ done: true, title: v.title.trim(), workDone: v.workDone.trim(), failureModeCode: v.failureModeCode, causeCode: v.causeCode, solutionCodes: v.solutionCodes, toolsNote: v.toolsNote, serviceNote: v.serviceNote, labour: v.labour.map((l) => ({ uid: l.uid, minutes: Number(l.minutes) })), spares: v.spares.map((s) => ({ materialId: s.materialId, warehouseId: s.warehouseId, qty: Number(s.qty) })) });
+
+/** Break-in job details: classification, people and time, spares used and other resources. */
+export function BreakInFields({ value, onChange, lists, team, tried }: { value: BreakInState; onChange: (v: BreakInState) => void; lists: NonNullable<MntSetup['lists']>; team: Array<{ id: string; name: string }>; tried: boolean }) {
+    return (
+            <div className="space-y-3">
+                <Field label="Break-in job title *" maxLength={150} value={value.title} error={tried && value.title.trim().length < 3 ? 'At least 3 characters' : undefined} onChange={(e) => onChange({ ...value, title: e.target.value })} />
+                <TextArea label="What was done? *" rows={3} maxLength={2000} value={value.workDone} error={tried && value.workDone.trim().length < 10 ? 'At least 10 characters' : undefined} onChange={(e) => onChange({ ...value, workDone: e.target.value })} />
+                <ChoicePicker title="Failure mode" required groups={lists.failureModes} selected={value.failureModeCode ? [value.failureModeCode] : []} onToggle={(v) => onChange({ ...value, failureModeCode: value.failureModeCode === v ? '' : v })} />
+                <ChoicePicker title="Failure cause" required groups={lists.rootCauses} selected={value.causeCode ? [value.causeCode] : []} onToggle={(v) => onChange({ ...value, causeCode: value.causeCode === v ? '' : v })} />
+                <ChoicePicker title="Solution types" required multi max={5} groups={lists.solutions} selected={value.solutionCodes} onToggle={(v) => onChange({ ...value, solutionCodes: value.solutionCodes.includes(v) ? value.solutionCodes.filter((x) => x !== v) : value.solutionCodes.length < 5 ? [...value.solutionCodes, v] : value.solutionCodes })} />
+                <fieldset className="space-y-2 rounded-xl border border-line p-3">
+                    <legend className="px-1 text-sm font-semibold">People and time *</legend>
+                    {value.labour.map((l, i) => (
+                        <div key={i} className="grid grid-cols-[1fr_6.5rem_auto] items-end gap-2">
+                            <MntSelect label={i ? 'Person' : 'Person (you)'} value={l.uid} disabled={i === 0} onChange={(e) => onChange({ ...value, labour: value.labour.map((x, j) => (j === i ? { ...x, uid: e.target.value } : x)) })}>
+                                <option value="">Choose</option>
+                                {team.filter((p) => p.id === l.uid || !value.labour.some((x) => x.uid === p.id)).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                            </MntSelect>
+                            <Field label="Minutes" type="number" min={1} max={1440} step={1} inputMode="numeric" value={l.minutes} onChange={(e) => onChange({ ...value, labour: value.labour.map((x, j) => (j === i ? { ...x, minutes: e.target.value } : x)) })} />
+                            <button type="button" aria-label="Remove person" disabled={i === 0} onClick={() => onChange({ ...value, labour: value.labour.filter((_, j) => j !== i) })} className="mb-1 flex h-11 w-11 items-center justify-center rounded-lg border border-line disabled:opacity-30"><Minus size={18} /></button>
+                        </div>
+                    ))}
+                    {value.labour.length < 20 && <Button variant="secondary" onClick={() => onChange({ ...value, labour: [...value.labour, { uid: '', minutes: value.labour[0]?.minutes || '' }] })}><Plus size={16} />Add person</Button>}
+                </fieldset>
+                <SparesUsed lines={value.spares} onChange={(spares) => onChange({ ...value, spares })} />
+                <Field label="Tools or equipment used (optional)" maxLength={500} value={value.toolsNote} onChange={(e) => onChange({ ...value, toolsNote: e.target.value })} />
+                <TextArea label="External service used (optional)" hint="Flagged for procurement reconciliation." rows={2} maxLength={1000} value={value.serviceNote} onChange={(e) => onChange({ ...value, serviceNote: e.target.value })} />
+                <p className="text-xs text-soft">Spares used go to stores on an issue voucher in your name; you confirm actual usage after stores issues them. The actual cost is approved under the Chart of Authority before safety sign-off.</p>
+            </div>
     );
 }
 
