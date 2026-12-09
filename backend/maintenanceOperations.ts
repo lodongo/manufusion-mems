@@ -72,7 +72,7 @@ import { readinessActions } from './maintenanceReadiness';
 import { maxStepMinutes, stepProgress, taskSteps } from '../src/shared/taskSteps';
 import { workOrderPath } from './maintenancePath';
 import { settleWorkOrder } from './maintenanceSettlement';
-import { relaxSafety, safetyBypassActive } from './maintenanceSafetyBypass';
+import { relaxSafety, safetyBypassActive, safetyBypassInForce } from './maintenanceSafetyBypass';
 import { postingPlanView, verifiedPostingPlan } from './maintenancePostingPlan';
 import {
     closurePrerequisites,
@@ -129,6 +129,18 @@ async function pmReferenceSafety(ctx:OrgContext,wo:Doc,task:Obj,selectedReferenc
 async function pmRegistrySafety(ctx:OrgContext,wo:Doc,task:Obj){
  if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue')return;
  if(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(task.id)]).status))return;
+ try{return await pmRegistrySafetyCheck(ctx,wo,task);}
+ // Test-mode safety bypass (super admin only, while it is in force): the PM equipment safety review is not required;
+ // each pass is recorded in the test mode audit. When the bypass ends the check applies again.
+ catch(e){if(e instanceof HttpError&&relaxSafety(await safetyBypassActive(ctx),ctx,'planning.pm_safety_review'))return null;throw e;}
+}
+/** Whether a PM task's equipment safety review is missing or no longer current (a plain check: nothing is relaxed). */
+async function pmSafetyReviewGap(ctx:OrgContext,wo:Doc,task:Obj):Promise<boolean>{
+ if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue')return false;
+ if(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(task.id)]).status))return false;
+ try{await pmRegistrySafetyCheck(ctx,wo,task);return false;}catch(e){if(e instanceof HttpError)return true;throw e;}
+}
+async function pmRegistrySafetyCheck(ctx:OrgContext,wo:Doc,task:Obj){
  if(str(task.pmSafetyReviewedAt)&&task.pmMasterSafetyReference){const r=await pmReferenceSafety(ctx,wo,task);if(!r.masterOnly||hash({verdict:r.verdict,state:r.requiredState,ref:task.catalogueReference})!==task.pmMasterSafetyReference)throw new HttpError(409,'Master safety reference or equipment conditions changed. Reconfirm in planning.');return;}
  if(str(task.pmSafetyReviewedAt)&&task.pmEquipmentProgramReference){const r=await pmReferenceSafety(ctx,wo,task);if(!r.snapshot||r.snapshot.taskId||hash({snapshot:r.snapshot,verdict:r.verdict,state:r.requiredState,ref:task.catalogueReference})!==task.pmEquipmentProgramReference||hash(r.snapshot)!==hash(task.registrySafety))throw new HttpError(409,r.reason||'Equipment Full LOTO program changed. Reconfirm the current reference in planning.');return r.snapshot;}
  if(!str(task.pmSafetyReviewedAt)||!str(task.registryTaskId))throw new HttpError(409,'Complete equipment-specific PM safety review in planning before release or execution.');
@@ -496,9 +508,10 @@ async function planChecklist(ctx: OrgContext, wo: Doc, ready?: Awaited<ReturnTyp
         { key: 'schedule', label: 'Schedule dates reviewed and locked', done: !!lock.at && lock.start === wo.data.scheduledStart && lock.end === wo.data.scheduledEnd, detail: `${str(wo.data.scheduledStart) || 'no start'} to ${str(wo.data.scheduledEnd) || 'no end'}` },
         ...await (async () => {
             const reviewed = !!riskReview.at && Number(riskReview.version) === version;
-            // Test-mode safety bypass (super admin only): the item passes, marked as bypassed and audited.
-            const relaxed = !reviewed && wo.data.source !== 'preventive_maintenance' && relaxSafety(await safetyBypassActive(ctx), ctx, 'planning.risk_review');
-            return [{ key: 'risk', label: wo.data.source==='preventive_maintenance'?'PM risk controls reviewed':'Risk assessment reviewed from the assessment', done: reviewed || relaxed, detail: relaxed ? 'Bypassed in test mode (safety bypass)' : str(riskReview.note) }];
+            // Test-mode safety bypass (super admin only): the item passes, marked as bypassed; it is audited and recorded
+            // on the order when readiness is confirmed (not on every read).
+            const relaxed = !reviewed && await safetyBypassActive(ctx);
+            return [{ key: 'risk', label: wo.data.source==='preventive_maintenance'?'PM risk controls reviewed':'Risk assessment reviewed from the assessment', done: reviewed || relaxed, bypassed: relaxed, detail: relaxed ? 'Bypassed in test mode (safety bypass)' : str(riskReview.note) }];
         })(),
         { key: 'cost', label: 'Estimated cost approved (Chart of Authority)', done: cost.current, detail: est.total === 0 ? 'Nothing to approve' : `${cost.status}` },
         // Corrective work: the planner verifies the posting (cost center split and spares GL accounts) before release.
@@ -591,7 +604,8 @@ async function pmSchedulePlanningBlocker(ctx:OrgContext,wo:Doc):Promise<string>{
   if(stageApprovalPending(d,'after_readiness')||stageApprovalPending(d,'before_execution'))return 'A required work order approval is pending.';
   for(const t of pending){
    const tid=str(t.id),a=object(object(object(d.taskPlanning)[tid]).allocation),e=object(object(d.taskExecution)[tid]);
-   if(!t.pmSafetyReviewedAt||(!t.registryTaskId&&!t.pmMasterSafetyReference&&!t.pmEquipmentProgramReference)||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
+   const safetyReviewed=!!t.pmSafetyReviewedAt&&!!(t.registryTaskId||t.pmMasterSafetyReference||t.pmEquipmentProgramReference)||!!t.pmSafetyBypassedAt&&await safetyBypassInForce(ctx.orgId);
+   if(!safetyReviewed||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
    if(object(object(d.pmTaskExceptions)[tid]).status==='open')return 'Resolve open equipment-state exceptions.';
    const wid=str(e.windowId)||str(object(d.taskWindows)[tid]);if(!wid)return 'All called occurrences must be assigned to Maintenance Windows.';
    if(!windows.has(wid))windows.set(wid,await getDoc(base+'/maintenance_windows/'+identifier(wid)));
@@ -644,7 +658,7 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
         const note = requiredText(b.note, 'Risk review notes', 10, 1000);
         const tasks = tasksOf(wo).filter(t=>!pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data)));
         for(const task of tasks)await pmRegistrySafety(ctx,wo,task);
-        if (!tasks.every((t) => (wo.data.source==='preventive_maintenance'&&(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)||!!t.pmMasterSafetyReference||!!t.pmEquipmentProgramReference))||rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt)) && !(wo.data.source!=='preventive_maintenance'&&relaxSafety(await safetyBypassActive(ctx),ctx,'planning.task_risk'))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
+        if (!tasks.every((t) => (wo.data.source==='preventive_maintenance'&&(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)||!!t.pmMasterSafetyReference||!!t.pmEquipmentProgramReference))||rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt)) && !(relaxSafety(await safetyBypassActive(ctx),ctx,'planning.task_risk'))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
         await saveWo(ctx, wo, { riskReview: { version: Number(wo.data.assessmentTasksVersion) || 0, at: nowIso(), by: ctx.uid, name: name(ctx), note,
             hazards: tasks.reduce((n, t) => n + rows(t.risk).length, 0), permits: [...new Set(tasks.flatMap((t) => texts(t.permitCodes)))] } }, 'plan.risk_reviewed', note);
         return { ok: true };
@@ -674,8 +688,22 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
             const open = check.items.filter((i) => !i.done).map((i) => i.label);
             throw new HttpError(409, `Not ready yet: ${[...open, ...check.problems].slice(0, 6).join('; ')}.`);
         }
-        await saveWo(ctx, wo, { status: 'released', readiness: { at: nowIso(), by: ctx.uid, name: name(ctx), estimate: check.estimate.total }, releasedBy: ctx.uid, releasedByName: name(ctx), releasedAt: nowIso(), releaseEstimate: check.estimate.total },
-            'plan.readiness_confirmed', `Estimate ${check.estimate.total}`);
+        // Test-mode safety bypass: what was bypassed is recorded on the order (risk review and PM task safety reviews),
+        // so later checks see it; they accept it only while the bypass stays in force.
+        const at = nowIso(), safetyOff = await safetyBypassActive(ctx);
+        const riskBypassed = check.items.some((i) => i.key === 'risk' && (i as { bypassed?: boolean }).bypassed === true);
+        const pmUnreviewed: string[] = [];
+        if (safetyOff) for (const t of tasksOf(wo)) if (await pmSafetyReviewGap(ctx, wo, t)) pmUnreviewed.push(str(t.id));
+        if (riskBypassed) relaxSafety(true, ctx, 'planning.risk_review');
+        if (pmUnreviewed.length) relaxSafety(true, ctx, 'planning.pm_safety_review');
+        const bypassRules = [...new Set((ctx.bypassed ?? []).filter((r) => r.startsWith('mnt.safety_bypass.')))];
+        const bypassPatch: Obj = {
+            ...(riskBypassed ? { riskReview: { version: Number(wo.data.assessmentTasksVersion) || 0, at, by: ctx.uid, name: name(ctx), note: 'Bypassed in test mode (safety bypass)', bypassed: true, hazards: 0, permits: [] } } : {}),
+            ...(pmUnreviewed.length ? { assessmentTasks: tasksOf(wo).map((t) => (pmUnreviewed.includes(str(t.id)) ? { ...t, pmSafetyBypassedAt: at, pmSafetyBypassedBy: ctx.uid } : t)) } : {}),
+            ...(bypassRules.length ? { safetyBypass: { at, by: ctx.uid, name: name(ctx), stage: 'readiness', rules: [...new Set([...texts(object(wo.data.safetyBypass).rules), ...bypassRules])].slice(0, 40) } } : {}),
+        };
+        await saveWo(ctx, wo, { ...bypassPatch, status: 'released', readiness: { at, by: ctx.uid, name: name(ctx), estimate: check.estimate.total }, releasedBy: ctx.uid, releasedByName: name(ctx), releasedAt: at, releaseEstimate: check.estimate.total },
+            'plan.readiness_confirmed', `Estimate ${check.estimate.total}${bypassRules.length ? ' · safety checks bypassed in test mode: ' + bypassRules.map((r) => r.replace('mnt.safety_bypass.', '')).join(', ') : ''}`.slice(0, 500));
         return { ok: true };
     }
     throw new HttpError(400, 'Unknown planning action.');
@@ -1314,7 +1342,7 @@ async function windowSave(ctx: OrgContext) {
         if(wos.every(w=>w.data.source==='preventive_maintenance'&&object(w.data.pmPlanningScope).source==='published_catalogue'))continue;
         const energy = object(e.storedEnergy);
         if (energy.initialized !== true) {
-            if (needsIsolation) throw new HttpError(409, `Complete the stored energy assessment for ${str(e.name)} before scheduling isolation work.`);
+            if (needsIsolation && !relaxSafety(await safetyBypassActive(ctx), ctx, 'planning.stored_energy')) throw new HttpError(409, `Complete the stored energy assessment for ${str(e.name)} before scheduling isolation work.`);
             continue;
         }
         for (const source of rows(energy.items))

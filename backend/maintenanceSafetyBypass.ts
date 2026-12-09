@@ -32,6 +32,14 @@ export async function safetyBypassActive(ctx: OrgContext): Promise<boolean> {
     return inForce(await stateOf(ctx.orgId));
 }
 
+/**
+ * Whether the bypass is in force for the organization (test mode on, switched on, not expired), whoever asks.
+ * Used only to honour what a super admin already bypassed and recorded on a work order; it never relaxes a gate itself.
+ */
+export async function safetyBypassInForce(orgId: string): Promise<boolean> {
+    return (await testModeActiveFor(orgId)) && inForce(await stateOf(orgId));
+}
+
 /** Relax one safety gate when the bypass is in force: records the rule in the test mode audit. */
 export function relaxSafety(active: boolean, ctx: OrgContext, rule: string): boolean {
     return active && bypass(ctx, 'mnt.safety_bypass.' + rule);

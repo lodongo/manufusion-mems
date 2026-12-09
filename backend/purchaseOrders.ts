@@ -922,6 +922,17 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
     if (onlyLines && given.some((g) => !onlyLines.has(g.no))) throw new HttpError(403, 'A line is not received through a warehouse you work in.');
     if (given.some((g) => !Number.isFinite(g.qty) || g.qty > 1e9)) throw new HttpError(400, 'Enter valid quantities.');
     const aligned = await alignPosting(ctx, doc.data, given, body);
+    // Mandatory: the receiver verifies the cost center and the GL account each received line posts to, as they stand now
+    // (warehouse and inventory account for stock, asset clearing for assets, the line account otherwise).
+    if (body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account each line posts to before recording the receipt.');
+    const plan = await receiptPlan(ctx.orgId, doc.data);
+    const verified = aligned.lines.map((g) => {
+        const p = plan.find((x) => Number(x.no) === g.no) ?? {};
+        const fixed = p.warehouse === true || str(p.type) === 'asset';
+        return { key: String(g.no), costCenterId: g.costCenterId || str(p.costCenterId), glCode: fixed ? str(p.debitGlCode) : g.glCode || str(p.glCode) };
+    });
+    const verifyGaps = verificationProblems(verified, body.posting);
+    if (verifyGaps.length) throw new HttpError(409, verifyGaps.join(' '));
     const { docNoFor } = await import('./accountsPayable');
     const recNo = await docNoFor(ctx.orgId, 'REC');
     let register: Obj | null = null;
@@ -943,7 +954,7 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
         const posted = await receiveGoods(ctx, { po: d, poId: doc.id, deliveryId, date, ref, lines: aligned.lines });
         const [noteStored] = await storeFiles(ctx, doc.id, [noteFile], ref);
         const files = [{ id: str(noteStored.id), kind: 'delivery_note', name: str(noteStored.name) }];
-        const entry = { id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), lines: aligned.lines, realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
+        const entry = { postingVerification: { at, by: ctx.uid, lines: verified }, id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), lines: aligned.lines, realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
         register = { recNo, poId: doc.id, poNumber: str(d.number) || doc.id, vendorId: str(d.vendorId), vendorName: str(d.vendorName), currency: str(d.currency), deliveryId, kind: 'goods', via, date, ref, status: 'posted', lines: posted.posted.map((x) => ({ ...x, itemName: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.itemName) || str(objs(d.lines).find((l) => Number(l.no) === x.no)?.requirement), unit: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.unit) })), warehouseIds: Array.from(new Set(posted.posted.filter((x) => x.warehouse).map((x) => x.costCenterId))), legalEntityIds: Array.from(new Set(posted.posted.map((x) => x.leId))), journals: posted.journals, invoiceId: '', by: ctx.uid, byName: nameOfUser(ctx.me), at };
         return {
             patch: { lines, deliveries: [...objs(d.deliveries), entry], deliverySeq: seq, status: full ? 'full' : 'partial', ...(full ? { deliveredAt: at } : {}), ...(!str(d.firstDeliveryAt) ? { firstDeliveryAt: at } : {}) },
@@ -1338,8 +1349,13 @@ export const purchaseOrderRoutes = {
             return mutate(ctx, 'req', doc.id, 'confirm', async (d) => {
                 if (str(d.status) !== 'draft') throw new HttpError(409, 'This requisition is no longer waiting for confirmation.');
                 if (str(d.validUntil) && str(d.validUntil) < today()) throw new HttpError(409, `The quote expired on ${str(d.validUntil)}. Ask procurement to revise the requisition with a current price.`);
+                // Mandatory: the requester verifies the cost center and GL account of every line as it stands now.
+                if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every line before confirming.');
+                const rqLines = objs(d.lines).map((l, i) => ({ key: String(i + 1), costCenterId: str(l.costCenterId), glCode: str(l.glCode) }));
+                const verifyGaps = verificationProblems(rqLines, ctx.body.posting);
+                if (verifyGaps.length) throw new HttpError(409, verifyGaps.join(' '));
                 const at = nowIso();
-                return { patch: { status: 'confirmed', confirmedAt: at, confirmedBy: ctx.uid }, event: 'confirmed by the requester', note: Number(d.rqRev) > 1 ? `Revision ${Number(d.rqRev)}` : '', label: 'Requisition confirmed by the requester' };
+                return { patch: { status: 'confirmed', confirmedAt: at, confirmedBy: ctx.uid, postingVerification: { at, by: ctx.uid, lines: rqLines } }, event: 'confirmed by the requester', note: Number(d.rqRev) > 1 ? `Revision ${Number(d.rqRev)}` : '', label: 'Requisition confirmed by the requester' };
             });
         }),
     ],

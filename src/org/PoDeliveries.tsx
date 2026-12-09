@@ -7,6 +7,7 @@ import { fmtDate } from '../admin/format';
 import { messageOf, useConfirm } from '../components/screen';
 import { API, money, todayIso, Facts, Section, FilePick } from './PoExtras';
 import { openStored, type Upload } from './fileTools';
+import { ACCOUNTS_ACK, AccountsCheck, accountsOf, type PostingAccount } from './PostingCheck';
 
 // Deliveries of a purchase order: what is received and what is pending, a + to record a delivery, each receipt
 // (REC_) opening to its documents, posting, invoice (INV_) and correction requests; and a delivery dashboard.
@@ -113,7 +114,7 @@ export function progressOf(lines: DLine[]) {
 
 function InvoiceForm({ po, receipt, onDone, onClose }: { po: DPo; receipt: DReceipt; onDone: (m: string) => void; onClose: () => void }) {
     const [scope, setScope] = useState<'receipt' | 'order'>('receipt');
-    const prep = useLoad(() => callBackend<{ expected: { goods: number; charges: number; tax: number; total: number }; recNos: string[]; tolerancePct: number; orderScopeAllowed: boolean; blocking: Array<{ label: string; detail: string }> }>(`/api/org/fin/ap/invoices/prepare`, { poId: po.id, scope, deliveryId: receipt.id }), [po.id, scope, receipt.id]);
+    const prep = useLoad(() => callBackend<{ expected: { goods: number; charges: number; tax: number; total: number }; recNos: string[]; tolerancePct: number; orderScopeAllowed: boolean; blocking: Array<{ label: string; detail: string }>; postingAccounts: PostingAccount[] }>(`/api/org/fin/ap/invoices/prepare`, { poId: po.id, scope, deliveryId: receipt.id }), [po.id, scope, receipt.id]);
     const [number, setNumber] = useState('');
     const [date, setDate] = useState(todayIso());
     const [amount, setAmount] = useState('');
@@ -195,8 +196,8 @@ function InvoiceForm({ po, receipt, onDone, onClose }: { po: DPo; receipt: DRece
             <Button
                 disabled={missing.length > 0}
                 onClick={() =>
-                    confirm.ask({ title: 'Record the invoice', message: `${number.trim()} for ${money(a, po.currency)} on ${scope === 'order' ? 'the whole order' : receipt.recNo}. It is matched against the requirement, requisition, order and receipts, then goes for chart-of-authority approval.`, confirmLabel: 'Record invoice', acknowledge: 'The attached document is the supplier’s own invoice.' }, async () => {
-                        const out2 = await callBackend<{ id: string; status: string; checks: Array<{ label: string; result: string; detail: string }> }>(`/api/org/fin/ap/invoices/create`, { poId: po.id, scope, deliveryId: receipt.id, number, date, amount: a, taxAmount: Number(tax || 0), varianceReason: reason, note, file: { kind: 'invoice', ...file } });
+                    confirm.ask({ title: 'Record the invoice', message: <div className='space-y-2'><p>{`${number.trim()} for ${money(a, po.currency)} on ${scope === 'order' ? 'the whole order' : receipt.recNo}. It is matched against the requirement, requisition, order and receipts, then goes for chart-of-authority approval.`}</p><AccountsCheck accounts={prep.data?.postingAccounts ?? []} /></div>, confirmLabel: 'Record invoice', acknowledge: 'The attached document is the supplier’s own invoice.' + ' ' + ACCOUNTS_ACK }, async () => {
+                        const out2 = await callBackend<{ id: string; status: string; checks: Array<{ label: string; result: string; detail: string }> }>(`/api/org/fin/ap/invoices/create`, { ...accountsOf(prep.data?.postingAccounts ?? []), poId: po.id, scope, deliveryId: receipt.id, number, date, amount: a, taxAmount: Number(tax || 0), varianceReason: reason, note, file: { kind: 'invoice', ...file } });
                         setResult(out2);
                     })
                 }

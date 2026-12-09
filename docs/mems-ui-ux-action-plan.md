@@ -299,3 +299,25 @@ Scope: work orders other than PM schedules (breakdown, corrective, requested wor
   - Maintenance purchase requirements (procure, secure spare, external procurement), purchase requirement submission, order creation from a requisition (new and consolidate) and order confirmation. The server re-checks each line as it stands now and records who verified it.
 - PO approval: a versioned notice of responsibility (Chart of Authority, personal accountability, permanent record, disciplinary consequences) must be accepted; the acceptance is stored with the approval step.
 - Tests: [posting and safety bypass](../tests/independent/maintenance-posting-safety-bypass.test.mjs); the maintenance scenario covers verify_posting, the split on the stores issue voucher and goods issue, and the refusals; the test mode scenario covers the bypass gates.
+
+## 25. Safety bypass fixed for all work orders; procurement verification and posting end to end — 2026-12-09
+
+- Safety bypass (test mode, super admin), fixed:
+  - Equipment safety snapshot: each condition is now relaxed as a whole (several were written `a || b && !relax()`, so only the last part was bypassed), and a task with no equipment safety record is accepted as an empty, marked snapshot.
+  - The assessment screen no longer blocks on equipment safety gaps while the bypass applies to the signed-in user.
+  - Work request assessments may be saved without a task risk assessment (audited).
+  - Applies to every work order type, PM included: the PM equipment safety review, the risk review and the readiness item. It also covers the stored-energy check when scheduling windows.
+  - At readiness the bypass is recorded on the order (risk review marked bypassed, PM tasks marked). Later checks accept it only while the bypass stays in force, so they block again once it ends.
+  - A red notice shows on every open order where checks were bypassed. Window safety prerequisites and safety sign-off are never bypassed.
+- Procurement verification of cost center and GL:
+  - Every goods receipt (procurement or warehouse) verifies each line's cost center or warehouse, debit account (inventory, asset clearing or line GL) and the GR/IR credit; the warehouse sees no prices.
+  - Also verified: service acceptance (with any work order split), requisition confirmation, supplier invoice capture and every approval level, payment preparation and every approval level.
+  - PO approval shows where each line is charged.
+  - The server re-checks each verification against the accounts as they stand now and records it.
+- Posting:
+  - Direct (non-stock) goods for a corrective work order follow its verified cost center split; the GL is never split, and GR/IR stays on the line's cost center.
+  - Reversal and re-posting of such receipts credit the shares as posted. A split line can be re-posted onto one cost center, including its own.
+- Tests:
+  - [posting and safety bypass](../tests/independent/maintenance-posting-safety-bypass.test.mjs)
+  - test mode scenario: bypassed snapshot, work request risk, bypass in force
+  - AP scenarios: verification, refusals, direct split receipt, reversal and re-post

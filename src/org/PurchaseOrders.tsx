@@ -17,7 +17,7 @@ import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { RESPONSIBILITY_ACKNOWLEDGEMENT, RESPONSIBILITY_VERSION, responsibilityNotice } from '../shared/postingVerification';
-import { PostingCheck, VERIFY_ACK, poKey, postingOf, rqKey } from './PostingCheck';
+import { PostingCheck, ReceiptPostingCheck, VERIFY_ACK, poKey, postingOf, receiptPostingOf, rqKey, type ReceiptPostingLine } from './PostingCheck';
 
 // Purchase requisitions (PRQ + 9 digits) and purchase orders (PO + 9 digits).
 //   Requisition: made from a recommended quotation; the person who raised the requirement confirms it (or returns it).
@@ -413,9 +413,9 @@ function RequisitionDetail({ id }: { id: string }) {
 
     const confirmIt = () =>
         confirm.ask(
-            { title: `Confirm ${r.number}`, message: `You raised the requirement. Confirm that the items, quantities, vendor (${r.vendorName}) and price are what you asked for. It can then become a purchase order.`, confirmLabel: 'Confirm', acknowledge: 'The items, quantities, vendor and price are what I asked for.' },
+            { title: `Confirm ${r.number}`, message: <div className='space-y-2'><p>{`You raised the requirement. Confirm that the items, quantities, vendor (${r.vendorName}) and price are what you asked for. It can then become a purchase order.`}</p><PostingCheck lines={r.lines} keyOf={rqKey} /></div>, confirmLabel: 'Confirm', acknowledge: 'The items, quantities, vendor and price are what I asked for.' + ' ' + VERIFY_ACK },
             async () => {
-                await callBackend(`${API}/requisitions/confirm`, { id, acknowledge: true });
+                await callBackend(`${API}/requisitions/confirm`, { id, acknowledge: true, ...postingOf(r.lines, rqKey) });
                 done('Requisition confirmed.');
             }
         );
@@ -894,7 +894,7 @@ const chargeRows = (charges: Charge[] | undefined, currency: string): Array<[str
 
 // ----- Deliveries -----
 
-type PlanLine = { no: number; type: string; warehouse: boolean; materialId: string; materialNumber: string; materialName: string; options: Array<{ id: string; number: string; name: string }>; finance: string; costCenterId: string; costCenterCode: string; costCenterName: string; glCode: string; glName: string; legalEntityId: string };
+type PlanLine = { no: number; type: string; warehouse: boolean; materialId: string; materialNumber: string; materialName: string; options: Array<{ id: string; number: string; name: string }>; finance: string; costCenterId: string; costCenterCode: string; costCenterName: string; glCode: string; glName: string; legalEntityId: string; debitGlCode?: string; debitGlName?: string; creditGlCode?: string; creditGlName?: string; split?: Array<{ code: string; name: string; pct: number }> | null };
 type ReceivePlan = { lines: PlanLine[]; costCenters: Record<string, Array<{ id: string; code: string; name: string }>>; canAlign: boolean; invoiceTolerancePct: number; charges: Charge[]; goodsTotal: number };
 function GlPick({ id, costCenterId, value, onChange }: { id: string; costCenterId: string; value: string; onChange: (v: string) => void }) {
     const [q, setQ] = useState('');
@@ -949,13 +949,25 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
     if (needMat.length) problems.push(`The warehouse material received on line ${needMat.map((g) => g.no).join(', ')}`);
     if (realigned.some((g) => !g.glCode)) problems.push('A GL account for each line posting elsewhere');
     if (realigned.length && postReason.trim().length < 10) problems.push('The reason for changing the posting (10+ characters)');
+    // Where each received line posts, as the server will check it (the receiver verifies it before recording).
+    const postingLines: ReceiptPostingLine[] = given.map((g) => {
+        const p = pl(g.no), l = open.find((x) => x.no === g.no);
+        const moved = 'costCenterId' in g && !!g.costCenterId;
+        const cc = moved ? (plan.data?.costCenters[p?.legalEntityId ?? ''] ?? []).find((c) => c.id === g.costCenterId) : null;
+        return {
+            no: g.no, item: l?.itemName || l?.requirement, warehouse: p?.warehouse, type: p?.type,
+            costCenterId: moved ? g.costCenterId : p?.costCenterId, costCenterCode: cc ? cc.code : p?.costCenterCode, costCenterName: cc ? cc.name : p?.costCenterName,
+            glCode: moved && g.glCode ? g.glCode : p?.glCode, glName: moved ? '' : p?.glName, debitGlCode: p?.debitGlCode, debitGlName: p?.debitGlName,
+            creditGlCode: p?.creditGlCode, creditGlName: p?.creditGlName, split: moved ? null : p?.split,
+        };
+    });
     const save = () =>
         confirm.ask(
             {
                 title: 'Record the delivery',
-                message: `${given.length} line(s) on delivery note ${ref.trim()}, dated ${date}.${realigned.length ? ` Posting changed on line ${realigned.map((g) => g.no).join(', ')}.` : ''}`,
+                message: <div className='space-y-2'><p>{`${given.length} line(s) on delivery note ${ref.trim()}, dated ${date}.${realigned.length ? ` Posting changed on line ${realigned.map((g) => g.no).join(', ')}.` : ''}`}</p><ReceiptPostingCheck lines={postingLines} /></div>,
                 confirmLabel: 'Record delivery',
-                acknowledge: 'The quantities are what was physically received and counted, and the attached delivery note is the supplier’s.',
+                acknowledge: 'The quantities are what was physically received and counted, and the attached delivery note is the supplier’s. I verified the cost center and GL account each line posts to.',
             },
             async () => {
                 await callBackend(`${API}/orders/receive`, {
@@ -966,6 +978,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
                     lines: given,
                     deliveryNote: { kind: 'delivery_note', ...dn },
                     ...(realigned.length ? { postingReason: postReason } : {}),
+                    ...receiptPostingOf(postingLines),
                 });
                 setRef('');
                 setNote('');
@@ -1145,6 +1158,7 @@ function OrderDetail({ id }: { id: string }) {
                 message: (
                     <div className='space-y-2'>
                         <p>{`${money(po.total, po.currency)} (${money(po.baseTotal, po.orgCurrency)}) from ${po.vendorName}, at level ${po.waitingFor}.`}</p>
+                        <PostingCheck lines={po.lines} keyOf={poKey} />
                         <div role='note' className='rounded-xl border-2 border-amber-500 bg-amber-500/10 p-3 text-sm'>
                             <p className='font-semibold'>Notice of responsibility</p>
                             <p>{responsibilityNotice({ amount: money(po.baseTotal, po.orgCurrency), vendor: po.vendorName, level: po.waitingFor, position: po.approval?.steps?.find((s) => s.status === 'pending')?.positionTitle || '' })}</p>
