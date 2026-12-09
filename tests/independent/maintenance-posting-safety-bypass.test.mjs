@@ -61,6 +61,8 @@ test('safety bypass is gated to the super admin in test mode and relaxes assessm
     assert.match(b, /ctx\.role === 'org_super_admin' && ctx\.testMode === true/);
     assert.match(b, /testModeActiveFor\(ctx\.orgId\)/);
     assert.match(b, /SAFETY_BYPASS_MAX_HOURS = 24/);
+    assert.match(b, /orgRoute\('org\.mnt\.safety_bypass\.status', 'MNT\.view'/);
+    assert.match(b, /orgRoute\('org\.mnt\.safety_bypass\.set', 'ADM\.workflows'/);
     assert.match(b, /Math\.min\(Date\.now\(\) \+ hours \* 3600000/, 'never outlasts test mode');
     assert.match(b, /record\(ctx, on \? 'org\.mnt\.safety_bypass\.enable' : 'org\.mnt\.safety_bypass\.disable'/, 'audited');
     assert.match(b, /bypass\(ctx, 'mnt\.safety_bypass\.' \+ rule\)/, 'every relaxed gate is in the test mode audit');

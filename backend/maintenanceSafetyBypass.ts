@@ -40,7 +40,7 @@ export function relaxSafety(active: boolean, ctx: OrgContext, rule: string): boo
 export const maintenanceSafetyBypassRoutes = {
     /** State of the bypass: shown on work orders while in force, and in setup to the super admin in test mode. */
     'POST /api/org/mnt/safety-bypass/status': [
-        orgRoute('org.mnt.safety_bypass.status', null, async (ctx) => {
+        orgRoute('org.mnt.safety_bypass.status', 'MNT.view', async (ctx) => {
             const [s, tm] = await Promise.all([stateOf(ctx.orgId), readTestMode()]);
             const testMode = await testModeActiveFor(ctx.orgId);
             const active = testMode && inForce(s);
@@ -54,7 +54,7 @@ export const maintenanceSafetyBypassRoutes = {
 
     /** Switch the bypass on (reason, duration, typed phrase) or off. Super admin in test mode only; audited. */
     'POST /api/org/mnt/safety-bypass/set': [
-        orgRoute('org.mnt.safety_bypass.set', null, async (ctx) => {
+        orgRoute('org.mnt.safety_bypass.set', 'ADM.workflows', async (ctx) => {
             if (ctx.role !== 'org_super_admin') throw new HttpError(403, 'Only the organization super admin can change the safety bypass.');
             const on = ctx.body.enabled === true;
             if (on && !(ctx.testMode === true && await testModeActiveFor(ctx.orgId))) throw new HttpError(403, 'The safety bypass is available only while MEMS test mode is in force for this organization.');
