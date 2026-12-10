@@ -21,3 +21,39 @@ This draft is an additive foundation on a feature branch, NOT a completed cutove
 - Focused unit tests. Run `node --import tsx --test backend/maintenanceProgramV2.test.ts`.
 
 No production change or reset is authorized by this document. The actual development tenant and dependency snapshot must be verified before execution.
+
+
+## Operational migration delivery sequence (December 10, 2026)
+
+The external release is now bundled in backend/maintenanceProgramExternal.ts with pinned counts of 941 activities, 1,019 tasks, 7,258 steps, 15 activity types and 87 verified import batches. These are target manifest counts, not evidence of a successful database seed. The earlier three-sample and 320-task documents describe superseded foundations. Verify development health and actual receipts before progressing.
+
+### Phase 1 — Metadata navigation and publication
+- Admin Modules > Maintenance Management > Metadata > category > subcategory > activity type > nature > activity > task; show only the selected branch, breadcrumb/back, card counts, bounded result pages, scoped search, responsive layout, task detail sections. Preserve audited draft revision and seed controls.
+- Complete technical review, actual SAF hazard/mitigation references, task acceptance limits, resources/competencies, equipment applicability and step validation. Publish immutable, approved versions; site adoption is independently gated. Candidate controls never grant execution authority.
+
+### Phase 2 — Organization setup and adoption
+- Common Setup: work groups, rota, permissions, approvals, workflow templates, asset applicability, catalog adoption, calendars, safety integration, RCA thresholds and numbering.
+- Configure each of 19 subcategories independently with required/optional stages, authority, roles, time limits, approval and closure gates; mandatory safety and financial integrity controls cannot be disabled.
+- Support inheritance by organization/site, equipment class, assembly, subassembly, component and model; show effective source, version, overrides and exceptions. No planner duration override.
+
+### Phase 3 — Three operational workspaces
+- MT01 Breakdown: dashboard, new breakdown request, triage, assessment, resource/material/service readiness, restoration, actual machine stop/start, RCA threshold, technical closure, downtime analytics.
+- MT02 Preventive: adopted program, schedules, called occurrences, personnel allocation, maintenance windows, issuance/execution, feedback, compliance. Preventive orders bypass generic assessment; all task defaults applied; no execution before planning/readiness. Never consolidate daily occurrences; shift/hour consolidation as configured, weekly+ allowed.
+- MT03 Corrective: defect backlog, new corrective request, assessment, priority, spares/services, planning/scheduling, execution, effectiveness verification and closure.
+- Shared WR/WO views are read/write views of a single transaction store, not duplicated records; new WR permits MT01/MT03 only, with matching subcategory, including automated and cross-module creation. PM originates from its program only.
+- Work order and request detail retains category/subcategory, activity/task version snapshots, links, audit history and common integration IDs. Update analytics, exports, search, APIs, approval conditions, notification links and every runtime consumer. Preserve non-maintenance namespaces.
+
+### Phase 4 — Shared operations and closed-loop feedback
+- Maintenance windows: seven-day Gantt, daily scope and duration, equipment and personnel loading; automatic planned occurrence placement, conflict checks and accessible mobile execution.
+- Maintain SAF, LOTO, Short Intervention, procurement, inventory and finance integration and role restrictions; never bypass mandatory controls. Closure must reconcile commitments and posted material movements through their owning modules. Preserve mandatory RCA and stop/start timestamps where configured.
+- Defects discovered during PM initiate linked corrective or breakdown requests based on actual condition; no automatic uncontrolled task edits. RCA and recurring failures feed reviewed strategy improvements.
+
+### Phase 5 — Controlled reset and activation
+- Inventory legacy tenant-specific programs, tasks, WRs, WOs, calls, maintenance windows, approvals, attachments and downstream references. Produce dry-run counts, exception report, backup/restore rehearsal and explicit tenant authorization. Preserve shared masters, audit and posted records; resolve dependencies first. No production or cross-tenant reset.
+- Use a maintenance write freeze for the coordinated reset of explicitly authorized development tenant data. Confirm all old maintenance-owned data removed or isolated as required by retention law/audit, no orphaned references and no legacy selectable maintenance types. No blind mapping of old records. Activate only the new structure after verified post-reset checks. Retire compatibility code after all runtime consumers migrate.
+- Rollback before destructive reset: feature switch/revert to previous application. After reset: restore authorized tenant snapshot and reconcile integrated transactions before reopening writes. Do not assume code rollback restores deleted data.
+
+### Phase 6 — End-to-end validation and release
+- Mandatory checks: catalogue integrity and all 19 subcategories, mobile card/breadcrumb navigation, task revision permissions and data, tenant isolation, maker-checker and audited test-mode override, direct API rejection of invalid classifications, one WR/WO chain without duplication, PM call and planning gates, material/PO/finance closure integrity, SAF and breakdown/RCA gates, report reconciliation, reset/restore rehearsal.
+- Build/typecheck/unit and integration tests, development deployment and health verification. Pilot three categories on a controlled site; address defects and validate all operational flows. Production promotion and production data handling require separate authorization.
+- Release is complete only when all gates pass and the old classification is absent from every operational selector and runtime creation path. No optional browser acceptance workflow should block delivery; focused automated regression and safety/integrity tests remain mandatory.
