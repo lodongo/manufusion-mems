@@ -738,9 +738,8 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
         [form, setForm] = useState<MntData>({});
     const [assessmentDirty,setAssessmentDirty]=useState(false);
     const focusTask=(data?.wo?.assessmentTasks||[]).find((t:MntData)=>t.id===selected)||data?.wo?.assessmentTasks?.[0];
-    const pmFocus=pmFull&&!data?.pmPlanningBlocker&&!assessing&&!error&&tab==='Execution'&&data?.wo?.source==='preventive_maintenance'&&reviewTab==='details'&&!!focusTask&&(data.wo.pmOccurrences||[]).some((o:MntData)=>(o.taskId||o.id)===focusTask.id);
     useEffect(()=>{if(data?.wo?.source==='preventive_maintenance'&&data.pmPlanningBlocker&&tab==='Execution'&&!focusTask?.id?.startsWith('legacy-')){const e=data.wo.taskExecution?.[focusTask?.id]||{};if(!e.startedAt&&!e.status){setTab('Details');setReviewTab('status');setPmFull(false);}}},[data?.pmPlanningBlocker,tab,focusTask?.id]);
-    useEffect(()=>{if(!pmFocus)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old;};},[pmFocus]);
+
     const leaveAssessment=async()=>{if(assessmentDirty&&!(await appConfirm('There are unsaved assessment changes. Leave without saving them?')))return;setAssessing(false);setAssessmentDirty(false);reload();};
     const screen = useFullScreen(assessing);
     if (loading && !data) return <Spinner />;
@@ -849,7 +848,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
             </div>
         );
     return (
-        <div className="space-y-5 text-ink">
+        <div className="mnt-work-order-scroll space-y-5 text-ink" role="region" aria-label="Work order details" tabIndex={0}>
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <button
@@ -1141,7 +1140,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                         )}
                         {(tab==='Tools'||tab==='Equipment')&&<MntResourceBooking key={task.id+':'+tab} code={code} kind={tab} task={task as any} planning={planning} canPlan={!!can.plan&&!execution.startedAt&&['planning','plan_ready','released','scheduled','in_progress'].includes(wo.status)} onRun={run} onRefresh={reload}/>}
                         {tab === 'Execution' && (
-                            <div className={focused?'fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-page text-ink pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]':'space-y-4'}>
+                            <div className={focused?'mnt-full-screen fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-page text-ink pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]':'space-y-4'}>
                                 {pmOccurrence&&<div className={focused?'sticky top-0 z-10 border-b border-line bg-panel px-4 py-3 shadow-sm':'rounded-xl border border-line bg-panel p-3'}>
                                   <div className="mx-auto flex max-w-3xl items-center gap-3"><Button variant="secondary" aria-label={focused?'Exit full screen':'Open full screen'} onClick={()=>setPmFull(v=>!v)}>{focused?<ArrowLeft size={18}/>:<Maximize2 size={18}/>}</Button><div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wide text-brandsoft">Preventive maintenance · {wo.code}</p><h2 className="truncate font-semibold text-lg">{task.title||task.description}</h2><p className="truncate text-xs text-soft">{wo.unitName} · {wo.assemblyName||wo.assetTag}</p></div><span className={'shrink-0 rounded-full px-2 py-1 text-xs font-semibold '+(execution.status==='in_progress'?'bg-emerald-500/15 text-emerald-600':'bg-brand/10 text-brandsoft')}>{(execution.status||'not_started').replaceAll('_',' ')}</span></div>
                                 </div>}
