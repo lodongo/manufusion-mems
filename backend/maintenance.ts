@@ -1612,6 +1612,7 @@ export const maintenanceRoutes = {
             const routing=await responsibilityData(ctx);
             const rows = (await listDocs(wrCol(ctx.orgId)))
                 .filter((d) => str(d.data.requestedBy) === ctx.uid || canAt(ctx, P.view, pathOf(d), scope))
+                .filter(d=>!str(ctx.body.maintenanceCategoryCode)||str(d.data.maintenanceCategoryCode)===str(ctx.body.maintenanceCategoryCode))
                 .map(d=>resolvedReviewDoc(routing,d))
                 .filter((d) => {
                     const reviewRole=reviewRoleOf(ctx,settings,pathOf(d));
@@ -2301,6 +2302,7 @@ export const maintenanceRoutes = {
             const routing=await responsibilityData(ctx,true);
             const visible = (await listDocs(woCol(ctx.orgId)))
                 .filter((d) => canAt(ctx, P.view, pathOf(d), scope)||outsideExecutionAccess(ctx.workGroupPolicy,d))
+                .filter(d=>!str(ctx.body.maintenanceCategoryCode)||str(d.data.maintenanceCategoryCode)===str(ctx.body.maintenanceCategoryCode))
                 .filter((d) => (groups[view] ? groups[view].includes(str(d.data.status)) : view === 'mine' ? objs(d.data.assignees).some((a) => str(a.uid) === ctx.uid) || str(d.data.plannedBy) === ctx.uid : true))
                 .sort((a, b) => b.id.localeCompare(a.id));
             const rows=[];for(let i=0;i<visible.length;i+=8){const batch=await Promise.all(visible.slice(i,i+8).map(d=>syncWorkOrderState(ctx,d)));rows.push(...batch.filter(d=>view==='assessment'?['WO010','WO020'].includes(str(d.data.workflowCode)):view==='planning'?!['WO010','WO020'].includes(str(d.data.workflowCode)):true).map(d=>({...woOut(d),...responsibilityFor(routing,d.data,'wo')})));}
