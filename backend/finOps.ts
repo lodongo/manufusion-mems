@@ -549,7 +549,7 @@ export interface IssuePostingPreview {
     finance: 'not_live' | 'live' | 'blocked';
     currency: string;
     costCenter: { id: string; code: string; name: string; open: boolean };
-    lines: Array<{ key: string; materialId: string; warehouseId: string; qty: number; unitCost: number; value: number; expenseGlCode: string; expenseGlName: string }>;
+    lines: Array<{ key: string; materialId: string; warehouseId: string; qty: number; unitCost: number; value: number; expenseGlCode: string; expenseGlName: string; valuedQty?:number; valuationShortfall?:number }>;
     total: number;
     problems: string[];
 }
@@ -571,7 +571,7 @@ export async function goodsIssuePostingPreview(ctx: OrgContext, wo: Doc, lines: 
         if (leOf(units, ccId)?.id !== info.le.id) out.problems.push('Stock can only be issued to a cost center of the same legal entity as the warehouse.');
         out.finance = info.state; out.currency = info.currency;
         const m = await materialIn(ctx.orgId, l.materialId, l.warehouseId);
-        let gl = '', name = '', value = 0, unitCost = 0;
+        let gl = '', name = '', value = 0, unitCost = 0, valuedQty:number|undefined, valuationShortfall:number|undefined;
         if (info.state === 'live' && m) {
             if (!maps.has(info.le.id)) { maps.set(info.le.id, await mappingOf(ctx.orgId, info.le.id)); charts.set(info.le.id, await chartOf(ctx.orgId, info.le.id)); }
             const map = maps.get(info.le.id)!, mro = mroFinancialContext(wo.data, l.taskId, m.data);
@@ -579,9 +579,10 @@ export async function goodsIssuePostingPreview(ctx: OrgContext, wo: Doc, lines: 
             try { gl = roleAccount(map, 'MAINT_CONSUMPTION', str(m.data.categoryCode), context); name = charts.get(info.le.id)!.get(gl)?.name ?? ''; } catch (e) { out.problems.push(e instanceof Error ? e.message : 'The expense account is not mapped.'); }
             const v = await stockValOf(ctx.orgId, l.warehouseId, m.id);
             unitCost = round4(v.avg);
+            valuedQty=round4(v.qty);valuationShortfall=Math.max(0,round4(l.qty-v.qty));
             value = v.qty + 1e-9 >= l.qty ? issueValue(v, l.qty) : round2(v.avg * l.qty);
         }
-        out.lines.push({ key: l.key, materialId: l.materialId, warehouseId: l.warehouseId, qty: l.qty, unitCost, value, expenseGlCode: gl, expenseGlName: name });
+        out.lines.push({ key: l.key, materialId: l.materialId, warehouseId: l.warehouseId, qty: l.qty, unitCost, value, expenseGlCode: gl, expenseGlName: name, ...(valuedQty===undefined?{}:{valuedQty,valuationShortfall}) });
     }
     if (out.finance === 'live' && !out.costCenter.open) out.problems.push(`Cost center ${cc.code} is not open for posting.`);
     out.total = round2(out.lines.reduce((n, x) => n + x.value, 0));
@@ -641,7 +642,10 @@ export async function postGoodsIssue(ctx: OrgContext, body: Record<string, unkno
             const { available } = await physicalOf(ctx.orgId, wh, w.materialId);
             const reservation=woId&&taskId?await reservationForIssue(ctx.orgId,woId,taskId,w.materialId,wh,w.qty,''): {reserved:0,writes:[]};
             if (w.qty > available + reservation.reserved + 1e-9) throw new HttpError(409, `${str(m.data.materialNumber)}: only ${available} is available to issue.`);
-            if (map) issueValue(await stockValOf(ctx.orgId, wh, m.id), w.qty);
+            if (map) {
+                const valuation=await stockValOf(ctx.orgId, wh, m.id);
+                if(w.qty>valuation.qty+1e-9)throw new HttpError(409,`${str(m.data.materialNumber)}: ${round4(valuation.qty)} financially valued, ${round4(w.qty)} required in ${units.get(wh)?.code||wh}. Resolve the warehouse stock valuation before issuing. Use opening valuation only for genuine opening stock; reconcile missing later postings with Finance.`);
+            }
             checked.push({ m, qty: w.qty });
         }
         const n = await nextCounter(ctx.orgId, 'issues', 'seq');
