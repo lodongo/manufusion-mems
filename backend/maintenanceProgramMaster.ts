@@ -1,3 +1,4 @@
+import {maintenanceProgramFullRoutes} from './maintenanceProgramFullImport';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {getDoc,listDocs,commitChecked,nowIso,HttpError,str} from './core';
@@ -130,6 +131,7 @@ async function taskDetail(code:string,id:string){
  return {activity:a!.name,task:d?JSON.parse(str(d.data.json)):task,draftRevision:Number(d?.data.revision)||0,bundledVersion:task.version};
 }
 export const maintenanceProgramMasterRoutes={
+ ...maintenanceProgramFullRoutes,
  'POST /api/admin/mnt/program-v2/status':[staff('admin.mnt.program_v2.status','read',async()=>status())],
  'POST /api/admin/mnt/program-v2/seed-subcategory':[staff('admin.mnt.program_v2.seed_subcategory','write',async ctx=>seedSubcategory(validCode(ctx.body.code),ctx.uid))],
  'POST /api/admin/mnt/program-v2/finish':[staff('admin.mnt.program_v2.finish','write',async ctx=>{const r=await finish(ctx.uid);await audit([{category:'maintenance',action:'program_v2.draft_seed',actor:ctx.actor,meta:ctx.meta,target:{label:version()},details:'Verified 19 draft maintenance subcategories; not authorized for execution.'}]);return r;})],

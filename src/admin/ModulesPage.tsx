@@ -11,7 +11,7 @@ import {MntTaskCatalogueAdmin} from '../org/MntTaskCatalogue';
 import {MntToolCatalogueAdmin} from '../org/MntToolCatalogue';
 import SupplierRelationshipAdmin from './SupplierRelationshipAdmin';
 import HaccpMetadataBrowser from './HaccpMetadataBrowser';
-import MaintenanceProgramMetadataBrowser from './MaintenanceProgramMetadataBrowser';
+import MaintenanceProgramFullBrowser from './MaintenanceProgramFullBrowser';
 import SafMetadataBrowser from './SafMetadataBrowser';
 import MfgContainerMetadataBrowser, {type MfgContainerMetadataRow} from './MfgContainerMetadataBrowser';
 import MfgPackagingMetadataBrowser, {type PackagingMetadataRow} from './MfgPackagingMetadataBrowser';
@@ -383,7 +383,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
     return (
         <div className='space-y-3'>
             {module.code==='QLT' && <HaccpMetadataBrowser canWrite={canWrite}/>}
-            {module.code==='MNT' && <MaintenanceProgramMetadataBrowser canWrite={canWrite}/>}
+            {module.code==='MNT' && <MaintenanceProgramFullBrowser canWrite={canWrite}/>}
             {canWrite && (data.defaultsAvailable?.length ?? 0) > 0 && <DefaultLists code={module.code} keys={data.defaultsAvailable ?? []} onDone={reload} />}
             {module.code === 'INV' && (
                 <Card className='border-emerald-500/40'>
