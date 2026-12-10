@@ -321,3 +321,10 @@ Scope: work orders other than PM schedules (breakdown, corrective, requested wor
   - [posting and safety bypass](../tests/independent/maintenance-posting-safety-bypass.test.mjs)
   - test mode scenario: bypassed snapshot, work request risk, bypass in force
   - AP scenarios: verification, refusals, direct split receipt, reversal and re-post
+
+## 26. Task resource limits named and checked in the assessment form — 2026-12-10
+
+- The generic "Invalid task resource quantity or cost." is replaced by messages that name the task, the item (spare, service, job role, subtask, external resource), the field, the allowed range and the value entered.
+- The limits live in one shared module (`src/shared/taskResourceLimits.ts`), used by both the server and the assessment form. The form lists out-of-range values in the Spares, Services and Resources sections, so commit is no longer refused unexpectedly.
+- Catalogue subtask estimates are rounded up to whole quarter hours, with a minimum of 15 minutes (the planning minimum). Steps without an estimate stay at 0 and are flagged for entry.
+- Tests: [task resource limits](../tests/independent/task-resource-limits.test.mjs).
