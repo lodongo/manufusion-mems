@@ -229,7 +229,7 @@ export function ChoicePicker({ title, groups, selected, onToggle, multi = false,
 
 /**
  * Full-screen working mode for phones (raising a request, assessing): the screen covers the app header and footer,
- * asks the browser for full screen where allowed, and keeps the focused field in view above the keyboard.
+ * uses a fixed viewport overlay and keeps the focused field in view above the keyboard.
  */
 export function useFullScreen(active: boolean) {
     const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
@@ -240,14 +240,7 @@ export function useFullScreen(active: boolean) {
         return () => mq.removeEventListener('change', on);
     }, []);
     const full = active && phone;
-    useEffect(() => {
-        if (!full) return;
-        // The fixed overlay has its own scroll area. Do not mutate body overflow:
-        // overlapping assessment/execution lifecycles can restore a stale hidden value.
-        // Native fullscreen is optional; the fixed mobile workspace is already fullscreen.
-        // Avoid asynchronous native fullscreen requests outliving the assessment route.
-        return;
-    }, [full]);
+    // The fixed workspace uses a DOM-scoped CSS scroll lock, never an inline body lock.
     const keepInView = (e: FocusEvent<HTMLElement>) => {
         const t = e.target as HTMLElement;
         if (t.matches('input, textarea, select')) setTimeout(() => t.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
