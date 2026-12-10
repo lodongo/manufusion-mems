@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {getDoc,listDocs,commitChecked,nowIso,HttpError,str} from './core';
 import {staff} from './guards';
@@ -112,7 +114,53 @@ const draftPath=(a:string,t:string)=>ROOT+'/activities/'+uuid(a)+'/drafts/'+uuid
 async function taskDetail(a:string,t:string){
  const o=await original(a,t),d=await getDoc(draftPath(a,t));return {activity:o.a.name,task:d?JSON.parse(str(d.data.json)):o.t,revision:Number(d?.data.revision)||0};
 }
+
+const BUNDLED_PAYLOAD_SHA='d01d098d1455c0ba133dc1a645e806bed1b3a7c6814236c8b869732a2a246712';
+type BundledBatch={id:string;activities:Row[]};
+let bundledCache:{header:Row;batches:BundledBatch[]}|undefined;
+export function loadBundledFullProgram(){
+ if(bundledCache)return bundledCache;
+ const gz=readFileSync(new URL('./maintenanceProgramData/full-v2-exact.json.gz',import.meta.url));
+ if(createHash('sha256').update(gz).digest('hex')!==BUNDLED_PAYLOAD_SHA)throw Error('Bundled maintenance seed checksum mismatch');
+ const packed=JSON.parse(gunzipSync(gz).toString('utf8')) as {root:number;nodes:any[]};
+ const values:any[]=[];
+ for(const node of packed.nodes){
+   if(!Array.isArray(node)){values.push(node);continue;}
+   if(node[0]===0)values.push(node.slice(1).map(i=>values[i]));
+   else if(node[0]===1){const o:Row=Object.create(null);for(let j=1;j<node.length;j+=2)o[values[node[j]]]=values[node[j+1]];values.push(o);}
+   else throw Error('Invalid packed maintenance seed node');
+ }
+ const raw=values[packed.root] as Row;
+ const groups=raw.maintenanceTypes as Row[];
+ const header={...raw,maintenanceTypes:groups.map(g=>({...g,subcategories:g.subcategories.map((s:Row)=>({...s,activities:[]}))}))};
+ if(hash(JSON.stringify(header))!==HEADER)throw Error('Bundled header integrity failure');
+ const batches:BundledBatch[]=[];
+ for(const g of groups)for(const s of g.subcategories){
+   let list:Row[]=[],n=0,i=1;
+   const flush=()=>{if(!list.length)return;const id=s.code+'-'+String(i++).padStart(2,'0');validateFullBatch(id,list);batches.push({id,activities:list});list=[];n=0;};
+   for(const a of s.activities){if(n+a.tasks.length>50)flush();list.push(a);n+=a.tasks.length;}flush();
+ }
+ if(batches.length!==plan.length||new Set(batches.map(b=>b.id)).size!==plan.length)throw Error('Bundled batch coverage failure');
+ const records=batches.flatMap(b=>b.activities.map(a=>[a.id,hash(JSON.stringify(a))])).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+ if(records.length!==941||hash(JSON.stringify(records))!==CONTENT)throw Error('Bundled full catalogue integrity failure');
+ return bundledCache={header,batches};
+}
+export async function ensureMaintenanceProgramFullMaster(actor='SYSTEM_DEVELOPMENT_SEED'){
+ development();
+ const current=await status();if(current.loaded)return current;
+ const bundled=loadBundledFullProgram();
+ const started=await begin(bundled.header,actor),completed=new Set(started.completeBatches);
+ for(const b of bundled.batches){if(!completed.has(b.id))await batch(b.id,b.activities,actor);}
+ return finish(actor);
+}
+async function seedBundledBatch(id:string,actor:string){
+ development();const bundled=loadBundledFullProgram(),b=bundled.batches.find(b=>b.id===id);if(!b)return bad('Unknown bundled batch');
+ if(!await getDoc(ROOT))await begin(bundled.header,actor);
+ return batch(id,b.activities,actor);
+}
+
 export const maintenanceProgramFullRoutes={
+ 'POST /api/admin/mnt/program-v2/full-seed-bundled-batch':[staff('admin.mnt.program_v2.full_seed_bundled_batch','write',async ctx=>seedBundledBatch(str(ctx.body.id),ctx.uid))],
  'POST /api/admin/mnt/program-v2/full-status':[staff('admin.mnt.program_v2.full_status','read',async()=>status())],
  'POST /api/admin/mnt/program-v2/full-begin':[staff('admin.mnt.program_v2.full_begin','write',async ctx=>begin(ctx.body.header as Row,ctx.uid))],
  'POST /api/admin/mnt/program-v2/full-batch':[staff('admin.mnt.program_v2.full_batch','write',async ctx=>batch(str(ctx.body.id),ctx.body.activities,ctx.uid))],

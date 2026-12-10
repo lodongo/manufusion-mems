@@ -2,7 +2,7 @@
 import {ensureToolCatalogue} from '../maintenanceToolCatalogue';
 import {ensureSupplierRelationshipTemplate} from '../supplierRelationshipTemplate';
 import {ensureHaccpMaster} from '../haccpMaster';
-import {ensureMaintenanceProgramMaster} from '../maintenanceProgramMaster';
+import {ensureMaintenanceProgramFullMaster} from '../maintenanceProgramFullImport';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -11,6 +11,9 @@ import { error } from './sdk';
 
 const port = Number(process.env.PORT || 8080);
 const staticRoot = resolve(process.cwd(), 'dist');
+type SeedView={status:'pending'|'verified'|'failed'|'not_applicable';version?:string;counts?:{activities:number;tasks:number;steps:number};batches?:number};
+let fullSeedView:SeedView={status:process.env.MEMS_ENVIRONMENT==='development'?'pending':'not_applicable'};
+let fullSeedPromise:Promise<void>|undefined;
 const maxRequestBytes = 15 * 1024 * 1024;
 const mime: Record<string, string> = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -31,7 +34,14 @@ const server = createServer(async (req, res) => {
         const url = new URL(req.url || '/', 'http://localhost');
         const path = url.pathname;
         // Cloud Run reserves some paths ending in z. Use /health for external verification.
-        if (path === '/health' || path === '/healthz') return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local' });
+        if (path === '/health' || path === '/healthz') {
+            if(url.searchParams.get('maintenanceSeed')==='verify'&&fullSeedPromise&&fullSeedView.status==='pending'){
+                // Read-only deployment verification; hold an active request while startup seeding progresses.
+                let timer:ReturnType<typeof setTimeout>|undefined;
+                await Promise.race([fullSeedPromise,new Promise<void>(r=>{timer=setTimeout(r,15000);})]);if(timer)clearTimeout(timer);
+            }
+            return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local', maintenanceSeed:fullSeedView });
+        }
         if (path.startsWith('/api/')) {
             if (!process.env.MEMS_FIREBASE_PROJECT_ID || !process.env.MEMS_STORAGE_BUCKET) {
                 return sendJson(res, 503, { error: 'Independent environment is not configured.' });
@@ -98,7 +108,10 @@ async function start(){
  server.listen(port, '0.0.0.0', () => {
   console.log('Independent MEMS HTTP service listening on :' + port);
   if(process.env.MEMS_ENVIRONMENT==='development' && process.env.MEMS_FIREBASE_PROJECT_ID && process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026') {
-   void ensureMaintenanceProgramMaster().then(s=>console.log('Maintenance program v2 draft metadata verified: '+(s?.loaded??false))).catch(e=>console.error('Maintenance program v2 draft seed failed; retry from Maintenance metadata.',e));
+   fullSeedPromise=ensureMaintenanceProgramFullMaster().then(s=>{
+    fullSeedView={status:s.loaded?'verified':'failed',version:s.version,counts:s.counts,batches:s.completeBatches.length};
+    console.log('Comprehensive maintenance v2 draft seed: '+JSON.stringify(fullSeedView));
+   }).catch(e=>{fullSeedView={status:'failed'};console.error('Comprehensive maintenance v2 seed failed; resume from Maintenance metadata.',e);});
    void ensureHaccpMaster().then(s=>console.log('HACCP master database verified: '+s.loaded+', '+s.version)).catch(e=>console.error('HACCP master publication failed; retry from Quality metadata.',e));
    void ensureSupplierRelationshipTemplate().then(s=>console.log('SRM template database verified: '+s.questionCount+' questions, '+s.version)).catch(e=>console.error('SRM template publication failed; retry from MEMS Admin.',e));
   }

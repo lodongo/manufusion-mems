@@ -8,6 +8,15 @@ const api='/api/admin/mnt/program-v2/full-',btn='rounded-xl border border-line p
 export default function MaintenanceProgramFullBrowser({canWrite}:{canWrite:boolean}){
  const {data,error,loading,reload}=useLoad(()=>callBackend<Status>(api+'status',{}),[]);
  const [busy,setBusy]=useState(false),[progress,setProgress]=useState(''),[problem,setProblem]=useState(''),[section,setSection]=useState<Row|null>(null),[detail,setDetail]=useState<Row|null>(null),[activity,setActivity]=useState(''),[search,setSearch]=useState(''),[nature,setNature]=useState(''),[edit,setEdit]=useState(false),[json,setJson]=useState('');
+ async function seedBundled(){
+  setBusy(true);setProblem('');setProgress('Loading bundled comprehensive master…');
+  try{
+   const st=await callBackend<Status>(api+'status',{}),completed=new Set(st.completeBatches);
+   for(const p of st.plan){if(completed.has(p.id))continue;setProgress('Seeding '+p.id+' · '+(completed.size+1)+'/30');await callBackend(api+'seed-bundled-batch',{id:p.id});completed.add(p.id);}
+   setProgress('Verifying full catalogue…');const r=await callBackend<Status>(api+'finish',{});if(!r.loaded)throw Error('Seed verification incomplete.');
+   setProgress('Verified: 941 activities, 1,019 tasks and 7,258 steps. Draft only.');
+  }catch(e){setProblem(e instanceof Error?e.message:String(e));setProgress('Import paused; resume the bundled seed.');}finally{setBusy(false);reload();}
+ }
  async function upload(file:File){
   setBusy(true);setProblem('');setProgress('Reading comprehensive master JSON…');
   try{
@@ -33,6 +42,7 @@ export default function MaintenanceProgramFullBrowser({canWrite}:{canWrite:boole
  return <div className="space-y-3"><Card><h2 className="font-semibold text-ink">Universal Maintenance Program V2 — Comprehensive metadata</h2><p className="text-sm text-soft">3 categories · 19 subcategories · 941 activities · 1,019 tasks · 7,258 steps. Development draft only; no operational maintenance data is deleted.</p>
  {loading&&<Spinner/>}{error&&<p role="alert" className="text-red-400">{String(error)}</p>}{problem&&<p role="alert" className="text-red-400">{problem}</p>}{progress&&<p className="text-sm my-2" role="status">{progress}</p>}
  {data&&<><p className="font-semibold my-2">{data.loaded?'Full catalogue verified in database':'Comprehensive draft seed incomplete'} · {data.version}</p><div className="grid grid-cols-2 sm:grid-cols-4 gap-2 my-2">{[['Batches',data.completeBatches.length,30],['Activities',data.counts.activities,941],['Tasks',data.counts.tasks,1019],['Steps',data.counts.steps,7258]].map(([n,v,total])=><div key={n} className="rounded-xl border border-line p-3"><p className="text-xs text-soft">{n}</p><p className="text-xl font-semibold">{v}/{total}</p></div>)}</div>
+ {canWrite&&!data.loaded&&<button className={btn+' my-2'} disabled={busy} onClick={()=>void seedBundled()}>{busy?'Processing…':'Seed / resume bundled comprehensive catalogue'}</button>}
  {canWrite&&!data.loaded&&<label className="block border border-line rounded-xl p-3 my-3"><span className="font-medium">Select comprehensive master JSON to seed / resume</span><p className="text-xs text-soft">MEMS_Universal_Maintenance_Program_v2.json. Do not select the ZIP. The original file is validated in 30 resumable batches.</p><input type="file" accept=".json,application/json" disabled={busy} className="block w-full mt-2 text-sm" onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void upload(f);}}/></label>}
  <div className="grid gap-2 sm:grid-cols-2">{data.subcategories.map(s=>{const ps=data.plan.filter(p=>p.code===s.code),count=ps.reduce((n,p)=>n+p.tasks,0);return <button key={s.code} disabled={busy||!data.loaded} className={btn+' text-left'} onClick={()=>void run('section',{code:s.code})}><span className="text-xs" style={{color:s.color}}>{s.code}</span><p className="font-semibold">{s.name}</p><p className="text-xs text-soft">{count} tasks · {ps.filter(p=>data.completeBatches.includes(p.id)).length}/{ps.length} batches</p></button>;})}</div></>}
  </Card>
