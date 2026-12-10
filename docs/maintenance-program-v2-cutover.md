@@ -1,0 +1,23 @@
+# Maintenance program v2 — development-only cutover contract
+
+All five owner decisions: complete reset (B), subcategory-configurable workflows (D), comprehensive hybrid knowledge base (D), intelligent adoption and inheritance (D), closed-loop maintenance management (D).
+
+This draft is an additive foundation on a feature branch, NOT a completed cutover or live work authorization. The seed deliberately contains three representative tasks only; the other subcategory arrays are empty and block full release. Candidate safety mappings are incomplete pending competent site review. No database data is deleted by this commit.
+
+## Target and cutover gates
+
+1. Replace maintenance classification with MT01 Breakdown, MT02 Preventive, MT03 Corrective and the nineteen explicit subcategories. No visible extended activity codes; independent internal activity and task IDs. Repeated activity names in different subcategories are legitimate. Break-in, shutdown and emergency response are execution attributes, not categories. Remove legacy type options and compatibility logic at cutover; never remap or silently retain legacy records.
+2. Work requests require category MT01 or MT03 and a matching subcategory at creation, including cross-module and automated requests. Persist on request, order, approval, task, reports, and all derived transactions; reject MT02 requests at server boundary. PM originates only from preventive program. Build dedicated category dashboards and scoped requests/orders; use shared order infrastructure. Reconfigure approvals, cycle, breakdown timestamp/RCA and analytics dependencies; audit every MAI maintenance-type use (unrelated trigger namespaces are distinct).
+3. Expand draft JSON across all 19 subcategories with detailed task variants, resource and competency codes, step durations, applicability, measurement and acceptance criteria, references and follow-up. Enforce versioned publication and schema validation; candidate hazards and controls reference canonical SAF codes and do not constitute risk approval. No execution until actual site risk, mandatory controls, energy isolation and equipment-specific limits validated. Preserve existing SAF library, adoption, risk matrix, LOTO and Short Intervention.
+4. Implement per-subcategory workflow configuration and mandatory safety gates. Expedited breakdown workflow, planned corrective workflow, adopted-task preventive workflow. Work groups, rota, assets, shared access/approval/audit infrastructure retained.
+5. Intelligent adoption by organization, equipment class, assembly/subassembly, component, OEM/model, operating environment and criticality; controlled mass inheritance and equipment-specific overrides, no planner duration overrides. Closed-loop feedback, defect/RCA links, trend and strategy review, competency and resource forecasts; no automatic edits to approved safety controls or instructions.
+6. Development-only reset, scoped to explicit authorized tenant with active test mode, deletion audit and dry-run dependency inventory. Existing maintenanceTestDeletion, maintenancePmScheduleDeletion and maintenanceCleanupPlatform provide guarded paths but are not a full reset. Enumerate all maintenance-owned configuration/transaction collections, nested records, pending workflows and global catalogue releases; preview counts and blockers. Resolve or reverse shared procurement, inventory, finance and posted movement dependencies through owning modules before deletion; never delete shared masters or posted entries directly. Do not run unattended migration, production reset or cross-tenant deletion. Retain supporting work groups/rota/Safety/assets/skills/tools, audit and shared records. Verify empty legacy program and no dangling dependencies before activation. No legacy compatibility retained after successful cutover.
+7. Gate activation on complete catalogue coverage, validated references, all runtime consumers updated, integration tests, dependency-safe reset and verified deployment. Existing application remains unchanged until coordinated cutover.
+
+## Current deliverables
+- Canonical classification and pure request-origin validation.
+- Draft nested JSON of all categories/subcategories, default workflow choices, three chain tasks with contextual instructions and SAF references.
+- Validation of classification, IDs, step timing, hazard/mitigation membership and non-authorization.
+- Focused unit tests. Run `node --import tsx --test backend/maintenanceProgramV2.test.ts`.
+
+No production change or reset is authorized by this document. The actual development tenant and dependency snapshot must be verified before execution.

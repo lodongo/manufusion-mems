@@ -1,0 +1,1024 @@
+[
+  [
+    "Motor bearing grease renewal",
+    "Lubrication",
+    "Mechanical",
+    "RO",
+    "Motor OEM lubrication plate; bearing grease compatibility and regreasing quantity",
+    "isolation",
+    "02.01,02.06",
+    [
+      [
+        4,
+        "Confirm bearing type, specified grease, quantity and relief method; exclude sealed bearings.",
+        "Lubricant and quantity approved"
+      ],
+      [
+        5,
+        "Clean nipple and relief area; check fitting integrity without introducing dirt.",
+        "Clean fitting"
+      ],
+      [
+        6,
+        "Apply measured grease using approved isolated procedure; do not overfill.",
+        "Grease quantity and batch"
+      ],
+      [
+        4,
+        "Restore relief arrangement and guard; record abnormal discharge or leaks.",
+        "Restoration confirmed"
+      ]
+    ]
+  ],
+  [
+    "Pillow block bearing condition check",
+    "Inspection",
+    "Mechanical",
+    "R",
+    "Housing OEM seal, mounting and temperature criteria",
+    "condition",
+    "01.02,02.01,02.02,02.03,03.01",
+    [
+      [
+        4,
+        "Inspect accessible housing, fasteners, seal damage and grease leakage externally.",
+        "Housing condition"
+      ],
+      [
+        5,
+        "Measure temperature at approved external point at comparable load.",
+        "Temperature and load"
+      ],
+      [
+        5,
+        "Check vibration at approved guarded point or refer to technician.",
+        "Vibration result"
+      ],
+      [
+        3,
+        "Tag abnormal heat, movement or leakage and record exact location.",
+        "Defect evidence"
+      ]
+    ]
+  ],
+  [
+    "Gearbox oil replacement",
+    "Fluid servicing",
+    "Mechanical",
+    "ROT",
+    "Gearbox OEM oil viscosity, capacity, drain/fill and level method",
+    "isolation",
+    "02.01,02.06,03.01",
+    [
+      [
+        5,
+        "Verify lubricant viscosity, compatibility, capacity and level method.",
+        "Correct oil"
+      ],
+      [
+        10,
+        "Isolate, cool, drain to containment and collect sample if required.",
+        "Old oil contained"
+      ],
+      [
+        8,
+        "Inspect magnetic plug and breather; record wear debris.",
+        "Debris and breather condition"
+      ],
+      [
+        10,
+        "Refill with clean dedicated dispenser to OEM specified level.",
+        "Oil volume"
+      ],
+      [
+        5,
+        "Check plugs and seals for leaks after authorized release.",
+        "Leak status"
+      ]
+    ]
+  ],
+  [
+    "Gearbox oil level and breather inspection",
+    "Inspection",
+    "Mechanical",
+    "ROT",
+    "Gearbox OEM level state and breather instructions",
+    "condition",
+    "02.01,02.02,02.03,02.08,03.01",
+    [
+      [
+        3,
+        "Read sight glass in specified equipment state; note foaming or discoloration.",
+        "Level and oil appearance"
+      ],
+      [
+        4,
+        "Inspect breather externally for dirt, damage and blocked vent.",
+        "Breather condition"
+      ],
+      [
+        3,
+        "Inspect housing and shaft seal for leakage.",
+        "Leak location"
+      ],
+      [
+        3,
+        "Compare against approved condition criteria and tag findings.",
+        "Disposition"
+      ]
+    ]
+  ],
+  [
+    "V-belt tension and alignment verification",
+    "Inspection",
+    "Mechanical",
+    "R",
+    "Belt OEM tension chart, span-force/frequency method and pulley tolerances",
+    "condition",
+    "02.01,02.03,03.01,03.07",
+    [
+      [
+        5,
+        "Confirm belt profile and approved measurement method.",
+        "Measurement method"
+      ],
+      [
+        5,
+        "Inspect isolated belt ribs and edges for cracks/glazing, and pulley grooves for wear.",
+        "Condition findings"
+      ],
+      [
+        6,
+        "Measure belt tension at specified span and pulley alignment with approved tool.",
+        "Tension and offset"
+      ],
+      [
+        4,
+        "Compare readings to approved criteria; propose replacement or adjustment.",
+        "Pass/fail and action"
+      ]
+    ]
+  ],
+  [
+    "Matched V-belt set replacement",
+    "Replacement",
+    "Mechanical",
+    "R",
+    "Belt OEM matched set replacement and tensioning instructions",
+    "isolation",
+    "01.01,01.02,02.06,03.01,03.07,03.08",
+    [
+      [
+        5,
+        "Verify profile, matched set and pulley suitability.",
+        "Correct set"
+      ],
+      [
+        8,
+        "Isolate drive; relieve tension by approved method and remove belts without levering against pulleys.",
+        "Safe removal"
+      ],
+      [
+        8,
+        "Fit matched set; align pulleys and set specified tension using approved instrument.",
+        "Tension and alignment"
+      ],
+      [
+        5,
+        "Restore guarding; verify operation and specify OEM run-in recheck.",
+        "Functional result"
+      ]
+    ]
+  ],
+  [
+    "Coupled shaft alignment verification",
+    "Alignment",
+    "Mechanical",
+    "R",
+    "Coupling OEM offset/angular tolerances and thermal growth target",
+    "condition",
+    "02.01,02.03,02.06,03.07,03.08",
+    [
+      [
+        5,
+        "Confirm coupling design and approved target.",
+        "Alignment target"
+      ],
+      [
+        10,
+        "Inspect isolated coupling and base; mount approved alignment instrument.",
+        "Setup and soft-foot check"
+      ],
+      [
+        12,
+        "Measure horizontal/vertical offset and angular values using approved positioning method.",
+        "As-found readings"
+      ],
+      [
+        5,
+        "Compare against tolerance; record required adjustment without unauthorized shimming.",
+        "Alignment report"
+      ]
+    ]
+  ],
+  [
+    "Centrifugal pump mechanical seal renewal",
+    "Replacement",
+    "Mechanical",
+    "RQL",
+    "Pump and seal OEM setting dimensions, materials and flush plan",
+    "isolation",
+    "01.01,01.02,02.03,02.06,03.01,03.02,03.08",
+    [
+      [
+        8,
+        "Verify seal model, wetted materials, flush plan and fluid compatibility.",
+        "Correct seal kit"
+      ],
+      [
+        12,
+        "Isolate, drain and verify safe pressure/temperature; arrange approved support.",
+        "Safe access"
+      ],
+      [
+        20,
+        "Remove seal per OEM method; inspect shaft sleeve and sealing surfaces.",
+        "Secondary damage findings"
+      ],
+      [
+        20,
+        "Install clean approved seal using specified setting and restore flush connections.",
+        "Seal setting"
+      ],
+      [
+        10,
+        "Restore guarding; prime/vent and verify leaks and performance under approved procedure.",
+        "Leak and performance result"
+      ]
+    ]
+  ],
+  [
+    "Centrifugal pump duty point assessment",
+    "Performance monitoring",
+    "Mechanical",
+    "RQ",
+    "Pump OEM curve for actual speed and impeller plus site flow/head test plan",
+    "condition",
+    "01.02,02.03,02.07,03.07",
+    [
+      [
+        5,
+        "Confirm pump speed, impeller and fluid properties against reference curve.",
+        "Reference curve"
+      ],
+      [
+        8,
+        "Capture suction/discharge pressure, flow and load using approved instrumentation.",
+        "Operating readings"
+      ],
+      [
+        6,
+        "Calculate differential head with approved density and elevation correction.",
+        "Calculated duty point"
+      ],
+      [
+        6,
+        "Compare curve and baseline; evaluate cavitation or recirculation without exceeding ratings.",
+        "Performance assessment"
+      ]
+    ]
+  ],
+  [
+    "Pump cavitation diagnosis",
+    "Fault diagnosis",
+    "Mechanical",
+    "RQ",
+    "Pump OEM NPSH data and system hydraulic design",
+    "condition",
+    "01.02,01.03,03.01,03.03,03.07",
+    [
+      [
+        5,
+        "Record occurrence of noise/vibration, suction level and temperature.",
+        "Operating context"
+      ],
+      [
+        8,
+        "Read suction/discharge pressure and flow at approved stable operating point.",
+        "Pressure/flow readings"
+      ],
+      [
+        8,
+        "Review strainer differential pressure, suction restrictions, air ingress and valve position.",
+        "Candidate causes"
+      ],
+      [
+        6,
+        "Refer NPSH assessment and supported correction for engineering approval.",
+        "Cause evidence and proposal"
+      ]
+    ]
+  ],
+  [
+    "Pump suction strainer servicing",
+    "Cleaning",
+    "Mechanical",
+    "QO",
+    "Strainer OEM mesh, opening method and differential pressure limit",
+    "isolation",
+    "02.01,02.03,03.01,03.07",
+    [
+      [
+        5,
+        "Record differential pressure and verify element specification.",
+        "Baseline"
+      ],
+      [
+        10,
+        "Isolate both sides, drain and verify safe pressure before opening.",
+        "Pressure verification"
+      ],
+      [
+        10,
+        "Clean basket by compatible method; inspect mesh damage.",
+        "Basket condition"
+      ],
+      [
+        8,
+        "Refit gasket/basket; approved filling, venting and leak check.",
+        "Pressure drop and leakage"
+      ]
+    ]
+  ],
+  [
+    "Motor winding insulation assessment",
+    "Electrical testing",
+    "Electrical",
+    "EB",
+    "Motor OEM insulation test voltage, temperature correction and discharge instructions",
+    "electrical",
+    "01.01,01.03,02.03,02.06,03.01,03.08",
+    [
+      [
+        8,
+        "Confirm winding rating, connected electronics and qualified approved test plan.",
+        "Test boundary"
+      ],
+      [
+        8,
+        "Qualified person isolates all sources, verifies absence of voltage and protects sensitive devices.",
+        "Electrical safe state"
+      ],
+      [
+        10,
+        "Measure insulation using approved test method and record winding temperature/time.",
+        "As-found resistance"
+      ],
+      [
+        8,
+        "Discharge per approved test procedure and verify safe state before reconnection.",
+        "Discharge verified"
+      ],
+      [
+        5,
+        "Compare with motor-specific approved limit and trend.",
+        "Assessment result"
+      ]
+    ]
+  ],
+  [
+    "Motor terminal connection inspection",
+    "Electrical inspection",
+    "Electrical",
+    "E",
+    "Motor OEM connection diagram, terminal torque and enclosure rating",
+    "electrical",
+    "02.01,02.06,03.01",
+    [
+      [
+        5,
+        "Confirm motor wiring and terminal torque specification.",
+        "Correct diagram"
+      ],
+      [
+        8,
+        "Qualified person isolates and verifies absence of voltage before enclosure opening.",
+        "Safe access"
+      ],
+      [
+        8,
+        "Inspect discoloration, lug damage, insulation and gland; verify torque only by approved method.",
+        "Terminal findings"
+      ],
+      [
+        5,
+        "Restore enclosure and earth; complete required electrical checks.",
+        "Enclosure and bonding"
+      ]
+    ]
+  ],
+  [
+    "Motor current imbalance assessment",
+    "Condition monitoring",
+    "Electrical",
+    "E",
+    "Motor nameplate, drive OEM current limits and existing metering",
+    "condition",
+    "01.02,01.03,02.03,02.04,03.07",
+    [
+      [
+        4,
+        "Confirm rated current, speed, load and meter scaling.",
+        "Reference"
+      ],
+      [
+        6,
+        "Collect existing guarded phase readings at comparable stable load; no exposed live probing.",
+        "Phase currents"
+      ],
+      [
+        5,
+        "Calculate imbalance by approved method and compare with baseline.",
+        "Imbalance trend"
+      ],
+      [
+        4,
+        "Escalate persistent deviations for qualified diagnosis.",
+        "Action proposal"
+      ]
+    ]
+  ],
+  [
+    "Electric motor replacement",
+    "Replacement",
+    "Electrical",
+    "ERL",
+    "Motor OEM rating, mount, connection, alignment and commissioning instructions",
+    "electrical",
+    "01.01,01.02,02.06,03.01,03.02,03.08",
+    [
+      [
+        8,
+        "Verify rating, speed, frame, shaft and enclosure compatibility.",
+        "Replacement approved"
+      ],
+      [
+        15,
+        "Isolate electrical/mechanical sources; secure load and arrange rated lifting.",
+        "Safe removal"
+      ],
+      [
+        25,
+        "Remove and mount motor by approved lifting procedure; align coupled load.",
+        "Mounting and alignment"
+      ],
+      [
+        15,
+        "Qualified personnel verify wiring, protection settings and required tests.",
+        "Electrical test record"
+      ],
+      [
+        10,
+        "Restore guards; authorized rotation/load check.",
+        "Functional evidence"
+      ]
+    ]
+  ],
+  [
+    "VFD fault history diagnosis",
+    "Fault diagnosis",
+    "Automation",
+    "EB",
+    "Drive OEM fault manual, parameter baseline and recovery method",
+    "electrical",
+    "01.01,01.02,01.03,03.01,03.03",
+    [
+      [
+        5,
+        "Capture fault code, time, load and preceding events before reset.",
+        "Alarm snapshot"
+      ],
+      [
+        8,
+        "Read diagnostic records through authorized interface; compare parameter baseline.",
+        "Parameter differences"
+      ],
+      [
+        8,
+        "Review documented supply, motor, cooling and feedback conditions.",
+        "Probable fault evidence"
+      ],
+      [
+        5,
+        "Escalate hardware/safety faults; authorize recovery only after cause and safe state assessment.",
+        "Recovery decision"
+      ]
+    ]
+  ],
+  [
+    "Drive cooling filter and fan service",
+    "Servicing",
+    "Electrical",
+    "EB",
+    "Drive OEM cooling parts and stored charge verification procedure",
+    "electrical",
+    "02.01,02.03,02.06,03.01,03.07",
+    [
+      [
+        5,
+        "Confirm filter/fan part and service method.",
+        "Parts"
+      ],
+      [
+        8,
+        "Isolate supply and verify stored electrical energy before access.",
+        "Safe state"
+      ],
+      [
+        8,
+        "Clean/renew approved filter; inspect fan obstruction and connectors.",
+        "Airflow condition"
+      ],
+      [
+        5,
+        "Restore covers; read temperature and fan status from approved interface.",
+        "As-left status"
+      ]
+    ]
+  ],
+  [
+    "PLC/HMI backup and checksum verification",
+    "Backup",
+    "Automation",
+    "U",
+    "Controller OEM backup, version and offline validation instructions",
+    "electrical",
+    "02.01,02.08,03.02,03.04",
+    [
+      [
+        5,
+        "Identify exact controller, firmware and authorized scope.",
+        "Device/version"
+      ],
+      [
+        10,
+        "Read backup via authorized engineering interface without modifying running logic.",
+        "Backup file"
+      ],
+      [
+        8,
+        "Verify checksum, completeness and compatibility offline.",
+        "Integrity evidence"
+      ],
+      [
+        5,
+        "Store approved backup with version, date and restore reference.",
+        "Controlled backup"
+      ]
+    ]
+  ],
+  [
+    "Industrial network intermittent fault investigation",
+    "Fault diagnosis",
+    "Automation",
+    "U",
+    "Switch/device OEM diagnostic counters and approved topology",
+    "condition",
+    "01.02,01.03,03.01,03.03,03.07",
+    [
+      [
+        5,
+        "Collect alarm times and affected nodes/topology.",
+        "Node list"
+      ],
+      [
+        8,
+        "Read port error counters, link events and status using authorized access.",
+        "Diagnostic data"
+      ],
+      [
+        8,
+        "Correlate errors with power events, routing and affected sequence.",
+        "Fault correlation"
+      ],
+      [
+        6,
+        "Propose approved cable/port/device correction and verification plan.",
+        "Corrective scope"
+      ]
+    ]
+  ],
+  [
+    "Photoelectric sensor lens and mounting check",
+    "Inspection",
+    "Instrumentation",
+    "C",
+    "Sensor OEM detection range, target and cleaning compatibility",
+    "condition",
+    "01.02,01.03,02.01,02.02,03.01,03.06",
+    [
+      [
+        3,
+        "Confirm tag, target and safe observation position.",
+        "Sensor identity"
+      ],
+      [
+        4,
+        "Inspect lens residue and bracket damage externally.",
+        "As-found condition"
+      ],
+      [
+        4,
+        "Review status against approved target/no-target conditions.",
+        "Signal result"
+      ],
+      [
+        4,
+        "Only if authorized, isolate exposure and clean using compatible method; verify response.",
+        "Clean lens and response"
+      ]
+    ]
+  ],
+  [
+    "Photoelectric sensor replacement and teach verification",
+    "Replacement",
+    "Instrumentation",
+    "CE",
+    "Sensor OEM supply, output, target and teach method",
+    "electrical",
+    "01.01,01.02,01.03,03.01,03.06",
+    [
+      [
+        5,
+        "Verify model, connector, output and range.",
+        "Compatibility"
+      ],
+      [
+        8,
+        "Isolate relevant electrical and mechanical energy.",
+        "Safe access"
+      ],
+      [
+        8,
+        "Fit replacement at approved datum and configure authorized teach settings.",
+        "Position and settings"
+      ],
+      [
+        6,
+        "Verify signal against representative target/no-target cases from guarded position.",
+        "Detection evidence"
+      ]
+    ]
+  ],
+  [
+    "Encoder feedback diagnostic check",
+    "Fault diagnosis",
+    "Automation",
+    "RE",
+    "Encoder OEM resolution, signal type and controller scaling",
+    "electrical",
+    "01.01,01.03,02.03,03.01,03.07",
+    [
+      [
+        5,
+        "Identify encoder, resolution and alarm context.",
+        "Reference"
+      ],
+      [
+        8,
+        "Inspect connectors, routing and mount while isolated if access needed.",
+        "Cable and mount condition"
+      ],
+      [
+        8,
+        "Review approved interface feedback position/speed and error counts.",
+        "Feedback readings"
+      ],
+      [
+        5,
+        "Compare command vs feedback and refer mismatch for approved alignment or replacement.",
+        "Disposition"
+      ]
+    ]
+  ],
+  [
+    "Pneumatic cylinder leakage and response check",
+    "Inspection",
+    "Mechanical",
+    "PC",
+    "Cylinder OEM leak criteria, pressure and stroke response",
+    "condition",
+    "01.02,01.03,02.01,02.02,02.03,03.01,03.07",
+    [
+      [
+        4,
+        "Confirm cylinder rating and motion boundary.",
+        "Cylinder identity"
+      ],
+      [
+        5,
+        "Observe stroke response from outside guarding.",
+        "Response"
+      ],
+      [
+        5,
+        "Use approved external leak detection; do not contact pressurized leakage.",
+        "Leak location"
+      ],
+      [
+        4,
+        "Compare supply and stroke against baseline; isolate before intervention.",
+        "Defect record"
+      ]
+    ]
+  ],
+  [
+    "Pneumatic FRL filter renewal",
+    "Servicing",
+    "Mechanical",
+    "P",
+    "FRL OEM bowl, element rating and drain procedure",
+    "isolation",
+    "02.01,02.03,02.06,03.01",
+    [
+      [
+        4,
+        "Verify element and bowl compatibility.",
+        "Parts"
+      ],
+      [
+        8,
+        "Isolate air, secure actuators and verify depressurization before opening.",
+        "Zero pressure"
+      ],
+      [
+        8,
+        "Replace filter and inspect bowl/seal using compatible cleaning method.",
+        "Filter condition"
+      ],
+      [
+        5,
+        "Restore assembly and pressure under approved procedure; verify leakage.",
+        "As-left result"
+      ]
+    ]
+  ],
+  [
+    "Pneumatic solenoid valve replacement",
+    "Replacement",
+    "Mechanical",
+    "PCE",
+    "Valve OEM port arrangement, coil voltage and fail position",
+    "isolation",
+    "01.01,01.02,01.03,03.01,03.02",
+    [
+      [
+        5,
+        "Confirm port, coil, flow and fail-state compatibility.",
+        "Valve approved"
+      ],
+      [
+        8,
+        "Isolate electrical and pneumatic sources; secure actuators.",
+        "Energy verification"
+      ],
+      [
+        10,
+        "Label lines and connectors; fit approved valve.",
+        "Connection verification"
+      ],
+      [
+        6,
+        "Restore supply by approved procedure and test guarded command/feedback.",
+        "Stroke and fail position"
+      ]
+    ]
+  ],
+  [
+    "Hydraulic hose renewal",
+    "Replacement",
+    "Mechanical",
+    "YO",
+    "Hose assembly OEM pressure rating, routing, fluid and bend radius",
+    "isolation",
+    "01.01,01.02,02.03,02.06,03.01,03.02",
+    [
+      [
+        5,
+        "Verify assembly rating, fittings and compatible fluid.",
+        "Correct hose"
+      ],
+      [
+        10,
+        "Isolate, depressurize and mechanically support raised loads.",
+        "Pressure and load verification"
+      ],
+      [
+        12,
+        "Contain fluid, remove approved assembly and protect open ports.",
+        "Clean ports"
+      ],
+      [
+        12,
+        "Fit without twist; verify routing, supports and clearance.",
+        "Routing check"
+      ],
+      [
+        8,
+        "Perform authorized leak check from safe position; never probe with hands.",
+        "Leak and level result"
+      ]
+    ]
+  ],
+  [
+    "Hydraulic oil particle contamination sampling",
+    "Sampling",
+    "Mechanical",
+    "YO",
+    "Hydraulic OEM sampling point and required cleanliness target",
+    "oil,condition",
+    "02.03,02.04,02.06,03.03",
+    [
+      [
+        5,
+        "Confirm sample point, operating state and clean container.",
+        "Sample method"
+      ],
+      [
+        8,
+        "Competent person obtains sample through approved safe sampling arrangement.",
+        "Sample ID and condition"
+      ],
+      [
+        5,
+        "Label and dispatch with fluid grade, hours and top-up history.",
+        "Chain of custody"
+      ],
+      [
+        8,
+        "Compare lab particle code and findings to asset target; recommend filtration or investigation.",
+        "Trend and action"
+      ]
+    ]
+  ],
+  [
+    "Hydraulic cylinder seal overhaul",
+    "Overhaul",
+    "Mechanical",
+    "YCL",
+    "Cylinder OEM disassembly, seal kit and bore/rod tolerances",
+    "isolation",
+    "01.02,02.06,03.01,03.08",
+    [
+      [
+        10,
+        "Confirm cylinder design, seal kit and rated support.",
+        "Parts and lift plan"
+      ],
+      [
+        15,
+        "Isolate, depressurize and support load before cylinder removal.",
+        "Safe removal"
+      ],
+      [
+        25,
+        "Competent workshop opens per OEM and inspects rod, bore and glands.",
+        "Wear dimensions"
+      ],
+      [
+        25,
+        "Renew seals and assemble with approved clean lubricant.",
+        "Assembly inspection"
+      ],
+      [
+        15,
+        "Perform approved guarded acceptance test within ratings.",
+        "Leak and stroke result"
+      ]
+    ]
+  ],
+  [
+    "Compressor inlet filter renewal",
+    "Replacement",
+    "Mechanical",
+    "P",
+    "Compressor OEM inlet restriction limit and filter part",
+    "isolation",
+    "02.01,02.03,02.06,03.07",
+    [
+      [
+        4,
+        "Record restriction and confirm part.",
+        "Baseline"
+      ],
+      [
+        8,
+        "Isolate compressor and verify safe pressure/temperature and restart prevention.",
+        "Safe access"
+      ],
+      [
+        8,
+        "Replace element without introducing debris; inspect housing seal.",
+        "Filter fit"
+      ],
+      [
+        5,
+        "Restore covers; verify restriction after authorized restart.",
+        "As-left restriction"
+      ]
+    ]
+  ],
+  [
+    "Compressed-air leakage survey",
+    "Inspection",
+    "Mechanical",
+    "P",
+    "Site survey map and approved ultrasonic instrument procedure",
+    "condition",
+    "02.02,02.03,03.01,03.07",
+    [
+      [
+        4,
+        "Confirm boundary and safe routes.",
+        "Survey scope"
+      ],
+      [
+        12,
+        "Survey fittings and hoses from safe positions with approved detector.",
+        "Leak tags and readings"
+      ],
+      [
+        5,
+        "Classify estimated loss and consequence under approved method.",
+        "Prioritized register"
+      ],
+      [
+        4,
+        "Generate repair request; never tighten or disconnect live fittings.",
+        "Linked defects"
+      ]
+    ]
+  ],
+  [
+    "Steam trap condition survey",
+    "Condition monitoring",
+    "Mechanical",
+    "QT",
+    "Trap OEM type-specific temperature/acoustic test method",
+    "condition",
+    "02.03,02.04,03.01,03.07",
+    [
+      [
+        5,
+        "Identify trap type, pressure and service.",
+        "Trap reference"
+      ],
+      [
+        8,
+        "Use approved non-contact temperature and ultrasound method from safe location.",
+        "Thermal/acoustic data"
+      ],
+      [
+        6,
+        "Interpret pattern versus trap type and load; avoid diagnosis from temperature alone.",
+        "Suspected condition"
+      ],
+      [
+        4,
+        "Tag suspect trap and propose isolated intervention.",
+        "Follow-up"
+      ]
+    ]
+  ],
+  [
+    "Heat exchanger fouling assessment",
+    "Performance monitoring",
+    "Mechanical",
+    "QT",
+    "Exchanger OEM duty curve and pressure drop limits",
+    "condition",
+    "01.02,02.03,02.04,03.07",
+    [
+      [
+        5,
+        "Confirm fluid, load and instrument availability.",
+        "Baseline"
+      ],
+      [
+        8,
+        "Capture inlet/outlet temperature, flow and differential pressure.",
+        "Duty data"
+      ],
+      [
+        8,
+        "Compare at comparable load; evaluate fouling or flow imbalance.",
+        "Deviation"
+      ],
+      [
+        5,
+        "Recommend approved cleaning/inspection scope.",
+        "Proposal"
+      ]
+    ]
+  ]
+]
