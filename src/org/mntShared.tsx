@@ -229,7 +229,7 @@ export function ChoicePicker({ title, groups, selected, onToggle, multi = false,
 
 /**
  * Full-screen working mode for phones (raising a request, assessing): the screen covers the app header and footer,
- * asks the browser for full screen where allowed, and keeps the focused field in view above the keyboard.
+ * uses a fixed viewport overlay and keeps the focused field in view above the keyboard.
  */
 export function useFullScreen(active: boolean) {
     const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
@@ -240,21 +240,7 @@ export function useFullScreen(active: boolean) {
         return () => mq.removeEventListener('change', on);
     }, []);
     const full = active && phone;
-    useEffect(() => {
-        if (!full) return;
-        let entered = false;
-        const el = document.documentElement;
-        if (!document.fullscreenElement && el.requestFullscreen)
-            el.requestFullscreen({ navigationUI: 'hide' })
-                .then(() => (entered = true))
-                .catch(() => undefined);
-        const overflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.body.style.overflow = overflow;
-            if (entered && document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
-        };
-    }, [full]);
+    // The fixed workspace uses a DOM-scoped CSS scroll lock, never an inline body lock.
     const keepInView = (e: FocusEvent<HTMLElement>) => {
         const t = e.target as HTMLElement;
         if (t.matches('input, textarea, select')) setTimeout(() => t.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
@@ -262,7 +248,7 @@ export function useFullScreen(active: boolean) {
     return {
         full,
         className: full
-            ? 'fixed inset-0 z-[80] flex flex-col bg-page px-3 pb-[env(safe-area-inset-bottom)] pt-[max(env(safe-area-inset-top),0.5rem)]'
+            ? 'mnt-full-screen fixed inset-0 z-[80] flex flex-col bg-page px-3 pb-[env(safe-area-inset-bottom)] pt-[max(env(safe-area-inset-top),0.5rem)]'
             : 'flex h-[calc(100dvh-7rem)] flex-col',
         keepInView,
     };
