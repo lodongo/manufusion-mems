@@ -1,3 +1,4 @@
+import {requestClassification,requestEngineType} from '../src/shared/maintenanceProgramClassification';
 import {closureThreshold} from './maintenanceClosureFeedback';
 import {equipmentTaskSafetySnapshot} from './safEquipment';
 import { relaxSafety, safetyBypassActive } from './maintenanceSafetyBypass';
@@ -425,6 +426,10 @@ function wrOut(doc: Doc) {
         impactLabels: objs(d.impacts).map((i) => str(i.label)),
         photoCount: objs(d.photos).length,
         priorityLabel: str(d.priorityLabel),
+        maintenanceCategoryCode: str(d.maintenanceCategoryCode),
+        maintenanceCategoryLabel: str(d.maintenanceCategoryLabel),
+        maintenanceSubcategoryCode: str(d.maintenanceSubcategoryCode),
+        maintenanceSubcategoryLabel: str(d.maintenanceSubcategoryLabel),
         maintenanceTypeLabel: str(d.maintenanceTypeLabel),
         requestedBy: str(d.requestedBy),
         requestedByName: str(d.requestedByName),
@@ -685,6 +690,10 @@ function woOut(doc: Doc) {
         criticalityLabel: str(d.criticalityLabel),
         criticalityColor: str(d.criticalityColor),
         priorityLabel: str(d.priorityLabel),
+        maintenanceCategoryCode: str(d.maintenanceCategoryCode),
+        maintenanceCategoryLabel: str(d.maintenanceCategoryLabel),
+        maintenanceSubcategoryCode: str(d.maintenanceSubcategoryCode),
+        maintenanceSubcategoryLabel: str(d.maintenanceSubcategoryLabel),
         maintenanceTypeLabel: str(d.maintenanceTypeLabel),
         workTypeLabel: str(d.workTypeLabel),
         disciplineLabel: str(d.disciplineLabel),
@@ -791,7 +800,7 @@ async function closeRequestWithOrder(ctx:OrgContext,request:Doc,closure:Obj,patc
  if(!Number.isInteger(minutes)||minutes<=0||closure.noSparesOrServices!==true||!str(closure.dateClosed)||!str(closure.closedBy))
   throw new HttpError(409,'Record the actual completion date, duration, executor and no-spares/no-services declaration.');
  const now=nowIso(),{code,sub}=await orderNumberFor(ctx,request),id='DIRECT_COMPLETION';
- const keys=['assemblyId','assemblyCode','assemblyName','unitId','unitCode','unitName','costCenterId','costCenterCode','costCenterName','siteId','siteCode','siteName','assetTag','assetName','assetClass','title','description','criticalityCode','criticalityLabel','criticalityColor','priorityCode','priorityLabel','disciplineCode','disciplineLabel','requestedBy','requestedByName','requestedAt'];
+ const keys=['assemblyId','assemblyCode','assemblyName','unitId','unitCode','unitName','costCenterId','costCenterCode','costCenterName','siteId','siteCode','siteName','assetTag','assetName','assetClass','title','description','criticalityCode','criticalityLabel','criticalityColor','priorityCode','priorityLabel','disciplineCode','disciplineLabel','maintenanceCategoryCode','maintenanceCategoryLabel','maintenanceSubcategoryCode','maintenanceSubcategoryLabel','requestedBy','requestedByName','requestedAt'];
  const base=Object.fromEntries(keys.map(k=>[k,str(request.data[k])]));
  const path=pathOf(request),group=groupFields(ctx.workGroupPolicy,path);
  const executor={uid:str(closure.closedBy),name:str(closure.closedByName),role:str(closure.closedByRole),positionCode:str(closure.closedByPositionCode)};
@@ -811,7 +820,7 @@ async function confirmRequestWithOrder(ctx:OrgContext,request:Doc,note:string,ma
  const cycle=await getMaintenanceCycle(ctx);validateExpectedWindow(maintenanceType.code,start,end,cycle,object(request.data.requestApproval).status==='approved'?{maintenanceTypeCode:maintenanceType.code,expectedStart:start,expectedEnd:end}:undefined);
  const now=nowIso(),{code,sub}=await orderNumberFor(ctx,request);
  const path=pathOf(request),group=groupFields(ctx.workGroupPolicy,path);
- const keys=['assemblyId','assemblyCode','assemblyName','unitId','unitCode','unitName','costCenterId','costCenterCode','costCenterName','siteId','siteCode','siteName','assetTag','assetName','assetClass','title','description','criticalityCode','criticalityLabel','criticalityColor','priorityCode','priorityLabel','disciplineCode','disciplineLabel','requestedBy','requestedByName','requestedAt','sourceCode','sourceLabel','sourceGroup'];
+ const keys=['assemblyId','assemblyCode','assemblyName','unitId','unitCode','unitName','costCenterId','costCenterCode','costCenterName','siteId','siteCode','siteName','assetTag','assetName','assetClass','title','description','criticalityCode','criticalityLabel','criticalityColor','priorityCode','priorityLabel','disciplineCode','disciplineLabel','maintenanceCategoryCode','maintenanceCategoryLabel','maintenanceSubcategoryCode','maintenanceSubcategoryLabel','requestedBy','requestedByName','requestedAt','sourceCode','sourceLabel','sourceGroup'];
  const base=Object.fromEntries(keys.map(k=>[k,str(request.data[k])]));
  const wo:Obj={...base,...group,...await activeMaintenanceSnapshot(ctx),code,...sub,wrCode:request.id,path,executionMode:'confirmed_request',status:'planning',schemaVersion:2,maintenanceTypeCode:maintenanceType.code,maintenanceTypeLabel:maintenanceType.label,initialApprovalFacts:{maintenanceType:maintenanceType.code,priority:str(base.priorityCode),criticality:str(base.criticalityCode)},...newExpectedDates(start,end),scheduledStart:start,scheduledEnd:end,initialScheduledStart:start,initialScheduledEnd:end,cycleAdmission:{startDay:cycle.startDay,timeZone:cycle.timeZone,earliest:cycleRestricted(maintenanceType.code)?cycle.nextStart:cycle.today,at:now,version:cycle.version},requestConfirmation:{by:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedBy):ctx.uid,name:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedByName):displayName(ctx),at:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedAt):now,note,...(object(request.data.requestApproval).status==='approved'?{approvedBy:ctx.uid,approvedByName:displayName(ctx),approvedAt:now}:{})},impacts:objs(request.data.impacts),assessmentTasks:[],assessmentTasksVersion:0,tasks:[],taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:ctx.uid,createdByName:displayName(ctx),createdAt:now,updatedAt:now,history:history(null,ctx,'Created by confirmation of '+request.id,note),workflowCode:'WO010',workflowLabel:'Awaiting assessment',workflowSince:now,workflowTransitions:[{from:'',to:'WO010',label:'Awaiting assessment',at:now,by:ctx.uid,byName:displayName(ctx),source:'request_confirmation'}]};
  const {reviewRoutingChanged:_changed,reviewRoutingPreviousUid:_previous,...requestData}=request.data;
@@ -955,6 +964,12 @@ export async function createWorkRequestRecord(ctx: OrgContext, b: Record<string,
     const place = await assemblyContext(ctx, str(b.assemblyId) || str(b.equipmentId), opts.permission || P.WR_create, true);
     const loc = placeFields(place, str(b.assetTag));
     if(ctx.workGroupPolicy&&!groupAt(ctx.workGroupPolicy,loc.path)&&!(ctx.role==='org_super_admin'&&bypass(ctx,'mnt.work_group.new_request.unassigned_cost_center')))throw new HttpError(409,'Activate a Work Group for this cost center before raising new requests.');
+    let classification:Obj={};
+    // Existing integrations without V2 classification are preserved until the coordinated cutover.
+    if(b.classificationVersion===2||b.maintenanceCategoryCode!==undefined||b.maintenanceSubcategoryCode!==undefined){
+        try{classification=requestClassification(str(b.maintenanceCategoryCode),str(b.maintenanceSubcategoryCode));}
+        catch(e){throw new HttpError(400,e instanceof Error?e.message:'Choose category and subcategory.');}
+    }
     const finding = await readFinding(await lists(), b);
     if (finding.title.length < 3 || finding.description.length < 10 || !finding.sourceCode || !finding.impacts.length)
         throw new HttpError(400, 'Short title (3+ characters), finding description (10+ characters), source of finding and at least one impact are required.');
@@ -996,6 +1011,7 @@ export async function createWorkRequestRecord(ctx: OrgContext, b: Record<string,
                 ...loc,
                 ...groupFields(ctx.workGroupPolicy,loc.path),
                 ...finding,
+                ...classification,
                 ...governanceSnapshot,
                 ...requestTransitionInitial(governanceSnapshot,now,ctx.uid,displayName(ctx)),
                 titleAuto,
@@ -1596,6 +1612,7 @@ export const maintenanceRoutes = {
             const routing=await responsibilityData(ctx);
             const rows = (await listDocs(wrCol(ctx.orgId)))
                 .filter((d) => str(d.data.requestedBy) === ctx.uid || canAt(ctx, P.view, pathOf(d), scope))
+                .filter(d=>!str(ctx.body.maintenanceCategoryCode)||str(d.data.maintenanceCategoryCode)===str(ctx.body.maintenanceCategoryCode))
                 .map(d=>resolvedReviewDoc(routing,d))
                 .filter((d) => {
                     const reviewRole=reviewRoleOf(ctx,settings,pathOf(d));
@@ -1710,7 +1727,11 @@ export const maintenanceRoutes = {
                 parentWoCode: str(d.parentWoCode),
                 assessment: {
                     maintenanceTypeCode: str(d.maintenanceTypeCode),
-                    maintenanceTypeLabel: str(d.maintenanceTypeLabel),
+                    maintenanceCategoryCode: str(d.maintenanceCategoryCode),
+        maintenanceCategoryLabel: str(d.maintenanceCategoryLabel),
+        maintenanceSubcategoryCode: str(d.maintenanceSubcategoryCode),
+        maintenanceSubcategoryLabel: str(d.maintenanceSubcategoryLabel),
+        maintenanceTypeLabel: str(d.maintenanceTypeLabel),
                     workTypeCode: str(d.workTypeCode),
                     workTypeLabel: str(d.workTypeLabel),
                     priorityCode: str(d.priorityCode),
@@ -1925,7 +1946,7 @@ export const maintenanceRoutes = {
                         closedBy, closedByName, closedByRole:executor.role,closedByPositionCode:executor.positionCode,closedByGenericRole:executor.genericRole,recordedBy:ctx.uid, recordedByName:displayName(ctx), recordedAt:now,
                     };
                     if (ctx.body.noSparesOrServices!==true)throw new HttpError(400,'Confirm no spare parts or external services were used. Otherwise use the assessed work order route.');
-                    const mtype=pick(l.maintenanceTypes,str(ctx.body.maintenanceTypeCode),'maintenance type')!;
+                    const mtype=pick(l.maintenanceTypes,requestEngineType(str(doc.data.maintenanceCategoryCode))||str(ctx.body.maintenanceTypeCode),'maintenance type')!;
                     if (reviewNew) {
                         if (!['under_review','returned'].includes(str(doc.data.status)) || (!assignedReviewer && !reviewOverride && !(doc.data.status==='returned'&&!str(doc.data.reviewerUid)&&eligibleReview(ctx,doc,scope,reviewRole))))
                             throw new HttpError(403, 'Only the assigned or eligible workflow reviewer can close a returned request.');
@@ -2018,7 +2039,7 @@ export const maintenanceRoutes = {
                         if(str(doc.data.woCode)){if(!can.view)throw new HttpError(403,'Work request is outside your access.');if(str(doc.data.status)!=='confirmed')throw new HttpError(409,'This request already has a different review outcome.');return {ok:true,woCode:str(doc.data.woCode)};}
                         deny(can.toAssessment,'Only the assigned reviewer can confirm this request.');
                         if(str(doc.data.title).length<3||doc.data.titleAuto===true||str(doc.data.description).length<10||!str(doc.data.sourceCode)||!objs(doc.data.impacts).length)throw new HttpError(400,'Complete the request title, finding, source and impacts before confirmation.');
-                        const type=pick(l.maintenanceTypes,str(ctx.body.maintenanceTypeCode),'maintenance type')!;
+                        const type=pick(l.maintenanceTypes,requestEngineType(str(doc.data.maintenanceCategoryCode))||str(ctx.body.maintenanceTypeCode),'maintenance type')!;
                         const start=str(ctx.body.scheduledStart),end=str(ctx.body.scheduledEnd);
                         if(workRequestApprovalRequired(doc.data,type.code)){
                             const cycle=await getMaintenanceCycle(ctx);validateExpectedWindow(type.code,start,end,cycle);
@@ -2281,6 +2302,7 @@ export const maintenanceRoutes = {
             const routing=await responsibilityData(ctx,true);
             const visible = (await listDocs(woCol(ctx.orgId)))
                 .filter((d) => canAt(ctx, P.view, pathOf(d), scope)||outsideExecutionAccess(ctx.workGroupPolicy,d))
+                .filter(d=>!str(ctx.body.maintenanceCategoryCode)||str(d.data.maintenanceCategoryCode)===str(ctx.body.maintenanceCategoryCode))
                 .filter((d) => (groups[view] ? groups[view].includes(str(d.data.status)) : view === 'mine' ? objs(d.data.assignees).some((a) => str(a.uid) === ctx.uid) || str(d.data.plannedBy) === ctx.uid : true))
                 .sort((a, b) => b.id.localeCompare(a.id));
             const rows=[];for(let i=0;i<visible.length;i+=8){const batch=await Promise.all(visible.slice(i,i+8).map(d=>syncWorkOrderState(ctx,d)));rows.push(...batch.filter(d=>view==='assessment'?['WO010','WO020'].includes(str(d.data.workflowCode)):view==='planning'?!['WO010','WO020'].includes(str(d.data.workflowCode)):true).map(d=>({...woOut(d),...responsibilityFor(routing,d.data,'wo')})));}

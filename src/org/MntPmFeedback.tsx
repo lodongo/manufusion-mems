@@ -1,3 +1,4 @@
+import {MAINTENANCE_PROGRAM_V2} from '../shared/maintenanceProgramClassification';
 import { useEffect, useMemo, useState } from 'react';
 import { CircleCheck, CirclePause, ClipboardList, Hammer, Minus, Package, Plus, Search, TriangleAlert, Trash2, Wrench } from 'lucide-react';
 import { Alert, Field, TextArea } from '../components/ui';
@@ -40,7 +41,7 @@ export default function MntPmFeedback({ task, execution, wo, occurrence, people,
     const [remarks, setRemarks] = useState('');
     const [minutes, setMinutes] = useState('');
     const [followUp, setFollowUp] = useState(''), [stopped, setStopped] = useState(false);
-    const [issue, setIssue] = useState({ title: '', description: '', sourceCode: '', impactCodes: [] as string[] });
+    const [issue, setIssue] = useState({ title: '', description: '', sourceCode: '', impactCodes: [] as string[],maintenanceCategoryCode:'',maintenanceSubcategoryCode:'' });
     const [breakIn, setBreakIn] = useState(false);
     const [bi, setBi] = useState<BreakInState>(() => emptyBreakIn(currentUserId, timed ? String(execution.pmTiming.actualMinutes) : ''));
     const [services, setServices] = useState<Data[]>((task.services || []).map((s: Data) => ({ id: s.id, accepted: false })));
@@ -72,6 +73,7 @@ export default function MntPmFeedback({ task, execution, wo, occurrence, people,
     if (!timed && !(Number.isInteger(Number(minutes)) && Number(minutes) > 0)) problems.push('Enter the actual time in whole minutes.');
     if (outcome === 'partial' && (!stopped || followUp.trim().length < 10)) problems.push('Confirm work stopped safely and describe the outstanding work (10+ characters).');
     if (outcome === 'issue_observed') {
+        if(!issue.maintenanceCategoryCode||!issue.maintenanceSubcategoryCode)problems.push('Choose maintenance category and subcategory for the finding.');
         if (issue.title.trim().length < 3) problems.push('Give the observed issue a title.');
         if (issue.description.trim().length < 10) problems.push('Describe the observed issue (10+ characters).');
         if (!issue.sourceCode) problems.push('Choose the source of the finding.');
@@ -90,7 +92,7 @@ export default function MntPmFeedback({ task, execution, wo, occurrence, people,
             feedback: {
                 closureFieldsVersion: 2, pmOutcome: outcome, remarks: remarks.trim(), ...(timed ? {} : { durationMinutes: Number(minutes) }),
                 ...(outcome === 'partial' ? { followUp: followUp.trim(), pmStopConfirmed: stopped } : {}),
-                ...(outcome === 'issue_observed' ? { issue: { ...issue, title: issue.title.trim(), description: issue.description.trim() } } : {}),
+                ...(outcome === 'issue_observed' ? { issue: { ...issue, classificationVersion:2,title: issue.title.trim(), description: issue.description.trim() } } : {}),
                 ...(breakIn ? { breakIn: breakInPayload(bi) } : {}),
                 services: services.map((s) => ({ ...s, completedAt: s.completedAt ? new Date(s.completedAt).toISOString() : '' })),
             },
@@ -133,6 +135,8 @@ export default function MntPmFeedback({ task, execution, wo, occurrence, people,
                 <section className="space-y-3 rounded-2xl border border-amber-500/50 bg-amber-500/5 p-3">
                     <h3 className="flex items-center gap-2 text-sm font-semibold"><ClipboardList size={18} aria-hidden />Work request for the observed issue</h3>
                     <p className="text-xs text-soft">Raised as soon as you submit, on {wo.unitCode || wo.unitName} {wo.assemblyName ? '· ' + wo.assemblyName : ''}. When the reviewer confirms it, a sub-order of {wo.code} is created automatically.</p>
+                    <div className="grid gap-2 sm:grid-cols-2">{MAINTENANCE_PROGRAM_V2.filter(g=>g.code!=='MT02').map(g=><button type="button" key={g.code} aria-pressed={issue.maintenanceCategoryCode===g.code} className={'min-h-12 rounded-xl border p-3 text-left '+(issue.maintenanceCategoryCode===g.code?'border-brand bg-brand/10':'border-line bg-panel')} onClick={()=>setIssue(v=>({...v,maintenanceCategoryCode:g.code,maintenanceSubcategoryCode:''}))}>{g.name}</button>)}</div>
+                    {issue.maintenanceCategoryCode&&<div className="grid gap-2 sm:grid-cols-2">{MAINTENANCE_PROGRAM_V2.find(g=>g.code===issue.maintenanceCategoryCode)?.subcategories.map(s=><button type="button" key={s.code} aria-pressed={issue.maintenanceSubcategoryCode===s.code} className={'min-h-12 rounded-xl border p-3 text-left '+(issue.maintenanceSubcategoryCode===s.code?'border-brand bg-brand/10':'border-line bg-panel')} onClick={()=>setIssue(v=>({...v,maintenanceSubcategoryCode:s.code}))}>{s.name}</button>)}</div>}
                     <Field label="Issue title *" maxLength={120} value={issue.title} error={tried && issue.title.trim().length < 3 ? 'At least 3 characters' : undefined} onChange={(e) => setIssue({ ...issue, title: e.target.value })} />
                     <TextArea label="What did you observe? *" rows={3} maxLength={2000} value={issue.description} error={tried && issue.description.trim().length < 10 ? 'At least 10 characters' : undefined} onChange={(e) => setIssue({ ...issue, description: e.target.value })} />
                     <div><p className="mb-1 text-sm font-semibold">Source of the finding *</p><GroupPicker title="Select the source" groups={lists.sources} selected={issue.sourceCode ? [issue.sourceCode] : []} onToggle={(c) => setIssue({ ...issue, sourceCode: c === issue.sourceCode ? '' : c })} /></div>

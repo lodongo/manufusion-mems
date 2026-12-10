@@ -30,6 +30,7 @@ const MyActivity = lazy(() => import('./MyActivity'));
 const WorkRequests = lazy(() => import('./WorkRequests'));
 const WorkOrders = lazy(() => import('./WorkOrders'));
 const MntHome = lazy(() => import('./MntHome'));
+const MntCategoryWorkspace=lazy(()=>import('./MntCategoryWorkspace'));
 const MntPreventiveMaintenance = lazy(() => import('./MntPreventiveMaintenance'));
 const MntDashboard = lazy(() => import('./MntDashboard'));
 const MntWorkforce = lazy(() => import('./MntWorkforce'));
@@ -146,7 +147,9 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Setup', path: 'mnt_setup', permission: 'ADM.workflows' },
         { label: 'Work requests', path: 'work_requests', prefix: 'MNT.WR.' },
         { label: 'Work orders', path: 'work_orders', prefix: 'MNT.WO.' },
-        { label: 'Preventive Maintenance Schedules', path: 'mnt_preventive_maintenance', permission: 'MNT.view', hint: 'Weekly schedules, personnel planning and assigned PM tasks' },
+        { label: 'Breakdown Maintenance', path: 'mnt_breakdown', prefix: 'MNT.', hint:'Failure response and restoration' },
+        { label: 'Corrective Maintenance', path: 'mnt_corrective', prefix: 'MNT.', hint:'Defects and planned rectification' },
+        { label: 'Preventive Maintenance Program', path: 'mnt_preventive_maintenance', permission: 'MNT.view', hint: 'Weekly schedules, personnel planning and assigned PM tasks' },
         { label: 'Maintenance windows', path: 'maintenance_windows', prefix: 'MNT.' },
         { label: 'Budgets & cost approvals', path: 'mnt_budgets', prefix: 'MNT.' },
         { label: 'Validate new asset tasks', path: 'mnt_task_validation', permission: 'MNT.activities.edit' },
@@ -455,6 +458,7 @@ export default function OrgHomePage({
     else if(activeMenu?.module.code==='SAF'&&section==='saf_adoption') content=<SafAdoption/>;
     else if(activeMenu?.module.code==='SAF'&&section==='saf_permits') content=<SafPermits/>;
     else if(activeMenu?.module.code==='SAF'&&section==='saf_loto') content=<LotoSetup/>;
+    else if(activeMenu?.module.code==='MNT'&&(section==='mnt_breakdown'||section==='mnt_corrective')) content=<MntCategoryWorkspace key={section} category={section==='mnt_breakdown'?'MT01':'MT03'} section={id} permissions={data.permissions}/>;
     else if (activeMenu?.module.code==='MNT' && section === 'mnt_preventive_maintenance') content = <MntPreventiveMaintenance />;
     else if (activeMenu && section === 'maintenance_windows') content = <MntWindows key={id||'list'} initialWindowId={id}/>;
     else if (activeMenu && section === 'mnt_material_candidates') content = <MntMaterialCandidates />;

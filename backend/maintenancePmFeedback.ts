@@ -1,3 +1,4 @@
+import {requestClassification} from '../src/shared/maintenanceProgramClassification';
 /**
  * PM task feedback by activity mode (pure rules, no I/O).
  *
@@ -46,7 +47,12 @@ export function readPmIssue(raw:unknown){
  if(description.length<10)throw new HttpError(400,'Describe the observed issue in at least 10 characters.');
  if(!sourceCode)throw new HttpError(400,'Choose the source of the finding for the work request.');
  if(!impactCodes.length||impactCodes.length>5)throw new HttpError(400,'Choose one to five impacts of the observed issue.');
- return {title,description,sourceCode,impactCodes,...(criticalityCode?{criticalityCode}:{})};
+ let classification:Obj={};
+ if(b.classificationVersion===2||b.maintenanceCategoryCode!==undefined||b.maintenanceSubcategoryCode!==undefined){
+  try{classification={...requestClassification(str(b.maintenanceCategoryCode),str(b.maintenanceSubcategoryCode)),classificationVersion:2};}
+  catch(e){throw new HttpError(400,e instanceof Error?e.message:'Choose maintenance category and subcategory.');}
+ }
+ return {title,description,sourceCode,impactCodes,...classification,...(criticalityCode?{criticalityCode}:{})};
 }
 
 export type BreakInLabour={uid:string;minutes:number};
