@@ -85,7 +85,8 @@ const summaries=()=>sections().map(s=>({code:s.code,label:s.name,category:s.cate
 const checksum=()=>hash(JSON.stringify(master()));
 async function status(){
  const doc=await getDoc(ROOT),v=await getDoc(V()),stored=await listDocs(V()+'/subcategories');
- const complete=stored.filter(d=>d.data.verified===true&&d.data.sha256===hash(JSON.stringify(sections().find(s=>s.code===d.id)))).map(d=>d.id);
+ const expected=new Map(sections().map(s=>[s.code,JSON.stringify(s)]));
+ const complete=stored.filter(d=>{const json=expected.get(d.id);return json!==undefined&&d.data.verified===true&&d.data.json===json&&d.data.sha256===hash(json);}).map(d=>d.id);
  const loaded=doc?.data.libraryVersion===version()&&doc.data.sha256===checksum()&&v?.data.verified===true&&complete.length===19;
  return {loaded,version:version(),status:'draft_not_authorized_for_execution',statistics:master().statistics,sha256:checksum(),subcategories:summaries(),seededSubcategories:complete};
 }
@@ -126,7 +127,7 @@ async function taskDetail(code:string,id:string){
  const s=await storedSection(code),a=(s.activities as Row[]).find(a=>a.tasks.some((t:Row)=>t.id===id)),task=a?.tasks.find((t:Row)=>t.id===id);
  if(!task)throw new HttpError(404,'Task not found.');
  const d=await getDoc(draftPath(code,id));
- return {activity:a.name,task:d?JSON.parse(str(d.data.json)):task,draftRevision:Number(d?.data.revision)||0,bundledVersion:task.version};
+ return {activity:a!.name,task:d?JSON.parse(str(d.data.json)):task,draftRevision:Number(d?.data.revision)||0,bundledVersion:task.version};
 }
 export const maintenanceProgramMasterRoutes={
  'POST /api/admin/mnt/program-v2/status':[staff('admin.mnt.program_v2.status','read',async()=>status())],
