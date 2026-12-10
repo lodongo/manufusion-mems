@@ -1,3 +1,4 @@
+import MaintenanceProgramExternalBrowser from './MaintenanceProgramExternalBrowser';
 import {useState} from 'react';
 import {callBackend} from '../lib/backend';
 import {downloadBlob} from '../lib/xlsx';
@@ -19,6 +20,8 @@ export default function MaintenanceProgramMetadataBrowser({canWrite}:{canWrite:b
   }catch(e){setIssue(e instanceof Error?e.message:String(e));}finally{setBusy(false);}
  }
  return <div className="space-y-3">
+ <MaintenanceProgramExternalBrowser canWrite={canWrite}/>
+ <details><summary className="text-sm text-soft cursor-pointer">Earlier bundled draft catalogue (separate release)</summary>
  <Card><h2 className="font-semibold text-ink">Universal Maintenance Program v2</h2><p className="text-sm text-soft">Controlled global Maintenance metadata. Draft technical instructions and candidate SAF controls, never authorization to execute. No change to current operational records.</p>
  {loading&&<Spinner/>}{error&&<p className="text-red-400">{String(error)}</p>}{issue&&<p role="alert" className="text-red-400">{issue}</p>}{progress&&<p className="text-sm text-soft">{progress}</p>}
  {data&&<><p className="my-2 font-medium">{data.loaded?'Seeded and verified in database':'Draft seed not complete'} · {data.version}</p>
@@ -39,5 +42,6 @@ export default function MaintenanceProgramMetadataBrowser({canWrite}:{canWrite:b
  <div className="flex flex-wrap gap-2 mt-3"><button className={btn} onClick={()=>downloadBlob(new Blob([JSON.stringify(detail.task,null,2)],{type:'application/json'}),detail.task.id+'.json')}>Download task JSON</button>{canWrite&&<button className={btn} onClick={()=>setEdit(!edit)}>{edit?'Cancel edit':'Revise task draft'}</button>}</div>
  {edit&&canWrite&&<><textarea className="mt-3 w-full rounded border border-line bg-transparent p-2 font-mono text-xs" rows={15} value={json} onChange={e=>setJson(e.target.value)}/><button className={btn} disabled={busy} onClick={()=>void run('save')}>Validate and save draft revision</button></>}
  </Card>}
+ </details>
  </div>;
 }
