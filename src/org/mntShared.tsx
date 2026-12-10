@@ -242,18 +242,11 @@ export function useFullScreen(active: boolean) {
     const full = active && phone;
     useEffect(() => {
         if (!full) return;
-        let entered = false;
-        const el = document.documentElement;
-        if (!document.fullscreenElement && el.requestFullscreen)
-            el.requestFullscreen({ navigationUI: 'hide' })
-                .then(() => (entered = true))
-                .catch(() => undefined);
-        const overflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.body.style.overflow = overflow;
-            if (entered && document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
-        };
+        // The fixed overlay has its own scroll area. Do not mutate body overflow:
+        // overlapping assessment/execution lifecycles can restore a stale hidden value.
+        // Native fullscreen is optional; the fixed mobile workspace is already fullscreen.
+        // Avoid asynchronous native fullscreen requests outliving the assessment route.
+        return;
     }, [full]);
     const keepInView = (e: FocusEvent<HTMLElement>) => {
         const t = e.target as HTMLElement;
@@ -262,7 +255,7 @@ export function useFullScreen(active: boolean) {
     return {
         full,
         className: full
-            ? 'fixed inset-0 z-[80] flex flex-col bg-page px-3 pb-[env(safe-area-inset-bottom)] pt-[max(env(safe-area-inset-top),0.5rem)]'
+            ? 'mnt-full-screen fixed inset-0 z-[80] flex flex-col bg-page px-3 pb-[env(safe-area-inset-bottom)] pt-[max(env(safe-area-inset-top),0.5rem)]'
             : 'flex h-[calc(100dvh-7rem)] flex-col',
         keepInView,
     };
