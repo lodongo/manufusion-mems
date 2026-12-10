@@ -25,12 +25,12 @@ function headerCheck(h:Row){
  if(h.schemaVersion!=='2.0.0'||h.catalogueVersion!==EXTERNAL_VERSION||h.publicationStatus!=='DRAFT_REVIEW')fail('Choose the approved V2 draft JSON release.');
  if(arr(h.maintenanceTypes).length!==3||new Set(arr(h.maintenanceTypes).map(g=>g.code)).size!==3||arr(h.activityTypes).length!==15)fail('Invalid category or activity type master.');
  const types=arr(h.activityTypes);if(types.some(t=>!ids(t.id)||!nonempty(t.name))||new Set(types.map(t=>t.id)).size!==15)fail('Invalid activity types.');
- const subs=arr(h.maintenanceTypes).flatMap(g=>arr(g.subcategories).map(s=>({...s,category:g.code})));
+ const subs:Row[]=arr(h.maintenanceTypes).flatMap(g=>arr(g.subcategories).map(s=>({...s,category:g.code})));
  if(subs.length!==19||new Set(subs.map(s=>s.code)).size!==19||expected.some(e=>!subs.some(s=>s.code===e.code&&s.category===e.category&&s.name===e.name)))fail('Invalid maintenance hierarchy.');
  const totals={activities:0,tasks:0,steps:0};
  for(const s of subs){const st=s.statistics;if(!st||['activities','tasks','steps'].some(k=>!Number.isInteger(st[k])||st[k]<1)||natures.some(n=>!Number.isInteger(st.tasksByNature?.[n])||st.tasksByNature[n]<1))fail('Missing coverage '+s.code);
   totals.activities+=st.activities;totals.tasks+=st.tasks;totals.steps+=st.steps;
-  if(Object.values(st.tasksByNature).reduce((a:number,b)=>a+Number(b),0)!==st.tasks)fail('Invalid nature totals '+s.code);
+  if(Object.values(st.tasksByNature).reduce<number>((a,b)=>a+Number(b),0)!==st.tasks)fail('Invalid nature totals '+s.code);
   if('activities' in s)fail('Header must not include activity payloads.');
  }
  if(totals.activities!==941||totals.tasks!==1019||totals.steps!==7258)fail('Expected the approved 941-activity, 1,019-task, 7,258-step release.');
@@ -92,7 +92,7 @@ export const maintenanceProgramExternalRoutes={
  'POST /api/admin/mnt/program-v2/external/begin':[staff('admin.mnt.program_v2.external.begin','write',async ctx=>{
   gate();if(!await getDoc('module_workspaces/MNT'))throw new HttpError(409,'Initialize Maintenance Management first.');
   if(ctx.body.sourceSha256!==EXTERNAL_SHA256)fail('File checksum does not match the approved consolidated JSON.');
-  const header=ctx.body.header as Row;headerCheck(header);const headerJson=JSON.stringify(header),d=await release();
+  const header=ctx.body.header as Row;if(!header||typeof header!=='object'||Array.isArray(header))fail('Missing import header.');headerCheck(header);const headerJson=JSON.stringify(header),d=await release();
   if(d){if(d.data.headerJson!==headerJson||d.data.sourceSha256!==EXTERNAL_SHA256)throw new HttpError(409,'Different import header exists; no overwrite.');return status();}
   if(!await commitChecked([{path,data:{headerJson,sourceSha256:EXTERNAL_SHA256,status:'IMPORTING',executionAuthorized:false,createdAt:nowIso(),createdBy:ctx.uid},precondition:{exists:false}}]))throw new HttpError(409,'Concurrent import started; retry.');
   return status();
