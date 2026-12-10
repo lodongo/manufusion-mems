@@ -155,7 +155,7 @@ async function finishBundled(actor:string,bundle:Bundled){
  const subs=headerCheck(bundle.header),rr=await receipts(),seen=new Set<string>(),byId=new Map(rr.map(r=>[r.id,r]));
  if(rr.length!==bundle.chunks.length)throw new HttpError(409,'Finish all 87 import chunks before verification.');
  for(const chunk of bundle.chunks){const receipt=byId.get(chunk.key);if(!receipt||receipt.data.sha256!==hash(JSON.stringify(chunk.activities)))throw new HttpError(409,'Stored chunk checksum differs from approved source: '+chunk.key);}
- for(const r of rr)for(const id of (Array.isArray(r.data.allIds)?r.data.allIds:[])){if(typeof id!=='string'||seen.has(id))fail('Duplicate identifier across batches');seen.add(id);}
+ for(const r of rr)for(const id of (Array.isArray(r.data.allIds)?r.data.allIds:[])){if(typeof id!=='string'||seen.has(id))throw new HttpError(400,'Duplicate or invalid identifier across batches');seen.add(id);}
  if(seen.size!==9218)fail('Identifier count differs from approved release');
  for(const s of subs){const rows=rr.filter(r=>r.data.code===s.code);for(const k of ['activities','tasks','steps'])if(rows.reduce((n,r)=>n+Number(r.data[k]),0)!==s.statistics[k])fail('Incomplete or excessive coverage '+s.code+' '+k);
   for(const n of natures)if(rows.flatMap(r=>arr(r.data.index)).reduce((a,r)=>a+Number(r.byNature[n]),0)!==s.statistics.tasksByNature[n])fail('Nature coverage mismatch '+s.code);
