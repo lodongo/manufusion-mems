@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FileText, PackageCheck, Printer } from 'lucide-react';
 import { callBackend } from '../lib/backend';
+import { workspaceNavigate as navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
 import RichTable, { type Column } from '../components/RichTable';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
@@ -18,7 +19,7 @@ import CostSplitEditor, { splitRowProblems, splitRows, type CostCenterOption, ty
 
 export interface VoucherLine { no: number; taskId: string; taskName: string; materialId: string; materialNumber: string; materialName: string; uom: string; qty: number; issuedQty: number; expenseGlCode?: string; expenseGlName?: string; unitCost?: number; value?: number }
 export interface Posting { finance: string; currency: string; costCenterId: string; costCenterCode: string; costCenterName: string; total: number; confirmedAt: string; confirmedByName: string; split?: Array<{ ccId: string; pct: number; code: string; name: string }> }
-interface Preview { finance: string; currency: string; costCenter: { id: string; code: string; name: string; open: boolean }; lines: Array<{ key: string; qty: number; unitCost: number; value: number; expenseGlCode: string; expenseGlName: string }>; total: number; problems: string[]; split?: Array<{ ccId: string; pct: number }>; costCenters?: CostCenterOption[] }
+interface Preview { finance: string; currency: string; costCenter: { id: string; code: string; name: string; open: boolean }; lines: Array<{ key: string; qty: number; unitCost: number; value: number; expenseGlCode: string; expenseGlName: string; valuedQty?:number; valuationShortfall?:number }>; total: number; problems: string[]; split?: Array<{ ccId: string; pct: number }>; costCenters?: CostCenterOption[] }
 export interface Voucher {
     id: string; number: string; status: string; statusLabel: string; workOrderId: string; workOrderTitle: string;
     warehouseId: string; warehouseCode: string; warehouseName: string; requiredDate: string; requestedByName: string;
@@ -28,6 +29,7 @@ export interface Voucher {
     history: Array<{ at: string; byName: string; action: string; note: string }>;
     can?: { issue: boolean; cancel: boolean; close: boolean };
     canIssue?: boolean;
+    valuationChecks?:Array<{materialId:string;materialNumber:string;required:number;valued:number;shortfall:number}>;
 }
 interface Available { reservationId: string; taskId: string; taskName: string; materialNumber: string; materialName: string; uom: string; warehouseId: string; warehouseCode: string; qty: number }
 
@@ -52,6 +54,7 @@ function PostingReview({ preview, names, loading, confirmed, onConfirm, split, o
             {live && <ul className='space-y-1 text-xs'>
                 {preview.lines.map((l) => <li key={l.key} className='flex flex-wrap justify-between gap-2 border-t border-line pt-1'><span className='min-w-0'>{names[l.key] || l.key} · {l.qty} @ {l.unitCost}</span><span className='font-mono'>GL {l.expenseGlCode || '—'} {l.expenseGlName}</span><span className='tabular-nums'>{money(preview.currency, l.value)}</span></li>)}
             </ul>}
+            {preview.lines.some(l=>(l.valuationShortfall||0)>0)&&<Alert tone='warn'>Stock is not fully valued in Finance. {preview.lines.filter(l=>(l.valuationShortfall||0)>0).map(l=>`${names[l.key]||l.key}: ${l.valuedQty} valued, ${l.qty} required`).join('; ')}. Resolve valuation before stores issue.</Alert>}
             {preview.problems.length > 0 && <Alert tone='warn'>{preview.problems.slice(0, 3).join(' ')}</Alert>}
             {split && onSplit && preview.costCenters && (
                 <div className='space-y-1 border-t border-line pt-2'>
@@ -238,7 +241,8 @@ export function VoucherDetail({ id, onBack, stores = false }: { id: string; onBa
     const value = (l: VoucherLine) => qty[l.no] ?? String(left(l));
     const given = v.lines.filter((l) => left(l) > 0).map((l) => ({ l, q: Number(value(l)) })).filter((x) => x.q > 0);
     const bad = v.lines.filter((l) => left(l) > 0 && (Number.isNaN(Number(value(l))) || Number(value(l)) < 0 || Number(value(l)) > left(l) + 1e-9));
-    const problems = [...(given.length ? [] : ['Enter the quantity issued on at least one line.']), ...bad.map((l) => `Line ${l.no}: 0 to ${left(l)} ${l.uom}.`), ...(ack ? [] : ['Confirm the physical hand-over.'])];
+    const valuationGaps=(v.valuationChecks||[]).map(c=>({...c,selected:given.filter(x=>x.l.materialId===c.materialId).reduce((n,x)=>n+x.q,0)})).filter(c=>c.selected>c.valued+1e-9);
+    const problems = [...(given.length ? [] : ['Enter the quantity issued on at least one line.']), ...bad.map((l) => `Line ${l.no}: 0 to ${left(l)} ${l.uom}.`), ...(ack ? [] : ['Confirm the physical hand-over.']),...valuationGaps.map(c=>`${c.materialNumber}: ${c.valued} financially valued, ${c.selected} selected. Resolve valuation and refresh.`)];
     const issue = async () => {
         setTried(true);
         setFailure('');
@@ -283,6 +287,7 @@ export function VoucherDetail({ id, onBack, stores = false }: { id: string; onBa
             </div>
             {done && <Alert tone='success'>{done}</Alert>}
             {failure && <Alert tone='error'>{failure}</Alert>}
+            {!!v.valuationChecks?.some(c=>c.shortfall>0)&&<div className='rounded-xl border border-amber-500 bg-page p-3 space-y-2'><h3 className='font-semibold'>Stock valuation outstanding</h3><p className='text-sm text-soft'>Physical stock and financial stock are separate. Use opening valuation only for genuine pre-go-live stock; Finance must reconcile later missing postings. Do not create another receipt or stock count just to clear this warning.</p>{v.valuationChecks.filter(c=>c.shortfall>0).map(c=><div key={c.materialId} className='border-t border-line pt-2 space-y-1'><p className='text-sm font-semibold'>{c.materialNumber}</p><p className='text-sm'>Voucher outstanding: {c.required} · Financially valued: {c.valued} · Shortfall: {c.shortfall}</p><Button variant='secondary' onClick={()=>navigate('organization_home/fin_cc/'+encodeURIComponent(v.warehouseId)+'/stock/'+encodeURIComponent(c.materialId))}>Resolve stock valuation</Button></div>)}<Button variant='secondary' onClick={()=>{setFailure('');reload();}}>Refresh valuation</Button></div>}
             <dl className='grid gap-2 rounded-2xl border border-line bg-panel p-3 text-sm sm:grid-cols-3'>
                 {([['Collected by', v.receivedByName], ['Needed by', v.requiredDate], ['Raised by', `${v.requestedByName} · ${fmtDate(v.createdAt)}`], ['Warehouse', `${v.warehouseCode} ${v.warehouseName}`], ['Note', v.note || '—']] as const).map(([k, x]) => (
                     <div key={k} className='min-w-0'><dt className='text-xs text-muted'>{k}</dt><dd className='break-words text-ink'>{x}</dd></div>
