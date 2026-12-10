@@ -1,0 +1,1639 @@
+[
+  [
+    "Pressure relief valve statutory certification review",
+    "Statutory examination",
+    "Mechanical",
+    "Q",
+    "Jurisdiction-specific pressure equipment rules and relief valve certificate/test plan",
+    "",
+    "02.05,02.07,03.05",
+    [
+      [
+        6,
+        "Verify tag, protected system, approved set pressure/capacity and due date.",
+        "Identity and certification status"
+      ],
+      [
+        8,
+        "Inspect seals and discharge route from safe access; no adjustment in service.",
+        "External condition"
+      ],
+      [
+        8,
+        "Arrange authorized examination under approved isolation and alternate protection plan.",
+        "Examiner and test plan"
+      ],
+      [
+        6,
+        "Record signed certificate, as-found/as-left values and release decision.",
+        "Certification evidence"
+      ]
+    ]
+  ],
+  [
+    "Pressure vessel external examination",
+    "Statutory examination",
+    "Mechanical",
+    "QT",
+    "Vessel design dossier, approved inspection scheme and local pressure equipment rules",
+    "",
+    "02.05,03.05",
+    [
+      [
+        8,
+        "Verify vessel tag, design pressure, scheme and prior findings.",
+        "Inspection scope"
+      ],
+      [
+        15,
+        "Authorized examiner inspects accessible shell, supports and corrosion areas without entry.",
+        "Condition report"
+      ],
+      [
+        10,
+        "Review protection and required NDT with competent examiner.",
+        "Examination requirements"
+      ],
+      [
+        8,
+        "Record signed report, restrictions and certification status; hold where required.",
+        "Legal disposition"
+      ]
+    ]
+  ],
+  [
+    "Boiler low-water protection proof-test",
+    "Failure-finding",
+    "Instrumentation",
+    "QTS",
+    "Boiler OEM low-water protection test plan and legal inspection requirements",
+    "safety",
+    "02.05,02.07,03.05",
+    [
+      [
+        8,
+        "Confirm protective function, interval and authorized test plan.",
+        "Protection scope"
+      ],
+      [
+        8,
+        "Coordinate boiler operator and examiner; verify safe test boundaries.",
+        "Authorization"
+      ],
+      [
+        15,
+        "Witness approved proof test; record required trip/alarm and reset behavior.",
+        "Proof-test record"
+      ],
+      [
+        8,
+        "Verify protective functions restored; retain certificate or safe hold.",
+        "Release evidence"
+      ]
+    ]
+  ],
+  [
+    "Plate heat exchanger gasket overhaul",
+    "Overhaul",
+    "Mechanical",
+    "QTKL",
+    "Exchanger OEM plate arrangement, gasket material, compression dimension and tightening sequence",
+    "isolation",
+    "01.02,02.06,03.01,03.08",
+    [
+      [
+        10,
+        "Confirm plate drawing, gasket compatibility and opening dimension.",
+        "Approved kit"
+      ],
+      [
+        15,
+        "Isolate both circuits, drain, cool and verify pressure/chemical safety.",
+        "Safe boundary"
+      ],
+      [
+        25,
+        "Open pack using approved supports and sequence; inspect plates and sealing surfaces.",
+        "Condition report"
+      ],
+      [
+        30,
+        "Fit approved gaskets and reassemble to specified pack dimension.",
+        "Assembly dimension"
+      ],
+      [
+        15,
+        "Arrange authorized leak/pressure test and hygienic release where applicable.",
+        "Acceptance report"
+      ]
+    ]
+  ],
+  [
+    "Fan impeller fouling and vibration inspection",
+    "Inspection",
+    "Mechanical",
+    "R",
+    "Fan OEM balance and inspection limits",
+    "vibration",
+    "01.02,02.01,02.03,03.01,03.07",
+    [
+      [
+        5,
+        "Confirm impeller design and approved observation points.",
+        "Reference"
+      ],
+      [
+        7,
+        "Capture vibration and speed at guarded measurement location.",
+        "Operating baseline"
+      ],
+      [
+        10,
+        "If access needed isolate and verify run-down before inspecting fouling, cracks and fasteners.",
+        "Impeller condition"
+      ],
+      [
+        5,
+        "Refer cleaning, balancing or replacement to approved scope.",
+        "Disposition"
+      ]
+    ]
+  ],
+  [
+    "Fan impeller cleaning and balance assessment",
+    "Cleaning",
+    "Mechanical",
+    "R",
+    "Fan OEM cleaning and balance acceptance procedure",
+    "vibration",
+    "02.01,02.06,03.01,03.07",
+    [
+      [
+        8,
+        "Isolate and verify run-down; confirm cleaning compatibility.",
+        "Safe access"
+      ],
+      [
+        12,
+        "Remove deposits evenly without altering blade profile or weights.",
+        "Fouling removed"
+      ],
+      [
+        8,
+        "Inspect blade and weight integrity; refer balancing to competent specialist.",
+        "Integrity record"
+      ],
+      [
+        6,
+        "Restore guards; compare authorized vibration result with baseline.",
+        "As-left vibration"
+      ]
+    ]
+  ],
+  [
+    "Rotating equipment vibration measurement",
+    "Condition monitoring",
+    "Mechanical",
+    "R",
+    "Asset vibration route, sensor mounting and applicable machine class limits",
+    "vibration,condition",
+    "01.03,02.03,02.04,03.03,03.07",
+    [
+      [
+        5,
+        "Confirm measuring point, axis, speed, sensor mounting and comparable load.",
+        "Route verified"
+      ],
+      [
+        8,
+        "Acquire repeatable velocity/acceleration data at approved guarded points.",
+        "Waveform and values"
+      ],
+      [
+        8,
+        "Compare spectral features with speed, machine baseline and limits; record uncertainty.",
+        "Condition interpretation"
+      ],
+      [
+        5,
+        "Escalate critical threshold breaches and propose authorized intervention.",
+        "Disposition"
+      ]
+    ]
+  ],
+  [
+    "Rotating asset remaining useful life assessment",
+    "Predictive analysis",
+    "Mechanical",
+    "U",
+    "Validated degradation model, asset condition history and failure threshold",
+    "prediction,condition",
+    "02.04,03.03,03.04",
+    [
+      [
+        8,
+        "Check data consistency, duty changes and missing points.",
+        "Validated dataset"
+      ],
+      [
+        12,
+        "Apply approved degradation model and estimate time to threshold with uncertainty.",
+        "Forecast range"
+      ],
+      [
+        8,
+        "Compare with prior forecast and inspections; reject unsupported predictions.",
+        "Model performance"
+      ],
+      [
+        6,
+        "Recommend intervention or inspection interval for approval.",
+        "Review date and action"
+      ]
+    ]
+  ],
+  [
+    "Lubricant degradation trend review",
+    "Predictive analysis",
+    "Mechanical",
+    "U",
+    "Lab reports and OEM oil viscosity, water and wear debris limits",
+    "condition,prediction",
+    "02.04,03.03",
+    [
+      [
+        6,
+        "Verify oil grade, sample identity, service hours and top-ups.",
+        "Comparable series"
+      ],
+      [
+        10,
+        "Trend viscosity, water and wear debris; flag anomalies.",
+        "Degradation trend"
+      ],
+      [
+        8,
+        "Assess likely contamination/wear mechanism and uncertainty.",
+        "Condition hypothesis"
+      ],
+      [
+        5,
+        "Recommend resampling, filtration or renewal for approval.",
+        "Action recommendation"
+      ]
+    ]
+  ],
+  [
+    "Guard and interlock external inspection",
+    "Inspection",
+    "Mechanical",
+    "CS",
+    "Machine guard drawing, safety device schedule and approved inspection plan",
+    "safety",
+    "02.01,02.02,02.07,03.05",
+    [
+      [
+        4,
+        "Identify guard and associated interlock outside hazard zone.",
+        "Device identity"
+      ],
+      [
+        5,
+        "Inspect fastening, gaps, damage and mounting externally.",
+        "Guard condition"
+      ],
+      [
+        4,
+        "Review diagnostic status/tampering evidence; no bypass or adjustment.",
+        "Status"
+      ],
+      [
+        4,
+        "Escalate failed protection and prohibit dependent unsafe operation.",
+        "Safe-hold decision"
+      ]
+    ]
+  ],
+  [
+    "Emergency stop functional proof test",
+    "Failure-finding",
+    "Automation",
+    "CS",
+    "Approved machine safety validation and stop/reset test plan",
+    "safety",
+    "02.05,02.07,03.05",
+    [
+      [
+        6,
+        "Identify E-stop, protected zone and expected stop/reset behavior.",
+        "Test scope"
+      ],
+      [
+        8,
+        "Coordinate authorized test; clear danger zones and maintain safeguards.",
+        "Test authorization"
+      ],
+      [
+        10,
+        "Use approved test from designated position; record stop and restart prevention.",
+        "Functional evidence"
+      ],
+      [
+        6,
+        "Restore only after required checks; report failure and prohibit unsafe operation.",
+        "Signed result"
+      ]
+    ]
+  ],
+  [
+    "Safety light curtain functional validation",
+    "Failure-finding",
+    "Automation",
+    "CS",
+    "Light curtain OEM test piece, field and approved validation plan",
+    "safety",
+    "02.07,03.05",
+    [
+      [
+        6,
+        "Confirm device identity, resolution and protective field.",
+        "Test requirements"
+      ],
+      [
+        8,
+        "Arrange competent approved safe test condition without entry into hazard zone.",
+        "Safe test boundary"
+      ],
+      [
+        12,
+        "Use specified test piece and approved sequence; document response/restart.",
+        "Validation result"
+      ],
+      [
+        8,
+        "Record deviations; hold failed protection until competent release.",
+        "Release decision"
+      ]
+    ]
+  ],
+  [
+    "Safety interlock replacement and validation",
+    "Safety rectification",
+    "Automation",
+    "CSE",
+    "Approved safety function design, interlock OEM and wiring configuration",
+    "safety,electrical",
+    "01.02,03.01,03.02,03.05",
+    [
+      [
+        8,
+        "Identify approved device and safety function; review change scope.",
+        "Replacement plan"
+      ],
+      [
+        10,
+        "Isolate motion/electrical sources; verify safe state.",
+        "Isolation verified"
+      ],
+      [
+        15,
+        "Install approved device per design; verify mounting and wiring without bypass.",
+        "Installation evidence"
+      ],
+      [
+        15,
+        "Competent specialist validates fault response and restart prevention.",
+        "Validation report"
+      ]
+    ]
+  ],
+  [
+    "Standby pump automatic changeover proof test",
+    "Failure-finding",
+    "Automation",
+    "RQ",
+    "Approved duty/standby sequence and process test procedure",
+    "condition",
+    "02.07,03.04,03.07",
+    [
+      [
+        6,
+        "Confirm assignments, permissives and available alternate capacity.",
+        "Expected sequence"
+      ],
+      [
+        8,
+        "Coordinate controlled test with process owner.",
+        "Test readiness"
+      ],
+      [
+        10,
+        "Execute approved demand simulation without disabling protection; record response/alarms.",
+        "Changeover time"
+      ],
+      [
+        6,
+        "Restore duty assignment and record failed hidden functions.",
+        "Standby status"
+      ]
+    ]
+  ],
+  [
+    "UPS battery autonomy verification",
+    "Failure-finding",
+    "Electrical",
+    "EB",
+    "UPS OEM battery monitor and approved autonomy test method",
+    "electrical",
+    "02.03,02.04,02.07,03.01",
+    [
+      [
+        5,
+        "Confirm battery type, installation date, load and test method.",
+        "System identity"
+      ],
+      [
+        8,
+        "Read existing health, alarms and temperature indications.",
+        "Battery data"
+      ],
+      [
+        10,
+        "Competent person performs approved test with load contingency; no exposed contact.",
+        "Autonomy evidence"
+      ],
+      [
+        6,
+        "Compare with required runtime; arrange replacement or approved contingency.",
+        "Assessment"
+      ]
+    ]
+  ],
+  [
+    "Fire pump standby readiness test",
+    "Failure-finding",
+    "Mechanical",
+    "RQ",
+    "Fire pump OEM and authorized fire protection inspection/test schedule",
+    "condition",
+    "02.05,02.07,03.05",
+    [
+      [
+        6,
+        "Confirm impairment controls and authorized test plan.",
+        "Protection coverage"
+      ],
+      [
+        8,
+        "Check normal valve and controller status without unauthorized changes.",
+        "Readiness"
+      ],
+      [
+        12,
+        "Authorized personnel witness prescribed test; record start, pressure and alarms.",
+        "Test result"
+      ],
+      [
+        6,
+        "Restore readiness; report impairment by approved procedure.",
+        "Sign-off"
+      ]
+    ]
+  ],
+  [
+    "Lifting sling condition examination",
+    "Statutory examination",
+    "Mechanical",
+    "L",
+    "Sling OEM discard criteria and local examination scheme",
+    "",
+    "02.05,03.05",
+    [
+      [
+        5,
+        "Verify identity, rated capacity and certificate.",
+        "Traceability"
+      ],
+      [
+        8,
+        "Competent examiner checks sling body/fittings against applicable discard criteria.",
+        "Condition record"
+      ],
+      [
+        5,
+        "Quarantine damaged/unidentifiable accessories; do not improvise proof loading.",
+        "Disposition"
+      ],
+      [
+        4,
+        "Record examination outcome and due date.",
+        "Register updated"
+      ]
+    ]
+  ],
+  [
+    "Hoist brake and limit function examination",
+    "Statutory examination",
+    "Mechanical",
+    "LC",
+    "Hoist OEM brake/limit procedure and competent inspection scheme",
+    "safety",
+    "02.05,02.07,03.05",
+    [
+      [
+        6,
+        "Confirm hoist tag, capacity and approved test plan.",
+        "Scope"
+      ],
+      [
+        8,
+        "Inspect accessible brake/limit components with load removed or secured.",
+        "Condition"
+      ],
+      [
+        12,
+        "Competent examiner conducts prescribed functional tests in exclusion zone.",
+        "Brake/limit evidence"
+      ],
+      [
+        6,
+        "Quarantine failures; record signed examination and authorization.",
+        "Result"
+      ]
+    ]
+  ],
+  [
+    "Food-contact gasket condition inspection",
+    "Inspection",
+    "Mechanical",
+    "FK",
+    "Sanitary gasket OEM material and approved hygienic release procedure",
+    "",
+    "02.01,02.02,02.03,03.06",
+    [
+      [
+        4,
+        "Confirm product-contact location, material and safe process state.",
+        "Hygienic scope"
+      ],
+      [
+        6,
+        "Inspect accessible seal for swelling, cracks, compression damage or residues after authorized preparation.",
+        "Seal condition"
+      ],
+      [
+        5,
+        "Check compatibility and contamination potential; segregate product zone.",
+        "Quality risk"
+      ],
+      [
+        4,
+        "Refer replacement and sanitation verification to release workflow.",
+        "Defect record"
+      ]
+    ]
+  ],
+  [
+    "Food-contact gasket replacement",
+    "Replacement",
+    "Mechanical",
+    "FKQ",
+    "Sanitary seal OEM specification and product-zone release procedure",
+    "isolation",
+    "01.02,02.06,03.01,03.06",
+    [
+      [
+        5,
+        "Confirm approved food-contact seal and batch.",
+        "Part traceability"
+      ],
+      [
+        8,
+        "Isolate, depressurize and verify chemical residues removed before opening.",
+        "Safe access"
+      ],
+      [
+        10,
+        "Remove gasket without damaging seating face; clean and inspect surface.",
+        "Surface condition"
+      ],
+      [
+        8,
+        "Fit approved gasket; account for tools and parts.",
+        "Installation record"
+      ],
+      [
+        6,
+        "Arrange leak check, sanitation and authorized quality release.",
+        "Release evidence"
+      ]
+    ]
+  ],
+  [
+    "CIP valve seat leakage investigation",
+    "Fault diagnosis",
+    "Instrumentation",
+    "KQF",
+    "Valve OEM seat leakage method and CIP/product separation procedure",
+    "condition",
+    "01.02,01.03,03.01,03.06",
+    [
+      [
+        5,
+        "Confirm valve identity, CIP/product boundary and expected feedback.",
+        "Boundary identified"
+      ],
+      [
+        8,
+        "Review signals and approved leak indicators without opening charged lines.",
+        "As-found evidence"
+      ],
+      [
+        8,
+        "Compare against specified leakage criteria and assess likely actuator/seal issue.",
+        "Fault hypothesis"
+      ],
+      [
+        5,
+        "Propose isolated inspection and hygienic verification.",
+        "Corrective scope"
+      ]
+    ]
+  ],
+  [
+    "Flow transmitter calibration verification",
+    "Calibration",
+    "Instrumentation",
+    "Q",
+    "Transmitter OEM range, traceable reference and approved calibration procedure",
+    "condition",
+    "02.01,02.03,02.05,03.06,03.07",
+    [
+      [
+        5,
+        "Verify range, units, tolerance and reference.",
+        "Calibration setup"
+      ],
+      [
+        10,
+        "Establish safe approved test arrangement; no pressurized opening.",
+        "Test boundary"
+      ],
+      [
+        12,
+        "Record as-found readings at specified reference points.",
+        "As-found errors"
+      ],
+      [
+        8,
+        "If authorized adjust, capture as-left values and restore connections.",
+        "Calibration result"
+      ]
+    ]
+  ],
+  [
+    "Pressure transmitter calibration verification",
+    "Calibration",
+    "Instrumentation",
+    "Q",
+    "Transmitter OEM span, accuracy and pressure reference procedure",
+    "condition",
+    "02.01,02.03,02.05,03.01,03.06",
+    [
+      [
+        5,
+        "Identify range, tolerance, fluid and traceable reference.",
+        "Setup"
+      ],
+      [
+        10,
+        "Isolate and verify safe pressure before removal/connection.",
+        "Pressure boundary"
+      ],
+      [
+        12,
+        "Apply approved reference points and record output without exceeding ratings.",
+        "As-found data"
+      ],
+      [
+        8,
+        "Record approved adjustment and as-left readings; verify leak-free reconnection.",
+        "Verification result"
+      ]
+    ]
+  ],
+  [
+    "Temperature sensor calibration verification",
+    "Calibration",
+    "Instrumentation",
+    "TQ",
+    "Sensor OEM range, immersion requirement and approved reference method",
+    "condition",
+    "02.01,02.03,02.05,03.06",
+    [
+      [
+        5,
+        "Confirm sensor type, range, tolerance and reference.",
+        "Setup"
+      ],
+      [
+        8,
+        "Establish safe temperature/pressure before removal or connection.",
+        "Safe access"
+      ],
+      [
+        12,
+        "Compare stable reference points and record deviations.",
+        "As-found readings"
+      ],
+      [
+        8,
+        "Record authorized correction/as-left evidence and restore connections.",
+        "Calibration record"
+      ]
+    ]
+  ],
+  [
+    "Weighing scale verification",
+    "Calibration",
+    "Instrumentation",
+    "U",
+    "Scale OEM approved accuracy test and traceable weight set",
+    "",
+    "02.01,02.05,03.06",
+    [
+      [
+        5,
+        "Confirm range, resolution, leveling and weights.",
+        "Test setup"
+      ],
+      [
+        8,
+        "Check zero, repeatability and defined load points.",
+        "As-found values"
+      ],
+      [
+        8,
+        "Check eccentric loading where applicable and compare errors to tolerance.",
+        "Error table"
+      ],
+      [
+        6,
+        "Record approved correction/as-left results and quality release.",
+        "Verification record"
+      ]
+    ]
+  ],
+  [
+    "Product rejection challenge verification",
+    "Functional testing",
+    "Automation",
+    "CF",
+    "Approved product inspection challenge and reject verification protocol",
+    "",
+    "02.01,02.07,03.06",
+    [
+      [
+        5,
+        "Confirm challenge samples and expected detection/rejection.",
+        "Protocol"
+      ],
+      [
+        8,
+        "Coordinate test, protect product and keep personnel outside motion zones.",
+        "Safe test setup"
+      ],
+      [
+        10,
+        "Run approved challenge sequence; capture detection, rejection and alarms.",
+        "Challenge result"
+      ],
+      [
+        6,
+        "Account for challenge samples; verify product hold/release.",
+        "Quality decision"
+      ]
+    ]
+  ],
+  [
+    "Conveyor guide and wear strip inspection",
+    "Inspection",
+    "Mechanical",
+    "C",
+    "Conveyor OEM guide clearance and wear limits",
+    "condition",
+    "02.01,02.02,02.03,03.01,03.06,03.07",
+    [
+      [
+        4,
+        "Identify section and product format; confirm safe observation points.",
+        "Section"
+      ],
+      [
+        5,
+        "Inspect externally for wear, looseness, product scuffing and accumulation.",
+        "As-found condition"
+      ],
+      [
+        6,
+        "Measure approved clearances at isolated points if authorized.",
+        "Clearance"
+      ],
+      [
+        4,
+        "Tag interference/wear and propose specific corrective scope.",
+        "Defect evidence"
+      ]
+    ]
+  ],
+  [
+    "Conveyor wear strip renewal",
+    "Replacement",
+    "Mechanical",
+    "CF",
+    "Conveyor OEM strip profile, material and clearance specification",
+    "isolation",
+    "01.02,02.06,03.01,03.06,03.07",
+    [
+      [
+        5,
+        "Verify approved profile/material and format clearance.",
+        "Correct strip"
+      ],
+      [
+        8,
+        "Isolate drives and restrain affected moving assemblies.",
+        "Safe access"
+      ],
+      [
+        12,
+        "Remove worn strip; inspect supports and install approved part without fragments.",
+        "Installation"
+      ],
+      [
+        8,
+        "Set specified clearance, restore guards and verify product flow.",
+        "Functional result"
+      ]
+    ]
+  ],
+  [
+    "Palletizer gripper and load retention inspection",
+    "Inspection",
+    "Mechanical",
+    "CLP",
+    "Gripper OEM retention function and approved inspection plan",
+    "safety",
+    "02.01,02.03,02.07,03.05",
+    [
+      [
+        5,
+        "Identify gripper and load path.",
+        "Scope"
+      ],
+      [
+        8,
+        "Isolate motion/air and lower or secure suspended assemblies.",
+        "Restraint verified"
+      ],
+      [
+        8,
+        "Inspect pads, fingers, mountings, hoses and retention devices.",
+        "Condition"
+      ],
+      [
+        8,
+        "Competent authorized test from outside safeguarded zone verifies retention.",
+        "Test result"
+      ]
+    ]
+  ],
+  [
+    "Gearbox rehabilitation and overhaul",
+    "Overhaul",
+    "Mechanical",
+    "RLOT",
+    "Gearbox OEM overhaul manual, fits, backlash and seal specifications",
+    "isolation",
+    "02.06,03.08",
+    [
+      [
+        12,
+        "Record model, baseline backlash and service history.",
+        "Baseline"
+      ],
+      [
+        20,
+        "Isolate, drain and remove using rated supports/lifting.",
+        "Safe removal"
+      ],
+      [
+        45,
+        "Disassemble by approved workshop sequence; inspect gears, bearings and shafts.",
+        "Wear dimensions"
+      ],
+      [
+        45,
+        "Renew approved parts; set fit/preload/backlash per OEM.",
+        "Assembly record"
+      ],
+      [
+        20,
+        "Refill, align, guard and perform approved acceptance test.",
+        "Test report"
+      ]
+    ]
+  ],
+  [
+    "Electric motor overhaul",
+    "Overhaul",
+    "Electrical",
+    "ERL",
+    "Motor OEM overhaul, bearing fits and approved winding tests",
+    "electrical",
+    "02.06,03.08",
+    [
+      [
+        10,
+        "Record rating and electrical/mechanical findings.",
+        "Scope"
+      ],
+      [
+        20,
+        "Isolate and transfer motor by approved lifting plan.",
+        "Safe removal"
+      ],
+      [
+        40,
+        "Competent workshop inspects rotor, stator, bearings, shaft and insulation.",
+        "Inspection data"
+      ],
+      [
+        40,
+        "Renew approved components; assemble to specified fit/torque and test.",
+        "Workshop report"
+      ],
+      [
+        20,
+        "Install, align, restore protection and verify guarded performance.",
+        "Release result"
+      ]
+    ]
+  ],
+  [
+    "Compressor rehabilitation and overhaul",
+    "Overhaul",
+    "Mechanical",
+    "PRLOT",
+    "Compressor OEM clearances, overhaul kit and acceptance test plan",
+    "isolation",
+    "02.06,03.08",
+    [
+      [
+        12,
+        "Verify type, service history and approved kit.",
+        "Scope"
+      ],
+      [
+        20,
+        "Isolate, cool, depressurize and secure assemblies.",
+        "Safe state"
+      ],
+      [
+        45,
+        "Competent workshop inspects wear, seals and contamination.",
+        "Condition report"
+      ],
+      [
+        45,
+        "Renew specified parts and restore OEM clearances and lubrication.",
+        "Assembly record"
+      ],
+      [
+        25,
+        "Competent approved pressure/leak and functional acceptance test.",
+        "Test report"
+      ]
+    ]
+  ],
+  [
+    "Idle motor preservation inspection",
+    "Preservation",
+    "Electrical",
+    "EU",
+    "Motor OEM storage, insulation and anti-condensation guidance",
+    "electrical",
+    "02.08",
+    [
+      [
+        5,
+        "Verify storage duration, environment and preservation plan.",
+        "Plan"
+      ],
+      [
+        6,
+        "Inspect wrapping, enclosure and moisture indicators without electrical exposure.",
+        "Storage condition"
+      ],
+      [
+        6,
+        "Qualified person checks required insulation/anti-condensation by approved procedure.",
+        "Preservation evidence"
+      ],
+      [
+        5,
+        "Renew approved protection and record next review.",
+        "Preservation status"
+      ]
+    ]
+  ],
+  [
+    "Stored gearbox preservation",
+    "Preservation",
+    "Mechanical",
+    "RO",
+    "Gearbox OEM storage orientation, shaft rotation and preservation lubricant instructions",
+    "isolation",
+    "02.08",
+    [
+      [
+        5,
+        "Confirm storage orientation and preservation materials.",
+        "Requirements"
+      ],
+      [
+        6,
+        "Inspect sealing, breather, corrosion and moisture indicators.",
+        "Condition"
+      ],
+      [
+        8,
+        "Perform approved preservation/rotation only with safe securing.",
+        "Action recorded"
+      ],
+      [
+        5,
+        "Restore covers and corrosion protection; record next review.",
+        "Protected state"
+      ]
+    ]
+  ],
+  [
+    "Stored spare bearing inspection",
+    "Preservation",
+    "Mechanical",
+    "U",
+    "Bearing OEM packaging, humidity and storage-life guidance",
+    "",
+    "02.08",
+    [
+      [
+        4,
+        "Verify part, batch, packaging and date.",
+        "Traceability"
+      ],
+      [
+        5,
+        "Inspect sealed package for moisture/impact without unnecessarily opening.",
+        "Condition"
+      ],
+      [
+        4,
+        "Verify environment and stock rotation against OEM guidance.",
+        "Storage check"
+      ],
+      [
+        4,
+        "Quarantine suspect stock and record action.",
+        "Disposition"
+      ]
+    ]
+  ],
+  [
+    "Idle pump depreservation and readiness",
+    "Preservation",
+    "Mechanical",
+    "RQO",
+    "Pump OEM preservation removal and return-to-service instructions",
+    "isolation",
+    "02.08,02.06",
+    [
+      [
+        6,
+        "Review preservation history and approved readiness scope.",
+        "Plan"
+      ],
+      [
+        8,
+        "Remove protective materials and fluids by approved method; contain waste.",
+        "Materials accounted"
+      ],
+      [
+        8,
+        "Inspect shaft, ports, seals and coupling for corrosion or damage.",
+        "Condition"
+      ],
+      [
+        8,
+        "Verify lubrication, alignment and authorized commissioning checks.",
+        "Readiness decision"
+      ]
+    ]
+  ],
+  [
+    "Recurring drive failure RCA",
+    "Root cause analysis",
+    "Mechanical",
+    "U",
+    "Failed component evidence, asset design history and approved RCA method",
+    "condition",
+    "01.03,03.03,03.04",
+    [
+      [
+        8,
+        "Compile failure dates, load, interventions and failed-part evidence.",
+        "Chronology"
+      ],
+      [
+        12,
+        "Compare failure signatures to wear, alignment, lubrication and duty data.",
+        "Hypotheses"
+      ],
+      [
+        12,
+        "Test hypotheses against measurements/design records; separate cause from symptom.",
+        "Supported cause or uncertainty"
+      ],
+      [
+        8,
+        "Propose action owner, verification metric and effectiveness review.",
+        "RCA plan"
+      ]
+    ]
+  ],
+  [
+    "Temporary mechanical repair permanent restoration",
+    "Permanent rectification",
+    "Mechanical",
+    "CL",
+    "Temporary repair register, original design and approved permanent specification",
+    "isolation",
+    "03.02,03.03",
+    [
+      [
+        8,
+        "Identify temporary arrangement, expiry, restrictions and original design.",
+        "Scope"
+      ],
+      [
+        10,
+        "Plan isolation/supports and approved permanent replacement.",
+        "Authorized work plan"
+      ],
+      [
+        20,
+        "Remove temporary arrangement and install approved component under competent procedure.",
+        "Permanent installation"
+      ],
+      [
+        10,
+        "Verify design and function; close temporary record only after release.",
+        "Effectiveness evidence"
+      ]
+    ]
+  ],
+  [
+    "Permanent control software defect rectification",
+    "Software maintenance",
+    "Automation",
+    "US",
+    "Approved functional specification, software version and change validation plan",
+    "safety",
+    "01.03,03.02,03.03,03.04",
+    [
+      [
+        8,
+        "Reproduce documented fault offline or in approved test environment.",
+        "Reproduction evidence"
+      ],
+      [
+        12,
+        "Review backup and change design; use controlled engineering process.",
+        "Reviewed change"
+      ],
+      [
+        15,
+        "Test revised logic and regression cases; involve safety specialist as applicable.",
+        "Validation evidence"
+      ],
+      [
+        10,
+        "Deploy only with authorization; verify function and rollback/version records.",
+        "Authorized release"
+      ]
+    ]
+  ],
+  [
+    "Lubrication route reliability improvement",
+    "Reliability improvement",
+    "Mechanical",
+    "RU",
+    "Asset lubrication chart, failure evidence and approved engineering change plan",
+    "condition",
+    "03.03,03.04",
+    [
+      [
+        8,
+        "Review failures, contamination and inaccessible points by asset.",
+        "Problem evidence"
+      ],
+      [
+        12,
+        "Assess route, type, quantity and intervals against OEM duty.",
+        "Gap analysis"
+      ],
+      [
+        12,
+        "Develop approved remote lubrication/route improvement proposal and assess risks.",
+        "Reviewed design"
+      ],
+      [
+        8,
+        "Verify revised route through field trial and wear/leakage trend.",
+        "Effectiveness result"
+      ]
+    ]
+  ],
+  [
+    "Motor thermal reliability improvement",
+    "Reliability improvement",
+    "Electrical",
+    "EU",
+    "Motor OEM duty, cooling and ambient limitations",
+    "condition",
+    "03.03,03.04,03.07",
+    [
+      [
+        8,
+        "Review load, temperature, duty, cooling and failure pattern.",
+        "Baseline"
+      ],
+      [
+        12,
+        "Assess ventilation, supply/load mismatch and environment against approved data.",
+        "Cause assessment"
+      ],
+      [
+        12,
+        "Propose approved cooling or motor specification improvement.",
+        "Change plan"
+      ],
+      [
+        8,
+        "Compare post-change load/temperature at comparable duty.",
+        "Effectiveness"
+      ]
+    ]
+  ],
+  [
+    "Guard maintainability improvement review",
+    "Maintainability improvement",
+    "Mechanical",
+    "CS",
+    "Approved guard design and machinery risk/change assessment",
+    "safety",
+    "03.04,03.05",
+    [
+      [
+        8,
+        "Identify access problem and present safety function.",
+        "Risk baseline"
+      ],
+      [
+        12,
+        "Develop engineering-reviewed alternative preserving safety functions.",
+        "Design proposal"
+      ],
+      [
+        15,
+        "Implement only under approved change/isolation plan; verify mounting and clearances.",
+        "Installation evidence"
+      ],
+      [
+        12,
+        "Competent specialist validates protection and access improvement.",
+        "Validation report"
+      ]
+    ]
+  ],
+  [
+    "Electrical protective earth rectification",
+    "Safety rectification",
+    "Electrical",
+    "E",
+    "Electrical drawings, approved earthing design and verification procedure",
+    "electrical",
+    "03.01,03.05",
+    [
+      [
+        6,
+        "Confirm reported earth defect and approved design.",
+        "Defect verified"
+      ],
+      [
+        10,
+        "Qualified personnel isolate and verify absence of voltage.",
+        "Safe state"
+      ],
+      [
+        12,
+        "Restore approved bonding/earth connection using specified conductor and joint.",
+        "Installation evidence"
+      ],
+      [
+        10,
+        "Conduct prescribed qualified continuity/protection verification.",
+        "Release report"
+      ]
+    ]
+  ],
+  [
+    "Structural support external examination",
+    "Inspection",
+    "Civil",
+    "AL",
+    "Approved structural drawing, competent inspection scheme and safe access plan",
+    "",
+    "02.01,02.05,02.08,03.05",
+    [
+      [
+        6,
+        "Confirm structure, rating and safe viewing points.",
+        "Scope"
+      ],
+      [
+        12,
+        "Inspect joints, corrosion, deformation and movement from protected access.",
+        "Condition"
+      ],
+      [
+        8,
+        "Compare to approved criteria and refer suspected structural damage to engineer.",
+        "Review required"
+      ],
+      [
+        5,
+        "Restrict access/load if needed and record follow-up.",
+        "Disposition"
+      ]
+    ]
+  ],
+  [
+    "Compressed-air dryer dew-point verification",
+    "Condition monitoring",
+    "Utilities",
+    "P",
+    "Dryer OEM rated pressure dew point and approved measurement point",
+    "condition",
+    "02.01,02.03,02.04,03.07",
+    [
+      [
+        5,
+        "Confirm dew-point target and load.",
+        "Reference"
+      ],
+      [
+        8,
+        "Read existing calibrated dew-point and pressure signals without opening charged lines.",
+        "Readings"
+      ],
+      [
+        6,
+        "Compare baseline and inspect alarms/drains from safe position.",
+        "Deviation"
+      ],
+      [
+        5,
+        "Recommend approved dryer/filter diagnostic intervention.",
+        "Follow-up"
+      ]
+    ]
+  ],
+  [
+    "Packaging machine synchronization assessment",
+    "Performance restoration",
+    "Automation",
+    "CU",
+    "Machine OEM timing diagram, approved positions and sequence diagnostics",
+    "condition",
+    "01.02,01.03,03.01,03.06,03.07",
+    [
+      [
+        5,
+        "Identify affected axis, format and timing symptom.",
+        "Sequence reference"
+      ],
+      [
+        8,
+        "Review position/timing trends through approved diagnostic interface outside hazards.",
+        "Motion data"
+      ],
+      [
+        10,
+        "Compare with approved reference; assess mechanical/feedback deviation.",
+        "Fault evidence"
+      ],
+      [
+        8,
+        "Propose authorized correction and guarded functional verification.",
+        "Restoration plan"
+      ]
+    ]
+  ],
+  [
+    "Permanent piping support restoration",
+    "Permanent rectification",
+    "Civil",
+    "QL",
+    "Approved pipe support drawing, loads and repair procedure",
+    "isolation",
+    "03.02,03.05,03.08",
+    [
+      [
+        8,
+        "Confirm deficient support, loads and thermal movement allowance.",
+        "Design scope"
+      ],
+      [
+        12,
+        "Arrange isolation or engineered safe support with competent approval.",
+        "Safe boundary"
+      ],
+      [
+        20,
+        "Restore support to approved design by authorized method.",
+        "Installation"
+      ],
+      [
+        8,
+        "Verify movement allowance and integrity before removing temporary supports.",
+        "Engineering acceptance"
+      ]
+    ]
+  ],
+  [
+    "Obsolete PLC hardware upgrade review",
+    "Upgrade",
+    "Automation",
+    "US",
+    "OEM compatibility matrix, approved I/O mapping and validation plan",
+    "safety",
+    "03.04,03.02",
+    [
+      [
+        10,
+        "Inventory hardware, firmware, communication and safety dependencies.",
+        "Baseline"
+      ],
+      [
+        15,
+        "Assess replacement compatibility, migration risks and regression/rollback criteria.",
+        "Engineering review"
+      ],
+      [
+        15,
+        "Validate configuration offline and review test plan with competent personnel.",
+        "Test evidence"
+      ],
+      [
+        10,
+        "Propose controlled installation; require separate approved installation task.",
+        "Implementation plan"
+      ]
+    ]
+  ],
+  [
+    "External corrosion protective coating renewal",
+    "Corrosion prevention",
+    "Civil",
+    "UA",
+    "Coating manufacturer preparation, compatibility and application requirements",
+    "",
+    "02.01,02.08,03.01,03.02",
+    [
+      [
+        6,
+        "Identify substrate/coating and environment; assess hazardous material before disturbance.",
+        "Coating system"
+      ],
+      [
+        10,
+        "Arrange approved access/containment and specified surface preparation.",
+        "Preparation"
+      ],
+      [
+        15,
+        "Apply approved coating within specified conditions using exposure controls.",
+        "Application record"
+      ],
+      [
+        8,
+        "Verify coverage, cure and required thickness before reopening access.",
+        "Acceptance"
+      ]
+    ]
+  ],
+  [
+    "Permanent electrical temporary-repair restoration",
+    "Permanent rectification",
+    "Electrical",
+    "E",
+    "Original approved circuit design, temporary repair record and electrical test plan",
+    "electrical",
+    "03.02,03.05",
+    [
+      [
+        8,
+        "Identify temporary connection and original design restrictions.",
+        "Scope verified"
+      ],
+      [
+        10,
+        "Qualified person isolates and verifies all sources.",
+        "Isolation"
+      ],
+      [
+        15,
+        "Remove temporary arrangement and restore approved wiring/protection.",
+        "Installation record"
+      ],
+      [
+        10,
+        "Perform prescribed electrical tests and close temporary record after release.",
+        "Verification"
+      ]
+    ]
+  ],
+  [
+    "Hygienic equipment cleanability improvement",
+    "Reliability improvement",
+    "Mechanical",
+    "FU",
+    "Approved hygienic design criteria and food safety hazard assessment",
+    "",
+    "03.04,03.06",
+    [
+      [
+        8,
+        "Locate residue/harbourage finding and collect evidence by safe method.",
+        "Baseline"
+      ],
+      [
+        12,
+        "Review geometry, drainability and access against approved criteria.",
+        "Design gap"
+      ],
+      [
+        12,
+        "Propose reviewed modification with safety, quality and engineering approval.",
+        "Change proposal"
+      ],
+      [
+        8,
+        "Define sanitation validation and repeat inspection metric.",
+        "Effectiveness plan"
+      ]
+    ]
+  ],
+  [
+    "CIP chemical circuit external leak survey",
+    "Inspection",
+    "Mechanical",
+    "KQF",
+    "Site CIP isolation and equipment pressure boundary procedure",
+    "",
+    "02.01,02.02,02.03,03.01,03.06",
+    [
+      [
+        4,
+        "Identify chemical, circuit and CIP state from records.",
+        "Chemical identity"
+      ],
+      [
+        6,
+        "Observe drips, corrosion and containment from safe position without opening.",
+        "Leak evidence"
+      ],
+      [
+        5,
+        "Review alarms, pressure and consumption for abnormal loss.",
+        "Supporting data"
+      ],
+      [
+        4,
+        "Escalate leak and protect product; follow authorized response.",
+        "Defect status"
+      ]
+    ]
+  ]
+]
