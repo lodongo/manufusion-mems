@@ -112,7 +112,7 @@ export function validateProgramClassification(category: string, subcategory: str
 type CandidateControl={hazardCode:string;mitigationCode:string;instruction:string;critical:boolean;verificationRequired:boolean};
 type CandidateStep={sequence:number;title:string;instruction:string;estimatedMinutes:number;mandatory:boolean;unforgivable:boolean;controls:CandidateControl[];expectedResult:string};
 type CandidateTask={id:string;name:string;version:number;durationMinutes:number;steps:CandidateStep[];safety:{status:string;siteRiskReviewRequired:boolean;executionAuthorized:boolean;hazards:{hazardCode:string;mitigations:CandidateControl[]}[];additionalHazardReviewRequired:boolean};governance:{status:string;plannerDurationEditable:boolean;siteApprovalRequired:boolean}};
-type Program={schemaVersion:string;status:string;maintenanceTypes:{code:string;name:string;subcategories:{code:string;name:string;activities:{id:string;name:string;activityType:string;tasks:CandidateTask[]}[]}[]}};
+type Program={schemaVersion:string;status:string;maintenanceTypes:{code:string;name:string;subcategories:{code:string;name:string;activities:{id:string;name:string;activityType:string;tasks:CandidateTask[]}[]}[]}[]};
 
 export function validateMaintenanceProgramDraft(program:Program) {
  if(program.schemaVersion!=='2.0.0'||program.status!=='draft_foundation_not_for_execution') throw Error('Expected draft maintenance program v2.');

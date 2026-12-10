@@ -19,7 +19,7 @@ function groupName(t:Row){
 }
 // Candidate controls are suggestions, not verified site controls. A guarded observation
 // must not be mistaken for permission to open guards or perform energized intervention.
-function stepControls(all:Row[],instruction:string){
+function stepControls(all:Row[],instruction:string):Row[]{
  const physical=/isolat|open|remov|fit|renew|replace|install|drain|refill|disassembl|clean|lubric|tighten|mount|support|adjust|repair|assembl|restore|apply|discharge|connect|pressure|test|measur|inspect|verify|check|observe|capture|read/i.test(instruction);
  return all.filter(c=>physical||c.hazardCode==='SAF_01_19_005').map(c=>({...c,applicabilityCondition:'Apply only in the actual exposure phase described by the approved site method; do not substitute a guarded observation for required isolation.'}));
 }
@@ -41,7 +41,7 @@ export function expandMaintenanceProgram(raw:Row=source()){
      const prep={instruction:s.context.preparation+' Verify '+t.requiredEquipmentDocument+'.',estimatedMinutes:4,expectedResult:'Correct asset, scope, approved method and parameters confirmed.'};
      const feedback={instruction:s.context.feedback,estimatedMinutes:4,expectedResult:'Actual outcome, evidence and next action recorded.'};
      const steps=[prep,...t.steps,feedback].map((st:Row,i,all:Row[])=>{
-       const mapped=i===0||i===all.length-1?[]:stepControls(controls,st.instruction);
+       const mapped:Row[]=i===0||i===all.length-1?[]:stepControls(controls,st.instruction);
        const title=i===0?'Confirm scope and specifications':i===all.length-1?'Record outcome and follow-up':st.instruction.split(/[,;.] /)[0].slice(0,95);
        return {sequence:i+1,title,instruction:st.instruction,estimatedMinutes:st.estimatedMinutes,mandatory:true,unforgivable:mapped.some(c=>c.critical)&&/isolat|depressur|guard|safe state|protect|release|discharge|restraint/i.test(st.instruction),controls:mapped,safetyBrief:mapped.map(c=>c.instruction).join(' ')||'Confirm safe work conditions and stop if the approved method or scope is missing.',expectedResult:st.expectedResult,feedback:{type:'STRUCTURED_EVIDENCE',required:true,label:st.expectedResult}};
      });
