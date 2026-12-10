@@ -34,6 +34,7 @@ import { orgRoute, hasPerm, type OrgContext } from './guards';
 import { canAt, canAnywhere, nodePath, scopeOf } from './access';
 import { audit } from './audit';
 import { commit, materialIn, physicalOf, stockValOf, withLock, type Write } from './finCore';
+import { sparePurchasePrice } from './maintenanceSparePrice';
 import { catalogItemSpec } from './procurement';
 import { createMaintenanceRequirement } from './purchaseRequirements';
 import {externalPlanKey,externalResourceId,externalTechnical,externalOrderProblem,externalSecured,externalClosureProblem,type ExternalKind} from './maintenanceExternalProcurement';
@@ -43,7 +44,7 @@ import { maintenancePermission, requireMaintenanceRole, configuredMaintenanceRol
 import {groupAt,groupGateRole,outsideExecutionAccess,loadWorkGroupPolicy,workGroupGateAllowed} from './maintenanceWorkGroupPolicy';
 import { workGroupResourcePool, requireOutsideGroupOptIn } from './maintenanceWorkGroups';
 import {validateAssessmentTasks} from './maintenanceTaskAssessment';
-import { assessmentExecutionRoles,pmPlanningRoles } from './maintenanceAssessmentResources';
+import { assessmentExecutionRoles,assessmentSkills,pmPlanningRoles } from './maintenanceAssessmentResources';
 import { assessmentReviewCurrent,maintenanceAssessmentReady } from './maintenanceAssessmentReview';
 import {maintenanceAssessmentApprovalRequired,configuredOrderApprovalStage,technicalClosureApprovalRequired,readMaintenancePolicySnapshot} from './maintenanceGovernancePolicy';
 import {approveStage,requireStageApproval,stageApprovalCurrent,stageApprovalPending,stageReached,STAGE_LABELS} from './maintenanceStageApproval';
@@ -382,6 +383,8 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
                 warehouseId = str(p.warehouseId) || str(spare.warehouseId);
             let available: number | null = null,
                 unitCost: number | null = null,
+                stockAvg = 0,
+                buy: Awaited<ReturnType<typeof sparePurchasePrice>> | null = null,
                 reserved = 0;
             if (materialId && warehouseId) {
                 const m = await materialIn(ctx.orgId, materialId, warehouseId);
@@ -392,7 +395,8 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
                     } catch {
                         available = null;
                     }
-                    unitCost = (await stockValOf(ctx.orgId, warehouseId, materialId)).avg || null;
+                    stockAvg = (await stockValOf(ctx.orgId, warehouseId, materialId)).avg || 0;
+                    buy = await sparePurchasePrice(ctx.orgId, warehouseId, materialId, str(m.data.uom) || str(spare.uom) || 'EA');
                 }
                 const r = await getDoc(`${root(ctx)}/inventory_reservations/${key}`);
                 reserved = Number(r?.data.qty) || 0;
@@ -404,6 +408,23 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
             const requirementId = str(link?.requirementId) || str(p.requirementId);
             const procurement = requirementId ? trace.get(requirementId) : undefined;
             const shortage = Math.max(0, Number(spare.qty) - reserved);
+            // Cost per unit: what is reserved from the warehouse at the stock's moving average, what is still to buy at the
+            // active purchase agreement's price (else the material's standard price). With no stock value, the purchase price
+            // prices all of it.
+            const need = Number(spare.qty) || 0, fromStock = Math.min(reserved, need), toBuy = Math.max(0, need - fromStock);
+            const buyPrice = buy?.price ?? null;
+            if (stockAvg > 0 && buyPrice !== null && toBuy > 0 && need > 0) unitCost = (fromStock * stockAvg + toBuy * buyPrice) / need;
+            else if (stockAvg > 0) unitCost = stockAvg;
+            else if (buyPrice !== null) unitCost = buyPrice;
+            const buyLabel = buy?.source === 'agreement' ? `purchase agreement ${buy.agreement?.number}` : buy?.source === 'standard' ? 'standard price' : '';
+            const priceSource = unitCost === null ? null : {
+                kind: stockAvg > 0 && (toBuy === 0 || buyPrice === null) ? 'stock' : stockAvg > 0 ? 'mixed' : buy?.source || '',
+                label: stockAvg > 0 && (toBuy === 0 || buyPrice === null) ? 'stock average' : stockAvg > 0 ? `stock average and ${buyLabel}` : buyLabel,
+                agreement: buy?.agreement ? { id: buy.agreement.id, number: buy.agreement.number } : null,
+                agreementPrice: buy?.source === 'agreement' ? buyPrice : null,
+                standardPrice: buy?.standard ?? null,
+                currency: buy?.currency ?? '',
+            };
             const status =
                 shortage === 0
                     ? 'reserved'
@@ -432,7 +453,8 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
                 materialId,
                 warehouseId,
                 available,
-                unitCost,
+                unitCost: unitCost === null ? null : Math.round(unitCost * 10000) / 10000,
+                priceSource,
                 reserved,
                 shortage,
                 status,
@@ -708,6 +730,20 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     }
     throw new HttpError(400, 'Unknown planning action.');
 }
+/**
+ * How the chosen employees cover the task's HRM competencies (skills held on their user records). Advisory: a gap is
+ * shown to the planner and, when the plan is saved anyway, acknowledged and recorded on the allocation.
+ */
+async function allocationSkills(task: Obj, personnel: string[]) {
+    const required = [...new Set(texts(task.skillCodes))];
+    if (!required.length) return { required: [] as Array<{ code: string; label: string; covered: boolean }>, missing: [] as Array<{ code: string; label: string }> };
+    const covered = new Set<string>();
+    for (const id of [...new Set(personnel)].slice(0, 50)) { if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) continue; const e = await getDoc(`users/${id}`); texts(e?.data.skillCodes).forEach((c) => covered.add(c)); }
+    const names = new Map((await assessmentSkills()).map((x) => [x.code, x.label] as [string, string]));
+    const label = (c: string) => names.get(c) || c;
+    return { required: required.map((c) => ({ code: c, label: label(c), covered: covered.has(c) })), missing: required.filter((c) => !covered.has(c)).map((c) => ({ code: c, label: label(c) })) };
+}
+
 async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
     if(wo.data.source==='preventive_maintenance'&&action==='allocate')await pmRole(ctx,'allocation',recordPath(wo));
      await requireStageApproval(ctx,wo,'before_assessment');
@@ -778,6 +814,8 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         const externalSpecialist={...bought,provider:str(bought.vendorName)||str(po!.data.vendorName),reference:po!.id,persons,availableDate:date,note:requiredText(b.note,'Confirmation evidence',5),at:nowIso(),by:ctx.uid,name:name(ctx)};
         await saveWo(ctx,wo,{taskPlanning:{...planning,[str(task.id)]:{...p,externalSpecialist}}},'task.external_specialist.confirmed',str(task.id));return {ok:true};
     }
+    // Read-only: how the chosen employees cover the task's competencies (advisory, shown live while allocating).
+    if (action === 'skill_check') return { ...(await allocationSkills(task, texts(b.personnel))), pm: wo.data.source === 'preventive_maintenance' };
     if (action === 'allocate') {
         const ids = [...new Set(texts(b.personnel))];
         const rawOverhead=b.overheadRoles===undefined?rows(object(p.allocation).overheadRoles??task.overheadRoles):rows(b.overheadRoles);
@@ -813,14 +851,11 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             if(verification.warnings.length&&b.pmWarningsAcknowledged!==true)throw new HttpError(409,verification.warnings.join('; ')+' — acknowledge or choose another team.');
             pmVerification={start:new Date(start).toISOString(),end:new Date(end).toISOString(),personnel:ids,policyVersion:recommendation.policy?.version||0,warnings:verification.warnings,plannerAuthoritative:verification.warnings.length>0,namedTeam:pmNamedTeam,verifiedBy:ctx.uid,verifiedAt:nowIso()};
         }
-        const coveredSkills = new Set<string>();
-        for (const id of ids) {
-            const employee = await getDoc(`users/${id}`);
-            texts(employee?.data.skillCodes).forEach((code) => coveredSkills.add(code));
-        }
-        // PM skill gaps are already recorded as advisory findings on the planner-confirmed allocation.
-        if (wo.data.source!=='preventive_maintenance'&&texts(task.skillCodes).some((code) => !coveredSkills.has(code)))
-            throw new HttpError(409, 'Allocated employees do not collectively cover the task HRM competencies.');
+        // Competency matching is advisory (PM records it in its own verification): a gap does not stop the plan, but the
+        // planner must acknowledge it, and the missing skills are recorded on the allocation and in the audit history.
+        const skillGaps = wo.data.source !== 'preventive_maintenance' ? (await allocationSkills(task, ids)).missing : [];
+        if (skillGaps.length && b.skillGapsAcknowledged !== true)
+            throw new HttpError(409, `The allocated employees do not hold: ${skillGaps.map((x) => x.label).join(', ')}. Acknowledge the competency gap to save, or choose other employees.`);
         if ((typeof object(task.assessmentSetup).equipment!=='boolean'||task.toolboxSufficient===true)&&b.toolsReady!==true||b.competenciesConfirmed!==true)
             throw new HttpError(400, 'Confirm tool availability and personnel competencies.');
         await saveWo(
@@ -841,6 +876,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                             outsideGroupOptIn: outside.length > 0,
                             toolsReady: b.toolsReady===true,
                             competenciesConfirmed: true,
+                            ...(skillGaps.length ? { skillGaps, skillGapsAcknowledged: { at: nowIso(), by: ctx.uid, name: name(ctx) } } : { skillGaps: [] }),
                             ...(pmVerification?{pmVerification}:{}),
                             notes: requiredText(b.note, 'Allocation evidence'),
                             by: ctx.uid,
@@ -853,7 +889,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                 plannedByName: name(ctx),
             },
             'task.resources.allocated',
-            (pool.group?.code || 'No work group configured') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only')+(pmVerification&&texts(pmVerification.warnings).length?' · Planner-confirmed despite: '+texts(pmVerification.warnings).join('; ').slice(0,600):''),
+            (pool.group?.code || 'No work group configured') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only')+(pmVerification&&texts(pmVerification.warnings).length?' · Planner-confirmed despite: '+texts(pmVerification.warnings).join('; ').slice(0,600):'')+(skillGaps.length?' · Competency gap acknowledged: '+skillGaps.map(x=>x.label).join(', '):''),
         );
         return { ok: true };
     }
@@ -3478,12 +3514,12 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if(wo.data.source==='preventive_maintenance'&&b.taskId&&terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(b.taskId)]).status)&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))throw new HttpError(409,'Final task resource configuration is immutable.');
         let result;
         if(isWindowFreeOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);
-        else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);
+        else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','skill_check','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);
         else if (['lock_schedule', 'review_risk', 'verify_posting', 'submit_cost', 'confirm_readiness'].includes(action))result=await planningAction(ctx, wo, action);
         else result=await executeMaintenanceAction(ctx, wo, action);
-        await syncOrderAfter(ctx,wo.id,action);return result;
+        if(action!=='skill_check')await syncOrderAfter(ctx,wo.id,action);return result;
     };
-    if(['pm_common_plan_read','pm_reference_safety_setup','pm_planning_risk_setup'].includes(action))return runOperation();
+    if(['pm_common_plan_read','pm_reference_safety_setup','pm_planning_risk_setup','skill_check'].includes(action))return runOperation();
     return withLock(ctx.orgId,'maintenance_operations',runOperation);
 }
 export const maintenanceOperationRoutes = {

@@ -156,6 +156,7 @@ import { finLedgerRoutes } from './finLedger';
 import { finOpsRoutes } from './finOps';
 import { vendorRoutes } from './vendors';
 import { purchaseAgreementRoutes } from './purchaseAgreements';
+import { agreementBenefitRoutes } from './agreementBenefits';
 import { vendorInsightRoutes } from './vendorInsights';
 import { supplierEvaluationRoutes } from './supplierEvaluation';
 import { orgHomeRoutes } from './orgHome';
@@ -1735,6 +1736,7 @@ export const handler = router(recordWiredRoutes({
     ...finOpsRoutes,
     ...vendorRoutes,
     ...purchaseAgreementRoutes,
+    ...agreementBenefitRoutes,
     ...vendorInsightRoutes,
     ...supplierEvaluationRoutes,
     ...orgHomeRoutes,

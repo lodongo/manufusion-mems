@@ -328,3 +328,17 @@ Scope: work orders other than PM schedules (breakdown, corrective, requested wor
 - The limits live in one shared module (`src/shared/taskResourceLimits.ts`), used by both the server and the assessment form. The form lists out-of-range values in the Spares, Services and Resources sections, so commit is no longer refused unexpectedly.
 - Catalogue subtask estimates are rounded up to whole quarter hours, with a minimum of 15 minutes (the planning minimum). Steps without an estimate stay at 0 and are flagged for entry.
 - Tests: [task resource limits](../tests/independent/task-resource-limits.test.mjs).
+
+## 27. Spare pricing from agreements, advisory competency match, agreement Actual Benefits — 2026-12-10
+
+- Spare cost in planning: what is reserved from the warehouse is priced at the stock's moving average. What is still to buy (or all of it, when the stock has no value) is priced at the active purchase agreement's price where the material has one in date, else the material's standard price. The assessment estimate also uses the agreement price. The spare card shows the source and the saving per unit against the standard price, and units show by name.
+- Competency matching is advisory for every work order:
+  - a live "Competency match" shows which task skills the chosen people hold;
+  - a gap does not stop the plan, but must be acknowledged;
+  - the missing skills are recorded on the allocation and in the audit note.
+- Purchase agreement › **Actual Benefits** tab:
+  - After each goods receipt posts, the saving on lines bought under the agreement is logged: net quantity × (standard price − price paid). The amount is in the agreement currency and the organization currency, and the record keeps the receipt, order and journals.
+  - Reversals reduce it.
+  - "Rebuild" (agreement manager) logs any receipt not yet logged, and never double counts.
+- Tables no longer total numeric identifier columns such as line or item numbers. This fixes the clipped "Σ 60" footer on agreement materials.
+- Tests: [agreement benefits and spare price](../tests/independent/agreement-benefits-spare-price.test.mjs); the AP live scenario covers benefit logging and rebuild.

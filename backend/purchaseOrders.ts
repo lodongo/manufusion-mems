@@ -967,6 +967,9 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
     if (register) {
         const { writeReceipt } = await import('./accountsPayable');
         await writeReceipt(ctx, register);
+        // After posting: the saving on lines bought under a purchase agreement is logged on the agreement (Actual Benefits).
+        const { logBenefitsAfterPosting } = await import('./agreementBenefits');
+        await logBenefitsAfterPosting(ctx, doc.id);
     }
     return out;
 }

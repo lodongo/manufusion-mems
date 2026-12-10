@@ -49,9 +49,10 @@ export interface Estimate {
     uncosted: Array<{ task: string; item: string; kind: 'spare' | 'service' }>;
 }
 /**
- * The work order estimate from its assessed tasks. Spares use the live average cost of the planned warehouse stock
- * when known (readiness items), else the cost recorded at assessment; services use their expected cost. Items with no
- * cost are listed so the planner covers them with an allowance.
+ * The work order estimate from its assessed tasks. Spares use the live price of the planned warehouse stock (readiness
+ * items: stock average for what is reserved, the active purchase agreement or standard price for what is still to buy),
+ * else the cost or price estimate recorded at assessment; services use their expected cost. Items with no cost are listed
+ * so the planner covers them with an allowance.
  */
 export function estimateOf(wo: Doc, readinessItems: Obj[], allowance = Number(obj(wo.data.costPlan).allowance) || 0): Estimate {
     let labour = 0,
@@ -66,7 +67,9 @@ export function estimateOf(wo: Doc, readinessItems: Obj[], allowance = Number(ob
         labour += ((direct?hours(direct):(Number(t.persons)||0)*(Number(t.hours)||0))+hours(overhead))*(Number(t.rate)||0);
         for (const s of rows(t.spares)) {
             const live = readinessItems.find((i) => i.taskId === t.id && i.spareId === s.id);
-            const unit = live && typeof live.unitCost === 'number' && live.unitCost > 0 ? Number(live.unitCost) : Number(s.unitCost) > 0 ? Number(s.unitCost) : null;
+            // Live price (stock average, then the active purchase agreement, then the standard price), else what the
+            // assessment recorded (its cost, then its purchase price estimate).
+            const unit = live && typeof live.unitCost === 'number' && live.unitCost > 0 ? Number(live.unitCost) : Number(s.unitCost) > 0 ? Number(s.unitCost) : Number(s.estimateUnitPrice) > 0 ? Number(s.estimateUnitPrice) : null;
             if (unit === null) uncosted.push({ task, item: str(s.description), kind: 'spare' });
             else spares += unit * (Number(s.qty) || 0);
         }

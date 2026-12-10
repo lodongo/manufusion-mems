@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 test('PM preview reads do not acquire the mutation lock, but writes do',()=>{
  const api=read('backend/maintenanceOperations.ts');
- assert.match(api,/if\(\['pm_common_plan_read','pm_reference_safety_setup','pm_planning_risk_setup'\].includes\(action\)\)return runOperation\(\);/);
+ assert.match(api,/if\(\['pm_common_plan_read','pm_reference_safety_setup','pm_planning_risk_setup','skill_check'\].includes\(action\)\)return runOperation\(\);/);
  assert.match(api,/return withLock\(ctx.orgId,'maintenance_operations',runOperation\)/);
  assert.match(api,/await authority\(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN'\)/);
 });
