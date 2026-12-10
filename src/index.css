@@ -167,6 +167,25 @@ input[type='radio']:not(.sr-only) {
     -webkit-overflow-scrolling: touch;
 }
 
+/* Maintenance fullscreen overlays own their scrolling. A declarative lock disappears
+   automatically on navigation/unmount, even when multiple overlays change together. */
+body:has(.mnt-full-screen) {
+    overflow: hidden;
+}
+@media (max-width: 639px) {
+    /* Account for the sticky shell header, main top padding and fixed organization footer. */
+    .mnt-work-order-scroll {
+        max-height: calc(100dvh - var(--mems-top, 4rem) - 3.75rem);
+        min-height: 0;
+        min-width: 0;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+        scroll-padding-bottom: 3rem;
+    }
+}
+
 /* Respect people who ask their device for less motion. */
 @media (prefers-reduced-motion: reduce) {
     *:not(.animate-spin),
