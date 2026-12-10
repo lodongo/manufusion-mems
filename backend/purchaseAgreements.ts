@@ -101,6 +101,7 @@ function flags(ctx: OrgContext, d: Obj) {
         override: manage && ['scheduled', 'active'].includes(s),
         terminate: manage && ['approved', 'scheduled', 'active'].includes(s),
         cancel: manage && ['draft', 'rfq_sent', 'returned'].includes(s),
+        rebuildBenefits: manage && ['active', 'expired', 'terminated'].includes(s),
     };
 }
 

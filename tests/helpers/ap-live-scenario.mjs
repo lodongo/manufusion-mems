@@ -28,6 +28,9 @@ seed(r + '/procurement_orders/PO00000001', {
     lines: [{ no: 10, type: 'material', costCenterId: 'WH01', itemCode: 'MAT1', itemName: 'Bearing', quantity: 10, netUnitPrice: 100, total: 1000, unit: 'EA', categoryCode: 'MEC', requisitionId: 'PRQ000000001', requirementId: 'REQ1' }],
     charges: [{ code: 'VAT', label: 'VAT', kind: 'tax', basis: 'percent', value: 16, amount: 160, requisitionId: 'PRQ000000001' }], deliveries: [], history: [],
 });
+// An active purchase agreement for the bearing: agreed 100 against a standard price of 120.
+seed(r + '/purchase_agreements/PA00000001', { number: 'PA00000001', status: 'active', vendorId: 'V1', vendorName: 'Krones', currency: 'KES', startDate: fy + '-01-01', endDate: fy + '-12-31',
+    items: [{ no: 10, materialId: 'MAT1', warehouseId: 'WH01', materialNumber: 'M0001', name: 'Bearing', expectedQty: 50, applied: true, quote: { unitPrice: 100, currency: 'KES' }, standard: { unitPrice: 120, currency: 'KES' } }] });
 const pdf = { name: 'x.pdf', type: 'application/pdf', data: 'data:application/pdf;base64,JVBERi0xLjQK' };
 const ctx = (uid, body) => ({ uid, orgId: org, role: 'org_super_admin', testMode: true, org: snapshot(r), me: { id: uid, data: { firstName: uid } }, permissions: ['*'], directPermissions: ['*'], grants: [], actor: { uid, email: uid + '@x.test', role: 'org_super_admin', orgId: org }, meta: { ip: 't', userAgent: 't' }, body, claims: { email: uid + '@x.test' }, bypassed: [] });
 const call = (path, uid, body) => apRoutes['POST ' + path][0](ctx(uid, body));
@@ -44,6 +47,16 @@ await assert.rejects(() => call('/api/org/inventory/receipts/receive', 'STORE', 
 await assert.rejects(() => call('/api/org/inventory/receipts/receive', 'STORE', { ...receiveBody, postingVerified: true, posting: [{ key: '10', costCenterId: 'WH01', glCode: '5190' }] }), /Line 10: the GL account changed/);
 const rec = await call('/api/org/inventory/receipts/receive', 'STORE', { ...receiveBody, postingVerified: true, posting: [{ key: '10', costCenterId: 'WH01', glCode: '1100' }] });
 assert.equal(snapshot(r + '/procurement_orders/PO00000001').data.deliveries[0].postingVerification.lines[0].glCode, '1100', 'the verification is recorded on the receipt');
+// After posting, the saving against the standard price is logged on the agreement (Actual Benefits).
+const benefits = (await listDocs(r + '/purchase_agreement_benefits')).map((b) => b.data);
+assert.equal(benefits.length, 1, 'one benefit per agreement, receipt and line');
+assert.deepEqual([benefits[0].paId, benefits[0].poId, benefits[0].lineNo, benefits[0].netQty, benefits[0].standardPrice, benefits[0].actualPrice, benefits[0].savingPerUnit, benefits[0].benefit, benefits[0].benefitOrg], ['PA00000001', 'PO00000001', 10, 10, 120, 100, 20, 200, 200]);
+assert.ok(benefits[0].journals.length >= 1, 'the receipt journal is referenced');
+const { agreementBenefitRoutes } = await import('../../backend/agreementBenefits.ts');
+const benefitView = await agreementBenefitRoutes['POST /api/org/procurement/agreements/benefits'][0](ctx('BUYER', { id: 'PA00000001' }));
+assert.equal(benefitView.totals.benefit, 200); assert.equal(benefitView.totals.receipts, 1);
+const rebuilt = await agreementBenefitRoutes['POST /api/org/procurement/agreements/benefits/rebuild'][0](ctx('BUYER', { id: 'PA00000001' }));
+assert.deepEqual(rebuilt, { logged: 0, updated: 0 }, 'logging again never double counts');
 assert.equal(rec.journals.length, 1, 'goods receipt posted');
 const po = snapshot(r + '/procurement_orders/PO00000001').data;
 assert.equal(po.status, 'full');

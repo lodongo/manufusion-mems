@@ -924,7 +924,7 @@ export const apRoutes = {
         orgRoute('org.fin.ap.adjust.decide', 'FIN.receipt.approve', async (ctx) => {
             const id = str(ctx.body.id);
             if (!DOC_NO.RAD.test(id)) throw new HttpError(404, 'Request not found.');
-            return decide(
+            const out = await decide(
                 ctx,
                 `${P(ctx.orgId).adjust}/${id}`,
                 'FIN.receipt.approve',
@@ -974,6 +974,13 @@ export const apRoutes = {
                 async () => ({}),
                 'Receipt adjustment'
             );
+            // A reversal reduces the purchase agreement benefit logged for the receipt (after it posts).
+            const req = await getDoc(`${P(ctx.orgId).adjust}/${id}`);
+            if (req && str(req.data.status) === 'done' && str(req.data.kind) === 'reverse') {
+                const { logBenefitsAfterPosting } = await import('./agreementBenefits');
+                await logBenefitsAfterPosting(ctx, str(req.data.poId));
+            }
+            return out;
         }),
     ],
     'POST /api/org/fin/ap/adjust/list': [

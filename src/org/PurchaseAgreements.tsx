@@ -57,7 +57,7 @@ interface Detail extends Omit<Row, 'items'> {
     approval: { amount?: number; steps?: Step[] }; history: Array<{ at: string; byName: string; action: string; note: string }>;
     applyProblems: string[]; returnReason: string; rejectReason: string; terminateReason: string; version: number;
 }
-interface Can { edit: boolean; items: boolean; rfq: boolean; quote: boolean; attach: boolean; submit: boolean; approve: boolean; approveWhy: string; activate: boolean; override: boolean; terminate: boolean; cancel: boolean }
+interface Can { edit: boolean; items: boolean; rfq: boolean; quote: boolean; attach: boolean; submit: boolean; approve: boolean; approveWhy: string; activate: boolean; override: boolean; terminate: boolean; cancel: boolean; rebuildBenefits?: boolean }
 
 const money = (n: number | null | undefined, cur = '') => (n === null || n === undefined || !Number.isFinite(n) ? '—' : `${cur ? `${cur} ` : ''}${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`);
 const tone = (s: string): 'brand' | 'muted' | 'danger' | 'warn' => (s === 'active' ? 'brand' : ['pending_approval', 'returned', 'rfq_sent'].includes(s) ? 'warn' : ['rejected', 'cancelled', 'terminated'].includes(s) ? 'danger' : 'muted');
@@ -190,7 +190,7 @@ function NewAgreement() {
 
 // ----- Detail -----
 
-type Tab = 'overview' | 'items' | 'attachments' | 'approval' | 'history';
+type Tab = 'overview' | 'items' | 'attachments' | 'benefits' | 'approval' | 'history';
 
 function AgreementDetail({ id }: { id: string }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<{ agreement: Detail; can: Can; dashboard: Dash | null } & Lists>(`${API}/get`, { id }), [id]);
@@ -240,15 +240,16 @@ function AgreementDetail({ id }: { id: string }) {
                     </button>
                 </>
             }
-            toolbar={<Segmented label='Agreement sections' value={tab} onChange={setTab} options={[{ value: 'overview', label: 'Overview' }, { value: 'items', label: 'Materials', count: a.items.length }, { value: 'attachments', label: 'Attachments', count: a.attachments.length }, { value: 'approval', label: 'Approval' }, { value: 'history', label: 'History' }]} />}
-            bodyFlush={tab === 'items'}
+            toolbar={<Segmented label='Agreement sections' value={tab} onChange={setTab} options={[{ value: 'overview', label: 'Overview' }, { value: 'items', label: 'Materials', count: a.items.length }, { value: 'attachments', label: 'Attachments', count: a.attachments.length }, { value: 'benefits', label: 'Actual Benefits' }, { value: 'approval', label: 'Approval' }, { value: 'history', label: 'History' }]} />}
+            bodyFlush={tab === 'items' || tab === 'benefits'}
         >
-            {note && tab !== 'items' && <Alert tone={note.tone}>{note.text}</Alert>}
+            {note && tab !== 'items' && tab !== 'benefits' && <Alert tone={note.tone}>{note.text}</Alert>}
             {tab === 'overview' && <Overview a={a} can={can} d={d} currencies={data.currencies} onSaved={(t) => { setNote({ tone: 'success', text: t }); reload(); }} />}
             {tab === 'items' && (
                 <ItemsTable a={a} can={can} d={d} lists={data} onOpen={setItem} onAdd={() => setAdding(true)} />
             )}
             {tab === 'attachments' && <Attachments a={a} can={can} onChange={(t) => { setNote({ tone: 'success', text: t }); reload(); }} ask={ask} />}
+            {tab === 'benefits' && <ActualBenefits a={a} can={can} ask={ask} />}
             {tab === 'approval' && <Approval a={a} can={can} />}
             {tab === 'history' && (
                 <div className='space-y-2'>
@@ -371,6 +372,87 @@ function Overview({ a, can, d, currencies, onSaved }: { a: Detail; can: Can; d: 
                     <Button busy={busy} disabled={!dirty} onClick={() => void save()} className='w-full'>Save details</Button>
                 </>
             )}
+        </div>
+    );
+}
+
+// ----- Actual benefits: savings logged from posted receipts -----
+
+interface Benefit {
+    id: string; poId: string; poNumber: string; lineNo: number; recNo: string; receivedOn: string; journals: string[];
+    materialNumber: string; name: string; unit: string; receivedQty: number; reversedQty: number; netQty: number; currency: string;
+    standardPrice: number | null; agreedPrice: number | null; actualPrice: number | null; savingPerUnit: number | null;
+    benefit: number | null; orgCurrency: string; benefitOrg: number | null; aboveAgreed: boolean; loggedAt: string;
+}
+interface BenefitTotals { lines: number; orders: number; receipts: number; netQty: number; benefit: number; benefitOrg: number; noStandardPrice: number; aboveAgreed: number }
+
+function ActualBenefits({ a, can, ask }: { a: Detail; can: Can; ask: ReturnType<typeof useConfirm>['ask'] }) {
+    const { data, error, loading, reload } = useLoad(() => callBackend<{ rows: Benefit[]; totals: BenefitTotals; currency: string; orgCurrency: string }>(`${API}/benefits`, { id: a.id }), [a.id]);
+    const [note, setNote] = useState('');
+    const columns: Array<Column<Benefit>> = [
+        { key: 'received', label: 'Received', type: 'date', value: (b) => b.receivedOn },
+        { key: 'rec', label: 'Receipt', value: (b) => b.recNo, render: (b) => <span className='font-mono'>{b.recNo}</span> },
+        { key: 'po', label: 'Order', value: (b) => b.poNumber, render: (b) => <span className='font-mono'>{b.poNumber}</span> },
+        { key: 'lineNo', label: 'Line', type: 'number', value: (b) => b.lineNo, hidden: true },
+        { key: 'material', label: 'Material', value: (b) => b.materialNumber, render: (b) => <span className='font-mono'>{b.materialNumber}</span> },
+        { key: 'name', label: 'Description', value: (b) => b.name },
+        { key: 'qty', label: 'Net quantity', type: 'number', value: (b) => b.netQty },
+        { key: 'reversed', label: 'Reversed quantity', type: 'number', value: (b) => b.reversedQty || null, hidden: true },
+        { key: 'unit', label: 'Unit', value: (b) => b.unit, hidden: true },
+        { key: 'std', label: 'Standard price', type: 'number', value: (b) => b.standardPrice },
+        { key: 'agreed', label: 'Agreed price', type: 'number', value: (b) => b.agreedPrice },
+        { key: 'paid', label: 'Price paid', type: 'number', value: (b) => b.actualPrice, render: (b) => <span className={b.aboveAgreed ? 'text-amber-300' : ''}>{b.actualPrice ?? '—'}</span> },
+        { key: 'perUnit', label: 'Saving per unit', type: 'number', value: (b) => b.savingPerUnit },
+        { key: 'benefit', label: `Benefit (${a.currency})`, type: 'number', value: (b) => b.benefit, render: (b) => <span className={(b.benefit ?? 0) < 0 ? 'text-red-400' : 'font-medium'}>{b.benefit ?? 'No standard price'}</span> },
+        { key: 'benefitOrg', label: 'Benefit (org currency)', type: 'number', value: (b) => b.benefitOrg, hidden: true },
+        { key: 'journals', label: 'Journals', value: (b) => b.journals.join(', '), hidden: true },
+        { key: 'logged', label: 'Logged', type: 'date', value: (b) => b.loggedAt.slice(0, 10), hidden: true },
+    ];
+    const rebuild = () =>
+        ask({ title: 'Rebuild actual benefits', message: 'Every posted receipt bought under this agreement is checked, and any benefit not yet logged (or changed by a reversal) is logged. Nothing is posted to the ledger.', confirmLabel: 'Rebuild', acknowledge: 'I understand this only updates the benefits log.' }, async () => {
+            const r = await callBackend<{ logged: number; updated: number }>(`${API}/benefits/rebuild`, { id: a.id });
+            setNote(`${r.logged} logged, ${r.updated} updated.`);
+            reload();
+        });
+    if (loading && !data) return <Spinner />;
+    if (error || !data) return <Alert tone='error'>{error || 'Could not load the actual benefits.'}</Alert>;
+    const t = data.totals;
+    return (
+        <div className='flex h-full min-h-0 flex-col'>
+            <div className='shrink-0 space-y-2 p-3'>
+                {note && <Alert tone='success'>{note}</Alert>}
+                <div className='grid grid-cols-2 gap-2 text-sm sm:grid-cols-4'>
+                    {[
+                        ['Actual benefit', money(t.benefit, data.currency)],
+                        ['In org currency', money(t.benefitOrg, data.orgCurrency)],
+                        ['Receipts · orders', `${t.receipts} · ${t.orders}`],
+                        ['Lines above agreed price', String(t.aboveAgreed)],
+                    ].map(([k, v]) => (
+                        <div key={k} className='rounded-xl border border-line bg-panel p-2'>
+                            <p className='text-xs text-muted'>{k}</p>
+                            <p className='font-semibold tabular-nums text-ink'>{v}</p>
+                        </div>
+                    ))}
+                </div>
+                <p className='text-xs text-soft'>
+                    Logged after each goods receipt posts: net quantity received × (standard price − price paid). Reversals reduce it.
+                    {t.noStandardPrice ? ` ${t.noStandardPrice} line(s) have no standard price, so their saving is not known.` : ''}
+                </p>
+            </div>
+            <div className='min-h-0 flex-1'>
+                <RichTable<Benefit>
+                    id='prc.agreements.benefits'
+                    title={`${a.number} actual benefits`}
+                    columns={columns}
+                    rows={data.rows}
+                    rowKey={(b) => b.id}
+                    rowClassName={(b) => (b.aboveAgreed ? 'text-amber-300' : '')}
+                    actions={can.rebuildBenefits ? <Button variant='secondary' onClick={rebuild}>Rebuild</Button> : undefined}
+                    empty='No benefits logged yet. They are logged when goods bought under this agreement are received and posted.'
+                    fileName={`${a.number}-actual-benefits`}
+                    height='h-full'
+                />
+            </div>
         </div>
     );
 }

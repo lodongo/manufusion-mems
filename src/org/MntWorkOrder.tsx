@@ -15,7 +15,7 @@ import { Alert, SelectField, Field, TextArea } from '../components/ui';
 import { Button, Card, Spinner, useLoad } from '../admin/kit';
 import { WorkOrderVouchers } from './StoresIssueVouchers';
 import MntTaskAssessment, { WarehouseSparePicker, CatalogPicker } from './MntTaskAssessment';
-import { FulfilmentTrack, ResourceStatus, SOURCE_LABEL, serviceJustificationLabels, useVendors } from './mntSourcing';
+import { FulfilmentTrack, ResourceStatus, SOURCE_LABEL, serviceJustificationLabels, unitLabel, useVendors } from './mntSourcing';
 import { useFullScreen,MaintenanceResponsibility,ChoicePicker,type MntLists,type MntSetup } from './mntShared';
 import MntGateHint from './MntGateHint';
 import MntPmFeedback,{BreakInLifecycle,PmOutcomeSummary} from './MntPmFeedback';
@@ -209,6 +209,17 @@ function ResourceForm({
         readyAt: resource.executionDate || '',
     });
     const executionRoles=useLoad(()=>callBackend<{executionRoles?:Array<{code:string;label:string}>}>('/api/org/mnt/assessment/options',{code}),[code]);
+    // Competency match is advisory: shown live while choosing people; a gap only needs to be acknowledged to save.
+    const [skills,setSkills]=useState<{required:Array<{code:string;label:string;covered:boolean}>;missing:Array<{code:string;label:string}>;pm?:boolean}|null>(null);
+    const personnelKey=JSON.stringify([...(data.personnel as string[])].sort());
+    useEffect(()=>{
+        if(kind!=='allocate')return;
+        let alive=true;
+        mntApi({action:'skill_check',code,taskId:task.id,personnel:JSON.parse(personnelKey)}).then(r=>{if(alive)setSkills(r as typeof skills);}).catch(()=>{if(alive)setSkills(null);});
+        return ()=>{alive=false;};
+    },[kind,code,task.id,personnelKey]);
+    // PM orders record skill findings in their own personnel verification; the acknowledgement here is for other orders.
+    const skillGaps=skills&&!skills.pm?skills.missing:[];
     const directRows: MntData[]=Array.isArray(task.subtaskRoles)?task.subtaskRoles.flat():task.internalRoleRequirements||[];
     const directPeople=Array.isArray(task.subtaskRoles)?Array.from(new Set(directRows.map(r=>r.roleCode))).reduce((n,k)=>n+Math.max(...directRows.filter(r=>r.roleCode===k).map(r=>Number(r.persons)||0)),0):Number(task.persons)||0;
     const overheadPeople=(data.overheadRoles as MntData[]).reduce((n,r)=>n+(Number(r.persons)||0),0),requiredPeople=directPeople+overheadPeople,selectedPeople=new Set(data.personnel as string[]).size;
@@ -247,6 +258,7 @@ function ResourceForm({
             return setError('Give the suggested supplier and the reason for onboarding.');
         if(kind==='allocate'&&selectedPeople<requiredPeople)return setError(`Select ${requiredPeople-selectedPeople} more employee(s): ${selectedPeople}/${requiredPeople} selected (${directPeople} direct + ${overheadPeople} overhead). Remove unnecessary overhead roles if applicable.`);
         if (kind === 'allocate' && outsideSelected.length && !includeOutsideGroup) return setError('Enable outside-work-group selection to keep the selected outside employees, or remove them.');
+        if (kind === 'allocate' && skillGaps.length && data.skillGapsAcknowledged !== true) return setError('Acknowledge the competency gap, or choose other employees.');
         if (kind === 'secure_spare' && needsWarehouse && !data.warehouseId) return setError('Choose the warehouse.');
         if (kind === 'procure' && (!data.glCode || !data.dateRequired)) return setError('Enter the GL account and the date required.');
         if ((kind === 'procure' || (kind === 'secure_spare' && data.glCode)) && data.postingVerified !== true) return setError('Verify the cost center and GL account of this purchase.');
@@ -276,8 +288,18 @@ function ResourceForm({
                             {includeOutsideGroup&&<optgroup label="Outside work group">{availablePeople.filter(p=>p.inWorkGroup!==true&&!data.personnel.includes(p.id)).map(p=><option key={p.id} value={p.id}>{p.name} · Outside group</option>)}</optgroup>}
                         </SelectField></div>
                     </div>
+                    {skills&&skills.required.length>0&&(
+                        <section className="space-y-2 rounded-xl border border-line p-3" aria-label="Competency match">
+                            <p className="text-sm font-semibold">Competency match <span className="font-normal text-soft">(advisory)</span></p>
+                            <ul className="flex flex-wrap gap-1 text-xs">{skills.required.map(x=><li key={x.code} className={'rounded-full border px-2 py-0.5 '+(x.covered?'border-green-600/40 text-green-600':'border-amber-500/50 text-amber-600')}>{x.covered?'✓ ':'✗ '}{x.label}</li>)}</ul>
+                            {skillGaps.length>0&&<>
+                                <Alert tone="warn">Not held by the selected people: {skillGaps.map(x=>x.label).join(', ')}. You can still save the plan; the gap is recorded on the allocation and in the audit history.</Alert>
+                                <MntCheck label="I accept the competency gap and will arrange the supervision or support the work needs." value={!!data.skillGapsAcknowledged} onChange={(v)=>patch('skillGapsAcknowledged',v)}/>
+                            </>}
+                        </section>
+                    )}
                     <MntCheck
-                        label="The allocated personnel have the required skills and competencies."
+                        label={skillGaps.length?'I confirm the allocated personnel for this task, with the competency gap noted above.':'The allocated personnel have the required skills and competencies.'}
                         value={!!data.competenciesConfirmed}
                         onChange={(v) => patch('competenciesConfirmed', v)}
                     />
@@ -963,7 +985,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                                 <div className="min-w-0">
                                                     <h3 className="break-words font-semibold">{s.description}</h3>
                                                     <p className="text-xs text-soft">
-                                                        {SOURCE_LABEL[s.source] || s.source} · required {s.qty} {s.uom}
+                                                        {SOURCE_LABEL[s.source] || s.source} · required {s.qty} {unitLabel(s.uom)}
                                                         {s.requiredDate ? ' by ' + s.requiredDate : ''}
                                                     </p>
                                                 </div>
@@ -974,7 +996,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                                     ['Usable in warehouse', r.available ?? '—'],
                                                     ['Reserved / issued', r.reserved ?? 0],
                                                     ['Shortage', r.shortage ?? s.qty],
-                                                    ['Unit cost', r.unitCost ?? 'Pending sourcing'],
+                                                    ['Unit cost', typeof r.unitCost === 'number' ? `${r.priceSource?.currency ? r.priceSource.currency + ' ' : ''}${r.unitCost.toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'No price yet'],
                                                 ].map(([k, v]) => (
                                                     <div key={k} className="min-w-0">
                                                         <p className="truncate text-xs text-muted">{k}</p>
@@ -982,6 +1004,15 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                                                     </div>
                                                 ))}
                                             </div>
+                                            {r.priceSource?.label && (
+                                                <p className={`rounded-lg px-2 py-1 text-xs ${r.priceSource.agreement ? 'border border-sky-500/40 bg-sky-500/10' : 'text-soft'}`}>
+                                                    Priced from {r.priceSource.label}
+                                                    {typeof r.priceSource.agreementPrice === 'number' && typeof r.priceSource.standardPrice === 'number' && r.priceSource.standardPrice > r.priceSource.agreementPrice
+                                                        ? ` · saves ${(r.priceSource.standardPrice - r.priceSource.agreementPrice).toLocaleString(undefined, { maximumFractionDigits: 2 })} per unit against the standard price ${r.priceSource.standardPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}`
+                                                        : ''}
+                                                    .
+                                                </p>
+                                            )}
                                             {(s.specifications || s.function) && (
                                                 <p className="break-words text-sm text-soft">
                                                     {s.function ? 'Function: ' + s.function + '. ' : ''}

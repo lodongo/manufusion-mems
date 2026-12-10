@@ -34,7 +34,8 @@ test('proposals, allocation, windows and the planning screen honour the planner 
  assert.match(portfolio,/status:'proposed',advisory:true,warnings/);
  assert.match(ops,/const verification=pmAllocationFindings\(ids,recommendation\.people/);
  assert.match(ops,/if\(ids\.length<requiredPersons&&!\(pmNamedTeam&&ids\.length>=directPersons\)\)throw/);
- assert.match(ops,/wo\.data\.source!=='preventive_maintenance'&&texts\(task\.skillCodes\)\.some/);
+ // Non-PM competency gaps are advisory too (acknowledged and recorded); PM records them in its own verification.
+ assert.match(ops,/const skillGaps = wo\.data\.source !== 'preventive_maintenance' \? \(await allocationSkills\(task, ids\)\)\.missing : \[\];/);
  assert.match(ops,/plannerAuthoritative:verification\.warnings\.length>0/);
  assert.match(ops,/Planner-confirmed despite: /);
  assert.match(ops,/const constraints=pmState\?new Map/);
