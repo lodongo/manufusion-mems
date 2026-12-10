@@ -41,6 +41,7 @@ import {
     type Year,
 } from './finCore';
 import { applyPeriods, fin } from './finRoutes';
+import {financeLocalDate,canResumeCurrentPeriod} from './calendarLifecycle';
 import {carryForwardIssues,sameAdjustment,type DiffLine} from './periodCloseChain';
 import {historicalStockValues} from './historicalStockValuation';
 import {memoized,newRequestMemo,type RequestMemo} from './requestMemo';
@@ -563,7 +564,7 @@ export const finLedgerRoutes = {
             const p = year.periods.find((x) => x.no === no)!;
             const next = await nextApprovers(ctx, reqs.map((r) => ({ ...r.data, id: r.id })), e.units);
             return {
-                period: { fy: year.fy, no, name: p.name, label: year.label, status: p.status, start: p.start, end: p.end, special: p.special, last: year.periods[year.periods.length - 1].no === no, history:objs(p.history),budgetEnabled:year.doc.data.budgetEnabled!==false&&!p.special&&p.budgetEnabled!==false },
+                period: { fy: year.fy, no, name: p.name, label: year.label, status: p.status, start: p.start, end: p.end, special: p.special, canResumePosting:canResumeCurrentPeriod(p,financeLocalDate(new Date(),(await entityOf(ctx.orgId,e.le.id)).settings?.timeZone)), last: year.periods[year.periods.length - 1].no === no, history:objs(p.history),budgetEnabled:year.doc.data.budgetEnabled!==false&&!p.special&&p.budgetEnabled!==false },
                 yearEndJournal: str(year.doc.data.yearEndJournal),
                 yearEndNotNeeded: year.doc.data.yearEndNotNeeded === true,
                 runs: runs.map((r) => ({ id: r.id, kind: str(r.data.kind), at: str(r.data.at), byName: str(r.data.byName), balanced: r.data.balanced === true, clean: r.data.clean === true, status: str(r.data.status), journalId: str(r.data.journalId), lines: objs(r.data.lines), grir: objs(r.data.grir) })).sort((a, b) => b.at.localeCompare(a.at)),
