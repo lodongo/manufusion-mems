@@ -181,7 +181,7 @@ async function getVoucher(ctx: OrgContext) {
     const result=out(doc.data,doc.id,flags);
     // Authorized stores staff and work-order viewers see live financial quantity, not a stale voucher estimate.
     if(!wo||!OPEN.includes(str(doc.data.status)))return result;
-    const remaining=objs(doc.data.lines).map((l):Obj=>({...l,warehouseId:str(doc.data.warehouseId),qty:Math.max(0,round4((Number(l.qty)||0)-(Number(l.issuedQty)||0)))})).filter(l=>l.qty>0);
+    const remaining=objs(doc.data.lines).map(l=>({...l,materialId:str(l.materialId),materialNumber:str(l.materialNumber),no:Number(l.no),taskId:str(l.taskId),warehouseId:str(doc.data.warehouseId),qty:Math.max(0,round4((Number(l.qty)||0)-(Number(l.issuedQty)||0)))})).filter(l=>l.qty>0);
     const preview=await previewOf(ctx,wo,remaining,l=>String(l.no));
     const grouped=new Map<string,{materialId:string;required:number;valued:number}>();
     for(const l of preview.lines){if(l.valuedQty===undefined)continue;const key=l.materialId,old=grouped.get(key);grouped.set(key,{materialId:key,required:round4((old?.required||0)+l.qty),valued:l.valuedQty});}
