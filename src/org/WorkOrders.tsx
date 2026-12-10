@@ -55,6 +55,7 @@ interface Row extends MaintenanceRouting {
     criticalityColor: string;
     priorityLabel: string;
     maintenanceTypeLabel: string;
+    maintenanceCategoryCode?:string;maintenanceCategoryLabel?:string;maintenanceSubcategoryCode?:string;maintenanceSubcategoryLabel?:string;
     workTypeLabel: string;
     disciplineLabel: string;
     plannerName: string;
@@ -152,7 +153,7 @@ const STAGES: Array<[string, string[]]> = [
     ['Close', ['verified', 'closed']],
 ];
 
-export default function WorkOrders({ id, sub }: { id?: string; sub?: string }) {
+export default function WorkOrders({ id, sub, category }: { id?: string; sub?: string; category?:string }) {
     const setup = useMntSetup();
     if (setup.loading && !setup.data) return <Spinner />;
     if (setup.error || !setup.data) return <Alert tone='error'>{setup.error || 'Could not load maintenance.'}</Alert>;
@@ -161,18 +162,18 @@ export default function WorkOrders({ id, sub }: { id?: string; sub?: string }) {
     if (id === 'new') return <Alert tone='info'>Confirm a Work Request to create a Work Order. Assessment is the first step inside the order.</Alert>;
     if(id==='legacy_assessments')return <div className="space-y-3"><Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders')}><ArrowLeft size={16}/> Work orders</Button><WorkRequests area="assessments"/></div>;
     if (id && /^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(id)) return <OrderDetail key={id+':'+(sub||'')} code={id} setup={s} taskId={sub?.startsWith('task-')?sub.slice(5):undefined}/>;
-    return <OrderList setup={s} />;
+    return <OrderList key={category||'all'} setup={s} category={category} />;
 }
 
 // ---------------------------------------------------------------------------
 // List
 // ---------------------------------------------------------------------------
 
-function OrderList({ setup }: { setup: MntSetup }) {
+function OrderList({ setup, category }: { setup: MntSetup;category?:string }) {
     type Tab = 'assessment' | 'planning' | 'readiness' | 'windows' | 'execution' | 'verification' | 'mine' | 'closed' | 'all';
-    const [tab, setTab] = useState<Tab>(() => restoredTableTab<Tab>(['assessment', 'planning', 'readiness', 'windows', 'execution', 'verification', 'mine', 'closed', 'all'], 'assessment'));
-    const listTab = tab !== 'readiness' && tab !== 'windows';
-    const { data, error, loading, reload } = useLoad(() => (listTab ? callBackend<{ rows: Row[];testDeletionEnabled?:boolean;legacyAssessmentCount?:number }>('/api/org/mnt/wo/list', { view: tab }) : Promise.resolve(null)), [tab]);
+    const [tab, setTab] = useState<Tab>(() => category?'assessment':restoredTableTab<Tab>(['assessment', 'planning', 'readiness', 'windows', 'execution', 'verification', 'mine', 'closed', 'all'], 'assessment'));
+    const listTab = !!category || (tab !== 'readiness' && tab !== 'windows');
+    const { data, error, loading, reload } = useLoad(() => (listTab ? callBackend<{ rows: Row[];testDeletionEnabled?:boolean;legacyAssessmentCount?:number }>('/api/org/mnt/wo/list', { view: tab, maintenanceCategoryCode:category||'' }) : Promise.resolve(null)), [tab,category]);
     const cur = setup.currency;
     const columns = useMemo<Array<Column<Row>>>(
         () => [
@@ -202,7 +203,8 @@ function OrderList({ setup }: { setup: MntSetup }) {
             { key: 'assembly', label: 'Assembly', value: (r) => `${r.assemblyCode} ${r.assemblyName}`, hidden: true },
             { key: 'unit', label: 'Equipment unit', value: (r) => `${r.unitCode} ${r.unitName}` },
             { key: 'cc', label: 'Cost center', value: (r) => `${r.costCenterCode} ${r.costCenterName}`, hidden: true },
-            { key: 'mtype', label: 'Maintenance type', value: (r) => r.maintenanceTypeLabel },
+            { key: 'mtype', label: 'Maintenance category', value: (r) => r.maintenanceCategoryLabel||r.maintenanceTypeLabel||'Unclassified' },
+            {key:'msub',label:'Subcategory',value:r=>r.maintenanceSubcategoryLabel||''},
             { key: 'wtype', label: 'Work type', value: (r) => r.workTypeLabel, hidden: true },
             { key: 'disc', label: 'Discipline', value: (r) => r.disciplineLabel, hidden: true },
             { key: 'origin', label: 'From request', value: (r) => r.wrCode || 'Direct', className: 'font-mono whitespace-nowrap' },
@@ -233,17 +235,17 @@ function OrderList({ setup }: { setup: MntSetup }) {
         ['all', 'All'],
     ];
     return (
-        <Screen title='Work orders' bodyClassName={listTab?'flex flex-col':''} toolbar={<WorkspaceViewPicker label='Work order views' value={tab} onChange={setTab} options={tabs.map(([value,label])=>({value,label}))}/>} >
+        <Screen title='Work orders' bodyClassName={listTab?'flex flex-col':''} toolbar={<WorkspaceViewPicker label='Work order views' value={tab} onChange={setTab} options={tabs.filter(([value])=>!category||!['readiness','windows'].includes(value)).map(([value,label])=>({value,label}))}/>} >
             {tab === 'readiness' && <ReadinessReport />}
             {tab === 'windows' && <PlanningWindows />}
-            {!!data?.legacyAssessmentCount&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders/legacy_assessments')}>Legacy assessments ({data.legacyAssessmentCount})</Button>}
+            {!category&&!!data?.legacyAssessmentCount&&<Button variant="secondary" onClick={()=>navigate('organization_admin/work_orders/legacy_assessments')}>Legacy assessments ({data.legacyAssessmentCount})</Button>}
             {data?.testDeletionEnabled&&<MntTestDeletion kind="order" onDeleted={reload}/>}
             {error && <Alert tone='error'>{error}</Alert>}
             {!listTab ? null : loading && !data ? (
                 <Spinner />
             ) : (
                 <RichTable
-                    id={`mnt.wo.${tab}`}
+                    id={`mnt.wo.${category||'all'}.${tab}`}
                     tabKey={tab}
                     title={tabs.find(([value])=>value===tab)?.[1]??'Work orders'}
                     mobileRecordFields={['code','title','status','waitingFor','asset','priority']}
