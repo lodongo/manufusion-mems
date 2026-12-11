@@ -356,6 +356,8 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
     if (editing && editing !== 'new' && module.code === 'MFG' && editing.key === 'primaryContainers')
         return <MfgContainerMetadataBrowser items={editing.items as MfgContainerMetadataRow[]} onBack={()=>{setEditing(null);reload();}}/>;
 
+    if (module.code==='MNT') return <MaintenanceProgramMetadataBrowser canWrite={canWrite}/>;
+
     if (editing && editing !== 'new' && module.code === 'AST' && editing.key === 'utilitySupplies') return <UtilityBrowser items={editing.items as Utility[]} onBack={()=>setEditing(null)}/>;
 
     if (editing && editing !== 'new' && module.code === 'SAF') return <SafMetadataBrowser title={editing.title} items={editing.items} canWrite={canWrite} hazardColors={['hazards','hazardousEnergy','externalEnergySources'].includes(editing.key)} onCancel={()=>{setEditing(null);reload();}}/>;
@@ -383,7 +385,6 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
     return (
         <div className='space-y-3'>
             {module.code==='QLT' && <HaccpMetadataBrowser canWrite={canWrite}/>}
-            {module.code==='MNT' && <MaintenanceProgramMetadataBrowser canWrite={canWrite}/>}
             {canWrite && (data.defaultsAvailable?.length ?? 0) > 0 && <DefaultLists code={module.code} keys={data.defaultsAvailable ?? []} onDone={reload} />}
             {module.code === 'INV' && (
                 <Card className='border-emerald-500/40'>
@@ -403,7 +404,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
             {data.metadata.length === 0 ? (
                 <Empty>No metadata lists yet.</Empty>
             ) : (
-                data.metadata.filter(list => !(module.code==='MNT' && list.key==='maintenanceProgramV2') && !(module.code==='QLT' && list.key==='haccpMaturity') && !(module.code === 'AST' && ['lifecycleStatuses', 'amPrinciples', 'lifecycleValuation'].includes(list.key)) && !(module.code === 'PRC' && list.key === 'stockingPolicies') && !(module.code === 'HRM' && list.key === 'skillsMaster')).map((list) => (
+                data.metadata.filter(list => !(module.code==='QLT' && list.key==='haccpMaturity') && !(module.code === 'AST' && ['lifecycleStatuses', 'amPrinciples', 'lifecycleValuation'].includes(list.key)) && !(module.code === 'PRC' && list.key === 'stockingPolicies') && !(module.code === 'HRM' && list.key === 'skillsMaster')).map((list) => (
                     <button key={list.key} onClick={() => setEditing(list)} className='block w-full text-left'>
                         <Card>
                             <div className='flex items-start justify-between gap-3'>

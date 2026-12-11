@@ -2,7 +2,7 @@
 import {ensureToolCatalogue} from '../maintenanceToolCatalogue';
 import {ensureSupplierRelationshipTemplate} from '../supplierRelationshipTemplate';
 import {ensureHaccpMaster} from '../haccpMaster';
-import {ensureExternalMaintenanceProgramMaster,externalMaintenanceSeedHealth} from '../maintenanceProgramExternal';
+import {ensureMaintenanceClassification,classificationHealth} from '../maintenanceClassificationMaster';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -32,7 +32,7 @@ const server = createServer(async (req, res) => {
         const path = url.pathname;
         // Cloud Run reserves some paths ending in z. Use /health for external verification.
         if (path === '/health' || path === '/healthz') {
-            const draft=url.searchParams.get('maintenanceDraft')==='1'&&process.env.MEMS_ENVIRONMENT==='development'?await externalMaintenanceSeedHealth():undefined;
+            const draft=url.searchParams.get('maintenanceDraft')==='1'&&process.env.MEMS_ENVIRONMENT==='development'?await classificationHealth():undefined;
             return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local', ...(draft?{maintenanceDraft:draft}:{}) });
         }
         if (path.startsWith('/api/')) {
@@ -99,8 +99,8 @@ server.requestTimeout = 90000;
 async function start(){
  if(process.env.MEMS_ENVIRONMENT==='development'){try{const c=await ensureToolCatalogue();console.log('Maintenance tool catalogue published: '+c.count+' entries, '+c.version);}catch(e){console.error('Maintenance tool catalogue import failed; retry from MEMS Admin.',e);}}
  if(process.env.MEMS_ENVIRONMENT==='development' && process.env.MEMS_FIREBASE_PROJECT_ID && process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'){
-  try{const s=await ensureExternalMaintenanceProgramMaster();console.log('Comprehensive maintenance v2 draft: '+s.status+' · '+s.totals.tasks+' tasks');}
-  catch(e){console.error('Comprehensive maintenance draft seed incomplete; resume from Maintenance metadata.',e);}
+  try{const s=await ensureMaintenanceClassification();console.log('Maintenance classification: '+s.status+' · '+s.categories+' categories · '+s.subcategories+' subcategories');}
+  catch(e){console.error('Maintenance classification seed incomplete; retry from Maintenance metadata.',e);}
  }
  server.listen(port, '0.0.0.0', () => {
   console.log('Independent MEMS HTTP service listening on :' + port);
