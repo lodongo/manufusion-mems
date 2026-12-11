@@ -27,7 +27,7 @@ export function parseV3Manifest(json:string):Manifest{
  if(m.format!=='MEMS_ASSET_V3_PARTS_1'||m.version!==V3_VERSION||m.sourceSha256!==SOURCE_SHA||m.parts.length!==177)throw new HttpError(400,'Invalid V3 manifest.');
  const ids=new Set<string>();
  for(const p of m.parts){
-  if(!Object.hasOwn(COUNTS,p.section)||!Number.isInteger(p.index)||p.index<0||p.index>=m.sections[p.section]||!Number.isInteger(p.count)||p.count<1||!/^([a-f0-9]{64})$/.test(p.sha256)||ids.has(partId(p)))throw new HttpError(400,'Invalid V3 part manifest.');
+  if(!Object.prototype.hasOwnProperty.call(COUNTS,p.section)||!Number.isInteger(p.index)||p.index<0||p.index>=m.sections[p.section]||!Number.isInteger(p.count)||p.count<1||!/^([a-f0-9]{64})$/.test(p.sha256)||ids.has(partId(p)))throw new HttpError(400,'Invalid V3 part manifest.');
   ids.add(partId(p));
  }
  for(const [s,n] of Object.entries(COUNTS)){
@@ -36,7 +36,7 @@ export function parseV3Manifest(json:string):Manifest{
  }
  return m;
 }
-function verifyPart(p:Part,json:string){
+export function verifyV3Part(p:Part,json:string){
  if(Buffer.byteLength(json,'utf8')>550000||hash(json)!==p.sha256)throw new HttpError(400,'V3 part checksum mismatch: '+partId(p));
  const rows=JSON.parse(json);
  if(!Array.isArray(rows)||rows.length!==p.count||rows.some(x=>!isObj(x)))throw new HttpError(400,'Invalid V3 part records: '+partId(p));
@@ -68,7 +68,7 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
   gate();const {v,m}=await storedManifest();
   const p=m.parts.find(p=>p.section===str(ctx.body.section)&&p.index===Number(ctx.body.index));
   if(!p)throw new HttpError(400,'Unknown V3 part.');
-  const json=str(ctx.body.json);verifyPart(p,json);
+  const json=str(ctx.body.json);verifyV3Part(p,json);
   const path=BASE+'/parts/'+partId(p),existing=await getDoc(path);
   if(existing){if(str(existing.data.sha256)!==p.sha256||hash(str(existing.data.json))!==p.sha256)throw new HttpError(409,'Existing immutable part is different: '+partId(p));return {ok:true};}
   if(v.data.status!=='importing')throw new HttpError(409,'The release is not open for import.');
@@ -87,7 +87,7 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
    await Promise.all(m.parts.slice(i,i+8).map(async p=>{
     const d=await getDoc(BASE+'/parts/'+partId(p));
     if(!d){missing.push(p);return;}
-    const rows=verifyPart(p,str(d.data.json));
+    const rows=verifyV3Part(p,str(d.data.json));
     if(baseSections.has(p.section))(raw[p.section] as Obj[]).push(...rows);
    }));
   }
@@ -135,7 +135,7 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
   const {m}=await storedManifest();
   const p=m.parts.find(p=>p.section===str(ctx.body.section)&&p.index===Number(ctx.body.index));
   if(!p)throw new HttpError(400,'Unknown V3 part.');
-  const d=await getDoc(BASE+'/parts/'+partId(p));const json=str(d?.data.json);verifyPart(p,json);return {...p,json};
+  const d=await getDoc(BASE+'/parts/'+partId(p));const json=str(d?.data.json);verifyV3Part(p,json);return {...p,json};
  })]
  };
 }
