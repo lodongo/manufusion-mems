@@ -49,13 +49,13 @@ export default function AssetHierarchy({assets,onOpen,onAddAsset}:{assets:Asset[
 }
 
 function NewEquipment({parent,attributes,onCancel,onDone}:{parent:Node;attributes:Hierarchy['attributes'];onCancel:()=>void;onDone:(id:string)=>void}){
- const choices=selectedCostCenterSubcategories(attributes);
+ const choices=selectedCostCenterSubcategories({costSubcategories:attributes.costSubcategories,costSubcategory:attributes.costSubcategory});
  const [subcategory,setSubcategory]=useState(choices.length===1?choices[0]:'');
  const [name,setName]=useState('');
  const [cls,setCls]=useState<ClassDetail|null>(null);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
- const eligible=useLoad(()=>cls?callBackend<{candidates:Array<{tag:string;name:string;status:string;nodeCode:string}>}>('/api/org/assets/eligible-assets',{parentId:parent.id,classCode:cls.code}):Promise.resolve({candidates:[]}),[parent.id,cls?.code]);
+ const eligible=useLoad(()=>cls?callBackend<{candidates:Array<{tag:string;name:string;status:string;nodeCode:string}>}>('/api/org/assets/eligible-for-equipment',{parentId:parent.id,classCode:cls.code}):Promise.resolve({candidates:[]}),[parent.id,cls?.code]);
  const [existing,setExisting]=useState('');
  const save=async()=>{
   if(!cls||!choices.includes(subcategory)||name.trim().length<2||name.trim().length>80){setError('Choose the equipment class and parent cost center subcategory, and enter a name of 2–80 characters.');return;}
@@ -66,7 +66,7 @@ function NewEquipment({parent,attributes,onCancel,onDone}:{parent:Node;attribute
  return <div className='space-y-3'><Button variant='secondary' onClick={onCancel}>Back to hierarchy</Button><Card className='space-y-3'>
  <h2 className='font-semibold'>Add equipment &amp; asset</h2><p className='text-xs text-soft'>{parent.code} · {parent.name}</p>
  <Field id='ast-equipment-name' label='Equipment / asset name' maxLength={80} value={name} onChange={e=>setName(e.target.value)}/>
- <SelectField id='ast-equipment-subcategory' label='Operational cost center subcategory' value={subcategory} onChange={e=>setSubcategory(e.target.value)}><option value=''>Select…</option>{choices.map(x=><option key={x} value={x}>{costCenterSubcategoryLabel(x)}</option>)}</SelectField>
+ <SelectField id='ast-equipment-subcategory' label='Operational cost center subcategory' value={subcategory} onChange={e=>setSubcategory(e.target.value)}><option value=''>Select…</option>{choices.map(x=><option key={x} value={x}>{costCenterSubcategoryLabel(String(attributes.costType??''),x)}</option>)}</SelectField>
  {!choices.length&&<Alert tone='warn'>Configure the parent cost center subcategories in Organization Admin first.</Alert>}
  {cls?<div className='space-y-2'><p className='text-sm font-semibold'>{cls.code} · {cls.name}</p><Button variant='secondary' onClick={()=>{setCls(null);setExisting('');}}>Change asset class</Button></div>:<AssetDictionaryBrowser industryFilterEnabled treePath='/api/org/assets/dictionary/tree' classPath='/api/org/assets/dictionary/class' onPick={c=>{setCls(c);setExisting('');}}/>}
  {cls&&<><AssetMaintenanceDefaults classCode={cls.code} preview/><SelectField id='ast-existing-asset' label='Use compatible existing unassigned asset (optional)' value={existing} onChange={e=>setExisting(e.target.value)} disabled={eligible.loading}><option value=''>Create new draft asset</option>{eligible.data?.candidates.map(a=><option key={a.tag} value={a.tag}>{a.tag} · {a.name}</option>)}</SelectField>{eligible.error&&<Alert tone='warn'>Matching assets could not be loaded: {eligible.error}. Check existing assets before creating equipment.</Alert>}</>}
