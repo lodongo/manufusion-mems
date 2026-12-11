@@ -1,4 +1,4 @@
-import {assetCatalogueV3Routes} from './assetCatalogueV3';
+import {assetCatalogueV3Routes,assetMaintenanceDefaults,readAssetMaintenanceDefaults} from './assetCatalogueV3';
 import {compareAssetTools} from './assetToolReconciliation.mjs';
 import {publishedToolCatalogueForReconciliation} from './maintenanceToolCatalogue';
 import {catalogueFinanceSummary,catalogueFinanceDetail,catalogueFinanceErrors} from './catalogueFinanceView';
@@ -664,6 +664,7 @@ function assetOut(doc: Doc, full = false) {
     return {
         ...base,
         description: str(d.description),
+        maintenanceDefaults: isObj(d.maintenanceDefaults) ? d.maintenanceDefaults : assetMaintenanceDefaults(str(d.dictionaryVersion),str(d.classCode)),
         attributes: isObj(d.attributes) ? d.attributes : {},
         pending: isObj(d.pending) ? d.pending : null,
         pendingNote: str(d.pendingNote),
@@ -943,6 +944,7 @@ export async function createUnitAsset(ctx: OrgContext, unit: { id: string; code:
         categoryCode: str(c.categoryCode),
         subcategoryCode: str(c.subcategoryCode),
         dictionaryVersion: dict.version,
+        maintenanceDefaults: assetMaintenanceDefaults(dict.version,classCode),
         attributes,
         nodeId: unit.id,
         nodeCode: unit.code,
@@ -1425,6 +1427,48 @@ export const assetRoutes = {
     ],
 
     // ----- Organization: asset register -----
+    'POST /api/org/assets/defaults': [
+        orgRoute('org.assets.defaults','AST.view',async ctx=>{
+            requireAst(ctx);
+            const tag=str(ctx.body.tag);
+            if(tag){
+                const asset=await getAsset(ctx,tag);
+                return readAssetMaintenanceDefaults(str(asset.data.classCode),str(asset.data.dictionaryVersion),str(ctx.body.mappingCode));
+            }
+            if(!hasPerm(ctx.permissions,'AST.create'))throw new HttpError(403,'Asset creation permission is required to preview defaults.');
+            const dict=await orgDictionary(ctx),classCode=str(ctx.body.classCode);
+            if(!dict.classes.has(classCode))throw new HttpError(400,'Choose an asset class from the catalogue.');
+            return readAssetMaintenanceDefaults(classCode,dict.version,str(ctx.body.mappingCode));
+        }),
+    ],
+    'POST /api/org/assets/hierarchy': [
+        orgRoute('org.assets.hierarchy','AST.view',async ctx=>{
+            requireAst(ctx);
+            const id=str(ctx.body.id)||'root';
+            const scope=await scopeOf(ctx);
+            const docs=await listDocs(`organizations/${ctx.orgId}/structure`);
+            const byId=new Map(docs.map(d=>[d.id,d]));
+            const visible=new Set<string>();
+            for(const d of docs){
+                if(!inScope(scope,d.id)||!['group','legal_entity','site','department','cost_center','work_center','equipment','assembly'].includes(str(d.data.level)))continue;
+                let at=d.id;
+                for(let i=0;i<15&&at&&at!=='root';i++){
+                    if(visible.has(at))break;
+                    const n=byId.get(at);if(!n)break;visible.add(at);at=str(n.data.parentId);
+                }
+            }
+            if(id!=='root'&&!visible.has(id))throw new HttpError(403,'This unit is outside your assigned asset scope.');
+            const node=byId.get(id);
+            const compact=(d:Doc)=>({id:d.id,parentId:str(d.data.parentId),code:str(d.data.code),name:str(d.data.name),level:str(d.data.level),status:str(d.data.status),inScope:inScope(scope,d.id)});
+            const ancestors:ReturnType<typeof compact>[]=[];
+            let parent=str(node?.data.parentId);
+            for(let i=0;i<15&&parent&&parent!=='root';i++){const d=byId.get(parent);if(!d)break;ancestors.unshift(compact(d));parent=str(d.data.parentId);}
+            const canCreateEquipment=!!node&&str(node.data.level)==='cost_center'&&str(node.data.status)!=='inactive'&&inScope(scope,node.id)&&hasPerm(ctx.permissions,'AST.create')&&hasPerm(ctx.permissions,'ADM.structure')&&await allowedAt(ctx,['AST.create'],node.id,'write')&&await allowedAt(ctx,['ADM.structure'],node.id,'write');
+            const attrs=isObj(node?.data.attributes)?node.data.attributes:{};
+            return {node:node?compact(node):null,ancestors,children:docs.filter(d=>visible.has(d.id)&&str(d.data.parentId)===id).map(compact).sort((a,b)=>a.code.localeCompare(b.code)),canCreateEquipment,canCreateAsset:!!node&&inScope(scope,node.id)&&str(node.data.status)!=='inactive'&&['site','department','cost_center'].includes(str(node.data.level))&&hasPerm(ctx.permissions,'AST.create')&&await allowedAt(ctx,['AST.create'],node.id,'write'),attributes:canCreateEquipment?attrs:{}};
+        }),
+    ],
+
     'POST /api/org/assets/list': [
         orgRoute('org.assets.list', 'AST.view', async (ctx) => {
             requireAst(ctx);
@@ -1571,6 +1615,7 @@ export const assetRoutes = {
                 categoryCode: str(c.categoryCode),
                 subcategoryCode: str(c.subcategoryCode),
                 dictionaryVersion: dict.version,
+                maintenanceDefaults: assetMaintenanceDefaults(dict.version,classCode),
                 attributes,
                 ...location,
                 workCenterId: forWorkCenter,
