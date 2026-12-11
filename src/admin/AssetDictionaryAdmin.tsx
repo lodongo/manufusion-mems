@@ -43,6 +43,7 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
     const [result, setResult] = useState<{ ok: boolean; errors: string[]; warnings: string[]; stats: Record<string, number> } | null>(null);
     const [browse, setBrowse] = useState(false);
     const [browseView, setBrowseView] = useState<'hierarchy'|'library'>('hierarchy');
+    const [classFilter,setClassFilter]=useState('');
     const [reconcile, setReconcile] = useState(false);
     const [busy, setBusy] = useState(false);
 
@@ -181,9 +182,9 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
                 </button>
                 {data?.version==='3.0.0-candidate.1'&&<div className='flex flex-wrap gap-2'>
                     <button type='button' aria-pressed={browseView==='hierarchy'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='hierarchy'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>setBrowseView('hierarchy')}>Asset hierarchy & attributes</button>
-                    <button type='button' aria-pressed={browseView==='library'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='library'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>setBrowseView('library')}>Assemblies, tasks & safety</button>
+                    <button type='button' aria-pressed={browseView==='library'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='library'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>{setClassFilter('');setBrowseView('library');}}>Assemblies, tasks & safety</button>
                 </div>}
-                {browseView==='library'&&data?.version==='3.0.0-candidate.1'?<V3LibraryBrowser/>:<AssetDictionaryBrowser treePath='/api/admin/assets/dictionary/tree' classPath='/api/admin/assets/dictionary/class' />}
+                {browseView==='library'&&data?.version==='3.0.0-candidate.1'?<V3LibraryBrowser initialClass={classFilter}/>:<AssetDictionaryBrowser treePath='/api/admin/assets/dictionary/tree' classPath='/api/admin/assets/dictionary/class' onBrowseMaintenance={data?.version==='3.0.0-candidate.1'?code=>{setClassFilter(code);setBrowseView('library');}:undefined} />}
             </div>
         );
     }
@@ -231,7 +232,7 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
                         </label>
                     )}
                     {data.loaded && (
-                        <Button variant='secondary' onClick={() => {setBrowseView(data.version==='3.0.0-candidate.1'?'library':'hierarchy');setBrowse(true);}}>
+                        <Button variant='secondary' onClick={() => {setClassFilter('');setBrowseView(data.version==='3.0.0-candidate.1'?'library':'hierarchy');setBrowse(true);}}>
                             <Eye className='h-4 w-4' />
                             Browse
                         </Button>
@@ -306,21 +307,24 @@ const fieldLabel=(s:string)=>s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/_/
 const rowName=(r:V3Row)=>['name','title','label','activityName','assemblyName','taskName','description','code','id'].map(k=>r[k]).find(v=>typeof v==='string'&&v.length>0) as string|undefined;
 const rowCode=(r:V3Row)=>['code','id','activityCode','assemblyTypeCode','assetClassCode','profileCode','riskScenarioCode'].map(k=>r[k]).find(v=>typeof v==='string'&&v.length>0) as string|undefined;
 
-function V3Fields({value,depth=0}:{value:unknown;depth?:number}){
+function V3Fields({value,depth=0,field='',onReference}:{value:unknown;depth?:number;field?:string;onReference?:(section:string,code:string)=>void}){
+    const key=field.toLowerCase().replace(/_/g,'');
+    const target=/risk.*(code|id|ref)/.test(key)?'riskScenarioProfiles':/hazard.*(code|id|ref)/.test(key)?'hazardProfiles':/activit.*(code|id|ref)/.test(key)?'maintenanceActivities':/assembly.*(code|id|ref)/.test(key)?'assemblyTypes':/assetclass.*(code|id|ref)/.test(key)?'assetClassAssemblies':'';
+    if(typeof value==='string'&&target&&onReference&&value.length>0&&value.length<180)return <button type='button' className='text-emerald-300 underline break-all text-left' onClick={()=>onReference(target,value)}>{value} ↗</button>;
     if(value===null||value===undefined)return <span className='text-soft'>Not specified</span>;
     if(typeof value==='boolean')return <span>{value?'Yes':'No'}</span>;
     if(typeof value!=='object')return <span className='break-words whitespace-pre-wrap'>{String(value)}</span>;
     if(Array.isArray(value)){
         if(!value.length)return <span className='text-soft'>None recorded</span>;
-        if(value.every(v=>v===null||typeof v!=='object'))return <ul className='list-disc pl-5 space-y-1'>{value.map((v,i)=><li key={i}><V3Fields value={v} depth={depth+1}/></li>)}</ul>;
+        if(value.every(v=>v===null||typeof v!=='object'))return <ul className='list-disc pl-5 space-y-1'>{value.map((v,i)=><li key={i}><V3Fields value={v} depth={depth+1} field={field} onReference={onReference}/></li>)}</ul>;
         return <div className='space-y-2'>{value.map((v,i)=><details key={i} className='rounded-lg border border-line p-2' open={depth<2}>
             <summary className='cursor-pointer break-words font-medium'>{i+1}. {v&&typeof v==='object'&&!Array.isArray(v)?rowName(v as V3Row)||'Details':'Details'}</summary>
-            <div className='mt-2'><V3Fields value={v} depth={depth+1}/></div>
+            <div className='mt-2'><V3Fields value={v} depth={depth+1} field={field} onReference={onReference}/></div>
         </details>)}</div>;
     }
     return <dl className='space-y-2'>{Object.entries(value as V3Row).map(([key,v])=><div key={key} className='min-w-0 border-b border-line pb-2 last:border-b-0'>
         <dt className='text-xs font-semibold text-soft break-words'>{fieldLabel(key)}</dt>
-        <dd className='mt-1 min-w-0 text-sm'><V3Fields value={v} depth={depth+1}/></dd>
+        <dd className='mt-1 min-w-0 text-sm'><V3Fields value={v} depth={depth+1} field={key} onReference={onReference}/></dd>
     </div>)}</dl>;
 }
 
@@ -331,12 +335,12 @@ async function readV3Part(p:V3Part):Promise<V3Row[]>{
     return rows as V3Row[];
 }
 
-function V3LibraryBrowser(){
+function V3LibraryBrowser({initialClass}:{initialClass:string}){
     const {data,error,loading,reload}=useLoad(()=>callBackend<{manifestJson:string;parts:V3Part[]}>(V3_ENDPOINT+'/manifest'));
-    const [section,setSection]=useState('assetClasses');
+    const [section,setSection]=useState(initialClass?'assetClassAssemblies':'assetClasses');
     const [partIndex,setPartIndex]=useState(0);
-    const [input,setInput]=useState('');
-    const [query,setQuery]=useState('');
+    const [input,setInput]=useState(initialClass);
+    const [query,setQuery]=useState(initialClass);
     const [retry,setRetry]=useState(0);
     const [rows,setRows]=useState<V3Row[]>([]);
     const [page,setPage]=useState(0);
@@ -377,7 +381,7 @@ function V3LibraryBrowser(){
     const sections=Object.keys(V3_LABELS).filter(s=>parts?.some(p=>p.section===s));
     for(const p of parts||[])if(!sections.includes(p.section))sections.push(p.section);
     const changeSection=(s:string)=>{setSection(s);setPartIndex(0);setInput('');setQuery('');setSelected(null);};
-    const search=()=>{setQuery(input.trim());setPartIndex(0);setSelected(null);setPage(0);};
+    const search=()=>{setQuery(input.trim());setPartIndex(0);setSelected(null);setPage(0);setRetry(i=>i+1);};
     const pageSize=20;
     if(loading&&!data)return <Spinner/>;
     if(error||!data)return <div className='space-y-2'><Alert tone='error'>{error||'V3 manifest unavailable.'}</Alert><Button variant='secondary' onClick={()=>reload()}>Retry</Button></div>;
@@ -391,11 +395,11 @@ function V3LibraryBrowser(){
         </div>
         <Card>
             <h3 className='text-base font-semibold'>{v3Label(section)}</h3>
-            <p className='text-xs text-soft mt-1'>Search across this entire section by name, class, assembly, activity or safety profile code. Open a record to see every stored field, including ordered tasks and nested risk data. Use exact reference codes to locate linked records in another section.</p>
+            <p className='text-xs text-soft mt-1'>Search across this entire section by name, class, assembly, activity or safety profile code. Open a record to see every stored field, including ordered tasks and nested risk data. Select a linked reference code or search another section to follow the relationship.</p>
             <form className='mt-3 flex flex-wrap gap-2' onSubmit={e=>{e.preventDefault();search();}}>
                 <input className='min-w-0 flex-1 rounded-lg border border-line bg-transparent px-3 py-2 text-sm' aria-label='Search catalogue section' placeholder='Name, code or keyword' value={input} onChange={e=>setInput(e.target.value)}/>
                 <button type='submit' className='rounded-lg bg-emerald-500 text-onbrand px-3 py-2 text-sm font-semibold'>Search</button>
-                {query&&<Button variant='secondary' onClick={()=>{setInput('');setQuery('');}}>Clear</Button>}
+                {query&&<Button type='button' variant='secondary' onClick={()=>{setInput('');setQuery('');}}>Clear</Button>}
             </form>
             {!query&&<div className='mt-3 flex items-center gap-2 flex-wrap'>
                 <Button variant='secondary' disabled={partIndex===0||busy} onClick={()=>setPartIndex(i=>i-1)}>Previous part</Button>
@@ -408,7 +412,7 @@ function V3LibraryBrowser(){
         {busy?<div role='status' className='space-y-2'><Spinner/><p className='text-sm text-soft'>{progress||'Loading catalogue records…'}</p></div>:issue?<div className='space-y-2'><Alert tone='error'>{issue}</Alert><Button variant='secondary' onClick={()=>setRetry(i=>i+1)}>Retry</Button></div>:selected?<Card>
             <Button variant='secondary' onClick={()=>setSelected(null)}>Back to records</Button>
             <h3 className='mt-3 text-lg font-semibold break-words'>{rowName(selected)||rowCode(selected)||'Catalogue record'}</h3>
-            <div className='mt-3'><V3Fields value={selected}/></div>
+            <div className='mt-3'><V3Fields value={selected} onReference={(target,code)=>{setSection(target);setInput(code);setQuery(code);setPartIndex(0);setSelected(null);setPage(0);}}/></div>
         </Card>:<Card>
             <p className='text-sm text-soft mb-2'>{rows.length.toLocaleString()} {query?'matching records':'records in this part'}</p>
             {!rows.length&&<p className='text-sm'>No records found. Try a different keyword or section.</p>}
