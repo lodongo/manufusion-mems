@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, DownloadCloud, Pencil, Plus, Trash2, Undo2, XCircle } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import AssetTechnicalDossier from './AssetTechnicalDossier';
+import AssetHierarchy from './AssetHierarchy';
+import AssetMaintenanceDefaults from './AssetMaintenanceDefaults';
 import AssetUtilitySupplies from './AssetUtilitySupplies';
 import {ManufacturingResourceDetail} from './ManufacturingResources';
 import TroubleshootingContext from './TroubleshootingContext';
@@ -224,7 +226,9 @@ function OrgDictionary() {
 // ----- Register -----
 
 function AssetList({ approvals }: { approvals: boolean }) {
-    const { data, error, loading } = useLoad(() => callBackend<ListData>('/api/org/assets/list'));
+    const { data, error, loading, reload } = useLoad(() => callBackend<ListData>('/api/org/assets/list'));
+    const [view,setView]=useState<'hierarchy'|'table'>(approvals?'table':'hierarchy');
+    const [newAt,setNewAt]=useState<{id:string;equipment?:{id:string;code:string;name:string;classCode:string;className:string}}|null>(null);
     const lifecycle = useLoad(loadLifecycleReference, []);
     const statuses = lifecycle.data?.statuses;
     const rows = useMemo(() => (data?.assets ?? []).filter((a) => !approvals || AWAITING.includes(a.status)), [data, approvals]);
@@ -250,8 +254,16 @@ function AssetList({ approvals }: { approvals: boolean }) {
     );
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the asset register.'}</Alert>;
+    if(newAt)return <AssetForm initialNodeId={newAt.id} workCenter={newAt.equipment} onCancel={()=>{setNewAt(null);reload();}} onDone={tag=>navigate(`organization_admin/assets/${tag}`)}/>;
+    const modeSelector=!approvals?<div className='mb-3 flex flex-wrap gap-2'>
+        <Button variant={view==='hierarchy'?'primary':'secondary'} onClick={()=>setView('hierarchy')}>Asset hierarchy</Button>
+        <Button variant={view==='table'?'primary':'secondary'} onClick={()=>setView('table')}>Register table</Button>
+        {data.can.create&&<Button variant='secondary' onClick={()=>navigate('organization_admin/assets/new')}><Plus className='h-4 w-4'/> New asset</Button>}
+    </div>:null;
+    if(!approvals&&view==='hierarchy')return <div className='space-y-3'>{modeSelector}<AssetHierarchy assets={rows} onRefresh={reload} onOpen={tag=>navigate(`organization_admin/assets/${tag}`)} onAddAsset={(node,equipment)=>setNewAt({id:node.id,equipment})}/></div>;
     return (
         <div>
+            {modeSelector}
             <p className='mb-2 text-xs text-slate-500'>{data.scope === 'all' ? 'Showing the whole organization.' : 'Showing only assets inside your assigned scope.'}</p>
             <RichTable
                 mobileRecordFields={['tag','name','status','location','class','completeness']}
@@ -298,8 +310,8 @@ export function AssetDetail({ tag, back, onBack, startEditing = false, tab }: { 
     const [busy, setBusy] = useState('');
     const [actionError, setActionError] = useState('');
     const [showAll, setShowAll] = useState(false);
-    type Pane = 'core' | 'sku' | Section;
-    const [assetPane,setAssetPane]=useState<Pane|''>(tab && (isCareSection(tab) || tab === 'core' || tab === 'sku') ? tab as Pane : '');
+    type Pane = 'core' | 'sku' | 'defaults' | Section;
+    const [assetPane,setAssetPane]=useState<Pane|''>(tab && (isCareSection(tab) || tab === 'core' || tab === 'sku' || tab === 'defaults') ? tab as Pane : '');
 
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Asset not found.'}</Alert>;
@@ -311,9 +323,9 @@ export function AssetDetail({ tag, back, onBack, startEditing = false, tab }: { 
     const equipmentId=a.workCenterId||(a.nodeLevel==='work_center'?a.nodeId:'');
     // Approved assets carry their care, value and retirement sections; drafts only their core information.
     const registered = ['active', 'change_pending', 'disposal_pending', 'lifecycle_pending', 'validation_pending', 'disposed'].includes(a.status);
-    const pane: Pane = assetPane && (registered || assetPane === 'core' || assetPane === 'sku') ? assetPane : registered && back !== 'asset_approvals' && !startEditing ? 'dashboard' : 'core';
+    const pane: Pane = assetPane && (registered || assetPane === 'core' || assetPane === 'sku' || assetPane === 'defaults') ? assetPane : registered && back !== 'asset_approvals' && !startEditing ? 'dashboard' : 'core';
     const paneTabs: Array<{ key: Pane; label: string }> = [
-        ...(registered ? [CARE_SECTIONS[0]] : []), { key: 'core', label: 'Core information & attributes' },
+        ...(registered ? [CARE_SECTIONS[0]] : []), { key: 'core', label: 'Core information & attributes' }, {key:'defaults',label:'Assemblies, activities & risks'},
         ...(registered ? CARE_SECTIONS.slice(1) : []), ...(equipmentId ? [{ key: 'sku' as Pane, label: 'SKU allocation' }] : []),
     ];
     const panes = <SubTabs<Pane> value={pane} tabs={paneTabs} onChange={setAssetPane} />;
@@ -366,6 +378,7 @@ export function AssetDetail({ tag, back, onBack, startEditing = false, tab }: { 
     const missing = attrs.filter((x) => x.required && !hasValue(a.attributes[x.code]));
     const filled = attrs.filter((x) => hasValue(a.attributes[x.code]));
 
+    if(pane==='defaults')return <div className='space-y-3'><button type='button' onClick={goBack} className='min-h-11 text-sm text-soft'>← Asset register</button>{header}{panes}<AssetMaintenanceDefaults key={a.tag} tag={a.tag}/></div>;
     if (pane !== 'core' && pane !== 'sku') return <div className='space-y-3'>
         <button type='button' onClick={goBack} className='min-h-11 text-sm text-soft'>← {onBack ? 'Back' : back === 'asset_approvals' ? 'Awaiting approval' : 'Asset register'}</button>
         {header}
@@ -637,12 +650,14 @@ const isBlank = (v: Val | undefined) => (Array.isArray(v) ? v.length === 0 : !St
 export function AssetForm({
     asset,
     cls: initialCls,
+    initialNodeId,
     workCenter,
     onDone,
     onCancel,
 }: {
     asset?: AssetFull;
     cls?: ClassDetail;
+    initialNodeId?:string;
     /** When set, the new asset is created at and attributed to this work center. */
     workCenter?: { id: string; code: string; name: string; classCode?: string; className?: string };
     onDone?: (tag: string) => void;
@@ -661,7 +676,7 @@ export function AssetForm({
     const ref = useLoad(() => fetchReference());
     const [name, setName] = useState(asset?.name ?? (workCenter ? workCenter.name : ''));
     const [description, setDescription] = useState(asset?.description ?? '');
-    const [nodeId, setNodeId] = useState(asset?.nodeId ?? workCenter?.id ?? '');
+    const [nodeId, setNodeId] = useState(asset?.nodeId ?? workCenter?.id ?? initialNodeId ?? '');
     const [eligibleEquipment, setEligibleEquipment] = useState<Array<{ id: string; code: string; name: string }>>([]);
     const [selectedEquipmentId, setSelectedEquipmentId] = useState('');
     const [equipmentLoading, setEquipmentLoading] = useState(false);
@@ -864,6 +879,7 @@ export function AssetForm({
                 </Button>
             </div>
             {error && <Alert tone='error'>{error}</Alert>}
+            {!asset&&<AssetMaintenanceDefaults key={cls.code} classCode={cls.code} preview/>}
             <Card className='space-y-3'>
                 {!asset && !workCenter?.classCode && (
                     <button type='button' onClick={() => setCls(null)} className='text-xs text-emerald-300'>
