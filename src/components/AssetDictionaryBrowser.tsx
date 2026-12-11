@@ -172,6 +172,7 @@ export default function AssetDictionaryBrowser({
     classPath,
     body = {},
     onPick,
+    onBrowseMaintenance,
     pickLabel = 'Use this class',
     showAttributes = true,
     industryFilterEnabled = false,
@@ -181,6 +182,7 @@ export default function AssetDictionaryBrowser({
     classPath: string;
     body?: Record<string, unknown>;
     onPick?: (cls: ClassDetail) => void;
+    onBrowseMaintenance?: (code: string) => void;
     pickLabel?: string;
     showAttributes?: boolean;
     industryFilterEnabled?: boolean;
@@ -258,6 +260,7 @@ export default function AssetDictionaryBrowser({
                 code={path.cls}
                 onBack={() => setPath({ group: path.group, category: path.category, subcategory: path.subcategory })}
                 onPick={onPick}
+                onBrowseMaintenance={onBrowseMaintenance}
                 pickLabel={pickLabel}
                 showAttributes={showAttributes}
                 names={names}
@@ -355,6 +358,7 @@ function ClassView({
     code,
     onBack,
     onPick,
+    onBrowseMaintenance,
     pickLabel,
     showAttributes,
     names,
@@ -365,6 +369,7 @@ function ClassView({
     code: string;
     onBack: () => void;
     onPick?: (cls: ClassDetail) => void;
+    onBrowseMaintenance?: (code: string) => void;
     pickLabel: string;
     showAttributes: boolean;
     names: Map<string, string>;
@@ -396,6 +401,7 @@ function ClassView({
             <Card>
                 <p className='font-mono text-xs text-emerald-300'>{data.code}</p>
                 <h2 className='text-lg font-semibold text-white'>{data.name}</h2>
+                {onBrowseMaintenance&&<div className='mt-2'><Button variant='secondary' onClick={()=>onBrowseMaintenance(data.code)}>Browse assemblies &amp; maintenance</Button></div>}
                 <p className='mt-1 text-sm text-slate-300'>{data.description}</p>
                 <div className='mt-2 flex flex-wrap gap-1'>
                     {showAttributes && <Badge>{data.attributes.length} attributes</Badge>}

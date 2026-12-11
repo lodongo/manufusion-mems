@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import AssetToolReconciliation from './AssetToolReconciliation';
 import CatalogueDraftPreview from '../components/CatalogueDraftPreview';
 import { CheckCircle2, Download, Eye, FileUp, ShieldCheck } from 'lucide-react';
@@ -42,6 +42,8 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
     const [wrongFileKind,setWrongFileKind]=useState<AdminCatalogKind|null>(null);
     const [result, setResult] = useState<{ ok: boolean; errors: string[]; warnings: string[]; stats: Record<string, number> } | null>(null);
     const [browse, setBrowse] = useState(false);
+    const [browseView, setBrowseView] = useState<'hierarchy'|'library'>('hierarchy');
+    const [classFilter,setClassFilter]=useState('');
     const [reconcile, setReconcile] = useState(false);
     const [busy, setBusy] = useState(false);
 
@@ -178,7 +180,11 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
                 <button type='button' onClick={() => setBrowse(false)} className='text-sm text-slate-400'>
                     ← Asset catalog
                 </button>
-                <AssetDictionaryBrowser treePath='/api/admin/assets/dictionary/tree' classPath='/api/admin/assets/dictionary/class' />
+                {data?.version==='3.0.0-candidate.1'&&<div className='flex flex-wrap gap-2'>
+                    <button type='button' aria-pressed={browseView==='hierarchy'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='hierarchy'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>setBrowseView('hierarchy')}>Asset hierarchy & attributes</button>
+                    <button type='button' aria-pressed={browseView==='library'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='library'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>{setClassFilter('');setBrowseView('library');}}>Assemblies, tasks & safety</button>
+                </div>}
+                {browseView==='library'&&data?.version==='3.0.0-candidate.1'?<V3LibraryBrowser initialClass={classFilter}/>:<AssetDictionaryBrowser treePath='/api/admin/assets/dictionary/tree' classPath='/api/admin/assets/dictionary/class' onBrowseMaintenance={data?.version==='3.0.0-candidate.1'?code=>{setClassFilter(code);setBrowseView('library');}:undefined} />}
             </div>
         );
     }
@@ -226,7 +232,7 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
                         </label>
                     )}
                     {data.loaded && (
-                        <Button variant='secondary' onClick={() => setBrowse(true)}>
+                        <Button variant='secondary' onClick={() => {setClassFilter('');setBrowseView(data.version==='3.0.0-candidate.1'?'library':'hierarchy');setBrowse(true);}}>
                             <Eye className='h-4 w-4' />
                             Browse
                         </Button>
@@ -276,4 +282,150 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
             <CatalogueDraftPreview kind='assets' />
         </div>
     );
+}
+
+
+// Read-only browser of the active, checksum-verified V3 source. Keep each part lazy;
+// never load the full 177-part release on opening the page.
+type V3Part={section:string;index:number;count:number};
+type V3Row=Record<string,unknown>;
+const V3_ENDPOINT='/api/admin/assets/catalog/v3';
+const V3_LABELS:Record<string,string>={
+    assetClasses:'Asset classes',assetClassAssemblies:'Asset → assembly mappings',
+    assemblyTypes:'Assembly types',assemblyTemplates:'Assembly templates',
+    assemblyTechnicalFamilies:'Assembly technical families',
+    maintenanceClassification:'Maintenance categories & subcategories',
+    maintenanceActivities:'Maintenance activities & ordered tasks',
+    maintenanceCoverage:'Maintenance coverage by asset',
+    hazardProfiles:'Hazards, injuries & controls',
+    riskScenarioProfiles:'Safety risk analysis & scoring',
+    groups:'Asset groups',categories:'Asset categories',subcategories:'Asset subcategories',
+    attributeDomains:'Attribute domains',attributes:'Attributes',profiles:'Attribute profiles'
+};
+const v3Label=(s:string)=>V3_LABELS[s]||s.replace(/([a-z])([A-Z])/g,'$1 $2');
+const fieldLabel=(s:string)=>s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
+const rowName=(r:V3Row)=>['name','title','label','activityName','assemblyName','taskName','description','code','id'].map(k=>r[k]).find(v=>typeof v==='string'&&v.length>0) as string|undefined;
+const rowCode=(r:V3Row)=>['code','id','activityCode','assemblyTypeCode','assetClassCode','profileCode','riskScenarioCode'].map(k=>r[k]).find(v=>typeof v==='string'&&v.length>0) as string|undefined;
+
+function V3Fields({value,depth=0,field='',onReference}:{value:unknown;depth?:number;field?:string;onReference?:(section:string,code:string)=>void}){
+    const key=field.toLowerCase().replace(/_/g,'');
+    const target=/risk.*(code|id|ref)/.test(key)?'riskScenarioProfiles':/hazard.*(code|id|ref)/.test(key)?'hazardProfiles':/activit.*(code|id|ref)/.test(key)?'maintenanceActivities':/assembly.*(code|id|ref)/.test(key)?'assemblyTypes':/assetclass.*(code|id|ref)/.test(key)?'assetClassAssemblies':'';
+    if(typeof value==='string'&&target&&onReference&&value.length>0&&value.length<180)return <button type='button' className='text-emerald-300 underline break-all text-left' onClick={()=>onReference(target,value)}>{value} ↗</button>;
+    if(value===null||value===undefined)return <span className='text-soft'>Not specified</span>;
+    if(typeof value==='boolean')return <span>{value?'Yes':'No'}</span>;
+    if(typeof value!=='object')return <span className='break-words whitespace-pre-wrap'>{String(value)}</span>;
+    if(Array.isArray(value)){
+        if(!value.length)return <span className='text-soft'>None recorded</span>;
+        if(value.every(v=>v===null||typeof v!=='object'))return <ul className='list-disc pl-5 space-y-1'>{value.map((v,i)=><li key={i}><V3Fields value={v} depth={depth+1} field={field} onReference={onReference}/></li>)}</ul>;
+        return <div className='space-y-2'>{value.map((v,i)=><details key={i} className='rounded-lg border border-line p-2' open={depth<2}>
+            <summary className='cursor-pointer break-words font-medium'>{i+1}. {v&&typeof v==='object'&&!Array.isArray(v)?rowName(v as V3Row)||'Details':'Details'}</summary>
+            <div className='mt-2'><V3Fields value={v} depth={depth+1} field={field} onReference={onReference}/></div>
+        </details>)}</div>;
+    }
+    return <dl className='space-y-2'>{Object.entries(value as V3Row).map(([key,v])=><div key={key} className='min-w-0 border-b border-line pb-2 last:border-b-0'>
+        <dt className='text-xs font-semibold text-soft break-words'>{fieldLabel(key)}</dt>
+        <dd className='mt-1 min-w-0 text-sm'><V3Fields value={v} depth={depth+1} field={key} onReference={onReference}/></dd>
+    </div>)}</dl>;
+}
+
+async function readV3Part(p:V3Part):Promise<V3Row[]>{
+    const res=await callBackend<{json:string}>(V3_ENDPOINT+'/read-part',{section:p.section,index:p.index});
+    const rows:unknown=JSON.parse(res.json);
+    if(!Array.isArray(rows))throw new Error('Invalid catalogue part response.');
+    return rows as V3Row[];
+}
+
+function V3LibraryBrowser({initialClass}:{initialClass:string}){
+    const {data,error,loading,reload}=useLoad(()=>callBackend<{manifestJson:string;parts:V3Part[]}>(V3_ENDPOINT+'/manifest'));
+    const [section,setSection]=useState(initialClass?'assetClassAssemblies':'assetClasses');
+    const [partIndex,setPartIndex]=useState(0);
+    const [input,setInput]=useState(initialClass);
+    const [query,setQuery]=useState(initialClass);
+    const [retry,setRetry]=useState(0);
+    const [rows,setRows]=useState<V3Row[]>([]);
+    const [page,setPage]=useState(0);
+    const [selected,setSelected]=useState<V3Row|null>(null);
+    const [busy,setBusy]=useState(true);
+    const [issue,setIssue]=useState('');
+    const [progress,setProgress]=useState('');
+    const parts=data?.parts;
+    useEffect(()=>{
+        if(!parts)return;
+        let cancelled=false;
+        const load=async()=>{
+            setBusy(true);setIssue('');setRows([]);setSelected(null);setPage(0);setProgress('');
+            try{
+                const available=parts.filter(p=>p.section===section).sort((a,b)=>a.index-b.index);
+                if(!available.length)return;
+                if(!query){
+                    const p=available[partIndex];
+                    if(p){const list=await readV3Part(p);if(!cancelled)setRows(list);}
+                }else{
+                    const matches:V3Row[]=[];
+                    const q=query.toLocaleLowerCase();
+                    for(let i=0;i<available.length;i++){
+                        if(cancelled)return;
+                        setProgress('Searching '+(i+1)+' of '+available.length+' parts…');
+                        const list=await readV3Part(available[i]);
+                        for(const row of list)if(JSON.stringify(row).toLocaleLowerCase().includes(q))matches.push(row);
+                    }
+                    if(!cancelled)setRows(matches);
+                }
+            }catch(e){if(!cancelled)setIssue(e instanceof Error?e.message:'Unable to read catalogue records.');}
+            finally{if(!cancelled){setBusy(false);setProgress('');}}
+        };
+        void load();
+        return()=>{cancelled=true;};
+    },[parts,section,partIndex,query,retry]);
+    const available=(parts||[]).filter(p=>p.section===section).sort((a,b)=>a.index-b.index);
+    const sections=Object.keys(V3_LABELS).filter(s=>parts?.some(p=>p.section===s));
+    for(const p of parts||[])if(!sections.includes(p.section))sections.push(p.section);
+    const changeSection=(s:string)=>{setSection(s);setPartIndex(0);setInput('');setQuery('');setSelected(null);};
+    const search=()=>{setQuery(input.trim());setPartIndex(0);setSelected(null);setPage(0);setRetry(i=>i+1);};
+    const pageSize=20;
+    if(loading&&!data)return <Spinner/>;
+    if(error||!data)return <div className='space-y-2'><Alert tone='error'>{error||'V3 manifest unavailable.'}</Alert><Button variant='secondary' onClick={()=>reload()}>Retry</Button></div>;
+    return <div className='space-y-3 min-w-0'>
+        <Alert tone='info'>Read-only candidate knowledge base. Safety scores and maintenance instructions require site and Safety approval before use. This browser does not authorize execution.</Alert>
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2'>
+            {sections.map(s=><button type='button' key={s} aria-pressed={section===s} onClick={()=>changeSection(s)} className={'rounded-xl border p-3 text-left min-w-0 '+(section===s?'border-emerald-500 bg-emerald-500/10':'border-line')}>
+                <span className='block text-sm font-semibold break-words'>{v3Label(s)}</span>
+                <span className='block text-xs text-soft'>{(parts||[]).filter(p=>p.section===s).reduce((n,p)=>n+p.count,0).toLocaleString()} records</span>
+            </button>)}
+        </div>
+        <Card>
+            <h3 className='text-base font-semibold'>{v3Label(section)}</h3>
+            <p className='text-xs text-soft mt-1'>Search across this entire section by name, class, assembly, activity or safety profile code. Open a record to see every stored field, including ordered tasks and nested risk data. Select a linked reference code or search another section to follow the relationship.</p>
+            <form className='mt-3 flex flex-wrap gap-2' onSubmit={e=>{e.preventDefault();search();}}>
+                <input className='min-w-0 flex-1 rounded-lg border border-line bg-transparent px-3 py-2 text-sm' aria-label='Search catalogue section' placeholder='Name, code or keyword' value={input} onChange={e=>setInput(e.target.value)}/>
+                <button type='submit' className='rounded-lg bg-emerald-500 text-onbrand px-3 py-2 text-sm font-semibold'>Search</button>
+                {query&&<Button type='button' variant='secondary' onClick={()=>{setInput('');setQuery('');}}>Clear</Button>}
+            </form>
+            {!query&&<div className='mt-3 flex items-center gap-2 flex-wrap'>
+                <Button variant='secondary' disabled={partIndex===0||busy} onClick={()=>setPartIndex(i=>i-1)}>Previous part</Button>
+                <label className='text-sm'>Part <select className='rounded-lg border border-line bg-transparent p-2' value={partIndex} onChange={e=>setPartIndex(Number(e.target.value))}>
+                    {available.map((p,i)=><option key={p.index} value={i}>{i+1} / {available.length} ({p.count} records)</option>)}
+                </select></label>
+                <Button variant='secondary' disabled={partIndex+1>=available.length||busy} onClick={()=>setPartIndex(i=>i+1)}>Next part</Button>
+            </div>}
+        </Card>
+        {busy?<div role='status' className='space-y-2'><Spinner/><p className='text-sm text-soft'>{progress||'Loading catalogue records…'}</p></div>:issue?<div className='space-y-2'><Alert tone='error'>{issue}</Alert><Button variant='secondary' onClick={()=>setRetry(i=>i+1)}>Retry</Button></div>:selected?<Card>
+            <Button variant='secondary' onClick={()=>setSelected(null)}>Back to records</Button>
+            <h3 className='mt-3 text-lg font-semibold break-words'>{rowName(selected)||rowCode(selected)||'Catalogue record'}</h3>
+            <div className='mt-3'><V3Fields value={selected} onReference={(target,code)=>{setSection(target);setInput(code);setQuery(code);setPartIndex(0);setSelected(null);setPage(0);}}/></div>
+        </Card>:<Card>
+            <p className='text-sm text-soft mb-2'>{rows.length.toLocaleString()} {query?'matching records':'records in this part'}</p>
+            {!rows.length&&<p className='text-sm'>No records found. Try a different keyword or section.</p>}
+            <div className='space-y-2'>{rows.slice(page*pageSize,(page+1)*pageSize).map((row,i)=><button type='button' key={page*pageSize+i} className='w-full rounded-xl border border-line p-3 text-left' onClick={()=>setSelected(row)}>
+                <span className='block font-medium text-sm break-words'>{rowName(row)||rowCode(row)||'Record '+(page*pageSize+i+1)}</span>
+                {rowCode(row)&&<span className='block text-xs font-mono text-soft break-all'>{rowCode(row)}</span>}
+                {Array.isArray(row.tasks)&&<span className='block text-xs text-soft'>{row.tasks.length} ordered tasks</span>}
+            </button>)}</div>
+            {rows.length>pageSize&&<div className='mt-3 flex flex-wrap items-center gap-2'>
+                <Button variant='secondary' disabled={page===0} onClick={()=>setPage(i=>i-1)}>Previous</Button>
+                <span className='text-xs'>Page {page+1} / {Math.ceil(rows.length/pageSize)}</span>
+                <Button variant='secondary' disabled={(page+1)*pageSize>=rows.length} onClick={()=>setPage(i=>i+1)}>Next</Button>
+            </div>}
+        </Card>}
+    </div>;
 }
