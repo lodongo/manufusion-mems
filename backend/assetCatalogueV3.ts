@@ -153,3 +153,41 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
  })]
  };
 }
+
+// Immutable V3 release references for organization assets. The class and assembly
+// are validated server-side; these are candidates, never work authorizations.
+const ACTIVITY_RANGES:ReadonlyArray<readonly [number,number]>=[[1,11],[11,20],[20,30],[30,38],[38,47],[47,56],[56,65],[65,74],[74,82],[82,90],[90,98],[98,106],[106,114],[114,122],[122,129],[129,137],[137,144],[145,152],[152,160],[160,167],[167,175],[175,183],[183,191],[191,199],[199,206],[206,214],[214,222],[222,230],[230,237],[237,245],[245,253],[253,261],[261,269],[269,277],[277,285],[285,293],[293,301],[301,310],[310,318],[319,326],[326,334],[334,342],[342,351],[351,359],[359,367],[367,375],[375,383],[383,391],[391,400],[400,408],[408,416],[416,424],[424,433],[433,440],[440,448],[448,456],[456,463],[463,471],[471,479],[479,487],[487,495],[495,504],[504,511],[511,520],[520,528],[528,536],[536,544],[544,554],[554,564],[564,572],[572,579],[579,587],[587,596],[596,604],[604,612],[612,619],[620,628],[628,636],[636,643],[643,651],[651,659],[659,667],[667,676],[676,684],[684,693],[693,701],[701,710],[710,718],[718,726],[726,735],[735,744],[744,754],[754,764],[764,773],[773,781],[781,790],[790,799],[799,808],[808,816],[816,825],[825,834],[834,843],[843,852],[852,860],[861,869],[869,878],[878,886],[886,896],[896,906],[906,916],[916,926],[927,937],[937,947],[947,957],[957,967],[967,977],[977,987],[987,997],[3,998],[103,181],[182,256],[257,355],[356,460],[460,574],[575,676],[676,801],[801,883]];
+const MAPPING_PARTS:Record<string,number[]>={"AC":[11,17],"AG":[15,17],"CI":[0,1],"CO":[15],"EH":[13],"EL":[9,10,17],"IT":[14,17],"LB":[12,13],"LP":[0],"MD":[14,15],"ME":[9,17],"MH":[11,12,17],"PM":[1,2,3,4,5,6,7,8,9,15,16,17],"TR":[13,14],"TW":[12,15],"UT":[10,11,17]};
+async function verifiedRows(section:string,match:(r:Obj)=>boolean,indices?:number[]){
+ const {m}=await storedManifest();
+ const parts=m.parts.filter(p=>p.section===section&&(!indices||indices.includes(p.index))).sort((a,b)=>a.index-b.index);
+ const rows:Obj[]=[];
+ for(let i=0;i<parts.length;i+=4){const batch=await Promise.all(parts.slice(i,i+4).map(async p=>{const d=await getDoc(BASE+'/parts/'+partId(p));return verifyV3Part(p,str(d?.data.json));}));for(const b of batch)rows.push(...b.filter(match));}
+ return rows;
+}
+export function assetMaintenanceDefaults(version:string,classCode:string):Obj{
+ return version===V3_VERSION?{version,manifestSha256:V3_MANIFEST_SHA,classCode,mode:'inherited_candidate',executionAuthorized:false,reviewRequired:true}:{};
+}
+export async function readAssetMaintenanceDefaults(classCode:string,version:string,mappingCode:string){
+ const pointer=await getDoc(POINTER);
+ const release=await getDoc(BASE);
+ const pinned=version===V3_VERSION;
+ if(!release||(!pinned&&str(pointer?.data.activeVid)!==VID)||!['active','superseded'].includes(str(release.data.status)))return {available:false,version:'',pinned:false,assemblies:[],coverage:null,executionAuthorized:false};
+ const assemblies=await verifiedRows('assetClassAssemblies',r=>str(r.assetClassCode)===classCode,MAPPING_PARTS[classCode.split('-')[0]]);
+ const coverage=(await verifiedRows('maintenanceCoverage',r=>str(r.assetClassCode)===classCode))[0]??null;
+ const base={available:true,version:V3_VERSION,pinned,assemblies:assemblies.sort((a,b)=>Number(a.sequence??0)-Number(b.sequence??0)),coverage,executionAuthorized:false};
+ if(!mappingCode)return base;
+ const selected=assemblies.find(a=>str(a.code)===mappingCode);
+ if(!selected)throw new HttpError(400,'Choose an assembly mapped to this asset class.');
+ const assemblyCode=str(selected.assemblyTypeCode),n=Number(assemblyCode.split('-').pop());
+ const indices=ACTIVITY_RANGES.flatMap(([lo,hi],i)=>lo<=n&&n<=hi?[i]:[]);
+ const [types,classification,activities]=await Promise.all([
+ verifiedRows('assemblyTypes',r=>str(r.code)===assemblyCode),verifiedRows('maintenanceClassification',()=>true),verifiedRows('maintenanceActivities',r=>str(r.assemblyTypeCode)===assemblyCode,indices.length?indices:undefined)]);
+ if(!types[0])throw new HttpError(409,'The inherited assembly definition is missing.');
+ const refs=new Set<string>();for(const a of activities){for(const t of Array.isArray(a.tasks)?a.tasks:[])if(isObj(t))for(const r of Array.isArray(t.riskProfileRefs)?t.riskProfileRefs:[])if(typeof r==='string')refs.add(r);}
+ const risks=await verifiedRows('riskScenarioProfiles',r=>refs.has(str(r.code)));
+ if(risks.length!==refs.size)throw new HttpError(409,'Inherited task risk references are incomplete.');
+ const hazardRefs=new Set(risks.map(r=>str(r.hazardProfileRef)));
+ const hazards=await verifiedRows('hazardProfiles',r=>hazardRefs.has(str(r.profileCode)));
+ return {...base,assembly:types[0],classification,activities,risks,hazards};
+}
