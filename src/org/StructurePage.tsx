@@ -8,6 +8,8 @@ import CostCenterUtilitySupplies from './CostCenterUtilitySupplies';
 import StoredEnergy from './StoredEnergy';
 import StoredEnergyReview from './StoredEnergyReview';
 import AssemblyActivities from './AssemblyActivities';
+import LoadDefaultAssemblies from './LoadDefaultAssemblies';
+import AssetMaintenanceDefaults from './AssetMaintenanceDefaults';
 import ActivityRiskRegister from './ActivityRiskRegister';
 import ActivityRiskLegacy from './ActivityRiskLegacy';
 import {EquipmentEnergySources,ActivityClassRisks} from './SafEquipment';
@@ -47,6 +49,7 @@ interface Node {
     managerRoleTitle?: string;
     managerHolders?: string[];
     childCount?: number;
+    catalogueAssembly?: {mappingCode:string;reviewRequired:boolean}|null;
 }
 
 interface BomLine {
@@ -172,7 +175,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
             />
         );
     }
-    if (mode?.type === 'bom' && node) return <BomForm canEdit={canEdit} assembly={node} bom={mode.bom} onDone={done} onCancel={() => setMode(null)} />;
+    if (mode?.type === 'bom' && node) return <BomForm canEdit={canEdit} assemblies={data.children.filter(c=>c.level==='assembly')} assembly={node} bom={mode.bom} onDone={done} onCancel={() => setMode(null)} />;
     if (mode?.type === 'asset' && node)
         return (
             <WorkCenterAsset
@@ -187,7 +190,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
     if (mode?.type === 'hazardous-energy' && node) return <EquipmentEnergySources workCenterId={node.id} onBack={()=>setMode(null)}/>;
     if(mode?.type==='equipment-tasks'&&node)return <EquipmentTasks workCenterId={node.id} onBack={()=>setMode(null)}/>;
      if (mode?.type === 'class-risk' && node) return <ActivityClassRisks workCenterId={node.id} onBack={()=>setMode(null)} onLegacy={()=>setMode({type:'activity-risk'})}/>;
-    if (mode?.type === 'activities' && node) return <AssemblyActivities assemblyId={node.id} onBack={()=>setMode(null)}/>;
+    if (mode?.type === 'activities' && node) return <div className='space-y-3'>{node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id}/>}<AssemblyActivities assemblyId={node.id} onBack={()=>setMode(null)}/></div>;
     if (mode?.type === 'utilities' && node) return <EquipmentUtilities workCenterId={node.id} onBack={()=>setMode(null)}/>;
     if (mode?.type === 'activity-risk' && node) return <ActivityRiskLegacy workCenterId={node.id} onBack={()=>setMode(null)} onReview={()=>setMode({type:'activity-risk-review'})} hierarchy={[...(data?.ancestors||[]),node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
     if (mode?.type === 'activity-risk-review' && node) return <ActivityRiskReview workCenterId={node.id} onBack={()=>setMode({type:'activity-risk'})} hierarchy={[...(data?.ancestors||[]),node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
@@ -292,6 +295,8 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
     return (
         <div className='space-y-3'>
             <PageTitle title='Organization design' subtitle='Choose a unit to configure it or add lower levels. Changes can be made later.' />
+            {node?.level==='work_center'&&canEdit&&node.attributes.equipmentClass&&<LoadDefaultAssemblies key={node.id} equipmentId={node.id} count={data.children.filter(c=>c.level==='assembly').length} onLoaded={reload}/>}
+            {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id} preview/>}
             <nav aria-label='Path' className='flex flex-wrap items-center gap-1 text-sm'>
                 <button onClick={() => open('root')} className='flex items-center gap-1 rounded-lg px-2 py-1 text-emerald-300'>
                     <Home className='h-4 w-4' />
@@ -468,7 +473,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
                                         <p className='truncate text-sm font-medium text-ink'>{c.name}</p>
                                         <p className='truncate text-xs text-muted'>
                                             <span className='font-mono'>{c.code}</span> · {labelOf(c, names)}
-                                            {c.status === 'inactive' ? ' · inactive' : ''}
+                                            {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.reviewRequired?' · catalogue candidate':''}
                                         </p>
                                         <p className='mt-1 text-xs text-brand'>{c.childCount ?? 0} lower units configured · tap to configure</p>
                                     </div>
@@ -556,7 +561,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
             />
         );
     }
-    if (mode?.type === 'bom' && node) return <BomForm canEdit={canEdit} assembly={node} bom={mode.bom} onDone={done} onCancel={() => setMode(null)} />;
+    if (mode?.type === 'bom' && node) return <BomForm canEdit={canEdit} assemblies={data.children.filter(c=>c.level==='assembly')} assembly={node} bom={mode.bom} onDone={done} onCancel={() => setMode(null)} />;
     if (mode?.type === 'asset' && node)
         return (
             <WorkCenterAsset
@@ -610,6 +615,8 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
     return (
         <div className='space-y-4'>
             <PageTitle title='Organization design' subtitle='Build your structure from the top down' />
+            {node?.level==='work_center'&&canEdit&&node.attributes.equipmentClass&&<LoadDefaultAssemblies key={node.id} equipmentId={node.id} count={data.children.filter(c=>c.level==='assembly').length} onLoaded={reload}/>}
+            {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id} preview/>}
             <nav aria-label='Path' className='-mt-2 flex flex-wrap items-center gap-1 text-sm'>
                 <button onClick={() => open('root')} className='flex items-center gap-1 rounded-lg px-2 py-1 text-emerald-300'>
                     <Home className='h-4 w-4' />
@@ -774,7 +781,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
                                                 <p className='truncate text-sm text-white'>{c.name}</p>
                                                 <p className='text-xs text-slate-500'>
                                                     {labelOf(c, names)}
-                                                    {c.status === 'inactive' ? ' · inactive' : ''}
+                                                    {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.reviewRequired?' · catalogue candidate':''}
                                                 </p>
                                             </div>
                                             <ChevronRight className='h-4 w-4 shrink-0 text-slate-500' />
@@ -1207,11 +1214,12 @@ function NodeForm({
                 await callBackend('/api/org/structure/update', { id, name, description, status, managerRoleCode: allowsManager ? managerRoleCode : '', attributes: payloadAttributes });
                 onDone(id !== existing.id ? id : undefined);
             } else {
-                const res = await callBackend<{ id: string }>('/api/org/structure/create', {
+                const res = await callBackend<{ id: string; assemblyWarning?:string }>('/api/org/structure/create', {
                     parentId: parent?.id ?? 'root', level, segment, name, description,
                     managerRoleCode: allowsManager ? managerRoleCode : '', attributes: payloadAttributes,
                     ...(level === 'work_center' ? { existingAssetTag } : {}),
                 });
+                if(res.assemblyWarning)await appConfirm('Equipment saved. Default assemblies were not fully loaded: '+res.assemblyWarning+' Use Load missing default assemblies on the equipment page.');
                 onDone(res.id);
             }
         } catch (err) {
@@ -1466,7 +1474,8 @@ function NodeForm({
     );
 }
 
-function BomForm({ assembly, bom, onDone, onCancel,canEdit=true }: {canEdit?:boolean; assembly: Node; bom?: Bom; onDone: () => void; onCancel: () => void }) {
+function BomForm({ assembly, assemblies=[], bom, onDone, onCancel,canEdit=true }: {canEdit?:boolean; assemblies?:Node[]; assembly: Node; bom?: Bom; onDone: () => void; onCancel: () => void }) {
+    const [targetId,setTargetId]=useState(assembly.id);
     const [name, setName] = useState(bom?.name ?? assembly.name);
     const [status, setStatus] = useState(bom?.status ?? 'draft');
     const [lines, setLines] = useState<Array<{ component: string; description: string; quantity: string; unit: string }>>(
@@ -1480,7 +1489,7 @@ function BomForm({ assembly, bom, onDone, onCancel,canEdit=true }: {canEdit?:boo
         setError('');
         setBusy('save');
         try {
-            await callBackend('/api/org/bom/save', { assemblyId: assembly.id, bomId: bom?.id, name, status, lines: lines.filter((l) => l.component.trim()).map((l) => ({ ...l, quantity: Number(l.quantity) })) });
+            await callBackend('/api/org/bom/save', { assemblyId: targetId, bomId: bom?.id, name, status, lines: lines.filter((l) => l.component.trim()).map((l) => ({ ...l, quantity: Number(l.quantity) })) });
             onDone();
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Could not save.');
@@ -1511,6 +1520,8 @@ function BomForm({ assembly, bom, onDone, onCancel,canEdit=true }: {canEdit?:boo
             {!canEdit&&bom?<Card><h2 className='font-semibold'>{bom.name}</h2>{bom.lines.map((l,i)=><div key={i} className='border-b border-line py-3'><p className='font-semibold'>{l.component} · {l.description}</p><p>{l.quantity} {l.unit}</p>{l.installations?.map((x,j)=><p key={j} className='mt-2 text-xs'>Installed from <button className='underline' onClick={()=>navigate('organization_admin/work_orders/'+x.woCode)}>{x.woCode}</button> · task {x.taskId} · issue {x.issueId} · {x.quantity} · {x.installedAt}</p>)}</div>)}</Card>:<>
             <Card className='space-y-4'>
                 {!bom && <p className='text-xs text-slate-500'>Bills of materials are not codified. Each is identified by its assembly and version; components will be picked from inventory.</p>}
+                {!bom&&assemblies.length>0&&<SelectField id='bom-target' label='Equipment / assembly' value={targetId} onChange={e=>{setTargetId(e.target.value);setName(assemblies.find(a=>a.id===e.target.value)?.name||assembly.name);}}><option value={assembly.id}>{assembly.name} — equipment-level BOM</option>{assemblies.map(a=><option key={a.id} value={a.id}>{a.code} · {a.name}{a.catalogueAssembly?' (candidate)':''}</option>)}</SelectField>}
+                {!bom&&<p className='text-xs text-soft'>Catalogue assemblies are structural definitions; enter actual verified material codes and quantities below.</p>}
                 <Field id='bom-name' label='Name' maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
                 <SelectField id='bom-status' label='Status' value={status} onChange={(e) => setStatus(e.target.value)}>
                     <option value='draft'>Draft</option>
