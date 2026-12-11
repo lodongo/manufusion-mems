@@ -1,3 +1,4 @@
+import {assetCatalogueV3Routes} from './assetCatalogueV3';
 import {compareAssetTools} from './assetToolReconciliation.mjs';
 import {publishedToolCatalogueForReconciliation} from './maintenanceToolCatalogue';
 import {catalogueFinanceSummary,catalogueFinanceDetail,catalogueFinanceErrors} from './catalogueFinanceView';
@@ -999,6 +1000,7 @@ async function getWorkCenter(ctx: OrgContext, id: string, scope: Set<string> | '
 // ---------------------------------------------------------------------------
 
 export const assetRoutes = {
+    ...assetCatalogueV3Routes(validateDictionary,activeDictionary),
     // ----- MEMS admin: dictionary versions -----
     'POST /api/admin/assets/dictionary/status': [
         staff('admin.assets.dictionary.status', 'read', async () => {
@@ -1246,6 +1248,7 @@ export const assetRoutes = {
             }
             const { dict, errors, warnings, stats } = validateDictionary(parsed);
             if (errors.length) return reject(errors, warnings);
+            if(isObj(parsed)&&('maintenanceActivities' in parsed||'assetClassAssemblies' in parsed||str(parsed.version)==='3.0.0-candidate.1'))return reject(['Use the reviewed V3 compressed seed package under PRC Asset catalog to preserve assembly and maintenance data.']);
             const integrated=isObj(parsed)&&isObj(parsed.financialIntegration);
             if(integrated){
                 const ref=(parsed as Obj).financialIntegration as Obj;
