@@ -46,18 +46,21 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
     const [classFilter,setClassFilter]=useState('');
     const [reconcile, setReconcile] = useState(false);
     const [busy, setBusy] = useState(false);
+    const seed=useLoad(()=>callBackend<{active:boolean;available:boolean;state:string;verifiedParts:number;totalParts:number}>('/api/admin/assets/catalog/v3/status'));
+    const activeV3=data?.version==='3.0.0-candidate.1';
 
     const uploadV3=async(file:File)=>{
         setProgress('Reading reviewed V3 seed package…');
-        if(file.size>12_000_000)throw new Error('Choose the compressed V3 seed package under 12 MB.');
-        const reader=file.stream().pipeThrough(new DecompressionStream('gzip'));
-        const packageText=await new Response(reader).text();
+        const magic=new Uint8Array(await file.slice(0,2).arrayBuffer());
+        const compressed=magic[0]===0x1f&&magic[1]===0x8b;
+        if(file.size>(compressed?12_000_000:120_000_000))throw new Error('Choose the reviewed V3 seed package (gzip up to 12 MB or the unpacked seed envelope up to 120 MB).');
+        const packageText=compressed?await new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text():await file.text();
         const pack=JSON.parse(packageText) as {manifestJson:string;parts:{section:string;index:number;json:string}[]};
-        if(typeof pack.manifestJson!=='string'||!Array.isArray(pack.parts)||pack.parts.length!==177)throw new Error('Choose the complete V3 PRC seed package.');
+        if(typeof pack.manifestJson!=='string'||!Array.isArray(pack.parts)||pack.parts.length!==177)throw new Error('This is not the reviewed 177-part seed envelope. Choose MEMS_Asset_Catalogue_V3_PRC_Seed.json.gz (about 4.8 MB), not the original 90 MB catalogue JSON. The exact reviewed package is required for checksum verification.');
         if(!(await appConfirm('Seed the reviewed V3 asset master and activate only after database verification? Existing codes and Finance mappings must be preserved. Candidate maintenance and risk definitions remain non-executable.')))return;
         const endpoint='/api/admin/assets/catalog/v3';
         const begin=await callBackend<{alreadyActive:boolean}>(endpoint+'/begin',{manifestJson:pack.manifestJson});
-        if(begin.alreadyActive){reload();return;}
+        if(begin.alreadyActive){reload();seed.reload();return;}
         let done=0;
         for(let i=0;i<pack.parts.length;i+=4)await Promise.all(pack.parts.slice(i,i+4).map(async p=>{
             for(let attempt=0;;attempt++){
@@ -68,7 +71,13 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
         }));
         setProgress('Verifying database and replacing active catalogue…');
         const res=await callBackend<{ok:boolean;errors:string[];warnings:string[];stats:Record<string,number>}>(endpoint+'/finish');
-        setResult(res);if(res.ok)reload();
+        setResult(res);if(res.ok)reload();seed.reload();
+    };
+    const uploadSeed=async(e:ChangeEvent<HTMLInputElement>)=>{
+        const file=e.target.files?.[0];e.target.value='';if(!file)return;
+        setUploadError('');setResult(null);setWrongFileKind(null);
+        try{await uploadV3(file);}catch(err){setUploadError(err instanceof Error?err.message:'V3 seed failed. Select the same package to resume.');}
+        finally{setProgress('');seed.reload();}
     };
     const upload = async (e: ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -77,8 +86,9 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
         setUploadError('');
         setWrongFileKind(null);
         setResult(null);
-        if(file.name.toLowerCase().endsWith('.json.gz')){try{await uploadV3(file);}catch(err){setUploadError(err instanceof Error?err.message:'V3 seed failed. Re-upload the same package to resume.');}finally{setProgress('');}return;}
-        if (file.size > 48_000_000) return setUploadError('The file is larger than 48 MB.');
+        const magic=new Uint8Array(await file.slice(0,2).arrayBuffer());
+        if(file.name.toLowerCase().endsWith('.json.gz')||(magic[0]===0x1f&&magic[1]===0x8b)){try{await uploadV3(file);}catch(err){setUploadError(err instanceof Error?err.message:'V3 seed failed. Re-upload the same package to resume.');}finally{setProgress('');seed.reload();}return;}
+        if (file.size > 48_000_000) return setUploadError('The standard catalogue importer accepts up to 48 MB. For V3, use Import / resume V3 below and select the reviewed compressed seed (about 4.8 MB), not the large source catalogue.');
         try {
             setProgress('Reading the file…');
             const textAll = await file.text();
@@ -180,11 +190,17 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
                 <button type='button' onClick={() => setBrowse(false)} className='text-sm text-slate-400'>
                     ← Asset catalog
                 </button>
-                {data?.version==='3.0.0-candidate.1'&&<div className='flex flex-wrap gap-2'>
+                <div className='flex flex-wrap gap-2'>
                     <button type='button' aria-pressed={browseView==='hierarchy'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='hierarchy'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>setBrowseView('hierarchy')}>Asset hierarchy & attributes</button>
                     <button type='button' aria-pressed={browseView==='library'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='library'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>{setClassFilter('');setBrowseView('library');}}>Assemblies, tasks & safety</button>
-                </div>}
-                {browseView==='library'&&data?.version==='3.0.0-candidate.1'?<V3LibraryBrowser initialClass={classFilter}/>:<AssetDictionaryBrowser treePath='/api/admin/assets/dictionary/tree' classPath='/api/admin/assets/dictionary/class' onBrowseMaintenance={data?.version==='3.0.0-candidate.1'?code=>{setClassFilter(code);setBrowseView('library');}:undefined} />}
+                </div>
+                {browseView==='library'?(activeV3?<V3LibraryBrowser initialClass={classFilter}/>:<Card>
+                    <h3 className='font-semibold'>Assemblies, activities, tasks &amp; safety</h3>
+                    <Alert tone='warn'>V3 has not been activated. Current catalogue: {data?.version||'not loaded'}. No V3 records can be displayed until the verified seed is published.</Alert>
+                    <p className='text-sm text-soft'>The existing asset hierarchy remains available. Import or resume the reviewed V3 seed from the catalogue page; the new sections will populate after publication.</p>
+                    <div className='mt-3 grid grid-cols-2 gap-2'>{['Assembly types','Asset–assembly mappings','Maintenance classifications','Activities & ordered tasks','Hazard profiles','Safety risk scenarios'].map(x=><div key={x} className='rounded-lg border border-line p-3 text-sm'>{x}<span className='block text-xs text-soft'>Awaiting V3 data</span></div>)}</div>
+                    <Button variant='secondary' onClick={()=>setBrowse(false)}>Back to catalogue &amp; migration</Button>
+                </Card>):<AssetDictionaryBrowser treePath='/api/admin/assets/dictionary/tree' classPath='/api/admin/assets/dictionary/class' onBrowseMaintenance={data?.version==='3.0.0-candidate.1'?code=>{setClassFilter(code);setBrowseView('library');}:undefined} />}
             </div>
         );
     }
@@ -222,17 +238,31 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
                 ) : (
                     <p className='text-sm text-amber-300'>No catalog in the database yet. Upload the catalog file to make it available to organizations.</p>
                 )}
-                <p className='mt-3 text-xs text-soft'>For V3, choose the reviewed .json.gz seed package. Re-upload the same package to resume an interrupted import.</p>
+                <section className='mt-3 rounded-xl border border-line p-3 space-y-2'>
+                    <h3 className='text-sm font-semibold'>V3 assembly &amp; maintenance migration</h3>
+                    {activeV3?<p className='text-sm text-emerald-500'>V3 active — assemblies, tasks and safety library available.</p>:<p className='text-sm text-soft'>V3 is not active. Your existing catalogue remains in use.</p>}
+                    {seed.loading?<p className='text-xs text-soft'>Checking verified seed status…</p>:seed.error?<p className='text-xs text-soft'>{seed.error}</p>:seed.data&&<>
+                        <p className='text-sm'>{seed.data.verifiedParts} / {seed.data.totalParts} verified database parts</p>
+                        <progress className='w-full' value={seed.data.verifiedParts} max={seed.data.totalParts}/>
+                        {!seed.data.available&&!activeV3&&<Alert tone='warn'>V3 candidate import is restricted to isolated development. This environment cannot activate it.</Alert>}
+                    </>}
+                    {canWrite&&!activeV3&&seed.data?.available!==false&&<label className={'flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-onbrand '+(progress?'pointer-events-none opacity-60':'')}>
+                        <FileUp className='h-4 w-4'/>{progress||'Import / resume V3'}
+                        <input type='file' accept='.gz,.json,application/gzip,application/json,application/octet-stream' className='sr-only' onChange={uploadSeed} disabled={!!progress}/>
+                    </label>}
+                    {!activeV3&&<p className='text-xs text-soft break-words'>Choose MEMS_Asset_Catalogue_V3_PRC_Seed.json.gz (about 4.8 MB). Do not unpack or select the original 90 MB catalogue. The same seed resumes verified parts. The 48 MB standard import limit does not apply to the seed envelope.</p>}
+                    <Button variant='secondary' onClick={()=>{reload();seed.reload();}}>Refresh migration status</Button>
+                </section>
                 <div className='mt-3 grid gap-2 sm:grid-cols-3'>
                     {canWrite && (
                         <label className={`flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 text-sm font-semibold text-onbrand ${progress ? 'pointer-events-none opacity-60' : ''}`}>
                             <FileUp className='h-4 w-4' />
-                            {progress || (data.loaded ? 'Upload to replace' : 'Upload catalog file')}
+                            {progress || (data.loaded ? 'Replace standard catalogue' : 'Upload standard catalogue')}
                             <input type='file' accept='application/json,.json,application/gzip,.json.gz' className='sr-only' onChange={upload} disabled={!!progress} />
                         </label>
                     )}
                     {data.loaded && (
-                        <Button variant='secondary' onClick={() => {setClassFilter('');setBrowseView(data.version==='3.0.0-candidate.1'?'library':'hierarchy');setBrowse(true);}}>
+                        <Button variant='secondary' onClick={() => {setClassFilter('');setBrowseView('library');setBrowse(true);}}>
                             <Eye className='h-4 w-4' />
                             Browse
                         </Button>
