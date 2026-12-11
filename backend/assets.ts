@@ -1,4 +1,5 @@
 import {assetCatalogueV3Routes,assetMaintenanceDefaults,readAssetMaintenanceDefaults} from './assetCatalogueV3';
+import {equipmentDefaultsPending} from './equipmentDefaultAssemblies';
 import {compareAssetTools} from './assetToolReconciliation.mjs';
 import {publishedToolCatalogueForReconciliation} from './maintenanceToolCatalogue';
 import {catalogueFinanceSummary,catalogueFinanceDetail,catalogueFinanceErrors} from './catalogueFinanceView';
@@ -1459,13 +1460,19 @@ export const assetRoutes = {
             }
             if(id!=='root'&&!visible.has(id))throw new HttpError(403,'This unit is outside your assigned asset scope.');
             const node=byId.get(id);
-            const compact=(d:Doc)=>({id:d.id,parentId:str(d.data.parentId),code:str(d.data.code),name:str(d.data.name),level:str(d.data.level),status:str(d.data.status),catalogueAssembly:isObj(d.data.catalogueAssembly)?d.data.catalogueAssembly:null,inScope:inScope(scope,d.id)});
+            const compact=(d:Doc)=>({id:d.id,parentId:str(d.data.parentId),code:str(d.data.code),name:str(d.data.name),level:str(d.data.level),status:str(d.data.status),catalogueAssembly:isObj(d.data.catalogueAssembly)?d.data.catalogueAssembly:null,defaultAssemblyPending:equipmentDefaultsPending(d.data),inScope:inScope(scope,d.id)});
             const ancestors:ReturnType<typeof compact>[]=[];
             let parent=str(node?.data.parentId);
             for(let i=0;i<15&&parent&&parent!=='root';i++){const d=byId.get(parent);if(!d)break;ancestors.unshift(compact(d));parent=str(d.data.parentId);}
             const canCreateEquipment=!!node&&str(node.data.level)==='cost_center'&&str(node.data.status)!=='inactive'&&inScope(scope,node.id)&&hasPerm(ctx.permissions,'AST.create')&&hasPerm(ctx.permissions,'ADM.structure')&&await allowedAt(ctx,['AST.create'],node.id,'write')&&await allowedAt(ctx,['ADM.structure'],node.id,'write');
             const attrs=isObj(node?.data.attributes)?node.data.attributes:{};
-            return {node:node?compact(node):null,ancestors,children:docs.filter(d=>visible.has(d.id)&&str(d.data.parentId)===id).map(compact).sort((a,b)=>a.code.localeCompare(b.code)),canCreateEquipment,canCreateAsset:!!node&&inScope(scope,node.id)&&str(node.data.status)!=='inactive'&&['site','department','cost_center'].includes(str(node.data.level))&&hasPerm(ctx.permissions,'AST.create')&&await allowedAt(ctx,['AST.create'],node.id,'write'),canLoadAssemblies:!!node&&str(node.data.level)==='work_center'&&str(node.data.status)!=='inactive'&&!!str(attrs.equipmentClass)&&inScope(scope,node.id)&&hasPerm(ctx.permissions,'ADM.structure')&&await allowedAt(ctx,['ADM.structure'],node.id,'write'),attributes:canCreateEquipment?attrs:{},equipmentClass:str(attrs.equipmentClass),equipmentClassName:str(attrs.equipmentClassName),assetTag:node&&inScope(scope,node.id)?str(attrs.assetTag):'',canAssignEquipment:!!node&&str(node.data.level)==='work_center'&&str(node.data.status)!=='inactive'&&inScope(scope,node.id)&&!str(attrs.assetTag)&&!!str(attrs.equipmentClass)&&hasPerm(ctx.permissions,'AST.create')&&hasPerm(ctx.permissions,'ADM.structure')&&await allowedAt(ctx,['AST.create'],node.id,'write')};
+            const children=docs.filter(d=>visible.has(d.id)&&str(d.data.parentId)===id);
+            const pendingAssemblyIds:string[]=[];
+            if(hasPerm(ctx.permissions,'ADM.structure')){
+                const candidates=(node&&str(node.data.level)==='work_center'?[node]:node&&str(node.data.level)==='cost_center'?children:[]).filter(d=>inScope(scope,d.id)&&equipmentDefaultsPending(d.data));
+                for(const d of candidates)if(await allowedAt(ctx,['ADM.structure'],d.id,'write'))pendingAssemblyIds.push(d.id);
+            }
+            return {node:node?compact(node):null,ancestors,pendingAssemblyIds,children:children.map(compact).sort((a,b)=>a.code.localeCompare(b.code)),canCreateEquipment,canCreateAsset:!!node&&inScope(scope,node.id)&&str(node.data.status)!=='inactive'&&['site','department','cost_center'].includes(str(node.data.level))&&hasPerm(ctx.permissions,'AST.create')&&await allowedAt(ctx,['AST.create'],node.id,'write'),canLoadAssemblies:!!node&&str(node.data.level)==='work_center'&&str(node.data.status)!=='inactive'&&!!str(attrs.equipmentClass)&&inScope(scope,node.id)&&hasPerm(ctx.permissions,'ADM.structure')&&await allowedAt(ctx,['ADM.structure'],node.id,'write'),attributes:canCreateEquipment?attrs:{},equipmentClass:str(attrs.equipmentClass),equipmentClassName:str(attrs.equipmentClassName),assetTag:node&&inScope(scope,node.id)?str(attrs.assetTag):'',canAssignEquipment:!!node&&str(node.data.level)==='work_center'&&str(node.data.status)!=='inactive'&&inScope(scope,node.id)&&!str(attrs.assetTag)&&!!str(attrs.equipmentClass)&&hasPerm(ctx.permissions,'AST.create')&&hasPerm(ctx.permissions,'ADM.structure')&&await allowedAt(ctx,['AST.create'],node.id,'write')};
         }),
     ],
 
