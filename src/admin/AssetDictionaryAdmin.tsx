@@ -1,11 +1,11 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import AssetToolReconciliation from './AssetToolReconciliation';
 import CatalogueDraftPreview from '../components/CatalogueDraftPreview';
-import { CheckCircle2, Download, Eye, FileUp, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Download, Eye, FileUp, ShieldCheck } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { downloadBlob } from '../lib/xlsx';
 import { Alert } from '../components/ui';
-import AssetDictionaryBrowser from '../components/AssetDictionaryBrowser';
+import AssetDictionaryBrowser, { type DictTree } from '../components/AssetDictionaryBrowser';
 import { fmtDate } from './format';
 import { Button, Card, PageTitle, Spinner, useLoad } from './kit';
 import { appConfirm } from '../components/dialogs';
@@ -192,7 +192,7 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
                 </button>
                 <div className='flex flex-wrap gap-2'>
                     <button type='button' aria-pressed={browseView==='hierarchy'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='hierarchy'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>setBrowseView('hierarchy')}>Asset hierarchy & attributes</button>
-                    <button type='button' aria-pressed={browseView==='library'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='library'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>{setClassFilter('');setBrowseView('library');}}>Assemblies, tasks & safety</button>
+                    <button type='button' aria-pressed={browseView==='library'} className={'rounded-xl border px-3 py-2 text-sm '+(browseView==='library'?'border-emerald-500 bg-emerald-500/10':'border-line')} onClick={()=>{setClassFilter('');setBrowseView('library');}}>Maintenance drill-down</button>
                 </div>
                 {browseView==='library'?(activeV3?<V3LibraryBrowser initialClass={classFilter}/>:<Card>
                     <h3 className='font-semibold'>Assemblies, activities, tasks &amp; safety</h3>
@@ -320,19 +320,6 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
 type V3Part={section:string;index:number;count:number};
 type V3Row=Record<string,unknown>;
 const V3_ENDPOINT='/api/admin/assets/catalog/v3';
-const V3_LABELS:Record<string,string>={
-    assetClasses:'Asset classes',assetClassAssemblies:'Asset → assembly mappings',
-    assemblyTypes:'Assembly types',assemblyTemplates:'Assembly templates',
-    assemblyTechnicalFamilies:'Assembly technical families',
-    maintenanceClassification:'Maintenance categories & subcategories',
-    maintenanceActivities:'Maintenance activities & ordered tasks',
-    maintenanceCoverage:'Maintenance coverage by asset',
-    hazardProfiles:'Hazards, injuries & controls',
-    riskScenarioProfiles:'Safety risk analysis & scoring',
-    groups:'Asset groups',categories:'Asset categories',subcategories:'Asset subcategories',
-    attributeDomains:'Attribute domains',attributes:'Attributes',profiles:'Attribute profiles'
-};
-const v3Label=(s:string)=>V3_LABELS[s]||s.replace(/([a-z])([A-Z])/g,'$1 $2');
 const fieldLabel=(s:string)=>s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
 const rowName=(r:V3Row)=>['name','title','label','activityName','assemblyName','taskName','description','code','id'].map(k=>r[k]).find(v=>typeof v==='string'&&v.length>0) as string|undefined;
 const rowCode=(r:V3Row)=>['code','id','activityCode','assemblyTypeCode','assetClassCode','profileCode','riskScenarioCode'].map(k=>r[k]).find(v=>typeof v==='string'&&v.length>0) as string|undefined;
@@ -365,97 +352,173 @@ async function readV3Part(p:V3Part):Promise<V3Row[]>{
     return rows as V3Row[];
 }
 
+
+type DrillPath={group?:string;category?:string;subcategory?:string;cls?:string;mapping?:V3Row;maintenanceCategory?:string;maintenanceSubcategory?:string;activity?:V3Row;task?:V3Row;risk?:V3Row};
+const asRows=(value:unknown):V3Row[]=>Array.isArray(value)?value.filter(v=>v!==null&&typeof v==='object'&&!Array.isArray(v)) as V3Row[]:[];
+const asCodes=(value:unknown):string[]=>Array.isArray(value)?value.filter((v):v is string=>typeof v==='string'):[];
+const codeOf=(r:V3Row)=>String(r.code??r.profileCode??'');
+const strField=(r:V3Row|undefined,key:string)=>String(r?.[key]??'');
+const V3_PIN='b790c4682cb7013f3c03719617ba03a6d14acd9f03bf40e0b2a52da4ec05570c';
+// Index bounds computed from all records in the exact pinned 177-part seed.
+// The last activity parts contain additional activities; include every matching interval.
+const ACTIVITY_RANGES:ReadonlyArray<readonly [number,number]>=[[1,11],[11,20],[20,30],[30,38],[38,47],[47,56],[56,65],[65,74],[74,82],[82,90],[90,98],[98,106],[106,114],[114,122],[122,129],[129,137],[137,144],[145,152],[152,160],[160,167],[167,175],[175,183],[183,191],[191,199],[199,206],[206,214],[214,222],[222,230],[230,237],[237,245],[245,253],[253,261],[261,269],[269,277],[277,285],[285,293],[293,301],[301,310],[310,318],[319,326],[326,334],[334,342],[342,351],[351,359],[359,367],[367,375],[375,383],[383,391],[391,400],[400,408],[408,416],[416,424],[424,433],[433,440],[440,448],[448,456],[456,463],[463,471],[471,479],[479,487],[487,495],[495,504],[504,511],[511,520],[520,528],[528,536],[536,544],[544,554],[554,564],[564,572],[572,579],[579,587],[587,596],[596,604],[604,612],[612,619],[620,628],[628,636],[636,643],[643,651],[651,659],[659,667],[667,676],[676,684],[684,693],[693,701],[701,710],[710,718],[718,726],[726,735],[735,744],[744,754],[754,764],[764,773],[773,781],[781,790],[790,799],[799,808],[808,816],[816,825],[825,834],[834,843],[843,852],[852,860],[861,869],[869,878],[878,886],[886,896],[896,906],[906,916],[916,926],[927,937],[937,947],[947,957],[957,967],[967,977],[977,987],[987,997],[3,998],[103,181],[182,256],[257,355],[356,460],[460,574],[575,676],[676,801],[801,883]];
+const MAPPING_PARTS:Record<string,number[]>={"AC":[11,17],"AG":[15,17],"CI":[0,1],"CO":[15],"EH":[13],"EL":[9,10,17],"IT":[14,17],"LB":[12,13],"LP":[0],"MD":[14,15],"ME":[9,17],"MH":[11,12,17],"PM":[1,2,3,4,5,6,7,8,9,15,16,17],"TR":[13,14],"TW":[12,15],"UT":[10,11,17]};
+async function readMatching(parts:V3Part[],section:string,match:(r:V3Row)=>boolean,indices?:number[]){
+    const chosen=parts.filter(p=>p.section===section&&(!indices||indices.includes(p.index))).sort((a,b)=>a.index-b.index);
+    const result:V3Row[]=[];
+    for(let i=0;i<chosen.length;i+=4){
+        const batch=await Promise.all(chosen.slice(i,i+4).map(readV3Part));
+        for(const rows of batch)result.push(...rows.filter(match));
+    }
+    return result;
+}
+type DrillOption={code:string;name:string;description?:string;meta?:string;choose:()=>void};
 function V3LibraryBrowser({initialClass}:{initialClass:string}){
-    const {data,error,loading,reload}=useLoad(()=>callBackend<{manifestJson:string;parts:V3Part[]}>(V3_ENDPOINT+'/manifest'));
-    const [section,setSection]=useState(initialClass?'assetClassAssemblies':'assetClasses');
-    const [partIndex,setPartIndex]=useState(0);
-    const [input,setInput]=useState(initialClass);
-    const [query,setQuery]=useState(initialClass);
-    const [retry,setRetry]=useState(0);
-    const [rows,setRows]=useState<V3Row[]>([]);
+    const manifest=useLoad(()=>callBackend<{manifestJson:string;parts:V3Part[]}>(V3_ENDPOINT+'/manifest'));
+    const tree=useLoad(()=>callBackend<DictTree>('/api/admin/assets/dictionary/tree'));
+    const [path,setPath]=useState<DrillPath>({});
+    const [filter,setFilter]=useState('');
     const [page,setPage]=useState(0);
-    const [selected,setSelected]=useState<V3Row|null>(null);
-    const [busy,setBusy]=useState(true);
-    const [issue,setIssue]=useState('');
-    const [progress,setProgress]=useState('');
-    const parts=data?.parts;
+    const [retry,setRetry]=useState(0);
+    const [mappingData,setMappingData]=useState<{key:string;rows:V3Row[];coverage?:V3Row}|null>(null);
+    const [assemblyData,setAssemblyData]=useState<{key:string;type?:V3Row;classification:V3Row[];activities:V3Row[]}|null>(null);
+    const [safetyData,setSafetyData]=useState<{key:string;risks:V3Row[];hazards:V3Row[]}|null>(null);
+    const [issue,setIssue]=useState<{key:string;message:string}|null>(null);
+    const [pinned,setPinned]=useState(false);
+    const go=(p:DrillPath)=>{setPath(p);setFilter('');setPage(0);};
+    const manifestJson=manifest.data?.manifestJson;
     useEffect(()=>{
-        if(!parts)return;
-        let cancelled=false;
-        const load=async()=>{
-            setBusy(true);setIssue('');setRows([]);setSelected(null);setPage(0);setProgress('');
-            try{
-                const available=parts.filter(p=>p.section===section).sort((a,b)=>a.index-b.index);
-                if(!available.length)return;
-                if(!query){
-                    const p=available[partIndex];
-                    if(p){const list=await readV3Part(p);if(!cancelled)setRows(list);}
-                }else{
-                    const matches:V3Row[]=[];
-                    const q=query.toLocaleLowerCase();
-                    for(let i=0;i<available.length;i++){
-                        if(cancelled)return;
-                        setProgress('Searching '+(i+1)+' of '+available.length+' parts…');
-                        const list=await readV3Part(available[i]);
-                        for(const row of list)if(JSON.stringify(row).toLocaleLowerCase().includes(q))matches.push(row);
-                    }
-                    if(!cancelled)setRows(matches);
-                }
-            }catch(e){if(!cancelled)setIssue(e instanceof Error?e.message:'Unable to read catalogue records.');}
-            finally{if(!cancelled){setBusy(false);setProgress('');}}
-        };
-        void load();
-        return()=>{cancelled=true;};
-    },[parts,section,partIndex,query,retry]);
-    const available=(parts||[]).filter(p=>p.section===section).sort((a,b)=>a.index-b.index);
-    const sections=Object.keys(V3_LABELS).filter(s=>parts?.some(p=>p.section===s));
-    for(const p of parts||[])if(!sections.includes(p.section))sections.push(p.section);
-    const changeSection=(s:string)=>{setSection(s);setPartIndex(0);setInput('');setQuery('');setSelected(null);};
-    const search=()=>{setQuery(input.trim());setPartIndex(0);setSelected(null);setPage(0);setRetry(i=>i+1);};
-    const pageSize=20;
-    if(loading&&!data)return <Spinner/>;
-    if(error||!data)return <div className='space-y-2'><Alert tone='error'>{error||'V3 manifest unavailable.'}</Alert><Button variant='secondary' onClick={()=>reload()}>Retry</Button></div>;
+        let live=true;
+        if(manifestJson)void sha256Hex(new TextEncoder().encode(manifestJson)).then(x=>{if(live)setPinned(x===V3_PIN);}).catch(()=>{if(live)setPinned(false);});
+        return()=>{live=false;};
+    },[manifestJson]);
+    useEffect(()=>{
+        if(!initialClass||!tree.data)return;
+        const c=tree.data.classes.find(r=>r.code===initialClass);
+        if(c)setPath({group:c.groupCode,category:c.categoryCode,subcategory:c.subcategoryCode,cls:c.code});
+    },[initialClass,tree.data]);
+    const parts=manifest.data?.parts;
+    const cls=path.cls;
+    const assemblyCode=path.mapping?strField(path.mapping,'assemblyTypeCode'):'';
+    const activityCode=path.activity?codeOf(path.activity):'';
+    const taskCode=path.task?codeOf(path.task):'';
+    const riskKey=taskCode||activityCode;
+    const riskRefs=path.task?asCodes(path.task.riskProfileRefs):path.activity?asCodes(path.activity.riskProfileRefs):[];
+    const refsKey=riskRefs.join('|');
+    useEffect(()=>{
+        if(!parts||!cls)return;
+        let live=true;
+        setMappingData(null);setIssue(null);
+        void Promise.all([
+            readMatching(parts,'assetClassAssemblies',r=>r.assetClassCode===cls,pinned?MAPPING_PARTS[cls.split('-')[0]]:undefined),
+            readMatching(parts,'maintenanceCoverage',r=>r.assetClassCode===cls)
+        ]).then(([rows,coverage])=>{
+            if(live)setMappingData({key:cls,rows:rows.sort((a,b)=>Number(a.sequence??0)-Number(b.sequence??0)),coverage:coverage[0]});
+        }).catch(e=>{if(live)setIssue({key:cls,message:e instanceof Error?e.message:'Could not load assemblies.'});});
+        return()=>{live=false;};
+    },[parts,cls,pinned,retry]);
+    useEffect(()=>{
+        if(!parts||!assemblyCode)return;
+        let live=true;
+        setAssemblyData(null);setIssue(null);
+        const n=Number(assemblyCode.split('-').pop());
+        const indices=pinned&&Number.isInteger(n)?ACTIVITY_RANGES.flatMap(([lo,hi],i)=>lo<=n&&n<=hi?[i]:[]):undefined;
+        void Promise.all([
+            readMatching(parts,'assemblyTypes',r=>r.code===assemblyCode),
+            readMatching(parts,'maintenanceClassification',()=>true),
+            readMatching(parts,'maintenanceActivities',r=>r.assemblyTypeCode===assemblyCode,indices?.length?indices:undefined)
+        ]).then(([types,classification,activities])=>{
+            if(!types[0])throw new Error('The mapped assembly definition is missing.');
+            if(live)setAssemblyData({key:assemblyCode,type:types[0],classification,activities});
+        }).catch(e=>{if(live)setIssue({key:assemblyCode,message:e instanceof Error?e.message:'Could not load maintenance activities.'});});
+        return()=>{live=false;};
+    },[parts,assemblyCode,pinned,retry]);
+    useEffect(()=>{
+        if(!parts||!riskKey)return;
+        let live=true;
+        setSafetyData(null);setIssue(null);
+        const refs=refsKey?refsKey.split('|'):[];
+        void Promise.all([
+            readMatching(parts,'riskScenarioProfiles',r=>refs.includes(codeOf(r))),
+            readMatching(parts,'hazardProfiles',()=>true)
+        ]).then(([risks,hazards])=>{if(live)setSafetyData({key:riskKey,risks,hazards});})
+        .catch(e=>{if(live)setIssue({key:riskKey,message:e instanceof Error?e.message:'Could not load safety analysis.'});});
+        return()=>{live=false;};
+    },[parts,riskKey,refsKey,retry]);
+    if((manifest.loading&&!manifest.data)||(tree.loading&&!tree.data))return <Spinner/>;
+    if(manifest.error||tree.error||!manifest.data||!tree.data)return <div className='space-y-2'><Alert tone='error'>{manifest.error||tree.error||'Catalogue unavailable.'}</Alert><Button variant='secondary' onClick={()=>{manifest.reload();tree.reload();}}>Retry</Button></div>;
+    const t=tree.data;
+    const mapped=mappingData?.key===cls?mappingData:null;
+    const assembly=assemblyData?.key===assemblyCode?assemblyData:null;
+    const safety=safetyData?.key===riskKey?safetyData:null;
+    const c=t.classes.find(x=>x.code===cls);
+    const mc=assembly?.classification.find(r=>codeOf(r)===path.maintenanceCategory);
+    const ms=asRows(mc?.subcategories).find(r=>codeOf(r)===path.maintenanceSubcategory);
+    const crumbs:{label:string;p:DrillPath}[]=[{label:'Asset groups',p:{}}];
+    if(path.group)crumbs.push({label:t.groups.find(r=>r.code===path.group)?.name||path.group,p:{group:path.group}});
+    if(path.category)crumbs.push({label:t.categories.find(r=>r.code===path.category)?.name||path.category,p:{group:path.group,category:path.category}});
+    if(path.subcategory)crumbs.push({label:t.subcategories.find(r=>r.code===path.subcategory)?.name||path.subcategory,p:{group:path.group,category:path.category,subcategory:path.subcategory}});
+    if(cls)crumbs.push({label:c?.name||cls,p:{group:path.group,category:path.category,subcategory:path.subcategory,cls}});
+    if(path.mapping)crumbs.push({label:rowName(path.mapping)||assemblyCode,p:{group:path.group,category:path.category,subcategory:path.subcategory,cls,mapping:path.mapping}});
+    if(path.maintenanceCategory)crumbs.push({label:rowName(mc||{})||path.maintenanceCategory,p:{group:path.group,category:path.category,subcategory:path.subcategory,cls,mapping:path.mapping,maintenanceCategory:path.maintenanceCategory}});
+    if(path.maintenanceSubcategory)crumbs.push({label:rowName(ms||{})||path.maintenanceSubcategory,p:{group:path.group,category:path.category,subcategory:path.subcategory,cls,mapping:path.mapping,maintenanceCategory:path.maintenanceCategory,maintenanceSubcategory:path.maintenanceSubcategory}});
+    if(path.activity)crumbs.push({label:rowName(path.activity)||activityCode,p:{...path,task:undefined,risk:undefined}});
+    if(path.task)crumbs.push({label:rowName(path.task)||taskCode,p:{...path,risk:undefined}});
+    if(path.risk)crumbs.push({label:codeOf(path.risk),p:path});
+    let heading='',options:DrillOption[]=[],waiting=false,activeKey='',empty='No matching records.',detail:V3Row|undefined;
+    const pick=(r:V3Row,next:DrillPath,meta?:string):DrillOption=>({code:codeOf(r),name:rowName(r)||codeOf(r),description:strField(r,'description'),meta,choose:()=>go(next)});
+    if(!path.group){heading='Select asset group';options=t.groups.map(r=>({code:r.code,name:r.name,description:r.description,meta:t.categories.filter(x=>x.groupCode===r.code).length+' categories',choose:()=>go({group:r.code})}));}
+    else if(!path.category){heading='Select asset category';options=t.categories.filter(r=>r.groupCode===path.group).map(r=>({code:r.code,name:r.name,description:r.description,meta:t.subcategories.filter(x=>x.categoryCode===r.code).length+' subcategories',choose:()=>go({...path,category:r.code})}));}
+    else if(!path.subcategory){heading='Select asset subcategory';options=t.subcategories.filter(r=>r.categoryCode===path.category).map(r=>({code:r.code,name:r.name,description:r.description,meta:t.classes.filter(x=>x.subcategoryCode===r.code).length+' asset classes',choose:()=>go({...path,subcategory:r.code})}));}
+    else if(!cls){heading='Select asset class';options=t.classes.filter(r=>r.subcategoryCode===path.subcategory).map(r=>({code:r.code,name:r.name,description:r.description,choose:()=>go({...path,cls:r.code})}));}
+    else if(!path.mapping){heading='Select assembly';activeKey=cls;waiting=!mapped;empty='No candidate assemblies for this asset. '+strField(mapped?.coverage,'scope').replace(/_/g,' ');options=(mapped?.rows||[]).map(r=>pick(r,{...path,mapping:r},strField(r,'technicalFamilyCode')));}
+    else if(!path.maintenanceCategory){heading='Select maintenance category';activeKey=assemblyCode;waiting=!assembly;detail=assembly?.type;options=(assembly?.classification||[]).filter(r=>assembly?.activities.some(a=>a.maintenanceCategoryCode===codeOf(r))).map(r=>pick(r,{...path,maintenanceCategory:codeOf(r)},assembly?.activities.filter(a=>a.maintenanceCategoryCode===codeOf(r)).length+' activities'));}
+    else if(!path.maintenanceSubcategory){heading='Select maintenance subcategory';activeKey=assemblyCode;waiting=!assembly;options=asRows(mc?.subcategories).filter(r=>assembly?.activities.some(a=>a.maintenanceSubcategoryCode===codeOf(r))).map(r=>pick(r,{...path,maintenanceSubcategory:codeOf(r)},assembly?.activities.filter(a=>a.maintenanceSubcategoryCode===codeOf(r)).length+' activities'));}
+    else if(!path.activity){heading='Select maintenance activity';activeKey=assemblyCode;waiting=!assembly;options=(assembly?.activities||[]).filter(r=>r.maintenanceCategoryCode===path.maintenanceCategory&&r.maintenanceSubcategoryCode===path.maintenanceSubcategory).map(r=>pick(r,{...path,activity:r},strField(r,'nature')+' · '+strField(r,'estimatedDurationMinutes')+' min · '+asRows(r.tasks).length+' tasks'));}
+    else if(!path.task&&!path.risk){heading='Select task';detail=path.activity;options=asRows(path.activity.tasks).slice().sort((a,b)=>Number(a.sequence??0)-Number(b.sequence??0)).map(r=>pick(r,{...path,task:r},'Task '+strField(r,'sequence')+' · '+strField(r,'estimatedDurationMinutes')+' min · '+asCodes(r.riskProfileRefs).length+' risk scenarios'));}
+    else if(path.task&&!path.risk){heading='Select safety risk scenario';detail=path.task;activeKey=riskKey;waiting=!safety;options=(safety?.risks||[]).map(r=>({code:codeOf(r),name:rowName(safety?.hazards.find(h=>h.profileCode===r.hazardProfileRef)||{})||codeOf(r),description:strField(r,'exposureScenario'),meta:'Initial '+strField(r.initialRisk as V3Row,'score')+' → target '+strField(r.residualRiskIfControlsVerified as V3Row,'score'),choose:()=>go({...path,risk:r})}));}
+    else{heading='Safety risk analysis';activeKey=riskKey;waiting=!safety;}
+    const q=filter.trim().toLowerCase();
+    const filtered=options.filter(o=>!q||[o.code,o.name,o.description,o.meta].join(' ').toLowerCase().includes(q));
+    const pageSize=30;
+    const failure=issue?.key===activeKey?issue:null;
+    const risk=path.risk;
+    const hazard=risk?safety?.hazards.find(h=>h.profileCode===risk.hazardProfileRef):undefined;
+    const detailFields=detail?Object.fromEntries(Object.entries(detail).filter(([k])=>!['tasks','maintenanceCategoryRefs','maintenanceActivityCodes','riskProfileRefs'].includes(k))):null;
     return <div className='space-y-3 min-w-0'>
-        <Alert tone='info'>Read-only candidate knowledge base. Safety scores and maintenance instructions require site and Safety approval before use. This browser does not authorize execution.</Alert>
-        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2'>
-            {sections.map(s=><button type='button' key={s} aria-pressed={section===s} onClick={()=>changeSection(s)} className={'rounded-xl border p-3 text-left min-w-0 '+(section===s?'border-emerald-500 bg-emerald-500/10':'border-line')}>
-                <span className='block text-sm font-semibold break-words'>{v3Label(s)}</span>
-                <span className='block text-xs text-soft'>{(parts||[]).filter(p=>p.section===s).reduce((n,p)=>n+p.count,0).toLocaleString()} records</span>
-            </button>)}
+        <div className='flex items-center justify-between gap-2'>
+            <span className='text-xs text-soft'>V3 · Candidate catalogue</span>
+            {crumbs.length>1&&<Button variant='secondary' onClick={()=>go(crumbs[crumbs.length-2].p)}>Back one level</Button>}
         </div>
+        <nav aria-label='Asset maintenance breadcrumb' className='flex flex-wrap items-center gap-1 text-xs'>
+            {crumbs.map((x,i)=><span key={i} className='flex min-w-0 items-center gap-1'>{i>0&&<ChevronRight className='h-3 w-3 shrink-0 text-soft'/>}<button type='button' aria-current={i===crumbs.length-1?'page':undefined} className={'text-left break-words rounded-lg px-2 py-1 '+(i===crumbs.length-1?'bg-emerald-500/10 font-semibold':'text-soft underline')} onClick={()=>go(x.p)}>{x.label}</button></span>)}
+        </nav>
         <Card>
-            <h3 className='text-base font-semibold'>{v3Label(section)}</h3>
-            <p className='text-xs text-soft mt-1'>Search across this entire section by name, class, assembly, activity or safety profile code. Open a record to see every stored field, including ordered tasks and nested risk data. Select a linked reference code or search another section to follow the relationship.</p>
-            <form className='mt-3 flex flex-wrap gap-2' onSubmit={e=>{e.preventDefault();search();}}>
-                <input className='min-w-0 flex-1 rounded-lg border border-line bg-transparent px-3 py-2 text-sm' aria-label='Search catalogue section' placeholder='Name, code or keyword' value={input} onChange={e=>setInput(e.target.value)}/>
-                <button type='submit' className='rounded-lg bg-emerald-500 text-onbrand px-3 py-2 text-sm font-semibold'>Search</button>
-                {query&&<Button type='button' variant='secondary' onClick={()=>{setInput('');setQuery('');}}>Clear</Button>}
-            </form>
-            {!query&&<div className='mt-3 flex items-center gap-2 flex-wrap'>
-                <Button variant='secondary' disabled={partIndex===0||busy} onClick={()=>setPartIndex(i=>i-1)}>Previous part</Button>
-                <label className='text-sm'>Part <select className='rounded-lg border border-line bg-transparent p-2' value={partIndex} onChange={e=>setPartIndex(Number(e.target.value))}>
-                    {available.map((p,i)=><option key={p.index} value={i}>{i+1} / {available.length} ({p.count} records)</option>)}
-                </select></label>
-                <Button variant='secondary' disabled={partIndex+1>=available.length||busy} onClick={()=>setPartIndex(i=>i+1)}>Next part</Button>
+            <h2 className='text-lg font-semibold'>{heading}</h2>
+            {path.activity&&!path.task&&!risk&&<div className='mt-2 space-y-1 text-sm'><p>{strField(path.activity,'description')}</p><p><strong>Estimated duration:</strong> {strField(path.activity,'estimatedDurationMinutes')} min</p><p><strong>Expected end state:</strong> {strField(path.activity,'expectedEndState')}</p></div>}
+            {path.task&&!risk&&<div className='mt-2 space-y-1 text-sm'><p>{strField(path.task,'scope')}</p><p><strong>Estimated duration:</strong> {strField(path.task,'estimatedDurationMinutes')} min</p><p><strong>Completion evidence:</strong> {strField(path.task,'completionEvidence')}</p></div>}
+            {detailFields&&<details className='mt-3 rounded-lg border border-line p-2'><summary className='cursor-pointer text-sm font-medium'>Full {path.task?'task':path.activity?'activity':'assembly'} details</summary><div className='mt-2'><V3Fields value={detailFields}/></div></details>}
+            {failure?<div className='mt-3 space-y-2'><Alert tone='error'>{failure.message}</Alert><Button variant='secondary' onClick={()=>setRetry(i=>i+1)}>Retry</Button></div>:waiting?<div role='status' className='mt-3'><Spinner/><p className='text-sm text-soft'>Loading related records…</p></div>:risk?<div className='mt-3 space-y-3'>
+                <Alert tone='warn'>Candidate assessment only. Site validation and verified controls are required before execution.</Alert>
+                <h3 className='font-semibold'>{rowName(hazard||{})||codeOf(risk)}</h3>
+                <p className='text-sm'>{strField(risk,'exposureScenario')}</p>
+                <div className='grid grid-cols-1 sm:grid-cols-3 gap-2'>{[['Initial risk',risk.initialRisk],['Residual if controls verified',risk.residualRiskIfControlsVerified],['Residual if not verified',risk.effectiveResidualRiskIfNotVerified]].map(([label,value],i)=><div key={i} className='rounded-lg border border-line p-3'><p className='text-xs font-medium'>{String(label)}</p><div className='mt-1'><V3Fields value={value}/></div></div>)}</div>
+                <h4 className='font-semibold text-sm'>Potential injuries</h4>
+                <V3Fields value={asRows(hazard?.candidateInjuries).filter(r=>asCodes(risk.injuryCodes).includes(strField(r,'injuryCode')))}/>
+                <h4 className='font-semibold text-sm'>Mitigation measures</h4>
+                <V3Fields value={asRows(hazard?.candidateMitigations).filter(r=>asCodes(risk.mitigationCodes).includes(strField(r,'mitigationCode')))}/>
+                {!hazard&&<Alert tone='warn'>Hazard profile reference was not resolved; review source codes below.</Alert>}
+                <details className='rounded-lg border border-line p-2'><summary className='cursor-pointer text-sm font-medium'>Full risk record and verification assumptions</summary><V3Fields value={risk}/></details>
+            </div>:<div className='mt-3 space-y-2'>
+                {options.length>8&&<input aria-label='Filter current level' placeholder='Search this level…' className='w-full rounded-lg border border-line bg-transparent px-3 py-2 text-sm' value={filter} onChange={e=>{setFilter(e.target.value);setPage(0);}}/>}
+                <p className='text-xs text-soft'>{filtered.length} related records</p>
+                {!filtered.length&&<p className='text-sm text-soft'>{q?'No matching records.':empty}</p>}
+                {filtered.slice(page*pageSize,(page+1)*pageSize).map((o,i)=><button type='button' key={o.code+'-'+i} onClick={o.choose} className='flex w-full items-center gap-3 rounded-xl border border-line p-3 text-left min-w-0'>
+                    <span className='min-w-0 flex-1'><span className='block text-sm font-semibold break-words'>{o.name}</span><span className='block text-xs font-mono text-soft break-all'>{o.code}</span>{o.meta&&<span className='block text-xs text-soft mt-1'>{o.meta}</span>}{o.description&&<span className='block text-xs text-soft mt-1 line-clamp-2'>{o.description}</span>}</span><ChevronRight className='h-4 w-4 shrink-0 text-soft'/>
+                </button>)}
+                {filtered.length>pageSize&&<div className='flex items-center gap-2 flex-wrap'><Button variant='secondary' disabled={page===0} onClick={()=>setPage(p=>p-1)}>Previous</Button><span className='text-xs'>Page {page+1} / {Math.ceil(filtered.length/pageSize)}</span><Button variant='secondary' disabled={(page+1)*pageSize>=filtered.length} onClick={()=>setPage(p=>p+1)}>Next</Button></div>}
             </div>}
         </Card>
-        {busy?<div role='status' className='space-y-2'><Spinner/><p className='text-sm text-soft'>{progress||'Loading catalogue records…'}</p></div>:issue?<div className='space-y-2'><Alert tone='error'>{issue}</Alert><Button variant='secondary' onClick={()=>setRetry(i=>i+1)}>Retry</Button></div>:selected?<Card>
-            <Button variant='secondary' onClick={()=>setSelected(null)}>Back to records</Button>
-            <h3 className='mt-3 text-lg font-semibold break-words'>{rowName(selected)||rowCode(selected)||'Catalogue record'}</h3>
-            <div className='mt-3'><V3Fields value={selected} onReference={(target,code)=>{setSection(target);setInput(code);setQuery(code);setPartIndex(0);setSelected(null);setPage(0);}}/></div>
-        </Card>:<Card>
-            <p className='text-sm text-soft mb-2'>{rows.length.toLocaleString()} {query?'matching records':'records in this part'}</p>
-            {!rows.length&&<p className='text-sm'>No records found. Try a different keyword or section.</p>}
-            <div className='space-y-2'>{rows.slice(page*pageSize,(page+1)*pageSize).map((row,i)=><button type='button' key={page*pageSize+i} className='w-full rounded-xl border border-line p-3 text-left' onClick={()=>setSelected(row)}>
-                <span className='block font-medium text-sm break-words'>{rowName(row)||rowCode(row)||'Record '+(page*pageSize+i+1)}</span>
-                {rowCode(row)&&<span className='block text-xs font-mono text-soft break-all'>{rowCode(row)}</span>}
-                {Array.isArray(row.tasks)&&<span className='block text-xs text-soft'>{row.tasks.length} ordered tasks</span>}
-            </button>)}</div>
-            {rows.length>pageSize&&<div className='mt-3 flex flex-wrap items-center gap-2'>
-                <Button variant='secondary' disabled={page===0} onClick={()=>setPage(i=>i-1)}>Previous</Button>
-                <span className='text-xs'>Page {page+1} / {Math.ceil(rows.length/pageSize)}</span>
-                <Button variant='secondary' disabled={(page+1)*pageSize>=rows.length} onClick={()=>setPage(i=>i+1)}>Next</Button>
-            </div>}
-        </Card>}
+        <p className='text-xs text-soft'>Read-only candidate definitions · no maintenance execution authorization.</p>
     </div>;
 }
