@@ -27,7 +27,7 @@ import { audit, auditOut } from './audit';
 import { hasPerm, orgRoute, secure, type OrgContext } from './guards';
 import { detectImage } from './branding';
 import { createUnitAsset, linkWorkCenterAsset, readUnitClass, releaseUnitAsset } from './assets';
-import { loadEquipmentDefaultAssemblies } from './equipmentDefaultAssemblies';
+import { equipmentDefaultsPending, loadEquipmentDefaultAssemblies } from './equipmentDefaultAssemblies';
 import { readAssetMaintenanceDefaults } from './assetCatalogueV3';
 import { allowedAt } from './scopeGuard';
 import { COST_CENTER_CATEGORIES, selectedCostCenterSubcategories, validateCostCenterSubcategorySelection, validateEquipmentCostCenterSubcategory } from '../src/shared/costCenterTaxonomy';
@@ -188,6 +188,7 @@ export function nodeOut(doc: Doc) {
         roleCodes: Array.isArray(d.roleCodes) ? (d.roleCodes as Plain[]).map(str) : [],
         catalogueAssembly: isObj(d.catalogueAssembly)?d.catalogueAssembly:null,
         defaultAssemblyImport: isObj(d.defaultAssemblyImport)?d.defaultAssemblyImport:null,
+        defaultAssemblyPending: equipmentDefaultsPending(d),
         logoPath: str(d.logoPath),
         createdAt: str(d.createdAt),
         updatedAt: str(d.updatedAt),
@@ -777,6 +778,7 @@ export const structureRoutes = {
                 if (previousTag && newClass !== str(before.equipmentClass) && (newClass || str(before.equipmentClass))) {
                     throw new HttpError(400, 'The equipment class is fixed once the unit has its asset. Delete the draft asset (or dispose the approved one) to change it.');
                 }
+                if(newClass!==str(before.equipmentClass)&&(await childrenOf(ctx.orgId,doc.id)).some(c=>c.level==='assembly'&&c.catalogueAssembly))throw new HttpError(409,'This equipment already has catalogue assembly records. Review and remove or reconcile them before changing its class.');
                 const unitClass = await readUnitClass(ctx, newClass, !previousTag);
                 if (unitClass) {
                     attributes.equipmentClassName = unitClass.name;
@@ -786,7 +788,12 @@ export const structureRoutes = {
             }
             await updateFields(`${col(ctx.orgId)}/${doc.id}`, { name, description, status, ...manager, attributes, updatedAt: nowIso(), updatedBy: ctx.uid });
             await record(ctx, 'org.structure.update', `${LEVELS[level]?.label ?? level} ${str(doc.data.code)}`, name);
-            return { ok: true };
+            let assemblyWarning='';
+            if(level==='work_center'&&equipmentDefaultsPending({...doc.data,attributes,status})){
+                try{const r=await loadEquipmentDefaultAssemblies(ctx,doc.id);if(!r.available)assemblyWarning=r.message;else await record(ctx,'org.structure.create','Default assemblies for '+doc.id,r.message+' '+r.created+' created');}
+                catch(e){assemblyWarning=e instanceof Error?e.message:'Automatic assembly inheritance failed. Retry on the equipment page.';}
+            }
+            return { ok: true, assemblyWarning };
         }),
     ],
 
