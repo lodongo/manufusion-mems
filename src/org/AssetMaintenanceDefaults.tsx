@@ -4,7 +4,7 @@ import { callBackend } from '../lib/backend';
 import { Alert } from '../components/ui';
 import { Button, Card, Spinner, useLoad } from '../admin/kit';
 type Row=Record<string,unknown>;
-type Defaults={available:boolean;version:string;pinned:boolean;assemblies:Row[];coverage:Row|null;assembly?:Row;classification?:Row[];activities?:Row[];risks?:Row[];hazards?:Row[]};
+type Defaults={selectedMappingCode?:string;available:boolean;version:string;pinned:boolean;assemblies:Row[];coverage:Row|null;assembly?:Row;classification?:Row[];activities?:Row[];risks?:Row[];hazards?:Row[]};
 const rows=(v:unknown):Row[]=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)) as Row[]:[];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.filter((x):x is string=>typeof x==='string'):[];
 const text=(v:unknown)=>v===null||v===undefined?'Not specified':String(v);
@@ -18,21 +18,22 @@ function Fields({value}:{value:unknown}){
  return <span className='break-words whitespace-pre-wrap'>{text(value)}</span>;
 }
 function Tile({name,detail,onClick}:{name:string;detail?:string;onClick:()=>void}){return <button type='button' onClick={onClick} className='flex w-full items-center gap-2 rounded-xl border border-line p-3 text-left'><span className='min-w-0 flex-1'><span className='block text-sm font-semibold break-words'>{name}</span>{detail&&<span className='block text-xs text-soft break-words'>{detail}</span>}</span><ChevronRight className='h-4 w-4 shrink-0'/></button>}
-export default function AssetMaintenanceDefaults({tag,classCode,preview=false}:{tag?:string;classCode?:string;preview?:boolean}){
+export default function AssetMaintenanceDefaults({tag,classCode,assemblyId,assetScope=false,preview=false}:{tag?:string;classCode?:string;assemblyId?:string;assetScope?:boolean;preview?:boolean}){
  const [opened,setOpened]=useState(!preview);
- const [mapping,setMapping]=useState('');
+ const [selectedMapping,setMapping]=useState('');
  const [category,setCategory]=useState('');
  const [subcategory,setSubcategory]=useState('');
  const [activity,setActivity]=useState('');
  const [task,setTask]=useState('');
  const [risk,setRisk]=useState('');
- const source=useLoad(()=>opened?callBackend<Defaults>('/api/org/assets/defaults',{tag,classCode,mappingCode:mapping}):Promise.resolve(null),[opened,tag,classCode,mapping]);
+ const source=useLoad(()=>opened?assemblyId?callBackend<Defaults>(assetScope?'/api/org/structure/asset-assembly-defaults':'/api/org/structure/assembly-defaults',{assemblyId}):callBackend<Defaults>('/api/org/assets/defaults',{tag,classCode,mappingCode:selectedMapping}):Promise.resolve(null),[opened,tag,classCode,assemblyId,assetScope,assemblyId?'':selectedMapping]);
  const reset=(m='',c='',s='',a='',t='',r='')=>{setMapping(m);setCategory(c);setSubcategory(s);setActivity(a);setTask(t);setRisk(r);};
  if(!opened)return <Card className='space-y-2'><p className='font-semibold text-sm flex items-center gap-2'><Layers className='h-4 w-4 text-brand'/> Default assemblies, activities &amp; risks</p><p className='text-xs text-soft'>The selected class determines inherited candidate maintenance definitions. Actual installed assemblies, quantities and safety controls require verification.</p><Button type='button' variant='secondary' onClick={()=>setOpened(true)}>Preview catalogue defaults</Button></Card>;
  if(source.loading)return <Card><Spinner/></Card>;
  if(source.error||!source.data)return <Card className='space-y-2'><Alert tone='error'>{source.error||'Defaults unavailable.'}</Alert><Button type='button' variant='secondary' onClick={()=>source.reload()}>Retry</Button></Card>;
  const d=source.data;
  if(!d.available)return <Card><Alert tone='warn'>V3 maintenance defaults are unavailable. The existing asset registration workflow remains available.</Alert></Card>;
+ const mapping=assemblyId?(d.selectedMappingCode||''):selectedMapping;
  const map=d.assemblies.find(r=>code(r)===mapping);
  const cat=d.classification?.find(r=>code(r)===category);
  const sub=rows(cat?.subcategories).find(r=>code(r)===subcategory);
@@ -40,7 +41,7 @@ export default function AssetMaintenanceDefaults({tag,classCode,preview=false}:{
  const t=rows(act?.tasks).find(r=>code(r)===task);
  const r=d.risks?.find(r=>code(r)===risk);
  const hazard=d.hazards?.find(h=>h.profileCode===r?.hazardProfileRef);
- const crumbs=[{name:'Assemblies',click:()=>reset()},...(map?[{name:title(map),click:()=>reset(mapping)}]:[]),...(cat?[{name:title(cat),click:()=>reset(mapping,category)}]:[]),...(sub?[{name:title(sub),click:()=>reset(mapping,category,subcategory)}]:[]),...(act?[{name:title(act),click:()=>reset(mapping,category,subcategory,activity)}]:[]),...(t?[{name:title(t),click:()=>reset(mapping,category,subcategory,activity,task)}]:[])];
+ const crumbs=[...(!assemblyId?[{name:'Assemblies',click:()=>reset()}]:[]),...(map?[{name:title(map),click:()=>reset(mapping)}]:[]),...(cat?[{name:title(cat),click:()=>reset(mapping,category)}]:[]),...(sub?[{name:title(sub),click:()=>reset(mapping,category,subcategory)}]:[]),...(act?[{name:title(act),click:()=>reset(mapping,category,subcategory,activity)}]:[]),...(t?[{name:title(t),click:()=>reset(mapping,category,subcategory,activity,task)}]:[])];
  const detail=(value:Row,omit:string[]=[])=>Object.fromEntries(Object.entries(value).filter(([k])=>!omit.includes(k)));
  return <Card className='space-y-3'>
  <div className='flex items-center gap-2'><Wrench className='h-5 w-5 text-brand'/><h3 className='font-semibold'>Inherited maintenance defaults</h3></div>

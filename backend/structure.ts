@@ -27,6 +27,9 @@ import { audit, auditOut } from './audit';
 import { hasPerm, orgRoute, secure, type OrgContext } from './guards';
 import { detectImage } from './branding';
 import { createUnitAsset, linkWorkCenterAsset, readUnitClass, releaseUnitAsset } from './assets';
+import { loadEquipmentDefaultAssemblies } from './equipmentDefaultAssemblies';
+import { readAssetMaintenanceDefaults } from './assetCatalogueV3';
+import { allowedAt } from './scopeGuard';
 import { COST_CENTER_CATEGORIES, selectedCostCenterSubcategories, validateCostCenterSubcategorySelection, validateEquipmentCostCenterSubcategory } from '../src/shared/costCenterTaxonomy';
 
 // Organization design.
@@ -183,6 +186,8 @@ export function nodeOut(doc: Doc) {
         managerRoleTitle: str(d.managerRoleTitle),
         attributes: isObj(d.attributes) ? d.attributes : {},
         roleCodes: Array.isArray(d.roleCodes) ? (d.roleCodes as Plain[]).map(str) : [],
+        catalogueAssembly: isObj(d.catalogueAssembly)?d.catalogueAssembly:null,
+        defaultAssemblyImport: isObj(d.defaultAssemblyImport)?d.defaultAssemblyImport:null,
         logoPath: str(d.logoPath),
         createdAt: str(d.createdAt),
         updatedAt: str(d.updatedAt),
@@ -423,7 +428,32 @@ function levelName(names: string[], tier: number): string {
     return names[tier] || `Level_${tier}`;
 }
 
+async function assemblyDefaultsFor(ctx:OrgContext,permission:string){
+    const node=await getNode(ctx,str(ctx.body.assemblyId));
+    if(str(node.data.level)!=='assembly')throw new HttpError(400,'Choose an assembly.');
+    if(!await allowedAt(ctx,[permission],node.id,'read'))throw new HttpError(403,'Assembly view rights are required.');
+    const ref=isObj(node.data.catalogueAssembly)?node.data.catalogueAssembly:null;
+    if(!ref)return {available:false,version:'',pinned:false,assemblies:[],coverage:null,executionAuthorized:false};
+    const result=await readAssetMaintenanceDefaults(str(ref.classCode),str(ref.version),str(ref.mappingCode));
+    return {...result,selectedMappingCode:str(ref.mappingCode)};
+}
+
 export const structureRoutes = {
+    'POST /api/org/structure/default-assemblies': [
+        orgRoute('org.structure.default_assemblies','ADM.structure',async ctx=>{
+            const id=str(ctx.body.equipmentId);
+            if(!ID_RE.test(id))throw new HttpError(400,'Invalid equipment.');
+            const result=await loadEquipmentDefaultAssemblies(ctx,id);
+            await record(ctx,'org.structure.create','Default assemblies for '+id,result.message+' '+result.created+' created');
+            return result;
+        }),
+    ],
+    'POST /api/org/structure/assembly-defaults': [
+        orgRoute('org.structure.assembly_defaults','ADM.structure',ctx=>assemblyDefaultsFor(ctx,'ADM.structure')),
+    ],
+    'POST /api/org/structure/asset-assembly-defaults': [
+        orgRoute('org.structure.asset_assembly_defaults','AST.view',ctx=>assemblyDefaultsFor(ctx,'AST.view')),
+    ],
     'POST /api/org/structure/node': [
         orgRoute('org.structure.node', null, async (ctx) => {
             const design = designOf(ctx.org);
@@ -668,7 +698,12 @@ export const structureRoutes = {
                     }
                     const label = level === 'group' ? levelName(design.names, tier) : def.label;
                     await record(ctx, 'org.structure.create', `${label} ${code}`, name);
-                    return { id };
+                    let assemblyWarning='';
+                    if(level==='work_center'&&unitClass){
+                        try{const result=await loadEquipmentDefaultAssemblies(ctx,id);assemblyWarning=result.available?'':result.message;await record(ctx,'org.structure.create',`Default assemblies for ${code}`,result.message+' '+result.created+' created');}
+                        catch(e){assemblyWarning=e instanceof Error?e.message:'Default assembly import failed. Use Load default assemblies to retry.';}
+                    }
+                    return { id, assemblyWarning };
                 }
                 if (!def.auto) throw new HttpError(409, `The code ${code} is already used.`);
                 next++;

@@ -6,10 +6,12 @@ import { Button, Card, Spinner, useLoad } from '../admin/kit';
 import AssetDictionaryBrowser, { type ClassDetail } from '../components/AssetDictionaryBrowser';
 import { selectedCostCenterSubcategories, costCenterSubcategoryLabel } from '../shared/costCenterTaxonomy';
 import AssetMaintenanceDefaults from './AssetMaintenanceDefaults';
+import {appConfirm} from '../components/dialogs';
+import LoadDefaultAssemblies from './LoadDefaultAssemblies';
 
-type Node={id:string;parentId:string;code:string;name:string;level:string;status:string;inScope:boolean};
+type Node={id:string;parentId:string;code:string;name:string;level:string;status:string;inScope:boolean;catalogueAssembly?:{reviewRequired:boolean}|null};
 type Equipment={id:string;code:string;name:string;classCode:string;className:string};
-type Hierarchy={node:Node|null;ancestors:Node[];children:Node[];canCreateEquipment:boolean;canCreateAsset:boolean;canAssignEquipment:boolean;attributes:Record<string,string|number|string[]>;equipmentClass:string;equipmentClassName:string;assetTag:string};
+type Hierarchy={node:Node|null;ancestors:Node[];children:Node[];canCreateEquipment:boolean;canCreateAsset:boolean;canAssignEquipment:boolean;canLoadAssemblies:boolean;attributes:Record<string,string|number|string[]>;equipmentClass:string;equipmentClassName:string;assetTag:string};
 type Asset={tag:string;name:string;nodeId:string;status:string;className:string};
 const labels:Record<string,string>={group:'Group',legal_entity:'Legal entity',site:'Site',department:'Department',cost_center:'Cost center',work_center:'Equipment unit',equipment:'Equipment',assembly:'Assembly'};
 
@@ -38,11 +40,13 @@ export default function AssetHierarchy({assets,onRefresh,onOpen,onAddAsset}:{ass
  {node&&h.canAssignEquipment&&<Button onClick={()=>onAddAsset(node,{id:node.id,code:node.code,name:node.name,classCode:h.equipmentClass,className:h.equipmentClassName})}><Plus className='h-4 w-4'/> Add asset to this equipment</Button>}
  {h.assetTag&&!here.some(a=>a.tag===h.assetTag)&&<p className='text-xs text-soft'>Linked asset: {h.assetTag}</p>}
  </Card>
+ {node&&h.canLoadAssemblies&&<LoadDefaultAssemblies key={node.id} equipmentId={node.id} count={h.children.filter(c=>c.level==='assembly').length} onLoaded={()=>data.reload()}/>}
+ {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id} assetScope preview/>}
  <input value={filter} onChange={e=>setFilter(e.target.value)} aria-label='Search current level' placeholder='Search this level' className='w-full rounded-xl border border-line bg-panel p-3 text-sm'/>
  <Card className='space-y-2'>
  <h3 className='font-semibold'>Units inside this location</h3>
  {!children.length&&<p className='text-sm text-soft'>No further organizational units at this level.</p>}
- {children.map(c=><button key={c.id} type='button' onClick={()=>open(c.id)} className='flex w-full items-center gap-3 rounded-xl border border-line p-3 text-left'><Layers className='h-5 w-5 shrink-0 text-brand'/><span className='flex-1 min-w-0'><span className='block text-sm font-semibold break-words'>{c.name}</span><span className='block text-xs text-soft'>{c.code} · {labels[c.level]||c.level}{c.status==='inactive'?' · inactive':''}</span></span><ChevronRight className='h-4 w-4'/></button>)}
+ {children.map(c=><button key={c.id} type='button' onClick={()=>open(c.id)} className='flex w-full items-center gap-3 rounded-xl border border-line p-3 text-left'><Layers className='h-5 w-5 shrink-0 text-brand'/><span className='flex-1 min-w-0'><span className='block text-sm font-semibold break-words'>{c.name}</span><span className='block text-xs text-soft'>{c.code} · {labels[c.level]||c.level}{c.status==='inactive'?' · inactive':''}{c.catalogueAssembly?.reviewRequired?' · catalogue candidate':''}</span></span><ChevronRight className='h-4 w-4'/></button>)}
  </Card>
  {node&&<Card className='space-y-2'><h3 className='font-semibold'>Registered assets here</h3>{!here.length&&<p className='text-sm text-soft'>No registered assets at this exact location.</p>}{here.map(a=><button type='button' key={a.tag} onClick={()=>onOpen(a.tag)} className='flex w-full items-center gap-3 rounded-xl border border-line p-3 text-left'><Factory className='h-5 w-5 shrink-0 text-brand'/><span className='min-w-0 flex-1'><span className='block font-medium'>{a.name}</span><span className='block text-xs text-soft'>{a.tag} · {a.className} · {a.status.replace(/_/g,' ')}</span></span><ChevronRight className='h-4 w-4'/></button>)}</Card>}
  </div>;
@@ -60,7 +64,7 @@ function NewEquipment({parent,attributes,onCancel,onDone}:{parent:Node;attribute
  const save=async()=>{
   if(!cls||!choices.includes(subcategory)||name.trim().length<2||name.trim().length>80){setError('Choose the equipment class and parent cost center subcategory, and enter a name of 2–80 characters.');return;}
   setBusy(true);setError('');
-  try{const res=await callBackend<{id:string}>('/api/org/structure/create',{parentId:parent.id,level:'work_center',name:name.trim(),description:'',attributes:{costCenterSubcategory:subcategory,equipmentClass:cls.code},existingAssetTag:existing});onDone(res.id);}
+  try{const res=await callBackend<{id:string;assemblyWarning?:string}>('/api/org/structure/create',{parentId:parent.id,level:'work_center',name:name.trim(),description:'',attributes:{costCenterSubcategory:subcategory,equipmentClass:cls.code},existingAssetTag:existing});if(res.assemblyWarning)await appConfirm('Equipment saved. Default assembly import: '+res.assemblyWarning+' Use Load missing default assemblies to retry.');onDone(res.id);}
   catch(e){setError(e instanceof Error?e.message:'Could not create equipment.');}finally{setBusy(false);}
  };
  return <div className='space-y-3'><Button variant='secondary' onClick={onCancel}>Back to hierarchy</Button><Card className='space-y-3'>
