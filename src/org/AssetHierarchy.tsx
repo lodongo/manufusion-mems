@@ -11,7 +11,7 @@ import LoadDefaultAssemblies from './LoadDefaultAssemblies';
 
 type Node={id:string;parentId:string;code:string;name:string;level:string;status:string;inScope:boolean;catalogueAssembly?:{reviewRequired:boolean}|null};
 type Equipment={id:string;code:string;name:string;classCode:string;className:string};
-type Hierarchy={node:Node|null;ancestors:Node[];children:Node[];canCreateEquipment:boolean;canCreateAsset:boolean;canAssignEquipment:boolean;canLoadAssemblies:boolean;attributes:Record<string,string|number|string[]>;equipmentClass:string;equipmentClassName:string;assetTag:string};
+type Hierarchy={pendingAssemblyIds:string[];node:Node|null;ancestors:Node[];children:Node[];canCreateEquipment:boolean;canCreateAsset:boolean;canAssignEquipment:boolean;canLoadAssemblies:boolean;attributes:Record<string,string|number|string[]>;equipmentClass:string;equipmentClassName:string;assetTag:string};
 type Asset={tag:string;name:string;nodeId:string;status:string;className:string};
 const labels:Record<string,string>={group:'Group',legal_entity:'Legal entity',site:'Site',department:'Department',cost_center:'Cost center',work_center:'Equipment unit',equipment:'Equipment',assembly:'Assembly'};
 
@@ -40,8 +40,10 @@ export default function AssetHierarchy({assets,onRefresh,onOpen,onAddAsset}:{ass
  {node&&h.canAssignEquipment&&<Button onClick={()=>onAddAsset(node,{id:node.id,code:node.code,name:node.name,classCode:h.equipmentClass,className:h.equipmentClassName})}><Plus className='h-4 w-4'/> Add asset to this equipment</Button>}
  {h.assetTag&&!here.some(a=>a.tag===h.assetTag)&&<p className='text-xs text-soft'>Linked asset: {h.assetTag}</p>}
  </Card>
- {node&&h.canLoadAssemblies&&<LoadDefaultAssemblies key={node.id} equipmentId={node.id} count={h.children.filter(c=>c.level==='assembly').length} onLoaded={()=>data.reload()}/>}
- {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id} assetScope preview/>}
+ {node?.level==='work_center'&&<LoadDefaultAssemblies key={node.id} pendingIds={h.pendingAssemblyIds||[]} count={h.children.filter(c=>c.level==='assembly').length} onLoaded={()=>data.reload()}/>}
+ {node?.level==='cost_center'&&!!h.pendingAssemblyIds?.length&&<LoadDefaultAssemblies key={node.id} pendingIds={h.pendingAssemblyIds} onLoaded={()=>data.reload()}/>}
+
+ {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id} assetScope/>}
  <input value={filter} onChange={e=>setFilter(e.target.value)} aria-label='Search current level' placeholder='Search this level' className='w-full rounded-xl border border-line bg-panel p-3 text-sm'/>
  <Card className='space-y-2'>
  <h3 className='font-semibold'>Units inside this location</h3>
@@ -64,7 +66,7 @@ function NewEquipment({parent,attributes,onCancel,onDone}:{parent:Node;attribute
  const save=async()=>{
   if(!cls||!choices.includes(subcategory)||name.trim().length<2||name.trim().length>80){setError('Choose the equipment class and parent cost center subcategory, and enter a name of 2–80 characters.');return;}
   setBusy(true);setError('');
-  try{const res=await callBackend<{id:string;assemblyWarning?:string}>('/api/org/structure/create',{parentId:parent.id,level:'work_center',name:name.trim(),description:'',attributes:{costCenterSubcategory:subcategory,equipmentClass:cls.code},existingAssetTag:existing});if(res.assemblyWarning)await appConfirm('Equipment saved. Default assembly import: '+res.assemblyWarning+' Use Load missing default assemblies to retry.');onDone(res.id);}
+  try{const res=await callBackend<{id:string;assemblyWarning?:string}>('/api/org/structure/create',{parentId:parent.id,level:'work_center',name:name.trim(),description:'',attributes:{costCenterSubcategory:subcategory,equipmentClass:cls.code},existingAssetTag:existing});if(res.assemblyWarning)await appConfirm('Equipment saved. Default assembly import: '+res.assemblyWarning+' Pending defaults retry automatically on the equipment page.');onDone(res.id);}
   catch(e){setError(e instanceof Error?e.message:'Could not create equipment.');}finally{setBusy(false);}
  };
  return <div className='space-y-3'><Button variant='secondary' onClick={onCancel}>Back to hierarchy</Button><Card className='space-y-3'>
@@ -73,7 +75,7 @@ function NewEquipment({parent,attributes,onCancel,onDone}:{parent:Node;attribute
  <SelectField id='ast-equipment-subcategory' label='Operational cost center subcategory' value={subcategory} onChange={e=>setSubcategory(e.target.value)}><option value=''>Select…</option>{choices.map(x=><option key={x} value={x}>{costCenterSubcategoryLabel(String(attributes.costType??''),x)}</option>)}</SelectField>
  {!choices.length&&<Alert tone='warn'>Configure the parent cost center subcategories in Organization Admin first.</Alert>}
  {cls?<div className='space-y-2'><p className='text-sm font-semibold'>{cls.code} · {cls.name}</p><Button variant='secondary' onClick={()=>{setCls(null);setExisting('');}}>Change asset class</Button></div>:<AssetDictionaryBrowser industryFilterEnabled treePath='/api/org/assets/dictionary/tree' classPath='/api/org/assets/dictionary/class' onPick={c=>{setCls(c);setExisting('');}}/>}
- {cls&&<><AssetMaintenanceDefaults key={cls.code} classCode={cls.code} preview/><SelectField id='ast-existing-asset' label='Use compatible existing unassigned asset (optional)' value={existing} onChange={e=>setExisting(e.target.value)} disabled={eligible.loading}><option value=''>Create new draft asset</option>{eligible.data?.candidates.map(a=><option key={a.tag} value={a.tag}>{a.tag} · {a.name}</option>)}</SelectField>{eligible.error&&<Alert tone='warn'>Matching assets could not be loaded: {eligible.error}. Check existing assets before creating equipment.</Alert>}</>}
+ {cls&&<><AssetMaintenanceDefaults key={cls.code} classCode={cls.code}/><SelectField id='ast-existing-asset' label='Use compatible existing unassigned asset (optional)' value={existing} onChange={e=>setExisting(e.target.value)} disabled={eligible.loading}><option value=''>Create new draft asset</option>{eligible.data?.candidates.map(a=><option key={a.tag} value={a.tag}>{a.tag} · {a.name}</option>)}</SelectField>{eligible.error&&<Alert tone='warn'>Matching assets could not be loaded: {eligible.error}. Check existing assets before creating equipment.</Alert>}</>}
  {error&&<Alert tone='error'>{error}</Alert>}
  <Button busy={busy} disabled={!cls||!choices.length||eligible.loading||!!eligible.error} onClick={save}>{existing?'Create equipment & link asset':'Create equipment & draft asset'}</Button>
  <p className='text-xs text-soft'>Uses the existing Organization Admin equipment creation and asset approval workflow. No duplicate hierarchy is created.</p>
