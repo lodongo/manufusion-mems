@@ -45,6 +45,29 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
     const [reconcile, setReconcile] = useState(false);
     const [busy, setBusy] = useState(false);
 
+    const uploadV3=async(file:File)=>{
+        setProgress('Reading reviewed V3 seed package…');
+        if(file.size>12_000_000)throw new Error('Choose the compressed V3 seed package under 12 MB.');
+        const reader=file.stream().pipeThrough(new DecompressionStream('gzip'));
+        const packageText=await new Response(reader).text();
+        const pack=JSON.parse(packageText) as {manifestJson:string;parts:{section:string;index:number;json:string}[]};
+        if(typeof pack.manifestJson!=='string'||!Array.isArray(pack.parts)||pack.parts.length!==177)throw new Error('Choose the complete V3 PRC seed package.');
+        if(!(await appConfirm('Seed the reviewed V3 asset master and activate only after database verification? Existing codes and Finance mappings must be preserved. Candidate maintenance and risk definitions remain non-executable.')))return;
+        const endpoint='/api/admin/assets/catalog/v3';
+        const begin=await callBackend<{alreadyActive:boolean}>(endpoint+'/begin',{manifestJson:pack.manifestJson});
+        if(begin.alreadyActive){reload();return;}
+        let done=0;
+        for(let i=0;i<pack.parts.length;i+=4)await Promise.all(pack.parts.slice(i,i+4).map(async p=>{
+            for(let attempt=0;;attempt++){
+                try{await callBackend(endpoint+'/part',{section:p.section,index:p.index,json:p.json});break;}
+                catch(e){if(attempt>=2)throw e;await new Promise(r=>setTimeout(r,700*(attempt+1)));}
+            }
+            setProgress('Verified '+(++done)+' / '+pack.parts.length+' database parts');
+        }));
+        setProgress('Verifying database and replacing active catalogue…');
+        const res=await callBackend<{ok:boolean;errors:string[];warnings:string[];stats:Record<string,number>}>(endpoint+'/finish');
+        setResult(res);if(res.ok)reload();
+    };
     const upload = async (e: ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         e.target.value = '';
@@ -52,6 +75,7 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
         setUploadError('');
         setWrongFileKind(null);
         setResult(null);
+        if(file.name.toLowerCase().endsWith('.json.gz')){try{await uploadV3(file);}catch(err){setUploadError(err instanceof Error?err.message:'V3 seed failed. Re-upload the same package to resume.');}finally{setProgress('');}return;}
         if (file.size > 48_000_000) return setUploadError('The file is larger than 48 MB.');
         try {
             setProgress('Reading the file…');
@@ -130,6 +154,14 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
         setBusy(true);
         setUploadError('');
         try {
+            if(data?.version==='3.0.0-candidate.1'){
+                const endpoint='/api/admin/assets/catalog/v3';
+                const m=await callBackend<{manifestJson:string;parts:{section:string;index:number}[]}>(endpoint+'/manifest');
+                const parts:unknown[]=[];
+                for(let i=0;i<m.parts.length;i+=4)parts.push(...await Promise.all(m.parts.slice(i,i+4).map(p=>callBackend(endpoint+'/read-part',p))));
+                const stream=new Blob([JSON.stringify({manifestJson:m.manifestJson,parts})]).stream().pipeThrough(new CompressionStream('gzip'));
+                downloadBlob(await new Response(stream).blob(),'MEMS_Asset_Catalogue_V3_PRC_Seed.json.gz');return;
+            }
             const catalog = await callBackend<Record<string, unknown>>('/api/admin/assets/catalog/export');
             downloadBlob(new Blob([JSON.stringify(catalog, null, 1)], { type: 'application/json' }), `mems_asset_catalog_${new Date().toISOString().slice(0, 10)}.json`);
         } catch (err) {
@@ -168,6 +200,7 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
                             {data.fileName || 'Catalog'}
                             {data.version ? ` · ${data.version}` : ''} · loaded {fmtDate(data.loadedAt)} by {data.loadedBy}
                         </p>
+                        {data.version==='3.0.0-candidate.1'&&<p className='mt-2 text-sm text-soft'>{data.stats.assemblyTypes} assembly scopes · {data.stats.assetClassAssemblies} class mappings · {data.stats.maintenanceActivities} candidate activities · {data.stats.maintenanceTasks} candidate tasks. Site and Safety approval required before execution.</p>}
                         {data.stats.assetClasses ? (
                             <p className='mt-1 text-xs text-slate-400'>
                                 {data.stats.groups} groups · {data.stats.categories} categories · {data.stats.subcategories} subcategories · {data.stats.assetClasses} classes · {data.stats.attributes} attributes
@@ -183,12 +216,13 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
                 ) : (
                     <p className='text-sm text-amber-300'>No catalog in the database yet. Upload the catalog file to make it available to organizations.</p>
                 )}
+                <p className='mt-3 text-xs text-soft'>For V3, choose the reviewed .json.gz seed package. Re-upload the same package to resume an interrupted import.</p>
                 <div className='mt-3 grid gap-2 sm:grid-cols-3'>
                     {canWrite && (
                         <label className={`flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 text-sm font-semibold text-onbrand ${progress ? 'pointer-events-none opacity-60' : ''}`}>
                             <FileUp className='h-4 w-4' />
                             {progress || (data.loaded ? 'Upload to replace' : 'Upload catalog file')}
-                            <input type='file' accept='application/json,.json' className='sr-only' onChange={upload} disabled={!!progress} />
+                            <input type='file' accept='application/json,.json,application/gzip,.json.gz' className='sr-only' onChange={upload} disabled={!!progress} />
                         </label>
                     )}
                     {data.loaded && (
