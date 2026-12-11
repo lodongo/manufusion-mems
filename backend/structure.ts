@@ -428,6 +428,16 @@ function levelName(names: string[], tier: number): string {
     return names[tier] || `Level_${tier}`;
 }
 
+async function assemblyDefaultsFor(ctx:OrgContext,permission:string){
+    const node=await getNode(ctx,str(ctx.body.assemblyId));
+    if(str(node.data.level)!=='assembly')throw new HttpError(400,'Choose an assembly.');
+    if(!await allowedAt(ctx,[permission],node.id,'read'))throw new HttpError(403,'Assembly view rights are required.');
+    const ref=isObj(node.data.catalogueAssembly)?node.data.catalogueAssembly:null;
+    if(!ref)return {available:false,version:'',pinned:false,assemblies:[],coverage:null,executionAuthorized:false};
+    const result=await readAssetMaintenanceDefaults(str(ref.classCode),str(ref.version),str(ref.mappingCode));
+    return {...result,selectedMappingCode:str(ref.mappingCode)};
+}
+
 export const structureRoutes = {
     'POST /api/org/structure/default-assemblies': [
         orgRoute('org.structure.default_assemblies','ADM.structure',async ctx=>{
@@ -439,14 +449,10 @@ export const structureRoutes = {
         }),
     ],
     'POST /api/org/structure/assembly-defaults': [
-        orgRoute('org.structure.assembly_defaults',null,async ctx=>{
-            const node=await getNode(ctx,str(ctx.body.assemblyId));
-            if(str(node.data.level)!=='assembly')throw new HttpError(400,'Choose an assembly.');
-            if(!await allowedAt(ctx,['ADM.structure','AST.view','MNT.view'],node.id,'read'))throw new HttpError(403,'Assembly view rights are required.');
-            const ref=isObj(node.data.catalogueAssembly)?node.data.catalogueAssembly:null;
-            if(!ref)return {available:false,version:'',pinned:false,assemblies:[],coverage:null,executionAuthorized:false};
-            return readAssetMaintenanceDefaults(str(ref.classCode),str(ref.version),str(ref.mappingCode));
-        }),
+        orgRoute('org.structure.assembly_defaults','ADM.structure',ctx=>assemblyDefaultsFor(ctx,'ADM.structure')),
+    ],
+    'POST /api/org/structure/asset-assembly-defaults': [
+        orgRoute('org.structure.asset_assembly_defaults','AST.view',ctx=>assemblyDefaultsFor(ctx,'AST.view')),
     ],
     'POST /api/org/structure/node': [
         orgRoute('org.structure.node', null, async (ctx) => {
