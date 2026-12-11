@@ -322,7 +322,6 @@ type V3Row=Record<string,unknown>;
 const V3_ENDPOINT='/api/admin/assets/catalog/v3';
 const fieldLabel=(s:string)=>s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
 const rowName=(r:V3Row)=>['name','title','label','activityName','assemblyName','taskName','description','code','id'].map(k=>r[k]).find(v=>typeof v==='string'&&v.length>0) as string|undefined;
-const rowCode=(r:V3Row)=>['code','id','activityCode','assemblyTypeCode','assetClassCode','profileCode','riskScenarioCode'].map(k=>r[k]).find(v=>typeof v==='string'&&v.length>0) as string|undefined;
 
 function V3Fields({value,depth=0,field='',onReference}:{value:unknown;depth?:number;field?:string;onReference?:(section:string,code:string)=>void}){
     const key=field.toLowerCase().replace(/_/g,'');
