@@ -13,7 +13,7 @@ type Hierarchy={node:Node|null;ancestors:Node[];children:Node[];canCreateEquipme
 type Asset={tag:string;name:string;nodeId:string;status:string;className:string};
 const labels:Record<string,string>={group:'Group',legal_entity:'Legal entity',site:'Site',department:'Department',cost_center:'Cost center',work_center:'Equipment unit',equipment:'Equipment',assembly:'Assembly'};
 
-export default function AssetHierarchy({assets,onOpen,onAddAsset}:{assets:Asset[];onOpen:(tag:string)=>void;onAddAsset:(node:Node,equipment?:Equipment)=>void}){
+export default function AssetHierarchy({assets,onRefresh,onOpen,onAddAsset}:{assets:Asset[];onRefresh:()=>void;onOpen:(tag:string)=>void;onAddAsset:(node:Node,equipment?:Equipment)=>void}){
  const [id,setId]=useState('root');
  const [creating,setCreating]=useState(false);
  const [filter,setFilter]=useState('');
@@ -22,7 +22,7 @@ export default function AssetHierarchy({assets,onOpen,onAddAsset}:{assets:Asset[
  if(data.loading)return <Spinner/>;
  if(data.error||!data.data)return <div className='space-y-2'><Alert tone='error'>{data.error||'Hierarchy unavailable.'}</Alert><Button variant='secondary' onClick={()=>data.reload()}>Retry</Button></div>;
  const h=data.data,node=h.node;
- if(creating&&node&&h.canCreateEquipment)return <NewEquipment parent={node} attributes={h.attributes} onCancel={()=>setCreating(false)} onDone={next=>{open(next);data.reload();}}/>;
+ if(creating&&node&&h.canCreateEquipment)return <NewEquipment parent={node} attributes={h.attributes} onCancel={()=>setCreating(false)} onDone={next=>{open(next);onRefresh();}}/>;
  const crumbs=[{id:'root',name:'Organization'},...h.ancestors,...(node?[node]:[])];
  const q=filter.toLowerCase();
  const children=h.children.filter(x=>(x.name+' '+x.code).toLowerCase().includes(q));
@@ -69,7 +69,7 @@ function NewEquipment({parent,attributes,onCancel,onDone}:{parent:Node;attribute
  <SelectField id='ast-equipment-subcategory' label='Operational cost center subcategory' value={subcategory} onChange={e=>setSubcategory(e.target.value)}><option value=''>Select…</option>{choices.map(x=><option key={x} value={x}>{costCenterSubcategoryLabel(String(attributes.costType??''),x)}</option>)}</SelectField>
  {!choices.length&&<Alert tone='warn'>Configure the parent cost center subcategories in Organization Admin first.</Alert>}
  {cls?<div className='space-y-2'><p className='text-sm font-semibold'>{cls.code} · {cls.name}</p><Button variant='secondary' onClick={()=>{setCls(null);setExisting('');}}>Change asset class</Button></div>:<AssetDictionaryBrowser industryFilterEnabled treePath='/api/org/assets/dictionary/tree' classPath='/api/org/assets/dictionary/class' onPick={c=>{setCls(c);setExisting('');}}/>}
- {cls&&<><AssetMaintenanceDefaults classCode={cls.code} preview/><SelectField id='ast-existing-asset' label='Use compatible existing unassigned asset (optional)' value={existing} onChange={e=>setExisting(e.target.value)} disabled={eligible.loading}><option value=''>Create new draft asset</option>{eligible.data?.candidates.map(a=><option key={a.tag} value={a.tag}>{a.tag} · {a.name}</option>)}</SelectField>{eligible.error&&<Alert tone='warn'>Matching assets could not be loaded: {eligible.error}. Check existing assets before creating equipment.</Alert>}</>}
+ {cls&&<><AssetMaintenanceDefaults key={cls.code} classCode={cls.code} preview/><SelectField id='ast-existing-asset' label='Use compatible existing unassigned asset (optional)' value={existing} onChange={e=>setExisting(e.target.value)} disabled={eligible.loading}><option value=''>Create new draft asset</option>{eligible.data?.candidates.map(a=><option key={a.tag} value={a.tag}>{a.tag} · {a.name}</option>)}</SelectField>{eligible.error&&<Alert tone='warn'>Matching assets could not be loaded: {eligible.error}. Check existing assets before creating equipment.</Alert>}</>}
  {error&&<Alert tone='error'>{error}</Alert>}
  <Button busy={busy} disabled={!cls||!choices.length||eligible.loading||!!eligible.error} onClick={save}>{existing?'Create equipment & link asset':'Create equipment & draft asset'}</Button>
  <p className='text-xs text-soft'>Uses the existing Organization Admin equipment creation and asset approval workflow. No duplicate hierarchy is created.</p>
