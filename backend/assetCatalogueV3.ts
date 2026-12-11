@@ -126,6 +126,20 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
   await audit([{category:'admin',action:'assets.catalog.v3.loaded',actor:ctx.actor,meta:ctx.meta,target:{label:V3_VERSION},details:'Verified 177 immutable parts; candidate tasks and safety scenarios not authorized for execution; previous release retained.'}]);
   return {ok:true,errors:[],warnings:check.warnings,stats};
  })],
+ 'POST /api/admin/assets/catalog/v3/status':[staff('admin.assets.catalog.v3.manifest','read',async()=>{
+  const pointer=await getDoc(POINTER),v=await getDoc(BASE);
+  const active=str(pointer?.data.activeVid)===VID&&str(pointer?.data.activeVersion)===V3_VERSION;
+  const available=process.env.MEMS_ENVIRONMENT==='development'&&!!process.env.MEMS_FIREBASE_PROJECT_ID&&process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'&&process.env.MEMS_ALLOW_LIVE_DATA!=='I_ACKNOWLEDGE_THE_RISK';
+  if(!v)return {active,available,state:'not_started',verifiedParts:0,totalParts:177};
+  const {m}=await storedManifest();
+  if(active)return {active,available,state:'active',verifiedParts:m.parts.length,totalParts:m.parts.length};
+  let verifiedParts=0;
+  for(let i=0;i<m.parts.length;i+=8)await Promise.all(m.parts.slice(i,i+8).map(async p=>{
+    const d=await getDoc(BASE+'/parts/'+partId(p));
+    if(d&&str(d.data.sha256)===p.sha256&&hash(str(d.data.json))===p.sha256)verifiedParts++;
+  }));
+  return {active,available,state:str(v.data.status),verifiedParts,totalParts:m.parts.length};
+ })],
  'POST /api/admin/assets/catalog/v3/manifest':[staff('admin.assets.catalog.v3.manifest','read',async()=>{
   const p=await getDoc(POINTER);if(str(p?.data.activeVid)!==VID)throw new HttpError(404,'V3 is not active.');
   const {v,m}=await storedManifest();return {manifestJson:str(v.data.manifestJson),parts:m.parts};
