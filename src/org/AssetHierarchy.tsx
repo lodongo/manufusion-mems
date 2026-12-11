@@ -41,7 +41,7 @@ export default function AssetHierarchy({assets,onRefresh,onOpen,onAddAsset}:{ass
  {h.assetTag&&!here.some(a=>a.tag===h.assetTag)&&<p className='text-xs text-soft'>Linked asset: {h.assetTag}</p>}
  </Card>
  {node&&h.canLoadAssemblies&&<LoadDefaultAssemblies key={node.id} equipmentId={node.id} count={h.children.filter(c=>c.level==='assembly').length} onLoaded={()=>data.reload()}/>}
- {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id} preview/>}
+ {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id} assetScope preview/>}
  <input value={filter} onChange={e=>setFilter(e.target.value)} aria-label='Search current level' placeholder='Search this level' className='w-full rounded-xl border border-line bg-panel p-3 text-sm'/>
  <Card className='space-y-2'>
  <h3 className='font-semibold'>Units inside this location</h3>
