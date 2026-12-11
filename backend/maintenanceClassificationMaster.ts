@@ -5,18 +5,19 @@ import {staff} from './guards';
 import {audit} from './audit';
 import {testModeEnvironmentAllowed} from './testModeCore';
 
+const canonical=(v:unknown):string=>JSON.stringify(v,(_k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
 export const CLASSIFICATION_VERSION='2026.12.11-classification.1';
 const ROOT='module_workspaces/MNT/metadata/maintenanceProgramV2';
 const ARCHIVE=ROOT+'/retired_metadata/pre-classification-reset';
 export function classificationPayload(){
  const categories=MAINTENANCE_PROGRAM_V2.map(g=>({code:g.code,name:g.name,color:g.color,description:g.description,subcategories:g.subcategories.map(s=>({code:s.code,name:s.name,description:s.description}))}));
  const items=categories.flatMap(g=>[{code:g.code,label:g.name,description:g.description,category:'',color:g.color,active:true,selectable:false},...g.subcategories.map(s=>({code:s.code,label:s.name,description:s.description,category:g.code,color:g.color,active:true,selectable:true}))]);
- const json=JSON.stringify(categories);
+ const json=canonical(categories);
  return {key:'maintenanceProgramV2',title:'Maintenance Categories and Subcategories',description:'Controlled classification only. No activity, task, safety or execution definitions.',version:3,libraryVersion:CLASSIFICATION_VERSION,controlled:true,mode:'CLASSIFICATION_ONLY',categories,items,sha256:createHash('sha256').update(json).digest('hex'),executionAuthorized:false};
 }
 export async function classificationHealth(){
  const doc=await getDoc(ROOT),expected=classificationPayload(),d=doc?.data;
- const verified=!!d&&d.mode===expected.mode&&d.libraryVersion===CLASSIFICATION_VERSION&&d.sha256===expected.sha256&&JSON.stringify(d.categories)===JSON.stringify(expected.categories)&&JSON.stringify(d.items)===JSON.stringify(expected.items)&&d.executionAuthorized===false&&!('externalDraftVersion' in d)&&!('externalDraftStatistics' in d);
+ const verified=!!d&&d.mode===expected.mode&&d.libraryVersion===CLASSIFICATION_VERSION&&d.sha256===expected.sha256&&canonical(d.categories)===canonical(expected.categories)&&canonical(d.items)===canonical(expected.items)&&d.executionAuthorized===false&&!('externalDraftVersion' in d)&&!('externalDraftStatistics' in d);
  return {status:verified?'CLASSIFICATION_ONLY':'NOT_VERIFIED',version:CLASSIFICATION_VERSION,categories:verified?3:0,subcategories:verified?19:0,verified,executionAuthorized:false};
 }
 export async function ensureMaintenanceClassification(actor='SYSTEM_DEVELOPMENT_SEED'){
