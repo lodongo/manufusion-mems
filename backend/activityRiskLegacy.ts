@@ -107,7 +107,9 @@ export const activityLegacyRoutes = {
                 const candidateAssemblyId=str(ctx.body.candidateAssemblyId),activityCode=str(ctx.body.candidateActivityCode);
                 if(candidateAssemblyId||activityCode){
                     const assembly=assemblies.find(a=>a.id===candidateAssemblyId);
-                    if(!assembly||!isObj(assembly.data.catalogueAssembly)||!activityCode)throw new HttpError(404,'Inherited activity not found under this equipment.');
+                    if(!assembly||!activityCode)throw new HttpError(404,'Activity not found under this equipment.');
+                    if(ctx.body.siteEdit===true&&ctx.body.localActivity===true){await requireAt(ctx,PERMS.riskView,assembly.id,'read','Safety access at this assembly is required.');return readSiteCatalogueActivity(ctx,assembly.id,null,activityCode);}
+                    if(!isObj(assembly.data.catalogueAssembly))throw new HttpError(404,'Activity catalogue not found.');
                     if(ctx.body.siteEdit===true){await requireAt(ctx,PERMS.riskView,assembly.id,'read','Safety access at this assembly is required.');return readSiteCatalogueActivity(ctx,assembly.id,assembly.data.catalogueAssembly,activityCode);}
                     return readCandidateActivityDetail(assembly.data.catalogueAssembly,activityCode);
                 }
@@ -133,6 +135,7 @@ export const activityLegacyRoutes = {
                         energyCode: activity.id,
                         utilityCode: '',
                         assemblyName: activity.assemblyName,
+                        assemblyId:activity.assemblyId,activityId:activity.activityId,
                         activityType: activity.activityType,
                         maintenanceType: activity.maintenanceType,
                         safetyScreening: activity.safetyScreening,
@@ -170,8 +173,10 @@ export const activityLegacyRoutes = {
             if(ctx.body.siteEdit===true){
                 await requireAt(ctx,PERMS.riskView,unitId,'read','Safety access at this equipment is required.');
                 const assembly=(await assemblyNodes(ctx.orgId,unitId)).find(a=>a.id===str(ctx.body.candidateAssemblyId));
-                if(!assembly||!isObj(assembly.data.catalogueAssembly))throw new HttpError(404,'Activity assembly not found.');
+                if(!assembly)throw new HttpError(404,'Activity assembly not found.');
                 await requireAt(ctx,PERMS.riskView,assembly.id,'read','Safety access at this assembly is required.');
+                if(ctx.body.localActivity===true)return saveSiteCatalogueActivity(ctx,assembly.id,null,str(ctx.body.candidateActivityCode));
+                if(!isObj(assembly.data.catalogueAssembly))throw new HttpError(404,'Activity catalogue not found.');
                 return saveSiteCatalogueActivity(ctx,assembly.id,assembly.data.catalogueAssembly,str(ctx.body.candidateActivityCode));
             }
             await requireAt(ctx, PERMS.riskAssess, unitId, 'write', 'You do not have permission to assess risks for this equipment unit.');
