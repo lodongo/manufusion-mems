@@ -214,7 +214,7 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
         <div className='space-y-3'>
             <PageTitle title='Asset catalog' subtitle='The asset master data in the database: groups, categories, subcategories, equipment classes and their attributes. Organizations use it to configure their assets.' />
             <Button variant='secondary' onClick={()=>setShowV4(v=>!v)}>{showV4?'Hide V4 engineering preview':'Browse V4 engineering preview'}</Button>
-            {showV4&&<V4EngineeringPreview/>}
+            {showV4&&<V4EngineeringPreview canWrite={canWrite}/>}
             <Card>
                 {data.loaded ? (
                     <>
