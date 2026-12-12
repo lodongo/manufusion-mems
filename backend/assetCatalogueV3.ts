@@ -221,6 +221,8 @@ const alignmentReferencePaths={
  skills:'HRM/metadata/skillsMaster',disciplines:'MNT/metadata/disciplines',riskLevels:'MNT/metadata/riskLevels',frequencyUnits:'MNT/metadata/pmFrequencyUnits',activityModes:'MNT/metadata/pmActivityModes',machineStates:'SAF/metadata/pmMachineStates',internalEnergy:'SAF/metadata/hazardousEnergy',externalEnergy:'AST/metadata/utilitySupplies'
 } as const;
 type LiveReferences=Record<keyof typeof alignmentReferencePaths,Obj[]>;
+const skillResolutionCache=new WeakMap<Obj[],Map<string,ReturnType<typeof reconcileLiveSkills>>>();
+function resolvedSkills(codes:string[],items:Obj[]){let cache=skillResolutionCache.get(items);if(!cache){cache=new Map();skillResolutionCache.set(items,cache);}const key=JSON.stringify([...new Set(codes)].sort());let value=cache.get(key);if(!value){value=reconcileLiveSkills(codes,items);cache.set(key,value);}return value;}
 async function liveAlignmentReferences():Promise<LiveReferences>{
  const entries=await Promise.all(Object.entries(alignmentReferencePaths).map(async ([key,path])=>{const doc=await getDoc('module_workspaces/'+path);return [key,(Array.isArray(doc?.data.items)?doc.data.items.filter(isObj):[]).filter(x=>x.active!==false&&x.selectable!==false)];}));
  return Object.fromEntries(entries) as LiveReferences;
@@ -231,11 +233,11 @@ function alignActivityReferences(a:Obj,live:LiveReferences):Obj{
  const has=(items:Obj[],code:string)=>items.some(x=>str(x.code)===code);
  const verify=(field:string,items:Obj[],code:string)=>{if(!code||!has(items,code))issues.push(field+': '+(code||'missing'));};
  const energy=[...live.internalEnergy,...live.externalEnergy];
- const skills=reconcileLiveSkills(strings(a.requiredSkills),live.skills);
+ const skills=resolvedSkills(strings(a.requiredSkills),live.skills);
  const taskRows=(Array.isArray(a.tasks)?a.tasks.filter(isObj):[]).map(t=>{
-  const mapped=reconcileLiveSkills(strings(t.requiredSkills),live.skills);
+  const mapped=resolvedSkills(strings(t.requiredSkills),live.skills);
   const unresolvedEnergy=strings(t.energySourceCodes).filter(code=>!has(energy,code));
-  if(mapped.unmapped.length||unresolvedEnergy.length)issues.push('task '+(str(t.code)||str(t.name))+': unresolved references');
+  if(!mapped.codes.length||mapped.unmapped.length||unresolvedEnergy.length)issues.push('task '+(str(t.code)||str(t.name))+': unresolved references');
   return {...t,requiredSkills:mapped.codes,unmappedSkillReferences:[...new Set([...strings(t.unmappedSkillReferences),...mapped.unmapped])],unmappedEnergyReferences:unresolvedEnergy};
  });
  if(!skills.codes.length||skills.unmapped.length)issues.push('skills: missing or unresolved');
@@ -337,9 +339,9 @@ async function materializePmAlignmentPart(p:Part){
  const add=(key:string,count=1)=>{stats[key]=(stats[key]||0)+count;};
  const projection:Obj[]=rows.flatMap<Obj>(row=>{
   if(p.section==='assetClasses'||p.section==='assemblyTypes'){
-   const energy=assetEnergyDefaults(row);add(p.section==='assetClasses'?'assetClassesReviewed':'assemblyTypesReviewed');if(energy.energySourceCodes.length)add('equipmentTypesWithEnergyCandidates');if(energy.unmappedEnergyReferences.length)add('unmappedEnergyReferences',energy.unmappedEnergyReferences.length);
+   const energy=assetEnergyDefaults(row);add(p.section==='assetClasses'?'assetClassesReviewed':'assemblyTypesReviewed');if(energy.energySourceCodes.length)add('equipmentTypesWithEnergyCandidates');else add('equipmentTypesWithoutEnergyCandidates');if(energy.unmappedEnergyReferences.length)add('unmappedEnergyReferences',energy.unmappedEnergyReferences.length);
    const statutory=p.section==='assemblyTypes'?statutoryActivitiesForAssembly(row):[];
-   add('statutoryCandidates',statutory.length);
+   add('statutoryCandidates',statutory.length);add('statutoryTasksNeedingReview',statutory.reduce((n,a)=>n+(Array.isArray(a.tasks)?a.tasks.length:0),0));
    return [{code:row.code,energyDefaults:energy,statutoryActivities:statutory.map(a=>({code:a.code,statutoryInspectionCode:a.statutoryInspectionCode,maintenanceSubcategoryCode:a.maintenanceSubcategoryCode,legalApplicabilityRequired:true}))}];
   }
   if(p.section==='assetClassAssemblies'){
