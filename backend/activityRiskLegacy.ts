@@ -1,3 +1,4 @@
+import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
 import {loadSafetyHazardMaster} from './safHazardMaster';
 import { HttpError, getDoc, isObj, listDocs, nowIso, str, writeDoc } from './core';
 import { orgRoute, type OrgContext } from './guards';
@@ -26,7 +27,7 @@ async function master(key: string) {
 }
 
 /** Activities of every assembly below the equipment unit. */
-async function activityList(org: string, unitId: string) {
+async function assemblyNodes(org: string, unitId: string) {
     const nodes = await listDocs(`organizations/${org}/structure`);
     const isBelowUnit = (node: (typeof nodes)[number]) => {
         let parent = str(node.data.parentId);
@@ -38,7 +39,10 @@ async function activityList(org: string, unitId: string) {
         }
         return false;
     };
-    const assemblies = nodes.filter((n) => str(n.data.level) === 'assembly' && isBelowUnit(n));
+    return nodes.filter((n) => str(n.data.level) === 'assembly' && isBelowUnit(n));
+}
+async function activityList(org:string,unitId:string){
+    const assemblies=await assemblyNodes(org,unitId);
     const nested = await Promise.all(
         assemblies.map(async (assembly) => {
             const doc = await getDoc(`organizations/${org}/assembly_activities/${assembly.id}`);
@@ -86,6 +90,17 @@ export const activityLegacyRoutes = {
         orgRoute('org.activity_risk.read', null, async (ctx) => {
             const { unitId } = await equipmentUnit(ctx);
             await requireAt(ctx, PERMS.riskView, unitId, 'read', 'You do not have permission to view risk assessments for this equipment unit.');
+            if(ctx.body.catalogueOnly===true){
+                const assemblies=await assemblyNodes(ctx.orgId,unitId);
+                const candidateAssemblyId=str(ctx.body.candidateAssemblyId),activityCode=str(ctx.body.candidateActivityCode);
+                if(candidateAssemblyId||activityCode){
+                    const assembly=assemblies.find(a=>a.id===candidateAssemblyId);
+                    if(!assembly||!isObj(assembly.data.catalogueAssembly)||!activityCode)throw new HttpError(404,'Inherited activity not found under this equipment.');
+                    return readCandidateActivityDetail(assembly.data.catalogueAssembly,activityCode);
+                }
+                const refs=assemblies.flatMap(a=>isObj(a.data.catalogueAssembly)?[{assemblyId:a.id,assemblyName:str(a.data.name),reference:a.data.catalogueAssembly}]:[]);
+                return {candidates:await readCandidateActivityIndex(refs)};
+            }
             await seedModuleMetadata('SAF');
             const [activities, hazards, impacts, controls, risk] = await Promise.all([
                 activityList(ctx.orgId, unitId),

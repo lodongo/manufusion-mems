@@ -191,3 +191,39 @@ export async function readAssetMaintenanceDefaults(classCode:string,version:stri
  const hazards=await verifiedRows('hazardProfiles',r=>hazardRefs.has(str(r.profileCode)));
  return {...base,assembly:types[0],classification,activities,risks,hazards};
 }
+
+
+// Compact activity index for the existing MNT and SAF registers. Read each relevant
+// verified part once, even when several equipment assemblies use the same type.
+export async function readCandidateActivityIndex(refs:Array<{assemblyId:string;assemblyName:string;reference:Obj}>){
+ const eligible=refs.filter(r=>str(r.reference.version)===V3_VERSION&&str(r.reference.manifestSha256)===V3_MANIFEST_SHA);
+ if(!eligible.length)return [];
+ const release=await getDoc(BASE);
+ if(!release||!['active','superseded'].includes(str(release.data.status)))throw new HttpError(409,'The inherited V3 catalogue is unavailable.');
+ const types=new Set(eligible.map(r=>str(r.reference.assemblyTypeCode)));
+ const numbers=[...types].map(c=>Number(c.split('-').pop()));
+ const indices=ACTIVITY_RANGES.flatMap(([lo,hi],i)=>numbers.some(n=>lo<=n&&n<=hi)?[i]:[]);
+ const [activities,classification]=await Promise.all([
+  verifiedRows('maintenanceActivities',r=>types.has(str(r.assemblyTypeCode)),indices.length?indices:undefined),
+  verifiedRows('maintenanceClassification',()=>true)
+ ]);
+ const labels=new Map<string,string>();
+ for(const c of classification){labels.set(str(c.code),str(c.name)||str(c.label)||str(c.code));for(const sub of Array.isArray(c.subcategories)?c.subcategories.filter(isObj):[])labels.set(str(sub.code),str(sub.name)||str(sub.label)||str(sub.code));}
+ return eligible.flatMap(ref=>activities.filter(a=>str(a.assemblyTypeCode)===str(ref.reference.assemblyTypeCode)).map(a=>{
+  const tasks=Array.isArray(a.tasks)?a.tasks.filter(isObj):[];
+  const risks=new Set(tasks.flatMap(t=>Array.isArray(t.riskProfileRefs)?t.riskProfileRefs.map(str):[]));
+  const activityCode=str(a.code),categoryCode=str(a.maintenanceCategoryCode),subcategoryCode=str(a.maintenanceSubcategoryCode);
+  return {id:ref.assemblyId+'|'+activityCode,assemblyId:ref.assemblyId,assemblyName:ref.assemblyName,activityCode,name:str(a.name)||str(a.title)||activityCode,category:labels.get(categoryCode)||categoryCode,subcategory:labels.get(subcategoryCode)||subcategoryCode,nature:str(a.nature),duration:Number(a.estimatedDurationMinutes)||0,taskCount:tasks.length,riskCount:risks.size,executionAuthorized:false as const};
+ }));
+}
+export async function readCandidateActivityDetail(reference:Obj,activityCode:string){
+ if(str(reference.version)!==V3_VERSION||str(reference.manifestSha256)!==V3_MANIFEST_SHA)throw new HttpError(409,'Unsupported inherited catalogue reference.');
+ const d=await readAssetMaintenanceDefaults(str(reference.classCode),str(reference.version),str(reference.mappingCode));
+ if(!d.available||!('activities' in d)||!d.activities)throw new HttpError(409,'Inherited activities unavailable.');
+ const activity=d.activities.find(a=>str(a.code)===activityCode);
+ if(!activity)throw new HttpError(404,'Activity is not defined for this assembly.');
+ const refs=new Set((Array.isArray(activity.tasks)?activity.tasks.filter(isObj):[]).flatMap(t=>Array.isArray(t.riskProfileRefs)?t.riskProfileRefs.map(str):[]));
+ const risks=(d.risks||[]).filter(r=>refs.has(str(r.code)));
+ const hazards=(d.hazards||[]).filter(h=>risks.some(r=>r.hazardProfileRef===h.profileCode));
+ return {activity,risks,hazards,version:V3_VERSION,executionAuthorized:false};
+}
