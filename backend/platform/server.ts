@@ -35,7 +35,7 @@ const server = createServer(async (req, res) => {
         // Cloud Run reserves some paths ending in z. Use /health for external verification.
         if (path === '/health' || path === '/healthz') {
             const draft=url.searchParams.get('maintenanceDraft')==='1'&&process.env.MEMS_ENVIRONMENT==='development'?await classificationHealth():undefined;
-            const masterSync=url.searchParams.get('masterSync')==='1'&&process.env.MEMS_ENVIRONMENT==='development'&&process.env.MEMS_FIREBASE_PROJECT_ID&&process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'?{asset:await assetMetadataSyncHealth(),safety:await syncControlledSafetyMetadata(false).then(s=>({verified:s.changed===0&&s.changes.length>0,lists:s.changes.length,changed:s.changed}))}:undefined;
+            const masterSync=url.searchParams.get('masterSync')==='1'&&process.env.MEMS_ENVIRONMENT==='development'&&process.env.MEMS_FIREBASE_PROJECT_ID&&process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'?{asset:await assetMetadataSyncHealth(true),safety:await syncControlledSafetyMetadata(false).then(s=>({verified:s.changed===0&&s.changes.length>0,lists:s.changes.length,changed:s.changed}))}:undefined;
             return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local', ...(draft?{maintenanceDraft:draft}:{}),...(masterSync?{masterSync}:{}) });
         }
         if (path.startsWith('/api/')) {
