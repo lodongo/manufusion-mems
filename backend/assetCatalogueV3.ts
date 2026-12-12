@@ -307,7 +307,7 @@ async function materializePmAlignmentPart(p:Part){
  const ctx=await pmAlignmentContext();
  const stats:Record<string,number>={};
  const add=(key:string,count=1)=>{stats[key]=(stats[key]||0)+count;};
- const projection:Obj[]=rows.flatMap(row=>{
+ const projection:Obj[]=rows.flatMap<Obj>(row=>{
   if(p.section==='assetClasses'||p.section==='assemblyTypes'){
    const energy=assetEnergyDefaults(row);add(p.section==='assetClasses'?'assetClassesReviewed':'assemblyTypesReviewed');if(energy.energySourceCodes.length)add('equipmentTypesWithEnergyCandidates');if(energy.unmappedEnergyReferences.length)add('unmappedEnergyReferences',energy.unmappedEnergyReferences.length);
    const statutory=p.section==='assemblyTypes'?statutoryActivitiesForAssembly(row):[];
