@@ -360,6 +360,7 @@ export function syncAllAssetMetadata(){
   gate();const release=await getDoc(BASE);
   if(!release||!['active','superseded'].includes(str(release.data.status)))return {status:'source_unavailable',verified:false};
   const path=pmAlignmentPath(),previous=await getDoc(path);
+  if(previous?.data.status==='verified'&&previous.data.verified===true)return previous.data;
   await writeDoc(path,{status:'running',alignmentRevision:alignmentRevision(),updatedAt:nowIso(),executionAuthorized:false},previous?{updateTime:previous.updateTime}:{exists:false});
   try{
    const {m}=await storedManifest(),expected=m.parts.filter(p=>PM_ALIGNMENT_SECTIONS.has(p.section));
