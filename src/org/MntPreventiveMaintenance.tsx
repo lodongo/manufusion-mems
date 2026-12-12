@@ -1,3 +1,4 @@
+import {appConfirm} from '../components/dialogs';
 import DisciplinePicker from './DisciplinePicker';
 import {primaryDiscipline,type DisciplineRequirement} from '../shared/disciplineRequirements';
 import {useEffect,useState,type ReactNode} from 'react';
