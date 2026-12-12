@@ -104,6 +104,23 @@ export function authoredScope(taskName:string,taskMethod:string,activityName:str
  const live=/\b(live electrical|energized electrical|energised electrical|live work|high voltage switching|controlled inching|controlled jogging|inching required)\b/;
  const permits=/\b(confined space entry|work at height|working at height|roof access|critical lifting|excavation|radiography|hot work|chemical transfer|pressure system opening|line breaking)\b/;
  if(live.test(all)||permits.test(all))return null;
+ // Recurring chronological steps from the source catalogue. These are actual
+ // distinct work packages, not substitutes for the physical intervention.
+ if(/^(confirm|identify)\b/.test(title)&&/\b(identity|asset identity|equipment identity|scope|boundaries|approved instructions|approved oem site instructions|approved operator care standard|acceptance limits)\b/.test(title)&&!intrusive.test(all)){
+  return {kind:'records',description:'Prepare the '+target+' work scope using asset identity, approved procedure and acceptance criteria. Perform the document and planning checks at a safe workstation; any physical inspection or access is a separately classified task.'};
+ }
+ if(/^(complete (actual )?situational assessment|verify task decision screening|verify inspection boundary|plan and authorize any change of energy state|review proposed modification|verify investigation completeness|confirm diagnostic conclusion|define corrective preventive actions|update maintenance history|update drawings|document storage|verify checklist completeness|verify completeness of inspection)\b/.test(title)&&!intrusive.test(all)){
+  return {kind:'records',description:'Review the applicable '+target+' scope, evidence, competence and safety requirements at a safe planning location. Record the decision and restrictions; no physical entry, intervention, energization or field authorization is performed by this catalogue step.'};
+ }
+ if(/^(establish and (independently )?verify|apply and verify|verify the approved|access drive under approved)\b/.test(title)&&/\b(isolation|energy isolation|energy control|safe work boundary)\b/.test(title)){
+  return {kind:'isolated',description:'Apply and verify the applicable authorized energy-control procedure for '+target+'. Treat this as hazardous-energy control work by competent authorized persons. Physical intervention is prohibited until the isolation and safe-work boundary are verified; no live-work exception is proposed.'};
+ }
+ if(/^(account for tools|reassemble|restore guarding|restore configuration|check pulley alignment and restore guards|access dismount|clean and inspect affected|remove approved preservation)\b/.test(title)){
+  return {kind:'isolated',description:'Complete the physical restoration or intervention for '+target+' within the verified isolated boundary. Account for components and tools, restore protective devices and record acceptance before any separately authorized change of energy state.'};
+ }
+ if(/^(record|document|report|review|verify|compare|evaluate|validate|analyse|analyze|investigate|define|update)\b/.test(title)&&/\b(findings|disposition|evidence|history|baseline|trend|data quality|defect tags?|cause hypothesis|work performed|corrective recommendation|outstanding defects|technical findings|acceptance criteria|records?|results?|measurement method|standard revision|follow up owner)\b/.test(title)&&!intrusive.test(all)){
+  return {kind:'records',description:'Evaluate and record '+target+' using existing records and collected evidence at a designated safe workstation. Report defects and escalation requirements without physical intervention or equipment operation.'};
+ }
  // The task must actually be a records/evidence step. Do not relabel physical actions as documentation.
  if(/^(review|record|document|log|retrieve|extract|capture|compare|analyse|analyze|trend|report|summarize|verify)\b/.test(title)&&/\b(records?|history|trends?|logs?|documentation|results?|readings?|alarms?|evidence|reports?|certificates?|defects?|findings?|measurements?|specifications?|acceptance criteria|checklist|work orders?|test data)\b/.test(title)&&!intrusive.test(all)){
   return {kind:'records',description:'Review and record '+target+' using existing records, approved interface data or already collected evidence at a safe workstation. Do not collect new measurements in hazardous areas or access the equipment under this task.'};
@@ -114,7 +131,7 @@ export function authoredScope(taskName:string,taskMethod:string,activityName:str
  if(/^(perform scheduled service|repair or replace|replace|repair|overhaul|restore|adjust|tighten|lubricate|grease|align|dismantle|install)\b/.test(title)&&!/\b(functional test|test run|recommission|restart|run the machine|live test|energiz|energise|operate the machine|start the machine)\b/.test(all)){
   return {kind:'isolated',description:'Perform the defined physical work on '+target+' in a stopped, fully isolated and verified safe state, following the approved task procedure and acceptance limits. Restore guarding before any separately classified operational test. No retained-energy exception is proposed.'};
  }
- if(/^(functional test|verify operation|check operation|verify normal operation|perform functional test|test run)\b/.test(title)&&/\b(guarded|normal controls|operator interface|approved test station|designated safe position)\b/.test(all)&&!intrusive.test(all)){
+ if(/^(functional test|verify operation|check operation|verify normal operation|perform functional test|test run|test verify)\b/.test(title)&&/\b(guarded|normal controls|operator interface|approved test station|designated safe position)\b/.test(all)&&!intrusive.test(all)){
   return {kind:'guarded_test',description:'Verify '+target+' using the defined approved guarded test method and normal controls only, without access or exposed contact. Apply the site test authorization and abort if a safeguard is unavailable or the method requires access.'};
  }
  return null;
