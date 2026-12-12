@@ -1,4 +1,4 @@
-import {assetEnergyDefaults,enrichAssetActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,ASSET_PM_SCHEMA_VERSION} from './assetPmMasterDefaults';
+import {assetEnergyDefaults,enrichAssetActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,ASSET_PM_SCHEMA_VERSION} from './assetPmMasterDefaults';
 import {V4_CANDIDATE_ACTIVITIES,V4_CANDIDATE_COUNTS} from './assetCatalogueV4Candidates';
 import {createHash} from 'node:crypto';
 import {getDoc,listDocs,writeDoc,commitChecked,nowIso,HttpError,isObj,str,type Obj} from './core';
@@ -217,6 +217,35 @@ async function verifiedRows(section:string,match:(r:Obj)=>boolean,indices?:numbe
 export function assetMaintenanceDefaults(version:string,classCode:string):Obj{
  return version===V3_VERSION?{version,manifestSha256:V3_MANIFEST_SHA,classCode,mode:'inherited_candidate',executionAuthorized:false,reviewRequired:true}:{};
 }
+const alignmentReferencePaths={
+ skills:'HRM/metadata/skillsMaster',disciplines:'MNT/metadata/disciplines',riskLevels:'MNT/metadata/riskLevels',frequencyUnits:'MNT/metadata/pmFrequencyUnits',activityModes:'MNT/metadata/pmActivityModes',machineStates:'SAF/metadata/pmMachineStates',internalEnergy:'SAF/metadata/hazardousEnergy',externalEnergy:'AST/metadata/utilitySupplies'
+} as const;
+type LiveReferences=Record<keyof typeof alignmentReferencePaths,Obj[]>;
+async function liveAlignmentReferences():Promise<LiveReferences>{
+ const entries=await Promise.all(Object.entries(alignmentReferencePaths).map(async ([key,path])=>{const doc=await getDoc('module_workspaces/'+path);return [key,(Array.isArray(doc?.data.items)?doc.data.items.filter(isObj):[]).filter(x=>x.active!==false&&x.selectable!==false)];}));
+ return Object.fromEntries(entries) as LiveReferences;
+}
+function alignActivityReferences(a:Obj,live:LiveReferences):Obj{
+ const issues:string[]=[];
+ const strings=(v:unknown)=>Array.isArray(v)?v.map(str).filter(Boolean):[];
+ const has=(items:Obj[],code:string)=>items.some(x=>str(x.code)===code);
+ const verify=(field:string,items:Obj[],code:string)=>{if(!code||!has(items,code))issues.push(field+': '+(code||'missing'));};
+ const energy=[...live.internalEnergy,...live.externalEnergy];
+ const skills=reconcileLiveSkills(strings(a.requiredSkills),live.skills);
+ const taskRows=(Array.isArray(a.tasks)?a.tasks.filter(isObj):[]).map(t=>{
+  const mapped=reconcileLiveSkills(strings(t.requiredSkills),live.skills);
+  const unresolvedEnergy=strings(t.energySourceCodes).filter(code=>!has(energy,code));
+  if(mapped.unmapped.length||unresolvedEnergy.length)issues.push('task '+(str(t.code)||str(t.name))+': unresolved references');
+  return {...t,requiredSkills:mapped.codes,unmappedSkillReferences:[...new Set([...strings(t.unmappedSkillReferences),...mapped.unmapped])],unmappedEnergyReferences:unresolvedEnergy};
+ });
+ if(!skills.codes.length||skills.unmapped.length)issues.push('skills: missing or unresolved');
+ verify('discipline',live.disciplines,str(a.primaryDisciplineCode));verify('risk level',live.riskLevels,str(a.riskLevelCode));
+ verify('machine state',live.machineStates,str(a.machineState));verify('activity mode',live.activityModes,str(a.activityModeCode));
+ if(str(a.maintenanceCategoryCode)==='MT02'&&isObj(a.frequency))verify('frequency unit',live.frequencyUnits,str(a.frequency.unit));
+ const missingEnergy=strings(a.energySourceCodes).filter(code=>!has(energy,code));
+ if(missingEnergy.length)issues.push('energy: '+missingEnergy.join(', '));
+ return {...a,tasks:taskRows,requiredSkills:skills.codes,unmappedSkillReferences:[...new Set([...strings(a.unmappedSkillReferences),...skills.unmapped])],unmappedEnergyReferences:missingEnergy,metadataIssues:issues,referenceReviewRequired:issues.length>0||a.defaultsReviewRequired===true,executionAuthorized:false};
+}
 export async function readAssetMaintenanceDefaults(classCode:string,version:string,mappingCode:string){
  const pointer=await getDoc(POINTER);
  const release=await getDoc(BASE);
@@ -231,8 +260,8 @@ export async function readAssetMaintenanceDefaults(classCode:string,version:stri
  if(!selected)throw new HttpError(400,'Choose an assembly mapped to this asset class.');
  const assemblyCode=str(selected.assemblyTypeCode),n=Number(assemblyCode.split('-').pop());
  const indices=ACTIVITY_RANGES.flatMap(([lo,hi],i)=>lo<=n&&n<=hi?[i]:[]);
- const [types,classification,sourceActivities]=await Promise.all([
- verifiedRows('assemblyTypes',r=>str(r.code)===assemblyCode),verifiedRows('maintenanceClassification',()=>true),verifiedRows('maintenanceActivities',r=>str(r.assemblyTypeCode)===assemblyCode,indices.length?indices:undefined)]);
+ const [types,classification,sourceActivities,live]=await Promise.all([
+ verifiedRows('assemblyTypes',r=>str(r.code)===assemblyCode),verifiedRows('maintenanceClassification',()=>true),verifiedRows('maintenanceActivities',r=>str(r.assemblyTypeCode)===assemblyCode,indices.length?indices:undefined),liveAlignmentReferences()]);
  if(!types[0])throw new HttpError(409,'The inherited assembly definition is missing.');
  const assembly={...types[0],energyDefaults:assetEnergyDefaults(types[0])};
  const activities=[...sourceActivities,...statutoryActivitiesForAssembly(assembly).filter(a=>!sourceActivities.some(x=>x.code===a.code))];
@@ -241,7 +270,7 @@ export async function readAssetMaintenanceDefaults(classCode:string,version:stri
  if(risks.length!==refs.size)throw new HttpError(409,'Inherited task risk references are incomplete.');
  const hazardRefs=new Set(risks.map(r=>str(r.hazardProfileRef)));
  const hazards=await verifiedRows('hazardProfiles',r=>hazardRefs.has(str(r.profileCode)));
- return {...base,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,assembly,classification,activities:activities.map(a=>enrichAssetActivity(a,assembly,risks)),risks:risks.map((r):Obj=>({...r,safetyReferences:canonicalRiskReferences(hazards.find(h=>h.profileCode===r.hazardProfileRef)||{},r)})),hazards};
+ return {...base,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,assembly,classification,activities:activities.map(a=>alignActivityReferences(enrichAssetActivity(a,assembly,risks),live)),risks:risks.map((r):Obj=>({...r,safetyReferences:canonicalRiskReferences(hazards.find(h=>h.profileCode===r.hazardProfileRef)||{},r)})),hazards};
 }
 
 
@@ -255,19 +284,19 @@ export async function readCandidateActivityIndex(refs:Array<{assemblyId:string;a
  const types=new Set(eligible.map(r=>str(r.reference.assemblyTypeCode)));
  const numbers=[...types].map(c=>Number(c.split('-').pop()));
  const indices=ACTIVITY_RANGES.flatMap(([lo,hi],i)=>numbers.some(n=>lo<=n&&n<=hi)?[i]:[]);
- const [sourceActivities,classification,assemblyTypes,riskProfiles]=await Promise.all([
+ const [sourceActivities,classification,assemblyTypes,riskProfiles,live]=await Promise.all([
   verifiedRows('maintenanceActivities',r=>types.has(str(r.assemblyTypeCode)),indices.length?indices:undefined),
-  verifiedRows('maintenanceClassification',()=>true),verifiedRows('assemblyTypes',r=>types.has(str(r.code))),verifiedRows('riskScenarioProfiles',()=>true)
+  verifiedRows('maintenanceClassification',()=>true),verifiedRows('assemblyTypes',r=>types.has(str(r.code))),verifiedRows('riskScenarioProfiles',()=>true),liveAlignmentReferences()
  ]);
  const assemblyByCode=new Map(assemblyTypes.map(a=>[str(a.code),a]));
- const activities=[...sourceActivities.map(a=>enrichAssetActivity(a,assemblyByCode.get(str(a.assemblyTypeCode))||{},riskProfiles)),...assemblyTypes.flatMap(statutoryActivitiesForAssembly).filter(a=>!sourceActivities.some(x=>x.code===a.code))];
+ const activities=[...sourceActivities.map(a=>enrichAssetActivity(a,assemblyByCode.get(str(a.assemblyTypeCode))||{},riskProfiles)),...assemblyTypes.flatMap(statutoryActivitiesForAssembly).filter(a=>!sourceActivities.some(x=>x.code===a.code))].map(a=>alignActivityReferences(a,live));
  const labels=new Map<string,string>();
  for(const c of classification){labels.set(str(c.code),str(c.name)||str(c.label)||str(c.code));for(const sub of Array.isArray(c.subcategories)?c.subcategories.filter(isObj):[])labels.set(str(sub.code),str(sub.name)||str(sub.label)||str(sub.code));}
  return eligible.flatMap(ref=>activities.filter(a=>str(a.assemblyTypeCode)===str(ref.reference.assemblyTypeCode)).map(a=>{
   const tasks=Array.isArray(a.tasks)?a.tasks.filter(isObj):[];
   const risks=new Set(tasks.flatMap(t=>Array.isArray(t.riskProfileRefs)?t.riskProfileRefs.map(str):[]));
   const activityCode=str(a.code),categoryCode=str(a.maintenanceCategoryCode),subcategoryCode=str(a.maintenanceSubcategoryCode);
-  return {id:ref.assemblyId+'|'+activityCode,assemblyId:ref.assemblyId,assemblyName:ref.assemblyName,activityCode,name:str(a.name)||str(a.title)||activityCode,categoryCode,subcategoryCode,category:labels.get(categoryCode)||(categoryCode==='MT02'?'Preventive Maintenance':categoryCode),subcategory:labels.get(subcategoryCode)||(subcategoryCode==='MT02.05'?'Statutory & Regulatory Maintenance':subcategoryCode),disciplineCode:str(a.primaryDisciplineCode)||str(a.disciplineCode),skillCodes:[...new Set([...(Array.isArray(a.requiredSkills)?a.requiredSkills.map(str):[]),...(Array.isArray(a.skillCodes)?a.skillCodes.map(str):[]),...tasks.flatMap(t=>[...(Array.isArray(t.requiredSkills)?t.requiredSkills.map(str):[]),...(Array.isArray(t.skillCodes)?t.skillCodes.map(str):[])])].filter(Boolean))],frequency:isObj(a.frequency)?a.frequency:isObj(a.recommendedFrequency)?a.recommendedFrequency:null,machineState:str(a.machineState)||str(a.requiredMachineState),pmActivityMode:str(a.pmActivityMode),expectedEndState:str(a.expectedEndState),riskLevelCode:str(a.riskLevelCode),riskLevelBasis:str(a.riskLevelBasis),decisionTree:isObj(a.decisionTree)?a.decisionTree:null,activityModeCode:str(a.activityModeCode),energySourceCodes:Array.isArray(a.energySourceCodes)?a.energySourceCodes.map(str):[],statutoryInspectionCode:str(a.statutoryInspectionCode),legalReference:str(a.legalReference),defaultsReviewRequired:a.defaultsReviewRequired===true,pmSchemaVersion:str(a.pmSchemaVersion),nature:str(a.nature),duration:Number(a.estimatedDurationMinutes)||0,taskCount:tasks.length,riskCount:risks.size,executionAuthorized:false as const};
+  return {id:ref.assemblyId+'|'+activityCode,assemblyId:ref.assemblyId,assemblyName:ref.assemblyName,activityCode,name:str(a.name)||str(a.title)||activityCode,categoryCode,subcategoryCode,category:labels.get(categoryCode)||(categoryCode==='MT02'?'Preventive Maintenance':categoryCode),subcategory:labels.get(subcategoryCode)||(subcategoryCode==='MT02.05'?'Statutory & Regulatory Maintenance':subcategoryCode),disciplineCode:str(a.primaryDisciplineCode)||str(a.disciplineCode),skillCodes:[...new Set([...(Array.isArray(a.requiredSkills)?a.requiredSkills.map(str):[]),...(Array.isArray(a.skillCodes)?a.skillCodes.map(str):[]),...tasks.flatMap(t=>[...(Array.isArray(t.requiredSkills)?t.requiredSkills.map(str):[]),...(Array.isArray(t.skillCodes)?t.skillCodes.map(str):[])])].filter(Boolean))],frequency:isObj(a.frequency)?a.frequency:isObj(a.recommendedFrequency)?a.recommendedFrequency:null,machineState:str(a.machineState)||str(a.requiredMachineState),pmActivityMode:str(a.pmActivityMode),expectedEndState:str(a.expectedEndState),riskLevelCode:str(a.riskLevelCode),riskLevelBasis:str(a.riskLevelBasis),decisionTree:isObj(a.decisionTree)?a.decisionTree:null,activityModeCode:str(a.activityModeCode),energySourceCodes:Array.isArray(a.energySourceCodes)?a.energySourceCodes.map(str):[],statutoryInspectionCode:str(a.statutoryInspectionCode),legalReference:str(a.legalReference),defaultsReviewRequired:a.defaultsReviewRequired===true,pmSchemaVersion:str(a.pmSchemaVersion),metadataIssues:Array.isArray(a.metadataIssues)?a.metadataIssues.map(str):[],nature:str(a.nature),duration:Number(a.estimatedDurationMinutes)||0,taskCount:tasks.length,riskCount:risks.size,executionAuthorized:false as const};
  }));
 }
 export async function readCandidateActivityDetail(reference:Obj,activityCode:string){
@@ -294,9 +323,9 @@ export async function registeredAssemblyEnergyDefaults(refs:Obj[]){
 const PM_ALIGNMENT_SECTIONS=new Set(['assetClasses','assemblyTypes','assetClassAssemblies','maintenanceActivities','riskScenarioProfiles']);
 const alignmentRevision=()=>ASSET_PM_SCHEMA_VERSION+'-'+(process.env.MEMS_DEPLOY_SHA||'local');
 const pmAlignmentPath=()=>BASE+'/pm_alignment_versions/'+alignmentRevision();
-let alignmentContext:Promise<{types:Map<string,Obj>;risks:Obj[];hazards:Map<string,Obj>}>|undefined;
+let alignmentContext:Promise<{types:Map<string,Obj>;risks:Obj[];hazards:Map<string,Obj>;live:LiveReferences}>|undefined;
 function pmAlignmentContext(){
- if(!alignmentContext)alignmentContext=Promise.all([verifiedRows('assemblyTypes',()=>true),verifiedRows('riskScenarioProfiles',()=>true),verifiedRows('hazardProfiles',()=>true)]).then(([types,risks,hazards])=>({types:new Map(types.map(t=>[str(t.code),t])),risks,hazards:new Map(hazards.map(h=>[str(h.profileCode),h]))})).catch(e=>{alignmentContext=undefined;throw e;});
+ if(!alignmentContext)alignmentContext=Promise.all([verifiedRows('assemblyTypes',()=>true),verifiedRows('riskScenarioProfiles',()=>true),verifiedRows('hazardProfiles',()=>true),liveAlignmentReferences()]).then(([types,risks,hazards,live])=>({types:new Map(types.map(t=>[str(t.code),t])),risks,hazards:new Map(hazards.map(h=>[str(h.profileCode),h])),live})).catch(e=>{alignmentContext=undefined;throw e;});
  return alignmentContext;
 }
 async function materializePmAlignmentPart(p:Part){
@@ -323,12 +352,12 @@ async function materializePmAlignmentPart(p:Part){
    return [{code:row.code,safetyReferences:safety}];
   }
   const preventive=str(row.maintenanceCategoryCode)==='MT02';
-  const a=enrichAssetActivity(row,ctx.types.get(str(row.assemblyTypeCode))||{},ctx.risks),tree=isObj(a.decisionTree)?a.decisionTree:{},tasks=Array.isArray(a.tasks)?a.tasks.filter(isObj):[];
-  add('activitiesReviewed');if(preventive)add('pmActivitiesReviewed');if(!str(a.primaryDisciplineCode))add('missingDiscipline');if(!Array.isArray(a.requiredSkills)||!a.requiredSkills.length)add('missingSkills');
+  const a=alignActivityReferences(enrichAssetActivity(row,ctx.types.get(str(row.assemblyTypeCode))||{},ctx.risks),ctx.live),tree=isObj(a.decisionTree)?a.decisionTree:{},tasks=Array.isArray(a.tasks)?a.tasks.filter(isObj):[];
+  add('activitiesReviewed');if(Array.isArray(a.metadataIssues)&&a.metadataIssues.length)add('activitiesWithReferenceIssues');if(preventive)add('pmActivitiesReviewed');if(!str(a.primaryDisciplineCode))add('missingDiscipline');if(!Array.isArray(a.requiredSkills)||!a.requiredSkills.length)add('missingSkills');
   if(preventive&&!isObj(a.frequency))add('frequencyNeedsConfirmation');if(!str(a.machineState))add('machineStateNeedsConfirmation');if(!str(a.pmActivityMode))add('activityModeNeedsConfirmation');if(a.riskLevelCode==='RIS-006')add('riskNeedsConfirmation');
   if(!str(tree.recommendedClassCode))add('activityDecisionNeedsConfirmation');
   add('tasksReviewed',tasks.length);add('tasksDecisionNeedsConfirmation',tasks.filter(t=>!isObj(t.decisionTree)||!str(t.decisionTree.recommendedClassCode)).length);
-  return [{code:a.code,assemblyTypeCode:a.assemblyTypeCode,maintenanceCategoryCode:a.maintenanceCategoryCode,maintenanceSubcategoryCode:a.maintenanceSubcategoryCode,expectedEndState:a.expectedEndState||'',estimatedDurationMinutes:a.estimatedDurationMinutes||0,primaryDisciplineCode:a.primaryDisciplineCode,requiredSkills:a.requiredSkills,frequency:a.frequency,machineState:a.machineState,activityModeCode:a.activityModeCode,pmActivityMode:a.pmActivityMode,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,energySourceCodes:a.energySourceCodes,decisionAnswers:tree.answers||{},decisionClassCode:str(tree.recommendedClassCode),taskDecisions:tasks.map(t=>({code:str(t.code)||str(t.id),requiredSkills:t.requiredSkills||[],energySourceCodes:t.energySourceCodes||[],answers:isObj(t.decisionTree)?t.decisionTree.answers||{}:{},suggestedAnswers:isObj(t.decisionTree)&&isObj(t.decisionTree.suggestions)?Object.fromEntries(Object.entries(t.decisionTree.suggestions).map(([k,v])=>[k,isObj(v)?str(v.answer):''])):{}})),executionAuthorized:false}];
+  return [{code:a.code,assemblyTypeCode:a.assemblyTypeCode,maintenanceCategoryCode:a.maintenanceCategoryCode,maintenanceSubcategoryCode:a.maintenanceSubcategoryCode,expectedEndState:a.expectedEndState||'',estimatedDurationMinutes:a.estimatedDurationMinutes||0,primaryDisciplineCode:a.primaryDisciplineCode,requiredSkills:a.requiredSkills,unmappedSkillReferences:a.unmappedSkillReferences||[],metadataIssues:a.metadataIssues||[],frequency:a.frequency,machineState:a.machineState,activityModeCode:a.activityModeCode,pmActivityMode:a.pmActivityMode,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,energySourceCodes:a.energySourceCodes,decisionAnswers:tree.answers||{},decisionClassCode:str(tree.recommendedClassCode),taskDecisions:tasks.map(t=>({code:str(t.code)||str(t.id),requiredSkills:t.requiredSkills||[],energySourceCodes:t.energySourceCodes||[],answers:isObj(t.decisionTree)?t.decisionTree.answers||{}:{},suggestedAnswers:isObj(t.decisionTree)&&isObj(t.decisionTree.suggestions)?Object.fromEntries(Object.entries(t.decisionTree.suggestions).map(([k,v])=>[k,isObj(v)?str(v.answer):''])):{}})),executionAuthorized:false}];
  });
  const json=canonical(projection);
  if(Buffer.byteLength(json,'utf8')>650000)throw new HttpError(413,'Alignment projection exceeds safe document size: '+partId(p));
