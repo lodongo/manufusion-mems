@@ -111,6 +111,21 @@ const technicalRules:[RegExp,string][]=[
  [/\b(pneumatic|air cylinder|air valve)\b/,'DIS-025'],
  [/\b(food contact|aseptic|microbiolog|food safety)\b/,'DIS-042'],
 ];
+const disciplineSkillReferences:Record<string,string[]>={
+ 'DIS-002':['HR_SK_001_001','HR_SK_001_002','HR_SK_001_011'],
+ 'DIS-003':['HR_SK_002_007','HR_SK_002_011'],
+ 'DIS-004':['HR_SK_003_010','HR_SK_003_006'],
+ 'DIS-005':['HR_SK_003_004','HR_SK_003_010'],
+ 'DIS-008':['HR_SK_027_011','HR_SK_027_012'],
+ 'DIS-009':['HR_SK_027_011'],
+ 'DIS-018':['HR_SK_001_020','HR_SK_001_015'],
+ 'DIS-030':['HR_SK_001_008'],
+ 'DIS-031':['HR_SK_001_014'],
+ 'DIS-032':['HR_SK_003_004'],
+ 'DIS-042':['HR_SK_031_003'],
+ 'DIS-039':['HR_SK_034_001']
+};
+function skillsForDisciplines(rows:DisciplineRequirement[]){return resolveMasterCodes(rows.filter(r=>r.requirement==='M').flatMap(r=>disciplineSkillReferences[r.code]||[]),skillMaster).codes;}
 const ownText=(a:Obj)=>norm([label(a),str(a.instructions),str(a.description),str(a.method)].join(' '));
 export function taskDisciplines(task:Obj,activity:Obj={},assembly:Obj={}):DisciplineRequirement[]{
  const own=ownText(task),context=norm([label(activity),label(assembly),str(assembly.description)].join(' '));
@@ -129,7 +144,7 @@ function frequency(a:Obj,subject:string,statutory:boolean){
  if(['hour','shift','day','week','month','year','operating_hour'].includes(unit)&&Number.isSafeInteger(cycleLength)&&cycleLength>0)return {unit,cycleLength,basis:'source',reviewRequired:true};
  const code=str(f.referenceCode)||str(a.frequencyCode)||str(a.activityFrequency)||str(a.frequency);
  if(freqCodes[code])return {...freqCodes[code],basis:'source',referenceCode:code,reviewRequired:true};
- if(statutory||/condition based|predictive|on condition|on demand|after each/.test(subject))return null;
+ if(statutory||['MT02.03','MT02.04'].includes(str(a.maintenanceSubcategoryCode))||/condition based|predictive|on condition|on demand|after each/.test(subject))return null;
  const own=norm([label(a),str(a.nature)].join(' '));
  const replacement=/\b(replace|replacement|renew|change)\b/.test(own);
  const bearing=/\b(bearings?|bearing unit|bushings?)\b/.test(own);
@@ -214,7 +229,7 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const taskEnergy=assetEnergyDefaults({name:label(a),description:[str(a.description),...arr(a.tasks).map(t=>[label(t),str(t.instructions),str(t.description)].join(' '))].join(' ')});
  const energySourceCodes=unique([...energy.energySourceCodes,...taskEnergy.energySourceCodes]);
  const ownDisciplines=taskDisciplines(a,a,assembly);
- const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly);return {...t,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...inferred.codes]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision(t)};});
+ const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly);return {...t,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...skillsForDisciplines(disciplineRequirements)]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision(t)};});
  const disciplineRequirements=normalizeDisciplineRequirements([...ownDisciplines,...tasks.flatMap(t=>t.disciplineRequirements)]),discipline=primaryDiscipline(disciplineRequirements,str(a.primaryDisciplineCode)||str(a.disciplineCode));
  const raw=sourceDecisionAnswers(a);
  // Only use a shared answer if every task explicitly has that same answer. No guessed safe branch.
@@ -226,7 +241,7 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const relevant=riskProfiles.filter(r=>refs.has(str(r.code)));
  const mapped=relevant.map(r=>{const initial=isObj(r.initialRisk)?r.initialRisk:{};return riskBandCode(str(initial.band)||str(initial.riskLevel)||str(initial.level)||str(initial.category));}).filter(Boolean);
  const riskLevelCode=str(a.riskLevelCode)||mapped.sort()[0]||'RIS-006';
- return {...a,tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,disciplineRequirements,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes,decisionTree:{revision:TASK_DECISION_REVISION,answers:screening.answers,draftReview,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
+ return {...a,tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,disciplineRequirements,requiredSkills:unique([...explicit.codes,...inferred.codes,...tasks.flatMap(t=>t.requiredSkills),...skillsForDisciplines(disciplineRequirements)]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes,decisionTree:{revision:TASK_DECISION_REVISION,answers:screening.answers,draftReview,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
 }
 export function canonicalRiskReferences(hazard:Obj,risk:Obj){
  const h=resolveMasterCodes([str(hazard.hazardCode),str(hazard.code),str(hazard.profileCode),label(hazard),...codes(hazard.hazardCodes)],master('hazards'));
