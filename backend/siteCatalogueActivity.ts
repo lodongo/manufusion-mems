@@ -1,0 +1,73 @@
+import {HttpError,getDoc,isObj,str,writeDoc,nowIso,type Obj} from './core';
+import {readCandidateActivityDetail} from './assetCatalogueV3';
+import {allowedAt,audited,PERMS,requireAt,stableJson} from './scopeGuard';
+import type {OrgContext} from './guards';
+import {scoreMaintenanceRisk,type RiskMatrix} from './maintenanceTaskRisk';
+const array=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
+const codes=(v:unknown):string[]=>Array.isArray(v)?v.map(str).filter(Boolean):[];
+const label=(o:Obj)=>str(o.name)||str(o.label)||str(o.title)||str(o.code);
+const validId=/^[A-Za-z0-9_-]{1,120}$/;
+const path=(org:string,assembly:string,activity:string)=>'organizations/'+org+'/site_catalogue_activities/'+assembly+'_'+activity;
+function ratings(v:unknown,matrix:RiskMatrix|null){
+ if(!isObj(v)||!matrix)return null;
+ const a=isObj(v.ratings)?v.ratings:isObj(v.factors)?v.factors:v;
+ const out:Record<string,number>={};
+ for(const f of matrix.factors.filter(f=>f.enabled)){const n=Number(a[f.code]);if(!Number.isInteger(n)||n<1||n>f.max)return null;out[f.code]=n;}
+ return out;
+}
+function score(v:unknown,matrix:RiskMatrix|null){const a=ratings(v,matrix);return a&&matrix?scoreMaintenanceRisk(matrix,a):null;}
+function text(v:unknown,max:number){const s=str(v).trim();if(s.length>max)throw new HttpError(400,'Activity or risk text exceeds allowed length.');return s;}
+function normalizeRisk(v:Obj,matrix:RiskMatrix|null){
+ const initial=score(v.initialRatings,matrix),residual=score(v.residualRatings,matrix);
+ if(v.initialRatings!=null&&!initial||v.residualRatings!=null&&!residual)throw new HttpError(400,'Complete valid ratings using the current site risk matrix.');
+ if(residual&&!initial)throw new HttpError(400,'Initial risk is required before residual risk.');
+ const mitigation=text(v.mitigation,4000);
+ if(residual&&!mitigation)throw new HttpError(400,'Enter mitigation measures before rating residual risk.');
+ return {id:text(v.id,120),hazard:text(v.hazard,1000),injury:text(v.injury,2000),mitigation,exposure:text(v.exposure,2000),initialRatings:initial?.ratings??null,residualRatings:residual?.ratings??null,initial,residual,effective:initial,controlsVerified:false,sourceInitialScore:typeof v.sourceInitialScore==='number'?v.sourceInitialScore:null,sourceResidualScore:typeof v.sourceResidualScore==='number'?v.sourceResidualScore:null,sourceRiskCode:text(v.sourceRiskCode,120)};
+}
+function normalizeTasks(v:unknown,matrix:RiskMatrix|null){
+ if(!Array.isArray(v)||v.length>150||v.some(x=>!isObj(x)))throw new HttpError(400,'Invalid tasks (maximum 150).');
+ const ids=new Set<string>();
+ return array(v).map((t,i)=>{
+  const id=text(t.id,120),name=text(t.name,500);if(!validId.test(id)||ids.has(id)||!name)throw new HttpError(400,'Task identity and name required.');ids.add(id);
+  if(!Array.isArray(t.risks)||t.risks.length>80||t.risks.some(x=>!isObj(x)))throw new HttpError(400,'Invalid task risk rows.');
+  const riskIds=new Set<string>();
+  const risks=array(t.risks).map(r=>{const row=normalizeRisk(r,matrix);if(!validId.test(row.id)||riskIds.has(row.id)||!row.hazard||!row.injury)throw new HttpError(400,'Each risk requires a unique ID, hazard and potential injury.');riskIds.add(row.id);return row;});
+  const duration=Number(t.duration);if(!Number.isFinite(duration)||duration<0||duration>100000)throw new HttpError(400,'Invalid task duration.');
+  return {id,name,sequence:i+1,duration,instructions:text(t.instructions,6000),risks,executionAuthorized:false};
+ });
+}
+export async function readSiteCatalogueActivity(ctx:OrgContext,assemblyId:string,reference:Obj,activityCode:string){
+ if(!validId.test(assemblyId)||!validId.test(activityCode))throw new HttpError(400,'Invalid activity identity.');
+ const [d,old,matrixDoc,canTasks,canRisk]=await Promise.all([readCandidateActivityDetail(reference,activityCode),getDoc(path(ctx.orgId,assemblyId,activityCode)),getDoc('organizations/'+ctx.orgId+'/saf/risk_matrix'),allowedAt(ctx,PERMS.activitiesEdit,assemblyId,'write'),allowedAt(ctx,PERMS.riskAssess,assemblyId,'write')]);
+ const matrix=(matrixDoc?.data.configuration??null) as unknown as RiskMatrix|null;
+ const a=d.activity;
+ const sourceTasks=array(a.tasks).map((t,ti)=>({id:'T'+(ti+1),name:label(t)||'Task '+(ti+1),sequence:ti+1,duration:Number(t.estimatedDurationMinutes)||0,instructions:str(t.instructions)||str(t.description)||str(t.method),executionAuthorized:false,
+ risks:codes(t.riskProfileRefs).map((id,ri)=>{
+ const r=d.risks.find(x=>x.code===id)||{},h=d.hazards.find(x=>x.profileCode===r.hazardProfileRef)||{};
+ const initial=isObj(r.initialRisk)?r.initialRisk:{},residual=isObj(r.residualRiskIfControlsVerified)?r.residualRiskIfControlsVerified:{};
+ const before=score(initial,matrix),after=score(residual,matrix);
+ return {id:'R'+(ri+1),hazard:label(h)||str(r.hazardProfileRef),injury:array(h.candidateInjuries).filter(i=>codes(r.injuryCodes).includes(str(i.injuryCode))).map(label).join('; ')||codes(r.injuryCodes).join('; '),mitigation:array(h.candidateMitigations).filter(c=>codes(r.mitigationCodes).includes(str(c.mitigationCode))).map(label).join('; ')||codes(r.mitigationCodes).join('; '),exposure:str(r.exposureScenario),initialRatings:before?.ratings??null,residualRatings:after?.ratings??null,initial:before,residual:after,effective:before,controlsVerified:false,sourceInitialScore:typeof initial.score==='number'?initial.score:null,sourceResidualScore:typeof residual.score==='number'?residual.score:null,sourceRiskCode:id};
+ })}));
+ const stored=Array.isArray(old?.data.tasks)?array(old.data.tasks):null;
+ const tasks=stored?stored.map(t=>({...t,risks:array(t.risks).map(r=>({...r,initial:score(r.initialRatings,matrix),residual:score(r.residualRatings,matrix),effective:score(r.initialRatings,matrix),controlsVerified:false}))})):sourceTasks;
+ return {activityCode,assemblyId,name:str(old?.data.name)||label(a),description:old?str(old.data.description):str(a.description),expectedEndState:old?str(old.data.expectedEndState):str(a.expectedEndState),tasks,matrix,revision:Number(old?.data.revision)||0,canTasks,canRisk,adopted:true,executionAuthorized:false};
+}
+export async function saveSiteCatalogueActivity(ctx:OrgContext,assemblyId:string,reference:Obj,activityCode:string){
+ const current=await readSiteCatalogueActivity(ctx,assemblyId,reference,activityCode);
+ if(!current.canTasks&&!current.canRisk)throw new HttpError(403,'Site activity or safety assessment edit rights are required.');
+ if(Number(ctx.body.revision)!==current.revision)throw new HttpError(409,'Activity changed. Reload before saving.');
+ const tasks=normalizeTasks(ctx.body.tasks,current.matrix);
+ const name=text(ctx.body.name,500),description=text(ctx.body.description,6000),expectedEndState=text(ctx.body.expectedEndState,6000);
+ if(!name)throw new HttpError(400,'Activity name is required.');
+ const taskShape=(ts:unknown)=>array(ts).map(t=>({id:t.id,name:t.name,duration:t.duration,instructions:t.instructions}));
+ const riskShape=(ts:unknown)=>array(ts).filter(t=>array(t.risks).length).map(t=>({id:t.id,risks:array(t.risks).map(r=>({id:r.id,hazard:r.hazard,injury:r.injury,mitigation:r.mitigation,exposure:r.exposure,initialRatings:r.initialRatings,residualRatings:r.residualRatings}))}));
+ if(!current.canTasks&&(name!==current.name||description!==current.description||expectedEndState!==current.expectedEndState||stableJson(taskShape(tasks))!==stableJson(taskShape(current.tasks))))throw new HttpError(403,'Maintenance activity edit rights are required to change tasks.');
+ if(!current.canRisk&&stableJson(riskShape(tasks))!==stableJson(riskShape(current.tasks)))throw new HttpError(403,'Safety assessment edit rights are required to change risk rows.');
+ const p=path(ctx.orgId,assemblyId,activityCode),old=await getDoc(p);
+ if((Number(old?.data.revision)||0)!==current.revision)throw new HttpError(409,'Activity changed. Reload.');
+ const saved=await writeDoc(p,{name,description,expectedEndState,tasks,revision:current.revision+1,sourceReference:reference,activityCode,assemblyId,adopted:true,executionAuthorized:false,updatedAt:nowIso(),updatedBy:ctx.uid},old?{updateTime:old.updateTime}:{exists:false});
+ if(!saved)throw new HttpError(409,'Concurrent activity edit. Reload.');
+ await audited(ctx,'saf.site_catalogue_activity.save',assemblyId,{activityCode,revision:current.revision+1,taskCount:tasks.length,executionAuthorized:false});
+ return {ok:true,revision:current.revision+1};
+}
