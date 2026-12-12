@@ -60,8 +60,8 @@ export const assemblyActivityRoutes = {
             await requireAt(ctx, PERMS.activitiesView, id, 'read', 'You do not have permission to view the maintenance activities of this assembly.');
             const reference=isObj(node.data.catalogueAssembly)?node.data.catalogueAssembly:null;
             if(str(ctx.body.candidateActivityCode)){
+                if(ctx.body.siteEdit===true)return readSiteCatalogueActivity(ctx,id,ctx.body.localActivity===true?null:reference,str(ctx.body.candidateActivityCode));
                 if(!reference)throw new HttpError(404,'No inherited assembly catalogue.');
-                if(ctx.body.siteEdit===true)return readSiteCatalogueActivity(ctx,id,reference,str(ctx.body.candidateActivityCode));
                 return readCandidateActivityDetail(reference,str(ctx.body.candidateActivityCode));
             }
             let candidates:Awaited<ReturnType<typeof readCandidateActivityIndex>>=[],candidateError='';
@@ -86,6 +86,7 @@ export const assemblyActivityRoutes = {
             const { id: assemblyId, node } = await assemblyNode(ctx);
             if(ctx.body.siteEdit===true){
                 await requireAt(ctx,PERMS.activitiesView,assemblyId,'read','Maintenance access at this assembly is required.');
+                if(ctx.body.localActivity===true)return saveSiteCatalogueActivity(ctx,assemblyId,null,str(ctx.body.candidateActivityCode));
                 if(!isObj(node.data.catalogueAssembly))throw new HttpError(404,'Assembly catalogue unavailable.');
                 return saveSiteCatalogueActivity(ctx,assemblyId,node.data.catalogueAssembly,str(ctx.body.candidateActivityCode));
             }
