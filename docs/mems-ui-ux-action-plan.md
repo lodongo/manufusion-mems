@@ -368,3 +368,11 @@ Scope: work orders other than PM schedules (breakdown, corrective, requested wor
   - the inherited defaults drill-down shows the duration, energy families, proposed SAF class and energy basis;
   - the V4 preview shows the proposed answers and energy alignment per task.
 - Tests: [activity metadata determination](../backend/activityMetadataDetermination.test.ts) audits all 61 V4 activities (183 tasks) and the statutory candidates offline.
+- First dev readback over the 16,906 V3 activities:
+  - durations were complete (16,906 activities and 62,728 tasks);
+  - only 8,925 activities had asset energy.
+- Follow-up:
+  - energy is now also evidenced by each task's linked SAF risk scenarios, through the hazard category and exposure wording;
+  - the V3 component vocabulary was added to the energy rules;
+  - passive structures (frames, roofs, finishes, track, hulls…) are recorded as having no hazardous energy rather than flagged;
+  - read-only tasks count as energy-aligned whatever the asset energy, because their method excludes exposure.
