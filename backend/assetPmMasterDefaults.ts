@@ -6,7 +6,9 @@ import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {TASK_QUESTIONS,TASK_DECISION_REVISION,taskDecisionPath} from './safTaskDecision';
 import {ACTIVITY_CLASSES} from './safActivityClasses';
 import {authoredScope,componentCompetencies} from './assetTaskEngineeringContent';
-export const ASSET_PM_SCHEMA_VERSION='2026.12.12.12';
+import {energyFamilies,energyFamiliesOfCode,energyFamilyLabel,energyQuestionRequirements,hazardousEnergyCodes} from './energyFamilies';
+import {durationFromMinutes,minutesFromQuantity,validDuration,type DurationDetermination} from '../src/shared/maintenanceDuration';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.12.13';
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
@@ -77,12 +79,119 @@ const familyEnergyRules:[RegExp,string[]][]=[
  [/\b(hot water|hot rinse)\b/,['UTL-05-001']],
  [/\b(vacuum system|vacuum pump)\b/,['UTL-20-001']],
 ];
-export function assetEnergyDefaults(assembly:Obj){
+// Broad equipment-type recommendations so every powered asset receives energy candidates
+// from the GitHub-seeded SAF/UTL masters. Each code is resolved against the live list;
+// a recommendation is never a verified physical isolation point.
+const equipmentEnergyRules:[RegExp,string[]][]=[
+ [/\bservo\b/,['SAF_03_01_114','SAF_03_02_010']],
+ [/\b(variable speed|variable frequency|frequency converter|vfd|ec fans?)\b/,['SAF_03_01_010']],
+ [/\b(fans?|blowers?|crah|ahu|air handling unit|extraction fan)\b/,['SAF_03_02_118']],
+ [/\b(pumps?|cdu|coolant distribution|circulation pump|pump station)\b/,['SAF_03_02_117','SAF_03_06_101']],
+ [/\b(compressors?)\b/,['SAF_03_02_119']],
+ [/\b(screw compressor)\b/,['SAF_03_06_114']],
+ [/\b(chilled water|chilled-water)\b/,['UTL-05-002']],
+ [/\b(cooling coil|cooling circuit|cooling water|liquid cooling|liquid loop|coolant)\b/,['SAF_03_06_101','UTL-05-003']],
+ [/\b(condensate)\b/,['SAF_03_06_003','UTL-07-001']],
+ [/\b(ground power|400 hz|frequency converter|static converter|power converter)\b/,['SAF_03_01_009','SAF_03_01_113']],
+ [/\b(rectifiers?|dc power|dc supply|dc load)\b/,['SAF_03_01_002','UTL-02-001']],
+ [/\b(batter(y|ies)|battery backup|backup supply|battery reserve)\b/,['SAF_03_01_006']],
+ [/\b(supercapacitors?|ultracapacitors?)\b/,['SAF_03_10_004']],
+ [/\b(transformers?)\b/,['SAF_03_01_101']],
+ [/\b(switchgear|switchboard|busbar|circuit breakers?)\b/,['SAF_03_01_102','SAF_03_02_005']],
+ [/\b(distribution board|distribution panel|control panel|electrical panel)\b/,['SAF_03_01_107']],
+ [/\b(electric traction|traction)\b/,['SAF_03_01_109']],
+ [/\b(hydraulics?)\b/,['SAF_03_04_002','SAF_03_04_003']],
+ [/\b(hydrostatic)\b/,['SAF_03_04_102','SAF_03_04_003']],
+ [/\b(oscillation|hydraulic cylinders?|grinding pressure|hydraulic loading)\b/,['SAF_03_04_004','SAF_03_04_101']],
+ [/\b(pneumatic|air cylinders?|air operated|compressed air|air jet|air-jet|ejection valves?|ejector)\b/,['SAF_03_05_001','UTL-08-001']],
+ [/\b(air jet|nozzles?|air blast|ejection valves?)\b/,['SAF_03_05_109']],
+ [/\b(medical air|breathing air)\b/,['SAF_03_05_112','SAF_03_06_120','UTL-09-002']],
+ [/\b(dryer|dewpoint|desiccant)\b/,['SAF_03_05_002']],
+ [/\b(kilns?)\b/,['SAF_03_08_109','SAF_03_02_001']],
+ [/\b(girth gear|gearbox|gear train|gear drive|reducer|gears?)\b/,['SAF_03_02_103']],
+ [/\b(press rolls?|nip|calender|paper web|web path|felts?)\b/,['SAF_03_02_109']],
+ [/\b(rollers?|rolls?|drums?|turrets?|rotors?|impellers?|spindles?|shafts?|tyres?|tires?|threshing|concave|augers?|rotary)\b/,['SAF_03_02_001']],
+ [/\b(crushers?|jaw crusher|toggle plate)\b/,['SAF_03_02_114','SAF_03_02_002','SAF_03_02_005']],
+ [/\b(mills?|grinding)\b/,['SAF_03_02_001']],
+ [/\b(homogeni[sz]ers?|emulsifiers?|mixers?|agitators?|rotor stator)\b/,['SAF_03_02_115']],
+ [/\b(cutters?|knives|knife|cut off|blades?|sealing jaws?|jaws?|grippers?)\b/,['SAF_03_02_010']],
+ [/\b(tablet press|compression turret|punch(es)?|dies?)\b/,['SAF_03_02_110','SAF_03_02_111']],
+ [/\b(robots?|robotic|industrial robot|robot wrist)\b/,['SAF_03_02_004']],
+ [/\b(welding|welder|weld)\b/,['SAF_03_06_006','SAF_03_09_102','UTL-10-003']],
+ [/\b(door control|door operators?|automatic doors?|power doors?|sliding gates?|barrier gates?)\b/,['SAF_03_02_010']],
+ [/\b(looms?|weft|shuttle|reciprocating)\b/,['SAF_03_02_101']],
+ [/\b(turbines?)\b/,['SAF_03_02_113']],
+ [/\b(wind turbine|rotor blades?|pitch drive)\b/,['SAF_03_10_123','SAF_03_03_003']],
+ [/\b(engines?|diesel|generator set|genset)\b/,['SAF_03_08_004','SAF_03_02_001','UTL-12-001']],
+ [/\b(lubricating oil|lube oil|oil filtration|journal bearings?|oil system|oil separator)\b/,['SAF_03_08_114','SAF_03_06_101']],
+ [/\b(steam)\b/,['SAF_03_06_002','SAF_03_08_101','UTL-06-003']],
+ [/\b(jacketed|jacket)\b/,['SAF_03_08_101']],
+ [/\b(vacuum)\b/,['SAF_03_06_008','UTL-20-001']],
+ [/\b(hot air|hot-air|heat seal|heat sealing|heated|heating|sealing)\b/,['SAF_03_08_004','SAF_03_08_104']],
+ [/\b(screed|asphalt|bitumen)\b/,['SAF_03_08_113']],
+ [/\b(burners?|fired heater|reboiler|furnace)\b/,['SAF_03_08_107','SAF_03_08_001','UTL-11-001']],
+ [/\b(heat exchangers?|exchanger|plate heat)\b/,['SAF_03_08_108','SAF_03_06_101']],
+ [/\b(crude|distillation|refining|refinery|hydrocarbon|petroleum)\b/,['SAF_03_07_001','SAF_03_07_002','SAF_03_06_101']],
+ [/\b(caster|continuous casting|molten metal|ladle|tundish)\b/,['SAF_03_08_111']],
+ [/\b(moulds?|molds?)\b/,['SAF_03_08_004']],
+ [/\b(vibratory|vibration drum|eccentric vibration|vibrating)\b/,['SAF_03_10_121']],
+ [/\b(baghouse|dust collector|bag filter|filter house)\b/,['SAF_03_07_003','SAF_03_02_118','UTL-08-001']],
+ [/\b(reverse osmosis|ro skid|membrane train|high pressure membrane)\b/,['SAF_03_06_106','SAF_03_06_104']],
+ [/\b(ammonia)\b/,['SAF_03_07_106','SAF_03_06_113','UTL-16-001']],
+ [/\b(refrigerant|refrigeration|chillers?|evaporators?|condensers?)\b/,['SAF_03_06_112']],
+ [/\b(plasma|etch|radio frequency|rf generator|radio base station|radio transmitter|antennas?)\b/,['SAF_03_09_007']],
+ [/\b(abatement|toxic gas|process gas|specialty gas)\b/,['SAF_03_07_005','SAF_03_06_007']],
+ [/\b(lasers?)\b/,['SAF_03_09_001']],
+ [/\b(uv|ultraviolet)\b/,['SAF_03_09_002']],
+ [/\b(x ray|x-ray|radiograph\w*)\b/,['SAF_03_09_003']],
+ [/\b(induction heat\w*|induction furnace|induction melting|induction sealer)\b/,['SAF_03_09_006']],
+ [/\b(microwave)\b/,['SAF_03_09_005']],
+ [/\b(caustic)\b/,['SAF_03_07_102']],[/\b(acid)\b/,['SAF_03_07_101']],
+ [/\b(chlorine)\b/,['SAF_03_07_105']],[/\b(ozone)\b/,['UTL-32-005']],
+ [/\b(hydrogen)\b/,['SAF_03_07_008']],[/\b(lpg|propane)\b/,['SAF_03_07_114']],[/\b(natural gas)\b/,['SAF_03_07_115']],
+ [/\b(solvents?)\b/,['SAF_03_07_113']],[/\b(chemical dosing|dosing pump|dosing skid)\b/,['UTL-19-006','SAF_03_07_005']],
+ [/\b(nitrogen)\b/,['UTL-10-002']],[/\b(oxygen)\b/,['UTL-10-005']],[/\b(argon)\b/,['UTL-10-003']],
+ [/\b(hot water|pressurized water|pressurised water|district heating)\b/,['SAF_03_06_005','SAF_03_08_102']],
+ [/\b(silos?|hoppers?|bins?|bulk solids)\b/,['SAF_03_03_114']],
+ [/\b(crane|hoist|lifting|elevator|lift car|storage retrieval|retrieval crane|load carrier|hoist ropes?)\b/,['SAF_03_03_001','SAF_03_03_102','SAF_03_02_010']],
+ [/\b(flue gas|exhaust stack|stacks?|chimney|exhaust ducts?|flue)\b/,['SAF_03_08_117','UTL-23-004']],
+ [/\b(harvester|tractor|paver|road roller|vibratory roller|loader|excavator|dump truck|forklift|rolling stock|locomotive|mobile plant)\b/,['SAF_03_01_006','SAF_03_03_118']],
+ [/\b(conveyors?|sorter|palletizers?|palletisers?)\b/,['SAF_03_02_003']],
+ [/\b(couplings?|bearings?|bearing housing|plummer blocks?)\b/,['SAF_03_02_001']],
+ [/\b(mechanical seals?|seals?|gland packing)\b/,['SAF_03_02_001','SAF_03_06_101']],
+ [/\b(pulleys?|sheaves?)\b/,['SAF_03_02_006']],[/\b(sprockets?)\b/,['SAF_03_02_104']],
+ [/\b(valves?|piping|pipework|pipelines?|pipe racks?|manifolds?)\b/,['SAF_03_06_101']],
+ [/\b(accumulators?)\b/,['SAF_03_04_001']],
+ [/\b(cooling towers?)\b/,['SAF_03_02_118','UTL-15-003']],
+ [/\b(tanks?|vessels?|reactors?|distillation columns?|process columns?)\b/,['SAF_03_06_101']],[/\b(reactors?)\b/,['SAF_03_07_005','SAF_03_06_004']],
+ [/\b(decanters?|centrifugal separators?|disc stack separators?)\b/,['SAF_03_02_112']],[/\b(clarifiers?|thickeners?)\b/,['SAF_03_02_001']],[/\b(motors?)\b/,['SAF_03_02_001']],
+ [/\b(fryers?|deep fryer)\b/,['SAF_03_08_114','SAF_03_08_104']],
+ [/\b(stretch wrappers?|wrappers?|carton erectors?|case erectors?|cartoners?|formers?|sealers?)\b/,['SAF_03_02_010']],
+ [/\b(shrink tunnels?|tunnels? oven|tunnel oven)\b/,['SAF_03_08_004']],
+ [/\b(lighting|luminaires?)\b/,['SAF_03_01_001']],[/\b(emergency lighting|emergency lights?)\b/,['SAF_03_01_006']],
+ [/\b(flow meters?|pressure gauges?|gauges?|transmitters?|thermocouples?|rtds?)\b/,['SAF_03_06_101']],
+ [/\b(inkjet|coders?|printers?)\b/,['SAF_03_07_113']],
+ [/\b(sprinklers?|fire water|firewater|hydrants?|deluge)\b/,['SAF_03_06_103']],
+ [/\b(lathes?|cnc|machining cent(re|er)|milling machines?|drilling machines?|grinding machines?)\b/,['SAF_03_02_107','SAF_03_02_108']],
+ [/\b(slitters?|rewinders?|unwinders?)\b/,['SAF_03_02_010','SAF_03_02_109']],
+ [/\b(lubrication systems?|lubricators?|grease systems?|central lubrication)\b/,['UTL-24-002','SAF_03_06_101']],
+ [/\b(vehicles?|trucks?|buses|bus fleet)\b/,['SAF_03_01_006','SAF_03_03_118']],[/\b(trailers?)\b/,['SAF_03_03_118']],
+ [/\b(sterili[sz]ers?)\b/,['SAF_03_06_111','SAF_03_08_004']],[/\b(autoclaves?|retorts?)\b/,['SAF_03_06_110','SAF_03_08_004']],
+ [/\b(mri)\b/,['SAF_03_09_119']],[/\b(ct scanner|x ray scanner|imaging scanner)\b/,['SAF_03_09_106']],
+ [/\b(belts?|belt drive)\b/,['SAF_03_02_006']],[/\b(chains?|chain drive)\b/,['SAF_03_02_104']],[/\b(winders?|extruders?|screws?)\b/,['SAF_03_02_001']],
+];
+// Equipment with any of these words is presumed electrically supplied when no
+// electrical source was otherwise determined; recorded as "type to verify".
+const poweredEquipment=/\b(motors?|electric|electrical|electronic|servo|plc|drives?|controller|pumps?|fans?|blowers?|compressors?|conveyors?|mixers?|agitators?|homogeni[sz]ers?|emulsifiers?|fillers?|robots?|robotic|press|mills?|crushers?|kilns?|looms?|machines?|heaters?|chillers?|crah|cdu|ups|rectifiers?|inverters?|converters?|batter(y|ies)|generators?|turbines?|units?|plants?|skids?|stations?|tools?|cells?|sorters?|labell?ers?|cappers?|palletizers?|packers?|winders?|extruders?|cranes?|hoists?|lifts?|elevators?|analy[sz]ers?|sensors?|instruments?|detection|monitoring|actuators?|washers?|ovens?|dryers?|boilers?|burners?|emulsifier|scales?|detectors?|vision|coders?|printers?|control panels?|electrical panels?|alarm panels?|operator panels?|hmi panels?|solar panels?|scanners?|server racks?|network switch(es)?|data cent(re|er)|wrappers?|erectors?|shrink tunnels?|heat tunnels?|tunnel ovens?|fryers?|lathes?|cnc|slitters?|rewinders?|sterili[sz]ers?|autoclaves?|lighting|decanters?|centrifuges?|cooling towers?)\b/;
+const ELECTRICAL_PRESUMED='SAF_03_01_013';
+export function assetEnergyDefaults(assembly:Obj,options:{presumePowered?:boolean}={}){
  const attrs=isObj(assembly.attributes)?assembly.attributes:{};
  const subject=norm([label(assembly),str(assembly.description),str(assembly.technology),str(attrs.equipmentClassName),str(assembly.assetClassName)].join(' '));
  const energyMaster=[...master('hazardousEnergy'),...master('externalEnergySources')];
  const explicit=resolveMasterCodes([...codes(assembly.energySourceCodes),...codes(assembly.energySources),...codes(assembly.hazardousEnergyCodes),...codes(assembly.utilityCodes),...codes(assembly.externalEnergySourceCodes)],energyMaster);
- const proposed=resolveMasterCodes([...energyRules.filter(([rx])=>rx.test(subject)).map(([,code])=>code),...familyEnergyRules.filter(([rx])=>rx.test(subject)).flatMap(([,codes])=>codes)],energyMaster);
+ const ruled=resolveMasterCodes([...energyRules.filter(([rx])=>rx.test(subject)).map(([,code])=>code),...familyEnergyRules.filter(([rx])=>rx.test(subject)).flatMap(([,codes])=>codes),...equipmentEnergyRules.filter(([rx])=>rx.test(subject)).flatMap(([,codes])=>codes)],energyMaster);
+ const presumed=options.presumePowered!==false&&poweredEquipment.test(subject)&&![...explicit.codes,...ruled.codes].some(code=>energyFamiliesOfCode(code).includes('electrical'))?resolveMasterCodes([ELECTRICAL_PRESUMED],energyMaster).codes:[];
+ const proposed={codes:unique([...ruled.codes,...presumed])};
  const all=unique([...explicit.codes,...proposed.codes]);
  return {schemaVersion:ASSET_PM_SCHEMA_VERSION,energySourceCodes:all,internalEnergySourceCodes:all.filter(code=>!code.startsWith('UTL-')),externalEnergySourceCodes:all.filter(code=>code.startsWith('UTL-')),explicitEnergySourceCodes:explicit.codes,suggestedEnergySourceCodes:proposed.codes,unmappedEnergyReferences:explicit.unmapped,verificationRequired:true,complete:false,executionAuthorized:false};
 }
@@ -490,32 +599,42 @@ export function draftDecisionReview(row:Obj){
  const routine=/\b(operator|routine|daily|shift|normal production)\b/.test(subject);
  const hazardContext=norm(str(row.screeningHazardContext));
  const context=norm(str(row.screeningAssemblyContext));
+ // Asset hazardous energy (SAF/UTL) decides which energy questions stopped physical work must answer.
+ const screeningEnergy=unique(codes(row.screeningEnergySourceCodes).length?codes(row.screeningEnergySourceCodes):codes(row.energySourceCodes));
+ const families=energyFamilies(screeningEnergy),required=energyQuestionRequirements(families);
+ const familyText=(keep:(f:string)=>boolean)=>families.filter(keep).map(energyFamilyLabel).join(', ');
+ const movingText=familyText(f=>['mechanical','hydraulic','pneumatic'].includes(f)),otherText=familyText(f=>f!=='mechanical'),allText=familyText(()=>true);
+ // An administrative hand-off (escalate, raise, notify...) does not perform the work it refers to.
+ const lead=norm(label(row)||str(row.action)||str(row.taskDescription)).split(' ')[0]||'';
+ const handoff=['escalate','raise','inform','notify','request','refer','submit','report','require','handover','create','quarantine'].includes(lead);
+ const analysisLead=['review','compare','correlate','analyse','analyze','assess','evaluate','identify','quantify','reconcile','trend','map','record','document','extract','retrieve','read','log','capture'].includes(lead);
+ const deEnergized=/\b(de energi[sz]ed|isolated (inspection|condition|state|access|maintenance|service)|under (loto|lockout|isolation)|locked out|after isolation|with (the )?(equipment|machine|system) isolated|isolate and depressuri[sz]e)\b/.test(subject);
  const explicitMotion=source.inching==='yes'||suggestions.inching?.answer==='yes';
  const sourceComplete=taskDecisionPath(source);
  // Propose a bounded working method; answers describe that method, not a verified machine condition.
- const desk=/\b(review|read|record|retrieve|compare|analyse|analyze|document|extract|log|capture|trend|confirm|verify|observe|check)\b/.test(subject)&&/\b(records?|reports?|history|trends?|logs?|documentation|hmi|display|interface|data|register|certificate|specification|alarms?|readings?|results?|recipe|permissives?|checklist|evidence|samples?)\b/.test(subject);
+ const desk=/\b(review|read|record|retrieve|compare|correlate|analyse|analyze|assess|evaluate|identify|quantify|reconcile|map|document|extract|log|capture|trend|confirm|verify|observe|check)\b/.test(subject)&&/\b(records?|reports?|history|trends?|logs?|documentation|hmi|display|interface|data|register|certificate|specification|alarms?|readings?|results?|recipe|permissives?|checklist|evidence|samples?|status|limits?|baseline|findings|deviations?|performance|identification|indicators?|restrictions?|diagnostics|monitoring system|criteria|curve|parameters?|endpoints?|setpoints?|settings|redundancy|concerns|anomal(y|ies))\b/.test(subject);
  const guarded=/\b(guarded observation|guarded position|outside (the )?(guard|guarding|danger zone|equipment)|non contact|remote monitoring|external observation|visual only|visual inspection only)\b/.test(subject);
  const visual=/\b(visual|observe|look for|visible|inspect externally)\b/.test(subject);
- const operation=/\b(start up|startup|start the machine|restart|run the machine|functional test|performance test|cycle test|energiz\w*|energise|live test|operate (the )?(equipment|machine)|shutdown|shut down)\b/.test(subject);
- const physical=/\b(replace|replacement|dismantle|disassemble|overhaul|adjust|tighten|lubricate|remove|repair|service|align|clean|unblock|wash|grease|flush|touch|reach|enter|open|install|fit|strip|torque|measure clearance|inspect internally|chemical splash|live electrical|hot surface|confined space|work at height)\b/.test(subject);
+ const operation=!handoff&&!(analysisLead&&desk)&&/\b(start up|startup|start the machine|restart|run the machine|functional test|performance test|cycle test|energiz\w*|energise|live test|operate (the )?(equipment|machine)|shutdown|shut down)\b/.test(subject.replace(/\bde energi[sz]\w*/g,' '));
+ const physical=!handoff&&deEnergized||!handoff&&/\b(replace|replacement|dismantle|disassemble|overhaul|adjust|tighten|lubricate|remove|repair|service|align|clean|unblock|wash|grease|flush|touch|reach|enter|open|install|fit|strip|torque|measure clearance|inspect internally|chemical splash|live electrical|hot surface|confined space|work at height)\b/.test(subject);
  const explicitAccess=['body','door'].some(k=>source[k]==='yes'||suggestions[k]?.answer==='yes');
  const explicitEnergy=['moving','otherExposure'].some(k=>source[k]==='yes'||suggestions[k]?.answer==='yes');
  const nonEnergy=source.nonEnergy==='yes'||suggestions.nonEnergy?.answer==='yes'||specialistClasses.some(code=>['AC09','AC10','AC11','AC12','AC13','AC14','AC17','AC18','AC19'].includes(code));
  const energySpecialist=specialistClasses.some(code=>['AC04','AC07','AC08','AC15','AC16','AC21','AC22'].includes(code));
  // Do not assume validated safeguards, technical infeasibility, live work or retained energy.
  // Explicit normal observations are bounded to designated safe positions; contradictory task evidence wins.
- const readOnly=(desk||guarded||visual||contentScope?.kind==='external'||contentScope?.kind==='records')&&(!operation||contentScope?.kind==='records')&&!physical&&!explicitAccess&&!explicitEnergy&&!nonEnergy&&!energySpecialist&&!explicitMotion;
+ const readOnly=(desk||guarded||visual||handoff||contentScope?.kind==='external'||contentScope?.kind==='records')&&(!operation||contentScope?.kind==='records')&&!physical&&!explicitAccess&&!explicitEnergy&&!nonEnergy&&!energySpecialist&&!explicitMotion;
  const specialistOnly=nonEnergy&&!energySpecialist&&!explicitEnergy&&!explicitAccess&&!physical&&!explicitMotion;
  const energyContext=/\b(machine|equipment|assembly|drive|motor|valve|pump|conveyor|mechanical|electrical|hydraulic|pneumatic|pressure|filler|bearing|gear|energy|actuator|shaft)\b/.test(context+' '+hazardContext+' '+subject);
  const isolated=!readOnly&&!specialistOnly&&!explicitMotion&&!specialistClasses.includes('AC21')&&!specialistClasses.includes('AC08')&&(physical||explicitAccess||explicitEnergy||energySpecialist||energyContext||contentScope?.kind==='isolated')&&!operation;
  const normalOperation=(operation||contentScope?.kind==='guarded_test')&&(contentScope?.kind==='guarded_test'||/\b(normal operator interface|normal controls|operator interface|hmi|approved startup checklist|approved shutdown sequence|approved recipe|normal operating procedure|guarded observation)\b/.test(subject))&&!physical&&!explicitAccess&&!explicitEnergy&&!energySpecialist&&!nonEnergy&&!explicitMotion;
  const method=sourceComplete.decision.code?'source':explicitMotion?'controlled_motion':readOnly?'non_contact':isolated?'isolated':normalOperation?'normal_interface':specialistOnly?'specialist':'undefined_or_mixed';
  const base:Record<string,string>={routine:routine?'yes':'no',stop:'no',body:'no',door:'no',moving:'no',otherExposure:'no',nonEnergy:'no',inching:'no',minorProtected:'no',loss:'no',infeasible:'no',partial:'no'};
- const scenario:Record<string,string>=method==='non_contact'?base:method==='normal_interface'?{...base,nonEnergy:contentScope?.kind==='guarded_test'?'yes':'no'}:method==='isolated'?{...base,stop:'yes',body:explicitAccess||physical?'yes':'no',door:source.door==='yes'||suggestions.door?.answer==='yes'?'yes':'no',moving:explicitEnergy||energyContext||physical?'yes':'no',otherExposure:source.otherExposure==='yes'||suggestions.otherExposure?.answer==='yes'||energySpecialist||contentScope?.kind==='isolated'&&!energyContext&&!physical?'yes':'no',nonEnergy:nonEnergy?'yes':'no'}:method==='controlled_motion'?{...base,stop:'yes',moving:'yes',inching:'yes',body:explicitAccess?'yes':'no',door:source.door==='yes'||suggestions.door?.answer==='yes'?'yes':'no',otherExposure:source.otherExposure==='yes'||suggestions.otherExposure?.answer==='yes'?'yes':'no'}:method==='specialist'?{...base,nonEnergy:'yes'}:{};
+ const scenario:Record<string,string>=method==='non_contact'?base:method==='normal_interface'?{...base,nonEnergy:contentScope?.kind==='guarded_test'?'yes':'no'}:method==='isolated'?{...base,stop:'yes',body:explicitAccess||physical?'yes':'no',door:source.door==='yes'||suggestions.door?.answer==='yes'?'yes':'no',moving:families.length?(required.moving||source.moving==='yes'||suggestions.moving?.answer==='yes'?'yes':'no'):explicitEnergy||energyContext||physical?'yes':'no',otherExposure:source.otherExposure==='yes'||suggestions.otherExposure?.answer==='yes'||energySpecialist||required.otherExposure||contentScope?.kind==='isolated'&&!energyContext&&!physical?'yes':'no',nonEnergy:nonEnergy?'yes':'no'}:method==='controlled_motion'?{...base,stop:'yes',moving:'yes',inching:'yes',body:explicitAccess?'yes':'no',door:source.door==='yes'||suggestions.door?.answer==='yes'?'yes':'no',otherExposure:source.otherExposure==='yes'||suggestions.otherExposure?.answer==='yes'||required.otherExposure?'yes':'no'}:method==='specialist'?{...base,nonEnergy:'yes'}:{};
  const standardScenarioLabel=method==='source'?'Source-defined method for '+title:method==='non_contact'?'Proposed read-only/visual method for '+title+': only at a designated safe position, intact guarding, no contact or hazardous-energy exposure.':method==='normal_interface'?'Proposed normal operation for '+title+': authorized normal controls only, intact safeguards and no access or contact with hazardous zones.':method==='isolated'?'Proposed stopped and fully isolated method for '+title+': perform physical work only with applicable energy controls, no retained energy or live exception.':method==='controlled_motion'?'Task explicitly requires controlled motion: '+title+'. Independent authorization and verified safeguards required.':method==='specialist'?'Proposed specialist work for '+title+': applicable permit and exposure controls required.':'Method for '+title+' is mixed or insufficiently defined; separate physical intervention from operational testing and establish applicable controls before work.';
  const matchingScope=contentScope&&((method==='non_contact'&&['external','records'].includes(contentScope.kind))||(method==='isolated'&&contentScope.kind==='isolated')||(method==='normal_interface'&&contentScope.kind==='guarded_test'));
  const scenarioLabel=matchingScope?contentScope.description:standardScenarioLabel;
- const why:Record<string,string>={routine:routine?'Task wording identifies routine operator or shift activity.':'Proposed as nonroutine maintenance or specialist work.',stop:scenario.stop==='yes'?'Proposed work method requires stopped equipment.':'Defined method uses safe observation or normal controls without a maintenance stop.',body:scenario.body==='yes'?'Proposed physical access may enter a danger zone.':'Proposed method excludes entry into danger zones.',door:scenario.door==='yes'?'Task explicitly identifies guard/access opening.':'No guard removal is included in the proposed method; reassess if access requires it.',moving:scenario.moving==='yes'?'Potential machine motion or stored energy requires control.':'Defined method excludes interaction with moving parts or stored energy.',otherExposure:scenario.otherExposure==='yes'?'Task or linked risk identifies additional hazardous energy.':'No additional energy exposure is included in the defined method; establish actual energy sources before work.',nonEnergy:scenario.nonEnergy==='yes'?(contentScope?.kind==='guarded_test'?'A separately authorized nonroutine verification test is proposed.':'Task identifies specialist hazards or permit conditions.'):'No separate permit hazard is included in the defined method.',inching:scenario.inching==='yes'?'The task explicitly calls for controlled motion.':'Proposed method does not require inching.',minorProtected:'No validated alternative protection is assumed.',loss:'No production-loss exception is assumed; production impact does not justify unsafe work.',infeasible:'Proposed method uses full isolation; no technical exception assumed.',partial:'No retained energy is proposed.'};
+ const why:Record<string,string>={routine:routine?'Task wording identifies routine operator or shift activity.':'Proposed as nonroutine maintenance or specialist work.',stop:scenario.stop==='yes'?'Proposed work method requires stopped equipment.':'Defined method uses safe observation or normal controls without a maintenance stop.',body:scenario.body==='yes'?'Proposed physical access may enter a danger zone.':'Proposed method excludes entry into danger zones.',door:scenario.door==='yes'?'Task explicitly identifies guard/access opening.':'No guard removal is included in the proposed method; reassess if access requires it.',moving:scenario.moving==='yes'?(movingText&&required.moving?'Asset hazardous energy ('+movingText+') can cause motion or release stored energy; isolate, block and verify zero energy.':'Potential machine motion or stored energy requires control.'):families.length&&scenario.stop==='yes'?'Asset energy sources ('+allText+') include no mechanical, hydraulic or pneumatic motion source; confirm on site.':families.length?'Asset energy ('+allText+') stays guarded; the defined method excludes moving parts and stored energy.':'Defined method excludes interaction with moving parts or stored energy.',otherExposure:scenario.otherExposure==='yes'?(otherText&&required.otherExposure?'Asset hazardous energy ('+otherText+') must be isolated and verified before access.':'Task or linked risk identifies additional hazardous energy.'):families.length?'Asset energy ('+allText+') stays contained; the defined method excludes exposure.':'No additional energy exposure is included in the defined method; establish actual energy sources before work.',nonEnergy:scenario.nonEnergy==='yes'?(contentScope?.kind==='guarded_test'?'A separately authorized nonroutine verification test is proposed.':'Task identifies specialist hazards or permit conditions.'):'No separate permit hazard is included in the defined method.',inching:scenario.inching==='yes'?'The task explicitly calls for controlled motion.':'Proposed method does not require inching.',minorProtected:'No validated alternative protection is assumed.',loss:'No production-loss exception is assumed; production impact does not justify unsafe work.',infeasible:'Proposed method uses full isolation; no technical exception assumed.',partial:'No retained energy is proposed.'};
  const answers:Record<string,string>={};
  if(method==='source')Object.assign(answers,sourceComplete.answers);
  else for(const [key] of TASK_QUESTIONS){
@@ -529,11 +648,75 @@ export function draftDecisionReview(row:Obj){
  const routingClassCode=proposedClassCode||(specialistClasses.includes('AC21')?'AC21':specialistClasses.includes('AC08')?'AC08':specialistClasses[0])||'AC20';
  const scopeGate={question:'Does the catalogue contain a complete, consistent proposed SAF decision path for this task?',answer:proposedClassCode?'yes':'no',classCode:routingClassCode,conclusion:proposedClassCode?className(proposedClassCode):className(routingClassCode)+' — separate or define the working method before execution.',executionAuthorized:false};
  const reachable=new Set(draft.path.map(([key])=>key));
- return {routingClassCode,scopeGate,method,additionalClassCodes:specialistClasses.filter(code=>code!==routingClassCode),proposedAnswers:draft.answers,proposedClassCode,proposedConclusion:proposedClassCode?draft.decision.reason:'Hold for equipment-specific method definition; do not authorize execution.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:scenarioLabel,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:proposedClassCode&&!reachable.has(key)?null:answers[key]||null,status:proposedClassCode&&!reachable.has(key)?'not_applicable_to_branch':source[key]&&answers[key]===source[key]?'source':suggestions[key]&&answers[key]===suggestions[key].answer?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:proposedClassCode&&!reachable.has(key)?'Question not reached after the terminal SAF outcome.':source[key]&&answers[key]===source[key]?'Source answer':suggestions[key]&&answers[key]===suggestions[key].answer?suggestions[key].basis:answers[key]?why[key]||'Proposed working method':'The task method does not establish this answer.'})),reviewRequired:true,executionAuthorized:false};
+ const exposedPath=['stop','body','door'].some(k=>draft.answers[k]==='yes');
+ const isolates=method==='isolated'||method==='controlled_motion'||method==='source'&&exposedPath;
+ const isolationEnergySourceCodes=isolates?hazardousEnergyCodes(screeningEnergy):[];
+ const energyAligned=families.length>0&&method!=='undefined_or_mixed'&&(isolates?(!required.moving||draft.answers.moving==='yes')&&(!required.otherExposure||draft.answers.otherExposure==='yes')&&isolationEnergySourceCodes.length>0:method==='specialist'?draft.answers.nonEnergy==='yes'||!!proposedClassCode:true);
+ const energyAlignment={families,energySourceCodes:screeningEnergy,requiresMoving:required.moving,requiresOtherExposure:required.otherExposure,aligned:energyAligned,basis:!families.length?'Asset hazardous energy is not determined; register the asset energy sources before work.':method==='undefined_or_mixed'?'Task method is undefined; the asset energy cannot be matched to a decision path.':!energyAligned?'Decision answers do not reflect the asset energy ('+allText+').':isolates?'Isolate and verify zero energy for '+allText+' ('+isolationEnergySourceCodes.length+' source(s)).':'Method excludes exposure; asset energy ('+allText+') stays guarded and contained.'};
+ return {routingClassCode,scopeGate,method,energyFamilies:families,isolationEnergySourceCodes,energyAlignment,additionalClassCodes:specialistClasses.filter(code=>code!==routingClassCode),proposedAnswers:draft.answers,proposedClassCode,proposedConclusion:proposedClassCode?draft.decision.reason:'Hold for equipment-specific method definition; do not authorize execution.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:scenarioLabel,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:proposedClassCode&&!reachable.has(key)?null:answers[key]||null,status:proposedClassCode&&!reachable.has(key)?'not_applicable_to_branch':source[key]&&answers[key]===source[key]?'source':suggestions[key]&&answers[key]===suggestions[key].answer?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:proposedClassCode&&!reachable.has(key)?'Question not reached after the terminal SAF outcome.':source[key]&&answers[key]===source[key]?'Source answer':suggestions[key]&&answers[key]===suggestions[key].answer?suggestions[key].basis:answers[key]?why[key]||'Proposed working method':'The task method does not establish this answer.'})),reviewRequired:true,executionAuthorized:false};
 }
 export function alignedTaskDecision(row:Obj){
  const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source),suggestions=taskScreeningSuggestions(row),draftReview=draftDecisionReview(row);
  return {revision:TASK_DECISION_REVISION,answers:screening.answers,suggestions,draftReview,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:source[key]||null,suggestedAnswer:source[key]?null:suggestions[key]?.answer||null,answerBasis:source[key]?'source answer':suggestions[key]?.basis||'Site/task evidence required'})),recommendedClassCode:screening.decision.code,reviewRequired:true,executionAuthorized:false};
+}
+// Duration determination: source minutes first, then the activity split across its tasks
+// by working method, then a flagged standard estimate. Units come from MNT maintenanceDurations.
+const METHOD_STANDARD_MINUTES:Record<string,number>={non_contact:10,normal_interface:15,isolated:30,controlled_motion:30,specialist:30,source:20,undefined_or_mixed:20};
+const METHOD_WEIGHT:Record<string,number>={non_contact:1,normal_interface:1,isolated:2,controlled_motion:2,specialist:2,source:1.5,undefined_or_mixed:1.5};
+type SourceDuration={minutes:number;basis:DurationDetermination['basis']}|null;
+export function sourceDuration(row:Obj):SourceDuration{
+ if(validDuration(row.durationDetermination))return {minutes:row.durationDetermination.minutes,basis:row.durationDetermination.basis};
+ for(const k of ['estimatedDurationMinutes','durationMinutes','standardDurationMinutes','plannedDurationMinutes']){const v=Number(row[k]);if(Number.isFinite(v)&&v>0)return {minutes:Math.round(v),basis:'source'};}
+ const unit=str(row.durationUnitCode)||str(row.durationUnit);
+ if(unit){const m=minutesFromQuantity(row.durationQuantity??row.duration,unit);if(m)return {minutes:m,basis:'source'};}
+ const hours=Number(row.durationHours);if(Number.isFinite(hours)&&hours>0)return {minutes:Math.round(hours*60),basis:'source'};
+ const er=isObj(row.executionRequirements)&&isObj(row.executionRequirements.duration)?row.executionRequirements.duration:null;
+ const standard=Number(er?.standardDurationMinutes);if(Number.isFinite(standard)&&standard>0)return {minutes:Math.round(standard),basis:'source'};
+ return null;
+}
+const taskMethod=(t:Obj)=>{const tree=isObj(t.decisionTree)?t.decisionTree:{},d=isObj(tree.draftReview)?tree.draftReview:{};return str(d.method)||'undefined_or_mixed';};
+export function determineDurations(a:Obj,tasks:Obj[]){
+ const issues:string[]=[];
+ const methods=tasks.map(taskMethod),own=tasks.map(sourceDuration),act=sourceDuration(a);
+ const minutes=own.map(x=>x?.minutes||0),basis:DurationDetermination['basis'][]=own.map(x=>x?.basis||'standard_estimate');
+ const missing=own.flatMap((x,i)=>x?[]:[i]);
+ const standard=()=>{for(const i of missing){minutes[i]=METHOD_STANDARD_MINUTES[methods[i]]||20;basis[i]='standard_estimate';}};
+ if(missing.length&&act){
+  const remainder=act.minutes-minutes.reduce((n,m)=>n+m,0);
+  const g=remainder%5===0&&remainder>=5*missing.length?5:1,units=Math.floor(remainder/g);
+  if(units>=missing.length){
+   const w=missing.map(i=>METHOD_WEIGHT[methods[i]]||1),W=w.reduce((n,x)=>n+x,0),exact=w.map(x=>units*x/W);
+   const base=exact.map(x=>Math.max(1,Math.floor(x)));let left=units-base.reduce((n,x)=>n+x,0);
+   while(left<0){const k=base.indexOf(Math.max(...base));base[k]--;left++;}
+   const order=exact.map((x,k)=>[x-Math.floor(x),k] as const).sort((p,q)=>q[0]-p[0]||p[1]-q[1]).map(([,k])=>k);
+   for(let j=0;left>0;j++,left--)base[order[j%order.length]]++;
+   missing.forEach((i,k)=>{minutes[i]=base[k]*g;basis[i]='apportioned';});
+  }else{standard();issues.push('duration: task estimates exceed the activity duration; confirm both');}
+ }else standard();
+ const total=minutes.reduce((n,m)=>n+m,0);
+ const activity=act?durationFromMinutes(act.minutes,act.basis):tasks.length?durationFromMinutes(total,basis.every(b=>b==='source')?'task_sum':'standard_estimate'):durationFromMinutes(30,'standard_estimate');
+ if(act&&total>act.minutes&&!issues.length)issues.push('duration: tasks total '+total+' min exceeds the activity '+act.minutes+' min; confirm parallel work or correct the estimate');
+ return {activity,tasks:minutes.map((m,i)=>durationFromMinutes(m,basis[i])),issues};
+}
+/** Per-activity completeness of duration, HR skills, asset energy and energy-aligned SAF decisions. */
+export function activityDetermination(assetEnergy:Obj,energySourceCodes:string[],durations:ReturnType<typeof determineDurations>,tasks:Obj[],activitySkills:string[]){
+ const issues=[...durations.issues];
+ const assetCodes=Array.isArray(assetEnergy.energySourceCodes)?assetEnergy.energySourceCodes.map(str):[];
+ const families=energyFamilies(energySourceCodes);
+ if(!assetCodes.length)issues.push('energy: asset hazardous energy not determined; register the energy sources or confirm none');
+ const withoutSkills=tasks.filter(t=>!Array.isArray(t.requiredSkills)||!t.requiredSkills.length).length;
+ if(!activitySkills.length)issues.push('skills: no HR skill determined for the activity');
+ if(withoutSkills)issues.push('skills: '+withoutSkills+' task(s) without HR skills');
+ const undefinedMethods=tasks.filter(t=>taskMethod(t)==='undefined_or_mixed').length;
+ const misaligned=tasks.filter(t=>!(isObj(t.energyAlignment)&&t.energyAlignment.aligned===true)).length;
+ if(undefinedMethods)issues.push('decision: '+undefinedMethods+' task(s) with an undefined working method');
+ if(misaligned>undefinedMethods&&assetCodes.length)issues.push('decision: '+(misaligned-undefinedMethods)+' task(s) not aligned to the asset energy');
+ const durationOk=validDuration(durations.activity)&&tasks.every(t=>validDuration(t.durationDetermination));
+ return {schemaVersion:ASSET_PM_SCHEMA_VERSION,duration:durations.activity,durationComplete:durationOk,durationEstimated:durations.activity.reviewRequired||tasks.some(t=>isObj(t.durationDetermination)&&t.durationDetermination.reviewRequired===true),
+  energy:{assetEnergySourceCodes:assetCodes,energySourceCodes,families,presumedElectrical:Array.isArray(assetEnergy.suggestedEnergySourceCodes)&&assetEnergy.suggestedEnergySourceCodes.includes('SAF_03_01_013'),determined:assetCodes.length>0},
+  skills:{activity:activitySkills.length,tasksWithSkills:tasks.length-withoutSkills,tasks:tasks.length},
+  decision:{tasks:tasks.length,aligned:tasks.length-misaligned,undefinedMethods},
+  complete:issues.length===0&&durationOk,issues,executionAuthorized:false};
 }
 export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
  const subject=norm([label(a),str(a.description),str(a.nature),label(assembly),...arr(a.tasks).map(label)].join(' '));
@@ -551,18 +734,18 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  // Do not infer permission to run or to enter a danger zone. Non-running is a conservative proposal, not isolation.
  const machineState=['run','non_run'].includes(sourceState)?sourceState:/^(running|run)$/i.test(sourceState)?'run':/^(stopped|non.running|shutdown|full loto)$/i.test(sourceState)?'non_run':pmActivityMode?'non_run':'';
  const energy=assetEnergyDefaults(assembly);
- const taskEnergy=assetEnergyDefaults({name:label(a),description:[str(a.description),...arr(a.tasks).map(t=>[label(t),str(t.instructions),str(t.description)].join(' '))].join(' ')});
+ const taskEnergy=assetEnergyDefaults({name:label(a),description:[str(a.description),...arr(a.tasks).map(t=>[label(t),str(t.instructions),str(t.description)].join(' '))].join(' ')},{presumePowered:false});
  const energySourceCodes=unique([...energy.energySourceCodes,...taskEnergy.energySourceCodes]);
  const ownDisciplines=taskDisciplines(a,a,assembly);
  const riskByCode=new Map(riskProfiles.map(r=>[str(r.code),r]));
- const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly),skillCoverage=taskSkillCoverage(t,a,assembly);return {...t,componentCompetencyBasis:skillCoverage.componentBasis,componentInspectionFocus:skillCoverage.componentFocus,technicalSkillCodes:skillCoverage.technicalCodes,methodSkillCodes:skillCoverage.methodCodes,specificMethodSkillCodes:skillCoverage.specificMethodCodes,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...relevantTaskSkills(t,a,assembly)]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision({...t,screeningAssemblyContext:[label(assembly),str(assembly.description),label(a)].join(' '),screeningActivityContext:label(a),screeningComponentFocus:skillCoverage.componentFocus,screeningHazardContext:codes(t.riskProfileRefs).map(ref=>{const r=riskByCode.get(ref)||{};return [str(r.exposureScenario),str(r.name),str(r.description)].join(' ');}).join(' ')})};});
+ const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t,{presumePowered:false});const taskEnergyCodes=unique([...energy.energySourceCodes,...taskSources.energySourceCodes]);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly),skillCoverage=taskSkillCoverage(t,a,assembly);return {...t,componentCompetencyBasis:skillCoverage.componentBasis,componentInspectionFocus:skillCoverage.componentFocus,technicalSkillCodes:skillCoverage.technicalCodes,methodSkillCodes:skillCoverage.methodCodes,specificMethodSkillCodes:skillCoverage.specificMethodCodes,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...relevantTaskSkills(t,a,assembly)]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:taskEnergyCodes,energyFamilies:energyFamilies(taskEnergyCodes),decisionTree:alignedTaskDecision({...t,screeningEnergySourceCodes:taskEnergyCodes,screeningAssemblyContext:[label(assembly),str(assembly.description),label(a)].join(' '),screeningActivityContext:label(a),screeningComponentFocus:skillCoverage.componentFocus,screeningHazardContext:codes(t.riskProfileRefs).map(ref=>{const r=riskByCode.get(ref)||{};return [str(r.exposureScenario),str(r.name),str(r.description)].join(' ');}).join(' ')})};});
  const disciplineRequirements=normalizeDisciplineRequirements([...ownDisciplines,...tasks.flatMap(t=>t.disciplineRequirements)]),discipline=primaryDiscipline(disciplineRequirements,str(a.primaryDisciplineCode)||str(a.disciplineCode));
  const raw=sourceDecisionAnswers(a);
  // Only use a shared answer if every task explicitly has that same answer. No guessed safe branch.
  const consensus=Object.fromEntries(TASK_QUESTIONS.flatMap(([key])=>{const values=tasks.map(t=>sourceDecisionAnswers(t)[key]);return values.length&&values[0]&&values.every(v=>v===values[0])?[[key,values[0]]]:[];}));
  const answers={...consensus,...raw};
  const screening=taskDecisionPath(answers);
- const draftReview=draftDecisionReview({...a,description:[str(a.description),...arr(a.tasks).map(ownText)].join(' ')});
+ const draftReview=draftDecisionReview({...a,screeningEnergySourceCodes:energySourceCodes,description:[str(a.description),...arr(a.tasks).map(ownText)].join(' ')});
  const taskDrafts=tasks.map(t=>t.decisionTree.draftReview);
  const classes=[...new Set(taskDrafts.map(t=>t.proposedClassCode).filter(Boolean))];
  const unresolved=taskDrafts.filter(t=>!t.proposedClassCode).length;
@@ -588,7 +771,11 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const relevant=riskProfiles.filter(r=>refs.has(str(r.code)));
  const mapped=relevant.map(r=>{const initial=isObj(r.initialRisk)?r.initialRisk:{};return riskBandCode(str(initial.band)||str(initial.riskLevel)||str(initial.level)||str(initial.category));}).filter(Boolean);
  const riskLevelCode=str(a.riskLevelCode)||mapped.sort()[0]||'RIS-006';
- return {...a,expectedEndState:str(a.expectedEndState)||str(a.endState)||'Defined task outcomes recorded against applicable acceptance criteria; defects documented and escalated; equipment release subject to required controls.',tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,disciplineRequirements,requiredSkills:unique([...explicit.codes,...inferred.codes,...tasks.flatMap(t=>t.requiredSkills),...relevantTaskSkills(a,a,assembly)]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),frequencyReview:statutory?{unit:'month',cycleLength:1,basis:'Compliance register follow-up only, not the statutory examination interval'}:null,machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes,decisionTree:{revision:TASK_DECISION_REVISION,answers:screening.answers,draftReview,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
+ const durations=determineDurations(a,tasks);
+ const determinedTasks=tasks.map((t,i)=>{const d=durations.tasks[i];const draft=t.decisionTree.draftReview;return {...t,estimatedDurationMinutes:d.minutes,durationDetermination:d,durationUnitCode:d.unitCode,durationUnit:d.unit,durationQuantity:d.quantity,isolationEnergySourceCodes:draft.isolationEnergySourceCodes,energyAlignment:draft.energyAlignment};});
+ const activitySkills=unique([...explicit.codes,...inferred.codes,...tasks.flatMap(t=>t.requiredSkills),...relevantTaskSkills(a,a,assembly)]);
+ const determination=activityDetermination(energy,energySourceCodes,durations,determinedTasks,activitySkills);
+ return {...a,expectedEndState:str(a.expectedEndState)||str(a.endState)||'Defined task outcomes recorded against applicable acceptance criteria; defects documented and escalated; equipment release subject to required controls.',tasks:determinedTasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,disciplineRequirements,requiredSkills:activitySkills,estimatedDurationMinutes:durations.activity.minutes,durationDetermination:durations.activity,durationUnitCode:durations.activity.unitCode,durationUnit:durations.activity.unit,durationQuantity:durations.activity.quantity,energyFamilies:determination.energy.families,determination,determinationIssues:determination.issues,unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),frequencyReview:statutory?{unit:'month',cycleLength:1,basis:'Compliance register follow-up only, not the statutory examination interval'}:null,machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes,decisionTree:{revision:TASK_DECISION_REVISION,answers:screening.answers,draftReview,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
 }
 export function canonicalRiskReferences(hazard:Obj,risk:Obj){
  const h=resolveMasterCodes([str(hazard.hazardCode),str(hazard.code),str(hazard.profileCode),label(hazard),...codes(hazard.hazardCodes)],master('hazards'));

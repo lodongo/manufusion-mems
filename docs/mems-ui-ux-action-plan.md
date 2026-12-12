@@ -342,3 +342,29 @@ Scope: work orders other than PM schedules (breakdown, corrective, requested wor
   - "Rebuild" (agreement manager) logs any receipt not yet logged, and never double counts.
 - Tables no longer total numeric identifier columns such as line or item numbers. This fixes the clipped "Σ 60" footer on agreement materials.
 - Tests: [agreement benefits and spare price](../tests/independent/agreement-benefits-spare-price.test.mjs); the AP live scenario covers benefit logging and rebuild.
+
+## 28. Maintenance activity metadata: duration unit and quantity, skills, asset energy and energy-aligned SAF decisions — 2026-12-12
+
+- Every inherited catalogue activity and task (V3 database activities, statutory candidates, the V4 GitHub preview and the site catalogue) now carries a determined duration:
+  - unit code from the GitHub MNT `maintenanceDurations` list (DUR-001 Minutes, DUR-002 Hours, DUR-003 Days), now included in the GitHub → database synchronization;
+  - a quantity that converts back to the exact minutes;
+  - a basis: catalogue, sum of tasks, split across tasks by working method, or a standard estimate flagged for confirmation.
+- Hazardous energy for each asset:
+  - broad equipment rules recommend codes from the SAF `hazardousEnergy` families (SAF_03_01 Electrical … SAF_03_10 Specialized) and the utility categories (UTL-xx);
+  - powered equipment with no other electrical source gets "Electrical power supply — type to verify";
+  - every recommended code is checked against the masters by a test.
+- SAF decision questions follow the asset energy:
+  - for stopped physical work, "moving parts or stored energy" is answered from the Mechanical, Hydraulic and Pneumatic families;
+  - "other hazardous-energy exposure" is answered from the Electrical, Gravity, Pressure, Chemical, Thermal, Radiant, Specialized, Hydraulic and Pneumatic families;
+  - each isolated task lists the energy sources to isolate;
+  - hand-offs (escalate, raise, request…) and record reviews are no longer proposed as Full LOTO;
+  - "under de-energized inspection" is proposed as isolated work.
+- Catalogue alignment checks against the live database lists:
+  - duration units, SAF activity classes and the SAF decision-question wording (GitHub-editable labels are shown);
+  - alignment stats and acceptance now also require durations, asset energy and energy-aligned answers;
+  - the gap report lists the tasks that fall short.
+- Screens:
+  - preloaded activity tables show Duration (unit), Duration basis, Hazardous energy and Metadata status, on phone records too;
+  - the inherited defaults drill-down shows the duration, energy families, proposed SAF class and energy basis;
+  - the V4 preview shows the proposed answers and energy alignment per task.
+- Tests: [activity metadata determination](../backend/activityMetadataDetermination.test.ts) audits all 61 V4 activities (183 tasks) and the statutory candidates offline.
