@@ -124,8 +124,10 @@ export function taskDisciplines(task:Obj,activity:Obj={},assembly:Obj={}):Discip
 function frequency(a:Obj,subject:string,statutory:boolean){
  const f=isObj(a.frequency)?a.frequency:isObj(a.recommendedFrequency)?a.recommendedFrequency:{};
  const unitRaw=str(f.unit)||str(a.frequencyUnit)||str(a.activityFrequency),unit=({daily:'day',weekly:'week',monthly:'month',yearly:'year',hourly:'hour',annually:'year'} as Record<string,string>)[unitRaw.toLowerCase()]||unitRaw.toLowerCase(),cycleLength=Number(f.cycleLength??f.frequency??a.cycleLength??a.frequencyCount??(typeof a.frequency==='number'?a.frequency:0));
+ const replacementScope=/\b(replace|replacement|renew|change)\b.*\b(bearings?|bearing unit|bushings?)\b|\b(bearings?|bearing unit|bushings?)\b.*\b(replace|replacement|renew|change)\b/.test(norm(label(a)));
+ if(replacementScope&&(['shift','hour','day'].includes(unit)||['FRQ-001','FRQ-002'].includes(str(f.referenceCode)||str(a.frequencyCode)||str(a.frequency))))return {...freqCodes['FRQ-006'],referenceCode:'FRQ-006',basis:'Illustrative quarterly replacement review; short source interval flagged; confirm OEM/condition before enabling',reviewRequired:true};
  if(['hour','shift','day','week','month','year','operating_hour'].includes(unit)&&Number.isSafeInteger(cycleLength)&&cycleLength>0)return {unit,cycleLength,basis:'source',reviewRequired:true};
- const code=str(f.referenceCode)||str(a.frequencyCode)||str(a.frequency);
+ const code=str(f.referenceCode)||str(a.frequencyCode)||str(a.activityFrequency)||str(a.frequency);
  if(freqCodes[code])return {...freqCodes[code],basis:'source',referenceCode:code,reviewRequired:true};
  if(statutory||/condition based|predictive|on condition|on demand|after each/.test(subject))return null;
  const own=norm([label(a),str(a.nature)].join(' '));
