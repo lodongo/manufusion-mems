@@ -412,13 +412,42 @@ export const preventiveMaintenanceRoutes={
  });
  if(b.action==='tasks'){const loc=await permitted(str(b.nodeId),'MNT.view'),catalogue=await adoptedGenericTasks(ctx,loc.siteId);if(b.taskCode)return genericTaskForSite(ctx,loc.siteId,str(b.releaseId),str(b.taskCode));return {releaseId:catalogue.releaseId,items:catalogue.items,catalogue:catalogue.catalogue};}
  const list=[];for(const n of nodes.filter(x=>x.data.status!=='inactive'&&['work_center','assembly','subassembly','sub_assembly'].includes(str(x.data.level)))){const path=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',path,s))list.push({id:n.id,label:path.map(p=>{const v=nodes.find(x=>x.id===p);return str(v?.data.name)||str(v?.data.code)||p;}).join(' / '),hierarchy:path.map(p=>{const v=nodes.find(x=>x.id===p);return {id:p,label:str(v?.data.name)||str(v?.data.code)||p,code:str(v?.data.code),level:str(v?.data.level)};})});}
- if(b.action==='asset_defaults'){
- const allowed=new Map(list.map(n=>[n.id,n]));
+ if(b.action==='asset_defaults'||b.action==='asset_default_save'){
+ const saving=b.action==='asset_default_save',target=str(b.assemblyId),activityCode=str(b.activityCode);
+ if(saving&&(!idOk(target)||!idOk(activityCode)))throw new HttpError(400,'Choose a valid assembly activity.');
+ const allowed=new Map(list.filter(n=>!saving||n.id===target).map(n=>[n.id,n]));
+ if(saving)await permitted(target,'MNT.admin');
  const refs=nodes.filter(n=>allowed.has(n.id)&&isObj(n.data.catalogueAssembly)).map(n=>({assemblyId:n.id,assemblyName:str(n.data.name),reference:n.data.catalogueAssembly as Obj}));
- const candidates=(await readCandidateActivityIndex(refs)).filter(a=>['pm','preventive maintenance','preventive'].includes(a.category.trim().toLowerCase()));
- const skillDoc=await getDoc('module_workspaces/HRM/metadata/skillsMaster'),skillNames=new Map((Array.isArray(skillDoc?.data.items)?skillDoc.data.items.filter(isObj):[]).map(x=>[str(x.code),str(x.label)||str(x.code)]));
- const edits=new Map((await listDocs(root(ctx)+'/site_catalogue_activities')).filter(d=>allowed.has(str(d.data.assemblyId))).map(d=>[str(d.data.assemblyId)+'|'+str(d.data.activityCode),d.data]));
- return {items:candidates.map(a=>{const edit=edits.get(a.id);return {...a,skills:a.skillCodes.map(code=>({code,label:skillNames.get(code)||code})),name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration};})};
+ const candidates=(await readCandidateActivityIndex(refs)).filter(a=>/^preventive(?: maintenance)?(?:\s*\(pm\))?$/i.test(a.category.trim())||a.category.trim().toUpperCase()==='PM'||a.categoryCode.toUpperCase()==='PM');
+ const [skillDoc,siteEdits,localDocs,preferences,subcategories,frequencyMaster]=await Promise.all([getDoc('module_workspaces/HRM/metadata/skillsMaster'),listDocs(root(ctx)+'/site_catalogue_activities'),listDocs(root(ctx)+'/assembly_activities'),listDocs(root(ctx)+'/maintenance_pm_asset_preferences'),references('pmActivities',true),references('maintenanceFrequencies',true)]);
+ const skillNames=new Map((Array.isArray(skillDoc?.data.items)?skillDoc.data.items.filter(isObj):[]).map(x=>[str(x.code),str(x.label)||str(x.code)]));
+ const edits=new Map(siteEdits.filter(d=>allowed.has(str(d.data.assemblyId))).map(d=>[str(d.data.assemblyId)+'|'+str(d.data.activityCode),d.data]));
+ const pref=new Map(preferences.filter(d=>allowed.has(str(d.data.assemblyId))).map(d=>[str(d.data.assemblyId)+'|'+str(d.data.activityCode),d.data]));
+ const local=localDocs.filter(d=>allowed.has(d.id)).flatMap(d=>(Array.isArray(d.data.items)?d.data.items.filter(isObj):[]).filter(a=>a.type==='PM').map(a=>{
+ const code=str(a.id),sub=str(a.subcategory)||str(a.category),frequencyCode=str(a.frequency);
+ return {id:d.id+'|'+code,assemblyId:d.id,assemblyName:allowed.get(d.id)?.hierarchy.at(-1)?.label||d.id,activityCode:code,name:str(a.name),categoryCode:'PM',subcategoryCode:sub,category:'Preventive maintenance',subcategory:subcategories.find(x=>x.code===sub)?.label||sub,disciplineCode:str(a.disciplineCode),skillCodes:Array.isArray(a.skills)?a.skills.map(str):[],frequency:null,frequencyLabel:frequencyMaster.find(x=>x.code===frequencyCode)?.label||frequencyCode,duration:Number(a.duration)*(a.durationUnit==='DUR-001'?1:a.durationUnit==='DUR-002'?60:a.durationUnit==='DUR-003'?1440:0),localActivity:true};
+ }));
+ const candidateIds=new Set(candidates.map(a=>a.id));
+ const sources=[...candidates.map(a=>({...a,localActivity:false,frequencyLabel:''})),...local.filter(a=>!candidateIds.has(a.id))];
+ if(saving){
+ const source=sources.find(a=>a.assemblyId===target&&a.activityCode===activityCode);
+ if(!source)throw new HttpError(404,'Preventive activity not found at this assembly.');
+ const loc=await permitted(target,'MNT.admin');
+ return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
+ const p=root(ctx)+'/maintenance_pm_asset_preferences/'+createHash('sha256').update(source.id).digest('hex'),old=await getDoc(p),version=Number(old?.data.version)||0;
+ if(Number(b.version)!==version)throw new HttpError(409,'Schedule preference changed. Reload.');
+ if(typeof b.included!=='boolean')throw new HttpError(400,'Choose whether to include this activity.');
+ const unit=str(b.frequencyUnit),count=Number(b.frequency),discipline=str(b.disciplineCode);
+ if(unit)check(()=>validateFrequency(unit,count));
+ if(discipline&&!(await references('disciplines')).some(d=>d.code===discipline))throw new HttpError(400,'Select an active discipline.');
+ await pmAuthorize(ctx,'schedule',loc.path,true);
+ const data={assemblyId:target,activityCode,included:b.included,frequencyUnit:unit,frequency:unit?count:null,disciplineCode:discipline,version:version+1,updatedAt:nowIso(),updatedBy:ctx.uid};
+ if(!await commitChecked([{path:p,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:p+'/versions/'+String(version+1),data:{before:old?.data||{},after:data},precondition:{exists:false}}]))throw new HttpError(409,'Schedule preference changed. Reload.');
+ await record(ctx,'asset_preference.save',source.id,'PM programme preference only; no operational schedule or work order was released.');
+ return {ok:true,version:version+1};
+ });
+ }
+ return {items:sources.map(a=>{const edit=edits.get(a.id),p=pref.get(a.id);return {...a,skills:a.skillCodes.map(code=>({code,label:skillNames.get(code)||code})),name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration,disciplineCode:str(p?.disciplineCode)||a.disciplineCode,frequencyOverride:str(p?.frequencyUnit)?{unit:str(p?.frequencyUnit),cycleLength:Number(p?.frequency)}:null,included:p?.included!==false,version:Number(p?.version)||0};}),canEdit:await pmEditable(ctx,'schedule')};
  }
  const visible=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const keys=new Set(visible.flatMap(d=>scopesFor(asSchedule(d)).map(scopeKey)));
