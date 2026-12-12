@@ -3,7 +3,7 @@ import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';
 import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {TASK_QUESTIONS,TASK_DECISION_REVISION,taskDecisionPath} from './safTaskDecision';
-export const ASSET_PM_SCHEMA_VERSION='2026.12.12.2';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.12.3';
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
@@ -139,8 +139,10 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  // Do not infer permission to run or to enter a danger zone. Non-running is a conservative proposal, not isolation.
  const machineState=['run','non_run'].includes(sourceState)?sourceState:/^(running|run)$/i.test(sourceState)?'run':/^(stopped|non.running|shutdown|full loto)$/i.test(sourceState)?'non_run':pmActivityMode?'non_run':'';
  const energy=assetEnergyDefaults(assembly);
+ const taskEnergy=assetEnergyDefaults({name:label(a),description:[str(a.description),...arr(a.tasks).map(t=>[label(t),str(t.instructions),str(t.description)].join(' '))].join(' ')});
+ const energySourceCodes=unique([...energy.energySourceCodes,...taskEnergy.energySourceCodes]);
  const discipline=str(a.primaryDisciplineCode)||str(a.disciplineCode)||matches[0]?.discipline||'DIS-066';
- const tasks=arr(a.tasks).map(t=>({...t,decisionTree:alignedTaskDecision(t)}));
+ const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);return {...t,requiredSkills:unique([...taskSkills.codes,...inferred.codes]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision(t)};});
  const raw=sourceDecisionAnswers(a);
  // Only use a shared answer if every task explicitly has that same answer. No guessed safe branch.
  const consensus=Object.fromEntries(TASK_QUESTIONS.flatMap(([key])=>{const values=tasks.map(t=>sourceDecisionAnswers(t)[key]);return values.length&&values[0]&&values.every(v=>v===values[0])?[[key,values[0]]]:[];}));
@@ -150,7 +152,7 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const relevant=riskProfiles.filter(r=>refs.has(str(r.code)));
  const mapped=relevant.map(r=>{const initial=isObj(r.initialRisk)?r.initialRisk:{};return riskBandCode(str(initial.band)||str(initial.riskLevel)||str(initial.level)||str(initial.category));}).filter(Boolean);
  const riskLevelCode=str(a.riskLevelCode)||mapped.sort()[0]||'RIS-006';
- return {...a,tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes:energy.energySourceCodes,decisionTree:{revision:1,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
+ return {...a,tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes,decisionTree:{revision:TASK_DECISION_REVISION,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
 }
 export function canonicalRiskReferences(hazard:Obj,risk:Obj){
  const h=resolveMasterCodes([str(hazard.hazardCode),str(hazard.code),str(hazard.profileCode),label(hazard),...codes(hazard.hazardCodes)],master('hazards'));
@@ -223,4 +225,11 @@ export function reconcileLiveSkills(requested:string[],live:Obj[]){
   if(staged.length&&new Set(staged.map(s=>str(s.category)+'|'+str(s.subcategory))).size===1)out.push(...staged.map(s=>str(s.code)));else unmapped.push(key);
  }
  return {codes:unique(out),unmapped};
+}
+
+/** Same controlled field envelope for all maintenance strategies. Recurrence is PM-specific. */
+export function enrichAssetActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
+ const enriched=enrichPmActivity(a,assembly,riskProfiles);
+ const preventive=str(a.maintenanceCategoryCode)==='MT02';
+ return {...enriched,frequency:preventive?enriched.frequency:null,frequencyApplicability:preventive?'scheduled':'not_applicable',reviewStatus:'catalogue_candidate',executionAuthorized:false};
 }

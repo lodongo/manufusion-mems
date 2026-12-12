@@ -1,3 +1,4 @@
+import {syncAllAssetMetadata,assetMetadataSyncHealth} from '../assetCatalogueV3';
 import {syncControlledSafetyMetadata} from '../moduleDefaults';
 /** Independent Cloud Run / local HTTP entrypoint for MEMS. */
 import {ensureToolCatalogue} from '../maintenanceToolCatalogue';
@@ -34,7 +35,8 @@ const server = createServer(async (req, res) => {
         // Cloud Run reserves some paths ending in z. Use /health for external verification.
         if (path === '/health' || path === '/healthz') {
             const draft=url.searchParams.get('maintenanceDraft')==='1'&&process.env.MEMS_ENVIRONMENT==='development'?await classificationHealth():undefined;
-            return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local', ...(draft?{maintenanceDraft:draft}:{}) });
+            const masterSync=url.searchParams.get('masterSync')==='1'&&process.env.MEMS_ENVIRONMENT==='development'&&process.env.MEMS_FIREBASE_PROJECT_ID&&process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'?{asset:await assetMetadataSyncHealth(true),safety:await syncControlledSafetyMetadata(false).then(s=>({verified:s.changed===0&&s.changes.length>0,lists:s.changes.length,changed:s.changed}))}:undefined;
+            return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local', ...(draft?{maintenanceDraft:draft}:{}),...(masterSync?{masterSync}:{}) });
         }
         if (path.startsWith('/api/')) {
             if (!process.env.MEMS_FIREBASE_PROJECT_ID || !process.env.MEMS_STORAGE_BUCKET) {
@@ -106,7 +108,7 @@ async function start(){
  server.listen(port, '0.0.0.0', () => {
   console.log('Independent MEMS HTTP service listening on :' + port);
   if(process.env.MEMS_ENVIRONMENT==='development' && process.env.MEMS_FIREBASE_PROJECT_ID && process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026') {
-   void syncControlledSafetyMetadata(true).then(s=>console.log('GitHub Safety and PM metadata synchronized: '+s.changed+' changed lists')).catch(e=>console.error('Safety master synchronization failed; retry from MEMS Admin.',e));
+   void syncControlledSafetyMetadata(true).then(async s=>{console.log('GitHub Safety and PM metadata synchronized: '+s.changed+' changed lists');await syncAllAssetMetadata();console.log('Asset master synchronization finished; see revision verification report.');}).catch(e=>console.error('Controlled metadata synchronization failed; retry from MEMS Admin.',e));
    void ensureHaccpMaster().then(s=>console.log('HACCP master database verified: '+s.loaded+', '+s.version)).catch(e=>console.error('HACCP master publication failed; retry from Quality metadata.',e));
    void ensureSupplierRelationshipTemplate().then(s=>console.log('SRM template database verified: '+s.questionCount+' questions, '+s.version)).catch(e=>console.error('SRM template publication failed; retry from MEMS Admin.',e));
   }
