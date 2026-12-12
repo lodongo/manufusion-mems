@@ -45,3 +45,15 @@ test('authored scope does not reinterpret intrusive, live or mixed work as safe 
  const conflict=alignedTaskDecision({name:'Operator basic condition check',instructions:'Remove guard and inspect internally',screeningAssemblyContext:'Drive'});
  assert.notEqual(conflict.draftReview.proposedClassCode,'AC01');
 });
+
+test('chronological preparation, isolation, restoration and controlled test are distinct methods',()=>{
+ const prepare=alignedTaskDecision({name:'Confirm belts and pulleys identity, scope, approved OEM/site instructions and acceptance limits',screeningComponentFocus:'belt tension and alignment'});
+ assert.equal(prepare.draftReview.proposedClassCode,'AC01');
+ const isolation=alignedTaskDecision({name:'Establish and verify the approved energy isolation and access boundary before intervention',screeningComponentFocus:'belt drive'});
+ assert.equal(isolation.draftReview.proposedClassCode,'AC03');
+ const restore=alignedTaskDecision({name:'Account for tools, parts and debris; restore guarding and the approved operating configuration',screeningComponentFocus:'belt drive'});
+ assert.equal(restore.draftReview.proposedClassCode,'AC03');
+ const test=alignedTaskDecision({name:'Functional test',instructions:'Use approved guarded test station'});
+ assert.equal(test.draftReview.proposedClassCode,'AC20');
+ for(const row of [prepare,isolation,restore,test])assert.equal(row.executionAuthorized,false);
+});
