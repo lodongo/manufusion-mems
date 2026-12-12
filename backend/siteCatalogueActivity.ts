@@ -21,6 +21,9 @@ async function riskReferences(){
  return {hazards:compact(array(h.hazards)),injuries:compact(lists[0]),mitigations:compact([...lists[1],...lists[2]])};
 }
 const validId=/^[A-Za-z0-9_-]{1,120}$/;
+// Catalogue/assembly identities use the same bounded path-safe alphabet as PM configuration.
+// Do not rewrite dots: the exact source key is required for both lookup and site overrides.
+export const validCatalogueActivityIdentity=(v:string)=>/^[A-Za-z0-9_.-]{1,128}$/.test(v)&&v!=='.'&&v!=='..';
 const path=(org:string,assembly:string,activity:string)=>'organizations/'+org+'/site_catalogue_activities/'+assembly+'~'+activity;
 function ratings(v:unknown,matrix:RiskMatrix|null){
  if(!isObj(v)||!matrix)return null;
@@ -62,14 +65,14 @@ async function localActivity(ctx:OrgContext,assemblyId:string,activityCode:strin
  return {activity,riskRows};
 }
 export async function readSiteCatalogueActivity(ctx:OrgContext,assemblyId:string,reference:Obj|null,activityCode:string){
- if(!validId.test(assemblyId)||!validId.test(activityCode))throw new HttpError(400,'Invalid activity identity.');
+ if(!validCatalogueActivityIdentity(assemblyId)||!validCatalogueActivityIdentity(activityCode))throw new HttpError(400,'Invalid activity identity.');
  const [d,local,old,matrixDoc,canTasks,canRisk,referenceOptions,disciplineDoc,skillDoc]=await Promise.all([reference?readCandidateActivityDetail(reference,activityCode):null,reference?null:localActivity(ctx,assemblyId,activityCode),getDoc(path(ctx.orgId,assemblyId,activityCode)),getDoc('organizations/'+ctx.orgId+'/saf/risk_matrix'),allowedAt(ctx,PERMS.activitiesEdit,assemblyId,'write'),allowedAt(ctx,PERMS.riskAssess,assemblyId,'write'),riskReferences(),getDoc('module_workspaces/MNT/metadata/disciplines'),getDoc('module_workspaces/HRM/metadata/skillsMaster')]);
  const matrix=(matrixDoc?.data.configuration??null) as unknown as RiskMatrix|null;
  const a=d?.activity??local?.activity??{};
  const disciplineOptions=array(disciplineDoc?.data.items).filter(x=>x.active!==false&&x.selectable!==false&&x.code!=='DIS-066').map(x=>({code:str(x.code),label:label(x)}));
  const liveSkills=array(skillDoc?.data.items).filter(x=>x.active!==false&&x.selectable!==false);
  const skillOptions=liveSkills.map(x=>({code:str(x.code),label:label(x),category:str(x.category),subcategory:str(x.subcategory)}));
- const sourceTasks=d?array(a.tasks).map((t,ti)=>({id:'T'+(ti+1),name:label(t)||'Task '+(ti+1),sequence:ti+1,duration:Number(t.estimatedDurationMinutes)||0,instructions:str(t.instructions)||str(t.description)||str(t.method),disciplineRequirements:normalizeDisciplineRequirements(t.disciplineRequirements),requiredSkills:codes(t.requiredSkills),decisionTree:alignedTaskDecision(t),executionAuthorized:false,
+ const sourceTasks=d?array(a.tasks).map((t,ti)=>({id:'T'+(ti+1),name:label(t)||str(t.action)||str(t.taskName)||'Task '+(ti+1),sequence:ti+1,duration:Number(t.estimatedDurationMinutes)||0,instructions:str(t.instructions)||str(t.description)||str(t.method)||str(t.taskDescription)||str(t.action)||str(t.procedure),disciplineRequirements:normalizeDisciplineRequirements(t.disciplineRequirements),requiredSkills:codes(t.requiredSkills),decisionTree:alignedTaskDecision(t),executionAuthorized:false,
  risks:codes(t.riskProfileRefs).map((id,ri)=>{
  const r=d.risks.find(x=>x.code===id)||{},h=d.hazards.find(x=>x.profileCode===r.hazardProfileRef)||{};
  const initial=isObj(r.initialRisk)?r.initialRisk:{},residual=isObj(r.residualRiskIfControlsVerified)?r.residualRiskIfControlsVerified:{};
