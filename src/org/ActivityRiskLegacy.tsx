@@ -1,3 +1,4 @@
+import CandidateActivityList,{type CandidateActivity,type CandidateDetail} from './CandidateActivityList';
 import { useState, type UIEvent } from 'react';
 import { AlertTriangle, ChevronDown, ChevronUp, ClipboardList, Eraser, Plus, RotateCcw, Save, ShieldCheck, Trash2, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -394,6 +395,8 @@ export default function ActivityRiskLegacy({
     hierarchy?: { level: string; code: string; name: string }[];
 }) {
     const { data, setData, error, loading, reload } = useLoad(() => callBackend<Response>('/api/org/activity-risk/legacy-read', { workCenterId }), [workCenterId]);
+    const inherited=useLoad(()=>callBackend<{candidates:CandidateActivity[]}>('/api/org/activity-risk/legacy-read',{workCenterId,catalogueOnly:true}),[workCenterId]);
+    const [listView,setListView]=useState<'catalogue'|'site'>('catalogue');
     const [view, setView] = useState<View>('activities');
     const [row, setRow] = useState<Entry | null>(null);
     const [opened, setOpened] = useState('');
@@ -495,7 +498,7 @@ export default function ActivityRiskLegacy({
             <Screen
                 title={title}
                 eyebrow={eyebrow}
-                subtitle={`${data.items.length} activities${matrix ? ` · risk matrix v${matrix.version}` : ' · risk matrix not configured'}`}
+                subtitle={`${data.items.length+(inherited.data?.candidates.length||0)} activities${matrix ? ` · risk matrix v${matrix.version}` : ' · risk matrix not configured'}`}
                 onBack={onBack}
                 actions={
                     onReview ? (
@@ -511,7 +514,7 @@ export default function ActivityRiskLegacy({
                         value={view}
                         onChange={setView}
                         options={[
-                            { value: 'activities', label: 'Activities', count: data.items.length },
+                            { value: 'activities', label: 'Activities', count: data.items.length+(inherited.data?.candidates.length||0) },
                             { value: 'review', label: 'Hazard review' },
                         ]}
                     />
@@ -520,7 +523,11 @@ export default function ActivityRiskLegacy({
                 {notice && <Alert tone='success'>{notice}</Alert>}
                 {error && <Alert tone='error'>{error}</Alert>}
                 {!matrix && <Alert tone='warn'>The SAF risk matrix is not configured yet: hazards, impacts and mitigations can be recorded, but impacts cannot be scored.</Alert>}
-                {view === 'activities' ? (
+                {view==='activities'&&inherited.loading&&<p className='text-xs text-soft'>Loading inherited activity assessments…</p>}
+                {view==='activities'&&inherited.error&&<><Alert tone='error'>{inherited.error}</Alert><Button variant='secondary' onClick={inherited.reload}>Retry inherited assessments</Button></>}
+                {view==='activities'&&!!inherited.data?.candidates.length&&<div className='flex flex-wrap gap-2'><Button variant='secondary' onClick={()=>setListView('catalogue')}>Inherited ({inherited.data.candidates.length})</Button><Button variant='secondary' onClick={()=>setListView('site')}>Site assessments ({data.items.length})</Button></div>}
+                {view==='activities'&&listView==='catalogue'&&!!inherited.data?.candidates.length&&<CandidateActivityList riskMode items={inherited.data.candidates} load={a=>callBackend<CandidateDetail>('/api/org/activity-risk/legacy-read',{workCenterId,catalogueOnly:true,candidateAssemblyId:a.assemblyId,candidateActivityCode:a.activityCode})}/>}
+                {view === 'activities' ? ((listView==='site'||!inherited.data?.candidates.length)&&
                     <RichTable
                         id='saf.activity.sources'
                         title='Assembly activities'
