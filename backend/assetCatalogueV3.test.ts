@@ -27,7 +27,7 @@ import {alignedTaskDecision} from './assetPmMasterDefaults';
 test('acceptance counts only complete proposed SAF paths with actual terminal decisions',()=>{
  const good={decisionTree:alignedTaskDecision({name:'Review maintenance records'})};
  assert.equal(taskProposalComplete(good),true);
- assert.equal(taskProposalComplete({decisionTree:alignedTaskDecision({name:'Unspecified task'})}),false);
+ assert.equal(taskProposalComplete({decisionTree:alignedTaskDecision({name:'Unspecified task'})}),true);
  const altered=structuredClone(good);altered.decisionTree.draftReview.questions[0].basis='';
  assert.equal(taskProposalComplete(altered),false);
 });

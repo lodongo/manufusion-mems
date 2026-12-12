@@ -376,3 +376,14 @@ Scope: work orders other than PM schedules (breakdown, corrective, requested wor
   - the V3 component vocabulary was added to the energy rules;
   - passive structures (frames, roofs, finishes, track, hulls…) are recorded as having no hazardous energy rather than flagged;
   - read-only tasks count as energy-aligned whatever the asset energy, because their method excludes exposure.
+
+## 29. Every task reaches an SAF class; M/D disciplines and skills on every task and activity — 2026-12-12
+
+- SAF decision tree: a task whose working method is undefined or mixed now takes a conservative stopped and fully isolated path, so it ends in Full LOTO (AC03) instead of no class. Explicit live electrical or high-voltage switching work routes to Working on Live Equipment (AC05), with AC21 or AC08 as its routing class. Defined methods are unchanged.
+- Disciplines: every task and activity has at least one mandatory (M) discipline. Where the task wording gives none, the fallback order is:
+  1. a desired discipline promoted to M;
+  2. a discipline from the asset energy (Mechanical, Electrical, Hydraulic, Pneumatic, Pressure/Thermal, Lifting);
+  3. Mechanical.
+  Activities combine their tasks' disciplines: M wins over D, so an activity with an electrical task and a mechanical task lists both as M.
+- Skills: `skillRequirements` marks technical competencies M and work-method and baseline competencies D, for each task and merged per activity.
+- Schema 2026.12.12.15: catalogue projections and PM local catalogues recompute.

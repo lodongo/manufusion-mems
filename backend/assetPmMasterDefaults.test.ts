@@ -187,8 +187,10 @@ test('task method proposals distinguish CIP guarded observation from isolated ac
  const short=alignedTaskDecision({name:'Routine short intervention',answers:{routine:'yes',stop:'yes',body:'yes',door:'no',moving:'no',otherExposure:'no',inching:'no',minorProtected:'yes'}});
  assert.equal(short.draftReview.proposedClassCode,'AC02');
  assert.equal(short.executionAuthorized,false);
+ // An undefined working method still reaches an SAF class: the conservative Full LOTO default, never a short intervention.
  const unspecified=alignedTaskDecision({name:'Routine short intervention'});
- assert.equal(unspecified.draftReview.proposedClassCode,'');
+ assert.equal(unspecified.draftReview.proposedClassCode,'AC03');
+ assert.equal(unspecified.draftReview.methodBasis,'conservative_default');
 });
 test('activity summary cannot collapse conflicting task controls into one decision',()=>{
  const a=enrichPmActivity({name:'CIP spray system inspection',tasks:[{name:'Review CIP cycle records'},{name:'Inspect spray nozzles',instructions:'Remove guard. Assess chemical splash.'}]});
@@ -275,7 +277,9 @@ test('proposed task paths distinguish read-only observations, intrusive work and
  }
  for(const task of [{name:'Unspecified task'},{name:'Live electrical work'},{name:'Replace bearing and run the machine for functional test'}]){
   const d=draftDecisionReview(task);
-  assert.equal(d.proposedClassCode,'');
+  // Every task reaches an SAF class; undefined methods take the conservative path, explicit live work routes to live-equipment control.
+  assert.equal(d.proposedClassCode,task.name==='Live electrical work'?'AC05':'AC03');
+  assert.equal(d.methodBasis,'conservative_default');
   assert.equal(d.executionAuthorized,false);
  }
 });
