@@ -250,14 +250,15 @@ export const safEquipmentRoutes={
   return {ok:true,version:version+1};
  })],
  'POST /api/org/saf/equipment-tasks/catalogue':[orgRoute('org.saf.equipment_tasks.catalogue','SAF.view',async ctx=>{
-  const {id}=await equipment(ctx);const siteId=await catalogueSiteForEquipment(ctx,id);return ctx.body.taskCode?genericTaskForSite(ctx,siteId,str(ctx.body.releaseId),str(ctx.body.taskCode)):resolveGenericTaskScope(ctx,siteId);
+  const {id}=await equipment(ctx);const siteId=await catalogueSiteForEquipment(ctx,id);if(ctx.body.taskCode){const t=await genericTaskForSite(ctx,siteId,str(ctx.body.releaseId),str(ctx.body.taskCode));if(ctx.body.releaseId==='asset-pm-v1'&&t.equipmentId!==id)throw new HttpError(403,'Asset PM task is outside this equipment.');return t;}return resolveGenericTaskScope(ctx,siteId);
  })],
  'POST /api/org/saf/equipment-tasks/adopt':[orgRoute('org.saf.equipment_tasks.adopt','SAF.risk.assess',async ctx=>{
   const {id}=await equipment(ctx,true);if(!await equipmentTaskCreationAllowed(ctx,id))throw new HttpError(403,'Equipment task adoption requires Organization Design or authorized work-order assessment rights.');
   const siteId=await catalogueSiteForEquipment(ctx,id),releaseId=str(ctx.body.releaseId),codes=ctx.body.taskCodes===undefined?[str(ctx.body.taskCode)]:stringList(ctx.body.taskCodes);
   if(!codes.length||codes.length>100)throw new HttpError(400,'Choose between 1 and 100 tasks per adoption batch.');
   const scope=await resolveGenericTaskScope(ctx,siteId);
-  if(scope.releaseId!==releaseId||codes.some(code=>!scope.items.some(t=>t.code===code)))throw new HttpError(403,'All tasks must belong to the adopted organization/site catalogue.');
+  if(releaseId!=='asset-pm-v1'&&(scope.releaseId!==releaseId||codes.some(code=>!scope.items.some(t=>t.code===code))))throw new HttpError(403,'All tasks must belong to the adopted organization/site catalogue.');
+  if(releaseId==='asset-pm-v1'){for(const code of codes){const t=await genericTaskForSite(ctx,siteId,releaseId,code);if(t.equipmentId!==id)throw new HttpError(403,'Asset PM task is outside this equipment.');}}
   const col=taskCollection(ctx,id),results:{code:string;taskId:string}[]=[];
   for(const code of codes){
    const mapping=root(ctx)+'/equipment_task_register/'+id+'/catalogue_links/'+code;
