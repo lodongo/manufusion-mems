@@ -130,7 +130,8 @@ function skillsForDisciplines(rows:DisciplineRequirement[]){return resolveMaster
 // Match specific technical topics from the HR master. Do not assign unrelated generic competencies.
 const skillTopics:[RegExp,string[],string][]=[
  [/\b(bearings?|bearing housing|bearing unit)\b/,['Bearings','Precision fitting'],'DIS-002'],
- [/\b(mountings?|fasteners?|bolts?|brackets?|geometry|alignment|clearance|shim|coupling)\b/,['Precision fitting','Shaft alignment'],'DIS-002'],
+ [/\b(mountings?|fasteners?|bolts?|brackets?|geometry|alignment|clearance|shim|coupling)\b/,['Precision fitting'],'DIS-002'],
+ [/\b(shaft alignment|coupling alignment|shaft geometry)\b/,['Shaft alignment'],'DIS-002'],
  [/\b(gearbox|gear drive|gears)\b/,['Gearboxes'],'DIS-002'],
  [/\b(pump|impeller|pumping)\b/,['Pumps'],'DIS-002'],
  [/\b(seals?|gaskets?)\b/,['Mechanical seals'],'DIS-002'],
@@ -272,7 +273,7 @@ export function draftDecisionReview(row:Obj){
  }
  const draft=taskDecisionPath(answers);
  const completeSource=taskDecisionPath(source);const proposedClassCode=completeSource.decision.code|| (draft.decision.code==='AC03'?'AC03':'');
- return {proposedAnswers:answers,proposedClassCode,proposedConclusion:proposedClassCode?(completeSource.decision.code?completeSource.decision.reason:draft.decision.reason):'Hold for equipment-specific safety review. Do not authorize execution or assume an isolation exception.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:intrusive&&!exceptionEvidence?'Conservative stopped, fully isolated intervention scenario; confirm every applicable assumption against the actual task and equipment.':'Task evidence only; confirm unresolved answers and any necessary motion or exception with Safety.',questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:answers[key]||null,status:source[key]?'source':suggestions[key]?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:source[key]?'Source answer':suggestions[key]?.basis|| (answers[key]?'Conservative hypothetical isolation scenario, not verified on equipment':'Site/task evidence required')})),reviewRequired:true,executionAuthorized:false};
+ return {proposedAnswers:answers,proposedClassCode,proposedConclusion:proposedClassCode?(completeSource.decision.code?completeSource.decision.reason:draft.decision.reason):'Hold for equipment-specific safety review. Do not authorize execution or assume an isolation exception.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:intrusive&&!exceptionEvidence?'Conservative stopped, fully isolated intervention scenario; confirm every applicable assumption against the actual task and equipment.':'Task evidence only; confirm unresolved answers and any necessary motion or exception with Safety.',questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:draft.decision.code&&!draft.path.some(([k])=>k===key)?null:answers[key]||null,status:draft.decision.code&&!draft.path.some(([k])=>k===key)?'not_applicable_to_branch':source[key]?'source':suggestions[key]?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:draft.decision.code&&!draft.path.some(([k])=>k===key)?'Question is not reached by the exact SAF decision path.':source[key]?'Source answer':suggestions[key]?.basis|| (answers[key]?'Conservative hypothetical isolation scenario, not verified on equipment':'Site/task evidence required')})),reviewRequired:true,executionAuthorized:false};
 }
 export function alignedTaskDecision(row:Obj){
  const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source),suggestions=taskScreeningSuggestions(row),draftReview=draftDecisionReview(row);
