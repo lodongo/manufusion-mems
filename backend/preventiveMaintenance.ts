@@ -428,21 +428,51 @@ export const preventiveMaintenanceRoutes={
  const indexedPath=(id:string)=>{const out:string[]=[];let current=id;for(let i=0;i<14&&current&&current!=='root';i++){const n=nodeIndex.get(current);if(!n)break;out.unshift(n.id);current=str(n.data.parentId);}return out;};
  const list=[];for(const n of nodes.filter(x=>x.data.status!=='inactive'&&['work_center','assembly','subassembly','sub_assembly'].includes(str(x.data.level)))){const path=indexedPath(n.id);if(canAt(ctx,'MNT.view',path,s))list.push({id:n.id,label:path.map(p=>{const v=nodeIndex.get(p);return str(v?.data.name)||str(v?.data.code)||p;}).join(' / '),hierarchy:path.map(p=>{const v=nodeIndex.get(p);return {id:p,label:str(v?.data.name)||str(v?.data.code)||p,code:str(v?.data.code),level:str(v?.data.level)};})});}
 
- if(b.action==='asset_default_disable'){
-  const target=str(b.assemblyId),code=str(b.activityCode);if(!idOk(target)||!idOk(code))throw new HttpError(400,'Choose a valid localized activity.');
-  const loc=await permitted(target,'MNT.admin');await pmAuthorize(ctx,'schedule',loc.path,true);await pmAuthorize(ctx,'lifecycle',loc.path,true);
+
+ // Bounded bulk intent/disable writes. Incomplete local definitions may be selected for
+ // enablement, but remain non-callable until the ordinary validated activation is saved.
+ if(b.action==='asset_default_bulk'||b.action==='asset_default_disable'){
+  const operation=b.action==='asset_default_disable'?'disable':str(b.operation);
+  const requested=b.action==='asset_default_disable'?[b]:(Array.isArray(b.items)?b.items.filter(isObj):[]);
+  if(!['request_enable','disable'].includes(operation)||!requested.length||requested.length>30)throw new HttpError(400,'Choose up to 30 localized schedules and a valid action.');
+  const keys=requested.map(x=>str(x.assemblyId)+'|'+str(x.activityCode));if(new Set(keys).size!==keys.length)throw new HttpError(400,'Duplicate schedule selection.');
   return withLock(ctx.orgId,'maintenance_pm_lifecycle',async()=>{
-   const id=target+'|'+code,p=root(ctx)+'/maintenance_pm_asset_preferences/'+createHash('sha256').update(id).digest('hex'),old=await getDoc(p),version=Number(old?.data.version)||0;
-   if(Number(b.version)!==version)throw new HttpError(409,'Schedule preference changed. Reload.');
-   const sid=createHash('sha256').update('asset-pm:'+id).digest('hex').slice(0,32),existing=await getDoc(schedules(ctx)+'/'+sid);
-   if(!existing||existing.data.catalogueBacked!==true||str(existing.data.nodeId)!==target||str((isObj(existing.data.assetActivityReference)?existing.data.assetActivityReference:{}).activityCode)!==code)throw new HttpError(409,'No matching catalogue schedule to disable.');
-   const cfg=await config(ctx),selected:Scope={nodeId:target,discipline:str(existing.data.discipline),activity:str(existing.data.activity),taskId:sid},pp=policyCol(ctx)+'/'+policyId(selected),policy=await getDoc(pp),prior=policy?asPolicy(policy):{...selected,version:0};
-   const next=transition(prior,'deactivate',nowIso(),cfg.today,'Filtered site disable; existing work retained.');
-   const data={...old?.data,assemblyId:target,activityCode:code,included:false,version:version+1,updatedAt:nowIso(),updatedBy:ctx.uid};
-   const writes:Parameters<typeof commitChecked>[0]=[{path:p,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:p+'/versions/'+String(version+1),data:{before:old?.data||{},after:data},precondition:{exists:false}}];
-   if(prior.state!==next.state)writes.push({path:pp,data:next,precondition:policy?{updateTime:policy.updateTime}:{exists:false}},{path:pp+'/versions/'+String(next.version),data:{before:prior,after:next,operation:'deactivate',at:nowIso(),by:ctx.uid},precondition:{exists:false}});
-   if(!await commitChecked(writes))throw new HttpError(409,'Schedule changed. Reload.');
-   await record(ctx,'asset_preference.disable',id,'Filtered site disable; existing work retained.');return {ok:true,version:version+1};
+   const cfg=await config(ctx),writes:Parameters<typeof commitChecked>[0]=[],results:{id:string;ok:boolean;reason?:string;pending?:boolean}[]=[];
+   const locations=new Map<string,Awaited<ReturnType<typeof permitted>>>();
+   const sourceSets=new Map<string,Set<string>>();
+   for(const target of new Set(requested.map(x=>str(x.assemblyId)))){
+    try{
+     const loc=await permitted(target,'MNT.admin');await pmAuthorize(ctx,'schedule',loc.path,true);await pmAuthorize(ctx,'lifecycle',loc.path,true);locations.set(target,loc);
+     const [snapshot,local]=await Promise.all([getDoc(root(ctx)+'/maintenance_pm_local_catalogues/'+createHash('sha256').update(target).digest('hex')),getDoc(root(ctx)+'/assembly_activities/'+target)]);
+     const source=Array.isArray(snapshot?.data.items)?snapshot.data.items.filter(isObj):[];
+     const localItems=Array.isArray(local?.data.items)?local.data.items.filter(isObj).filter(a=>a.type==='PM'):[];
+     sourceSets.set(target,new Set([...source.map(a=>str(a.activityCode)),...localItems.map(a=>str(a.id))]));
+    }catch{/* Each denied target is reported without writing it. */}
+   }
+   for(const item of requested){
+    const target=str(item.assemblyId),code=str(item.activityCode),id=target+'|'+code;
+    try{
+     if(!idOk(target)||!idOk(code)||!locations.has(target))throw new HttpError(403,'No maintenance administration authority for this asset.');
+     const p=root(ctx)+'/maintenance_pm_asset_preferences/'+createHash('sha256').update(id).digest('hex'),sid=createHash('sha256').update('asset-pm:'+id).digest('hex').slice(0,32);
+     const [old,existing]=await Promise.all([getDoc(p),getDoc(schedules(ctx)+'/'+sid)]),version=Number(old?.data.version)||0;
+     if(Number(item.version)!==version)throw new HttpError(409,'Schedule preference changed. Reload.');
+     const actual=existing&&existing.data.catalogueBacked===true&&str(existing.data.nodeId)===target&&str((isObj(existing.data.assetActivityReference)?existing.data.assetActivityReference:{}).activityCode)===code?existing:null;
+     if(!sourceSets.get(target)?.has(code)&&!actual)throw new HttpError(404,'Localized activity is not available.');
+     if(operation==='request_enable'&&old?.data.included===true)throw new HttpError(409,'Existing enabled schedule must be managed through its lifecycle.');
+     const rowWrites:Parameters<typeof commitChecked>[0]=[];
+     if(operation==='disable'&&actual){
+      const selected:Scope={nodeId:target,discipline:str(actual.data.discipline),activity:str(actual.data.activity),taskId:sid},pp=policyCol(ctx)+'/'+policyId(selected),policy=await getDoc(pp),prior=policy?asPolicy(policy):{...selected,version:0};
+      const next=transition(prior,'deactivate',nowIso(),cfg.today,'Filtered site disable; existing work retained.');
+      if(prior.state!==next.state)rowWrites.push({path:pp,data:next,precondition:policy?{updateTime:policy.updateTime}:{exists:false}},{path:pp+'/versions/'+String(next.version),data:{before:prior,after:next,operation:'deactivate',at:nowIso(),by:ctx.uid},precondition:{exists:false}});
+     }
+     const data={...old?.data,assemblyId:target,activityCode:code,included:false,requestedEnabled:operation==='request_enable',version:version+1,updatedAt:nowIso(),updatedBy:ctx.uid};
+     rowWrites.push({path:p,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:p+'/versions/'+String(version+1),data:{before:old?.data||{},after:data},precondition:{exists:false}});
+     writes.push(...rowWrites);results.push({id,ok:true,pending:operation==='request_enable'});
+    }catch(e){results.push({id,ok:false,reason:e instanceof Error?e.message:'Unable to change schedule.'});}
+   }
+   if(writes.length&&!await commitChecked(writes))throw new HttpError(409,'Some schedules changed. No bulk writes saved; reload and retry.');
+   if(writes.length)await record(ctx,'asset_preference.bulk_'+operation,keys.join(',').slice(0,150),'Filtered action: '+results.filter(r=>r.ok).length+' updated; existing work retained. Pending enablement creates no occurrence stream.');
+   return {ok:true,results};
   });
  }
  if(b.action==='asset_defaults'||b.action==='asset_default_save'){
@@ -473,7 +503,7 @@ export const preventiveMaintenanceRoutes={
   const old=snapshots.get(r.assemblyId),items=byAssembly.get(r.assemblyId)||[];
   const data={assemblyId:r.assemblyId,referenceKey:refKey(r.reference),sourceVersion:ASSET_PM_SCHEMA_VERSION,items,localizedAt:nowIso(),localizedBy:ctx.uid,executionAuthorized:false};
   if(Buffer.byteLength(JSON.stringify(data),'utf8')>650000)throw new HttpError(413,'Assembly PM catalogue is too large for local storage: '+r.assemblyName);
-  await writeDoc(snapshotPath(r.assemblyId),data,old?{updateTime:old.updateTime}:{exists:false});
+  if(!await writeDoc(snapshotPath(r.assemblyId),data,old?{updateTime:old.updateTime}:{exists:false})){const current=await getDoc(snapshotPath(r.assemblyId));if(!current||current.data.referenceKey!==refKey(r.reference)||!Array.isArray(current.data.items))throw new HttpError(409,'Local catalogue changed; reload the schedule list.');}
  }));
  const candidates:Candidate[]=[...refs.filter(r=>!missingIds.has(r.assemblyId)).flatMap(r=>(snapshots.get(r.assemblyId)?.data.items as Candidate[]||[])),...imported];
 
@@ -511,7 +541,7 @@ export const preventiveMaintenanceRoutes={
  if(selectedSkills.length>100||b.included&&selectedSkills.some(code=>!skillNames.has(code)))throw new HttpError(400,'Choose valid active HR skills.');
  const modeCode=str(b.activityModeCode)|| (str(b.pmActivityMode)==='execute'?'do':str(b.pmActivityMode));
  if(modeCode&&!['check','do','check_do'].includes(modeCode))throw new HttpError(400,'Invalid activity mode.');
- const data={pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,assemblyId:target,activityCode,included:b.included,skillCodes:selectedSkills,frequencyUnit:unit,frequency:unit?count:null,cycleLength:unit?count:null,activityModeCode:modeCode,disciplineRequirements,disciplineCode:discipline,riskLevelCode:str(b.riskLevelCode),machineState:str(b.machineState),pmActivityMode:str(b.pmActivityMode),anchor:str(b.anchor),endState:str(b.endState),shiftStarts:Array.isArray(b.shiftStarts)?b.shiftStarts.map(str):[],answers:taskDecisionPath((isObj(b.answers)?Object.fromEntries(Object.entries(b.answers).filter(([,v])=>v==='yes'||v==='no')):{}) as Record<string,string>).answers,version:version+1,updatedAt:nowIso(),updatedBy:ctx.uid};
+ const data={pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,assemblyId:target,activityCode,included:b.included,requestedEnabled:false,skillCodes:selectedSkills,frequencyUnit:unit,frequency:unit?count:null,cycleLength:unit?count:null,activityModeCode:modeCode,disciplineRequirements,disciplineCode:discipline,riskLevelCode:str(b.riskLevelCode),machineState:str(b.machineState),pmActivityMode:str(b.pmActivityMode),anchor:str(b.anchor),endState:str(b.endState),shiftStarts:Array.isArray(b.shiftStarts)?b.shiftStarts.map(str):[],answers:taskDecisionPath((isObj(b.answers)?Object.fromEntries(Object.entries(b.answers).filter(([,v])=>v==='yes'||v==='no')):{}) as Record<string,string>).answers,version:version+1,updatedAt:nowIso(),updatedBy:ctx.uid};
  const writes:Parameters<typeof commitChecked>[0]=[{path:p,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:p+'/versions/'+String(version+1),data:{before:old?.data||{},after:data},precondition:{exists:false}}];
  // A disabled catalogue row is adopted by reference; it has no occurrence stream until explicitly enabled.
  if(b.included===true||existing){
@@ -577,7 +607,7 @@ export const preventiveMaintenanceRoutes={
  });
  }
  const operationalById=new Map(operational.filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s)).map(d=>[d.id,d.data]));
- return {localizedAssemblies:refs.length,importedAssemblies:missing.length,items:sources.map(a=>{const edit=edits.get(a.id),p=pref.get(a.id),scheduleId=createHash('sha256').update('asset-pm:'+a.id).digest('hex').slice(0,32),stored=operationalById.get(scheduleId);const requested=Array.isArray(p?.skillCodes)&&p.skillCodes.length?p.skillCodes.map(str):a.skillCodes;const mapped=reconcileLiveSkills(requested,liveSkills);const inherited=reconcileLiveSkills(a.skillCodes,liveSkills);const skills=mapped.codes.length?mapped.codes:inherited.codes;return {...a,unmappedSkillReferences:mapped.unmapped,skills:skills.map(code=>({code,label:skillNames.get(code)||code,category:str(liveSkills.find(s=>s.code===code)?.category),subcategory:str(liveSkills.find(s=>s.code===code)?.subcategory)})),name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration,disciplineRequirements:resolveLegacyDisciplineRequirements(Array.isArray(p?.disciplineRequirements)&&p.disciplineRequirements.length?p.disciplineRequirements:('disciplineRequirements' in a?a.disciplineRequirements:undefined),str(p?.disciplineCode)||a.disciplineCode,'disciplineRequirements' in a?a.disciplineRequirements:[]),disciplineCode:primaryDiscipline(normalizeDisciplineRequirements(Array.isArray(p?.disciplineRequirements)&&p.disciplineRequirements.length?p.disciplineRequirements:'disciplineRequirements' in a?a.disciplineRequirements:[a.disciplineCode]),str(p?.disciplineCode)||a.disciplineCode),frequencyOverride:str(p?.frequencyUnit)?{unit:str(p?.frequencyUnit),cycleLength:Number(p?.frequency)}:null,included:p?.included===true&&!!stored,siteAnswersConfirmed:isObj(p?.answers)&&!!taskDecisionPath(p.answers as Record<string,string>).decision.code,scheduleId,stored:!!stored,settings:{riskLevelCode:str(p?.riskLevelCode)||('riskLevelCode' in a?str(a.riskLevelCode):''),activityModeCode:str(p?.activityModeCode)||('activityModeCode' in a?str(a.activityModeCode):''),machineState:str(p?.machineState)||('machineState' in a?str(a.machineState):''),pmActivityMode:str(p?.pmActivityMode)||('pmActivityMode' in a?str(a.pmActivityMode):''),anchor:str(p?.anchor),endState:str(p?.endState)||str(edit?.expectedEndState)||('expectedEndState' in a?str(a.expectedEndState):''),shiftStarts:Array.isArray(p?.shiftStarts)?p.shiftStarts:[],answers:isObj(p?.answers)&&Object.keys(p.answers).length?p.answers:'decisionTree' in a&&isObj(a.decisionTree)&&isObj(a.decisionTree.answers)?a.decisionTree.answers:{}},taskCode:str(stored?.taskCode),equipmentId:str(stored?.equipmentId),version:Number(p?.version)||0};}),skillOptions:liveSkills.map(s=>({code:str(s.code),label:str(s.label)||str(s.code),category:str(s.category),subcategory:str(s.subcategory)})),machineStates:(await getDoc('module_workspaces/SAF/metadata/pmMachineStates'))?.data.items||DEFAULT_MODULE_METADATA.SAF.find(x=>x.key==='pmMachineStates')?.items||[],activityModes:await references('pmActivityModes',true),frequencyUnits:await references('pmFrequencyUnits',true),canEdit:await pmEditable(ctx,'schedule')};
+ return {localizedAssemblies:refs.length,importedAssemblies:missing.length,items:sources.map(a=>{const edit=edits.get(a.id),p=pref.get(a.id),scheduleId=createHash('sha256').update('asset-pm:'+a.id).digest('hex').slice(0,32),stored=operationalById.get(scheduleId);const requested=Array.isArray(p?.skillCodes)&&p.skillCodes.length?p.skillCodes.map(str):a.skillCodes;const mapped=reconcileLiveSkills(requested,liveSkills);const inherited=reconcileLiveSkills(a.skillCodes,liveSkills);const skills=mapped.codes.length?mapped.codes:inherited.codes;return {...a,unmappedSkillReferences:mapped.unmapped,skills:skills.map(code=>({code,label:skillNames.get(code)||code,category:str(liveSkills.find(s=>s.code===code)?.category),subcategory:str(liveSkills.find(s=>s.code===code)?.subcategory)})),name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration,disciplineRequirements:resolveLegacyDisciplineRequirements(Array.isArray(p?.disciplineRequirements)&&p.disciplineRequirements.length?p.disciplineRequirements:('disciplineRequirements' in a?a.disciplineRequirements:undefined),str(p?.disciplineCode)||a.disciplineCode,'disciplineRequirements' in a?a.disciplineRequirements:[]),disciplineCode:primaryDiscipline(normalizeDisciplineRequirements(Array.isArray(p?.disciplineRequirements)&&p.disciplineRequirements.length?p.disciplineRequirements:'disciplineRequirements' in a?a.disciplineRequirements:[a.disciplineCode]),str(p?.disciplineCode)||a.disciplineCode),frequencyOverride:str(p?.frequencyUnit)?{unit:str(p?.frequencyUnit),cycleLength:Number(p?.frequency)}:null,included:p?.included===true&&!!stored,requestedEnabled:p?.requestedEnabled===true,siteAnswersConfirmed:isObj(p?.answers)&&!!taskDecisionPath(p.answers as Record<string,string>).decision.code,scheduleId,stored:!!stored,settings:{riskLevelCode:str(p?.riskLevelCode)||('riskLevelCode' in a?str(a.riskLevelCode):''),activityModeCode:str(p?.activityModeCode)||('activityModeCode' in a?str(a.activityModeCode):''),machineState:str(p?.machineState)||('machineState' in a?str(a.machineState):''),pmActivityMode:str(p?.pmActivityMode)||('pmActivityMode' in a?str(a.pmActivityMode):''),anchor:str(p?.anchor),endState:str(p?.endState)||str(edit?.expectedEndState)||('expectedEndState' in a?str(a.expectedEndState):''),shiftStarts:Array.isArray(p?.shiftStarts)?p.shiftStarts:[],answers:isObj(p?.answers)&&Object.keys(p.answers).length?p.answers:'decisionTree' in a&&isObj(a.decisionTree)&&isObj(a.decisionTree.answers)?a.decisionTree.answers:{}},taskCode:str(stored?.taskCode),equipmentId:str(stored?.equipmentId),version:Number(p?.version)||0};}),skillOptions:liveSkills.map(s=>({code:str(s.code),label:str(s.label)||str(s.code),category:str(s.category),subcategory:str(s.subcategory)})),machineStates:(await getDoc('module_workspaces/SAF/metadata/pmMachineStates'))?.data.items||DEFAULT_MODULE_METADATA.SAF.find(x=>x.key==='pmMachineStates')?.items||[],activityModes:await references('pmActivityModes',true),frequencyUnits:await references('pmFrequencyUnits',true),canEdit:await pmEditable(ctx,'schedule')};
  }
  const visible=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const keys=new Set(visible.flatMap(d=>scopesFor(asSchedule(d)).map(scopeKey)));
