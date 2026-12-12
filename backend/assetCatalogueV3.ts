@@ -237,6 +237,10 @@ const alignmentReferencePaths={
  skills:'HRM/metadata/skillsMaster',disciplines:'MNT/metadata/disciplines',riskLevels:'MNT/metadata/riskLevels',frequencyUnits:'MNT/metadata/pmFrequencyUnits',activityModes:'MNT/metadata/pmActivityModes',machineStates:'SAF/metadata/pmMachineStates',internalEnergy:'SAF/metadata/hazardousEnergy',externalEnergy:'AST/metadata/utilitySupplies',
  durationUnits:'MNT/metadata/maintenanceDurations',activityClasses:'SAF/metadata/activityClasses',decisionQuestions:'SAF/metadata/taskDecisionQuestions'
 } as const;
+// Linked SAF hazard references let each task's risk scenarios evidence the asset's hazardous energy.
+function withSafetyReferences(risks:Obj[],hazards:Map<string,Obj>):Obj[]{
+ return risks.map(r=>{const h=hazards.get(str(r.hazardProfileRef))||{};return {...r,safetyReferences:canonicalRiskReferences(h,r),hazardText:[str(h.name),str(h.label),str(h.title),str(h.description)].join(' ')};});
+}
 // GitHub-controlled lists added for activity determination; an unseeded database falls back to the bundled source.
 const bundledReference=(key:string):Obj[]=>{
  if(key==='durationUnits')return (DEFAULT_MODULE_METADATA.MNT.find(l=>l.key==='maintenanceDurations')?.items||[]) as unknown as Obj[];
@@ -326,7 +330,8 @@ export async function readAssetMaintenanceDefaults(classCode:string,version:stri
  if(risks.length!==refs.size)throw new HttpError(409,'Inherited task risk references are incomplete.');
  const hazardRefs=new Set(risks.map(r=>str(r.hazardProfileRef)));
  const hazards=await verifiedRows('hazardProfiles',r=>hazardRefs.has(str(r.profileCode)));
- return {...base,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,assembly,classification,activities:activities.map(a=>alignActivityReferences(enrichAssetActivity(a,assembly,risks),live)),risks:risks.map((r):Obj=>({...r,safetyReferences:canonicalRiskReferences(hazards.find(h=>h.profileCode===r.hazardProfileRef)||{},r)})),hazards};
+ const referencedRisks=withSafetyReferences(risks,new Map(hazards.map(h=>[str(h.profileCode),h])));
+ return {...base,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,assembly,classification,activities:activities.map(a=>alignActivityReferences(enrichAssetActivity(a,assembly,referencedRisks),live)),risks:referencedRisks.map(({hazardText:_h,...r}):Obj=>r),hazards};
 }
 
 
@@ -340,10 +345,11 @@ export async function readCandidateActivityIndex(refs:Array<{assemblyId:string;a
  const types=new Set(eligible.map(r=>str(r.reference.assemblyTypeCode)));
  const numbers=[...types].map(c=>Number(c.split('-').pop()));
  const indices=ACTIVITY_RANGES.flatMap(([lo,hi],i)=>numbers.some(n=>lo<=n&&n<=hi)?[i]:[]);
- const [sourceActivities,classification,assemblyTypes,riskProfiles,live]=await Promise.all([
+ const [sourceActivities,classification,assemblyTypes,rawRiskProfiles,live,hazardProfiles]=await Promise.all([
   verifiedRows('maintenanceActivities',r=>types.has(str(r.assemblyTypeCode)),indices.length?indices:undefined),
-  verifiedRows('maintenanceClassification',()=>true),verifiedRows('assemblyTypes',r=>types.has(str(r.code))),verifiedRows('riskScenarioProfiles',()=>true),liveAlignmentReferences()
+  verifiedRows('maintenanceClassification',()=>true),verifiedRows('assemblyTypes',r=>types.has(str(r.code))),verifiedRows('riskScenarioProfiles',()=>true),liveAlignmentReferences(),verifiedRows('hazardProfiles',()=>true)
  ]);
+ const riskProfiles=withSafetyReferences(rawRiskProfiles,new Map(hazardProfiles.map(h=>[str(h.profileCode),h])));
  const assemblyByCode=new Map(assemblyTypes.map(a=>[str(a.code),a]));
  const activities=[...sourceActivities.map(a=>enrichAssetActivity(a,assemblyByCode.get(str(a.assemblyTypeCode))||{},riskProfiles)),...assemblyTypes.flatMap(statutoryActivitiesForAssembly).filter(a=>!sourceActivities.some(x=>x.code===a.code))].map(a=>alignActivityReferences(a,live));
  const labels=new Map<string,string>();
@@ -381,7 +387,7 @@ const alignmentRevision=()=>ASSET_PM_SCHEMA_VERSION+'-'+(process.env.MEMS_DEPLOY
 const pmAlignmentPath=()=>BASE+'/pm_alignment_versions/'+alignmentRevision();
 let alignmentContext:Promise<{types:Map<string,Obj>;risks:Obj[];hazards:Map<string,Obj>;live:LiveReferences}>|undefined;
 function pmAlignmentContext(){
- if(!alignmentContext)alignmentContext=Promise.all([verifiedRows('assemblyTypes',()=>true),verifiedRows('riskScenarioProfiles',()=>true),verifiedRows('hazardProfiles',()=>true),liveAlignmentReferences()]).then(([types,risks,hazards,live])=>({types:new Map(types.map(t=>[str(t.code),t])),risks,hazards:new Map(hazards.map(h=>[str(h.profileCode),h])),live})).catch(e=>{alignmentContext=undefined;throw e;});
+ if(!alignmentContext)alignmentContext=Promise.all([verifiedRows('assemblyTypes',()=>true),verifiedRows('riskScenarioProfiles',()=>true),verifiedRows('hazardProfiles',()=>true),liveAlignmentReferences()]).then(([types,risks,hazards,live])=>{const byProfile=new Map(hazards.map(h=>[str(h.profileCode),h]));return {types:new Map(types.map(t=>[str(t.code),t])),risks:withSafetyReferences(risks,byProfile),hazards:byProfile,live};}).catch(e=>{alignmentContext=undefined;throw e;});
  return alignmentContext;
 }
 function verifiedProjection(data:Obj|undefined){

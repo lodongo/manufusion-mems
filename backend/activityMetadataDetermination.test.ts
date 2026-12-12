@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {MAINTENANCE_DURATION_UNITS,durationFromMinutes,durationText,minutesFromQuantity,unitMinutes,validDuration} from '../src/shared/maintenanceDuration';
 import {ENERGY_FAMILIES,energyFamilies,energyFamiliesOfCode,energyQuestionRequirements} from './energyFamilies';
-import {assetEnergyDefaults,alignedTaskDecision,determineDurations,enrichAssetActivity,statutoryActivitiesForAssembly} from './assetPmMasterDefaults';
+import {assetEnergyDefaults,alignedTaskDecision,determineDurations,enrichAssetActivity,enrichPmActivity,riskEnergyCodes,statutoryActivitiesForAssembly} from './assetPmMasterDefaults';
 import {V4_CANDIDATE_ACTIVITIES} from './assetCatalogueV4Candidates';
 import {alignActivityReferences,taskEnergyAligned,type LiveReferences} from './assetCatalogueV3';
 import {DEFAULT_MODULE_METADATA} from './moduleDefaults';
@@ -169,4 +169,20 @@ test('catalogue alignment verifies duration units, SAF classes and question word
  assert.ok((broken.metadataIssues as string[]).some(i=>i==='duration: unit or quantity not determined'));
  assert.ok((broken.metadataIssues as string[]).some(i=>/SAF activity class AC03 inactive or missing/.test(i)));
  assert.equal(isObj(broken.determination)&&broken.determination.complete,false);
+});
+
+test('linked SAF risk scenarios evidence the asset energy; passive structures need no isolation',()=>{
+ assert.deepEqual(riskEnergyCodes({exposureScenario:'Entanglement during unexpected start-up; electric shock from a damaged cable'}).sort(),['SAF_03_01_013','SAF_03_02_010']);
+ // SAF hazard master category (Mechanical) is used when the wording names no energy.
+ assert.deepEqual(riskEnergyCodes({exposureScenario:'Exposure during task',safetyReferences:{hazardCodes:['SAF_01_01_001']}}),['SAF_03_02_010']);
+ const evidenced=enrichPmActivity({name:'Service widget',tasks:[{name:'Replace worn component',riskProfileRefs:['R1']}]},{name:'Widget assembly'},[{code:'R1',exposureScenario:'Crushing by moving parts and hydraulic pressure release'}]);
+ assert.equal((evidenced.determination as Obj).energy&&((evidenced.determination as Obj).energy as Obj).basis,'risk_profile');
+ const task=(evidenced.tasks as Obj[])[0],answers=draft(task).proposedAnswers as Record<string,string>;
+ assert.equal(answers.moving,'yes');assert.equal(answers.otherExposure,'yes');assert.ok(taskEnergyAligned(task));
+ const roof=enrichPmActivity({name:'Roof inspection',tasks:[{name:'Visual inspection of roof panels from the walkway'},{name:'Replace damaged roof panel'}]},{name:'Roof structure'});
+ assert.equal(((roof.determination as Obj).energy as Obj).basis,'passive_structure');
+ assert.deepEqual(roof.determinationIssues,[]);
+ assert.ok((roof.tasks as Obj[]).every(taskEnergyAligned));
+ const unknown=enrichPmActivity({name:'Service',tasks:[{name:'Replace part'}]},{name:'Widget'});
+ assert.ok((unknown.determinationIssues as string[]).some(i=>i.startsWith('energy:')));
 });
