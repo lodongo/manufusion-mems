@@ -1,0 +1,182 @@
+import {isObj,str,type Obj} from './core';
+import {SAF_DEFAULT_LISTS} from './safDefaults';
+import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';
+import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
+import {TASK_QUESTIONS,taskDecisionPath} from './safTaskDecision';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.12.1';
+const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
+const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
+const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
+const master=(key:string)=>arr(SAF_DEFAULT_LISTS.find(x=>x.key===key)?.items);
+const label=(r:Obj)=>str(r.label)||str(r.name)||str(r.title);
+const skillMaster=arr([...HR_SKILL_DEFAULTS,...HR_SKILL_EXPANDED]);
+const norm=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+export function resolveMasterCodes(values:string[],items:Obj[]){
+ const out:string[]=[],unmapped:string[]=[];
+ for(const v of unique(values)){
+  const exact=items.filter(x=>x.active!==false&&str(x.code)===v);const matches=exact.length?exact:items.filter(x=>x.active!==false&&norm(label(x))===norm(v));
+  if(matches.length===1)out.push(str(matches[0].code));else unmapped.push(v);
+ }
+ return {codes:unique(out),unmapped};
+}
+type Rule={pattern:RegExp;discipline:string;skills:string[]};
+const rules:Rule[]=[
+ {pattern:/boiler|steam generator|burner|combustion|flue gas|economiser|economizer|steam trap/,discipline:'DIS-018',skills:['HR_SK_001_015','HR_SK_001_020','HR_SK_003_004']},
+ {pattern:/plc|hmi|scada|servo|encoder|automation|control logic|photoeye|proximity sensor/,discipline:'DIS-004',skills:['HR_SK_003_010','HR_SK_003_006','HR_SK_002_011']},
+ {pattern:/calibrat|transmitter|instrument|load cell|pressure gauge|flow meter/,discipline:'DIS-005',skills:['HR_SK_003_004','HR_SK_003_010','HR_SK_002_007']},
+ {pattern:/electrical|switchgear|transformer|motor winding|insulation resistance|earthing|busbar|contactor|battery|inverter|variable speed drive/,discipline:'DIS-003',skills:['HR_SK_002_007','HR_SK_002_011','HR_SK_001_015']},
+ {pattern:/hydraulic|accumulator/,discipline:'DIS-024',skills:['HR_SK_001_004','HR_SK_001_015']},
+ {pattern:/pneumatic|air cylinder|air valve|compressed air/,discipline:'DIS-025',skills:['HR_SK_001_005','HR_SK_001_015']},
+ {pattern:/lubricat|greas|oil change/,discipline:'DIS-030',skills:['HR_SK_001_008','HR_SK_001_001']},
+ {pattern:/bearing|shaft|coupling|gearbox|belt|pulley|chain|mounting|alignment|roller|guide|seal|valve|impeller|fastener|mechanical/,discipline:'DIS-002',skills:['HR_SK_001_015','HR_SK_001_002']},
+ {pattern:/vibration|thermograph|condition monitoring|trend analysis/,discipline:'DIS-031',skills:['HR_SK_001_014','HR_SK_001_015']},
+ {pattern:/structural|foundation|concrete|building|roof|masonry/,discipline:'DIS-009',skills:['HR_SK_027_011']},
+];
+const energyRules:[RegExp,string][]=[
+ [/\b(electric motor|electrically powered|electrical supply|electrical cabinet|motor control centre|motor control center)\b/,'SAF_03_01_013'],
+ [/\bac mains\b|\bac motor\b|\bac drive\b|\bac induction motor\b/,'SAF_03_01_001'],
+ [/\bdc supply\b|\bdc motor\b/,'SAF_03_01_002'],
+ [/\bhigh voltage\b|\bhv switchgear\b/,'SAF_03_01_003'],
+ [/\bgenerator\b/,'SAF_03_01_004'],[/\bups\b/,'SAF_03_01_005'],[/\bbattery bank\b/,'SAF_03_01_006'],
+ [/\bcapacitor\b|\bdc link\b/,'SAF_03_01_007'],[/\bsolar pv\b|\bphotovoltaic\b/,'SAF_03_01_008'],
+ [/\binverter\b/,'SAF_03_01_009'],[/\bvariable speed drive\b|\bvfd\b/,'SAF_03_01_010'],
+ [/\brotating shaft\b|\bdrive shaft\b|\bspindle\b/,'SAF_03_02_001'],[/\bflywheel\b/,'SAF_03_02_002'],[/\bconveyor\b/,'SAF_03_02_003'],
+ [/\brobot arm\b/,'SAF_03_02_004'],[/\bspring\b/,'SAF_03_02_005'],[/\btensioned belt\b|\bdrive belt\b/,'SAF_03_02_006'],
+ [/\bcounterweight\b/,'SAF_03_02_007'],[/\btensioned cable\b/,'SAF_03_02_008'],
+ [/\bsuspended load\b/,'SAF_03_03_001'],[/\braised platform\b/,'SAF_03_03_002'],
+ [/\bhydraulic accumulator\b/,'SAF_03_04_001'],[/\bhydraulic power pack\b|\bhydraulic power unit\b/,'SAF_03_04_002'],[/\bhydraulic cylinder\b/,'SAF_03_04_004'],[/\bhydraulic press\b/,'SAF_03_04_005'],
+ [/\bcompressed air header\b/,'SAF_03_05_001'],[/\bair receiver\b/,'SAF_03_05_002'],[/\bpneumatic cylinder\b/,'SAF_03_05_003'],[/\bair operated valve\b/,'SAF_03_05_005'],
+ [/\bsteam boiler\b|\bboiler shell\b/,'SAF_03_06_001'],[/\bsteam line\b|\bsteam pipe\b/,'SAF_03_06_002'],[/\bcondensate line\b/,'SAF_03_06_003'],[/\bpressure vessel\b/,'SAF_03_06_004'],[/\bcompressed gas cylinder\b/,'SAF_03_06_006'],[/\bvacuum vessel\b/,'SAF_03_06_008'],
+ [/\bflammable liquid\b/,'SAF_03_07_001'],[/\bflammable gas\b/,'SAF_03_07_002'],[/\blithium ion battery\b/,'SAF_03_07_007'],
+ [/\bfurnace\b/,'SAF_03_08_001'],[/\boven\b/,'SAF_03_08_002'],[/\bheated tank\b/,'SAF_03_08_003'],[/\bcryogenic liquid\b/,'SAF_03_08_007'],[/\brefrigeration system\b/,'SAF_03_08_008'],
+ [/\bindustrial laser\b/,'SAF_03_09_001'],[/\bultraviolet lamp\b/,'SAF_03_09_002'],[/\bx ray source\b/,'SAF_03_09_003'],[/\bradioactive gauge\b/,'SAF_03_09_004'],
+];
+export function assetEnergyDefaults(assembly:Obj){
+ const subject=norm([label(assembly),str(assembly.description),str(assembly.technology)].join(' '));
+ const explicit=resolveMasterCodes([...codes(assembly.energySourceCodes),...codes(assembly.energySources),...codes(assembly.hazardousEnergyCodes)],master('hazardousEnergy'));
+ const proposed=resolveMasterCodes(energyRules.filter(([rx])=>rx.test(subject)).map(([,code])=>code),master('hazardousEnergy'));
+ return {schemaVersion:ASSET_PM_SCHEMA_VERSION,energySourceCodes:unique([...explicit.codes,...proposed.codes]),explicitEnergySourceCodes:explicit.codes,suggestedEnergySourceCodes:proposed.codes,unmappedEnergyReferences:explicit.unmapped,verificationRequired:true,complete:false,executionAuthorized:false};
+}
+const freqCodes:Record<string,{unit:string;cycleLength:number}>={'FRQ-001':{unit:'shift',cycleLength:1},'FRQ-002':{unit:'day',cycleLength:1},'FRQ-003':{unit:'week',cycleLength:1},'FRQ-004':{unit:'week',cycleLength:2},'FRQ-005':{unit:'month',cycleLength:1},'FRQ-006':{unit:'month',cycleLength:3},'FRQ-007':{unit:'month',cycleLength:6},'FRQ-008':{unit:'year',cycleLength:1},'FRQ-009':{unit:'year',cycleLength:2},'FRQ-010':{unit:'year',cycleLength:3},'FRQ-011':{unit:'year',cycleLength:5},'FRQ-016':{unit:'operating_hour',cycleLength:100},'FRQ-017':{unit:'operating_hour',cycleLength:250},'FRQ-018':{unit:'operating_hour',cycleLength:500},'FRQ-019':{unit:'operating_hour',cycleLength:1000},'FRQ-020':{unit:'operating_hour',cycleLength:2000}};
+function frequency(a:Obj,subject:string,statutory:boolean){
+ const f=isObj(a.frequency)?a.frequency:isObj(a.recommendedFrequency)?a.recommendedFrequency:{};
+ const unit=str(f.unit)||str(a.frequencyUnit),cycleLength=Number(f.cycleLength??f.frequency??a.frequencyCount??(typeof a.frequency==='number'?a.frequency:0));
+ if(['hour','shift','day','week','month','year','operating_hour'].includes(unit)&&Number.isSafeInteger(cycleLength)&&cycleLength>0)return {unit,cycleLength,basis:'source',reviewRequired:true};
+ const code=str(f.referenceCode)||str(a.frequencyCode)||str(a.frequency);
+ if(freqCodes[code])return {...freqCodes[code],basis:'source',referenceCode:code,reviewRequired:true};
+ if(statutory||/condition based|predictive|on condition|on demand|after each/.test(subject))return null;
+ const suggested=/overhaul|major renewal/.test(subject)?'FRQ-008':/calibrat|alignment|replacement|replace/.test(subject)?'FRQ-006':/lubricat|greas|oil change|functional test/.test(subject)?'FRQ-005':/inspect|check|condition monitoring|clean/.test(subject)?'FRQ-003':'';
+ return suggested?{...freqCodes[suggested],referenceCode:suggested,basis:'engineering starting point; confirm OEM and duty',reviewRequired:true}:null;
+}
+function sourceDecisionAnswers(row:Obj):Record<string,string>{
+ const tree=isObj(row.decisionTree)?row.decisionTree:isObj(row.safetyDecisionTree)?row.safetyDecisionTree:{};
+ const source=isObj(row.answers)?row.answers:isObj(tree.answers)?tree.answers:{};
+ const entries=[...Object.entries(source),...arr(tree.questions).map(q=>[str(q.key)||str(q.code),q.answer] as [string,unknown])];
+ const allowed=new Set<string>(TASK_QUESTIONS.map(([key])=>key));
+ return Object.fromEntries(entries.filter(([key,v])=>allowed.has(key)&&(v==='yes'||v==='no'||v===true||v===false)).map(([key,v])=>[key,v===true?'yes':v===false?'no':v])) as Record<string,string>;
+}
+export function alignedTaskDecision(row:Obj){
+ const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source);
+ return {revision:1,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:source[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true,executionAuthorized:false};
+}
+export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
+ const subject=norm([label(a),str(a.description),str(a.nature),label(assembly),...arr(a.tasks).map(label)].join(' '));
+ const activitySubject=norm([label(a),str(a.nature)].join(' '));
+ const statutory=str(a.maintenanceSubcategoryCode)==='MT02.05'||!!str(a.statutoryInspectionCode)||/statutory|regulatory|legal inspection/.test(activitySubject);
+ const matches=rules.filter(r=>r.pattern.test(subject));
+ const explicit=resolveMasterCodes([...codes(a.requiredSkills),...codes(a.skillCodes),...codes(a.skills),...arr(a.tasks).flatMap(t=>[...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)])],skillMaster);
+ const inferred=resolveMasterCodes(matches.flatMap(r=>r.skills),skillMaster);
+ const nature=norm(str(a.nature)||str(a.activityMode));
+ const execute=/\b(do|execute|check and do|check do)\b/.test(nature)||/replace|adjust|tighten|lubricat|clean|repair|overhaul|calibrat|service/.test(activitySubject);
+ const check=/\bcheck\b/.test(nature)||/inspect|check|monitor|verify|test|review|examin/.test(activitySubject);
+ const pmActivityMode=['check','execute'].includes(str(a.pmActivityMode))?str(a.pmActivityMode):execute?'execute':check?'check':'';
+ const activityModeCode=execute&&check?'check_do':pmActivityMode==='execute'?'do':pmActivityMode==='check'?'check':'';
+ const sourceState=str(a.machineState)||str(a.requiredMachineState);
+ // Do not infer permission to run or to enter a danger zone. Non-running is a conservative proposal, not isolation.
+ const machineState=['run','non_run'].includes(sourceState)?sourceState:/^(running|run)$/i.test(sourceState)?'run':/^(stopped|non.running|shutdown|full loto)$/i.test(sourceState)?'non_run':pmActivityMode?'non_run':'';
+ const energy=assetEnergyDefaults(assembly);
+ const discipline=str(a.primaryDisciplineCode)||str(a.disciplineCode)||matches[0]?.discipline||'DIS-066';
+ const tasks=arr(a.tasks).map(t=>({...t,decisionTree:alignedTaskDecision(t)}));
+ const raw=sourceDecisionAnswers(a);
+ // Only use a shared answer if every task explicitly has that same answer. No guessed safe branch.
+ const consensus=Object.fromEntries(TASK_QUESTIONS.flatMap(([key])=>{const values=tasks.map(t=>sourceDecisionAnswers(t)[key]);return values.length&&values[0]&&values.every(v=>v===values[0])?[[key,values[0]]]:[];}));
+ const answers={...consensus,...raw};
+ const screening=taskDecisionPath(answers);
+ const refs=new Set(arr(a.tasks).flatMap(t=>codes(t.riskProfileRefs)));
+ const relevant=riskProfiles.filter(r=>refs.has(str(r.code)));
+ const mapped=relevant.map(r=>{const initial=isObj(r.initialRisk)?r.initialRisk:{};return riskBandCode(str(initial.band)||str(initial.riskLevel)||str(initial.level)||str(initial.category));}).filter(Boolean);
+ const riskLevelCode=str(a.riskLevelCode)||mapped.sort()[0]||'RIS-006';
+ return {...a,tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes:energy.energySourceCodes,decisionTree:{revision:1,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
+}
+export function canonicalRiskReferences(hazard:Obj,risk:Obj){
+ const h=resolveMasterCodes([str(hazard.hazardCode),str(hazard.code),str(hazard.profileCode),label(hazard),...codes(hazard.hazardCodes)],master('hazards'));
+ const injury=resolveMasterCodes([...codes(risk.injuryCodes),...arr(hazard.candidateInjuries).filter(i=>codes(risk.injuryCodes).includes(str(i.injuryCode))).map(label)],master('injuryNatures'));
+ const mitigation=resolveMasterCodes([...codes(risk.mitigationCodes),...arr(hazard.candidateMitigations).filter(i=>codes(risk.mitigationCodes).includes(str(i.mitigationCode))).map(label)],[...master('hazardMitigations'),...master('controlMeasures')]);
+ return {hazardCodes:h.codes,injuryCodes:injury.codes,mitigationCodes:mitigation.codes,unmappedReferences:unique([...h.unmapped,...injury.unmapped,...mitigation.unmapped]),referenceReviewRequired:true,executionAuthorized:false};
+}
+
+// One candidate per statutory reference and assembly type; applicability and interval are site-specific.
+const statutoryRules:[RegExp,string[],string,string[]][]=[
+ [/\b(steam boiler|boiler shell|boiler pressure body|steam generator)\b/,['SI-PR-02','SI-PR-09'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(flue gas|exhaust stack|chimney|emission sampling)\b/,['SI-EN-03'],'DIS-040',['HR_SK_003_004','HR_SK_001_020']],
+ [/\bsteam receiver\b/,['SI-PR-03'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\bair receiver\b/,['SI-PR-04'],'DIS-018',['HR_SK_001_007','HR_SK_001_020']],
+ [/\b(pressure vessel|pressure receiver)\b/,['SI-PR-01','SI-PR-05'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(pressure relief valve|safety valve|pressure protection device)\b/,['SI-PR-06'],'DIS-018',['HR_SK_001_015','HR_SK_003_004']],
+ [/\b(gas cylinder|cylinder bank)\b/,['SI-PR-07'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(regulated pipeline|process pipework|pressure pipework)\b/,['SI-PR-08'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(electrical installation|distribution board|distribution panel|main switchboard)\b/,['SI-EL-01','SI-EL-03','SI-EL-05','SI-EL-07'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(earthing|grounding|protective bonding)\b/,['SI-EL-02','SI-EL-04'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(residual current device|rcd|earth leakage relay)\b/,['SI-EL-06'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(high voltage|hv switchgear|hv substation)\b/,['SI-EL-08'],'DIS-019',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(ex electrical|explosion protected electrical|hazardous area electrical)\b/,['SI-EL-09'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(lightning protection|lightning conductor)\b/,['SI-EL-10'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(crane|lifting hoist|lifting mechanism)\b/,['SI-LF-01'],'DIS-064',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(lifting sling|lifting accessory|shackle|lifting chain)\b/,['SI-LF-02'],'DIS-064',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(personnel lift|passenger lift|personnel hoist)\b/,['SI-LF-03'],'DIS-064',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(fire pump|fire suppression|fire extinguisher|firewater)\b/,['SI-FR-01'],'DIS-039',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(fire suppression cylinder|extinguisher cylinder)\b/,['SI-FR-02'],'DIS-039',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(fire alarm|fire detection|smoke detector)\b/,['SI-FR-03'],'DIS-039',['HR_SK_003_010','HR_SK_002_007']],
+ [/\b(radioactive source|radiation source|radioactive gauge)\b/,['SI-RD-01','SI-RD-03'],'DIS-038',['HR_SK_001_020','HR_SK_003_004']],
+ [/\bsealed radioactive source\b/,['SI-RD-02'],'DIS-038',['HR_SK_001_020','HR_SK_003_004']],
+ [/\b(explosion protection|hazardous substance storage)\b/,['SI-CH-01'],'DIS-038',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(fuel storage|lpg tank|fuel gas installation)\b/,['SI-CH-02'],'DIS-047',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(local exhaust ventilation|lev extraction)\b/,['SI-CH-03'],'DIS-040',['HR_SK_003_004','HR_SK_001_020']],
+ [/\b(f gas|fluorinated refrigerant|hfc refrigerant)\b/,['SI-RF-01'],'DIS-022',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(f gas leakage detection|fluorinated gas detector)\b/,['SI-RF-02'],'DIS-022',['HR_SK_003_004','HR_SK_003_010']],
+ [/\b(effluent discharge|emissions monitoring|discharge monitoring)\b/,['SI-EN-01'],'DIS-040',['HR_SK_003_004','HR_SK_001_020']],
+ [/\b(water abstraction|drinking water monitoring|potable water monitoring)\b/,['SI-EN-02'],'DIS-057',['HR_SK_003_004','HR_SK_001_020']],
+];
+export function statutoryActivitiesForAssembly(assembly:Obj):Obj[]{
+ const assemblyCode=str(assembly.code);if(!assemblyCode)return [];
+ const subject=norm(label(assembly)),matched=new Map<string,{discipline:string;skills:string[]}>();
+ for(const [pattern,refs,discipline,skills] of statutoryRules)if(pattern.test(subject))for(const code of refs)if(!matched.has(code))matched.set(code,{discipline,skills});
+ const entries=master('statutoryInspections');
+ return [...matched].flatMap(([code,r])=>{
+  const entry=entries.find(e=>str(e.code)===code);if(!entry)return [];
+  const name=label(entry);
+  return [enrichPmActivity({code:'AST-'+assemblyCode+'-'+code,assemblyTypeCode:assemblyCode,maintenanceCategoryCode:'MT02',maintenanceSubcategoryCode:'MT02.05',name,description:str(entry.description),primaryDisciplineCode:r.discipline,requiredSkills:r.skills,statutoryInspectionCode:code,legalReference:str(entry.reference),legalApplicabilityRequired:true,intervalBasis:'Applicable jurisdiction, legal examination scheme or permit; no assumed recurrence',frequency:null,nature:'Check',pmActivityMode:'check',expectedEndState:'Applicable requirement verified; authorized report and next due date recorded; defects formally escalated.',estimatedDurationMinutes:90,tasks:[
+   {code:'T1',name:'Confirm legal applicability, scope, examiner competence and due date',estimatedDurationMinutes:20,instructions:'Review current legal register, equipment registration, permit or examination scheme; arrange competent independent examiner where required.',riskProfileRefs:[],executionAuthorized:false},
+   {code:'T2',name:'Coordinate the authorized inspection or test',estimatedDurationMinutes:45,instructions:'Use the examiner-approved method, site risk assessment and verified equipment controls. This catalogue entry is not a test method or permission to perform regulated work.',riskProfileRefs:[],executionAuthorized:false},
+   {code:'T3',name:'Record the report, defects and next due date',estimatedDurationMinutes:25,instructions:'Attach signed report or certificate, record required submissions, escalate defects, and verify the next due date from the applicable requirement.',riskProfileRefs:[],executionAuthorized:false}
+  ],executionAuthorized:false},assembly)];
+ });
+}
+
+export function riskBandCode(value:string){
+ const n=norm(value);return /critical|extreme|very high|intolerable/.test(n)?'RIS-001':/\bhigh\b/.test(n)?'RIS-002':/medium|moderate/.test(n)?'RIS-003':/\blow\b/.test(n)?'RIS-004':/negligible|very low/.test(n)?'RIS-005':'';
+}
+export function reconcileLiveSkills(requested:string[],live:Obj[]){
+ const active=live.filter(s=>s.active!==false&&s.selectable!==false);
+ const out:string[]=[],unmapped:string[]=[];
+ for(const key of unique(requested)){
+  const direct=active.find(s=>str(s.code)===key);
+  if(direct){out.push(key);continue;}
+  const legacy=skillMaster.find(s=>str(s.code)===key);
+  const mapped=resolveMasterCodes([legacy?label(legacy):key],active);
+  if(mapped.codes.length===1){out.push(mapped.codes[0]);continue;}
+  const topic=norm(legacy?label(legacy):key),staged=active.filter(s=>norm(label(s).split(' — ')[0])===topic);
+  if(staged.length&&new Set(staged.map(s=>str(s.category)+'|'+str(s.subcategory))).size===1)out.push(...staged.map(s=>str(s.code)));else unmapped.push(key);
+ }
+ return {codes:unique(out),unmapped};
+}

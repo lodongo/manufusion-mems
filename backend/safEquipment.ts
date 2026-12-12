@@ -1,3 +1,5 @@
+import {registeredAssemblyEnergyDefaults} from './assetCatalogueV3';
+import {assetEnergyDefaults} from './assetPmMasterDefaults';
 import {equipmentPreShiftScope} from './equipmentPreShiftScope';
 import {readWorkSkillMaster} from './hrSkillSources';
 import {resolveGenericTaskScope,genericTaskForSite,catalogueSiteForEquipment} from './maintenanceTaskCatalogue';
@@ -429,7 +431,11 @@ export const safEquipmentRoutes={
    const status=issues.length?'incomplete':x.status==='documented'?'documented':'draft';
    return {...x,...procedure,pointId:pointIdOf(x,i),label:str(def.label)||str(x.label)||code,category:str(def.category)||'Unclassified',color:str(def.color)||energyColor(def),hazardCategory:str(def.hazardCategory),hazardCodes:Array.isArray(def.hazardCodes)?def.hazardCodes:[],relatedHazards:Array.isArray(def.relatedHazards)?def.relatedHazards:[],values,tests:reports,status,issues,utilityAttrs:context.attrs(code).map(a=>({key:str(a.key),label:str(a.label),unit:str(a.unit)})),unadoptedInspections:candidateInspectionCodes(code).filter(c=>!context.adoptedTests.has(c)),url:tokenValid(ctx,id,str(x.photoToken))?await signedUrl(str(x.photoToken)):''};
   }));
-  return {equipmentName:str(node.data.name),lotoPolicy:await lotoPolicy(ctx.orgId).then(({doc,...p})=>p),catalogue:context.catalogue,profiles:Object.fromEntries(context.rows.map(x=>[str(x.code),context.profile(str(x.code))])),items,utilityVersion:context.utilityVersion,version:Number(doc?.data.version)||0,canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
+  const structure=await listDocs(root(ctx)+'/structure');const descendants=new Set([id]);for(let depth=0;depth<12;depth++){let changed=false;for(const n of structure)if(descendants.has(str(n.data.parentId))&&!descendants.has(n.id)){descendants.add(n.id);changed=true;}if(!changed)break;}
+  const linkedAssemblies=structure.filter(n=>descendants.has(n.id)&&n.data.status!=='inactive'&&isObj(n.data.catalogueAssembly));
+  const energyDefaults=[...new Set([...assetEnergyDefaults(node.data).energySourceCodes,...await registeredAssemblyEnergyDefaults(linkedAssemblies.map(n=>n.data.catalogueAssembly as Obj))])];
+  const suggestedSources=context.catalogue.filter(x=>!x.linkedUtility&&energyDefaults.includes(x.code)).map(x=>({code:x.code,label:x.label}));
+  return {suggestedSources,unadoptedAssetEnergyCodes:energyDefaults.filter(code=>!context.catalogue.some(x=>x.code===code)),equipmentName:str(node.data.name),lotoPolicy:await lotoPolicy(ctx.orgId).then(({doc,...p})=>p),catalogue:context.catalogue,profiles:Object.fromEntries(context.rows.map(x=>[str(x.code),context.profile(str(x.code))])),items,utilityVersion:context.utilityVersion,version:Number(doc?.data.version)||0,canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
  })],
  'POST /api/org/saf/equipment-energy/photo':[orgRoute('org.saf.equipment_energy.photo','SAF.risk.assess',async ctx=>{
   const {id}=await equipment(ctx,true);await rateLimit('saf-energy-photo',ctx.uid,60,3600);

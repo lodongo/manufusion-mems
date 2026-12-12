@@ -215,6 +215,7 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
             <PageTitle title='Asset catalog' subtitle='The asset master data in the database: groups, categories, subcategories, equipment classes and their attributes. Organizations use it to configure their assets.' />
             <Button variant='secondary' onClick={()=>setShowV4(v=>!v)}>{showV4?'Hide V4 engineering preview':'Browse V4 engineering preview'}</Button>
             {showV4&&<V4EngineeringPreview canWrite={canWrite}/>}
+            {data.version==='3.0.0-candidate.1'&&<PmAlignmentPanel canWrite={canWrite}/>}
             <Card>
                 {data.loaded ? (
                     <>
@@ -324,6 +325,17 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
 type V3Part={section:string;index:number;count:number};
 type V3Row=Record<string,unknown>;
 const V3_ENDPOINT='/api/admin/assets/catalog/v3';
+type PmAlignmentStatus={schemaVersion:string;baseVersion:string;verifiedParts:number;totalParts:number;parts:{section:string;index:number;verified:boolean}[];totals:Record<string,number>};
+function PmAlignmentPanel({canWrite}:{canWrite:boolean}){
+ const [status,setStatus]=useState<PmAlignmentStatus|null>(null),[busy,setBusy]=useState(false),[progress,setProgress]=useState(''),[error,setError]=useState('');
+ const load=()=>callBackend<PmAlignmentStatus>(V3_ENDPOINT+'/pm-alignment-status');
+ async function run(sync:boolean){setBusy(true);setError('');try{let current=await load();setStatus(current);if(!sync)return;
+ const remaining=current.parts.filter(p=>!p.verified);
+ for(let i=0;i<remaining.length;i+=4){const parts=remaining.slice(i,i+4).map(({section,index})=>({section,index}));setProgress('Synchronizing '+Math.min(i+4,remaining.length)+' of '+remaining.length+' outstanding parts');await callBackend(V3_ENDPOINT+'/pm-alignment-sync',{parts});}
+ current=await load();setStatus(current);setProgress('');}catch(e){setError(e instanceof Error?e.message:String(e));setProgress('');try{setStatus(await load());}catch{}}finally{setBusy(false);}}
+ return <Card className='space-y-2'><h3 className='font-semibold'>Asset PM &amp; Safety Master alignment</h3><p className='text-xs text-soft'>Review and synchronize the versioned GitHub projection of the immutable asset seed. The current seed, site edits and work order history are preserved.</p><div className='flex flex-wrap gap-2'><Button variant='secondary' busy={busy} onClick={()=>run(false)}>Review coverage</Button>{canWrite&&<Button busy={busy} onClick={()=>run(true)}>Synchronize outstanding parts</Button>}</div>{progress&&<p className='text-xs text-soft'>{progress}</p>}{status&&<><p className='text-sm font-semibold'>{status.verifiedParts}/{status.totalParts} verified projection parts · {status.schemaVersion}</p><div className='grid grid-cols-2 gap-1'>{Object.entries(status.totals).map(([key,value])=><div className='rounded-lg border border-line p-2' key={key}><p className='text-xs text-soft break-words'>{key.replace(/([a-z])([A-Z])/g,'$1 $2')}</p><p className='font-semibold'>{value.toLocaleString()}</p></div>)}</div></>}{error&&<Alert tone='warn'>{error}</Alert>}</Card>;
+}
+
 const fieldLabel=(s:string)=>s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
 const rowName=(r:V3Row)=>['name','title','label','activityName','assemblyName','taskName','description','code','id'].map(k=>r[k]).find(v=>typeof v==='string'&&v.length>0) as string|undefined;
 
@@ -384,7 +396,7 @@ function V3LibraryBrowser({initialClass}:{initialClass:string}){
     const [page,setPage]=useState(0);
     const [retry,setRetry]=useState(0);
     const [mappingData,setMappingData]=useState<{key:string;rows:V3Row[];coverage?:V3Row}|null>(null);
-    const [assemblyData,setAssemblyData]=useState<{key:string;type?:V3Row;classification:V3Row[];activities:V3Row[]}|null>(null);
+    const [assemblyData,setAssemblyData]=useState<{key:string;type?:V3Row;classification:V3Row[];activities:V3Row[];risks:V3Row[];hazards:V3Row[]}|null>(null);
     const [safetyData,setSafetyData]=useState<{key:string;risks:V3Row[];hazards:V3Row[]}|null>(null);
     const [issue,setIssue]=useState<{key:string;message:string}|null>(null);
     const [pinned,setPinned]=useState(false);
@@ -424,30 +436,20 @@ function V3LibraryBrowser({initialClass}:{initialClass:string}){
         if(!parts||!assemblyCode)return;
         let live=true;
         setAssemblyData(null);setIssue(null);
-        const n=Number(assemblyCode.split('-').pop());
-        const indices=pinned&&Number.isInteger(n)?ACTIVITY_RANGES.flatMap(([lo,hi],i)=>lo<=n&&n<=hi?[i]:[]):undefined;
-        void Promise.all([
-            readMatching(parts,'assemblyTypes',r=>r.code===assemblyCode),
-            readMatching(parts,'maintenanceClassification',()=>true),
-            readMatching(parts,'maintenanceActivities',r=>r.assemblyTypeCode===assemblyCode,indices?.length?indices:undefined)
-        ]).then(([types,classification,activities])=>{
-            if(!types[0])throw new Error('The mapped assembly definition is missing.');
-            if(live)setAssemblyData({key:assemblyCode,type:types[0],classification,activities});
-        }).catch(e=>{if(live)setIssue({key:assemblyCode,message:e instanceof Error?e.message:'Could not load maintenance activities.'});});
+        void callBackend<{assembly?:V3Row;classification:V3Row[];activities:V3Row[];risks:V3Row[];hazards:V3Row[]}>(V3_ENDPOINT+'/aligned-assembly',{classCode:cls,mappingCode:codeOf(path.mapping!)}).then(result=>{
+            if(!result.assembly)throw new Error('The aligned assembly definition is missing.');
+            if(live)setAssemblyData({key:assemblyCode,type:result.assembly,classification:result.classification,activities:result.activities,risks:result.risks,hazards:result.hazards});
+        }).catch(e=>{if(live)setIssue({key:assemblyCode,message:e instanceof Error?e.message:'Could not load aligned maintenance activities.'});});
         return()=>{live=false;};
-    },[parts,assemblyCode,pinned,retry]);
+    },[parts,assemblyCode,cls,path.mapping,pinned,retry]);
     useEffect(()=>{
         if(!parts||!riskKey)return;
         let live=true;
         setSafetyData(null);setIssue(null);
         const refs=refsKey?refsKey.split('|'):[];
-        void Promise.all([
-            readMatching(parts,'riskScenarioProfiles',r=>refs.includes(codeOf(r))),
-            readMatching(parts,'hazardProfiles',()=>true)
-        ]).then(([risks,hazards])=>{if(live)setSafetyData({key:riskKey,risks,hazards});})
-        .catch(e=>{if(live)setIssue({key:riskKey,message:e instanceof Error?e.message:'Could not load safety analysis.'});});
+        if(assemblyData?.key===assemblyCode){setSafetyData({key:riskKey,risks:assemblyData.risks.filter(r=>refs.includes(codeOf(r))),hazards:assemblyData.hazards});}
         return()=>{live=false;};
-    },[parts,riskKey,refsKey,retry]);
+    },[parts,riskKey,refsKey,retry,assemblyCode,assemblyData]);
     if((manifest.loading&&!manifest.data)||(tree.loading&&!tree.data))return <Spinner/>;
     if(manifest.error||tree.error||!manifest.data||!tree.data)return <div className='space-y-2'><Alert tone='error'>{manifest.error||tree.error||'Catalogue unavailable.'}</Alert><Button variant='secondary' onClick={()=>{manifest.reload();tree.reload();}}>Retry</Button></div>;
     const t=tree.data;
