@@ -55,7 +55,28 @@ type ReadCurrent=()=>Promise<{header:Obj;classes:Map<string,Obj>;attributes:Map<
 export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent){
  return {
  'POST /api/admin/assets/catalog/v3/begin':[staff('admin.assets.catalog.v3.begin','write',async ctx=>{
-  gate();const json=str(ctx.body.manifestJson),m=parseV3Manifest(json);
+  gate();
+  if(ctx.body.v4Stage===true){
+   const [disciplineDoc,skillDoc,frequencyDoc]=await Promise.all([getDoc('module_workspaces/MNT/metadata/disciplines'),getDoc('module_workspaces/HRM/metadata/skillsMaster'),getDoc('module_workspaces/MNT/metadata/maintenanceFrequencies')]);
+   const activeCodes=(v:unknown)=>new Set(Array.isArray(v)?v.filter(isObj).filter(x=>x.active!==false&&x.selectable!==false).map(x=>str(x.code)):[]);
+   const disciplines=activeCodes(disciplineDoc?.data.items),skills=activeCodes(skillDoc?.data.items),frequencies=activeCodes(frequencyDoc?.data.items);
+   const issues=V4_CANDIDATE_ACTIVITIES.flatMap(a=>[...(!disciplines.has(a.primaryDisciplineCode)?[a.code+': discipline '+a.primaryDisciplineCode]:[]),...a.requiredSkills.filter(k=>!skills.has(k)).map(k=>a.code+': skill '+k),...(a.frequency&&!frequencies.has(a.frequency.referenceCode)?[a.code+': frequency '+a.frequency.referenceCode]:[])]);
+   if(issues.length)throw new HttpError(409,'Active metadata must be reconciled before staging: '+issues.slice(0,15).join('; '));
+   const digest=hash(canonical(V4_CANDIDATE_ACTIVITIES)),releasePath=ROOT+'/v4_candidate_releases/'+digest;
+   const existing=await getDoc(releasePath);
+   if(!existing){
+    const at=nowIso(),writes=V4_CANDIDATE_ACTIVITIES.map(a=>({path:releasePath+'/activities/'+a.code,data:{json:canonical(a),sha256:hash(canonical(a)),executionAuthorized:false},precondition:{exists:false}}));
+    const ok=await commitChecked([...writes,{path:releasePath,data:{status:'staged_candidate',source:'github_bundled_engineering_preview',sha256:digest,counts:V4_CANDIDATE_COUNTS,createdAt:at,createdBy:ctx.actor.email,executionAuthorized:false,active:false},precondition:{exists:false}}]);
+    if(!ok&&!await getDoc(releasePath))throw new HttpError(409,'V4 candidate staging conflict; retry.');
+   }
+   for(let i=0;i<V4_CANDIDATE_ACTIVITIES.length;i+=10)await Promise.all(V4_CANDIDATE_ACTIVITIES.slice(i,i+10).map(async a=>{
+    const row=await getDoc(releasePath+'/activities/'+a.code);
+    if(!row||str(row.data.sha256)!==hash(canonical(a))||hash(str(row.data.json))!==str(row.data.sha256))throw new HttpError(409,'Candidate verification failed: '+a.code);
+   }));
+   if(!existing)await audit([{category:'admin',action:'assets.catalog.v4.preview.staged',actor:ctx.actor,meta:ctx.meta,target:{label:digest},details:'GitHub bundled V4 engineering candidate records staged and verified; active PRC pointer unchanged.'}]);
+   return {ok:true,active:false,sha256:digest,counts:V4_CANDIDATE_COUNTS,status:'staged_candidate'};
+  }
+  const json=str(ctx.body.manifestJson),m=parseV3Manifest(json);
   const old=await getDoc(BASE);
   if(old&&str(old.data.manifestSha256)!==V3_MANIFEST_SHA)throw new HttpError(409,'V3 storage version already exists with different content.');
   if(!old){
@@ -135,7 +156,8 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
    const q=str(ctx.body.query).toLowerCase().trim().slice(0,150);
    const filtered=V4_CANDIDATE_ACTIVITIES.filter(a=>!q||[a.sector,a.asset,a.technology,a.assembly,a.category,a.subcategory,a.name].join(' ').toLowerCase().includes(q));
    const page=Math.max(0,Math.min(10000,Math.floor(Number(ctx.body.page)||0)));
-   return {state:'engineering_preview',active:false,counts:V4_CANDIDATE_COUNTS,total:filtered.length,page,pageSize:10,items:filtered.slice(page*10,page*10+10).map(a=>({...a,metadataIssues:[...(!disciplines.has(a.primaryDisciplineCode)?['Discipline not active: '+a.primaryDisciplineCode]:[]),...a.requiredSkills.filter(s=>!skills.has(s)).map(s=>'Skill not active: '+s),...(a.frequency&&!frequencies.has(a.frequency.referenceCode)?['Frequency not active: '+a.frequency.referenceCode]:[])]}))};
+   const digest=hash(canonical(V4_CANDIDATE_ACTIVITIES)),staged=await getDoc(ROOT+'/v4_candidate_releases/'+digest);
+   return {state:'engineering_preview',active:false,staged:str(staged?.data.status)==='staged_candidate',sha256:digest,counts:V4_CANDIDATE_COUNTS,total:filtered.length,page,pageSize:10,items:filtered.slice(page*10,page*10+10).map(a=>({...a,metadataIssues:[...(!disciplines.has(a.primaryDisciplineCode)?['Discipline not active: '+a.primaryDisciplineCode]:[]),...a.requiredSkills.filter(s=>!skills.has(s)).map(s=>'Skill not active: '+s),...(a.frequency&&!frequencies.has(a.frequency.referenceCode)?['Frequency not active: '+a.frequency.referenceCode]:[])]}))};
   }
   const pointer=await getDoc(POINTER),v=await getDoc(BASE);
   const active=str(pointer?.data.activeVid)===VID&&str(pointer?.data.activeVersion)===V3_VERSION;
