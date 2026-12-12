@@ -1,3 +1,4 @@
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {normalizeDisciplineRequirements,primaryDiscipline} from '../src/shared/disciplineRequirements';
 import {assetEnergyDefaults,enrichAssetActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,ASSET_PM_SCHEMA_VERSION} from './assetPmMasterDefaults';
 import {V4_CANDIDATE_ACTIVITIES,V4_CANDIDATE_COUNTS} from './assetCatalogueV4Candidates';
@@ -333,9 +334,14 @@ function pmAlignmentContext(){
  if(!alignmentContext)alignmentContext=Promise.all([verifiedRows('assemblyTypes',()=>true),verifiedRows('riskScenarioProfiles',()=>true),verifiedRows('hazardProfiles',()=>true),liveAlignmentReferences()]).then(([types,risks,hazards,live])=>({types:new Map(types.map(t=>[str(t.code),t])),risks,hazards:new Map(hazards.map(h=>[str(h.profileCode),h])),live})).catch(e=>{alignmentContext=undefined;throw e;});
  return alignmentContext;
 }
+function verifiedProjection(data:Obj|undefined){
+ if(!data||hash(str(data.json))!==data.sha256)return false;
+ if(data.encoding!=='gzip-base64')return !data.contentSha256||data.contentSha256===data.sha256;
+ try{return hash(gunzipSync(Buffer.from(str(data.json),'base64'),{maxOutputLength:16000000}).toString('utf8'))===data.contentSha256;}catch{return false;}
+}
 async function materializePmAlignmentPart(p:Part){
  const path=pmAlignmentPath()+'/parts/'+partId(p),old=await getDoc(path);
- if(old?.data.schemaVersion===ASSET_PM_SCHEMA_VERSION&&old.data.sourceSha256===p.sha256&&hash(str(old.data.json))===old.data.sha256)return {section:p.section,index:p.index,stats:old.data.stats,reused:true};
+ if(old?.data.schemaVersion===ASSET_PM_SCHEMA_VERSION&&old.data.sourceSha256===p.sha256&&verifiedProjection(old.data))return {section:p.section,index:p.index,stats:old.data.stats,reused:true};
  const source=await getDoc(BASE+'/parts/'+partId(p)),rows=verifyV3Part(p,str(source?.data.json));
  const ctx=await pmAlignmentContext();
  const stats:Record<string,number>={};
@@ -364,10 +370,11 @@ async function materializePmAlignmentPart(p:Part){
   add('tasksReviewed',tasks.length);add('tasksWithResolvedSkills',tasks.filter(t=>Array.isArray(t.requiredSkills)&&t.requiredSkills.length>0).length);add('tasksWithProposedDecision',tasks.filter(t=>isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)&&!!str(t.decisionTree.draftReview.proposedClassCode)).length);add('tasksDecisionNeedsConfirmation',tasks.filter(t=>!isObj(t.decisionTree)||!str(t.decisionTree.recommendedClassCode)).length);
   return [{code:a.code,assemblyTypeCode:a.assemblyTypeCode,maintenanceCategoryCode:a.maintenanceCategoryCode,maintenanceSubcategoryCode:a.maintenanceSubcategoryCode,expectedEndState:a.expectedEndState||'',estimatedDurationMinutes:a.estimatedDurationMinutes||0,primaryDisciplineCode:a.primaryDisciplineCode,disciplineRequirements:a.disciplineRequirements||[],requiredSkills:a.requiredSkills,unmappedSkillReferences:a.unmappedSkillReferences||[],metadataIssues:a.metadataIssues||[],frequency:a.frequency,machineState:a.machineState,activityModeCode:a.activityModeCode,pmActivityMode:a.pmActivityMode,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,energySourceCodes:a.energySourceCodes,decisionAnswers:tree.answers||{},decisionDraft:isObj(tree.draftReview)?tree.draftReview.proposedAnswers||{}:{},decisionClassCode:str(tree.recommendedClassCode),proposedClassCode:isObj(tree.draftReview)?str(tree.draftReview.proposedClassCode):'',decisionConclusion:isObj(tree.draftReview)?str(tree.draftReview.proposedConclusion):'',taskDecisions:tasks.map(t=>({code:str(t.code)||str(t.id),disciplineRequirements:t.disciplineRequirements||[],requiredSkills:t.requiredSkills||[],energySourceCodes:t.energySourceCodes||[],answers:isObj(t.decisionTree)?t.decisionTree.answers||{}:{},decisionDraft:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)?t.decisionTree.draftReview.proposedAnswers||{}:{},proposedClassCode:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)?str(t.decisionTree.draftReview.proposedClassCode):'',suggestedAnswers:isObj(t.decisionTree)&&isObj(t.decisionTree.suggestions)?Object.fromEntries(Object.entries(t.decisionTree.suggestions).map(([k,v])=>[k,isObj(v)?str(v.answer):''])):{}})),executionAuthorized:false}];
  });
- const json=canonical(projection);
+ const rawJson=canonical(projection),compressed=Buffer.byteLength(rawJson,'utf8')>650000;
+ const json=compressed?gzipSync(rawJson).toString('base64'):rawJson;
  if(Buffer.byteLength(json,'utf8')>650000)throw new HttpError(413,'Alignment projection exceeds safe document size: '+partId(p));
- const data={schemaVersion:ASSET_PM_SCHEMA_VERSION,sourceSha256:p.sha256,baseManifestSha256:V3_MANIFEST_SHA,section:p.section,index:p.index,json,sha256:hash(json),stats,createdAt:nowIso(),executionAuthorized:false};
- if(!await writeDoc(path,data,old?{updateTime:old.updateTime}:{exists:false})){const current=await getDoc(path);if(current?.data.sourceSha256!==p.sha256||current.data.sha256!==data.sha256||hash(str(current.data.json))!==data.sha256)throw new HttpError(409,'Alignment part changed; retry '+partId(p));}
+ const data={schemaVersion:ASSET_PM_SCHEMA_VERSION,sourceSha256:p.sha256,baseManifestSha256:V3_MANIFEST_SHA,section:p.section,index:p.index,json,encoding:compressed?'gzip-base64':'json',contentSha256:hash(rawJson),sha256:hash(json),stats,createdAt:nowIso(),executionAuthorized:false};
+ if(!await writeDoc(path,data,old?{updateTime:old.updateTime}:{exists:false})){const current=await getDoc(path);if(current?.data.sourceSha256!==p.sha256||current.data.sha256!==data.sha256||!verifiedProjection(current.data))throw new HttpError(409,'Alignment part changed; retry '+partId(p));}
  return {section:p.section,index:p.index,stats,reused:false};
 }
 
@@ -378,7 +385,7 @@ async function pmAlignmentStatus(){
  for(let i=0;i<expected.length;i+=8){
   const batch=await Promise.all(expected.slice(i,i+8).map(async p=>{
    const doc=await getDoc(pmAlignmentPath()+'/parts/'+partId(p)),data=doc?.data;
-   const verified=!!data&&data.sourceSha256===p.sha256&&data.schemaVersion===ASSET_PM_SCHEMA_VERSION&&hash(str(data.json))===data.sha256;
+   const verified=!!data&&data.sourceSha256===p.sha256&&data.schemaVersion===ASSET_PM_SCHEMA_VERSION&&verifiedProjection(data);
    return {section:p.section,index:p.index,verified,stats:verified?data.stats:null};
   }));parts.push(...batch);
  }
