@@ -1,3 +1,4 @@
+import V4EngineeringPreview from './V4EngineeringPreview';
 import { useEffect, useState, type ChangeEvent } from 'react';
 import AssetToolReconciliation from './AssetToolReconciliation';
 import CatalogueDraftPreview from '../components/CatalogueDraftPreview';
@@ -45,6 +46,7 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
     const [browseView, setBrowseView] = useState<'hierarchy'|'library'>('hierarchy');
     const [classFilter,setClassFilter]=useState('');
     const [reconcile, setReconcile] = useState(false);
+    const [showV4,setShowV4]=useState(false);
     const [busy, setBusy] = useState(false);
     const seed=useLoad(()=>callBackend<{active:boolean;available:boolean;state:string;verifiedParts:number;totalParts:number}>('/api/admin/assets/catalog/v3/status'));
     const activeV3=data?.version==='3.0.0-candidate.1';
@@ -211,6 +213,8 @@ export default function AssetDictionaryAdmin({ canWrite }: { canWrite: boolean; 
     return (
         <div className='space-y-3'>
             <PageTitle title='Asset catalog' subtitle='The asset master data in the database: groups, categories, subcategories, equipment classes and their attributes. Organizations use it to configure their assets.' />
+            <Button variant='secondary' onClick={()=>setShowV4(v=>!v)}>{showV4?'Hide V4 engineering preview':'Browse V4 engineering preview'}</Button>
+            {showV4&&<V4EngineeringPreview canWrite={canWrite}/>}
             <Card>
                 {data.loaded ? (
                     <>

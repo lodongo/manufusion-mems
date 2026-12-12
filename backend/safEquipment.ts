@@ -1,3 +1,4 @@
+import {equipmentPreShiftScope} from './equipmentPreShiftScope';
 import {readWorkSkillMaster} from './hrSkillSources';
 import {resolveGenericTaskScope,genericTaskForSite,catalogueSiteForEquipment} from './maintenanceTaskCatalogue';
 import {commitChecked} from './core';
@@ -203,7 +204,7 @@ export const safEquipmentRoutes={
   const {id,node}=await equipment(ctx);const path=devicePath(ctx,id);
   const [doc,master,policy]=await Promise.all([getDoc(path),safetyDeviceCatalogue(ctx.orgId),lotoPolicy(ctx.orgId)]);
   const items=await Promise.all(array(doc?.data.items).map(async r=>{const def=master.devices.find(d=>d.code===r.code),photoToken=str(r.photoToken),eligible=def?.shortEligible===true;return {...r,safetyCategory:str(r.safetyCategory),categoryCompliant:['B','1','2','3','4'].indexOf(str(r.safetyCategory))>=['B','1','2','3','4'].indexOf(policy.minimumSafetyCategory),label:def?.label||str(r.label),category:def?.category||str(r.category),role:def?.role||'unknown',adopted:def?.adopted===true,shortEligible:eligible,url:devicePhotoValid(ctx,id,photoToken)?await signedUrl(photoToken):'',status:r.shortSelected===true?(eligible&&str(r.tag)&&photoToken&&str(r.procedure)?'documented_review_required':'incomplete_or_eligibility_withdrawn'):'registered'};}));
-  return {equipmentName:str(node.data.name),equipmentCode:str(node.data.code),version:Number(doc?.data.version)||0,policyVersion:master.version,minimumSafetyCategory:policy.minimumSafetyCategory,catalogue:master.devices.filter(d=>d.adopted),items,canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
+  return {equipmentName:str(node.data.name),equipmentCode:str(node.data.code),version:Number(doc?.data.version)||0,policyVersion:master.version,minimumSafetyCategory:policy.minimumSafetyCategory,catalogue:master.devices.filter(d=>d.adopted),items,preShiftChecks:equipmentPreShiftScope(id,Number(doc?.data.version)||0,items.map((d:Obj)=>({deviceId:str(d.deviceId),code:str(d.code),label:str(d.label),category:str(d.category),role:str(d.role),tag:str(d.tag),location:str(d.location),adopted:d.adopted===true,validationReference:str(d.validationReference)}))),canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
  })],
  'POST /api/org/saf/equipment-devices/program-photo':[orgRoute('org.saf.equipment_devices.program_photo','SAF.view',async ctx=>{
   const {id}=await equipment(ctx);await rateLimit('saf-program-photo',ctx.uid,240,3600);const deviceId=str(ctx.body.deviceId);
