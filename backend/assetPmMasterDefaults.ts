@@ -5,7 +5,7 @@ import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';
 import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {TASK_QUESTIONS,TASK_DECISION_REVISION,taskDecisionPath} from './safTaskDecision';
 import {ACTIVITY_CLASSES} from './safActivityClasses';
-export const ASSET_PM_SCHEMA_VERSION='2026.12.12.10';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.12.11';
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
@@ -340,11 +340,34 @@ function exactTopicSkills(topics:string[],text:string){
   return items.map(s=>str(s.code));
  }));
 }
+// Task-specific technical topics first, then the competency for the actual work method.
+const methodSkillTopics:[RegExp,string[]][]=[
+ [/\b(review|record|document|log|report|capture|retrieve|compare|trend|analyse|analyze|verify evidence|confirm)\b/,['Work order management','Evidence evaluation']],
+ [/\b(inspect|check|examine|observe|assess|monitor|measure|condition)\b/,['Condition monitoring','Hazard identification']],
+ [/\b(repair|replace|restore|dismantle|disassemble|overhaul|install|fit|tighten|adjust)\b/,['Corrective maintenance','Lockout tagout']],
+ [/\b(lubricat\w*|greas\w*|oil change)\b/,['Tribology','Preventive maintenance']],
+ [/\b(calibrat\w*|measurement|test instrument|metrology)\b/,['Metrology','Measurement uncertainty']],
+ [/\b(startup|start up|shutdown|shut down|operate|operator|changeover|recipe|permissive)\b/,['Standard work','Line startup']],
+ [/\b(cip|cop|clean\w*|saniti\w*|wash\w*|hygiene)\b/,['Food hygiene','Chemical handling']],
+ [/\b(fault|diagnos\w*|troubleshoot\w*|failure|breakdown)\b/,['Failure mode analysis','Root cause analysis']],
+ [/\b(electrical|voltage|switchgear|wiring|energiz\w*|energised)\b/,['Electrical safety','Electrical testing']],
+ [/\b(guard|interlock|inching|jogging|safety device)\b/,['Machine guarding','Machine safety controls']],
+ [/\b(statutory|compliance|permit|regulatory|certificate)\b/,['Compliance monitoring','Permit to work']],
+ [/\b(weld\w*|brazing|hot work)\b/,['Welding','Permit to work']],
+ [/\b(confined space)\b/,['Confined space safety','Permit to work']],
+ [/\b(height|roof access)\b/,['Working at height','Permit to work']]
+];
 export function relevantTaskSkills(task:Obj,activity:Obj={},assembly:Obj={}){
  const own=ownText(task),context=norm([ownText(activity),label(assembly),str(assembly.description)].join(' '));
  const direct=skillTopics.filter(([rx])=>rx.test(own));
  const scoped=direct.length?direct:skillTopics.filter(([rx])=>rx.test(context));
- return unique([...codes(task.requiredSkills),...codes(task.skillCodes),...codes(task.skills),...exactTopicSkills(scoped.flatMap(([,topics])=>topics),own)]);
+ const technical=unique([...resolveMasterCodes([...codes(task.requiredSkills),...codes(task.skillCodes),...codes(task.skills)],skillMaster).codes,...exactTopicSkills(scoped.flatMap(([,topics])=>topics),own)]);
+ const method=exactTopicSkills(methodSkillTopics.filter(([rx])=>rx.test(own)).flatMap(([,topics])=>topics),own);
+ // A baseline work-method competency is a real HR requirement, not evidence of specialist competence.
+ // Keep technical coverage visible separately; never assign unrelated trade skills to fill a count.
+ const discipline=technical.length?[]:skillsForDisciplines(taskDisciplines(task,activity,assembly));
+ const baseline=exactTopicSkills(['Job safety analysis','Standard work'],own);
+ return unique([...technical,...discipline,...method,...baseline]);
 }
 const ownText=(a:Obj)=>norm([label(a),str(a.instructions),str(a.description),str(a.method),str(a.expectedEndState),str(a.taskDescription),str(a.action),str(a.procedure),str(a.workMethod),str(a.instruction),str(a.step),str(a.task)].join(' '));
 export function taskDisciplines(task:Obj,activity:Obj={},assembly:Obj={}):DisciplineRequirement[]{
@@ -459,38 +482,48 @@ const className=(code:string)=>ACTIVITY_CLASSES.find(x=>x.code===code)?.label||c
 export function draftDecisionReview(row:Obj){
  const source=sourceDecisionAnswers(row),suggestions=taskScreeningSuggestions(row),subject=ownText(row);
  const title=label(row)||str(row.action)||str(row.taskDescription)||'Task';
- const intrusive=/\b(replace|replacement|dismantle|disassemble|overhaul|adjust|tighten|lubricate|remove|repair|change|service|align|clean|mountings?|geometry|clearances?|fasteners?|unblock|strip|wash|grease|flush|inspect|check|examine)\b/.test(subject);
  const specialistClasses=taskSpecialistClasses(row);
- const explicitMotion=source.inching==='yes'||suggestions.inching?.answer==='yes'||source.infeasible==='yes'||source.minorProtected==='yes'||specialistClasses.includes('AC21')||specialistClasses.includes('AC22');
- const needsOperation=/\b(start up|startup|start the machine|restart|run the machine|functional test|performance test|cycle test|energize|energise|live test|operate (the )?(equipment|machine))\b/.test(subject);
- // A defined non-contact method is a *conditional* proposal, not a finding about installed safeguards.
- // Never reinterpret physical work, chemical exposure or an exception as a harmless visual check.
- const physical=/\b(replace|replacement|dismantle|disassemble|overhaul|adjust|tighten|lubricate|remove|repair|service|align|clean|unblock|wash|grease|flush|touch|reach|enter|open|pressurized|pressurised|chemical splash|live electrical|hot surface|confined space|work at height)\b/.test(subject);
- const desk=/\b(review|read|record|retrieve|compare|analyse|analyze|document|extract|log)\b/.test(subject)&&/\b(records?|reports?|history|trends?|logs?|documentation|hmi|display|interface|data|register|certificate|specification)\b/.test(subject);
- const guarded=/\b(guarded observation|guarded position|outside (the )?(guard|guarding|danger zone|equipment)|non contact|remote monitoring|external observation|visual only|visual inspection only)\b/.test(subject);
  const routine=/\b(operator|routine|daily|shift|normal production)\b/.test(subject);
- const positiveExposure=['body','door','moving','otherExposure','nonEnergy'].some(k=>source[k]==='yes'||suggestions[k]?.answer==='yes');
- const limited=(desk||guarded)&&!physical&&!positiveExposure&&!explicitMotion&&!needsOperation&&!specialistClasses.length;
- const isolated=intrusive&&!limited&&!explicitMotion&&!needsOperation;
- const scenario:Record<string,string>=limited?{routine:routine?'yes':'no',stop:'no',body:'no',door:'no',moving:'no',otherExposure:'no',nonEnergy:'no',inching:'no'}:isolated?{routine:routine?'yes':'no',stop:'yes',body:'yes',door:'yes',moving:'yes',otherExposure:'yes',inching:'no',minorProtected:'no',loss:'no',infeasible:'no',partial:'no'}:{};
- const scenarioLabel=limited?(desk?'Records/interface-only':'Guarded non-contact observation')+' scope for '+title+'. Only from an approved safe position; no contact, access, hazardous energy or additional permit exposure. If any condition fails, stop and reassess.':isolated?'Conservative fully isolated physical-work scope for '+title+'. Treat the work as potentially intrusive; confirm access, hazardous energy, other hazards and actual isolation points. No live test or exception is assumed.':'Task evidence for '+title+'. Confirm the missing scope, necessary motion or exception before classification.';
- const why:Record<string,string>=limited?{routine:'Routine only if this is explicitly normal operator/shift work.',stop:'Read or observe only, without altering machine state.',body:'Defined scope stays outside all danger zones.',door:'Defined scope keeps guards closed and intact.',moving:'Defined scope excludes contact and exposure to unexpected motion.',otherExposure:'Defined scope excludes electrical, pressure, chemical, thermal and gravity exposure.',nonEnergy:'Defined scope excludes additional hazards and permit conditions.',inching:'Read or observe only; no controlled movement required.'}:{routine:'Treat as maintenance unless the defined task explicitly indicates routine operator/shift work.',stop:'Proposed method is stopped and isolated.',body:'Conservatively assume intrusive access until the actual method is confirmed.',door:'Conservatively assume guarding may need to be opened until the actual method is confirmed.',moving:'Protect against unexpected movement and stored energy during physical work.',otherExposure:'Conservatively include other relevant hazardous energy until sources are verified.',inching:'The proposed isolated method does not require controlled movement.',minorProtected:'No alternative-safeguard exception assumed.',loss:'No production-loss exception is assumed; actual process impact requires verification.',infeasible:'Full isolation is the proposed default; no technical exception assumed.',partial:'No retained energy assumed.'};
+ const hazardContext=norm(str(row.screeningHazardContext));
+ const context=norm(str(row.screeningAssemblyContext));
+ const explicitMotion=source.inching==='yes'||suggestions.inching?.answer==='yes';
+ const sourceComplete=taskDecisionPath(source);
+ // Propose a bounded working method; answers describe that method, not a verified machine condition.
+ const desk=/\b(review|read|record|retrieve|compare|analyse|analyze|document|extract|log|capture|trend|confirm|verify|observe|check)\b/.test(subject)&&/\b(records?|reports?|history|trends?|logs?|documentation|hmi|display|interface|data|register|certificate|specification|alarms?|readings?|results?|recipe|permissives?|checklist|evidence|samples?)\b/.test(subject);
+ const guarded=/\b(guarded observation|guarded position|outside (the )?(guard|guarding|danger zone|equipment)|non contact|remote monitoring|external observation|visual only|visual inspection only)\b/.test(subject);
+ const visual=/\b(visual|observe|look for|visible|inspect externally)\b/.test(subject);
+ const operation=/\b(start up|startup|start the machine|restart|run the machine|functional test|performance test|cycle test|energiz\w*|energise|live test|operate (the )?(equipment|machine)|shutdown|shut down)\b/.test(subject);
+ const physical=/\b(replace|replacement|dismantle|disassemble|overhaul|adjust|tighten|lubricate|remove|repair|service|align|clean|unblock|wash|grease|flush|touch|reach|enter|open|install|fit|strip|torque|measure clearance|inspect internally|chemical splash|live electrical|hot surface|confined space|work at height)\b/.test(subject);
+ const explicitAccess=['body','door'].some(k=>source[k]==='yes'||suggestions[k]?.answer==='yes');
+ const explicitEnergy=['moving','otherExposure'].some(k=>source[k]==='yes'||suggestions[k]?.answer==='yes');
+ const nonEnergy=source.nonEnergy==='yes'||suggestions.nonEnergy?.answer==='yes'||specialistClasses.some(code=>['AC09','AC10','AC11','AC12','AC13','AC14','AC17','AC18','AC19'].includes(code));
+ const energySpecialist=specialistClasses.some(code=>['AC04','AC07','AC08','AC15','AC16','AC21','AC22'].includes(code));
+ // Do not assume validated safeguards, technical infeasibility, live work or retained energy.
+ // Explicit normal observations are bounded to designated safe positions; contradictory task evidence wins.
+ const readOnly=(desk||guarded||visual)&&!physical&&!explicitAccess&&!explicitEnergy&&!nonEnergy&&!energySpecialist&&!explicitMotion;
+ const specialistOnly=nonEnergy&&!energySpecialist&&!explicitEnergy&&!explicitAccess&&!physical&&!explicitMotion;
+ const energyContext=/\b(machine|equipment|assembly|drive|motor|valve|pump|conveyor|mechanical|electrical|hydraulic|pneumatic|pressure|filler|bearing|gear|energy|actuator|shaft)\b/.test(context+' '+hazardContext+' '+subject);
+ const isolated=!readOnly&&!specialistOnly&&!explicitMotion&&(physical||explicitAccess||explicitEnergy||energySpecialist||energyContext)&&!operation;
+ const normalOperation=operation&&!physical&&!explicitAccess&&!explicitEnergy&&!energySpecialist&&!nonEnergy&&!explicitMotion;
+ const method=sourceComplete.decision.code?'source':explicitMotion?'controlled_motion':readOnly?'non_contact':isolated?'isolated':normalOperation?'normal_interface':specialistOnly?'specialist':'undefined_or_mixed';
+ const base:Record<string,string>={routine:routine?'yes':'no',stop:'no',body:'no',door:'no',moving:'no',otherExposure:'no',nonEnergy:'no',inching:'no',minorProtected:'no',loss:'no',infeasible:'no',partial:'no'};
+ const scenario:Record<string,string>=method==='non_contact'||method==='normal_interface'?base:method==='isolated'?{...base,stop:'yes',body:explicitAccess||physical?'yes':'no',door:source.door==='yes'||suggestions.door?.answer==='yes'?'yes':'no',moving:'yes',otherExposure:source.otherExposure==='yes'||suggestions.otherExposure?.answer==='yes'||energySpecialist?'yes':'no',nonEnergy:nonEnergy?'yes':'no'}:method==='controlled_motion'?{...base,stop:'yes',moving:'yes',inching:'yes',body:explicitAccess?'yes':'no',door:source.door==='yes'||suggestions.door?.answer==='yes'?'yes':'no',otherExposure:source.otherExposure==='yes'||suggestions.otherExposure?.answer==='yes'?'yes':'no'}:method==='specialist'?{...base,nonEnergy:'yes'}:{};
+ const scenarioLabel=method==='source'?'Source-defined method for '+title:method==='non_contact'?'Proposed read-only/visual method for '+title+': only at a designated safe position, intact guarding, no contact or hazardous-energy exposure.':method==='normal_interface'?'Proposed normal operation for '+title+': authorized normal controls only, intact safeguards and no access or contact with hazardous zones.':method==='isolated'?'Proposed stopped and fully isolated method for '+title+': perform physical work only with applicable energy controls, no retained energy or live exception.':method==='controlled_motion'?'Task explicitly requires controlled motion: '+title+'. Independent authorization and verified safeguards required.':method==='specialist'?'Proposed specialist work for '+title+': applicable permit and exposure controls required.':'Method for '+title+' is mixed or insufficiently defined; separate physical intervention from operational testing and establish applicable controls before work.';
+ const why:Record<string,string>={routine:routine?'Task wording identifies routine operator or shift activity.':'Proposed as nonroutine maintenance or specialist work.',stop:scenario.stop==='yes'?'Proposed work method requires stopped equipment.':'Defined method uses safe observation or normal controls without a maintenance stop.',body:scenario.body==='yes'?'Proposed physical access may enter a danger zone.':'Proposed method excludes entry into danger zones.',door:scenario.door==='yes'?'Task explicitly identifies guard/access opening.':'No guard removal is included in the proposed method; reassess if access requires it.',moving:scenario.moving==='yes'?'Potential machine motion or stored energy requires control.':'Defined method excludes interaction with moving parts or stored energy.',otherExposure:scenario.otherExposure==='yes'?'Task or linked risk identifies additional hazardous energy.':'No additional energy exposure is included in the defined method; establish actual energy sources before work.',nonEnergy:scenario.nonEnergy==='yes'?'Task identifies specialist hazards or permit conditions.':'No separate permit hazard is included in the defined method.',inching:scenario.inching==='yes'?'The task explicitly calls for controlled motion.':'Proposed method does not require inching.',minorProtected:'No validated alternative protection is assumed.',loss:'No production-loss exception is assumed; production impact does not justify unsafe work.',infeasible:'Proposed method uses full isolation; no technical exception assumed.',partial:'No retained energy is proposed.'};
  const answers:Record<string,string>={};
- for(const [key] of TASK_QUESTIONS){
+ if(method==='source')Object.assign(answers,sourceComplete.answers);
+ else for(const [key] of TASK_QUESTIONS){
   const supplied=source[key],inferred=suggestions[key]?.answer;
-  if(supplied)answers[key]=supplied;
-  else if(inferred)answers[key]=inferred;
-  else if(scenario[key])answers[key]=scenario[key];
+  // A partial source exception claim cannot establish validated alternative protection or necessity.
+  if(['minorProtected','infeasible','partial'].includes(key)&&supplied==='yes'&&method!=='source')continue;
+  if(supplied)answers[key]=supplied;else if(inferred)answers[key]=inferred;else if(scenario[key])answers[key]=scenario[key];
  }
- const draft=taskDecisionPath(answers),completeSource=taskDecisionPath(source);
- const proposedClassCode=completeSource.decision.code|| (draft.decision.code==='AC03'||(limited&&draft.decision.code==='AC01')?draft.decision.code:'');
- // A missing working method is an explicit, conservative AC20 catalogue routing disposition,
- // not a fabricated yes/no answer or a completed SAF decision. Specialized positive evidence
- // can route an unresolved task to its specific SAF class; authorization is always separate.
- const routingClassCode=proposedClassCode|| (specialistClasses.includes('AC21')?'AC21':specialistClasses.includes('AC22')||suggestions.inching?.answer==='yes'?'AC22':specialistClasses.includes('AC08')?'AC08':specialistClasses[0])|| (physical&&!explicitMotion&&!needsOperation&&(suggestions.moving?.answer==='yes'||suggestions.otherExposure?.answer==='yes')?'AC03':'AC20');
- const scopeGate={question:'Does the catalogue contain a complete, consistent proposed SAF decision path for this task?',answer:proposedClassCode?'yes':'no',classCode:routingClassCode,conclusion:proposedClassCode?className(proposedClassCode):className(routingClassCode)+' — conservative routing; detailed method or equipment evidence is insufficient for a completed SAF path.',executionAuthorized:false};
+ const draft=taskDecisionPath(answers);
+ const proposedClassCode=draft.decision.code&&(!draft.decision.exception||method==='source'||method==='controlled_motion')?draft.decision.code:'';
+ const routingClassCode=proposedClassCode||specialistClasses[0]||'AC20';
+ const scopeGate={question:'Does the catalogue contain a complete, consistent proposed SAF decision path for this task?',answer:proposedClassCode?'yes':'no',classCode:routingClassCode,conclusion:proposedClassCode?className(proposedClassCode):className(routingClassCode)+' — separate or define the working method before execution.',executionAuthorized:false};
  const reachable=new Set(draft.path.map(([key])=>key));
- return {routingClassCode,scopeGate,additionalClassCodes:specialistClasses.filter(code=>code!==routingClassCode),proposedAnswers:answers,proposedClassCode,proposedConclusion:proposedClassCode?(completeSource.decision.code?completeSource.decision.reason:draft.decision.reason):'Hold for equipment-specific safety review. Do not authorize execution or assume an isolation exception.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:scenarioLabel,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:draft.decision.code&&!reachable.has(key)?null:answers[key]||null,status:draft.decision.code&&!reachable.has(key)?'not_applicable_to_branch':source[key]?'source':suggestions[key]?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:draft.decision.code&&!reachable.has(key)?'Question is not reached by the exact SAF decision path.':source[key]?'Source answer':suggestions[key]?.basis||(answers[key]?why[key]||'Conditional method assumption; verify on equipment':'Site/task evidence required')})),reviewRequired:true,executionAuthorized:false};
+ return {routingClassCode,scopeGate,method,additionalClassCodes:specialistClasses.filter(code=>code!==routingClassCode),proposedAnswers:draft.answers,proposedClassCode,proposedConclusion:proposedClassCode?draft.decision.reason:'Hold for equipment-specific method definition; do not authorize execution.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:scenarioLabel,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:proposedClassCode&&!reachable.has(key)?null:answers[key]||null,status:proposedClassCode&&!reachable.has(key)?'not_applicable_to_branch':source[key]&&answers[key]===source[key]?'source':suggestions[key]&&answers[key]===suggestions[key].answer?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:proposedClassCode&&!reachable.has(key)?'Question not reached after the terminal SAF outcome.':source[key]&&answers[key]===source[key]?'Source answer':suggestions[key]&&answers[key]===suggestions[key].answer?suggestions[key].basis:answers[key]?why[key]||'Proposed working method':'The task method does not establish this answer.'})),reviewRequired:true,executionAuthorized:false};
 }
 export function alignedTaskDecision(row:Obj){
  const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source),suggestions=taskScreeningSuggestions(row),draftReview=draftDecisionReview(row);
@@ -516,7 +549,7 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const energySourceCodes=unique([...energy.energySourceCodes,...taskEnergy.energySourceCodes]);
  const ownDisciplines=taskDisciplines(a,a,assembly);
  const riskByCode=new Map(riskProfiles.map(r=>[str(r.code),r]));
- const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly);return {...t,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...relevantTaskSkills(t,a,assembly)]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision({...t,screeningHazardContext:codes(t.riskProfileRefs).map(ref=>{const r=riskByCode.get(ref)||{};return [str(r.exposureScenario),str(r.name),str(r.description)].join(' ');}).join(' ')})};});
+ const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly);return {...t,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...relevantTaskSkills(t,a,assembly)]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision({...t,screeningAssemblyContext:[label(assembly),str(assembly.description),label(a)].join(' '),screeningHazardContext:codes(t.riskProfileRefs).map(ref=>{const r=riskByCode.get(ref)||{};return [str(r.exposureScenario),str(r.name),str(r.description)].join(' ');}).join(' ')})};});
  const disciplineRequirements=normalizeDisciplineRequirements([...ownDisciplines,...tasks.flatMap(t=>t.disciplineRequirements)]),discipline=primaryDiscipline(disciplineRequirements,str(a.primaryDisciplineCode)||str(a.disciplineCode));
  const raw=sourceDecisionAnswers(a);
  // Only use a shared answer if every task explicitly has that same answer. No guessed safe branch.
