@@ -1,6 +1,6 @@
 {
   "version": "4.0.0-candidate",
-  "status": "design-not-seed",
+  "status": "engineering-preview-not-full-seed",
   "baseline": {
     "assetClasses": 2066,
     "assemblyTypes": 998,
@@ -40,14 +40,42 @@
         "year"
       ],
       "requireExistingSchedulerMapping": true,
-      "calendarAndMeterTriggersSeparate": true
+      "calendarAndMeterTriggersSeparate": true,
+      "meterTriggers": "Keep operating-hour and cycle counters separate from elapsed calendar scheduling; do not silently convert."
     },
     "maintenanceClassification": {
-      "preserveExistingCodes": true
+      "preserveExistingCodes": true,
+      "operations": {
+        "label": "Operations",
+        "subcategories": [
+          "Startups",
+          "Shutdowns",
+          "Changeovers",
+          "CIPs",
+          "COPs",
+          "Minor Operational Interventions"
+        ],
+        "preserveV3Codes": true,
+        "publicationRequiresCodeCrosswalk": true
+      }
     },
     "safety": {
       "useActiveMatrix": true,
-      "unverifiedControlsCannotReduceRisk": true
+      "unverifiedControlsCannotReduceRisk": true,
+      "mandatoryEquipmentAmPreShift": {
+        "activities": [
+          "Safety Devices Verification",
+          "Machine Guards Verification"
+        ],
+        "source": "organizations/{org}/equipment_safety_devices/{equipmentId}",
+        "frequency": {
+          "unit": "shift",
+          "cycleLength": 1,
+          "referenceCode": "FRQ-001"
+        },
+        "scope": "Current register version and physical device IDs; no fabricated tags; missing or stale register requires review.",
+        "executionAuthorized": false
+      }
     }
   },
   "sectors": [
@@ -80,7 +108,13 @@
     "ports",
     "district energy",
     "commercial refrigeration",
-    "space ground infrastructure"
+    "space ground infrastructure",
+    "tobacco processing",
+    "cosmetics and personal care",
+    "petroleum refining",
+    "asphalt production",
+    "heavy construction",
+    "aviation ground support"
   ],
   "technologyVariants": [
     "legacy mechanical",
@@ -155,5 +189,27 @@
     "publication": "development-only staging, resumable import, verify counts and links, atomic pointer switch, rollback",
     "preserveExistingOrganizationRecords": true,
     "requireExplicitApprovalBeforeProduction": true
+  },
+  "implementation": {
+    "source": "backend/assetCatalogueV4Candidates.ts",
+    "status": "bounded candidate subset, not complete replacement",
+    "actual": {
+      "sectors": 27,
+      "assetTechnologyFamilies": 43,
+      "assemblyContexts": 57,
+      "activities": 61,
+      "tasks": 183
+    },
+    "preview": "PRC asset catalogue / Browse V4 engineering preview",
+    "staging": "Server-side from deployed GitHub source, SHA256-addressed isolated development staging; no browser file upload; not an active catalogue.",
+    "pending": [
+      "Complete V3 source and exact code mappings",
+      "Full sector, age, technology and assembly expansion",
+      "Per-task hazard, injury and control code mapping plus reviewed initial/residual ratings",
+      "Approved PM schedule adoption and live work-order generation",
+      "Complete automatic AM schedule execution integration",
+      "Full V4 manifest sharding and atomic active release publication",
+      "Independent OEM, safety and regulated-sector review"
+    ]
   }
 }
