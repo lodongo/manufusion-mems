@@ -1,3 +1,4 @@
+import {effectiveSafetyItems} from './safConfiguration';
 import {pmPastUnassigned,pmStoredZone,pmPaperPlanningScope,pmNeedsPlanning} from './maintenancePmPlanningScope';
 import {taskClassificationVerdict} from './safTaskDecision';
 import {calledScheduleDetails} from './maintenancePmCalledDetails';
@@ -204,10 +205,11 @@ async function productionLine(ctx: OrgContext, wo: Doc) {
         throw new HttpError(409, 'The production-line mapping must reference a designated line node in the same site.');
     return { id, name: str(line.data.name), path };
 }
-async function safetyCatalogue() {
+async function safetyCatalogue(ctx:OrgContext) {
     const out: Obj = {};
-    for (const key of ['hazardousEnergy', 'hazards', 'impacts', 'controlMeasures'])
-        out[key] = rows((await getDoc(`module_workspaces/SAF/metadata/${key}`))?.data.items).map((x) => ({ code: x.code, label: x.label }));
+    const keys=['hazardousEnergy','externalEnergySources','hazards','impacts','controlMeasures','injuryNatures','hazardMitigations','permitTypes','machineStatuses'] as const;
+    for (const key of keys) out[key]=(await effectiveSafetyItems(ctx.orgId,key)).map(x=>({code:x.code,label:x.label}));
+    out.hazardousEnergy=[...rows(out.hazardousEnergy),...rows(out.externalEnergySources)];
     return out;
 }
 async function equipmentSafety(ctx: OrgContext, wos: Doc[]) {
@@ -1370,7 +1372,7 @@ async function windowSave(ctx: OrgContext) {
     const overrideReason=(str(b.capacityOverrideReason).trim()||(pmState?'PM planner allocation confirmed; availability, overlap and loading findings are advisory.':'' )).slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
     // Safety prerequisites to verify before physical work starts (isolation and permits).
     const steps: Obj[] = [],
-        catalogue = await safetyCatalogue();
+        catalogue = await safetyCatalogue(ctx);
     const label = (kind: string, code: string) => str(rows(catalogue[kind]).find((x) => x.code === code)?.label) || code;
     const needsIsolation = wos.some((wo) => tasksOf(wo).some((t) => t.lotoRequired === true));
     for (const e of await equipmentSafety(ctx, wos)) {
@@ -1537,7 +1539,7 @@ async function windowAction(ctx: OrgContext, action: string) {
             equipment: snapshot.equipment,
             workOrders: snapshot.workOrders,
             fingerprint: snapshot.fingerprint,
-            safetyCatalogue: await safetyCatalogue(),
+            safetyCatalogue: await safetyCatalogue(ctx),
             approvedSnapshot: snapshot,
         };
     }
@@ -1553,7 +1555,7 @@ async function windowAction(ctx: OrgContext, action: string) {
                 tasks: tasksOf(wo).filter((t) => rows(w.data.tasks).some((s) => s.woCode === wo.id && s.taskId === t.id)),
             })),
             fingerprint: c.fingerprint,
-            safetyCatalogue: await safetyCatalogue(),
+            safetyCatalogue: await safetyCatalogue(ctx),
             approvedSnapshot: w.data.approvedReport || null,
         };
     if (['approve_engineering', 'approve_safety', 'reject_window', 'authorize_window'].includes(action))
@@ -3330,7 +3332,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 const hazards=[...snapshot.inheritedRisks.map(r=>({...r,registryInherited:true})),...retained].map(r=>{const before=scoreMaintenanceRisk(matrix,object(r.beforeRatings) as Record<string,number>),after=scoreMaintenanceRisk(matrix,object(r.afterRatings) as Record<string,number>);if(after.tolerability==='Intolerable')throw new HttpError(409,'Residual risk is intolerable. Resolve in Safety before planning.');return {...r,before:before.score+' · '+before.band,after:after.score+' · '+after.band,beforeScore:before,afterScore:after};});
                 await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,registryTaskId:snapshot.taskId,registryVersion:snapshot.version,pmMasterSafetyReference:'',pmEquipmentProgramReference:snapshot.taskId?'':hash({snapshot,verdict:reference.verdict,state:reference.requiredState,ref:t.catalogueReference}),registrySafety:snapshot as unknown as Obj,permitCodes:snapshot.permitCodes,lotoRequired:snapshot.classCodes[0]==='AC03'||snapshot.isolationCodes.length>0,liveEquipment:reference.requiredState==='run',energySourceCodes:snapshot.isolationCodes,isolation:reference.outcome+' — follow current equipment Safety reference and verify before execution.',pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid,pmReferenceSafetyOutcome:reference.outcome}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.reference_safety_confirmed',reference.outcome);return {ok:true};
             }
-            const matrix=((await getDoc(root(ctx)+'/saf/risk_matrix'))?.data.configuration||defaultMaintenanceRiskMatrix) as unknown as RiskMatrix,catalogue=await safetyCatalogue(),energy=await getDoc(root(ctx)+'/equipment_stored_energy/'+str(d.unitId)),requiredState=str(rows(d.pmOccurrences).find(o=>o.taskId===task.id)?.requiredMachineState);
+            const matrix=((await getDoc(root(ctx)+'/saf/risk_matrix'))?.data.configuration||defaultMaintenanceRiskMatrix) as unknown as RiskMatrix,catalogue=await safetyCatalogue(ctx),energy=await getDoc(root(ctx)+'/equipment_stored_energy/'+str(d.unitId)),requiredState=str(rows(d.pmOccurrences).find(o=>o.taskId===task.id)?.requiredMachineState);
             const pmMode=str(task.pmActivityMode),catalogueSafetyClass=str(task.pmCatalogueSafetyClass),mandatoryFullLoto=pmMode==='execute'&&requiredState==='non_run'||catalogueSafetyClass==='AC03';
             const recommendedSafety=mandatoryFullLoto?'full_loto':catalogueSafetyClass==='AC02'?'short_intervention':catalogueSafetyClass==='AC01'?'no_additional_intervention':'review_required';
             const registryChoices=await pmRegistryChoices(ctx,wo,task);
