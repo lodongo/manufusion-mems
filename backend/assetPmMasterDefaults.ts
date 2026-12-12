@@ -357,18 +357,19 @@ const methodSkillTopics:[RegExp,string[]][]=[
  [/\b(confined space)\b/,['Confined space safety','Permit to work']],
  [/\b(height|roof access)\b/,['Working at height','Permit to work']]
 ];
-export function relevantTaskSkills(task:Obj,activity:Obj={},assembly:Obj={}){
+export function taskSkillCoverage(task:Obj,activity:Obj={},assembly:Obj={}){
  const own=ownText(task),context=norm([ownText(activity),label(assembly),str(assembly.description)].join(' '));
  const direct=skillTopics.filter(([rx])=>rx.test(own));
  const scoped=direct.length?direct:skillTopics.filter(([rx])=>rx.test(context));
- const technical=unique([...resolveMasterCodes([...codes(task.requiredSkills),...codes(task.skillCodes),...codes(task.skills)],skillMaster).codes,...exactTopicSkills(scoped.flatMap(([,topics])=>topics),own)]);
+ const technical=unique([...resolveMasterCodes([...codes(task.requiredSkills),...codes(task.skillCodes),...codes(task.skills)],skillMaster).codes,...exactTopicSkills(scoped.flatMap(([,topics])=>topics),own),...resolveMasterCodes(rules.filter(r=>r.pattern.test(own)).flatMap(r=>r.skills),skillMaster).codes]);
  const method=exactTopicSkills(methodSkillTopics.filter(([rx])=>rx.test(own)).flatMap(([,topics])=>topics),own);
  // A baseline work-method competency is a real HR requirement, not evidence of specialist competence.
  // Keep technical coverage visible separately; never assign unrelated trade skills to fill a count.
  const discipline=technical.length?[]:skillsForDisciplines(taskDisciplines(task,activity,assembly));
  const baseline=exactTopicSkills(['Job safety analysis','Standard work'],own);
- return unique([...technical,...discipline,...method,...baseline]);
+ return {codes:unique([...technical,...discipline,...method,...baseline]),technicalCodes:unique([...technical,...discipline]),methodCodes:unique([...method,...baseline])};
 }
+export function relevantTaskSkills(task:Obj,activity:Obj={},assembly:Obj={}){return taskSkillCoverage(task,activity,assembly).codes;}
 const ownText=(a:Obj)=>norm([label(a),str(a.instructions),str(a.description),str(a.method),str(a.expectedEndState),str(a.taskDescription),str(a.action),str(a.procedure),str(a.workMethod),str(a.instruction),str(a.step),str(a.task)].join(' '));
 export function taskDisciplines(task:Obj,activity:Obj={},assembly:Obj={}):DisciplineRequirement[]{
  const own=ownText(task),context=norm([ownText(activity),label(assembly),str(assembly.description)].join(' '));
@@ -500,10 +501,10 @@ export function draftDecisionReview(row:Obj){
  const energySpecialist=specialistClasses.some(code=>['AC04','AC07','AC08','AC15','AC16','AC21','AC22'].includes(code));
  // Do not assume validated safeguards, technical infeasibility, live work or retained energy.
  // Explicit normal observations are bounded to designated safe positions; contradictory task evidence wins.
- const readOnly=(desk||guarded||visual)&&!physical&&!explicitAccess&&!explicitEnergy&&!nonEnergy&&!energySpecialist&&!explicitMotion;
+ const readOnly=(desk||guarded||visual)&&!operation&&!physical&&!explicitAccess&&!explicitEnergy&&!nonEnergy&&!energySpecialist&&!explicitMotion;
  const specialistOnly=nonEnergy&&!energySpecialist&&!explicitEnergy&&!explicitAccess&&!physical&&!explicitMotion;
  const energyContext=/\b(machine|equipment|assembly|drive|motor|valve|pump|conveyor|mechanical|electrical|hydraulic|pneumatic|pressure|filler|bearing|gear|energy|actuator|shaft)\b/.test(context+' '+hazardContext+' '+subject);
- const isolated=!readOnly&&!specialistOnly&&!explicitMotion&&(physical||explicitAccess||explicitEnergy||energySpecialist||energyContext)&&!operation;
+ const isolated=!readOnly&&!specialistOnly&&!explicitMotion&&!specialistClasses.includes('AC21')&&!specialistClasses.includes('AC08')&&(physical||explicitAccess||explicitEnergy||energySpecialist||energyContext)&&!operation;
  const normalOperation=operation&&!physical&&!explicitAccess&&!explicitEnergy&&!energySpecialist&&!nonEnergy&&!explicitMotion;
  const method=sourceComplete.decision.code?'source':explicitMotion?'controlled_motion':readOnly?'non_contact':isolated?'isolated':normalOperation?'normal_interface':specialistOnly?'specialist':'undefined_or_mixed';
  const base:Record<string,string>={routine:routine?'yes':'no',stop:'no',body:'no',door:'no',moving:'no',otherExposure:'no',nonEnergy:'no',inching:'no',minorProtected:'no',loss:'no',infeasible:'no',partial:'no'};
@@ -516,7 +517,7 @@ export function draftDecisionReview(row:Obj){
   const supplied=source[key],inferred=suggestions[key]?.answer;
   // A partial source exception claim cannot establish validated alternative protection or necessity.
   if(['minorProtected','infeasible','partial'].includes(key)&&supplied==='yes'&&method!=='source')continue;
-  if(supplied)answers[key]=supplied;else if(inferred)answers[key]=inferred;else if(scenario[key])answers[key]=scenario[key];
+  if(supplied==='yes'||inferred==='yes')answers[key]='yes';else if(scenario[key])answers[key]=scenario[key];else if(supplied||inferred)answers[key]=supplied||inferred;
  }
  const draft=taskDecisionPath(answers);
  const proposedClassCode=draft.decision.code&&(!draft.decision.exception||method==='source'||method==='controlled_motion')?draft.decision.code:'';
@@ -549,7 +550,7 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const energySourceCodes=unique([...energy.energySourceCodes,...taskEnergy.energySourceCodes]);
  const ownDisciplines=taskDisciplines(a,a,assembly);
  const riskByCode=new Map(riskProfiles.map(r=>[str(r.code),r]));
- const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly);return {...t,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...relevantTaskSkills(t,a,assembly)]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision({...t,screeningAssemblyContext:[label(assembly),str(assembly.description),label(a)].join(' '),screeningHazardContext:codes(t.riskProfileRefs).map(ref=>{const r=riskByCode.get(ref)||{};return [str(r.exposureScenario),str(r.name),str(r.description)].join(' ');}).join(' ')})};});
+ const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly),skillCoverage=taskSkillCoverage(t,a,assembly);return {...t,technicalSkillCodes:skillCoverage.technicalCodes,methodSkillCodes:skillCoverage.methodCodes,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...relevantTaskSkills(t,a,assembly)]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision({...t,screeningAssemblyContext:[label(assembly),str(assembly.description),label(a)].join(' '),screeningHazardContext:codes(t.riskProfileRefs).map(ref=>{const r=riskByCode.get(ref)||{};return [str(r.exposureScenario),str(r.name),str(r.description)].join(' ');}).join(' ')})};});
  const disciplineRequirements=normalizeDisciplineRequirements([...ownDisciplines,...tasks.flatMap(t=>t.disciplineRequirements)]),discipline=primaryDiscipline(disciplineRequirements,str(a.primaryDisciplineCode)||str(a.disciplineCode));
  const raw=sourceDecisionAnswers(a);
  // Only use a shared answer if every task explicitly has that same answer. No guessed safe branch.
