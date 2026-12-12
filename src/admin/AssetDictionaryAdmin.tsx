@@ -384,7 +384,7 @@ function V3LibraryBrowser({initialClass}:{initialClass:string}){
     const [page,setPage]=useState(0);
     const [retry,setRetry]=useState(0);
     const [mappingData,setMappingData]=useState<{key:string;rows:V3Row[];coverage?:V3Row}|null>(null);
-    const [assemblyData,setAssemblyData]=useState<{key:string;type?:V3Row;classification:V3Row[];activities:V3Row[]}|null>(null);
+    const [assemblyData,setAssemblyData]=useState<{key:string;type?:V3Row;classification:V3Row[];activities:V3Row[];risks:V3Row[];hazards:V3Row[]}|null>(null);
     const [safetyData,setSafetyData]=useState<{key:string;risks:V3Row[];hazards:V3Row[]}|null>(null);
     const [issue,setIssue]=useState<{key:string;message:string}|null>(null);
     const [pinned,setPinned]=useState(false);
@@ -424,30 +424,20 @@ function V3LibraryBrowser({initialClass}:{initialClass:string}){
         if(!parts||!assemblyCode)return;
         let live=true;
         setAssemblyData(null);setIssue(null);
-        const n=Number(assemblyCode.split('-').pop());
-        const indices=pinned&&Number.isInteger(n)?ACTIVITY_RANGES.flatMap(([lo,hi],i)=>lo<=n&&n<=hi?[i]:[]):undefined;
-        void Promise.all([
-            readMatching(parts,'assemblyTypes',r=>r.code===assemblyCode),
-            readMatching(parts,'maintenanceClassification',()=>true),
-            readMatching(parts,'maintenanceActivities',r=>r.assemblyTypeCode===assemblyCode,indices?.length?indices:undefined)
-        ]).then(([types,classification,activities])=>{
-            if(!types[0])throw new Error('The mapped assembly definition is missing.');
-            if(live)setAssemblyData({key:assemblyCode,type:types[0],classification,activities});
-        }).catch(e=>{if(live)setIssue({key:assemblyCode,message:e instanceof Error?e.message:'Could not load maintenance activities.'});});
+        void callBackend<{assembly?:V3Row;classification:V3Row[];activities:V3Row[];risks:V3Row[];hazards:V3Row[]}>(V3_ENDPOINT+'/aligned-assembly',{classCode:cls,mappingCode:codeOf(path.mapping!)}).then(result=>{
+            if(!result.assembly)throw new Error('The aligned assembly definition is missing.');
+            if(live)setAssemblyData({key:assemblyCode,type:result.assembly,classification:result.classification,activities:result.activities,risks:result.risks,hazards:result.hazards});
+        }).catch(e=>{if(live)setIssue({key:assemblyCode,message:e instanceof Error?e.message:'Could not load aligned maintenance activities.'});});
         return()=>{live=false;};
-    },[parts,assemblyCode,pinned,retry]);
+    },[parts,assemblyCode,cls,path.mapping,pinned,retry]);
     useEffect(()=>{
         if(!parts||!riskKey)return;
         let live=true;
         setSafetyData(null);setIssue(null);
         const refs=refsKey?refsKey.split('|'):[];
-        void Promise.all([
-            readMatching(parts,'riskScenarioProfiles',r=>refs.includes(codeOf(r))),
-            readMatching(parts,'hazardProfiles',()=>true)
-        ]).then(([risks,hazards])=>{if(live)setSafetyData({key:riskKey,risks,hazards});})
-        .catch(e=>{if(live)setIssue({key:riskKey,message:e instanceof Error?e.message:'Could not load safety analysis.'});});
+        if(assemblyData?.key===assemblyCode){setSafetyData({key:riskKey,risks:assemblyData.risks.filter(r=>refs.includes(codeOf(r))),hazards:assemblyData.hazards});}
         return()=>{live=false;};
-    },[parts,riskKey,refsKey,retry]);
+    },[parts,riskKey,refsKey,retry,assemblyCode,assemblyData]);
     if((manifest.loading&&!manifest.data)||(tree.loading&&!tree.data))return <Spinner/>;
     if(manifest.error||tree.error||!manifest.data||!tree.data)return <div className='space-y-2'><Alert tone='error'>{manifest.error||tree.error||'Catalogue unavailable.'}</Alert><Button variant='secondary' onClick={()=>{manifest.reload();tree.reload();}}>Retry</Button></div>;
     const t=tree.data;
