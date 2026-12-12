@@ -48,7 +48,7 @@ export async function callPmWeek(orgId:string,week:string,mode:'manual'|'automat
    const assetTag=resolveMaintenanceEquipmentAsset(p.equipmentId,str(obj(equipment.attributes).assetTag),assets.map(a=>({id:a.id,status:str(a.data.status),workCenterId:str(a.data.workCenterId)})));
    const asset=assets.find(a=>a.id===assetTag)!;if(str(asset.data.siteId)&&asset.data.siteId!==siteId)throw Error('Linked asset belongs to another site');
    const task=await genericTaskForSite({orgId},siteId,p.releaseId,p.taskCode);if(Number(task.version)!==p.taskVersion)throw Error('Task revision changed; reconcile schedule before calling');if(p.releaseId==='asset-pm-v1'&&(task.equipmentId!==p.equipmentId||task.assemblyId!==p.nodeId))throw Error('Asset PM task snapshot does not match this assembly.');
-   const typeLabel=await meta('maintenanceTypes',p.maintenanceTypeCode),disciplineLabel=await meta('disciplines',p.discipline),activityLabel=await meta(p.maintenanceTypeCode==='MAI-005'?'amActivities':'pmActivities',p.activity,p.activity==='INSPECT'?'Inspection':p.activity||p.taskName);
+   const typeLabel=await meta('maintenanceTypes',p.maintenanceTypeCode),disciplineLabel=await meta('disciplines',p.discipline),activityLabel=await meta(p.maintenanceTypeCode==='MAI-005'?'amActivities':'pmActivities',p.activity,str(task.subcategoryLabel)||(p.activity==='INSPECT'?'Inspection':p.activity||p.taskName));
    const windowId=pmWindowId(p.equipmentId,week),windowPath=base+'/maintenance_pm_windows/'+windowId,old=await getDoc(windowPath);
    if(old&&(old.data.weekStart!==week||old.data.equipmentId!==p.equipmentId||old.data.status!=='planning'))throw Error('Weekly planning window cannot accept orders');
 
