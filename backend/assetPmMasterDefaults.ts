@@ -368,11 +368,12 @@ function supportedFrequency(unit:string,count:number){
 }
 export function frequency(a:Obj,subject=ownText(a),statutory=str(a.maintenanceSubcategoryCode)==='MT02.05'||!!str(a.statutoryInspectionCode)):FrequencyProposal|null{
  const f=isObj(a.frequency)?a.frequency:isObj(a.recommendedFrequency)?a.recommendedFrequency:{};
- const unitRaw=str(f.unit)||str(a.frequencyUnit)||str(a.activityFrequency),unit=({daily:'day',weekly:'week',monthly:'month',yearly:'year',hourly:'hour',annually:'year',shifts:'shift',hours:'hour',days:'day',weeks:'week',months:'month',years:'year',operating_hours:'operating_hour'} as Record<string,string>)[unitRaw.toLowerCase()]||unitRaw.toLowerCase(),cycleLength=Number(f.cycleLength??f.frequency??a.cycleLength??a.frequencyCount??(typeof a.frequency==='number'?a.frequency:0));
+ const textual=str(a.recommendedFrequency)||str(a.frequency)||str(a.activityFrequency),parsed=textual.toLowerCase().match(/^(?:every\s+)?(\d+)\s*(operating hours?|hours?|days?|weeks?|months?|years?|shifts?)$/);
+ const unitRaw=str(f.unit)||str(f.frequencyUnit)||str(a.frequencyUnit)||parsed?.[2].replace(' ','_')||str(a.activityFrequency)||textual,unit=({daily:'day',weekly:'week',monthly:'month',yearly:'year',hourly:'hour',annually:'year',shifts:'shift',hours:'hour',days:'day',weeks:'week',months:'month',years:'year',operating_hours:'operating_hour'} as Record<string,string>)[unitRaw.toLowerCase()]||unitRaw.toLowerCase(),cycleLength=Number(f.cycleLength??f.frequency??f.count??a.cycleLength??a.frequencyCount??a.frequencyValue??(typeof a.frequency==='number'?a.frequency:parsed?Number(parsed[1]):/^(daily|weekly|monthly|yearly|hourly|annually)$/i.test(unitRaw)?1:0));
  const own=norm([label(a),str(a.nature)].join(' '));
  const replacement=/\b(replace|replacement|renew|change)\b/.test(own);
  const replacementScope=replacement&&/\b(bearings?|bearing unit|bushings?)\b/.test(own);
- const code=str(f.referenceCode)||str(a.frequencyCode)||str(a.activityFrequency)||str(a.frequency);
+ const code=str(f.referenceCode)||str(f.code)||str(a.frequencyCode)||str(a.activityFrequency)||str(a.frequency)||str(a.recommendedFrequency);
  const explicit=supportedFrequency(unit,cycleLength)||freqCodes[code];
  if(replacementScope&&(['shift','hour','day'].includes(unit)||['FRQ-001','FRQ-002'].includes(code)))return {...freqCodes['FRQ-006'],referenceCode:'FRQ-006',basis:'Quarterly condition / replacement planning review; not an automatic replacement interval. Use OEM life and duty.',reviewRequired:true,planningOnly:true};
  // A legal examination interval cannot be inferred from a generic equipment catalogue.
@@ -503,7 +504,7 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const explicit=resolveMasterCodes([...codes(a.requiredSkills),...codes(a.skillCodes),...codes(a.skills),...arr(a.tasks).flatMap(t=>[...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)])],skillMaster);
  const inferred=resolveMasterCodes(matches.flatMap(r=>r.skills),skillMaster);
  const nature=norm(str(a.nature)||str(a.activityMode));
- const execute=/\b(do|execute|check and do|check do)\b/.test(nature)||/replace|adjust|tighten|lubricat|clean|repair|overhaul|calibrat|service/.test(activitySubject);
+ const execute=/\b(do|execute|check and do|check do)\b/.test(nature)||/replace|adjust|tighten|lubricat|clean|repair|overhaul|calibrat|service/.test(activitySubject)||arr(a.tasks).some(t=>/\b(replace|repair|dismantle|disassemble|tighten|lubricate|adjust|remove|install|clean|grease|overhaul)\b/.test(norm(label(t))));
  const check=/\bcheck\b/.test(nature)||/inspect|check|monitor|verify|test|review|examin/.test(activitySubject);
  const pmActivityMode=['check','execute'].includes(str(a.pmActivityMode))?str(a.pmActivityMode):execute?'execute':'check';
  const activityModeCode=execute&&check?'check_do':pmActivityMode==='execute'?'do':pmActivityMode==='check'?'check':'';
