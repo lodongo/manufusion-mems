@@ -1,3 +1,4 @@
+import {V4_CANDIDATE_ACTIVITIES,V4_CANDIDATE_COUNTS} from './assetCatalogueV4Candidates';
 import {createHash} from 'node:crypto';
 import {getDoc,writeDoc,commitChecked,nowIso,HttpError,isObj,str,type Obj} from './core';
 import {staff} from './guards';
@@ -126,7 +127,16 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
   await audit([{category:'admin',action:'assets.catalog.v3.loaded',actor:ctx.actor,meta:ctx.meta,target:{label:V3_VERSION},details:'Verified 177 immutable parts; candidate tasks and safety scenarios not authorized for execution; previous release retained.'}]);
   return {ok:true,errors:[],warnings:check.warnings,stats};
  })],
- 'POST /api/admin/assets/catalog/v3/status':[staff('admin.assets.catalog.v3.manifest','read',async()=>{
+ 'POST /api/admin/assets/catalog/v3/status':[staff('admin.assets.catalog.v3.manifest','read',async(ctx)=>{
+  if(ctx.body.v4Preview===true){
+   const [disciplineDoc,skillDoc,frequencyDoc]=await Promise.all([getDoc('module_workspaces/MNT/metadata/disciplines'),getDoc('module_workspaces/HRM/metadata/skillsMaster'),getDoc('module_workspaces/MNT/metadata/maintenanceFrequencies')]);
+   const activeCodes=(v:unknown)=>new Set(Array.isArray(v)?v.filter(isObj).filter(x=>x.active!==false&&x.selectable!==false).map(x=>str(x.code)):[]);
+   const disciplines=activeCodes(disciplineDoc?.data.items),skills=activeCodes(skillDoc?.data.items),frequencies=activeCodes(frequencyDoc?.data.items);
+   const q=str(ctx.body.query).toLowerCase().trim().slice(0,150);
+   const filtered=V4_CANDIDATE_ACTIVITIES.filter(a=>!q||[a.sector,a.asset,a.technology,a.assembly,a.category,a.subcategory,a.name].join(' ').toLowerCase().includes(q));
+   const page=Math.max(0,Math.min(10000,Math.floor(Number(ctx.body.page)||0)));
+   return {state:'engineering_preview',active:false,counts:V4_CANDIDATE_COUNTS,total:filtered.length,page,pageSize:10,items:filtered.slice(page*10,page*10+10).map(a=>({...a,metadataIssues:[...(!disciplines.has(a.primaryDisciplineCode)?['Discipline not active: '+a.primaryDisciplineCode]:[]),...a.requiredSkills.filter(s=>!skills.has(s)).map(s=>'Skill not active: '+s),...(a.frequency&&!frequencies.has(a.frequency.referenceCode)?['Frequency not active: '+a.frequency.referenceCode]:[])]}))};
+  }
   const pointer=await getDoc(POINTER),v=await getDoc(BASE);
   const active=str(pointer?.data.activeVid)===VID&&str(pointer?.data.activeVersion)===V3_VERSION;
   const available=process.env.MEMS_ENVIRONMENT==='development'&&!!process.env.MEMS_FIREBASE_PROJECT_ID&&process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'&&process.env.MEMS_ALLOW_LIVE_DATA!=='I_ACKNOWLEDGE_THE_RISK';
