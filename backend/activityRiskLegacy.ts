@@ -1,3 +1,4 @@
+import {readSiteCatalogueActivity,saveSiteCatalogueActivity} from './siteCatalogueActivity';
 import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
 import {loadSafetyHazardMaster} from './safHazardMaster';
 import { HttpError, getDoc, isObj, listDocs, nowIso, str, writeDoc } from './core';
@@ -96,6 +97,7 @@ export const activityLegacyRoutes = {
                 if(candidateAssemblyId||activityCode){
                     const assembly=assemblies.find(a=>a.id===candidateAssemblyId);
                     if(!assembly||!isObj(assembly.data.catalogueAssembly)||!activityCode)throw new HttpError(404,'Inherited activity not found under this equipment.');
+                    if(ctx.body.siteEdit===true){await requireAt(ctx,PERMS.riskView,assembly.id,'read','Safety access at this assembly is required.');return readSiteCatalogueActivity(ctx,assembly.id,assembly.data.catalogueAssembly,activityCode);}
                     return readCandidateActivityDetail(assembly.data.catalogueAssembly,activityCode);
                 }
                 const refs=assemblies.flatMap(a=>isObj(a.data.catalogueAssembly)?[{assemblyId:a.id,assemblyName:str(a.data.name),reference:a.data.catalogueAssembly}]:[]);
@@ -153,6 +155,13 @@ export const activityLegacyRoutes = {
     'POST /api/org/activity-risk/legacy-save': [
         orgRoute('org.activity_risk.save', null, async (ctx) => {
             const { unitId, unit } = await equipmentUnit(ctx);
+            if(ctx.body.siteEdit===true){
+                await requireAt(ctx,PERMS.riskView,unitId,'read','Safety access at this equipment is required.');
+                const assembly=(await assemblyNodes(ctx.orgId,unitId)).find(a=>a.id===str(ctx.body.candidateAssemblyId));
+                if(!assembly||!isObj(assembly.data.catalogueAssembly))throw new HttpError(404,'Activity assembly not found.');
+                await requireAt(ctx,PERMS.riskView,assembly.id,'read','Safety access at this assembly is required.');
+                return saveSiteCatalogueActivity(ctx,assembly.id,assembly.data.catalogueAssembly,str(ctx.body.candidateActivityCode));
+            }
             await requireAt(ctx, PERMS.riskAssess, unitId, 'write', 'You do not have permission to assess risks for this equipment unit.');
             const activities = await activityList(ctx.orgId, unitId);
             const raw = ctx.body.items;
