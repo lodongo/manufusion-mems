@@ -467,6 +467,9 @@ export const preventiveMaintenanceRoutes={
    const activity=str(source.subcategoryCode),endState=str(b.endState).trim();
    check(()=>{validateFrequency(selectedUnit,selectedCount);civilDate(anchor);if(anchor<cfg.today&&anchor!==existing?.data.anchor)throw Error('Choose today or a future first due date');});
    if(!['run','non_run'].includes(machineState)||!['check','execute'].includes(pmActivityMode)||!endState||endState.length>300)throw new HttpError(400,'Confirm machine state, activity mode and expected end state.');
+   const [units,modes,machineDoc]=await Promise.all([references('pmFrequencyUnits'),references('pmActivityModes'),getDoc('module_workspaces/SAF/metadata/pmMachineStates')]);
+   const machineOptions=Array.isArray(machineDoc?.data.items)?machineDoc.data.items.filter(isObj):DEFAULT_MODULE_METADATA.SAF.find(x=>x.key==='pmMachineStates')?.items||[];
+   if(!units.some(x=>x.code===selectedUnit)||!modes.some(x=>x.code===modeCode)||!machineOptions.some(x=>x.code===machineState&&x.active!==false&&x.selectable!==false))throw new HttpError(400,'Select active controlled recurrence, activity mode and machine state references.');
    if(riskLevelCode==='RIS-006'||!(await references('disciplines')).some(d=>d.code===selectedDiscipline)||!(await references('riskLevels')).some(d=>d.code===riskLevelCode))throw new HttpError(400,'Select an active discipline and risk level.');
    const reference=source.localActivity?null:isObj(loc.n.data.catalogueAssembly)?loc.n.data.catalogueAssembly:null;
    if(!source.localActivity&&!reference)throw new HttpError(409,'Assembly catalogue reference is unavailable.');
