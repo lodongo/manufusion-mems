@@ -1,3 +1,4 @@
+import CandidateActivityList,{type CandidateActivity,type CandidateDetail} from './CandidateActivityList';
 import { useState, type ReactNode } from 'react';
 import { AlertTriangle, Check, Plus, Save, ShieldAlert, Trash2, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -63,6 +64,8 @@ interface Role {
 }
 
 interface Data {
+    candidates?:CandidateActivity[];
+    candidateError?:string;
     items: Activity[];
     metadata: Record<string, Ref[]>;
     skills: Ref[];
@@ -797,6 +800,7 @@ function ActivityEditor({
 
 export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId: string; onBack: () => void }) {
     const { data, setData, error, loading, reload } = useLoad(() => callBackend<Data>('/api/org/assembly/activities/read', { assemblyId }), [assemblyId]);
+    const [listView,setListView]=useState<'catalogue'|'site'>('catalogue');
     const [editing, setEditing] = useState<{ item: Activity; isNew: boolean } | null>(null);
     const [saving, setSaving] = useState(false);
     const [saveError, setSaveError] = useState('');
@@ -822,6 +826,7 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
         try {
             const exists = data.items.some((x) => x.id === item.id);
             await persist(exists ? data.items.map((x) => (x.id === item.id ? item : x)) : [...data.items, item]);
+            setListView('site');
             setEditing(null);
             setNotice(`Activity "${item.name}" ${exists ? 'saved' : 'added'}.`);
         } catch (err) {
@@ -914,8 +919,8 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
     return (
         <Screen
             title='Assembly activities'
-            eyebrow='MNT · PM and AM'
-            subtitle='Maintenance tasks, HR skills and safety screening'
+            eyebrow='MNT · Maintenance activities'
+            subtitle='Inherited activities, ordered tasks and site-maintained activities'
             onBack={onBack}
             actions={
                 data && (
@@ -937,7 +942,10 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
             )}
             {notice && <Alert tone='success'>{notice}</Alert>}
             {full && <Alert tone='warn'>This assembly has the maximum of {MAX_ACTIVITIES} activities. Remove one before adding another.</Alert>}
-            {data && (
+            {data?.candidateError&&<Alert tone='error'>{data.candidateError}</Alert>}
+            {!!data?.candidates?.length&&<div className='flex flex-wrap gap-2'><Button variant={listView==='catalogue'?'secondary':'ghost'} onClick={()=>setListView('catalogue')}>Inherited activities ({data.candidates.length})</Button><Button variant={listView==='site'?'secondary':'ghost'} onClick={()=>setListView('site')}>Site activities ({data.items.length})</Button></div>}
+            {data&&listView==='catalogue'&&!!data.candidates?.length&&<CandidateActivityList items={data.candidates} load={a=>callBackend<CandidateDetail>('/api/org/assembly/activities/read',{assemblyId,candidateActivityCode:a.activityCode})}/>}
+            {data && (listView==='site'||!data.candidates?.length) && (
                 <>
                     <div className='flex items-center gap-1 text-xs text-muted'>
                         <span className='flex-1'>Tap an activity to edit or remove it. Screening results are advisory.</span>
