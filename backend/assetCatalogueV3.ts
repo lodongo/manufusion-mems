@@ -228,7 +228,8 @@ export async function readAssetMaintenanceDefaults(classCode:string,version:stri
  if(!release||(!pinned&&str(pointer?.data.activeVid)!==VID)||!['active','superseded'].includes(str(release.data.status)))return {available:false,version:'',pinned:false,assemblies:[],coverage:null,executionAuthorized:false};
  const assemblies=await verifiedRows('assetClassAssemblies',r=>str(r.assetClassCode)===classCode,MAPPING_PARTS[classCode.split('-')[0]]);
  const coverage=(await verifiedRows('maintenanceCoverage',r=>str(r.assetClassCode)===classCode))[0]??null;
- const base={available:true,version:V3_VERSION,pinned,assemblies:assemblies.sort((a,b)=>Number(a.sequence??0)-Number(b.sequence??0)),coverage,executionAuthorized:false};
+ const assetClass=(await verifiedRows('assetClasses',r=>str(r.code)===classCode))[0];
+ const base={energyDefaults:assetClass?assetEnergyDefaults(assetClass):null,available:true,version:V3_VERSION,pinned,assemblies:assemblies.sort((a,b)=>Number(a.sequence??0)-Number(b.sequence??0)),coverage,executionAuthorized:false};
  if(!mappingCode)return base;
  const selected=assemblies.find(a=>str(a.code)===mappingCode);
  if(!selected)throw new HttpError(400,'Choose an assembly mapped to this asset class.');
@@ -289,8 +290,9 @@ export async function readCandidateActivityDetail(reference:Obj,activityCode:str
 export async function registeredAssemblyEnergyDefaults(refs:Obj[]){
  const types=new Set(refs.filter(r=>r.version===V3_VERSION&&r.manifestSha256===V3_MANIFEST_SHA).map(r=>str(r.assemblyTypeCode)).filter(Boolean));
  if(!types.size)return [];
- const rows=await verifiedRows('assemblyTypes',r=>types.has(str(r.code)));
- return [...new Set(rows.flatMap(r=>assetEnergyDefaults(r).energySourceCodes))];
+ const classes=new Set(refs.filter(r=>r.version===V3_VERSION&&r.manifestSha256===V3_MANIFEST_SHA).map(r=>str(r.classCode)).filter(Boolean));
+ const [rows,assetClasses]=await Promise.all([verifiedRows('assemblyTypes',r=>types.has(str(r.code))),verifiedRows('assetClasses',r=>classes.has(str(r.code)))]);
+ return [...new Set([...rows,...assetClasses].flatMap(r=>assetEnergyDefaults(r).energySourceCodes))];
 }
 
 const PM_ALIGNMENT_SECTIONS=new Set(['assetClasses','assemblyTypes','maintenanceActivities','riskScenarioProfiles']);
@@ -325,7 +327,7 @@ async function materializePmAlignmentPart(p:Part){
   if(!isObj(a.frequency))add('frequencyNeedsConfirmation');if(!str(a.machineState))add('machineStateNeedsConfirmation');if(!str(a.pmActivityMode))add('activityModeNeedsConfirmation');if(a.riskLevelCode==='RIS-006')add('riskNeedsConfirmation');
   if(!str(tree.recommendedClassCode))add('activityDecisionNeedsConfirmation');
   add('tasksReviewed',tasks.length);add('tasksDecisionNeedsConfirmation',tasks.filter(t=>!isObj(t.decisionTree)||!str(t.decisionTree.recommendedClassCode)).length);
-  return [{code:a.code,assemblyTypeCode:a.assemblyTypeCode,primaryDisciplineCode:a.primaryDisciplineCode,requiredSkills:a.requiredSkills,frequency:a.frequency,machineState:a.machineState,activityModeCode:a.activityModeCode,pmActivityMode:a.pmActivityMode,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,energySourceCodes:a.energySourceCodes,decisionAnswers:tree.answers||{},decisionClassCode:str(tree.recommendedClassCode),taskDecisions:tasks.map(t=>({code:str(t.code)||str(t.id),answers:isObj(t.decisionTree)?t.decisionTree.answers||{}:{}})),executionAuthorized:false}];
+  return [{code:a.code,assemblyTypeCode:a.assemblyTypeCode,primaryDisciplineCode:a.primaryDisciplineCode,requiredSkills:a.requiredSkills,frequency:a.frequency,machineState:a.machineState,activityModeCode:a.activityModeCode,pmActivityMode:a.pmActivityMode,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,energySourceCodes:a.energySourceCodes,decisionAnswers:tree.answers||{},decisionClassCode:str(tree.recommendedClassCode),taskDecisions:tasks.map(t=>({code:str(t.code)||str(t.id),answers:isObj(t.decisionTree)?t.decisionTree.answers||{}:{},suggestions:isObj(t.decisionTree)?t.decisionTree.suggestions||{}:{}})),executionAuthorized:false}];
  });
  const json=canonical(projection);
  if(Buffer.byteLength(json,'utf8')>650000)throw new HttpError(413,'Alignment projection exceeds safe document size: '+partId(p));

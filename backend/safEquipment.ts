@@ -435,7 +435,9 @@ export const safEquipmentRoutes={
   const linkedAssemblies=structure.filter(n=>descendants.has(n.id)&&n.data.status!=='inactive'&&isObj(n.data.catalogueAssembly));
   const energyDefaults=[...new Set([...assetEnergyDefaults(node.data).energySourceCodes,...await registeredAssemblyEnergyDefaults(linkedAssemblies.map(n=>n.data.catalogueAssembly as Obj))])];
   const suggestedSources=context.catalogue.filter(x=>!x.linkedUtility&&energyDefaults.includes(x.code)).map(x=>({code:x.code,label:x.label}));
-  return {suggestedSources,unadoptedAssetEnergyCodes:energyDefaults.filter(code=>!context.catalogue.some(x=>x.code===code)),equipmentName:str(node.data.name),lotoPolicy:await lotoPolicy(ctx.orgId).then(({doc,...p})=>p),catalogue:context.catalogue,profiles:Object.fromEntries(context.rows.map(x=>[str(x.code),context.profile(str(x.code))])),items,utilityVersion:context.utilityVersion,version:Number(doc?.data.version)||0,canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
+  const externalMaster=await safetyCatalogue(ctx.orgId,'externalEnergySources'),externalActive=new Set(externalMaster.active.map(x=>str(x.code)));
+  const suggestedUtilities=externalMaster.items.filter(x=>energyDefaults.includes(str(x.code))).map(x=>({code:str(x.code),label:str(x.label),connected:context.utilityByCode.has(str(x.code)),adopted:externalActive.has(str(x.code))}));
+  return {suggestedSources,suggestedUtilities,unadoptedAssetEnergyCodes:energyDefaults.filter(code=>code.startsWith('UTL-')?!externalActive.has(code):!context.catalogue.some(x=>x.code===code)),equipmentName:str(node.data.name),lotoPolicy:await lotoPolicy(ctx.orgId).then(({doc,...p})=>p),catalogue:context.catalogue,profiles:Object.fromEntries(context.rows.map(x=>[str(x.code),context.profile(str(x.code))])),items,utilityVersion:context.utilityVersion,version:Number(doc?.data.version)||0,canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
  })],
  'POST /api/org/saf/equipment-energy/photo':[orgRoute('org.saf.equipment_energy.photo','SAF.risk.assess',async ctx=>{
   const {id}=await equipment(ctx,true);await rateLimit('saf-energy-photo',ctx.uid,60,3600);
