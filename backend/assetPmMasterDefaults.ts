@@ -2,8 +2,8 @@ import {isObj,str,type Obj} from './core';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';
 import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
-import {TASK_QUESTIONS,taskDecisionPath} from './safTaskDecision';
-export const ASSET_PM_SCHEMA_VERSION='2026.12.12.1';
+import {TASK_QUESTIONS,TASK_DECISION_REVISION,taskDecisionPath} from './safTaskDecision';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.12.2';
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
@@ -51,11 +51,37 @@ const energyRules:[RegExp,string][]=[
  [/\bfurnace\b/,'SAF_03_08_001'],[/\boven\b/,'SAF_03_08_002'],[/\bheated tank\b/,'SAF_03_08_003'],[/\bcryogenic liquid\b/,'SAF_03_08_007'],[/\brefrigeration system\b/,'SAF_03_08_008'],
  [/\bindustrial laser\b/,'SAF_03_09_001'],[/\bultraviolet lamp\b/,'SAF_03_09_002'],[/\bx ray source\b/,'SAF_03_09_003'],[/\bradioactive gauge\b/,'SAF_03_09_004'],
 ];
+
+// Equipment-family recommendations, not declarations of installed utilities. Codes are
+// resolved against the same internal/external SAF lists used by the Safety module.
+const familyEnergyRules:[RegExp,string[]][]=[
+ [/\b(filler|filling machine|filling carousel|filling carrousel|filling bowl|filling valve|rinser filler|filling monoblock)\b/,['SAF_03_01_013','SAF_03_02_001','SAF_03_02_010','SAF_03_05_003','UTL-03-002','UTL-03-003','UTL-08-001','UTL-17-001','UTL-17-002','UTL-17-003','UTL-17-004','UTL-18-004','UTL-10-001']],
+ [/\b(cip skid|cip system|clean in place|cip manifold|cip return|cip supply)\b/,['SAF_03_01_013','SAF_03_05_005','SAF_03_08_006','UTL-17-001','UTL-17-002','UTL-17-003','UTL-17-004','UTL-18-004','UTL-08-001']],
+ [/\b(labeler|labeller|labeling machine|labelling machine|capper|capping machine|packer|palletizer|palletiser|depalletizer|depalletiser|conveyor|bottle washer)\b/,['SAF_03_01_013','SAF_03_02_010','SAF_03_02_001','UTL-08-001']],
+ [/\b(bottle washer|crate washer|pasteurizer|pasteuriser|rinser)\b/,['UTL-03-003','UTL-05-001','SAF_03_08_006']],
+ [/\b(blow moulder|blow molder|blow moulding machine|blow molding machine|stretch blow)\b/,['SAF_03_01_013','SAF_03_02_010','SAF_03_05_003','SAF_03_08_004','UTL-08-004','UTL-08-001','UTL-05-002']],
+ [/\b(steam boiler|boiler shell|steam generator|boiler burner)\b/,['SAF_03_06_001','SAF_03_08_006','SAF_03_01_013','UTL-04-006','UTL-06-003']],
+ [/\b(air compressor|compressed air dryer|air receiver)\b/,['SAF_03_01_013','SAF_03_05_002','SAF_03_02_001','UTL-08-001']],
+ [/\b(refrigeration compressor|chiller|refrigeration system)\b/,['SAF_03_01_013','SAF_03_08_008','UTL-05-002']],
+ [/\b(hydraulic press|hydraulic power pack|hydraulic power unit)\b/,['SAF_03_01_013','SAF_03_04_001','SAF_03_04_002','SAF_03_04_004']],
+ [/\b(crane|hoist|elevator|personnel lift|lifting platform)\b/,['SAF_03_03_001','SAF_03_03_003','SAF_03_01_013']],
+ [/\b(centrifugal pump|positive displacement pump|agitator|mixer|centrifuge|fan|blower)\b/,['SAF_03_01_013','SAF_03_02_001']],
+ [/\b(caustic cip|cip chemical|caustic dosing)\b/,['UTL-17-001']],
+ [/\b(acid cip|acid dosing)\b/,['UTL-17-002']],
+ [/\b(process water|rinse water|water supply)\b/,['UTL-03-003']],
+ [/\b(compressed air|pneumatic)\b/,['UTL-08-001']],
+ [/\b(carbon dioxide|co2)\b/,['UTL-10-001']],
+ [/\b(hot water|hot rinse)\b/,['UTL-05-001']],
+ [/\b(vacuum system|vacuum pump)\b/,['UTL-20-001']],
+];
 export function assetEnergyDefaults(assembly:Obj){
- const subject=norm([label(assembly),str(assembly.description),str(assembly.technology)].join(' '));
- const explicit=resolveMasterCodes([...codes(assembly.energySourceCodes),...codes(assembly.energySources),...codes(assembly.hazardousEnergyCodes)],master('hazardousEnergy'));
- const proposed=resolveMasterCodes(energyRules.filter(([rx])=>rx.test(subject)).map(([,code])=>code),master('hazardousEnergy'));
- return {schemaVersion:ASSET_PM_SCHEMA_VERSION,energySourceCodes:unique([...explicit.codes,...proposed.codes]),explicitEnergySourceCodes:explicit.codes,suggestedEnergySourceCodes:proposed.codes,unmappedEnergyReferences:explicit.unmapped,verificationRequired:true,complete:false,executionAuthorized:false};
+ const attrs=isObj(assembly.attributes)?assembly.attributes:{};
+ const subject=norm([label(assembly),str(assembly.description),str(assembly.technology),str(attrs.equipmentClassName),str(assembly.assetClassName)].join(' '));
+ const energyMaster=[...master('hazardousEnergy'),...master('externalEnergySources')];
+ const explicit=resolveMasterCodes([...codes(assembly.energySourceCodes),...codes(assembly.energySources),...codes(assembly.hazardousEnergyCodes),...codes(assembly.utilityCodes),...codes(assembly.externalEnergySourceCodes)],energyMaster);
+ const proposed=resolveMasterCodes([...energyRules.filter(([rx])=>rx.test(subject)).map(([,code])=>code),...familyEnergyRules.filter(([rx])=>rx.test(subject)).flatMap(([,codes])=>codes)],energyMaster);
+ const all=unique([...explicit.codes,...proposed.codes]);
+ return {schemaVersion:ASSET_PM_SCHEMA_VERSION,energySourceCodes:all,internalEnergySourceCodes:all.filter(code=>!code.startsWith('UTL-')),externalEnergySourceCodes:all.filter(code=>code.startsWith('UTL-')),explicitEnergySourceCodes:explicit.codes,suggestedEnergySourceCodes:proposed.codes,unmappedEnergyReferences:explicit.unmapped,verificationRequired:true,complete:false,executionAuthorized:false};
 }
 const freqCodes:Record<string,{unit:string;cycleLength:number}>={'FRQ-001':{unit:'shift',cycleLength:1},'FRQ-002':{unit:'day',cycleLength:1},'FRQ-003':{unit:'week',cycleLength:1},'FRQ-004':{unit:'week',cycleLength:2},'FRQ-005':{unit:'month',cycleLength:1},'FRQ-006':{unit:'month',cycleLength:3},'FRQ-007':{unit:'month',cycleLength:6},'FRQ-008':{unit:'year',cycleLength:1},'FRQ-009':{unit:'year',cycleLength:2},'FRQ-010':{unit:'year',cycleLength:3},'FRQ-011':{unit:'year',cycleLength:5},'FRQ-016':{unit:'operating_hour',cycleLength:100},'FRQ-017':{unit:'operating_hour',cycleLength:250},'FRQ-018':{unit:'operating_hour',cycleLength:500},'FRQ-019':{unit:'operating_hour',cycleLength:1000},'FRQ-020':{unit:'operating_hour',cycleLength:2000}};
 function frequency(a:Obj,subject:string,statutory:boolean){
@@ -77,7 +103,7 @@ function sourceDecisionAnswers(row:Obj):Record<string,string>{
 }
 export function alignedTaskDecision(row:Obj){
  const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source);
- return {revision:1,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:source[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true,executionAuthorized:false};
+ return {revision:TASK_DECISION_REVISION,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:source[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true,executionAuthorized:false};
 }
 export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
  const subject=norm([label(a),str(a.description),str(a.nature),label(assembly),...arr(a.tasks).map(label)].join(' '));
