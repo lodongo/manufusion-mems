@@ -200,3 +200,39 @@ test('activity summary cannot collapse conflicting task controls into one decisi
  assert.deepEqual(d.proposedAnswers,{});
  assert.equal(a.executionAuthorized,false);
 });
+
+test('catalogue routing covers every task without falsely closing unresolved SAF paths',()=>{
+ const samples=[
+  {name:'Observe instrument display'},
+  {name:'Replace bearing unit'},
+  {name:'Review CIP cycle records'},
+  {name:'Operate with controlled inching',instructions:'Controlled jogging required'},
+  {name:'Open the pressure vessel'},
+  {name:'Confined space entry'},
+  {name:'Live electrical work'}
+ ];
+ for(const task of samples){
+  const d=draftDecisionReview(task);
+  assert.match(d.routingClassCode,/^AC(?:0[1-9]|1[0-9]|2[0-2])$/);
+  assert.equal(d.scopeGate.answer,d.proposedClassCode?'yes':'no');
+  assert.equal(d.questions.length,12);
+  assert.equal(d.executionAuthorized,false);
+ }
+ const uncertain=draftDecisionReview(samples[0]);
+ assert.equal(uncertain.routingClassCode,'AC20');
+ assert.equal(uncertain.proposedClassCode,'');
+ assert.ok(uncertain.questions.some(q=>q.status==='review_required'));
+ assert.equal(draftDecisionReview(samples[3]).routingClassCode,'AC22');
+ assert.equal(draftDecisionReview(samples[4]).routingClassCode,'AC15');
+ assert.equal(draftDecisionReview(samples[5]).routingClassCode,'AC10');
+ assert.equal(draftDecisionReview(samples[6]).routingClassCode,'AC21');
+ const noExposure=draftDecisionReview(samples[2]);
+ assert.equal(noExposure.proposedClassCode,'AC01');
+ assert.ok(noExposure.questions.some(q=>q.status==='not_applicable_to_branch'&&q.proposedAnswer===null));
+});
+test('task-linked hazard context prevents unsupported no-risk draft',()=>{
+ const d=draftDecisionReview({name:'Review CIP cycle records',screeningHazardContext:'Chemical splash and caustic exposure'});
+ assert.notEqual(d.proposedClassCode,'AC01');
+ assert.equal(d.questions.find(q=>q.key==='otherExposure')?.proposedAnswer,'yes');
+ assert.equal(d.executionAuthorized,false);
+});
