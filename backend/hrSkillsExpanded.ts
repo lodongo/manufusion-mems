@@ -27,6 +27,19 @@ export const HR_SKILL_EXPANDED: CatalogSkill[] = GROUPS.flatMap(([category, subc
         ];
     });
 });
+// Append-only technical competencies. These explicit IDs do not depend on GROUPS order.
+const MAINTENANCE_TOPICS: [string,string,string[]][]=[
+ ['Engineering','Mechanical engineering',['Precision fitting','Lubrication','Pumps','Compressors','Mechanical seals','Vibration analysis','Thermography','Fastener inspection and torque verification','Mechanical mounting inspection','Drive belt and chain inspection','Mechanical clearance measurement']],
+ ['Engineering','Electrical power',['Electrical motor inspection','Electrical insulation testing','Electrical connection inspection']],
+ ['Engineering','Instrumentation',['Instrumentation calibration','Sensor inspection and testing']],
+ ['Manufacturing and production','Food and beverage',['Filling valve maintenance','CIP circuit inspection','Sanitary equipment inspection']],
+ ['Engineering','Maintenance management',['Equipment condition inspection','Maintenance isolation coordination']],
+];
+export const HR_MAINTENANCE_SKILLS:CatalogSkill[]=MAINTENANCE_TOPICS.flatMap(([category,subcategory,topics],i)=>topics.flatMap((topic,j)=>[
+ {code:'HR_MSK_'+String(i+1).padStart(3,'0')+'_'+String(j*2+1).padStart(3,'0'),label:topic+' — evaluation and diagnosis',category,subcategory,description:'Inspect, measure and diagnose '+topic.toLowerCase()+' within the defined work scope.',active:true},
+ {code:'HR_MSK_'+String(i+1).padStart(3,'0')+'_'+String(j*2+2).padStart(3,'0'),label:topic+' — application and improvement',category,subcategory,description:'Apply '+topic.toLowerCase()+' using approved technical methods and verify the result.',active:true}
+]));
+HR_SKILL_EXPANDED.push(...HR_MAINTENANCE_SKILLS);
 export const HR_SKILL_EXPANDED_COUNTS = {
     skills: HR_SKILL_EXPANDED.length,
     categories: new Set(HR_SKILL_EXPANDED.map((x)=>x.category)).size,

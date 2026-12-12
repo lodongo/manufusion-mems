@@ -6,7 +6,6 @@ import { PROCUREMENT_UNITS } from './procurementUnits';
 import { MFG_PRIMARY_CONTAINER_TYPES } from './mfgPrimaryContainerMetadata';
 import { MFG_PACKAGING_TYPES } from './mfgPackagingMetadata';
 import { VENDOR_META_LISTS } from './vendorMetaDefaults';
-import { HR_SKILL_DEFAULTS } from './hrSkillsDefaults';
 import { HR_SKILL_EXPANDED, HR_SKILL_EXPANDED_COUNTS } from './hrSkillsExpanded';
 import { SAF_DEFAULT_LISTS } from './safDefaults';
 import { UNIVERSAL_STOCK_METADATA } from './universalStockMetadata';
@@ -107,7 +106,7 @@ export const DEFAULT_MODULE_METADATA: Record<string, Array<{ key: string; title:
             items: [{"code":"SLT-001","label":"Main store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-002","label":"Satellite / line-side store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-003","label":"Spare parts store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-004","label":"Raw materials store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-005","label":"Finished goods store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-006","label":"Bulk store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-007","label":"Cold room","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-008","label":"Freezer room","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-009","label":"Hazardous materials store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-010","label":"Flammables store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-011","label":"Chemical store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-012","label":"Gas cylinder cage","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-013","label":"Secure / high-value cage","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-014","label":"Quarantine area","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-015","label":"Rejects and returns area","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-016","label":"Rotables and repair store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-017","label":"Receiving and staging area","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-018","label":"Dispatch and staging area","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-019","label":"Yard / open storage","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-020","label":"Tank farm and silos","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-021","label":"Bonded store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-022","label":"Consignment store","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"SLT-023","label":"Scrap yard","category":"","selectable":true,"active":true,"color":"#64748B"}],
         },
     ],
-    HRM: [{ key: 'skillsMaster', title: 'Skills master', description: 'Codified cross-sector skills by category, subcategory, skill and description.', version: 1, items: HR_SKILL_DEFAULTS }],
+    HRM: [{ key: 'skillsMaster', title: 'Skills master', description: 'Codified cross-sector skills by category, subcategory, skill and description.', version: 3, items: HR_SKILL_EXPANDED }],
     FIN: [
         {
             key: 'costCenterTypes',
@@ -139,6 +138,8 @@ export async function seedModuleMetadata(code: string): Promise<string[]> {
     for (const list of DEFAULT_MODULE_METADATA[code] ?? []) {
         const path = `module_workspaces/${code}/metadata/${list.key}`;
         const existing = await getDoc(path);
+        // Existing HR codes and local retirement choices are merged only by controlled synchronization.
+        if(code==='HRM'&&list.key==='skillsMaster'&&existing)continue;
         const energyExpansion=code==='SAF'&&['hazards','hazardousEnergy'].includes(list.key);
         const taxonomyExpansion=code==='FIN'&&list.key==='costCenterTypes';
         const bulkContainerExpansion=code==='MFG'&&list.key==='primaryContainers';
@@ -170,9 +171,9 @@ export async function seedModuleMetadata(code: string): Promise<string[]> {
  */
 export async function syncControlledSafetyMetadata(apply=false){
  const changes:{module:string;key:string;sourceCount:number;added:number;updated:number;custom:number;unchanged:boolean}[]=[];
- for(const code of ['AST','SAF','MNT']){
+ for(const code of ['HRM','AST','SAF','MNT']){
   if(!await getDoc('module_workspaces/'+code))continue;
-  for(const list of (DEFAULT_MODULE_METADATA[code]||[]).filter(l=>code==='AST'?l.key==='utilitySupplies':code==='SAF'||['disciplines','riskLevels','pmActivityModes','pmFrequencyUnits','maintenanceFrequencies'].includes(l.key))){
+  for(const list of (DEFAULT_MODULE_METADATA[code]||[]).filter(l=>code==='HRM'?l.key==='skillsMaster':code==='AST'?l.key==='utilitySupplies':code==='SAF'||['disciplines','riskLevels','pmActivityModes','pmFrequencyUnits','maintenanceFrequencies'].includes(l.key))){
    const path='module_workspaces/'+code+'/metadata/'+list.key,old=await getDoc(path);
    const stored=Array.isArray(old?.data.items)?old.data.items.filter(isObj):[];
    const map=new Map(stored.map(x=>[str(x.code),x])),source=new Set(list.items.map(x=>x.code));
@@ -185,7 +186,7 @@ export async function syncControlledSafetyMetadata(apply=false){
    changes.push({module:code,key:list.key,sourceCount:list.items.length,added,updated,custom:custom.length,unchanged});
    if(!apply||unchanged)continue;
    const data={...old?.data,title:list.title,description:list.description,items:[...next,...custom] as unknown as Plain,githubSourceSha256:digest,githubSourceVersion:list.version,version:Math.max(Number(old?.data.version)||0,list.version),source:'MEMS GitHub controlled defaults',createdAt:str(old?.data.createdAt)||nowIso(),updatedAt:nowIso()};
-   if(Buffer.byteLength(JSON.stringify(data),'utf8')>850000)throw new HttpError(413,'Controlled metadata exceeds safe document size: '+code+'/'+list.key);
+   if(Buffer.byteLength(JSON.stringify(data),'utf8')>(code==='HRM'?900000:850000))throw new HttpError(413,'Controlled metadata exceeds safe document size: '+code+'/'+list.key);
    if(!await writeDoc(path,data,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Metadata changed during synchronization. Retry '+code+'/'+list.key);
   }
  }
@@ -196,7 +197,7 @@ export const moduleDefaultRoutes = {
         staff('admin.modules.metadata.safety_sync','write',async ctx=>{
             const apply=ctx.body.apply===true;
             const result=await syncControlledSafetyMetadata(apply);
-            if(apply)await audit([{category:'admin',action:'module.metadata.github_safety_sync',actor:ctx.actor,meta:ctx.meta,details:'Synchronized '+result.changed+' controlled SAF/MNT lists; site matrices, adoption and custom codes retained.'}]);
+            if(apply)await audit([{category:'admin',action:'module.metadata.github_safety_sync',actor:ctx.actor,meta:ctx.meta,details:'Synchronized '+result.changed+' controlled HRM/AST/SAF/MNT lists; site matrices, adoption and custom codes retained.'}]);
             return result;
         }),
     ],
@@ -217,7 +218,7 @@ export const moduleDefaultRoutes = {
             }
             const codes = new Set(replacement.map((item) => item.code));
             if (codes.size !== replacement.length ||
-                replacement.some((x) => !x.category || !x.subcategory || !x.label || !x.description || !/^HR_NSK_\d{3}_\d{3}$/.test(x.code))) {
+                replacement.some((x) => !x.category || !x.subcategory || !x.label || !x.description || !/^HR_(?:NSK|MSK)_\d{3}_\d{3}$/.test(x.code))) {
                 throw new HttpError(500, 'The new skills list contains duplicate or invalid identifiers.');
             }
             const path = 'module_workspaces/HRM/metadata/skillsMaster';

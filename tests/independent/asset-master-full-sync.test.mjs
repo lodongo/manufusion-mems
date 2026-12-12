@@ -7,7 +7,9 @@ test('V3 synchronization covers every catalogue population and verifies source a
  assert.match(s,/new Set\(\['assetClasses','assemblyTypes','assetClassAssemblies','maintenanceActivities','riskScenarioProfiles'\]\)/);
  for(const field of ['assetClassesReviewed','assemblyTypesReviewed','assetAssemblyMappingsReviewed','activitiesReviewed','riskProfilesReviewed'])assert.match(s,new RegExp('totals\\.'+field+'===COUNTS\\.'));
  assert.match(s,/verifyV3Part\(p,str\(source\?\.data\.json\)\)/);
- assert.match(s,/hash\(str\(data\.json\)\)===data\.sha256/);
+ assert.match(s,/hash\(str\(data\.json\)\)!==data\.sha256/);
+ assert.match(s,/verifiedProjection\(data\)/);
+ assert.match(s,/contentSha256:hash\(rawJson\)/);
  assert.match(s,/process\.env\.MEMS_DEPLOY_SHA/);
  assert.match(s,/enrichAssetActivity\(row,/);
 });

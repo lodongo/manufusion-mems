@@ -148,3 +148,15 @@ test('every screening draft includes a conclusion or explicit hold, without exec
  assert.equal(unknown.executionAuthorized,false);
  assert.equal(unknown.questions.length,12);
 });
+
+test('component-specific maintenance recommendations resolve into the GitHub HR seed',async()=>{
+ const {HR_SKILL_EXPANDED}=await import('./hrSkillsExpanded');
+ const live=HR_SKILL_EXPANDED as unknown as Obj[];
+ const tasks=[{name:'Inspect mechanical mounting geometry'},{name:'Check drive belt tension'},{name:'Inspect filling valve'},{name:'Inspect CIP circuit'}];
+ for(const task of tasks){
+  const skills=reconcileLiveSkills(relevantTaskSkills(task),live).codes;
+  assert.ok(skills.length>0,task.name);
+  assert.ok(skills.every(code=>live.some(s=>s.code===code&&s.category&&s.subcategory)),task.name);
+ }
+ assert.equal(new Set(live.map(s=>s.code)).size,live.length);
+});
