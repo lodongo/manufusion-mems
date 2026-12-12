@@ -7,9 +7,7 @@
     "sectors": 14,
     "activities": 42,
     "tasks": 210,
-    "unresolvedSkillLabels": [
-      "Electronics"
-    ]
+    "unresolvedSkillLabels": []
   },
   "requirements": {
     "preserveExistingCodes": true,
@@ -3527,9 +3525,11 @@
               "activeMasterResolutionRequired": true
             },
             {
-              "label": "Electronics",
+              "label": "Sensor calibration",
               "legacyCandidateCodes": [],
-              "expandedCandidateCodes": [],
+              "expandedCandidateCodes": [
+                "HR_NSK_065_011"
+              ],
               "activeMasterResolutionRequired": true
             }
           ],
@@ -3654,9 +3654,11 @@
               "activeMasterResolutionRequired": true
             },
             {
-              "label": "Electronics",
+              "label": "Sensor calibration",
               "legacyCandidateCodes": [],
-              "expandedCandidateCodes": [],
+              "expandedCandidateCodes": [
+                "HR_NSK_065_011"
+              ],
               "activeMasterResolutionRequired": true
             }
           ],
@@ -3781,9 +3783,11 @@
               "activeMasterResolutionRequired": true
             },
             {
-              "label": "Electronics",
+              "label": "Sensor calibration",
               "legacyCandidateCodes": [],
-              "expandedCandidateCodes": [],
+              "expandedCandidateCodes": [
+                "HR_NSK_065_012"
+              ],
               "activeMasterResolutionRequired": true
             }
           ],
