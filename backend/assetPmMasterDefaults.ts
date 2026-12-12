@@ -14,7 +14,7 @@ const norm=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export function resolveMasterCodes(values:string[],items:Obj[]){
  const out:string[]=[],unmapped:string[]=[];
  for(const v of unique(values)){
-  const matches=items.filter(x=>x.active!==false&&(str(x.code)===v||norm(label(x))===norm(v)));
+  const exact=items.filter(x=>x.active!==false&&str(x.code)===v);const matches=exact.length?exact:items.filter(x=>x.active!==false&&norm(label(x))===norm(v));
   if(matches.length===1)out.push(str(matches[0].code));else unmapped.push(v);
  }
  return {codes:unique(out),unmapped};
@@ -67,7 +67,7 @@ function frequency(a:Obj,subject:string,statutory:boolean){
  const suggested=/overhaul|major renewal/.test(subject)?'FRQ-008':/calibrat|alignment|replacement|replace/.test(subject)?'FRQ-006':/lubricat|greas|oil change|functional test/.test(subject)?'FRQ-005':/inspect|check|condition monitoring|clean/.test(subject)?'FRQ-003':'';
  return suggested?{...freqCodes[suggested],referenceCode:suggested,basis:'engineering starting point; confirm OEM and duty',reviewRequired:true}:null;
 }
-export function enrichPmActivity(a:Obj,assembly:Obj={}):Obj{
+export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
  const subject=norm([label(a),str(a.description),str(a.nature),label(assembly),...arr(a.tasks).map(label)].join(' '));
  const activitySubject=norm([label(a),str(a.nature)].join(' '));
  const statutory=str(a.maintenanceSubcategoryCode)==='MT02.05'||!!str(a.statutoryInspectionCode)||/statutory|regulatory|legal inspection/.test(activitySubject);
@@ -87,7 +87,11 @@ export function enrichPmActivity(a:Obj,assembly:Obj={}):Obj{
  const raw=isObj(a.answers)?a.answers:isObj(a.decisionTree)&&isObj(a.decisionTree.answers)?a.decisionTree.answers:{};
  const answers=Object.fromEntries(Object.entries(raw).filter(([,v])=>v==='yes'||v==='no')) as Record<string,string>;
  const screening=taskDecisionPath(answers);
- return {...a,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode:str(a.riskLevelCode)||'',energySourceCodes:energy.energySourceCodes,decisionTree:{revision:1,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
+ const refs=new Set(arr(a.tasks).flatMap(t=>codes(t.riskProfileRefs)));
+ const relevant=riskProfiles.filter(r=>refs.has(str(r.code)));
+ const mapped=relevant.map(r=>{const initial=isObj(r.initialRisk)?r.initialRisk:{};return riskBandCode(str(initial.band)||str(initial.riskLevel)||str(initial.level)||str(initial.category));}).filter(Boolean);
+ const riskLevelCode=str(a.riskLevelCode)||mapped.sort()[0]||'RIS-006';
+ return {...a,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes:energy.energySourceCodes,decisionTree:{revision:1,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
 }
 export function canonicalRiskReferences(hazard:Obj,risk:Obj){
  const h=resolveMasterCodes([str(hazard.hazardCode),str(hazard.code),str(hazard.profileCode),label(hazard),...codes(hazard.hazardCodes)],master('hazards'));
@@ -142,4 +146,20 @@ export function statutoryActivitiesForAssembly(assembly:Obj):Obj[]{
    {code:'T3',name:'Record the report, defects and next due date',estimatedDurationMinutes:25,instructions:'Attach signed report or certificate, record required submissions, escalate defects, and verify the next due date from the applicable requirement.',riskProfileRefs:[],executionAuthorized:false}
   ],executionAuthorized:false},assembly)];
  });
+}
+
+export function riskBandCode(value:string){
+ const n=norm(value);return /critical|extreme|very high|intolerable/.test(n)?'RIS-001':/\bhigh\b/.test(n)?'RIS-002':/medium|moderate/.test(n)?'RIS-003':/\blow\b/.test(n)?'RIS-004':/negligible|very low/.test(n)?'RIS-005':'';
+}
+export function reconcileLiveSkills(requested:string[],live:Obj[]){
+ const active=live.filter(s=>s.active!==false&&s.selectable!==false);
+ const out:string[]=[],unmapped:string[]=[];
+ for(const key of unique(requested)){
+  const direct=active.find(s=>str(s.code)===key);
+  if(direct){out.push(key);continue;}
+  const legacy=skillMaster.find(s=>str(s.code)===key);
+  const mapped=resolveMasterCodes([legacy?label(legacy):key],active);
+  if(mapped.codes.length===1)out.push(mapped.codes[0]);else unmapped.push(key);
+ }
+ return {codes:unique(out),unmapped};
 }
