@@ -1433,7 +1433,7 @@ export const maintenanceRoutes = {
             const serviceVendors=vendors.filter(d=>str(d.data.status)==='approved'&&objs(d.data.scopes).some(x=>str(x.kind)==='service'));
             const [riskDoc,serviceHierarchy,energy,permits,machineStates,hazards,impacts,controls]=await Promise.all([
                 getDoc(`organizations/${ctx.orgId}/saf/risk_matrix`),serviceCatalogHierarchy(),
-                effectiveSafetyItems(ctx.orgId,'hazardousEnergy'),effectiveSafetyItems(ctx.orgId,'permitTypes'),
+                Promise.all([effectiveSafetyItems(ctx.orgId,'hazardousEnergy'),effectiveSafetyItems(ctx.orgId,'externalEnergySources')]).then(([internal,external])=>[...internal,...external]),effectiveSafetyItems(ctx.orgId,'permitTypes'),
                 effectiveSafetyItems(ctx.orgId,'machineStatuses'),effectiveSafetyItems(ctx.orgId,'hazards'),
                 effectiveSafetyItems(ctx.orgId,'impacts'),effectiveSafetyItems(ctx.orgId,'controlMeasures')]);
             const safetyOptions=(records:Obj[])=>records.map(v=>({code:str(v.code),label:str(v.label),category:str(v.category),subcategory:str(v.subcategory),description:str(v.description)})).filter(v=>v.code&&v.label);
