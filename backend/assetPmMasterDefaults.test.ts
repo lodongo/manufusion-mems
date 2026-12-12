@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assetEnergyDefaults,enrichPmActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,riskBandCode,alignedTaskDecision,enrichAssetActivity,taskDisciplines,draftDecisionReview} from './assetPmMasterDefaults';
+import {assetEnergyDefaults,enrichPmActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,riskBandCode,alignedTaskDecision,enrichAssetActivity,taskDisciplines,draftDecisionReview,relevantTaskSkills} from './assetPmMasterDefaults';
 import {isObj,type Obj} from './core';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 test('asset energy candidates use exact SAF master codes, not fabricated physical points',()=>{
@@ -125,4 +125,26 @@ test('legacy multidisciplinary is an existing identity, never a new selectable d
  assert.deepEqual(resolveLegacyDisciplineRequirements(undefined,'DIS-066',fallback),fallback);
  assert.equal(primaryDiscipline(resolveLegacyDisciplineRequirements(fallback,'DIS-066')),'DIS-002');
  assert.deepEqual(resolveLegacyDisciplineRequirements(undefined,'DIS-003'),[{code:'DIS-003',requirement:'M'}]);
+});
+
+test('task skill recommendations select exact HR technical topics and distinguish check from action',()=>{
+ const check=relevantTaskSkills({name:'Inspect bearing unit'});
+ const action=relevantTaskSkills({name:'Replace bearing unit'});
+ assert.ok(check.includes('HR_NSK_063_009'));
+ assert.ok(action.includes('HR_NSK_063_010'));
+ assert.ok(!action.includes('HR_NSK_063_009'));
+ const cip=relevantTaskSkills({name:'Execute CIP cycle'});
+ assert.ok(cip.includes('HR_NSK_073_006'));
+ assert.ok(!cip.includes('HR_NSK_063_010'));
+ assert.deepEqual(relevantTaskSkills({name:'Unspecified task'}),[]);
+});
+test('every screening draft includes a conclusion or explicit hold, without execution authorization',()=>{
+ const known=draftDecisionReview({name:'Replace bearing unit'});
+ assert.equal(known.proposedClassCode,'AC03');
+ assert.ok(known.proposedConclusion.includes('LOTO'));
+ const unknown=draftDecisionReview({name:'Observe instrument display'});
+ assert.equal(unknown.conclusionStatus,'review_required');
+ assert.ok(unknown.proposedConclusion.includes('Hold'));
+ assert.equal(unknown.executionAuthorized,false);
+ assert.equal(unknown.questions.length,12);
 });
