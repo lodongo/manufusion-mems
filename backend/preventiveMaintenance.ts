@@ -1,3 +1,4 @@
+import {readCandidateActivityIndex} from './assetCatalogueV3';
 import {pmBundlePolicy} from './preventiveMaintenanceIssueCore';
 import {pmAuthorize,pmRole,pmEditable,pmGovernanceRoute,assertCallingMode,pmPolicy} from './maintenancePmGovernance';
 import {PM_VIEW_IDS,pmViewAccess,pmLandingView,pmRoleBadges,pmIsTechnicianOnly,type PmCapabilities} from '../src/shared/pmWorkspace';
@@ -396,7 +397,7 @@ export const preventiveMaintenanceRoutes={
  const meter=frequencyUnit==='operating_hour'?await getDoc(root(ctx)+'/maintenance_pm_meters/'+loc.equipmentId):null;
  if(frequencyUnit==='operating_hour'&&(!meter||typeof meter.data.total!=='number'))throw new HttpError(409,'Record the equipment operating-hour meter first.');
  await pmAuthorize(ctx,'schedule',loc.path,true);
- const data:Obj={maintenanceTypeCode,riskLevelCode,activityCategory:as.find(x=>x.code===activity)?.category||'',...(meter?{meterBaseline:Number(meter.data.total)}:{}),...(tolerance?{earlyDays,lateDays}:{}),pmActivityMode,anchorMode,triggerMode,triggerRules:triggerRules.map(r=>({...r})),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:old?str(old.data.createdBy):ctx.uid,createdAt:old&&!changedScope?str(old.data.createdAt):nowIso(),...(old?{originalCreatedAt:str(old.data.originalCreatedAt)||str(old.data.createdAt)}:{}),version:(Number(old?.data.version)||0)+1,updatedBy:ctx.uid,updatedAt:nowIso()};
+ const data:Obj={maintenanceTypeCode,riskLevelCode,activityCategory:as.find(x=>x.code===activity)?.category||'',...(meter?{meterBaseline:Number(meter.data.total)}:{}),...(tolerance?{earlyDays,lateDays}:{}),pmActivityMode,anchorMode,triggerMode,triggerRules:triggerRules.map(r=>({...r})),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),skillCodes:Array.isArray(task.skillCodes)?task.skillCodes.map(str):[],durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:old?str(old.data.createdBy):ctx.uid,createdAt:old&&!changedScope?str(old.data.createdAt):nowIso(),...(old?{originalCreatedAt:str(old.data.originalCreatedAt)||str(old.data.createdAt)}:{}),version:(Number(old?.data.version)||0)+1,updatedBy:ctx.uid,updatedAt:nowIso()};
  if(revisionFrom&&old){data.effectiveFrom=revisionFrom;data.revisionReason=revisionReason;data.priorDefinitions=appendDefinitionHistory(old.data);}
  // A fixed-calendar duplicate would create a second independent occurrence stream.
  // Keep this check inside the lifecycle lock and after target-scope authorization.
@@ -411,6 +412,13 @@ export const preventiveMaintenanceRoutes={
  });
  if(b.action==='tasks'){const loc=await permitted(str(b.nodeId),'MNT.view'),catalogue=await adoptedGenericTasks(ctx,loc.siteId);if(b.taskCode)return genericTaskForSite(ctx,loc.siteId,str(b.releaseId),str(b.taskCode));return {releaseId:catalogue.releaseId,items:catalogue.items,catalogue:catalogue.catalogue};}
  const list=[];for(const n of nodes.filter(x=>x.data.status!=='inactive'&&['work_center','assembly','subassembly','sub_assembly'].includes(str(x.data.level)))){const path=await nodePath(ctx.orgId,n.id);if(canAt(ctx,'MNT.view',path,s))list.push({id:n.id,label:path.map(p=>{const v=nodes.find(x=>x.id===p);return str(v?.data.name)||str(v?.data.code)||p;}).join(' / '),hierarchy:path.map(p=>{const v=nodes.find(x=>x.id===p);return {id:p,label:str(v?.data.name)||str(v?.data.code)||p,code:str(v?.data.code),level:str(v?.data.level)};})});}
+ if(b.action==='asset_defaults'){
+ const allowed=new Map(list.map(n=>[n.id,n]));
+ const refs=nodes.filter(n=>allowed.has(n.id)&&isObj(n.data.catalogueAssembly)).map(n=>({assemblyId:n.id,assemblyName:str(n.data.name),reference:n.data.catalogueAssembly as Obj}));
+ const candidates=(await readCandidateActivityIndex(refs)).filter(a=>['pm','preventive maintenance','preventive'].includes(a.category.trim().toLowerCase()));
+ const edits=new Map((await listDocs(root(ctx)+'/site_catalogue_activities')).filter(d=>allowed.has(str(d.data.assemblyId))).map(d=>[str(d.data.assemblyId)+'|'+str(d.data.activityCode),d.data]));
+ return {items:candidates.map(a=>{const edit=edits.get(a.id);return {...a,name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration};})};
+ }
  const visible=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const keys=new Set(visible.flatMap(d=>scopesFor(asSchedule(d)).map(scopeKey)));
  const policies=(await listDocs(policyCol(ctx))).map(asPolicy).filter(p=>keys.has(scopeKey(p)));
