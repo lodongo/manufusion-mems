@@ -268,3 +268,11 @@ export async function readCandidateActivityDetail(reference:Obj,activityCode:str
  const hazards=(d.hazards||[]).filter(h=>risks.some(r=>r.hazardProfileRef===h.profileCode));
  return {activity,risks,hazards,version:V3_VERSION,executionAuthorized:false};
 }
+
+/** Defaults from immutable registered assembly types; never a complete physical energy register. */
+export async function registeredAssemblyEnergyDefaults(refs:Obj[]){
+ const types=new Set(refs.filter(r=>r.version===V3_VERSION&&r.manifestSha256===V3_MANIFEST_SHA).map(r=>str(r.assemblyTypeCode)).filter(Boolean));
+ if(!types.size)return [];
+ const rows=await verifiedRows('assemblyTypes',r=>types.has(str(r.code)));
+ return [...new Set(rows.flatMap(r=>assetEnergyDefaults(r).energySourceCodes))];
+}
