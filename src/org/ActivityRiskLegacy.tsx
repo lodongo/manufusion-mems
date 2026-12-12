@@ -54,6 +54,8 @@ interface Entry {
     utilityCode: string;
     hazards: Hazard[];
     notes: string;
+    assemblyId?: string;
+    activityId?: string;
     assemblyName?: string;
     activityType?: string;
     maintenanceType?: string;
@@ -398,7 +400,7 @@ export default function ActivityRiskLegacy({
 }) {
     const { data, setData, error, loading, reload } = useLoad(() => callBackend<Response>('/api/org/activity-risk/legacy-read', { workCenterId }), [workCenterId]);
     const inherited=useLoad(()=>callBackend<{candidates:CandidateActivity[]}>('/api/org/activity-risk/legacy-read',{workCenterId,catalogueOnly:true}),[workCenterId]);
-    const [siteActivity,setSiteActivity]=useState<CandidateActivity|null>(null);
+    const [siteActivity,setSiteActivity]=useState<{id:string;assemblyId:string;activityCode:string;localActivity?:boolean;legacy?:Entry}|null>(null);
     const [view, setView] = useState<View>('activities');
     const [row, setRow] = useState<Entry | null>(null);
     const [opened, setOpened] = useState('');
@@ -456,7 +458,7 @@ export default function ActivityRiskLegacy({
         setPicker(null);
     };
 
-    if(siteActivity)return <Screen title={title} eyebrow={eyebrow} onBack={()=>setSiteActivity(null)}><SiteActivityEditor key={siteActivity.id} load={()=>callBackend<SiteActivity>('/api/org/activity-risk/legacy-read',{workCenterId,catalogueOnly:true,siteEdit:true,candidateAssemblyId:siteActivity.assemblyId,candidateActivityCode:siteActivity.activityCode})} save={v=>callBackend('/api/org/activity-risk/legacy-save',{...v,workCenterId,siteEdit:true,candidateAssemblyId:siteActivity.assemblyId,candidateActivityCode:siteActivity.activityCode})} onBack={()=>{setSiteActivity(null);reload();}}/></Screen>;
+    if(siteActivity)return <Screen title={title} eyebrow={eyebrow} onBack={()=>setSiteActivity(null)}><SiteActivityEditor key={siteActivity.id} load={()=>callBackend<SiteActivity>('/api/org/activity-risk/legacy-read',{workCenterId,catalogueOnly:true,siteEdit:true,candidateAssemblyId:siteActivity.assemblyId,candidateActivityCode:siteActivity.activityCode,localActivity:siteActivity.localActivity===true})} save={v=>callBackend('/api/org/activity-risk/legacy-save',{...v,workCenterId,siteEdit:true,candidateAssemblyId:siteActivity.assemblyId,candidateActivityCode:siteActivity.activityCode})} onBack={()=>{setSiteActivity(null);reload();}}/>{siteActivity.legacy&&<Button variant='secondary' onClick={()=>{const entry=siteActivity.legacy;setSiteActivity(null);if(entry)open(entry);}}>Open existing activity-level assessment</Button>}</Screen>;
     // ----- list of activities ------------------------------------------------
     if (!row) {
         const rows: SourceRow[] = data.items.map((entry) => ({
@@ -536,7 +538,7 @@ export default function ActivityRiskLegacy({
                         columns={columns}
                         rows={rows}
                         rowKey={(r) => r.entry.id}
-                        onRowClick={(r) => r.candidate?setSiteActivity(r.candidate):open(r.entry)}
+                        onRowClick={(r) => r.candidate?setSiteActivity(r.candidate):r.entry.assemblyId&&r.entry.activityId?setSiteActivity({id:r.entry.id,assemblyId:r.entry.assemblyId,activityCode:r.entry.activityId,localActivity:true,legacy:r.entry}):open(r.entry)}
                         empty='No assembly activities under this equipment unit yet. Add activities to its assemblies first.'
                         fileName={`activity-risk-activities-${workCenterId}`}
                         height='h-[calc(100dvh-17rem)]'
