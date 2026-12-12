@@ -114,3 +114,15 @@ test('draft decision has all exact questions but does not grant authorization',(
  const jog=draftDecisionReview({name:'Replace bearing',instructions:'Controlled jogging required'});
  assert.equal(jog.proposedClassCode,'');
 });
+
+test('legacy multidisciplinary is an existing identity, never a new selectable discipline',async()=>{
+ const {resolveLegacyDisciplineRequirements,legacyDisciplineIdentity,primaryDiscipline}=await import('../src/shared/disciplineRequirements');
+ assert.equal(legacyDisciplineIdentity('DIS-066','DIS-066',true),true);
+ assert.equal(legacyDisciplineIdentity('','DIS-066',false),false);
+ assert.equal(legacyDisciplineIdentity('DIS-002','DIS-066',true),false);
+ assert.deepEqual(resolveLegacyDisciplineRequirements(undefined,'DIS-066'),[]);
+ const fallback=[{code:'DIS-002',requirement:'M'},{code:'DIS-003',requirement:'D'}];
+ assert.deepEqual(resolveLegacyDisciplineRequirements(undefined,'DIS-066',fallback),fallback);
+ assert.equal(primaryDiscipline(resolveLegacyDisciplineRequirements(fallback,'DIS-066')),'DIS-002');
+ assert.deepEqual(resolveLegacyDisciplineRequirements(undefined,'DIS-003'),[{code:'DIS-003',requirement:'M'}]);
+});
