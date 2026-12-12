@@ -12,3 +12,16 @@ export function normalizeDisciplineRequirements(value:unknown):DisciplineRequire
 export function primaryDiscipline(rows:DisciplineRequirement[],preferred=''){
  return rows.find(r=>r.code===preferred&&r.requirement==='M')?.code||rows.find(r=>r.requirement==='M')?.code||'';
 }
+
+/** Preserve an existing legacy lifecycle identity, never offer it as a new discipline.
+ * Explicit individual requirements replace the ambiguous classification for resource planning.
+ */
+export function resolveLegacyDisciplineRequirements(value:unknown,legacyCode:string,fallback:unknown=[]){
+ const explicit=normalizeDisciplineRequirements(value);
+ if(explicit.length)return explicit;
+ if(legacyCode===RETIRED_MULTIDISCIPLINARY)return normalizeDisciplineRequirements(fallback);
+ return normalizeDisciplineRequirements([legacyCode]);
+}
+export function legacyDisciplineIdentity(existing:string,requested:string,editing:boolean){
+ return editing&&existing===RETIRED_MULTIDISCIPLINARY&&requested===existing;
+}
