@@ -4,7 +4,7 @@ import {loadSafetyHazardMaster} from './safHazardMaster';
 import { HttpError, getDoc, isObj, listDocs, nowIso, str, writeDoc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { seedModuleMetadata } from './moduleDefaults';
-import { PERMS, audited, requireAt, stableJson } from './scopeGuard';
+import { PERMS, allowedAt, audited, requireAt, stableJson } from './scopeGuard';
 
 // ---------------------------------------------------------------------------
 // Activity-based risk assessment of an equipment unit (the live assessment screen).
@@ -89,6 +89,17 @@ async function equipmentUnit(ctx: OrgContext) {
 export const activityLegacyRoutes = {
     'POST /api/org/activity-risk/legacy-read': [
         orgRoute('org.activity_risk.read', null, async (ctx) => {
+            if(str(ctx.body.siteId)){
+                const siteId=str(ctx.body.siteId);
+                if(!ID_RE.test(siteId))throw new HttpError(400,'Invalid site');
+                const nodes=await listDocs('organizations/'+ctx.orgId+'/structure'),byId=new Map(nodes.map(n=>[n.id,n]));
+                if(str(byId.get(siteId)?.data.level)!=='site')throw new HttpError(404,'Site not found');
+                await requireAt(ctx,PERMS.riskView,siteId,'read','Safety access at this site is required.');
+                const below=(id:string)=>{const seen=new Set<string>();let p=id;while(p&&!seen.has(p)){if(p===siteId)return true;seen.add(p);p=str(byId.get(p)?.data.parentId);}return false;};
+                const equipment=nodes.filter(n=>str(n.data.level)==='work_center'&&str(n.data.status)!=='inactive'&&below(n.id));
+                const visible=(await Promise.all(equipment.map(async n=>await allowedAt(ctx,PERMS.riskView,n.id,'read')?{id:n.id,name:str(n.data.name),code:str(n.data.code),assemblies:nodes.filter(a=>str(a.data.level)==='assembly'&&str(a.data.parentId)===n.id).length}:null))).filter(Boolean);
+                return {adoption:'all_applicable_by_default',equipment:visible,siteName:str(byId.get(siteId)?.data.name)};
+            }
             const { unitId } = await equipmentUnit(ctx);
             await requireAt(ctx, PERMS.riskView, unitId, 'read', 'You do not have permission to view risk assessments for this equipment unit.');
             if(ctx.body.catalogueOnly===true){
@@ -100,7 +111,8 @@ export const activityLegacyRoutes = {
                     if(ctx.body.siteEdit===true){await requireAt(ctx,PERMS.riskView,assembly.id,'read','Safety access at this assembly is required.');return readSiteCatalogueActivity(ctx,assembly.id,assembly.data.catalogueAssembly,activityCode);}
                     return readCandidateActivityDetail(assembly.data.catalogueAssembly,activityCode);
                 }
-                const refs=assemblies.flatMap(a=>isObj(a.data.catalogueAssembly)?[{assemblyId:a.id,assemblyName:str(a.data.name),reference:a.data.catalogueAssembly}]:[]);
+                const scoped=(await Promise.all(assemblies.map(async a=>await allowedAt(ctx,PERMS.riskView,a.id,'read')?a:null))).filter((a):a is NonNullable<typeof a>=>!!a);
+                const refs=scoped.flatMap(a=>isObj(a.data.catalogueAssembly)?[{assemblyId:a.id,assemblyName:str(a.data.name),reference:a.data.catalogueAssembly}]:[]);
                 return {candidates:await readCandidateActivityIndex(refs)};
             }
             await seedModuleMetadata('SAF');
