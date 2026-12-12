@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assetEnergyDefaults,enrichPmActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,riskBandCode,alignedTaskDecision,enrichAssetActivity,taskDisciplines,draftDecisionReview,relevantTaskSkills} from './assetPmMasterDefaults';
+import {assetEnergyDefaults,enrichPmActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,riskBandCode,alignedTaskDecision,enrichAssetActivity,taskDisciplines,draftDecisionReview,relevantTaskSkills,frequency} from './assetPmMasterDefaults';
 import {isObj,type Obj} from './core';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 test('asset energy candidates use exact SAF master codes, not fabricated physical points',()=>{
@@ -235,4 +235,27 @@ test('task-linked hazard context prevents unsupported no-risk draft',()=>{
  assert.notEqual(d.proposedClassCode,'AC01');
  assert.equal(d.questions.find(q=>q.key==='otherExposure')?.proposedAnswer,'yes');
  assert.equal(d.executionAuthorized,false);
+});
+
+test('PM frequency proposals cover monitoring and condition-based families without inventing replacement or legal intervals',()=>{
+ const cases=[
+  {name:'Vibration trending',maintenanceSubcategoryCode:'MT02.04'},
+  {name:'Operator basic condition check — base frame',maintenanceSubcategoryCode:'MT02.01'},
+  {name:'Perform scheduled service — belts and pulleys',maintenanceSubcategoryCode:'MT02.02'},
+  {name:'Inspect for signs of wear',maintenanceSubcategoryCode:'MT02.03'},
+  {name:'Special assembly task',maintenanceSubcategoryCode:'MT02.02'},
+ ];
+ for(const a of cases){
+  const p=frequency(a);assert.ok(p?.unit&&p.cycleLength>0,a.name);
+ }
+ assert.equal(frequency(cases[0])?.unit,'month');
+ assert.equal(frequency(cases[1])?.unit,'day');
+ assert.equal(frequency(cases[4])?.planningOnly,true);
+ const bearing=frequency({name:'Replace bearings on condition',maintenanceSubcategoryCode:'MT02.03'});
+ assert.equal(bearing?.planningOnly,true);
+ const source=frequency({name:'Inspect gearbox',frequency:{unit:'hour',cycleLength:48}});
+ assert.equal(source?.unit,'day');assert.equal(source?.cycleLength,2);
+ const legal=enrichAssetActivity({name:'Statutory pressure vessel examination',maintenanceCategoryCode:'MT02',maintenanceSubcategoryCode:'MT02.05'});
+ assert.equal(legal.frequency,null);
+ assert.ok(isObj(legal.frequencyReview)&&legal.frequencyReview.unit==='month'&&legal.frequencyReview.cycleLength===1);
 });
