@@ -50,6 +50,8 @@ interface Node {
     managerHolders?: string[];
     childCount?: number;
     catalogueAssembly?: {mappingCode:string;reviewRequired:boolean}|null;
+    defaultAssemblyPending?:boolean;
+    defaultAssemblyImport?:{state?:string;manualMatches?:string[]}|null;
 }
 
 interface BomLine {
@@ -295,8 +297,11 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
     return (
         <div className='space-y-3'>
             <PageTitle title='Organization design' subtitle='Choose a unit to configure it or add lower levels. Changes can be made later.' />
-            {node?.level==='work_center'&&canEdit&&node.attributes.equipmentClass&&<LoadDefaultAssemblies key={node.id} equipmentId={node.id} count={data.children.filter(c=>c.level==='assembly').length} onLoaded={reload}/>}
-            {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id} preview/>}
+            {node?.level==='work_center'&&node.attributes.equipmentClass&&<LoadDefaultAssemblies key={node.id} pendingIds={canEdit&&node.defaultAssemblyPending?[node.id]:[]} count={data.children.filter(c=>c.level==='assembly').length} onLoaded={reload}/>}
+            {node?.level==='work_center'&&node.defaultAssemblyImport?.state==='review_manual_matches'&&<p className='text-xs text-soft'>Existing same-name assemblies retained for reconciliation: {node.defaultAssemblyImport.manualMatches?.join(', ')}</p>}
+            {node?.level==='cost_center'&&canEdit&&data.children.some(c=>c.defaultAssemblyPending)&&<LoadDefaultAssemblies key={node.id} pendingIds={data.children.filter(c=>c.defaultAssemblyPending).map(c=>c.id)} onLoaded={reload}/>}
+
+            {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id}/>}
             <nav aria-label='Path' className='flex flex-wrap items-center gap-1 text-sm'>
                 <button onClick={() => open('root')} className='flex items-center gap-1 rounded-lg px-2 py-1 text-emerald-300'>
                     <Home className='h-4 w-4' />
@@ -615,8 +620,11 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
     return (
         <div className='space-y-4'>
             <PageTitle title='Organization design' subtitle='Build your structure from the top down' />
-            {node?.level==='work_center'&&canEdit&&node.attributes.equipmentClass&&<LoadDefaultAssemblies key={node.id} equipmentId={node.id} count={data.children.filter(c=>c.level==='assembly').length} onLoaded={reload}/>}
-            {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id} preview/>}
+            {node?.level==='work_center'&&node.attributes.equipmentClass&&<LoadDefaultAssemblies key={node.id} pendingIds={canEdit&&node.defaultAssemblyPending?[node.id]:[]} count={data.children.filter(c=>c.level==='assembly').length} onLoaded={reload}/>}
+            {node?.level==='work_center'&&node.defaultAssemblyImport?.state==='review_manual_matches'&&<p className='text-xs text-soft'>Existing same-name assemblies retained for reconciliation: {node.defaultAssemblyImport.manualMatches?.join(', ')}</p>}
+            {node?.level==='cost_center'&&canEdit&&data.children.some(c=>c.defaultAssemblyPending)&&<LoadDefaultAssemblies key={node.id} pendingIds={data.children.filter(c=>c.defaultAssemblyPending).map(c=>c.id)} onLoaded={reload}/>}
+
+            {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id}/>}
             <nav aria-label='Path' className='-mt-2 flex flex-wrap items-center gap-1 text-sm'>
                 <button onClick={() => open('root')} className='flex items-center gap-1 rounded-lg px-2 py-1 text-emerald-300'>
                     <Home className='h-4 w-4' />
@@ -1211,7 +1219,8 @@ function NodeForm({
                     const res = await callBackend<{ id: string }>('/api/org/structure/recode', { id, segment });
                     id = res.id;
                 }
-                await callBackend('/api/org/structure/update', { id, name, description, status, managerRoleCode: allowsManager ? managerRoleCode : '', attributes: payloadAttributes });
+                const result=await callBackend<{assemblyWarning?:string}>('/api/org/structure/update', { id, name, description, status, managerRoleCode: allowsManager ? managerRoleCode : '', attributes: payloadAttributes });
+                if(result.assemblyWarning)await appConfirm('Equipment saved. Automatic default loading reported: '+result.assemblyWarning);
                 onDone(id !== existing.id ? id : undefined);
             } else {
                 const res = await callBackend<{ id: string; assemblyWarning?:string }>('/api/org/structure/create', {
@@ -1219,7 +1228,7 @@ function NodeForm({
                     managerRoleCode: allowsManager ? managerRoleCode : '', attributes: payloadAttributes,
                     ...(level === 'work_center' ? { existingAssetTag } : {}),
                 });
-                if(res.assemblyWarning)await appConfirm('Equipment saved. Default assemblies were not fully loaded: '+res.assemblyWarning+' Use Load missing default assemblies on the equipment page.');
+                if(res.assemblyWarning)await appConfirm('Equipment saved. Default assemblies were not fully loaded: '+res.assemblyWarning+' The equipment page will automatically retry pending defaults.');
                 onDone(res.id);
             }
         } catch (err) {

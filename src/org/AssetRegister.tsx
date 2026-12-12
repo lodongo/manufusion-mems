@@ -879,7 +879,7 @@ export function AssetForm({
                 </Button>
             </div>
             {error && <Alert tone='error'>{error}</Alert>}
-            {!asset&&<AssetMaintenanceDefaults key={cls.code} classCode={cls.code} preview/>}
+            {!asset&&<AssetMaintenanceDefaults key={cls.code} classCode={cls.code}/>}
             <Card className='space-y-3'>
                 {!asset && !workCenter?.classCode && (
                     <button type='button' onClick={() => setCls(null)} className='text-xs text-emerald-300'>

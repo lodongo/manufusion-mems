@@ -23,6 +23,15 @@ export function planDefaultAssemblies(mappings:Obj[],existing:Array<{id:string;d
  }
  return {create,manualMatches,alreadyLoaded:mappings.length-create.length-manualMatches.length};
 }
+// A completed class/version import is not repeated on every visit. Preserve subsequent
+// user edits and same-name manual assemblies; incomplete imports resume automatically.
+export function equipmentDefaultsPending(data:Obj):boolean{
+ const attrs=isObj(data.attributes)?data.attributes:{};
+ const classCode=str(attrs.equipmentClass);
+ if(str(data.level)!=='work_center'||str(data.status)==='inactive'||!classCode)return false;
+ const marker=isObj(data.defaultAssemblyImport)?data.defaultAssemblyImport:{};
+ return str(marker.version)!==V3_VERSION||str(marker.classCode)!==classCode||!['loaded','review_manual_matches'].includes(str(marker.state));
+}
 export async function loadEquipmentDefaultAssemblies(ctx:OrgContext,equipmentId:string){
  const equipment=await getDoc(path(ctx.orgId,equipmentId));
  if(!equipment||str(equipment.data.level)!=='work_center')throw new HttpError(404,'Equipment unit not found.');
@@ -31,7 +40,8 @@ export async function loadEquipmentDefaultAssemblies(ctx:OrgContext,equipmentId:
  const attrs=isObj(equipment.data.attributes)?equipment.data.attributes:{};
  const classCode=str(attrs.equipmentClass);
  if(!classCode)throw new HttpError(400,'Classify the equipment before loading default assemblies.');
- const pinned=isObj(equipment.data.defaultAssemblyImport)?str(equipment.data.defaultAssemblyImport.version):'';
+ const marker=isObj(equipment.data.defaultAssemblyImport)?equipment.data.defaultAssemblyImport:{};
+ const pinned=str(marker.classCode)===classCode?str(marker.version):'';
  const d=await readAssetMaintenanceDefaults(classCode,pinned,'');
  if(!d.available)return {available:false,created:0,total:0,alreadyLoaded:0,manualMatches:[],message:'V3 catalogue not active. Existing equipment is retained.'};
  const docs=await runQuery({from:[{collectionId:'structure'}],where:fieldEq('parentId',equipmentId)},`organizations/${ctx.orgId}`);

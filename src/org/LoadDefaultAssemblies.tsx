@@ -1,21 +1,38 @@
-import {useState} from 'react';
-import {Layers} from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
 import {callBackend} from '../lib/backend';
 import {Alert} from '../components/ui';
-import {Button,Card} from '../admin/kit';
-import {appConfirm} from '../components/dialogs';
+import {Button} from '../admin/kit';
 
-export default function LoadDefaultAssemblies({equipmentId,count,onLoaded}:{equipmentId:string;count:number;onLoaded:()=>void}){
- const [busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');
- const load=async()=>{
-  if(!await appConfirm('Load missing catalogue assembly definitions? Existing assemblies and BOMs will be retained. Installed quantities and maintenance safety controls remain unverified.'))return;
-  setBusy(true);setError('');setMessage('');
-  try{const r=await callBackend<{available:boolean;created:number;total:number;alreadyLoaded:number;manualMatches:string[];message:string}>('/api/org/structure/default-assemblies',{equipmentId});
-   setMessage(r.available?r.created+' new · '+r.alreadyLoaded+' already loaded · '+r.total+' catalogue mappings. '+r.message:r.message);
-   if(r.manualMatches.length)setMessage(m=>m+' Review matching names: '+r.manualMatches.join(', '));
-   onLoaded();
-  }catch(e){setError(e instanceof Error?e.message:'Default assemblies could not be loaded. Retry safely.');onLoaded();}
-  finally{setBusy(false);}
- };
- return <Card className='space-y-2'><div className='flex items-center gap-2'><Layers className='h-5 w-5 text-brand'/><h3 className='font-semibold text-sm'>Equipment assemblies</h3></div><p className='text-xs text-soft'>{count} assembly records · catalogue defaults are candidates until installed configuration is verified.</p><Button variant='secondary' busy={busy} onClick={load}>Load missing default assemblies</Button>{message&&<Alert tone='info'>{message}</Alert>}{error&&<Alert tone='error'>{error}</Alert>}</Card>;
+type Result={available:boolean;created:number;total:number;manualMatches:string[];message:string};
+export default function LoadDefaultAssemblies({pendingIds,count,onLoaded}:{pendingIds:string[];count?:number;onLoaded:()=>void}){
+ const key=pendingIds.join('|');
+ const refresh=useRef(onLoaded);
+ refresh.current=onLoaded;
+ const [attempt,setAttempt]=useState(0),[progress,setProgress]=useState(''),[error,setError]=useState('');
+ useEffect(()=>{
+  let live=true;
+  const ids=key?key.split('|'):[];
+  if(!ids.length){setProgress('');setError('');return;}
+  setError('');setProgress('Preparing default assemblies…');
+  void Promise.resolve().then(async()=>{
+   const failures:string[]=[];
+   for(let i=0;i<ids.length;i++){
+    if(!live)return;
+    setProgress('Loading catalogue defaults '+(i+1)+' / '+ids.length+'…');
+    try{
+     const r=await callBackend<Result>('/api/org/structure/default-assemblies',{equipmentId:ids[i]});
+     if(!r.available)failures.push(ids[i]+': '+r.message);
+    }catch(e){failures.push(ids[i]+': '+(e instanceof Error?e.message:'Could not load defaults.'));}
+   }
+   if(!live)return;
+   setProgress('');
+   if(failures.length)setError(failures.join(' · '));else refresh.current();
+  });
+  return()=>{live=false;};
+ },[key,attempt]);
+ return <div className='space-y-1'>
+ {typeof count==='number'&&<p className='text-xs text-soft'>{count} assembly records · installed configuration and safety controls require verification.</p>}
+ {progress&&<p role='status' className='text-xs text-soft'>{progress}</p>}
+ {error&&<><Alert tone='error'>{error}</Alert><Button type='button' variant='secondary' onClick={()=>setAttempt(n=>n+1)}>Retry failed default loading</Button></>}
+ </div>;
 }
