@@ -186,3 +186,24 @@ test('linked SAF risk scenarios evidence the asset energy; passive structures ne
  const unknown=enrichPmActivity({name:'Service',tasks:[{name:'Replace part'}]},{name:'Widget'});
  assert.ok((unknown.determinationIssues as string[]).some(i=>i.startsWith('energy:')));
 });
+
+test('every task reaches an SAF activity class and every task and activity has M/D disciplines and skills',()=>{
+ const classes=new Set(saf('activityClasses').map(c=>String(c.code)));
+ const a=enrichPmActivity({name:'Drive service',tasks:[{name:'Replace motor wiring terminations'},{name:'Replace drive coupling and check alignment'},{name:'Do the thing'},{name:'Live electrical work'}]},{name:'Widget'});
+ const disciplines=a.disciplineRequirements as Obj[];
+ assert.ok(disciplines.some(r=>r.code==='DIS-003'&&r.requirement==='M'),JSON.stringify(disciplines));
+ assert.ok(disciplines.some(r=>r.code==='DIS-002'&&r.requirement==='M'),JSON.stringify(disciplines));
+ for(const t of a.tasks as Obj[]){
+  assert.ok((t.disciplineRequirements as Obj[]).some(r=>r.requirement==='M'),String(t.name));
+  const skills=t.skillRequirements as Obj[];
+  assert.ok(skills.some(r=>r.requirement==='M'),String(t.name));
+  assert.ok(skills.every(r=>r.requirement==='M'||r.requirement==='D'));
+  assert.ok(classes.has(String(draft(t).proposedClassCode)),String(t.name)+' '+draft(t).proposedClassCode);
+  const path=taskDecisionPath(draft(t).proposedAnswers as Record<string,string>);
+  assert.equal(path.decision.code,draft(t).proposedClassCode);
+ }
+ assert.ok((a.skillRequirements as Obj[]).some(r=>r.requirement==='M'));
+ const bare=enrichPmActivity({name:'Untitled',tasks:[{name:'Task'}]},{});
+ assert.equal(((bare.disciplineRequirements as Obj[])[0] as Obj).requirement,'M');
+ assert.equal(bare.primaryDisciplineCode,'DIS-002');
+});
