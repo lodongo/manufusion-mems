@@ -10,7 +10,7 @@ const validId=/^[A-Za-z0-9_-]{1,120}$/;
 const path=(org:string,assembly:string,activity:string)=>'organizations/'+org+'/site_catalogue_activities/'+assembly+'_'+activity;
 function ratings(v:unknown,matrix:RiskMatrix|null){
  if(!isObj(v)||!matrix)return null;
- const a=isObj(v.ratings)?v.ratings:isObj(v.factors)?v.factors:v;
+ const a=isObj(v.ratings)?v.ratings:isObj(v.factorRatings)?v.factorRatings:isObj(v.factors)?v.factors:v;
  const out:Record<string,number>={};
  for(const f of matrix.factors.filter(f=>f.enabled)){const n=Number(a[f.code]);if(!Number.isInteger(n)||n<1||n>f.max)return null;out[f.code]=n;}
  return out;
@@ -51,13 +51,14 @@ export async function readSiteCatalogueActivity(ctx:OrgContext,assemblyId:string
  })}));
  const stored=Array.isArray(old?.data.tasks)?array(old.data.tasks):null;
  const tasks=stored?stored.map(t=>({...t,risks:array(t.risks).map(r=>({...r,initial:score(r.initialRatings,matrix),residual:score(r.residualRatings,matrix),effective:score(r.initialRatings,matrix),controlsVerified:false}))})):sourceTasks;
- return {activityCode,assemblyId,name:str(old?.data.name)||label(a),description:old?str(old.data.description):str(a.description),expectedEndState:old?str(old.data.expectedEndState):str(a.expectedEndState),tasks,matrix,revision:Number(old?.data.revision)||0,canTasks,canRisk,adopted:true,executionAuthorized:false};
+ return {matrixVersion:Number(matrix?.version)||0,activityCode,assemblyId,name:str(old?.data.name)||label(a),description:old?str(old.data.description):str(a.description),expectedEndState:old?str(old.data.expectedEndState):str(a.expectedEndState),tasks,matrix,revision:Number(old?.data.revision)||0,canTasks,canRisk,adopted:true,executionAuthorized:false};
 }
 export async function saveSiteCatalogueActivity(ctx:OrgContext,assemblyId:string,reference:Obj,activityCode:string){
  const current=await readSiteCatalogueActivity(ctx,assemblyId,reference,activityCode);
  if(!current.canTasks&&!current.canRisk)throw new HttpError(403,'Site activity or safety assessment edit rights are required.');
  if(Number(ctx.body.revision)!==current.revision)throw new HttpError(409,'Activity changed. Reload before saving.');
- const tasks=normalizeTasks(ctx.body.tasks,current.matrix);
+ if(Number(ctx.body.matrixVersion??0)!==Number(current.matrix?.version??0))throw new HttpError(409,'Site risk matrix changed. Reload before saving.');
+ const tasks=normalizeTasks(ctx.body.tasks,current.matrix).map(t=>({...t,risks:t.risks.map(r=>{const source=current.tasks.find(x=>x.id===t.id);const original=array(source?.risks).find(x=>x.id===r.id);return {...r,sourceInitialScore:typeof original?.sourceInitialScore==='number'?original.sourceInitialScore:null,sourceResidualScore:typeof original?.sourceResidualScore==='number'?original.sourceResidualScore:null,sourceRiskCode:str(original?.sourceRiskCode)};})}));
  const name=text(ctx.body.name,500),description=text(ctx.body.description,6000),expectedEndState=text(ctx.body.expectedEndState,6000);
  if(!name)throw new HttpError(400,'Activity name is required.');
  const taskShape=(ts:unknown)=>array(ts).map(t=>({id:t.id,name:t.name,duration:t.duration,instructions:t.instructions}));
