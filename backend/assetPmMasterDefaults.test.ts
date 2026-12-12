@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assetEnergyDefaults,enrichPmActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,riskBandCode,alignedTaskDecision} from './assetPmMasterDefaults';
+import {assetEnergyDefaults,enrichPmActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,riskBandCode,alignedTaskDecision,enrichAssetActivity} from './assetPmMasterDefaults';
 import {isObj,type Obj} from './core';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 test('asset energy candidates use exact SAF master codes, not fabricated physical points',()=>{
@@ -72,4 +72,19 @@ test('intrusive task descriptions suggest reviewable answers, never grant a safe
  assert.equal(d.questions.find(q=>q.key==='door')?.suggestedAnswer,'yes');
  assert.equal(d.recommendedClassCode,'');
  assert.equal(d.executionAuthorized,false);
+});
+
+test('all maintenance categories share the controlled envelope without imposing PM recurrence',()=>{
+ const assembly={name:'Rotary beverage filler'};
+ for(const maintenanceCategoryCode of ['MT01','MT02','MT03']){
+  const a=enrichAssetActivity({code:'test',maintenanceCategoryCode,name:'Inspect filling valve',frequency:{unit:'week',cycleLength:2},tasks:[{code:'T1',name:'Inspect rotating shaft',instructions:'Remove guard. Assess stored energy.'}]},assembly);
+  assert.equal(a.maintenanceCategoryCode,maintenanceCategoryCode);
+  assert.equal(a.frequencyApplicability,maintenanceCategoryCode==='MT02'?'scheduled':'not_applicable');
+  if(maintenanceCategoryCode!=='MT02')assert.equal(a.frequency,null);
+  assert.ok(Array.isArray(a.energySourceCodes)&&a.energySourceCodes.includes('UTL-17-001'));
+  const task=(a.tasks as Obj[])[0];
+  assert.ok(Array.isArray(task.energySourceCodes)&&task.energySourceCodes.includes('SAF_03_02_001'));
+  assert.ok(isObj(task.decisionTree)&&task.decisionTree.executionAuthorized===false);
+  assert.equal(a.executionAuthorized,false);
+ }
 });
