@@ -101,9 +101,27 @@ function sourceDecisionAnswers(row:Obj):Record<string,string>{
  const allowed=new Set<string>(TASK_QUESTIONS.map(([key])=>key));
  return Object.fromEntries(entries.filter(([key,v])=>allowed.has(key)&&(v==='yes'||v==='no'||v===true||v===false)).map(([key,v])=>[key,v===true?'yes':v===false?'no':v])) as Record<string,string>;
 }
+/** Evidence-based draft screening suggestions. Never infer absence of exposure,
+ * validated safeguards or infeasibility of full isolation from an equipment name.
+ * Only the explicitly answered reachable path is used for execution classification.
+ */
+export function taskScreeningSuggestions(row:Obj){
+ const subject=norm([label(row),str(row.instructions),str(row.description),str(row.method)].join(' '));
+ const out:Record<string,{answer:string;basis:string}>={};
+ const suggest=(key:string,answer:string,basis:string)=>{out[key]={answer,basis};};
+ if(/\b(overhaul|dismantle|disassemble|strip down|remove and replace)\b/.test(subject))suggest('routine','no','Overhaul or intrusive maintenance is not assumed integral to normal production.');
+ if(/\b(stop (the )?(machine|equipment|filler|conveyor)|shutdown|shut down|with equipment stopped|non running|dismantle|disassemble)\b/.test(subject))suggest('stop','yes','The described work requires a stopped or dismantled machine.');
+ if(/\b(enter (the )?(machine|vessel|tank|danger zone)|reach into|work inside (the )?(machine|vessel|tank))\b/.test(subject))suggest('body','yes','The method explicitly describes entry or reaching into the equipment.');
+ if(/\b(remove (the )?(guard|guarding)|open (the )?(guard|access door)|remove safety guard)\b/.test(subject))suggest('door','yes','The work explicitly involves opening or removing a guard.');
+ if(/\b(stored energy|unexpected motion|rotating shaft|tensioned belt|moving parts|spring tension)\b/.test(subject))suggest('moving','yes','The description identifies motion or stored mechanical energy.');
+ if(/\b(pressurized|pressurised|steam release|electrical exposure|live electrical|chemical splash|hot surface|caustic cip|hydraulic pressure|suspended load)\b/.test(subject))suggest('otherExposure','yes','The task explicitly identifies a credible non-motion hazardous-energy exposure.');
+ if(/\b(confined space entry|work at height|lifting operation|hot work)\b/.test(subject))suggest('nonEnergy','yes','The description identifies additional permit or hazard conditions.');
+ if(/\b(jog (the )?(machine|motor|drive)|controlled inching|controlled jogging|inching required)\b/.test(subject))suggest('inching','yes','The task explicitly calls for controlled motion; independent authorization is required.');
+ return out;
+}
 export function alignedTaskDecision(row:Obj){
- const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source);
- return {revision:TASK_DECISION_REVISION,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:source[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true,executionAuthorized:false};
+ const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source),suggestions=taskScreeningSuggestions(row);
+ return {revision:TASK_DECISION_REVISION,answers:screening.answers,suggestions,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:source[key]||null,suggestedAnswer:source[key]?null:suggestions[key]?.answer||null,answerBasis:source[key]?'source answer':suggestions[key]?.basis||'Site/task evidence required'})),recommendedClassCode:screening.decision.code,reviewRequired:true,executionAuthorized:false};
 }
 export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
  const subject=norm([label(a),str(a.description),str(a.nature),label(assembly),...arr(a.tasks).map(label)].join(' '));
