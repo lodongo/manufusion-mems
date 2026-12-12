@@ -1,4 +1,5 @@
-import CandidateActivityList,{type CandidateActivity,type CandidateDetail} from './CandidateActivityList';
+import {type CandidateActivity} from './CandidateActivityList';
+import SiteActivityEditor,{type SiteActivity} from './SiteActivityEditor';
 import { useState, type ReactNode } from 'react';
 import { AlertTriangle, Check, Plus, Save, ShieldAlert, Trash2, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -800,7 +801,7 @@ function ActivityEditor({
 
 export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId: string; onBack: () => void }) {
     const { data, setData, error, loading, reload } = useLoad(() => callBackend<Data>('/api/org/assembly/activities/read', { assemblyId }), [assemblyId]);
-    const [listView,setListView]=useState<'catalogue'|'site'>('catalogue');
+    const [siteActivity,setSiteActivity]=useState<CandidateActivity|null>(null);
     const [editing, setEditing] = useState<{ item: Activity; isNew: boolean } | null>(null);
     const [saving, setSaving] = useState(false);
     const [saveError, setSaveError] = useState('');
@@ -826,7 +827,7 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
         try {
             const exists = data.items.some((x) => x.id === item.id);
             await persist(exists ? data.items.map((x) => (x.id === item.id ? item : x)) : [...data.items, item]);
-            setListView('site');
+
             setEditing(null);
             setNotice(`Activity "${item.name}" ${exists ? 'saved' : 'added'}.`);
         } catch (err) {
@@ -862,6 +863,7 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
         );
     };
 
+    if(siteActivity)return <Screen title='Assembly activity' onBack={()=>setSiteActivity(null)}><SiteActivityEditor key={siteActivity.id} load={()=>callBackend<SiteActivity>('/api/org/assembly/activities/read',{assemblyId,siteEdit:true,candidateActivityCode:siteActivity.activityCode})} save={v=>callBackend('/api/org/assembly/activities/save',{...v,assemblyId,siteEdit:true,candidateActivityCode:siteActivity.activityCode})} onBack={()=>{setSiteActivity(null);reload();}}/></Screen>;
     if (data && editing) {
         return (
             <>
@@ -885,42 +887,17 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
         );
     }
 
-    const columns: Array<Column<Activity>> = data
-        ? [
-              { key: 'name', label: 'Activity', value: (a) => a.name, render: (a) => <span className='font-medium text-ink'>{a.name}</span> },
-              { key: 'type', label: 'Type', value: (a) => a.type },
-              { key: 'category', label: 'Category', value: (a) => labelOf(data, typeKey(a.type), a.category) },
-              { key: 'subcategory', label: 'Subcategory', value: (a) => labelOf(data, typeKey(a.type), a.subcategory) },
-              { key: 'trigger', label: 'Trigger', value: (a) => labelOf(data, 'maintenanceTriggers', a.trigger) },
-              { key: 'interval', label: 'Interval', value: (a) => intervalText(a, data) },
-              { key: 'priority', label: 'Priority', value: (a) => labelOf(data, 'workPriorities', a.priority) },
-              { key: 'duration', label: 'Duration', type: 'number', value: (a) => a.duration, render: (a) => `${a.duration} ${labelOf(data, 'maintenanceDurations', a.durationUnit)}` },
-              { key: 'skills', label: 'HR skills', type: 'number', value: (a) => (a.skills ?? []).length },
-              { key: 'roles', label: 'Eligible roles', type: 'number', value: (a) => (a.executionRoles ?? []).length, hidden: true },
-              {
-                  key: 'screening',
-                  label: 'Safety screening',
-                  value: (a) => {
-                      const s = screening(a.safetyScreening);
-                      return !s.complete ? `Incomplete ${s.answered}/${SAFETY_QUESTIONS.length}` : s.loto ? 'LOTO assessment' : 'Short intervention';
-                  },
-                  render: (a) => {
-                      const s = screening(a.safetyScreening);
-                      if (!s.complete) return <Badge tone='danger'>Incomplete {s.answered}/{SAFETY_QUESTIONS.length}</Badge>;
-                      return s.loto ? <Badge tone='warn'>LOTO assessment</Badge> : <Badge tone='muted'>Short intervention</Badge>;
-                  },
-              },
-              { key: 'permits', label: 'Permits (advisory)', value: (a) => screening(a.safetyScreening).permits.join(', '), hidden: true },
-              { key: 'id', label: 'Activity ID', value: (a) => a.id, hidden: true },
-          ]
-        : [];
+    type Unified={id:string;name:string;category:string;subcategory:string;duration:string;tasks:number|null;local?:Activity;candidate?:CandidateActivity};
+    const rows:Unified[]=data?data.items.map(a=>({id:a.id,name:a.name,category:labelOf(data,typeKey(a.type),a.category),subcategory:labelOf(data,typeKey(a.type),a.subcategory),duration:a.duration+' '+labelOf(data,'maintenanceDurations',a.durationUnit),tasks:null,local:a})): [];
+    for(const a of data?.candidates||[]){if(rows.some(r=>r.id===a.activityCode||r.id===a.id))continue;rows.push({id:a.id,name:a.name,category:a.category,subcategory:a.subcategory,duration:a.duration+' min',tasks:a.taskCount,candidate:a});}
+    const columns:Column<Unified>[]=[{key:'name',label:'Activity',value:r=>r.name},{key:'category',label:'Category',value:r=>r.category},{key:'subcategory',label:'Subcategory',value:r=>r.subcategory},{key:'duration',label:'Duration',value:r=>r.duration},{key:'tasks',label:'Tasks',type:'number',value:r=>r.tasks}];
     const full = !!data && data.items.length >= MAX_ACTIVITIES;
 
     return (
         <Screen
             title='Assembly activities'
             eyebrow='MNT · Maintenance activities'
-            subtitle='Inherited activities, ordered tasks and site-maintained activities'
+            subtitle='Activities, ordered tasks and site risk assessment'
             onBack={onBack}
             actions={
                 data && (
@@ -943,9 +920,7 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
             {notice && <Alert tone='success'>{notice}</Alert>}
             {full && <Alert tone='warn'>This assembly has the maximum of {MAX_ACTIVITIES} activities. Remove one before adding another.</Alert>}
             {data?.candidateError&&<Alert tone='error'>{data.candidateError}</Alert>}
-            {!!data?.candidates?.length&&<div className='flex flex-wrap gap-2'><Button variant={listView==='catalogue'?'primary':'secondary'} onClick={()=>setListView('catalogue')}>Inherited activities ({data.candidates.length})</Button><Button variant={listView==='site'?'primary':'secondary'} onClick={()=>setListView('site')}>Site activities ({data.items.length})</Button></div>}
-            {data&&listView==='catalogue'&&!!data.candidates?.length&&<CandidateActivityList items={data.candidates} load={a=>callBackend<CandidateDetail>('/api/org/assembly/activities/read',{assemblyId,candidateActivityCode:a.activityCode})}/>}
-            {data && (listView==='site'||!data.candidates?.length) && (
+            {data && (
                 <>
                     <div className='flex items-center gap-1 text-xs text-muted'>
                         <span className='flex-1'>Tap an activity to edit or remove it. Screening results are advisory.</span>
@@ -957,9 +932,9 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
                         id='mnt.assembly.activities'
                         title='Activities'
                         columns={columns}
-                        rows={data.items}
+                        rows={rows}
                         rowKey={(a) => a.id}
-                        onRowClick={(a) => open(a, false)}
+                        onRowClick={(a) => a.candidate?setSiteActivity(a.candidate):a.local&&open(a.local,false)}
                         fileName='assembly-activities'
                         height='h-[calc(100dvh-17rem)]'
                         empty='No activities configured yet. Tap Add to create the first one.'
