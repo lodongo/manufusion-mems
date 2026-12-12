@@ -51,3 +51,25 @@ test('canonical safety and live skill lookup does not invent identifiers',()=>{
 test('source SAF metadata contains controlled schedule and risk references',()=>{
  for(const key of ['pmMachineStates','taskDecisionQuestions','riskFactors','riskBands','hazardousEnergy','statutoryInspections'])assert.ok(SAF_DEFAULT_LISTS.some(x=>x.key===key));
 });
+
+test('filler recommendations resolve internal and external codes from the exact shared SAF master',()=>{
+ const e=assetEnergyDefaults({name:'Rotary beverage filler'});
+ const internal=SAF_DEFAULT_LISTS.find(x=>x.key==='hazardousEnergy')!.items;
+ const external=SAF_DEFAULT_LISTS.find(x=>x.key==='externalEnergySources')!.items;
+ for(const code of ['SAF_03_01_013','SAF_03_02_001','SAF_03_02_010','SAF_03_05_003'])assert.ok(e.internalEnergySourceCodes.includes(code)&&internal.some(x=>x.code===code),code);
+ for(const code of ['UTL-03-002','UTL-03-003','UTL-08-001','UTL-17-001','UTL-17-002','UTL-17-003','UTL-17-004','UTL-18-004','UTL-10-001'])assert.ok(e.externalEnergySourceCodes.includes(code)&&external.some(x=>x.code===code),code);
+ assert.equal(e.executionAuthorized,false);
+ assert.equal(e.complete,false);
+});
+test('intrusive task descriptions suggest reviewable answers, never grant a safety verdict',()=>{
+ const d=alignedTaskDecision({name:'Dismantle rotating shaft',instructions:'Remove guard. Reach into machine. Assess stored energy and chemical splash.'});
+ assert.equal(d.suggestions.routine.answer,'no');
+ assert.equal(d.suggestions.door.answer,'yes');
+ assert.equal(d.suggestions.body.answer,'yes');
+ assert.equal(d.suggestions.moving.answer,'yes');
+ assert.equal(d.suggestions.otherExposure.answer,'yes');
+ assert.equal(d.suggestions.infeasible,undefined);
+ assert.equal(d.questions.find(q=>q.key==='door')?.suggestedAnswer,'yes');
+ assert.equal(d.recommendedClassCode,'');
+ assert.equal(d.executionAuthorized,false);
+});
