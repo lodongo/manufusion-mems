@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 export const BREAK_IN_TYPE={code:'MAI-016',label:'Break-in Maintenance',category:'',selectable:false,active:true,color:'#B45309'} as const;
 import { HttpError, getDoc, isObj, nowIso, str, writeDoc, type Doc, type Plain } from './core';
 import { audit } from './audit';
@@ -80,7 +81,9 @@ export const DEFAULT_MODULE_METADATA: Record<string, Array<{ key: string; title:
         { key: 'maintenanceDurations', title: 'Maintenance duration units', description: 'Controlled MNT reference values.', version: 1, items: [{"code":"DUR-001","label":"Minutes","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"DUR-002","label":"Hours","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"DUR-003","label":"Days","category":"","selectable":true,"active":true,"color":"#0D9488"}] },
         { key: 'maintenanceTriggers', title: 'Maintenance triggers', description: 'Controlled MNT reference values for maintenance triggers.', version: 1, items: [{"code":"MAI-001","label":"Calendar","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"MAI-002","label":"Running Hours","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"MAI-003","label":"Cycles","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"MAI-004","label":"Condition Threshold","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"MAI-005","label":"Failure","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"MAI-006","label":"Inspection Finding","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"MAI-007","label":"Regulatory Due Date","category":"","selectable":true,"active":true,"color":"#0D9488"}] },
         { key: 'defectStatuses', title: 'Defect statuses', description: 'Controlled MNT reference values for defect statuses.', version: 1, items: [{"code":"DEF-001","label":"Identified","category":"","selectable":true,"active":true,"color":"#F59E0B"},{"code":"DEF-002","label":"Validated","category":"","selectable":true,"active":true,"color":"#F59E0B"},{"code":"DEF-003","label":"Contained","category":"","selectable":true,"active":true,"color":"#F59E0B"},{"code":"DEF-004","label":"Planned","category":"","selectable":true,"active":true,"color":"#F59E0B"},{"code":"DEF-005","label":"Under Repair","category":"","selectable":true,"active":true,"color":"#F59E0B"},{"code":"DEF-006","label":"Resolved","category":"","selectable":true,"active":true,"color":"#F59E0B"},{"code":"DEF-007","label":"Verified","category":"","selectable":true,"active":true,"color":"#F59E0B"},{"code":"DEF-008","label":"Reopened","category":"","selectable":true,"active":true,"color":"#F59E0B"}] },
-        { key: 'riskLevels', title: 'Risk levels', description: 'Controlled MNT reference values for risk levels.', version: 1, items: [{"code":"RIS-001","label":"Extreme","category":"","selectable":true,"active":true,"color":"#DC2626"},{"code":"RIS-002","label":"High","category":"","selectable":true,"active":true,"color":"#DC2626"},{"code":"RIS-003","label":"Medium","category":"","selectable":true,"active":true,"color":"#DC2626"},{"code":"RIS-004","label":"Low","category":"","selectable":true,"active":true,"color":"#DC2626"},{"code":"RIS-005","label":"Negligible","category":"","selectable":true,"active":true,"color":"#DC2626"}] },
+        { key: 'pmActivityModes', title: 'PM activity modes', description: 'Controlled activity type; Check & Do retains its own code while using the execution engine for action tasks.', version: 1, items: [{code:'check',label:'Check',active:true,selectable:true},{code:'do',label:'Do',active:true,selectable:true},{code:'check_do',label:'Check & Do',active:true,selectable:true}] },
+        { key: 'pmFrequencyUnits', title: 'PM recurrence units', description: 'Cycle length is stored separately as a positive integer. Operating-hour recurrence requires a meter.', version: 1, items: [{code:'shift',label:'Shift',active:true,selectable:true},{code:'hour',label:'Hour',active:true,selectable:true},{code:'day',label:'Day',active:true,selectable:true},{code:'week',label:'Week',active:true,selectable:true},{code:'month',label:'Month',active:true,selectable:true},{code:'year',label:'Year',active:true,selectable:true},{code:'operating_hour',label:'Operating hour',active:true,selectable:true}] },
+        { key: 'riskLevels', title: 'Risk levels', description: 'Controlled MNT reference values for risk levels.', version: 2, items: [{"code":"RIS-001","label":"Extreme","category":"","selectable":true,"active":true,"color":"#DC2626"},{"code":"RIS-002","label":"High","category":"","selectable":true,"active":true,"color":"#DC2626"},{"code":"RIS-003","label":"Medium","category":"","selectable":true,"active":true,"color":"#DC2626"},{"code":"RIS-004","label":"Low","category":"","selectable":true,"active":true,"color":"#DC2626"},{"code":"RIS-005","label":"Negligible","category":"","selectable":true,"active":true,"color":"#64748B"},{"code":"RIS-006","label":"Unassessed — review required","category":"","selectable":true,"active":true,"color":"#D97706"}] },
         { key: 'downtimeClasses', title: 'Downtime classifications', description: 'Controlled MNT reference values for downtime classifications.', version: 1, items: [{"code":"DOW-001","label":"Planned","category":"","selectable":true,"active":true,"color":"#B45309"},{"code":"DOW-002","label":"Unplanned","category":"","selectable":true,"active":true,"color":"#B45309"},{"code":"DOW-003","label":"Production Related","category":"","selectable":true,"active":true,"color":"#B45309"},{"code":"DOW-004","label":"Maintenance Related","category":"","selectable":true,"active":true,"color":"#B45309"},{"code":"DOW-005","label":"External","category":"","selectable":true,"active":true,"color":"#B45309"},{"code":"DOW-006","label":"No Downtime","category":"","selectable":true,"active":true,"color":"#B45309"}] },
         { key: 'executionLocations', title: 'Execution locations', description: 'Controlled MNT reference values for execution locations.', version: 1, items: [{"code":"EXE-001","label":"On Equipment","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"EXE-002","label":"Workshop","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"EXE-003","label":"Offsite","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"EXE-004","label":"OEM Facility","category":"","selectable":true,"active":true,"color":"#0D9488"},{"code":"EXE-005","label":"Remote Support","category":"","selectable":true,"active":true,"color":"#0D9488"}] },
         { key: 'verificationTypes', title: 'Work verification types', description: 'Controlled MNT reference values for work verification types.', version: 1, items: [{"code":"VER-001","label":"Visual","category":"","selectable":true,"active":true,"color":"#16A34A"},{"code":"VER-002","label":"Functional","category":"","selectable":true,"active":true,"color":"#16A34A"},{"code":"VER-003","label":"Performance","category":"","selectable":true,"active":true,"color":"#16A34A"},{"code":"VER-004","label":"Safety","category":"","selectable":true,"active":true,"color":"#16A34A"},{"code":"VER-005","label":"Quality","category":"","selectable":true,"active":true,"color":"#16A34A"},{"code":"VER-006","label":"Independent Inspection","category":"","selectable":true,"active":true,"color":"#16A34A"}] },
@@ -161,7 +164,43 @@ export async function seedModuleMetadata(code: string): Promise<string[]> {
     return added;
 }
 
+
+/** GitHub is the source of controlled SAF/MNT reference definitions.
+ * Existing site matrices, site adoption, custom codes and retirement flags are not reset.
+ */
+export async function syncControlledSafetyMetadata(apply=false){
+ const changes:{module:string;key:string;sourceCount:number;added:number;updated:number;custom:number;unchanged:boolean}[]=[];
+ for(const code of ['SAF','MNT']){
+  if(!await getDoc('module_workspaces/'+code))continue;
+  for(const list of (DEFAULT_MODULE_METADATA[code]||[]).filter(l=>code==='SAF'||['disciplines','riskLevels','pmActivityModes','pmFrequencyUnits','maintenanceFrequencies'].includes(l.key))){
+   const path='module_workspaces/'+code+'/metadata/'+list.key,old=await getDoc(path);
+   const stored=Array.isArray(old?.data.items)?old.data.items.filter(isObj):[];
+   const map=new Map(stored.map(x=>[str(x.code),x])),source=new Set(list.items.map(x=>x.code));
+   const next=list.items.map(item=>{const previous=map.get(item.code);return {...previous,...item,...(previous?.active===false?{active:false}:{}),...(previous?.selectable===false?{selectable:false}:{})};});
+   const custom=stored.filter(x=>!source.has(str(x.code)));
+   const digest=createHash('sha256').update(JSON.stringify(list)).digest('hex');
+   const canonical=(v:unknown)=>JSON.stringify(v,(_k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+   const added=next.filter(x=>!map.has(x.code)).length,updated=next.filter(x=>map.has(x.code)&&canonical(x)!==canonical(map.get(x.code))).length;
+   const unchanged=!!old&&old.data.githubSourceSha256===digest&&added===0&&updated===0;
+   changes.push({module:code,key:list.key,sourceCount:list.items.length,added,updated,custom:custom.length,unchanged});
+   if(!apply||unchanged)continue;
+   const data={...old?.data,title:list.title,description:list.description,items:[...next,...custom] as unknown as Plain,githubSourceSha256:digest,githubSourceVersion:list.version,version:Math.max(Number(old?.data.version)||0,list.version),source:'MEMS GitHub controlled defaults',createdAt:str(old?.data.createdAt)||nowIso(),updatedAt:nowIso()};
+   if(Buffer.byteLength(JSON.stringify(data),'utf8')>850000)throw new HttpError(413,'Controlled metadata exceeds safe document size: '+code+'/'+list.key);
+   if(!await writeDoc(path,data,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Metadata changed during synchronization. Retry '+code+'/'+list.key);
+  }
+ }
+ return {applied:apply,changes,changed:changes.filter(x=>!x.unchanged).length};
+}
 export const moduleDefaultRoutes = {
+    'POST /api/admin/modules/metadata/safety-sync': [
+        staff('admin.modules.metadata.safety_sync','write',async ctx=>{
+            const apply=ctx.body.apply===true;
+            const result=await syncControlledSafetyMetadata(apply);
+            if(apply)await audit([{category:'admin',action:'module.metadata.github_safety_sync',actor:ctx.actor,meta:ctx.meta,details:'Synchronized '+result.changed+' controlled SAF/MNT lists; site matrices, adoption and custom codes retained.'}]);
+            return result;
+        }),
+    ],
+
     /** Explicit, audited fresh start of the shared HRM role-skill catalogue.
      * NEVER run via module initialisation, unattended migration, or ordinary defaults reset.
      * The backup is persisted before replacing the live list. Existing role references
