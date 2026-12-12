@@ -1,3 +1,4 @@
+import {TASK_QUESTIONS,TASK_DECISION_REVISION} from './safTaskDecision';
 // Authored V4 engineering candidate library. Bundled with GitHub source, not a V3 replacement.
 // Every row describes a specific physical assembly and a distinct failure/operating scenario.
 // No row grants permission to work; actual OEM procedures, applicability and SAF ratings are required.
@@ -70,27 +71,13 @@ const rows:Entry[]=[
  ['Recycling','Material recovery facility sorter','Optical / compressed air','Ejection valve array',P,'Condition monitoring','Ejector response and sorting purity','DIS-025',[sensors,'HR_SK_001_005'],['week',1],20,'Moving conveyor and compressed air','Crush injury or impact injury','Guarded diagnostic review; isolate conveyor and air before access.',['Review ejector diagnostics and purity samples by sorting lane.','Compare recurring contamination with valve/optical channel fault patterns.','Escalate defective channel for qualified isolated service.']],
  ['Commercial refrigeration','Ammonia refrigeration plant','Screw compressor','Oil separator and gas detection',P,'Condition monitoring','Oil differential and gas-detector status','DIS-022',[safe,sensors],['day',1],20,'Toxic ammonia and pressure','Toxic inhalation or chemical burns','Remote monitoring; respond to gas alarms under approved emergency procedure.',['Review oil differential, temperature and gas detection status.','Compare with approved refrigeration system operating limits.','Escalate detector faults or containment alarms; no unapproved intervention.']]
 ];
-const questions=[
- ['routine','Is the exact task normal, routine and integral to production?'],
- ['stop','Is stopping required by the approved procedure?'],
- ['body','Will any body part enter an equipment or danger zone?'],
- ['door','Will a guard or access door open, be removed or bypassed?'],
- ['moving','Is unexpected motion, stored energy or interaction with moving parts possible?'],
- ['otherExposure','Is another credible energy exposure present?'],
- ['nonEnergy','Are other hazards or permit-triggering conditions present?'],
- ['inching','Is controlled motion technically required?'],
- ['minorProtected','Is approved minor servicing with validated alternative safeguarding applicable?'],
- ['loss','Would isolation cause process loss? Loss alone never justifies live work.'],
- ['infeasible','Has technical infeasibility or increased safety hazard of isolation been independently established?'],
- ['partial','Can all unrelated energy be isolated?']
-] as const;
 export const V4_OPERATION_SUBCATEGORIES=['Startups','Shutdowns','Changeovers','CIPs','COPs','Minor Operational Interventions'] as const;
 export const V4_CANDIDATE_ACTIVITIES=rows.map((r,i)=>{
  const [sector,asset,technology,assembly,category,subcategory,name,primaryDisciplineCode,requiredSkills,frequency,duration,exposure,injury,controlMeasure,steps]=r;
  const code='V4-ENG-'+String(i+1).padStart(5,'0');
  return {code,sector,asset,technology,assembly,category,subcategory,name,primaryDisciplineCode,requiredSkills,estimatedDurationMinutes:duration,durationStatus:'planning estimate only',frequency:frequency?{unit:frequency[0],cycleLength:frequency[1],referenceCode:frequency[0]==='shift'?'FRQ-001':frequency[0]==='day'?'FRQ-002':frequency[0]==='week'?'FRQ-003':frequency[0]==='month'?'FRQ-005':'FRQ-008',status:'suggested review required',oemConfirmationRequired:true}:null,
   applicabilityStatus:'exact installed class and assembly mapping pending',executionAuthorized:false,reviewRequired:true,
-  tasks:steps.map((action,j)=>({code:code+'-T'+(j+1),sequence:j+1,action,component:assembly,decisionTree:{revision:1,questions:questions.map(([key,question])=>({key,question,answer:null})),context:exposure+'; '+controlMeasure,engine:'safTaskDecision.taskDecisionPath',status:'site screening required'},risk:{hazard:exposure,potentialInjury:injury,mitigation:controlMeasure,initialRatings:null,residualRatings:null,scoreStatus:'active site SAF matrix and verified controls required',unverifiedControlsReduceRisk:false},executionAuthorized:false})),
+  tasks:steps.map((action,j)=>({code:code+'-T'+(j+1),sequence:j+1,action,component:assembly,decisionTree:{revision:TASK_DECISION_REVISION,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:null})),context:action+' | '+assembly+' | '+exposure+'; '+controlMeasure,engine:'safTaskDecision.taskDecisionPath',status:'site screening required'},risk:{hazard:exposure,potentialInjury:injury,mitigation:controlMeasure,initialRatings:null,residualRatings:null,scoreStatus:'active site SAF matrix and verified controls required',unverifiedControlsReduceRisk:false},executionAuthorized:false})),
   expectedEndState:steps[2],sourceStatus:'engineering candidate; OEM and site procedure not independently verified'};
 });
 export const V4_CANDIDATE_COUNTS={sectors:new Set(rows.map(r=>r[0])).size,assetTechnologyFamilies:new Set(rows.map(r=>r[1]+'|'+r[2])).size,assemblyContexts:new Set(rows.map(r=>r[1]+'|'+r[3])).size,activities:V4_CANDIDATE_ACTIVITIES.length,tasks:V4_CANDIDATE_ACTIVITIES.reduce((n,a)=>n+a.tasks.length,0)};
