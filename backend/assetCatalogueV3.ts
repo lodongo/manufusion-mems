@@ -404,7 +404,7 @@ export function syncAllAssetMetadata(){
    return status;
   }catch(e){
    const current=await getDoc(path);
-   if(current?.data.status!=='verified')await writeDoc(path,{status:'failed',alignmentRevision:alignmentRevision(),verified:false,updatedAt:nowIso(),executionAuthorized:false},current?{updateTime:current.updateTime}:{exists:false});
+   if(current?.data.status!=='verified')await writeDoc(path,{status:'failed',alignmentRevision:alignmentRevision(),verified:false,failureCode:e instanceof HttpError?e.status:500,failureReason:e instanceof HttpError&&e.message.startsWith('Alignment projection exceeds safe document size:')?e.message:'Catalogue synchronization failed; inspect server diagnostics.',updatedAt:nowIso(),executionAuthorized:false},current?{updateTime:current.updateTime}:{exists:false});
    throw e;
   }
  })().finally(()=>{runningAlignment=undefined;});
