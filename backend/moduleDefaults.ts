@@ -6,7 +6,6 @@ import { PROCUREMENT_UNITS } from './procurementUnits';
 import { MFG_PRIMARY_CONTAINER_TYPES } from './mfgPrimaryContainerMetadata';
 import { MFG_PACKAGING_TYPES } from './mfgPackagingMetadata';
 import { VENDOR_META_LISTS } from './vendorMetaDefaults';
-import { HR_SKILL_DEFAULTS } from './hrSkillsDefaults';
 import { HR_SKILL_EXPANDED, HR_SKILL_EXPANDED_COUNTS } from './hrSkillsExpanded';
 import { SAF_DEFAULT_LISTS } from './safDefaults';
 import { UNIVERSAL_STOCK_METADATA } from './universalStockMetadata';
@@ -217,7 +216,7 @@ export const moduleDefaultRoutes = {
             }
             const codes = new Set(replacement.map((item) => item.code));
             if (codes.size !== replacement.length ||
-                replacement.some((x) => !x.category || !x.subcategory || !x.label || !x.description || !/^HR_NSK_\d{3}_\d{3}$/.test(x.code))) {
+                replacement.some((x) => !x.category || !x.subcategory || !x.label || !x.description || !/^HR_(?:NSK|MSK)_\d{3}_\d{3}$/.test(x.code))) {
                 throw new HttpError(500, 'The new skills list contains duplicate or invalid identifiers.');
             }
             const path = 'module_workspaces/HRM/metadata/skillsMaster';
