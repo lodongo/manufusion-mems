@@ -33,6 +33,7 @@ const rules:Rule[]=[
  {pattern:/structural|foundation|concrete|building|roof|masonry/,discipline:'DIS-009',skills:['HR_SK_027_011']},
 ];
 const energyRules:[RegExp,string][]=[
+ [/\b(electric motor|electrically powered|electrical supply|electrical cabinet|motor control centre|motor control center)\b/,'SAF_03_01_013'],
  [/\bac mains\b|\bac motor\b|\bac drive\b|\bac induction motor\b/,'SAF_03_01_001'],
  [/\bdc supply\b|\bdc motor\b/,'SAF_03_01_002'],
  [/\bhigh voltage\b|\bhv switchgear\b/,'SAF_03_01_003'],
@@ -54,7 +55,7 @@ export function assetEnergyDefaults(assembly:Obj){
  const subject=norm([label(assembly),str(assembly.description),str(assembly.technology)].join(' '));
  const explicit=resolveMasterCodes([...codes(assembly.energySourceCodes),...codes(assembly.energySources),...codes(assembly.hazardousEnergyCodes)],master('hazardousEnergy'));
  const proposed=resolveMasterCodes(energyRules.filter(([rx])=>rx.test(subject)).map(([,code])=>code),master('hazardousEnergy'));
- return {schemaVersion:ASSET_PM_SCHEMA_VERSION,energySourceCodes:unique([...explicit.codes,...proposed.codes]),unmappedEnergyReferences:explicit.unmapped,verificationRequired:true,complete:false,executionAuthorized:false};
+ return {schemaVersion:ASSET_PM_SCHEMA_VERSION,energySourceCodes:unique([...explicit.codes,...proposed.codes]),explicitEnergySourceCodes:explicit.codes,suggestedEnergySourceCodes:proposed.codes,unmappedEnergyReferences:explicit.unmapped,verificationRequired:true,complete:false,executionAuthorized:false};
 }
 const freqCodes:Record<string,{unit:string;cycleLength:number}>={'FRQ-001':{unit:'shift',cycleLength:1},'FRQ-002':{unit:'day',cycleLength:1},'FRQ-003':{unit:'week',cycleLength:1},'FRQ-004':{unit:'week',cycleLength:2},'FRQ-005':{unit:'month',cycleLength:1},'FRQ-006':{unit:'month',cycleLength:3},'FRQ-007':{unit:'month',cycleLength:6},'FRQ-008':{unit:'year',cycleLength:1},'FRQ-009':{unit:'year',cycleLength:2},'FRQ-010':{unit:'year',cycleLength:3},'FRQ-011':{unit:'year',cycleLength:5},'FRQ-016':{unit:'operating_hour',cycleLength:100},'FRQ-017':{unit:'operating_hour',cycleLength:250},'FRQ-018':{unit:'operating_hour',cycleLength:500},'FRQ-019':{unit:'operating_hour',cycleLength:1000},'FRQ-020':{unit:'operating_hour',cycleLength:2000}};
 function frequency(a:Obj,subject:string,statutory:boolean){
