@@ -210,7 +210,7 @@ function ResourceForm({
     });
     const executionRoles=useLoad(()=>callBackend<{executionRoles?:Array<{code:string;label:string}>}>('/api/org/mnt/assessment/options',{code}),[code]);
     // Competency match is advisory: shown live while choosing people; a gap only needs to be acknowledged to save.
-    const [skills,setSkills]=useState<{required:Array<{code:string;label:string;covered:boolean}>;missing:Array<{code:string;label:string}>;pm?:boolean}|null>(null);
+    const [skills,setSkills]=useState<{required:Array<{code:string;label:string;covered:boolean}>;missing:Array<{code:string;label:string}>;trainees?:{uid:string;skillCode:string;label:string;supervisorUids:string[]}[];pm?:boolean}|null>(null);
     const personnelKey=JSON.stringify([...(data.personnel as string[])].sort());
     useEffect(()=>{
         if(kind!=='allocate')return;
@@ -219,7 +219,7 @@ function ResourceForm({
         return ()=>{alive=false;};
     },[kind,code,task.id,personnelKey]);
     // PM orders record skill findings in their own personnel verification; the acknowledgement here is for other orders.
-    const skillGaps=skills&&!skills.pm?skills.missing:[];
+    const skillGaps=skills?.missing||[];
     const directRows: MntData[]=Array.isArray(task.subtaskRoles)?task.subtaskRoles.flat():task.internalRoleRequirements||[];
     const directPeople=Array.isArray(task.subtaskRoles)?Array.from(new Set(directRows.map(r=>r.roleCode))).reduce((n,k)=>n+Math.max(...directRows.filter(r=>r.roleCode===k).map(r=>Number(r.persons)||0)),0):Number(task.persons)||0;
     const overheadPeople=(data.overheadRoles as MntData[]).reduce((n,r)=>n+(Number(r.persons)||0),0),requiredPeople=directPeople+overheadPeople,selectedPeople=new Set(data.personnel as string[]).size;
@@ -292,14 +292,14 @@ function ResourceForm({
                         <section className="space-y-2 rounded-xl border border-line p-3" aria-label="Competency match">
                             <p className="text-sm font-semibold">Competency match <span className="font-normal text-soft">(advisory)</span></p>
                             <ul className="flex flex-wrap gap-1 text-xs">{skills.required.map(x=><li key={x.code} className={'rounded-full border px-2 py-0.5 '+(x.covered?'border-green-600/40 text-green-600':'border-amber-500/50 text-amber-600')}>{x.covered?'✓ ':'✗ '}{x.label}</li>)}</ul>
-                            {skillGaps.length>0&&<>
+                            {!!skills.trainees?.length&&<div className='space-y-1'><span className='rounded border border-amber-500/50 px-2 py-1 text-xs text-amber-600 font-semibold'>Training</span>{skills.trainees.map(t=><p className='text-xs text-soft' key={t.uid+'|'+t.skillCode}>{people.find(p=>p.id===t.uid)?.name||t.uid} · {t.label} · {t.supervisorUids.length?'Qualified team member available':'Qualified supervision required before release'}</p>)}</div>}{skillGaps.length>0&&<>
                                 <Alert tone="warn">Not held by the selected people: {skillGaps.map(x=>x.label).join(', ')}. You can still save the plan; the gap is recorded on the allocation and in the audit history.</Alert>
                                 <MntCheck label="I accept the competency gap and will arrange the supervision or support the work needs." value={!!data.skillGapsAcknowledged} onChange={(v)=>patch('skillGapsAcknowledged',v)}/>
                             </>}
                         </section>
                     )}
                     <MntCheck
-                        label={skillGaps.length?'I confirm the allocated personnel for this task, with the competency gap noted above.':'The allocated personnel have the required skills and competencies.'}
+                        label={skillGaps.length?'I confirm the allocated personnel for this task, with the competency gap noted above.':'I confirm the allocated personnel and reviewed any training requirements.'}
                         value={!!data.competenciesConfirmed}
                         onChange={(v) => patch('competenciesConfirmed', v)}
                     />
@@ -737,6 +737,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
         [busy, setBusy] = useState(false),
         [form, setForm] = useState<MntData>({});
     const [assessmentDirty,setAssessmentDirty]=useState(false);
+    const [trainingResults,setTrainingResults]=useState<Record<string,{outcome:string;evidence:string}>>({});
     const focusTask=(data?.wo?.assessmentTasks||[]).find((t:MntData)=>t.id===selected)||data?.wo?.assessmentTasks?.[0];
     useEffect(()=>{if(data?.wo?.source==='preventive_maintenance'&&data.pmPlanningBlocker&&tab==='Execution'&&!focusTask?.id?.startsWith('legacy-')){const e=data.wo.taskExecution?.[focusTask?.id]||{};if(!e.startedAt&&!e.status){setTab('Details');setReviewTab('status');setPmFull(false);}}},[data?.pmPlanningBlocker,tab,focusTask?.id]);
 
@@ -744,6 +745,9 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
     const screen = useFullScreen(assessing);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone="error">{error || 'Work order unavailable.'}</Alert>;
+    const trainingRows:Array<{taskId:string;uid:string;skillCode:string;label:string;supervisorUids:string[]}>=data.wo.trainingReview||[];
+    const trainingKey=(t:{taskId:string;uid:string;skillCode:string})=>[t.taskId,t.uid,t.skillCode].join('|');
+    const trainingReady=trainingRows.every(t=>!!trainingResults[trainingKey(t)]?.outcome&&(trainingResults[trainingKey(t)]?.evidence||'').trim().length>=10);
     const wo = data.wo,
         retrospective=wo.executionMode==='request_closure',
         executedBreakIn=wo.executionMode==='executed_break_in',
@@ -874,7 +878,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
             {!['closed','cancelled'].includes(wo.status)&&<MntSafetyBypassBanner applied={wo.safetyBypass}/>}
             {data.maintenancePath&&<MntWoPath code={code} path={data.maintenancePath} status={wo.status} canSchedule={!!can.schedule}/>}
             {!!wo.orderApprovalStage&&<Card className="space-y-2"><p className="font-semibold">Work order approval · {wo.orderApprovalLabel}</p><p className="text-sm text-soft">{wo.orderStageApprovalPending?(wo.orderStageApprovalReached?'Awaiting independent approval':'Approval will be available at the configured stage'):'Approved · '+(wo.stageApproval?.name||'')}</p>{can.approveOrderStage&&<><TextArea label='Approval notes (minimum 10 characters)' value={assessmentReviewNote} onChange={e=>setAssessmentReviewNote(e.target.value)}/><Button busy={busy} disabled={assessmentReviewNote.trim().length<10} onClick={async()=>{if(await run('approve_order_stage',{note:assessmentReviewNote}))setAssessmentReviewNote('');}}>Approve work order</Button></>}</Card>}
-            {!!wo.technicalClosurePending?.at&&<Card className="space-y-2"><p className="font-semibold">Awaiting technical closure approval</p><p className="text-sm text-soft">Applicable safety sign-off and closure checks recorded. Independent technical approval is required before final closure.</p>{can.technicalApprove&&<><TextArea label='Technical approval notes (minimum 10 characters)' value={assessmentReviewNote} onChange={e=>setAssessmentReviewNote(e.target.value)}/><Button busy={busy} disabled={assessmentReviewNote.trim().length<10} onClick={async()=>{if(await run('technical_close',{note:assessmentReviewNote}))setAssessmentReviewNote('');}}>Approve technical closure</Button></>}</Card>}
+            {!!wo.technicalClosurePending?.at&&<Card className="space-y-2"><p className="font-semibold">Awaiting technical closure approval</p><p className="text-sm text-soft">Applicable safety sign-off and closure checks recorded. Independent technical approval is required before final closure.</p>{can.technicalApprove&&<>{!!trainingRows.length&&<div className='space-y-2'><h3 className='font-semibold'>Training · competency verification</h3><p className='text-xs text-soft'>Record observed practical evidence for each employee and skill. This records a technical review, not an automatic HR skill award.</p>{trainingRows.map(t=>{const key=trainingKey(t),v=trainingResults[key]||{outcome:'',evidence:''};return <div key={key} className='rounded-lg border border-line p-2 space-y-2'><p className='text-sm font-semibold'>{t.label} · {t.skillCode}</p><p className='text-xs text-soft'>Employee: {(data.people||[]).find((p:MntData)=>p.id===t.uid)?.name||t.uid} · Task: {tasks.find(x=>x.id===t.taskId)?.description||t.taskId}</p><SelectField label='Competency outcome' value={v.outcome} onChange={e=>setTrainingResults(old=>({...old,[key]:{...v,outcome:e.target.value}}))}><option value=''>Choose outcome</option><option value='demonstrated'>Demonstrated competence</option><option value='not_yet_competent'>Further training required</option><option value='not_performed'>Not performed / not observed</option></SelectField><TextArea label='Evidence and supervisor observations' value={v.evidence} onChange={e=>setTrainingResults(old=>({...old,[key]:{...v,evidence:e.target.value}}))}/></div>})}</div>}<TextArea label='Technical approval notes (minimum 10 characters)' value={assessmentReviewNote} onChange={e=>setAssessmentReviewNote(e.target.value)}/><Button busy={busy} disabled={assessmentReviewNote.trim().length<10||!trainingReady} onClick={async()=>{if(await run('technical_close',{note:assessmentReviewNote,trainingVerification:trainingRows.map(t=>({...t,...trainingResults[trainingKey(t)]}))})){setAssessmentReviewNote('');setTrainingResults({});}}}>Approve technical closure</Button></>}</Card>}
             <MntApprovalProgress preview={wo.approvalPreview}/>
             {!wo.approvalPreview&&<MntApprovalProgress title='Work order approval history' evidence={wo.stageApproval?.flow||wo.assessmentReview?.flow}/>}
             {wo.technicalClosure?.flow&&<MntApprovalProgress title='Technical closure approval history' evidence={wo.technicalClosure.flow}/>}
