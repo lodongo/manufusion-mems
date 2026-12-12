@@ -1,0 +1,159 @@
+{
+  "version": "4.0.0-candidate",
+  "status": "design-not-seed",
+  "baseline": {
+    "assetClasses": 2066,
+    "assemblyTypes": 998,
+    "assetClassAssemblies": 21008,
+    "maintenanceActivities": 16906,
+    "maintenanceTasks": 62728,
+    "riskScenarioProfiles": 161,
+    "hazardProfiles": 29,
+    "attributes": 879
+  },
+  "targets": {
+    "assetClasses": 6500,
+    "assemblyTypes": 3500,
+    "assetClassAssemblies": 75000,
+    "maintenanceActivities": 100000,
+    "maintenanceTasks": 650000,
+    "riskScenarioProfiles": 1500,
+    "hazardProfiles": 120,
+    "attributes": 3000
+  },
+  "metadata": {
+    "discipline": {
+      "path": "module_workspaces/MNT/metadata/disciplines",
+      "requireActiveCode": true
+    },
+    "skills": {
+      "path": "module_workspaces/HRM/metadata/skillsMaster",
+      "requireActiveCode": true
+    },
+    "frequency": {
+      "units": [
+        "shift",
+        "hour",
+        "day",
+        "week",
+        "month",
+        "year"
+      ],
+      "requireExistingSchedulerMapping": true,
+      "calendarAndMeterTriggersSeparate": true
+    },
+    "maintenanceClassification": {
+      "preserveExistingCodes": true
+    },
+    "safety": {
+      "useActiveMatrix": true,
+      "unverifiedControlsCannotReduceRisk": true
+    }
+  },
+  "sectors": [
+    "food and beverage",
+    "data centres",
+    "aviation",
+    "steel and metallurgy",
+    "cement",
+    "road construction",
+    "mining",
+    "oil and gas",
+    "power generation",
+    "electrical distribution",
+    "water and wastewater",
+    "pharmaceutical",
+    "automotive",
+    "rail",
+    "marine",
+    "agriculture",
+    "healthcare",
+    "facilities",
+    "warehousing",
+    "telecommunications",
+    "semiconductors",
+    "chemical",
+    "paper",
+    "textiles",
+    "recycling",
+    "defence support infrastructure",
+    "ports",
+    "district energy",
+    "commercial refrigeration",
+    "space ground infrastructure"
+  ],
+  "technologyVariants": [
+    "legacy mechanical",
+    "electromechanical",
+    "relay logic",
+    "analog control",
+    "PLC",
+    "servo",
+    "robotics",
+    "networked OT",
+    "condition monitoring",
+    "digital twin",
+    "emerging"
+  ],
+  "activityRequired": [
+    "code",
+    "assetClassApplicability",
+    "assemblyTypeCode",
+    "maintenanceCategoryCode",
+    "maintenanceSubcategoryCode",
+    "nature",
+    "failureModes",
+    "primaryDisciplineCode",
+    "supportingDisciplineCodes",
+    "requiredSkills",
+    "estimatedDurationMinutes",
+    "machineState",
+    "prerequisites",
+    "tools",
+    "consumables",
+    "spares",
+    "tasks",
+    "expectedEndState",
+    "sourceReferences",
+    "executionAuthorized"
+  ],
+  "pmRequired": [
+    "frequencyUnit",
+    "cycleLength",
+    "rationale",
+    "operatingConditions",
+    "oemConfirmationRequired"
+  ],
+  "taskRequired": [
+    "sequence",
+    "action",
+    "component",
+    "method",
+    "acceptanceCriteria",
+    "evidence",
+    "stopCriteria",
+    "riskProfileRefs",
+    "executionAuthorized"
+  ],
+  "qualityGates": [
+    "preserve V3 identifiers and mappings or explicit migration crosswalk",
+    "no dangling references",
+    "no generic clone padding",
+    "review coverage by sector, asset, assembly, applicable subcategory and technology",
+    "explicit not-applicable rationale",
+    "verify skills and disciplines against active metadata",
+    "verify frequency against actual scheduler",
+    "verify task safety links and matrix version",
+    "OEM or regulatory approval for regulated assets",
+    "no invented torque or tolerances",
+    "no automatic execution authorization"
+  ],
+  "delivery": {
+    "source": "immutable GitHub commit",
+    "parts": "bounded JSON shards with SHA256 manifest",
+    "transport": "server-side authenticated release retrieval; no browser upload",
+    "publication": "development-only staging, resumable import, verify counts and links, atomic pointer switch, rollback",
+    "preserveExistingOrganizationRecords": true,
+    "requireExplicitApprovalBeforeProduction": true
+  }
+}
