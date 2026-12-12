@@ -516,7 +516,7 @@ export function draftDecisionReview(row:Obj){
  else for(const [key] of TASK_QUESTIONS){
   const supplied=source[key],inferred=suggestions[key]?.answer;
   // A partial source exception claim cannot establish validated alternative protection or necessity.
-  if(['minorProtected','infeasible','partial'].includes(key)&&supplied==='yes'&&method!=='source')continue;
+  if(['minorProtected','infeasible','partial'].includes(key)&&supplied==='yes')continue;
   if(supplied==='yes'||inferred==='yes')answers[key]='yes';else if(scenario[key])answers[key]=scenario[key];else if(supplied||inferred)answers[key]=supplied||inferred;
  }
  const draft=taskDecisionPath(answers);
