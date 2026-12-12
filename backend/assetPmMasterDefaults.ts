@@ -4,12 +4,13 @@ import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';
 import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {TASK_QUESTIONS,TASK_DECISION_REVISION,taskDecisionPath} from './safTaskDecision';
-export const ASSET_PM_SCHEMA_VERSION='2026.12.12.8';
+import {ACTIVITY_CLASSES} from './safActivityClasses';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.12.9';
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
 const master=(key:string)=>arr(SAF_DEFAULT_LISTS.find(x=>x.key===key)?.items);
-const label=(r:Obj)=>str(r.label)||str(r.name)||str(r.title)||str(r.taskName)||str(r.activityName)||str(r.assemblyName)||str(r.className);
+const label=(r:Obj)=>str(r.label)||str(r.name)||str(r.title)||str(r.taskName)||str(r.action)||str(r.activityName)||str(r.assemblyName)||str(r.className);
 const skillMaster=arr([...HR_SKILL_DEFAULTS,...HR_SKILL_EXPANDED]);
 const norm=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export function resolveMasterCodes(values:string[],items:Obj[]){
@@ -345,7 +346,7 @@ export function relevantTaskSkills(task:Obj,activity:Obj={},assembly:Obj={}){
  const scoped=direct.length?direct:skillTopics.filter(([rx])=>rx.test(context));
  return unique([...codes(task.requiredSkills),...codes(task.skillCodes),...codes(task.skills),...exactTopicSkills(scoped.flatMap(([,topics])=>topics),own)]);
 }
-const ownText=(a:Obj)=>norm([label(a),str(a.instructions),str(a.description),str(a.method),str(a.expectedEndState),str(a.taskDescription),str(a.action),str(a.procedure)].join(' '));
+const ownText=(a:Obj)=>norm([label(a),str(a.instructions),str(a.description),str(a.method),str(a.expectedEndState),str(a.taskDescription),str(a.action),str(a.procedure),str(a.workMethod),str(a.instruction),str(a.step),str(a.task)].join(' '));
 export function taskDisciplines(task:Obj,activity:Obj={},assembly:Obj={}):DisciplineRequirement[]{
  const own=ownText(task),context=norm([ownText(activity),label(assembly),str(assembly.description)].join(' '));
  const exact=normalizeDisciplineRequirements([...(Array.isArray(task.disciplineRequirements)?task.disciplineRequirements:[]),...codes(task.disciplineCodes),str(task.primaryDisciplineCode)||str(task.disciplineCode)]);
@@ -393,6 +394,7 @@ function sourceDecisionAnswers(row:Obj):Record<string,string>{
  */
 export function taskScreeningSuggestions(row:Obj){
  const subject=ownText(row);
+ const hazardContext=norm(str(row.screeningHazardContext));
  const out:Record<string,{answer:string;basis:string}>={};
  const suggest=(key:string,answer:string,basis:string)=>{out[key]={answer,basis};};
  if(/\b(overhaul|dismantle|disassemble|strip down|remove and replace)\b/.test(subject))suggest('routine','no','Overhaul or intrusive maintenance is not assumed integral to normal production.');
@@ -401,18 +403,47 @@ export function taskScreeningSuggestions(row:Obj){
  if(/\b(remove (the )?(guard|guarding)|open (the )?(guard|access door)|remove safety guard)\b/.test(subject))suggest('door','yes','The work explicitly involves opening or removing a guard.');
  if(/\b(stored energy|unexpected motion|rotating shaft|tensioned belt|moving parts|spring tension)\b/.test(subject))suggest('moving','yes','The description identifies motion or stored mechanical energy.');
  if(/\b(pressurized|pressurised|steam release|electrical exposure|live electrical|chemical splash|hot surface|caustic cip|hydraulic pressure|suspended load)\b/.test(subject))suggest('otherExposure','yes','The task explicitly identifies a credible non-motion hazardous-energy exposure.');
- if(/\b(confined space entry|work at height|lifting operation|hot work)\b/.test(subject))suggest('nonEnergy','yes','The description identifies additional permit or hazard conditions.');
+ if(/\b(confined space entry|work at height|lifting operation|hot work|radiography|roof access|excavation|demolition|traffic)\b/.test(subject))suggest('nonEnergy','yes','The description identifies additional permit or hazard conditions.');
+ if(!out.moving&&/\b(unexpected motion|unexpected movement|stored mechanical energy|moving parts|rotating parts|entanglement|pinch points)\b/.test(hazardContext))suggest('moving','yes','The task-linked risk scenario identifies mechanical exposure.');
+ if(!out.otherExposure&&/\b(electric shock|electrical exposure|stored pressure|pressurized|pressurised|chemical splash|caustic|steam release|thermal burns|suspended load)\b/.test(hazardContext))suggest('otherExposure','yes','The task-linked risk scenario identifies potentially hazardous energy.');
  if(/\b(jog (the )?(machine|motor|drive)|controlled inching|controlled jogging|inching required)\b/.test(subject))suggest('inching','yes','The task explicitly calls for controlled motion; independent authorization is required.');
  return out;
 }
 /** A proposed, deliberately conservative work scenario, not an assessment of installed equipment.
  * Missing evidence is explicitly marked. No proposed exception or no-exposure verdict is generated.
  */
+// Specialist classes are complementary to the isolation decision. These are proposals
+// only, selected from explicit task methods, never from the equipment name alone.
+export function taskSpecialistClasses(row:Obj):string[]{
+ const s=ownText(row);
+ const rules:[RegExp,string][]=[
+  [/\b(line breaking|break containment|open (the )?(process line|pipeline|pipework)|disconnect (the )?(process pipe|chemical hose|product line))\b/,'AC04'],
+  [/\b(electrical work|replace (the )?(motor wiring|contactor|circuit breaker|electrical cable)|terminate (the )?(cable|wiring)|electrical repair)\b/,'AC07'],
+  [/\b(high voltage switching|hv switching)\b/,'AC08'],
+  [/\b(hot work|welding|weld repair|flame cutting|brazing)\b/,'AC09'],
+  [/\b(confined space entry|enter (the )?(confined space|vessel|tank))\b/,'AC10'],
+  [/\b(work at height|working at height|elevated work platform)\b/,'AC11'],
+  [/\b(roof access|work on (the )?roof)\b/,'AC12'],
+  [/\b(excavation|ground disturbance|trenching)\b/,'AC13'],
+  [/\b(critical lift|critical lifting|tandem lift)\b/,'AC14'],
+  [/\b(pressure system opening|open (the )?(pressure vessel|pressurized system|pressurised system))\b/,'AC15'],
+  [/\b(chemical transfer|transfer (the )?(acid|caustic|hazardous chemical))\b/,'AC16'],
+  [/\b(radiography|radiographic testing)\b/,'AC17'],
+  [/\b(demolition|demolish)\b/,'AC18'],
+  [/\b(work near traffic|work in (the )?vehicle lane)\b/,'AC19'],
+  [/\b(live electrical work|energized electrical work|energised electrical work)\b/,'AC21'],
+  [/\b(controlled inching|controlled jogging|inching required|jog (the )?(machine|motor|drive))\b/,'AC22']
+ ];
+ return unique(rules.filter(([p])=>p.test(s)).map(([,code])=>code));
+}
+const className=(code:string)=>ACTIVITY_CLASSES.find(x=>x.code===code)?.label||code;
 export function draftDecisionReview(row:Obj){
  const source=sourceDecisionAnswers(row),suggestions=taskScreeningSuggestions(row),subject=ownText(row);
  const title=label(row)||str(row.action)||str(row.taskDescription)||'Task';
  const intrusive=/\b(replace|replacement|dismantle|disassemble|overhaul|adjust|tighten|lubricate|remove|repair|change|service|align|clean|mountings?|geometry|clearances?|fasteners?|unblock|strip|wash|grease|flush|inspect|check|examine)\b/.test(subject);
- const explicitMotion=source.inching==='yes'||suggestions.inching?.answer==='yes'||source.infeasible==='yes'||source.minorProtected==='yes';
+ const specialistClasses=taskSpecialistClasses(row);
+ const explicitMotion=source.inching==='yes'||suggestions.inching?.answer==='yes'||source.infeasible==='yes'||source.minorProtected==='yes'||specialistClasses.includes('AC21')||specialistClasses.includes('AC22');
+ const needsOperation=/\b(start up|startup|start the machine|restart|run the machine|functional test|performance test|cycle test|energize|energise|live test|operate (the )?(equipment|machine))\b/.test(subject);
  // A defined non-contact method is a *conditional* proposal, not a finding about installed safeguards.
  // Never reinterpret physical work, chemical exposure or an exception as a harmless visual check.
  const physical=/\b(replace|replacement|dismantle|disassemble|overhaul|adjust|tighten|lubricate|remove|repair|service|align|clean|unblock|wash|grease|flush|touch|reach|enter|open|pressurized|pressurised|chemical splash|live electrical|hot surface|confined space|work at height)\b/.test(subject);
@@ -420,8 +451,8 @@ export function draftDecisionReview(row:Obj){
  const guarded=/\b(guarded observation|guarded position|outside (the )?(guard|guarding|danger zone|equipment)|non contact|remote monitoring|external observation|visual only|visual inspection only)\b/.test(subject);
  const routine=/\b(operator|routine|daily|shift|normal production)\b/.test(subject);
  const positiveExposure=['body','door','moving','otherExposure','nonEnergy'].some(k=>source[k]==='yes'||suggestions[k]?.answer==='yes');
- const limited=(desk||guarded)&&!physical&&!positiveExposure&&!explicitMotion;
- const isolated=intrusive&&!limited&&!explicitMotion;
+ const limited=(desk||guarded)&&!physical&&!positiveExposure&&!explicitMotion&&!needsOperation&&!specialistClasses.length;
+ const isolated=intrusive&&!limited&&!explicitMotion&&!needsOperation;
  const scenario:Record<string,string>=limited?{routine:routine?'yes':'no',stop:'no',body:'no',door:'no',moving:'no',otherExposure:'no',nonEnergy:'no',inching:'no'}:isolated?{routine:routine?'yes':'no',stop:'yes',body:'yes',door:'yes',moving:'yes',otherExposure:'yes',inching:'no',minorProtected:'no',loss:'no',infeasible:'no',partial:'no'}:{};
  const scenarioLabel=limited?(desk?'Records/interface-only':'Guarded non-contact observation')+' scope for '+title+'. Only from an approved safe position; no contact, access, hazardous energy or additional permit exposure. If any condition fails, stop and reassess.':isolated?'Conservative fully isolated physical-work scope for '+title+'. Treat the work as potentially intrusive; confirm access, hazardous energy, other hazards and actual isolation points. No live test or exception is assumed.':'Task evidence for '+title+'. Confirm the missing scope, necessary motion or exception before classification.';
  const why:Record<string,string>=limited?{routine:'Routine only if this is explicitly normal operator/shift work.',stop:'Read or observe only, without altering machine state.',body:'Defined scope stays outside all danger zones.',door:'Defined scope keeps guards closed and intact.',moving:'Defined scope excludes contact and exposure to unexpected motion.',otherExposure:'Defined scope excludes electrical, pressure, chemical, thermal and gravity exposure.',nonEnergy:'Defined scope excludes additional hazards and permit conditions.',inching:'Read or observe only; no controlled movement required.'}:{routine:'Treat as maintenance unless the defined task explicitly indicates routine operator/shift work.',stop:'Proposed method is stopped and isolated.',body:'Conservatively assume intrusive access until the actual method is confirmed.',door:'Conservatively assume guarding may need to be opened until the actual method is confirmed.',moving:'Protect against unexpected movement and stored energy during physical work.',otherExposure:'Conservatively include other relevant hazardous energy until sources are verified.',inching:'The proposed isolated method does not require controlled movement.',minorProtected:'No alternative-safeguard exception assumed.',loss:'No production-loss exception is assumed; actual process impact requires verification.',infeasible:'Full isolation is the proposed default; no technical exception assumed.',partial:'No retained energy assumed.'};
@@ -434,8 +465,13 @@ export function draftDecisionReview(row:Obj){
  }
  const draft=taskDecisionPath(answers),completeSource=taskDecisionPath(source);
  const proposedClassCode=completeSource.decision.code|| (draft.decision.code==='AC03'||(limited&&draft.decision.code==='AC01')?draft.decision.code:'');
+ // A missing working method is an explicit, conservative AC20 catalogue routing disposition,
+ // not a fabricated yes/no answer or a completed SAF decision. Specialized positive evidence
+ // can route an unresolved task to its specific SAF class; authorization is always separate.
+ const routingClassCode=proposedClassCode||specialistClasses[0]|| (suggestions.inching?.answer==='yes'?'AC22':'AC20');
+ const scopeGate={question:'Does the catalogue contain a complete, consistent proposed SAF decision path for this task?',answer:proposedClassCode?'yes':'no',classCode:routingClassCode,conclusion:proposedClassCode?className(proposedClassCode):className(routingClassCode)+' — conservative routing; detailed method or equipment evidence is insufficient for a completed SAF path.',executionAuthorized:false};
  const reachable=new Set(draft.path.map(([key])=>key));
- return {proposedAnswers:answers,proposedClassCode,proposedConclusion:proposedClassCode?(completeSource.decision.code?completeSource.decision.reason:draft.decision.reason):'Hold for equipment-specific safety review. Do not authorize execution or assume an isolation exception.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:scenarioLabel,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:draft.decision.code&&!reachable.has(key)?null:answers[key]||null,status:draft.decision.code&&!reachable.has(key)?'not_applicable_to_branch':source[key]?'source':suggestions[key]?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:draft.decision.code&&!reachable.has(key)?'Question is not reached by the exact SAF decision path.':source[key]?'Source answer':suggestions[key]?.basis||(answers[key]?why[key]||'Conditional method assumption; verify on equipment':'Site/task evidence required')})),reviewRequired:true,executionAuthorized:false};
+ return {routingClassCode,scopeGate,additionalClassCodes:specialistClasses.filter(code=>code!==routingClassCode),proposedAnswers:answers,proposedClassCode,proposedConclusion:proposedClassCode?(completeSource.decision.code?completeSource.decision.reason:draft.decision.reason):'Hold for equipment-specific safety review. Do not authorize execution or assume an isolation exception.',conclusionStatus:proposedClassCode?'proposed':'review_required',scenario:scenarioLabel,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:draft.decision.code&&!reachable.has(key)?null:answers[key]||null,status:draft.decision.code&&!reachable.has(key)?'not_applicable_to_branch':source[key]?'source':suggestions[key]?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:draft.decision.code&&!reachable.has(key)?'Question is not reached by the exact SAF decision path.':source[key]?'Source answer':suggestions[key]?.basis||(answers[key]?why[key]||'Conditional method assumption; verify on equipment':'Site/task evidence required')})),reviewRequired:true,executionAuthorized:false};
 }
 export function alignedTaskDecision(row:Obj){
  const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source),suggestions=taskScreeningSuggestions(row),draftReview=draftDecisionReview(row);
@@ -460,7 +496,8 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const taskEnergy=assetEnergyDefaults({name:label(a),description:[str(a.description),...arr(a.tasks).map(t=>[label(t),str(t.instructions),str(t.description)].join(' '))].join(' ')});
  const energySourceCodes=unique([...energy.energySourceCodes,...taskEnergy.energySourceCodes]);
  const ownDisciplines=taskDisciplines(a,a,assembly);
- const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly);return {...t,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...relevantTaskSkills(t,a,assembly)]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision(t)};});
+ const riskByCode=new Map(riskProfiles.map(r=>[str(r.code),r]));
+ const tasks=arr(a.tasks).map(t=>{const taskSources=assetEnergyDefaults(t);const taskSkills=resolveMasterCodes([...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)],skillMaster);const disciplineRequirements=taskDisciplines(t,a,assembly);return {...t,disciplineRequirements,primaryDisciplineCode:primaryDiscipline(disciplineRequirements),requiredSkills:unique([...taskSkills.codes,...resolveMasterCodes(rules.filter(r=>r.pattern.test(ownText(t))).flatMap(r=>r.skills),skillMaster).codes,...relevantTaskSkills(t,a,assembly)]),unmappedSkillReferences:taskSkills.unmapped,energySourceCodes:unique([...energy.energySourceCodes,...taskSources.energySourceCodes]),decisionTree:alignedTaskDecision({...t,screeningHazardContext:codes(t.riskProfileRefs).map(ref=>{const r=riskByCode.get(ref)||{};return [str(r.exposureScenario),str(r.name),str(r.description)].join(' ');}).join(' ')})};});
  const disciplineRequirements=normalizeDisciplineRequirements([...ownDisciplines,...tasks.flatMap(t=>t.disciplineRequirements)]),discipline=primaryDiscipline(disciplineRequirements,str(a.primaryDisciplineCode)||str(a.disciplineCode));
  const raw=sourceDecisionAnswers(a);
  // Only use a shared answer if every task explicitly has that same answer. No guessed safe branch.
@@ -476,7 +513,7 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  if(common&&samePath&&common.proposedClassCode&&!screening.decision.code){
   const commonAnswers=taskDecisionPath(common.proposedAnswers).answers;
   if(!Object.entries(raw).some(([k,v])=>commonAnswers[k]&&commonAnswers[k]!==v)){
-   draftReview.proposedAnswers=commonAnswers;draftReview.proposedClassCode=common.proposedClassCode;draftReview.proposedConclusion=common.proposedConclusion;draftReview.conclusionStatus='proposed';
+   draftReview.proposedAnswers=commonAnswers;draftReview.proposedClassCode=common.proposedClassCode;draftReview.proposedConclusion=common.proposedConclusion;draftReview.conclusionStatus='proposed';draftReview.routingClassCode=common.proposedClassCode;draftReview.scopeGate={...common.scopeGate};
    draftReview.scenario='All '+taskDrafts.length+' tasks share the same proposed decision path. Confirm every task method on the actual equipment.';
    draftReview.questions=common.questions.map(q=>({...q,status:q.proposedAnswer?'scenario_assumption':q.status,basis:q.proposedAnswer?'Same proposed answer across all task methods; site confirmation required.':q.basis}));
   }
@@ -485,7 +522,7 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
   const names:Record<string,string>={AC01:'No specific energy intervention',AC02:'Short intervention',AC03:'Full LOTO',AC05:'Live work candidate',AC06:'Partial LOTO candidate',AC20:'Other hazards / permits',AC22:'Controlled motion'};
   const counts=classes.map(code=>taskDrafts.filter(t=>t.proposedClassCode===code).length+' '+(names[code]||code));
   if(unresolved)counts.push(unresolved+' task(s) requiring scope review');
-  draftReview.proposedClassCode='';draftReview.proposedAnswers={};draftReview.proposedConclusion='Task-specific controls: '+counts.join('; ')+'. Apply the individual task conclusions; do not use a blanket activity classification.';
+  draftReview.proposedClassCode='';draftReview.proposedAnswers={};draftReview.routingClassCode='AC20';draftReview.scopeGate={question:'Do all tasks share one complete compatible SAF path?',answer:'no',classCode:'AC20',conclusion:'Task-specific safety controls; do not replace individual paths with a blanket classification.',executionAuthorized:false};draftReview.proposedConclusion='Task-specific controls: '+counts.join('; ')+'. Apply the individual task conclusions; do not use a blanket activity classification.';
   draftReview.conclusionStatus='review_required';draftReview.scenario='Review the individual task decision paths and split incompatible working states or controls.';
   draftReview.questions=draftReview.questions.map(q=>({...q,proposedAnswer:null,status:'review_required',basis:'See the separate task decision paths; no uniform activity answer is asserted.'}));
  }
