@@ -26,7 +26,7 @@ export function TaskDecisionReport({task}:{task:Task}){
  const path=confirmed.decision.code?confirmed:taskDecisionPath(draft?.proposedAnswers||{});
  const terminal=complete&&!!path.decision.code;
  const active=new Set(path.path.map(([key])=>key));
- return <div className='space-y-2'><p className='text-sm font-semibold'>{complete?'SAF conclusion':'Catalogue routing only'}: {code?code+' · '+safetyDecisionLabel(code):'No classification data'}</p>
+ return <div className='space-y-2'><p className='text-sm font-semibold'>{confirmed.decision.code?'Saved SAF conclusion':complete?'Proposed SAF conclusion':'Catalogue routing only'}: {code?code+' · '+safetyDecisionLabel(code):'No classification data'}</p>
  {!complete&&draft?.scopeGate&&<p className='text-xs text-soft'>{draft.scopeGate.question} <b>No.</b> {draft.scopeGate.conclusion} Execution remains blocked until the required safety evidence is resolved.</p>}
  {draft?.additionalClassCodes?.length?<p className='text-xs'>Additional classes: {draft.additionalClassCodes.map(c=>c+' · '+safetyDecisionLabel(c)).join('; ')}</p>:null}
  {draft?.scenario&&<p className='text-xs text-soft'>{draft.scenario}</p>}
@@ -34,7 +34,7 @@ export function TaskDecisionReport({task}:{task:Task}){
   const q=draft?.questions.find(q=>q.key===key),v=path.answers[key]||q?.proposedAnswer;
   const answer=terminal&&!active.has(key)?'N/A — path closed':v==='yes'?'Yes':v==='no'?'No':'Not established';
   return <div key={key} className='border-b border-line py-1 text-xs'><b>{question}</b><p>{answer}</p><p className='text-soft'>{terminal&&!active.has(key)?'The terminal decision has already been reached.':confirmed.decision.code?'Saved site decision path.':q?.basis||'Task evidence is not available.'}</p></div>;
- })}</div></details><p className='text-xs text-soft'>{confirmed.decision.code?confirmed.decision.reason:draft?.proposedConclusion||'Catalogue data does not authorize execution.'}</p></div>;
+ })}</div><p className='mt-2 text-xs font-semibold'>{terminal?'Final result: '+path.decision.code+' · '+safetyDecisionLabel(path.decision.code):'No completed physical SAF path; catalogue routing: '+(code||'unavailable')+' · '+safetyDecisionLabel(code)}</p></details><p className='text-xs text-soft'>{confirmed.decision.code?confirmed.decision.reason:draft?.proposedConclusion||'Catalogue data does not authorize execution.'}</p></div>;
 }
 function TaskDecision({task,disabled,onChange}:{task:Task;disabled:boolean;onChange:(v:Record<string,string>)=>void}){
  const answers=task.decisionTree?.answers||{},tree=taskDecisionPath(answers),draft=task.decisionTree?.draftReview;
