@@ -169,9 +169,29 @@ export function taskScreeningSuggestions(row:Obj){
  if(/\b(jog (the )?(machine|motor|drive)|controlled inching|controlled jogging|inching required)\b/.test(subject))suggest('inching','yes','The task explicitly calls for controlled motion; independent authorization is required.');
  return out;
 }
+/** A proposed, deliberately conservative work scenario, not an assessment of installed equipment.
+ * Missing evidence is explicitly marked. No proposed exception or no-exposure verdict is generated.
+ */
+export function draftDecisionReview(row:Obj){
+ const source=sourceDecisionAnswers(row),suggestions=taskScreeningSuggestions(row),subject=ownText(row);
+ const intrusive=/\b(replace|replacement|dismantle|disassemble|overhaul|adjust|tighten|lubricate|remove|repair|change|service|align|clean|mountings?|geometry|clearances?|fasteners?)\b/.test(subject);
+ const scenario:Record<string,string>={routine:'no',stop:'yes',body:'yes',door:'yes',moving:'yes',otherExposure:'yes',nonEnergy:'yes',inching:'no',minorProtected:'no',loss:'yes',infeasible:'no',partial:'no'};
+ const answers:Record<string,string>={};
+ // The hypothetical scenario is full isolation, with no controlled motion. If the source requires motion
+ // or an exception, do not silently turn that into a different task.
+ const exceptionEvidence=source.inching==='yes'||suggestions.inching?.answer==='yes'||source.infeasible==='yes'||source.minorProtected==='yes';
+ for(const [key] of TASK_QUESTIONS){
+  const supplied=source[key],inferred=suggestions[key]?.answer;
+  if(supplied)answers[key]=supplied;
+  else if(inferred)answers[key]=inferred;
+  else if(intrusive&&!exceptionEvidence)answers[key]=scenario[key];
+ }
+ const draft=taskDecisionPath(answers);
+ return {proposedAnswers:answers,proposedClassCode:draft.decision.code==='AC03'?'AC03':'',scenario:intrusive&&!exceptionEvidence?'Conservative stopped, fully isolated intervention scenario; confirm every applicable assumption against the actual task and equipment.':'Task evidence only; confirm unresolved answers and any necessary motion or exception with Safety.',questions:TASK_QUESTIONS.map(([key,question])=>({key,question,proposedAnswer:answers[key]||null,status:source[key]?'source':suggestions[key]?'evidence_suggestion':answers[key]?'scenario_assumption':'review_required',basis:source[key]?'Source answer':suggestions[key]?.basis|| (answers[key]?'Conservative hypothetical isolation scenario, not verified on equipment':'Site/task evidence required')})),reviewRequired:true,executionAuthorized:false};
+}
 export function alignedTaskDecision(row:Obj){
- const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source),suggestions=taskScreeningSuggestions(row);
- return {revision:TASK_DECISION_REVISION,answers:screening.answers,suggestions,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:source[key]||null,suggestedAnswer:source[key]?null:suggestions[key]?.answer||null,answerBasis:source[key]?'source answer':suggestions[key]?.basis||'Site/task evidence required'})),recommendedClassCode:screening.decision.code,reviewRequired:true,executionAuthorized:false};
+ const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source),suggestions=taskScreeningSuggestions(row),draftReview=draftDecisionReview(row);
+ return {revision:TASK_DECISION_REVISION,answers:screening.answers,suggestions,draftReview,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:source[key]||null,suggestedAnswer:source[key]?null:suggestions[key]?.answer||null,answerBasis:source[key]?'source answer':suggestions[key]?.basis||'Site/task evidence required'})),recommendedClassCode:screening.decision.code,reviewRequired:true,executionAuthorized:false};
 }
 export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
  const subject=norm([label(a),str(a.description),str(a.nature),label(assembly),...arr(a.tasks).map(label)].join(' '));
@@ -199,11 +219,12 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const consensus=Object.fromEntries(TASK_QUESTIONS.flatMap(([key])=>{const values=tasks.map(t=>sourceDecisionAnswers(t)[key]);return values.length&&values[0]&&values.every(v=>v===values[0])?[[key,values[0]]]:[];}));
  const answers={...consensus,...raw};
  const screening=taskDecisionPath(answers);
+ const draftReview=draftDecisionReview({...a,description:[str(a.description),...arr(a.tasks).map(ownText)].join(' ')});
  const refs=new Set(arr(a.tasks).flatMap(t=>codes(t.riskProfileRefs)));
  const relevant=riskProfiles.filter(r=>refs.has(str(r.code)));
  const mapped=relevant.map(r=>{const initial=isObj(r.initialRisk)?r.initialRisk:{};return riskBandCode(str(initial.band)||str(initial.riskLevel)||str(initial.level)||str(initial.category));}).filter(Boolean);
  const riskLevelCode=str(a.riskLevelCode)||mapped.sort()[0]||'RIS-006';
- return {...a,tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,disciplineRequirements,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes,decisionTree:{revision:TASK_DECISION_REVISION,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
+ return {...a,tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,disciplineRequirements,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes,decisionTree:{revision:TASK_DECISION_REVISION,answers:screening.answers,draftReview,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
 }
 export function canonicalRiskReferences(hazard:Obj,risk:Obj){
  const h=resolveMasterCodes([str(hazard.hazardCode),str(hazard.code),str(hazard.profileCode),label(hazard),...codes(hazard.hazardCodes)],master('hazards'));
