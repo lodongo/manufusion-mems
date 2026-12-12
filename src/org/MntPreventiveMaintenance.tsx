@@ -153,7 +153,7 @@ function AssetPmPreference({a,disciplines,risks,machineStates,activityModes,freq
  <details><summary className='text-xs font-semibold'>Authorized activity screening edit</summary><p className='text-xs text-soft'>Only used for site-specific safety confirmation, not routine catalogue review.</p>{a.decisionTree?.draftReview?.proposedClassCode&&<Button variant='secondary' onClick={()=>setAnswers(prefilledActivityAnswers(a))}>Load catalogue recommendation</Button>}{tree.path.map(([key,question])=><SelectField key={key} label={question} value={answers[key]||''} onChange={e=>{const next={...answers,[key]:e.target.value};setAnswers({...taskDecisionPath(next).answers});}}><option value=''>Not established</option><option value='yes'>Yes</option><option value='no'>No</option></SelectField>)}{tree.decision.code&&<Alert tone='info'>{changedAnswers?'Proposed / unconfirmed · ':''}{safetyDecisionLabel(tree.decision.code)} · {tree.decision.reason}</Alert>}</details></fieldset>
  {canEdit&&<Button busy={busy} onClick={save}>Save schedule</Button>}{a.stored&&a.taskCode&&<Button variant='secondary' busy={busy} onClick={adoptSafety}>Add current activity revision to equipment Safety register</Button>}{error&&<Alert tone='warn'>{error}</Alert>}{notice&&<Alert tone='info'>{notice}</Alert>}</Card>;
 }
-type LocalAssetSchedules={items:AssetPmDefault[];skillOptions:SkillOption[];machineStates:Option[];activityModes:Option[];frequencyUnits:Option[];canEdit:boolean;pendingAssemblyIds?:string[];localizedAssemblies?:number};
+type LocalAssetSchedules={items:AssetPmDefault[];skillOptions:SkillOption[];machineStates:Option[];activityModes:Option[];frequencyUnits:Option[];canEdit:boolean;pendingAssemblyIds?:string[];remainingLocalAssemblyIds?:string[];localizedAssemblies?:number};
 function useLocalAssetSchedules(){
  const [data,setData]=useState<LocalAssetSchedules|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[pending,setPending]=useState(0),[request,setRequest]=useState({generation:0,refresh:false});
  useEffect(()=>{
@@ -161,10 +161,18 @@ function useLocalAssetSchedules(){
   const run=async()=>{
    setLoading(true);setError('');setPending(0);
    try{
-    const initial=await callBackend<LocalAssetSchedules>('/api/org/mnt/pm/configuration',{action:'asset_defaults',localOnly:true,refreshCatalogue:request.refresh});
+    const initial=await callBackend<LocalAssetSchedules>('/api/org/mnt/pm/configuration',{action:'asset_defaults',localOnly:true,streamCatalogue:true,refreshCatalogue:request.refresh});
     if(cancelled)return;
     setData(initial);
-    const ids=initial.pendingAssemblyIds||[];
+    const ids=[...(initial.pendingAssemblyIds||[])],localIds=initial.remainingLocalAssemblyIds||[];
+    // Stream existing saved records first. No master import is needed for a current snapshot.
+    for(let i=0;i<localIds.length;i+=16){
+     const batch=localIds.slice(i,i+16);
+     const page=await callBackend<LocalAssetSchedules>('/api/org/mnt/pm/configuration',{action:'asset_defaults',localOnly:true,importAssemblyIds:batch,refreshCatalogue:request.refresh});
+     if(cancelled)return;
+     const changed=new Set(batch);ids.push(...(page.pendingAssemblyIds||[]));
+     setData(old=>old?{...old,items:[...old.items.filter(a=>!changed.has(a.assemblyId)),...page.items]}:page);
+    }
     setPending(ids.length);
     for(let i=0;i<ids.length;i+=8){
      const batch=ids.slice(i,i+8);
