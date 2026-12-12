@@ -943,7 +943,7 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
             {notice && <Alert tone='success'>{notice}</Alert>}
             {full && <Alert tone='warn'>This assembly has the maximum of {MAX_ACTIVITIES} activities. Remove one before adding another.</Alert>}
             {data?.candidateError&&<Alert tone='error'>{data.candidateError}</Alert>}
-            {!!data?.candidates?.length&&<div className='flex flex-wrap gap-2'><Button variant={listView==='catalogue'?'secondary':'ghost'} onClick={()=>setListView('catalogue')}>Inherited activities ({data.candidates.length})</Button><Button variant={listView==='site'?'secondary':'ghost'} onClick={()=>setListView('site')}>Site activities ({data.items.length})</Button></div>}
+            {!!data?.candidates?.length&&<div className='flex flex-wrap gap-2'><Button variant={listView==='catalogue'?'primary':'secondary'} onClick={()=>setListView('catalogue')}>Inherited activities ({data.candidates.length})</Button><Button variant={listView==='site'?'primary':'secondary'} onClick={()=>setListView('site')}>Site activities ({data.items.length})</Button></div>}
             {data&&listView==='catalogue'&&!!data.candidates?.length&&<CandidateActivityList items={data.candidates} load={a=>callBackend<CandidateDetail>('/api/org/assembly/activities/read',{assemblyId,candidateActivityCode:a.activityCode})}/>}
             {data && (listView==='site'||!data.candidates?.length) && (
                 <>
