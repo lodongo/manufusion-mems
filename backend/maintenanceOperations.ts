@@ -374,6 +374,7 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
         )
             problems.push(`${str(t.description)}: allocate qualified personnel and confirm competencies.`);
         if(pmPolicy){const v=object(allocation.pmVerification);if(!str(v.verifiedAt)||Number(v.policyVersion)!==pmPolicy.version||JSON.stringify(texts(v.personnel).sort())!==JSON.stringify(texts(allocation.personnel).sort()))problems.push(str(t.description)+': verify PM personnel against the current eligibility policy.');}
+        if(rows(allocation.trainingRequirements).some(r=>!texts(r.supervisorUids).length))problems.push(str(t.description)+': training assignment needs a qualified supervisor for every uncovered skill before work release.');
         const resourceState=resourceAvailability(wo.data,t,planning);
         if(!resourceState.tools)problems.push(str(t.description)+': confirm tools availability.');
         if(!resourceState.equipment)problems.push(str(t.description)+': confirm equipment availability.');
@@ -631,6 +632,7 @@ async function pmSchedulePlanningBlocker(ctx:OrgContext,wo:Doc):Promise<string>{
    const tid=str(t.id),a=object(object(object(d.taskPlanning)[tid]).allocation),e=object(object(d.taskExecution)[tid]);
    const safetyReviewed=!!t.pmSafetyReviewedAt&&!!(t.registryTaskId||t.pmMasterSafetyReference||t.pmEquipmentProgramReference)||!!t.pmSafetyBypassedAt&&await safetyBypassInForce(ctx.orgId);
    if(!safetyReviewed||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
+   if(rows(a.trainingRequirements).some(r=>!texts(r.supervisorUids).length))return 'Assign qualified supervision for training skill gaps before execution.';
    if(object(object(d.pmTaskExceptions)[tid]).status==='open')return 'Resolve open equipment-state exceptions.';
    const wid=str(e.windowId)||str(object(d.taskWindows)[tid]);if(!wid)return 'All called occurrences must be assigned to Maintenance Windows.';
    if(!windows.has(wid))windows.set(wid,await getDoc(base+'/maintenance_windows/'+identifier(wid)));
@@ -737,14 +739,31 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
  * How the chosen employees cover the task's HRM competencies (skills held on their user records). Advisory: a gap is
  * shown to the planner and, when the plan is saved anyway, acknowledged and recorded on the allocation.
  */
+
 async function allocationSkills(task: Obj, personnel: string[]) {
-    const required = [...new Set(texts(task.skillCodes))];
-    if (!required.length) return { required: [] as Array<{ code: string; label: string; covered: boolean }>, missing: [] as Array<{ code: string; label: string }> };
-    const covered = new Set<string>();
-    for (const id of [...new Set(personnel)].slice(0, 50)) { if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) continue; const e = await getDoc(`users/${id}`); texts(e?.data.skillCodes).forEach((c) => covered.add(c)); }
-    const names = new Map((await assessmentSkills()).map((x) => [x.code, x.label] as [string, string]));
-    const label = (c: string) => names.get(c) || c;
-    return { required: required.map((c) => ({ code: c, label: label(c), covered: covered.has(c) })), missing: required.filter((c) => !covered.has(c)).map((c) => ({ code: c, label: label(c) })) };
+ const required=[...new Set(texts(task.skillCodes))],ids=[...new Set(personnel)].slice(0,50).filter(id=>/^[A-Za-z0-9_-]{1,128}$/.test(id));
+ const employees=await Promise.all(ids.map(async id=>({uid:id,skills:new Set(texts((await getDoc('users/'+id))?.data.skillCodes))})));
+ const names=new Map((required.length?await assessmentSkills():[]).map(x=>[x.code,x.label] as [string,string]));
+ const label=(code:string)=>names.get(code)||code;
+ const coverage=required.map(code=>({code,label:label(code),covered:employees.some(e=>e.skills.has(code))}));
+ const trainees=employees.flatMap(e=>required.filter(code=>!e.skills.has(code)).map(code=>({uid:e.uid,skillCode:code,label:label(code),supervisorUids:employees.filter(other=>other.uid!==e.uid&&other.skills.has(code)).map(other=>other.uid)})));
+ return {required:coverage,missing:coverage.filter(x=>!x.covered).map(({code,label})=>({code,label})),trainees};
+}
+function trainingClosureRows(d:Obj){
+ return Object.entries(object(d.taskPlanning)).flatMap(([taskId,p])=>rows(object(object(p).allocation).trainingRequirements).map(t=>({taskId,uid:str(t.uid),skillCode:str(t.skillCode),label:str(t.label),supervisorUids:texts(t.supervisorUids)}))).filter(t=>t.uid&&t.skillCode);
+}
+function trainingClosureEvidence(d:Obj,value:unknown,ctx:OrgContext){
+ const expected=trainingClosureRows(d),submitted=rows(value);
+ if(!expected.length)return [];
+ if(submitted.length!==expected.length)throw new HttpError(400,'Record a technical competency verification outcome for each training assignment.');
+ return expected.map(t=>{
+  const matches=submitted.filter(v=>v.taskId===t.taskId&&v.uid===t.uid&&v.skillCode===t.skillCode),v=matches[0];
+  if(matches.length!==1||!v||!['demonstrated','not_yet_competent','not_performed'].includes(str(v.outcome)))throw new HttpError(400,'Select a valid competency outcome for each training assignment.');
+  const execution=object(object(d.taskExecution)[t.taskId]);
+  if(str(v.outcome)!=='not_performed'&&(!execution.startedAt&&execution.status!=='completed'||!texts(execution.performers).includes(t.uid)&&!rows(d.timeLogs).some(l=>l.uid===t.uid&&l.taskId===t.taskId)))throw new HttpError(409,'Only actual participating personnel may receive a demonstrated or not-yet-competent result. Use Not performed when appropriate.');
+  if(str(v.outcome)==='demonstrated'&&!t.supervisorUids.length)throw new HttpError(409,'A qualified supervisor is required for demonstrated training evidence.');
+  return {...t,outcome:str(v.outcome),evidence:requiredText(v.evidence,'Training verification evidence',10,1000),verifiedBy:ctx.uid,verifiedAt:nowIso(),hrAwarded:false};
+ });
 }
 
 async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
@@ -856,8 +875,9 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         }
         // Competency matching is advisory (PM records it in its own verification): a gap does not stop the plan, but the
         // planner must acknowledge it, and the missing skills are recorded on the allocation and in the audit history.
-        const skillGaps = wo.data.source !== 'preventive_maintenance' ? (await allocationSkills(task, ids)).missing : [];
-        if (skillGaps.length && b.skillGapsAcknowledged !== true)
+        const skillAssessment=await allocationSkills(task,ids),skillGaps=skillAssessment.missing;
+        const trainingRequirements=skillAssessment.trainees;
+        if (skillGaps.length && b.skillGapsAcknowledged !== true && !(wo.data.source==='preventive_maintenance'&&b.pmWarningsAcknowledged===true))
             throw new HttpError(409, `The allocated employees do not hold: ${skillGaps.map((x) => x.label).join(', ')}. Acknowledge the competency gap to save, or choose other employees.`);
         if ((typeof object(task.assessmentSetup).equipment!=='boolean'||task.toolboxSufficient===true)&&b.toolsReady!==true||b.competenciesConfirmed!==true)
             throw new HttpError(400, 'Confirm tool availability and personnel competencies.');
@@ -879,6 +899,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                             outsideGroupOptIn: outside.length > 0,
                             toolsReady: b.toolsReady===true,
                             competenciesConfirmed: true,
+                            trainingTag:trainingRequirements.length>0,trainingRequirements,
                             ...(skillGaps.length ? { skillGaps, skillGapsAcknowledged: { at: nowIso(), by: ctx.uid, name: name(ctx) } } : { skillGaps: [] }),
                             ...(pmVerification?{pmVerification}:{}),
                             notes: requiredText(b.note, 'Allocation evidence'),
@@ -2026,11 +2047,11 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
         if(procurementFinal&&started&&!object(wo.data.safetySignoff).at){await saveWo(ctx,wo,{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:nowIso()}},'work_order.procurement_cancellation_resolved',reason);return {ok:true,pendingSafety:true};}
         await ensureEarlyActuals(ctx,wo);
         if(started&&!object(wo.data.safetySignoff).at)throw new HttpError(409,'Complete safety sign-off for the work actually performed.');
-        if(!cancel&&!technicalFinal&&(technicalClosureApprovalRequired(wo.data)||object(wo.data.technicalClosurePending).at)){
+        if(!cancel&&!technicalFinal&&(technicalClosureApprovalRequired(wo.data)||trainingClosureRows(wo.data).length>0||object(wo.data.technicalClosurePending).at)){
             const pending=object(wo.data.technicalClosurePending);
             if(pending.at)return {ok:true,pendingTechnicalApproval:true};
             const at=nowIso(),earlyClosureRequest=prior.at?prior:{at,by:ctx.uid,name:name(ctx),reason};
-            await saveWo(ctx,wo,{earlyClosureRequest,...(object(wo.data.procurementClosureRequest).at?{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:nowIso()}}:{}),technicalClosurePending:{at,by:ctx.uid,name:name(ctx),mode:'early',policyVersion:readMaintenancePolicySnapshot(wo.data.maintenanceGovernance)!.version}},'work_order.technical_closure_requested',reason);
+            await saveWo(ctx,wo,{earlyClosureRequest,...(object(wo.data.procurementClosureRequest).at?{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:nowIso()}}:{}),technicalClosurePending:{at,by:ctx.uid,name:name(ctx),mode:'early',policyVersion:readMaintenancePolicySnapshot(wo.data.maintenanceGovernance)?.version||0}},'work_order.technical_closure_requested',reason);
             return {ok:true,pendingTechnicalApproval:true};
         }
         const at=nowIso(),execution=object(wo.data.taskExecution);
@@ -2380,9 +2401,10 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         const excluded=new Set([str(pending.by),str(object(wo.data.safetySignoff).by),...Object.values(executions).flatMap(e=>texts(object(e).performers)),...rows(wo.data.timeLogs).map(e=>str(e.uid))].filter(Boolean));
         if(excluded.has(ctx.uid)&&!bypass(ctx,'mnt.wo.technical_closure.independence'))throw new HttpError(403,'An independent technical closure approver is required.');
         const note=requiredText(b.note,'Technical closure approval notes',10);
+        const trainingVerification=trainingClosureEvidence(wo.data,b.trainingVerification,ctx);
         const input=approvalInput(wo.data,'technicalClosure'),flow=await decideMaintenanceFlow(ctx,wo,'technicalClosure',input.payload,input.startedAt,input.previous,input.exclude,'approve',note);
         if(flow?.status==='pending'){await saveWo(ctx,wo,{technicalClosurePending:{...pending,flow:flowPlain(flow)},technicalClosureVoteHistory:[...rows(wo.data.technicalClosureVoteHistory),flowPlain(flow)]},'work_order.technical_closure_vote',note);return {ok:true,pendingTechnicalApproval:true};}
-        const approved:Doc={...wo,data:{...wo.data,technicalClosure:{at:nowIso(),by:ctx.uid,name:name(ctx),note,policyVersion:pending.policyVersion,...(flow?{flow:flowPlain(flow)}:{})}}};
+        const approved:Doc={...wo,data:{...wo.data,technicalClosure:{at:nowIso(),by:ctx.uid,name:name(ctx),note,policyVersion:pending.policyVersion,trainingVerification,...(flow?{flow:flowPlain(flow)}:{})}}};
         if(pending.mode==='early')return earlyClose(ctx,approved,false,false,false,true);
         if(!object(wo.data.safetySignoff).at)throw new HttpError(409,'Complete safety sign-off first.');
         if((await listDocs(root(ctx)+'/safety_incidents')).some(i=>i.data.woCode===wo.id&&i.data.status!=='cleared'))throw new HttpError(409,'Clear every recorded incident or near miss before technical closure.');
@@ -2689,8 +2711,8 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         const signed:Doc={...wo,data:{...wo.data,safetySignoff:signoff}};
         if(object(wo.data.earlyClosureRequest).at)return earlyClose(ctx,signed,false,true);
         closurePrerequisites(signed.data);await ensureClosureResources(ctx,signed);requireClosureFeedback(signed.data);
-        if(technicalClosureApprovalRequired(signed.data)||object(signed.data.technicalClosurePending).at){
-            if(!object(signed.data.technicalClosurePending).at)await saveWo(ctx,signed,{safetySignoff:signoff,technicalClosurePending:{at:nowIso(),by:ctx.uid,name:name(ctx),mode:'normal',policyVersion:readMaintenancePolicySnapshot(signed.data.maintenanceGovernance)!.version}},'work_order.safety_signed_technical_pending',str(signoff.note));
+        if(technicalClosureApprovalRequired(signed.data)||trainingClosureRows(signed.data).length>0||object(signed.data.technicalClosurePending).at){
+            if(!object(signed.data.technicalClosurePending).at)await saveWo(ctx,signed,{safetySignoff:signoff,technicalClosurePending:{at:nowIso(),by:ctx.uid,name:name(ctx),mode:'normal',policyVersion:readMaintenancePolicySnapshot(signed.data.maintenanceGovernance)?.version||0}},'work_order.safety_signed_technical_pending',str(signoff.note));
             return {ok:true,pendingTechnicalApproval:true};
         }
         return finalizeSafetyClosure(ctx,signed);
@@ -3014,7 +3036,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         const cycle=await getMaintenanceCycle(ctx),d=wo.data,zone=str(object(d.currentCycleAdmission).timeZone)||str(object(d.cycleAdmission).timeZone)||cycle.timeZone;
         let dueAt:string|null=null;const dueDate=str(d.scheduledEnd);if(!windowFree&&/^\d{4}-\d{2}-\d{2}$/.test(dueDate)){try{const day=new Date(dueDate+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+1);dueAt=zonedInstant(day.toISOString().slice(0,10),'00:00',zone);}catch{/* Invalid historical dates stay unclassified. */}}
         return {
-            wo: { code: wo.id, ...wo.data,...expectedDates(wo.data),expectedDatesLocked:expectedDatesLocked(wo.data),workflowStatusCode:shortWorkOrderStatus(str(wo.data.workflowCode)),...responsibilityFor(routing,wo.data,'wo'),approvalPreview, assessmentReviewCurrent: !!reviewRole && assessmentReviewCurrent(wo.data,reviewRole),assessmentReady:maintenanceAssessmentReady(wo.data,reviewRole),assessmentApprovalRequired:maintenanceAssessmentApprovalRequired(wo.data),orderApprovalStage:approvalStage,orderApprovalLabel:approvalStage?STAGE_LABELS[approvalStage]:'',orderStageApprovalPending:!!approvalStage&&stageApprovalPending(wo.data,approvalStage),orderStageApprovalReached:!!approvalStage&&stageReached(wo.data,approvalStage),technicalClosureApprovalRequired:technicalClosureApprovalRequired(wo.data) },
+            wo: { code: wo.id, ...wo.data,...expectedDates(wo.data),expectedDatesLocked:expectedDatesLocked(wo.data),workflowStatusCode:shortWorkOrderStatus(str(wo.data.workflowCode)),...responsibilityFor(routing,wo.data,'wo'),approvalPreview, assessmentReviewCurrent: !!reviewRole && assessmentReviewCurrent(wo.data,reviewRole),assessmentReady:maintenanceAssessmentReady(wo.data,reviewRole),assessmentApprovalRequired:maintenanceAssessmentApprovalRequired(wo.data),orderApprovalStage:approvalStage,orderApprovalLabel:approvalStage?STAGE_LABELS[approvalStage]:'',orderStageApprovalPending:!!approvalStage&&stageApprovalPending(wo.data,approvalStage),orderStageApprovalReached:!!approvalStage&&stageReached(wo.data,approvalStage),trainingReview:trainingClosureRows(wo.data),technicalClosureApprovalRequired:technicalClosureApprovalRequired(wo.data)||trainingClosureRows(wo.data).length>0 },
             assemblyOptions:wo.data.executionMode==='confirmed_request'?await (async()=>{const nodes=(await listDocs(root(ctx)+'/structure')).filter(n=>n.data.status!=='inactive'),by=new Map(nodes.map(n=>[n.id,str(n.data.parentId)]));return nodes.filter(n=>{if(n.data.level!=='assembly')return false;let p=by.get(n.id);for(let i=0;i<14&&p;i++,p=by.get(p))if(p===wo.data.unitId)return true;return false;}).map(n=>({id:n.id,code:str(n.data.code),name:str(n.data.name)}));})():[],
             earlyClosure:earlyCheck?{blocked:earlyCheck.blocked,procurement:earlyCheck.procurement.map(p=>p.id),hard:earlyCheck.hard.map(p=>p.id),uncommitted:earlyCheck.uncommitted.map(p=>p.id),procurementRequested:!!object(wo.data.procurementClosureRequest).at&&!object(wo.data.procurementClosureRequest).resolvedAt,started:earlyExecutionStarted(wo),requested:!!object(wo.data.earlyClosureRequest).at}:null,
             closureRcaDocuments:object(wo.data.closureFeedback).rcaRequired===true&&!object(wo.data.closureRca).at?(await listDocs(root(ctx)+'/drkms_documents')).filter(doc=>publishedClosureRca(doc.data,wo.id)).map(doc=>({id:doc.id,title:str(doc.data.title)||doc.id})):[],
