@@ -1,3 +1,4 @@
+import {readSiteCatalogueActivity,saveSiteCatalogueActivity} from './siteCatalogueActivity';
 import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
 import { HttpError, getDoc, isObj, listDocs, nowIso, str, writeDoc } from './core';
 import { orgRoute, type OrgContext } from './guards';
@@ -59,6 +60,7 @@ export const assemblyActivityRoutes = {
             await requireAt(ctx, PERMS.activitiesView, id, 'read', 'You do not have permission to view the maintenance activities of this assembly.');
             const reference=isObj(node.data.catalogueAssembly)?node.data.catalogueAssembly:null;
             if(str(ctx.body.candidateActivityCode)){
+                if(ctx.body.siteEdit===true)return readSiteCatalogueActivity(ctx,id,ctx.body.localActivity===true?null:reference,str(ctx.body.candidateActivityCode));
                 if(!reference)throw new HttpError(404,'No inherited assembly catalogue.');
                 return readCandidateActivityDetail(reference,str(ctx.body.candidateActivityCode));
             }
@@ -82,6 +84,12 @@ export const assemblyActivityRoutes = {
     'POST /api/org/assembly/activities/save': [
         orgRoute('org.assembly.activities.save', null, async (ctx) => {
             const { id: assemblyId, node } = await assemblyNode(ctx);
+            if(ctx.body.siteEdit===true){
+                await requireAt(ctx,PERMS.activitiesView,assemblyId,'read','Maintenance access at this assembly is required.');
+                if(ctx.body.localActivity===true)return saveSiteCatalogueActivity(ctx,assemblyId,null,str(ctx.body.candidateActivityCode));
+                if(!isObj(node.data.catalogueAssembly))throw new HttpError(404,'Assembly catalogue unavailable.');
+                return saveSiteCatalogueActivity(ctx,assemblyId,node.data.catalogueAssembly,str(ctx.body.candidateActivityCode));
+            }
             await requireAt(ctx, PERMS.activitiesEdit, assemblyId, 'write', 'You do not have permission to change the maintenance activities of this assembly.');
             const raw = ctx.body.items;
             if (!Array.isArray(raw) || raw.length > 300) throw new HttpError(400, 'Invalid activities');

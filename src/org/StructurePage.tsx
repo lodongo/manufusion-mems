@@ -1,3 +1,4 @@
+import SiteActivityAdoption from './SiteActivityAdoption';
 import MultiSelectField from '../components/MultiSelectField';
 import { useEffect, useState } from 'react';
 import { Warehouse, ArrowDown, Briefcase, Building, Building2, ChevronRight, Cog, Eye, FileText, Home, Layers, Lock, Pencil, Plus, Trash2, Wrench, X, Zap } from 'lucide-react';
@@ -86,7 +87,7 @@ interface NodeData {
     design: Design;
 }
 
-type Mode = null | { type: 'create'; level: string } | { type: 'edit' } | { type: 'bom'; bom?: Bom } | { type: 'levels' } | { type: 'expand' } | { type: 'roles' } | { type: 'details' } | { type: 'planning' } | { type: 'asset'; configure?: boolean } | { type: 'utilities' } | { type: 'cost-center-utilities' } | { type: 'hazardous-energy' } | { type: 'class-risk' } | {type:'equipment-tasks'} | { type: 'stored-energy' } | { type: 'activity-risk' } | { type: 'activity-risk-review' } | { type: 'loto-program' } | {type:'short-intervention'} | {type:'equipment-safety-devices'} | { type: 'stored-energy-review' } | { type: 'storage' } | { type: 'activities' };
+type Mode = null | { type: 'create'; level: string } | { type: 'edit' } | { type: 'bom'; bom?: Bom } | { type: 'levels' } | { type: 'expand' } | { type: 'roles' } | { type: 'details' } | { type: 'planning' } | { type: 'asset'; configure?: boolean } | { type: 'utilities' } | { type: 'cost-center-utilities' } | { type: 'hazardous-energy' } | { type: 'class-risk' } | {type:'equipment-tasks'} | { type: 'stored-energy' } | { type: 'activity-risk' } | { type: 'activity-risk-review' } | { type: 'loto-program' } | {type:'short-intervention'} | {type:'equipment-safety-devices'} | { type: 'stored-energy-review' } | { type: 'storage' } | { type: 'activities' } | { type: 'site-activity-adoption' };
 
 const open = (id: string) => navigate(id === 'root' ? 'organization_admin/structure' : `organization_admin/structure/${id}`);
 
@@ -194,6 +195,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
      if (mode?.type === 'class-risk' && node) return <ActivityClassRisks workCenterId={node.id} onBack={()=>setMode(null)} onLegacy={()=>setMode({type:'activity-risk'})}/>;
     if (mode?.type === 'activities' && node) return <AssemblyActivities assemblyId={node.id} onBack={()=>setMode(null)}/>;
     if (mode?.type === 'utilities' && node) return <EquipmentUtilities workCenterId={node.id} onBack={()=>setMode(null)}/>;
+    if(mode?.type==='site-activity-adoption'&&node)return <SiteActivityAdoption siteId={node.id} onBack={()=>setMode(null)}/>;
     if (mode?.type === 'activity-risk' && node) return <ActivityRiskLegacy workCenterId={node.id} onBack={()=>setMode(null)} onReview={()=>setMode({type:'activity-risk-review'})} hierarchy={[...(data?.ancestors||[]),node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
     if (mode?.type === 'activity-risk-review' && node) return <ActivityRiskReview workCenterId={node.id} onBack={()=>setMode({type:'activity-risk'})} hierarchy={[...(data?.ancestors||[]),node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
     if(mode?.type==='short-intervention'&&node)return <EquipmentSafetyDevices workCenterId={node.id} program onBack={()=>setMode(null)} onConfigure={()=>setMode({type:'equipment-safety-devices'})}/>;
@@ -406,6 +408,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
             {(node || design.mode) && (
                 <Card className='p-0'>
                     <ul className='divide-y divide-slate-800'>
+                        {node?.level==='site'&&<li><button type='button' onClick={()=>setMode({type:'site-activity-adoption'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-400'/><div className='flex-1'><p className='text-sm font-medium'>Activity adoption &amp; risk assessments</p><p className='text-xs text-soft'>All applicable activities adopted by default · site equipment registers</p></div><ChevronRight className='h-4 w-4'/></button></li>}
                         {node?.level === 'site' && (
                             <li>
                                 <button onClick={() => canEdit && setMode({ type: 'roles' })} className='flex w-full items-center gap-3 px-4 py-3 text-left'>
@@ -582,6 +585,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
     if (mode?.type === 'hazardous-energy' && node) return <EquipmentEnergySources workCenterId={node.id} onBack={()=>setMode(null)}/>;
     if(mode?.type==='equipment-tasks'&&node)return <EquipmentTasks workCenterId={node.id} onBack={()=>setMode(null)}/>;
      if (mode?.type === 'class-risk' && node) return <ActivityClassRisks workCenterId={node.id} onBack={()=>setMode(null)} onLegacy={()=>setMode({type:'activity-risk'})}/>;
+    if(mode?.type==='site-activity-adoption'&&node)return <SiteActivityAdoption siteId={node.id} onBack={()=>setMode(null)}/>;
     if(mode?.type==='activity-risk'&&node)return <ActivityRiskLegacy workCenterId={node.id} onBack={()=>setMode(null)} onReview={()=>setMode({type:'activity-risk-review'})} hierarchy={[...data.ancestors,node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
     if(mode?.type==='activity-risk-review'&&node)return <ActivityRiskReview workCenterId={node.id} onBack={()=>setMode({type:'activity-risk'})} hierarchy={[...data.ancestors,node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
     if(mode?.type==='short-intervention'&&node)return <EquipmentSafetyDevices workCenterId={node.id} program onBack={()=>setMode(null)} onConfigure={()=>setMode({type:'equipment-safety-devices'})}/>;
@@ -748,6 +752,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
                 </Card>
             )}
 
+            {node?.level==='site'&&<Card><Button variant='secondary' onClick={()=>setMode({type:'site-activity-adoption'})}>Activity adoption &amp; risk assessments</Button><p className='text-xs text-soft mt-2'>All applicable activities adopted by default.</p></Card>}
             {node?.level === 'site' && (
                 <Card className='space-y-3'>
                     <div className='flex items-center justify-between gap-3'>
