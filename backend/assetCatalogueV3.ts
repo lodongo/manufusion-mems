@@ -364,7 +364,7 @@ async function materializePmAlignmentPart(p:Part){
  const json=canonical(projection);
  if(Buffer.byteLength(json,'utf8')>650000)throw new HttpError(413,'Alignment projection exceeds safe document size: '+partId(p));
  const data={schemaVersion:ASSET_PM_SCHEMA_VERSION,sourceSha256:p.sha256,baseManifestSha256:V3_MANIFEST_SHA,section:p.section,index:p.index,json,sha256:hash(json),stats,createdAt:nowIso(),executionAuthorized:false};
- if(!await writeDoc(path,data,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Alignment part changed; retry '+partId(p));
+ if(!await writeDoc(path,data,old?{updateTime:old.updateTime}:{exists:false})){const current=await getDoc(path);if(current?.data.sourceSha256!==p.sha256||current.data.sha256!==data.sha256||hash(str(current.data.json))!==data.sha256)throw new HttpError(409,'Alignment part changed; retry '+partId(p));}
  return {section:p.section,index:p.index,stats,reused:false};
 }
 
@@ -407,7 +407,8 @@ export function syncAllAssetMetadata(){
  })().finally(()=>{runningAlignment=undefined;});
  return runningAlignment;
 }
-export async function assetMetadataSyncHealth(){
+export async function assetMetadataSyncHealth(wait=false){
+ if(wait&&runningAlignment){let timer:ReturnType<typeof setTimeout>|undefined;try{await Promise.race([runningAlignment.catch(()=>undefined),new Promise<void>(resolve=>{timer=setTimeout(resolve,20000);})]);}finally{if(timer)clearTimeout(timer);}}
  const release=await getDoc(BASE);
  if(!release||!['active','superseded'].includes(str(release.data.status)))return {status:'source_unavailable',verified:false,executionAuthorized:false};
  const report=await getDoc(pmAlignmentPath());
