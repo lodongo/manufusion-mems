@@ -28,3 +28,28 @@ test('training verification is integrated with independent technical closure and
  assert.match(src,/trainingClosureRows\(signed\.data\)\.length>0/);
  assert.match(ui,/Training · competency verification/);
 });
+
+test('saved schedule pages stream before bounded missing catalogue initialization',()=>{
+ const backend=read('backend/preventiveMaintenance.ts'),ui=read('src/org/MntPreventiveMaintenance.tsx');
+ assert.match(backend,/b\.localOnly===true&&!saving\?\[\]:pending/);
+ assert.match(backend,/visibleNodes\.slice\(0,16\)/);
+ assert.match(backend,/remainingLocalAssemblyIds/);
+ assert.match(backend,/scopedDocs\('maintenance_pm_asset_preferences','assemblyId'\)/);
+ assert.match(backend,/if\(!canAt\(ctx,'MNT.view',path,s\)\)throw new HttpError/);
+ assert.match(ui,/localOnly:true,streamCatalogue:true/);
+ assert.match(ui,/localOnly:true,importAssemblyIds:batch/);
+ assert.match(ui,/setData\(initial\)/);
+ assert.match(ui,/onBack=\{\(\)=>\{setAssetSelected\(null\);\}\}/);
+});
+test('task safety display uses exact classes and distinguishes a closed path from incomplete evidence',()=>{
+ const ui=read('src/org/SiteActivityEditor.tsx'),pm=read('src/org/MntPreventiveMaintenance.tsx'),db=read('backend/assetCatalogueV3.ts');
+ assert.match(ui,/ACTIVITY_CLASSES\.find/);
+ assert.match(ui,/N\/A — path closed/);
+ assert.match(ui,/Not established/);
+ assert.match(ui,/Catalogue routing only/);
+ assert.match(pm,/TaskDecisionReport task=\{t\}/);
+ assert.doesNotMatch(pm,/Reload proposed answers for review/);
+ assert.match(db,/tasksWithCatalogueDisposition/);
+ assert.match(db,/tasksWithIncompleteSafPath/);
+ assert.match(db,/questionStates:/);
+});

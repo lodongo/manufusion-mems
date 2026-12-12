@@ -26,7 +26,7 @@ import {pmPersonnelPolicy,pmPersonnelPath,pmPersonnelTitleSetup} from './mainten
 import {validatePolicy} from './maintenancePmPersonnelCore';
 import {activeWorkGroupPath,outsideExecutionAccess} from './maintenanceWorkGroupPolicy';
 import {randomUUID,createHash} from 'node:crypto';
-import {getDoc,listDocs,writeDoc,HttpError,nowIso,str,isObj,type Obj} from './core';
+import {getDoc,listDocs,writeDoc,HttpError,nowIso,str,isObj,runQuery,fieldIn,type Obj} from './core';
 import {orgRoute,type OrgContext} from './guards';
 import {scopeOf,canAt,nodePath,canAnywhere} from './access';
 import {audit} from './audit';
@@ -478,7 +478,15 @@ export const preventiveMaintenanceRoutes={
  if(b.action==='asset_defaults'||b.action==='asset_default_save'){
  const saving=b.action==='asset_default_save',target=str(b.assemblyId),activityCode=str(b.activityCode);
  if(saving&&(!idOk(target)||!validCatalogueActivityIdentity(activityCode)))throw new HttpError(400,'Choose a valid assembly activity.');
- const allowed=new Map(list.filter(n=>!saving||n.id===target).map(n=>[n.id,n]));
+ const importIds=Array.isArray(b.importAssemblyIds)?b.importAssemblyIds.map(str):[];
+ const maxBatch=b.localOnly===true?16:8;
+ if(importIds.length>maxBatch||new Set(importIds).size!==importIds.length||importIds.some(id=>!idOk(id)))throw new HttpError(400,'Invalid assembly batch.');
+ const importSet=new Set(importIds);
+ const bootstrap=!saving&&b.localOnly===true&&b.streamCatalogue===true&&!importSet.size;
+ const visibleNodes=list.filter(n=>!saving||n.id===target);
+ const pageNodes=bootstrap?visibleNodes.slice(0,16):visibleNodes.filter(n=>!importSet.size||importSet.has(n.id));
+ const remainingLocalAssemblyIds=bootstrap?visibleNodes.slice(16).map(n=>n.id):[];
+ const allowed=new Map(pageNodes.map(n=>[n.id,n]));
  if(saving)await permitted(target,'MNT.admin');
  const refs=nodes.filter(n=>allowed.has(n.id)&&isObj(n.data.catalogueAssembly)).map(n=>({assemblyId:n.id,assemblyName:str(n.data.name),reference:n.data.catalogueAssembly as Obj}));
 
@@ -488,10 +496,12 @@ export const preventiveMaintenanceRoutes={
  type Candidate=Awaited<ReturnType<typeof readCandidateActivityIndex>>[number];
  const snapshotPath=(id:string)=>root(ctx)+'/maintenance_pm_local_catalogues/'+createHash('sha256').update(id).digest('hex');
  const refKey=(r:Obj)=>[str(r.version),str(r.manifestSha256),str(r.classCode),str(r.mappingCode),str(r.assemblyTypeCode)].join('|');
- const snapshotDocs=saving?await Promise.all(refs.map(r=>getDoc(snapshotPath(r.assemblyId)))):await listDocs(root(ctx)+'/maintenance_pm_local_catalogues');
+ const snapshotDocs=saving||importSet.size||bootstrap?await Promise.all(refs.map(r=>getDoc(snapshotPath(r.assemblyId)))):await listDocs(root(ctx)+'/maintenance_pm_local_catalogues');
  const snapshots=new Map(snapshotDocs.filter(d=>!!d).map(d=>[str(d!.data.assemblyId),d!]));
  const refresh=b.refreshCatalogue===true&&!saving;
- const missing=refs.filter(r=>{const d=snapshots.get(r.assemblyId);return !d||d.data.referenceKey!==refKey(r.reference)||d.data.sourceVersion!==ASSET_PM_SCHEMA_VERSION||!Array.isArray(d.data.items)||(refresh&&canAt(ctx,'MNT.admin',allowed.get(r.assemblyId)!.hierarchy.map(n=>n.id),s));});
+ const pending=refs.filter(r=>{const d=snapshots.get(r.assemblyId);return !d||d.data.referenceKey!==refKey(r.reference)||d.data.sourceVersion!==ASSET_PM_SCHEMA_VERSION||!Array.isArray(d.data.items)||(refresh&&canAt(ctx,'MNT.admin',allowed.get(r.assemblyId)!.hierarchy.map(n=>n.id),s));});
+ // The initial local-only response never blocks on the central catalogue. The client requests only missing assemblies in bounded batches.
+ const missing=b.localOnly===true&&!saving?[]:pending;
  const missingIds=new Set(missing.map(r=>r.assemblyId));
  const isPm=(a:Candidate)=>/^preventive(?: maintenance)?(?:\s*\(pm\))?$/i.test(a.category.trim())||a.category.trim().toUpperCase()==='PM'||['PM','MT02'].includes(a.categoryCode.toUpperCase());
  const imported=missing.length?(await readCandidateActivityIndex(missing)).filter(isPm):[];
@@ -499,7 +509,8 @@ export const preventiveMaintenanceRoutes={
  // No catalogue activation or execution authorization is created by localization.
  for(let i=0;i<missing.length;i+=8)await Promise.all(missing.slice(i,i+8).map(async r=>{
   const path=allowed.get(r.assemblyId)!.hierarchy.map(n=>n.id);
-  if(!canAt(ctx,'MNT.admin',path,s))return;
+  // This is a system-derived, disabled-by-default cache, not a user schedule edit. Authorized scoped readers may initialize it.
+  if(!canAt(ctx,'MNT.view',path,s))throw new HttpError(403,'Maintenance view permission required for catalogue localization.');
   const old=snapshots.get(r.assemblyId),items=byAssembly.get(r.assemblyId)||[];
   const data={assemblyId:r.assemblyId,referenceKey:refKey(r.reference),sourceVersion:ASSET_PM_SCHEMA_VERSION,items,localizedAt:nowIso(),localizedBy:ctx.uid,executionAuthorized:false};
   if(Buffer.byteLength(JSON.stringify(data),'utf8')>650000)throw new HttpError(413,'Assembly PM catalogue is too large for local storage: '+r.assemblyName);
@@ -507,7 +518,11 @@ export const preventiveMaintenanceRoutes={
  }));
  const candidates:Candidate[]=[...refs.filter(r=>!missingIds.has(r.assemblyId)).flatMap(r=>(snapshots.get(r.assemblyId)?.data.items as Candidate[]||[])),...imported];
 
- const [skillDoc,siteEdits,localDocs,preferences,subcategories,frequencyMaster,operational]=await Promise.all([getDoc('module_workspaces/HRM/metadata/skillsMaster'),listDocs(root(ctx)+'/site_catalogue_activities'),listDocs(root(ctx)+'/assembly_activities'),listDocs(root(ctx)+'/maintenance_pm_asset_preferences'),references('pmActivities',true),references('maintenanceFrequencies',true),listDocs(schedules(ctx))]);
+ const scopedBatch=bootstrap||importSet.size>0||saving;
+ const scopedIds=[...allowed.keys()];
+ const scopedDocs=(collection:string,field:string)=>scopedBatch?(scopedIds.length?runQuery({from:[{collectionId:collection}],where:fieldIn(field,scopedIds)},root(ctx)):Promise.resolve([])):listDocs(root(ctx)+'/'+collection);
+ const localActivityDocs=scopedBatch?Promise.all(scopedIds.map(id=>getDoc(root(ctx)+'/assembly_activities/'+id))).then(docs=>docs.filter((d):d is NonNullable<typeof d>=>!!d)):listDocs(root(ctx)+'/assembly_activities');
+ const [skillDoc,siteEdits,localDocs,preferences,subcategories,frequencyMaster,operational]=await Promise.all([getDoc('module_workspaces/HRM/metadata/skillsMaster'),scopedDocs('site_catalogue_activities','assemblyId'),localActivityDocs,scopedDocs('maintenance_pm_asset_preferences','assemblyId'),references('pmActivities',true),references('maintenanceFrequencies',true),scopedDocs('maintenance_pm_schedules','nodeId')]);
  const liveSkills=Array.isArray(skillDoc?.data.items)?skillDoc.data.items.filter(isObj).filter(x=>x.active!==false&&x.selectable!==false):[];
  const skillNames=new Map(liveSkills.map(x=>[str(x.code),str(x.label)||str(x.code)]));
  const edits=new Map(siteEdits.filter(d=>allowed.has(str(d.data.assemblyId))).map(d=>[str(d.data.assemblyId)+'|'+str(d.data.activityCode),d.data]));
@@ -607,7 +622,7 @@ export const preventiveMaintenanceRoutes={
  });
  }
  const operationalById=new Map(operational.filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s)).map(d=>[d.id,d.data]));
- return {localizedAssemblies:refs.length,importedAssemblies:missing.length,items:sources.map(a=>{const edit=edits.get(a.id),p=pref.get(a.id),scheduleId=createHash('sha256').update('asset-pm:'+a.id).digest('hex').slice(0,32),stored=operationalById.get(scheduleId);const requested=Array.isArray(p?.skillCodes)&&p.skillCodes.length?p.skillCodes.map(str):a.skillCodes;const mapped=reconcileLiveSkills(requested,liveSkills);const inherited=reconcileLiveSkills(a.skillCodes,liveSkills);const skills=mapped.codes.length?mapped.codes:inherited.codes;return {...a,unmappedSkillReferences:mapped.unmapped,skills:skills.map(code=>({code,label:skillNames.get(code)||code,category:str(liveSkills.find(s=>s.code===code)?.category),subcategory:str(liveSkills.find(s=>s.code===code)?.subcategory)})),name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration,disciplineRequirements:resolveLegacyDisciplineRequirements(Array.isArray(p?.disciplineRequirements)&&p.disciplineRequirements.length?p.disciplineRequirements:('disciplineRequirements' in a?a.disciplineRequirements:undefined),str(p?.disciplineCode)||a.disciplineCode,'disciplineRequirements' in a?a.disciplineRequirements:[]),disciplineCode:primaryDiscipline(normalizeDisciplineRequirements(Array.isArray(p?.disciplineRequirements)&&p.disciplineRequirements.length?p.disciplineRequirements:'disciplineRequirements' in a?a.disciplineRequirements:[a.disciplineCode]),str(p?.disciplineCode)||a.disciplineCode),frequencyOverride:str(p?.frequencyUnit)?{unit:str(p?.frequencyUnit),cycleLength:Number(p?.frequency)}:null,included:p?.included===true&&!!stored,requestedEnabled:p?.requestedEnabled===true,siteAnswersConfirmed:isObj(p?.answers)&&!!taskDecisionPath(p.answers as Record<string,string>).decision.code,scheduleId,stored:!!stored,settings:{riskLevelCode:str(p?.riskLevelCode)||('riskLevelCode' in a?str(a.riskLevelCode):''),activityModeCode:str(p?.activityModeCode)||('activityModeCode' in a?str(a.activityModeCode):''),machineState:str(p?.machineState)||('machineState' in a?str(a.machineState):''),pmActivityMode:str(p?.pmActivityMode)||('pmActivityMode' in a?str(a.pmActivityMode):''),anchor:str(p?.anchor),endState:str(p?.endState)||str(edit?.expectedEndState)||('expectedEndState' in a?str(a.expectedEndState):''),shiftStarts:Array.isArray(p?.shiftStarts)?p.shiftStarts:[],answers:isObj(p?.answers)&&Object.keys(p.answers).length?p.answers:'decisionTree' in a&&isObj(a.decisionTree)&&isObj(a.decisionTree.answers)?a.decisionTree.answers:{}},taskCode:str(stored?.taskCode),equipmentId:str(stored?.equipmentId),version:Number(p?.version)||0};}),skillOptions:liveSkills.map(s=>({code:str(s.code),label:str(s.label)||str(s.code),category:str(s.category),subcategory:str(s.subcategory)})),machineStates:(await getDoc('module_workspaces/SAF/metadata/pmMachineStates'))?.data.items||DEFAULT_MODULE_METADATA.SAF.find(x=>x.key==='pmMachineStates')?.items||[],activityModes:await references('pmActivityModes',true),frequencyUnits:await references('pmFrequencyUnits',true),canEdit:await pmEditable(ctx,'schedule')};
+ return {localizedAssemblies:refs.length-pending.length+missing.length,importedAssemblies:missing.length,pendingAssemblyIds:b.localOnly===true?pending.map(r=>r.assemblyId):[],remainingLocalAssemblyIds,items:sources.map(a=>{const edit=edits.get(a.id),p=pref.get(a.id),scheduleId=createHash('sha256').update('asset-pm:'+a.id).digest('hex').slice(0,32),stored=operationalById.get(scheduleId);const requested=Array.isArray(p?.skillCodes)&&p.skillCodes.length?p.skillCodes.map(str):a.skillCodes;const mapped=reconcileLiveSkills(requested,liveSkills);const inherited=reconcileLiveSkills(a.skillCodes,liveSkills);const skills=mapped.codes.length?mapped.codes:inherited.codes;return {...a,unmappedSkillReferences:mapped.unmapped,skills:skills.map(code=>({code,label:skillNames.get(code)||code,category:str(liveSkills.find(s=>s.code===code)?.category),subcategory:str(liveSkills.find(s=>s.code===code)?.subcategory)})),name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration,disciplineRequirements:resolveLegacyDisciplineRequirements(Array.isArray(p?.disciplineRequirements)&&p.disciplineRequirements.length?p.disciplineRequirements:('disciplineRequirements' in a?a.disciplineRequirements:undefined),str(p?.disciplineCode)||a.disciplineCode,'disciplineRequirements' in a?a.disciplineRequirements:[]),disciplineCode:primaryDiscipline(normalizeDisciplineRequirements(Array.isArray(p?.disciplineRequirements)&&p.disciplineRequirements.length?p.disciplineRequirements:'disciplineRequirements' in a?a.disciplineRequirements:[a.disciplineCode]),str(p?.disciplineCode)||a.disciplineCode),frequencyOverride:str(p?.frequencyUnit)?{unit:str(p?.frequencyUnit),cycleLength:Number(p?.frequency)}:null,included:p?.included===true&&!!stored,requestedEnabled:p?.requestedEnabled===true,siteAnswersConfirmed:isObj(p?.answers)&&!!taskDecisionPath(p.answers as Record<string,string>).decision.code,scheduleId,stored:!!stored,settings:{riskLevelCode:str(p?.riskLevelCode)||('riskLevelCode' in a?str(a.riskLevelCode):''),activityModeCode:str(p?.activityModeCode)||('activityModeCode' in a?str(a.activityModeCode):''),machineState:str(p?.machineState)||('machineState' in a?str(a.machineState):''),pmActivityMode:str(p?.pmActivityMode)||('pmActivityMode' in a?str(a.pmActivityMode):''),anchor:str(p?.anchor),endState:str(p?.endState)||str(edit?.expectedEndState)||('expectedEndState' in a?str(a.expectedEndState):''),shiftStarts:Array.isArray(p?.shiftStarts)?p.shiftStarts:[],answers:isObj(p?.answers)&&Object.keys(p.answers).length?p.answers:'decisionTree' in a&&isObj(a.decisionTree)&&isObj(a.decisionTree.answers)?a.decisionTree.answers:{}},taskCode:str(stored?.taskCode),equipmentId:str(stored?.equipmentId),version:Number(p?.version)||0};}),skillOptions:liveSkills.map(s=>({code:str(s.code),label:str(s.label)||str(s.code),category:str(s.category),subcategory:str(s.subcategory)})),machineStates:(await getDoc('module_workspaces/SAF/metadata/pmMachineStates'))?.data.items||DEFAULT_MODULE_METADATA.SAF.find(x=>x.key==='pmMachineStates')?.items||[],activityModes:await references('pmActivityModes',true),frequencyUnits:await references('pmFrequencyUnits',true),canEdit:await pmEditable(ctx,'schedule')};
  }
  const visible=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const keys=new Set(visible.flatMap(d=>scopesFor(asSchedule(d)).map(scopeKey)));
