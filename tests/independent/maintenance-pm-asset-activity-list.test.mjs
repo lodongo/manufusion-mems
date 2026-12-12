@@ -53,3 +53,15 @@ test('permanent test-mode cleanup rejects protected definitions before dependenc
  assert.match(source,/schedules\.some\(s=>isObj\(s\.data\.assetActivityReference\)\|\|s\.data\.catalogueBacked===true\)/);
  assert.ok(source.indexOf('Preconfigured asset PM schedules cannot be permanently deleted')<source.indexOf('const ids=new Set(schedules.map'));
 });
+
+test('site activity identity preserves dotted catalogue IDs and rejects path separators',()=>{
+ const site=read('backend/siteCatalogueActivity.ts');
+ const match=site.match(/validCatalogueActivityIdentity=\(v:string\)=>([^;]+);/);
+ assert.ok(match);
+ const valid=new Function('v','return '+match[1]);
+ for(const id of ['ACT-MT02.03-0001','A.B','A-001','a'.repeat(128)])assert.equal(valid(id),true,id);
+ for(const id of ['','..','.','a/b','a~b','a|b','a'.repeat(129)])assert.equal(valid(id),false,id);
+ assert.match(site,/!validCatalogueActivityIdentity\(assemblyId\)\|\|!validCatalogueActivityIdentity\(activityCode\)/);
+ assert.match(block,/validCatalogueActivityIdentity\(activityCode\)/);
+ assert.match(block,/d\.data\.sourceVersion!==ASSET_PM_SCHEMA_VERSION/);
+});
