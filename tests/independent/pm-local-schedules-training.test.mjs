@@ -10,15 +10,22 @@ test('PM list localizes per assembly and reads the central source only for missi
  assert.match(src,/executionAuthorized:false/);
  assert.match(src,/const path=indexedPath\(n\.id\)/);
 });
-test('bulk incomplete enablement stays pending and cannot create occurrence stream',()=>{
+test('bulk enablement uses validated activation and does not create pending intent',()=>{
  const backend=read('backend/preventiveMaintenance.ts'),ui=read('src/org/MntPreventiveMaintenance.tsx');
- assert.match(backend,/included:false,requestedEnabled:operation==='request_enable'/);
+ assert.match(backend,/included:false,requestedEnabled:false/);
+ assert.match(backend,/if\(operation==='request_enable'\)throw new HttpError/);
+ assert.match(backend,/safetyAnswersSource='catalogue_proposal'/);
+ assert.match(backend,/requiresIntervalEvidence&&\(!unit\|\|!recurrenceConfirmed\)/);
  assert.match(backend,/requested\.length>30/);
  assert.match(backend,/operation==='disable'&&actual/);
  assert.match(ui,/siteAnswersConfirmed/);
  assert.match(ui,/Enable filtered/);
  assert.match(ui,/Disable filtered/);
- assert.match(ui,/pending_setup/);
+ assert.doesNotMatch(ui,/pending_setup/);
+ assert.match(ui,/key:'enabled',label:'Enabled'/);
+ assert.match(ui,/key:'disabled',label:'Disabled'/);
+ assert.match(ui,/action:'asset_default_save'/);
+ assert.match(ui,/const batched=chosen.filter\(d=>d.assetDefault&&!enable\)/);
 });
 test('training verification is integrated with independent technical closure and does not award skills automatically',()=>{
  const src=read('backend/maintenanceOperations.ts'),ui=read('src/org/MntWorkOrder.tsx');

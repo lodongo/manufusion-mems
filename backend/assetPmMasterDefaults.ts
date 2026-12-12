@@ -5,7 +5,7 @@ import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';
 import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {TASK_QUESTIONS,TASK_DECISION_REVISION,taskDecisionPath} from './safTaskDecision';
 import {ACTIVITY_CLASSES} from './safActivityClasses';
-export const ASSET_PM_SCHEMA_VERSION='2026.12.12.9';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.12.10';
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
@@ -356,30 +356,49 @@ export function taskDisciplines(task:Obj,activity:Obj={},assembly:Obj={}):Discip
  const mandatory=exact.some(r=>r.requirement==='M')?exact:direct.length?direct.map(code=>({code,requirement:'M'})):fallback.length?[{code:fallback[0].code,requirement:'M'}]:[];
  return normalizeDisciplineRequirements([...mandatory,...exact,...related.map(code=>({code,requirement:'D'}))]);
 }
-function frequency(a:Obj,subject:string,statutory:boolean){
+type FrequencyProposal={unit:string;cycleLength:number;basis:string;referenceCode?:string;reviewRequired:boolean;planningOnly?:boolean};
+function supportedFrequency(unit:string,count:number){
+ const max:Record<string,number>={hour:23,day:6,week:51,month:11,year:100,shift:100,operating_hour:1000000};
+ if(!Number.isSafeInteger(count)||count<1)return null;
+ // Preserve the exact cadence when normalizing an integral larger unit.
+ if(unit==='hour'&&count>=24&&count%24===0){unit='day';count/=24;}
+ if(unit==='day'&&count>=7&&count%7===0){unit='week';count/=7;}
+ if(unit==='month'&&count>=12&&count%12===0){unit='year';count/=12;}
+ return max[unit]&&count<=max[unit]?{unit,cycleLength:count}:null;
+}
+export function frequency(a:Obj,subject=ownText(a),statutory=str(a.maintenanceSubcategoryCode)==='MT02.05'||!!str(a.statutoryInspectionCode)):FrequencyProposal|null{
  const f=isObj(a.frequency)?a.frequency:isObj(a.recommendedFrequency)?a.recommendedFrequency:{};
- const unitRaw=str(f.unit)||str(a.frequencyUnit)||str(a.activityFrequency),unit=({daily:'day',weekly:'week',monthly:'month',yearly:'year',hourly:'hour',annually:'year'} as Record<string,string>)[unitRaw.toLowerCase()]||unitRaw.toLowerCase(),cycleLength=Number(f.cycleLength??f.frequency??a.cycleLength??a.frequencyCount??(typeof a.frequency==='number'?a.frequency:0));
- const replacementScope=/\b(replace|replacement|renew|change)\b.*\b(bearings?|bearing unit|bushings?)\b|\b(bearings?|bearing unit|bushings?)\b.*\b(replace|replacement|renew|change)\b/.test(norm(label(a)));
- if(replacementScope&&(['shift','hour','day'].includes(unit)||['FRQ-001','FRQ-002'].includes(str(f.referenceCode)||str(a.frequencyCode)||str(a.frequency))))return {...freqCodes['FRQ-006'],referenceCode:'FRQ-006',basis:'Illustrative quarterly replacement review; short source interval flagged; confirm OEM/condition before enabling',reviewRequired:true};
- if(['hour','shift','day','week','month','year','operating_hour'].includes(unit)&&Number.isSafeInteger(cycleLength)&&cycleLength>0)return {unit,cycleLength,basis:'source',reviewRequired:true};
- const code=str(f.referenceCode)||str(a.frequencyCode)||str(a.activityFrequency)||str(a.frequency);
- if(freqCodes[code])return {...freqCodes[code],basis:'source',referenceCode:code,reviewRequired:true};
- if(statutory||['MT02.03','MT02.04'].includes(str(a.maintenanceSubcategoryCode))||/condition based|predictive|on condition|on demand|after each/.test(subject))return null;
+ const textual=str(a.recommendedFrequency)||str(a.frequency)||str(a.activityFrequency),parsed=textual.toLowerCase().match(/^(?:every\s+)?(\d+)\s*(operating hours?|hours?|days?|weeks?|months?|years?|shifts?)$/);
+ const unitRaw=str(f.unit)||str(f.frequencyUnit)||str(a.frequencyUnit)||parsed?.[2].replace(' ','_')||str(a.activityFrequency)||textual,unit=({daily:'day',weekly:'week',monthly:'month',yearly:'year',hourly:'hour',annually:'year',shifts:'shift',hours:'hour',days:'day',weeks:'week',months:'month',years:'year',operating_hours:'operating_hour'} as Record<string,string>)[unitRaw.toLowerCase()]||unitRaw.toLowerCase(),cycleLength=Number(f.cycleLength??f.frequency??f.count??a.cycleLength??a.frequencyCount??a.frequencyValue??(typeof a.frequency==='number'?a.frequency:parsed?Number(parsed[1]):/^(daily|weekly|monthly|yearly|hourly|annually)$/i.test(unitRaw)?1:0));
  const own=norm([label(a),str(a.nature)].join(' '));
  const replacement=/\b(replace|replacement|renew|change)\b/.test(own);
- const bearing=/\b(bearings?|bearing unit|bushings?)\b/.test(own);
- // Calendar proposals are planning starting points, not universal OEM replacement mandates.
- const suggested=/overhaul|major renewal|rebuild/.test(own)?'FRQ-008':
- replacement&&bearing?'FRQ-006':
+ const replacementScope=replacement&&/\b(bearings?|bearing unit|bushings?)\b/.test(own);
+ const code=str(f.referenceCode)||str(f.code)||str(a.frequencyCode)||str(a.activityFrequency)||str(a.frequency)||str(a.recommendedFrequency);
+ const explicit=supportedFrequency(unit,cycleLength)||freqCodes[code];
+ if(replacementScope&&(['shift','hour','day'].includes(unit)||['FRQ-001','FRQ-002'].includes(code)))return {...freqCodes['FRQ-006'],referenceCode:'FRQ-006',basis:'Quarterly condition / replacement planning review; not an automatic replacement interval. Use OEM life and duty.',reviewRequired:true,planningOnly:true};
+ // A legal examination interval cannot be inferred from a generic equipment catalogue.
+ if(statutory)return explicit?{...explicit,basis:'Source interval; verify legal applicability and due date',reviewRequired:true,planningOnly:true}:null;
+ const conditional=/\b(on condition|condition based replacement|on demand|after each|as required|upon failure|when required)\b/.test(own+' '+norm(str(a.description)));
+ if(explicit)return {...explicit,basis:conditional?'Source planning cadence; intervention is event/condition dependent':str(f.basis)||'Source recurrence',...(freqCodes[code]?{referenceCode:code}:{}),reviewRequired:true,...(conditional||f.planningOnly===true?{planningOnly:true}:{})};
+ const conditionMonitoring=/\b(predictive|condition monitoring|vibration|thermograph\w*|oil analys\w*|ultrasound|trend|thermal imaging)\b/.test(own);
+ const conditionCategory=['MT02.03','MT02.04'].includes(str(a.maintenanceSubcategoryCode));
+ const actionBased=conditional||replacement||/\b(overhaul|major renewal|rebuild)\b/.test(own);
+ const suggested=/\b(operator|autonomous|pre start|prestart|daily|shift check)\b/.test(own)&&!actionBased?'FRQ-002':
+ /overhaul|major renewal|rebuild/.test(own)?'FRQ-008':
+ replacementScope?'FRQ-006':
  replacement&&/filter|strainer|oil|lubricant/.test(own)?'FRQ-006':
  replacement&&/belt|chain|seal|gasket|coupling|roller|brush/.test(own)?'FRQ-007':
  replacement?'FRQ-008':
+ conditionMonitoring?'FRQ-005':
  /calibrat|precision alignment|insulation resistance/.test(own)?'FRQ-006':
  /lubricat|greas|oil change|torque|fasten|mounting|geometry|clearance|functional test|adjust|tension/.test(own)?'FRQ-005':
  /clean|wash|sanitiz|sanitis/.test(own)?'FRQ-003':
  /inspect|check|monitor|verify|review|examin|test/.test(own)?'FRQ-003':
- /service|maintain|maintenance/.test(own)?'FRQ-005':'';
- return suggested?{...freqCodes[suggested],referenceCode:suggested,basis:replacement?'illustrative replacement review interval; confirm OEM life, condition and duty':'engineering starting point; confirm OEM and duty',reviewRequired:true}:null;
+ /service|maintain|maintenance/.test(own)?'FRQ-005':
+ conditionCategory?'FRQ-005':'FRQ-005';
+ const generic=!/\b(operator|autonomous|pre start|prestart|daily|shift check|overhaul|rebuild|replace|replacement|renew|change|predictive|condition monitoring|vibration|trend|calibrat\w*|align\w*|lubricat\w*|greas\w*|torque|fasten\w*|mounting|geometry|clearance|test|adjust\w*|tension|clean\w*|wash\w*|saniti\w*|inspect\w*|check|monitor\w*|verify|review|examin\w*|service|maintain\w*)\b/.test(own);
+ const planningOnly=actionBased||generic||(conditionCategory&&!conditionMonitoring&&!/inspect|check|monitor|measure|review|verify|test/.test(own));
+ return {...freqCodes[suggested],referenceCode:suggested,basis:planningOnly?'Proposed planning / condition review cadence only; actual intervention recurrence requires OEM, duty or trigger evidence':conditionMonitoring?'Proposed condition monitoring measurement cadence; adjust to criticality and deterioration rate':'Engineering starting recurrence for the defined activity; adapt to OEM instructions and duty',reviewRequired:true,...(planningOnly?{planningOnly:true}:{})};
 }
 function sourceDecisionAnswers(row:Obj):Record<string,string>{
  const tree=isObj(row.decisionTree)?row.decisionTree:isObj(row.safetyDecisionTree)?row.safetyDecisionTree:{};
@@ -485,9 +504,9 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const explicit=resolveMasterCodes([...codes(a.requiredSkills),...codes(a.skillCodes),...codes(a.skills),...arr(a.tasks).flatMap(t=>[...codes(t.requiredSkills),...codes(t.skillCodes),...codes(t.skills)])],skillMaster);
  const inferred=resolveMasterCodes(matches.flatMap(r=>r.skills),skillMaster);
  const nature=norm(str(a.nature)||str(a.activityMode));
- const execute=/\b(do|execute|check and do|check do)\b/.test(nature)||/replace|adjust|tighten|lubricat|clean|repair|overhaul|calibrat|service/.test(activitySubject);
+ const execute=/\b(do|execute|check and do|check do)\b/.test(nature)||/replace|adjust|tighten|lubricat|clean|repair|overhaul|calibrat|service/.test(activitySubject)||arr(a.tasks).some(t=>/\b(replace|repair|dismantle|disassemble|tighten|lubricate|adjust|remove|install|clean|grease|overhaul)\b/.test(norm(label(t))));
  const check=/\bcheck\b/.test(nature)||/inspect|check|monitor|verify|test|review|examin/.test(activitySubject);
- const pmActivityMode=['check','execute'].includes(str(a.pmActivityMode))?str(a.pmActivityMode):execute?'execute':check?'check':'';
+ const pmActivityMode=['check','execute'].includes(str(a.pmActivityMode))?str(a.pmActivityMode):execute?'execute':'check';
  const activityModeCode=execute&&check?'check_do':pmActivityMode==='execute'?'do':pmActivityMode==='check'?'check':'';
  const sourceState=str(a.machineState)||str(a.requiredMachineState);
  // Do not infer permission to run or to enter a danger zone. Non-running is a conservative proposal, not isolation.
@@ -530,7 +549,7 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  const relevant=riskProfiles.filter(r=>refs.has(str(r.code)));
  const mapped=relevant.map(r=>{const initial=isObj(r.initialRisk)?r.initialRisk:{};return riskBandCode(str(initial.band)||str(initial.riskLevel)||str(initial.level)||str(initial.category));}).filter(Boolean);
  const riskLevelCode=str(a.riskLevelCode)||mapped.sort()[0]||'RIS-006';
- return {...a,tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,disciplineRequirements,requiredSkills:unique([...explicit.codes,...inferred.codes,...tasks.flatMap(t=>t.requiredSkills),...relevantTaskSkills(a,a,assembly)]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes,decisionTree:{revision:TASK_DECISION_REVISION,answers:screening.answers,draftReview,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
+ return {...a,expectedEndState:str(a.expectedEndState)||str(a.endState)||'Defined task outcomes recorded against applicable acceptance criteria; defects documented and escalated; equipment release subject to required controls.',tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,disciplineRequirements,requiredSkills:unique([...explicit.codes,...inferred.codes,...tasks.flatMap(t=>t.requiredSkills),...relevantTaskSkills(a,a,assembly)]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),frequencyReview:statutory?{unit:'month',cycleLength:1,basis:'Compliance register follow-up only, not the statutory examination interval'}:null,machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes,decisionTree:{revision:TASK_DECISION_REVISION,answers:screening.answers,draftReview,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
 }
 export function canonicalRiskReferences(hazard:Obj,risk:Obj){
  const h=resolveMasterCodes([str(hazard.hazardCode),str(hazard.code),str(hazard.profileCode),label(hazard),...codes(hazard.hazardCodes)],master('hazards'));
@@ -616,5 +635,5 @@ export function reconcileLiveSkills(requested:string[],live:Obj[]){
 export function enrichAssetActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
  const enriched=enrichPmActivity(a,assembly,riskProfiles);
  const preventive=str(a.maintenanceCategoryCode)==='MT02';
- return {...enriched,frequency:preventive?enriched.frequency:null,frequencyApplicability:preventive?'scheduled':'not_applicable',reviewStatus:'catalogue_candidate',executionAuthorized:false};
+ return {...enriched,frequency:preventive?enriched.frequency:null,frequencyReview:preventive?enriched.frequencyReview:null,frequencyApplicability:preventive?'scheduled':'not_applicable',reviewStatus:'catalogue_candidate',executionAuthorized:false};
 }
