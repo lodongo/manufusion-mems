@@ -244,7 +244,7 @@ export async function readAssetMaintenanceDefaults(classCode:string,version:stri
  if(risks.length!==refs.size)throw new HttpError(409,'Inherited task risk references are incomplete.');
  const hazardRefs=new Set(risks.map(r=>str(r.hazardProfileRef)));
  const hazards=await verifiedRows('hazardProfiles',r=>hazardRefs.has(str(r.profileCode)));
- return {...base,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,assembly,classification,activities:activities.map(a=>str(a.maintenanceCategoryCode)==='MT02'?enrichPmActivity(a,assembly,risks):a),risks:risks.map(r=>({...r,safetyReferences:canonicalRiskReferences(hazards.find(h=>h.profileCode===r.hazardProfileRef)||{},r)})),hazards};
+ return {...base,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,assembly,classification,activities:activities.map(a=>str(a.maintenanceCategoryCode)==='MT02'?enrichPmActivity(a,assembly,risks):a),risks:risks.map((r):Obj=>({...r,safetyReferences:canonicalRiskReferences(hazards.find(h=>h.profileCode===r.hazardProfileRef)||{},r)})),hazards};
 }
 
 
