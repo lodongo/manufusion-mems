@@ -67,6 +67,17 @@ function frequency(a:Obj,subject:string,statutory:boolean){
  const suggested=/overhaul|major renewal/.test(subject)?'FRQ-008':/calibrat|alignment|replacement|replace/.test(subject)?'FRQ-006':/lubricat|greas|oil change|functional test/.test(subject)?'FRQ-005':/inspect|check|condition monitoring|clean/.test(subject)?'FRQ-003':'';
  return suggested?{...freqCodes[suggested],referenceCode:suggested,basis:'engineering starting point; confirm OEM and duty',reviewRequired:true}:null;
 }
+function sourceDecisionAnswers(row:Obj):Record<string,string>{
+ const tree=isObj(row.decisionTree)?row.decisionTree:isObj(row.safetyDecisionTree)?row.safetyDecisionTree:{};
+ const source=isObj(row.answers)?row.answers:isObj(tree.answers)?tree.answers:{};
+ const entries=[...Object.entries(source),...arr(tree.questions).map(q=>[str(q.key)||str(q.code),q.answer] as [string,unknown])];
+ const allowed=new Set<string>(TASK_QUESTIONS.map(([key])=>key));
+ return Object.fromEntries(entries.filter(([key,v])=>allowed.has(key)&&(v==='yes'||v==='no'||v===true||v===false)).map(([key,v])=>[key,v===true?'yes':v===false?'no':v])) as Record<string,string>;
+}
+export function alignedTaskDecision(row:Obj){
+ const source=sourceDecisionAnswers(row),screening=taskDecisionPath(source);
+ return {revision:1,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:source[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true,executionAuthorized:false};
+}
 export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Obj{
  const subject=norm([label(a),str(a.description),str(a.nature),label(assembly),...arr(a.tasks).map(label)].join(' '));
  const activitySubject=norm([label(a),str(a.nature)].join(' '));
@@ -83,15 +94,18 @@ export function enrichPmActivity(a:Obj,assembly:Obj={},riskProfiles:Obj[]=[]):Ob
  // Do not infer permission to run or to enter a danger zone. Non-running is a conservative proposal, not isolation.
  const machineState=['run','non_run'].includes(sourceState)?sourceState:/^(running|run)$/i.test(sourceState)?'run':/^(stopped|non.running|shutdown|full loto)$/i.test(sourceState)?'non_run':pmActivityMode?'non_run':'';
  const energy=assetEnergyDefaults(assembly);
- const discipline=str(a.primaryDisciplineCode)||str(a.disciplineCode)||matches[0]?.discipline||'';
- const raw=isObj(a.answers)?a.answers:isObj(a.decisionTree)&&isObj(a.decisionTree.answers)?a.decisionTree.answers:{};
- const answers=Object.fromEntries(Object.entries(raw).filter(([,v])=>v==='yes'||v==='no')) as Record<string,string>;
+ const discipline=str(a.primaryDisciplineCode)||str(a.disciplineCode)||matches[0]?.discipline||'DIS-066';
+ const tasks=arr(a.tasks).map(t=>({...t,decisionTree:alignedTaskDecision(t)}));
+ const raw=sourceDecisionAnswers(a);
+ // Only use a shared answer if every task explicitly has that same answer. No guessed safe branch.
+ const consensus=Object.fromEntries(TASK_QUESTIONS.flatMap(([key])=>{const values=tasks.map(t=>sourceDecisionAnswers(t)[key]);return values.length&&values[0]&&values.every(v=>v===values[0])?[[key,values[0]]]:[];}));
+ const answers={...consensus,...raw};
  const screening=taskDecisionPath(answers);
  const refs=new Set(arr(a.tasks).flatMap(t=>codes(t.riskProfileRefs)));
  const relevant=riskProfiles.filter(r=>refs.has(str(r.code)));
  const mapped=relevant.map(r=>{const initial=isObj(r.initialRisk)?r.initialRisk:{};return riskBandCode(str(initial.band)||str(initial.riskLevel)||str(initial.level)||str(initial.category));}).filter(Boolean);
  const riskLevelCode=str(a.riskLevelCode)||mapped.sort()[0]||'RIS-006';
- return {...a,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes:energy.energySourceCodes,decisionTree:{revision:1,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
+ return {...a,tasks,pmSchemaVersion:ASSET_PM_SCHEMA_VERSION,primaryDisciplineCode:discipline,requiredSkills:unique([...explicit.codes,...inferred.codes]),unmappedSkillReferences:explicit.unmapped,frequency:frequency(a,subject,statutory),machineState,pmActivityMode,activityModeCode,riskLevelCode,riskLevelBasis:str(a.riskLevelCode)?'source':mapped.length?'source initial band; confirm site matrix':'unassessed; site review required',energySourceCodes:energy.energySourceCodes,decisionTree:{revision:1,answers:screening.answers,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:screening.answers[key]||null})),recommendedClassCode:screening.decision.code,reviewRequired:true},defaultsReviewRequired:true,executionAuthorized:false};
 }
 export function canonicalRiskReferences(hazard:Obj,risk:Obj){
  const h=resolveMasterCodes([str(hazard.hazardCode),str(hazard.code),str(hazard.profileCode),label(hazard),...codes(hazard.hazardCodes)],master('hazards'));
