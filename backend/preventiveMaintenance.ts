@@ -1,4 +1,6 @@
-import {readCandidateActivityIndex} from './assetCatalogueV3';
+import {readSiteCatalogueActivity} from './siteCatalogueActivity';
+import {taskDecisionPath} from './safTaskDecision';
+import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
 import {pmBundlePolicy} from './preventiveMaintenanceIssueCore';
 import {pmAuthorize,pmRole,pmEditable,pmGovernanceRoute,assertCallingMode,pmPolicy} from './maintenancePmGovernance';
 import {PM_VIEW_IDS,pmViewAccess,pmLandingView,pmRoleBadges,pmIsTechnicianOnly,type PmCapabilities} from '../src/shared/pmWorkspace';
@@ -421,13 +423,13 @@ export const preventiveMaintenanceRoutes={
  if(saving)await permitted(target,'MNT.admin');
  const refs=nodes.filter(n=>allowed.has(n.id)&&isObj(n.data.catalogueAssembly)).map(n=>({assemblyId:n.id,assemblyName:str(n.data.name),reference:n.data.catalogueAssembly as Obj}));
  const candidates=(await readCandidateActivityIndex(refs)).filter(a=>/^preventive(?: maintenance)?(?:\s*\(pm\))?$/i.test(a.category.trim())||a.category.trim().toUpperCase()==='PM'||a.categoryCode.toUpperCase()==='PM');
- const [skillDoc,siteEdits,localDocs,preferences,subcategories,frequencyMaster]=await Promise.all([getDoc('module_workspaces/HRM/metadata/skillsMaster'),listDocs(root(ctx)+'/site_catalogue_activities'),listDocs(root(ctx)+'/assembly_activities'),listDocs(root(ctx)+'/maintenance_pm_asset_preferences'),references('pmActivities',true),references('maintenanceFrequencies',true)]);
+ const [skillDoc,siteEdits,localDocs,preferences,subcategories,frequencyMaster,operational]=await Promise.all([getDoc('module_workspaces/HRM/metadata/skillsMaster'),listDocs(root(ctx)+'/site_catalogue_activities'),listDocs(root(ctx)+'/assembly_activities'),listDocs(root(ctx)+'/maintenance_pm_asset_preferences'),references('pmActivities',true),references('maintenanceFrequencies',true),listDocs(schedules(ctx))]);
  const skillNames=new Map((Array.isArray(skillDoc?.data.items)?skillDoc.data.items.filter(isObj):[]).map(x=>[str(x.code),str(x.label)||str(x.code)]));
  const edits=new Map(siteEdits.filter(d=>allowed.has(str(d.data.assemblyId))).map(d=>[str(d.data.assemblyId)+'|'+str(d.data.activityCode),d.data]));
  const pref=new Map(preferences.filter(d=>allowed.has(str(d.data.assemblyId))).map(d=>[str(d.data.assemblyId)+'|'+str(d.data.activityCode),d.data]));
  const local=localDocs.filter(d=>allowed.has(d.id)).flatMap(d=>(Array.isArray(d.data.items)?d.data.items.filter(isObj):[]).filter(a=>a.type==='PM').map(a=>{
  const code=str(a.id),sub=str(a.subcategory)||str(a.category),frequencyCode=str(a.frequency);
- return {id:d.id+'|'+code,assemblyId:d.id,assemblyName:allowed.get(d.id)?.hierarchy.at(-1)?.label||d.id,activityCode:code,name:str(a.name),categoryCode:'PM',subcategoryCode:sub,category:'Preventive maintenance',subcategory:subcategories.find(x=>x.code===sub)?.label||sub,disciplineCode:str(a.disciplineCode),skillCodes:Array.isArray(a.skills)?a.skills.map(str):[],frequency:null,frequencyLabel:frequencyMaster.find(x=>x.code===frequencyCode)?.label||frequencyCode,duration:Number(a.duration)*(a.durationUnit==='DUR-001'?1:a.durationUnit==='DUR-002'?60:a.durationUnit==='DUR-003'?1440:0),localActivity:true};
+ return {id:d.id+'|'+code,assemblyId:d.id,assemblyName:allowed.get(d.id)?.hierarchy.at(-1)?.label||d.id,activityCode:code,name:str(a.name),categoryCode:'PM',subcategoryCode:sub,category:'Preventive maintenance',subcategory:subcategories.find(x=>x.code===sub)?.label||sub,disciplineCode:str(a.disciplineCode),skillCodes:Array.isArray(a.skills)?a.skills.map(str):[],frequency:({ 'FRQ-001':{unit:'shift',cycleLength:1},'FRQ-002':{unit:'day',cycleLength:1},'FRQ-003':{unit:'week',cycleLength:1},'FRQ-004':{unit:'week',cycleLength:2},'FRQ-005':{unit:'month',cycleLength:1},'FRQ-006':{unit:'month',cycleLength:3},'FRQ-007':{unit:'month',cycleLength:6},'FRQ-008':{unit:'year',cycleLength:1},'FRQ-009':{unit:'year',cycleLength:2},'FRQ-010':{unit:'year',cycleLength:3},'FRQ-011':{unit:'year',cycleLength:5},'FRQ-016':{unit:'operating_hour',cycleLength:100},'FRQ-017':{unit:'operating_hour',cycleLength:250},'FRQ-018':{unit:'operating_hour',cycleLength:500},'FRQ-019':{unit:'operating_hour',cycleLength:1000},'FRQ-020':{unit:'operating_hour',cycleLength:2000}} as Record<string,{unit:string;cycleLength:number}>)[frequencyCode]||null,frequencyLabel:frequencyMaster.find(x=>x.code===frequencyCode)?.label||frequencyCode,duration:Number(a.duration)*(a.durationUnit==='DUR-001'?1:a.durationUnit==='DUR-002'?60:a.durationUnit==='DUR-003'?1440:0),localActivity:true};
  }));
  const candidateIds=new Set(candidates.map(a=>a.id));
  const sources=[...candidates.map(a=>({...a,localActivity:false,frequencyLabel:''})),...local.filter(a=>!candidateIds.has(a.id))];
@@ -443,13 +445,68 @@ export const preventiveMaintenanceRoutes={
  if(unit)check(()=>validateFrequency(unit,count));
  if(discipline&&!(await references('disciplines')).some(d=>d.code===discipline))throw new HttpError(400,'Select an active discipline.');
  await pmAuthorize(ctx,'schedule',loc.path,true);
+ const sid=createHash('sha256').update('asset-pm:'+source.id).digest('hex').slice(0,32),sp=schedules(ctx)+'/'+sid,existing=await getDoc(sp),cfg=await config(ctx);
  const data={assemblyId:target,activityCode,included:b.included,frequencyUnit:unit,frequency:unit?count:null,disciplineCode:discipline,version:version+1,updatedAt:nowIso(),updatedBy:ctx.uid};
- if(!await commitChecked([{path:p,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:p+'/versions/'+String(version+1),data:{before:old?.data||{},after:data},precondition:{exists:false}}]))throw new HttpError(409,'Schedule preference changed. Reload.');
- await record(ctx,'asset_preference.save',source.id,'PM programme preference only; no operational schedule or work order was released.');
+ const writes:Parameters<typeof commitChecked>[0]=[{path:p,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:p+'/versions/'+String(version+1),data:{before:old?.data||{},after:data},precondition:{exists:false}}];
+ // A disabled catalogue row is adopted by reference; it has no occurrence stream until explicitly enabled.
+ if(b.included===true||existing){
+  const prev=existing?.data,operation=b.included===true?'activate':'deactivate';
+  let definition:Obj|null=null;
+  if(b.included===true){
+   const selectedUnit=unit||str(source.frequency?.unit),selectedCount=unit?count:Number(source.frequency?.cycleLength),selectedDiscipline=discipline||source.disciplineCode;
+   const riskLevelCode=str(b.riskLevelCode),machineState=str(b.machineState),pmActivityMode=str(b.pmActivityMode),anchor=str(b.anchor)||cfg.today;
+   const activity=str(source.subcategoryCode),endState=str(b.endState).trim();
+   check(()=>{validateFrequency(selectedUnit,selectedCount);civilDate(anchor);if(anchor<cfg.today)throw Error('Choose today or a future first due date');});
+   if(!['run','non_run'].includes(machineState)||!['check','execute'].includes(pmActivityMode)||!endState||endState.length>300)throw new HttpError(400,'Confirm machine state, activity mode and expected end state.');
+   if(!(await references('disciplines')).some(d=>d.code===selectedDiscipline)||!(await references('riskLevels')).some(d=>d.code===riskLevelCode))throw new HttpError(400,'Select an active discipline and risk level.');
+   const reference=source.localActivity?null:isObj(loc.n.data.catalogueAssembly)?loc.n.data.catalogueAssembly:null;
+   if(!source.localActivity&&!reference)throw new HttpError(409,'Assembly catalogue reference is unavailable.');
+   const site=await readSiteCatalogueActivity(ctx,target,reference,activityCode);
+   const detail=reference?await readCandidateActivityDetail(reference,activityCode):null;
+   const tasks=site.tasks.filter(t=>isObj(t)&&str(t.name)&&Number(t.duration)>0);
+   if(!tasks.length||tasks.length!==site.tasks.length)throw new HttpError(400,'Configure positive durations for every activity task before enabling.');
+   const skills=source.skillCodes;
+   if(!skills.length||skills.some(code=>!skillNames.has(code)))throw new HttpError(400,'Complete valid HR skill references for this activity.');
+   const rawAnswers=isObj(b.answers)?b.answers:{},answers=Object.fromEntries(Object.entries(rawAnswers).filter(([,v])=>v==='yes'||v==='no')) as Record<string,string>;
+   const screening=taskDecisionPath(answers);
+   if(!screening.decision.code)throw new HttpError(400,'Complete the activity safety decision tree before enabling.');
+   if(machineState==='run'&&(screening.decision.code!=='AC01'||screening.decision.exception))throw new HttpError(400,'Running state conflicts with the selected safety classification.');
+   const snapshot={name:site.name,description:site.description,expectedEndState:endState,expectedOutcomes:[endState],skillCodes:skills,subtasks:tasks.map(t=>({name:str(t.name)+(str(t.instructions)?' — '+str(t.instructions):''),estimatedMinutes:Number(t.duration)})),durationMinutes:tasks.reduce((sum,t)=>sum+Number(t.duration),0),answers:screening.answers,taskClassification:{recommendedPrimaryClassCode:screening.decision.code,authorizationGranted:false},permitCodes:[],assetTaskRisks:tasks.map(t=>({id:str(t.id),risks:t.risks})),sourceActivity:detail?.activity||null,siteRevision:site.revision,siteId:loc.siteId,assemblyId:target,activityCode,categoryCode:source.categoryCode,subcategoryCode:activity,familyCode:activity,version:1,executionAuthorized:false,siteRiskReviewRequired:true};
+   const code='ASSET-PM-'+createHash('sha256').update(JSON.stringify(snapshot)).digest('hex'),releaseId='asset-pm-v1',tp=root(ctx)+'/maintenance_pm_asset_tasks/'+code;
+   const savedTask=await getDoc(tp);
+   if(!savedTask)writes.push({path:tp,data:{...snapshot,code,releaseId},precondition:{exists:false}});
+   const meter=selectedUnit==='operating_hour'?await getDoc(root(ctx)+'/maintenance_pm_meters/'+loc.equipmentId):null;
+   if(selectedUnit==='operating_hour'&&(!meter||typeof meter.data.total!=='number'))throw new HttpError(409,'Record the equipment operating-hour meter first.');
+   const shiftStarts=selectedUnit==='shift'?normalizedShiftStarts(b.shiftStarts):[];
+   definition={nodeId:target,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,maintenanceTypeCode:'MAI-001',riskLevelCode,discipline:selectedDiscipline,activity,activityCategory:source.categoryCode,activityLabel:source.subcategory,taskCode:code,releaseId,taskVersion:1,taskName:site.name,skillCodes:skills,durationMinutes:snapshot.durationMinutes,frequencyUnit:selectedUnit,frequency:selectedCount,anchor,machineState,pmActivityMode,endState,shiftStarts,anchorMode:'calendar',triggerMode:'calendar',triggerRules:[],allowSharedExecution:false,...(meter?{meterBaseline:Number(meter.data.total)}:{}),catalogueBacked:true,assetActivityReference:{assemblyId:target,activityCode,localActivity:source.localActivity},status:'draft',createdAt:str(prev?.createdAt)||nowIso(),createdBy:str(prev?.createdBy)||ctx.uid,updatedAt:nowIso(),updatedBy:ctx.uid,version:(Number(prev?.version)||0)+1};
+   if(prev){
+    const evidence=(await Promise.all([listDocs(root(ctx)+'/maintenance_pm_batches'),listDocs(root(ctx)+'/maintenance_pm_expectations')])).flat().filter(x=>x.data.scheduleId===sid);
+    const unchanged=['taskCode','frequencyUnit','frequency','discipline','activity','machineState','pmActivityMode','riskLevelCode','endState','anchor'].every(k=>prev[k]===definition![k])&&JSON.stringify(prev.shiftStarts||[])===JSON.stringify(definition.shiftStarts||[]);
+    if(unchanged)definition=null;
+    else if(evidence.length||prev.effectiveFrom){
+     if(!fixedCalendarRevision(prev)||!fixedCalendarRevision(definition)||prev.discipline!==definition.discipline||prev.activity!==definition.activity)throw new HttpError(409,'Existing work requires controlled revision of the schedule identity or meter rule.');
+     const boundary=addDays(weeklyWindow(cfg.today,cfg.firstDay,cfg.maturityDays,'').start,7);
+     if(str(prev.effectiveFrom)>cfg.today||evidence.some(x=>str(x.data.weekStart)>=boundary)||appendDefinitionHistory(prev).length>=30)throw new HttpError(409,'Future work or a pending revision exists. Reconcile it before changing this schedule.');
+     if(anchor>boundary)throw new HttpError(400,'Choose a first due date no later than the next maintenance week.');
+     definition.effectiveFrom=boundary;definition.revisionReason='Site asset PM schedule revision';definition.priorDefinitions=appendDefinitionHistory(prev);
+    }
+   }
+   if(definition)writes.push({path:sp,data:definition,precondition:existing?{updateTime:existing.updateTime}:{exists:false}},{path:sp+'/versions/'+String(definition.version),data:{before:prev||{},after:definition,at:nowIso(),by:ctx.uid},precondition:{exists:false}});
+  }
+  const current=definition||prev!;
+  const selected:Scope={nodeId:target,discipline:str(current.discipline),activity:str(current.activity),taskId:sid};
+  const pp=policyCol(ctx)+'/'+policyId(selected),policy=await getDoc(pp),prior=policy?asPolicy(policy):{...selected,version:0};
+  await pmAuthorize(ctx,'lifecycle',loc.path,true);
+  const next=transition(prior,operation,nowIso(),cfg.today,operation==='activate'?'Site enabled asset PM schedule':'Site disabled asset PM schedule');
+  writes.push({path:pp,data:next,precondition:policy?{updateTime:policy.updateTime}:{exists:false}},{path:pp+'/versions/'+String(next.version),data:{before:prior,after:next,operation,at:nowIso(),by:ctx.uid},precondition:{exists:false}});
+ }
+ if(!await commitChecked(writes))throw new HttpError(409,'Schedule changed. Reload.');
+ await record(ctx,'asset_preference.save',source.id,b.included?'Site enabled asset PM schedule; work release still subject to planning and Safety.':'Site disabled asset PM schedule; history retained.');
  return {ok:true,version:version+1};
  });
  }
- return {items:sources.map(a=>{const edit=edits.get(a.id),p=pref.get(a.id);return {...a,skills:a.skillCodes.map(code=>({code,label:skillNames.get(code)||code})),name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration,disciplineCode:str(p?.disciplineCode)||a.disciplineCode,frequencyOverride:str(p?.frequencyUnit)?{unit:str(p?.frequencyUnit),cycleLength:Number(p?.frequency)}:null,included:p?.included!==false,version:Number(p?.version)||0};}),canEdit:await pmEditable(ctx,'schedule')};
+ const operationalById=new Map(operational.filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s)).map(d=>[d.id,d.data]));
+ return {items:sources.map(a=>{const edit=edits.get(a.id),p=pref.get(a.id),scheduleId=createHash('sha256').update('asset-pm:'+a.id).digest('hex').slice(0,32),stored=operationalById.get(scheduleId);return {...a,skills:a.skillCodes.map(code=>({code,label:skillNames.get(code)||code})),name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration,disciplineCode:str(p?.disciplineCode)||a.disciplineCode,frequencyOverride:str(p?.frequencyUnit)?{unit:str(p?.frequencyUnit),cycleLength:Number(p?.frequency)}:null,included:p?.included===true&&!!stored,scheduleId,stored:!!stored,settings:stored?{riskLevelCode:stored.riskLevelCode,machineState:stored.machineState,pmActivityMode:stored.pmActivityMode,anchor:stored.anchor,endState:stored.endState,shiftStarts:stored.shiftStarts||[]}:null,version:Number(p?.version)||0};}),canEdit:await pmEditable(ctx,'schedule')};
  }
  const visible=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const keys=new Set(visible.flatMap(d=>scopesFor(asSchedule(d)).map(scopeKey)));
