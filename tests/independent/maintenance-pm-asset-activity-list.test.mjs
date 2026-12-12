@@ -6,7 +6,9 @@ const route=read('backend/preventiveMaintenance.ts'),ui=read('src/org/MntPrevent
 const block=route.slice(route.indexOf("if(b.action==='asset_defaults'"),route.indexOf('const visible=(await listDocs(schedules(ctx)))'));
 test('asset PM list reads permitted assembly references and local PM activities without creating orders',()=>{
  assert.match(block,/allowed\.has\(n\.id\)/);
- assert.match(block,/readCandidateActivityIndex\(refs\)/);
+ assert.match(block,/missing\.length\?\(await readCandidateActivityIndex\(missing\)\)/);
+ assert.match(block,/refs\.filter\(r=>!missingIds\.has\(r\.assemblyId\)\)/);
+ assert.match(block,/maintenance_pm_local_catalogues/);
  assert.match(block,/site_catalogue_activities/);
  assert.match(block,/assembly_activities/);
  assert.match(block,/a\.type==='PM'/);
