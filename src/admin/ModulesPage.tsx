@@ -22,6 +22,12 @@ import ProcurementUnits, { type UomEntry } from './ProcurementUnits';
 import { appConfirm } from '../components/dialogs';
 import DocScanningCard from './DocScanningCard';
 
+type SafetySyncResult={applied:boolean;changed:number;changes:{module:string;key:string;sourceCount:number;added:number;updated:number;custom:number;unchanged:boolean}[]};
+function GitHubSafetySync({onDone}:{onDone:()=>void}){
+ const [data,setData]=useState<SafetySyncResult|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function run(apply:boolean){setBusy(true);setError('');try{if(apply&&!await appConfirm('Synchronize GitHub-controlled Safety and PM reference lists? Site matrices, adoption and custom codes will be retained.'))return;const r=await callBackend<SafetySyncResult>('/api/admin/modules/metadata/safety-sync',{apply});setData(r);if(apply)onDone();}catch(e){setError(e instanceof Error?e.message:String(e));}finally{setBusy(false);}}
+ return <Card className='space-y-2'><h3 className='font-semibold'>GitHub Safety &amp; PM metadata synchronization</h3><p className='text-xs text-soft'>Canonical codes, labels, decision questions, energy sources and scoring reference definitions. Custom records and site risk matrices are preserved.</p><div className='flex flex-wrap gap-2'><Button variant='secondary' busy={busy} onClick={()=>run(false)}>Check source alignment</Button><Button busy={busy} onClick={()=>run(true)}>Synchronize from GitHub</Button></div>{data&&<><p className='text-sm'>{data.applied?'Synchronized':'Detected'} {data.changed} of {data.changes.length} lists.</p><div className='max-h-64 overflow-y-auto space-y-1'>{data.changes.map(r=><div key={r.module+'/'+r.key} className='rounded-lg border border-line p-2 text-xs'><b>{r.module} · {r.key}</b><p>{r.sourceCount} source · {r.added} new · {r.updated} changed · {r.custom} custom retained</p></div>)}</div></>}{error&&<Alert tone='warn'>{error}</Alert>}</Card>;
+}
 export interface Module {
     code: string;
     name: string;
@@ -385,6 +391,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
     return (
         <div className='space-y-3'>
             {module.code==='QLT' && <HaccpMetadataBrowser canWrite={canWrite}/>}
+            {module.code==='SAF'&&canWrite&&<GitHubSafetySync onDone={reload}/>}
             {canWrite && (data.defaultsAvailable?.length ?? 0) > 0 && <DefaultLists code={module.code} keys={data.defaultsAvailable ?? []} onDone={reload} />}
             {module.code === 'INV' && (
                 <Card className='border-emerald-500/40'>
