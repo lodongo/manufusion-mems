@@ -351,6 +351,7 @@ export const preventiveMaintenanceRoutes={
  let shiftStarts:string[]=[];if(frequencyUnit==='shift'&&b.shiftStarts!==undefined)check(()=>{shiftStarts=normalizedShiftStarts(b.shiftStarts);});
  const maintenanceTypeCode=str(b.maintenanceTypeCode)||'MAI-001',riskLevelCode=str(b.riskLevelCode);
  if(!['MAI-001','MAI-005'].includes(maintenanceTypeCode))throw new HttpError(400,'Choose PM or AM.');
+ if(releaseId==='asset-pm-v1')throw new HttpError(400,'Use the assembly activity schedule settings for asset-backed tasks.');
  const [ds,as,risks,types,task]=await Promise.all([references('disciplines'),references(maintenanceTypeCode==='MAI-005'?'amActivities':'pmActivities'),references('riskLevels'),references('maintenanceTypes'),genericTaskForSite(ctx,loc.siteId,releaseId,code)]);
  if(!ds.some(x=>x.code===discipline)||!as.some(x=>x.code===activity)||!types.some(x=>x.code===maintenanceTypeCode))throw new HttpError(400,'Choose an active technical discipline, maintenance type and matching activity subcategory.');
  if(!riskLevelCode||!risks.some(x=>x.code===riskLevelCode))throw new HttpError(400,'Choose an active risk level.');
@@ -360,6 +361,7 @@ export const preventiveMaintenanceRoutes={
  const old=edit&&idOk(id)?await getDoc(schedules(ctx)+'/'+id):null;
  let changedScope=false,revisionFrom='',revisionReason='';
  if(edit){
+ if(old?.data.catalogueBacked===true||isObj(old?.data.assetActivityReference))throw new HttpError(409,'Edit asset PM definitions through their activity schedule settings.');
  if(!old||!Array.isArray(old.data.path)||!canAt(ctx,'MNT.admin',old.data.path.map(str),s))throw new HttpError(403,'Schedule is unavailable or outside your administration scope.');
  await pmRole(ctx,'schedule',old.data.path.map(str),true);
  if(Number(b.version)!==(Number(old.data.version)||0))throw new HttpError(409,'Schedule changed. Reload before editing.');
