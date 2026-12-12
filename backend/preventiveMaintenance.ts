@@ -416,8 +416,9 @@ export const preventiveMaintenanceRoutes={
  const allowed=new Map(list.map(n=>[n.id,n]));
  const refs=nodes.filter(n=>allowed.has(n.id)&&isObj(n.data.catalogueAssembly)).map(n=>({assemblyId:n.id,assemblyName:str(n.data.name),reference:n.data.catalogueAssembly as Obj}));
  const candidates=(await readCandidateActivityIndex(refs)).filter(a=>['pm','preventive maintenance','preventive'].includes(a.category.trim().toLowerCase()));
+ const skillDoc=await getDoc('module_workspaces/HRM/metadata/skillsMaster'),skillNames=new Map((Array.isArray(skillDoc?.data.items)?skillDoc.data.items.filter(isObj):[]).map(x=>[str(x.code),str(x.label)||str(x.code)]));
  const edits=new Map((await listDocs(root(ctx)+'/site_catalogue_activities')).filter(d=>allowed.has(str(d.data.assemblyId))).map(d=>[str(d.data.assemblyId)+'|'+str(d.data.activityCode),d.data]));
- return {items:candidates.map(a=>{const edit=edits.get(a.id);return {...a,name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration};})};
+ return {items:candidates.map(a=>{const edit=edits.get(a.id);return {...a,skills:a.skillCodes.map(code=>({code,label:skillNames.get(code)||code})),name:str(edit?.name)||a.name,hierarchy:allowed.get(a.assemblyId)?.hierarchy||[],duration:edit&&Array.isArray(edit.tasks)?edit.tasks.filter(isObj).reduce((sum,t)=>sum+(Number(t.duration)||0),0):a.duration};})};
  }
  const visible=(await listDocs(schedules(ctx))).filter(d=>Array.isArray(d.data.path)&&canAt(ctx,'MNT.view',d.data.path.map(str),s));
  const keys=new Set(visible.flatMap(d=>scopesFor(asSchedule(d)).map(scopeKey)));
