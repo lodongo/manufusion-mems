@@ -95,3 +95,51 @@ export function canonicalRiskReferences(hazard:Obj,risk:Obj){
  const mitigation=resolveMasterCodes([...codes(risk.mitigationCodes),...arr(hazard.candidateMitigations).filter(i=>codes(risk.mitigationCodes).includes(str(i.mitigationCode))).map(label)],[...master('hazardMitigations'),...master('controlMeasures')]);
  return {hazardCodes:h.codes,injuryCodes:injury.codes,mitigationCodes:mitigation.codes,unmappedReferences:unique([...h.unmapped,...injury.unmapped,...mitigation.unmapped]),referenceReviewRequired:true,executionAuthorized:false};
 }
+
+// One candidate per statutory reference and assembly type; applicability and interval are site-specific.
+const statutoryRules:[RegExp,string[],string,string[]][]=[
+ [/\b(steam boiler|boiler shell|boiler pressure body|steam generator)\b/,['SI-PR-02','SI-PR-09'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(flue gas|exhaust stack|chimney|emission sampling)\b/,['SI-EN-03'],'DIS-040',['HR_SK_003_004','HR_SK_001_020']],
+ [/\bsteam receiver\b/,['SI-PR-03'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\bair receiver\b/,['SI-PR-04'],'DIS-018',['HR_SK_001_007','HR_SK_001_020']],
+ [/\b(pressure vessel|pressure receiver)\b/,['SI-PR-01','SI-PR-05'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(pressure relief valve|safety valve|pressure protection device)\b/,['SI-PR-06'],'DIS-018',['HR_SK_001_015','HR_SK_003_004']],
+ [/\b(gas cylinder|cylinder bank)\b/,['SI-PR-07'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(regulated pipeline|process pipework|pressure pipework)\b/,['SI-PR-08'],'DIS-018',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(electrical installation|distribution board|distribution panel|main switchboard)\b/,['SI-EL-01','SI-EL-03','SI-EL-05','SI-EL-07'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(earthing|grounding|protective bonding)\b/,['SI-EL-02','SI-EL-04'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(residual current device|rcd|earth leakage relay)\b/,['SI-EL-06'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(high voltage|hv switchgear|hv substation)\b/,['SI-EL-08'],'DIS-019',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(ex electrical|explosion protected electrical|hazardous area electrical)\b/,['SI-EL-09'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(lightning protection|lightning conductor)\b/,['SI-EL-10'],'DIS-003',['HR_SK_002_007','HR_SK_002_011']],
+ [/\b(crane|lifting hoist|lifting mechanism)\b/,['SI-LF-01'],'DIS-064',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(lifting sling|lifting accessory|shackle|lifting chain)\b/,['SI-LF-02'],'DIS-064',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(personnel lift|passenger lift|personnel hoist)\b/,['SI-LF-03'],'DIS-064',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(fire pump|fire suppression|fire extinguisher|firewater)\b/,['SI-FR-01'],'DIS-039',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(fire suppression cylinder|extinguisher cylinder)\b/,['SI-FR-02'],'DIS-039',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(fire alarm|fire detection|smoke detector)\b/,['SI-FR-03'],'DIS-039',['HR_SK_003_010','HR_SK_002_007']],
+ [/\b(radioactive source|radiation source|radioactive gauge)\b/,['SI-RD-01','SI-RD-03'],'DIS-038',['HR_SK_001_020','HR_SK_003_004']],
+ [/\bsealed radioactive source\b/,['SI-RD-02'],'DIS-038',['HR_SK_001_020','HR_SK_003_004']],
+ [/\b(explosion protection|hazardous substance storage)\b/,['SI-CH-01'],'DIS-038',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(fuel storage|lpg tank|fuel gas installation)\b/,['SI-CH-02'],'DIS-047',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(local exhaust ventilation|lev extraction)\b/,['SI-CH-03'],'DIS-040',['HR_SK_003_004','HR_SK_001_020']],
+ [/\b(f gas|fluorinated refrigerant|hfc refrigerant)\b/,['SI-RF-01'],'DIS-022',['HR_SK_001_015','HR_SK_001_020']],
+ [/\b(f gas leakage detection|fluorinated gas detector)\b/,['SI-RF-02'],'DIS-022',['HR_SK_003_004','HR_SK_003_010']],
+ [/\b(effluent discharge|emissions monitoring|discharge monitoring)\b/,['SI-EN-01'],'DIS-040',['HR_SK_003_004','HR_SK_001_020']],
+ [/\b(water abstraction|drinking water monitoring|potable water monitoring)\b/,['SI-EN-02'],'DIS-057',['HR_SK_003_004','HR_SK_001_020']],
+];
+export function statutoryActivitiesForAssembly(assembly:Obj):Obj[]{
+ const assemblyCode=str(assembly.code);if(!assemblyCode)return [];
+ const subject=norm(label(assembly)),matched=new Map<string,{discipline:string;skills:string[]}>();
+ for(const [pattern,refs,discipline,skills] of statutoryRules)if(pattern.test(subject))for(const code of refs)if(!matched.has(code))matched.set(code,{discipline,skills});
+ const entries=master('statutoryInspections');
+ return [...matched].flatMap(([code,r])=>{
+  const entry=entries.find(e=>str(e.code)===code);if(!entry)return [];
+  const name=label(entry);
+  return [enrichPmActivity({code:'AST-'+assemblyCode+'-'+code,assemblyTypeCode:assemblyCode,maintenanceCategoryCode:'MT02',maintenanceSubcategoryCode:'MT02.05',name,description:str(entry.description),primaryDisciplineCode:r.discipline,requiredSkills:r.skills,statutoryInspectionCode:code,legalReference:str(entry.reference),legalApplicabilityRequired:true,intervalBasis:'Applicable jurisdiction, legal examination scheme or permit; no assumed recurrence',frequency:null,nature:'Check',pmActivityMode:'check',expectedEndState:'Applicable requirement verified; authorized report and next due date recorded; defects formally escalated.',estimatedDurationMinutes:90,tasks:[
+   {code:'T1',name:'Confirm legal applicability, scope, examiner competence and due date',estimatedDurationMinutes:20,instructions:'Review current legal register, equipment registration, permit or examination scheme; arrange competent independent examiner where required.',riskProfileRefs:[],executionAuthorized:false},
+   {code:'T2',name:'Coordinate the authorized inspection or test',estimatedDurationMinutes:45,instructions:'Use the examiner-approved method, site risk assessment and verified equipment controls. This catalogue entry is not a test method or permission to perform regulated work.',riskProfileRefs:[],executionAuthorized:false},
+   {code:'T3',name:'Record the report, defects and next due date',estimatedDurationMinutes:25,instructions:'Attach signed report or certificate, record required submissions, escalate defects, and verify the next due date from the applicable requirement.',riskProfileRefs:[],executionAuthorized:false}
+  ],executionAuthorized:false},assembly)];
+ });
+}
