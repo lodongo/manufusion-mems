@@ -24,6 +24,8 @@ async function plan(ctx:OrgContext){
  if(all?!!id:!validId(id))throw new HttpError(400,'Choose one PM schedule or all schedules.');
  const schedules=all?await runQuery({from:[{collectionId:'maintenance_pm_schedules'}]},base):[await getDoc(base+'/maintenance_pm_schedules/'+id)].filter((x):x is Doc=>!!x);
  if(!schedules.length)throw new HttpError(404,'No selected PM schedules remain.');
+ // Catalogue-backed schedules are retained even during development cleanup.
+ if(schedules.some(s=>isObj(s.data.assetActivityReference)||s.data.catalogueBacked===true))throw new HttpError(409,'Preconfigured asset PM schedules cannot be permanently deleted. Disable them instead. For test cleanup, select an independent manual schedule.');
  const ids=new Set(schedules.map(s=>s.id)),read=(c:string,field:string)=>all?runQuery({from:[{collectionId:c}]},base):runQuery({from:[{collectionId:c}],where:fieldEq(field,id)},base);
  const [batches,expectations,policies,orders]=await Promise.all([read('maintenance_pm_batches','scheduleId'),read('maintenance_pm_expectations','scheduleId'),read('maintenance_pm_scope_policies','taskId'),runQuery({from:[{collectionId:'work_orders'}],where:fieldEq('source','preventive_maintenance')},base)]);
  const selectedBatches=batches.filter(b=>ids.has(str(b.data.scheduleId))),batchIds=new Set(selectedBatches.map(b=>b.id)),linked=new Set(selectedBatches.flatMap(b=>texts(b.data.workOrderIds)));
