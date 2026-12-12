@@ -210,7 +210,7 @@ jobs:
                 import {readFileSync} from "node:fs";
                 const h=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/mems-master-sync.json","utf8"));
                 const m=h.masterSync;
-                if(m?.asset?.status==='failed')console.log('Metadata synchronization failed: '+(m.asset.failureReason||'Review server diagnostics'));
+                if(m?.asset?.status==="failed")console.log("Metadata synchronization failed: "+(m.asset.failureReason||"Review server diagnostics"));
                 if(h.revision!==process.env.GITHUB_SHA||!m?.safety?.verified||m?.asset?.verified!==true||!String(m.asset.alignmentRevision||"").endsWith("-"+process.env.GITHUB_SHA))process.exit(1);
                 console.log("Master database readback verified: "+m.asset.verifiedParts+"/"+m.asset.totalParts+" V3 parts; "+m.safety.lists+" controlled lists; "+m.safety.hrSkills+" GitHub HR skills.");
                 console.log(JSON.stringify(m.asset.totals));
