@@ -169,3 +169,34 @@ test('specific packaging and utility tasks inherit matching new database skill c
   assert.ok(refs.includes(code),name);
  }
 });
+
+test('task method proposals distinguish CIP guarded observation from isolated access and never confirm them',()=>{
+ const visual=alignedTaskDecision({name:'Operator visual inspection of CIP spray system',instructions:'Guarded observation from outside the danger zone only.'});
+ assert.equal(visual.draftReview.proposedClassCode,'AC01');
+ assert.equal(visual.draftReview.proposedAnswers.body,'no');
+ assert.equal(visual.recommendedClassCode,'');
+ assert.equal(visual.executionAuthorized,false);
+ const physical=alignedTaskDecision({name:'Inspect CIP spray nozzles',instructions:'Remove guard. Assess chemical splash.'});
+ assert.equal(physical.draftReview.proposedClassCode,'AC03');
+ assert.equal(physical.draftReview.proposedAnswers.door,'yes');
+ assert.equal(physical.draftReview.proposedAnswers.otherExposure,'yes');
+ assert.equal(physical.executionAuthorized,false);
+ const record=alignedTaskDecision({action:'Review CIP cycle records'});
+ assert.equal(record.draftReview.proposedClassCode,'AC01');
+ assert.equal(record.recommendedClassCode,'');
+ const short=alignedTaskDecision({name:'Routine short intervention',answers:{routine:'yes',stop:'yes',body:'yes',door:'no',moving:'no',otherExposure:'no',inching:'no',minorProtected:'yes'}});
+ assert.equal(short.draftReview.proposedClassCode,'AC02');
+ assert.equal(short.executionAuthorized,false);
+ const unspecified=alignedTaskDecision({name:'Routine short intervention'});
+ assert.equal(unspecified.draftReview.proposedClassCode,'');
+});
+test('activity summary cannot collapse conflicting task controls into one decision',()=>{
+ const a=enrichPmActivity({name:'CIP spray system inspection',tasks:[{name:'Review CIP cycle records'},{name:'Inspect spray nozzles',instructions:'Remove guard. Assess chemical splash.'}]});
+ assert.ok(isObj(a.decisionTree)&&isObj(a.decisionTree.draftReview));
+ const d=a.decisionTree.draftReview;
+ assert.equal(d.proposedClassCode,'');
+ assert.match(String(d.proposedConclusion),/Full LOTO/);
+ assert.match(String(d.proposedConclusion),/No specific energy intervention/);
+ assert.deepEqual(d.proposedAnswers,{});
+ assert.equal(a.executionAuthorized,false);
+});
