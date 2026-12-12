@@ -177,6 +177,10 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
   const p=await getDoc(POINTER);if(str(p?.data.activeVid)!==VID)throw new HttpError(404,'V3 is not active.');
   const {v,m}=await storedManifest();return {manifestJson:str(v.data.manifestJson),parts:m.parts};
  })],
+ 'POST /api/admin/assets/catalog/v3/aligned-assembly':[staff('admin.assets.catalog.v3.read_part','read',async ctx=>{
+  const pointer=await getDoc(POINTER);if(str(pointer?.data.activeVid)!==VID)throw new HttpError(404,'V3 is not active.');
+  return readAssetMaintenanceDefaults(str(ctx.body.classCode),V3_VERSION,str(ctx.body.mappingCode));
+ })],
  'POST /api/admin/assets/catalog/v3/read-part':[staff('admin.assets.catalog.v3.read_part','read',async ctx=>{
   const pointer=await getDoc(POINTER);if(str(pointer?.data.activeVid)!==VID)throw new HttpError(404,'V3 is not active.');
   const {m}=await storedManifest();
