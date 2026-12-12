@@ -8,7 +8,7 @@ const array=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.map(str).filter(Boolean):[];
 const label=(o:Obj)=>str(o.name)||str(o.label)||str(o.title)||str(o.code);
 const validId=/^[A-Za-z0-9_-]{1,120}$/;
-const path=(org:string,assembly:string,activity:string)=>'organizations/'+org+'/site_catalogue_activities/'+assembly+'_'+activity;
+const path=(org:string,assembly:string,activity:string)=>'organizations/'+org+'/site_catalogue_activities/'+assembly+'~'+activity;
 function ratings(v:unknown,matrix:RiskMatrix|null){
  if(!isObj(v)||!matrix)return null;
  const a=isObj(v.ratings)?v.ratings:isObj(v.factorRatings)?v.factorRatings:isObj(v.factors)?v.factors:v;
@@ -69,7 +69,7 @@ export async function saveSiteCatalogueActivity(ctx:OrgContext,assemblyId:string
  if(!current.canTasks&&!current.canRisk)throw new HttpError(403,'Site activity or safety assessment edit rights are required.');
  if(Number(ctx.body.revision)!==current.revision)throw new HttpError(409,'Activity changed. Reload before saving.');
  if(Number(ctx.body.matrixVersion??0)!==Number(current.matrix?.version??0))throw new HttpError(409,'Site risk matrix changed. Reload before saving.');
- const tasks=normalizeTasks(ctx.body.tasks,current.matrix).map(t=>({...t,risks:t.risks.map(r=>{const source=current.tasks.find(x=>x.id===t.id);const original=array(source?.risks).find(x=>x.id===r.id);return {...r,sourceInitialScore:typeof original?.sourceInitialScore==='number'?original.sourceInitialScore:null,sourceResidualScore:typeof original?.sourceResidualScore==='number'?original.sourceResidualScore:null,sourceRiskCode:str(original?.sourceRiskCode)};})}));
+ const tasks=normalizeTasks(ctx.body.tasks,current.matrix).map(t=>({...t,risks:t.risks.map(r=>{const source=array(current.tasks).find(x=>x.id===t.id);const original=array(source?.risks).find(x=>x.id===r.id);return {...r,sourceInitialScore:typeof original?.sourceInitialScore==='number'?original.sourceInitialScore:null,sourceResidualScore:typeof original?.sourceResidualScore==='number'?original.sourceResidualScore:null,sourceRiskCode:str(original?.sourceRiskCode)};})}));
  const name=text(ctx.body.name,500),description=text(ctx.body.description,6000),expectedEndState=text(ctx.body.expectedEndState,6000);
  if(!name)throw new HttpError(400,'Activity name is required.');
  const taskShape=(ts:unknown)=>array(ts).map(t=>({id:t.id,name:t.name,duration:t.duration,instructions:t.instructions}));
@@ -78,7 +78,7 @@ export async function saveSiteCatalogueActivity(ctx:OrgContext,assemblyId:string
  if(!current.canRisk&&stableJson(riskShape(tasks))!==stableJson(riskShape(current.tasks)))throw new HttpError(403,'Safety assessment edit rights are required to change risk rows.');
  const p=path(ctx.orgId,assemblyId,activityCode),old=await getDoc(p);
  if((Number(old?.data.revision)||0)!==current.revision)throw new HttpError(409,'Activity changed. Reload.');
- const saved=await writeDoc(p,{name,description,expectedEndState,tasks,revision:current.revision+1,sourceReference:reference,activityCode,assemblyId,adopted:true,executionAuthorized:false,updatedAt:nowIso(),updatedBy:ctx.uid},old?{updateTime:old.updateTime}:{exists:false});
+ const saved=await writeDoc(p,{name,description,expectedEndState,tasks,matrixVersion:current.matrixVersion,revision:current.revision+1,sourceReference:reference,activityCode,assemblyId,adopted:true,executionAuthorized:false,updatedAt:nowIso(),updatedBy:ctx.uid},old?{updateTime:old.updateTime}:{exists:false});
  if(!saved)throw new HttpError(409,'Concurrent activity edit. Reload.');
  await audited(ctx,'saf.site_catalogue_activity.save',assemblyId,{activityCode,revision:current.revision+1,taskCount:tasks.length,executionAuthorized:false});
  return {ok:true,revision:current.revision+1};
