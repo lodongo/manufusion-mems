@@ -4,7 +4,7 @@ import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {HR_SKILL_DEFAULTS} from './hrSkillsDefaults';
 import {HR_SKILL_EXPANDED} from './hrSkillsExpanded';
 import {TASK_QUESTIONS,TASK_DECISION_REVISION,taskDecisionPath} from './safTaskDecision';
-export const ASSET_PM_SCHEMA_VERSION='2026.12.12.5';
+export const ASSET_PM_SCHEMA_VERSION='2026.12.12.6';
 const arr=(v:unknown):Obj[]=>Array.isArray(v)?v.filter(isObj):[];
 const unique=(v:string[])=>[...new Set(v.filter(Boolean))];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.flatMap(x=>typeof x==='string'?[x]:isObj(x)?[str(x.code)||str(x.skillCode)]:[]):[];
@@ -130,7 +130,15 @@ function skillsForDisciplines(rows:DisciplineRequirement[]){return resolveMaster
 // Match specific technical topics from the HR master. Do not assign unrelated generic competencies.
 const skillTopics:[RegExp,string[],string][]=[
  [/\b(bearings?|bearing housing|bearing unit)\b/,['Bearings','Precision fitting'],'DIS-002'],
- [/\b(mountings?|fasteners?|bolts?|brackets?|geometry|alignment|clearance|shim|coupling)\b/,['Precision fitting'],'DIS-002'],
+ [/\b(mountings?|fasteners?|bolts?|brackets?|geometry|alignment|clearance|shim|coupling)\b/,['Precision fitting','Mechanical mounting inspection'],'DIS-002'],
+ [/\b(fasteners?|bolts?|torque|tighten)\b/,['Fastener inspection and torque verification'],'DIS-002'],
+ [/\b(belts?|pulleys?|chains?|sprockets?)\b/,['Drive belt and chain inspection'],'DIS-002'],
+ [/\b(clearances?|gap measurement|geometry|dimensional inspection)\b/,['Mechanical clearance measurement'],'DIS-002'],
+ [/\b(motor inspection|motor bearings?|electric motor|motor terminals?)\b/,['Electrical motor inspection'],'DIS-003'],
+ [/\b(insulation resistance|megger|insulation testing)\b/,['Electrical insulation testing'],'DIS-003'],
+ [/\b(electrical connections?|electrical terminals?|terminal blocks?)\b/,['Electrical connection inspection'],'DIS-003'],
+ [/\b(filling valves?)\b/,['Filling valve maintenance'],'DIS-044'],
+ [/\b(cip circuit|cip manifold|cip valves?)\b/,['CIP circuit inspection'],'DIS-043'],
  [/\b(shaft alignment|coupling alignment|shaft geometry)\b/,['Shaft alignment'],'DIS-002'],
  [/\b(gearbox|gear drive|gears)\b/,['Gearboxes'],'DIS-002'],
  [/\b(pump|impeller|pumping)\b/,['Pumps'],'DIS-002'],
@@ -183,20 +191,20 @@ function exactTopicSkills(topics:string[],text:string){
  const check=/\b(inspect|check|verify|diagnos\w*|test|monitor|measure|assess|review)\b/.test(text);
  const action=/\b(replace|change|install|repair|adjust|tighten|clean|service|calibrat\w*|lubricat\w*|operate|execute|remove|fit)\b/.test(text);
  return unique(topics.flatMap(topic=>{
-  const items=topicIndex.get(norm(topic))||[],expanded=items.filter(s=>str(s.code).startsWith('HR_NSK_'));
+  const items=topicIndex.get(norm(topic))||[],expanded=items.filter(s=>/^HR_(NSK|MSK)_/.test(str(s.code)));
   if(expanded.length)return expanded.filter(s=>check===action||(check?label(s).includes('evaluation and diagnosis'):label(s).includes('application and improvement'))).map(s=>str(s.code));
   return items.map(s=>str(s.code));
  }));
 }
 export function relevantTaskSkills(task:Obj,activity:Obj={},assembly:Obj={}){
- const own=ownText(task),context=norm([label(activity),label(assembly),str(assembly.description)].join(' '));
+ const own=ownText(task),context=norm([ownText(activity),label(assembly),str(assembly.description)].join(' '));
  const direct=skillTopics.filter(([rx])=>rx.test(own));
  const scoped=direct.length?direct:skillTopics.filter(([rx])=>rx.test(context));
  return unique([...codes(task.requiredSkills),...codes(task.skillCodes),...codes(task.skills),...exactTopicSkills(scoped.flatMap(([,topics])=>topics),own)]);
 }
-const ownText=(a:Obj)=>norm([label(a),str(a.instructions),str(a.description),str(a.method)].join(' '));
+const ownText=(a:Obj)=>norm([label(a),str(a.instructions),str(a.description),str(a.method),str(a.expectedEndState),str(a.taskDescription),str(a.action),str(a.procedure)].join(' '));
 export function taskDisciplines(task:Obj,activity:Obj={},assembly:Obj={}):DisciplineRequirement[]{
- const own=ownText(task),context=norm([label(activity),label(assembly),str(assembly.description)].join(' '));
+ const own=ownText(task),context=norm([ownText(activity),label(assembly),str(assembly.description)].join(' '));
  const exact=normalizeDisciplineRequirements([...(Array.isArray(task.disciplineRequirements)?task.disciplineRequirements:[]),...codes(task.disciplineCodes),str(task.primaryDisciplineCode)||str(task.disciplineCode)]);
  const direct=unique([...skillTopics.filter(([rx])=>rx.test(own)).map(([, ,code])=>code),...technicalRules.filter(([rx])=>rx.test(own)).map(([,code])=>code),...rules.filter(r=>r.pattern.test(own)).map(r=>r.discipline)]);
  const related=unique([...skillTopics.filter(([rx])=>rx.test(context)).map(([, ,code])=>code),...technicalRules.filter(([rx])=>rx.test(context)).map(([,code])=>code),...rules.filter(r=>r.pattern.test(context)).map(r=>r.discipline)]);
@@ -371,16 +379,23 @@ export function statutoryActivitiesForAssembly(assembly:Obj):Obj[]{
 export function riskBandCode(value:string){
  const n=norm(value);return /critical|extreme|very high|intolerable/.test(n)?'RIS-001':/\bhigh\b/.test(n)?'RIS-002':/medium|moderate/.test(n)?'RIS-003':/\blow\b/.test(n)?'RIS-004':/negligible|very low/.test(n)?'RIS-005':'';
 }
+const liveSkillIndexes=new WeakMap<Obj[],{byCode:Map<string,Obj>;byLabel:Map<string,Obj[]>;byTopic:Map<string,Obj[]>}>();
+const sourceSkillByCode=new Map(skillMaster.map(s=>[str(s.code),s]));
+function liveSkillIndex(live:Obj[]){
+ let index=liveSkillIndexes.get(live);if(index)return index;
+ const byCode=new Map<string,Obj>(),byLabel=new Map<string,Obj[]>(),byTopic=new Map<string,Obj[]>();
+ for(const s of live){if(s.active===false||s.selectable===false)continue;byCode.set(str(s.code),s);
+  for(const [map,key] of [[byLabel,norm(label(s))],[byTopic,norm(label(s).split(' — ')[0])]] as const){const list=map.get(key)||[];list.push(s);map.set(key,list);}
+ }
+ index={byCode,byLabel,byTopic};liveSkillIndexes.set(live,index);return index;
+}
 export function reconcileLiveSkills(requested:string[],live:Obj[]){
- const active=live.filter(s=>s.active!==false&&s.selectable!==false);
- const out:string[]=[],unmapped:string[]=[];
+ const index=liveSkillIndex(live),out:string[]=[],unmapped:string[]=[];
  for(const key of unique(requested)){
-  const direct=active.find(s=>str(s.code)===key);
-  if(direct){out.push(key);continue;}
-  const legacy=skillMaster.find(s=>str(s.code)===key);
-  const mapped=resolveMasterCodes([legacy?label(legacy):key],active);
-  if(mapped.codes.length===1){out.push(mapped.codes[0]);continue;}
-  const topic=norm(legacy?label(legacy):key),staged=active.filter(s=>norm(label(s).split(' — ')[0])===topic);
+  if(index.byCode.has(key)){out.push(key);continue;}
+  const legacy=sourceSkillByCode.get(key),topic=norm(legacy?label(legacy):key),exact=index.byLabel.get(topic)||[];
+  if(exact.length===1){out.push(str(exact[0].code));continue;}
+  const staged=index.byTopic.get(topic)||[];
   if(staged.length&&new Set(staged.map(s=>str(s.category)+'|'+str(s.subcategory))).size===1)out.push(...staged.map(s=>str(s.code)));else unmapped.push(key);
  }
  return {codes:unique(out),unmapped};
