@@ -35,6 +35,8 @@ export default function SkillsBrowser({ items, canWrite, canReplace = false, onD
     const [openCode, setOpenCode] = useState('');
     const [error, setError] = useState('');
     const [replacing, setReplacing] = useState(false);
+    const [query,setQuery]=useState('');
+    const [statusFilter,setStatusFilter]=useState('all');
     const confirm = useConfirm();
 
     const saved = (s: Skill) => s.active !== false;
@@ -64,6 +66,7 @@ export default function SkillsBrowser({ items, canWrite, canReplace = false, onD
     const disabling = changeList.length - enabling;
     const tooMany = changeList.length > MAX_CHANGES;
     const enabledCount = items.filter(isActive).length;
+    const visibleRows=items.filter(s=>(statusFilter==='all'||isActive(s)===(statusFilter==='enabled'))&&[s.code,s.label,catOf(s),subOf(s),s.description].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
     const opened = openCode ? byCode.get(openCode) ?? null : null;
 
     const subsOf = (c: string) => tree.get(c) ?? new Map<string, Skill[]>();
@@ -125,12 +128,14 @@ export default function SkillsBrowser({ items, canWrite, canReplace = false, onD
             },
         );
 
+    const synchronize = () => confirm.ask({title:'Synchronize GitHub metadata?',message:'Merge the current deployed GitHub master into the database. Existing skill codes, disabled choices and custom records are retained. This also checks the controlled Asset, Safety and Maintenance masters.',confirmLabel:'Synchronize'},async()=>{setReplacing(true);setError('');try{await callBackend('/api/admin/modules/metadata/safety-sync',{apply:true});onDone();}catch(e){setError(messageOf(e,'Synchronization failed.'));throw e;}finally{setReplacing(false);}});
+
     const freshStart = async () => {
         if (Object.keys(changes).length) {
             setError('Save or undo pending skill status changes before replacing the catalogue.');
             return;
         }
-        const acknowledgement = (await appPrompt(`Replace all ${items.length} existing HRM skills with the new 2,600-skill universal master?\n\n` +
+        const acknowledgement = (await appPrompt(`Replace all ${items.length} existing HRM skills with the current GitHub universal master?\n\n` +
             'MEMS will back up the old catalogue first. Existing role references keep their legacy codes but should be reviewed.\n\n' +
             'Type REPLACE SKILLS MASTER to confirm:'));
         if (acknowledgement !== 'REPLACE SKILLS MASTER') return;
@@ -194,10 +199,11 @@ export default function SkillsBrowser({ items, canWrite, canReplace = false, onD
         <Screen
             title='Skills master'
             eyebrow='HRM.skillsMaster'
-            subtitle={`${items.length} skills · ${enabledCount} enabled`}
+            subtitle={`${items.length} skills · ${tree.size} categories · ${[...tree.values()].reduce((n,s)=>n+s.size,0)} subcategories · ${enabledCount} enabled`}
             onBack={back}
             actions={
                 <div className='flex flex-wrap items-center gap-2'>
+                    {canWrite && <Button variant='secondary' busy={replacing} disabled={!!changeList.length} onClick={synchronize}><DatabaseZap className='h-4 w-4'/>Sync GitHub</Button>}
                     {canReplace && <Button variant='secondary' busy={replacing} onClick={freshStart}>
                         <DatabaseZap className='h-4 w-4' /> Replace catalogue
                     </Button>}
@@ -218,6 +224,7 @@ export default function SkillsBrowser({ items, canWrite, canReplace = false, onD
                             { value: 'all', label: 'All skills', count: items.length },
                         ]}
                     />
+                    {view === 'all' && <div className='flex flex-wrap gap-2'><input aria-label='Search skills' placeholder='Search code, skill or category' className='min-w-0 flex-1 rounded-lg border border-line bg-panel p-2 text-sm' value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label='Filter skill status' className='rounded-lg border border-line bg-panel p-2 text-sm' value={statusFilter} onChange={e=>setStatusFilter(e.target.value)}><option value='all'>All statuses</option><option value='enabled'>Enabled</option><option value='disabled'>Disabled</option></select></div>}
                     {view === 'browse' && <Breadcrumb label='Skill breadcrumb' trail={trail} />}
                 </div>
             }
@@ -239,7 +246,7 @@ export default function SkillsBrowser({ items, canWrite, canReplace = false, onD
             {items.length === 0 ? (
                 <Empty>No skills in this list. Load the HRM Skills Master defaults first.</Empty>
             ) : view === 'all' ? (
-                table(items, 'All skills')
+                table(visibleRows, `All skills (${visibleRows.length})`)
             ) : !category ? (
                 <GroupList
                     groups={[...tree.keys()].sort().map((c) => {

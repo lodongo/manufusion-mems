@@ -160,3 +160,12 @@ test('component-specific maintenance recommendations resolve into the GitHub HR 
  }
  assert.equal(new Set(live.map(s=>s.code)).size,live.length);
 });
+
+test('specific packaging and utility tasks inherit matching new database skill codes',async()=>{
+ const {HR_SKILL_EXPANDED}=await import('./hrSkillsExpanded');
+ const live=HR_SKILL_EXPANDED as unknown as Obj[];
+ for(const [name,code] of [['Inspect steam trap','HR_MSK_106_001'],['Inspect filler carousel','HR_MSK_107_001'],['Inspect bearing clearance','HR_MSK_101_001'],['Verify hazardous energy','HR_MSK_110_001']]){
+  const refs=reconcileLiveSkills(relevantTaskSkills({name}),live).codes;
+  assert.ok(refs.includes(code),name);
+ }
+});
