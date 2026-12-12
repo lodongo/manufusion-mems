@@ -398,6 +398,8 @@ export const preventiveMaintenanceRoutes={
  if(frequencyUnit==='operating_hour'&&(!meter||typeof meter.data.total!=='number'))throw new HttpError(409,'Record the equipment operating-hour meter first.');
  await pmAuthorize(ctx,'schedule',loc.path,true);
  const data:Obj={maintenanceTypeCode,riskLevelCode,activityCategory:as.find(x=>x.code===activity)?.category||'',...(meter?{meterBaseline:Number(meter.data.total)}:{}),...(tolerance?{earlyDays,lateDays}:{}),pmActivityMode,anchorMode,triggerMode,triggerRules:triggerRules.map(r=>({...r})),nodeId:loc.n.id,path:loc.path,siteId:loc.siteId,equipmentId:loc.equipmentId,equipmentNumber:loc.equipmentNumber,discipline,activity,taskCode:code,releaseId,taskVersion:Number(task.version),taskName:str(task.name),skillCodes:Array.isArray(task.skillCodes)?task.skillCodes.map(str):[],durationMinutes,frequencyUnit,frequency,anchor,machineState,endState,shiftStarts,allowSharedExecution:b.allowSharedExecution===true,status:'draft',createdBy:old?str(old.data.createdBy):ctx.uid,createdAt:old&&!changedScope?str(old.data.createdAt):nowIso(),...(old?{originalCreatedAt:str(old.data.originalCreatedAt)||str(old.data.createdAt)}:{}),version:(Number(old?.data.version)||0)+1,updatedBy:ctx.uid,updatedAt:nowIso()};
+ if(old&&isObj(old.data.assetActivityReference))data.assetActivityReference=old.data.assetActivityReference;
+ if(old?.data.catalogueBacked===true)data.catalogueBacked=true;
  if(revisionFrom&&old){data.effectiveFrom=revisionFrom;data.revisionReason=revisionReason;data.priorDefinitions=appendDefinitionHistory(old.data);}
  // A fixed-calendar duplicate would create a second independent occurrence stream.
  // Keep this check inside the lifecycle lock and after target-scope authorization.
