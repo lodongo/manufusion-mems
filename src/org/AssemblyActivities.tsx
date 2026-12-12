@@ -801,7 +801,7 @@ function ActivityEditor({
 
 export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId: string; onBack: () => void }) {
     const { data, setData, error, loading, reload } = useLoad(() => callBackend<Data>('/api/org/assembly/activities/read', { assemblyId }), [assemblyId]);
-    const [siteActivity,setSiteActivity]=useState<CandidateActivity|null>(null);
+    const [siteActivity,setSiteActivity]=useState<{id:string;activityCode:string;localActivity?:boolean;local?:Activity}|null>(null);
     const [editing, setEditing] = useState<{ item: Activity; isNew: boolean } | null>(null);
     const [saving, setSaving] = useState(false);
     const [saveError, setSaveError] = useState('');
@@ -863,7 +863,7 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
         );
     };
 
-    if(siteActivity)return <Screen title='Assembly activity' onBack={()=>setSiteActivity(null)}><SiteActivityEditor key={siteActivity.id} load={()=>callBackend<SiteActivity>('/api/org/assembly/activities/read',{assemblyId,siteEdit:true,candidateActivityCode:siteActivity.activityCode})} save={v=>callBackend('/api/org/assembly/activities/save',{...v,assemblyId,siteEdit:true,candidateActivityCode:siteActivity.activityCode})} onBack={()=>{setSiteActivity(null);reload();}}/></Screen>;
+    if(siteActivity)return <Screen title='Assembly activity' onBack={()=>setSiteActivity(null)}><SiteActivityEditor key={siteActivity.id} load={()=>callBackend<SiteActivity>('/api/org/assembly/activities/read',{assemblyId,siteEdit:true,candidateActivityCode:siteActivity.activityCode,localActivity:siteActivity.localActivity===true})} save={v=>callBackend('/api/org/assembly/activities/save',{...v,assemblyId,siteEdit:true,candidateActivityCode:siteActivity.activityCode,localActivity:siteActivity.localActivity===true})} onBack={()=>{setSiteActivity(null);reload();}}/>{siteActivity.local&&<Button variant='secondary' onClick={()=>{const activity=siteActivity.local;setSiteActivity(null);if(activity)open(activity,false);}}>Activity configuration</Button>}</Screen>;
     if (data && editing) {
         return (
             <>
@@ -934,7 +934,7 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
                         columns={columns}
                         rows={rows}
                         rowKey={(a) => a.id}
-                        onRowClick={(a) => a.candidate?setSiteActivity(a.candidate):a.local&&open(a.local,false)}
+                        onRowClick={(a) => a.candidate?setSiteActivity(a.candidate):a.local&&setSiteActivity({id:a.id,activityCode:a.id,localActivity:true,local:a.local})}
                         fileName='assembly-activities'
                         height='h-[calc(100dvh-17rem)]'
                         empty='No activities configured yet. Tap Add to create the first one.'
