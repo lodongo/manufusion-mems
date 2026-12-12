@@ -1,6 +1,7 @@
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {normalizeDisciplineRequirements,primaryDiscipline} from '../src/shared/disciplineRequirements';
 import {assetEnergyDefaults,enrichAssetActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,ASSET_PM_SCHEMA_VERSION} from './assetPmMasterDefaults';
+import {TASK_QUESTIONS,taskDecisionPath} from './safTaskDecision';
 import {V4_CANDIDATE_ACTIVITIES,V4_CANDIDATE_COUNTS} from './assetCatalogueV4Candidates';
 import {createHash} from 'node:crypto';
 import {getDoc,listDocs,writeDoc,commitChecked,nowIso,HttpError,isObj,str,type Obj} from './core';
@@ -179,7 +180,8 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
   const p=await getDoc(POINTER);if(str(p?.data.activeVid)!==VID)throw new HttpError(404,'V3 is not active.');
   const {v,m}=await storedManifest();return {manifestJson:str(v.data.manifestJson),parts:m.parts};
  })],
- 'POST /api/admin/assets/catalog/v3/pm-alignment-status':[staff('admin.assets.catalog.v3.read_part','read',async()=>{
+ 'POST /api/admin/assets/catalog/v3/pm-alignment-status':[staff('admin.assets.catalog.v3.read_part','read',async ctx=>{
+  if(ctx.body.gapPart!==undefined)return pmAlignmentGapPart(Number(ctx.body.gapPart));
   return pmAlignmentStatus();
  })],
  'POST /api/admin/assets/catalog/v3/pm-alignment-sync':[staff('admin.assets.catalog.v3.begin','write',async ctx=>{
@@ -240,9 +242,10 @@ function alignActivityReferences(a:Obj,live:LiveReferences):Obj{
  const disciplineRequirements=validatedDisciplines(a.disciplineRequirements,'activity disciplines');
  const taskRows=(Array.isArray(a.tasks)?a.tasks.filter(isObj):[]).map(t=>{
   const mapped=resolvedSkills(strings(t.requiredSkills),live.skills);
+  const technical=resolvedSkills(strings(t.technicalSkillCodes),live.skills),method=resolvedSkills(strings(t.methodSkillCodes),live.skills),specific=resolvedSkills(strings(t.specificMethodSkillCodes),live.skills);
   const unresolvedEnergy=strings(t.energySourceCodes).filter(code=>!has(energy,code));
   if(!mapped.codes.length||mapped.unmapped.length||unresolvedEnergy.length)issues.push('task '+(str(t.code)||str(t.name))+': unresolved references');
-  const taskRequirements=validatedDisciplines(t.disciplineRequirements,'task '+(str(t.code)||str(t.name))+' disciplines');return {...t,disciplineRequirements:taskRequirements,primaryDisciplineCode:primaryDiscipline(taskRequirements,str(t.primaryDisciplineCode)),requiredSkills:mapped.codes,unmappedSkillReferences:[...new Set([...strings(t.unmappedSkillReferences),...mapped.unmapped])],unmappedEnergyReferences:unresolvedEnergy};
+  const taskRequirements=validatedDisciplines(t.disciplineRequirements,'task '+(str(t.code)||str(t.name))+' disciplines');return {...t,disciplineRequirements:taskRequirements,primaryDisciplineCode:primaryDiscipline(taskRequirements,str(t.primaryDisciplineCode)),requiredSkills:mapped.codes,technicalSkillCodes:technical.codes,methodSkillCodes:method.codes,specificMethodSkillCodes:specific.codes,unmappedSkillReferences:[...new Set([...strings(t.unmappedSkillReferences),...mapped.unmapped])],unmappedEnergyReferences:unresolvedEnergy};
  });
  if(!skills.codes.length||skills.unmapped.length)issues.push('skills: missing or unresolved');
  verify('risk level',live.riskLevels,str(a.riskLevelCode));
@@ -339,6 +342,51 @@ function verifiedProjection(data:Obj|undefined){
  if(data.encoding!=='gzip-base64')return !data.contentSha256||data.contentSha256===data.sha256;
  try{return hash(gunzipSync(Buffer.from(str(data.json),'base64'),{maxOutputLength:16000000}).toString('utf8'))===data.contentSha256;}catch{return false;}
 }
+// Acceptance is distinct from a successful transport/database write. Recompute the
+// reachable path and check each question; AC20 routing-only is never counted.
+export function taskProposalComplete(t:Obj){
+ const tree=isObj(t.decisionTree)?t.decisionTree:{},d=isObj(tree.draftReview)?tree.draftReview:{};
+ const answer=isObj(d.proposedAnswers)?d.proposedAnswers:{};
+ const path=taskDecisionPath(answer as Record<string,string>);
+ const qs=Array.isArray(d.questions)?d.questions.filter(isObj):[];
+ const reached=new Set(path.path.map(([key])=>key));
+ return !!path.decision.code&&path.decision.code===d.proposedClassCode&&path.next===null&&qs.length===TASK_QUESTIONS.length&&TASK_QUESTIONS.every(([key])=>{
+  const q=qs.find(x=>x.key===key);
+  return !!q&&(reached.has(key)?q.proposedAnswer===path.answers[key]&&['yes','no'].includes(str(q.proposedAnswer))&&!!str(q.basis):q.status==='not_applicable_to_branch'&&q.proposedAnswer===null);
+ });
+}
+export function taskRelevantSkillComplete(t:Obj){
+ const technical=Array.isArray(t.technicalSkillCodes)?t.technicalSkillCodes.filter(x=>typeof x==='string'&&x.length):[];
+ const method=Array.isArray(t.specificMethodSkillCodes)?t.specificMethodSkillCodes.filter(x=>typeof x==='string'&&x.length):[];
+ const skills=Array.isArray(t.requiredSkills)?t.requiredSkills:[];
+ const tree=isObj(t.decisionTree)?t.decisionTree:{},d=isObj(tree.draftReview)?tree.draftReview:{};
+ // Physical/energy-related work must carry technical competency, not just documentation or generic safety skills.
+ return skills.length>0&&(technical.length>0||(['non_contact','normal_interface'].includes(str(d.method))&&method.length>0));
+}
+export function catalogueAcceptance(totals:Record<string,number>,transportVerified:boolean){
+ const tasks=totals.tasksReviewed||0,activities=totals.activitiesReviewed||0;
+ const pathComplete=totals.tasksWithCompleteProposedPath||0,skills=totals.tasksWithRelevantSkills||0,activitySkills=totals.activitiesWithRelevantSkills||0;
+ return {accepted:transportVerified&&tasks>0&&activities===COUNTS.maintenanceActivities&&pathComplete===tasks&&skills===tasks&&activitySkills===activities,tasks,activities,pathComplete,skills,activitySkills,missingPaths:Math.max(0,tasks-pathComplete),missingTaskSkills:Math.max(0,tasks-skills),missingActivitySkills:Math.max(0,activities-activitySkills),executionAuthorized:false};
+}
+async function pmAlignmentGapPart(index:number){
+ const {m}=await storedManifest(),p=m.parts.find(x=>x.section==='maintenanceActivities'&&x.index===index);
+ if(!p||!Number.isSafeInteger(index))throw new HttpError(400,'Choose a valid maintenance activity part.');
+ const source=await getDoc(BASE+'/parts/'+partId(p)),rows=verifyV3Part(p,str(source?.data.json));
+ const ctx=await pmAlignmentContext();
+ const items=rows.flatMap(row=>{
+  const a=alignActivityReferences(enrichAssetActivity(row,ctx.types.get(str(row.assemblyTypeCode))||{},ctx.risks),ctx.live);
+  const tasks=Array.isArray(a.tasks)?a.tasks.filter(isObj):[];
+  const gaps=tasks.flatMap((t,i)=>{
+   const pathComplete=taskProposalComplete(t),skillComplete=taskRelevantSkillComplete(t);
+   if(pathComplete&&skillComplete)return [];
+   const tree=isObj(t.decisionTree)?t.decisionTree:{},draft=isObj(tree.draftReview)?tree.draftReview:{};
+   return [{index:i,code:str(t.code)||str(t.id),name:str(t.name)||str(t.action)||str(t.label)||str(t.taskName)||str(t.title),instructions:str(t.instructions)||str(t.description)||str(t.method)||str(t.action)||str(t.taskDescription),method:str(draft.method),pathComplete,skillComplete,proposedClassCode:str(draft.proposedClassCode),skillCodes:t.requiredSkills||[],technicalSkillCodes:t.technicalSkillCodes||[],questions:draft.questions||[],riskProfileRefs:t.riskProfileRefs||[]}];
+  });
+  const skillComplete=Array.isArray(a.requiredSkills)&&a.requiredSkills.length>0&&tasks.length>0&&tasks.every(taskRelevantSkillComplete);
+  return gaps.length||!skillComplete?[{code:str(a.code),name:str(a.name)||str(a.label)||str(a.activityName),assemblyTypeCode:str(a.assemblyTypeCode),skillComplete,gaps}]:[];
+ });
+ return {index,items,executionAuthorized:false};
+}
 async function materializePmAlignmentPart(p:Part){
  const path=pmAlignmentPath()+'/parts/'+partId(p),old=await getDoc(path);
  if(old?.data.schemaVersion===ASSET_PM_SCHEMA_VERSION&&old.data.sourceSha256===p.sha256&&verifiedProjection(old.data))return {section:p.section,index:p.index,stats:old.data.stats,reused:true};
@@ -367,8 +415,8 @@ async function materializePmAlignmentPart(p:Part){
   add('activitiesReviewed');if(Array.isArray(a.metadataIssues)&&a.metadataIssues.length)add('activitiesWithReferenceIssues');if(preventive)add('pmActivitiesReviewed');if(!str(a.primaryDisciplineCode))add('missingDiscipline');if(!Array.isArray(a.requiredSkills)||!a.requiredSkills.length)add('missingSkills');
   if(preventive){if(!isObj(a.frequency))add('frequencyNeedsConfirmation');if(isObj(a.frequency)&&Number(a.frequency.cycleLength)>0&&str(a.frequency.unit))add('pmWithRecurrenceProposal');if(isObj(a.frequency)&&a.frequency.planningOnly===true)add('pmPlanningCadenceOnly');if(isObj(a.frequencyReview))add('pmStatutoryFollowUpCadence');if(isObj(a.frequency)||isObj(a.frequencyReview))add('pmWithFrequencyOrFollowUp');}if(!str(a.machineState))add('machineStateNeedsConfirmation');if(!str(a.pmActivityMode))add('activityModeNeedsConfirmation');if(a.riskLevelCode==='RIS-006')add('riskNeedsConfirmation');
   if(!str(tree.recommendedClassCode))add('activityDecisionNeedsConfirmation');if(isObj(tree.draftReview)&&str(tree.draftReview.proposedClassCode))add('activitiesWithProposedDecision');
-  add('tasksReviewed',tasks.length);add('tasksWithResolvedSkills',tasks.filter(t=>Array.isArray(t.requiredSkills)&&t.requiredSkills.length>0).length);add('tasksWithProposedDecision',tasks.filter(t=>isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)&&!!str(t.decisionTree.draftReview.proposedClassCode)).length);add('tasksDecisionNeedsConfirmation',tasks.filter(t=>!isObj(t.decisionTree)||!str(t.decisionTree.recommendedClassCode)).length);add('tasksWithCatalogueDisposition',tasks.filter(t=>isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)&&!!str(t.decisionTree.draftReview.routingClassCode)).length);add('tasksWithIncompleteSafPath',tasks.filter(t=>!isObj(t.decisionTree)||!isObj(t.decisionTree.draftReview)||!str(t.decisionTree.draftReview.proposedClassCode)).length);
-  return [{code:a.code,assemblyTypeCode:a.assemblyTypeCode,maintenanceCategoryCode:a.maintenanceCategoryCode,maintenanceSubcategoryCode:a.maintenanceSubcategoryCode,expectedEndState:a.expectedEndState||'',estimatedDurationMinutes:a.estimatedDurationMinutes||0,primaryDisciplineCode:a.primaryDisciplineCode,disciplineRequirements:a.disciplineRequirements||[],requiredSkills:a.requiredSkills,unmappedSkillReferences:a.unmappedSkillReferences||[],metadataIssues:a.metadataIssues||[],frequency:a.frequency,frequencyReview:a.frequencyReview,machineState:a.machineState,activityModeCode:a.activityModeCode,pmActivityMode:a.pmActivityMode,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,energySourceCodes:a.energySourceCodes,decisionAnswers:tree.answers||{},decisionDraft:isObj(tree.draftReview)?tree.draftReview.proposedAnswers||{}:{},decisionClassCode:str(tree.recommendedClassCode),proposedClassCode:isObj(tree.draftReview)?str(tree.draftReview.proposedClassCode):'',decisionConclusion:isObj(tree.draftReview)?str(tree.draftReview.proposedConclusion):'',routingClassCode:isObj(tree.draftReview)?str(tree.draftReview.routingClassCode):'',taskDecisions:tasks.map(t=>({code:str(t.code)||str(t.id),disciplineRequirements:t.disciplineRequirements||[],requiredSkills:t.requiredSkills||[],energySourceCodes:t.energySourceCodes||[],answers:isObj(t.decisionTree)?t.decisionTree.answers||{}:{},decisionDraft:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)?t.decisionTree.draftReview.proposedAnswers||{}:{},proposedClassCode:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)?str(t.decisionTree.draftReview.proposedClassCode):'',routingClassCode:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)?str(t.decisionTree.draftReview.routingClassCode):'',additionalClassCodes:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)&&Array.isArray(t.decisionTree.draftReview.additionalClassCodes)?t.decisionTree.draftReview.additionalClassCodes:[],questionStates:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)&&Array.isArray(t.decisionTree.draftReview.questions)?Object.fromEntries(t.decisionTree.draftReview.questions.filter(isObj).map(q=>[str(q.key),q.status==='not_applicable_to_branch'?'na':q.proposedAnswer??null])):{},suggestedAnswers:isObj(t.decisionTree)&&isObj(t.decisionTree.suggestions)?Object.fromEntries(Object.entries(t.decisionTree.suggestions).map(([k,v])=>[k,isObj(v)?str(v.answer):''])):{}})),executionAuthorized:false}];
+  add('activitiesWithResolvedSkills',Array.isArray(a.requiredSkills)&&a.requiredSkills.length>0?1:0);add('tasksWithTechnicalSkills',tasks.filter(t=>Array.isArray(t.technicalSkillCodes)&&t.technicalSkillCodes.length>0).length);add('tasksWithMethodSkills',tasks.filter(t=>Array.isArray(t.methodSkillCodes)&&t.methodSkillCodes.length>0).length);add('tasksWithMethodOnlySkills',tasks.filter(t=>Array.isArray(t.methodSkillCodes)&&t.methodSkillCodes.length>0&&(!Array.isArray(t.technicalSkillCodes)||!t.technicalSkillCodes.length)).length);add('tasksWithCompleteProposedPath',tasks.filter(taskProposalComplete).length);add('tasksWithRelevantSkills',tasks.filter(taskRelevantSkillComplete).length);add('activitiesWithRelevantSkills',Array.isArray(a.requiredSkills)&&a.requiredSkills.length>0&&tasks.length>0&&tasks.every(taskRelevantSkillComplete)?1:0);add('tasksReviewed',tasks.length);add('tasksWithResolvedSkills',tasks.filter(t=>Array.isArray(t.requiredSkills)&&t.requiredSkills.length>0).length);add('tasksWithProposedDecision',tasks.filter(t=>isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)&&!!str(t.decisionTree.draftReview.proposedClassCode)).length);add('tasksDecisionNeedsConfirmation',tasks.filter(t=>!isObj(t.decisionTree)||!str(t.decisionTree.recommendedClassCode)).length);add('tasksWithCatalogueDisposition',tasks.filter(t=>isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)&&!!str(t.decisionTree.draftReview.routingClassCode)).length);add('tasksWithIncompleteSafPath',tasks.filter(t=>!isObj(t.decisionTree)||!isObj(t.decisionTree.draftReview)||!str(t.decisionTree.draftReview.proposedClassCode)).length);
+  return [{code:a.code,assemblyTypeCode:a.assemblyTypeCode,maintenanceCategoryCode:a.maintenanceCategoryCode,maintenanceSubcategoryCode:a.maintenanceSubcategoryCode,expectedEndState:a.expectedEndState||'',estimatedDurationMinutes:a.estimatedDurationMinutes||0,primaryDisciplineCode:a.primaryDisciplineCode,disciplineRequirements:a.disciplineRequirements||[],requiredSkills:a.requiredSkills,unmappedSkillReferences:a.unmappedSkillReferences||[],metadataIssues:a.metadataIssues||[],frequency:a.frequency,frequencyReview:a.frequencyReview,machineState:a.machineState,activityModeCode:a.activityModeCode,pmActivityMode:a.pmActivityMode,riskLevelCode:a.riskLevelCode,riskLevelBasis:a.riskLevelBasis,energySourceCodes:a.energySourceCodes,decisionAnswers:tree.answers||{},decisionDraft:isObj(tree.draftReview)?tree.draftReview.proposedAnswers||{}:{},decisionClassCode:str(tree.recommendedClassCode),proposedClassCode:isObj(tree.draftReview)?str(tree.draftReview.proposedClassCode):'',decisionConclusion:isObj(tree.draftReview)?str(tree.draftReview.proposedConclusion):'',routingClassCode:isObj(tree.draftReview)?str(tree.draftReview.routingClassCode):'',taskDecisions:tasks.map(t=>({code:str(t.code)||str(t.id),disciplineRequirements:t.disciplineRequirements||[],requiredSkills:t.requiredSkills||[],technicalSkillCodes:t.technicalSkillCodes||[],methodSkillCodes:t.methodSkillCodes||[],specificMethodSkillCodes:t.specificMethodSkillCodes||[],energySourceCodes:t.energySourceCodes||[],answers:isObj(t.decisionTree)?t.decisionTree.answers||{}:{},decisionDraft:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)?t.decisionTree.draftReview.proposedAnswers||{}:{},proposedClassCode:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)?str(t.decisionTree.draftReview.proposedClassCode):'',routingClassCode:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)?str(t.decisionTree.draftReview.routingClassCode):'',additionalClassCodes:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)&&Array.isArray(t.decisionTree.draftReview.additionalClassCodes)?t.decisionTree.draftReview.additionalClassCodes:[],method:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)?str(t.decisionTree.draftReview.method):'',questionStates:isObj(t.decisionTree)&&isObj(t.decisionTree.draftReview)&&Array.isArray(t.decisionTree.draftReview.questions)?Object.fromEntries(t.decisionTree.draftReview.questions.filter(isObj).map(q=>[str(q.key),q.status==='not_applicable_to_branch'?'na':q.proposedAnswer??null])):{},suggestedAnswers:isObj(t.decisionTree)&&isObj(t.decisionTree.suggestions)?Object.fromEntries(Object.entries(t.decisionTree.suggestions).map(([k,v])=>[k,isObj(v)?str(v.answer):''])):{}})),executionAuthorized:false}];
  });
  const rawJson=canonical(projection),compressed=Buffer.byteLength(rawJson,'utf8')>650000;
  const json=compressed?gzipSync(rawJson).toString('base64'):rawJson;
@@ -391,8 +439,8 @@ async function pmAlignmentStatus(){
  }
  const totals:Record<string,number>={};for(const p of parts)if(p.verified&&isObj(p.stats))for(const [key,value] of Object.entries(p.stats))totals[key]=(totals[key]||0)+Number(value||0);
  const verifiedParts=parts.filter(p=>p.verified).length;
- const complete=verifiedParts===parts.length&&parts.length>0&&totals.assetClassesReviewed===COUNTS.assetClasses&&totals.assemblyTypesReviewed===COUNTS.assemblyTypes&&totals.assetAssemblyMappingsReviewed===COUNTS.assetClassAssemblies&&totals.activitiesReviewed===COUNTS.maintenanceActivities&&totals.riskProfilesReviewed===COUNTS.riskScenarioProfiles&&totals.tasksReviewed>0&&totals.tasksWithCatalogueDisposition===totals.tasksReviewed&&totals.pmWithFrequencyOrFollowUp===totals.pmActivitiesReviewed;
- return {schemaVersion:ASSET_PM_SCHEMA_VERSION,alignmentRevision:alignmentRevision(),baseVersion:V3_VERSION,baseManifestSha256:V3_MANIFEST_SHA,parts,verifiedParts,totalParts:parts.length,totals,complete,executionAuthorized:false};
+ const complete=verifiedParts===parts.length&&parts.length>0&&totals.assetClassesReviewed===COUNTS.assetClasses&&totals.assemblyTypesReviewed===COUNTS.assemblyTypes&&totals.assetAssemblyMappingsReviewed===COUNTS.assetClassAssemblies&&totals.activitiesReviewed===COUNTS.maintenanceActivities&&totals.riskProfilesReviewed===COUNTS.riskScenarioProfiles&&totals.tasksReviewed>0&&totals.tasksWithCatalogueDisposition===totals.tasksReviewed&&totals.pmWithFrequencyOrFollowUp===totals.pmActivitiesReviewed&&totals.tasksWithResolvedSkills===totals.tasksReviewed&&totals.activitiesWithResolvedSkills===totals.activitiesReviewed;
+ return {schemaVersion:ASSET_PM_SCHEMA_VERSION,alignmentRevision:alignmentRevision(),baseVersion:V3_VERSION,baseManifestSha256:V3_MANIFEST_SHA,parts,verifiedParts,totalParts:parts.length,totals,complete,acceptance:catalogueAcceptance(totals,complete),executionAuthorized:false};
 }
 let runningAlignment:Promise<unknown>|undefined;
 export function syncAllAssetMetadata(){
@@ -407,7 +455,7 @@ export function syncAllAssetMetadata(){
    const {m}=await storedManifest(),expected=m.parts.filter(p=>PM_ALIGNMENT_SECTIONS.has(p.section));
    for(let i=0;i<expected.length;i+=4)await Promise.all(expected.slice(i,i+4).map(materializePmAlignmentPart));
    const status=await pmAlignmentStatus(),current=await getDoc(path);
-   if(!await writeDoc(path,{status:status.complete?'verified':'incomplete',alignmentRevision:alignmentRevision(),verified:status.complete,verifiedParts:status.verifiedParts,totalParts:status.totalParts,totals:status.totals,baseManifestSha256:V3_MANIFEST_SHA,updatedAt:nowIso(),executionAuthorized:false},current?{updateTime:current.updateTime}:{exists:false}))throw new HttpError(409,'Asset alignment report changed; retry.');
+   if(!await writeDoc(path,{status:status.complete?'verified':'incomplete',alignmentRevision:alignmentRevision(),verified:status.complete,verifiedParts:status.verifiedParts,totalParts:status.totalParts,totals:status.totals,acceptance:status.acceptance,baseManifestSha256:V3_MANIFEST_SHA,updatedAt:nowIso(),executionAuthorized:false},current?{updateTime:current.updateTime}:{exists:false}))throw new HttpError(409,'Asset alignment report changed; retry.');
    return status;
   }catch(e){
    const current=await getDoc(path);

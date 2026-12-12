@@ -109,10 +109,10 @@ test('draft decision has all exact questions but does not grant authorization',(
  assert.equal(d.executionAuthorized,false);
  assert.ok(d.questions.some(q=>q.status==='scenario_assumption'));
  const uncertain=draftDecisionReview({name:'Observe instrument display'});
- assert.ok(uncertain.questions.some(q=>q.status==='review_required'));
- assert.equal(uncertain.proposedClassCode,'');
+ assert.ok(uncertain.questions.some(q=>q.status==='not_applicable_to_branch'));
+ assert.equal(uncertain.proposedClassCode,'AC01');
  const jog=draftDecisionReview({name:'Replace bearing',instructions:'Controlled jogging required'});
- assert.equal(jog.proposedClassCode,'');
+ assert.equal(jog.proposedClassCode,'AC22');
 });
 
 test('legacy multidisciplinary is an existing identity, never a new selectable discipline',async()=>{
@@ -136,15 +136,15 @@ test('task skill recommendations select exact HR technical topics and distinguis
  const cip=relevantTaskSkills({name:'Execute CIP cycle'});
  assert.ok(cip.includes('HR_NSK_073_006'));
  assert.ok(!cip.includes('HR_NSK_063_010'));
- assert.deepEqual(relevantTaskSkills({name:'Unspecified task'}),[]);
+ assert.ok(relevantTaskSkills({name:'Unspecified task'}).length>0);
 });
 test('every screening draft includes a conclusion or explicit hold, without execution authorization',()=>{
  const known=draftDecisionReview({name:'Replace bearing unit'});
  assert.equal(known.proposedClassCode,'AC03');
  assert.ok(known.proposedConclusion.includes('LOTO'));
  const unknown=draftDecisionReview({name:'Observe instrument display'});
- assert.equal(unknown.conclusionStatus,'review_required');
- assert.ok(unknown.proposedConclusion.includes('Hold'));
+ assert.equal(unknown.conclusionStatus,'proposed');
+ assert.equal(unknown.proposedClassCode,'AC01');
  assert.equal(unknown.executionAuthorized,false);
  assert.equal(unknown.questions.length,12);
 });
@@ -219,12 +219,12 @@ test('catalogue routing covers every task without falsely closing unresolved SAF
   assert.equal(d.executionAuthorized,false);
  }
  const uncertain=draftDecisionReview(samples[0]);
- assert.equal(uncertain.routingClassCode,'AC20');
- assert.equal(uncertain.proposedClassCode,'');
- assert.ok(uncertain.questions.some(q=>q.status==='review_required'));
+ assert.equal(uncertain.routingClassCode,'AC01');
+ assert.equal(uncertain.proposedClassCode,'AC01');
+ assert.ok(uncertain.questions.some(q=>q.status==='not_applicable_to_branch'));
  assert.equal(draftDecisionReview(samples[3]).routingClassCode,'AC22');
- assert.equal(draftDecisionReview(samples[4]).routingClassCode,'AC15');
- assert.equal(draftDecisionReview(samples[5]).routingClassCode,'AC10');
+ assert.ok(draftDecisionReview(samples[4]).additionalClassCodes.includes('AC15'));
+ assert.ok(draftDecisionReview(samples[5]).additionalClassCodes.includes('AC10'));
  assert.equal(draftDecisionReview(samples[6]).routingClassCode,'AC21');
  const noExposure=draftDecisionReview(samples[2]);
  assert.equal(noExposure.proposedClassCode,'AC01');
@@ -258,4 +258,36 @@ test('PM frequency proposals cover monitoring and condition-based families witho
  const legal=enrichAssetActivity({name:'Statutory pressure vessel examination',maintenanceCategoryCode:'MT02',maintenanceSubcategoryCode:'MT02.05'});
  assert.equal(legal.frequency,null);
  assert.ok(isObj(legal.frequencyReview)&&legal.frequencyReview.unit==='month'&&legal.frequencyReview.cycleLength===1);
+});
+
+test('proposed task paths distinguish read-only observations, intrusive work and explicit motion; no unsupported energized exception',()=>{
+ for(const [task,expected] of [
+  [{name:'Observe instrument display'},'AC01'],
+  [{name:'Inspect base frame',instructions:'Visual only from outside the guarding'},'AC01'],
+  [{name:'Torque mounting fasteners',screeningAssemblyContext:'Conveyor drive'},'AC03'],
+  [{name:'Controlled jogging required'},'AC22'],
+  [{name:'Review records',screeningHazardContext:'Chemical splash'},'AC03']
+ ] as const){
+  const d=draftDecisionReview(task);
+  assert.equal(d.proposedClassCode,expected,task.name);
+  assert.equal(d.executionAuthorized,false);
+  assert.ok(d.questions.every(q=>q.proposedAnswer==='yes'||q.proposedAnswer==='no'||q.status==='not_applicable_to_branch'));
+ }
+ for(const task of [{name:'Unspecified task'},{name:'Live electrical work'},{name:'Replace bearing and run the machine for functional test'}]){
+  const d=draftDecisionReview(task);
+  assert.equal(d.proposedClassCode,'');
+  assert.equal(d.executionAuthorized,false);
+ }
+});
+test('every task has actual HR work-method skills while technical coverage is not faked',async()=>{
+ const {taskSkillCoverage}=await import('./assetPmMasterDefaults');
+ const {HR_SKILL_EXPANDED}=await import('./hrSkillsExpanded');
+ const live=HR_SKILL_EXPANDED as unknown as Obj[];
+ for(const t of [{name:'Record defects'},{name:'Inspect bearing unit'},{name:'Unknown task'}]){
+  const mapped=taskSkillCoverage(t);
+  assert.ok(reconcileLiveSkills(mapped.codes,live).codes.length>0);
+  assert.ok(mapped.methodCodes.length>0);
+ }
+ assert.ok(taskSkillCoverage({name:'Inspect bearing unit'}).technicalCodes.length>0);
+ assert.equal(taskSkillCoverage({name:'Unknown task'}).technicalCodes.length,0);
 });
