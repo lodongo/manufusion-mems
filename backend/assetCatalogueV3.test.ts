@@ -37,10 +37,16 @@ test('baseline skill references alone cannot pass relevant competency coverage',
  assert.equal(taskRelevantSkillComplete({...task,technicalSkillCodes:['bearing']}),true);
 });
 test('catalogue acceptance requires every source task and activity; successful synchronization is not completion',()=>{
- const totals={tasksReviewed:62728,activitiesReviewed:16906,tasksWithCompleteProposedPath:62728,tasksWithRelevantSkills:62728,activitiesWithRelevantSkills:16906};
+ const totals={tasksReviewed:62728,activitiesReviewed:16906,tasksWithCompleteProposedPath:62728,tasksWithRelevantSkills:62728,activitiesWithRelevantSkills:16906,activitiesWithDuration:16906,tasksWithDuration:62728,activitiesWithAssetEnergy:16906,tasksEnergyAligned:62728};
  assert.equal(catalogueAcceptance(totals,true).accepted,true);
  assert.equal(catalogueAcceptance({...totals,tasksWithCompleteProposedPath:62727},true).accepted,false);
  assert.equal(catalogueAcceptance({...totals,tasksWithRelevantSkills:62727},true).accepted,false);
  assert.equal(catalogueAcceptance({...totals,activitiesWithRelevantSkills:16905},true).accepted,false);
  assert.equal(catalogueAcceptance(totals,false).accepted,false);
+ // Duration unit/quantity, asset hazardous energy and energy-aligned SAF answers are acceptance criteria too.
+ assert.equal(catalogueAcceptance({...totals,activitiesWithDuration:16905},true).accepted,false);
+ assert.equal(catalogueAcceptance({...totals,tasksWithDuration:62727},true).accepted,false);
+ assert.equal(catalogueAcceptance({...totals,activitiesWithAssetEnergy:16905},true).accepted,false);
+ const gap=catalogueAcceptance({...totals,tasksEnergyAligned:62700},true);
+ assert.equal(gap.accepted,false);assert.equal(gap.tasksNotEnergyAligned,28);
 });

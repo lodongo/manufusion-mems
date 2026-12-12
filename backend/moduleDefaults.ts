@@ -173,7 +173,7 @@ export async function syncControlledSafetyMetadata(apply=false){
  const changes:{module:string;key:string;sourceCount:number;added:number;updated:number;custom:number;unchanged:boolean}[]=[];
  for(const code of ['HRM','AST','SAF','MNT']){
   if(!await getDoc('module_workspaces/'+code))continue;
-  for(const list of (DEFAULT_MODULE_METADATA[code]||[]).filter(l=>code==='HRM'?l.key==='skillsMaster':code==='AST'?l.key==='utilitySupplies':code==='SAF'||['disciplines','riskLevels','pmActivityModes','pmFrequencyUnits','maintenanceFrequencies'].includes(l.key))){
+  for(const list of (DEFAULT_MODULE_METADATA[code]||[]).filter(l=>code==='HRM'?l.key==='skillsMaster':code==='AST'?l.key==='utilitySupplies':code==='SAF'||['disciplines','riskLevels','pmActivityModes','pmFrequencyUnits','maintenanceFrequencies','maintenanceDurations'].includes(l.key))){
    const path='module_workspaces/'+code+'/metadata/'+list.key,old=await getDoc(path);
    const stored=Array.isArray(old?.data.items)?old.data.items.filter(isObj):[];
    const map=new Map(stored.map(x=>[str(x.code),x])),source=new Set(list.items.map(x=>x.code));

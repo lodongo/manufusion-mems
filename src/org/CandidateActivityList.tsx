@@ -3,7 +3,8 @@ import {Alert} from '../components/ui';
 import {Button,Card,Spinner,useLoad} from '../admin/kit';
 import RichTable,{type Column} from '../components/RichTable';
 type Row=Record<string,unknown>;
-export type CandidateActivity={id:string;assemblyId:string;assemblyName:string;activityCode:string;name:string;category:string;subcategory:string;nature:string;duration:number;taskCount:number;riskCount:number;executionAuthorized:false};
+const DURATION_BASIS:Record<string,string>={source:'Catalogue',task_sum:'Sum of tasks',apportioned:'Split across tasks',standard_estimate:'Standard estimate — confirm'};
+export type CandidateActivity={id:string;assemblyId:string;assemblyName:string;activityCode:string;name:string;category:string;subcategory:string;nature:string;duration:number;durationUnitCode?:string;durationQuantity?:number;durationText?:string;durationBasis?:string;energyFamilies?:string[];determinationComplete?:boolean;metadataIssues?:string[];taskCount:number;riskCount:number;executionAuthorized:false};
 export type CandidateDetail={activity:Row;risks:Row[];hazards:Row[];version:string;executionAuthorized:false};
 const rows=(v:unknown):Row[]=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)) as Row[]:[];
 const codes=(v:unknown):string[]=>Array.isArray(v)?v.filter((x):x is string=>typeof x==='string'):[];
@@ -41,7 +42,7 @@ function CandidateAssessment({entry,load,onBack}:{entry:CandidateActivity;load:(
  ];
  return <div className='space-y-3'>
  <Button variant='secondary' onClick={onBack}>Back to activities</Button>
- <Card className='space-y-2'><h3 className='font-semibold'>{entry.name}</h3><p className='text-xs text-soft'>{entry.assemblyName} · {entry.category} / {entry.subcategory} · {entry.duration} min</p><Alert tone='warn'>Inherited candidate risk assessment. Scores use the source catalogue assumptions; site risk matrix, actual hazards and implemented controls must be verified. Not approved for execution.</Alert></Card>
+ <Card className='space-y-2'><h3 className='font-semibold'>{entry.name}</h3><p className='text-xs text-soft'>{entry.assemblyName} · {entry.category} / {entry.subcategory} · {entry.durationText||entry.duration+' min'}</p><Alert tone='warn'>Inherited candidate risk assessment. Scores use the source catalogue assumptions; site risk matrix, actual hazards and implemented controls must be verified. Not approved for execution.</Alert></Card>
  {state.loading?<Spinner/>:state.error||!d?<><Alert tone='error'>{state.error||'Activity unavailable.'}</Alert><Button variant='secondary' onClick={state.reload}>Retry</Button></>:<>
  <Card className='space-y-2'><h4 className='font-semibold'>Activity and ordered tasks</h4><p className='text-sm'>{str(d.activity.description)}</p><p className='text-sm'><strong>Expected end state:</strong> {str(d.activity.expectedEndState)||'Not specified'}</p>{tasks.map((t,i)=><details key={str(t.code)||i} className='rounded-lg border border-line p-2 text-sm'><summary>{str(t.sequence)}. {title(t)} · {str(t.estimatedDurationMinutes)} min</summary><Fields value={t}/></details>)}</Card>
  <RichTable id='v3.activity.candidate.risk' title='Activity-based risk assessment — candidate' columns={columns} rows={riskRows} rowKey={r=>r.key} onRowClick={setSelected} empty='No risk scenarios linked to the activity tasks.' fileName='candidate-activity-risk' mobileRecordFields={['task','hazard','before','after']}/>
@@ -57,11 +58,15 @@ export default function CandidateActivityList({items,load,riskMode=false}:{items
  {key:'category',label:'Category',value:r=>r.category},
  {key:'subcategory',label:'Subcategory',value:r=>r.subcategory},
  {key:'nature',label:'Check / Do',value:r=>r.nature},
+ {key:'durationText',label:'Duration',value:r=>r.durationText||r.duration+' min'},
  {key:'duration',label:'Duration (min)',type:'number',value:r=>r.duration},
+ {key:'durationBasis',label:'Duration basis',value:r=>DURATION_BASIS[r.durationBasis||'']||'Not determined'},
+ {key:'energy',label:'Hazardous energy',value:r=>(r.energyFamilies||[]).map(f=>f[0].toUpperCase()+f.slice(1)).join(', ')||'Not determined'},
+ {key:'determination',label:'Metadata',value:r=>r.determinationComplete?'Complete':'Review: '+((r.metadataIssues||[]).length||1)+' gap(s)'},
  {key:'tasks',label:'Tasks',type:'number',value:r=>r.taskCount},
  {key:'risks',label:'Risk scenarios',type:'number',value:r=>r.riskCount},
  {key:'status',label:'Status',value:()=> 'Candidate — review required'}
  ];
  if(entry)return <CandidateAssessment key={entry.id} entry={entry} load={load} onBack={()=>setEntry(null)}/>;
- return <div className='space-y-2'><p className='text-xs text-soft'>{items.length} inherited activities · candidate definitions, not site-approved.</p><RichTable id={riskMode?'v3.saf.activity.defaults':'v3.mnt.activity.defaults'} title={riskMode?'Activity-based risk assessment':'Preloaded activities'} columns={columns} rows={items} rowKey={r=>r.id} onRowClick={setEntry} mobileRecordFields={['name','assembly','category','duration','risks']} empty='No inherited catalogue activities for this equipment or assembly.' fileName='inherited-candidate-activities' /></div>;
+ return <div className='space-y-2'><p className='text-xs text-soft'>{items.length} inherited activities · candidate definitions, not site-approved.</p><RichTable id={riskMode?'v3.saf.activity.defaults':'v3.mnt.activity.defaults'} title={riskMode?'Activity-based risk assessment':'Preloaded activities'} columns={columns} rows={items} rowKey={r=>r.id} onRowClick={setEntry} mobileRecordFields={['name','assembly','category','durationText','energy','determination']} empty='No inherited catalogue activities for this equipment or assembly.' fileName='inherited-candidate-activities' /></div>;
 }

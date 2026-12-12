@@ -889,7 +889,7 @@ export default function AssemblyActivities({ assemblyId, onBack }: { assemblyId:
 
     type Unified={id:string;name:string;category:string;subcategory:string;duration:string;tasks:number|null;local?:Activity;candidate?:CandidateActivity};
     const rows:Unified[]=data?data.items.map(a=>({id:a.id,name:a.name,category:labelOf(data,typeKey(a.type),a.category),subcategory:labelOf(data,typeKey(a.type),a.subcategory),duration:a.duration+' '+labelOf(data,'maintenanceDurations',a.durationUnit),tasks:null,local:a})): [];
-    for(const a of data?.candidates||[]){if(rows.some(r=>r.id===a.activityCode||r.id===a.id))continue;rows.push({id:a.id,name:a.name,category:a.category,subcategory:a.subcategory,duration:a.duration+' min',tasks:a.taskCount,candidate:a});}
+    for(const a of data?.candidates||[]){if(rows.some(r=>r.id===a.activityCode||r.id===a.id))continue;rows.push({id:a.id,name:a.name,category:a.category,subcategory:a.subcategory,duration:a.durationText||a.duration+' min',tasks:a.taskCount,candidate:a});}
     const columns:Column<Unified>[]=[{key:'name',label:'Activity',value:r=>r.name},{key:'category',label:'Category',value:r=>r.category},{key:'subcategory',label:'Subcategory',value:r=>r.subcategory},{key:'duration',label:'Duration',value:r=>r.duration},{key:'tasks',label:'Tasks',type:'number',value:r=>r.tasks}];
     const full = !!data && data.items.length >= MAX_ACTIVITIES;
 
