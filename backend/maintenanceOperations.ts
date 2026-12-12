@@ -1,3 +1,4 @@
+import {trainingCoverage} from './maintenanceTrainingCore';
 import {normalizeDisciplineRequirements} from '../src/shared/disciplineRequirements';
 import {effectiveSafetyItems} from './safConfiguration';
 import {pmPastUnassigned,pmStoredZone,pmPaperPlanningScope,pmNeedsPlanning} from './maintenancePmPlanningScope';
@@ -742,12 +743,9 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
 
 async function allocationSkills(task: Obj, personnel: string[]) {
  const required=[...new Set(texts(task.skillCodes))],ids=[...new Set(personnel)].slice(0,50).filter(id=>/^[A-Za-z0-9_-]{1,128}$/.test(id));
- const employees=await Promise.all(ids.map(async id=>({uid:id,skills:new Set(texts((await getDoc('users/'+id))?.data.skillCodes))})));
+ const employees=required.length?await Promise.all(ids.map(async id=>({uid:id,skills:new Set(texts((await getDoc('users/'+id))?.data.skillCodes))}))):[];
  const names=new Map((required.length?await assessmentSkills():[]).map(x=>[x.code,x.label] as [string,string]));
- const label=(code:string)=>names.get(code)||code;
- const coverage=required.map(code=>({code,label:label(code),covered:employees.some(e=>e.skills.has(code))}));
- const trainees=employees.flatMap(e=>required.filter(code=>!e.skills.has(code)).map(code=>({uid:e.uid,skillCode:code,label:label(code),supervisorUids:employees.filter(other=>other.uid!==e.uid&&other.skills.has(code)).map(other=>other.uid)})));
- return {required:coverage,missing:coverage.filter(x=>!x.covered).map(({code,label})=>({code,label})),trainees};
+ return trainingCoverage(required,employees,names);
 }
 function trainingClosureRows(d:Obj){
  return Object.entries(object(d.taskPlanning)).flatMap(([taskId,p])=>rows(object(object(p).allocation).trainingRequirements).map(t=>({taskId,uid:str(t.uid),skillCode:str(t.skillCode),label:str(t.label),supervisorUids:texts(t.supervisorUids)}))).filter(t=>t.uid&&t.skillCode);
@@ -761,7 +759,7 @@ function trainingClosureEvidence(d:Obj,value:unknown,ctx:OrgContext){
   if(matches.length!==1||!v||!['demonstrated','not_yet_competent','not_performed'].includes(str(v.outcome)))throw new HttpError(400,'Select a valid competency outcome for each training assignment.');
   const execution=object(object(d.taskExecution)[t.taskId]);
   if(str(v.outcome)!=='not_performed'&&(!execution.startedAt&&execution.status!=='completed'||!texts(execution.performers).includes(t.uid)&&!rows(d.timeLogs).some(l=>l.uid===t.uid&&l.taskId===t.taskId)))throw new HttpError(409,'Only actual participating personnel may receive a demonstrated or not-yet-competent result. Use Not performed when appropriate.');
-  if(str(v.outcome)==='demonstrated'&&!t.supervisorUids.length)throw new HttpError(409,'A qualified supervisor is required for demonstrated training evidence.');
+  if(str(v.outcome)==='demonstrated'&&!t.supervisorUids.some(uid=>texts(execution.performers).includes(uid)||rows(d.timeLogs).some(l=>l.uid===uid&&l.taskId===t.taskId)))throw new HttpError(409,'A qualified supervisor must have actually participated for demonstrated training evidence.');
   return {...t,outcome:str(v.outcome),evidence:requiredText(v.evidence,'Training verification evidence',10,1000),verifiedBy:ctx.uid,verifiedAt:nowIso(),hrAwarded:false};
  });
 }
