@@ -159,7 +159,9 @@ export function reconcileLiveSkills(requested:string[],live:Obj[]){
   if(direct){out.push(key);continue;}
   const legacy=skillMaster.find(s=>str(s.code)===key);
   const mapped=resolveMasterCodes([legacy?label(legacy):key],active);
-  if(mapped.codes.length===1)out.push(mapped.codes[0]);else unmapped.push(key);
+  if(mapped.codes.length===1){out.push(mapped.codes[0]);continue;}
+  const topic=norm(legacy?label(legacy):key),staged=active.filter(s=>norm(label(s).split(' — ')[0])===topic);
+  if(staged.length&&new Set(staged.map(s=>str(s.category)+'|'+str(s.subcategory))).size===1)out.push(...staged.map(s=>str(s.code)));else unmapped.push(key);
  }
  return {codes:unique(out),unmapped};
 }
