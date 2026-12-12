@@ -6,13 +6,20 @@ import {STATUTORY_INSPECTIONS} from './safStatutoryInspections';
 import {EXPANDED_ENERGY,EXPANDED_HAZARDS} from './safHazardExpansion';
 import {MITIGATION_HIERARCHY_MASTER,MITIGATION_MEASURE_MASTER,INJURY_NATURE_MASTER} from './safHazardControlLibrary';
 import {SAF_SAFETY_DEVICES} from './safSafetyDevices';
+import {TASK_QUESTIONS,TASK_DECISION_REVISION} from './safTaskDecision';
+import {defaultMaintenanceRiskMatrix} from './maintenanceTaskRisk';
 export const SAF_DEFAULT_LISTS = [
+{key:'pmMachineStates',title:'PM machine state during task',description:'Required scheduling state, separate from actual verified isolation. Non-running is not LOTO.',version:1,items:[{code:'run',label:'Running',active:true,selectable:true},{code:'non_run',label:'Non-running',active:true,selectable:true}]},
+{key:'taskDecisionQuestions',title:'Task safety decision tree questions',description:'Canonical question identifiers used by the SAF decision engine; answers remain equipment/task-specific.',version:TASK_DECISION_REVISION,items:TASK_QUESTIONS.map(([code,label])=>({code,label,active:true,selectable:true}))},
+{key:'riskFactors',title:'Risk assessment factor definitions',description:'Default risk factor identifiers and rating scale bounds; site matrix configuration determines active factors and scoring.',version:1,items:defaultMaintenanceRiskMatrix.factors.map(f=>({...f,active:true,selectable:true}))},
+{key:'riskBands',title:'Default risk assessment scoring bands',description:'Default matrix bands. Do not replace independently approved site matrices or infer residual risk.',version:1,items:defaultMaintenanceRiskMatrix.bands.map((b,i)=>({...b,code:'RISK-BAND-'+(i+1),active:true,selectable:true}))},
+
 {key:'safetyDevices',title:'Equipment interlocks and safety devices',description:'Industrial safety-device types, candidate alternative safeguards, supplemental controls and isolation devices. Device adoption never authorizes work.',version:1,items:SAF_SAFETY_DEVICES},
 {key:'mitigationHierarchy',title:'Mitigation hierarchy',description:'Five ordered levels of the hierarchy of controls, based on NIOSH. Candidate selection is not work authorization.',version:1,items:MITIGATION_HIERARCHY_MASTER},
 {key:'hazardMitigations',title:'Hazard mitigation measures',description:'Mechanism-specific mitigation options organized by hierarchy. Assess applicability and effectiveness before use.',version:2,items:MITIGATION_MEASURE_MASTER},
 {key:'injuryNatures',title:'Nature of potential injuries and illnesses',description:'Specific potential injury and illness outcomes, not pre-assigned risk severity.',version:2,items:INJURY_NATURE_MASTER},
 {key:'externalEnergySources',title:'External energy sources (shared utility master)',description:'Uses the AST utility supplies master and stable UTL codes. Organization adoption governs new utility selection; existing connections must remain visible.',version:1,items:AST_UTILITY_ITEMS},
-{key:'statutoryInspections',title:'Statutory and legal inspections',description:'Formal inspections and standard-based verification where applicable by law, licence or adopted technical standard; not routine PM. Review local legal applicability.',version:2,items:STATUTORY_INSPECTIONS},
+{key:'statutoryInspections',title:'Statutory and legal inspections',description:'Formal inspections and standard-based verification where applicable by law, licence or adopted technical standard; not routine PM. Review local legal applicability.',version:3,items:STATUTORY_INSPECTIONS},
 {key:'activityClasses',title:'Task classes',description:'Controlled activity classification and minimum assessment requirements; not authorization to work.',version:3,items:ACTIVITY_CLASSES},
 {key:'machineStatuses',title:'Machine status during execution',description:'Controlled execution-state master. Shutdown alone is not isolation.',version:1,items:SAF_MACHINE_STATES},
 {key:'permitParameters',title:'Permit form parameter master',description:'Controlled form parameter library for standard permit type templates, including common and permit-specific fields.',version:2,items:SAF_PERMIT_PARAMETER_MASTER},
