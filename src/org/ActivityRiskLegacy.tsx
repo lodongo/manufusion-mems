@@ -1,4 +1,5 @@
-import CandidateActivityList,{type CandidateActivity,type CandidateDetail} from './CandidateActivityList';
+import {type CandidateActivity} from './CandidateActivityList';
+import SiteActivityEditor,{type SiteActivity} from './SiteActivityEditor';
 import { useState, type UIEvent } from 'react';
 import { AlertTriangle, ChevronDown, ChevronUp, ClipboardList, Eraser, Plus, RotateCcw, Save, ShieldCheck, Trash2, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -92,6 +93,7 @@ interface Progress {
     overall: number;
 }
 interface SourceRow {
+    candidate?:CandidateActivity;
     entry: Entry;
     name: string;
     impacts: number;
@@ -396,7 +398,7 @@ export default function ActivityRiskLegacy({
 }) {
     const { data, setData, error, loading, reload } = useLoad(() => callBackend<Response>('/api/org/activity-risk/legacy-read', { workCenterId }), [workCenterId]);
     const inherited=useLoad(()=>callBackend<{candidates:CandidateActivity[]}>('/api/org/activity-risk/legacy-read',{workCenterId,catalogueOnly:true}),[workCenterId]);
-    const [listView,setListView]=useState<'catalogue'|'site'>('catalogue');
+    const [siteActivity,setSiteActivity]=useState<CandidateActivity|null>(null);
     const [view, setView] = useState<View>('activities');
     const [row, setRow] = useState<Entry | null>(null);
     const [opened, setOpened] = useState('');
@@ -454,6 +456,7 @@ export default function ActivityRiskLegacy({
         setPicker(null);
     };
 
+    if(siteActivity)return <Screen title={title} eyebrow={eyebrow} onBack={()=>setSiteActivity(null)}><SiteActivityEditor key={siteActivity.id} load={()=>callBackend<SiteActivity>('/api/org/activity-risk/legacy-read',{workCenterId,catalogueOnly:true,siteEdit:true,candidateAssemblyId:siteActivity.assemblyId,candidateActivityCode:siteActivity.activityCode})} save={v=>callBackend('/api/org/activity-risk/legacy-save',{...v,workCenterId,siteEdit:true,candidateAssemblyId:siteActivity.assemblyId,candidateActivityCode:siteActivity.activityCode})} onBack={()=>{setSiteActivity(null);reload();}}/></Screen>;
     // ----- list of activities ------------------------------------------------
     if (!row) {
         const rows: SourceRow[] = data.items.map((entry) => ({
@@ -462,6 +465,7 @@ export default function ActivityRiskLegacy({
             impacts: entry.hazards.reduce((n, h) => n + h.impacts.length, 0),
             progress: progressOf(entry, matrix),
         }));
+        for(const a of inherited.data?.candidates||[]){if(rows.some(r=>r.entry.id===a.assemblyId+'_'+a.activityCode||r.entry.id===a.id))continue;rows.push({candidate:a,entry:{id:a.id,energyCode:a.id,utilityCode:'',hazards:[],notes:'',assemblyName:a.assemblyName,activityType:a.subcategory,maintenanceType:a.category},name:a.name,impacts:a.riskCount,progress:{configuration:0,assessment:0,overall:0}});}
         const columns: Array<Column<SourceRow>> = [
             {
                 key: 'activity',
@@ -477,7 +481,7 @@ export default function ActivityRiskLegacy({
             { key: 'assembly', label: 'Assembly', hidden: true, value: (r) => r.entry.assemblyName ?? '' },
             { key: 'activityType', label: 'Activity type', hidden: true, value: (r) => r.entry.activityType ?? '' },
             { key: 'maintenanceType', label: 'Maintenance type', hidden: true, value: (r) => r.entry.maintenanceType ?? '' },
-            { key: 'hazards', label: 'Hazards', type: 'number', value: (r) => r.entry.hazards.length },
+            { key: 'hazards', label: 'Hazards', type: 'number', value: (r) => r.candidate?.riskCount??r.entry.hazards.length },
             { key: 'impacts', label: 'Impacts', type: 'number', value: (r) => r.impacts },
             { key: 'configuration', label: 'Configuration %', type: 'number', hidden: true, value: (r) => r.progress.configuration },
             { key: 'assessment', label: 'Assessment %', type: 'number', hidden: true, value: (r) => r.progress.assessment },
@@ -488,8 +492,8 @@ export default function ActivityRiskLegacy({
                 value: (r) => r.progress.overall,
                 render: (r) => (
                     <span className='flex min-w-[7rem] items-center gap-2'>
-                        <ProgressBar value={r.progress.overall} />
-                        <span className='w-10 shrink-0 text-right text-xs text-soft'>{r.progress.overall}%</span>
+                        {r.candidate?<span className='text-xs text-soft'>Review required</span>:<ProgressBar value={r.progress.overall} />}
+                        {!r.candidate&&<span className='w-10 shrink-0 text-right text-xs text-soft'>{r.progress.overall}%</span>}
                     </span>
                 ),
             },
@@ -498,7 +502,7 @@ export default function ActivityRiskLegacy({
             <Screen
                 title={title}
                 eyebrow={eyebrow}
-                subtitle={`${data.items.length+(inherited.data?.candidates.length||0)} activities${matrix ? ` · risk matrix v${matrix.version}` : ' · risk matrix not configured'}`}
+                subtitle={`${rows.length} activities${matrix ? ` · risk matrix v${matrix.version}` : ' · risk matrix not configured'}`}
                 onBack={onBack}
                 actions={
                     onReview ? (
@@ -514,7 +518,7 @@ export default function ActivityRiskLegacy({
                         value={view}
                         onChange={setView}
                         options={[
-                            { value: 'activities', label: 'Activities', count: data.items.length+(inherited.data?.candidates.length||0) },
+                            { value: 'activities', label: 'Activities', count: rows.length },
                             { value: 'review', label: 'Hazard review' },
                         ]}
                     />
@@ -523,18 +527,16 @@ export default function ActivityRiskLegacy({
                 {notice && <Alert tone='success'>{notice}</Alert>}
                 {error && <Alert tone='error'>{error}</Alert>}
                 {!matrix && <Alert tone='warn'>The SAF risk matrix is not configured yet: hazards, impacts and mitigations can be recorded, but impacts cannot be scored.</Alert>}
-                {view==='activities'&&inherited.loading&&<p className='text-xs text-soft'>Loading inherited activity assessments…</p>}
-                {view==='activities'&&inherited.error&&<><Alert tone='error'>{inherited.error}</Alert><Button variant='secondary' onClick={inherited.reload}>Retry inherited assessments</Button></>}
-                {view==='activities'&&!!inherited.data?.candidates.length&&<div className='flex flex-wrap gap-2'><Button variant='secondary' onClick={()=>setListView('catalogue')}>Inherited ({inherited.data.candidates.length})</Button><Button variant='secondary' onClick={()=>setListView('site')}>Site assessments ({data.items.length})</Button></div>}
-                {view==='activities'&&listView==='catalogue'&&!!inherited.data?.candidates.length&&<CandidateActivityList riskMode items={inherited.data.candidates} load={a=>callBackend<CandidateDetail>('/api/org/activity-risk/legacy-read',{workCenterId,catalogueOnly:true,candidateAssemblyId:a.assemblyId,candidateActivityCode:a.activityCode})}/>}
-                {view === 'activities' ? ((listView==='site'||!inherited.data?.candidates.length)&&
+                {view==='activities'&&inherited.loading&&<p className='text-xs text-soft'>Loading activity assessments…</p>}
+                {view==='activities'&&inherited.error&&<><Alert tone='error'>{inherited.error}</Alert><Button variant='secondary' onClick={inherited.reload}>Retry activity assessments</Button></>}
+                {view === 'activities' ? (
                     <RichTable
                         id='saf.activity.sources'
                         title='Assembly activities'
                         columns={columns}
                         rows={rows}
                         rowKey={(r) => r.entry.id}
-                        onRowClick={(r) => open(r.entry)}
+                        onRowClick={(r) => r.candidate?setSiteActivity(r.candidate):open(r.entry)}
                         empty='No assembly activities under this equipment unit yet. Add activities to its assemblies first.'
                         fileName={`activity-risk-activities-${workCenterId}`}
                         height='h-[calc(100dvh-17rem)]'
