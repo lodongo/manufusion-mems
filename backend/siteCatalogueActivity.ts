@@ -1,5 +1,6 @@
 import {HttpError,getDoc,isObj,str,writeDoc,nowIso,type Obj} from './core';
 import {readCandidateActivityDetail} from './assetCatalogueV3';
+import {loadSafetyHazardMaster} from './safHazardMaster';
 import {allowedAt,audited,PERMS,requireAt,stableJson} from './scopeGuard';
 import type {OrgContext} from './guards';
 import {scoreMaintenanceRisk,type RiskMatrix} from './maintenanceTaskRisk';
@@ -37,23 +38,33 @@ function normalizeTasks(v:unknown,matrix:RiskMatrix|null){
   return {id,name,sequence:i+1,duration,instructions:text(t.instructions,6000),risks,executionAuthorized:false};
  });
 }
-export async function readSiteCatalogueActivity(ctx:OrgContext,assemblyId:string,reference:Obj,activityCode:string){
+async function localActivity(ctx:OrgContext,assemblyId:string,activityCode:string){
+ const base='organizations/'+ctx.orgId;
+ const [doc,risk,hazardMaster,impacts,controls]=await Promise.all([getDoc(base+'/assembly_activities/'+assemblyId),getDoc(base+'/activity_risk_assessments/'+assemblyId+'_'+activityCode),loadSafetyHazardMaster(),getDoc('module_workspaces/SAF/metadata/impacts'),getDoc('module_workspaces/SAF/metadata/controlMeasures')]);
+ const activity=array(doc?.data.items).find(a=>str(a.id)===activityCode);
+ if(!activity)throw new HttpError(404,'Activity not found in this assembly.');
+ const named=(rows:Obj[],code:string)=>{const row=rows.find(r=>str(r.code)===code);return row?label(row):code;};
+ const hs=Array.isArray(risk?.data.hazards)?array(risk.data.hazards):array(risk?.data.rows).map(r=>({code:r.hazard,impacts:[{code:r.impact,controls:r.controls,initialRisk:r.before,residualRisk:r.after}]}));
+ const riskRows=hs.flatMap(h=>array(h.impacts).map(im=>({hazard:named(array(hazardMaster.hazards),str(h.code)),injury:named(array(impacts?.data.items),str(im.code)),mitigation:codes(im.controls).map(c=>named(array(controls?.data.items),c)).join('; '),initialRisk:im.initialRisk,residualRisk:im.residualRisk})));
+ return {activity,riskRows};
+}
+export async function readSiteCatalogueActivity(ctx:OrgContext,assemblyId:string,reference:Obj|null,activityCode:string){
  if(!validId.test(assemblyId)||!validId.test(activityCode))throw new HttpError(400,'Invalid activity identity.');
- const [d,old,matrixDoc,canTasks,canRisk]=await Promise.all([readCandidateActivityDetail(reference,activityCode),getDoc(path(ctx.orgId,assemblyId,activityCode)),getDoc('organizations/'+ctx.orgId+'/saf/risk_matrix'),allowedAt(ctx,PERMS.activitiesEdit,assemblyId,'write'),allowedAt(ctx,PERMS.riskAssess,assemblyId,'write')]);
+ const [d,local,old,matrixDoc,canTasks,canRisk]=await Promise.all([reference?readCandidateActivityDetail(reference,activityCode):null,reference?null:localActivity(ctx,assemblyId,activityCode),getDoc(path(ctx.orgId,assemblyId,activityCode)),getDoc('organizations/'+ctx.orgId+'/saf/risk_matrix'),allowedAt(ctx,PERMS.activitiesEdit,assemblyId,'write'),allowedAt(ctx,PERMS.riskAssess,assemblyId,'write')]);
  const matrix=(matrixDoc?.data.configuration??null) as unknown as RiskMatrix|null;
- const a=d.activity;
- const sourceTasks=array(a.tasks).map((t,ti)=>({id:'T'+(ti+1),name:label(t)||'Task '+(ti+1),sequence:ti+1,duration:Number(t.estimatedDurationMinutes)||0,instructions:str(t.instructions)||str(t.description)||str(t.method),executionAuthorized:false,
+ const a=d?.activity??local?.activity??{};
+ const sourceTasks=d?array(a.tasks).map((t,ti)=>({id:'T'+(ti+1),name:label(t)||'Task '+(ti+1),sequence:ti+1,duration:Number(t.estimatedDurationMinutes)||0,instructions:str(t.instructions)||str(t.description)||str(t.method),executionAuthorized:false,
  risks:codes(t.riskProfileRefs).map((id,ri)=>{
  const r=d.risks.find(x=>x.code===id)||{},h=d.hazards.find(x=>x.profileCode===r.hazardProfileRef)||{};
  const initial=isObj(r.initialRisk)?r.initialRisk:{},residual=isObj(r.residualRiskIfControlsVerified)?r.residualRiskIfControlsVerified:{};
  const before=score(initial,matrix),after=score(residual,matrix);
  return {id:'R'+(ri+1),hazard:label(h)||str(r.hazardProfileRef),injury:array(h.candidateInjuries).filter(i=>codes(r.injuryCodes).includes(str(i.injuryCode))).map(label).join('; ')||codes(r.injuryCodes).join('; '),mitigation:array(h.candidateMitigations).filter(c=>codes(r.mitigationCodes).includes(str(c.mitigationCode))).map(label).join('; ')||codes(r.mitigationCodes).join('; '),exposure:str(r.exposureScenario),initialRatings:before?.ratings??null,residualRatings:after?.ratings??null,initial:before,residual:after,effective:before,controlsVerified:false,sourceInitialScore:typeof initial.score==='number'?initial.score:null,sourceResidualScore:typeof residual.score==='number'?residual.score:null,sourceRiskCode:id};
- })}));
+ })})):local?.riskRows.length?[{id:'T1',name:'Activity risk assessment',sequence:1,duration:0,instructions:str(a.instructions),executionAuthorized:false,risks:local.riskRows.map((r,i)=>{const initial=score(r.initialRisk,matrix),residual=score(r.residualRisk,matrix);return {id:'R'+(i+1),hazard:r.hazard,injury:r.injury,mitigation:r.mitigation,exposure:'',initialRatings:initial?.ratings??null,residualRatings:residual?.ratings??null,initial,residual,effective:initial,controlsVerified:false,sourceInitialScore:null,sourceResidualScore:null,sourceRiskCode:''};})}]:[];
  const stored=Array.isArray(old?.data.tasks)?array(old.data.tasks):null;
  const tasks=stored?stored.map(t=>({...t,risks:array(t.risks).map(r=>({...r,initial:score(r.initialRatings,matrix),residual:score(r.residualRatings,matrix),effective:score(r.initialRatings,matrix),controlsVerified:false}))})):sourceTasks;
  return {matrixVersion:Number(matrix?.version)||0,activityCode,assemblyId,name:str(old?.data.name)||label(a),description:old?str(old.data.description):str(a.description),expectedEndState:old?str(old.data.expectedEndState):str(a.expectedEndState),tasks,matrix,revision:Number(old?.data.revision)||0,canTasks,canRisk,adopted:true,executionAuthorized:false};
 }
-export async function saveSiteCatalogueActivity(ctx:OrgContext,assemblyId:string,reference:Obj,activityCode:string){
+export async function saveSiteCatalogueActivity(ctx:OrgContext,assemblyId:string,reference:Obj|null,activityCode:string){
  const current=await readSiteCatalogueActivity(ctx,assemblyId,reference,activityCode);
  if(!current.canTasks&&!current.canRisk)throw new HttpError(403,'Site activity or safety assessment edit rights are required.');
  if(Number(ctx.body.revision)!==current.revision)throw new HttpError(409,'Activity changed. Reload before saving.');
