@@ -1,6 +1,6 @@
 import {normalizeDisciplineRequirements,primaryDiscipline,legacyDisciplineIdentity,resolveLegacyDisciplineRequirements} from '../src/shared/disciplineRequirements';
 import {reconcileLiveSkills,ASSET_PM_SCHEMA_VERSION} from './assetPmMasterDefaults';
-import {readSiteCatalogueActivity} from './siteCatalogueActivity';
+import {readSiteCatalogueActivity,validCatalogueActivityIdentity} from './siteCatalogueActivity';
 import {taskDecisionPath} from './safTaskDecision';
 import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
 import {pmBundlePolicy} from './preventiveMaintenanceIssueCore';
@@ -452,7 +452,7 @@ export const preventiveMaintenanceRoutes={
    for(const item of requested){
     const target=str(item.assemblyId),code=str(item.activityCode),id=target+'|'+code;
     try{
-     if(!idOk(target)||!idOk(code)||!locations.has(target))throw new HttpError(403,'No maintenance administration authority for this asset.');
+     if(!idOk(target)||!validCatalogueActivityIdentity(code)||!locations.has(target))throw new HttpError(403,'No maintenance administration authority for this asset.');
      const p=root(ctx)+'/maintenance_pm_asset_preferences/'+createHash('sha256').update(id).digest('hex'),sid=createHash('sha256').update('asset-pm:'+id).digest('hex').slice(0,32);
      const [old,existing]=await Promise.all([getDoc(p),getDoc(schedules(ctx)+'/'+sid)]),version=Number(old?.data.version)||0;
      if(Number(item.version)!==version)throw new HttpError(409,'Schedule preference changed. Reload.');
@@ -477,13 +477,13 @@ export const preventiveMaintenanceRoutes={
  }
  if(b.action==='asset_defaults'||b.action==='asset_default_save'){
  const saving=b.action==='asset_default_save',target=str(b.assemblyId),activityCode=str(b.activityCode);
- if(saving&&(!idOk(target)||!idOk(activityCode)))throw new HttpError(400,'Choose a valid assembly activity.');
+ if(saving&&(!idOk(target)||!validCatalogueActivityIdentity(activityCode)))throw new HttpError(400,'Choose a valid assembly activity.');
  const allowed=new Map(list.filter(n=>!saving||n.id===target).map(n=>[n.id,n]));
  if(saving)await permitted(target,'MNT.admin');
  const refs=nodes.filter(n=>allowed.has(n.id)&&isObj(n.data.catalogueAssembly)).map(n=>({assemblyId:n.id,assemblyName:str(n.data.name),reference:n.data.catalogueAssembly as Obj}));
 
  // Persist a local, disabled-by-default catalogue snapshot per registered assembly.
- // Only a new assembly or explicit refresh reads the central catalogue. Preferences
+ // Only a new assembly, metadata revision or explicit refresh reads the central catalogue. Preferences
  // and immutable generated orders are independent of the snapshot.
  type Candidate=Awaited<ReturnType<typeof readCandidateActivityIndex>>[number];
  const snapshotPath=(id:string)=>root(ctx)+'/maintenance_pm_local_catalogues/'+createHash('sha256').update(id).digest('hex');
@@ -491,7 +491,7 @@ export const preventiveMaintenanceRoutes={
  const snapshotDocs=saving?await Promise.all(refs.map(r=>getDoc(snapshotPath(r.assemblyId)))):await listDocs(root(ctx)+'/maintenance_pm_local_catalogues');
  const snapshots=new Map(snapshotDocs.filter(d=>!!d).map(d=>[str(d!.data.assemblyId),d!]));
  const refresh=b.refreshCatalogue===true&&!saving;
- const missing=refs.filter(r=>{const d=snapshots.get(r.assemblyId);return !d||d.data.referenceKey!==refKey(r.reference)||!Array.isArray(d.data.items)||(refresh&&canAt(ctx,'MNT.admin',allowed.get(r.assemblyId)!.hierarchy.map(n=>n.id),s));});
+ const missing=refs.filter(r=>{const d=snapshots.get(r.assemblyId);return !d||d.data.referenceKey!==refKey(r.reference)||d.data.sourceVersion!==ASSET_PM_SCHEMA_VERSION||!Array.isArray(d.data.items)||(refresh&&canAt(ctx,'MNT.admin',allowed.get(r.assemblyId)!.hierarchy.map(n=>n.id),s));});
  const missingIds=new Set(missing.map(r=>r.assemblyId));
  const isPm=(a:Candidate)=>/^preventive(?: maintenance)?(?:\s*\(pm\))?$/i.test(a.category.trim())||a.category.trim().toUpperCase()==='PM'||['PM','MT02'].includes(a.categoryCode.toUpperCase());
  const imported=missing.length?(await readCandidateActivityIndex(missing)).filter(isPm):[];
@@ -503,7 +503,7 @@ export const preventiveMaintenanceRoutes={
   const old=snapshots.get(r.assemblyId),items=byAssembly.get(r.assemblyId)||[];
   const data={assemblyId:r.assemblyId,referenceKey:refKey(r.reference),sourceVersion:ASSET_PM_SCHEMA_VERSION,items,localizedAt:nowIso(),localizedBy:ctx.uid,executionAuthorized:false};
   if(Buffer.byteLength(JSON.stringify(data),'utf8')>650000)throw new HttpError(413,'Assembly PM catalogue is too large for local storage: '+r.assemblyName);
-  if(!await writeDoc(snapshotPath(r.assemblyId),data,old?{updateTime:old.updateTime}:{exists:false})){const current=await getDoc(snapshotPath(r.assemblyId));if(!current||current.data.referenceKey!==refKey(r.reference)||!Array.isArray(current.data.items))throw new HttpError(409,'Local catalogue changed; reload the schedule list.');}
+  if(!await writeDoc(snapshotPath(r.assemblyId),data,old?{updateTime:old.updateTime}:{exists:false})){const current=await getDoc(snapshotPath(r.assemblyId));if(!current||current.data.referenceKey!==refKey(r.reference)||current.data.sourceVersion!==ASSET_PM_SCHEMA_VERSION||!Array.isArray(current.data.items))throw new HttpError(409,'Local catalogue changed; reload the schedule list.');}
  }));
  const candidates:Candidate[]=[...refs.filter(r=>!missingIds.has(r.assemblyId)).flatMap(r=>(snapshots.get(r.assemblyId)?.data.items as Candidate[]||[])),...imported];
 
