@@ -138,6 +138,8 @@ export async function seedModuleMetadata(code: string): Promise<string[]> {
     for (const list of DEFAULT_MODULE_METADATA[code] ?? []) {
         const path = `module_workspaces/${code}/metadata/${list.key}`;
         const existing = await getDoc(path);
+        // Existing HR codes and local retirement choices are merged only by controlled synchronization.
+        if(code==='HRM'&&list.key==='skillsMaster'&&existing)continue;
         const energyExpansion=code==='SAF'&&['hazards','hazardousEnergy'].includes(list.key);
         const taxonomyExpansion=code==='FIN'&&list.key==='costCenterTypes';
         const bulkContainerExpansion=code==='MFG'&&list.key==='primaryContainers';
