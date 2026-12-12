@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assetEnergyDefaults,enrichPmActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,riskBandCode,alignedTaskDecision,enrichAssetActivity} from './assetPmMasterDefaults';
+import {assetEnergyDefaults,enrichPmActivity,statutoryActivitiesForAssembly,canonicalRiskReferences,reconcileLiveSkills,riskBandCode,alignedTaskDecision,enrichAssetActivity,taskDisciplines,draftDecisionReview} from './assetPmMasterDefaults';
 import {isObj,type Obj} from './core';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 test('asset energy candidates use exact SAF master codes, not fabricated physical points',()=>{
@@ -87,4 +87,30 @@ test('all maintenance categories share the controlled envelope without imposing 
   assert.ok(isObj(task.decisionTree)&&task.decisionTree.executionAuthorized===false);
   assert.equal(a.executionAuthorized,false);
  }
+});
+
+test('bearing replacement defaults to quarterly review, not daily replacement',()=>{
+ const a=enrichPmActivity({name:'Change bearing unit',maintenanceCategoryCode:'MT02',frequency:{unit:'day',cycleLength:1},tasks:[{name:'Replace bearing unit'}]}, {name:'Filler drive assembly'});
+ assert.ok(isObj(a.frequency)&&a.frequency.unit==='month'&&a.frequency.cycleLength===3);
+ const task=(a.tasks as Obj[])[0];
+ assert.ok(Array.isArray(task.disciplineRequirements)&&task.disciplineRequirements.some(r=>isObj(r)&&r.code==='DIS-002'&&r.requirement==='M'));
+ assert.ok(!JSON.stringify(a.disciplineRequirements).includes('DIS-066'));
+});
+test('tasks distinguish direct mandatory disciplines from related desired disciplines',()=>{
+ const rows=taskDisciplines({name:'Calibrate pressure transmitter'}, {name:'Service filler mechanical mounting'}, {name:'Filling carousel'});
+ assert.ok(rows.some(r=>r.code==='DIS-005'&&r.requirement==='M'));
+ assert.ok(rows.some(r=>r.code==='DIS-002'&&r.requirement==='D'));
+ assert.ok(!rows.some(r=>r.code==='DIS-066'));
+});
+test('draft decision has all exact questions but does not grant authorization',()=>{
+ const d=draftDecisionReview({name:'Replace bearing unit'});
+ assert.equal(d.questions.length,12);
+ assert.equal(d.proposedClassCode,'AC03');
+ assert.equal(d.executionAuthorized,false);
+ assert.ok(d.questions.some(q=>q.status==='scenario_assumption'));
+ const uncertain=draftDecisionReview({name:'Observe instrument display'});
+ assert.ok(uncertain.questions.some(q=>q.status==='review_required'));
+ assert.equal(uncertain.proposedClassCode,'');
+ const jog=draftDecisionReview({name:'Replace bearing',instructions:'Controlled jogging required'});
+ assert.equal(jog.proposedClassCode,'');
 });
