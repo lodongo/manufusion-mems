@@ -6,7 +6,7 @@ import {appConfirm} from '../components/dialogs';
 export type SiteRisk={id:string;hazard:string;injury:string;mitigation:string;exposure:string;initialRatings:Record<string,number>|null;residualRatings:Record<string,number>|null;sourceInitialScore:number|null;sourceResidualScore:number|null;sourceRiskCode:string};
 type Task={id:string;name:string;duration:number;instructions:string;risks:SiteRisk[]};
 type Matrix={version:number;formula:'add'|'multiply';factors:{code:string;label:string;max:number;enabled:boolean}[];bands:{label:string;min:number;max:number;color:string}[]};
-export type SiteActivity={name:string;description:string;expectedEndState:string;tasks:Task[];matrix:Matrix|null;revision:number;canTasks:boolean;canRisk:boolean};
+export type SiteActivity={matrixVersion:number;name:string;description:string;expectedEndState:string;tasks:Task[];matrix:Matrix|null;revision:number;canTasks:boolean;canRisk:boolean};
 const uid=()=>crypto.randomUUID();
 const blankRisk=():SiteRisk=>({id:uid(),hazard:'',injury:'',mitigation:'',exposure:'',initialRatings:null,residualRatings:null,sourceInitialScore:null,sourceResidualScore:null,sourceRiskCode:''});
 const blankTask=():Task=>({id:uid(),name:'',duration:0,instructions:'',risks:[]});
