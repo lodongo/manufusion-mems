@@ -1,0 +1,3412 @@
+{
+  "format": "MEMS_V4_SCOPE_REVIEW_1",
+  "status": "unreconciled proposals, not asset classes or added counts",
+  "coverage": {
+    "sectorFamilies": 44,
+    "technologyCandidates": 378
+  },
+  "entries": [
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Rear-door heat exchanger",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Direct-to-chip CDU skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Single-phase immersion tank",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Two-phase immersion system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Modular edge data centre",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Containerized high-density GPU data centre",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Liquid-cooled compute rack",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Hybrid air-liquid cooling module",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Data centre leak detection zone",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centres and cloud",
+      "referenceClassCode": "IT-DCI-INF-004",
+      "proposedTechnologyName": "Waterless indirect evaporative cooler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centre electrical",
+      "referenceClassCode": "EL-ESS-UPS-001",
+      "proposedTechnologyName": "Modular IGBT online UPS",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centre electrical",
+      "referenceClassCode": "EL-ESS-UPS-001",
+      "proposedTechnologyName": "Silicon carbide online UPS",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centre electrical",
+      "referenceClassCode": "EL-ESS-UPS-001",
+      "proposedTechnologyName": "Distributed redundant UPS block",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centre electrical",
+      "referenceClassCode": "EL-ESS-UPS-001",
+      "proposedTechnologyName": "Static transfer switch",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centre electrical",
+      "referenceClassCode": "EL-ESS-UPS-001",
+      "proposedTechnologyName": "Intelligent branch circuit monitor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centre electrical",
+      "referenceClassCode": "EL-ESS-UPS-001",
+      "proposedTechnologyName": "Busway tap-off unit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Data centre electrical",
+      "referenceClassCode": "EL-ESS-UPS-001",
+      "proposedTechnologyName": "Rack-level DC power shelf",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aviation",
+      "referenceClassCode": "TR-AVN-ACF-001",
+      "proposedTechnologyName": "Turboprop transport aircraft",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aviation",
+      "referenceClassCode": "TR-AVN-ACF-001",
+      "proposedTechnologyName": "Regional turbofan aircraft",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aviation",
+      "referenceClassCode": "TR-AVN-ACF-001",
+      "proposedTechnologyName": "Widebody turbofan aircraft",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aviation",
+      "referenceClassCode": "TR-AVN-ACF-001",
+      "proposedTechnologyName": "All-electric trainer aircraft",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aviation",
+      "referenceClassCode": "TR-AVN-ACF-001",
+      "proposedTechnologyName": "Hybrid-electric demonstrator aircraft",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aviation",
+      "referenceClassCode": "TR-AVN-ACF-001",
+      "proposedTechnologyName": "Fly-by-wire actuator system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aviation",
+      "referenceClassCode": "TR-AVN-ACF-001",
+      "proposedTechnologyName": "Integrated modular avionics bay",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aviation",
+      "referenceClassCode": "TR-AVN-ACF-001",
+      "proposedTechnologyName": "Aircraft composite structural assembly",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aviation",
+      "referenceClassCode": "TR-AVN-ACF-001",
+      "proposedTechnologyName": "Aircraft electric braking assembly",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aircraft propulsion",
+      "referenceClassCode": "TR-AVN-ACF-005",
+      "proposedTechnologyName": "High-bypass turbofan",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aircraft propulsion",
+      "referenceClassCode": "TR-AVN-ACF-005",
+      "proposedTechnologyName": "Geared turbofan",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aircraft propulsion",
+      "referenceClassCode": "TR-AVN-ACF-005",
+      "proposedTechnologyName": "Turboprop engine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aircraft propulsion",
+      "referenceClassCode": "TR-AVN-ACF-005",
+      "proposedTechnologyName": "Piston aviation engine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aircraft propulsion",
+      "referenceClassCode": "TR-AVN-ACF-005",
+      "proposedTechnologyName": "Electric aircraft propulsion motor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aircraft propulsion",
+      "referenceClassCode": "TR-AVN-ACF-005",
+      "proposedTechnologyName": "Auxiliary power unit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Aircraft propulsion",
+      "referenceClassCode": "TR-AVN-ACF-005",
+      "proposedTechnologyName": "Variable-pitch propeller assembly",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Airport ground support",
+      "referenceClassCode": "TR-AVN-GSE-002",
+      "proposedTechnologyName": "Towbarless aircraft tractor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Airport ground support",
+      "referenceClassCode": "TR-AVN-GSE-002",
+      "proposedTechnologyName": "Electric aircraft tow tractor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Airport ground support",
+      "referenceClassCode": "TR-AVN-GSE-002",
+      "proposedTechnologyName": "Aircraft pushback tug",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Airport ground support",
+      "referenceClassCode": "TR-AVN-GSE-002",
+      "proposedTechnologyName": "Aircraft ground power cart",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Airport ground support",
+      "referenceClassCode": "TR-AVN-GSE-002",
+      "proposedTechnologyName": "Preconditioned air cart",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Airport ground support",
+      "referenceClassCode": "TR-AVN-GSE-002",
+      "proposedTechnologyName": "Aircraft deicing vehicle",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Airport ground support",
+      "referenceClassCode": "TR-AVN-GSE-002",
+      "proposedTechnologyName": "Aircraft belt loader",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Airport ground support",
+      "referenceClassCode": "TR-AVN-GSE-002",
+      "proposedTechnologyName": "Aircraft passenger boarding bridge",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "AC electric arc furnace",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "DC electric arc furnace",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "Ladle refining furnace",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "Vacuum degassing station",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "Continuous slab caster",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "Continuous billet caster",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "Direct reduced iron reactor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "Hydrogen direct reduction reactor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "Induction melting furnace",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel and metals",
+      "referenceClassCode": "PM-MTL-FND-003",
+      "proposedTechnologyName": "Submerged arc furnace",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel rolling",
+      "referenceClassCode": "PM-MTL-FND-005",
+      "proposedTechnologyName": "Hot strip finishing mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel rolling",
+      "referenceClassCode": "PM-MTL-FND-005",
+      "proposedTechnologyName": "Cold tandem rolling mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel rolling",
+      "referenceClassCode": "PM-MTL-FND-005",
+      "proposedTechnologyName": "Reversing cold mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel rolling",
+      "referenceClassCode": "PM-MTL-FND-005",
+      "proposedTechnologyName": "Wire rod mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel rolling",
+      "referenceClassCode": "PM-MTL-FND-005",
+      "proposedTechnologyName": "Plate rolling mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel rolling",
+      "referenceClassCode": "PM-MTL-FND-005",
+      "proposedTechnologyName": "Skin pass mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel rolling",
+      "referenceClassCode": "PM-MTL-FND-005",
+      "proposedTechnologyName": "Universal beam mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel rolling",
+      "referenceClassCode": "PM-MTL-FND-005",
+      "proposedTechnologyName": "Roll grinding station",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Steel rolling",
+      "referenceClassCode": "PM-MTL-FND-005",
+      "proposedTechnologyName": "Automatic flatness control system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Wet-process rotary kiln",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Dry preheater rotary kiln",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Precalciner rotary kiln",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Vertical shaft lime kiln",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Clinker grate cooler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Planetary clinker cooler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Cyclone preheater tower",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Alternative fuel dosing skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Kiln bypass gas conditioning system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement and lime",
+      "referenceClassCode": "PM-BMM-CEM-002",
+      "proposedTechnologyName": "Kiln shell thermal scanner",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement grinding",
+      "referenceClassCode": "PM-BMM-CEM-005",
+      "proposedTechnologyName": "Closed-circuit ball mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement grinding",
+      "referenceClassCode": "PM-BMM-CEM-005",
+      "proposedTechnologyName": "Vertical roller cement mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement grinding",
+      "referenceClassCode": "PM-BMM-CEM-005",
+      "proposedTechnologyName": "High-pressure grinding roll",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement grinding",
+      "referenceClassCode": "PM-BMM-CEM-005",
+      "proposedTechnologyName": "Dynamic air separator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement grinding",
+      "referenceClassCode": "PM-BMM-CEM-005",
+      "proposedTechnologyName": "Roller press finish-grinding circuit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement grinding",
+      "referenceClassCode": "PM-BMM-CEM-005",
+      "proposedTechnologyName": "Slag grinding mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Cement grinding",
+      "referenceClassCode": "PM-BMM-CEM-005",
+      "proposedTechnologyName": "Cement pneumatic conveying skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Tracked asphalt paver",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Wheeled asphalt paver",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Hydrostatic screed paver",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Electric-heated screed paver",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Road milling machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Cold recycler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Road stabilizer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Asphalt material transfer vehicle",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Slipform concrete paver",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and asphalt",
+      "referenceClassCode": "TR-CNP-CMP-002",
+      "proposedTechnologyName": "Pavement texture and curing machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Earthmoving and construction",
+      "referenceClassCode": "TR-CNP-EMV-001",
+      "proposedTechnologyName": "Conventional hydraulic excavator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Earthmoving and construction",
+      "referenceClassCode": "TR-CNP-EMV-001",
+      "proposedTechnologyName": "Electric cable-fed excavator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Earthmoving and construction",
+      "referenceClassCode": "TR-CNP-EMV-001",
+      "proposedTechnologyName": "Battery-electric excavator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Earthmoving and construction",
+      "referenceClassCode": "TR-CNP-EMV-001",
+      "proposedTechnologyName": "Long-reach excavator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Earthmoving and construction",
+      "referenceClassCode": "TR-CNP-EMV-001",
+      "proposedTechnologyName": "Amphibious excavator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Earthmoving and construction",
+      "referenceClassCode": "TR-CNP-EMV-001",
+      "proposedTechnologyName": "Machine-control grading excavator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Earthmoving and construction",
+      "referenceClassCode": "TR-CNP-EMV-001",
+      "proposedTechnologyName": "Autonomous excavator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Earthmoving and construction",
+      "referenceClassCode": "TR-CNP-EMV-001",
+      "proposedTechnologyName": "Tunnel heading excavator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and rail infrastructure",
+      "referenceClassCode": "CI-TRN-RLY-002",
+      "proposedTechnologyName": "Ballasted track",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and rail infrastructure",
+      "referenceClassCode": "CI-TRN-RLY-002",
+      "proposedTechnologyName": "Slab track",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and rail infrastructure",
+      "referenceClassCode": "CI-TRN-RLY-002",
+      "proposedTechnologyName": "Turnout and crossing assembly",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and rail infrastructure",
+      "referenceClassCode": "CI-TRN-RLY-002",
+      "proposedTechnologyName": "Rail expansion joint",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and rail infrastructure",
+      "referenceClassCode": "CI-TRN-RLY-002",
+      "proposedTechnologyName": "Embedded tram track",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and rail infrastructure",
+      "referenceClassCode": "CI-TRN-RLY-002",
+      "proposedTechnologyName": "Wayside hot bearing detector",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and rail infrastructure",
+      "referenceClassCode": "CI-TRN-RLY-002",
+      "proposedTechnologyName": "Axle counter detection section",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Road and rail infrastructure",
+      "referenceClassCode": "CI-TRN-RLY-002",
+      "proposedTechnologyName": "Track circuit detection section",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Rail traction",
+      "referenceClassCode": "TR-RAL-LOC-002",
+      "proposedTechnologyName": "DC traction electric locomotive",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Rail traction",
+      "referenceClassCode": "TR-RAL-LOC-002",
+      "proposedTechnologyName": "AC inverter electric locomotive",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Rail traction",
+      "referenceClassCode": "TR-RAL-LOC-002",
+      "proposedTechnologyName": "Dual-mode locomotive",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Rail traction",
+      "referenceClassCode": "TR-RAL-LOC-002",
+      "proposedTechnologyName": "Battery-electric multiple unit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Rail traction",
+      "referenceClassCode": "TR-RAL-LOC-002",
+      "proposedTechnologyName": "Hydrogen fuel-cell multiple unit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Rail traction",
+      "referenceClassCode": "TR-RAL-LOC-002",
+      "proposedTechnologyName": "Regenerative braking traction unit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Rail traction",
+      "referenceClassCode": "TR-RAL-LOC-002",
+      "proposedTechnologyName": "Wayside traction energy storage",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "Conventional shaft-drive cargo vessel",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "Diesel-electric vessel",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "LNG dual-fuel vessel",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "Methanol dual-fuel vessel",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "Battery-electric ferry",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "Hybrid propulsion tug",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "Azipod propulsion assembly",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "Onboard shore-power connection",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "Ballast water treatment skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Maritime and ports",
+      "referenceClassCode": "TR-MAR-VSL-001",
+      "proposedTechnologyName": "Marine exhaust gas scrubber",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining and aggregates",
+      "referenceClassCode": "AG-NRS-PRO-001",
+      "proposedTechnologyName": "Single-toggle jaw crusher",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining and aggregates",
+      "referenceClassCode": "AG-NRS-PRO-001",
+      "proposedTechnologyName": "Gyratory primary crusher",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining and aggregates",
+      "referenceClassCode": "AG-NRS-PRO-001",
+      "proposedTechnologyName": "Hydraulic cone crusher",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining and aggregates",
+      "referenceClassCode": "AG-NRS-PRO-001",
+      "proposedTechnologyName": "Vertical shaft impact crusher",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining and aggregates",
+      "referenceClassCode": "AG-NRS-PRO-001",
+      "proposedTechnologyName": "Horizontal shaft impact crusher",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining and aggregates",
+      "referenceClassCode": "AG-NRS-PRO-001",
+      "proposedTechnologyName": "Sizers and mineral breaker",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining and aggregates",
+      "referenceClassCode": "AG-NRS-PRO-001",
+      "proposedTechnologyName": "Mobile electric crushing plant",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining and aggregates",
+      "referenceClassCode": "AG-NRS-PRO-001",
+      "proposedTechnologyName": "High-pressure grinding roll for ore",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining and aggregates",
+      "referenceClassCode": "AG-NRS-PRO-001",
+      "proposedTechnologyName": "Autogenous grinding mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining mobile plant",
+      "referenceClassCode": "TR-CNP-EMV-008",
+      "proposedTechnologyName": "Mechanical-drive haul truck",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining mobile plant",
+      "referenceClassCode": "TR-CNP-EMV-008",
+      "proposedTechnologyName": "Diesel-electric haul truck",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining mobile plant",
+      "referenceClassCode": "TR-CNP-EMV-008",
+      "proposedTechnologyName": "Battery-electric haul truck",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining mobile plant",
+      "referenceClassCode": "TR-CNP-EMV-008",
+      "proposedTechnologyName": "Trolley-assisted haul truck",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining mobile plant",
+      "referenceClassCode": "TR-CNP-EMV-008",
+      "proposedTechnologyName": "Autonomous haul truck",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining mobile plant",
+      "referenceClassCode": "TR-CNP-EMV-008",
+      "proposedTechnologyName": "Articulated mine hauler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mining mobile plant",
+      "referenceClassCode": "TR-CNP-EMV-008",
+      "proposedTechnologyName": "Underground load-haul-dump machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mineral processing",
+      "referenceClassCode": "AG-NRS-PRO-004",
+      "proposedTechnologyName": "Mechanical flotation bank",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mineral processing",
+      "referenceClassCode": "AG-NRS-PRO-004",
+      "proposedTechnologyName": "Column flotation cell",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mineral processing",
+      "referenceClassCode": "AG-NRS-PRO-004",
+      "proposedTechnologyName": "Jameson-type flotation cell",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mineral processing",
+      "referenceClassCode": "AG-NRS-PRO-004",
+      "proposedTechnologyName": "Coarse-particle flotation separator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mineral processing",
+      "referenceClassCode": "AG-NRS-PRO-004",
+      "proposedTechnologyName": "Hydrocyclone cluster",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mineral processing",
+      "referenceClassCode": "AG-NRS-PRO-004",
+      "proposedTechnologyName": "High-intensity magnetic separator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mineral processing",
+      "referenceClassCode": "AG-NRS-PRO-004",
+      "proposedTechnologyName": "Optical ore sorter",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Mineral processing",
+      "referenceClassCode": "AG-NRS-PRO-004",
+      "proposedTechnologyName": "X-ray transmission ore sorter",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Water treatment",
+      "referenceClassCode": "UT-WTS-TRT-001",
+      "proposedTechnologyName": "Brackish water RO train",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Water treatment",
+      "referenceClassCode": "UT-WTS-TRT-001",
+      "proposedTechnologyName": "Seawater RO train",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Water treatment",
+      "referenceClassCode": "UT-WTS-TRT-001",
+      "proposedTechnologyName": "Nanofiltration skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Water treatment",
+      "referenceClassCode": "UT-WTS-TRT-001",
+      "proposedTechnologyName": "Ultrafiltration membrane skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Water treatment",
+      "referenceClassCode": "UT-WTS-TRT-001",
+      "proposedTechnologyName": "Electrodialysis reversal unit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Water treatment",
+      "referenceClassCode": "UT-WTS-TRT-001",
+      "proposedTechnologyName": "Membrane distillation skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Water treatment",
+      "referenceClassCode": "UT-WTS-TRT-001",
+      "proposedTechnologyName": "RO energy recovery device",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Water treatment",
+      "referenceClassCode": "UT-WTS-TRT-001",
+      "proposedTechnologyName": "Automated clean-in-place membrane skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Conventional activated sludge train",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Membrane bioreactor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Moving bed biofilm reactor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Sequencing batch reactor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Anaerobic membrane bioreactor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Upflow anaerobic sludge blanket reactor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Sludge thermal hydrolysis",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Biogas upgrading skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Sludge screw press",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Wastewater and circular economy",
+      "referenceClassCode": "EH-WWT-PLT-002",
+      "proposedTechnologyName": "Nutrient recovery crystallizer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Renewable generation",
+      "referenceClassCode": "EL-GEN-REN-004",
+      "proposedTechnologyName": "Fixed-speed induction wind turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Renewable generation",
+      "referenceClassCode": "EL-GEN-REN-004",
+      "proposedTechnologyName": "Doubly-fed wind turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Renewable generation",
+      "referenceClassCode": "EL-GEN-REN-004",
+      "proposedTechnologyName": "Direct-drive permanent magnet turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Renewable generation",
+      "referenceClassCode": "EL-GEN-REN-004",
+      "proposedTechnologyName": "Offshore geared wind turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Renewable generation",
+      "referenceClassCode": "EL-GEN-REN-004",
+      "proposedTechnologyName": "Floating offshore wind platform",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Renewable generation",
+      "referenceClassCode": "EL-GEN-REN-004",
+      "proposedTechnologyName": "Vertical-axis wind turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Renewable generation",
+      "referenceClassCode": "EL-GEN-REN-004",
+      "proposedTechnologyName": "Tidal stream turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Solar and distributed power",
+      "referenceClassCode": "EL-GEN-REN-003",
+      "proposedTechnologyName": "Central solar inverter",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Solar and distributed power",
+      "referenceClassCode": "EL-GEN-REN-003",
+      "proposedTechnologyName": "String solar inverter",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Solar and distributed power",
+      "referenceClassCode": "EL-GEN-REN-003",
+      "proposedTechnologyName": "Microinverter array",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Solar and distributed power",
+      "referenceClassCode": "EL-GEN-REN-003",
+      "proposedTechnologyName": "Hybrid storage inverter",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Solar and distributed power",
+      "referenceClassCode": "EL-GEN-REN-003",
+      "proposedTechnologyName": "Grid-forming inverter",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Solar and distributed power",
+      "referenceClassCode": "EL-GEN-REN-003",
+      "proposedTechnologyName": "Solar DC optimizer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Solar and distributed power",
+      "referenceClassCode": "EL-GEN-REN-003",
+      "proposedTechnologyName": "PV tracker controller",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Solar and distributed power",
+      "referenceClassCode": "EL-GEN-REN-003",
+      "proposedTechnologyName": "Agrivoltaic tracking system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Solar and distributed power",
+      "referenceClassCode": "EL-GEN-REN-003",
+      "proposedTechnologyName": "Floating PV platform",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Battery storage",
+      "referenceClassCode": "EL-ESS-BAT-001",
+      "proposedTechnologyName": "Lead-acid stationary storage",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Battery storage",
+      "referenceClassCode": "EL-ESS-BAT-001",
+      "proposedTechnologyName": "Lithium iron phosphate BESS",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Battery storage",
+      "referenceClassCode": "EL-ESS-BAT-001",
+      "proposedTechnologyName": "Nickel manganese cobalt BESS",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Battery storage",
+      "referenceClassCode": "EL-ESS-BAT-001",
+      "proposedTechnologyName": "Sodium-ion BESS",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Battery storage",
+      "referenceClassCode": "EL-ESS-BAT-001",
+      "proposedTechnologyName": "Vanadium redox flow battery",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Battery storage",
+      "referenceClassCode": "EL-ESS-BAT-001",
+      "proposedTechnologyName": "Iron flow battery",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Battery storage",
+      "referenceClassCode": "EL-ESS-BAT-001",
+      "proposedTechnologyName": "Second-life EV battery storage",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Battery storage",
+      "referenceClassCode": "EL-ESS-BAT-001",
+      "proposedTechnologyName": "Containerized liquid-cooled BESS",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Battery storage",
+      "referenceClassCode": "EL-ESS-BAT-001",
+      "proposedTechnologyName": "Flywheel energy storage",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Hydrogen and power-to-X",
+      "referenceClassCode": "EL-ESS-PQL-003",
+      "proposedTechnologyName": "Alkaline electrolyser",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Hydrogen and power-to-X",
+      "referenceClassCode": "EL-ESS-PQL-003",
+      "proposedTechnologyName": "PEM electrolyser",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Hydrogen and power-to-X",
+      "referenceClassCode": "EL-ESS-PQL-003",
+      "proposedTechnologyName": "Solid oxide electrolyser",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Hydrogen and power-to-X",
+      "referenceClassCode": "EL-ESS-PQL-003",
+      "proposedTechnologyName": "Anion exchange membrane electrolyser",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Hydrogen and power-to-X",
+      "referenceClassCode": "EL-ESS-PQL-003",
+      "proposedTechnologyName": "Hydrogen purification skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Hydrogen and power-to-X",
+      "referenceClassCode": "EL-ESS-PQL-003",
+      "proposedTechnologyName": "Hydrogen compression skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Hydrogen and power-to-X",
+      "referenceClassCode": "EL-ESS-PQL-003",
+      "proposedTechnologyName": "Hydrogen storage manifold",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Hydrogen and power-to-X",
+      "referenceClassCode": "EL-ESS-PQL-003",
+      "proposedTechnologyName": "Hydrogen fuel-cell stationary power unit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Hydrogen and power-to-X",
+      "referenceClassCode": "EL-ESS-PQL-003",
+      "proposedTechnologyName": "Ammonia cracking skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Power systems",
+      "referenceClassCode": "EL-HVS-TRF-001",
+      "proposedTechnologyName": "Oil-filled conservator transformer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Power systems",
+      "referenceClassCode": "EL-HVS-TRF-001",
+      "proposedTechnologyName": "Sealed oil transformer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Power systems",
+      "referenceClassCode": "EL-HVS-TRF-001",
+      "proposedTechnologyName": "Cast-resin dry transformer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Power systems",
+      "referenceClassCode": "EL-HVS-TRF-001",
+      "proposedTechnologyName": "Gas-insulated transformer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Power systems",
+      "referenceClassCode": "EL-HVS-TRF-001",
+      "proposedTechnologyName": "Phase-shifting transformer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Power systems",
+      "referenceClassCode": "EL-HVS-TRF-001",
+      "proposedTechnologyName": "Converter transformer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Power systems",
+      "referenceClassCode": "EL-HVS-TRF-001",
+      "proposedTechnologyName": "Solid-state transformer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Power systems",
+      "referenceClassCode": "EL-HVS-TRF-001",
+      "proposedTechnologyName": "Mobile substation transformer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Refrigeration and HVAC",
+      "referenceClassCode": "UT-REF-PLT-003",
+      "proposedTechnologyName": "Transcritical CO2 booster rack",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Refrigeration and HVAC",
+      "referenceClassCode": "UT-REF-PLT-003",
+      "proposedTechnologyName": "CO2 cascade refrigeration",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Refrigeration and HVAC",
+      "referenceClassCode": "UT-REF-PLT-003",
+      "proposedTechnologyName": "CO2 ejector refrigeration",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Refrigeration and HVAC",
+      "referenceClassCode": "UT-REF-PLT-003",
+      "proposedTechnologyName": "Ammonia screw refrigeration plant",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Refrigeration and HVAC",
+      "referenceClassCode": "UT-REF-PLT-003",
+      "proposedTechnologyName": "Ammonia absorption chiller",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Refrigeration and HVAC",
+      "referenceClassCode": "UT-REF-PLT-003",
+      "proposedTechnologyName": "Low-GWP HFO centrifugal chiller",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Refrigeration and HVAC",
+      "referenceClassCode": "UT-REF-PLT-003",
+      "proposedTechnologyName": "Magnetic bearing centrifugal chiller",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Refrigeration and HVAC",
+      "referenceClassCode": "UT-REF-PLT-003",
+      "proposedTechnologyName": "Industrial heat pump",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Refrigeration and HVAC",
+      "referenceClassCode": "UT-REF-PLT-003",
+      "proposedTechnologyName": "Ice thermal storage system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Mechanical cam isobaric filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Electronic pneumatic isobaric filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Servo volumetric filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Flowmeter-controlled counterpressure filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Aseptic cold-fill rotary filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Hot-fill rotary filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Ultra-clean filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Can counterpressure filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Glass bottle isobaric filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Food and beverage filling",
+      "referenceClassCode": "PM-BEV-FIL-001",
+      "proposedTechnologyName": "Bag-in-box aseptic filler",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Packaging and capping",
+      "referenceClassCode": "PM-BEV-FIL-011",
+      "proposedTechnologyName": "Magnetic clutch screw capper",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Packaging and capping",
+      "referenceClassCode": "PM-BEV-FIL-011",
+      "proposedTechnologyName": "Mechanical torque clutch capper",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Packaging and capping",
+      "referenceClassCode": "PM-BEV-FIL-011",
+      "proposedTechnologyName": "Single-servo head capper",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Packaging and capping",
+      "referenceClassCode": "PM-BEV-FIL-011",
+      "proposedTechnologyName": "Independent dual-axis servo capper",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Packaging and capping",
+      "referenceClassCode": "PM-BEV-FIL-011",
+      "proposedTechnologyName": "Roll-on pilfer-proof capper",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Packaging and capping",
+      "referenceClassCode": "PM-BEV-FIL-011",
+      "proposedTechnologyName": "Crown corker",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Packaging and capping",
+      "referenceClassCode": "PM-BEV-FIL-011",
+      "proposedTechnologyName": "Snap capper",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Packaging and capping",
+      "referenceClassCode": "PM-BEV-FIL-011",
+      "proposedTechnologyName": "Induction seal capper",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Packaging and capping",
+      "referenceClassCode": "PM-BEV-FIL-011",
+      "proposedTechnologyName": "Tethered cap application system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pharmaceutical and biotechnology",
+      "referenceClassCode": "PM-PHA-STE-008",
+      "proposedTechnologyName": "Gravity displacement sterilizer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pharmaceutical and biotechnology",
+      "referenceClassCode": "PM-PHA-STE-008",
+      "proposedTechnologyName": "Pre-vacuum steam sterilizer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pharmaceutical and biotechnology",
+      "referenceClassCode": "PM-PHA-STE-008",
+      "proposedTechnologyName": "Steam-air mixture sterilizer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pharmaceutical and biotechnology",
+      "referenceClassCode": "PM-PHA-STE-008",
+      "proposedTechnologyName": "Water cascade sterilizer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pharmaceutical and biotechnology",
+      "referenceClassCode": "PM-PHA-STE-008",
+      "proposedTechnologyName": "Superheated water spray sterilizer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pharmaceutical and biotechnology",
+      "referenceClassCode": "PM-PHA-STE-008",
+      "proposedTechnologyName": "Vaporized hydrogen peroxide isolator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pharmaceutical and biotechnology",
+      "referenceClassCode": "PM-PHA-STE-008",
+      "proposedTechnologyName": "Electron beam sterilization system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pharmaceutical and biotechnology",
+      "referenceClassCode": "PM-PHA-STE-008",
+      "proposedTechnologyName": "Continuous bioprocess skid",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pharmaceutical and biotechnology",
+      "referenceClassCode": "PM-PHA-STE-008",
+      "proposedTechnologyName": "Single-use bioreactor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Healthcare",
+      "referenceClassCode": "MD-THR-LSP-001",
+      "proposedTechnologyName": "Pneumatic ICU ventilator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Healthcare",
+      "referenceClassCode": "MD-THR-LSP-001",
+      "proposedTechnologyName": "Turbine-driven ICU ventilator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Healthcare",
+      "referenceClassCode": "MD-THR-LSP-001",
+      "proposedTechnologyName": "Neonatal high-frequency ventilator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Healthcare",
+      "referenceClassCode": "MD-THR-LSP-001",
+      "proposedTechnologyName": "Transport ventilator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Healthcare",
+      "referenceClassCode": "MD-THR-LSP-001",
+      "proposedTechnologyName": "Anesthesia ventilation workstation",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Healthcare",
+      "referenceClassCode": "MD-THR-LSP-001",
+      "proposedTechnologyName": "Noninvasive ventilator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Healthcare",
+      "referenceClassCode": "MD-THR-LSP-001",
+      "proposedTechnologyName": "Home mechanical ventilator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Healthcare",
+      "referenceClassCode": "MD-THR-LSP-001",
+      "proposedTechnologyName": "High-flow respiratory therapy device",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "Hydraulic industrial robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "Electric six-axis robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "Collaborative torque-sensing robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "Parallel delta robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "SCARA assembly robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "Cleanroom robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "Food-grade washdown robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "Heavy-payload foundry robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "Vision-guided picking robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial automation",
+      "referenceClassCode": "AC-ROB-ROB-001",
+      "proposedTechnologyName": "Mobile manipulator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Magnetic tape AGV",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Laser-guided AGV",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Natural-feature SLAM AMR",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Vision-guided AMR",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Under-rack lifting AMR",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Autonomous pallet jack",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Autonomous reach truck",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Automated shuttle carrier",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Cube storage robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Industrial logistics",
+      "referenceClassCode": "MH-IND-AUT-002",
+      "proposedTechnologyName": "Autonomous yard tractor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Textiles",
+      "referenceClassCode": "PM-TXT-FAB-001",
+      "proposedTechnologyName": "Shuttle loom",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Textiles",
+      "referenceClassCode": "PM-TXT-FAB-001",
+      "proposedTechnologyName": "Projectile loom",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Textiles",
+      "referenceClassCode": "PM-TXT-FAB-001",
+      "proposedTechnologyName": "Rapier loom",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Textiles",
+      "referenceClassCode": "PM-TXT-FAB-001",
+      "proposedTechnologyName": "Air-jet loom",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Textiles",
+      "referenceClassCode": "PM-TXT-FAB-001",
+      "proposedTechnologyName": "Water-jet loom",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Textiles",
+      "referenceClassCode": "PM-TXT-FAB-001",
+      "proposedTechnologyName": "Electronic jacquard loom",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Textiles",
+      "referenceClassCode": "PM-TXT-FAB-001",
+      "proposedTechnologyName": "Circular knitting machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Textiles",
+      "referenceClassCode": "PM-TXT-FAB-001",
+      "proposedTechnologyName": "Warp knitting machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pulp paper and printing",
+      "referenceClassCode": "PM-PPR-PLP-003",
+      "proposedTechnologyName": "Fourdrinier paper machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pulp paper and printing",
+      "referenceClassCode": "PM-PPR-PLP-003",
+      "proposedTechnologyName": "Twin-wire former",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pulp paper and printing",
+      "referenceClassCode": "PM-PPR-PLP-003",
+      "proposedTechnologyName": "Crescent former tissue machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pulp paper and printing",
+      "referenceClassCode": "PM-PPR-PLP-003",
+      "proposedTechnologyName": "Cylinder mould machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pulp paper and printing",
+      "referenceClassCode": "PM-PPR-PLP-003",
+      "proposedTechnologyName": "Shoe press",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pulp paper and printing",
+      "referenceClassCode": "PM-PPR-PLP-003",
+      "proposedTechnologyName": "Yankee dryer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pulp paper and printing",
+      "referenceClassCode": "PM-PPR-PLP-003",
+      "proposedTechnologyName": "Through-air dryer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pulp paper and printing",
+      "referenceClassCode": "PM-PPR-PLP-003",
+      "proposedTechnologyName": "Online paper coating station",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Pulp paper and printing",
+      "referenceClassCode": "PM-PPR-PLP-003",
+      "proposedTechnologyName": "Calender stack",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Machining and additive manufacturing",
+      "referenceClassCode": "PM-MTL-MCH-003",
+      "proposedTechnologyName": "Manual knee milling machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Machining and additive manufacturing",
+      "referenceClassCode": "PM-MTL-MCH-003",
+      "proposedTechnologyName": "Three-axis CNC mill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Machining and additive manufacturing",
+      "referenceClassCode": "PM-MTL-MCH-003",
+      "proposedTechnologyName": "Five-axis machining centre",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Machining and additive manufacturing",
+      "referenceClassCode": "PM-MTL-MCH-003",
+      "proposedTechnologyName": "High-speed motor-spindle centre",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Machining and additive manufacturing",
+      "referenceClassCode": "PM-MTL-MCH-003",
+      "proposedTechnologyName": "Mill-turn centre",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Machining and additive manufacturing",
+      "referenceClassCode": "PM-MTL-MCH-003",
+      "proposedTechnologyName": "Laser powder bed fusion machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Machining and additive manufacturing",
+      "referenceClassCode": "PM-MTL-MCH-003",
+      "proposedTechnologyName": "Directed energy deposition machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Machining and additive manufacturing",
+      "referenceClassCode": "PM-MTL-MCH-003",
+      "proposedTechnologyName": "Binder jet metal printer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Machining and additive manufacturing",
+      "referenceClassCode": "PM-MTL-MCH-003",
+      "proposedTechnologyName": "Wire arc additive manufacturing cell",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Plastics and composites",
+      "referenceClassCode": "PM-PLR-INJ-001",
+      "proposedTechnologyName": "Hydraulic injection moulder",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Plastics and composites",
+      "referenceClassCode": "PM-PLR-INJ-001",
+      "proposedTechnologyName": "All-electric injection moulder",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Plastics and composites",
+      "referenceClassCode": "PM-PLR-INJ-001",
+      "proposedTechnologyName": "Hybrid injection moulder",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Plastics and composites",
+      "referenceClassCode": "PM-PLR-INJ-001",
+      "proposedTechnologyName": "Multi-material injection moulder",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Plastics and composites",
+      "referenceClassCode": "PM-PLR-INJ-001",
+      "proposedTechnologyName": "Gas-assisted injection moulder",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Plastics and composites",
+      "referenceClassCode": "PM-PLR-INJ-001",
+      "proposedTechnologyName": "Micro injection moulder",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Plastics and composites",
+      "referenceClassCode": "PM-PLR-INJ-001",
+      "proposedTechnologyName": "Compression moulding press",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Plastics and composites",
+      "referenceClassCode": "PM-PLR-INJ-001",
+      "proposedTechnologyName": "Resin transfer moulding cell",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Plastics and composites",
+      "referenceClassCode": "PM-PLR-INJ-001",
+      "proposedTechnologyName": "Automated fibre placement machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Surface mount pick-and-place machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Reflow solder oven",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Selective soldering machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Wafer dicing saw",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Wafer bonding machine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Plasma etch chamber",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Physical vapour deposition chamber",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Chemical vapour deposition chamber",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Lithography exposure tool",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Chemical mechanical planarization tool",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Semiconductor electronics",
+      "referenceClassCode": "PM-ELE-ASM-001",
+      "proposedTechnologyName": "Automated wafer handling robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Agriculture and food production",
+      "referenceClassCode": "AG-LVE-DAI-002",
+      "proposedTechnologyName": "Conventional milking parlour",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Agriculture and food production",
+      "referenceClassCode": "AG-LVE-DAI-002",
+      "proposedTechnologyName": "Rotary milking parlour",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Agriculture and food production",
+      "referenceClassCode": "AG-LVE-DAI-002",
+      "proposedTechnologyName": "Single-stall milking robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Agriculture and food production",
+      "referenceClassCode": "AG-LVE-DAI-002",
+      "proposedTechnologyName": "Multi-stall robotic milking system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Agriculture and food production",
+      "referenceClassCode": "AG-LVE-DAI-002",
+      "proposedTechnologyName": "Automated teat preparation station",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Agriculture and food production",
+      "referenceClassCode": "AG-LVE-DAI-002",
+      "proposedTechnologyName": "Inline milk quality analyzer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Agriculture and food production",
+      "referenceClassCode": "AG-LVE-DAI-002",
+      "proposedTechnologyName": "Automated calf feeding station",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Agriculture and food production",
+      "referenceClassCode": "AG-LVE-DAI-002",
+      "proposedTechnologyName": "Precision livestock monitoring station",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Precision farming",
+      "referenceClassCode": "AG-FLD-TRC-003",
+      "proposedTechnologyName": "Conventional combine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Precision farming",
+      "referenceClassCode": "AG-FLD-TRC-003",
+      "proposedTechnologyName": "Axial-flow combine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Precision farming",
+      "referenceClassCode": "AG-FLD-TRC-003",
+      "proposedTechnologyName": "Hybrid threshing combine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Precision farming",
+      "referenceClassCode": "AG-FLD-TRC-003",
+      "proposedTechnologyName": "Autonomous combine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Precision farming",
+      "referenceClassCode": "AG-FLD-TRC-003",
+      "proposedTechnologyName": "Electric agricultural tractor",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Precision farming",
+      "referenceClassCode": "AG-FLD-TRC-003",
+      "proposedTechnologyName": "Variable-rate sprayer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Precision farming",
+      "referenceClassCode": "AG-FLD-TRC-003",
+      "proposedTechnologyName": "Precision seed drill",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Precision farming",
+      "referenceClassCode": "AG-FLD-TRC-003",
+      "proposedTechnologyName": "Agricultural drone",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Precision farming",
+      "referenceClassCode": "AG-FLD-TRC-003",
+      "proposedTechnologyName": "Robotic field weeder",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Laboratory and metrology",
+      "referenceClassCode": "LB-ANL-CHR-003",
+      "proposedTechnologyName": "Single quadrupole GC-MS",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Laboratory and metrology",
+      "referenceClassCode": "LB-ANL-CHR-003",
+      "proposedTechnologyName": "Triple quadrupole LC-MS",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Laboratory and metrology",
+      "referenceClassCode": "LB-ANL-CHR-003",
+      "proposedTechnologyName": "Time-of-flight mass spectrometer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Laboratory and metrology",
+      "referenceClassCode": "LB-ANL-CHR-003",
+      "proposedTechnologyName": "Orbitrap mass spectrometer",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Laboratory and metrology",
+      "referenceClassCode": "LB-ANL-CHR-003",
+      "proposedTechnologyName": "ICP-MS instrument",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Laboratory and metrology",
+      "referenceClassCode": "LB-ANL-CHR-003",
+      "proposedTechnologyName": "MALDI-TOF instrument",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Laboratory and metrology",
+      "referenceClassCode": "LB-ANL-CHR-003",
+      "proposedTechnologyName": "Automated sample preparation robot",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Laboratory and metrology",
+      "referenceClassCode": "LB-ANL-CHR-003",
+      "proposedTechnologyName": "Cryogenic sample storage unit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Commercial buildings",
+      "referenceClassCode": "UT-BSV-LFT-001",
+      "proposedTechnologyName": "Hydraulic passenger lift",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Commercial buildings",
+      "referenceClassCode": "UT-BSV-LFT-001",
+      "proposedTechnologyName": "Geared traction passenger lift",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Commercial buildings",
+      "referenceClassCode": "UT-BSV-LFT-001",
+      "proposedTechnologyName": "Gearless traction lift",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Commercial buildings",
+      "referenceClassCode": "UT-BSV-LFT-001",
+      "proposedTechnologyName": "Machine-room-less lift",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Commercial buildings",
+      "referenceClassCode": "UT-BSV-LFT-001",
+      "proposedTechnologyName": "Destination-dispatch elevator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Commercial buildings",
+      "referenceClassCode": "UT-BSV-LFT-001",
+      "proposedTechnologyName": "Regenerative traction elevator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Commercial buildings",
+      "referenceClassCode": "UT-BSV-LFT-001",
+      "proposedTechnologyName": "Platform accessibility lift",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Commercial buildings",
+      "referenceClassCode": "UT-BSV-LFT-001",
+      "proposedTechnologyName": "High-rise double-deck elevator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Fire protection",
+      "referenceClassCode": "EH-FIR-MAN-004",
+      "proposedTechnologyName": "Diesel fire pump",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Fire protection",
+      "referenceClassCode": "EH-FIR-MAN-004",
+      "proposedTechnologyName": "Electric fire pump",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Fire protection",
+      "referenceClassCode": "EH-FIR-MAN-004",
+      "proposedTechnologyName": "Vertical turbine fire pump",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Fire protection",
+      "referenceClassCode": "EH-FIR-MAN-004",
+      "proposedTechnologyName": "Split-case fire pump",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Fire protection",
+      "referenceClassCode": "EH-FIR-MAN-004",
+      "proposedTechnologyName": "Fire pump jockey system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Fire protection",
+      "referenceClassCode": "EH-FIR-MAN-004",
+      "proposedTechnologyName": "Foam-water fire pump system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Fire protection",
+      "referenceClassCode": "EH-FIR-MAN-004",
+      "proposedTechnologyName": "Water mist pump unit",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Fire protection",
+      "referenceClassCode": "EH-FIR-MAN-004",
+      "proposedTechnologyName": "Deluge valve station",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Oil gas and process energy",
+      "referenceClassCode": "EL-GEN-TRB-001",
+      "proposedTechnologyName": "Industrial gas turbine generator",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Oil gas and process energy",
+      "referenceClassCode": "EL-GEN-TRB-001",
+      "proposedTechnologyName": "Aeroderivative gas turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Oil gas and process energy",
+      "referenceClassCode": "EL-GEN-TRB-001",
+      "proposedTechnologyName": "Combined-cycle gas turbine train",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Oil gas and process energy",
+      "referenceClassCode": "EL-GEN-TRB-001",
+      "proposedTechnologyName": "Mechanical drive gas turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Oil gas and process energy",
+      "referenceClassCode": "EL-GEN-TRB-001",
+      "proposedTechnologyName": "Waste heat recovery turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Oil gas and process energy",
+      "referenceClassCode": "EL-GEN-TRB-001",
+      "proposedTechnologyName": "Organic Rankine cycle turbine",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Oil gas and process energy",
+      "referenceClassCode": "EL-GEN-TRB-001",
+      "proposedTechnologyName": "Gas compression turbine package",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Public infrastructure and security",
+      "referenceClassCode": "EH-SEC-VLT-002",
+      "proposedTechnologyName": "Conventional X-ray baggage scanner",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Public infrastructure and security",
+      "referenceClassCode": "EH-SEC-VLT-002",
+      "proposedTechnologyName": "Computed tomography baggage scanner",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Public infrastructure and security",
+      "referenceClassCode": "EH-SEC-VLT-002",
+      "proposedTechnologyName": "Automated tray return system",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Public infrastructure and security",
+      "referenceClassCode": "EH-SEC-VLT-002",
+      "proposedTechnologyName": "Walk-through metal detector",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Public infrastructure and security",
+      "referenceClassCode": "EH-SEC-VLT-002",
+      "proposedTechnologyName": "Explosive trace detector",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Public infrastructure and security",
+      "referenceClassCode": "EH-SEC-VLT-002",
+      "proposedTechnologyName": "Biometric access gate",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Public infrastructure and security",
+      "referenceClassCode": "EH-SEC-VLT-002",
+      "proposedTechnologyName": "Video analytics edge appliance",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Warehousing lifting and ports",
+      "referenceClassCode": "MH-LFT-CRN-002",
+      "proposedTechnologyName": "Rail-mounted gantry crane",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Warehousing lifting and ports",
+      "referenceClassCode": "MH-LFT-CRN-002",
+      "proposedTechnologyName": "Rubber-tyred gantry crane",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Warehousing lifting and ports",
+      "referenceClassCode": "MH-LFT-CRN-002",
+      "proposedTechnologyName": "Electric rubber-tyred gantry crane",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Warehousing lifting and ports",
+      "referenceClassCode": "MH-LFT-CRN-002",
+      "proposedTechnologyName": "Automated stacking crane",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Warehousing lifting and ports",
+      "referenceClassCode": "MH-LFT-CRN-002",
+      "proposedTechnologyName": "Ship-to-shore container crane",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Warehousing lifting and ports",
+      "referenceClassCode": "MH-LFT-CRN-002",
+      "proposedTechnologyName": "Container straddle carrier",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Warehousing lifting and ports",
+      "referenceClassCode": "MH-LFT-CRN-002",
+      "proposedTechnologyName": "Remote-operated overhead crane",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    },
+    {
+      "sector": "Warehousing lifting and ports",
+      "referenceClassCode": "MH-LFT-CRN-002",
+      "proposedTechnologyName": "Automated coil handling crane",
+      "status": "scope_review_only",
+      "deduplicateAgainstCompleteV3": true,
+      "classificationDecision": "determine distinct asset class vs governed variant vs assembly before coding",
+      "requiresAssemblyAndActivityAuthoring": true
+    }
+  ]
+}
