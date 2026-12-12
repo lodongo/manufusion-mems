@@ -444,13 +444,14 @@ export const preventiveMaintenanceRoutes={
  if(Number(b.version)!==version)throw new HttpError(409,'Schedule preference changed. Reload.');
  if(typeof b.included!=='boolean')throw new HttpError(400,'Choose whether to include this activity.');
  const unit=str(b.frequencyUnit),count=Number(b.frequency),discipline=str(b.disciplineCode);
- if(unit)check(()=>validateFrequency(unit,count));
- if(discipline&&!(await references('disciplines')).some(d=>d.code===discipline))throw new HttpError(400,'Select an active discipline.');
+ if(unit.length>32||discipline.length>128||unit&&(!Number.isSafeInteger(count)||count<1||count>1000000))throw new HttpError(400,'Invalid frequency or discipline.');
+ if(b.included&&unit)check(()=>validateFrequency(unit,count));
+ if(b.included&&discipline&&!(await references('disciplines')).some(d=>d.code===discipline))throw new HttpError(400,'Select an active discipline.');
  await pmAuthorize(ctx,'schedule',loc.path,true);
  const sid=createHash('sha256').update('asset-pm:'+source.id).digest('hex').slice(0,32),sp=schedules(ctx)+'/'+sid,existing=await getDoc(sp),cfg=await config(ctx);
  const selectedSkills=Array.isArray(b.skillCodes)?[...new Set(b.skillCodes.map(str).filter(Boolean))]:source.skillCodes;
- if(selectedSkills.length>100||selectedSkills.some(code=>!skillNames.has(code)))throw new HttpError(400,'Choose valid active HR skills.');
- const data={assemblyId:target,activityCode,included:b.included,skillCodes:selectedSkills,frequencyUnit:unit,frequency:unit?count:null,disciplineCode:discipline,riskLevelCode:str(b.riskLevelCode),machineState:str(b.machineState),pmActivityMode:str(b.pmActivityMode),anchor:str(b.anchor),endState:str(b.endState),shiftStarts:Array.isArray(b.shiftStarts)?b.shiftStarts.map(str):[],answers:isObj(b.answers)?b.answers:{},version:version+1,updatedAt:nowIso(),updatedBy:ctx.uid};
+ if(selectedSkills.length>100||b.included&&selectedSkills.some(code=>!skillNames.has(code)))throw new HttpError(400,'Choose valid active HR skills.');
+ const data={assemblyId:target,activityCode,included:b.included,skillCodes:selectedSkills,frequencyUnit:unit,frequency:unit?count:null,disciplineCode:discipline,riskLevelCode:str(b.riskLevelCode),machineState:str(b.machineState),pmActivityMode:str(b.pmActivityMode),anchor:str(b.anchor),endState:str(b.endState),shiftStarts:Array.isArray(b.shiftStarts)?b.shiftStarts.map(str):[],answers:taskDecisionPath((isObj(b.answers)?Object.fromEntries(Object.entries(b.answers).filter(([,v])=>v==='yes'||v==='no')):{}) as Record<string,string>).answers,version:version+1,updatedAt:nowIso(),updatedBy:ctx.uid};
  const writes:Parameters<typeof commitChecked>[0]=[{path:p,data,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:p+'/versions/'+String(version+1),data:{before:old?.data||{},after:data},precondition:{exists:false}}];
  // A disabled catalogue row is adopted by reference; it has no occurrence stream until explicitly enabled.
  if(b.included===true||existing){
@@ -467,7 +468,7 @@ export const preventiveMaintenanceRoutes={
    if(!source.localActivity&&!reference)throw new HttpError(409,'Assembly catalogue reference is unavailable.');
    const site=await readSiteCatalogueActivity(ctx,target,reference,activityCode);
    const detail=reference?await readCandidateActivityDetail(reference,activityCode):null;
-   const tasks=site.tasks.filter(t=>isObj(t)&&str(t.name)&&Number(t.duration)>0);
+   const taskRows:Obj[]=site.tasks.filter(isObj);const tasks=taskRows.filter(t=>str(t.name)&&Number.isFinite(Number(t.duration))&&Number(t.duration)>0);
    if(!tasks.length||tasks.length!==site.tasks.length)throw new HttpError(400,'Configure positive durations for every activity task before enabling.');
    const skills=selectedSkills;
    if(!skills.length||skills.some(code=>!skillNames.has(code)))throw new HttpError(400,'Complete valid HR skill references for this activity.');
