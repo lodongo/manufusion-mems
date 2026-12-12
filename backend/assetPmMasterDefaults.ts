@@ -164,7 +164,7 @@ function frequency(a:Obj,subject:string,statutory:boolean){
 function sourceDecisionAnswers(row:Obj):Record<string,string>{
  const tree=isObj(row.decisionTree)?row.decisionTree:isObj(row.safetyDecisionTree)?row.safetyDecisionTree:{};
  const source=isObj(row.answers)?row.answers:isObj(tree.answers)?tree.answers:{};
- const entries=[...Object.entries(source),...arr(tree.questions).map(q=>[str(q.key)||str(q.code),q.answer] as [string,unknown])];
+ const entries=[...arr(tree.questions).map(q=>[str(q.key)||str(q.code),q.answer] as [string,unknown]),...Object.entries(source)];
  const allowed=new Set<string>(TASK_QUESTIONS.map(([key])=>key));
  return Object.fromEntries(entries.filter(([key,v])=>allowed.has(key)&&(v==='yes'||v==='no'||v===true||v===false)).map(([key,v])=>[key,v===true?'yes':v===false?'no':v])) as Record<string,string>;
 }
