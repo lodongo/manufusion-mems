@@ -131,6 +131,13 @@ export async function resolveGenericTaskScope(ctx:Pick<OrgContext,'orgId'>,siteI
 }
 export async function adoptedGenericTasks(ctx:OrgContext,siteId:string){return resolveGenericTaskScope(ctx,siteId);}
 export async function genericTaskForSite(ctx:Pick<OrgContext,'orgId'>,siteId:string,releaseId:string,code:string){
+ // Immutable, organization/site-scoped asset activity snapshot; not part of global generic adoption.
+ if(releaseId==='asset-pm-v1'){
+  if(!/^ASSET-PM-[a-f0-9]{64}$/.test(code))throw new HttpError(400,'Invalid asset PM task identity.');
+  const t=await getDoc(orgRoot(ctx)+'/maintenance_pm_asset_tasks/'+code);
+  if(!t||!siteId||t.data.siteId!==siteId||t.data.releaseId!==releaseId||t.data.code!==code)throw new HttpError(404,'Asset PM task snapshot not available at this site.');
+  return t.data;
+ }
  const d=await resolveGenericTaskScope(ctx,siteId);
  if(d.releaseId!==safeId(releaseId)||!d.items.some(t=>t.code===code))throw new HttpError(403,'Task is not available under this organization/site catalogue configuration.');
  const t=await getDoc(code.startsWith('ORG-TASK-')?localTasks(ctx)+'/'+safeId(code):revision(releaseId)+'/tasks/'+safeId(code));if(!t)throw new HttpError(404,'Generic task not found.');
