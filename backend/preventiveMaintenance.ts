@@ -355,7 +355,7 @@ export const preventiveMaintenanceRoutes={
  if(releaseId==='asset-pm-v1')throw new HttpError(400,'Use the assembly activity schedule settings for asset-backed tasks.');
  const [ds,as,risks,types,task]=await Promise.all([references('disciplines'),references(maintenanceTypeCode==='MAI-005'?'amActivities':'pmActivities'),references('riskLevels'),references('maintenanceTypes'),genericTaskForSite(ctx,loc.siteId,releaseId,code)]);
  if(!ds.some(x=>x.code===discipline)||!as.some(x=>x.code===activity)||!types.some(x=>x.code===maintenanceTypeCode))throw new HttpError(400,'Choose an active technical discipline, maintenance type and matching activity subcategory.');
- if(!riskLevelCode||!risks.some(x=>x.code===riskLevelCode))throw new HttpError(400,'Choose an active risk level.');
+ if(!riskLevelCode||riskLevelCode==='RIS-006'||!risks.some(x=>x.code===riskLevelCode))throw new HttpError(400,'Choose an active risk level.');
  const applicable=Array.isArray(task.applicableMaintenanceTypeCodes)?task.applicableMaintenanceTypeCodes.map(str):[str(task.primaryMaintenanceTypeCode)];
  if(!applicable.includes(maintenanceTypeCode))throw new HttpError(400,'Selected catalogue task is not applicable to this maintenance type.');
  const edit=b.action==='edit',id=edit?str(b.id):randomUUID().replaceAll('-','');
