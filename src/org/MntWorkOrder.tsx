@@ -90,7 +90,7 @@ export function MntDialog({ title, children, onClose }: { title: string; childre
 function Details({ task }: { task: MntData }) {
     return (
         <div className="space-y-4">
-            <OrderedStepReview label='Subtasks' values={legacySteps(task.subtasks,task.description)}/><ToolRequirementReview values={task.toolRequirements} legacyNotes={task.tools}/>
+            <OrderedStepReview label='Tasks' values={legacySteps(task.subtasks,task.description)}/><ToolRequirementReview values={task.toolRequirements} legacyNotes={task.tools}/>
             <div className="grid gap-3 sm:grid-cols-2">
                 {[
                     ['Work instructions', task.instructions],
@@ -783,7 +783,7 @@ export function OrderAssessmentHeader({wo,options,can,onDone,testOverride,cycle,
   </div>
   <footer data-classification-actions className="shrink-0 space-y-2 border-t border-line bg-page py-2">
     {err&&<Alert tone="error">{err}</Alert>}
-    {step===steps.length-1&&<><p className="text-center text-xs text-soft">{conversion?solutionPlan.length+' proposed action(s) · each creates a separate Work Order':'Save the completed classification before task assessment.'}</p><Button busy={busy} disabled={!allValid} testOverride={testOverride} className="w-full" onClick={save}>{conversion?'Confirm conversion of all '+solutionPlan.length+' Work Orders':<>Save &amp; continue</>}</Button>{!allValid&&<p className="text-xs text-soft">Complete every required classification step before confirming.</p>}</>}
+    {step===steps.length-1&&<><p className="text-center text-xs text-soft">{conversion?solutionPlan.length+' proposed action(s) · each creates a separate Work Order':'Save the completed classification before activity assessment.'}</p><Button busy={busy} disabled={!allValid} testOverride={testOverride} className="w-full" onClick={save}>{conversion?'Confirm conversion of all '+solutionPlan.length+' Work Orders':<>Save &amp; continue</>}</Button>{!allValid&&<p className="text-xs text-soft">Complete every required classification step before confirming.</p>}</>}
     <Button variant="secondary" className="w-full" disabled={busy} onClick={saveDraft}>Save draft</Button>
   </footer>
  </div>;
@@ -900,7 +900,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
                     <Button variant="secondary" aria-label="Back to work order" onClick={()=>void leaveAssessment()}>
                         <ArrowLeft size={16} />
                     </Button>
-                    <p className="min-w-0 flex-1 truncate font-semibold">{wo.code} · task assessment</p>
+                    <p className="min-w-0 flex-1 truncate font-semibold">{wo.code} · activity assessment</p>
                 </div>
             )}
             {wo.conversionClassification&&<div className="shrink-0 rounded-xl border border-line p-3 text-sm text-ink"><strong>{wo.solutionDurability==='temporary'?'Temporary':'Permanent'} solution</strong> · {wo.solutionScope}<p className="text-xs text-soft">Technical classification confirmed on {wo.wrCode}. Assess this order independently.</p></div>}{wo.executionMode==='confirmed_request'&&!wo.conversionClassification&&<p className="shrink-0 text-center text-sm font-semibold text-ink">{classificationSaved(wo)&&(assessmentSection==='tasks'||classificationAdvance)?'Step 2 of 2 · Tasks & requirements':'Step 1 of 2 · Technical Classification'}</p>}
@@ -1002,7 +1002,7 @@ export default function MntWorkOrder({ code,initialTaskId }: { code: string;init
             )}
             {!windowFree&&tasks.length>0&&wo.assessmentApprovalRequired!==false&&<Card className={'space-y-3 '+(wo.assessmentReviewCurrent?'border-emerald-500 bg-emerald-500/10':'border-amber-500 bg-amber-500/10')}>
                 <p className="font-semibold">Independent work assessment review · {wo.assessmentReviewCurrent?'Approved':'Action required'}</p>
-                <p className="text-sm">{wo.assessmentReviewCurrent?'Approved by '+(wo.assessmentReview.name||'reviewer'):'Awaiting approval of current task assessment'}</p>
+                <p className="text-sm">{wo.assessmentReviewCurrent?'Approved by '+(wo.assessmentReview.name||'reviewer'):'Awaiting approval of current activity assessment'}</p>
                 {wo.assessmentReview?.note&&<p className="text-sm text-soft">Review notes: {wo.assessmentReview.note}</p>}
                 {wo.status==='planning'&&can.reviewAssessment&&<div className="space-y-2">
                     <TextArea label='Technical verification / correction notes (minimum 10 characters)' className='mt-1' rows={3} value={assessmentReviewNote} onChange={e=>setAssessmentReviewNote(e.target.value)}/>
