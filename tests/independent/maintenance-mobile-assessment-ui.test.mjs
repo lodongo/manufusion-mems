@@ -32,7 +32,7 @@ test('activities start as a list, with add action and individual editor with sep
  assert.match(ui,/<AddSpare /,'Spares are added from the selected warehouse, the catalogue or free text');
  assert.match(ui,/Warehouse \(select first\)/);
  assert.match(ui,/Save activity<\/Button>/);
- assert.match(ui,/Done — back to tasks/);
+ assert.match(ui,/Done — back to activities/);
  assert.match(ui,/Save assessment for review/);
 });
 test('reviewer is read-only and task changes are not lost silently on navigation',()=>{
@@ -144,4 +144,16 @@ test('activity adoption is scoped by the persisted work order and never falls ba
  assert.match(ui,/label='Tasks' itemLabel='task'/);
  assert.match(ui,/label='Activity name \*'/);
  assert.match(ui,/subtaskDurations:durations/);
+});
+
+test('adopted asset activity identity survives draft and validated assessment and is not editable instructions',()=>{
+ const api=readFileSync('backend/maintenance.ts','utf8'),validation=readFileSync('backend/maintenanceTaskAssessment.ts','utf8'),ui=src('MntTaskAssessment.tsx');
+ assert.match(api,/await verifyAssetActivityReferences\(ctx,doc,b.tasks as Obj\[\]\)/);
+ assert.match(api,/await verifyAssetActivityReferences\(ctx,record,tasks as unknown as Obj\[\]\)/);
+ assert.match(api,/previous&&stableJson\(previous\)!==stableJson\(ref\?\?null\)/);
+ assert.match(api,/detail.version!==ref.version/);
+ assert.match(validation,/assetActivityReference:assetRef/);
+ assert.match(ui,/assetActivityReference:detail.assetActivityReference/);
+ assert.match(ui,/t.assetActivityReference\?\.activityCode===a.activityCode/);
+ assert.match(api,/equipmentTaskSafetySnapshot/);
 });
