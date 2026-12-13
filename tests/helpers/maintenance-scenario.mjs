@@ -1223,6 +1223,7 @@ assert.equal(snapshot(r+'/work_requests/'+overrideWr.code).data.status,'closed')
 seed(r + '/maintenance_workflow_settings/default', { version: 1, approverRoles: {...roles, 'MNT.WR.REVIEW': 'ASSESS'} });
 // The authorized reviewer can raise and process the same request without an override.
 const selfWr=await maintenanceRoutes['POST /api/org/mnt/wr/create'][0](context('assessor',{...finding,title:'Authorized self-raised request',description:'Check and repair an authorized self-raised work request.'}));
+seed(r+'/work_requests/'+selfWr.code,{...snapshot(r+'/work_requests/'+selfWr.code).data,reviewProcessVersion:3}); // historical order-first fixture
 const selfBefore=await route(maintenanceRoutes,'/api/org/mnt/wr/get','assessor',{code:selfWr.code});
 assert.equal(selfBefore.can.ownRequest,true);
 assert.equal(selfBefore.can.startReview,true);
@@ -1400,7 +1401,12 @@ assert.equal(snapshot(r+'/work_orders/'+pumpWo.woCode).data.assemblyId,'');
 assert.equal(snapshot(r+'/work_orders/'+pumpWo.woCode).data.unitId,'NO_ASM');
 // Current flow confirms directly to WO, with no standalone assessment or schedule.
 const confirmedWR=await createCurrentWorkRequest({title:'Current order-first request',description:'Perform current order-first testing.'});
-assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.reviewProcessVersion,3);
+assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.reviewProcessVersion,4);
+// New classification-first requests cannot use the historical confirmation API.
+await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'start_review'});
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review',maintenanceTypeCode:l.maintenanceTypes[0].code}),/Complete Technical Classification/);
+assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.woCode||'','');
+seed(r+'/work_requests/'+confirmedWR.code,{...snapshot(r+'/work_requests/'+confirmedWR.code).data,status:'created',reviewProcessVersion:3}); // explicit historical compatibility scenario
 await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'start_review'});
 await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review'}),/maintenance type/i);
 const {nextCycleStart}=await import('../../backend/maintenanceCycle.ts');
@@ -1544,6 +1550,7 @@ assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration
     assert.equal(await raisePmFinding(ctx, parent, pmTask, undefined, issue), wrCode, 'One finding request per PM task');
     const finding = snapshot(r + '/work_requests/' + wrCode).data;
     assert.equal(finding.origin.kind, 'pm_check'); assert.equal(finding.parentWoCode, wo);
+    seed(r+'/work_requests/'+wrCode,{...finding,reviewProcessVersion:3}); // historical PM-finding confirmation compatibility
     const findingReq = { code: wrCode };
     await route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...findingReq, action: 'start_review' });
     const followUp = await route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...findingReq, action: 'confirm_review', maintenanceTypeCode: plannedHeader.maintenanceTypeCode, scheduledStart: futureDate, scheduledEnd: futureDate });
@@ -1551,6 +1558,44 @@ assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration
     assert.notEqual(followUp.woCode, booked.code);
     const followOrder = snapshot(r + '/work_orders/' + followUp.woCode).data;
     assert.equal(followOrder.parentWoCode, wo); assert.equal(followOrder.origin, 'pm_finding'); assert.equal(followOrder.wrCode, wrCode);
+}
+
+
+// Classification-first conversion against the real published master projection.
+// All proposed orders are committed atomically, each with its own dates and task records.
+{
+ const {ensureAssetFailureMaster,getPublishedFailureMaster}=await import('../../backend/assetFailureMaster.ts');
+ seed('modules/AST',{code:'AST'});
+ await ensureAssetFailureMaster();
+ const master=await getPublishedFailureMaster();
+ seed(r+'/maintenance_workflow_settings/default',{version:1,approverRoles:{...roles,'MNT.WR.REVIEW':'ASSESS'}});
+ const wr=await createCurrentWorkRequest({title:'Temporary containment and permanent repair',description:'The conveyor seal leaks under normal operating conditions.'});
+ await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'start_review'});
+ const current=snapshot(r+'/work_requests/'+wr.code).data;
+ const item=master.fc.categories.flatMap(c=>c.subcategories.flatMap(s=>s.items)).find(i=>!i.requiresFreeText&&i.suggestedFailureModeCodes.length);
+ const modeCode=item.suggestedFailureModeCodes.find(c=>!master.fm.categories.flatMap(g=>g.subcategories.flatMap(s=>s.items)).find(v=>v.code===c)?.requiresFreeText);
+ const action=(code,durability,scope,expectedEnd)=>({code,durability,scope,expectedStart:date,expectedEnd});
+ const firstAction=action('SOL-013-02','temporary','Approved temporary containment pending replacement',date);
+ const permanentAction=action('SOL-002-01','permanent','Replace failed component and verify required function','2099-12-31');
+ const classification={technicalEvaluation:'The assembly has lost its required containment function.',assemblyId:current.assemblyId||'',severityCode:l.criticality[0].code,priorityCode:'',failureDiagnostics:{releaseId:master.id,indications:[{code:item.code,evidence:[{code:item.diagnosticMethods[0].code,result:'Observed and recorded the abnormal condition at the equipment'}]}],modeCode,status:'suspected'},solutionPlan:[firstAction,permanentAction]};
+ const body={code:wr.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode,classification};
+ await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'save_conversion_draft',classification});
+ assert.equal(snapshot(r+'/work_requests/'+wr.code).data.woCode||'','');
+ const before=(await listDocs(r+'/work_orders')).length;
+ await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{...body,classification:{...classification,solutionPlan:[firstAction]}}),/permanent/);
+ assert.equal((await listDocs(r+'/work_orders')).length,before);
+ const result=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',body);
+ assert.equal(result.woCodes.length,2);assert.equal(result.woCodes[1],result.woCodes[0]+'_1');
+ assert.equal((await listDocs(r+'/work_orders')).length,before+2);
+ const a=snapshot(r+'/work_orders/'+result.woCodes[0]).data,b=snapshot(r+'/work_orders/'+result.woCodes[1]).data;
+ assert.equal(a.solutionDurability,'temporary');assert.equal(b.solutionDurability,'permanent');assert.deepEqual(a.permanentFollowUpCodes,[b.code]);
+ assert.equal(a.expectedEnd,date);assert.equal(b.expectedEnd,'2099-12-31');assert.equal(a.conversionClassification,true);assert.equal(b.conversionClassification,true);
+ assert.deepEqual(a.assessmentTasks,[]);assert.deepEqual(b.assessmentTasks,[]);
+ await route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:a.code,action:'save_assessment_draft',tasks:[]});
+ assert.ok(snapshot(r+'/work_orders/'+a.code).data.assessmentDraft);assert.equal(snapshot(r+'/work_orders/'+b.code).data.assessmentDraft,undefined);
+ const retry=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',body);assert.deepEqual(retry.woCodes,result.woCodes);
+ const read=context('requester',{code:wr.code});read.role='org_user';read.permissions=['MNT.WR.create'];read.directPermissions=['MNT.WR.create'];read.grants=[];
+ const tracking=await maintenanceRoutes['POST /api/org/mnt/wr/get'][0](read);assert.equal(tracking.linkedOrders.length,2);assert.ok(tracking.linkedOrders.every(o=>!o.canOpen));assert.equal(tracking.can.toAssessment,false);
 }
 
 // The no-incident confirmation also has a separate successful, explicit path.

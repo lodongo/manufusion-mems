@@ -96,6 +96,9 @@ test('Confirmed work order classification is sequential and gates all task entry
  assert.doesNotMatch(confirm,/type='date'|scheduledStart:|scheduledEnd:/);
  assert.match(ui,/data-technical-classification/);
  assert.match(ui,/Save &amp; continue/);
+ assert.match(ui,/Confirm all Work Orders/);
+ assert.match(wr,/Start Technical Classification/);
+ assert.doesNotMatch(ui,/Which maintenance type\?/);
  assert.match(ui,/!classificationSaved\(wo\)/);
  assert.match(ui,/Today or any future date/);
  assert.match(api,/technicalClassificationIssue\(d\)/);

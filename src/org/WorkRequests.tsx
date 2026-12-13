@@ -16,6 +16,7 @@ import { fmtDate } from '../admin/format';
 import { AssemblyPicker, ChoicePicker, GroupPicker, Info, useFullScreen, LEVEL_LABEL, compressPhoto, critColor, findIn, type ListGroup, type MntLists, type MntSetup, type Place } from './mntShared';
 import { appConfirm } from '../components/dialogs';
 import MntGateHint from './MntGateHint';
+import {OrderAssessmentHeader} from './MntWorkOrder';
 
 // Maintenance (MNT): work requests, numbered WR + 8 digits by the server. Raising one only needs the place (the
 // equipment at least, the assembly when known); everything else is optional and is completed at review or assessment,
@@ -105,6 +106,7 @@ interface Detail extends Row {
     reviewDecision?: string;
     requestApprovalEnabled?:boolean;
     progress?:WrProgress;
+    conversionDraft?:Record<string,any>; linkedOrders?:Array<{code:string;title:string;scope:string;durability:string;status:string;statusLabel:string;owner:string;role:string;pendingAction:string;expectedStart:string;expectedEnd:string;scheduledStart:string;scheduledEnd:string;lateDays:number;completedTasks:number;taskCount:number;history:WrHistory[];canOpen:boolean}>;
     approvalPreview?:Parameters<typeof MntApprovalProgress>[0]['preview'];
     requestApproval?:{flow?:Parameters<typeof MntApprovalProgress>[0]['evidence'];status:string;submittedByName?:string;maintenanceTypeLabel?:string;scheduledStart?:string;scheduledEnd?:string;decisionNote?:string;decidedByName?:string};
     reviewCancellationCategory?: string;
@@ -802,6 +804,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     const [endDate, setEndDate] = useState('');
     const [confirmationType,setConfirmationType]=useState('');
     const [reviewSubcategory,setReviewSubcategory]=useState('');
+    const [classifying,setClassifying]=useState(false);
     const [section,setSection]=useState<'request'|'assessment'|'tasks'|'summary'>(area === 'assessments' ? 'assessment' : 'request');
     const [tasksDirty,setTasksDirty]=useState(false);
     const goSection=async (next:'request'|'assessment'|'tasks'|'summary')=>{
@@ -809,14 +812,14 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
         setMode('');setActionError('');setSection(next);
     };
     // Phones: assessing (classification or tasks) runs full screen, above the app header and footer.
-    const screen = useFullScreen(section === 'tasks' || section === 'assessment' || mode === 'assess');
+    const screen = useFullScreen(section === 'tasks' || section === 'assessment' || mode === 'assess' || classifying);
 
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the work request.'}</Alert>;
     const r = data;
     const can = r.can;
-    const effectiveConfirmationType=requestEngineType(r.maintenanceCategoryCode||'')||confirmationType;
-    const reviewSub=reviewSubcategory||r.maintenanceSubcategoryCode||'';
+    const effectiveConfirmationType=requestEngineType(r.maintenanceCategoryCode||'')||confirmationType||String(r.conversionDraft?.reviewMaintenanceType||'');
+    const reviewSub=reviewSubcategory||String(r.conversionDraft?.reviewSubcategory||'')||r.maintenanceSubcategoryCode||'';
 
     const run = async (action: string, extra: Record<string, unknown> = {}) => {
         setBusy(true);
@@ -836,6 +839,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
         }
     };
 
+    if(classifying)return <div className='flex h-full min-h-0 flex-col gap-2'><div className='shrink-0 flex items-center gap-2'><Button variant='secondary' onClick={()=>setClassifying(false)}><ArrowLeft size={18}/></Button><p className='font-semibold text-ink'>{r.code} · Technical Classification</p></div><OrderAssessmentHeader wo={{...r,maintenanceTypeCode:effectiveConfirmationType}} options={r.assemblyOptions} cycle={setup.maintenanceCycle} can={can.toAssessment} testOverride={!!r.testModeOverride} conversion={{subcategory:reviewSub,maintenanceType:effectiveConfirmationType,onConfirmed:()=>{setClassifying(false);setMode('');reload();}}} onDone={reload} onBack={()=>setClassifying(false)}/></div>;
     if (mode === 'edit') return <EditRequest detail={r} lists={lists} onDone={() => (setMode(''), reload())} onCancel={() => setMode('')} />;
     if (mode === 'close') return <CloseAtReview detail={r} lists={lists} onDone={(woCode) => {setMode('');if(woCode)navigate(`organization_admin/work_orders/${woCode}`);else reload();}} onCancel={() => setMode('')} />;
     if (mode === 'review_cancel') return <CancelAtReview detail={r} onDone={() => (setMode(''), reload())} onCancel={() => setMode('')} />;
@@ -849,7 +853,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     if (can.startReview) buttons.push({ key: 'start', label: 'Start review', icon: <ClipboardList className='h-4 w-4' />, onClick: () => run('start_review') });
     if (can.close) buttons.push({ key: 'close', label: r.status==='returned'?'Close returned request':Number(r.reviewProcessVersion) >= 2 ? 'Close (no assessment)' : 'Close – no planning needed', icon: <Check className='h-4 w-4' />, variant: 'secondary', onClick: () => setMode('close') });
     if (can.reviewCancel && Number(r.reviewProcessVersion)<2) buttons.push({ key: 'reviewCancel', label: 'Cancel (review)', icon: <X className='h-4 w-4' />, variant: 'danger', onClick: () => setMode('review_cancel') });
-    if (can.toAssessment) buttons.push({ key: 'toAssessment', label: 'Confirm', icon: <ClipboardList className='h-4 w-4' />, onClick: () => setMode('to_assess') });
+    if (can.toAssessment) buttons.push({ key: 'toAssessment', label: 'Classify & convert', icon: <ClipboardList className='h-4 w-4' />, onClick: () => setMode('to_assess') });
     if (can.assess && !can.reviewAssessment) buttons.push({ key: 'assess', label: assessed ? 'Update work assessment' : 'Start work assessment', icon: <ClipboardList className='h-4 w-4' />, variant: assessed ? 'secondary' : 'primary', onClick: () => {setSection('assessment');setMode('assess');} });
     if (can.reviewAssessment && assessed && r.assessmentTasks.length>0) buttons.push({ key: 'reviewAssessment', label: 'Approve assessment', icon: <CheckCircle2 className='h-4 w-4' />, variant: 'primary', onClick: () => {setSection('summary');setMode('review_assessment');} });
     if (can.convert) buttons.push({ key: 'convert', label: 'Convert to work order', icon: <Wrench className='h-4 w-4' />, variant: assessed ? 'primary' : 'secondary', onClick: () => setMode('convert') });
@@ -937,12 +941,12 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
 
                 {mode === 'to_assess' && <Card className='space-y-3'>
                     <h2 className='text-lg font-semibold text-ink'>Confirm Work Request</h2>
-                    <p className='text-sm text-soft'>MEMS will create the numbered Work Order immediately. Assessment is its first step. The confirmed request remains linked and read-only.</p>
+                    <p className='text-sm text-soft'>Complete Technical Classification first, then review and confirm all proposed Work Orders together.</p>
                     {r.maintenanceCategoryCode?<ReviewSubcategory category={r.maintenanceCategoryCode} value={reviewSub} onChange={setReviewSubcategory}/>:<SelectField id='confirm-maintenance-type' label='Maintenance type *' value={confirmationType} onChange={e=>{setConfirmationType(e.target.value);}}><option value=''>Choose maintenance type</option>{lists.maintenanceTypes.map(t=><option key={t.code} value={t.code}>{t.label}</option>)}</SelectField>}
-                    <p className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'>The assessor will set the expected start and end dates during Technical Classification. No dates are needed to confirm this request.</p>
+                    <p className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'>Each proposed solution will have its own scope, temporary or permanent designation and expected dates. No order is created until you confirm the final review.</p>
                     {actionError && <Alert tone='error'>{actionError}</Alert>}
                     <div className='flex gap-2'>
-                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!effectiveConfirmationType||!!r.maintenanceCategoryCode&&!reviewSub} onClick={() => run('confirm_review',{maintenanceTypeCode:effectiveConfirmationType,maintenanceSubcategoryCode:reviewSub})}>Confirm & create Work Order</Button>
+                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!effectiveConfirmationType||!!r.maintenanceCategoryCode&&!reviewSub} onClick={() => setClassifying(true)}>Start Technical Classification</Button>
                         <Button variant='secondary' onClick={() => setMode('')}>Back</Button>
                     </div>
                 </Card>}
@@ -1023,6 +1027,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                     </Button>)}
                   </div>}
                   {can.ownRequest&&<p className='text-sm text-soft'>You raised this request. Processing actions are available only where your role and location permissions allow them.</p>}
+                  {!!r.linkedOrders?.length&&<Card className='space-y-3'><h3 className='font-semibold text-ink'>Linked Work Orders ({r.linkedOrders.length})</h3>{r.linkedOrders.map(o=><details key={o.code} className='rounded-xl border border-line p-3'><summary className='cursor-pointer font-semibold text-ink'>{o.code} · {o.durability||'Work Order'} · {o.statusLabel}</summary><p className='mt-2 text-sm text-ink'>{o.scope}</p><p className='text-sm text-soft'>Expected {o.expectedStart||'Not set'} → {o.expectedEnd||'Not set'} · Tasks {o.completedTasks}/{o.taskCount}</p><p className='text-sm text-soft'>Pending: {o.pendingAction} · {[o.owner,o.role].filter(Boolean).join(' · ')}</p>{o.lateDays>0&&<Alert tone='warn'>{o.lateDays} day(s) overdue</Alert>}{o.canOpen&&<Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+o.code)}>Open order</Button>}<HistoryCard history={o.history}/></details>)}</Card>}
                   {r.progress&&<WrProgressCard progress={r.progress} requestHistory={r.history} onRefresh={reload}/>}
                 {r.status === 'returned' && r.returnNote && (
                     <Card>

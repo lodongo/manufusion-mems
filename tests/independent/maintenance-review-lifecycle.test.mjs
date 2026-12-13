@@ -7,7 +7,7 @@ const ui = readFileSync('src/org/WorkRequests.tsx', 'utf8');
 
 test('new work requests are Created, reviewer assignment is explicit, and the review has three final outcomes', () => {
     assert.ok(backend.includes("status: 'created'"));
-    assert.ok(backend.includes("reviewProcessVersion: 3"));
+    assert.ok(backend.includes("reviewProcessVersion: 4"));
     assert.ok(backend.includes("case 'assign_review'"));
     assert.ok(backend.includes("case 'close_review'"));
     assert.ok(backend.includes("case 'cancel_review'"));
@@ -20,7 +20,7 @@ test('new work requests are Created, reviewer assignment is explicit, and the re
     assert.ok(backend.includes('eligibleReview'));
     assert.ok(backend.includes("reviewAssignmentSource: 'workflow'"));
     assert.ok(ui.includes('Close (no assessment)'));
-    assert.ok(ui.includes('Confirm & create Work Order'));assert.ok(!ui.includes('Confirm / submit for approval'));
+    assert.ok(ui.includes('Start Technical Classification'));assert.ok(backend.includes('confirmClassifiedRequest'));assert.ok(backend.includes('validateSolutionPlan'));assert.ok(!ui.includes('Confirm / submit for approval'));
     assert.ok(backend.includes('approveRequest: false'));
     assert.ok(backend.includes('ownAuthorized=mine&&workflowEligible'));
     assert.ok(backend.includes('confirmRequestWithOrder'));

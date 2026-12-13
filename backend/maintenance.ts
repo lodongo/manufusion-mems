@@ -81,6 +81,7 @@ import {MNT_ACTIVITIES} from './maintenanceActivities';
 export {MNT_ACTIVITIES} from './maintenanceActivities';
 
 import {getPublishedFailureMaster,validateDiagnosticSelection} from './assetFailureMaster';
+import {validateSolutionPlan,type SolutionPlan} from './maintenanceSolutionPlan';
 
 const P = Object.fromEntries(MNT_ACTIVITIES.map((a) => [a.key.replace(/^MNT\./, '').replace('.', '_'), a.key])) as Record<string, string>;
 
@@ -442,7 +443,7 @@ function wrOut(doc: Doc) {
         assessmentCode: str(d.assessmentCode),
         reviewProcessVersion: Number(d.reviewProcessVersion) || 1,
         assessmentReviewStatus: str((isObj(d.assessmentReview)?d.assessmentReview:{}).status) || 'pending',
-        woCode: str(d.woCode),
+        woCode: str(d.woCode),woCodes:strs(d.woCodes).length?strs(d.woCodes):str(d.woCode)?[str(d.woCode)]:[],
         updatedAt: str(d.updatedAt),
     };
 }
@@ -691,8 +692,8 @@ function woOut(doc: Doc) {
         status,
         statusLabel: str(d.workflowLabel)||(isRequestClosureOrder(d)&&status==='in_progress'?'Work completed · awaiting feedback':WO_STATUS[status] ?? status),
         workflowCode:str(d.workflowCode),workflowStatusCode:shortWorkOrderStatus(str(d.workflowCode)),workflowSince:str(d.workflowSince),workflowReason:str(d.workflowReason),readinessPct:typeof object(d.readinessSnapshot).readinessPct==='number'?object(d.readinessSnapshot).readinessPct as number:null,readinessPhase:str(object(d.readinessSnapshot).phase),readinessDelays:Number(object(d.readinessSnapshot).delays)||0,
-        executionMode:str(d.executionMode),
-        origin: ['pm_finding','pm_break_in','executed_break_in'].includes(str(d.origin))?str(d.origin):str(d.parentWoCode)?'break_in':str(d.wrCode) ? 'request' : 'direct',
+        executionMode:str(d.executionMode),conversionClassification:d.conversionClassification===true,solutionDurability:str(d.solutionDurability),solutionScope:str(d.solutionScope),solutionBatchRoot:str(d.solutionBatchRoot),relatedSolutionOrderCodes:strs(d.relatedSolutionOrderCodes),permanentFollowUpCodes:strs(d.permanentFollowUpCodes),
+        origin: ['pm_finding','pm_break_in','executed_break_in','request_solution'].includes(str(d.origin))?str(d.origin):str(d.parentWoCode)?'break_in':str(d.wrCode) ? 'request' : 'direct',
         parentWoCode:str(d.parentWoCode),rootWoCode:str(d.rootWoCode),
         wrCode: str(d.wrCode),
         ...locationOut(d),
@@ -838,6 +839,37 @@ async function confirmRequestWithOrder(ctx:OrgContext,request:Doc,note:string,ma
  await rec(ctx,'mnt.wr.confirmed',request.id,code);await rec(ctx,'mnt.wo.created',code,'Confirmed '+request.id);
  return code;
 }
+/** One reviewed solution action = one independently assessed order. All orders and request link commit together. */
+async function confirmClassifiedRequest(ctx:OrgContext,request:Doc,type:ListItem,raw:Obj,l:Lists,scope:Scope):Promise<string[]>{
+ const evaluation=str(raw.technicalEvaluation).trim();
+ if(evaluation.length<20||evaluation.length>3000)throw new HttpError(400,'Describe the technical gap (20–3000 characters).');
+ const diagnostics=validateDiagnosticSelection(await getPublishedFailureMaster(),raw.failureDiagnostics);
+ const severity=pick(l.criticality,str(raw.severityCode),'severity')!,priority=pick(l.priorities,str(raw.priorityCode),'priority',false);
+ const cycle=await getMaintenanceCycle(ctx),plan:SolutionPlan=validateSolutionPlan(raw.solutionPlan,l.solutions,type.code,cycle);
+ const assembly=str(raw.assemblyId),place=await assemblyContext(ctx,assembly||str(request.data.unitId),P.assessment_edit,!assembly);
+ if((assembly&&!place.assembly)||place.unit?.id!==str(request.data.unitId)||place.defaultAssetTag!==str(request.data.assetTag))throw new HttpError(409,'Choose an assembly of the original equipment and asset.');
+ const path=place.path.map(x=>x.id);
+ if(!canAt(ctx,P.WR_review,path,scope)||!canAt(ctx,P.assessment_edit,path,scope))throw new HttpError(403,'Review and assessment must be authorized at the selected assembly.');
+ if(groupAt(ctx.workGroupPolicy,path))await requireMaintenanceRole(ctx,'MNT.WR.ASSESS',path);
+ const now=nowIso(),first=await orderNumberFor(ctx,request),root=str(first.sub.rootWoCode)||first.code,sequence=Number(first.sub.subOrderSequence)||0;
+ if(sequence+plan.length-1>999999999)throw new HttpError(409,'Sub-order numbering exhausted.');
+ const codes=plan.map((_,i)=>i===0?first.code:root+'_'+(sequence+i));
+ const keys=['unitId','unitCode','unitName','costCenterId','costCenterCode','costCenterName','siteId','siteCode','siteName','assetTag','assetName','assetClass','title','description','disciplineCode','disciplineLabel','maintenanceCategoryCode','maintenanceCategoryLabel','maintenanceSubcategoryCode','maintenanceSubcategoryLabel','requestedBy','requestedByName','requestedAt','sourceCode','sourceLabel','sourceGroup'];
+ const base:Obj={...Object.fromEntries(keys.map(k=>[k,str(request.data[k])])),assemblyId:place.assembly?.id||'',assemblyCode:place.assembly?.code||'',assemblyName:place.assembly?.name||''};
+ const group=groupFields(ctx.workGroupPolicy,path),snapshot=await activeMaintenanceSnapshot(ctx);
+ const classification:Obj={priorityCode:str(request.data.priorityCode),priorityLabel:str(request.data.priorityLabel),technicalEvaluation:evaluation,failureDiagnostics:diagnostics.classification,natureCode:diagnostics.nature.code,natureLabel:diagnostics.nature.group+' · '+diagnostics.nature.label,failureModeCode:diagnostics.nature.code,failureModeLabel:diagnostics.nature.group+' · '+diagnostics.nature.label,criticalityCode:severity.code,criticalityLabel:severity.label,criticalityColor:severity.color,severitySetBy:ctx.uid,...(priority?{priorityCode:priority.code,priorityLabel:priority.label}:{}),assessmentNote:str(raw.note).slice(0,1000),assessedBy:ctx.uid,assessedByName:displayName(ctx),assessedAt:now};
+ const writes=plan.map((action,i)=>{
+  const code=codes[i],sub=i===0?first.sub:{parentWoCode:first.code,rootWoCode:root,subOrderSequence:sequence+i,origin:'request_solution'};
+  const wo:Obj={...base,...group,...snapshot,...classification,...sub,code,wrCode:request.id,path,title:(str(base.title)+' — '+action.label).slice(0,150),description:action.scope,sourceNotification:{code:request.id,title:base.title,description:base.description},executionMode:'confirmed_request',failureDiagnosticsRequired:true,conversionClassification:true,solutionPlanCode:action.code,solutionDurability:action.durability,solutionScope:action.scope,solutionBatchRoot:first.code,relatedSolutionOrderCodes:codes.filter(c=>c!==code),permanentFollowUpCodes:action.durability==='temporary'?plan.flatMap((p,j)=>p.durability==='permanent'?[codes[j]]:[]):[],solutions:[{code:action.code,label:action.label,group:action.group}],status:'planning',schemaVersion:2,maintenanceTypeCode:type.code,maintenanceTypeLabel:type.label,initialApprovalFacts:{maintenanceType:type.code,priority:str(classification.priorityCode),criticality:severity.code},...newExpectedDates(action.expectedStart,action.expectedEnd),expectedDatesLockedAt:now,scheduledStart:action.expectedStart,scheduledEnd:action.expectedEnd,initialScheduledStart:'',initialScheduledEnd:'',cycleAdmission:{startDay:cycle.startDay,timeZone:cycle.timeZone,earliest:cycleRestricted(type.code)?cycle.nextStart:cycle.today,at:now,version:cycle.version},requestConfirmation:{by:ctx.uid,name:displayName(ctx),at:now,note:str(raw.note)},impacts:objs(request.data.impacts),assessmentTasks:[],assessmentTasksVersion:0,tasks:[],taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:ctx.uid,createdByName:displayName(ctx),createdAt:now,updatedAt:now,history:history(null,ctx,'Created from classified request '+request.id,action.scope),workflowCode:'WO010',workflowLabel:'Awaiting task assessment',workflowSince:now,workflowTransitions:[{from:'',to:'WO010',label:'Awaiting task assessment',at:now,by:ctx.uid,byName:displayName(ctx),source:'request_confirmation'}]};
+  return {path:woCol(ctx.orgId)+'/'+code,fields:wo,exists:false};
+ });
+ const {conversionDraft:_draft,reviewRoutingChanged:_changed,reviewRoutingPreviousUid:_previous,...requestData}=request.data;
+ const fields={...requestData,...base,...classification,...group,path,...requestTransition(request.data,'confirmed',now,ctx.uid,displayName(ctx),'request_confirmation',str(raw.note)),analyticsConvertedAt:now,status:'confirmed',reviewDecision:'confirmed',woCode:codes[0],woCodes:codes,solutionPlan:plan.map((p,i)=>({...p,woCode:codes[i]})),maintenanceTypeCode:type.code,maintenanceTypeLabel:type.label,reviewCompletedAt:now,reviewer:ctx.uid,reviewerName:displayName(ctx),updatedAt:now,history:history(request,ctx,'Confirmed '+codes.length+' proposed Work Order(s)',codes.join(', '))};
+ await commit([...writes,{path:wrCol(ctx.orgId)+'/'+request.id,fields,updateTime:request.updateTime}]);
+ await rec(ctx,'mnt.wr.confirmed',request.id,codes.join(', '));for(const code of codes)await rec(ctx,'mnt.wo.created',code,'Classified '+request.id);
+ return codes;
+}
+
 function readTasks(raw: unknown, l: Lists): Task[] {
     const rows = objs(raw);
     if (rows.length > 40) throw new HttpError(400, 'Up to 40 tasks per work order.');
@@ -1029,7 +1061,7 @@ export async function createWorkRequestRecord(ctx: OrgContext, b: Record<string,
                 ...requestTransitionInitial(governanceSnapshot,now,ctx.uid,displayName(ctx)),
                 titleAuto,
                 status: 'created',
-                reviewProcessVersion: 3,
+                reviewProcessVersion: 4,
                 reviewerUid: selectedReviewer, reviewAssignedName: reviewerName,
                 reviewerAssignedAt: selectedReviewer ? now : '',
                 reviewerAssignedBy: selectedReviewer ? 'workflow' : '',
@@ -1699,7 +1731,7 @@ export const maintenanceRoutes = {
             const d = doc.data;
             // Assemblies of the request's equipment, for the reviewer or assessor who adds or changes it.
             let assemblyOptions: Array<{ id: string; code: string; name: string }> = [];
-            if ((can.enrich || can.assess) && str(d.unitId)) {
+            if ((can.enrich || can.assess || can.toAssessment) && str(d.unitId)) {
                 const nodes = (await listDocs(col(ctx.orgId))).filter((n) => str(n.data.status) !== 'inactive');
                 const parent = new Map(nodes.map((n) => [n.id, str(n.data.parentId)]));
                 const under = (id: string) => { for (let cur = parent.get(id), i = 0; cur && i < 14; cur = parent.get(cur), i++) if (cur === str(d.unitId)) return true; return false; };
@@ -1709,11 +1741,13 @@ export const maintenanceRoutes = {
             }
             const closurePool=can.close?closureExecutionPeople(routing,pathOf(doc)):{people:[],diagnostic:''};
             const linkedCode=str(d.woCode);
-            const candidate=WO_RE.test(linkedCode)?await getDoc(woCol(ctx.orgId)+'/'+linkedCode):null;
+            const linkedCodes=[...new Set([linkedCode,...strs(d.woCodes)])].filter(c=>WO_RE.test(c));
+            const linkedOrders=(await Promise.all(linkedCodes.map(c=>getDoc(woCol(ctx.orgId)+'/'+c)))).filter((x):x is Doc=>!!x&&str(x.data.wrCode)===doc.id);
+            const candidate=linkedOrders.find(x=>x.id===linkedCode)||null;
             const linked=candidate&&str(candidate.data.wrCode)===doc.id?candidate:null;
             const linkedData=linked?.data;
             const currentAt=nowIso(),cycle=await getMaintenanceCycle(ctx);
-            const terminal=linkedData?['closed','cancelled'].includes(str(linkedData.status)):['closed','cancelled','declined'].includes(str(d.status));
+            const terminal=linkedOrders.length?linkedOrders.every(x=>['closed','cancelled'].includes(str(x.data.status))):['closed','cancelled','declined'].includes(str(d.status));
             const end=linkedData?str(linkedData.closedAt||linkedData.cancelledAt):str(d.closedAt||d.cancelledAt);
             const elapsed=(start:string,finish:string)=>{const ms=Date.parse(finish)-Date.parse(start);return Number.isFinite(ms)?Math.max(0,Math.floor(ms/3600000)):null;};
             const h=(value:unknown)=>objs(value).map(e=>({at:str(e.at),name:str(e.name)||str(e.byName),action:str(e.action)||str(e.label)||str(e.to),note:str(e.note)||str(e.reason)}));
@@ -1729,7 +1763,7 @@ export const maintenanceRoutes = {
             const urls = await Promise.all(photoPaths.map((p) => signedUrl(p)));
             return {
                 ...wrOut(doc),
-                progress,
+                progress,conversionDraft:object(d.conversionDraft),linkedOrders:linkedOrders.map(x=>{const a=x.data,owner=responsibilityFor(routing,a,'wo').responsibility,dates=expectedDates(a),terminal=['closed','cancelled'].includes(str(a.status)),summary=summarizeWorkOrderReview(a,currentAt,null);return {code:x.id,title:str(a.title),scope:str(a.solutionScope)||str(a.description),durability:str(a.solutionDurability),status:str(a.status),statusLabel:str(a.workflowLabel)||WO_STATUS[str(a.status)]||str(a.status),owner:owner.name,role:owner.role,pendingAction:owner.stage,expectedStart:dates.expectedStart,expectedEnd:dates.expectedEnd,scheduledStart:str(a.scheduledStart),scheduledEnd:str(a.scheduledEnd),lateDays:dates.expectedEnd&&cycle.today>dates.expectedEnd&&!terminal?Math.floor((Date.parse(cycle.today)-Date.parse(dates.expectedEnd))/86400000):0,completedTasks:summary.completedTasks,taskCount:summary.taskCount,history:[...h(a.history),...h(a.workflowTransitions),...h(a.dateChanges)].sort((a,b)=>a.at.localeCompare(b.at)),canOpen:canAt(ctx,P.view,pathOf(x),scope)};}),
                 ...responsibilityFor(routing,doc.data,'wr'),
                 description: str(d.description),
                 sourceCode: str(d.sourceCode),
@@ -1846,7 +1880,7 @@ export const maintenanceRoutes = {
                 try{return reviewRequestClassification(str(doc.data.maintenanceCategoryCode),str(doc.data.maintenanceSubcategoryCode),str(ctx.body.maintenanceSubcategoryCode));}
                 catch(e){throw new HttpError(400,e instanceof Error?e.message:'Choose the technical subcategory at review.');}
             };
-            if(doc.data.status==='approval_pending'&&!['confirm_review','to_assessment'].includes(action))throw new HttpError(409,'A historical confirmation is pending. An authorized reviewer can confirm and create the Work Order directly.');
+            if(doc.data.status==='approval_pending'&&!['confirm_review','to_assessment','save_conversion_draft'].includes(action))throw new HttpError(409,'A historical confirmation is pending. An authorized reviewer can confirm and create the Work Order directly.');
             switch (action) {
                 case 'edit': {
                     deny(can.edit, 'Only the requester or assigned reviewer can edit before technical assessment is saved.');
@@ -2031,10 +2065,16 @@ export const maintenanceRoutes = {
                 }
                 case 'approve_request':
                 case 'return_request_approval':throw new HttpError(409,'Work Request approval is retired. Confirm through the authorized Work Request reviewer.');
+                case 'save_conversion_draft': {
+                    deny(can.toAssessment&&canAt(ctx,P.assessment_edit,pathOf(doc),scope),'Work Request classification authority required.');
+                    if(groupAt(ctx.workGroupPolicy,pathOf(doc)))await requireMaintenanceRole(ctx,'MNT.WR.ASSESS',pathOf(doc));
+                    const draft=object(ctx.body.classification);if(JSON.stringify(draft).length>110000)throw new HttpError(400,'Conversion draft too large.');
+                    await done({conversionDraft:{...draft,updatedAt:now,updatedBy:ctx.uid}},'Technical classification draft saved','mnt.wr.conversion_draft');return {ok:true};
+                }
                 case 'confirm_review':
                 case 'to_assessment': {
                     if(action==='confirm_review'||Number(doc.data.reviewProcessVersion)>=3){
-                        if(str(doc.data.woCode)){if(!can.view)throw new HttpError(403,'Work request is outside your access.');if(str(doc.data.status)!=='confirmed')throw new HttpError(409,'This request already has a different review outcome.');return {ok:true,woCode:str(doc.data.woCode)};}
+                        if(str(doc.data.woCode)){if(!can.view)throw new HttpError(403,'Work request is outside your access.');if(str(doc.data.status)!=='confirmed')throw new HttpError(409,'This request already has a different review outcome.');return {ok:true,woCode:str(doc.data.woCode),woCodes:strs(doc.data.woCodes).length?strs(doc.data.woCodes):[str(doc.data.woCode)]};}
                         deny(can.toAssessment,'Only the assigned reviewer can confirm this request.');
                         const classification=reviewerClassification();
                         const classifiedDoc={...doc,data:{...doc.data,...classification}};
@@ -2043,7 +2083,15 @@ export const maintenanceRoutes = {
                         const previous=object(doc.data.requestApproval);
                         const superseded=doc.data.status==='approval_pending'?{...previous,status:'superseded',decidedBy:ctx.uid,decidedByName:displayName(ctx),decidedAt:now,decisionNote:'Historical Work Request approval retired; confirmed by authorized reviewer.'}:null;
                         const confirmationDoc=superseded?{...classifiedDoc,data:{...classifiedDoc.data,requestApproval:superseded,requestApprovalHistory:[...objs(doc.data.requestApprovalHistory),superseded]}}:classifiedDoc;
-                        const woCode=await confirmRequestWithOrder(ctx,confirmationDoc,note,type);return {ok:true,woCode};
+                        const raw=ctx.body.classification;
+                        if(raw!==undefined){
+                            deny(canAt(ctx,P.assessment_edit,pathOf(doc),scope),'Technical classification permission required at this location.');
+                            if(groupAt(ctx.workGroupPolicy,pathOf(doc)))await requireMaintenanceRole(ctx,'MNT.WR.ASSESS',pathOf(doc));
+                            const woCodes=await confirmClassifiedRequest(ctx,confirmationDoc,type,object(raw),l,scope);return {ok:true,woCode:woCodes[0],woCodes};
+                        }
+                        const published=await getDoc('module_workspaces/AST/metadata/failureDiagnosticsRelease');
+                        if(Number(doc.data.reviewProcessVersion)>=4||published?.data.verified===true)throw new HttpError(409,'Complete Technical Classification and confirm all proposed Work Orders before conversion.');
+                        const woCode=await confirmRequestWithOrder(ctx,confirmationDoc,note,type);return {ok:true,woCode,woCodes:[woCode]};
                     }
                     if (str(doc.data.assessmentCode) && str(doc.data.status) === 'to_be_assessed')
                         return { ok: true, assessmentCode: str(doc.data.assessmentCode) };
@@ -2307,6 +2355,13 @@ export const maintenanceRoutes = {
         }),
     ],
 
+    'POST /api/org/mnt/wr/failure-master': [orgRoute('org.mnt.wr.failure_master','MNT.assessment.edit',async ctx=>{
+        requireMnt(ctx);const routing=await responsibilityData(ctx),doc=resolvedReviewDoc(routing,await getWr(ctx,str(ctx.body.code))),scope=await scopeOf(ctx);
+        const settings=await getDoc('organizations/'+ctx.orgId+'/maintenance_workflow_settings/default');
+        if(!wrCan(ctx,doc,scope,reviewRoleOf(ctx,settings,pathOf(doc))).toAssessment||!canAt(ctx,P.assessment_edit,pathOf(doc),scope))throw new HttpError(403,'Work Request review and technical classification authority required.');
+        if(groupAt(ctx.workGroupPolicy,pathOf(doc)))await requireMaintenanceRole(ctx,'MNT.WR.ASSESS',pathOf(doc));
+        const master=await getPublishedFailureMaster();return {...master,notification:{code:doc.id,title:str(doc.data.title),description:str(doc.data.description)}};
+    })],
     'POST /api/org/mnt/wo/failure-master': [orgRoute('org.mnt.wo.failure_master','MNT.assessment.edit',async ctx=>{
         requireMnt(ctx);const doc=await getWo(ctx,str(ctx.body.code));const scope=await scopeOf(ctx);if(!woCan(ctx,doc,scope,await lists()).view)throw new HttpError(403,'Work Order outside your access.');
         const wrCode=str(doc.data.wrCode);const request=WR_RE.test(wrCode)?await getDoc(wrCol(ctx.orgId)+'/'+wrCode):null;
@@ -2449,6 +2504,7 @@ export const maintenanceRoutes = {
                     await requireWorkOrderAssessor(ctx,doc);
                     const previous=object(d.assessmentDraft),next:Obj={...previous,updatedAt:now,updatedBy:ctx.uid,updatedByName:displayName(ctx)};
                     if(b.header!==undefined){
+                        if(d.conversionClassification===true)throw new HttpError(409,'The confirmed request classification is read-only.');
                         const raw=object(b.header),header:Obj={};
                         protectAssessmentSchedule(d,raw);
                         for(const k of ['technicalEvaluation','natureCode','severityCode','maintenanceTypeCode','priorityCode','assemblyId','note','expectedStart','expectedEnd'])if(raw[k]!==undefined)header[k]=str(raw[k]).slice(0,k==='technicalEvaluation'?3000:k==='note'?1000:k==='dateChangeReason'?500:120);
@@ -2472,11 +2528,12 @@ export const maintenanceRoutes = {
                 }
                 case 'assess_header': {
                     await requireWorkOrderAssessor(ctx,doc);
+                    if(d.conversionClassification===true)throw new HttpError(409,'Technical classification was confirmed on the Work Request. Assess tasks and requirements for this order.');
                     if(d.executionMode!=='confirmed_request')throw new HttpError(409,'Technical classification belongs to a confirmed Work Order.');
                     const evaluation=str(b.technicalEvaluation).trim().slice(0,3000);if(evaluation.length<20)throw new HttpError(400,'Write at least 20 characters of technical evaluation.');
                     const diagnostics=b.failureDiagnostics!==undefined?validateDiagnosticSelection(await getPublishedFailureMaster(),b.failureDiagnostics):null;
                     if(!diagnostics&&(d.failureDiagnosticsRequired===true||str(b.natureCode).startsWith('FM-')||object(d.failureDiagnostics).releaseId))throw new HttpError(400,'Complete the database-sourced failure diagnosis.');
-                    const nature=diagnostics?.nature||pickGrouped(l.failureModes,str(b.natureCode),'failure mode')!,crit=pick(l.criticality,str(b.severityCode),'severity')!,mtype=d.breakIn===true&&str(d.parentWoCode)?BREAK_IN_TYPE:pick(l.maintenanceTypes,str(b.maintenanceTypeCode),'maintenance type')!,prio=pick(l.priorities,str(b.priorityCode),'priority',false);
+                    const nature=diagnostics?.nature||pickGrouped(l.failureModes,str(b.natureCode),'failure mode')!,crit=pick(l.criticality,str(b.severityCode),'severity')!,mtype=d.breakIn===true&&str(d.parentWoCode)?BREAK_IN_TYPE:pick(l.maintenanceTypes,str(d.maintenanceTypeCode)||str(b.maintenanceTypeCode),'maintenance type')!,prio=pick(l.priorities,str(b.priorityCode),'priority',false);
                     protectAssessmentSchedule(d,b);
                     const cycle=await getMaintenanceCycle(ctx);
                     const datePatch:Obj=editExpectedDates(d,b,mtype.code,cycle);
