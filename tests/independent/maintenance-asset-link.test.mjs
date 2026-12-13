@@ -44,3 +44,16 @@ test('Guided Work Request asks simple questions, allows equipment fallback, and 
  assert.match(backend,/resolveMaintenanceEquipmentAsset/);
  assert.match(backend,/if\(assetTag&&assetTag!==mappedTag\)/);
 });
+
+test('Guided hierarchy uses selectable cards and one navigation path for Next and swipe',()=>{
+ const ui=readFileSync(new URL('../../src/org/WorkRequests.tsx',import.meta.url),'utf8');
+ const picker=readFileSync(new URL('../../src/org/mntShared.tsx',import.meta.url),'utf8');
+ assert.match(picker,/aria-pressed=\{active\} onClick=\{\(\)=>setCandidate\(n.id\)\}/);
+ assert.match(picker,/grid grid-cols-2 gap-2 sm:grid-cols-3/);
+ assert.match(picker,/data-location-card-list/);
+ assert.match(picker,/<footer className='shrink-0[^']*' data-equipment-fallback/);
+ assert.match(picker,/if\(picked.level==='assembly'\)\{if\(picked.inScope\)onPick\(picked.id\);\}else moveTo\(picked.id\)/);
+ assert.match(ui,/if\(step===0\)\{if\(!loadingPlace\)pickerNext.current\?\.\(\);\}/);
+ assert.match(ui,/onNextReady=\{registerPickerNext\}/);
+ assert.match(ui,/step===0\?'flex min-h-0 flex-1 flex-col gap-2 overflow-hidden/);
+});

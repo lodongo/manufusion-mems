@@ -5,7 +5,7 @@ import {ExpectedDateHelp} from './MntExpectedDates';
 import MntTestDeletion from './MntTestDeletion';
 import MntApprovalProgress from './MntApprovalProgress';
 import {MaintenanceResponsibility,workGroupText,responsibleText,type MaintenanceRouting} from './mntShared';
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode, type TouchEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode, type TouchEvent } from 'react';
 import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Check, CheckCircle2, ClipboardList, ImagePlus, MapPin, Pencil, Send, Trash2, Undo2, Wrench, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { workspaceNavigate as navigate } from '../lib/route';
@@ -299,6 +299,9 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
     const [place, setPlace] = useState<Place | null>(null);
     const browseId = useRef<string | undefined>(undefined);
     const pickerBack = useRef<(() => boolean) | null>(null);
+    const pickerNext=useRef<(() => void)|null>(null);
+    const [pickerCanNext,setPickerCanNext]=useState(false);
+    const registerPickerNext=useCallback((next:(()=>void)|null)=>{pickerNext.current=next;setPickerCanNext(!!next);},[]);
     const [placeError, setPlaceError] = useState('');
     const [loadingPlace, setLoadingPlace] = useState(false);
     const [assetTag, setAssetTag] = useState('');
@@ -416,11 +419,10 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
         const touch = event.changedTouches[0];
         const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
         if (Date.now() - start.at > 800 || Math.abs(dx) < 70 || Math.abs(dy) > 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-        if (dx < 0 && canNext && step < STEPS.length - 1) setStep(step + 1);
-        if (dx > 0 && (step > 0 || pickerBack.current)) {
-            if (step > 0) setStep(step - 1);
-            else pickerBack.current?.();
-        }
+        if(dx<0){
+            if(step===0){if(!loadingPlace)pickerNext.current?.();}
+            else if(canNext&&step<STEPS.length-1)setStep(step+1);
+        }else if(dx>0)goBack();
     };
 
     const addPhotos = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -531,7 +533,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                         <p className='truncate font-semibold text-white'>{STEPS[step]}</p>
                     </div>
                     {step < STEPS.length - 1 ? (
-                        <Button disabled={!canNext} onClick={() => setStep(step + 1)}>
+                        <Button disabled={step===0?loadingPlace||!pickerCanNext:!canNext} onClick={() => {if(step===0)pickerNext.current?.();else setStep(step+1);}}>
                             Next
                             <ArrowRight className='h-4 w-4' />
                         </Button>
@@ -548,7 +550,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                             key={label}
                             type='button'
                             aria-label={label}
-                            disabled={i > step && problems.slice(0, i).some((p) => p.length)}
+                            disabled={i > step && (step===0||problems.slice(0, i).some((p) => p.length))}
                             onClick={() => setStep(i)}
                             className={`h-1.5 flex-1 rounded-full ${i < step ? 'bg-emerald-500' : i === step ? 'bg-emerald-300' : 'bg-slate-800'}`}
                         />
@@ -565,13 +567,13 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
             </div>
 
             {/* Step content scrolls; the page does not */}
-            <div className='min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain py-3' style={{ touchAction: 'pan-y' }} onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={() => { swipeStart.current = null; }}>
+            <div className={step===0?'flex min-h-0 flex-1 flex-col gap-2 overflow-hidden py-2':'min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain py-3'} style={{ touchAction: 'pan-y' }} onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={() => { swipeStart.current = null; }}>
                 {step === 0 && (
                     <>
                         {placeError && <Alert tone='error'>{placeError}</Alert>}
                         {loadingPlace ? <Spinner /> : <AssemblyPicker allowEquipment guided selected={place?.assembly?.id ?? place?.unit?.id} onPick={choose}
                             initialBrowseId={browseId.current} onBrowseChange={(id) => { browseId.current = id; }}
-                            onBackReady={(back) => { pickerBack.current = back; }} />}
+                            onBackReady={(back) => { pickerBack.current = back; }} onNextReady={registerPickerNext} />}
                     </>
                 )}
 

@@ -1,5 +1,5 @@
 import MntSelect from './MntSelect';
-import { useEffect, useState, type FocusEvent } from 'react';
+import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import { ArrowLeft, Check, CheckCircle2, ChevronRight, Cog, Home, Layers, Search, Wrench, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert, Field, SearchField } from '../components/ui';
@@ -324,12 +324,15 @@ export function GroupPicker({ title, groups, selected, onToggle, multi = false, 
 }
 
 /** Drill down the organization design to an assembly, or search assemblies directly. */
-export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipment = false, guided = false, initialBrowseId, onBrowseChange, onBackReady }: {
+export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipment = false, guided = false, initialBrowseId, onBrowseChange, onBackReady, onNextReady }: {
     selected?: string; onPick: (id: string) => void; purpose?: 'wr' | 'wo'; allowEquipment?: boolean; guided?: boolean;
-    initialBrowseId?: string; onBrowseChange?: (id: string) => void; onBackReady?: (back: (() => boolean) | null) => void;
+    initialBrowseId?: string; onBrowseChange?: (id: string) => void; onBackReady?: (back: (() => boolean) | null) => void; onNextReady?: (next: (() => void) | null) => void;
 }) {
     const { data, error, loading } = useLoad(() => callBackend<{ nodes: LocNode[]; homeId?: string; lastSiteId?: string }>('/api/org/mnt/locations', { purpose }), [purpose]);
     const [at, setAt] = useState('root');
+    const [candidate,setCandidate]=useState(selected||'');
+    const cardScroll=useRef<HTMLDivElement>(null);
+    useEffect(()=>{if(cardScroll.current)cardScroll.current.scrollTop=0;},[at]);
     const [q, setQ] = useState('');
     const [homed, setHomed] = useState(false);
     const [preferenceError, setPreferenceError] = useState('');
@@ -345,6 +348,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
     }, [data, homed, initialBrowseId, purpose, onBrowseChange]);
     const moveTo = (id: string, remember = true) => {
         setAt(id);
+        setCandidate('');
         setQ('');
         onBrowseChange?.(id);
         if (remember && purpose === 'wr' && data?.nodes.some((n) => n.id === id && n.level === 'site')) {
@@ -365,6 +369,12 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
         onBackReady?.(back);
         return () => onBackReady?.(null);
     });
+    const guidedNodes=data?.nodes||[];
+    const guidedChoices=guidedNodes.filter(n=>(at==='root'?!guidedNodes.some(p=>p.id===n.parentId):n.parentId===at)&&(n.level!=='assembly'||n.inScope));
+    const picked=guidedChoices.find(n=>n.id===candidate);
+    const advance=()=>{if(!picked)return;if(picked.level==='assembly'){if(picked.inScope)onPick(picked.id);}else moveTo(picked.id);};
+    useEffect(()=>{if(guided)onNextReady?.(picked&&homed&&!error?advance:null);});
+    useEffect(()=>()=>onNextReady?.(null),[onNextReady]);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load your locations.'}</Alert>;
     const nodes = data.nodes;
@@ -393,11 +403,51 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
             </Card>
         );
 
+    if(guided){
+        const question= isUnit(here) ? 'Which assembly has the issue?' : children.length&&children.every(n=>isUnit(n))?'Which equipment has the issue?':children.length&&children.every(n=>n.level==='site')?'Which site?':children.length&&children.every(n=>n.level===children[0].level)?'Choose '+(LEVEL_LABEL[children[0].level]||children[0].level).toLowerCase():'Choose the next location';
+        const visible=guidedChoices.filter(n=>!term||[n.name,n.code].some(v=>v.toLowerCase().includes(term)));
+        const equipmentFallback=allowEquipment&&isUnit(here)&&here!.inScope;
+        return <div className='flex min-h-0 flex-1 flex-col gap-2' data-guided-location>
+            <div className='shrink-0 space-y-2'>
+                {preferenceError&&<Alert tone='warn'>{preferenceError}</Alert>}
+                <div className='flex items-center gap-2'>
+                    {here&&<button type='button' onClick={back} aria-label='Previous hierarchy level' className='flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-line text-brand'><ArrowLeft className='h-4 w-4'/></button>}
+                    <div className='min-w-0 flex-1'>
+                        <p className='truncate text-xs text-soft'>{here?trail.map(n=>n.name).slice(-2).join(' › '):'Asset hierarchy'}</p>
+                        <h2 className='text-lg font-bold leading-tight text-ink'>{question}</h2>
+                    </div>
+                    {at!=='root'&&<button type='button' onClick={()=>moveTo('root')} className='min-h-10 rounded-lg px-2 text-xs font-semibold text-brand'>All sites</button>}
+                </div>
+                {guidedChoices.length>6&&<Field label='Search this level' hideLabel value={q} onChange={e=>setQ(e.target.value)} placeholder={isUnit(here)?'Find an assembly…':'Find a location…'}/>}
+                <div className='flex items-center justify-between gap-2 text-xs text-soft'><span>{visible.length} {isUnit(here)?'assemblies':'choices'}</span><span>{picked?'Selected · swipe left or tap Next':'Tap a card, then swipe left'}</span></div>
+            </div>
+            <div ref={cardScroll} className='min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2' data-location-card-list>
+                <div className='grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4'>
+                    {visible.map(n=>{
+                        const active=picked?.id===n.id;
+                        const Icon=n.level==='assembly'?Wrench:isUnit(n)?Cog:Layers;
+                        return <button type='button' key={n.id} aria-pressed={active} onClick={()=>setCandidate(n.id)}
+                            className={'relative flex min-h-[7.5rem] min-w-0 flex-col items-start gap-2 rounded-2xl border-2 p-3 text-left transition-colors '+(active?'border-brand bg-brand/10 shadow-sm':'border-line bg-panel active:bg-brand/5')}>
+                            <span className='flex w-full items-center justify-between'><Icon className={'h-6 w-6 '+(active?'text-brand':'text-soft')}/>{active?<CheckCircle2 className='h-5 w-5 text-brand'/>:<span className='h-5 w-5 rounded-full border border-line'/>}</span>
+                            <span className='w-full break-words text-sm font-semibold leading-snug text-ink'>{n.name}</span>
+                            <span className='mt-auto w-full break-all text-[10px] leading-tight text-soft'>{n.code}</span>
+                        </button>;
+                    })}
+                </div>
+                {!visible.length&&<p className='rounded-xl border border-line p-3 text-sm text-soft'>{term?'No matching cards.':equipmentFallback?'No assemblies are configured for this equipment.':'No accessible locations at this level.'}</p>}
+            </div>
+            {equipmentFallback&&<footer className='shrink-0 border-t border-line bg-page pt-2 pb-1' data-equipment-fallback>
+                <p className='mb-1 text-xs text-soft'>{guidedChoices.length?'Assembly not listed or not sure?':'No assemblies are configured for this equipment.'}</p>
+                <button type='button' onClick={()=>onPick(here!.id)} className='flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border border-brand bg-brand/10 px-3 py-2 text-left font-semibold text-ink'><span>Raise against this equipment<span className='block text-xs font-normal text-soft'>{here!.name}</span></span><ChevronRight className='h-5 w-5 shrink-0 text-brand'/></button>
+            </footer>}
+        </div>;
+    }
+
     return (
         <div className='space-y-3'>
             {!onBackReady && (at !== 'root' || q.trim()) && <button type='button' onClick={back} className='flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm font-semibold text-ink'><ArrowLeft className='h-4 w-4' />Back one level</button>}
             {preferenceError && <Alert tone='warn'>{preferenceError}</Alert>}
-            <p className='text-sm text-slate-400'>{guided ? (isUnit(here) ? 'Which assembly has the issue?' : 'Where is the equipment? Choose the next location below, or search.') : allowEquipment ? 'Choose equipment or an assembly. An assembly is optional. Browse your sites or search.' : 'Open the assembly. Go through your sites and equipment units, or search.'}</p>
+            <p className='text-sm text-slate-400'>{allowEquipment ? 'Choose equipment or an assembly. An assembly is optional. Browse your sites or search.' : 'Open the assembly. Go through your sites and equipment units, or search.'}</p>
             <div className='relative'>
                 <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500' />
                 <Field label={allowEquipment ? `Search ${equipment.length} equipment and ${assemblies.length} assemblies…` : `Search ${assemblies.length} assemblies…`} hideLabel value={q} onChange={(e) => setQ(e.target.value)} placeholder={allowEquipment ? `Search ${equipment.length} equipment and ${assemblies.length} assemblies…` : `Search ${assemblies.length} assemblies…`}/>
@@ -407,7 +457,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                     {hits.length ? (
                         hits.map((a) => (
                             <li key={a.id}>
-                                <AssemblyButton node={a} sub={isUnit(a) ? `Equipment · ${label(a)}` : label(a)} selected={selected === a.id} onPick={guided&&isUnit(a)?()=>moveTo(a.id):onPick} />
+                                <AssemblyButton node={a} sub={isUnit(a) ? `Equipment · ${label(a)}` : label(a)} selected={selected === a.id} onPick={onPick} />
                             </li>
                         ))
                     ) : (
@@ -431,7 +481,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                         ))}
                     </nav>
                     {here && <div className='rounded-xl border border-line bg-panel px-3 py-2'><p className='text-xs text-soft'>{LEVEL_LABEL[here.level] ?? here.level}</p><p className='font-semibold text-ink'>{here.name} <span className='text-xs font-normal text-soft'>· {here.code}</span></p>{(here.workGroupCode||here.level==='cost_center')&&<p className='mt-1 text-xs text-soft'>Work group: <strong>{workGroupText(here)}</strong></p>}</div>}
-                    {!guided && isUnit(here) && here!.inScope && allowEquipment && (
+                    {isUnit(here) && here!.inScope && allowEquipment && (
                         <div className='space-y-1'>
                             <AssemblyButton node={here!} sub='This equipment · no assembly required' selected={selected === here!.id} onPick={onPick} />
                             {countAssemblies(here!.id)>0 && <p className='text-xs text-slate-500'>Or choose a specific assembly below.</p>}
@@ -462,7 +512,6 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                         )}
                         {children.length === 0 && !isUnit(here) && <p className='text-xs text-slate-500'>Nothing here.</p>}
                     </ul>
-                    {guided&&isUnit(here)&&here!.inScope&&allowEquipment&&<div className='space-y-2 rounded-2xl border border-line bg-panel p-3'><p className='text-sm font-semibold text-ink'>{countAssemblies(here!.id)>0?'Assembly not listed or not sure?':'No assemblies are configured for this equipment.'}</p><button type='button' onClick={()=>onPick(here!.id)} className='flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border border-brand bg-brand/10 px-3 py-3 text-left font-semibold text-ink'>Raise against this equipment<ChevronRight className='h-4 w-4 shrink-0'/></button></div>}
                 </>
             )}
         </div>
