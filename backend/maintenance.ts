@@ -1341,7 +1341,7 @@ export const maintenanceRoutes = {
             }
             const words=new Set(solution.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2));
             const score=(name:string)=>name.toLowerCase().split(/[^a-z0-9]+/).filter(w=>words.has(w)).length;
-            const items=(await readCandidateActivityIndex([{assemblyId,assemblyName:place.assembly.name,reference}]))
+            const items=(await readCandidateActivityIndex([{assemblyId,assemblyName:place.assembly.name,reference}],true))
                 .filter(a=>a.assemblyId===assemblyId&&a.categoryCode===categoryCode&&a.subcategoryCode===subcategoryCode)
                 .sort((a,b)=>score(b.name)-score(a.name)||a.name.localeCompare(b.name));
             return {...result,items,reason:items.length?'':'No catalogue activities match this exact assembly and maintenance subcategory.'};
