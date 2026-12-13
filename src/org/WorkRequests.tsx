@@ -914,7 +914,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                     <p className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'>The assessor will set the expected start and end dates during Technical Classification. No dates are needed to confirm this request.</p>
                     {actionError && <Alert tone='error'>{actionError}</Alert>}
                     <div className='flex gap-2'>
-                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!effectiveConfirmationType||!!r.maintenanceCategoryCode&&!reviewSub} onClick={() => run('confirm_review',{maintenanceTypeCode:effectiveConfirmationType,maintenanceSubcategoryCode:reviewSub})}}>{r.requestApprovalEnabled?'Confirm / submit for approval':'Confirm & create Work Order'}</Button>
+                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!effectiveConfirmationType||!!r.maintenanceCategoryCode&&!reviewSub} onClick={() => run('confirm_review',{maintenanceTypeCode:effectiveConfirmationType,maintenanceSubcategoryCode:reviewSub})}>{r.requestApprovalEnabled?'Confirm / submit for approval':'Confirm & create Work Order'}</Button>
                         <Button variant='secondary' onClick={() => setMode('')}>Back</Button>
                     </div>
                 </Card>}
