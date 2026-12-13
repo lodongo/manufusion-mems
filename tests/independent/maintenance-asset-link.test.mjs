@@ -27,7 +27,9 @@ test('Guided Work Request asks simple questions, allows equipment fallback, and 
  assert.match(ui,/setCategoryCode\('MT01'\)/);
  assert.match(ui,/setCategoryCode\('MT03'\)/);
  assert.match(ui,/STEPS = \['Where is the issue\?', 'Describe the issue', 'How did you find it\?', 'What is affected\?', 'Add photos \(optional\)', 'Review and submit'\]/);
- assert.match(ui,/classificationVersion:3,maintenanceCategoryCode:categoryCode,/);
+ assert.match(ui,/classificationVersion:4,maintenanceCategoryCode:categoryCode,priorityCode,/);
+ assert.match(backend,/if\(b.classificationVersion===3\|\|b.classificationVersion===4\)/,'Keep existing v3 requests compatible with the required-priority v4 contract');
+ assert.match(backend,/pick\(masterLists.priorities,str\(b.priorityCode\),'priority',b.classificationVersion===4\)/,'Require a controlled priority on new v4 requests');
  assert.doesNotMatch(ui,/setSubcategoryCode/);
  const picker=readFileSync(new URL('../../src/org/mntShared.tsx',import.meta.url),'utf8');
  assert.match(picker,/Assembly not listed or not sure\?/);
