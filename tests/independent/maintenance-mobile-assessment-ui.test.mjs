@@ -96,11 +96,26 @@ test('Confirmed work order classification is sequential and gates all task entry
  assert.doesNotMatch(confirm,/type='date'|scheduledStart:|scheduledEnd:/);
  assert.match(ui,/data-technical-classification/);
  assert.match(ui,/Save &amp; continue/);
- assert.match(ui,/Confirm all Work Orders/);
+ assert.match(ui,/Confirm conversion of all/);
  assert.match(wr,/Start Technical Classification/);
  assert.doesNotMatch(ui,/Which maintenance type\?/);
  assert.match(ui,/!classificationSaved\(wo\)/);
  assert.match(ui,/Today or any future date/);
  assert.match(api,/technicalClassificationIssue\(d\)/);
  assert.match(api,/expectedStart:'',expectedEnd:'',expectedDateSource:'unavailable'/);
+});
+
+test('classification uses a bounded full-screen workspace, vertical scroll and fixed confirmation footer',()=>{
+ const wr=src('WorkRequests.tsx'),ui=src('MntWorkOrder.tsx');
+ assert.match(wr,/if\(classifying\)return <div data-wr-classification className=\{screen.className\+' min-h-0 min-w-0 overflow-hidden gap-2'\}/);
+ assert.match(ui,/data-classification-scroll className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto/);
+ assert.match(ui,/touchAction:'pan-y'/);
+ assert.match(ui,/scrollBody.current.scrollTop=0/);
+ assert.match(ui,/data-assembly-confirmation/);assert.match(ui,/!changingAssembly\?<Card/);
+ assert.match(ui,/setChangingAssembly\(true\)\}>Change/);
+ assert.match(ui,/onClick=\{advance\}><CheckCircle2 size=\{18\}\/> OK/);
+ assert.match(ui,/onPick=\{v=>\{set\('assemblyId',v\);setChangingAssembly\(false\);\}\}/);
+ assert.match(ui,/data-classification-actions[\s\S]*Confirm conversion of all[\s\S]*onClick=\{saveDraft\}/);
+ assert.match(wr,/setConfirmedOrders\(codes\)/);
+ assert.match(wr,/confirmedOrders.map/);
 });
