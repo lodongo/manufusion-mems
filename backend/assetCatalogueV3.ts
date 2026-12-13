@@ -499,30 +499,67 @@ async function pmAlignmentStatus(){
  const complete=verifiedParts===parts.length&&parts.length>0&&totals.assetClassesReviewed===COUNTS.assetClasses&&totals.assemblyTypesReviewed===COUNTS.assemblyTypes&&totals.assetAssemblyMappingsReviewed===COUNTS.assetClassAssemblies&&totals.activitiesReviewed===COUNTS.maintenanceActivities&&totals.riskProfilesReviewed===COUNTS.riskScenarioProfiles&&totals.tasksReviewed>0&&totals.tasksWithCatalogueDisposition===totals.tasksReviewed&&totals.pmWithFrequencyOrFollowUp===totals.pmActivitiesReviewed&&totals.tasksWithResolvedSkills===totals.tasksReviewed&&totals.activitiesWithResolvedSkills===totals.activitiesReviewed;
  return {schemaVersion:ASSET_PM_SCHEMA_VERSION,alignmentRevision:alignmentRevision(),baseVersion:V3_VERSION,baseManifestSha256:V3_MANIFEST_SHA,parts,verifiedParts,totalParts:parts.length,totals,complete,acceptance:catalogueAcceptance(totals,complete),executionAuthorized:false};
 }
+// Completed parts of the same revision can be reused after a transient database error.
+export function assetSyncFailureKind(e:unknown){
+ if(!(e instanceof HttpError))return 'unexpected';
+ if(e.status===409)return 'write_conflict';
+ if(e.status===413)return 'projection_size';
+ if(e.status!==503)return 'non_retryable';
+ if(/quota|usage limit/i.test(e.message))return 'database_quota';
+ if(/credentials|refused access|service account/i.test(e.message))return 'database_access';
+ if(/network error/i.test(e.message))return 'database_network';
+ if(/temporarily unavailable/i.test(e.message))return 'database_unavailable';
+ return 'dependency_unavailable';
+}
+function retryableSync(e:unknown){return ['write_conflict','database_network','database_unavailable','dependency_unavailable'].includes(assetSyncFailureKind(e));}
+async function retryAssetPart(p:Part){
+ for(let attempt=0;;attempt++){
+  try{return await materializePmAlignmentPart(p);}
+  catch(e){if(attempt>=2||!retryableSync(e))throw e;await new Promise(r=>setTimeout(r,1000*2**attempt));}
+ }
+}
 let runningAlignment:Promise<unknown>|undefined;
+let lastAlignmentAttempt=0;
 export function syncAllAssetMetadata(){
  if(runningAlignment)return runningAlignment;
  runningAlignment=(async()=>{
-  gate();const release=await getDoc(BASE);
+  gate();lastAlignmentAttempt=Date.now();const release=await getDoc(BASE);
   if(!release||!['active','superseded'].includes(str(release.data.status)))return {status:'source_unavailable',verified:false};
   const path=pmAlignmentPath(),previous=await getDoc(path);
   if(previous?.data.status==='verified'&&previous.data.verified===true)return previous.data;
-  await writeDoc(path,{status:'running',alignmentRevision:alignmentRevision(),updatedAt:nowIso(),executionAuthorized:false},previous?{updateTime:previous.updateTime}:{exists:false});
+  let stage='start',failedPart='';
   try{
+   if(!await writeDoc(path,{status:'running',alignmentRevision:alignmentRevision(),updatedAt:nowIso(),executionAuthorized:false},previous?{updateTime:previous.updateTime}:{exists:false}))throw new HttpError(409,'Asset alignment report changed; retry.');
+   stage='manifest';
    const {m}=await storedManifest(),expected=m.parts.filter(p=>PM_ALIGNMENT_SECTIONS.has(p.section));
-   for(let i=0;i<expected.length;i+=4)await Promise.all(expected.slice(i,i+4).map(materializePmAlignmentPart));
+   stage='materialize';
+   for(let i=0;i<expected.length;i+=4){
+    const batch=expected.slice(i,i+4),results=await Promise.allSettled(batch.map(retryAssetPart));
+    const bad=results.findIndex(v=>v.status==='rejected');
+    if(bad>=0){failedPart=partId(batch[bad]);throw (results[bad] as PromiseRejectedResult).reason;}
+   }
+   stage='readback';
    const status=await pmAlignmentStatus(),current=await getDoc(path);
+   stage='publish';
    if(!await writeDoc(path,{status:status.complete?'verified':'incomplete',alignmentRevision:alignmentRevision(),verified:status.complete,verifiedParts:status.verifiedParts,totalParts:status.totalParts,totals:status.totals,acceptance:status.acceptance,baseManifestSha256:V3_MANIFEST_SHA,updatedAt:nowIso(),executionAuthorized:false},current?{updateTime:current.updateTime}:{exists:false}))throw new HttpError(409,'Asset alignment report changed; retry.');
    return status;
   }catch(e){
    const current=await getDoc(path);
-   if(current?.data.status!=='verified')await writeDoc(path,{status:'failed',alignmentRevision:alignmentRevision(),verified:false,failureCode:e instanceof HttpError?e.status:500,failureReason:e instanceof HttpError&&e.message.startsWith('Alignment projection exceeds safe document size:')?e.message:'Catalogue synchronization failed; inspect server diagnostics.',updatedAt:nowIso(),executionAuthorized:false},current?{updateTime:current.updateTime}:{exists:false});
+   if(current?.data.status!=='verified')await writeDoc(path,{status:'failed',alignmentRevision:alignmentRevision(),verified:false,failureCode:e instanceof HttpError?e.status:500,failureKind:assetSyncFailureKind(e),failureStage:stage,failedPart,retryable:retryableSync(e),failureReason:e instanceof HttpError&&e.message.startsWith('Alignment projection exceeds safe document size:')?e.message:'Catalogue synchronization failed; inspect server diagnostics.',updatedAt:nowIso(),executionAuthorized:false},current?{updateTime:current.updateTime}:{exists:false});
    throw e;
   }
- })().finally(()=>{runningAlignment=undefined;});
+ })().finally(()=>{lastAlignmentAttempt=Date.now();runningAlignment=undefined;});
  return runningAlignment;
 }
 export async function assetMetadataSyncHealth(wait=false){
+ // Only isolated development can resume an interrupted seed. Cooldown and single-flight avoid a retry storm.
+ if(wait&&!runningAlignment&&process.env.MEMS_ENVIRONMENT==='development'&&process.env.MEMS_FIREBASE_PROJECT_ID&&process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'&&process.env.MEMS_ALLOW_LIVE_DATA!=='I_ACKNOWLEDGE_THE_RISK'&&Date.now()-lastAlignmentAttempt>=15000){
+  const report=await getDoc(pmAlignmentPath());
+  const d=report?.data;
+  if(!d||d.status==='running'&&Date.now()-Date.parse(str(d.updatedAt))>=60000||d.status==='failed'&&(d.retryable===true||d.retryable===undefined&&[409,503].includes(Number(d.failureCode)))){
+   void syncAllAssetMetadata().catch(e=>console.error('Asset metadata automatic recovery failed',e));
+  }
+ }
  if(wait&&runningAlignment){let timer:ReturnType<typeof setTimeout>|undefined;try{await Promise.race([runningAlignment.catch(()=>undefined),new Promise<void>(resolve=>{timer=setTimeout(resolve,20000);})]);}finally{if(timer)clearTimeout(timer);}}
  const release=await getDoc(BASE);
  if(!release||!['active','superseded'].includes(str(release.data.status)))return {status:'source_unavailable',verified:false,executionAuthorized:false};
