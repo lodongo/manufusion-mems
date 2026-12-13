@@ -323,6 +323,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
 
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the module workspace.'}</Alert>;
+    if (!data.workspace && view==='metadata' && module.code==='AST') return <AssetFailureMetadataBrowser/>;
     if (!data.workspace && view==='metadata' && module.code==='QLT') return <HaccpMetadataBrowser canWrite={canWrite}/>;
     if (!data.workspace) return <Card tone='danger'><p className='text-sm text-slate-300'>Initialise this module first.</p></Card>;
 

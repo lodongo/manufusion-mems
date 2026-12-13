@@ -9,6 +9,8 @@ const VERSION='1.1.0';
 type Row=Record<string,any>;
 type Key=typeof ASSET_FAILURE_KEYS[number];
 const sha=(s:string)=>createHash('sha256').update(s,'utf8').digest('hex');
+const canonical=(v:any):any=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+const checksum=(v:Row)=>sha(JSON.stringify(canonical(v)));
 const flat=(d:Row):Row[]=>d.categories.flatMap((c:Row)=>c.subcategories.flatMap((s:Row)=>s.items));
 const code=(s:unknown)=>typeof s==='string'&&/^[A-Z0-9-]{3,50}$/.test(s);
 export function validateFailureCatalogues(fc:Row,fm:Row){
@@ -41,7 +43,7 @@ function projection(lib:Row){
  const {categories,...header}=lib;
  const parts:Row[]=categories.flatMap((c:Row)=>c.subcategories.map((s:Row)=>({categoryCode:c.code,subcategory:s})));
  const summaries=categories.map((c:Row)=>({...c,subcategories:c.subcategories.map((s:Row)=>{const {items,...rest}=s;return {...rest,itemCount:items.length};})}));
- return {header,summaries,parts:parts.map(p=>{const json=JSON.stringify(p);if(Buffer.byteLength(json)>700000)throw Error('Failure metadata part too large');return {id:p.subcategory.code,json,sha256:sha(json)};}),checksum:sha(JSON.stringify(lib))};
+ return {header,summaries,parts:parts.map(p=>{const json=JSON.stringify(p);if(Buffer.byteLength(json)>700000)throw Error('Failure metadata part too large');return {id:p.subcategory.code,json,sha256:sha(json)};}),checksum:checksum(lib)};
 }
 const versionPath=(key:Key,release:string)=>ROOT+key+'/versions/'+release;
 const releaseId=(fc:Row,fm:Row)=>VERSION+'-'+sha(JSON.stringify([fc,fm])).slice(0,16);
@@ -80,7 +82,7 @@ async function publish(){
  const previous=await Promise.all(paths.map(getDoc));
  const now=nowIso();
  const data:Row[]=[...manifests.map(p=>({releaseId:id,version:VERSION,header:p.header,summaries:p.summaries,checksum:p.checksum,verified:true,partCount:p.parts.length})),...manifests.map((p,i)=>({key:ASSET_FAILURE_KEYS[i],title:i===0?'Failure Characteristics':'Failure Modes',description:'GitHub-controlled universal asset reliability master',controlled:true,libraryVersion:VERSION,releaseId:id,sha256:p.checksum,items:p.summaries.map(c=>({code:c.code,label:c.label,active:true,selectable:false})),updatedAt:now})),{releaseId:id,version:VERSION,verified:true,statistics,checksums:manifests.map(p=>p.checksum),revision:process.env.MEMS_DEPLOY_SHA||'local',updatedAt:now}];
- if(previous[4]?.data.releaseId===id&&previous[4]?.data.revision===data[4].revision&&previous[4]?.data.verified===true)return failureMasterHealth();
+ if(previous[4]?.data.releaseId===id&&previous[4]?.data.revision===data[4].revision&&previous[4]?.data.verified===true&&previous.slice(0,4).every((d,i)=>d?.data.releaseId===id&&(i<2?d.data.checksum===manifests[i].checksum&&d.data.verified===true:d.data.sha256===manifests[i-2].checksum)))return failureMasterHealth();
  if(previous.some(d=>d&&!d.updateTime))throw Error('Missing metadata concurrency token');
  if(!await commitChecked(paths.map((path,i)=>({path,data:data[i],precondition:previous[i]?{updateTime:previous[i]!.updateTime}:{exists:false}}))))throw Error('Failure metadata publication changed concurrently; retry');
  cached=null;
@@ -110,7 +112,9 @@ export async function getPublishedFailureMaster(){
   const parts=new Map(docs.map(d=>{if(typeof d.data.json!=='string'||sha(d.data.json)!==d.data.sha256)throw Error('Failure metadata integrity error');return [d.id,JSON.parse(d.data.json)];}));
   const header=marker.data.header as Row,summaries=marker.data.summaries as Row[];
   const categories=summaries.map(c=>({...c,subcategories:c.subcategories.map((s:Row)=>{const p=parts.get(s.code);if(!p||p.categoryCode!==c.code)throw Error('Missing failure metadata part');return p.subcategory;})}));
-  libs.push({...header,categories});
+  const lib={...header,categories};
+  if(checksum(lib)!==marker.data.checksum)throw new HttpError(503,'Failure metadata checksum mismatch.');
+  libs.push(lib);
  }
  const statistics=validateFailureCatalogues(libs[0],libs[1]);
  cached={id,fc:libs[0],fm:libs[1],statistics};return cached;

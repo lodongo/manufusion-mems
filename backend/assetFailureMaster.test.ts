@@ -18,3 +18,10 @@ test('diagnostic selection requires valid mapped evidence and distinguishes pend
  assert.throws(()=>validateDiagnosticSelection(master,{...input,indications:[{code:i.code,evidence:[{code:'FD-NOT-ESTABLISHED',result:'Pending test'}]}],status:'confirmed'}));
  assert.throws(()=>validateDiagnosticSelection(master,{...input,indications:[{code:i.code,evidence:[{code:'FD-OTHER',result:''}]}]}));
 });
+
+test('runtime source only permits the published DB master; automatic deployment verifies both catalogues',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const api=readFileSync(new URL('./assetFailureMaster.ts',import.meta.url),'utf8'),server=readFileSync(new URL('./platform/server.ts',import.meta.url),'utf8'),deploy=readFileSync(new URL('../.github/workflows/deploy-development.yml',import.meta.url),'utf8');
+ const runtime=api.slice(api.indexOf('export async function getPublishedFailureMaster'),api.indexOf('const clean='));
+ assert.doesNotMatch(runtime,/failureSources\(|readFileSync\(/);assert.match(runtime,/listDocs\(/);assert.match(runtime,/checksum\(lib\)/);assert.match(server,/await ensureAssetFailureMaster\(\)/);assert.match(deploy,/failureDiagnostics\?\.verified!==true/);
+});
