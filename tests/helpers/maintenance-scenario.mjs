@@ -1223,6 +1223,7 @@ assert.equal(snapshot(r+'/work_requests/'+overrideWr.code).data.status,'closed')
 seed(r + '/maintenance_workflow_settings/default', { version: 1, approverRoles: {...roles, 'MNT.WR.REVIEW': 'ASSESS'} });
 // The authorized reviewer can raise and process the same request without an override.
 const selfWr=await maintenanceRoutes['POST /api/org/mnt/wr/create'][0](context('assessor',{...finding,title:'Authorized self-raised request',description:'Check and repair an authorized self-raised work request.'}));
+seed(r+'/work_requests/'+selfWr.code,{...snapshot(r+'/work_requests/'+selfWr.code).data,reviewProcessVersion:3}); // historical order-first fixture
 const selfBefore=await route(maintenanceRoutes,'/api/org/mnt/wr/get','assessor',{code:selfWr.code});
 assert.equal(selfBefore.can.ownRequest,true);
 assert.equal(selfBefore.can.startReview,true);
@@ -1400,7 +1401,12 @@ assert.equal(snapshot(r+'/work_orders/'+pumpWo.woCode).data.assemblyId,'');
 assert.equal(snapshot(r+'/work_orders/'+pumpWo.woCode).data.unitId,'NO_ASM');
 // Current flow confirms directly to WO, with no standalone assessment or schedule.
 const confirmedWR=await createCurrentWorkRequest({title:'Current order-first request',description:'Perform current order-first testing.'});
-assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.reviewProcessVersion,3);
+assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.reviewProcessVersion,4);
+// New classification-first requests cannot use the historical confirmation API.
+await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'start_review'});
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review',maintenanceTypeCode:l.maintenanceTypes[0].code}),/Complete Technical Classification/);
+assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.woCode||'','');
+seed(r+'/work_requests/'+confirmedWR.code,{...snapshot(r+'/work_requests/'+confirmedWR.code).data,status:'created',reviewProcessVersion:3}); // explicit historical compatibility scenario
 await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'start_review'});
 await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review'}),/maintenance type/i);
 const {nextCycleStart}=await import('../../backend/maintenanceCycle.ts');
