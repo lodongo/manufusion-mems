@@ -23,6 +23,7 @@ import androidx.webkit.JavaScriptReplyProxy;
 import org.json.JSONObject;
 import java.io.OutputStream;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import android.widget.Toast;
 
 import androidx.core.content.FileProvider;
@@ -204,9 +205,28 @@ public final class MainActivity extends Activity {
                 forgetCapture();
             }
         } else {
-            result = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+            result = galleryResult(resultCode,data);
+            if (resultCode == RESULT_OK && result == null) {
+                Toast.makeText(this,"No readable photo or file was returned. Please select it again.",Toast.LENGTH_LONG).show();
+            }
         }
         if (callback != null) callback.onReceiveValue(result);
+    }
+
+    /** Android gallery/document providers may return ClipData instead of a single data URI. */
+    private static Uri[] galleryResult(int resultCode, Intent data) {
+        if (resultCode != RESULT_OK || data == null) return null;
+        LinkedHashSet<Uri> selected = new LinkedHashSet<>();
+        ClipData clips = data.getClipData();
+        if (clips != null) {
+            for (int i=0;i<clips.getItemCount();i++) {
+                Uri uri=clips.getItemAt(i).getUri();
+                if (uri!=null && "content".equalsIgnoreCase(uri.getScheme())) selected.add(uri);
+            }
+        }
+        Uri single=data.getData();
+        if(single!=null && "content".equalsIgnoreCase(single.getScheme())) selected.add(single);
+        return selected.isEmpty()?null:selected.toArray(new Uri[0]);
     }
 
     private void reportReply(JavaScriptReplyProxy reply, String id, String status, String error) {

@@ -1575,7 +1575,8 @@ export const maintenanceRoutes = {
             const path = `organizations/${ctx.orgId}/mnt/wr_photos/${ctx.uid}/${randomId(6)}.${detected.ext}`;
             const [ok] = await storage.write([{ path, content: data, contentType: detected.contentType }]);
             if (!ok) throw new HttpError(502, 'The photo could not be stored. Please try again.');
-            return { token: path, url: await signedUrl(path) };
+            const url=await signedUrl(path);
+            return { token:path,url,...(!url?{warning:'Photo stored, but the server could not generate a preview link. Contact support if it persists.'}:{}) };
         }),
     ],
 
@@ -1723,7 +1724,7 @@ export const maintenanceRoutes = {
                 failureModeCode: str(d.failureModeCode),
                 failureModeLabel: str(d.failureModeLabel),
                 impacts: objs(d.impacts).map((i) => ({ code: str(i.code), label: str(i.label), group: str(i.group) })),
-                photos: photoPaths.map((p, i) => ({ token: p, url: urls[i] })).filter((p) => p.url),
+                photos: photoPaths.map((p, i) => ({ token: p, url: urls[i] })),
                 gembaTypeCode: str(d.gembaTypeCode), gembaTypeName: str(d.gembaTypeName),
                 gembaId: str(d.gembaId), gembaObservationId: str(d.gembaObservationId),
                 origin: isObj(d.origin) ? { kind: str(d.origin.kind), woCode: str(d.origin.woCode), taskId: str(d.origin.taskId), taskTitle: str(d.origin.taskTitle) } : null,
