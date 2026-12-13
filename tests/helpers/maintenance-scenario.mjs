@@ -1577,7 +1577,7 @@ assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration
  const action=(code,durability,scope,expectedEnd)=>({code,durability,scope,expectedStart:date,expectedEnd});
  const firstAction=action('SOL-013-02','temporary','Approved temporary containment pending replacement',date);
  const permanentAction=action('SOL-002-01','permanent','Replace failed component and verify required function','2099-12-31');
- const classification={technicalEvaluation:'The assembly has lost its required containment function.',assemblyId:current.assemblyId||'',severityCode:first(l.criticality),priorityCode:'',failureDiagnostics:{releaseId:master.id,indications:[{code:item.code,evidence:[{code:item.diagnosticMethods[0].code,result:'Observed and recorded the abnormal condition at the equipment'}]}],modeCode,status:'suspected'},solutionPlan:[firstAction,permanentAction]};
+ const classification={technicalEvaluation:'The assembly has lost its required containment function.',assemblyId:current.assemblyId||'',severityCode:l.criticality[0].code,priorityCode:'',failureDiagnostics:{releaseId:master.id,indications:[{code:item.code,evidence:[{code:item.diagnosticMethods[0].code,result:'Observed and recorded the abnormal condition at the equipment'}]}],modeCode,status:'suspected'},solutionPlan:[firstAction,permanentAction]};
  const body={code:wr.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode,classification};
  await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'save_conversion_draft',classification});
  assert.equal(snapshot(r+'/work_requests/'+wr.code).data.woCode||'','');
