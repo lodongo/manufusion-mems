@@ -23,15 +23,15 @@ test('failure mode and assembly selection belong to assessment, not request enri
  assert.match(ui,/title='2\. Failure mode \*'/);
  assert.match(ui,/assemblyId, natureCode: nature/);
 });
-test('tasks start as a list, with add action and individual editor with separate Tools and Equipment',()=>{
+test('activities start as a list, with add action and individual editor with separate Tools and Equipment',()=>{
  const ui=src('MntTaskAssessment.tsx');
  assert.match(ui,/useState<TaskAssessment\[]>\(/);
  assert.match(ui,/useState<number\|null>\(null\)/);
- assert.match(ui,/\+ Add Internal Task/);
+ assert.match(ui,/\+ Add activity/);
  assert.match(ui,/\['Assessment setup','Internal Task','Spares','Services','Resources','Tools','Equipment','Safety','Safety Review','Review'\]/);
  assert.match(ui,/<AddSpare /,'Spares are added from the selected warehouse, the catalogue or free text');
  assert.match(ui,/Warehouse \(select first\)/);
- assert.match(ui,/Save task<\/Button>/);
+ assert.match(ui,/Save activity<\/Button>/);
  assert.match(ui,/Done — back to tasks/);
  assert.match(ui,/Save assessment for review/);
 });
@@ -126,4 +126,22 @@ test('priority belongs to the request and the original brief stays above scrolli
  assert.doesNotMatch(ui,/What is the priority\?/);assert.doesNotMatch(wr,/id='as-prio'/);assert.match(api,/priority=pick\(l.priorities,str\(request.data.priorityCode\),'Work Request priority'\)/);
  const brief=wr.indexOf('data-wr-pinned-brief'),scroll=wr.indexOf("overflow-x-hidden overflow-y-auto overscroll-contain px-1 py-3 sm:px-4",brief);assert.ok(brief>0&&scroll>brief);
  assert.match(wr,/data-wr-pinned-brief className='shrink-0/);assert.ok(ui.indexOf('data-original-notification')<ui.indexOf('<TextArea label="Describe the technical gap observed *"'));
+});
+
+test('activity adoption is scoped by the persisted work order and never falls back to unfiltered generic tasks',()=>{
+ const api=readFileSync('backend/maintenance.ts','utf8'),ui=src('MntTaskAssessment.tsx');
+ const start=api.indexOf("'POST /api/org/mnt/assessment/activities'");
+ const route=api.slice(start,api.indexOf("'POST /api/org/mnt/tasks/generic'",start));
+ assert.match(route,/orgRoute\('org.mnt.assessment.activities','MNT.assessment.edit'/);
+ assert.match(route,/await requireWorkOrderAssessor\(ctx,doc\)/);
+ assert.match(route,/assemblyId=str\(d.assemblyId\),categoryCode=str\(d.maintenanceCategoryCode\),subcategoryCode=str\(d.maintenanceSubcategoryCode\)/);
+ assert.match(route,/place.unit\?\.id!==str\(d.unitId\)\|\|place.defaultAssetTag!==str\(d.assetTag\)/);
+ assert.match(route,/a.assemblyId===assemblyId&&a.categoryCode===categoryCode&&a.subcategoryCode===subcategoryCode/);
+ assert.match(route,/detail.activity.maintenanceCategoryCode\)!==categoryCode\|\|str\(detail.activity.maintenanceSubcategoryCode\)!==subcategoryCode/);
+ assert.doesNotMatch(route,/ctx.body.(assemblyId|categoryCode|subcategoryCode)/);
+ assert.match(ui,/recordType!=='wo'&&<GenericTaskPicker/);
+ assert.match(ui,/Suggested activities/);
+ assert.match(ui,/label='Tasks' itemLabel='task'/);
+ assert.match(ui,/label='Activity name \*'/);
+ assert.match(ui,/subtaskDurations:durations/);
 });
