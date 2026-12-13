@@ -21,3 +21,15 @@ test('development deploy verification requires database master readback for the 
  assert.match(workflow,/m\?\.asset\?\.verified!==true/);
  assert.match(workflow,/endsWith\("-"\+process\.env\.GITHUB_SHA\)/);
 });
+
+test('development sync resumes failed transient seeds without bypassing verification',()=>{
+ const s=read('backend/assetCatalogueV3.ts'),w=read('.github/workflows/deploy-development.yml');
+ assert.match(s,/Promise.allSettled\(batch.map\(retryAssetPart\)\)/);
+ assert.match(s,/attempt>=2\|\|!retryableSync\(e\)/);
+ assert.match(s,/Date.now\(\)-lastAlignmentAttempt>=15000/);
+ assert.match(s,/d.retryable===true/);
+ assert.match(s,/void syncAllAssetMetadata\(\).catch/);
+ assert.match(s,/failureKind:assetSyncFailureKind\(e\),failureStage:stage,failedPart/);
+ assert.match(w,/m\?\.failureDiagnostics\?\.verified!==true/);
+ assert.match(w,/m\?\.asset\?\.verified!==true/);
+});
