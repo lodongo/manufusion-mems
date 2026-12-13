@@ -119,3 +119,11 @@ test('classification uses a bounded full-screen workspace, vertical scroll and f
  assert.match(wr,/setConfirmedOrders\(codes\)/);
  assert.match(wr,/confirmedOrders.map/);
 });
+
+test('priority belongs to the request and the original brief stays above scrolling content',()=>{
+ const wr=src('WorkRequests.tsx'),ui=src('MntWorkOrder.tsx'),api=readFileSync('backend/maintenance.ts','utf8');
+ assert.match(wr,/classificationVersion:4,maintenanceCategoryCode:categoryCode,priorityCode/);assert.match(wr,/action: 'edit', title, description, priorityCode/);
+ assert.doesNotMatch(ui,/What is the priority\?/);assert.doesNotMatch(wr,/id='as-prio'/);assert.match(api,/priority=pick\(l.priorities,str\(request.data.priorityCode\),'Work Request priority'\)/);
+ const brief=wr.indexOf('data-wr-pinned-brief'),scroll=wr.indexOf("overflow-x-hidden overflow-y-auto overscroll-contain px-1 py-3 sm:px-4",brief);assert.ok(brief>0&&scroll>brief);
+ assert.match(wr,/data-wr-pinned-brief className='shrink-0/);assert.ok(ui.indexOf('data-original-notification')<ui.indexOf('<TextArea label="Describe the technical gap observed *"'));
+});

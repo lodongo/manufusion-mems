@@ -1569,7 +1569,7 @@ assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration
  await ensureAssetFailureMaster();
  const master=await getPublishedFailureMaster();
  seed(r+'/maintenance_workflow_settings/default',{version:1,approverRoles:{...roles,'MNT.WR.REVIEW':'ASSESS'}});
- const wr=await createCurrentWorkRequest({title:'Temporary containment and permanent repair',description:'The conveyor seal leaks under normal operating conditions.'});
+ const wr=await createCurrentWorkRequest({title:'Temporary containment and permanent repair',description:'The conveyor seal leaks under normal operating conditions.',priorityCode:l.priorities[0].code});
  await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'start_review'});
  const current=snapshot(r+'/work_requests/'+wr.code).data;
  const item=master.fc.categories.flatMap(c=>c.subcategories.flatMap(s=>s.items)).find(i=>!i.requiresFreeText&&i.suggestedFailureModeCodes.length);
@@ -1588,7 +1588,7 @@ assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration
  assert.equal(result.woCodes.length,2);assert.equal(result.woCodes[1],result.woCodes[0]+'_1');
  assert.equal((await listDocs(r+'/work_orders')).length,before+2);
  const a=snapshot(r+'/work_orders/'+result.woCodes[0]).data,b=snapshot(r+'/work_orders/'+result.woCodes[1]).data;
- assert.equal(a.solutionDurability,'temporary');assert.equal(b.solutionDurability,'permanent');assert.deepEqual(a.permanentFollowUpCodes,[b.code]);
+ assert.equal(a.priorityCode,l.priorities[0].code);assert.equal(b.priorityCode,l.priorities[0].code);assert.equal(a.solutionDurability,'temporary');assert.equal(b.solutionDurability,'permanent');assert.deepEqual(a.permanentFollowUpCodes,[b.code]);
  assert.equal(a.expectedEnd,date);assert.equal(b.expectedEnd,'2099-12-31');assert.equal(a.conversionClassification,true);assert.equal(b.conversionClassification,true);
  assert.deepEqual(a.assessmentTasks,[]);assert.deepEqual(b.assessmentTasks,[]);
  await route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:a.code,action:'save_assessment_draft',tasks:[]});
