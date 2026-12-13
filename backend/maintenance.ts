@@ -52,7 +52,7 @@ import { searchCatalog,serviceCatalogHierarchy } from './procurement';
 import {MAINTENANCE_GATES,maintenanceGateReadiness,MAINTENANCE_WORKFLOW_SCHEMA,RETIRED_MAINTENANCE_KEYS,currentMaintenanceMappings} from './maintenanceWorkflowConfig';
 import {stableJson} from './scopeGuard';
 import {commitmentMetrics,commitmentElapsed} from './maintenanceCommitment';
-import {validateAssessmentTasks,summarizeAssessmentTasks,assessmentTaskSummaries,type AssessedTask} from './maintenanceTaskAssessment';
+import {validateAssessmentTasks,summarizeAssessmentTasks,assessmentTaskSummaries,normalizeAssetActivityReference,type AssessedTask} from './maintenanceTaskAssessment';
 import {defaultMaintenanceRiskMatrix,finalizeAssessedTaskRisks,type RiskMatrix} from './maintenanceTaskRisk';
 
 // ---------------------------------------------------------------------------
@@ -941,7 +941,29 @@ async function orgUserMap(orgId: string) {
     return new Map(users.filter((u) => str(u.data.status) !== 'disabled').map((u) => [u.id, `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email)]));
 }
 
+// Validate adopted activity references from the authoritative order, including incomplete drafts.
+async function verifyAssetActivityReferences(ctx:OrgContext,record:Doc,tasks:Obj[]){
+    const d=record.data,assemblyId=str(d.assemblyId),categoryCode=str(d.maintenanceCategoryCode),subcategoryCode=str(d.maintenanceSubcategoryCode);
+    const prior=new Map([...objs(d.assessmentTasks),...objs(object(d.assessmentDraft).tasks)].map(t=>[str(t.id),t.assetActivityReference]));
+    const checked=new Set<string>();
+    for(const t of tasks){
+        let ref:ReturnType<typeof normalizeAssetActivityReference>;
+        try{ref=normalizeAssetActivityReference(t.assetActivityReference);}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid asset activity reference.');}
+        const previous=prior.get(str(t.id));
+        if(previous&&stableJson(previous)!==stableJson(ref??null))throw new HttpError(409,'The adopted activity source is immutable. Remove the activity and adopt another one to change its source.');
+        if(!ref)continue;
+        if(ref.assemblyId!==assemblyId||ref.categoryCode!==categoryCode||ref.subcategoryCode!==subcategoryCode||(str(t.assemblyId)&&str(t.assemblyId)!==assemblyId))throw new HttpError(400,'The adopted activity must belong to the confirmed assembly and maintenance subcategory.');
+        if(checked.has(ref.activityCode))throw new HttpError(400,'The same source activity has been adopted more than once.');
+        checked.add(ref.activityCode);
+        const node=await getDoc(`organizations/${ctx.orgId}/structure/${assemblyId}`);
+        const mapping=node?.data.catalogueAssembly;
+        if(!isObj(mapping))throw new HttpError(409,'The adopted activity assembly catalogue mapping is missing.');
+        const detail=await readCandidateActivityDetail(mapping,ref.activityCode);
+        if(detail.version!==ref.version||str(detail.activity.maintenanceCategoryCode)!==categoryCode||str(detail.activity.maintenanceSubcategoryCode)!==subcategoryCode)throw new HttpError(409,'The adopted activity is outside the confirmed classification or catalogue release.');
+    }
+}
 async function verifyAssessedTaskChoices(ctx:OrgContext,record:Doc,tasks:AssessedTask[]){
+    await verifyAssetActivityReferences(ctx,record,tasks as unknown as Obj[]);
     const refs=tasks.flatMap(t=>[t.catalogueReference,...t.services.map(s=>s.catalogueReference)]).filter((r):r is NonNullable<AssessedTask['catalogueReference']>=>!!r);
     const previous=objs(record.data.assessmentTasks).flatMap(t=>[t.catalogueReference,...objs(t.services).map(s=>s.catalogueReference)]).filter(isObj) as unknown as typeof refs;
     await verifyCatalogueReferences(ctx,str(record.data.siteId),refs,previous);
@@ -1315,7 +1337,7 @@ export const maintenanceRoutes = {
             if(activityCode){
                 const detail=await readCandidateActivityDetail(reference,activityCode);
                 if(str(detail.activity.maintenanceCategoryCode)!==categoryCode||str(detail.activity.maintenanceSubcategoryCode)!==subcategoryCode)throw new HttpError(404,'Activity is not in the confirmed maintenance subcategory.');
-                return {...result,...detail};
+                return {...result,...detail,assetActivityReference:{assemblyId,activityCode,version:detail.version,categoryCode,subcategoryCode}};
             }
             const words=new Set(solution.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2));
             const score=(name:string)=>name.toLowerCase().split(/[^a-z0-9]+/).filter(w=>words.has(w)).length;
@@ -2553,6 +2575,7 @@ export const maintenanceRoutes = {
                         for(const t of b.tasks as Obj[]){if(objs(t.spares).length>60||objs(t.services).length>60||objs(t.risk).length>50)throw new HttpError(400,'Draft task resource limit exceeded.');}
                         const old=new Set([...assessmentFiles(d.assessmentTasks),...assessmentFiles(previous.tasks)]);
                         for(const file of assessmentFiles(b.tasks))if(!ASSESSMENT_PHOTO_RE.test(file)||!file.startsWith(`organizations/${ctx.orgId}/mnt/assessment_photos/`)||!(file.startsWith(`organizations/${ctx.orgId}/mnt/assessment_photos/${ctx.uid}/`)||old.has(file)))throw new HttpError(400,'Invalid assessment draft attachment.');
+                        await verifyAssetActivityReferences(ctx,doc,b.tasks as Obj[]);
                         next.tasks=b.tasks as Plain;delete next.commit;
                     }
                     if(b.header===undefined&&b.tasks===undefined)throw new HttpError(400,'Enter draft assessment details.');
