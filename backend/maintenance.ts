@@ -1298,7 +1298,7 @@ export const maintenanceRoutes = {
     })],
     // The Work Order is authoritative: never accept an assembly or classification from the client.
     'POST /api/org/mnt/assessment/activities': [
-        orgRoute('org.mnt.assessment.activities',null,async ctx=>{
+        orgRoute('org.mnt.assessment.activities','MNT.assessment.edit',async ctx=>{
             requireMnt(ctx);
             const doc=await getWo(ctx,str(ctx.body.code)),scope=await scopeOf(ctx);
             if(!woCan(ctx,doc,scope,await lists()).view)throw new HttpError(403,'Work Order access is required.');
