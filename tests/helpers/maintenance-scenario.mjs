@@ -1569,6 +1569,16 @@ assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration
  await ensureAssetFailureMaster();
  const master=await getPublishedFailureMaster();
  seed(r+'/maintenance_workflow_settings/default',{version:1,approverRoles:{...roles,'MNT.WR.REVIEW':'ASSESS'}});
+ const guided={...finding,classificationVersion:4,maintenanceCategoryCode:'MT03'};
+ await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/create','requester',{...guided,priorityCode:''}),/Choose the priority/);
+ await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/create','requester',{...guided,priorityCode:'INVALID-PRIORITY'}),/priority from the list/);
+ const priorityRequest=await route(maintenanceRoutes,'/api/org/mnt/wr/create','requester',{...guided,priorityCode:l.priorities[0].code});
+ assert.equal(snapshot(r+'/work_requests/'+priorityRequest.code).data.priorityCode,l.priorities[0].code);
+ const editedPriority=l.priorities.at(-1);
+ await route(maintenanceRoutes,'/api/org/mnt/wr/action','requester',{...finding,code:priorityRequest.code,action:'edit',priorityCode:editedPriority.code});
+ assert.equal(snapshot(r+'/work_requests/'+priorityRequest.code).data.priorityCode,editedPriority.code);
+ const priorityDetail=await route(maintenanceRoutes,'/api/org/mnt/wr/get','requester',{code:priorityRequest.code});
+ assert.equal(priorityDetail.priorityCode,editedPriority.code);assert.equal(priorityDetail.priorityLabel,editedPriority.label);
  const wr=await createCurrentWorkRequest({title:'Temporary containment and permanent repair',description:'The conveyor seal leaks under normal operating conditions.',priorityCode:l.priorities[0].code});
  await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'start_review'});
  const current=snapshot(r+'/work_requests/'+wr.code).data;
@@ -1577,7 +1587,7 @@ assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration
  const action=(code,durability,scope,expectedEnd)=>({code,durability,scope,expectedStart:date,expectedEnd});
  const firstAction=action('SOL-013-02','temporary','Approved temporary containment pending replacement',date);
  const permanentAction=action('SOL-002-01','permanent','Replace failed component and verify required function','2099-12-31');
- const classification={technicalEvaluation:'The assembly has lost its required containment function.',assemblyId:current.assemblyId||'',severityCode:l.criticality[0].code,priorityCode:'',failureDiagnostics:{releaseId:master.id,indications:[{code:item.code,evidence:[{code:item.diagnosticMethods[0].code,result:'Observed and recorded the abnormal condition at the equipment'}]}],modeCode,status:'suspected'},solutionPlan:[firstAction,permanentAction]};
+ const classification={technicalEvaluation:'The assembly has lost its required containment function.',assemblyId:current.assemblyId||'',severityCode:l.criticality[0].code,priorityCode:'INVALID-PRIORITY',failureDiagnostics:{releaseId:master.id,indications:[{code:item.code,evidence:[{code:item.diagnosticMethods[0].code,result:'Observed and recorded the abnormal condition at the equipment'}]}],modeCode,status:'suspected'},solutionPlan:[firstAction,permanentAction]};
  const body={code:wr.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode,classification};
  await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'save_conversion_draft',classification});
  assert.equal(snapshot(r+'/work_requests/'+wr.code).data.woCode||'','');
