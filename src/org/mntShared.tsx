@@ -411,12 +411,12 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
             <div className='shrink-0 space-y-2'>
                 {preferenceError&&<Alert tone='warn'>{preferenceError}</Alert>}
                 <div className='flex items-center gap-2'>
-                    {here&&<button type='button' onClick={back} aria-label='Previous hierarchy level' className='flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-line text-brand'><ArrowLeft className='h-4 w-4'/></button>}
+                    {here&&<button type='button' onClick={back} aria-label='Previous hierarchy level' className='flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line text-brand'><ArrowLeft className='h-4 w-4'/></button>}
                     <div className='min-w-0 flex-1'>
                         <p className='truncate text-xs text-soft'>{here?trail.map(n=>n.name).slice(-2).join(' › '):'Asset hierarchy'}</p>
                         <h2 className='text-lg font-bold leading-tight text-ink'>{question}</h2>
                     </div>
-                    {at!=='root'&&<button type='button' onClick={()=>moveTo('root')} className='min-h-10 rounded-lg px-2 text-xs font-semibold text-brand'>All sites</button>}
+                    {at!=='root'&&<button type='button' onClick={()=>moveTo('root')} className='min-h-11 rounded-lg px-2 text-xs font-semibold text-brand'>All sites</button>}
                 </div>
                 {guidedChoices.length>6&&<Field label='Search this level' hideLabel value={q} onChange={e=>setQ(e.target.value)} placeholder={isUnit(here)?'Find an assembly…':'Find a location…'}/>}
                 <div className='flex items-center justify-between gap-2 text-xs text-soft'><span>{visible.length} {isUnit(here)?'assemblies':'choices'}</span><span>{picked?'Selected · swipe left or tap Next':'Tap a card, then swipe left'}</span></div>
@@ -430,7 +430,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                             className={'relative flex min-h-[7.5rem] min-w-0 flex-col items-start gap-2 rounded-2xl border-2 p-3 text-left transition-colors '+(active?'border-brand bg-brand/10 shadow-sm':'border-line bg-panel active:bg-brand/5')}>
                             <span className='flex w-full items-center justify-between'><Icon className={'h-6 w-6 '+(active?'text-brand':'text-soft')}/>{active?<CheckCircle2 className='h-5 w-5 text-brand'/>:<span className='h-5 w-5 rounded-full border border-line'/>}</span>
                             <span className='w-full break-words text-sm font-semibold leading-snug text-ink'>{n.name}</span>
-                            <span className='mt-auto w-full break-all text-[10px] leading-tight text-soft'>{n.code}</span>
+                            <span className='mt-auto w-full break-all text-xs leading-tight text-soft'>{n.code}</span>
                         </button>;
                     })}
                 </div>
