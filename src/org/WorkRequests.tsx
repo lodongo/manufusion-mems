@@ -21,7 +21,7 @@ import MntGateHint from './MntGateHint';
 // equipment at least, the assembly when known); everything else is optional and is completed at review or assessment,
 // which build on the request without overwriting what the requester wrote. A reviewer (Artisan) either closes it when
 // no planning is needed (cause, solution, maintenance type; a supervisor confirms) or it is assessed, approved by a
-// technical supervisor and converted to a work order by a planner. The requester can never review their own request.
+// technical supervisor and converted to a work order by a planner. Authorized requesters may process their own request.
 // Mobile first: one decision per screen, big touch targets, action bar on top, content scrolls underneath.
 
 interface Row extends MaintenanceRouting {
@@ -104,6 +104,7 @@ interface Detail extends Row {
     testModeOverride?: boolean;
     reviewDecision?: string;
     requestApprovalEnabled?:boolean;
+    progress?:WrProgress;
     approvalPreview?:Parameters<typeof MntApprovalProgress>[0]['preview'];
     requestApproval?:{flow?:Parameters<typeof MntApprovalProgress>[0]['evidence'];status:string;submittedByName?:string;maintenanceTypeLabel?:string;scheduledStart?:string;scheduledEnd?:string;decisionNote?:string;decidedByName?:string};
     reviewCancellationCategory?: string;
@@ -534,7 +535,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                 <div>
                     <p className='text-sm text-slate-400'>Work request submitted</p>
                     <p className='mt-1 font-mono text-3xl font-bold tracking-wider text-white'>{created}</p>
-                    <p className='mt-2 text-sm text-slate-400'>It now waits for review by another authorised person.</p>
+                    <p className='mt-2 text-sm text-slate-400'>Review is available to authorized employees, including you if your role permits.</p>
                     {linkedGemba && <p className='mt-2 text-xs text-emerald-300'>Linked to its Gemba observation.</p>}
                     {linkError && <p className='mt-2 text-xs text-amber-400'>Request submitted, but Gemba linking needs attention: {linkError}</p>}
                 </div>
@@ -879,7 +880,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                         <p className='truncate text-xs text-slate-400'>{r.statusLabel}</p>
                     </div>
                     {area === 'assessments' && <Button variant='secondary' onClick={() => navigate(`organization_admin/work_requests/${r.code}`)}>Original request</Button>}
-                    {r.woCode && (
+                    {r.woCode && r.progress?.workOrder?.canOpen && (
                         <Button variant='secondary' onClick={() => navigate(`organization_admin/work_orders/${r.woCode}`)}>
                             {r.woCode}
                         </Button>
@@ -936,12 +937,12 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
 
                 {mode === 'to_assess' && <Card className='space-y-3'>
                     <h2 className='text-lg font-semibold text-ink'>Confirm Work Request</h2>
-                    <p className='text-sm text-soft'>{r.requestApprovalEnabled?'If the configured approval rule applies, MEMS submits the confirmation to an independent approver before creating the Work Order.':'MEMS will create the numbered Work Order immediately.'} Assessment is its first step. The confirmed request remains linked and read-only.</p>
+                    <p className='text-sm text-soft'>MEMS will create the numbered Work Order immediately. Assessment is its first step. The confirmed request remains linked and read-only.</p>
                     {r.maintenanceCategoryCode?<ReviewSubcategory category={r.maintenanceCategoryCode} value={reviewSub} onChange={setReviewSubcategory}/>:<SelectField id='confirm-maintenance-type' label='Maintenance type *' value={confirmationType} onChange={e=>{setConfirmationType(e.target.value);}}><option value=''>Choose maintenance type</option>{lists.maintenanceTypes.map(t=><option key={t.code} value={t.code}>{t.label}</option>)}</SelectField>}
                     <p className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'>The assessor will set the expected start and end dates during Technical Classification. No dates are needed to confirm this request.</p>
                     {actionError && <Alert tone='error'>{actionError}</Alert>}
                     <div className='flex gap-2'>
-                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!effectiveConfirmationType||!!r.maintenanceCategoryCode&&!reviewSub} onClick={() => run('confirm_review',{maintenanceTypeCode:effectiveConfirmationType,maintenanceSubcategoryCode:reviewSub})}>{r.requestApprovalEnabled?'Confirm / submit for approval':'Confirm & create Work Order'}</Button>
+                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!effectiveConfirmationType||!!r.maintenanceCategoryCode&&!reviewSub} onClick={() => run('confirm_review',{maintenanceTypeCode:effectiveConfirmationType,maintenanceSubcategoryCode:reviewSub})}>Confirm & create Work Order</Button>
                         <Button variant='secondary' onClick={() => setMode('')}>Back</Button>
                     </div>
                 </Card>}
@@ -1021,7 +1022,8 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                       {b.icon}<span className='min-w-0 break-words text-center'>{b.label}</span>
                     </Button>)}
                   </div>}
-                  {can.ownRequest&&['submitted','under_review'].includes(r.status)&&<p className='text-xs text-slate-400'>You raised this request. You may edit or cancel it until technical assessment is first saved.</p>}
+                  {can.ownRequest&&<p className='text-sm text-soft'>You raised this request. Processing actions are available only where your role and location permissions allow them.</p>}
+                  {r.progress&&<WrProgressCard progress={r.progress} requestHistory={r.history} onRefresh={reload}/>}
                 {r.status === 'returned' && r.returnNote && (
                     <Card>
                         <p className='text-xs font-semibold uppercase tracking-wider text-red-300'>Information requested</p>
@@ -1112,7 +1114,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                     <Info label='Requested by' value={`${r.requestedByName} · ${fmtDate(r.requestedAt)}`} />
                 </Card>
 
-                <HistoryCard history={r.history} />
+                {!r.progress&&<HistoryCard history={r.history} />}
                 </>}
                 {section==='tasks' && <MntTaskAssessment key={r.code} code={r.code} initial={r.assessmentTasks||[]} editable={can.assess&&!can.reviewAssessment} onSaved={reload} onDirtyChange={setTasksDirty}
                     context={{asset:`${r.assetTag} · ${r.assetName}`,assembly:`${r.assemblyCode} · ${r.assemblyName}`,equipment:`${r.unitCode} · ${r.unitName}`}}/>}
@@ -1216,6 +1218,32 @@ function AssessmentSummary({detail,canReview,busy,onApprove,onReturn}:{detail:De
     </div>;
 }
 
+type WrTrackedResource={label:string;status:string;reference:string};
+type WrHistory={at:string;name:string;action:string;note:string};
+type WrProgress={asOf:string;terminal:boolean;stage:string;owner:string;role:string;diagnostic:string;ageHours:number|null;stageHours:number|null;requestTransitions:WrHistory[];workOrder:null|{code:string;title:string;description:string;status:string;statusLabel:string;createdAt:string;updatedAt:string;expectedStart:string;expectedEnd:string;scheduledStart:string;scheduledEnd:string;expectedLateDays:number;scheduledLateDays:number;technicalEvaluation:string;natureLabel:string;maintenanceTypeLabel:string;criticalityLabel:string;priorityLabel:string;solutions:string[];tasks:{id:string;title:string;status:string;description:string;hours:number;spares:WrTrackedResource[];services:WrTrackedResource[]}[];taskCount:number;completedTasks:number;states:{label:string;hours:number;waiting:boolean}[];history:WrHistory[];transitions:WrHistory[];dateChanges:WrHistory[];canOpen:boolean}};
+function WrProgressCard({progress:p,requestHistory,onRefresh}:{progress:WrProgress;requestHistory:WrHistory[];onRefresh:()=>void}){
+ const w=p.workOrder,age=(n:number|null)=>n===null?'Not recorded':n<24?Math.round(n)+'h':Math.floor(n/24)+'d '+Math.round(n%24)+'h';
+ const history=[...[...requestHistory,...p.requestTransitions].map(e=>({...e,action:'Request · '+e.action})),...(w?[...w.history,...w.transitions,...w.dateChanges].map(e=>({...e,action:'Work Order · '+e.action})):[])].sort((a,b)=>a.at.localeCompare(b.at));
+ return <div className='space-y-3' data-request-progress>
+   <Card className='space-y-3'><div className='flex items-center justify-between gap-2'><div><p className='text-xs text-soft'>Request pathway</p><h3 className='text-lg font-bold text-ink'>{p.stage||'Awaiting update'}</h3></div><Button variant='secondary' onClick={onRefresh}>Refresh</Button></div>
+    <div className='grid grid-cols-2 gap-2'>{[['Request age',age(p.ageHours)],['Time in current stage',p.terminal?'Completed':age(p.stageHours)]].map(([k,v])=><div key={k} className='rounded-xl border border-line bg-page p-3'><p className='text-xs text-soft'>{k}</p><p className='font-bold text-ink'>{v}</p></div>)}</div>
+    {!p.terminal&&<div className='rounded-xl border border-line bg-page p-3'><p className='text-xs text-soft'>Pending action</p><p className='font-semibold text-ink'>{p.stage}</p><p className='text-sm text-soft'>{[p.owner,p.role].filter(Boolean).join(' · ')||'Responsible employee not resolved'}</p>{p.diagnostic&&<p className='text-sm text-soft'>{p.diagnostic}</p>}</div>}
+    <p className='text-xs text-soft'>As of {new Date(p.asOf).toLocaleString()}</p>
+   </Card>
+   {w&&<Card className='space-y-3'><div><p className='text-xs text-soft'>Linked Work Order · {w.code}</p><h3 className='text-lg font-semibold text-ink'>{w.title}</h3><p className='text-sm text-ink'>{w.statusLabel}</p></div>
+    {w.canOpen&&<Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+w.code)}>Open Work Order</Button>}
+    <div className='grid grid-cols-2 gap-2'>{[['Expected start',w.expectedStart],['Expected end',w.expectedEnd],['Scheduled start',w.scheduledStart],['Scheduled end',w.scheduledEnd]].map(([k,v])=><div key={k} className='rounded-lg border border-line p-2'><p className='text-xs text-soft'>{k}</p><p className='text-sm font-medium text-ink'>{v||'Not set'}</p></div>)}</div>
+    {(w.expectedLateDays>0||w.scheduledLateDays>0)&&<Alert tone='warn'>Expected target delay: {w.expectedLateDays} day(s) · Scheduled delay: {w.scheduledLateDays} day(s)</Alert>}
+    <p className='text-sm text-soft'>{w.description}</p>{w.technicalEvaluation&&<p className='text-sm text-ink'>{w.technicalEvaluation}</p>}
+    <p className='text-sm text-soft'>{[w.natureLabel,w.maintenanceTypeLabel,w.criticalityLabel,w.priorityLabel,...w.solutions].filter(Boolean).join(' · ')}</p>
+    <p className='font-semibold text-ink'>Tasks completed: {w.completedTasks}/{w.taskCount}</p><div className='h-2 overflow-hidden rounded-full bg-page border border-line'><div className='h-full bg-brand' style={{width:(w.taskCount?100*w.completedTasks/w.taskCount:0)+'%'}}/></div>
+    {w.tasks.map(t=><details key={t.id} className='rounded-xl border border-line p-3'><summary className='cursor-pointer text-sm font-semibold text-ink'>{t.title} · {t.status}</summary><p className='mt-2 text-sm text-soft'>{t.description}</p><p className='text-xs text-soft'>Estimated duration: {t.hours}h</p>{[['Spares',t.spares],['Services',t.services]].map(([label,resources])=>(resources as WrTrackedResource[]).length>0&&<div key={String(label)} className='mt-2'><p className='text-xs font-semibold text-ink'>{String(label)}</p>{(resources as WrTrackedResource[]).map((v,i)=><p key={i} className='text-sm text-soft'>{v.label} · {v.status.replace(/_/g,' ')} {v.reference&&' · '+v.reference}</p>)}</div>)}</details>)}
+    {w.states.length>0&&<details className='rounded-xl border border-line p-3'><summary className='cursor-pointer text-sm font-semibold text-ink'>Time spent at each stage</summary>{w.states.map((s,i)=><div key={i} className='flex justify-between gap-2 py-2 text-sm text-ink'><span>{s.label}</span><span>{age(s.hours)}</span></div>)}</details>}
+   </Card>}
+   <details className='rounded-xl border border-line p-3'><summary className='cursor-pointer font-semibold text-ink'>Full request and Work Order history ({history.length})</summary><HistoryCard history={history}/></details>
+ </div>;
+}
+
 export function HistoryCard({ history }: { history: Array<{ at: string; name: string; action: string; note: string }> }) {
     return (
         <Card>
@@ -1226,7 +1254,7 @@ export function HistoryCard({ history }: { history: Array<{ at: string; name: st
                         <p className='text-white'>
                             {h.action} · {h.name}
                         </p>
-                        <p className='text-xs text-slate-500'>{fmtDate(h.at)}</p>
+                        <p className='text-xs text-slate-500'>{h.at&&Number.isFinite(Date.parse(h.at))?new Date(h.at).toLocaleString():h.at}</p>
                         {h.note && <p className='text-xs text-slate-300'>{h.note}</p>}
                     </li>
                 ))}

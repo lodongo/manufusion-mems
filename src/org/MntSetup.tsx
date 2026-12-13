@@ -19,7 +19,7 @@ type Policy=Record<Key,Rule>&{workOrderStage:string};
 type Data={employees?:{uid:string;name:string}[];policy:Policy;version:number;updatedAt:string;transactionCodes:Record<Key,string>;activationReady:boolean;activationBlockers:string[];active:{version:number;activatedAt:string;policy:Policy}|null};
 const fieldLabels:Record<Field,string>={maintenanceType:'Maintenance type code',priority:'Priority code',criticality:'Equipment criticality code',estimatedCost:'Estimated cost (LE functional currency)',riskScore:'Maximum initial risk score',requiresSpares:'Requires spares',requiresExternalService:'Requires external service',requiresExternalSpecialist:'Requires external specialist'};
 const stages=[['before_assessment','Before assessment'],['after_assessment','After assessment'],['after_readiness','After resource readiness'],['before_execution','Before execution']];
-const approvals:Array<{key:Key;label:string;description:string}>=[{key:'workRequest',label:'Work request approval',description:'Approval before confirmation and conversion to a work order.'},{key:'workOrder',label:'Work order approval',description:'Formal authorization at the selected workflow stage.'},{key:'technicalClosure',label:'Technical closure approval',description:'Technical Lead by default, with alternative roles through Workflow & Roles.'}];
+const approvals:Array<{key:Key;label:string;description:string}>=[{key:'workOrder',label:'Work order approval',description:'Formal authorization at the selected workflow stage.'},{key:'technicalClosure',label:'Technical closure approval',description:'Technical Lead by default, with alternative roles through Workflow & Roles.'}];
 
 const numeric=(field:Field)=>field==='estimatedCost'||field==='riskScore';
 const resource=(field:Field)=>field.startsWith('requires');
@@ -48,7 +48,7 @@ function MaintenanceApprovalSetup(){
  <ClosurePolicy/>
  {error&&<Alert tone="error">{error}</Alert>}{notice&&<Alert tone="info">{notice}</Alert>}
  {!policy||!data?(busy?<Spinner/>:<Button onClick={()=>void load()}>Reload</Button>):<>
- <Alert tone="info">Existing work requests and work orders retain their original governance. Newly activated policies apply only to new transactions. If a condition cannot be evaluated from trusted facts at its approval stage, approval is required conservatively.</Alert>
+ <Alert tone="info">Work Requests use role and location permissions only; the previous independent Work Request approval is retired. Existing Work Order and closure governance is retained. Newly activated Work Order policies apply only to new transactions. Uncertain approval conditions are evaluated conservatively.</Alert>
  {!!data.activationBlockers?.length&&<Alert tone="warn">{data.activationBlockers.join(' ')}</Alert>}
  <Card className="space-y-2"><h2 className="font-semibold">Governance configuration</h2><p className="text-sm text-soft">Organization-wide · Draft version {data.version} · {data.active?'Active version '+data.active.version:'Default v0 · optional approvals off for new transactions'} · New transactions only.</p></Card>
  {approvals.map(a=><Card key={a.key} className="space-y-3"><label className="flex items-start justify-between gap-3"><span><span className="block font-semibold">{a.label}</span><span className="block text-sm text-soft">{a.description}</span></span><input className="mt-1 h-5 w-5" type="checkbox" checked={policy[a.key].enabled} onChange={e=>change(a.key,{enabled:e.target.checked})}/></label>
