@@ -157,3 +157,15 @@ test('adopted asset activity identity survives draft and validated assessment an
  assert.match(ui,/t.assetActivityReference\?\.activityCode===a.activityCode/);
  assert.match(api,/equipmentTaskSafetySnapshot/);
 });
+
+test('confirmed solution preloads the initial local activity and ordered catalogue tasks appear before adoption',()=>{
+ const api=readFileSync('backend/maintenance.ts','utf8'),catalogue=readFileSync('backend/assetCatalogueV3.ts','utf8'),ui=src('MntTaskAssessment.tsx');
+ assert.match(api,/solution=str\(d.solutionScope\)/);
+ assert.match(api,/readCandidateActivityIndex\(\[\{assemblyId,assemblyName:place.assembly.name,reference\}\],true\)/);
+ assert.match(catalogue,/includeTaskPreview=false/);
+ assert.match(catalogue,/taskPreview:tasks.map\(\(t,i\)=>\(\{sequence:i\+1/);
+ assert.match(ui,/title:recordType==='wo'&&!tasks.length\?\(activities.data\?\.solution\|\|''\).slice\(0,120\)/);
+ assert.match(ui,/aria-label='Catalogue tasks'/);
+ assert.match(ui,/a.taskPreview.map\(t=>/);
+ assert.match(ui,/\+ Add task/);
+});
