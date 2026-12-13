@@ -1308,7 +1308,8 @@ export const maintenanceRoutes = {
             if(!assemblyId||!categoryCode||!subcategoryCode)return {...result,items:[],reason:'No confirmed assembly or maintenance subcategory. Create a local activity or complete the classification.'};
             const place=await assemblyContext(ctx,assemblyId,P.assessment_edit);
             if(!place.assembly||place.unit?.id!==str(d.unitId)||place.defaultAssetTag!==str(d.assetTag))throw new HttpError(409,'Work Order assembly does not belong to the recorded equipment and asset.');
-            const reference=place.assembly.data.catalogueAssembly;
+            const node=await getDoc(`organizations/${ctx.orgId}/structure/${assemblyId}`);
+            const reference=node?.data.catalogueAssembly;
             if(!isObj(reference))return {...result,items:[],reason:'No published asset catalogue mapping for this assembly.'};
             const activityCode=str(ctx.body.activityCode);
             if(activityCode){
@@ -1318,7 +1319,7 @@ export const maintenanceRoutes = {
             }
             const words=new Set(solution.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2));
             const score=(name:string)=>name.toLowerCase().split(/[^a-z0-9]+/).filter(w=>words.has(w)).length;
-            const items=(await readCandidateActivityIndex([{assemblyId,assemblyName:str(place.assembly.data.name),reference}]))
+            const items=(await readCandidateActivityIndex([{assemblyId,assemblyName:place.assembly.name,reference}]))
                 .filter(a=>a.assemblyId===assemblyId&&a.categoryCode===categoryCode&&a.subcategoryCode===subcategoryCode)
                 .sort((a,b)=>score(b.name)-score(a.name)||a.name.localeCompare(b.name));
             return {...result,items,reason:items.length?'':'No catalogue activities match this exact assembly and maintenance subcategory.'};
