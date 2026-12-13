@@ -805,6 +805,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     const [confirmationType,setConfirmationType]=useState('');
     const [reviewSubcategory,setReviewSubcategory]=useState('');
     const [classifying,setClassifying]=useState(false);
+    const [confirmedOrders,setConfirmedOrders]=useState<string[]>([]);
     const [section,setSection]=useState<'request'|'assessment'|'tasks'|'summary'>(area === 'assessments' ? 'assessment' : 'request');
     const [tasksDirty,setTasksDirty]=useState(false);
     const goSection=async (next:'request'|'assessment'|'tasks'|'summary')=>{
@@ -839,7 +840,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
         }
     };
 
-    if(classifying)return <div className='flex h-full min-h-0 flex-col gap-2'><div className='shrink-0 flex items-center gap-2'><Button variant='secondary' onClick={()=>setClassifying(false)}><ArrowLeft size={18}/></Button><p className='font-semibold text-ink'>{r.code} · Technical Classification</p></div><OrderAssessmentHeader wo={{...r,maintenanceTypeCode:effectiveConfirmationType}} options={r.assemblyOptions} cycle={setup.maintenanceCycle} can={can.toAssessment} testOverride={!!r.testModeOverride} conversion={{subcategory:reviewSub,maintenanceType:effectiveConfirmationType,onConfirmed:()=>{setClassifying(false);setMode('');reload();}}} onDone={reload} onBack={()=>setClassifying(false)}/></div>;
+    if(classifying)return <div data-wr-classification className={screen.className+' min-h-0 min-w-0 overflow-hidden gap-2'} onFocusCapture={screen.keepInView}><div className='shrink-0 flex items-center gap-2'><Button variant='secondary' onClick={()=>setClassifying(false)}><ArrowLeft size={18}/></Button><p className='font-semibold text-ink'>{r.code} · Technical Classification</p></div><OrderAssessmentHeader wo={{...r,maintenanceTypeCode:effectiveConfirmationType}} options={r.assemblyOptions} cycle={setup.maintenanceCycle} can={can.toAssessment} testOverride={!!r.testModeOverride} conversion={{subcategory:reviewSub,maintenanceType:effectiveConfirmationType,onConfirmed:(codes)=>{setConfirmedOrders(codes);setClassifying(false);setMode('');setSection('request');reload();}}} onDone={reload} onBack={()=>setClassifying(false)}/></div>;
     if (mode === 'edit') return <EditRequest detail={r} lists={lists} onDone={() => (setMode(''), reload())} onCancel={() => setMode('')} />;
     if (mode === 'close') return <CloseAtReview detail={r} lists={lists} onDone={(woCode) => {setMode('');if(woCode)navigate(`organization_admin/work_orders/${woCode}`);else reload();}} onCancel={() => setMode('')} />;
     if (mode === 'review_cancel') return <CancelAtReview detail={r} onDone={() => (setMode(''), reload())} onCancel={() => setMode('')} />;
@@ -907,6 +908,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                   {icon}<span>{title}</span></button>)}
               </nav>
               <div className='min-h-0 min-w-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain px-1 py-3 sm:px-4'>
+                {confirmedOrders.length>0&&<Card className='space-y-2'><div className='flex items-center gap-2 text-ink'><CheckCircle2 className='h-5 w-5 text-emerald-500'/><p className='font-semibold'>{confirmedOrders.length} Work Order(s) confirmed</p></div><p className='text-sm text-soft'>All proposed actions have been converted. Each order requires its own task assessment.</p>{confirmedOrders.map(c=><p key={c} className='font-mono text-sm font-semibold text-ink'>{c}</p>)}</Card>}
                 {r.origin?.kind==='pm_check'&&<div className='rounded-xl border border-amber-500/50 bg-amber-500/5 p-3 text-sm'>
                    <p className='font-semibold'>Issue observed on a PM check</p>
                    <p className='text-soft'>Raised from {r.origin.woCode}{r.origin.taskTitle?' · '+r.origin.taskTitle:''}. Confirming this request creates a sub-order of {r.parentWoCode||r.origin.woCode}.</p>
