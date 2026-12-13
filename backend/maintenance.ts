@@ -429,7 +429,7 @@ function wrOut(doc: Doc) {
         criticalityColor: str(d.criticalityColor),
         impactLabels: objs(d.impacts).map((i) => str(i.label)),
         photoCount: objs(d.photos).length,
-        priorityLabel: str(d.priorityLabel),
+        priorityCode: str(d.priorityCode),priorityLabel: str(d.priorityLabel),
         maintenanceCategoryCode: str(d.maintenanceCategoryCode),
         maintenanceCategoryLabel: str(d.maintenanceCategoryLabel),
         maintenanceSubcategoryCode: str(d.maintenanceSubcategoryCode),
@@ -844,7 +844,7 @@ async function confirmClassifiedRequest(ctx:OrgContext,request:Doc,type:ListItem
  const evaluation=str(raw.technicalEvaluation).trim();
  if(evaluation.length<20||evaluation.length>3000)throw new HttpError(400,'Describe the technical gap (20–3000 characters).');
  const diagnostics=validateDiagnosticSelection(await getPublishedFailureMaster(),raw.failureDiagnostics);
- const severity=pick(l.criticality,str(raw.severityCode),'severity')!,priority=pick(l.priorities,str(raw.priorityCode),'priority',false);
+ const severity=pick(l.criticality,str(raw.severityCode),'severity')!,priority=pick(l.priorities,str(request.data.priorityCode),'Work Request priority');
  const cycle=await getMaintenanceCycle(ctx),plan:SolutionPlan=validateSolutionPlan(raw.solutionPlan,l.solutions,type.code,cycle);
  const assembly=str(raw.assemblyId),place=await assemblyContext(ctx,assembly||str(request.data.unitId),P.assessment_edit,!assembly);
  if((assembly&&!place.assembly)||place.unit?.id!==str(request.data.unitId)||place.defaultAssetTag!==str(request.data.assetTag))throw new HttpError(409,'Choose an assembly of the original equipment and asset.');
@@ -1008,14 +1008,16 @@ export async function createWorkRequestRecord(ctx: OrgContext, b: Record<string,
     if(ctx.workGroupPolicy&&!groupAt(ctx.workGroupPolicy,loc.path)&&!(ctx.role==='org_super_admin'&&bypass(ctx,'mnt.work_group.new_request.unassigned_cost_center')))throw new HttpError(409,'Activate a Work Group for this cost center before raising new requests.');
     let classification:Obj={};
     // Existing integrations without V2 classification are preserved until the coordinated cutover.
-    if(b.classificationVersion===3){
+    if(b.classificationVersion===3||b.classificationVersion===4){
         try{classification=requestCategoryOnly(str(b.maintenanceCategoryCode));}
         catch(e){throw new HttpError(400,e instanceof Error?e.message:'Answer whether this is a breakdown.');}
     }else if(b.classificationVersion===2||b.maintenanceCategoryCode!==undefined||b.maintenanceSubcategoryCode!==undefined){
         try{classification=requestClassification(str(b.maintenanceCategoryCode),str(b.maintenanceSubcategoryCode));}
         catch(e){throw new HttpError(400,e instanceof Error?e.message:'Choose category and subcategory.');}
     }
-    const finding = await readFinding(await lists(), b);
+    const masterLists=await lists();
+    const finding = await readFinding(masterLists, b);
+    const priority=pick(masterLists.priorities,str(b.priorityCode),'priority',b.classificationVersion===4);
     if (finding.title.length < 3 || finding.description.length < 10 || !finding.sourceCode || !finding.impacts.length)
         throw new HttpError(400, 'Short title (3+ characters), finding description (10+ characters), source of finding and at least one impact are required.');
     const titleAuto = !finding.title;
@@ -1056,6 +1058,7 @@ export async function createWorkRequestRecord(ctx: OrgContext, b: Record<string,
                 ...loc,
                 ...groupFields(ctx.workGroupPolicy,loc.path),
                 ...finding,
+                ...(priority?{priorityCode:priority.code,priorityLabel:priority.label}:{}),
                 ...classification,
                 ...governanceSnapshot,
                 ...requestTransitionInitial(governanceSnapshot,now,ctx.uid,displayName(ctx)),
@@ -1885,6 +1888,7 @@ export const maintenanceRoutes = {
                 case 'edit': {
                     deny(can.edit, 'Only the requester or assigned reviewer can edit before technical assessment is saved.');
                     const finding = await readFinding(l, ctx.body);
+                    const priority=ctx.body.priorityCode===undefined?null:pick(l.priorities,str(ctx.body.priorityCode),'priority');
                     if (finding.title.length < 3 || finding.description.length < 10 || !finding.sourceCode || !finding.impacts.length)
                         throw new HttpError(400, 'Short title, finding description, source of finding and at least one impact are required.');
                     const titleAuto = !finding.title;
@@ -1892,7 +1896,7 @@ export const maintenanceRoutes = {
                     const existing = objs(doc.data.photos).map((p) => str(p.path));
                     const photos = readPhotos(ctx, ctx.body.photos, existing);
                     // A work request can be edited and submitted without any photo.
-                    await done({ ...finding, titleAuto, photos: photos.map((p) => ({ path: p, addedAt: now })) }, ctx.uid===str(doc.data.requestedBy)?'Edited by requester':'Edited by assigned reviewer', 'mnt.wr.edited', finding.title);
+                    await done({ ...finding, ...(priority?{priorityCode:priority.code,priorityLabel:priority.label}:{}), titleAuto, photos: photos.map((p) => ({ path: p, addedAt: now })) }, ctx.uid===str(doc.data.requestedBy)?'Edited by requester':'Edited by assigned reviewer', 'mnt.wr.edited', finding.title+(priority&&priority.code!==str(doc.data.priorityCode)?' · Priority: '+(str(doc.data.priorityLabel)||'Not set')+' → '+priority.label:''));
                     return { ok: true };
                 }
                 case 'resubmit':
@@ -2155,7 +2159,7 @@ export const maintenanceRoutes = {
                     const solutions = solutionCodes.map((c) => findIn(l.solutions, c));
                     if (solutions.some((x) => !x)) throw new HttpError(400, 'Choose solution categories from the list.');
                     const mtype = pick(l.maintenanceTypes, str(b.maintenanceTypeCode), 'maintenance type')!;
-                    const prio = pick(l.priorities, str(b.priorityCode), 'priority', false);
+                    const prio = pick(l.priorities, str(doc.data.priorityCode), 'priority', false);
                     const duplicateOf = str(b.duplicateOf);
                     if (duplicateOf && (!WR_RE.test(duplicateOf) || duplicateOf === doc.id)) throw new HttpError(400, 'Enter a valid related work request number.');
                     const changedCrit = crit.code !== str(doc.data.criticalityCode);
@@ -2507,7 +2511,7 @@ export const maintenanceRoutes = {
                         if(d.conversionClassification===true)throw new HttpError(409,'The confirmed request classification is read-only.');
                         const raw=object(b.header),header:Obj={};
                         protectAssessmentSchedule(d,raw);
-                        for(const k of ['technicalEvaluation','natureCode','severityCode','maintenanceTypeCode','priorityCode','assemblyId','note','expectedStart','expectedEnd'])if(raw[k]!==undefined)header[k]=str(raw[k]).slice(0,k==='technicalEvaluation'?3000:k==='note'?1000:k==='dateChangeReason'?500:120);
+                        for(const k of ['technicalEvaluation','natureCode','severityCode','maintenanceTypeCode','assemblyId','note','expectedStart','expectedEnd'])if(raw[k]!==undefined)header[k]=str(raw[k]).slice(0,k==='technicalEvaluation'?3000:k==='note'?1000:k==='dateChangeReason'?500:120);
                         header.solutionCodes=strs(raw.solutionCodes).slice(0,5);
                         if(raw.failureDiagnostics!==undefined){if(!isObj(raw.failureDiagnostics)||JSON.stringify(raw.failureDiagnostics).length>75000)throw new HttpError(400,'Invalid diagnostic draft');header.failureDiagnostics=raw.failureDiagnostics;}
                         if(expectedDatesLocked(d))protectExpectedDates(d,header);
@@ -2533,7 +2537,7 @@ export const maintenanceRoutes = {
                     const evaluation=str(b.technicalEvaluation).trim().slice(0,3000);if(evaluation.length<20)throw new HttpError(400,'Write at least 20 characters of technical evaluation.');
                     const diagnostics=b.failureDiagnostics!==undefined?validateDiagnosticSelection(await getPublishedFailureMaster(),b.failureDiagnostics):null;
                     if(!diagnostics&&(d.failureDiagnosticsRequired===true||str(b.natureCode).startsWith('FM-')||object(d.failureDiagnostics).releaseId))throw new HttpError(400,'Complete the database-sourced failure diagnosis.');
-                    const nature=diagnostics?.nature||pickGrouped(l.failureModes,str(b.natureCode),'failure mode')!,crit=pick(l.criticality,str(b.severityCode),'severity')!,mtype=d.breakIn===true&&str(d.parentWoCode)?BREAK_IN_TYPE:pick(l.maintenanceTypes,str(d.maintenanceTypeCode)||str(b.maintenanceTypeCode),'maintenance type')!,prio=pick(l.priorities,str(b.priorityCode),'priority',false);
+                    const nature=diagnostics?.nature||pickGrouped(l.failureModes,str(b.natureCode),'failure mode')!,crit=pick(l.criticality,str(b.severityCode),'severity')!,mtype=d.breakIn===true&&str(d.parentWoCode)?BREAK_IN_TYPE:pick(l.maintenanceTypes,str(d.maintenanceTypeCode)||str(b.maintenanceTypeCode),'maintenance type')!,prio=pick(l.priorities,str(d.priorityCode),'priority',false);
                     protectAssessmentSchedule(d,b);
                     const cycle=await getMaintenanceCycle(ctx);
                     const datePatch:Obj=editExpectedDates(d,b,mtype.code,cycle);
