@@ -88,7 +88,14 @@ export const LEVEL_LABEL: Record<string, string> = { group: 'Group', legal_entit
 const CRIT_FALLBACK = ['#dc2626', '#ea580c', '#d97706', '#16a34a', '#64748b'];
 export const critColor = (code: string, color: string, list?: ListItem[]) => color || CRIT_FALLBACK[Math.max(0, list?.findIndex((c) => c.code === code) ?? 0)] || '#64748b';
 
+function photoDeadline<T>(promise:Promise<T>,message:string,ms=15000):Promise<T>{
+    return new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error(message)),ms);
+        promise.then(v=>{clearTimeout(timer);resolve(v);},e=>{clearTimeout(timer);reject(e);});
+    });
+}
 export async function compressPhoto(file: File): Promise<string> {
+    if(!file.size)throw new Error('The selected image is empty or cannot be read. Reopen the gallery and choose it again.');
     // Do not reject an original image based on file size. Decode it on the device,
     // then progressively reduce its dimensions/quality to fit the upload payload.
     if (!file.type.startsWith('image/') && !/\.(jpe?g|png|webp|heic|heif|bmp)$/i.test(file.name))
@@ -102,7 +109,8 @@ export async function compressPhoto(file: File): Promise<string> {
     try {
         try {
             if (typeof createImageBitmap !== 'function') throw new Error('Bitmap API unavailable');
-            bitmap = await createImageBitmap(file);
+            const decoding=createImageBitmap(file);
+            try{bitmap=await photoDeadline(decoding,'Image decoding timed out.');}catch(e){void decoding.then(b=>b.close(),()=>{});throw e;}
             source = bitmap;
             width = bitmap.width;
             height = bitmap.height;
@@ -110,11 +118,11 @@ export async function compressPhoto(file: File): Promise<string> {
             // Android WebViews commonly lack createImageBitmap for gallery images.
             objectUrl = URL.createObjectURL(file);
             const img = new Image();
-            img.src = objectUrl;
-            await new Promise<void>((resolve, reject) => {
+            await photoDeadline(new Promise<void>((resolve, reject) => {
                 img.onload = () => resolve();
-                img.onerror = () => reject(new Error('Could not decode this gallery image. Please choose a JPEG/PNG image.'));
-            });
+                img.onerror = () => reject(new Error('Could not read this image. Choose a JPEG, PNG or a gallery image supported by your device.'));
+                img.src = objectUrl;
+            }),'Gallery image could not be read in time. Check photo access or choose a JPEG/PNG copy.');
             source = img;
             width = img.naturalWidth;
             height = img.naturalHeight;
@@ -135,16 +143,16 @@ export async function compressPhoto(file: File): Promise<string> {
 
         let blob: Blob | null = null;
         for (const [maxSide, quality] of [[1920, 0.84], [1600, 0.75], [1200, 0.65], [900, 0.55], [640, 0.45], [420, 0.38]] as Array<[number, number]>) {
-            blob = await encode(maxSide, quality);
+            blob = await photoDeadline(encode(maxSide, quality),'Photo compression timed out. Try a smaller copy.');
             if (blob.size <= 1_350_000) break;
         }
         if (!blob || blob.size > 1_350_000) throw new Error('Unable to compress the image sufficiently for upload.');
-        return await new Promise<string>((resolve, reject) => {
+        return await photoDeadline(new Promise<string>((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
             reader.onerror = () => reject(new Error('Could not read the compressed photo.'));
             reader.readAsDataURL(blob);
-        });
+        }),'Unable to read the compressed photo in time.');
     } finally {
         bitmap?.close();
         if (objectUrl) URL.revokeObjectURL(objectUrl);

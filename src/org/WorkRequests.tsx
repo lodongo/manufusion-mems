@@ -5,7 +5,7 @@ import {ExpectedDateHelp} from './MntExpectedDates';
 import MntTestDeletion from './MntTestDeletion';
 import MntApprovalProgress from './MntApprovalProgress';
 import {MaintenanceResponsibility,workGroupText,responsibleText,type MaintenanceRouting} from './mntShared';
-import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode, type TouchEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type Dispatch, type SetStateAction, type ReactNode, type TouchEvent } from 'react';
 import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Check, CheckCircle2, ClipboardList, ImagePlus, Layers, Search, ShieldCheck, Factory, Activity, FileCheck, Pencil, Send, Trash2, Undo2, Wrench, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { workspaceNavigate as navigate } from '../lib/route';
@@ -291,6 +291,51 @@ function pendingGembaWr(assemblyId: string): GembaWrHandoff | null {
     } catch { return null; }
 }
 
+type WrPhoto={token:string;url:string;preview?:string};
+function useWrPhotoUpload(setPhotos:Dispatch<SetStateAction<WrPhoto[]>>){
+    const [uploading,setUploading]=useState(0);
+    const [photoError,setPhotoError]=useState('');
+    const [photoStatus,setPhotoStatus]=useState('');
+    const busyRef=useRef(false);
+    const addPhotos=async(e:ChangeEvent<HTMLInputElement>)=>{
+        const files=Array.from(e.currentTarget.files??[]);
+        e.currentTarget.value='';
+        if(!files.length){setPhotoStatus('No photo selected.');return;}
+        if(busyRef.current)return;
+        busyRef.current=true;setUploading(files.length);setPhotoError('');
+        let uploaded=0;const errors:string[]=[];
+        try{
+            for(const [index,file] of files.entries()){
+                const name=file.name||'Photo '+(index+1);
+                try{
+                    setPhotoStatus('Preparing '+(index+1)+' of '+files.length+': '+name);
+                    const data=await compressPhoto(file);
+                    setPhotoStatus('Uploading '+(index+1)+' of '+files.length+': '+name);
+                    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+                    try{
+                        const res=await callBackend<{token:string;url:string;warning?:string}>('/api/org/mnt/wr/photo',{data},controller.signal);
+                        if(!res.token)throw new Error('The server did not confirm storage. Please retry.');
+                        setPhotos(p=>[...p,{token:res.token,url:res.url,preview:'data:image/jpeg;base64,'+data}]);
+                        uploaded++;if(res.warning)errors.push(name+': '+res.warning);
+                    }finally{clearTimeout(timer);}
+                }catch(err){errors.push(name+': '+(err instanceof Error?err.message:'Could not upload photo.'));}
+                finally{setUploading(n=>Math.max(0,n-1));}
+            }
+        }finally{
+            busyRef.current=false;setUploading(0);
+            setPhotoStatus(uploaded+' of '+files.length+' photos attached.');
+            setPhotoError(errors.join(' • '));
+        }
+    };
+    return {uploading,photoError,photoStatus,addPhotos};
+}
+function WrPhotoImage({photo,alt,className}:{photo:WrPhoto;alt:string;className:string}){
+    const [failed,setFailed]=useState(false);
+    const src=photo.preview||photo.url;
+    useEffect(()=>setFailed(false),[src]);
+    return src&&!failed?<img src={src} alt={alt} className={className} onError={()=>setFailed(true)}/>:<span className={'flex items-center justify-center bg-page p-2 text-center text-xs text-ink '+className}>Photo attached · preview unavailable</span>;
+}
+
 function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyId?: string;category?:string }) {
     const lists = setup.lists!;
     const [step, setStep] = useState(0);
@@ -313,9 +358,8 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
     const [impactGroup,setImpactGroup]=useState('');
     const [impactGroupChoice,setImpactGroupChoice]=useState('');
     const [impactCodes, setImpactCodes] = useState<string[]>([]);
-    const [photos, setPhotos] = useState<Array<{ token: string; url: string }>>([]);
-    const [uploading, setUploading] = useState(0);
-    const [photoError, setPhotoError] = useState('');
+    const [photos,setPhotos]=useState<WrPhoto[]>([]);
+    const {uploading,photoError,photoStatus,addPhotos}=useWrPhotoUpload(setPhotos);
     const galleryRef = useRef<HTMLInputElement>(null);
     const cameraRef = useRef<HTMLInputElement>(null);
     const [busy, setBusy] = useState(false);
@@ -436,24 +480,6 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
         const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
         if (Date.now() - start.at > 800 || Math.abs(dx) < 70 || Math.abs(dy) > 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
         if(dx<0)goNext();else if(dx>0)goBack();
-    };
-
-    const addPhotos = async (e: ChangeEvent<HTMLInputElement>) => {
-        const files = Array.from(e.target.files ?? []);
-        e.target.value = '';
-        setPhotoError('');
-        for (const file of files) {
-            setUploading((n) => n + 1);
-            try {
-                const data = await compressPhoto(file);
-                const res = await callBackend<{ token: string; url: string }>('/api/org/mnt/wr/photo', { data });
-                setPhotos((p) => [...p, res]);
-            } catch (err) {
-                setPhotoError(err instanceof Error ? err.message : 'The photo could not be uploaded.');
-            } finally {
-                setUploading((n) => n - 1);
-            }
-        }
     };
 
     const submit = async () => {
@@ -622,22 +648,23 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                     <>
                         <p className='text-sm text-slate-400'>Photos are optional. Select images of any original size; each is compressed on your device before upload. Gemba photos transfer automatically.</p>
                         <div className='grid grid-cols-2 gap-2'>
-                            <button type='button' onClick={() => cameraRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-emerald-500/50 text-sm text-emerald-300'>
+                            <button type='button' disabled={!!uploading} onClick={() => cameraRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-emerald-500/50 text-sm text-emerald-300'>
                                 <Camera className='h-7 w-7' />
                                 Take photo
                             </button>
-                            <button type='button' onClick={() => galleryRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-slate-700 text-sm text-slate-300'>
+                            <button type='button' disabled={!!uploading} onClick={() => galleryRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-slate-700 text-sm text-slate-300'>
                                 <ImagePlus className='h-7 w-7' />
                                 From gallery
                             </button>
                             <input ref={cameraRef} type='file' accept='image/*' capture='environment' className='sr-only' onChange={addPhotos} aria-label='Take a photo' />
-                            <input ref={galleryRef} type='file' accept='image/*,.heic,.heif' multiple className='sr-only' onChange={addPhotos} aria-label='Choose photos from gallery' />
+                            <input ref={galleryRef} type='file' accept='image/*' multiple className='sr-only' onChange={addPhotos} aria-label='Choose photos from gallery' />
                         </div>
+                        <div role='status' aria-live='polite' className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'>{uploading>0?<div className='flex items-center gap-2'><Spinner/><span>{photoStatus}</span></div>:<span>{photoStatus||'Select a photo to attach. Large images are compressed automatically.'}</span>}</div>
                         {photoError && <Alert tone='error'>{photoError}</Alert>}
                         <div className='grid grid-cols-2 gap-2'>
                             {photos.map((p, i) => (
                                 <div key={p.token} className='relative overflow-hidden rounded-2xl border border-slate-800'>
-                                    <img src={p.url} alt={`Photo ${i + 1}`} className='aspect-square w-full object-cover' />
+                                    <WrPhotoImage photo={p} alt={`Photo ${i + 1}`} className='aspect-square w-full object-cover' />
                                     <button type='button' aria-label='Remove photo' onClick={() => setPhotos((cur) => cur.filter((x) => x.token !== p.token))} className='absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-slate-950/80 text-red-300'>
                                         <Trash2 className='h-4 w-4' />
                                     </button>
@@ -690,7 +717,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                         <ReviewBlock label={`Photos (${photos.length})`} onEdit={() => setStep(4)}>
                             <div className='flex gap-2 overflow-x-auto'>
                                 {photos.map((p, i) => (
-                                    <img key={p.token} src={p.url} alt={`Photo ${i + 1}`} className='h-20 w-20 shrink-0 rounded-xl object-cover' />
+                                    <WrPhotoImage key={p.token} photo={p} alt={`Photo ${i + 1}`} className='h-20 w-20 shrink-0 rounded-xl object-cover' />
                                 ))}
                             </div>
                         </ReviewBlock>
@@ -1042,8 +1069,8 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                 {r.photos.length > 0 && (
                     <div className='flex gap-2 overflow-x-auto pb-1'>
                         {r.photos.map((p, i) => (
-                            <button key={p.token} type='button' onClick={() => setZoom(p.url)} className='shrink-0'>
-                                <img src={p.url} alt={`Photo ${i + 1}`} className='h-28 w-28 rounded-2xl object-cover' />
+                            <button key={p.token} type='button' disabled={!p.url} onClick={() => setZoom(p.url)} className='shrink-0'>
+                                <WrPhotoImage photo={p} alt={`Photo ${i + 1}`} className='h-28 w-28 rounded-2xl object-cover' />
                             </button>
                         ))}
                     </div>
@@ -1453,28 +1480,13 @@ function EditRequest({ detail, lists, onDone, onCancel }: { detail: Detail; list
     const [description, setDescription] = useState(detail.description);
     const [sourceCode, setSourceCode] = useState(detail.sourceCode);
     const [impactCodes, setImpactCodes] = useState(detail.impacts.map((i) => i.code));
-    const [photos, setPhotos] = useState(detail.photos);
-    const [uploading, setUploading] = useState(0);
+    const [photos,setPhotos]=useState<WrPhoto[]>(detail.photos);
+    const {uploading,photoError,photoStatus,addPhotos}=useWrPhotoUpload(setPhotos);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const ok = title.trim().length >= 3 && description.trim().length >= 10 && !!sourceCode && impactCodes.length > 0 && impactCodes.length <= MAX_IMPACTS && !uploading;
     const screen = useFullScreen(true);
 
-    const addPhotos = async (e: ChangeEvent<HTMLInputElement>) => {
-        const files = Array.from(e.target.files ?? []);
-        e.target.value = '';
-        for (const file of files) {
-            setUploading((n) => n + 1);
-            try {
-                const res = await callBackend<{ token: string; url: string }>('/api/org/mnt/wr/photo', { data: await compressPhoto(file) });
-                setPhotos((p) => [...p, res]);
-            } catch (err) {
-                setError(err instanceof Error ? err.message : 'The photo could not be uploaded.');
-            } finally {
-                setUploading((n) => n - 1);
-            }
-        }
-    };
     const save = async () => {
         setBusy(true);
         setError('');
@@ -1508,7 +1520,7 @@ function EditRequest({ detail, lists, onDone, onCancel }: { detail: Detail; list
                 <div className='grid grid-cols-3 gap-2'>
                     {photos.map((p) => (
                         <div key={p.token} className='relative overflow-hidden rounded-xl border border-slate-800'>
-                            <img src={p.url} alt='Photo' className='aspect-square w-full object-cover' />
+                            <WrPhotoImage photo={p} alt='Photo' className='aspect-square w-full object-cover' />
                             <button type='button' aria-label='Remove photo' onClick={() => setPhotos((cur) => cur.filter((x) => x.token !== p.token))} className='absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-full bg-slate-950/80 text-red-300'>
                                 <Trash2 className='h-4 w-4' />
                             </button>
@@ -1518,10 +1530,13 @@ function EditRequest({ detail, lists, onDone, onCancel }: { detail: Detail; list
                         <label className='flex aspect-square cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-500/50 text-xs text-emerald-300'>
                             <Camera className='h-6 w-6' />
                             Add photo
-                            <input type='file' accept='image/*' capture='environment' className='sr-only' onChange={addPhotos} />
+                            <input type='file' accept='image/*' capture='environment' disabled={!!uploading} className='sr-only' onChange={addPhotos} />
                         </label>
                     )}
                 </div>
+                <label className='flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-panel p-3 text-sm font-semibold text-ink'><ImagePlus className='h-5 w-5'/> From gallery<input type='file' accept='image/*' multiple disabled={!!uploading} className='sr-only' onChange={addPhotos}/></label>
+                <p role='status' aria-live='polite' className='text-sm text-ink'>{photoStatus||'Choose a photo to attach.'}</p>
+                {photoError&&<Alert tone='error'>{photoError}</Alert>}
                 {error && <Alert tone='error'>{error}</Alert>}
             </div>
         </div>
