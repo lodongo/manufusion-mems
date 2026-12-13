@@ -35,8 +35,8 @@ test('guided requests accept only breakdown or corrective without inventing a su
   assert.equal(initial.maintenanceSubcategoryLabel,'');
   assert.throws(()=>reviewRequestClassification(category,'',''));
   const selected=category+'.01';
-  assert.equal(reviewRequestClassification(category,'',selected).maintenanceSubcategoryCode,selected);
-  assert.equal(reviewRequestClassification(category,selected,'').maintenanceSubcategoryCode,selected);
+  assert.deepEqual(reviewRequestClassification(category,'',selected),requestClassification(category,selected));
+  assert.deepEqual(reviewRequestClassification(category,selected,''),requestClassification(category,selected));
  }
  for(const category of ['','MT02','MT99'])assert.throws(()=>requestCategoryOnly(category));
  assert.throws(()=>reviewRequestClassification('MT01','','MT03.01'));
