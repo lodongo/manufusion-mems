@@ -113,7 +113,7 @@ function currentAssessment(data:Data,d:Obj,path:string[]){
 const assess=():Stage=>({label:'Technical work assessment',gate:'MNT.WR.ASSESS',permission:'MNT.assessment.edit'});
 const approval=(d:Obj):Stage=>({label:'Assessment approval',gate:'MNT.ASSESS.REVIEW',permission:'MNT.assessment.review',exclude:/^WR\d{8}$/.test(str(d.code))?[]:[str(d.requestedBy),d.executionMode==='confirmed_request'?'':str(d.createdBy),str(d.assessedBy),str(d.assessmentTasksBy)].filter(Boolean)});
 function assessmentStage(data:Data,d:Obj,path:string[]):Stage{
- if(obj(d.assessmentReview).status==='changes_requested'||reviewAssessmentPrerequisites(d,'__routing__')||(/^WR\d/.test(str(d.code))&&(!str(d.title)||str(d.description).length<10||!str(d.sourceCode)||!rows(d.impacts).length)))return {...assess(),requireIndependentAssessor:false};
+ if(obj(d.assessmentReview).status==='changes_requested'||reviewAssessmentPrerequisites(d,'__routing__')||(/^WR\d/.test(str(d.code))&&(!str(d.title)||str(d.description).length<10||!str(d.sourceCode)||!rows(d.impacts).length)))return {...assess(),requireIndependentAssessor:!/^WR\d{8}$/.test(str(d.code))&&!str(d.wrCode)&&maintenanceAssessmentApprovalRequired(d)};
  return maintenanceAssessmentApprovalRequired(d)?approval(d):{...assess(),requireIndependentAssessor:false};
 }
 function wrStage(data:Data,d:Obj,path:string[]):Stage{
@@ -135,7 +135,7 @@ function woStage(data:Data,d:Obj,path:string[]):Stage{
  if(workflow==='WO210')return {label:'Technical closure approval',gate:'MNT.WO.CLOSE_APPROVAL',permission:'MNT.WO.technicalApprove',exclude:[str(obj(d.technicalClosurePending).by),str(obj(d.safetySignoff).by),...Object.values(obj(d.taskExecution)).flatMap(e=>ids(obj(e).performers)),...rows(d.timeLogs).map(e=>str(e.uid))].filter(Boolean)};
  if(workflow==='WO200')return {label:label||'Safety sign-off',gate:'MNT.SAFETY.SIGNOFF',external:true,fixedRole:'Safety signatory'};
  if(['WO015','WO125','WO145'].includes(workflow))return {label,gate:'MNT.ASSESS.REVIEW',permission:'MNT.assessment.review',exclude:[str(d.requestedBy),str(d.createdBy),...(workflow==='WO015'?[]:[str(d.assessedBy),str(d.assessmentTasksBy),str(d.plannedBy),str(obj(d.readiness).by)])].filter(Boolean)};
- if(workflow==='WO010')return {...assess(),label,requireIndependentAssessor:false};if(workflow==='WO020')return {...approval(d),label};
+ if(workflow==='WO010')return {...assess(),label,requireIndependentAssessor:!str(d.wrCode)&&maintenanceAssessmentApprovalRequired(d)};if(workflow==='WO020')return {...approval(d),label};
  if(['WO030','WO040','WO050','WO060','WO070','WO075','WO080','WO090','WO100','WO120'].includes(workflow))return {label,gate:workflow==='WO120'&&groupAt(data.policy,path)?'MNT.WO.RELEASE':'MNT.WO.PLAN',permission:'MNT.WO.plan'};
  if(workflow==='WO130'||workflow==='WO140')return {label,gate:groupAt(data.policy,path)?'MNT.WINDOW.LOCK':'MNT.WO.PLAN',permission:'MNT.WO.schedule'};
  if(workflow==='WO186'||workflow==='WO180')return {label,gate:'MNT.SPARES.RECONCILE',permission:'MNT.view'};

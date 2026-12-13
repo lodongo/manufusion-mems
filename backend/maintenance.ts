@@ -253,7 +253,7 @@ async function lists() {
 type Lists = Awaited<ReturnType<typeof lists>>;
 async function validateAdoptedGovernanceConditions(policy:ReturnType<typeof validateMaintenanceGovernance>){
  const master=await lists(),codes={maintenanceType:new Set(master.maintenanceTypes.map(x=>x.code)),priority:new Set(master.priorities.map(x=>x.code)),criticality:new Set(master.criticality.map(x=>x.code))};
- for(const rule of [policy.workRequest,policy.workOrder,policy.technicalClosure])if(rule.enabled)for(const condition of rule.conditions)if(condition.field==='maintenanceType'||condition.field==='priority'||condition.field==='criticality'){if(!codes[condition.field].has(String(condition.value)))throw new HttpError(400,'Select an active adopted '+condition.field+' code: '+String(condition.value));}
+ for(const rule of [policy.workOrder,policy.technicalClosure])if(rule.enabled)for(const condition of rule.conditions)if(condition.field==='maintenanceType'||condition.field==='priority'||condition.field==='criticality'){if(!codes[condition.field].has(String(condition.value)))throw new HttpError(400,'Select an active adopted '+condition.field+' code: '+String(condition.value));}
 }
 
 function findIn(groups: ListGroup[], code: string): (ListItem & { group: string }) | null {
@@ -1094,7 +1094,7 @@ export const maintenanceRoutes = {
     'POST /api/org/mnt/setup/governance/save': [orgRoute('org.mnt.setup.governance.save','ADM.workflows',async ctx=>{
         requireMnt(ctx);
         if(ctx.role!=='org_super_admin')throw new HttpError(403,'Organization Super Admin is required for organization-wide maintenance setup.');
-        let policy;try{policy=validateMaintenanceGovernance(ctx.body.policy);}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid maintenance policy.');}
+        let policy;try{policy=validateMaintenanceGovernance(ctx.body.policy);policy.workRequest={enabled:false,match:'all',conditions:[]};}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid maintenance policy.');}
         await validateAdoptedGovernanceConditions(policy);
         const reason=clean(ctx.body.reason,500);
         if(reason.length<10)throw new HttpError(400,'Explain the proposed configuration change (at least 10 characters).');
@@ -1117,12 +1117,12 @@ export const maintenanceRoutes = {
         const v=Number(draft?.data.version)||0;
         const av=Number(active?.data.version)||0;
         if(!draft?.updateTime||ctx.body.expectedVersion!==v||ctx.body.expectedActiveVersion!==av||active&&!active.updateTime)throw new HttpError(409,'Configuration changed. Reload before activation.');
-        const policy=validateMaintenanceGovernance(draft.data.policy),blockers=maintenanceActivationBlockers(policy);
+        const policy=validateMaintenanceGovernance(draft.data.policy);policy.workRequest={enabled:false,match:'all',conditions:[]};const blockers=maintenanceActivationBlockers(policy);
         await validateAdoptedGovernanceConditions(policy);
         if(blockers.length)throw new HttpError(409,blockers.join(' '));
-        if(policy.workOrder.enabled||policy.workRequest.enabled||policy.technicalClosure.enabled){
+        if(policy.workOrder.enabled||policy.technicalClosure.enabled){
             const [legacy,group]=await Promise.all([getDoc(base+'/maintenance_workflow_settings/default'),getDoc(base+'/maintenance_work_group_active/default')]);
-            const required=[...(policy.workOrder.enabled?['MNT.ASSESS.REVIEW']:[]),...(policy.workRequest.enabled?['MNT.WR.APPROVAL']:[]),...(policy.technicalClosure.enabled?['MNT.WO.CLOSE_APPROVAL']:[])];
+            const required=[...(policy.workOrder.enabled?['MNT.ASSESS.REVIEW']:[]),...(policy.technicalClosure.enabled?['MNT.WO.CLOSE_APPROVAL']:[])];
             for(const gate of required){
                 const legacyRole=str(object(legacy?.data.approverRoles)[gate]),taskRoles=strs(object(group?.data.tasks)[gate]);
                 if(group&&!taskRoles.length)throw new HttpError(409,'Configure '+gate+' in the active Work Groups master before activation.');
@@ -1929,7 +1929,7 @@ export const maintenanceRoutes = {
                 case 'close_review': {
                     // Fixed on the spot: no planning needed. Recorded with cause, solution and maintenance type (the
                     // same maintenance type list Finance uses for GL account rules); closure is immediate.
-                    deny(can.close, 'You lack Work Request closure authority or the request is not in a closable stage.');
+                    deny(can.close, 'You cannot close this request without the required closure authority and a closable stage.');
                     const classification=reviewerClassification();
                     const classifiedDoc={...doc,data:{...doc.data,...classification}};
                     const failureMode = pickGrouped(l.failureModes,str(ctx.body.failureModeCode),'failure mode')!;

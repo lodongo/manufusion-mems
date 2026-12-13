@@ -37,7 +37,7 @@ export default function MntWorkflowSettings(){
  return <div className='space-y-4'>
    <button type='button' onClick={()=>navigate('organization_admin/mnt_home')} className='text-sm text-emerald-400 underline'>← Maintenance</button>
    <PageTitle title='Maintenance workflows & approvals' subtitle='Operational responsibility, independent approvals and configuration'/>
-   <Alert tone='info'>Active Work Groups govern maintenance duties at covered cost centers. This screen assigns independent Safety authority and fallback job roles for locations without active groups; Finance cost approvals follow the Chart of Authority. There is no Technical Manager closure or equipment handover approval.</Alert>
+   <Alert tone='info'>Work Request processing has no maker-checker rule: the authorized requester can review and confirm. Active Work Groups govern maintenance duties at covered cost centers. This screen assigns independent Safety authority and fallback job roles for locations without active groups; Finance cost approvals follow the Chart of Authority. There is no Technical Manager closure or equipment handover approval.</Alert>
    {!!data.retiredKeys?.length&&<Alert tone='warn'>Obsolete role mappings detected: {data.retiredKeys.join(', ')}. Save with a reason to remove these dormant mappings from the database.</Alert>}
    {(()=>{
     const required=data.gates.filter(g=>g.roleRequired&&!g.legacyOnly);
@@ -63,7 +63,7 @@ export default function MntWorkflowSettings(){
     </Card>;
    })()}
    {stages.map(stage=>{
-    const gates=data.gates.filter(g=>g.stage===stage);
+    const gates=data.gates.filter(g=>g.stage===stage&&g.code!=='MNT.WR.APPROVAL');
     if(!gates.length)return null;
     return <Card key={stage}>
       <h2 className='mb-3 text-base font-semibold capitalize text-white'>{stage==='conversion'?'Historical compatibility only':stage}</h2>
