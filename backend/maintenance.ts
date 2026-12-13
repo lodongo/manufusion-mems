@@ -80,6 +80,8 @@ import {defaultMaintenanceRiskMatrix,finalizeAssessedTaskRisks,type RiskMatrix} 
 import {MNT_ACTIVITIES} from './maintenanceActivities';
 export {MNT_ACTIVITIES} from './maintenanceActivities';
 
+import {getPublishedFailureMaster,validateDiagnosticSelection} from './assetFailureMaster';
+
 const P = Object.fromEntries(MNT_ACTIVITIES.map((a) => [a.key.replace(/^MNT\./, '').replace('.', '_'), a.key])) as Record<string, string>;
 
 const WR_RE = /^WR\d{8}$/;
@@ -1732,6 +1734,7 @@ export const maintenanceRoutes = {
                 criticalityOriginalLabel: str(d.criticalityOriginalLabel),
                 failureModeCode: str(d.failureModeCode),
                 failureModeLabel: str(d.failureModeLabel),
+                failureDiagnostics:object(d.failureDiagnostics),
                 impacts: objs(d.impacts).map((i) => ({ code: str(i.code), label: str(i.label), group: str(i.group) })),
                 photos: photoPaths.map((p, i) => ({ token: p, url: urls[i] })),
                 gembaTypeCode: str(d.gembaTypeCode), gembaTypeName: str(d.gembaTypeName),
@@ -2302,6 +2305,12 @@ export const maintenanceRoutes = {
         }),
     ],
 
+    'POST /api/org/mnt/wo/failure-master': [orgRoute('org.mnt.wo.failure_master',null,async ctx=>{
+        requireMnt(ctx);const doc=await getWo(ctx,str(ctx.body.code));const scope=await scopeOf(ctx);if(!woCan(ctx,doc,scope,await lists()).view)throw new HttpError(403,'Work Order outside your access.');
+        const wrCode=str(doc.data.wrCode);const request=WR_RE.test(wrCode)?await getDoc(wrCol(ctx.orgId)+'/'+wrCode):null;
+        const linked=request&&(str(request.data.woCode)===doc.id||str(request.data.woCode)===str(doc.data.rootWoCode))?request.data:null;
+        const master=await getPublishedFailureMaster();return {...master,notification:{code:linked?wrCode:'',title:str(linked?.title||doc.data.title),description:str(linked?.description||doc.data.description)}};
+    })],
     'POST /api/org/mnt/wo/get': [
         orgRoute('org.mnt.wo.get', null, async (ctx) => {
             requireMnt(ctx);
@@ -2442,6 +2451,7 @@ export const maintenanceRoutes = {
                         protectAssessmentSchedule(d,raw);
                         for(const k of ['technicalEvaluation','natureCode','severityCode','maintenanceTypeCode','priorityCode','assemblyId','note','expectedStart','expectedEnd'])if(raw[k]!==undefined)header[k]=str(raw[k]).slice(0,k==='technicalEvaluation'?3000:k==='note'?1000:k==='dateChangeReason'?500:120);
                         header.solutionCodes=strs(raw.solutionCodes).slice(0,5);
+                        if(raw.failureDiagnostics!==undefined){if(!isObj(raw.failureDiagnostics)||JSON.stringify(raw.failureDiagnostics).length>75000)throw new HttpError(400,'Invalid diagnostic draft');header.failureDiagnostics=raw.failureDiagnostics;}
                         if(expectedDatesLocked(d))protectExpectedDates(d,header);
                         next.header=header;delete next.commit;
                     }
@@ -2462,7 +2472,9 @@ export const maintenanceRoutes = {
                     await requireWorkOrderAssessor(ctx,doc);
                     if(d.executionMode!=='confirmed_request')throw new HttpError(409,'Technical classification belongs to a confirmed Work Order.');
                     const evaluation=str(b.technicalEvaluation).trim().slice(0,3000);if(evaluation.length<20)throw new HttpError(400,'Write at least 20 characters of technical evaluation.');
-                    const nature=pickGrouped(l.failureModes,str(b.natureCode),'failure mode')!,crit=pick(l.criticality,str(b.severityCode),'severity')!,mtype=d.breakIn===true&&str(d.parentWoCode)?BREAK_IN_TYPE:pick(l.maintenanceTypes,str(b.maintenanceTypeCode),'maintenance type')!,prio=pick(l.priorities,str(b.priorityCode),'priority',false);
+                    const diagnostics=b.failureDiagnostics!==undefined?validateDiagnosticSelection(await getPublishedFailureMaster(),b.failureDiagnostics):null;
+                    if(!diagnostics&&(str(b.natureCode).startsWith('FM-')||object(d.failureDiagnostics).releaseId))throw new HttpError(400,'Complete the database-sourced failure diagnosis.');
+                    const nature=diagnostics?.nature||pickGrouped(l.failureModes,str(b.natureCode),'failure mode')!,crit=pick(l.criticality,str(b.severityCode),'severity')!,mtype=d.breakIn===true&&str(d.parentWoCode)?BREAK_IN_TYPE:pick(l.maintenanceTypes,str(b.maintenanceTypeCode),'maintenance type')!,prio=pick(l.priorities,str(b.priorityCode),'priority',false);
                     protectAssessmentSchedule(d,b);
                     const cycle=await getMaintenanceCycle(ctx);
                     const datePatch:Obj=editExpectedDates(d,b,mtype.code,cycle);
@@ -2472,7 +2484,7 @@ export const maintenanceRoutes = {
                     const draftAfterHeader={...object(d.assessmentDraft)};delete draftAfterHeader.header;delete draftAfterHeader.commit;
                     const remainingDraft=Array.isArray(draftAfterHeader.tasks)?draftAfterHeader:null;
                     const completedHeader={...d,...datePatch,assessmentDraft:remainingDraft,technicalEvaluation:evaluation,natureCode:nature.code,criticalityCode:crit.code,severitySetBy:ctx.uid,solutions,maintenanceTypeCode:mtype.code,assessedAt:now};
-                    await done({...assemblyPatch,...datePatch,assessmentDraft:remainingDraft,...expectedDateCompletionPatch(completedHeader,now),technicalEvaluation:evaluation,natureCode:nature.code,natureLabel:nature.group+' · '+nature.label,failureModeCode:nature.code,failureModeLabel:nature.group+' · '+nature.label,solutions,maintenanceTypeCode:mtype.code,maintenanceTypeLabel:mtype.label,criticalityCode:crit.code,criticalityLabel:crit.label,criticalityColor:crit.color,severitySetBy:ctx.uid,...(prio?{priorityCode:prio.code,priorityLabel:prio.label}:{}),assessmentNote:note,assessedBy:ctx.uid,assessedByName:displayName(ctx),assessedAt:now,assessmentReview:null},'Technical assessment classification saved','mnt.wo.assessed',note);return {ok:true};
+                    await done({...assemblyPatch,...datePatch,assessmentDraft:remainingDraft,...expectedDateCompletionPatch(completedHeader,now),...(diagnostics?{failureDiagnostics:diagnostics.classification}:{}),technicalEvaluation:evaluation,natureCode:nature.code,natureLabel:nature.group+' · '+nature.label,failureModeCode:nature.code,failureModeLabel:nature.group+' · '+nature.label,solutions,maintenanceTypeCode:mtype.code,maintenanceTypeLabel:mtype.label,criticalityCode:crit.code,criticalityLabel:crit.label,criticalityColor:crit.color,severitySetBy:ctx.uid,...(prio?{priorityCode:prio.code,priorityLabel:prio.label}:{}),assessmentNote:note,assessedBy:ctx.uid,assessedByName:displayName(ctx),assessedAt:now,assessmentReview:null},'Technical assessment classification saved','mnt.wo.assessed',note);return {ok:true};
                 }
                 case 'commit_task_assessment':
                 case 'submit_committed_assessment':
