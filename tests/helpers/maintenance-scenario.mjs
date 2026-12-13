@@ -1390,17 +1390,19 @@ await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','asses
 const {nextCycleStart}=await import('../../backend/maintenanceCycle.ts');
 const futureDate=nextCycleStart(new Date().toISOString().slice(0,10),1),plannedHeader={...header,maintenanceTypeCode:l.maintenanceTypes[0].code};
 const currentDate=new Date().toISOString().slice(0,10);
-await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode,scheduledStart:currentDate,scheduledEnd:currentDate}),/next maintenance cycle/i);
-const confirmedWO=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode,scheduledStart:futureDate,scheduledEnd:futureDate});
-assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.scheduledStart,futureDate);
-assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedStart,futureDate);
-assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedEnd,futureDate);
+const confirmedWO=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode});
+assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.scheduledStart,'');
+assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedStart,'');
+assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedEnd,'');
 assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.status,'confirmed');
 assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.workflowCode,'WO010');
 assert.deepEqual(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.assessmentTasks,[]);
 assert.equal((await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review'})).woCode,confirmedWO.woCode);
-await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'assess_header',...plannedHeader,expectedStart:'2099-01-01'}),/End date cannot be before start date|next maintenance cycle/);
-await route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'assess_header',...plannedHeader});
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'assess_header',...plannedHeader,expectedStart:'2099-01-01',expectedEnd:currentDate}),/End date cannot be before start date/);
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'save_assessment_draft',tasks:[]}),/Technical Classification/i);
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'save_task_assessment',tasks:[]}),/Technical Classification/i);
+await route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'assess_header',...plannedHeader,expectedStart:currentDate,expectedEnd:futureDate});
+assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedStart,currentDate);
 assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.assessedBy,people.assessor[0]);
 // Since 4331a9e every submitted task must reference a verified task in the equipment Safety register.
 // Seed a screened "No risk" (AC01) register task; equipmentTaskSafetySnapshot still validates it on submission.

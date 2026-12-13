@@ -8,7 +8,7 @@ import {maintenanceToolCatalogueRoutes} from './maintenanceToolCatalogue';
 import {assessmentSparePrice} from './maintenanceSparePrice';
 import {assessmentExecutionRoles,assessmentSkills} from './maintenanceAssessmentResources';
 import {validatePmTaskScope} from './preventiveMaintenanceCallCore';
-import {expectedDates,newExpectedDates,protectExpectedDates,expectedDatesLocked,editExpectedDates,expectedDateCompletionPatch,validateExpectedWindow,protectAssessmentSchedule} from './maintenanceExpectedDates';
+import {expectedDates,newExpectedDates,protectExpectedDates,expectedDatesLocked,editExpectedDates,expectedDateCompletionPatch,protectAssessmentSchedule} from './maintenanceExpectedDates';
 import {maintenanceAnalyticsRoutes} from './maintenanceAnalytics';
 import {maintenanceCostRoutes} from './maintenanceCost';
 import {maintenanceReliabilityRoutes} from './maintenanceReliability';
@@ -475,6 +475,12 @@ async function readFinding(l: Lists, b: Record<string, unknown>) {
  * categories and maintenance type (the list Finance's GL account rules use). Requests assessed under the earlier
  * header (maintenance type, work type, priority, discipline) stay valid.
  */
+export function technicalClassificationIssue(d:Obj):string {
+    if(d.executionMode!=='confirmed_request'||d.source==='preventive_maintenance')return '';
+    const target=expectedDates(d);
+    if(!str(d.assessedAt)||isObj(object(d.assessmentDraft).header)||str(d.technicalEvaluation).trim().length<20||!str(d.natureCode)||!str(d.criticalityCode)||!str(d.severitySetBy)||!objs(d.solutions).length||!str(d.maintenanceTypeCode)||!target.expectedStart||!target.expectedEnd||target.expectedEnd<target.expectedStart)return 'Complete and save Technical Classification, including expected dates, before Tasks and Requirements.';
+    return '';
+}
 export function assessmentHeaderIssue(d: Obj): string {
     const legacy = !!(str(d.maintenanceTypeCode) && str(d.workTypeCode) && str(d.priorityCode) && str(d.disciplineCode));
     const missing = [
@@ -815,14 +821,14 @@ async function closeRequestWithOrder(ctx:OrgContext,request:Doc,closure:Obj,patc
 }
 
 /** Confirmation creates the order before any assessment or planning. */
-async function confirmRequestWithOrder(ctx:OrgContext,request:Doc,note:string,maintenanceType:ListItem,start:string,end:string):Promise<string>{
+async function confirmRequestWithOrder(ctx:OrgContext,request:Doc,note:string,maintenanceType:ListItem):Promise<string>{
  if(workRequestApprovalRequired(request.data,maintenanceType.code)&&object(request.data.requestApproval).status!=='approved')throw new HttpError(409,'Independent Work Request approval is required before conversion.');
- const cycle=await getMaintenanceCycle(ctx);validateExpectedWindow(maintenanceType.code,start,end,cycle,object(request.data.requestApproval).status==='approved'?{maintenanceTypeCode:maintenanceType.code,expectedStart:start,expectedEnd:end}:undefined);
+ const cycle=await getMaintenanceCycle(ctx);
  const now=nowIso(),{code,sub}=await orderNumberFor(ctx,request);
  const path=pathOf(request),group=groupFields(ctx.workGroupPolicy,path);
  const keys=['assemblyId','assemblyCode','assemblyName','unitId','unitCode','unitName','costCenterId','costCenterCode','costCenterName','siteId','siteCode','siteName','assetTag','assetName','assetClass','title','description','criticalityCode','criticalityLabel','criticalityColor','priorityCode','priorityLabel','disciplineCode','disciplineLabel','maintenanceCategoryCode','maintenanceCategoryLabel','maintenanceSubcategoryCode','maintenanceSubcategoryLabel','requestedBy','requestedByName','requestedAt','sourceCode','sourceLabel','sourceGroup'];
  const base=Object.fromEntries(keys.map(k=>[k,str(request.data[k])]));
- const wo:Obj={...base,...group,...await activeMaintenanceSnapshot(ctx),code,...sub,wrCode:request.id,path,executionMode:'confirmed_request',status:'planning',schemaVersion:2,maintenanceTypeCode:maintenanceType.code,maintenanceTypeLabel:maintenanceType.label,initialApprovalFacts:{maintenanceType:maintenanceType.code,priority:str(base.priorityCode),criticality:str(base.criticalityCode)},...newExpectedDates(start,end),scheduledStart:start,scheduledEnd:end,initialScheduledStart:start,initialScheduledEnd:end,cycleAdmission:{startDay:cycle.startDay,timeZone:cycle.timeZone,earliest:cycleRestricted(maintenanceType.code)?cycle.nextStart:cycle.today,at:now,version:cycle.version},requestConfirmation:{by:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedBy):ctx.uid,name:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedByName):displayName(ctx),at:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedAt):now,note,...(object(request.data.requestApproval).status==='approved'?{approvedBy:ctx.uid,approvedByName:displayName(ctx),approvedAt:now}:{})},impacts:objs(request.data.impacts),assessmentTasks:[],assessmentTasksVersion:0,tasks:[],taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:ctx.uid,createdByName:displayName(ctx),createdAt:now,updatedAt:now,history:history(null,ctx,'Created by confirmation of '+request.id,note),workflowCode:'WO010',workflowLabel:'Awaiting assessment',workflowSince:now,workflowTransitions:[{from:'',to:'WO010',label:'Awaiting assessment',at:now,by:ctx.uid,byName:displayName(ctx),source:'request_confirmation'}]};
+ const wo:Obj={...base,...group,...await activeMaintenanceSnapshot(ctx),code,...sub,wrCode:request.id,path,executionMode:'confirmed_request',status:'planning',schemaVersion:2,maintenanceTypeCode:maintenanceType.code,maintenanceTypeLabel:maintenanceType.label,initialApprovalFacts:{maintenanceType:maintenanceType.code,priority:str(base.priorityCode),criticality:str(base.criticalityCode)},expectedStart:'',expectedEnd:'',expectedDateSource:'unavailable',scheduledStart:'',scheduledEnd:'',initialScheduledStart:'',initialScheduledEnd:'',cycleAdmission:{startDay:cycle.startDay,timeZone:cycle.timeZone,earliest:cycleRestricted(maintenanceType.code)?cycle.nextStart:cycle.today,at:now,version:cycle.version},requestConfirmation:{by:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedBy):ctx.uid,name:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedByName):displayName(ctx),at:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedAt):now,note,...(object(request.data.requestApproval).status==='approved'?{approvedBy:ctx.uid,approvedByName:displayName(ctx),approvedAt:now}:{})},impacts:objs(request.data.impacts),assessmentTasks:[],assessmentTasksVersion:0,tasks:[],taskPlanning:{},taskExecution:{},spares:[],services:[],sparesUsed:[],timeLogs:[],createdBy:ctx.uid,createdByName:displayName(ctx),createdAt:now,updatedAt:now,history:history(null,ctx,'Created by confirmation of '+request.id,note),workflowCode:'WO010',workflowLabel:'Awaiting assessment',workflowSince:now,workflowTransitions:[{from:'',to:'WO010',label:'Awaiting assessment',at:now,by:ctx.uid,byName:displayName(ctx),source:'request_confirmation'}]};
  const {reviewRoutingChanged:_changed,reviewRoutingPreviousUid:_previous,...requestData}=request.data;
  await commit([{path:woCol(ctx.orgId)+'/'+code,fields:wo,exists:false},{path:wrCol(ctx.orgId)+'/'+request.id,fields:{...requestData,...group,...requestTransition(request.data,'confirmed',now,ctx.uid,displayName(ctx),'request_confirmation',note),analyticsConvertedAt:now,status:'confirmed',reviewDecision:'confirmed',woCode:code,maintenanceTypeCode:maintenanceType.code,maintenanceTypeLabel:maintenanceType.label,reviewCompletedAt:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedAt):now,reviewer:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedBy):ctx.uid,reviewerName:object(request.data.requestApproval).status==='approved'?str(object(request.data.requestApproval).submittedByName):displayName(ctx),updatedAt:now,history:history(request,ctx,'Confirmed; '+code+' created',note)},updateTime:request.updateTime}]);
  await rec(ctx,'mnt.wr.confirmed',request.id,code);await rec(ctx,'mnt.wo.created',code,'Confirmed '+request.id);
@@ -2040,7 +2046,7 @@ export const maintenanceRoutes = {
                     }
                     const type=pick(l.maintenanceTypes,str(pending.maintenanceTypeCode),'maintenance type')!;
                     const approvedDoc={...doc,data:{...doc.data,requestApproval:decision,requestApprovalHistory}};
-                    const woCode=await confirmRequestWithOrder(ctx,approvedDoc,str(pending.note),type,str(pending.scheduledStart),str(pending.scheduledEnd));
+                    const woCode=await confirmRequestWithOrder(ctx,approvedDoc,str(pending.note),type);
                     await rec(ctx,'mnt.wr.approved',doc.id,note);return {ok:true,woCode};
                 }
                 case 'confirm_review':
@@ -2052,14 +2058,12 @@ export const maintenanceRoutes = {
                         const classifiedDoc={...doc,data:{...doc.data,...classification}};
                         if(str(doc.data.title).length<3||doc.data.titleAuto===true||str(doc.data.description).length<10||!str(doc.data.sourceCode)||!objs(doc.data.impacts).length)throw new HttpError(400,'Complete the request title, finding, source and impacts before confirmation.');
                         const type=pick(l.maintenanceTypes,requestEngineType(str(doc.data.maintenanceCategoryCode))||str(ctx.body.maintenanceTypeCode),'maintenance type')!;
-                        const start=str(ctx.body.scheduledStart),end=str(ctx.body.scheduledEnd);
                         if(workRequestApprovalRequired(doc.data,type.code)){
-                            const cycle=await getMaintenanceCycle(ctx);validateExpectedWindow(type.code,start,end,cycle);
-                            const pending={status:'pending',submittedBy:ctx.uid,submittedByName:displayName(ctx),submittedAt:now,maintenanceTypeCode:type.code,maintenanceTypeLabel:type.label,scheduledStart:start,scheduledEnd:end,note,policyVersion:readMaintenancePolicySnapshot(doc.data.maintenanceGovernance)!.version};
+                            const pending={status:'pending',submittedBy:ctx.uid,submittedByName:displayName(ctx),submittedAt:now,maintenanceTypeCode:type.code,maintenanceTypeLabel:type.label,note,policyVersion:readMaintenancePolicySnapshot(doc.data.maintenanceGovernance)!.version};
                             await done({...classification,status:'approval_pending',requestApproval:pending,requestApprovalHistory:[...objs(doc.data.requestApprovalHistory),pending]},'Confirmation submitted for approval','mnt.wr.approval_submitted',note);
                             return {ok:true,pendingApproval:true};
                         }
-                        const woCode=await confirmRequestWithOrder(ctx,classifiedDoc,note,type,start,end);return {ok:true,woCode};
+                        const woCode=await confirmRequestWithOrder(ctx,classifiedDoc,note,type);return {ok:true,woCode};
                     }
                     if (str(doc.data.assessmentCode) && str(doc.data.status) === 'to_be_assessed')
                         return { ok: true, assessmentCode: str(doc.data.assessmentCode) };
@@ -2467,6 +2471,7 @@ export const maintenanceRoutes = {
                         next.header=header;delete next.commit;
                     }
                     if(b.tasks!==undefined){
+                        const issue=technicalClassificationIssue(d);if(issue||b.header!==undefined&&d.executionMode==='confirmed_request'&&d.source!=='preventive_maintenance')throw new HttpError(409,issue||'Save Technical Classification separately before task drafts.');
                         if(!Array.isArray(b.tasks)||b.tasks.length>40||b.tasks.some(t=>!isObj(t)||!str(t.id)||!Array.isArray(t.spares)||!Array.isArray(t.services)||!Array.isArray(t.risk)))throw new HttpError(400,'Invalid draft task structure.');
                         for(const t of b.tasks as Obj[]){if(objs(t.spares).length>60||objs(t.services).length>60||objs(t.risk).length>50)throw new HttpError(400,'Draft task resource limit exceeded.');}
                         const old=new Set([...assessmentFiles(d.assessmentTasks),...assessmentFiles(previous.tasks)]);
@@ -2486,6 +2491,7 @@ export const maintenanceRoutes = {
                     protectAssessmentSchedule(d,b);
                     const cycle=await getMaintenanceCycle(ctx);
                     const datePatch:Obj=editExpectedDates(d,b,mtype.code,cycle);
+                    if(!str(d.scheduledStart)&&!str(d.scheduledEnd)){datePatch.scheduledStart=str(datePatch.expectedStart);datePatch.scheduledEnd=str(datePatch.expectedEnd);}
                     const codes=[...new Set(strs(b.solutionCodes))];if(!codes.length||codes.length>5)throw new HttpError(400,'Choose one to five solution categories.');const solutions=codes.map(c=>pickGrouped(l.solutions,c,'solution category')!).map(x=>({code:x.code,label:x.label,group:x.group}));
                     const assemblyPatch:Record<string,Plain>={};const assembly=b.assemblyId===undefined?str(d.assemblyId):str(b.assemblyId);if(assembly!==str(d.assemblyId)){if(objs(d.assessmentTasks).length)throw new HttpError(409,'The assembly cannot change after tasks are assessed.');const place=await assemblyContext(ctx,assembly||str(d.unitId),P.assessment_edit,!assembly);if((assembly&&!place.assembly)||place.unit?.id!==str(d.unitId)||place.defaultAssetTag!==str(d.assetTag))throw new HttpError(409,'Choose an assembly of the original equipment and asset.');Object.assign(assemblyPatch,{assemblyId:place.assembly?.id||'',assemblyCode:place.assembly?.code||'',assemblyName:place.assembly?.name||'',path:place.path.map(x=>x.id)});}
                     const draftAfterHeader={...object(d.assessmentDraft)};delete draftAfterHeader.header;delete draftAfterHeader.commit;
@@ -2499,7 +2505,7 @@ export const maintenanceRoutes = {
                     await requireWorkOrderAssessor(ctx,doc);
                     const committedDraft=object(d.assessmentDraft),commitRecord=object(committedDraft.commit);
                     if(action==='submit_committed_assessment'&&(!str(commitRecord.at)||!Array.isArray(committedDraft.tasks)||str(b.committedAt)!==str(commitRecord.at)))throw new HttpError(409,'Committed assessment is missing or has changed. Reopen and review the current commitment before submitting for planning.');
-                    if(action==='commit_task_assessment'&&d.executionMode==='confirmed_request'&&(!str(d.assessedAt)||isObj(committedDraft.header)))throw new HttpError(409,'Complete and save the technical classification before committing the assessment.');
+                    const classificationIssue=technicalClassificationIssue(d);if(classificationIssue)throw new HttpError(409,classificationIssue);
                     if(action==='commit_task_assessment'&&b.acknowledged!==true)throw new HttpError(400,'Acknowledge the reviewed assessment before committing.');
                     const rawTasks=action==='submit_committed_assessment'?committedDraft.tasks:b.tasks;
                     let tasks;
