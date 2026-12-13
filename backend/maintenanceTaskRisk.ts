@@ -30,12 +30,12 @@ export function scoreMaintenanceRisk(matrix:RiskMatrix,ratings:Record<string,num
  if(!band)throw Error('The SAF risk matrix does not cover this score.');
  return {ratings:normalized,score:total,band:band.label,color:band.color,tolerability:total>matrix.tolerableMax?'Intolerable':'Tolerable',matrixVersion:matrix.version};
 }
-export function finalizeAssessedTaskRisks<T extends {risk:Array<{before:string;after:string;beforeRatings?:Record<string,number>;afterRatings?:Record<string,number>}>}>(tasks:T[],matrix:RiskMatrix):T[]{
+export function finalizeAssessedTaskRisks<T extends {risk:Array<{before:string;after:string;beforeRatings?:Record<string,number>;afterRatings?:Record<string,number>}>}>(tasks:T[],matrix:RiskMatrix,allowIntolerable?:()=>boolean):T[]{
  return tasks.map(task=>({...task,risk:task.risk.map(r=>{
    if(!r.beforeRatings||!r.afterRatings)throw Error('Select initial and residual risk factor ratings for every task hazard.');
    const before=scoreMaintenanceRisk(matrix,r.beforeRatings);
    const after=scoreMaintenanceRisk(matrix,r.afterRatings);
-   if(after.tolerability==='Intolerable')throw Error('Residual risk is intolerable. Add further mitigation before completing the assessment.');
+   if(after.tolerability==='Intolerable'&&!allowIntolerable?.())throw Error('Residual risk is intolerable. Add further mitigation before completing the assessment.');
    return {...r,before:`${before.score} · ${before.band}`,after:`${after.score} · ${after.band}`,
       beforeScore:before,afterScore:after};
  })})) as T[];

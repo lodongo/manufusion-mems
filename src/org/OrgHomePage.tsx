@@ -30,9 +30,12 @@ const MyActivity = lazy(() => import('./MyActivity'));
 const WorkRequests = lazy(() => import('./WorkRequests'));
 const WorkOrders = lazy(() => import('./WorkOrders'));
 const MntHome = lazy(() => import('./MntHome'));
+const MntCategoryWorkspace=lazy(()=>import('./MntCategoryWorkspace'));
+const MntPreventiveMaintenance = lazy(() => import('./MntPreventiveMaintenance'));
 const MntDashboard = lazy(() => import('./MntDashboard'));
 const MntWorkforce = lazy(() => import('./MntWorkforce'));
 const MntSetup = lazy(() => import('./MntSetup'));
+const MntPmSetup = lazy(() => import('./MntPreventiveMaintenance').then(m=>({default:m.MntPmSetup})));
 const MntWindows = lazy(() => import('./MntWindows'));
 const MntMaterialCandidates = lazy(() => import('./MntMaterialCandidates'));
 const MntWorkflowSettings = lazy(() => import('./MntWorkflowSettings'));
@@ -41,6 +44,7 @@ const MntBudgets = lazy(() => import('./MntBudgets'));
 const MntTaskValidation = lazy(() => import('./MntTaskValidation'));
 const SafConfiguration = lazy(() => import('./SafConfiguration'));
 const SafetyRiskAssessments = lazy(() => import('./SafetyRiskAssessments'));
+const HaccpMaturityAssessment = lazy(() => import('./HaccpMaturityAssessment'));
 const LotoSetup = lazy(() => import('./LotoSetup'));
 const SafAdoption = lazy(() => import('./SafSetup').then(m=>({default:m.SafAdoption})));
 const SafPermits = lazy(() => import('./SafSetup').then(m=>({default:m.SafPermits})));
@@ -134,18 +138,20 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         {label:'Digital forms & records',path:'doc_forms',permission:'ADM.document_registry'},
         {label:'Document settings',path:'doc_config',permission:'ADM.document_config'},
     ],
+    QLT: [{label:'HACCP & Food Safety Maturity Assessment',path:'quality_haccp_maturity',permission:'QLT.haccp.view',Icon:ClipboardCheck,hint:'Configure assessment cycles, assess criteria, review and track maturity trends'}],
     SAF: [{label:'Risk Assessments',path:'saf_risk_assessments',permission:'SAF.view'},{label:'Safety metadata adoption',path:'saf_adoption',prefix:'SAF.'},{label:'Permits',path:'saf_permits',prefix:'SAF.'},{label:'LOTO',path:'saf_loto',prefix:'SAF.'},{ label: 'Risk matrix', path: 'saf_configuration', prefix: 'SAF.' }],
     MNT: [
         { label: 'Dashboard', path: 'mnt_dashboard', permission: 'MNT.view' },
         { label: 'Artisan capacity & time', path: 'mnt_workforce', permission: 'MNT.view' },
         { label: 'Maintenance workspace', path: 'mnt', prefix: 'MNT.' },
-        { label: 'Maintenance Setup', path: 'mnt_setup', permission: 'ADM.workflows' },
+        { label: 'Setup', path: 'mnt_setup', permission: 'ADM.workflows' },
         { label: 'Work requests', path: 'work_requests', prefix: 'MNT.WR.' },
         { label: 'Work orders', path: 'work_orders', prefix: 'MNT.WO.' },
+        { label: 'Breakdown Maintenance', path: 'mnt_breakdown', prefix: 'MNT.', hint:'Failure response and restoration' },
+        { label: 'Corrective Maintenance', path: 'mnt_corrective', prefix: 'MNT.', hint:'Defects and planned rectification' },
+        { label: 'Preventive Maintenance Program', path: 'mnt_preventive_maintenance', permission: 'MNT.view', hint: 'Weekly schedules, personnel planning and assigned PM tasks' },
         { label: 'Maintenance windows', path: 'maintenance_windows', prefix: 'MNT.' },
         { label: 'Budgets & cost approvals', path: 'mnt_budgets', prefix: 'MNT.' },
-        { label: 'Work Groups', path: 'mnt_work_groups', permission: 'ADM.workflows' },
-        { label: 'Workflows and approval roles', path: 'mnt_workflows', permission: 'ADM.workflows' },
         { label: 'Validate new asset tasks', path: 'mnt_task_validation', permission: 'MNT.activities.edit' },
     ],
     AST: ASSET_SUBMODULES.map(({path,label,Icon,permission,note}) => ({ path,label,Icon,permission,hint:note })),
@@ -447,15 +453,18 @@ export default function OrgHomePage({
                 documentId={id ?? ''} />;
         } else content = <Alert tone='error'>Unknown documentation workspace.</Alert>;
     } else if (activeMenu && section === 'saf_configuration') content = <SafConfiguration />;
+    else if(activeMenu?.module.code==='QLT'&&section==='quality_haccp_maturity') content=<HaccpMaturityAssessment/>;
     else if(activeMenu?.module.code==='SAF'&&section==='saf_risk_assessments') content=<SafetyRiskAssessments nodeId={id} routeBase='organization_home/saf_risk_assessments'/>;
     else if(activeMenu?.module.code==='SAF'&&section==='saf_adoption') content=<SafAdoption/>;
     else if(activeMenu?.module.code==='SAF'&&section==='saf_permits') content=<SafPermits/>;
     else if(activeMenu?.module.code==='SAF'&&section==='saf_loto') content=<LotoSetup/>;
-    else if (activeMenu && section === 'maintenance_windows') content = <MntWindows />;
+    else if(activeMenu?.module.code==='MNT'&&(section==='mnt_breakdown'||section==='mnt_corrective')) content=<MntCategoryWorkspace key={section} category={section==='mnt_breakdown'?'MT01':'MT03'} section={id} permissions={data.permissions}/>;
+    else if (activeMenu?.module.code==='MNT' && section === 'mnt_preventive_maintenance') content = <MntPreventiveMaintenance />;
+    else if (activeMenu && section === 'maintenance_windows') content = <MntWindows key={id||'list'} initialWindowId={id}/>;
     else if (activeMenu && section === 'mnt_material_candidates') content = <MntMaterialCandidates />;
     else if (activeMenu && section === 'mnt_workforce') content = <MntWorkforce />;
     else if (activeMenu && section === 'mnt_dashboard') content = <MntDashboard sessionKey={(session.organization?.id||'unknown')+'.'+session.user.uid} />;
-    else if (activeMenu && section === 'mnt_setup') content = <MntSetup />;
+    else if (activeMenu && section === 'mnt_setup') content = id==='work_groups'?<MntWorkGroups/>:id==='workflows'?<MntWorkflowSettings/>:id==='pm'?<MntPmSetup/>:id==='governance'?<MntPmSetup governance/>:<MntSetup section={id}/>;
     else if (activeMenu && section === 'mnt') content = <MntHome />;
     else if (activeMenu && section === 'mnt_work_groups') content = <MntWorkGroups />;
     else if (activeMenu && section === 'mnt_workflows') content = <MntWorkflowSettings />;

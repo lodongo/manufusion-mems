@@ -1,3 +1,5 @@
+import {readSiteCatalogueActivity,saveSiteCatalogueActivity} from './siteCatalogueActivity';
+import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
 import { HttpError, getDoc, isObj, listDocs, nowIso, str, writeDoc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { seedModuleMetadata } from './moduleDefaults';
@@ -54,15 +56,24 @@ const unique = (v: unknown) => (Array.isArray(v) ? Array.from(new Set(v.map(str)
 export const assemblyActivityRoutes = {
     'POST /api/org/assembly/activities/read': [
         orgRoute('org.assembly.activities.read', null, async (ctx) => {
-            const { id } = await assemblyNode(ctx);
+            const { id,node } = await assemblyNode(ctx);
             await requireAt(ctx, PERMS.activitiesView, id, 'read', 'You do not have permission to view the maintenance activities of this assembly.');
+            const reference=isObj(node.data.catalogueAssembly)?node.data.catalogueAssembly:null;
+            if(str(ctx.body.candidateActivityCode)){
+                if(ctx.body.siteEdit===true)return readSiteCatalogueActivity(ctx,id,ctx.body.localActivity===true?null:reference,str(ctx.body.candidateActivityCode));
+                if(!reference)throw new HttpError(404,'No inherited assembly catalogue.');
+                return readCandidateActivityDetail(reference,str(ctx.body.candidateActivityCode));
+            }
+            let candidates:Awaited<ReturnType<typeof readCandidateActivityIndex>>=[],candidateError='';
+            try{if(reference)candidates=await readCandidateActivityIndex([{assemblyId:id,assemblyName:str(node.data.name),reference}]);}
+            catch(e){candidateError=e instanceof Error?e.message:'Could not load inherited activities.';}
             await seedModuleMetadata('MNT');
             const [docs, skills, saved, roleDocs] = await Promise.all([Promise.all(KEYS.map(list)), skillItems(), getDoc(path(ctx.orgId, id)), listDocs(`organizations/${ctx.orgId}/positions`)]);
             const roles = roleDocs
                 .filter((p) => ROLE_LEVELS.includes(str(p.data.operatingLevel)))
                 .map((p) => ({ code: p.id, title: str(p.data.title), operatingLevel: str(p.data.operatingLevel), coreSkills: Array.isArray(p.data.coreSkills) ? p.data.coreSkills.map(str) : [] }));
             return {
-                roles,
+                roles,candidates,candidateError,
                 items: Array.isArray(saved?.data.items) ? saved.data.items : [],
                 metadata: Object.fromEntries(KEYS.map((k, i) => [k, docs[i]])),
                 skills,
@@ -73,6 +84,12 @@ export const assemblyActivityRoutes = {
     'POST /api/org/assembly/activities/save': [
         orgRoute('org.assembly.activities.save', null, async (ctx) => {
             const { id: assemblyId, node } = await assemblyNode(ctx);
+            if(ctx.body.siteEdit===true){
+                await requireAt(ctx,PERMS.activitiesView,assemblyId,'read','Maintenance access at this assembly is required.');
+                if(ctx.body.localActivity===true)return saveSiteCatalogueActivity(ctx,assemblyId,null,str(ctx.body.candidateActivityCode));
+                if(!isObj(node.data.catalogueAssembly))throw new HttpError(404,'Assembly catalogue unavailable.');
+                return saveSiteCatalogueActivity(ctx,assemblyId,node.data.catalogueAssembly,str(ctx.body.candidateActivityCode));
+            }
             await requireAt(ctx, PERMS.activitiesEdit, assemblyId, 'write', 'You do not have permission to change the maintenance activities of this assembly.');
             const raw = ctx.body.items;
             if (!Array.isArray(raw) || raw.length > 300) throw new HttpError(400, 'Invalid activities');

@@ -1,3 +1,6 @@
+import {registeredAssemblyEnergyDefaults} from './assetCatalogueV3';
+import {assetEnergyDefaults} from './assetPmMasterDefaults';
+import {equipmentPreShiftScope} from './equipmentPreShiftScope';
 import {readWorkSkillMaster} from './hrSkillSources';
 import {resolveGenericTaskScope,genericTaskForSite,catalogueSiteForEquipment} from './maintenanceTaskCatalogue';
 import {commitChecked} from './core';
@@ -139,49 +142,71 @@ async function scoreHazardRows(ctx:OrgContext,raw:unknown,matrix:RiskMatrix,prio
 const devicePath=(ctx:OrgContext,id:string)=>root(ctx)+'/equipment_safety_devices/'+id;
 const devicePhotoPrefix=(ctx:OrgContext,id:string)=>root(ctx)+'/saf/equipment_devices/'+id+'/';
 const devicePhotoValid=(ctx:OrgContext,id:string,token:string)=>token.startsWith(devicePhotoPrefix(ctx,id))&&/^[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(token.slice(devicePhotoPrefix(ctx,id).length));
+// A routine PM activity may inherit a documented equipment Full LOTO program directly.
+ // This is not a task assessment or permission to perform physical work.
+export async function equipmentPmLotoSnapshot(ctx:OrgContext,equipmentId:string,verdict:ReturnType<typeof taskClassificationVerdict>):Promise<Awaited<ReturnType<typeof equipmentTaskSafetySnapshot>>>{
+ if(!idRe.test(equipmentId)||!verdict.complete||verdict.exception||!['AC01','AC03'].includes(verdict.code))throw new HttpError(409,'A complete routine activity-master decision is required for direct LOTO adoption.');
+ const [program,baseline,classes,permits,matrixDoc,hazards,controls,node]=await Promise.all([equipmentControlPrograms(ctx,equipmentId),taskClassBaseline(ctx,equipmentId,'AC03'),effectiveSafetyItems(ctx.orgId,'activityClasses'),effectiveSafetyItems(ctx.orgId,'permitTypes'),getDoc(root(ctx)+'/saf/risk_matrix'),effectiveSafetyItems(ctx.orgId,'hazards'),effectiveSafetyItems(ctx.orgId,'controlMeasures'),getDoc(root(ctx)+'/structure/'+equipmentId)]);
+ if(!node||str(node.data.level)!=='work_center')throw new HttpError(409,'Equipment not found in Safety.');
+ if(!program.lotoReady)throw new HttpError(409,'Equipment LOTO Program: '+program.lotoGaps.join('; '));
+ if(!classes.some(x=>x.code==='AC03')||baseline.status==='intolerable')throw new HttpError(409,'Full LOTO class is unavailable or its residual risk is intolerable.');
+ const permitCodes=[...new Set(['SAF_08_01_003',...baseline.permitCodes])];
+ if(permitCodes.some(c=>!permits.some(p=>p.code===c)))throw new HttpError(409,'Required Full LOTO permit is not adopted in Safety.');
+ const matrix=matrixDoc?.data.configuration as unknown as RiskMatrix,rawRows=baseline.rows;
+ if(rawRows.some(r=>!matrix||!isObj(r.before)||!isObj(r.after)||Number(r.before.matrixVersion)!==matrix.version||Number(r.after.matrixVersion)!==matrix.version))throw new HttpError(409,'Full LOTO class risk matrix changed. Re-verify the class baseline in Safety.');
+ const inheritedRisks=rawRows.map(r=>({hazard:stringList(r.hazardCodes).concat(str(r.hazard)).filter((x,i,a)=>x&&a.indexOf(x)===i).map(c=>str(hazards.find(h=>h.code===c)?.label)||c).join('; '),impact:stringList(r.impactLabels).join('; ')||str(r.impact),controls:stringList(r.controls).map(c=>str(controls.find(x=>x.code===c)?.label)||c).join('; '),before:'',after:'',permit:'',beforeRatings:(r.before as Obj).ratings,afterRatings:(r.after as Obj).ratings}));
+ const energyPlan=fullLotoPlan(program.energy).map((p,i)=>({...p,tag:program.energy[i].tag,label:program.energy[i].label}));
+ return {taskId:'',version:program.versions.energyVersion,equipmentId,displayCode:'Equipment Full LOTO Program',classCodes:['AC03'],classificationVerdict:verdict,permitCodes,controlPrograms:{versions:program.versions,lotoMode:program.lotoMode,energy:program.energy,shortIntervention:[]},energyPlan,isolationCodes:[...new Set(program.energy.filter(e=>e.required).map(e=>e.code))],safetyDeviceIds:[],safetyDevices:[],deviceVersion:program.versions.deviceVersion,classBaseline:[baseline],rows:[],inheritedRisks,assessmentCompletedAt:'',assessmentVerifiedAt:'',verificationStatus:'equipment_program',executionAuthorized:false};
+}
 // Authoritative snapshot at work-assessment submission. Never trust client-supplied verification.
-export async function equipmentTaskSafetySnapshot(ctx:OrgContext,equipmentId:string,task:Obj){
+export async function equipmentTaskSafetySnapshot(ctx:OrgContext,equipmentId:string,task:Obj,options:{allowIncomplete?:()=>boolean}={}){
  const registryId=str(task.registryTaskId);
- if(!idRe.test(equipmentId)||!taskCodeRe.test(registryId))throw new HttpError(400,'Select an equipment task in Safety.');
- const doc=await getDoc(taskCollection(ctx,equipmentId)+'/'+registryId),d=doc?.data;
- if(!d)throw new HttpError(409,'Add the task to the equipment safety register.');
- if(Number(d.version)!==Number(task.registryVersion))throw new HttpError(409,'Equipment task revision changed. Re-select the current saved task.');
- if(!(str(d.assessmentCompletedAt)||str(d.assessmentVerifiedAt))||d.status!=='review_required')throw new HttpError(409,stringList(d.assessmentOutstanding).join('; ')||'Equipment safety data is incomplete. Open the task safety editor to see outstanding requirements.');
- if(str(d.name).trim().toLowerCase()!==str(task.title).trim().toLowerCase())throw new HttpError(409,'Align the task name and catalogue identity with the equipment definition.');
+ let relaxed=false;const relax=()=>(relaxed=relaxed||!!options.allowIncomplete?.());
+ if(!idRe.test(equipmentId))throw new HttpError(400,'Select an equipment task in Safety.');
+ const selected=taskCodeRe.test(registryId),doc=selected?await getDoc(taskCollection(ctx,equipmentId)+'/'+registryId):null;
+ // Test-mode safety bypass only (super admin): a task with no equipment safety record is accepted as an empty, bypassed snapshot.
+ const missing=!doc;
+ if(missing&&!relax())throw new HttpError(selected?409:400,selected?'Add the task to the equipment safety register.':'Select an equipment task in Safety.');
+ const d:Obj=doc?.data??{};
+ if(!missing&&Number(d.version)!==Number(task.registryVersion))throw new HttpError(409,'Equipment task revision changed. Re-select the current saved task.');
+ const incomplete=!(str(d.assessmentCompletedAt)||str(d.assessmentVerifiedAt))||d.status!=='review_required';
+ // Test-mode safety bypass only (super admin): incomplete equipment safety is recorded on the snapshot, never hidden.
+ if(incomplete&&!relax())throw new HttpError(409,stringList(d.assessmentOutstanding).join('; ')||'Equipment safety data is incomplete. Open the task safety editor to see outstanding requirements.');
+ if(!missing&&str(d.name).trim().toLowerCase()!==str(task.title).trim().toLowerCase())throw new HttpError(409,'Align the task name and catalogue identity with the equipment definition.');
  const source=isObj(d.catalogueSource)?d.catalogueSource:null,reference=isObj(task.catalogueReference)?task.catalogueReference:null;
- if((reference&&str(reference.taskCode)&&!source)||(source&&(!reference||source.code!==reference.taskCode||source.releaseId!==reference.releaseId||Number(source.version)!==Number(reference.version))))throw new HttpError(409,'Catalogue task revision changed. Align the equipment definition.');
+ if(!missing&&((reference&&str(reference.taskCode)&&!source)||(source&&(!reference||source.code!==reference.taskCode||source.releaseId!==reference.releaseId||Number(source.version)!==Number(reference.version)))))throw new HttpError(409,'Catalogue task revision changed. Align the equipment definition.');
  const classes=stringList(d.classCodes),primary=classes[0]||'';
  const decision=taskDecisionPath(isObj(d.answers)?d.answers as Record<string,string>:{}).decision;
  const classificationVerdict=taskClassificationVerdict(isObj(d.answers)?d.answers as Record<string,string>:{});
- if(!classificationVerdict.complete||!primary||decision.code!==primary)throw new HttpError(409,'Task classification requires independent Safety review.');
+ if((!classificationVerdict.complete||!primary||decision.code!==primary)&&!relax())throw new HttpError(409,'Task classification requires independent Safety review.');
  const [baselines,activeClasses,program,deviceDoc,matrixDoc,permits,hazards,controls]=await Promise.all([Promise.all(classes.map(c=>taskClassBaseline(ctx,equipmentId,c))),effectiveSafetyItems(ctx.orgId,'activityClasses'),equipmentControlPrograms(ctx,equipmentId),getDoc(devicePath(ctx,equipmentId)),getDoc(root(ctx)+'/saf/risk_matrix'),effectiveSafetyItems(ctx.orgId,'permitTypes'),effectiveSafetyItems(ctx.orgId,'hazards'),effectiveSafetyItems(ctx.orgId,'controlMeasures')]);
- if(classes.some(c=>!activeClasses.some(x=>x.code===c))||baselines.some(b=>b.status==='intolerable'||!array(d.classBaseline).some(x=>x.code===b.code&&Number(x.version)===b.version)))throw new HttpError(409,'Task class assessments changed. Re-verify the equipment task.');
+ if((classes.some(c=>!activeClasses.some(x=>x.code===c))||baselines.some(b=>b.status==='intolerable'||!array(d.classBaseline).some(x=>x.code===b.code&&Number(x.version)===b.version)))&&!relax())throw new HttpError(409,'Task class assessments changed. Re-verify the equipment task.');
  const energy=program.energy,plan=array(d.energyPlan),energyRequired=['AC03','AC05','AC06','AC22'].includes(primary);
  const savedVersions=isObj(d.controlProgramVersions)?d.controlProgramVersions:{};
- if(energyRequired&&!program.lotoReady)throw new HttpError(409,'Equipment LOTO Program: '+program.lotoGaps.join('; '));
- if(energyRequired&&Object.entries(program.versions).some(([k,v])=>savedVersions[k]!==v))throw new HttpError(409,'Equipment safety program revision changed. Refresh and save the assessment to adopt the latest program.');
- if(primary==='AC03'&&JSON.stringify(plan.map(p=>[p.pointId,p.state]))!==JSON.stringify(fullLotoPlan(energy).map(p=>[p.pointId,p.state])))throw new HttpError(409,'Adopt the current equipment Full LOTO Program.');
- if(['AC03','AC05','AC06','AC22'].includes(primary)&&(energy.length!==plan.length||energy.some(e=>!e.tag||!plan.some(p=>p.pointId===e.pointId&&p.tag===e.tag))))throw new HttpError(409,'Equipment isolation register changed. Re-verify the equipment task.');
+ if(energyRequired&&!program.lotoReady&&!relax())throw new HttpError(409,'Equipment LOTO Program: '+program.lotoGaps.join('; '));
+ if(energyRequired&&Object.entries(program.versions).some(([k,v])=>savedVersions[k]!==v)&&!relax())throw new HttpError(409,'Equipment safety program revision changed. Refresh and save the assessment to adopt the latest program.');
+ if(primary==='AC03'&&JSON.stringify(plan.map(p=>[p.pointId,p.state]))!==JSON.stringify(fullLotoPlan(energy).map(p=>[p.pointId,p.state]))&&!relax())throw new HttpError(409,'Adopt the current equipment Full LOTO Program.');
+ if(['AC03','AC05','AC06','AC22'].includes(primary)&&(energy.length!==plan.length||energy.some(e=>!e.tag||!plan.some(p=>p.pointId===e.pointId&&p.tag===e.tag)))&&!relax())throw new HttpError(409,'Equipment isolation register changed. Re-verify the equipment task.');
  const reviewGap=safeguardReviewGap(d.devicesReviewed===true,Number(d.deviceVersion)||0,Number(deviceDoc?.data.version)||0,stringList(d.safetyDeviceIds).length);
- if(reviewGap)throw new HttpError(409,reviewGap);
+ if(reviewGap&&!relax())throw new HttpError(409,reviewGap);
  const deviceIds=stringList(d.safetyDeviceIds),selectedDevices=array(deviceDoc?.data.items).filter(x=>deviceIds.includes(str(x.deviceId)));
- if(primary==='AC02'&&(!shortProgramReady(program,deviceIds)||Object.entries(program.versions).some(([k,v])=>savedVersions[k]!==v)))throw new HttpError(409,'Short Intervention Program incomplete or changed. Refresh assessment.');
- if(selectedDevices.length!==deviceIds.length||selectedDevices.some(x=>!str(x.tag)))throw new HttpError(409,'Selected safety devices have changed.');
+ if(primary==='AC02'&&(!shortProgramReady(program,deviceIds)||Object.entries(program.versions).some(([k,v])=>savedVersions[k]!==v))&&!relax())throw new HttpError(409,'Short Intervention Program incomplete or changed. Refresh assessment.');
+ if((selectedDevices.length!==deviceIds.length||selectedDevices.some(x=>!str(x.tag)))&&!relax())throw new HttpError(409,'Selected safety devices have changed.');
  const permitCodes=stringList(d.permitCodes);
- if(permitCodes.some(c=>!permits.some(p=>p.code===c))||classes.some(c=>!meetsClassPermitMinimum(c,permitCodes))||baselines.some(b=>b.permitCodes.some(c=>!permitCodes.includes(c))))throw new HttpError(409,'Permit requirements changed. Re-verify the equipment task.');
+ if((permitCodes.some(c=>!permits.some(p=>p.code===c))||classes.some(c=>!meetsClassPermitMinimum(c,permitCodes))||baselines.some(b=>b.permitCodes.some(c=>!permitCodes.includes(c))))&&!relax())throw new HttpError(409,'Permit requirements changed. Re-verify the equipment task.');
  const rawRows=[...baselines.flatMap(b=>b.rows),...array(d.rows)],matrix=matrixDoc?.data.configuration as unknown as RiskMatrix;
- if(primary!=='AC01'&&!rawRows.length)throw new HttpError(409,'Task risk assessment is incomplete.');
- if(rawRows.some(r=>!matrix||!isObj(r.before)||!isObj(r.after)||Number(r.before.matrixVersion)!==matrix.version||Number(r.after.matrixVersion)!==matrix.version))throw new HttpError(409,'Risk matrix changed. Re-verify applicable task and class assessments.');
+ if(primary!=='AC01'&&!rawRows.length&&!relax())throw new HttpError(409,'Task risk assessment is incomplete.');
+ if(rawRows.some(r=>!matrix||!isObj(r.before)||!isObj(r.after)||Number(r.before.matrixVersion)!==matrix.version||Number(r.after.matrixVersion)!==matrix.version)&&!relax())throw new HttpError(409,'Risk matrix changed. Re-verify applicable task and class assessments.');
  const inheritedRisks=rawRows.map(r=>({hazard:stringList(r.hazardCodes).concat(str(r.hazard)).filter((x,i,a)=>x&&a.indexOf(x)===i).map(c=>str(hazards.find(h=>h.code===c)?.label)||c).join('; '),impact:stringList(r.impactLabels).join('; ')||str(r.impact),controls:stringList(r.controls).map(c=>str(controls.find(x=>x.code===c)?.label)||c).join('; '),before:'',after:'',permit:'',beforeRatings:(r.before as Obj).ratings,afterRatings:(r.after as Obj).ratings}));
  const isolationCodes=[...new Set(energy.filter(e=>plan.some(p=>p.pointId===e.pointId&&p.state==='isolate')).map(e=>e.code))];
- return {taskId:registryId,version:Number(d.version),equipmentId,displayCode:str(d.displayCode)||str(source?.code)||registryId,classCodes:classes,classificationVerdict,permitCodes,controlPrograms:{versions:program.versions,lotoMode:program.lotoMode,energy:energyRequired?energy:[],shortIntervention:primary==='AC02'?program.shortDevices.filter(x=>deviceIds.includes(x.deviceId)):[]},energyPlan:plan,isolationCodes,safetyDeviceIds:deviceIds,safetyDevices:selectedDevices.map(x=>({deviceId:str(x.deviceId),tag:str(x.tag),label:str(x.label)})),deviceVersion:Number(d.deviceVersion),classBaseline:baselines,rows:array(d.rows),inheritedRisks,assessmentCompletedAt:str(d.assessmentCompletedAt)||str(d.assessmentVerifiedAt),assessmentVerifiedAt:str(d.assessmentVerifiedAt),verificationStatus:str(d.assessmentVerifiedAt)?'verified':'pending_verification',executionAuthorized:false};
+ return {taskId:missing?'':registryId,version:Number(d.version)||0,equipmentId,displayCode:str(d.displayCode)||str(source?.code)||(missing?'':registryId),classCodes:classes,classificationVerdict,permitCodes,controlPrograms:{versions:program.versions,lotoMode:program.lotoMode,energy:energyRequired?energy:[],shortIntervention:primary==='AC02'?program.shortDevices.filter(x=>deviceIds.includes(x.deviceId)):[]},energyPlan:plan,isolationCodes,safetyDeviceIds:deviceIds,safetyDevices:selectedDevices.map(x=>({deviceId:str(x.deviceId),tag:str(x.tag),label:str(x.label)})),deviceVersion:Number(d.deviceVersion)||0,classBaseline:baselines,rows:array(d.rows),inheritedRisks,assessmentCompletedAt:str(d.assessmentCompletedAt)||str(d.assessmentVerifiedAt),assessmentVerifiedAt:str(d.assessmentVerifiedAt),verificationStatus:str(d.assessmentVerifiedAt)?'verified':'pending_verification',executionAuthorized:false,...(relaxed?{safetyBypassed:true}:{})};
 }
 export const safEquipmentRoutes={
  'POST /api/org/saf/equipment-devices/read':[orgRoute('org.saf.equipment_devices.read','SAF.view',async ctx=>{
   const {id,node}=await equipment(ctx);const path=devicePath(ctx,id);
   const [doc,master,policy]=await Promise.all([getDoc(path),safetyDeviceCatalogue(ctx.orgId),lotoPolicy(ctx.orgId)]);
   const items=await Promise.all(array(doc?.data.items).map(async r=>{const def=master.devices.find(d=>d.code===r.code),photoToken=str(r.photoToken),eligible=def?.shortEligible===true;return {...r,safetyCategory:str(r.safetyCategory),categoryCompliant:['B','1','2','3','4'].indexOf(str(r.safetyCategory))>=['B','1','2','3','4'].indexOf(policy.minimumSafetyCategory),label:def?.label||str(r.label),category:def?.category||str(r.category),role:def?.role||'unknown',adopted:def?.adopted===true,shortEligible:eligible,url:devicePhotoValid(ctx,id,photoToken)?await signedUrl(photoToken):'',status:r.shortSelected===true?(eligible&&str(r.tag)&&photoToken&&str(r.procedure)?'documented_review_required':'incomplete_or_eligibility_withdrawn'):'registered'};}));
-  return {equipmentName:str(node.data.name),equipmentCode:str(node.data.code),version:Number(doc?.data.version)||0,policyVersion:master.version,minimumSafetyCategory:policy.minimumSafetyCategory,catalogue:master.devices.filter(d=>d.adopted),items,canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
+  return {equipmentName:str(node.data.name),equipmentCode:str(node.data.code),version:Number(doc?.data.version)||0,policyVersion:master.version,minimumSafetyCategory:policy.minimumSafetyCategory,catalogue:master.devices.filter(d=>d.adopted),items,preShiftChecks:equipmentPreShiftScope(id,Number(doc?.data.version)||0,items.map((d:Obj)=>({deviceId:str(d.deviceId),code:str(d.code),label:str(d.label),category:str(d.category),role:str(d.role),tag:str(d.tag),location:str(d.location),adopted:d.adopted===true,validationReference:str(d.validationReference)}))),canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
  })],
  'POST /api/org/saf/equipment-devices/program-photo':[orgRoute('org.saf.equipment_devices.program_photo','SAF.view',async ctx=>{
   const {id}=await equipment(ctx);await rateLimit('saf-program-photo',ctx.uid,240,3600);const deviceId=str(ctx.body.deviceId);
@@ -227,14 +252,15 @@ export const safEquipmentRoutes={
   return {ok:true,version:version+1};
  })],
  'POST /api/org/saf/equipment-tasks/catalogue':[orgRoute('org.saf.equipment_tasks.catalogue','SAF.view',async ctx=>{
-  const {id}=await equipment(ctx);const siteId=await catalogueSiteForEquipment(ctx,id);return ctx.body.taskCode?genericTaskForSite(ctx,siteId,str(ctx.body.releaseId),str(ctx.body.taskCode)):resolveGenericTaskScope(ctx,siteId);
+  const {id}=await equipment(ctx);const siteId=await catalogueSiteForEquipment(ctx,id);if(ctx.body.taskCode){const t=await genericTaskForSite(ctx,siteId,str(ctx.body.releaseId),str(ctx.body.taskCode));if(ctx.body.releaseId==='asset-pm-v1'&&t.equipmentId!==id)throw new HttpError(403,'Asset PM task is outside this equipment.');return t;}return resolveGenericTaskScope(ctx,siteId);
  })],
  'POST /api/org/saf/equipment-tasks/adopt':[orgRoute('org.saf.equipment_tasks.adopt','SAF.risk.assess',async ctx=>{
   const {id}=await equipment(ctx,true);if(!await equipmentTaskCreationAllowed(ctx,id))throw new HttpError(403,'Equipment task adoption requires Organization Design or authorized work-order assessment rights.');
   const siteId=await catalogueSiteForEquipment(ctx,id),releaseId=str(ctx.body.releaseId),codes=ctx.body.taskCodes===undefined?[str(ctx.body.taskCode)]:stringList(ctx.body.taskCodes);
   if(!codes.length||codes.length>100)throw new HttpError(400,'Choose between 1 and 100 tasks per adoption batch.');
   const scope=await resolveGenericTaskScope(ctx,siteId);
-  if(scope.releaseId!==releaseId||codes.some(code=>!scope.items.some(t=>t.code===code)))throw new HttpError(403,'All tasks must belong to the adopted organization/site catalogue.');
+  if(releaseId!=='asset-pm-v1'&&(scope.releaseId!==releaseId||codes.some(code=>!scope.items.some(t=>t.code===code))))throw new HttpError(403,'All tasks must belong to the adopted organization/site catalogue.');
+  if(releaseId==='asset-pm-v1'){for(const code of codes){const t=await genericTaskForSite(ctx,siteId,releaseId,code);if(t.equipmentId!==id)throw new HttpError(403,'Asset PM task is outside this equipment.');}}
   const col=taskCollection(ctx,id),results:{code:string;taskId:string}[]=[];
   for(const code of codes){
    const mapping=root(ctx)+'/equipment_task_register/'+id+'/catalogue_links/'+code;
@@ -405,7 +431,13 @@ export const safEquipmentRoutes={
    const status=issues.length?'incomplete':x.status==='documented'?'documented':'draft';
    return {...x,...procedure,pointId:pointIdOf(x,i),label:str(def.label)||str(x.label)||code,category:str(def.category)||'Unclassified',color:str(def.color)||energyColor(def),hazardCategory:str(def.hazardCategory),hazardCodes:Array.isArray(def.hazardCodes)?def.hazardCodes:[],relatedHazards:Array.isArray(def.relatedHazards)?def.relatedHazards:[],values,tests:reports,status,issues,utilityAttrs:context.attrs(code).map(a=>({key:str(a.key),label:str(a.label),unit:str(a.unit)})),unadoptedInspections:candidateInspectionCodes(code).filter(c=>!context.adoptedTests.has(c)),url:tokenValid(ctx,id,str(x.photoToken))?await signedUrl(str(x.photoToken)):''};
   }));
-  return {equipmentName:str(node.data.name),lotoPolicy:await lotoPolicy(ctx.orgId).then(({doc,...p})=>p),catalogue:context.catalogue,profiles:Object.fromEntries(context.rows.map(x=>[str(x.code),context.profile(str(x.code))])),items,utilityVersion:context.utilityVersion,version:Number(doc?.data.version)||0,canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
+  const structure=await listDocs(root(ctx)+'/structure');const descendants=new Set([id]);for(let depth=0;depth<12;depth++){let changed=false;for(const n of structure)if(descendants.has(str(n.data.parentId))&&!descendants.has(n.id)){descendants.add(n.id);changed=true;}if(!changed)break;}
+  const linkedAssemblies=structure.filter(n=>descendants.has(n.id)&&n.data.status!=='inactive'&&isObj(n.data.catalogueAssembly));
+  const energyDefaults=[...new Set([...assetEnergyDefaults(node.data).energySourceCodes,...await registeredAssemblyEnergyDefaults(linkedAssemblies.map(n=>n.data.catalogueAssembly as Obj))])];
+  const suggestedSources=context.catalogue.filter(x=>!x.linkedUtility&&energyDefaults.includes(x.code)).map(x=>({code:x.code,label:x.label}));
+  const externalMaster=await safetyCatalogue(ctx.orgId,'externalEnergySources'),externalActive=new Set(externalMaster.active.map(x=>str(x.code)));
+  const suggestedUtilities=externalMaster.items.filter(x=>energyDefaults.includes(str(x.code))).map(x=>({code:str(x.code),label:str(x.label),connected:context.utilityByCode.has(str(x.code)),adopted:externalActive.has(str(x.code))}));
+  return {suggestedSources,suggestedUtilities,unadoptedAssetEnergyCodes:energyDefaults.filter(code=>code.startsWith('UTL-')?!externalActive.has(code):!context.catalogue.some(x=>x.code===code)),equipmentName:str(node.data.name),lotoPolicy:await lotoPolicy(ctx.orgId).then(({doc,...p})=>p),catalogue:context.catalogue,profiles:Object.fromEntries(context.rows.map(x=>[str(x.code),context.profile(str(x.code))])),items,utilityVersion:context.utilityVersion,version:Number(doc?.data.version)||0,canEdit:await allowedAt(ctx,PERMS.riskAssess,id,'write')};
  })],
  'POST /api/org/saf/equipment-energy/photo':[orgRoute('org.saf.equipment_energy.photo','SAF.risk.assess',async ctx=>{
   const {id}=await equipment(ctx,true);await rateLimit('saf-energy-photo',ctx.uid,60,3600);

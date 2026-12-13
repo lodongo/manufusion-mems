@@ -548,7 +548,7 @@ export function serviceProblems(s: Any): string[] {
 }
 
 /** Full service requirement form used in the assessment Services step. */
-export function ServiceEditor({ code, value, hierarchy, urls, onChange, onUrls,skills=[] }: {skills?:{code:string;label:string;category:string;subcategory:string}[]; code: string; value: Any; hierarchy?: ServiceHierarchy; urls: Record<string, string>; onChange: (next: Any) => void; onUrls: (u: Record<string, string>) => void }) {
+export function ServiceEditor({ code, value, hierarchy, urls, onChange, onUrls,skills=[],lockedDurationHours }: {lockedDurationHours?:number;skills?:{code:string;label:string;category:string;subcategory:string}[]; code: string; value: Any; hierarchy?: ServiceHierarchy; urls: Record<string, string>; onChange: (next: Any) => void; onUrls: (u: Record<string, string>) => void }) {
     const set = (patch: Any) => onChange({ ...value, ...patch });
     const [section,setSection]=useState(0);
     const sections=['Service details','Scope','Skills and resources','Certifications','Outsourcing justification','Acceptance and attachments'];
@@ -589,7 +589,7 @@ export function ServiceEditor({ code, value, hierarchy, urls, onChange, onUrls,s
             {!!value.qualifications&&!value.skillRequirements?.length&&<p className='text-xs text-soft'>Previous competency text: {value.qualifications}. Select matching catalogue skills above.</p>}
             <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
                 {num('personnel', 'People')}
-                {num('durationHours', 'Hours', 0.25)}
+                {lockedDurationHours===undefined?num('durationHours', 'Hours', 0.25):<div className='rounded-lg bg-page p-2 text-sm'>Activity duration (locked): {Math.round(lockedDurationHours*60*100)/100} min</div>}
                 {num('quantity', 'Quantity')}
             </div>
             <section className='space-y-2 rounded-xl border border-line p-3'><p className='font-semibold text-sm'>External specialist support</p><label className='flex items-center gap-2 text-sm'><input type='checkbox' checked={!!value.specialistRequired} onChange={e=>set({specialistRequired:e.target.checked})}/> Specialist personnel required for this service</label><p className='text-xs text-soft'>Use the service people and duration fields for the specialist load.</p></section>

@@ -13,6 +13,7 @@ import { maintenanceSourcingRoutes } from '../../backend/maintenanceSourcing.ts'
 import { storesIssueVoucherRoutes } from '../../backend/storesIssueVouchers.ts';
 import { maintenancePlanningRoutes } from '../../backend/maintenancePlanning.ts';
 import { decideRequest } from '../../backend/finRoutes.ts';
+import { taskSteps } from '../../src/shared/taskSteps.ts';
 
 const org = 'maintenance_fixture',
     r = 'organizations/' + org;
@@ -454,7 +455,8 @@ for (const t of tasks) await op('planner', 'reserve', { code: wo, taskId: t.id, 
 await op('planner', 'reserve', { code: wo, taskId: 'bearings', resourceId: 'bearing' });
 assert.equal((await physicalOf(org, 'WAREHOUSE', 'BEARING')).available, 8, 'Repeated reservation must not double allocate');
 assert.equal((await physicalOf(org, 'WAREHOUSE', 'SENSOR')).available, 0);
-const req = await op('planner', 'procure', { code: wo, taskId: 'sensors', resourceId: 'sensor', dateRequired: date, glCode: '610000' });
+await assert.rejects(() => op('planner', 'procure', { code: wo, taskId: 'sensors', resourceId: 'sensor', dateRequired: date, glCode: '610000' }), /Verify the cost center and GL account/);
+const req = await op('planner', 'procure', { code: wo, taskId: 'sensors', resourceId: 'sensor', dateRequired: date, glCode: '610000', postingVerified: true });
 assert.equal(snapshot(r + '/procurement_requirements/' + req.requirementId).data.status, 'pending_approval');
 assert.equal(snapshot(r + '/procurement_requirements/' + req.requirementId).data.lines[0].quantity, 2);
 // The existing procurement process supplies the shortage; posted receipt is read from the same stock journal.
@@ -469,12 +471,12 @@ seed(r + '/material_journal/RECEIPT_SENSOR', {
 });
 await op('planner', 'reserve', { code: wo, taskId: 'sensors', resourceId: 'sensor' });
 await assert.rejects(
-    () => op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'rewind', dateRequired: date, glCode: '610000' }),
+    () => op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'rewind', dateRequired: date, glCode: '610000', postingVerified: true }),
     /supplier category/,
     'A service requirement needs confirmed supplier sourcing',
 );
 await op('planner', 'service_sourcing', { code: wo, taskId: 'gearbox', resourceId: 'rewind', supplierCategory: 'VCL-007', preferredVendorId: 'VND000001' });
-const svc = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'rewind', dateRequired: date, glCode: '610000' });
+const svc = await op('planner', 'procure', { code: wo, taskId: 'gearbox', resourceId: 'rewind', dateRequired: date, glCode: '610000', postingVerified: true });
 seed(r + '/procurement_orders/PO00000001-V1', {
     number: 'PO00000001-V1',
     status: 'open',
@@ -518,6 +520,16 @@ await assert.rejects(
 );
 await route(maintenancePlanningRoutes, '/api/org/mnt/cost/decide', 'manager', { id: costReq.requestId, decision: 'approve', acknowledge: true, reason: 'Within the plan.' });
 assert.equal(snapshot(r + '/work_orders/' + wo).data.costApproval.status, 'approved');
+// Posting (cost center split and GL accounts) is verified before readiness can be confirmed.
+await assert.rejects(() => op('planner', 'confirm_readiness', { code: wo }), /Posting verified/);
+const postingView = (await op('planner', 'read', { code: wo })).postingPlanView;
+assert.ok(postingView && postingView.costCenter.id, 'The planning read model carries the posting plan');
+const sparesGl = postingView.spares.map((x) => ({ key: x.key, glCode: x.glCode }));
+await assert.rejects(() => op('planner', 'verify_posting', { code: wo, split: [{ ccId: postingView.costCenter.id, pct: '100' }], spares: sparesGl }), /verified/);
+await assert.rejects(() => op('planner', 'verify_posting', { code: wo, verified: true, split: [{ ccId: postingView.costCenter.id, pct: '99.999999' }], spares: sparesGl }), /5 decimal|100%/);
+await assert.rejects(() => op('planner', 'verify_posting', { code: wo, verified: true, split: [{ ccId: postingView.costCenter.id, pct: '60' }], spares: sparesGl }), /100%/);
+await op('planner', 'verify_posting', { code: wo, verified: true, split: [{ ccId: postingView.costCenter.id, pct: '100' }], spares: sparesGl });
+assert.ok(snapshot(r + '/work_orders/' + wo).data.postingPlan.verifiedAt);
 await op('planner', 'confirm_readiness', { code: wo });
 assert.equal(snapshot(r + '/work_orders/' + wo).data.status, 'released');
 await assert.rejects(() => op('planner', 'save_window', { equipmentId: 'OTHER_LINE', date, startTime: '08:00', durationHours: 8, workOrderIds: [wo] }), /other equipment/);
@@ -532,6 +544,32 @@ await assert.rejects(() => op('engineer', 'approve_engineering', { windowId, not
 await assert.rejects(() => op('planner', 'save_window', { ...windowBody, windowId, durationHours: 9 }), /reason/);
 await op('planner', 'save_window', { ...windowBody, windowId, reason: 'Extend the window by one hour after production review.', durationHours: 9 });
 assert.equal(snapshot(r + '/maintenance_windows/' + windowId).data.end, date + 'T17:00:00.000Z');
+// Window workspace: read-only insight, governed Gantt settings and governed rescheduling.
+{
+    const insight = await op('planner', 'window_insight', { kind: 'execution', windowId });
+    assert.equal(insight.days.length, 7);
+    assert.deepEqual(insight.orders.map((o) => o.code), [wo]);
+    assert.ok(insight.activities.length >= 1 && insight.activities.every((a) => typeof a.start === 'number' && a.windowId === windowId));
+    assert.equal(insight.canReschedule, true);
+    assert.equal(insight.settings.sequence, 'order');
+    await assert.rejects(() => op('planner', 'window_gantt_settings', { kind: 'execution', windowId, settingsVersion: 4, settings: {} }), /reload the window/);
+    const saved = await op('planner', 'window_gantt_settings', { kind: 'execution', windowId, settingsVersion: 0, settings: { personOverlap: 'serialize', lagMinutes: 15, criticalPeople: ['someone_else'] } });
+    assert.equal(saved.settings.personOverlap, 'serialize');
+    assert.deepEqual(saved.settings.criticalPeople, [], 'only people of the window can be registered as critical');
+    assert.equal(snapshot(r + '/maintenance_windows/' + windowId).data.ganttSettingsVersion, 1);
+    const first = [...insight.activities].sort((a, b) => a.start - b.start)[0];
+    const later = new Date(first.start + 30 * 60000).toISOString();
+    await assert.rejects(() => op('planner', 'window_reschedule', { windowId, reason: 'short', moves: [{ woCode: first.woCode, taskId: first.taskId, start: later }] }), /reason/);
+    await assert.rejects(() => op('planner', 'window_reschedule', { windowId, reason: 'Production asked for a later start.', moves: [{ woCode: first.woCode, taskId: first.taskId, start: new Date(first.start + 7 * 60000).toISOString() }] }), /quarter hour/);
+    await assert.rejects(() => op('planner', 'window_reschedule', { windowId, reason: 'Production asked for a later start.', moves: [{ woCode: first.woCode, taskId: 'not_here', start: later }] }), /only activities of this window/);
+    const revision = snapshot(r + '/maintenance_windows/' + windowId).data.revision;
+    await op('planner', 'window_reschedule', { windowId, reason: 'Production asked for a later start.', moves: [{ woCode: first.woCode, taskId: first.taskId, start: later }] });
+    const moved = snapshot(r + '/maintenance_windows/' + windowId).data;
+    assert.ok(moved.revision > revision);
+    const slot = moved.schedule.tasks.find((t) => t.woCode === first.woCode && t.taskId === first.taskId);
+    assert.equal(Date.parse(moved.start) + slot.start * 3600000, Date.parse(later), 'the moved activity starts at the planner time');
+    assert.ok(Date.parse(moved.end) - Date.parse(moved.start) >= moved.schedule.duration * 3600000 - 1, 'the window covers the levelled plan');
+}
 await assert.rejects(() => op('tech', 'start_task', { code: wo, taskId: 'bearings' }), /prerequisites/);
 for (const step of snapshot(r + '/maintenance_windows/' + windowId).data.safetySteps)
     await op('safety', 'safety_prerequisite', {
@@ -568,10 +606,25 @@ for (const [index, t] of tasks.entries()) {
             () => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], lines: [{ reservationId: line.reservationId, qty: line.qty + 1 }], confirm: true }),
             /request between/,
         );
-        const made = await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', {
-            code: wo, requiredDate: date, receivedBy: people.tech[0], note: 'Bearing task spares', confirm: true,
-            lines: [{ reservationId: line.reservationId, qty: line.qty }],
-        });
+        // The planner confirms the posting: work order cost center, expense GL account per line and amount.
+        const preview = await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/posting-preview', 'planner', { code: wo, lines: [{ reservationId: line.reservationId, qty: line.qty }] });
+        assert.equal(preview.costCenter.id, snapshot(r + '/work_orders/' + wo).data.costCenterId, 'the posting goes to the work order cost center');
+        assert.equal(preview.lines.length, 1);
+        const posting = { costCenterId: preview.costCenter.id, total: preview.total, lines: preview.lines.map((l) => ({ key: l.key, expenseGlCode: l.expenseGlCode })) };
+        await assert.rejects(() => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], confirm: true, lines: [{ reservationId: line.reservationId, qty: line.qty }] }), /Confirm the cost center, GL account and amount/);
+        await assert.rejects(() => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], confirm: true, posting: { ...posting, costCenterId: 'OTHER_CC' }, lines: [{ reservationId: line.reservationId, qty: line.qty }] }), /The cost center is now/);
+        await assert.rejects(() => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], confirm: true, posting: { ...posting, total: posting.total + 5 }, lines: [{ reservationId: line.reservationId, qty: line.qty }] }), /The amount is now/);
+        // The cost center (never the GL account) can be split by percentage, to 5 decimals, summing to exactly 100%.
+        const other = preview.costCenters.find((c) => c.id !== preview.costCenter.id);
+        assert.ok(other, 'another open cost center of the same legal entity is offered for a split');
+        const raise = (split) => route(storesIssueVoucherRoutes, '/api/org/mnt/siv/create', 'planner', { code: wo, requiredDate: date, receivedBy: people.tech[0], note: 'Bearing task spares', confirm: true, posting, split, lines: [{ reservationId: line.reservationId, qty: line.qty }] });
+        await assert.rejects(() => raise([{ ccId: preview.costCenter.id, pct: '60.12345' }, { ccId: other.id, pct: '39.87654' }]), /100%/);
+        await assert.rejects(() => raise([{ ccId: preview.costCenter.id, pct: '60.123456' }, { ccId: other.id, pct: '39.876544' }]), /5 decimal/);
+        await assert.rejects(() => raise([{ ccId: preview.costCenter.id, pct: '60' }, { ccId: 'NOT_A_CC', pct: '40' }]), /cost center/i);
+        const made = await raise([{ ccId: preview.costCenter.id, pct: '60.12345' }, { ccId: other.id, pct: '39.87655' }]);
+        const raised = snapshot(r + '/stores_issue_vouchers/' + made.ids[0]).data;
+        assert.deepEqual(raised.posting.split.map((x) => [x.ccId, x.pct]), [[preview.costCenter.id, 60.12345], [other.id, 39.87655]]);
+        assert.equal(raised.posting.costCenterId, posting.costCenterId);assert.equal(raised.posting.confirmedBy, people.planner[0]);assert.equal(raised.posting.total, preview.total);
         assert.equal(made.ids.length, 1);
         assert.match(made.ids[0], /^SIV\d{8}$/);
         const offered = await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/for-wo', 'planner', { code: wo });
@@ -601,6 +654,7 @@ for (const [index, t] of tasks.entries()) {
         issue = { id: issued.goodsIssues[0] };
         const gi = snapshot(r + '/goods_issues/' + issue.id);
         assert.equal(gi.data.ref, voucher.id + '-1');
+        assert.equal(gi.data.ccSplit?.length, 2, 'the goods issue records the confirmed cost center split');
         assert.equal(gi.data.receivedBy, people.tech[0]);
     } else {
         issue = await route(finOpsRoutes, '/api/org/inv/issue/post', 'stores', {
@@ -635,6 +689,28 @@ for (const [index, t] of tasks.entries()) {
                   acknowledge: true,
               })
             : null;
+    // Each step is ticked complete personally by the execution team with the time it took, before completion.
+    {
+        const order = snapshot(r + '/work_orders/' + wo).data, task = (order.assessmentTasks || []).find((x) => x.id === t.id) || t, steps = taskSteps(task);
+        assert.equal(order.taskExecution[t.id].stepChecksRequired, steps.length > 0, 'Step checks are required for digital execution with steps');
+        if (steps.length) {
+            await assert.rejects(() => op('tech', 'complete_task', { code: wo, taskId: t.id, feedback: { workPerformed: 'Done.' } }), /Every step must be checked complete/);
+            await assert.rejects(() => op('tech', 'task_step_check', { code: wo, taskId: t.id, step: steps.length, minutes: 1 }), /Select a step/);
+            await assert.rejects(() => op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, minutes: 0 }), /whole minutes/);
+            await assert.rejects(() => op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, minutes: 600 }), /cannot exceed the time since the task started/);
+            await assert.rejects(() => op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, stepTitle: 'Something else', minutes: 1 }), /steps have changed/);
+            await assert.rejects(() => op('manager', 'task_step_check', { code: wo, taskId: t.id, step: 0, minutes: 1 }), /execution team|MNT\.TASK\.FEEDBACK|execute/i);
+            for (const [i, title] of steps.entries()) await op('tech', 'task_step_check', { code: wo, taskId: t.id, step: i, stepTitle: title, minutes: 1 });
+            assert.equal((await op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, minutes: 1 })).reused, true, 'A repeated tick is idempotent');
+            await op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, done: false });
+            assert.equal(snapshot(r + '/work_orders/' + wo).data.taskExecution[t.id].stepChecks['0'], undefined, 'Unticked by the person who ticked it');
+            await op('tech', 'task_step_check', { code: wo, taskId: t.id, step: 0, stepTitle: steps[0], minutes: 1 });
+            const checks = snapshot(r + '/work_orders/' + wo).data.taskExecution[t.id].stepChecks;
+            assert.deepEqual(Object.keys(checks).sort(), steps.map((_, i) => String(i)).sort());
+            assert.ok(Object.values(checks).every((c) => c.by === people.tech[0] && c.minutes === 1 && c.done === true), 'Each tick names the person and the time taken');
+            assert.ok((snapshot(r + '/work_orders/' + wo).data.history || []).some((h) => /task\.step_unchecked/.test(JSON.stringify(h))), 'Ticks and unticks are audited');
+        }
+    }
     const feedback = {
         workPerformed: 'Completed assessed maintenance work.',
         findings: 'Components inspected and defects corrected.',
@@ -722,6 +798,38 @@ await assert.rejects(()=>op('safety','safety_signoff',{code:wo,declaration:'none
 seed(servicePoPath,{...snapshot(servicePoPath).data,receipts:[{status:'accepted'}]});
 const closureTimes={actualStartAt:new Date(Date.now()-3600000).toISOString(),actualEndAt:new Date(Date.now()-1000).toISOString(),machineStopAt:new Date(Date.now()-3600000).toISOString(),machineStartAt:new Date(Date.now()-1000).toISOString()};
 await op('manager','record_closure_feedback',{code:wo,feedback:{reason:'Completed assessed maintenance scope.',...closureTimes}});
+// Gantt drill-down: role-authorized closure verification (never by a performer) and a break-in job booked from the window.
+{
+    const order = () => snapshot(r + '/work_orders/' + wo).data, tid = order().assessmentTasks[0].id;
+    const workflowPath = r + '/maintenance_workflow_settings/default', workflowBefore = snapshot(workflowPath).data;
+    await assert.rejects(() => op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true }), /Configure MNT\.WO\.CLOSE_APPROVAL/, 'Verification needs the configured technical closure approver role');
+    seed(workflowPath, { ...workflowBefore, approverRoles: { ...workflowBefore.approverRoles, 'MNT.WO.CLOSE_APPROVAL': 'TM' } });
+    await assert.rejects(() => op('tech', 'task_closure_verify', { code: wo, taskId: tid, verified: true }), (e) => e.status === 403 || /role|authori[sz]|position/i.test(e.message), 'Only the technical closure approver role verifies closure');
+    // Independence: an approver who performed the task cannot verify it.
+    const plain = order();
+    seed(r + '/work_orders/' + wo, { ...plain, taskExecution: { ...plain.taskExecution, [tid]: { ...plain.taskExecution[tid], performers: [...plain.taskExecution[tid].performers, people.manager[0]] } } });
+    await assert.rejects(() => op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true }), /performed this task/);
+    seed(r + '/work_orders/' + wo, plain);
+    assert.ok((order().taskExecution[tid].performers || []).includes(people.tech[0]), 'The technician performed the first task');
+    await op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true, note: 'Checked on site.' });
+    assert.equal(order().taskVerification[tid].by, people.manager[0]);
+    assert.equal((await op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true })).reused, true, 'A repeated tick is idempotent');
+    await assert.rejects(() => op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: false }), /10 characters/);
+    await op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: false, note: 'Guard bolts found loose on re-check.' });
+    assert.equal(order().taskVerification[tid], undefined, 'Withdrawn verification is removed (history keeps the audit)');
+    await op('manager', 'task_closure_verify', { code: wo, taskId: tid, verified: true, note: 'Bolts re-torqued and re-checked.' });
+    assert.ok((order().history || []).some((h) => /task\.closure_verification_withdrawn/.test(JSON.stringify(h))), 'Withdrawal is audited');
+    const breakIn = { title: 'Re-seat loose guard bolts', workDone: 'Re-seated and torqued the loose guard bolts found during the window.', failureModeCode: first(l.failureModes), causeCode: first(l.rootCauses), solutionCodes: [first(l.solutions)], labour: [{ uid: people.tech[0], minutes: 20 }], spares: [] };
+    await assert.rejects(() => op('tech', 'book_break_in', { code: wo, taskId: tid, bookingKey: 'x', breakIn }), /Booking reference/);
+    await assert.rejects(() => op('manager', 'book_break_in', { code: wo, taskId: tid, bookingKey: 'window-key-0001', breakIn }), /own time|MNT\.TASK\.FEEDBACK|execute/i);
+    const booked = await op('tech', 'book_break_in', { code: wo, taskId: tid, bookingKey: 'window-key-0001', breakIn });
+    assert.match(booked.code, new RegExp('^' + wo + '_\\d+$'), 'The Gantt break-in is an executed sub-order');
+    assert.equal((await op('tech', 'book_break_in', { code: wo, taskId: tid, bookingKey: 'window-key-0001', breakIn })).code, booked.code, 'A retried booking never books twice');
+    const child = snapshot(r + '/work_orders/' + booked.code).data;
+    assert.equal(child.origin, 'executed_break_in'); assert.equal(child.bookingKey, 'window:window-key-0001'); assert.equal(child.parentWoCode, wo);
+    assert.equal(child.executionMode, 'executed_break_in');
+    seed(workflowPath, workflowBefore);
+}
 const beforeNoIncident = snapshot(r + '/work_orders/' + wo);
 await op('safety', 'safety_signoff', {
     code: wo,
@@ -767,6 +875,22 @@ await op('safety2', 'safety_signoff', {
 });
 assert.equal(snapshot(r + '/work_orders/' + wo).data.status, 'closed');
 assert.equal(snapshot(r + '/work_orders/' + wo).data.safetySignoff.by, people.safety2[0]);
+// Financial settlement at closure: internal labour is journalled to the work order cost center (or the reason recorded).
+{
+    const closed = snapshot(r + '/work_orders/' + wo).data, settlement = closed.financialSettlement;
+    assert.ok(settlement && ['posted', 'not_posted', 'nothing'].includes(settlement.status), 'Closure records the financial settlement');
+    if (settlement.status === 'not_posted') assert.ok(settlement.labour.reason.length > 0, 'An unposted settlement names the reason for Finance');
+    if (settlement.status === 'posted') assert.match(settlement.labour.journalId, /\S/);
+    assert.equal(typeof settlement.materials.amount, 'number');
+    const view = await op('planner', 'read', { code: wo });
+    const path = view.maintenancePath;
+    assert.ok(path && path.stages.length === 12, 'The work order shows the 12-stage maintenance path');
+    assert.deepEqual(path.stages.map((x) => x.key), ['request', 'conversion', 'assessment', 'cost', 'planning', 'scheduling', 'spares', 'execution', 'reconciliation', 'safety', 'technical', 'settlement']);
+    for (const k of ['assessment', 'planning', 'scheduling', 'execution', 'reconciliation', 'safety']) assert.equal(path.stages.find((x) => x.key === k).state, 'done', k + ' is done on a closed order');
+    assert.ok(['done', 'warning'].includes(path.stages.find((x) => x.key === 'settlement').state));
+    assert.ok(path.alignment && path.alignment.procurement && path.alignment.people && Array.isArray(path.alignment.people.onLeave), 'Alignment with procurement, safety, asset and people');
+    assert.equal((await maintenanceOperations(context('planner', { action: 'read', code: wo }))).wo.code, wo);
+}
 assert.ok(snapshot(r + '/work_orders/' + wo).data.history.length > 15);
 // Direct creation is forbidden; every additional work order must be converted
 // from a reviewed Work Request. Exercise that API boundary explicitly.
@@ -801,6 +925,8 @@ async function makeReady(code, approver = 'manager') {
     await op('planner', 'review_risk', { code, note: 'Assessment hazards and controls reviewed for every task.' });
     const c = await op('planner', 'submit_cost', { code, allowance: 100, reason: 'Estimated cost of the planned work.', justification: 'Needed now; the period budget is being set by finance.' });
     await route(maintenancePlanningRoutes, '/api/org/mnt/cost/decide', approver, { id: c.requestId, decision: 'approve', acknowledge: true });
+    const pv = (await op('planner', 'read', { code })).postingPlanView;
+    if (pv) await op('planner', 'verify_posting', { code, verified: true, split: [{ ccId: pv.costCenter.id, pct: '100' }], spares: pv.spares.map((x) => ({ key: x.key, glCode: x.glCode })) });
     await op('planner', 'confirm_readiness', { code });
 }
 const candidateTask = task('coupling', 'Replace coupling', 'GEARBOX', [
@@ -864,7 +990,7 @@ const descriptionQueue = await op('planner', 'candidate', {
 });
 assert.equal(snapshot(r + '/material_creation_candidates/' + descriptionQueue.candidateId).data.status, 'needs_specification');
 await assert.rejects(
-    () => op('planner', 'procure', { code: direct, taskId: 'coupling', resourceId: 'coupling_part', dateRequired: date, glCode: '610000' }),
+    () => op('planner', 'procure', { code: direct, taskId: 'coupling', resourceId: 'coupling_part', dateRequired: date, glCode: '610000', postingVerified: true }),
     /approval/,
 );
 await route(procurementRoutes, '/api/org/procurement/materials/update', 'planner', {
@@ -919,6 +1045,7 @@ const candidateReq = await op('planner', 'procure', {
     resourceId: 'coupling_part',
     dateRequired: date,
     glCode: '610000',
+    postingVerified: true,
 });
 const duplicateReq = await op('planner', 'procure', {
     code: direct,
@@ -926,6 +1053,7 @@ const duplicateReq = await op('planner', 'procure', {
     resourceId: 'coupling_part',
     dateRequired: date,
     glCode: '610000',
+    postingVerified: true,
 });
 assert.equal(candidateReq.requirementId, duplicateReq.requirementId);
 seed(r + '/material_journal/SPECIAL_RECEIPT', {
@@ -1013,7 +1141,8 @@ assert.equal(eq.description, 'Loud knocking noise from the drive end.', 'The req
 assert.ok(eq.path.includes('GEARBOX'));
 assert.ok(eq.history.some((h) => h.action === 'Details added' && /Assembly/.test(h.note)), 'Every change is logged');
 const closeBody = { code: eqWr.code, action: 'close_review', causeCode: first(l.rootCauses), failureModeCode:first(l.failureModes), closedByUid:people.tech[0], solutionCode: first(l.solutions), maintenanceTypeCode: l.maintenanceTypes[0].code, description: 'Retightened the loose gearbox mounting bolts.', confirm: eqWr.code,closedDate:new Date().toISOString().slice(0,10),durationMinutes:25,noSparesOrServices:true };
-await assert.rejects(() => route(maintenanceRoutes, '/api/org/mnt/wr/action', 'requester', closeBody), /own request/);
+const requesterOnly=context('requester',closeBody);requesterOnly.role='org_user';requesterOnly.permissions=['MNT.WR.create'];requesterOnly.directPermissions=['MNT.WR.create'];requesterOnly.grants=[];
+await assert.rejects(()=>maintenanceRoutes['POST /api/org/mnt/wr/action'][0](requesterOnly),/closure authority|cannot close|not in a closable stage/i);
 await assert.rejects(() => route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...closeBody, description: 'short' }), /at least 10/);
 await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{...closeBody,closedByUid:people.requester[0]}),/maintenance execution rights/i);
 const closureDetail=await route(maintenanceRoutes,'/api/org/mnt/wr/get','assessor',{code:eqWr.code});
@@ -1092,11 +1221,27 @@ await assert.rejects(()=>testAction('close_review',{causeCode:first(l.rootCauses
 await testAction('close_review',{causeCode:first(l.rootCauses),failureModeCode:first(l.failureModes),solutionCodes:[first(l.solutions)],closedByUid:people.tech[0],maintenanceTypeCode:l.maintenanceTypes[0].code,noSparesOrServices:true,description:'Recorded corrective work at site.',closedDate:new Date().toISOString().slice(0,10),durationMinutes:15});
 assert.equal(snapshot(r+'/work_requests/'+overrideWr.code).data.status,'closed');
 seed(r + '/maintenance_workflow_settings/default', { version: 1, approverRoles: {...roles, 'MNT.WR.REVIEW': 'ASSESS'} });
+// The authorized reviewer can raise and process the same request without an override.
+const selfWr=await maintenanceRoutes['POST /api/org/mnt/wr/create'][0](context('assessor',{...finding,title:'Authorized self-raised request',description:'Check and repair an authorized self-raised work request.'}));
+seed(r+'/work_requests/'+selfWr.code,{...snapshot(r+'/work_requests/'+selfWr.code).data,reviewProcessVersion:3}); // historical order-first fixture
+const selfBefore=await route(maintenanceRoutes,'/api/org/mnt/wr/get','assessor',{code:selfWr.code});
+assert.equal(selfBefore.can.ownRequest,true);
+assert.equal(selfBefore.can.startReview,true);
+await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:selfWr.code,action:'start_review'});
+const selfConfirmed=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:selfWr.code,action:'confirm_review',maintenanceTypeCode:l.maintenanceTypes[0].code});
+assert.ok(selfConfirmed.woCode);
+const selfProgress=await route(maintenanceRoutes,'/api/org/mnt/wr/get','assessor',{code:selfWr.code});
+assert.equal(selfProgress.progress.workOrder.code,selfConfirmed.woCode);
+assert.equal(selfProgress.progress.workOrder.expectedStart,'');
+assert.ok(selfProgress.progress.workOrder.history.length);
+const ownRead=context('assessor',{code:selfWr.code});ownRead.role='org_user';ownRead.permissions=['MNT.WR.create'];ownRead.directPermissions=['MNT.WR.create'];ownRead.grants=[];
+const ownTracking=await maintenanceRoutes['POST /api/org/mnt/wr/get'][0](ownRead);assert.equal(ownTracking.progress.workOrder.code,selfConfirmed.woCode);assert.equal(ownTracking.progress.workOrder.canOpen,false);assert.equal(ownTracking.can.toAssessment,false);
+
 const spoofed=await createNewWorkRequest({reviewerUid:people.reviewer[0],title:'Ignore requester nominated reviewer'});
 assert.equal(snapshot(r+'/work_requests/'+spoofed.code).data.reviewerUid,people.assessor[0]);
 assert.equal(snapshot(r+'/work_requests/'+spoofed.code).data.reviewerAssignedBy,'workflow');
 await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','reviewer',{code:spoofed.code,action:'start_review'}),/workflow reviewer/);
-await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','requester',{code:spoofed.code,action:'start_review'}),/own request/);
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','requester',{code:spoofed.code,action:'start_review'}),/workflow reviewer|closure authority|cannot close|not in a closable stage/i);
 const deniedSecurity=context('assessor',{code:spoofed.code,action:'start_review'});
 deniedSecurity.role='org_user'; deniedSecurity.permissions=['MNT.view']; deniedSecurity.directPermissions=['MNT.view']; deniedSecurity.grants=[];
 await assert.rejects(()=>maintenanceRoutes['POST /api/org/mnt/wr/action'][0](deniedSecurity),/workflow reviewer|security permission/);
@@ -1256,23 +1401,30 @@ assert.equal(snapshot(r+'/work_orders/'+pumpWo.woCode).data.assemblyId,'');
 assert.equal(snapshot(r+'/work_orders/'+pumpWo.woCode).data.unitId,'NO_ASM');
 // Current flow confirms directly to WO, with no standalone assessment or schedule.
 const confirmedWR=await createCurrentWorkRequest({title:'Current order-first request',description:'Perform current order-first testing.'});
-assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.reviewProcessVersion,3);
+assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.reviewProcessVersion,4);
+// New classification-first requests cannot use the historical confirmation API.
+await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'start_review'});
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review',maintenanceTypeCode:l.maintenanceTypes[0].code}),/Complete Technical Classification/);
+assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.woCode||'','');
+seed(r+'/work_requests/'+confirmedWR.code,{...snapshot(r+'/work_requests/'+confirmedWR.code).data,status:'created',reviewProcessVersion:3}); // explicit historical compatibility scenario
 await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'start_review'});
 await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review'}),/maintenance type/i);
 const {nextCycleStart}=await import('../../backend/maintenanceCycle.ts');
 const futureDate=nextCycleStart(new Date().toISOString().slice(0,10),1),plannedHeader={...header,maintenanceTypeCode:l.maintenanceTypes[0].code};
 const currentDate=new Date().toISOString().slice(0,10);
-await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode,scheduledStart:currentDate,scheduledEnd:currentDate}),/next maintenance cycle/i);
-const confirmedWO=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode,scheduledStart:futureDate,scheduledEnd:futureDate});
-assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.scheduledStart,futureDate);
-assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedStart,futureDate);
-assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedEnd,futureDate);
+const confirmedWO=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode});
+assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.scheduledStart,'');
+assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedStart,'');
+assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedEnd,'');
 assert.equal(snapshot(r+'/work_requests/'+confirmedWR.code).data.status,'confirmed');
 assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.workflowCode,'WO010');
 assert.deepEqual(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.assessmentTasks,[]);
 assert.equal((await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:confirmedWR.code,action:'confirm_review'})).woCode,confirmedWO.woCode);
-await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'assess_header',...plannedHeader,expectedStart:'2099-01-01'}),/End date cannot be before start date|next maintenance cycle/);
-await route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'assess_header',...plannedHeader});
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'assess_header',...plannedHeader,expectedStart:'2099-01-01',expectedEnd:currentDate}),/End date cannot be before start date/);
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'save_assessment_draft',tasks:[]}),/Technical Classification/i);
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'save_task_assessment',tasks:[]}),/Technical Classification/i);
+await route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:confirmedWO.woCode,action:'assess_header',...plannedHeader,expectedStart:currentDate,expectedEnd:futureDate});
+assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.expectedStart,currentDate);
 assert.equal(snapshot(r+'/work_orders/'+confirmedWO.woCode).data.assessedBy,people.assessor[0]);
 // Since 4331a9e every submitted task must reference a verified task in the equipment Safety register.
 // Seed a screened "No risk" (AC01) register task; equipmentTaskSafetySnapshot still validates it on submission.
@@ -1325,6 +1477,136 @@ assert.equal(snapshot(configPath).data.approverRoles['MNT.WO.TECHNICAL_CLOSE'],u
 assert.deepEqual(snapshot(r+'/roles/CLEAN_FIXTURE').data.permissions,['MNT.view','MNT.WO.close','FIN.view']);
 assert.ok(snapshot(r+'/maintenance_configuration_cleanup/'+cleanup.receipt).data);
 assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration/cleanup','manager',{confirm:true,reason:'Check idempotent configuration cleanup'})).changed,0);
+
+// PM task feedback follow-ups. (1) A break-in job executed on the spot is booked at once as a sub-order: spares
+// reserved and handed to stores on a voucher, issued (maker-checker), usage confirmed by the executor, reconciled by
+// stores, actual cost approved under the Chart of Authority, then safety sign-off. (2) An issue observed on a check
+// raises a work request whose confirmation creates a sub-order of the PM order.
+{
+    const { bookExecutedBreakIn, raisePmFinding } = await import('../../backend/maintenanceBreakIn.ts');
+    const { readBreakIn, readPmIssue, pmOutcomeFor } = await import('../../backend/maintenancePmFeedback.ts');
+    assert.throws(() => pmOutcomeFor('check', 'completed'), /CHECK is recorded/);
+    assert.throws(() => pmOutcomeFor('execute', 'all_well'), /EXECUTE task/);
+    const parent = snapshot(r + '/work_orders/' + wo), pmTask = parent.data.assessmentTasks[0];
+    const tech = people.tech[0], ctx = context('tech');
+    const stock = await physicalOf(org, 'WAREHOUSE', 'SENSOR');
+    assert.ok(stock.available >= 1, 'A sensor is in stock for the break-in job');
+    // A valued material, so the actual cost goes to the Chart of Authority.
+    seed(r + '/fin_stock/WAREHOUSE__SENSOR', { qtyM: stock.physical * 10000, valueC: stock.physical * 250000 });
+    const choice = async (_list, code, label) => { if (!code) throw new Error('Choose the ' + label); return { code: String(code), label: String(code) }; };
+    const input = readBreakIn({ title: 'Replace cracked sensor bracket', workDone: 'Replaced the cracked proximity sensor bracket and re-aligned the sensor.', failureModeCode: first(l.failureModes), causeCode: first(l.rootCauses), solutionCodes: [first(l.solutions)], labour: [{ uid: tech, minutes: 40 }], spares: [{ materialId: 'SENSOR', warehouseId: 'WAREHOUSE', qty: 1 }], toolsNote: 'Torque wrench', serviceNote: '' }, tech);
+    assert.throws(() => readBreakIn({ ...input, labour: [{ uid: people.stores[0], minutes: 10 }] }, tech), /your own time/);
+    const end = new Date(Date.now() - 60000).toISOString();
+    const booked = await bookExecutedBreakIn(ctx, parent, pmTask, input, { start: new Date(Date.now() - 3600000).toISOString(), end }, { choice });
+    assert.match(booked.code, new RegExp('^' + wo + '_\\d+$'), 'Executed break-in is a sub-order of the order');
+    const again = await bookExecutedBreakIn(ctx, parent, pmTask, input, { start: '', end }, { choice });
+    assert.equal(again.code, booked.code); assert.equal(again.reused, true, 'A retried feedback never books twice');
+    const sub = () => snapshot(r + '/work_orders/' + booked.code).data;
+    assert.equal(sub().executionMode, 'executed_break_in'); assert.equal(sub().breakIn, true); assert.equal(sub().parentWoCode, wo);
+    assert.equal(sub().maintenanceTypeCode, 'MAI-016'); assert.equal(sub().failureModeCode, first(l.failureModes));
+    assert.ok(sub().closureFeedback.at, 'Closure feedback is recorded at booking');
+    const tid = sub().assessmentTasks[0].id;
+    await assert.rejects(() => op('tech', 'start_task', { code: booked.code, taskId: tid }), /booked as executed work/);
+    if (input.spares.length) {
+        assert.equal(sub().status, 'in_progress');
+        assert.equal(booked.vouchers.length, 1, 'Stores gets one voucher per warehouse');
+        await op('tech', 'read', { code: booked.code });
+        assert.equal(sub().workflowCode, 'WO186', 'Awaiting stores issue of the spares used');
+        await assert.rejects(() => op('tech', 'break_in_confirm_usage', { code: booked.code, taskId: tid, consumption: [], dispositions: [] }), /not yet issued/);
+        const voucher = await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/get', 'stores', { id: booked.vouchers[0] });
+        assert.equal(voucher.receivedBy, tech);
+        await route(storesIssueVoucherRoutes, '/api/org/mnt/siv/issue', 'stores', { id: voucher.id, expectedVersion: voucher.version, acknowledge: true, lines: voucher.lines.map((x) => ({ no: x.no, qty: x.qty })) });
+        const gi = snapshot(r + '/stores_issue_vouchers/' + voucher.id).data.issues[0].goodsIssueId;
+        await assert.rejects(() => op('stores', 'break_in_confirm_usage', { code: booked.code, taskId: tid, consumption: [], dispositions: [] }), /people who did the break-in|MNT.TASK.FEEDBACK/);
+        await op('tech', 'break_in_confirm_usage', { code: booked.code, taskId: tid, consumption: [{ issueLineId: gi + '_1', spareId: 'bis1', consumed: 1, returned: 0, installed: false, remarks: 'Bracket sensor used on the break-in repair.' }], dispositions: [] });
+        assert.equal(sub().status, 'completed');
+        await op('stores', 'reconcile_task', { code: booked.code, taskId: tid });
+        assert.equal(sub().taskExecution[tid].reconciled, true);
+        let ca = sub().costApproval;
+        if (ca.status === 'not_submitted') {
+            // The technician has no manager mapping in the authority chain: a planner submits the actual cost.
+            assert.ok(ca.amount > 0 && ca.error, 'The submission problem is recorded on the sub-order');
+            await assert.rejects(() => op('planner', 'break_in_submit_cost', { code: booked.code, reason: 'short' }), /10/);
+            await op('planner', 'break_in_submit_cost', { code: booked.code, reason: 'Technician has no authority-chain manager; planner submits the actual cost.' });
+            ca = sub().costApproval;
+        }
+        if (ca.status === 'pending') {
+            await assert.rejects(() => op('safety', 'safety_signoff', { code: booked.code, declaration: 'none', noIncidentsConfirmed: true, note: 'Break-in reviewed.' }), /Chart of Authority/);
+            await assert.rejects(() => route(maintenancePlanningRoutes, '/api/org/mnt/cost/decide', 'tech', { id: ca.requestId, decision: 'approve', acknowledge: true }), /someone else|submitted this request|cannot|approved by/i);
+            await route(maintenancePlanningRoutes, '/api/org/mnt/cost/decide', 'manager', { id: ca.requestId, decision: 'approve', acknowledge: true, reason: 'Actual break-in spares verified.' });
+            assert.equal(sub().costApproval.status, 'approved');
+        } else assert.fail('The valued break-in cost must be submitted for approval: ' + ca.status + ' ' + (ca.error || ''));
+    } else {
+        assert.equal(sub().status, 'completed');
+        assert.equal(sub().taskExecution[tid].reconciled, true);
+    }
+    await op('safety', 'safety_signoff', { code: booked.code, declaration: 'none', noIncidentsConfirmed: true, note: 'Break-in job reviewed: no incidents.' });
+    assert.ok(sub().safetySignoff.at);
+    assert.ok(['closed', 'completed'].includes(sub().status));
+
+    // Issue observed on a check: the work request is raised now; its confirmation creates the next sub-order.
+    const issue = readPmIssue({ title: 'Belt edge fraying', description: 'Belt edge fraying observed during the PM check.', sourceCode: first(l.sources), impactCodes: [first(l.impacts)] });
+    const wrCode = await raisePmFinding(ctx, parent, pmTask, { scheduleId: 'PMS_FIXTURE', id: 'OCC1' }, issue);
+    assert.equal(await raisePmFinding(ctx, parent, pmTask, undefined, issue), wrCode, 'One finding request per PM task');
+    const finding = snapshot(r + '/work_requests/' + wrCode).data;
+    assert.equal(finding.origin.kind, 'pm_check'); assert.equal(finding.parentWoCode, wo);
+    seed(r+'/work_requests/'+wrCode,{...finding,reviewProcessVersion:3}); // historical PM-finding confirmation compatibility
+    const findingReq = { code: wrCode };
+    await route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...findingReq, action: 'start_review' });
+    const followUp = await route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...findingReq, action: 'confirm_review', maintenanceTypeCode: plannedHeader.maintenanceTypeCode, scheduledStart: futureDate, scheduledEnd: futureDate });
+    assert.match(followUp.woCode, new RegExp('^' + wo + '_\\d+$'), 'Confirmation creates a sub-order of the PM order');
+    assert.notEqual(followUp.woCode, booked.code);
+    const followOrder = snapshot(r + '/work_orders/' + followUp.woCode).data;
+    assert.equal(followOrder.parentWoCode, wo); assert.equal(followOrder.origin, 'pm_finding'); assert.equal(followOrder.wrCode, wrCode);
+}
+
+
+// Classification-first conversion against the real published master projection.
+// All proposed orders are committed atomically, each with its own dates and task records.
+{
+ const {ensureAssetFailureMaster,getPublishedFailureMaster}=await import('../../backend/assetFailureMaster.ts');
+ seed('modules/AST',{code:'AST'});
+ await ensureAssetFailureMaster();
+ const master=await getPublishedFailureMaster();
+ seed(r+'/maintenance_workflow_settings/default',{version:1,approverRoles:{...roles,'MNT.WR.REVIEW':'ASSESS'}});
+ const guided={...finding,classificationVersion:4,maintenanceCategoryCode:'MT03'};
+ await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/create','requester',{...guided,priorityCode:''}),/Choose the priority/);
+ await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/create','requester',{...guided,priorityCode:'INVALID-PRIORITY'}),/priority from the list/);
+ const priorityRequest=await route(maintenanceRoutes,'/api/org/mnt/wr/create','requester',{...guided,priorityCode:l.priorities[0].code});
+ assert.equal(snapshot(r+'/work_requests/'+priorityRequest.code).data.priorityCode,l.priorities[0].code);
+ const editedPriority=l.priorities.at(-1);
+ await route(maintenanceRoutes,'/api/org/mnt/wr/action','requester',{...finding,code:priorityRequest.code,action:'edit',priorityCode:editedPriority.code});
+ assert.equal(snapshot(r+'/work_requests/'+priorityRequest.code).data.priorityCode,editedPriority.code);
+ const priorityDetail=await route(maintenanceRoutes,'/api/org/mnt/wr/get','requester',{code:priorityRequest.code});
+ assert.equal(priorityDetail.priorityCode,editedPriority.code);assert.equal(priorityDetail.priorityLabel,editedPriority.label);
+ const wr=await createCurrentWorkRequest({title:'Temporary containment and permanent repair',description:'The conveyor seal leaks under normal operating conditions.',priorityCode:l.priorities[0].code});
+ await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'start_review'});
+ const current=snapshot(r+'/work_requests/'+wr.code).data;
+ const item=master.fc.categories.flatMap(c=>c.subcategories.flatMap(s=>s.items)).find(i=>!i.requiresFreeText&&i.suggestedFailureModeCodes.length);
+ const modeCode=item.suggestedFailureModeCodes.find(c=>!master.fm.categories.flatMap(g=>g.subcategories.flatMap(s=>s.items)).find(v=>v.code===c)?.requiresFreeText);
+ const action=(code,durability,scope,expectedEnd)=>({code,durability,scope,expectedStart:date,expectedEnd});
+ const firstAction=action('SOL-013-02','temporary','Approved temporary containment pending replacement',date);
+ const permanentAction=action('SOL-002-01','permanent','Replace failed component and verify required function','2099-12-31');
+ const classification={technicalEvaluation:'The assembly has lost its required containment function.',assemblyId:current.assemblyId||'',severityCode:l.criticality[0].code,priorityCode:'INVALID-PRIORITY',failureDiagnostics:{releaseId:master.id,indications:[{code:item.code,evidence:[{code:item.diagnosticMethods[0].code,result:'Observed and recorded the abnormal condition at the equipment'}]}],modeCode,status:'suspected'},solutionPlan:[firstAction,permanentAction]};
+ const body={code:wr.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode,classification};
+ await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'save_conversion_draft',classification});
+ assert.equal(snapshot(r+'/work_requests/'+wr.code).data.woCode||'','');
+ const before=(await listDocs(r+'/work_orders')).length;
+ await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{...body,classification:{...classification,solutionPlan:[firstAction]}}),/permanent/);
+ assert.equal((await listDocs(r+'/work_orders')).length,before);
+ const result=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',body);
+ assert.equal(result.woCodes.length,2);assert.equal(result.woCodes[1],result.woCodes[0]+'_1');
+ assert.equal((await listDocs(r+'/work_orders')).length,before+2);
+ const a=snapshot(r+'/work_orders/'+result.woCodes[0]).data,b=snapshot(r+'/work_orders/'+result.woCodes[1]).data;
+ assert.equal(a.priorityCode,l.priorities[0].code);assert.equal(b.priorityCode,l.priorities[0].code);assert.equal(a.solutionDurability,'temporary');assert.equal(b.solutionDurability,'permanent');assert.deepEqual(a.permanentFollowUpCodes,[b.code]);
+ assert.equal(a.expectedEnd,date);assert.equal(b.expectedEnd,'2099-12-31');assert.equal(a.conversionClassification,true);assert.equal(b.conversionClassification,true);
+ assert.deepEqual(a.assessmentTasks,[]);assert.deepEqual(b.assessmentTasks,[]);
+ await route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:a.code,action:'save_assessment_draft',tasks:[]});
+ assert.ok(snapshot(r+'/work_orders/'+a.code).data.assessmentDraft);assert.equal(snapshot(r+'/work_orders/'+b.code).data.assessmentDraft,undefined);
+ const retry=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',body);assert.deepEqual(retry.woCodes,result.woCodes);
+ const read=context('requester',{code:wr.code});read.role='org_user';read.permissions=['MNT.WR.create'];read.directPermissions=['MNT.WR.create'];read.grants=[];
+ const tracking=await maintenanceRoutes['POST /api/org/mnt/wr/get'][0](read);assert.equal(tracking.linkedOrders.length,2);assert.ok(tracking.linkedOrders.every(o=>!o.canOpen));assert.equal(tracking.can.toAssessment,false);
+}
 
 // The no-incident confirmation also has a separate successful, explicit path.
 import { safetyDeclaration } from '../../backend/maintenanceDomain.ts';

@@ -1,23 +1,43 @@
+import {trainingCoverage} from './maintenanceTrainingCore';
+import {normalizeDisciplineRequirements} from '../src/shared/disciplineRequirements';
+import {effectiveSafetyItems} from './safConfiguration';
+import {pmPastUnassigned,pmStoredZone,pmPaperPlanningScope,pmNeedsPlanning} from './maintenancePmPlanningScope';
+import {taskClassificationVerdict} from './safTaskDecision';
+import {calledScheduleDetails} from './maintenancePmCalledDetails';
+import {pmRotaAllows} from './maintenancePmRotaCore';
+import {pmPrintSnapshot} from './preventiveMaintenancePrintSnapshot';
+import {renderPmPrintPdf} from './preventiveMaintenancePrint';
+import {validatePaperEvent,normalizePaperReturn,type PaperEvent} from './preventiveMaintenanceIssueCore';
 import {resourceWindow,bookingConflict,resourceAvailability} from './maintenanceResourceBooking';
 import {closureThreshold,validateClosureFeedback,publishedClosureRca,isBreakdown} from './maintenanceClosureFeedback';
 import {assetUsable} from './maintenanceToolCatalogue';
 import {expectedDates,protectExpectedDates,expectedDatesLocked,expectedDateCompletionPatch} from './maintenanceExpectedDates';
 import {summarizeWorkOrderReview} from './maintenanceStatusReview';
-import {capacityForWindow,capacityContext,windowTeamAvailability} from './maintenanceCapacity';
+import {requiredPmState,verifiedPlan,pmSlotProblems,overlappingEquipmentWindow,type VerifiedInterval} from './maintenancePmWindowCore';
+import {normalizeObservation,observationReplay} from './maintenancePmObservationCore';
+import {terminalTask,taskPerformed,skippedPmTask,validateUnexecuted,missedSiblingAllowsPlanning} from './maintenancePmTaskOutcome';
+import {verifyMachineState,validateMachineException,pmFinishTiming,pmScheduleWindow} from './maintenancePmExecutionCore';
+import {pmPersonnelPolicy} from './maintenancePmPersonnelPolicy';
+import {selectionWarnings,rolesCovered,pmAllocationFindings,pmPositionAllowed,pmTitlesForDiscipline,skillMatch} from './maintenancePmPersonnelCore';
+import {capacityForWindow,capacityContext,windowTeamAvailability,personnelRecommendations} from './maintenanceCapacity';
 import {levelResources} from './maintenanceResourceLeveling';
 import {getMaintenanceCycle,validateCycleDates,localDate,validateStartDateMove,startDateMoves} from './maintenanceCycle';
 import {stateOf,transitionPatch,shortWorkOrderStatus,type FactSet} from './maintenanceWorkflowState';
 import {responsibilityData,responsibilityFor,groupFields,approvalPreviewFor} from './maintenanceResponsibility';
 import { createHash } from 'node:crypto';
+import {pmRole} from './maintenancePmGovernance';
+import {windowInsight,windowGanttSettings,windowReschedule} from './maintenanceWindowPlanning';
+import type {PmAction} from './maintenancePmActivityCatalog';
 import { bypass } from './testModeCore';
 import { stableJson,requireAt,PERMS } from './scopeGuard';
-import {equipmentTaskSafetySnapshot} from './safEquipment';
+import {equipmentTaskSafetySnapshot,equipmentPmLotoSnapshot} from './safEquipment';
 import { defaultMaintenanceRiskMatrix, scoreMaintenanceRisk, finalizeAssessedTaskRisks, type RiskMatrix } from './maintenanceTaskRisk';
 import { HttpError, getDoc, listDocs, nowIso, str, writeDoc, runQuery, fieldEq, type Doc, type Obj } from './core';
 import { orgRoute, hasPerm, type OrgContext } from './guards';
 import { canAt, canAnywhere, nodePath, scopeOf } from './access';
 import { audit } from './audit';
 import { commit, materialIn, physicalOf, stockValOf, withLock, type Write } from './finCore';
+import { sparePurchasePrice } from './maintenanceSparePrice';
 import { catalogItemSpec } from './procurement';
 import { createMaintenanceRequirement } from './purchaseRequirements';
 import {externalPlanKey,externalResourceId,externalTechnical,externalOrderProblem,externalSecured,externalClosureProblem,type ExternalKind} from './maintenanceExternalProcurement';
@@ -26,7 +46,8 @@ import { postMaintenanceReturn } from './finOps';
 import { maintenancePermission, requireMaintenanceRole, configuredMaintenanceRole, requireWorkOrderAssessor } from './maintenanceAccess';
 import {groupAt,groupGateRole,outsideExecutionAccess,loadWorkGroupPolicy,workGroupGateAllowed} from './maintenanceWorkGroupPolicy';
 import { workGroupResourcePool, requireOutsideGroupOptIn } from './maintenanceWorkGroups';
-import { assessmentExecutionRoles } from './maintenanceAssessmentResources';
+import {validateAssessmentTasks} from './maintenanceTaskAssessment';
+import { assessmentExecutionRoles,assessmentSkills,pmPlanningRoles } from './maintenanceAssessmentResources';
 import { assessmentReviewCurrent,maintenanceAssessmentReady } from './maintenanceAssessmentReview';
 import {maintenanceAssessmentApprovalRequired,configuredOrderApprovalStage,technicalClosureApprovalRequired,readMaintenancePolicySnapshot} from './maintenanceGovernancePolicy';
 import {approveStage,requireStageApproval,stageApprovalCurrent,stageApprovalPending,stageReached,STAGE_LABELS} from './maintenanceStageApproval';
@@ -47,12 +68,21 @@ import { planningGroup } from './maintenanceMaterialHook';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import { storage } from './platform/sdk';
 import { signedUrl } from './structure';
-import { budgetStatus, costApprovalOf, estimateOf, periodOf, submitCost } from './maintenancePlanning';
+import { budgetStatus, costApprovalOf, estimateOf, periodOf, submitBreakInCost, submitCost } from './maintenancePlanning';
+import { bookExecutedBreakIn, breakInCostView, breakInIssueState, raisePmFinding } from './maintenanceBreakIn';
+import { PM_OUTCOMES, pmModeOf, pmOutcomeFor, readBreakIn, readPmIssue } from './maintenancePmFeedback';
 import { MANUAL_LIBRARY, readinessModel, readinessSnapshot } from './maintenanceReadinessModel';
 import { readinessActions } from './maintenanceReadiness';
+import { maxStepMinutes, stepProgress, taskSteps } from '../src/shared/taskSteps';
+import { workOrderPath } from './maintenancePath';
+import { settleWorkOrder } from './maintenanceSettlement';
+import { relaxSafety, safetyBypassActive, safetyBypassInForce } from './maintenanceSafetyBypass';
+import { postingPlanView, verifiedPostingPlan } from './maintenancePostingPlan';
 import {
     closurePrerequisites,
     isRequestClosureOrder,
+    isExecutedBreakIn,
+    isWindowFreeOrder,
     criticalPath,
     identifier,
     object,
@@ -71,6 +101,57 @@ const name = (ctx: OrgContext) => [str(ctx.me.data.firstName), str(ctx.me.data.l
 const hash = (v: unknown) => createHash('sha256').update(stableJson(v)).digest('hex');
 const tasksOf = (wo: Doc) => rows(wo.data.assessmentTasks);
 const recordPath = (wo: Doc) => texts(wo.data.path);
+async function pmRegistryChoices(ctx:OrgContext,wo:Doc,task:Obj){
+ const ref=object(task.catalogueReference);
+ return (await listDocs(root(ctx)+'/equipment_task_register/'+str(wo.data.unitId)+'/tasks')).filter(r=>{
+  const source=object(r.data.catalogueSource);
+  return source.code===ref.taskCode&&source.releaseId===ref.releaseId&&Number(source.version)===Number(ref.version);
+ }).map(r=>({id:r.id,version:Number(r.data.version),name:str(r.data.name),primary:texts(r.data.classCodes)[0]||'',status:str(r.data.verificationStatus),complete:!!(str(r.data.assessmentCompletedAt)||str(r.data.assessmentVerifiedAt)),hazards:rows(r.data.rows).length}));
+}
+async function pmReferenceSafety(ctx:OrgContext,wo:Doc,task:Obj,selectedReference=''){
+ const ref=object(task.catalogueReference),code=str(ref.taskCode),release=str(ref.releaseId);
+ let answers=object(task.pmCatalogueSafetyAnswers);
+ if(!Object.keys(answers).length&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/.test(code)&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/.test(release)){
+  const doc=await getDoc(code.startsWith('ORG-TASK-')?root(ctx)+'/task_catalogue_variants/'+code:'module_workspaces/MNT/task_catalogue/'+release+'/tasks/'+code);
+  if(doc&&Number(doc.data.version)===Number(ref.version))answers=object(doc.data.answers);
+ }
+ const verdict=taskClassificationVerdict(answers as Record<string,string>),requiredState=str(rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===task.id)?.requiredMachineState),mode=str(task.pmActivityMode);
+ const mandatory=mode==='execute'&&requiredState==='non_run';
+ const outcome=mandatory||verdict.code==='AC03'?'Full LOTO':verdict.code==='AC02'?'Short Intervention':verdict.code==='AC01'?'No additional intervention':'Specialist Safety review required';
+ let reason='';if(!verdict.complete)reason='The called catalogue revision has no complete decision-tree answers.';else if(!['check','execute'].includes(mode)||!['run','non_run'].includes(requiredState))reason='Verify the called task classification and machine state.';else if(!['AC01','AC02','AC03'].includes(verdict.code))reason='This decision-tree outcome requires specialist Safety review; it cannot be reduced to a routine PM control.';else if(requiredState==='run'&&outcome!=='No additional intervention')reason='The called running state conflicts with the required intervention.';
+ let snapshot:Awaited<ReturnType<typeof equipmentTaskSafetySnapshot>>|null=null;let masterOnly=false;let programChoices:{id:string;label:string}[]=[];
+ if(!reason){const allChoices=await pmRegistryChoices(ctx,wo,task),expectedClass=outcome==='Full LOTO'?'AC03':outcome==='Short Intervention'?'AC02':'AC01',choices=allChoices.filter(r=>r.complete&&r.primary===expectedClass);
+  programChoices=choices.map(r=>({id:r.id,label:r.name+' · '+outcome+' · revision '+r.version}));
+  const chosen=selectedReference?choices.find(r=>r.id===selectedReference):choices.find(r=>r.id===task.registryTaskId)||(choices.length===1?choices[0]:undefined);
+  if(release!=='asset-pm-v1'&&!allChoices.length&&verdict.code==='AC01'&&outcome==='No additional intervention'&&!texts(task.permitCodes).length&&!rows(task.risk).length&&task.lotoRequired!==true&&!str(task.registryTaskId)){masterOnly=true;}
+  else if(release!=='asset-pm-v1'&&!chosen&&!allChoices.length&&outcome==='Full LOTO'&&requiredState==='non_run'&&!selectedReference&&!verdict.exception&&!str(task.registryTaskId)){try{snapshot=await equipmentPmLotoSnapshot(ctx,str(wo.data.unitId),verdict);}catch(e){reason=e instanceof Error?e.message:'Equipment Full LOTO program unavailable.';}}
+  else if(!chosen)reason=choices.length?'Select the applicable saved equipment Safety program reference.':'No applicable documented '+outcome+' reference for this catalogue revision. Configure the required controls in Safety; no repeat assessment is required in PM.';
+  else try{const candidate=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),{...task,registryTaskId:chosen.id,registryVersion:chosen.version});const primary=candidate.classCodes[0];if(primary!==(outcome==='Full LOTO'?'AC03':outcome==='Short Intervention'?'AC02':'AC01')||requiredState==='run'&&(candidate.isolationCodes.length||primary!=='AC01'))throw new Error('Equipment Safety decision differs from the required PM intervention. Resolve in Safety before release.');snapshot=candidate;}catch(e){reason=e instanceof Error?e.message:'Equipment Safety reference not ready.';}
+ }
+ return {outcome,verdict,requiredState,reason,snapshot,masterOnly,programChoices};
+}
+async function pmRegistrySafety(ctx:OrgContext,wo:Doc,task:Obj){
+ if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue')return;
+ if(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(task.id)]).status))return;
+ try{return await pmRegistrySafetyCheck(ctx,wo,task);}
+ // Test-mode safety bypass (super admin only, while it is in force): the PM equipment safety review is not required;
+ // each pass is recorded in the test mode audit. When the bypass ends the check applies again.
+ catch(e){if(e instanceof HttpError&&relaxSafety(await safetyBypassActive(ctx),ctx,'planning.pm_safety_review'))return null;throw e;}
+}
+/** Whether a PM task's equipment safety review is missing or no longer current (a plain check: nothing is relaxed). */
+async function pmSafetyReviewGap(ctx:OrgContext,wo:Doc,task:Obj):Promise<boolean>{
+ if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue')return false;
+ if(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(task.id)]).status))return false;
+ try{await pmRegistrySafetyCheck(ctx,wo,task);return false;}catch(e){if(e instanceof HttpError)return true;throw e;}
+}
+async function pmRegistrySafetyCheck(ctx:OrgContext,wo:Doc,task:Obj){
+ if(str(task.pmSafetyReviewedAt)&&task.pmMasterSafetyReference){const r=await pmReferenceSafety(ctx,wo,task);if(!r.masterOnly||hash({verdict:r.verdict,state:r.requiredState,ref:task.catalogueReference})!==task.pmMasterSafetyReference)throw new HttpError(409,'Master safety reference or equipment conditions changed. Reconfirm in planning.');return;}
+ if(str(task.pmSafetyReviewedAt)&&task.pmEquipmentProgramReference){const r=await pmReferenceSafety(ctx,wo,task);if(!r.snapshot||r.snapshot.taskId||hash({snapshot:r.snapshot,verdict:r.verdict,state:r.requiredState,ref:task.catalogueReference})!==task.pmEquipmentProgramReference||hash(r.snapshot)!==hash(task.registrySafety))throw new HttpError(409,r.reason||'Equipment Full LOTO program changed. Reconfirm the current reference in planning.');return r.snapshot;}
+ if(!str(task.pmSafetyReviewedAt)||!str(task.registryTaskId))throw new HttpError(409,'Complete equipment-specific PM safety review in planning before release or execution.');
+ const snapshot=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),task);
+ if(hash(snapshot)!==hash(task.registrySafety))throw new HttpError(409,'Equipment Safety definition or control program changed. Return to planning and reconfirm the current record.');
+ return snapshot;
+}
 async function event(ctx: OrgContext, action: string, id: string, details = '') {
     await audit([
         {
@@ -88,7 +169,7 @@ function history(ctx: OrgContext, d: Obj, action: string, note = '') {
     return [...rows(d.history), { at: nowIso(), uid: ctx.uid, name: name(ctx), action, note }];
 }
 async function saveWo(ctx: OrgContext, wo: Doc, patch: Obj, action: string, note = '') {
-    const at=nowIso(),stopping=Object.entries(object(patch.taskExecution)).filter(([id,value])=>['blocked','awaiting_feedback','completed'].includes(str(object(value).status))&&object(object(wo.data.taskExecution)[id]).status!==object(value).status).map(([id])=>id);
+    const at=nowIso(),stopping=Object.entries(object(patch.taskExecution)).filter(([id,value])=>['blocked','awaiting_feedback','completed','partial','not_executed'].includes(str(object(value).status))&&object(object(wo.data.taskExecution)[id]).status!==object(value).status).map(([id])=>id);
     const timed:Write[]=[];
     if(stopping.length){const entries=await runQuery({from:[{collectionId:'maintenance_time_bookings'}],where:fieldEq('woCode',wo.id)},root(ctx));for(const d of entries){if(d.data.status!=='running'||!stopping.includes(str(d.data.taskId)))continue;const start=Date.parse(str(d.data.start)),end=Date.parse(at),valid=Number.isFinite(start)&&end>start&&end-start<=36*3600000;timed.push({path:root(ctx)+'/maintenance_time_bookings/'+d.id,fields:{...d.data,end:at,status:valid?(d.data.approvalRequired===true?'pending_approval':'recorded'):'needs_review',stopReason:'physical_activity_state_changed',stoppedAt:at,systemStopped:true,stopNote:action},updateTime:d.updateTime});}}
     await commit([
@@ -126,10 +207,11 @@ async function productionLine(ctx: OrgContext, wo: Doc) {
         throw new HttpError(409, 'The production-line mapping must reference a designated line node in the same site.');
     return { id, name: str(line.data.name), path };
 }
-async function safetyCatalogue() {
+async function safetyCatalogue(ctx:OrgContext) {
     const out: Obj = {};
-    for (const key of ['hazardousEnergy', 'hazards', 'impacts', 'controlMeasures'])
-        out[key] = rows((await getDoc(`module_workspaces/SAF/metadata/${key}`))?.data.items).map((x) => ({ code: x.code, label: x.label }));
+    const keys=['hazardousEnergy','externalEnergySources','hazards','impacts','controlMeasures','injuryNatures','hazardMitigations','permitTypes','machineStatuses'] as const;
+    for (const key of keys) out[key]=(await effectiveSafetyItems(ctx.orgId,key)).map(x=>({code:x.code,label:x.label}));
+    out.hazardousEnergy=[...rows(out.hazardousEnergy),...rows(out.externalEnergySources)];
     return out;
 }
 async function equipmentSafety(ctx: OrgContext, wos: Doc[]) {
@@ -232,7 +314,7 @@ export async function requireApprovedWindow(ctx: OrgContext, wo: Doc, taskId?: s
     return w;
 }
 export async function enforceMaintenanceTransition(ctx: OrgContext, wo: Doc, action: string) {
-    if(isRequestClosureOrder(wo.data)&&action!=='close')throw new HttpError(409,'Use safety sign-off to close the linked work order. Create a break-in sub-order for additional work.');
+    if(isWindowFreeOrder(wo.data)&&action!=='close')throw new HttpError(409,'Use safety sign-off to close the linked work order. Create a break-in sub-order for additional work.');
     // The task-based engine is authoritative. Old flat-order mutation endpoints cannot bypass it.
     if(['save_plan','save_safety','start','complete','verify','reopen'].includes(action))
         throw new HttpError(409,'Use the Work Order task assessment, readiness, execution feedback and safety sign-off. Additional work uses a break-in sub-order.');
@@ -253,7 +335,7 @@ export async function enforceMaintenanceTransition(ctx: OrgContext, wo: Doc, act
     if (action === 'close') {
         await requireMaintenanceRole(ctx, 'MNT.SAFETY.SIGNOFF', recordPath(wo));
         closurePrerequisites(wo.data);
-        if(!isRequestClosureOrder(wo.data))for (const t of tasksOf(wo)) await requireApprovedWindow(ctx, wo, str(t.id));
+        if(!isWindowFreeOrder(wo.data))for (const t of tasksOf(wo)) if(!skippedPmTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status))await requireApprovedWindow(ctx, wo, str(t.id));
     }
     if (action === 'cancel')throw new HttpError(409,'Use the controlled cancellation handler.');
     if (action === 'reopen')
@@ -273,7 +355,7 @@ function directHeadcount(task:Obj):number {
 async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
     const items: Obj[] = [],
         problems: string[] = [];
-    const chosen = tasksOf(wo).filter((t) => !selected || selected.has(str(t.id)));
+    const chosen = tasksOf(wo).filter((t) => (!selected || selected.has(str(t.id)))&&(wo.data.source!=='preventive_maintenance'||!terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)&&!pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))));
     const links = new Map(
         (await listDocs(`${root(ctx)}/mnt_supply_links`)).filter((l) => l.data.woCode === wo.id && l.data.status === 'active').map((l) => [l.id, l.data]),
     );
@@ -283,6 +365,7 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
         for (const r of [...rows(t.spares), ...rows(t.services)]) reqIds.push(str(object(planning[str(r.id)]).requirementId));
     }
     const trace = await procurementTrace(ctx.orgId, reqIds);
+    const pmPolicy=wo.data.source==='preventive_maintenance'?await pmPersonnelPolicy(ctx.orgId):null;
     for (const t of chosen) {
         const planning = object(object(wo.data.taskPlanning)[str(t.id)]),
             allocation = object(planning.allocation);
@@ -291,6 +374,8 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
             allocation.competenciesConfirmed !== true
         )
             problems.push(`${str(t.description)}: allocate qualified personnel and confirm competencies.`);
+        if(pmPolicy){const v=object(allocation.pmVerification);if(!str(v.verifiedAt)||Number(v.policyVersion)!==pmPolicy.version||JSON.stringify(texts(v.personnel).sort())!==JSON.stringify(texts(allocation.personnel).sort()))problems.push(str(t.description)+': verify PM personnel against the current eligibility policy.');}
+        if(rows(allocation.trainingRequirements).some(r=>!texts(r.supervisorUids).length))problems.push(str(t.description)+': training assignment needs a qualified supervisor for every uncovered skill before work release.');
         const resourceState=resourceAvailability(wo.data,t,planning);
         if(!resourceState.tools)problems.push(str(t.description)+': confirm tools availability.');
         if(!resourceState.equipment)problems.push(str(t.description)+': confirm equipment availability.');
@@ -303,6 +388,8 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
                 warehouseId = str(p.warehouseId) || str(spare.warehouseId);
             let available: number | null = null,
                 unitCost: number | null = null,
+                stockAvg = 0,
+                buy: Awaited<ReturnType<typeof sparePurchasePrice>> | null = null,
                 reserved = 0;
             if (materialId && warehouseId) {
                 const m = await materialIn(ctx.orgId, materialId, warehouseId);
@@ -313,7 +400,8 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
                     } catch {
                         available = null;
                     }
-                    unitCost = (await stockValOf(ctx.orgId, warehouseId, materialId)).avg || null;
+                    stockAvg = (await stockValOf(ctx.orgId, warehouseId, materialId)).avg || 0;
+                    buy = await sparePurchasePrice(ctx.orgId, warehouseId, materialId, str(m.data.uom) || str(spare.uom) || 'EA');
                 }
                 const r = await getDoc(`${root(ctx)}/inventory_reservations/${key}`);
                 reserved = Number(r?.data.qty) || 0;
@@ -325,6 +413,23 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
             const requirementId = str(link?.requirementId) || str(p.requirementId);
             const procurement = requirementId ? trace.get(requirementId) : undefined;
             const shortage = Math.max(0, Number(spare.qty) - reserved);
+            // Cost per unit: what is reserved from the warehouse at the stock's moving average, what is still to buy at the
+            // active purchase agreement's price (else the material's standard price). With no stock value, the purchase price
+            // prices all of it.
+            const need = Number(spare.qty) || 0, fromStock = Math.min(reserved, need), toBuy = Math.max(0, need - fromStock);
+            const buyPrice = buy?.price ?? null;
+            if (stockAvg > 0 && buyPrice !== null && toBuy > 0 && need > 0) unitCost = (fromStock * stockAvg + toBuy * buyPrice) / need;
+            else if (stockAvg > 0) unitCost = stockAvg;
+            else if (buyPrice !== null) unitCost = buyPrice;
+            const buyLabel = buy?.source === 'agreement' ? `purchase agreement ${buy.agreement?.number}` : buy?.source === 'standard' ? 'standard price' : '';
+            const priceSource = unitCost === null ? null : {
+                kind: stockAvg > 0 && (toBuy === 0 || buyPrice === null) ? 'stock' : stockAvg > 0 ? 'mixed' : buy?.source || '',
+                label: stockAvg > 0 && (toBuy === 0 || buyPrice === null) ? 'stock average' : stockAvg > 0 ? `stock average and ${buyLabel}` : buyLabel,
+                agreement: buy?.agreement ? { id: buy.agreement.id, number: buy.agreement.number } : null,
+                agreementPrice: buy?.source === 'agreement' ? buyPrice : null,
+                standardPrice: buy?.standard ?? null,
+                currency: buy?.currency ?? '',
+            };
             const status =
                 shortage === 0
                     ? 'reserved'
@@ -353,7 +458,8 @@ async function readiness(ctx: OrgContext, wo: Doc, selected?: Set<string>) {
                 materialId,
                 warehouseId,
                 available,
-                unitCost,
+                unitCost: unitCost === null ? null : Math.round(unitCost * 10000) / 10000,
+                priceSource,
                 reserved,
                 shortage,
                 status,
@@ -427,8 +533,19 @@ async function planChecklist(ctx: OrgContext, wo: Doc, ready?: Awaited<ReturnTyp
         {key:'tools',label:'Tools availability',done:!r.problems.some(p=>p.includes('confirm tools availability')),detail:''},
         {key:'equipment',label:'Equipment availability',done:!r.problems.some(p=>p.includes('confirm equipment availability')),detail:''},
         { key: 'schedule', label: 'Schedule dates reviewed and locked', done: !!lock.at && lock.start === wo.data.scheduledStart && lock.end === wo.data.scheduledEnd, detail: `${str(wo.data.scheduledStart) || 'no start'} to ${str(wo.data.scheduledEnd) || 'no end'}` },
-        { key: 'risk', label: 'Risk assessment reviewed from the assessment', done: !!riskReview.at && Number(riskReview.version) === version, detail: str(riskReview.note) },
+        ...await (async () => {
+            const reviewed = !!riskReview.at && Number(riskReview.version) === version;
+            // Test-mode safety bypass (super admin only): the item passes, marked as bypassed; it is audited and recorded
+            // on the order when readiness is confirmed (not on every read).
+            const relaxed = !reviewed && await safetyBypassActive(ctx);
+            return [{ key: 'risk', label: wo.data.source==='preventive_maintenance'?'PM risk controls reviewed':'Risk assessment reviewed from the assessment', done: reviewed || relaxed, bypassed: relaxed, detail: relaxed ? 'Bypassed in test mode (safety bypass)' : str(riskReview.note) }];
+        })(),
         { key: 'cost', label: 'Estimated cost approved (Chart of Authority)', done: cost.current, detail: est.total === 0 ? 'Nothing to approve' : `${cost.status}` },
+        // Corrective work: the planner verifies the posting (cost center split and spares GL accounts) before release.
+        ...(wo.data.source === 'preventive_maintenance' ? [] : [(() => {
+            const plan = object(wo.data.postingPlan), current = !!plan.verifiedAt && Number(plan.version) === version;
+            return { key: 'posting', label: 'Posting verified (cost center split and GL accounts)', done: current, detail: current ? rows(plan.split).map((x) => `${str(x.code) || str(x.ccId)} ${Number(x.pct)}%`).join(', ') : plan.verifiedAt ? 'The assessment changed: verify again' : 'Verify the cost center and GL accounts' };
+        })()]),
     ];
     return { items, estimate: est, cost, budget, expectedBudget, expectedDates:expected, problems: r.problems, ready: items.every((i) => i.done) && r.ready };
 }
@@ -456,18 +573,19 @@ export async function syncWorkOrderState(ctx:OrgContext,doc:Doc,source='refresh'
       if(!model.fullyReady&&str(d.readinessAchievedAt))Object.assign(readinessPatch,{readinessAchievedAt:'',readinessLostAt:nowIso()});
     }catch(e){console.error('Readiness snapshot failed',wo.id,e);}
   }
-  if(!isRequestClosureOrder(d)&&['scheduled','in_progress'].includes(status)){
-    const pending=tasksOf(wo).filter(t=>object(object(d.taskExecution)[str(t.id)]).status!=='completed');
+  if(!isWindowFreeOrder(d)&&['scheduled','in_progress'].includes(status)){
+    const pending=tasksOf(wo).filter(t=>!terminalTask(d.source,object(object(d.taskExecution)[str(t.id)]).status)&&!pmPastUnassigned(d,str(t.id),pmStoredZone(d)));
     facts.windowStatus='ready';
     for(const t of pending){const tid=str(t.id),win=str(object(object(d.taskExecution)[tid]).windowId)||str(object(d.taskWindows)[tid])||str(d.windowId);if(!win){facts.windowStatus='missing';break;}try{await requireApprovedWindow(ctx,wo,tid);}catch{facts.windowStatus='blocked';}}
   }
   if(object(d.earlyClosureRequest).at&&!['closed','cancelled'].includes(status))facts.openIncident=(await listDocs(root(ctx)+'/safety_incidents')).some(i=>i.data.woCode===wo.id&&i.data.status!=='cleared');
-  if(!object(d.earlyClosureRequest).at&&['completed','verified','in_progress'].includes(status)&&tasksOf(wo).length&&tasksOf(wo).every(t=>object(object(d.taskExecution)[str(t.id)]).status==='completed')){
+  if(!object(d.earlyClosureRequest).at&&['completed','verified','in_progress'].includes(status)&&tasksOf(wo).length&&tasksOf(wo).every(t=>terminalTask(d.source,object(object(d.taskExecution)[str(t.id)]).status))){
     facts.openIncident=(await listDocs(root(ctx)+'/safety_incidents')).some(i=>i.data.woCode===wo.id&&i.data.status!=='cleared');
     if(!isRequestClosureOrder(d)&&tasksOf(wo).every(t=>object(object(d.taskExecution)[str(t.id)]).reconciled===true)){
         try{await ensureClosureResources(ctx,wo);}catch(e){if(!(e instanceof HttpError))throw e;const reason=e.message;facts.closureResource={code:/service report|service feedback/i.test(reason)?'WO185':/service acceptance|service receipt/i.test(reason)?'WO187':/reconcil/i.test(reason)?'WO180':'WO186',reason};}
     }
   }
+  if(d.source==='preventive_maintenance'&&status==='scheduled'&&facts.windowStatus==='ready'&&await pmSchedulePlanningBlocker(ctx,wo).catch(()=> 'Planning could not be verified'))facts.windowStatus='missing';
   const state=stateOf(d,facts),patch:Obj={...transitionPatch(d,state,nowIso(),source==='refresh'?'SYSTEM':ctx.uid,source==='refresh'?'System observation':name(ctx),source),...readinessPatch};
   if(!Object.keys(readinessPatch).length&&d.workflowCode===patch.workflowCode&&d.workflowReason===patch.workflowReason&&d.workflowLabel===patch.workflowLabel&&d.workflowSince===patch.workflowSince&&(d.workflowStatusCode===patch.workflowStatusCode||['closed','cancelled'].includes(status)))return wo;
   try{await commit([{path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime}]);return {...wo,data:{...d,...patch}};}
@@ -485,7 +603,51 @@ export async function syncProcurementOrderStates(ctx:OrgContext,ids:string[],sou
  for(const wo of await listDocs(root(ctx)+'/work_orders'))if(!['closed','cancelled'].includes(str(wo.data.status))&&Object.values(object(wo.data.taskPlanning)).some(t=>Object.values(object(t)).some(r=>reqs.has(str(object(r).requirementId)))))whos.add(wo.id);
  for(const id of whos)await syncOrderAfter(ctx,id,source);}catch(e){console.error('Maintenance procurement status observation failed',source,e);}
 }
+
+// A called weekly PM schedule is a planning obligation, not execution authorization.
+// Check every linked occurrence, including those allocated to split work orders.
+async function pmSchedulePlanningBlocker(ctx:OrgContext,wo:Doc):Promise<string>{
+ if(wo.data.source!=='preventive_maintenance')return '';
+ if(!['scheduled','in_progress'].includes(str(wo.data.status)))return 'Complete planning and schedule every called occurrence.';
+ const base=root(ctx),occ=rows(wo.data.pmOccurrences);
+ if(!occ.length||object(wo.data.pmPlanningScope).source!=='published_catalogue')return 'Catalogue PM planning scope is missing.';
+ const initial=[...new Set(occ.map(o=>str(o.batchId)).filter(Boolean))];
+ if(!initial.length)return 'Called PM batch lineage is missing.';
+ const batches=new Map<string,Doc>(),orderDocs=new Map<string,Doc>([[wo.id,wo]]),windows=new Map<string,Doc|null>();
+ for(const id of initial){const b=await getDoc(base+'/maintenance_pm_batches/'+identifier(id));if(!b||b.data.status!=='called')return 'Called PM batch is missing or inactive.';batches.set(b.id,b);}
+ const pairs=[...new Set([...batches.values()].map(b=>str(b.data.scheduleId)+'|'+str(b.data.weekStart)))];
+ for(const pair of pairs){const [schedule,week]=pair.split('|');for(const b of await runQuery({from:[{collectionId:'maintenance_pm_batches'}],where:fieldEq('scheduleId',schedule)},base))if(b.data.weekStart===week&&b.data.status==='called')batches.set(b.id,b);}
+ const ids=[...new Set([...batches.values()].flatMap(b=>texts(b.data.workOrderIds)))];
+ if(!ids.length)return 'No work orders linked to called PM schedules.';
+ for(let i=0;i<ids.length;i+=16)await Promise.all(ids.slice(i,i+16).map(async id=>{if(!orderDocs.has(id)){const d=await getDoc(base+'/work_orders/'+identifier(id));if(d)orderDocs.set(id,d);}}));
+ for(const b of batches.values())for(const o of rows(b.data.occurrences)){const found=texts(b.data.workOrderIds).some(id=>rows(orderDocs.get(id)?.data.pmOccurrences).some(r=>r.id===o.id&&r.batchId===b.id));if(!found)return 'A called occurrence has no linked work order; reconcile the call.';}
+ for(const id of ids){
+  const doc=orderDocs.get(id);if(!doc||doc.data.source!=='preventive_maintenance')return 'A linked PM work order is missing.';
+  const d=doc.data,tasks=tasksOf(doc),pending=tasks.filter(t=>!terminalTask(d.source,object(object(d.taskExecution)[str(t.id)]).status)&&!pmPastUnassigned(d,str(t.id),pmStoredZone(d)));
+  if(!tasks.length)return 'A called work order has no planning tasks.';
+  if(!pending.length)continue;
+  if(!['scheduled','in_progress'].includes(str(d.status))||!str(object(d.readiness).at)||object(d.earlyClosureRequest).at)return 'Complete planning and schedule every called occurrence.';
+  if(!object(d.riskReview).at||Number(object(d.riskReview).version)!==Number(d.assessmentTasksVersion)||!object(d.scheduleLock).at||object(d.scheduleLock).start!==d.scheduledStart||object(d.scheduleLock).end!==d.scheduledEnd)return 'Risk review or planning dates are not current.';
+  if(stageApprovalPending(d,'after_readiness')||stageApprovalPending(d,'before_execution'))return 'A required work order approval is pending.';
+  for(const t of pending){
+   const tid=str(t.id),a=object(object(object(d.taskPlanning)[tid]).allocation),e=object(object(d.taskExecution)[tid]);
+   const safetyReviewed=!!t.pmSafetyReviewedAt&&!!(t.registryTaskId||t.pmMasterSafetyReference||t.pmEquipmentProgramReference)||!!t.pmSafetyBypassedAt&&await safetyBypassInForce(ctx.orgId);
+   if(!safetyReviewed||!texts(a.personnel).length||a.competenciesConfirmed!==true||!object(a.pmVerification).verifiedAt)return 'Complete task risk and qualified personnel verification.';
+   if(rows(a.trainingRequirements).some(r=>!texts(r.supervisorUids).length))return 'Assign qualified supervision for training skill gaps before execution.';
+   if(object(object(d.pmTaskExceptions)[tid]).status==='open')return 'Resolve open equipment-state exceptions.';
+   const wid=str(e.windowId)||str(object(d.taskWindows)[tid]);if(!wid)return 'All called occurrences must be assigned to Maintenance Windows.';
+   if(!windows.has(wid))windows.set(wid,await getDoc(base+'/maintenance_windows/'+identifier(wid)));
+   const w=windows.get(wid);if(!w||!['scheduled','authorized','in_progress','completed'].includes(str(w.data.status))||!rows(w.data.tasks).some(x=>x.woCode===id&&x.taskId===tid))return 'A called occurrence has no current scheduled Maintenance Window.';
+  }
+ }
+ return '';
+}
+
 /** Planner actions on the readiness checklist. */
+/** A purchase requirement raised from planning needs the planner's verification of its cost center and GL account. */
+function requirePostingVerified(b: Record<string, unknown>) {
+    if (b.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of this purchase before raising the requirement.');
+}
 async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     if (!['planning', 'plan_ready'].includes(str(wo.data.status))) throw new HttpError(409, 'The work order is no longer in planning.');
     await authority(ctx, wo, 'MNT.WO.plan', 'MNT.WO.PLAN');
@@ -493,7 +655,7 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     const settings = await getDoc(`${root(ctx)}/maintenance_workflow_settings/default`);
     const jobRole = configuredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',recordPath(wo),settings?.data.approverRoles);
     if (!maintenanceAssessmentReady(wo.data, jobRole))
-        throw new HttpError(409, 'Approve the latest work assessment through the configured reviewer before planning.');
+        throw new HttpError(409, wo.data.source==='preventive_maintenance'?'Initialize or repair the catalogue-derived PM planning scope; no assessment is required.':'Approve the latest work assessment through the configured reviewer before planning.');
     const b = ctx.body;
     if (action === 'lock_schedule') {
         const start = requiredText(b.scheduledStart, 'Scheduled start', 10, 10),
@@ -522,8 +684,9 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
     }
     if (action === 'review_risk') {
         const note = requiredText(b.note, 'Risk review notes', 10, 1000);
-        const tasks = tasksOf(wo);
-        if (!tasks.every((t) => rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
+        const tasks = tasksOf(wo).filter(t=>!pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data)));
+        for(const task of tasks)await pmRegistrySafety(ctx,wo,task);
+        if (!tasks.every((t) => (wo.data.source==='preventive_maintenance'&&(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)||!!t.pmMasterSafetyReference||!!t.pmEquipmentProgramReference))||rows(t.risk).length||str(object(t.registrySafety).assessmentCompletedAt)||str(object(t.registrySafety).assessmentVerifiedAt)) && !(relaxSafety(await safetyBypassActive(ctx),ctx,'planning.task_risk'))) throw new HttpError(409, 'Every task needs its preliminary risk assessment before review.');
         await saveWo(ctx, wo, { riskReview: { version: Number(wo.data.assessmentTasksVersion) || 0, at: nowIso(), by: ctx.uid, name: name(ctx), note,
             hazards: tasks.reduce((n, t) => n + rows(t.risk).length, 0), permits: [...new Set(tasks.flatMap((t) => texts(t.permitCodes)))] } }, 'plan.risk_reviewed', note);
         return { ok: true };
@@ -540,6 +703,12 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
         await saveWo(ctx, wo, { costApproval: out.costApproval, costPlan: out.costPlan, plannedBy: ctx.uid, plannedByName: name(ctx) }, 'plan.cost_submitted', `${out.requestId} · ${est.total}`);
         return { ok: true, requestId: out.requestId };
     }
+    if (action === 'verify_posting') {
+        if (wo.data.source === 'preventive_maintenance') throw new HttpError(409, 'PM work posts through the stores issue voucher confirmation.');
+        const plan = await verifiedPostingPlan(ctx, wo, b as Obj, name(ctx));
+        await saveWo(ctx, wo, { postingPlan: plan }, 'plan.posting_verified', `${rows(plan.split).map((x) => `${str(x.code)} ${Number(x.pct)}%`).join(', ')} · ${rows(plan.spares).length} spare GL account(s) verified`.slice(0, 300));
+        return { ok: true };
+    }
     if (action === 'confirm_readiness') {
         if(groupAt(ctx.workGroupPolicy,recordPath(wo)))await requireMaintenanceRole(ctx,'MNT.WO.RELEASE',recordPath(wo));
         const check = await planChecklist(ctx, wo);
@@ -547,18 +716,61 @@ async function planningAction(ctx: OrgContext, wo: Doc, action: string) {
             const open = check.items.filter((i) => !i.done).map((i) => i.label);
             throw new HttpError(409, `Not ready yet: ${[...open, ...check.problems].slice(0, 6).join('; ')}.`);
         }
-        await saveWo(ctx, wo, { status: 'released', readiness: { at: nowIso(), by: ctx.uid, name: name(ctx), estimate: check.estimate.total }, releasedBy: ctx.uid, releasedByName: name(ctx), releasedAt: nowIso(), releaseEstimate: check.estimate.total },
-            'plan.readiness_confirmed', `Estimate ${check.estimate.total}`);
+        // Test-mode safety bypass: what was bypassed is recorded on the order (risk review and PM task safety reviews),
+        // so later checks see it; they accept it only while the bypass stays in force.
+        const at = nowIso(), safetyOff = await safetyBypassActive(ctx);
+        const riskBypassed = check.items.some((i) => i.key === 'risk' && (i as { bypassed?: boolean }).bypassed === true);
+        const pmUnreviewed: string[] = [];
+        if (safetyOff) for (const t of tasksOf(wo)) if (await pmSafetyReviewGap(ctx, wo, t)) pmUnreviewed.push(str(t.id));
+        if (riskBypassed) relaxSafety(true, ctx, 'planning.risk_review');
+        if (pmUnreviewed.length) relaxSafety(true, ctx, 'planning.pm_safety_review');
+        const bypassRules = [...new Set((ctx.bypassed ?? []).filter((r) => r.startsWith('mnt.safety_bypass.')))];
+        const bypassPatch: Obj = {
+            ...(riskBypassed ? { riskReview: { version: Number(wo.data.assessmentTasksVersion) || 0, at, by: ctx.uid, name: name(ctx), note: 'Bypassed in test mode (safety bypass)', bypassed: true, hazards: 0, permits: [] } } : {}),
+            ...(pmUnreviewed.length ? { assessmentTasks: tasksOf(wo).map((t) => (pmUnreviewed.includes(str(t.id)) ? { ...t, pmSafetyBypassedAt: at, pmSafetyBypassedBy: ctx.uid } : t)) } : {}),
+            ...(bypassRules.length ? { safetyBypass: { at, by: ctx.uid, name: name(ctx), stage: 'readiness', rules: [...new Set([...texts(object(wo.data.safetyBypass).rules), ...bypassRules])].slice(0, 40) } } : {}),
+        };
+        await saveWo(ctx, wo, { ...bypassPatch, status: 'released', readiness: { at, by: ctx.uid, name: name(ctx), estimate: check.estimate.total }, releasedBy: ctx.uid, releasedByName: name(ctx), releasedAt: at, releaseEstimate: check.estimate.total },
+            'plan.readiness_confirmed', `Estimate ${check.estimate.total}${bypassRules.length ? ' · safety checks bypassed in test mode: ' + bypassRules.map((r) => r.replace('mnt.safety_bypass.', '')).join(', ') : ''}`.slice(0, 500));
         return { ok: true };
     }
     throw new HttpError(400, 'Unknown planning action.');
 }
+/**
+ * How the chosen employees cover the task's HRM competencies (skills held on their user records). Advisory: a gap is
+ * shown to the planner and, when the plan is saved anyway, acknowledged and recorded on the allocation.
+ */
+
+async function allocationSkills(task: Obj, personnel: string[]) {
+ const required=[...new Set(texts(task.skillCodes))],ids=[...new Set(personnel)].slice(0,50).filter(id=>/^[A-Za-z0-9_-]{1,128}$/.test(id));
+ const employees=required.length?await Promise.all(ids.map(async id=>({uid:id,skills:new Set(texts((await getDoc('users/'+id))?.data.skillCodes))}))):[];
+ const names=new Map((required.length?await assessmentSkills():[]).map(x=>[x.code,x.label] as [string,string]));
+ return trainingCoverage(required,employees,names);
+}
+function trainingClosureRows(d:Obj){
+ return Object.entries(object(d.taskPlanning)).flatMap(([taskId,p])=>rows(object(object(p).allocation).trainingRequirements).map(t=>({taskId,uid:str(t.uid),skillCode:str(t.skillCode),label:str(t.label),supervisorUids:texts(t.supervisorUids)}))).filter(t=>t.uid&&t.skillCode);
+}
+function trainingClosureEvidence(d:Obj,value:unknown,ctx:OrgContext){
+ const expected=trainingClosureRows(d),submitted=rows(value);
+ if(!expected.length)return [];
+ if(submitted.length!==expected.length)throw new HttpError(400,'Record a technical competency verification outcome for each training assignment.');
+ return expected.map(t=>{
+  const matches=submitted.filter(v=>v.taskId===t.taskId&&v.uid===t.uid&&v.skillCode===t.skillCode),v=matches[0];
+  if(matches.length!==1||!v||!['demonstrated','not_yet_competent','not_performed'].includes(str(v.outcome)))throw new HttpError(400,'Select a valid competency outcome for each training assignment.');
+  const execution=object(object(d.taskExecution)[t.taskId]);
+  if(str(v.outcome)!=='not_performed'&&(!execution.startedAt&&execution.status!=='completed'||!texts(execution.performers).includes(t.uid)&&!rows(d.timeLogs).some(l=>l.uid===t.uid&&l.taskId===t.taskId)))throw new HttpError(409,'Only actual participating personnel may receive a demonstrated or not-yet-competent result. Use Not performed when appropriate.');
+  if(str(v.outcome)==='demonstrated'&&!t.supervisorUids.some(uid=>texts(execution.performers).includes(uid)||rows(d.timeLogs).some(l=>l.uid===uid&&l.taskId===t.taskId)))throw new HttpError(409,'A qualified supervisor must have actually participated for demonstrated training evidence.');
+  return {...t,outcome:str(v.outcome),evidence:requiredText(v.evidence,'Training verification evidence',10,1000),verifiedBy:ctx.uid,verifiedAt:nowIso(),hrAwarded:false};
+ });
+}
+
 async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
+    if(wo.data.source==='preventive_maintenance'&&action==='allocate')await pmRole(ctx,'allocation',recordPath(wo));
      await requireStageApproval(ctx,wo,'before_assessment');
      const settings=await getDoc(`${root(ctx)}/maintenance_workflow_settings/default`);
      const jobRole=configuredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',recordPath(wo),settings?.data.approverRoles);
      if(!maintenanceAssessmentReady(wo.data,jobRole))
-         throw new HttpError(409,'Approve the latest work assessment through the configured reviewer before allocating or sourcing resources.');
+         throw new HttpError(409,wo.data.source==='preventive_maintenance'?'Initialize or repair the catalogue-derived PM planning scope; no assessment is required.':'Approve the latest work assessment through the configured reviewer before allocating or sourcing resources.');
     await authority(ctx, wo, 'MNT.WO.plan', 'MNT.WO.PLAN');
     if (!['planning', 'plan_ready', 'released', 'scheduled', 'in_progress'].includes(str(wo.data.status)))
         throw new HttpError(409, 'Resource planning is locked after execution starts.');
@@ -593,6 +805,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             if(budget!==null&&(!Number.isFinite(budget)||budget<0))throw new HttpError(400,'Enter a valid non-negative estimate.');
             const description=kind==='specialist'?'External specialist: '+str(object(task.externalResource).type):'Hire: '+str(tool!.name)+' × '+(Number(tool!.quantity)||1);
             const resourceId=externalResourceId(kind,str(tool?.id));
+            requirePostingVerified(b);
             const requirementId=await createMaintenanceRequirement(ctx,{
                 type:'service',source:'catalogue',requirement:description,technical:externalTechnical(kind,task,tool??{},{id:wo.id,window:resourceWindow(wo.data)}),
                 categoryCode:spec.categoryCode,subcategoryCode:spec.subcategoryCode,familyCode:spec.familyCode,itemCode:spec.code,attributes:object(b.attributes),
@@ -621,12 +834,14 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         const externalSpecialist={...bought,provider:str(bought.vendorName)||str(po!.data.vendorName),reference:po!.id,persons,availableDate:date,note:requiredText(b.note,'Confirmation evidence',5),at:nowIso(),by:ctx.uid,name:name(ctx)};
         await saveWo(ctx,wo,{taskPlanning:{...planning,[str(task.id)]:{...p,externalSpecialist}}},'task.external_specialist.confirmed',str(task.id));return {ok:true};
     }
+    // Read-only: how the chosen employees cover the task's competencies (advisory, shown live while allocating).
+    if (action === 'skill_check') return { ...(await allocationSkills(task, texts(b.personnel))), pm: wo.data.source === 'preventive_maintenance' };
     if (action === 'allocate') {
         const ids = [...new Set(texts(b.personnel))];
         const rawOverhead=b.overheadRoles===undefined?rows(object(p.allocation).overheadRoles??task.overheadRoles):rows(b.overheadRoles);
         if(rawOverhead.length>30||new Set(rawOverhead.map(r=>str(r.roleCode))).size!==rawOverhead.length)throw new HttpError(400,'Duplicate or excessive overhead roles.');
         const roles=new Map((await assessmentExecutionRoles(ctx,wo)).roles.map(r=>[r.code,r]));
-        const overheadRoles=rawOverhead.map(r=>{const role=roles.get(str(r.roleCode)),persons=Number(r.persons),hours=Number(r.hours);if(!role||!Number.isInteger(persons)||persons<1||persons>50||!Number.isFinite(hours)||hours<.25||hours>2000)throw new HttpError(400,'Choose a valid work group overhead role, headcount and hours.');return {roleCode:role.code,roleLabel:role.label,persons,hours};});
+        const overheadRoles=rawOverhead.map(r=>{const role=roles.get(str(r.roleCode)),persons=Number(r.persons),hours=wo.data.source==='preventive_maintenance'?Number(task.hours):Number(r.hours);if(!role||!Number.isInteger(persons)||persons<1||persons>50||!Number.isFinite(hours)||hours<.25||hours>2000)throw new HttpError(400,'Choose a valid work group overhead role, headcount and hours.');return {roleCode:role.code,roleLabel:role.label,persons,hours};});
         const directPersons=directHeadcount(task);
         const previousOverhead=rows(object(p.allocation).overheadRoles??task.overheadRoles);
         const overheadChanged=JSON.stringify(overheadRoles)!==JSON.stringify(previousOverhead);
@@ -635,18 +850,33 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             if(current.status==='pending')throw new HttpError(409,'Resolve the pending cost approval before changing overhead resources.');
         }
         const requiredPersons=directPersons+overheadRoles.reduce((n,r)=>n+r.persons,0);
-        if (ids.length < requiredPersons || ids.length > 50) throw new HttpError(400, 'Allocate enough personnel for this task.');
+        // A PM team identical to the planner's saved named assignment is authoritative (role slots validated on save).
+        const pmNamed=texts(object(object(wo.data.pmNamedAssignments)[str(task.id)]).personnel),pmNamedTeam=wo.data.source==='preventive_maintenance'&&pmNamed.length>0&&JSON.stringify([...pmNamed].sort())===JSON.stringify([...ids].sort());
+        if(ids.length<requiredPersons&&!(pmNamedTeam&&ids.length>=directPersons))throw new HttpError(400,'Personnel: '+ids.length+' selected of '+requiredPersons+' required ('+directPersons+' direct, '+(requiredPersons-directPersons)+' overhead). Add '+(requiredPersons-ids.length)+' more distinct employee(s), or remove unnecessary overhead roles.');
+        if(ids.length>50)throw new HttpError(400,'Select no more than 50 distinct employees.');
         const pool = await workGroupResourcePool(ctx.orgId, wo);
         const outside = requireOutsideGroupOptIn(ids, pool.people, b.includeOutsideGroup);
         const executionPool=await capacityContext(ctx);if(executionPool.active&&ids.some(id=>!executionPool.artisans.some(a=>a.id===id)))throw new HttpError(409,'All assigned employees must hold an active maintenance execution role.');
         for (const id of ids) identifier(id);
-        const coveredSkills = new Set<string>();
-        for (const id of ids) {
-            const employee = await getDoc(`users/${id}`);
-            texts(employee?.data.skillCodes).forEach((code) => coveredSkills.add(code));
+        let pmVerification:Obj|null=null;
+        if(wo.data.source==='preventive_maintenance'){
+            const start=Date.parse(str(b.pmProposedStart)),hours=Number(task.hours),end=start+hours*3600000;
+            if(!Number.isFinite(start)||!Number.isFinite(end)||hours<=0||hours>72)throw new HttpError(400,'Verify the selected personnel against a proposed activity interval before saving.');
+            const recommendation=await personnelRecommendations(ctx,wo,task,start,end,b.includeOutsideGroup===true);
+            const directRoles=new Map<string,number>();for(const r of (Array.isArray(task.subtaskRoles)?rows(task.subtaskRoles.flat()):rows(task.internalRoleRequirements))){const code=str(r.roleCode);if(code)directRoles.set(code,Math.max(directRoles.get(code)||0,Number(r.persons)||0));}for(const r of overheadRoles)directRoles.set(r.roleCode,(directRoles.get(r.roleCode)||0)+r.persons);
+            // Planner-authoritative: availability, overlapping work, loading, skills and headcount findings are advisory and recorded; work-group identity stays strict.
+            const verification=pmAllocationFindings(ids,recommendation.people,{hours,requiredRoles:[...directRoles].map(([code,count])=>({code,count})),requiredSkills:recommendation.requiredSkills,requiredPeople:requiredPersons,namedTeam:pmNamedTeam});
+            if(verification.blockers.length)throw new HttpError(409,verification.blockers.join('; '));
+            if(b.pmPersonnelVerified!==true)throw new HttpError(400,'Verify the selected personnel before saving.');
+            if(verification.warnings.length&&b.pmWarningsAcknowledged!==true)throw new HttpError(409,verification.warnings.join('; ')+' — acknowledge or choose another team.');
+            pmVerification={start:new Date(start).toISOString(),end:new Date(end).toISOString(),personnel:ids,policyVersion:recommendation.policy?.version||0,warnings:verification.warnings,plannerAuthoritative:verification.warnings.length>0,namedTeam:pmNamedTeam,verifiedBy:ctx.uid,verifiedAt:nowIso()};
         }
-        if (texts(task.skillCodes).some((code) => !coveredSkills.has(code)))
-            throw new HttpError(409, 'Allocated employees do not collectively cover the task HRM competencies.');
+        // Competency matching is advisory (PM records it in its own verification): a gap does not stop the plan, but the
+        // planner must acknowledge it, and the missing skills are recorded on the allocation and in the audit history.
+        const skillAssessment=await allocationSkills(task,ids),skillGaps=skillAssessment.missing;
+        const trainingRequirements=skillAssessment.trainees;
+        if (skillGaps.length && b.skillGapsAcknowledged !== true && !(wo.data.source==='preventive_maintenance'&&b.pmWarningsAcknowledged===true))
+            throw new HttpError(409, `The allocated employees do not hold: ${skillGaps.map((x) => x.label).join(', ')}. Acknowledge the competency gap to save, or choose other employees.`);
         if ((typeof object(task.assessmentSetup).equipment!=='boolean'||task.toolboxSufficient===true)&&b.toolsReady!==true||b.competenciesConfirmed!==true)
             throw new HttpError(400, 'Confirm tool availability and personnel competencies.');
         await saveWo(
@@ -667,6 +897,9 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                             outsideGroupOptIn: outside.length > 0,
                             toolsReady: b.toolsReady===true,
                             competenciesConfirmed: true,
+                            trainingTag:trainingRequirements.length>0,trainingRequirements,
+                            ...(skillGaps.length ? { skillGaps, skillGapsAcknowledged: { at: nowIso(), by: ctx.uid, name: name(ctx) } } : { skillGaps: [] }),
+                            ...(pmVerification?{pmVerification}:{}),
                             notes: requiredText(b.note, 'Allocation evidence'),
                             by: ctx.uid,
                             at: nowIso(),
@@ -678,7 +911,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
                 plannedByName: name(ctx),
             },
             'task.resources.allocated',
-            (pool.group?.code || 'No work group configured') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only'),
+            (pool.group?.code || 'No work group configured') + (outside.length ? ' · Outside group (explicitly selected): ' + outside.join(', ') : ' · Work group team only')+(pmVerification&&texts(pmVerification.warnings).length?' · Planner-confirmed despite: '+texts(pmVerification.warnings).join('; ').slice(0,600):'')+(skillGaps.length?' · Competency gap acknowledged: '+skillGaps.map(x=>x.label).join(', '):''),
         );
         return { ok: true };
     }
@@ -807,8 +1040,10 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         if (linkDoc && linkDoc.data.status === 'active' && trace?.open && Number(linkDoc.data.qty) >= shortage) {
             requirementId = str(linkDoc.data.requirementId);
             kind = str(linkDoc.data.kind) === 'replenishment' ? 'replenishment' : 'maintenance';
-            if (kind === 'maintenance' && trace.stage === 'verification')
+            if (kind === 'maintenance' && trace.stage === 'verification') {
+                requirePostingVerified(b);
                 await createMaintenanceRequirement(ctx, { glCode: b.glCode, dateRequired: b.dateRequired || str(spare.requiredDate) || expectedDates(wo.data).expectedStart, urgency: b.urgency, budget: b.budget ?? null }, { key, woCode: wo.id, taskId: task.id, resourceId: spare.id });
+            }
         } else {
             const cover = await openReplenishmentCover(ctx.orgId, materialId, warehouseId, shortage, key);
             if (cover) {
@@ -817,6 +1052,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
             } else {
                 const uom = PROCUREMENT_UNITS.find((u) => u.active && u.selectable && (u.code === str(spare.uom) || u.code === str(m.data.uom) || u.symbol.toLowerCase() === str(spare.uom).toLowerCase()));
                 if (!str(b.glCode)) throw new HttpError(400, `No open supply covers the shortage of ${shortage}. Choose the GL account and date required to raise the purchase requirement.`);
+                requirePostingVerified(b);
                 requirementId = await createMaintenanceRequirement(
                     ctx,
                     {
@@ -917,6 +1153,7 @@ async function resourceAction(ctx: OrgContext, wo: Doc, action: string) {
         ]
             .filter(Boolean)
             .join('\n');
+        requirePostingVerified(b);
         const requirementId = await createMaintenanceRequirement(
             ctx,
             {
@@ -1032,6 +1269,13 @@ export function zonedInstant(date: string, time: string, timeZone: string) {
  * the chosen work orders is scheduled; people allocated to several tasks do them one after another. Isolation and
  * permit prerequisites are listed for verification before physical work starts.
  */
+function verifiedPmIntervals(wo:Doc,selected?:Set<string>):VerifiedInterval[]{
+ if(wo.data.source!=='preventive_maintenance')return [];
+ return tasksOf(wo).filter(t=>!selected||selected.has(wo.id+'_'+str(t.id))).map(t=>{
+ const id=str(t.id),o=rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===id),v=object(object(object(object(wo.data.taskPlanning)[id]).allocation).pmVerification);
+ return {id:wo.id+'_'+id,requiredState:str(o?.requiredMachineState),start:str(v.start),end:str(v.end)};
+ });
+}
 async function windowSave(ctx: OrgContext) {
     const b = ctx.body,
         existing = b.windowId ? await currentWindow(ctx, b.windowId) : null;
@@ -1066,9 +1310,11 @@ async function windowSave(ctx: OrgContext) {
     for (const id of ids) {
         const wo = await order(ctx, id);
         await authority(ctx, wo, 'MNT.WO.schedule', groupGateRole(ctx.workGroupPolicy,'MNT.WINDOW.LOCK',recordPath(wo))!==null?'MNT.WINDOW.LOCK':'MNT.WO.PLAN');
+        if(wo.data.source==='preventive_maintenance')await pmRole(ctx,'booking',recordPath(wo));
         if (str(wo.data.unitId) !== equipmentId) throw new HttpError(400, `${id} is on other equipment (${str(wo.data.unitCode)}).`);
         const inThis = !!existing && texts(existing.data.workOrderIds).includes(id);
-        if (!(str(wo.data.status) === 'released' || (inThis && str(wo.data.status) === 'scheduled')))
+        const pmSplit=wo.data.source==='preventive_maintenance'&&['scheduled','in_progress'].includes(str(wo.data.status))&&!existing&&rows(b.tasks).some(t=>t.woCode===wo.id)&&rows(b.tasks).filter(t=>t.woCode===wo.id).every(t=>!str(object(wo.data.taskWindows)[str(t.taskId)])&&!terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.taskId)]).status)&&!object(object(wo.data.taskExecution)[str(t.taskId)]).startedAt);
+        if (!(str(wo.data.status) === 'released' || pmSplit || (inThis && str(wo.data.status) === 'scheduled')))
             throw new HttpError(409, `${id}: the planner must confirm readiness on the work order first.`);
         if(object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Work order is pending early closure.');
         await requireStageApproval(ctx,wo,'before_assessment');
@@ -1087,7 +1333,7 @@ async function windowSave(ctx: OrgContext) {
         if (!wos.some((wo) => tasksOf(wo).some((t) => `${wo.id}_${str(t.id)}` === key))) throw new HttpError(400, 'Choose tasks of the selected work orders.');
     for (const wo of wos)
         for (const t of tasksOf(wo)) {
-            if (object(object(wo.data.taskExecution)[str(t.id)]).startedAt) continue;
+            if (object(object(wo.data.taskExecution)[str(t.id)]).startedAt||wo.data.source==='preventive_maintenance'&&(terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)||pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data)))) continue;
             // A work order with chosen tasks contributes only those; one without contributes all its tasks.
             const picksHere = [...chosen].some((k) => k.startsWith(wo.id + '_'));
             if (picksHere && !chosen.has(`${wo.id}_${str(t.id)}`)) continue;
@@ -1098,6 +1344,7 @@ async function windowSave(ctx: OrgContext) {
                 else if (other && !['superseded'].includes(str(other.data.status)))
                     throw new HttpError(409, `${wo.id}: a task is already in window ${other.id}. Remove the work order from that window first.`);
             }
+            await pmRegistrySafety(ctx,wo,t);
             const personnel = texts(object(object(object(wo.data.taskPlanning)[str(t.id)]).allocation).personnel);
             const hours = Number(t.hours) || 0.25;
             const taskKey=wo.id+'_'+str(t.id),offset=offsets[taskKey]===undefined?0:Number(offsets[taskKey]);if(!Number.isFinite(offset)||offset<0||offset>durationHours||Math.abs(offset*4-Math.round(offset*4))>1e-6)throw new HttpError(400,'Choose a valid quarter-hour earliest start inside the window.');
@@ -1118,28 +1365,42 @@ async function windowSave(ctx: OrgContext) {
         delete sTask._deps;
     }
     if (!selected.length) throw new HttpError(409, 'Every task of these work orders has already started.');
-    const constraints=await windowTeamAvailability(ctx,start,durationHours,selected.map(t=>({...t,path:recordPath(wos.find(w=>w.id===t.woCode)!)})) as unknown as Obj[],existing?.id||'');
+    const selectedIds=new Set(selected.map(t=>t.id)),pmTasks=wos.flatMap(w=>verifiedPmIntervals(w,selectedIds));
+    let pmState='';
+    try{pmState=requiredPmState(pmTasks);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Invalid PM equipment state');}
+    if(pmState&&wos.some(w=>w.data.source!=='preventive_maintenance'))throw new HttpError(409,'Keep PM and other maintenance work in separate executable windows until their equipment-state requirements are jointly verified.');
+    const equipmentWindows=(await listDocs(root(ctx)+'/maintenance_windows')).filter(d=>d.data.model===EQUIPMENT_WINDOW&&d.data.equipmentId===equipmentId).map(d=>({id:d.id,start:str(d.data.start),end:str(d.data.end),status:str(d.data.status)}));
+    const conflictingWindow=overlappingEquipmentWindow(Date.parse(start),Date.parse(end),equipmentWindows,existing?.id||'');
+    if(conflictingWindow&&(pmState||wos.some(w=>w.data.source==='preventive_maintenance')))throw new HttpError(409,'Equipment already booked in '+conflictingWindow.id+'. Select a non-overlapping execution interval.');
+    // PM windows follow the planner-confirmed occurrence intervals and named teams; personnel availability is advisory there.
+    const constraints=pmState?new Map<string,{start:number;end:number}[]>():await windowTeamAvailability(ctx,start,durationHours,selected.map(t=>({...t,path:recordPath(wos.find(w=>w.id===t.woCode)!)})) as unknown as Obj[],existing?.id||'');
     const levelled=levelResources(selected,durationHours,constraints),schedule=levelled.schedule;
     selected.splice(0,selected.length,...levelled.tasks);
     const needed = Math.max(...schedule.tasks.map((t) => t.finish));
     const cycle=await getMaintenanceCycle(ctx);
     for(const t of schedule.tasks){const w=wos.find(x=>x.id===t.woCode);if(!w||!w.data.cycleAdmission)continue;const zone=str(object(w.data.currentCycleAdmission).timeZone)||str(object(w.data.cycleAdmission).timeZone)||cycle.timeZone,a=localDate(new Date(Date.parse(start)+t.start*3600000),zone),z=localDate(new Date(Date.parse(start)+t.finish*3600000-1),zone);if(a<str(w.data.scheduledStart)||z>str(w.data.scheduledEnd))throw new HttpError(409,w.id+': the task falls outside the Work Order start/end dates. Change and reconfirm the plan before scheduling.');}
-    const capacity=await capacityForWindow(ctx,start,schedule.tasks.map(t=>({...t,path:texts(wos.find(w=>w.id===t.woCode)?.data.path)})) as unknown as Obj[],existing?.id||'');
-    if (b.action === 'preview_window') return { schedule:{...schedule,conflicts:[...schedule.conflicts,...capacity.blockers]}, neededHours: needed, start, end,capacityWarnings:capacity.warnings };
+    const capacity=await capacityForWindow(ctx,start,schedule.tasks.map(t=>({...t,path:texts(wos.find(w=>w.id===t.woCode)?.data.path)})) as unknown as Obj[],existing?.id||'',!!pmState);
+    const pmProblems=pmSlotProblems(pmTasks,schedule.tasks.map(t=>({id:t.id,start:Date.parse(start)+t.start*3600000,end:Date.parse(start)+t.finish*3600000})));
+    if (b.action === 'preview_window') return { schedule:{...schedule,conflicts:[...schedule.conflicts,...capacity.blockers,...pmProblems]}, neededHours: needed, start, end,capacityWarnings:capacity.warnings,pmRequiredState:pmState };
+    if(pmProblems.length)throw new HttpError(409,pmProblems.slice(0,8).join(' '));
+    // PM windows follow verified maintenance intervals; production scheduling is not a prerequisite.
+    // Required machine state and physical safety authorization remain mandatory at execution.
     if (needed > durationHours + 1e-6)
         throw new HttpError(409, `The work needs ${Math.round(needed * 100) / 100} h but the window is ${durationHours} h. Lengthen the window or remove a work order.`);
     if(capacity.blockers.length)throw new HttpError(409,capacity.blockers.slice(0,8).join(' '));
     if (schedule.conflicts.length) throw new HttpError(409, schedule.conflicts.join(' '));
-    const overrideReason=str(b.capacityOverrideReason).trim().slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
+    const overrideReason=(str(b.capacityOverrideReason).trim()||(pmState?'PM planner allocation confirmed; availability, overlap and loading findings are advisory.':'' )).slice(0,500);if(capacity.warnings.length&&overrideReason.length<10)throw new HttpError(409,'Acknowledge capacity warnings with a documented planning reason (10+ characters).');
     // Safety prerequisites to verify before physical work starts (isolation and permits).
     const steps: Obj[] = [],
-        catalogue = await safetyCatalogue();
+        catalogue = await safetyCatalogue(ctx);
     const label = (kind: string, code: string) => str(rows(catalogue[kind]).find((x) => x.code === code)?.label) || code;
     const needsIsolation = wos.some((wo) => tasksOf(wo).some((t) => t.lotoRequired === true));
     for (const e of await equipmentSafety(ctx, wos)) {
+        // PM inherits the exact equipment registry isolation plan, not blanket legacy stored-energy steps.
+        if(wos.every(w=>w.data.source==='preventive_maintenance'&&object(w.data.pmPlanningScope).source==='published_catalogue'))continue;
         const energy = object(e.storedEnergy);
         if (energy.initialized !== true) {
-            if (needsIsolation) throw new HttpError(409, `Complete the stored energy assessment for ${str(e.name)} before scheduling isolation work.`);
+            if (needsIsolation && !relaxSafety(await safetyBypassActive(ctx), ctx, 'planning.stored_energy')) throw new HttpError(409, `Complete the stored energy assessment for ${str(e.name)} before scheduling isolation work.`);
             continue;
         }
         for (const source of rows(energy.items))
@@ -1148,14 +1409,17 @@ async function windowSave(ctx: OrgContext) {
     for (const sTask of selected) {
         const t = tasksOf(wos.find((w) => w.id === sTask.woCode)!).find((x) => x.id === sTask.taskId)!;
         const exceptional=object(object(t.registrySafety).classificationVerdict).exception===true;
+        const program=object(object(t.registrySafety).controlPrograms);
         const instructions = [
             ...(exceptional?['Independent Safety authorization: confirm task-specific protective measures, permits and conditions before execution']:[]),
             ...(t.lotoRequired === true ? (rows(object(t.registrySafety).energyPlan).length?rows(object(t.registrySafety).energyPlan).filter(p=>p.state==='isolate').map(p=>'LOTO: isolate, lock, tag and prove zero '+str(p.label)+' · '+str(p.tag)):texts(t.energySourceCodes).map((c) => `LOTO: isolate, lock, tag and prove zero ${label('hazardousEnergy', c)}`)) : []),
             ...(t.liveEquipment === true ? ['Live work: authorized procedure, guarding, exclusion zone and emergency stop ready'] : []),
+            ...rows(program.shortIntervention).map(d=>'Short Intervention: verify '+str(d.tag)+' · '+str(d.label)+' · '+str(d.procedure)),
+            ...texts(t.permitCodes).map(c=>'Verify applicable permit '+c+' and its authorization'),
             str(t.isolation),
             ...rows(t.risk).filter((r) => str(r.permit)).map((r) => `${str(r.permit)}: ${str(r.controls)}`),
         ].filter(Boolean);
-        for (const instruction of instructions) steps.push({ id: maintenanceKey(sTask.id, instruction), taskId: sTask.id, instruction, ...(instruction.startsWith('Independent Safety authorization:')?{independentSafety:true,equipmentId:str(wos.find(w=>w.id===sTask.woCode)?.data.unitId)}:{}), completedAt: '', completedBy: '' });
+        for (const instruction of instructions) steps.push({ id: maintenanceKey(sTask.id, instruction, ...(str(t.pmSafetyReviewedAt)?[hash(t.registrySafety),str(t.pmSafetyReviewedAt)]:[])), taskId: sTask.id, instruction, ...(instruction.startsWith('Independent Safety authorization:')?{independentSafety:true,equipmentId:str(wos.find(w=>w.id===sTask.woCode)?.data.unitId)}:{}), completedAt: '', completedBy: '' });
     }
     // Keep verifications already done for unchanged prerequisites.
     const previous = new Map(rows(existing?.data.safetySteps).map((x) => [str(x.id), x]));
@@ -1189,6 +1453,7 @@ async function windowSave(ctx: OrgContext) {
         scheduledAt: nowIso(),
         capacityWarnings:capacity.warnings,
         manualOffsets:offsets,
+        ...(pmState?{pmRequiredMachineState:pmState,pmPlanningBasis:'maintenance_schedule'}:{}),
         capacityOverride:capacity.warnings.length?{by:ctx.uid,at:nowIso(),reason:overrideReason,warnings:capacity.warnings}:null,
         updatedAt: nowIso(),
         history: history(ctx, existing?.data || {}, revision === 1 ? 'Window scheduled' : 'Window revised (revision ' + revision + ')', str(b.reason)),
@@ -1233,12 +1498,12 @@ function windowClosureSummary(w:Doc,wos:Doc[]) {
     const orders=members.map(id=>wos.find(x=>x.id===id));
     const eligible=w.data.model===EQUIPMENT_WINDOW&&members.length>0&&orders.every(wo=>!!wo&&tasksOf(wo).length>0&&tasksOf(wo).every(t=>rows(w.data.tasks).some(s=>s.woCode===wo.id&&s.taskId===t.id)));
     const fully=orders.filter((wo):wo is Doc=>!!wo);
-    return {eligible,ready:eligible&&fully.every(wo=>wo.data.status==='closed'&&wo.data.closureMode==='early'||tasksOf(wo).every(t=>{const e=object(object(wo.data.taskExecution)[str(t.id)]);return e.status==='completed'&&e.reconciled===true;})),
+    return {eligible,ready:eligible&&fully.every(wo=>wo.data.status==='closed'&&wo.data.closureMode==='early'||tasksOf(wo).every(t=>{const e=object(object(wo.data.taskExecution)[str(t.id)]);return terminalTask(wo.data.source,e.status)&&e.reconciled===true;})),
         safety:fully.filter(wo=>wo.data.status==='closed'&&wo.data.closureMode==='early'||!!object(wo.data.safetySignoff).at).length,
         closed:fully.filter(wo=>wo.data.status==='closed').length,total:members.length};
 }
 async function windowManagedClosure(ctx:OrgContext,wo:Doc){
-    if(isRequestClosureOrder(wo.data)||object(wo.data.earlyClosureRequest).at||wo.data.closureMode==='early'||!wo.data.windowId)return false;
+    if(isWindowFreeOrder(wo.data)||object(wo.data.earlyClosureRequest).at||wo.data.closureMode==='early'||!wo.data.windowId)return false;
     const w=await getDoc(`${root(ctx)}/maintenance_windows/${identifier(wo.data.windowId)}`);
     if(!w)return false;
     const members=await Promise.all(texts(w.data.workOrderIds).map(id=>internalOrder(ctx,id)));
@@ -1254,6 +1519,11 @@ async function windowAction(ctx: OrgContext, action: string) {
     if(action==='window_close_safety'){
         const summary=windowClosureSummary(w,c.wos);
         if(!summary.ready||w.data.status!=='completed')throw new HttpError(409,'Complete and reconcile all work orders before window safety sign-off.');
+        if(object(w.data.ganttSettings).requireClosureVerification===true){
+            // Planner-enabled gate: every executed task of the window needs its role-authorized closure verification.
+            const missing=c.wos.flatMap(wo=>rows(w.data.schedule&&object(w.data.schedule).tasks).filter(t=>t.woCode===wo.id&&!t.safety).map(t=>str(t.taskId)).filter(tid=>['completed','partial'].includes(str(object(object(wo.data.taskExecution)[tid]).status))&&!object(object(wo.data.taskVerification)[tid]).at).map(tid=>wo.id+'/'+tid));
+            if(missing.length)throw new HttpError(409,'Verify the closure of every executed task first: '+missing.slice(0,8).join(', ')+(missing.length>8?' …':''));
+        }
         const active=c.wos.filter(wo=>wo.data.status!=='closed');
         for(const wo of active){await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');await ensureClosureResources(ctx,wo);requireClosureFeedback(wo.data);}
         const incidents=(await listDocs(root(ctx)+'/safety_incidents')).filter(i=>c.wos.some(wo=>wo.id===i.data.woCode));
@@ -1289,7 +1559,7 @@ async function windowAction(ctx: OrgContext, action: string) {
             equipment: snapshot.equipment,
             workOrders: snapshot.workOrders,
             fingerprint: snapshot.fingerprint,
-            safetyCatalogue: await safetyCatalogue(),
+            safetyCatalogue: await safetyCatalogue(ctx),
             approvedSnapshot: snapshot,
         };
     }
@@ -1305,7 +1575,7 @@ async function windowAction(ctx: OrgContext, action: string) {
                 tasks: tasksOf(wo).filter((t) => rows(w.data.tasks).some((s) => s.woCode === wo.id && s.taskId === t.id)),
             })),
             fingerprint: c.fingerprint,
-            safetyCatalogue: await safetyCatalogue(),
+            safetyCatalogue: await safetyCatalogue(ctx),
             approvedSnapshot: w.data.approvedReport || null,
         };
     if (['approve_engineering', 'approve_safety', 'reject_window', 'authorize_window'].includes(action))
@@ -1321,7 +1591,11 @@ async function windowAction(ctx: OrgContext, action: string) {
         }
         const id = str(b.stepId);
         const target=rows(w.data.safetySteps).find(s=>s.id===id);if(!target)throw new HttpError(400,'Choose a safety prerequisite.');
-        if(target.independentSafety===true)await requireAt(ctx,PERMS.riskVerify,str(target.equipmentId),'write','Independent Safety authorization requires a Safety verifier at this equipment.');
+        if(target.independentSafety===true){
+            await requireAt(ctx,PERMS.riskVerify,str(target.equipmentId),'write','Independent Safety authorization requires a Safety verifier at this equipment.');
+            const selected=rows(w.data.tasks).find(t=>t.id===target.taskId);
+            if(selected){const wo=await internalOrder(ctx,selected.woCode),task=tasksOf(wo).find(t=>t.id===selected.taskId);if(wo.data.source==='preventive_maintenance'&&task&&str(task.pmSafetyReviewedBy)===ctx.uid)throw new HttpError(403,'A different Safety verifier must authorize exceptional PM work.');}
+        }
         const steps = rows(w.data.safetySteps).map((s) =>
             s.id === id
                 ? { ...s, completedAt: nowIso(), completedBy: ctx.uid, evidence: requiredText(b.note, 'Safety verification evidence', 5) }
@@ -1340,7 +1614,7 @@ async function windowAction(ctx: OrgContext, action: string) {
 }
 
 async function reconcileTask(ctx: OrgContext, wo: Doc, task: Obj, execution: Obj, confirmOnly = false) {
-    if (execution.status !== 'completed') throw new HttpError(409, 'Record task completion feedback before reconciliation.');
+    if (!taskPerformed(wo.data.source,execution.status)) throw new HttpError(409, 'Record actual task feedback before reconciliation.');
     if (execution.reconciled === true) return { ok: true, reused: true };
     const allIssues = (await listDocs(`${root(ctx)}/goods_issues`)).filter(
         (i) => i.data.workOrderId === wo.id && i.data.taskId === task.id,
@@ -1565,6 +1839,28 @@ async function actualClosureChoice(key:string,code:unknown,label:string){
     const group=items.find(x=>x.code===item.category);
     return {code:str(item.code),label:str(item.label),group:str(group?.label)||str(item.label)};
 }
+/** Schedule window of the PM occurrence (hourly slot, shift, day or week) in the order's time zone. */
+async function pmTimingWindow(ctx:OrgContext,wo:Doc,occurrence:Obj){
+    const schedule=str(occurrence.scheduleId)?await getDoc(root(ctx)+'/maintenance_pm_schedules/'+identifier(occurrence.scheduleId)):null;
+    return pmScheduleWindow({unit:str(schedule?.data.frequencyUnit),frequency:Number(schedule?.data.frequency)||1,shiftStarts:texts(schedule?.data.shiftStarts),dueAt:str(occurrence.dueAt)||null,scheduledStart:str(occurrence.scheduledStart),scheduledEnd:str(occurrence.scheduledEnd)},pmStoredZone(wo.data));
+}
+/** PM feedback version 2: outcome by CHECK / EXECUTE classification, actual time from End task, optional follow-ups. */
+async function pmOutcomeFeedback(ctx:OrgContext,wo:Doc,task:Obj,occurrence:Obj,e:Obj,submitted:Obj){
+    const mode=pmModeOf(occurrence,task),{outcome}=pmOutcomeFor(mode,submitted.pmOutcome),timing=object(e.pmTiming);
+    let minutes=Number(timing.actualMinutes);
+    if(!Number.isInteger(minutes)||minutes<=0){minutes=Number(submitted.durationMinutes);if(!Number.isInteger(minutes)||minutes<=0||minutes>525600)throw new HttpError(400,'Enter actual time in whole minutes.');}
+    const cycle=await getMaintenanceCycle(ctx),endAt=str(timing.actualEndAt)||str(e.physicalFinishedAt)||nowIso();
+    const remarks=str(submitted.remarks).trim().slice(0,1000);
+    const issue=outcome==='issue_observed'?readPmIssue(submitted.issue):null;
+    const breakIn=object(submitted.breakIn).done===true?readBreakIn(submitted.breakIn,ctx.uid):null;
+    const feedback:Obj={closureFieldsVersion:2,pmOutcome:outcome,pmOutcomeLabel:PM_OUTCOMES[outcome].label,pmActivityMode:mode||'unclassified',
+        workPerformed:remarks||(issue?PM_OUTCOMES.issue_observed.workDefault+' '+issue.title:PM_OUTCOMES[outcome].workDefault),remarks,
+        followUp:str(submitted.followUp).trim().slice(0,1000),pmStopConfirmed:submitted.pmStopConfirmed===true,
+        actualMinutes:minutes,actualHours:minutes/60,durationMinutes:minutes,dateClosed:localDate(new Date(endAt),cycle.timeZone),closedBy:ctx.uid,closedByName:name(ctx),
+        maintenanceTypeCode:str(task.maintenanceTypeCode)||str(wo.data.maintenanceTypeCode),maintenanceTypeLabel:str(task.maintenanceTypeLabel)||str(wo.data.maintenanceTypeLabel),
+        qualityOutcome:'not_assessed',qualitySource:'pm_outcome',services:rows(submitted.services),...(issue?{issue:issue as unknown as Obj}:{}),breakInDone:!!breakIn};
+    return {feedback,issue:issue as unknown as Obj|null,breakIn};
+}
 async function normalClosureFeedback(ctx:OrgContext,wo:Doc,task:Obj,feedback:Obj):Promise<Obj>{
     if(feedback.closureFieldsVersion!==1)return feedback;
     const failure=await actualClosureChoice('failureModes',feedback.failureModeCode,'failure mode');
@@ -1611,6 +1907,11 @@ async function ensureClosureResources(ctx:OrgContext,wo:Doc){
     }
     for(const task of tasksOf(wo)){
         const e=object(executions[str(task.id)]),plan=object(planning[str(task.id)]),reports=object(object(wo.data.serviceReports)[str(task.id)]);
+        if(skippedPmTask(wo.data.source,e.status)&&e.reconciliationMode==='unused_resources_released'){
+            const check=await earlyClosureCommitments(ctx,wo,str(task.id));
+            if(check.blocked.length||check.uncommitted.length||check.associated.length||check.owned.some(r=>!['cancelled','rejected'].includes(str(r.data.status)))||check.cancellableRequisitions.length||(await listDocs(root(ctx)+'/inventory_reservations')).some(r=>r.data.workOrderId===wo.id&&r.data.taskId===task.id&&(Number(r.data.qty)>0||Number(r.data.issued)>0)))throw new HttpError(409,'Resolve remaining resource commitments on the unexecuted PM task.');
+            continue;
+        }
         for(const spare of rows(task.spares)){
             const p=object(plan[str(spare.id)]),req=str(p.requirementId);
             if(req&&!links.some(l=>l.data.requirementId===req)){
@@ -1644,17 +1945,19 @@ export function closurePurchaseState(po:Obj,exclusive:boolean){
     if(['open','sent'].includes(status))return 'procurement';
     return 'blocked';
 }
-async function earlyClosureCommitments(ctx:OrgContext,wo:Doc){
+async function earlyClosureCommitments(ctx:OrgContext,wo:Doc,taskId?:string){
     const [requirements,links,orders,requisitions]=await Promise.all([listDocs(root(ctx)+'/procurement_requirements'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/procurement_orders'),listDocs(root(ctx)+'/procurement_requisitions')]);
-    const associated=links.filter(x=>x.data.woCode===wo.id&&x.data.status==='active');
-    const owned=requirements.filter(x=>x.data.source==='maintenance'&&object(x.data.maintenanceSource).woCode===wo.id&&!links.some(l=>l.data.requirementId===x.id&&l.data.status==='active'&&l.data.woCode!==wo.id));
+    const matchesTask=(x:Obj)=>!taskId||str(x.taskId)===taskId;
+    const associated=links.filter(x=>x.data.woCode===wo.id&&x.data.status==='active'&&matchesTask(x.data));
+    const sources=requirements.filter(x=>x.data.source==='maintenance'&&object(x.data.maintenanceSource).woCode===wo.id&&matchesTask(object(x.data.maintenanceSource)));
+    const owned=sources.filter(x=>!links.some(l=>l.data.requirementId===x.id&&l.data.status==='active'&&(l.data.woCode!==wo.id||!matchesTask(l.data))));
     const ownIds=new Set(owned.map(x=>x.id));
-    const plan=object(wo.data.taskPlanning),items=Object.values(plan).flatMap(v=>Object.values(object(v))).map(object);
-    const ids=new Set([...requirements.filter(x=>x.data.source==='maintenance'&&object(x.data.maintenanceSource).woCode===wo.id).map(x=>x.id),...associated.map(x=>str(x.data.requirementId)),...items.map(x=>str(x.requirementId))].filter(Boolean));
+    const plan=object(wo.data.taskPlanning),items=(taskId?[object(plan[taskId])]:Object.values(plan)).flatMap(v=>Object.values(object(v))).map(object);
+    const ids=new Set([...sources.map(x=>x.id),...associated.map(x=>str(x.data.requirementId)),...items.map(x=>str(x.requirementId))].filter(Boolean));
     const poIds=new Set(items.map(x=>str(x.poId)).filter(Boolean));
     const reqMap=new Map(requisitions.map(r=>[r.id,str(r.data.requirementId)]));
     const refs=(p:Doc)=>[str(p.data.requirementId),...texts(p.data.requirementIds),...rows(p.data.lines).map(l=>str(l.requirementId)||reqMap.get(str(l.requisitionId))||'')].filter(Boolean);
-    const matched=orders.filter(p=>poIds.has(p.id)||refs(p).some(id=>ids.has(id))||rows(p.data.lines).some(l=>l.workOrderId===wo.id||l.woCode===wo.id));
+    const matched=orders.filter(p=>poIds.has(p.id)||refs(p).some(id=>ids.has(id))||rows(p.data.lines).some(l=>(l.workOrderId===wo.id||l.woCode===wo.id)&&(!taskId||!str(l.taskId)||str(l.taskId)===taskId)));
     const classify=(p:Doc)=>closurePurchaseState(p.data,refs(p).length>0&&refs(p).every(id=>ownIds.has(id))&&rows(p.data.lines).every(l=>ownIds.has(str(l.requirementId)||reqMap.get(str(l.requisitionId))||'')));
     const uncommitted=matched.filter(p=>classify(p)==='uncommitted');
     const procurement=matched.filter(p=>classify(p)==='procurement');
@@ -1664,7 +1967,7 @@ async function earlyClosureCommitments(ctx:OrgContext,wo:Doc){
     const heldIds=new Set(active.flatMap(refs));
     const heldReqs=new Set(active.flatMap(p=>rows(p.data.lines).map(l=>str(l.requisitionId))));
     const cancellableRequisitions=requisitions.filter(r=>ownIds.has(str(r.data.requirementId))&&!heldIds.has(str(r.data.requirementId))&&!heldReqs.has(r.id)&&str(r.data.status)!=='cancelled');
-    return {owned,associated,blocked,procurement,hard,uncommitted,cancellableRequisitions,heldIds};
+    return {owned,associated,blocked,procurement,hard,uncommitted,cancellableRequisitions,heldIds,unownedIds:[...ids].filter(id=>!ownIds.has(id)),missingPoIds:[...poIds].filter(id=>!orders.some(o=>o.id===id))};
 }
 function closureProcurementWrites(ctx:OrgContext,check:Awaited<ReturnType<typeof earlyClosureCommitments>>,reason:string,at:string):Write[]{
     const writes:Write[]=[];
@@ -1680,8 +1983,8 @@ async function ensureEarlyActuals(ctx:OrgContext,wo:Doc){
     const executions=object(wo.data.taskExecution);
     for(const task of tasksOf(wo)){
         const e=object(executions[str(task.id)]);
-        if(e.startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(str(e.status))){
-            if(e.status!=='completed'||e.reconciled!==true)throw new HttpError(409,'Record actual feedback and reconcile every started task before early closure.');
+        if(e.startedAt||['in_progress','blocked','awaiting_feedback','completed','partial'].includes(str(e.status))){
+            if(!taskPerformed(wo.data.source,e.status)||e.reconciled!==true)throw new HttpError(409,'Record actual feedback and reconcile every started task before early closure.');
             taskCompletion(task,object(e.feedback));
         }
     }
@@ -1702,7 +2005,7 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
     else if(safetyFinal)await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');
     else await authority(ctx,wo,cancel?'MNT.WO.cancel':'MNT.WO.close');
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'This order is already final.');
-    if(isRequestClosureOrder(wo.data))throw new HttpError(409,'Use safety sign-off to close the retrospective work order.');
+    if(isWindowFreeOrder(wo.data))throw new HttpError(409,'Use safety sign-off to close work that was already executed (retrospective or break-in).');
     return withLock(ctx.orgId,'maintenance_po_commitment',async()=>{
         const fresh=await getDoc(root(ctx)+'/work_orders/'+wo.id);if(!fresh||['closed','cancelled'].includes(str(fresh.data.status)))return {ok:true};wo={...fresh,data:{...fresh.data,...(safetyFinal?{safetySignoff:object(wo.data.safetySignoff)}:{}),...(technicalFinal?{technicalClosure:object(wo.data.technicalClosure)}:{})}};
         const check=await earlyClosureCommitments(ctx,wo);
@@ -1742,11 +2045,11 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
         if(procurementFinal&&started&&!object(wo.data.safetySignoff).at){await saveWo(ctx,wo,{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:nowIso()}},'work_order.procurement_cancellation_resolved',reason);return {ok:true,pendingSafety:true};}
         await ensureEarlyActuals(ctx,wo);
         if(started&&!object(wo.data.safetySignoff).at)throw new HttpError(409,'Complete safety sign-off for the work actually performed.');
-        if(!cancel&&!technicalFinal&&(technicalClosureApprovalRequired(wo.data)||object(wo.data.technicalClosurePending).at)){
+        if(!cancel&&!technicalFinal&&(technicalClosureApprovalRequired(wo.data)||trainingClosureRows(wo.data).length>0||object(wo.data.technicalClosurePending).at)){
             const pending=object(wo.data.technicalClosurePending);
             if(pending.at)return {ok:true,pendingTechnicalApproval:true};
             const at=nowIso(),earlyClosureRequest=prior.at?prior:{at,by:ctx.uid,name:name(ctx),reason};
-            await saveWo(ctx,wo,{earlyClosureRequest,...(object(wo.data.procurementClosureRequest).at?{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:nowIso()}}:{}),technicalClosurePending:{at,by:ctx.uid,name:name(ctx),mode:'early',policyVersion:readMaintenancePolicySnapshot(wo.data.maintenanceGovernance)!.version}},'work_order.technical_closure_requested',reason);
+            await saveWo(ctx,wo,{earlyClosureRequest,...(object(wo.data.procurementClosureRequest).at?{procurementClosureRequest:{...object(wo.data.procurementClosureRequest),resolvedAt:nowIso()}}:{}),technicalClosurePending:{at,by:ctx.uid,name:name(ctx),mode:'early',policyVersion:readMaintenancePolicySnapshot(wo.data.maintenanceGovernance)?.version||0}},'work_order.technical_closure_requested',reason);
             return {ok:true,pendingTechnicalApproval:true};
         }
         const at=nowIso(),execution=object(wo.data.taskExecution);
@@ -1763,6 +2066,7 @@ async function earlyClose(ctx:OrgContext,wo:Doc,prepare=false,safetyFinal=false,
         await commit(writes);
         await event(ctx,cancel?'work_order.cancelled':'work_order.early_closed',wo.id,reason);
         await syncOrderAfter(ctx,wo.id,cancel?'work_order.cancelled':'work_order.early_closed');
+        if(!cancel)await settleWorkOrder(ctx,wo.id);
         return {ok:true};
     });
 }
@@ -1797,7 +2101,7 @@ async function finalizeSafetyClosure(ctx:OrgContext,wo:Doc){
             );
         const services = tasksOf(wo).reduce(
             (n, t) =>
-                n +
+                skippedPmTask(wo.data.source,object(executions[str(t.id)]).status)?n:n +
                 rows(t.services).reduce(
                     (sum, s) => sum + Number(object(object(object(wo.data.taskPlanning)[str(t.id)])[str(s.id)]).cost || 0),
                     0,
@@ -1834,7 +2138,7 @@ async function finalizeSafetyClosure(ctx:OrgContext,wo:Doc){
             let complete = true;
             for (const s of rows(window.data.tasks)) {
                 const other = await internalOrder(ctx, s.woCode);
-                if (!(other.data.status==='closed'&&other.data.closureMode==='early')&&object(object(other.data.taskExecution)[str(s.taskId)]).status !== 'completed') complete = false;
+                if (!(other.data.status==='closed'&&other.data.closureMode==='early')&&!terminalTask(other.data.source,object(object(other.data.taskExecution)[str(s.taskId)]).status)) complete = false;
             }
             if (complete)
                 await commit([
@@ -1846,8 +2150,51 @@ async function finalizeSafetyClosure(ctx:OrgContext,wo:Doc){
                     },
                 ]);
         }
-        return { ok: true };
+        // Financial settlement: internal labour is journalled to the work order cost center at closure.
+        const settlement = await settleWorkOrder(ctx, wo.id);
+        return { ok: true, settlement: str(object(settlement).status) };
     }
+/** Executed break-in: once stores has issued every spare used, an executor confirms actual usage (and BOM installs). */
+async function breakInConfirmUsage(ctx:OrgContext,wo:Doc,task:Obj|undefined,e:Obj){
+    if(!task)throw new HttpError(400,'Select the break-in task.');
+    if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+    if(object(wo.data.safetySignoff).at)throw new HttpError(409,'Task execution is locked after safety sign-off or closure.');
+    if(e.status!=='awaiting_issue')throw new HttpError(409,'Actual usage is confirmed once, after stores has issued the spares.');
+    if(!texts(e.performers).includes(ctx.uid)&&!bypass(ctx,'mnt.task.execution_team'))throw new HttpError(403,'Only the people who did the break-in job confirm the spares used.');
+    const state=await breakInIssueState(ctx,wo);
+    if(!state.complete)throw new HttpError(409,state.openVouchers.length?'Stores has not yet issued voucher '+state.openVouchers.join(', ')+'.':'Stores has not yet issued every spare used on this break-in job.');
+    const at=nowIso();
+    await reconcileTask(ctx,wo,task,{...e,status:'completed',completedAt:at,completedBy:ctx.uid},true);
+    const fresh=(await getDoc(root(ctx)+'/work_orders/'+wo.id))!;
+    if(str(fresh.data.status)==='in_progress')await saveWo(ctx,fresh,{status:'completed',completedAt:at,completedBy:ctx.uid,completedByName:name(ctx)},'break_in.usage_confirmed',str(task.id));
+    return {ok:true};
+}
+/** Executed break-in: (re)submit the actual spares cost for Chart of Authority approval (planner; reason required). */
+async function breakInSubmitCost(ctx:OrgContext,wo:Doc){
+    await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+    const ca=object(wo.data.costApproval);
+    if(ca.status==='approved')throw new HttpError(409,'The break-in cost is already approved.');
+    if(ca.status==='pending'&&str(ca.requestId)){
+        const req=await getDoc(root(ctx)+'/fin_requests/'+identifier(ca.requestId));
+        if(req&&!['rejected','withdrawn'].includes(str(req.data.status)))throw new HttpError(409,str(ca.requestId)+' is still waiting for approval.');
+    }
+    const reason=requiredText(ctx.body.reason,'Reason for submitting the break-in cost',10).slice(0,500);
+    // Actual consumption once reconciled, otherwise the booked usage; unit cost from the posted issue, else the booked
+    // average cost, else the live average cost of the material.
+    const booked=rows(object(wo.data.breakInBooking).spares),consumed=Object.values(object(wo.data.taskExecution)).flatMap(x=>rows(object(x).consumption));
+    const source=consumed.length?consumed.map(c=>({materialId:str(c.materialId),warehouseId:str(c.warehouseId),materialNumber:str(c.materialNumber),description:str(c.description),qty:Number(c.consumed),uom:str(c.uom),unitCost:Number(c.unitCost)>0?Number(c.unitCost):null})):booked.map(b=>({materialId:str(b.materialId),warehouseId:str(b.warehouseId),materialNumber:str(b.materialNumber),description:str(b.description),qty:Number(b.qty),uom:str(b.uom),unitCost:Number(b.unitCost)>0?Number(b.unitCost):null}));
+    const lines:Obj[]=[];
+    for(const l of source){
+        let unit=l.unitCost??(Number(booked.find(b=>str(b.materialId)===l.materialId)?.unitCost)||null);
+        if(unit===null){const v=await stockValOf(ctx.orgId,l.warehouseId,l.materialId);unit=v.updateTime&&v.avg>0?v.avg:null;}
+        lines.push({materialNumber:l.materialNumber,description:l.description,qty:l.qty,uom:l.uom,unitCost:unit,value:unit===null?null:Math.round(unit*l.qty*100)/100});
+    }
+    const amount=lines.reduce<number>((n,l)=>n+(Number(l.value)||0),0);
+    if(!(amount>0)){await saveWo(ctx,wo,{costApproval:{status:'not_required',amount:0,lines}},'break_in.cost_not_required',reason);return {ok:true,status:'not_required'};}
+    const costApproval=await submitBreakInCost(ctx,wo,{amount,lines},reason);
+    await saveWo(ctx,wo,{costApproval},'break_in.cost_submitted',costApproval.requestId+' · '+costApproval.amount);
+    return {ok:true,requestId:costApproval.requestId};
+}
 export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action: string) {
     const b = ctx.body,
         executions = object(wo.data.taskExecution),
@@ -1855,6 +2202,164 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         e = object(executions[str(b.taskId)]);
     const retrospective=isRequestClosureOrder(wo.data);
     if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be reopened or modified.');
+    if(isExecutedBreakIn(wo.data)){
+        // Executed break-in: work is done. Only stores issue (inventory routes), usage confirmation, reconciliation,
+        // Chart of Authority cost approval, incidents, safety sign-off and technical closure remain.
+        if(!['break_in_confirm_usage','break_in_submit_cost','reconcile_task','safety_signoff','report_incident','clear_incident','technical_close','confirm_closure_rca'].includes(action))
+            throw new HttpError(409,'This break-in job was booked as executed work. Stores issue its spares, the executor confirms actual usage, then cost approval and safety sign-off close it.');
+        if(action==='break_in_confirm_usage')return breakInConfirmUsage(ctx,wo,task,e);
+        if(action==='break_in_submit_cost')return breakInSubmitCost(ctx,wo);
+        if(action==='reconcile_task'){
+            await authority(ctx,wo,'MNT.view','MNT.SPARES.RECONCILE');
+            if(!task)throw new HttpError(400,'Select a maintenance task.');
+            if(object(wo.data.safetySignoff).at)throw new HttpError(409,'Task execution is locked after safety sign-off or closure.');
+            return reconcileTask(ctx,wo,task,e);
+        }
+    }
+    const pmOccurrence=wo.data.source==='preventive_maintenance'&&task?rows(wo.data.pmOccurrences).find(o=>(str(o.taskId)||str(o.id))===str(task.id)):undefined;
+    const pmExceptions=object(wo.data.pmTaskExceptions),pmException=object(pmExceptions[str(b.taskId)]);
+    if(wo.data.source==='preventive_maintenance'){
+      if(object(wo.data.pmPaper).channel==='paper'&&object(wo.data.pmPaper).returnVerification!=='reconciled'&&['start_task','task_step_check','finish_task_execution','pm_adjust_timing','complete_task','pm_record_observation','pause_task','resume_task','block_task','pm_close_unexecuted','early_close','prepare_early_close','cancel_order_legacy'].includes(action))throw new HttpError(409,'Paper execution is issued; reconcile the controlled returned document before using mobile execution or closure.');
+      const keys:Record<string,PmAction>={pm_adjust_timing:'execute',book_break_in:'execute',task_step_check:'execute',pm_record_observation:'observation',pm_handover:'handover',pm_ack_handover:'handover',pm_report_machine_state:'exception_report',pm_resolve_machine_state:'exception_resolve',pm_close_unexecuted:'task_close',start_task:'execute',finish_task_execution:'execute',complete_task:'execute',block_task:'execute',pause_task:'execute',resume_task:'execute',reconcile_task:'reconcile'};
+      if(keys[action])await pmRole(ctx,keys[action],recordPath(wo));
+    }
+    if(action==='pm_record_observation'){
+        if(!task||!pmOccurrence)throw new HttpError(400,'Choose a called PM task.');
+        if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+        const tid=str(task.id),ids=texts(object(object(object(wo.data.taskPlanning)[tid]).allocation).personnel);
+        if(!ids.includes(ctx.uid)&&!bypass(ctx,'mnt.pm.observation.assignment'))throw new HttpError(403,'Only assigned personnel can submit observations.');
+        const all=object(wo.data.pmObservations),prior=rows(all[tid]);
+        let v:ReturnType<typeof normalizeObservation>;try{v=normalizeObservation({...b,photoDigest:str(b.photo)?createHash('sha256').update(str(b.photo)).digest('hex'):''},Date.now());if(observationReplay(prior.find(o=>o.mutationId===v.mutationId),v,ctx.uid))return {ok:true,reused:true};}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Invalid observation');}
+        if(terminalTask(wo.data.source,e.status)||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Finalized task cannot receive new observations.');
+        if(str(b.expectedRevision)!==str(wo.data.updatedAt))throw new HttpError(409,'Work order changed since this draft was opened. Refresh and review the current task before resubmitting.');
+        if(prior.length>=100)throw new HttpError(409,'Observation limit reached. Use the controlled work-order feedback process.');
+        let photoPath='';
+        const photo=str(b.photo);
+        if(photo){
+          if(photo.length>800000||!/^[A-Za-z0-9+/=]+$/.test(photo))throw new HttpError(400,'JPEG photo exceeds 600 KB.');
+          const buffer=Buffer.from(photo,'base64');
+          if(buffer.length<4||buffer.length>600000||buffer[0]!==255||buffer[1]!==216||buffer[buffer.length-2]!==255||buffer[buffer.length-1]!==217)throw new HttpError(400,'Choose a valid JPEG photo, maximum 600 KB.');
+          photoPath=root(ctx)+'/mnt/pm_observations/'+wo.id+'/'+identifier(tid)+'/'+identifier(v.mutationId)+'-'+maintenanceKey(photo).slice(0,24)+'.jpg';
+          const [ok]=await storage.write([{path:photoPath,content:photo,contentType:'image/jpeg'}]);if(!ok)throw new HttpError(502,'Photo upload failed; retry the observation.');
+        }
+        await saveWo(ctx,wo,{pmObservations:{...all,[tid]:[...prior,{...v,photoPath,by:ctx.uid,byName:name(ctx),receivedAt:nowIso()}]}},'pm.observation.recorded',tid+' · '+v.mutationId);
+        return {ok:true};
+    }
+    if(action==='task_closure_verify'){
+        // Role-authorized closure verification of a finished task (technical closure approver; never a performer).
+        if(!task)throw new HttpError(400,'Choose the task to verify.');
+        await authority(ctx,wo,'MNT.WO.technicalApprove','MNT.WO.CLOSE_APPROVAL');
+        if(object(wo.data.safetySignoff).at)throw new HttpError(409,'Closure verification is locked after safety sign-off.');
+        if(!terminalTask(wo.data.source,e.status))throw new HttpError(409,'Verify closure after the task is finished and its feedback is recorded.');
+        if(texts(e.performers).includes(ctx.uid)&&!bypass(ctx,'mnt.task.closure_verification_independence'))throw new HttpError(403,'You performed this task; another authorized person must verify its closure.');
+        const tid=str(task.id),all=object(wo.data.taskVerification),verified=b.verified!==false,note=str(b.note).trim().slice(0,500);
+        if(!verified&&note.length<10)throw new HttpError(400,'Give a reason of at least 10 characters to withdraw a closure verification.');
+        if(verified&&object(all[tid]).at)return {ok:true,reused:true};
+        const next:Obj={...all};
+        if(verified)next[tid]={at:nowIso(),by:ctx.uid,name:name(ctx),note,taskStatus:str(e.status),reconciled:e.reconciled===true};else delete next[tid];
+        await saveWo(ctx,wo,{taskVerification:next},verified?'task.closure_verified':'task.closure_verification_withdrawn',tid+(note?' · '+note:''));
+        return {ok:true};
+    }
+    if(action==='book_break_in'){
+        // A break-in job done on the spot during this task, booked from the maintenance window Gantt.
+        if(!task)throw new HttpError(400,'Choose the task during which the break-in job was done.');
+        if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+        if(object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at||!['scheduled','in_progress','completed'].includes(str(wo.data.status)))throw new HttpError(409,'Book a break-in job on an order that is scheduled, in execution or completed, before safety sign-off.');
+        if(!str(e.startedAt)&&!terminalTask(wo.data.source,e.status))throw new HttpError(409,'Book a break-in job against a task that has started.');
+        const key=str(b.bookingKey);if(!/^[A-Za-z0-9_-]{8,64}$/.test(key))throw new HttpError(400,'Booking reference is missing; reopen the form.');
+        const booked=await bookExecutedBreakIn(ctx,wo,task,readBreakIn(b.breakIn,ctx.uid),{start:str(e.startedAt)||nowIso(),end:nowIso()},{choice:(list,code,label)=>actualClosureChoice(list,code,label)},{key:'window:'+key,origin:'executed_break_in',source:'the maintenance window'});
+        await event(ctx,'break_in.booked',wo.id,str(task.id)+' → '+booked.code);
+        return {ok:true,...booked};
+    }
+    if(action==='pm_adjust_timing'){
+        // Correct the actual start / end / duration before feedback, within the occurrence's schedule window.
+        if(!task||!pmOccurrence)throw new HttpError(400,'Choose a called PM task.');
+        if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+        if(e.status!=='awaiting_feedback'||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Actual time can be corrected after End task and before the PM feedback is submitted.');
+        if(!texts(e.performers).includes(ctx.uid)&&!bypass(ctx,'mnt.task.execution_team'))throw new HttpError(403,'Only this task execution team may correct its actual time.');
+        if(!['start_end','start_duration','end_duration'].includes(str(b.endMode)))throw new HttpError(400,'Enter start and end, start and duration, or end and duration.');
+        const reason=requiredText(b.reason,'Reason for the time correction',10).slice(0,500),at=nowIso();
+        let timing:ReturnType<typeof pmFinishTiming>;
+        try{timing=pmFinishTiming(str(e.startedAt),b.endMode,'',b.durationMinutes,at,{startAt:b.startAt,endAt:b.endAt,window:await pmTimingWindow(ctx,wo,pmOccurrence)});}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid PM time');}
+        const previous=object(e.pmTiming);
+        await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,physicalFinishedAt:timing.actualEndAt,pmTiming:{...timing,recordedBy:ctx.uid,adjustedAt:at,adjustedBy:ctx.uid,adjustedReason:reason,previous:{actualStartAt:str(previous.actualStartAt),actualEndAt:str(previous.actualEndAt),actualMinutes:Number(previous.actualMinutes)||0}}}}},'pm.timing_adjusted',str(task.id)+' · '+str(previous.actualStartAt)+'→'+timing.actualStartAt+' / '+str(previous.actualEndAt)+'→'+timing.actualEndAt+' · '+reason);
+        return {ok:true,timing};
+    }
+    if(action==='pm_handover'||action==='pm_ack_handover'){
+        if(!task||!pmOccurrence||terminalTask(wo.data.source,e.status)||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an unfinished PM task.');
+        if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(task.id)))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+        const tid=str(task.id),ids=texts(object(object(object(wo.data.taskPlanning)[tid]).allocation).personnel),all=object(wo.data.pmHandovers),prior=rows(all[tid]),last=prior.at(-1),at=nowIso();
+        if(!ids.includes(ctx.uid)&&!bypass(ctx,'mnt.pm.handover.assignment'))throw new HttpError(403,'Only assigned personnel may hand over or acknowledge this task.');
+        let entry:Obj;
+        if(action==='pm_ack_handover'){
+            if(!last||last.kind!=='handover'||last.to!==ctx.uid)throw new HttpError(409,'No pending handover addressed to you.');
+            entry={kind:'acknowledgement',handoverAt:last.at,at,by:ctx.uid,byName:name(ctx)};
+        }else{
+            if(e.status==='in_progress')throw new HttpError(409,'Stop physical work safely and record the block before handing over.');
+            if(last?.kind==='handover')throw new HttpError(409,'The previous handover is awaiting acknowledgement.');
+            const to=str(b.to);if(to===ctx.uid||!ids.includes(to)||b.stopConfirmed!==true)throw new HttpError(400,'Choose another assigned employee and confirm physical work is safely stopped.');
+            entry={kind:'handover',to,at,by:ctx.uid,byName:name(ctx),note:requiredText(b.note,'Outstanding work and handover details',10).slice(0,1000),safety:requiredText(b.safetyNote,'Current equipment and safety state',10).slice(0,1000)};
+        }
+        await saveWo(ctx,wo,{pmHandovers:{...all,[tid]:[...prior,entry]}},'pm.'+action,tid);return {ok:true};
+    }
+    if(action==='pm_close_unexecuted'){
+        if(!task||!pmOccurrence)throw new HttpError(400,'Select a called PM task.');
+        await authority(ctx,wo,'MNT.WO.close');
+        if(!['scheduled','in_progress'].includes(str(wo.data.status))||object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at||object(wo.data.closureFeedback).at)throw new HttpError(409,'Use the standard closure workflow for this order state.');
+        return withLock(ctx.orgId,'maintenance_po_commitment',()=>withLock(ctx.orgId,'inventory_movements',async()=>{
+        const tid=str(task.id),reason=str(b.note).trim();
+        const [issues,links,reservations,times,requirements,check]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings'),listDocs(root(ctx)+'/procurement_requirements'),earlyClosureCommitments(ctx,wo,tid)]);
+        const actualRecords=issues.some(x=>x.data.workOrderId===wo.id&&x.data.taskId===tid)||times.some(x=>x.data.woCode===wo.id&&x.data.taskId===tid)||!!e.feedback||!!e.physicalFinishedAt||!!Object.keys(object(object(wo.data.serviceReports)[tid])).length;
+        const scopedReservations=reservations.filter(x=>x.data.workOrderId===wo.id&&x.data.taskId===tid);
+        const ambiguous=links.some(x=>x.data.woCode===wo.id&&x.data.status==='active'&&!str(x.data.taskId))||reservations.some(x=>x.data.workOrderId===wo.id&&!str(x.data.taskId)&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||requirements.some(x=>{const s=object(x.data.maintenanceSource);return s.woCode===wo.id&&!str(s.taskId)&&!['cancelled','rejected'].includes(str(x.data.status));});
+        if(check.blocked.length)throw new HttpError(409,'Committed, shared or received purchase orders prevent this task closure: '+check.blocked.join(', ')+'. Resolve through Procurement first.');
+        const resourceCommitments=ambiguous||check.unownedIds.length>0||check.missingPoIds.length>0||scopedReservations.some(x=>Number(x.data.issued)>0);
+        try{validateUnexecuted({started:!!e.startedAt,status:str(e.status),reason,resourceCommitments,actualRecords,confirmed:b.noWorkConfirmed===true});}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Cannot close unexecuted task');}
+        const windowId=str(object(wo.data.taskWindows)[tid])||str(wo.data.windowId),w=windowId?await getDoc(root(ctx)+'/maintenance_windows/'+identifier(windowId)):null;
+        if(!w||!['scheduled','authorized','in_progress','completed'].includes(str(w.data.status))||!rows(w.data.tasks).some(s=>s.woCode===wo.id&&s.taskId===tid))throw new HttpError(409,'The task must belong to an existing scheduled maintenance window.');
+        const at=nowIso(),entry={...pmException,status:'closed_unexecuted',reason,closedAt:at,closedBy:ctx.uid,closedByName:name(ctx)},writes=closureProcurementWrites(ctx,check,'Task '+tid+': '+reason,at);
+        for(const link of check.associated)writes.push({path:root(ctx)+'/mnt_supply_links/'+link.id,fields:{status:'released',releasedAt:at,releasedBy:ctx.uid},mask:['status','releasedAt','releasedBy'],updateTime:link.updateTime});
+        for(const r of scopedReservations.filter(r=>Number(r.data.qty)>0)){
+            await maintenancePermission(ctx,'INV.issue',await nodePath(ctx.orgId,str(r.data.warehouseId)));
+            await verifyMaintenanceStockLedger(ctx.orgId,str(r.data.warehouseId),str(r.data.materialId));
+            const version=(Number(r.data.version)||0)+1;
+            writes.push({path:root(ctx)+'/inventory_reservations/'+r.id,fields:{...r.data,qty:0,status:'released',version,at},updateTime:r.updateTime},{path:root(ctx)+'/material_journal/MR_'+r.id+'_'+version,fields:{...r.data,type:'MAINTENANCE_RESERVATION_RELEASE',status:'posted',reconciled:true,balancesDelta:{reservedStock:-Number(r.data.qty)},postedAt:at,postedBy:ctx.uid},exists:false});
+        }
+        const next={...executions,[tid]:{...e,status:'not_executed',feedback:{actualHours:0,actualMinutes:0,workPerformed:'No work performed',followUp:reason},outcomeReason:reason,outcomeAt:at,outcomeBy:ctx.uid,reconciled:true,reconciliationMode:'unused_resources_released',resourceClosure:{at,by:ctx.uid,cancelledOrderIds:check.uncommitted.map(x=>x.id),releasedReservationIds:scopedReservations.filter(r=>Number(r.data.qty)>0).map(r=>r.id)},consumption:[],windowId}};
+        const complete=tasksOf(wo).every(t=>terminalTask(wo.data.source,object(next[str(t.id)]).status));
+        const patch={taskExecution:next,pmTaskExceptions:{...pmExceptions,[tid]:entry},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:tid,...entry}],status:complete?'completed':wo.data.status,...(complete?{completedAt:at,completedBy:ctx.uid}:{}),updatedAt:at,history:history(ctx,wo.data,'pm.task_not_executed',tid+' · '+reason)};
+        writes.push({path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime});
+        if(writes.length>430)throw new HttpError(409,'Too many linked transactions; reconcile resources manually.');
+        await commit(writes);
+        await event(ctx,'pm.task_not_executed',wo.id,tid+' · '+reason);
+        const current=await getDoc(root(ctx)+'/maintenance_windows/'+w.id);
+        if(current){const members=await Promise.all(rows(current.data.tasks).map(async s=>{const order=await internalOrder(ctx,s.woCode);return terminalTask(order.data.source,object(object(order.data.taskExecution)[str(s.taskId)]).status)||order.data.status==='closed'&&order.data.closureMode==='early';}));if(members.every(Boolean))await commit([{path:root(ctx)+'/maintenance_windows/'+current.id,fields:{status:'completed',executionCompletedAt:at},mask:['status','executionCompletedAt'],updateTime:current.updateTime}]);}
+        await syncOrderAfter(ctx,wo.id,'pm.task_not_executed');
+        return {ok:true};
+        }));
+    }
+    if(action==='pm_report_machine_state'||action==='pm_resolve_machine_state'){
+        if(!task||!pmOccurrence)throw new HttpError(400,'Select a called PM occurrence.');
+        if(object(wo.data.safetySignoff).at||object(wo.data.earlyClosureRequest).at||terminalTask(wo.data.source,e.status)||e.status==='awaiting_feedback')throw new HttpError(409,'Execution feedback or closure is already in progress; use the normal closure process.');
+        const actual=str(b.actualState),required=str(pmOccurrence.requiredMachineState),reason=str(b.note).trim(),at=nowIso(),tid=str(task.id);
+        const allocation=object(object(object(wo.data.taskPlanning)[tid]).allocation);
+        if(action==='pm_report_machine_state'){
+            if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,tid))await authority(ctx,wo,'MNT.WO.execute','MNT.TASK.FEEDBACK');
+            if(!texts(allocation.personnel).includes(ctx.uid)&&!texts(e.performers).includes(ctx.uid)&&!bypass(ctx,'mnt.pm.exception.assignment'))throw new HttpError(403,'Only assigned personnel may report an execution exception.');
+            if(pmException.status==='open')throw new HttpError(409,'An equipment-state exception is already open for this occurrence.');
+            try{validateMachineException(required,actual,reason);}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid equipment state');}
+            if(e.status==='in_progress'&&b.stopConfirmed!==true)throw new HttpError(409,'Confirm physical work has stopped safely before reporting.');
+            const entry={status:'open',type:'equipment_not_in_planned_state',requiredState:required,actualState:actual,reason,at,by:ctx.uid,byName:name(ctx)};
+            await saveWo(ctx,wo,{pmTaskExceptions:{...pmExceptions,[tid]:entry},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:tid,...entry}],...(e.startedAt&&e.status==='in_progress'?{taskExecution:{...executions,[tid]:{...e,status:'blocked',blockReason:'Equipment not in planned state: '+reason,blockedAt:at}}}:{})},'pm.machine_state_exception',tid+' · '+reason);
+            return {ok:true};
+        }
+        await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+        if(pmException.status!=='open')throw new HttpError(409,'No open exception to resolve.');
+        if(actual!==required||reason.length<10||reason.length>1000)throw new HttpError(400,'Confirm the required machine state and explain the resolution (10–1000 characters).');
+        const entry={...pmException,status:'resolved',resolvedAt:at,resolvedBy:ctx.uid,resolvedByName:name(ctx),resolution:reason,resolvedState:actual};
+        await saveWo(ctx,wo,{pmTaskExceptions:{...pmExceptions,[tid]:entry},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:tid,...entry}]},'pm.machine_state_resolved',tid+' · '+reason);
+        return {ok:true};
+    }
     if(action==='approve_order_stage'){
         const approval=await approveStage(ctx,wo);
         await saveWo(ctx,wo,{stageApproval:approval,stageApprovalHistory:[...rows(wo.data.stageApprovalHistory),approval]},approval.status==='approved'?'work_order.stage_approved':'work_order.stage_approval_vote',str(approval.note));return {ok:true,pendingApproval:approval.status==='pending'};
@@ -1894,9 +2399,10 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         const excluded=new Set([str(pending.by),str(object(wo.data.safetySignoff).by),...Object.values(executions).flatMap(e=>texts(object(e).performers)),...rows(wo.data.timeLogs).map(e=>str(e.uid))].filter(Boolean));
         if(excluded.has(ctx.uid)&&!bypass(ctx,'mnt.wo.technical_closure.independence'))throw new HttpError(403,'An independent technical closure approver is required.');
         const note=requiredText(b.note,'Technical closure approval notes',10);
+        const trainingVerification=trainingClosureEvidence(wo.data,b.trainingVerification,ctx);
         const input=approvalInput(wo.data,'technicalClosure'),flow=await decideMaintenanceFlow(ctx,wo,'technicalClosure',input.payload,input.startedAt,input.previous,input.exclude,'approve',note);
         if(flow?.status==='pending'){await saveWo(ctx,wo,{technicalClosurePending:{...pending,flow:flowPlain(flow)},technicalClosureVoteHistory:[...rows(wo.data.technicalClosureVoteHistory),flowPlain(flow)]},'work_order.technical_closure_vote',note);return {ok:true,pendingTechnicalApproval:true};}
-        const approved:Doc={...wo,data:{...wo.data,technicalClosure:{at:nowIso(),by:ctx.uid,name:name(ctx),note,policyVersion:pending.policyVersion,...(flow?{flow:flowPlain(flow)}:{})}}};
+        const approved:Doc={...wo,data:{...wo.data,technicalClosure:{at:nowIso(),by:ctx.uid,name:name(ctx),note,policyVersion:pending.policyVersion,trainingVerification,...(flow?{flow:flowPlain(flow)}:{})}}};
         if(pending.mode==='early')return earlyClose(ctx,approved,false,false,false,true);
         if(!object(wo.data.safetySignoff).at)throw new HttpError(409,'Complete safety sign-off first.');
         if((await listDocs(root(ctx)+'/safety_incidents')).some(i=>i.data.woCode===wo.id&&i.data.status!=='cleared'))throw new HttpError(409,'Clear every recorded incident or near miss before technical closure.');
@@ -1949,7 +2455,7 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             return {ok:true};
         }
     }
-    if (['start_task', 'block_task','finish_task_execution', 'complete_task', 'confirm_consumption', 'reconcile_task'].includes(action)) {
+    if (['start_task', 'task_step_check', 'block_task','finish_task_execution', 'complete_task', 'confirm_consumption', 'reconcile_task'].includes(action)) {
         if (action === 'reconcile_task') {
             await authority(ctx, wo, 'MNT.view', 'MNT.SPARES.RECONCILE');
         } else if(!outsideExecutionAccess(ctx.workGroupPolicy,wo,str(b.taskId)))await authority(ctx, wo, 'MNT.WO.execute', 'MNT.TASK.FEEDBACK');
@@ -1962,8 +2468,12 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             if (!texts(e.performers).includes(ctx.uid) && !bypass(ctx, 'mnt.task.execution_team')) throw new HttpError(403, 'The task execution team must confirm actual usage.');
             return reconcileTask(ctx, wo, task, e, true);
         }
-        if (e.status === 'completed') throw new HttpError(409, 'Completed task history is immutable.');
+        if (terminalTask(wo.data.source,e.status)) throw new HttpError(409, 'Completed task history is immutable.');
         if (action === 'start_task') {
+            if(wo.data.source==='preventive_maintenance'){const blocker=await pmSchedulePlanningBlocker(ctx,wo);if(blocker)throw new HttpError(409,blocker);const check=await planChecklist(ctx,wo);if(!check.ready)throw new HttpError(409,'PM planning is no longer fully ready: '+[...check.items.filter(i=>!i.done).map(i=>i.label),...check.problems].slice(0,6).join('; '));}
+
+            if(pmOccurrence){try{verifyMachineState(str(pmOccurrence.requiredMachineState),str(b.pmActualMachineState),pmException.status==='open');}catch(err){throw new HttpError(409,err instanceof Error?err.message:'Equipment state not verified');}}
+            await pmRegistrySafety(ctx,wo,task);
             if(str(task.registryTaskId)){
                 const current=await equipmentTaskSafetySnapshot(ctx,str(wo.data.unitId),task);
                 if(current.classificationVerdict.exception&&!rows(w.data.safetySteps).some(s=>s.independentSafety===true&&s.taskId===rows(w.data.tasks).find(t=>t.woCode===wo.id&&t.taskId===task.id)?.id&&str(s.completedAt)))throw new HttpError(409,'Independent task-specific Safety authorization is required before starting exceptional work.');
@@ -2014,6 +2524,10 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
                             startedAt: e.startedAt || nowIso(),
                             startedBy: ctx.uid,
                             performers: texts(allocation.personnel),
+                            // Each step is checked personally with its time taken (paper executions keep the controlled paper record).
+                            stepChecksRequired: object(wo.data.pmPaper).channel !== 'paper' && taskSteps(task).length > 0,
+                            stepChecks: object(e.stepChecks),
+                            ...(pmOccurrence?{pmStateChecks:[...rows(e.pmStateChecks),{requiredState:str(pmOccurrence.requiredMachineState),actualState:str(b.pmActualMachineState),at:nowIso(),by:ctx.uid}]}:{}),
                         },
                     },
                 },
@@ -2033,9 +2547,39 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         if (!['in_progress', 'blocked','awaiting_feedback'].includes(str(e.status)))
             throw new HttpError(409, 'Start the task before recording execution results.');
         if (!texts(e.performers).includes(ctx.uid) && !bypass(ctx, 'mnt.task.execution_team')) throw new HttpError(403, 'Only this task execution team may record feedback.');
+        const steps=taskSteps(task),progress=stepProgress(steps,e.stepChecks);
+        if(action==='task_step_check'){
+            // A step is checked complete personally by a member of the execution team, with the time it took.
+            if(e.status!=='in_progress')throw new HttpError(409,'Check steps while the task is in progress, before ending it.');
+            const i=Number(b.step),tid=str(task.id);
+            if(!Number.isInteger(i)||i<0||i>=steps.length)throw new HttpError(400,'Select a step of this task.');
+            if(b.stepTitle!==undefined&&str(b.stepTitle).trim()!==steps[i])throw new HttpError(409,'The task steps have changed. Refresh and check the step again.');
+            const all=object(e.stepChecks),prev=progress.checks[i],done=b.done!==false,others=bypass(ctx,'mnt.task.step_check_owner');
+            if(prev&&prev.by!==ctx.uid&&!others)throw new HttpError(403,'This step was checked by '+(prev.name||'another person')+'; only that person can change it.');
+            const next:Obj={...all};
+            let detail=tid+' · step '+(i+1);
+            if(done){
+                const minutes=Number(b.minutes),max=maxStepMinutes(str(e.startedAt));
+                if(!Number.isInteger(minutes)||minutes<1||minutes>1440)throw new HttpError(400,'Enter the time taken in whole minutes (1–1440).');
+                if(minutes>max)throw new HttpError(400,'The time taken cannot exceed the time since the task started ('+max+' min).');
+                if(prev&&prev.minutes===minutes)return {ok:true,reused:true};
+                next[String(i)]={index:i,title:steps[i],done:true,minutes,at:nowIso(),by:ctx.uid,name:name(ctx),...(prev?{previousMinutes:prev.minutes}:{})};
+                detail+=' · '+minutes+' min'+(prev?' (was '+prev.minutes+')':'');
+            }else{
+                if(!prev)return {ok:true,reused:true};
+                delete next[String(i)];
+            }
+            await saveWo(ctx,wo,{taskExecution:{...executions,[tid]:{...e,stepChecks:next}}},done?'task.step_checked':'task.step_unchecked',detail);
+            return {ok:true};
+        }
         if(action==='finish_task_execution'){
             if(e.status!=='in_progress')throw new HttpError(409,'Only an active task can be marked physically complete.');
-            await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,status:'awaiting_feedback',physicalFinishedAt:nowIso(),physicalFinishedBy:ctx.uid}}},'task.physical_execution_finished',str(task.id));return {ok:true};
+            if(e.stepChecksRequired===true&&progress.open.length&&!(pmOccurrence&&b.stoppedEarly===true))throw new HttpError(409,'Check every step as complete with its time taken ('+progress.open.length+' of '+steps.length+' open)'+(pmOccurrence?', or confirm that work stopped before completion.':', or block the task with a reason.'));
+            const recordedAt=nowIso();
+            let timing:ReturnType<typeof pmFinishTiming>|undefined;
+            if(pmOccurrence){try{const window=['start_end','start_duration','end_duration'].includes(str(b.endMode))?await pmTimingWindow(ctx,wo,pmOccurrence):null;timing=pmFinishTiming(str(e.startedAt),b.endMode,b.capturedAt,b.durationMinutes,recordedAt,{startAt:b.startAt,endAt:b.endAt,window});}catch(err){throw new HttpError(400,err instanceof Error?err.message:'Invalid PM completion time');}}
+            const stopped:Obj=e.stepChecksRequired===true&&progress.open.length>0?{stoppedEarly:{at:recordedAt,by:ctx.uid,openSteps:progress.open.map(i=>i+1)}}:{};
+            await saveWo(ctx,wo,{taskExecution:{...executions,[str(task.id)]:{...e,...stopped,status:'awaiting_feedback',physicalFinishedAt:timing?.actualEndAt||recordedAt,physicalFinishedBy:ctx.uid,...(timing?{pmTiming:{...timing,recordedBy:ctx.uid}}:{})}}},'task.physical_execution_finished',str(task.id)+(timing?' · '+timing.mode+' · '+timing.actualStartAt+' → '+timing.actualEndAt+' · '+timing.actualMinutes+' min'+(timing.startCorrected?' · start corrected from '+timing.recordedStartAt:''):'')+(progress.total?' · steps '+progress.done+'/'+progress.total+(progress.open.length&&e.stepChecksRequired===true?' · stopped before completion':''):''));return {ok:true};
         }
         if (action === 'block_task') {
             if(e.status==='awaiting_feedback')throw new HttpError(409,'Physical execution has finished; record feedback instead.');
@@ -2057,39 +2601,57 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
             );
             return { ok: true };
         }
-        const feedback = await normalClosureFeedback(ctx,wo,task,object(b.feedback));
+        const partial=!!pmOccurrence&&object(b.feedback).pmOutcome==='partial';
+        if(partial&&(!e.startedAt||e.status==='in_progress'||object(b.feedback).pmStopConfirmed!==true||str(object(b.feedback).followUp).trim().length<10))throw new HttpError(409,'Stop physical work safely, record actual work and describe outstanding scope before partial feedback.');
+        if(pmOccurrence&&pmException.status==='open'&&!partial)throw new HttpError(409,'Resolve the open PM equipment-state exception before recording completion. Unexecuted work must not be marked complete.');
+        if(pmOccurrence&&e.status==='in_progress')throw new HttpError(409,'Confirm End task and actual time before submitting PM feedback.');
+        if(e.stepChecksRequired===true&&!partial&&progress.open.length)throw new HttpError(409,'Every step must be checked complete with its time taken before the task is completed ('+progress.open.length+' open)'+(pmOccurrence?'; otherwise record it as stopped before completion.':'.'));
+        const timing=object(e.pmTiming);
+        const submitted=object(b.feedback);
+        // PM feedback by CHECK / EXECUTE outcome (version 2); failure classification only for a break-in job done on the spot.
+        const pm=pmOccurrence&&submitted.closureFieldsVersion===2?await pmOutcomeFeedback(ctx,wo,task,pmOccurrence,e,submitted):null;
+        const feedback = pm?pm.feedback:await normalClosureFeedback(ctx,wo,task,pmOccurrence&&timing.actualMinutes?{...submitted,durationMinutes:timing.actualMinutes,actualMinutes:timing.actualMinutes,actualHours:Number(timing.actualMinutes)/60}:submitted);
         if(feedback.closureFieldsVersion===1&&str(e.startedAt)&&str(feedback.dateClosed)<str(e.startedAt).slice(0,10))throw new HttpError(400,'Actual completion date cannot precede task execution.');
         taskCompletion(task, feedback);
         for(const service of rows(task.services))if(!str(object(object(object(wo.data.serviceReports)[str(task.id)])[str(service.id)]).path))throw new HttpError(409,'Attach the service report for '+str(service.description)+'.');
+        if(pm){
+            // Follow-ups are created before the PM task is finalized and are idempotent per task, so a retry never duplicates them.
+            if(pm.issue)feedback.workRequestCode=await raisePmFinding(ctx,wo,task,pmOccurrence,pm.issue);
+            if(pm.breakIn){
+                const booked=await bookExecutedBreakIn(ctx,wo,task,pm.breakIn,{start:str(timing.actualStartAt)||str(e.startedAt),end:str(timing.actualEndAt)||str(e.physicalFinishedAt)||nowIso()},{choice:(list,code,label)=>actualClosureChoice(list,code,label)});
+                feedback.breakInSubOrder=booked.code;feedback.breakInVouchers=booked.vouchers;
+            }
+        }
         const hours = quantity(feedback.actualHours),
             next = {
                 ...executions,
                 [str(task.id)]: {
                     ...e,
-                    status: 'completed',
+                    status: partial?'partial':'completed',
                     feedback: { ...feedback, actualHours: hours },
                     completedAt: nowIso(),
                     completedBy: ctx.uid,
                     reconciled: false,
                 },
             };
-        const complete = tasksOf(wo).every((t) => object(next[str(t.id)]).status === 'completed');
+        const complete = tasksOf(wo).every((t) => terminalTask(wo.data.source,object(next[str(t.id)]).status));
         await saveWo(
             ctx,
             wo,
             {
                 taskExecution: next,
+                ...(partial&&pmException.status==='open'?{pmTaskExceptions:{...pmExceptions,[str(task.id)]:{...pmException,status:'closed_partial',closedAt:nowIso(),closedBy:ctx.uid}},pmExceptionHistory:[...rows(wo.data.pmExceptionHistory),{taskId:str(task.id),status:'closed_partial',at:nowIso(),by:ctx.uid,reason:str(feedback.followUp)}]}:{}),
                 status: complete ? 'completed' : 'in_progress',
                 ...(complete ? { completedAt: nowIso(), completedBy: ctx.uid } : {}),
             },
-            'task.completed',
+            partial?'pm.task_partial':'task.completed',
             str(task.id),
         );
         const current = (await getDoc(`${root(ctx)}/maintenance_windows/${w.id}`))!;
         let windowComplete = true;
         for (const scheduled of rows(current.data.tasks)) {
             const related = await internalOrder(ctx, scheduled.woCode);
-            if (!(related.data.status==='closed'&&related.data.closureMode==='early')&&object(object(related.data.taskExecution)[str(scheduled.taskId)]).status !== 'completed') windowComplete = false;
+            if (!(related.data.status==='closed'&&related.data.closureMode==='early')&&!terminalTask(related.data.source,object(object(related.data.taskExecution)[str(scheduled.taskId)]).status)) windowComplete = false;
         }
         if (windowComplete)
             await commit([
@@ -2119,12 +2681,14 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         for (const t of tasksOf(wo)) {
             const state = object(executions[str(t.id)]);
             if(object(wo.data.earlyClosureRequest).at&&!state.startedAt&&!['completed','in_progress','blocked','awaiting_feedback'].includes(str(state.status)))continue;
-            if (state.status !== 'completed' || state.reconciled !== true)
-                throw new HttpError(409, 'Complete and reconcile every task before safety sign-off.');
-            if(!retrospective)await requireApprovedWindow(ctx, wo, str(t.id));
+            if (!terminalTask(wo.data.source,state.status) || state.reconciled !== true)
+                throw new HttpError(409, 'Finalize and reconcile every task before safety sign-off.');
+            if(skippedPmTask(wo.data.source,state.status))continue;
+            if(!retrospective&&!isExecutedBreakIn(wo.data))await requireApprovedWindow(ctx, wo, str(t.id));
             else taskCompletion(t,object(state.feedback));
         }
         if(retrospective)await ensureNoDirectResources(ctx,wo);
+        if(isExecutedBreakIn(wo.data)){const ca=object(wo.data.costApproval);if(Number(ca.amount)>0&&ca.status!=='approved')throw new HttpError(409,'The actual break-in cost needs Chart of Authority approval before safety sign-off.');}
         if (!tasksOf(wo).length)throw new HttpError(409,'Safety sign-off cannot be applied before the work is recorded.');
         const previousSignoff=object(wo.data.safetySignoff);
         if(!previousSignoff.at)safetyDeclaration(object(b));
@@ -2145,8 +2709,8 @@ export async function executeMaintenanceAction(ctx: OrgContext, wo: Doc, action:
         const signed:Doc={...wo,data:{...wo.data,safetySignoff:signoff}};
         if(object(wo.data.earlyClosureRequest).at)return earlyClose(ctx,signed,false,true);
         closurePrerequisites(signed.data);await ensureClosureResources(ctx,signed);requireClosureFeedback(signed.data);
-        if(technicalClosureApprovalRequired(signed.data)||object(signed.data.technicalClosurePending).at){
-            if(!object(signed.data.technicalClosurePending).at)await saveWo(ctx,signed,{safetySignoff:signoff,technicalClosurePending:{at:nowIso(),by:ctx.uid,name:name(ctx),mode:'normal',policyVersion:readMaintenancePolicySnapshot(signed.data.maintenanceGovernance)!.version}},'work_order.safety_signed_technical_pending',str(signoff.note));
+        if(technicalClosureApprovalRequired(signed.data)||trainingClosureRows(signed.data).length>0||object(signed.data.technicalClosurePending).at){
+            if(!object(signed.data.technicalClosurePending).at)await saveWo(ctx,signed,{safetySignoff:signoff,technicalClosurePending:{at:nowIso(),by:ctx.uid,name:name(ctx),mode:'normal',policyVersion:readMaintenancePolicySnapshot(signed.data.maintenanceGovernance)?.version||0}},'work_order.safety_signed_technical_pending',str(signoff.note));
             return {ok:true,pendingTechnicalApproval:true};
         }
         return finalizeSafetyClosure(ctx,signed);
@@ -2303,6 +2867,19 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if (!spec) throw new HttpError(404, 'Catalogue specification not found.');
         return { spec };
     }
+    if(action==='pm_verified_window_proposal'){
+        const ids=[...new Set(texts(b.workOrderIds))];if(!ids.length||ids.length>30)throw new HttpError(400,'Choose 1 to 30 ready PM work orders.');
+        const wos:Doc[]=[];
+        for(const id of ids){const wo=await order(ctx,id);await authority(ctx,wo,'MNT.WO.schedule',groupGateRole(ctx.workGroupPolicy,'MNT.WINDOW.LOCK',recordPath(wo))!==null?'MNT.WINDOW.LOCK':'MNT.WO.PLAN');if(wo.data.source!=='preventive_maintenance'||wo.data.status!=='released'||str(wo.data.unitId)!==str(b.equipmentId)||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,id+': choose ready PM work orders on the same equipment.');wos.push(wo);}
+        try{
+            const p=verifiedPlan(wos.flatMap(w=>verifiedPmIntervals(w)));
+            const cycle=await getMaintenanceCycle(ctx),timeZone=cycle.timeZone;
+            const parts=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(p.start)),v=(k:string)=>parts.find(x=>x.type===k)?.value||'';
+            return {date:v('year')+'-'+v('month')+'-'+v('day'),startTime:v('hour')+':'+v('minute'),timeZone,durationHours:p.durationHours,manualOffsets:p.offsets,pmRequiredState:p.requiredState};
+        }catch(e){throw new HttpError(409,e instanceof Error?e.message:'No verified PM window proposal');}
+    }
+    const planningDeps=()=>({windowSave:(c:OrgContext)=>windowSave(c),order,internalOrder,currentWindow,authority,event,history,syncOrderAfter,scheduleGate:(c:OrgContext,wo:Doc)=>groupGateRole(c.workGroupPolicy,'MNT.WINDOW.LOCK',recordPath(wo))!==null?'MNT.WINDOW.LOCK':'MNT.WO.PLAN'});
+    if(action==='window_insight')return windowInsight(ctx,planningDeps());
     if (action === 'workspace') {
         const scope = await scopeOf(ctx),
             wos = (await listDocs(`${root(ctx)}/work_orders`)).filter((w) => canAt(ctx, 'MNT.view', recordPath(w), scope)||outsideExecutionAccess(ctx.workGroupPolicy,w));
@@ -2312,13 +2889,14 @@ export async function maintenanceOperations(ctx: OrgContext) {
         const routing=await responsibilityData(ctx,true);
         const items: Obj[] = [];
         for (const w of wos) {
-            if(isRequestClosureOrder(w.data))continue;
+            if(isWindowFreeOrder(w.data))continue;
             let line: Obj = {};
             try {
                 line = await productionLine(ctx, w);
             } catch {}
             items.push({
                 code: w.id,
+                source:str(w.data.source),pmWindowName:str(w.data.pmWindowName),
                 ...responsibilityFor(routing,w.data,'wo'),
                 title: w.data.title,
                 status: w.data.status,
@@ -2335,8 +2913,26 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 taskWindows: object(w.data.taskWindows),
             });
         }
+        // Weekly PM scope exists at calling time; derive actual booking/loading from child execution windows.
+        const weeklyDocs=(await listDocs(root(ctx)+'/maintenance_pm_windows')).filter(w=>canAt(ctx,'MNT.view',texts(w.data.path),scope));
+        const personIds=new Set<string>();
+        const pmWeeklyWindows=weeklyDocs.map(w=>{
+            const orders=wos.filter(o=>o.data.source==='preventive_maintenance'&&o.data.pmWindowId===w.id&&texts(w.data.workOrderIds).includes(o.id));
+            const activities=orders.flatMap(o=>tasksOf(o).flatMap(t=>{
+                const taskId=str(t.id),occ=rows(o.data.pmOccurrences).filter(r=>(str(r.taskId)||str(r.id))===taskId);
+                const allocation=object(object(object(o.data.taskPlanning)[taskId]).allocation),verification=object(allocation.pmVerification),execution=object(object(o.data.taskExecution)[taskId]);
+                const windowId=str(object(o.data.taskWindows)[taskId])||str(execution.windowId),child=windows.find(x=>x.id===windowId&&!['cancelled','superseded','rejected'].includes(str(x.data.status))),slot=rows(object(child?.data.schedule).tasks).find(x=>x.woCode===o.id&&x.taskId===taskId);
+                const start=slot?Date.parse(str(child?.data.start))+Number(slot.start)*3600000:NaN,end=slot?Date.parse(str(child?.data.start))+Number(slot.finish)*3600000:NaN,booked=Number.isFinite(start)&&Number.isFinite(end)&&end>start;
+                const personnel=texts(allocation.personnel);personnel.forEach(id=>personIds.add(id));
+                const first=occ[0];if(!first)return [];
+                return [{id:o.id+'_'+taskId,woCode:o.id,taskId,activity:str(t.title)||str(t.description),dueDate:str(first.dueDate)||str(first.scheduledStart),durationMinutes:Math.round(Number(t.hours)*60),machineState:str(first.requiredMachineState),personnel,windowId:booked?windowId:'',start:booked?new Date(start).toISOString():'',end:booked?new Date(end).toISOString():'',status:str(execution.status)||(booked?'scheduled':pmPastUnassigned(o.data,taskId,str(w.data.timeZone)||'UTC')?'overdue':'awaiting_planning'),warnings:texts(verification.warnings)}];
+            }));
+            return {id:w.id,title:str(w.data.title),equipmentName:str(w.data.equipmentName),equipmentNumber:str(w.data.equipmentNumber),weekStart:str(w.data.weekStart),weekEnd:str(w.data.weekEnd),timeZone:str(w.data.timeZone)||'UTC',workOrderIds:orders.map(o=>o.id),activities};
+        });
+        const people=await Promise.all([...personIds].map(async id=>{const u=await getDoc('users/'+id);return [id,[str(u?.data.firstName),str(u?.data.lastName)].filter(Boolean).join(' ')||id];}));
         return {
             orders: items,
+            pmWeeklyWindows,pmWeeklyPeople:Object.fromEntries(people),
             testModeOverride: ctx.role==='org_super_admin' && ctx.testMode===true,
             windows: windows.map((w) => ({
                 id: w.id,
@@ -2360,8 +2956,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
     }
     if (action === 'read') {
         const wo = await syncWorkOrderState(ctx,await order(ctx,b.code)),
-            retrospective=isRequestClosureOrder(wo.data),
-            readinessData = retrospective?{items:[],problems:[],ready:true}:await readiness(ctx, wo),
+            retrospective=isRequestClosureOrder(wo.data),executedBreakIn=isExecutedBreakIn(wo.data),windowFree=retrospective||executedBreakIn,
+            readinessData = windowFree?{items:[],problems:[],ready:true}:await readiness(ctx, wo),
             permissions: Obj = {};
         let assessmentBlockReason='';
         for (const [key, perm, gate] of [
@@ -2397,7 +2993,8 @@ export async function maintenanceOperations(ctx: OrgContext) {
             permissions.execute=false;
             permissions.safety=permissions.safety===true&&!['closed','cancelled'].includes(str(wo.data.status));
         }
-        permissions.earlyClose=permissions.close===true&&!retrospective&&!['closed','cancelled'].includes(str(wo.data.status));
+        if(executedBreakIn)for(const k of ['assess','reviewAssessment','plan'])permissions[k]=false;
+        permissions.earlyClose=permissions.close===true&&!windowFree&&!['closed','cancelled'].includes(str(wo.data.status));
         const earlyCheck=permissions.earlyClose?await earlyClosureCommitments(ctx,wo):null;
         if(object(wo.data.earlyClosureRequest).at){permissions.assess=false;permissions.plan=false;permissions.reviewAssessment=false;permissions.cancel=false;}
         permissions.createBreakIn=permissions.close===true&&['completed','verified','closed'].includes(str(wo.data.status));
@@ -2405,6 +3002,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
         if(['closed','cancelled'].includes(str(wo.data.status)))for(const k of ['reconcile','assess','reviewAssessment','plan','execute','safety','close'])permissions[k]=false;
         if(str(wo.data.status)!=='planning'||['approved','pending'].includes(str(object(wo.data.assessmentReview).status))||Object.keys(object(wo.data.taskPlanning)).length)permissions.assess=false;
         if(object(wo.data.assessmentReview).status==='approved'||wo.data.assessmentDraft)permissions.reviewAssessment=false;
+        if(wo.data.source==='preventive_maintenance'){permissions.assess=false;permissions.reviewAssessment=false;}
         const approvalStage=configuredOrderApprovalStage(wo.data);
         permissions.approveOrderStage=false;
         if(approvalStage&&stageReached(wo.data,approvalStage)&&stageApprovalPending(wo.data,approvalStage)){
@@ -2420,6 +3018,7 @@ export async function maintenanceOperations(ctx: OrgContext) {
             }catch{/* no approval authority */}
         }
         permissions.signoff=permissions.safety===true&&wo.data.workflowCode==='WO200'&&!object(wo.data.technicalClosurePending).at;
+        permissions.schedule=!['closed','cancelled'].includes(str(wo.data.status))&&canAt(ctx,'MNT.WO.schedule',recordPath(wo),await scopeOf(ctx));
         permissions.cancel =
             ['planning', 'plan_ready', 'released', 'scheduled'].includes(str(wo.data.status)) &&
             !object(wo.data.earlyClosureRequest).at&&!earlyExecutionStarted(wo)&&!earlyCheck?.blocked.length&&canAt(ctx, 'MNT.WO.cancel', recordPath(wo), await scopeOf(ctx));
@@ -2430,10 +3029,12 @@ export async function maintenanceOperations(ctx: OrgContext) {
         const routing=await responsibilityData(ctx,true),approvalKey=object(wo.data.technicalClosurePending).at?'technicalClosure':approvalStage&&stageReached(wo.data,approvalStage)&&stageApprovalPending(wo.data,approvalStage)||wo.data.workflowCode==='WO020'?'workOrder':null;
         const approvalPreview=approvalKey&&!['closed','cancelled'].includes(str(wo.data.status))?approvalPreviewFor(routing,wo.data,approvalKey,recordPath(wo)):null;
         if(approvalPreview&&!approvalPreview.actions.some(a=>a.actorUid===ctx.uid)){if(approvalKey==='technicalClosure')permissions.technicalApprove=false;else if(approvalStage)permissions.approveOrderStage=false;else permissions.reviewAssessment=false;}
+        const pmPendingScheduleIds=[...new Set(rows(wo.data.pmOccurrences).filter(o=>pmNeedsPlanning(wo.data,str(o.taskId)||str(o.id),pmStoredZone(wo.data))).map(o=>str(o.scheduleId)).filter(Boolean))];
+        const pmPlanningBlocker=wo.data.source==='preventive_maintenance'&&!['completed','closed','cancelled'].includes(str(wo.data.status))&&!(rows(wo.data.pmOccurrences).length>0&&tasksOf(wo).length>0&&tasksOf(wo).every(t=>pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))||terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(t.id)]).status)))?await pmSchedulePlanningBlocker(ctx,wo).catch(()=> 'Could not verify the complete called schedule plan. Refresh before execution.'):'';
         const cycle=await getMaintenanceCycle(ctx),d=wo.data,zone=str(object(d.currentCycleAdmission).timeZone)||str(object(d.cycleAdmission).timeZone)||cycle.timeZone;
-        let dueAt:string|null=null;const dueDate=str(d.scheduledEnd);if(!retrospective&&/^\d{4}-\d{2}-\d{2}$/.test(dueDate)){try{const day=new Date(dueDate+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+1);dueAt=zonedInstant(day.toISOString().slice(0,10),'00:00',zone);}catch{/* Invalid historical dates stay unclassified. */}}
+        let dueAt:string|null=null;const dueDate=str(d.scheduledEnd);if(!windowFree&&/^\d{4}-\d{2}-\d{2}$/.test(dueDate)){try{const day=new Date(dueDate+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+1);dueAt=zonedInstant(day.toISOString().slice(0,10),'00:00',zone);}catch{/* Invalid historical dates stay unclassified. */}}
         return {
-            wo: { code: wo.id, ...wo.data,...expectedDates(wo.data),expectedDatesLocked:expectedDatesLocked(wo.data),workflowStatusCode:shortWorkOrderStatus(str(wo.data.workflowCode)),...responsibilityFor(routing,wo.data,'wo'),approvalPreview, assessmentReviewCurrent: !!reviewRole && assessmentReviewCurrent(wo.data,reviewRole),assessmentReady:maintenanceAssessmentReady(wo.data,reviewRole),assessmentApprovalRequired:maintenanceAssessmentApprovalRequired(wo.data),orderApprovalStage:approvalStage,orderApprovalLabel:approvalStage?STAGE_LABELS[approvalStage]:'',orderStageApprovalPending:!!approvalStage&&stageApprovalPending(wo.data,approvalStage),orderStageApprovalReached:!!approvalStage&&stageReached(wo.data,approvalStage),technicalClosureApprovalRequired:technicalClosureApprovalRequired(wo.data) },
+            wo: { code: wo.id, ...wo.data,...expectedDates(wo.data),expectedDatesLocked:expectedDatesLocked(wo.data),workflowStatusCode:shortWorkOrderStatus(str(wo.data.workflowCode)),...responsibilityFor(routing,wo.data,'wo'),approvalPreview, assessmentReviewCurrent: !!reviewRole && assessmentReviewCurrent(wo.data,reviewRole),assessmentReady:maintenanceAssessmentReady(wo.data,reviewRole),assessmentApprovalRequired:maintenanceAssessmentApprovalRequired(wo.data),orderApprovalStage:approvalStage,orderApprovalLabel:approvalStage?STAGE_LABELS[approvalStage]:'',orderStageApprovalPending:!!approvalStage&&stageApprovalPending(wo.data,approvalStage),orderStageApprovalReached:!!approvalStage&&stageReached(wo.data,approvalStage),trainingReview:trainingClosureRows(wo.data),technicalClosureApprovalRequired:technicalClosureApprovalRequired(wo.data)||trainingClosureRows(wo.data).length>0 },
             assemblyOptions:wo.data.executionMode==='confirmed_request'?await (async()=>{const nodes=(await listDocs(root(ctx)+'/structure')).filter(n=>n.data.status!=='inactive'),by=new Map(nodes.map(n=>[n.id,str(n.data.parentId)]));return nodes.filter(n=>{if(n.data.level!=='assembly')return false;let p=by.get(n.id);for(let i=0;i<14&&p;i++,p=by.get(p))if(p===wo.data.unitId)return true;return false;}).map(n=>({id:n.id,code:str(n.data.code),name:str(n.data.name)}));})():[],
             earlyClosure:earlyCheck?{blocked:earlyCheck.blocked,procurement:earlyCheck.procurement.map(p=>p.id),hard:earlyCheck.hard.map(p=>p.id),uncommitted:earlyCheck.uncommitted.map(p=>p.id),procurementRequested:!!object(wo.data.procurementClosureRequest).at&&!object(wo.data.procurementClosureRequest).resolvedAt,started:earlyExecutionStarted(wo),requested:!!object(wo.data.earlyClosureRequest).at}:null,
             closureRcaDocuments:object(wo.data.closureFeedback).rcaRequired===true&&!object(wo.data.closureRca).at?(await listDocs(root(ctx)+'/drkms_documents')).filter(doc=>publishedClosureRca(doc.data,wo.id)).map(doc=>({id:doc.id,title:str(doc.data.title)||doc.id})):[],
@@ -2442,12 +3043,24 @@ export async function maintenanceOperations(ctx: OrgContext) {
             maintenanceCycle:cycle,
             windowClosureManaged:await windowManagedClosure(ctx,wo),
             startDateMoves:startDateMoves(wo.data),
-            subOrders:(await listDocs(root(ctx)+'/work_orders')).filter(x=>x.data.parentWoCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status)})),
+            subOrders:(await listDocs(root(ctx)+'/work_orders')).filter(x=>x.data.parentWoCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),origin:str(x.data.origin)||'break_in',sourceTaskId:str(x.data.sourceTaskId)||str(x.data.originTaskId),workflowLabel:str(x.data.workflowLabel)})),
+            maintenancePath:wo.data.source==='preventive_maintenance'?null:await workOrderPath(ctx,wo),
+            postingPlanView:wo.data.source==='preventive_maintenance'||['closed','cancelled'].includes(str(wo.data.status))?null:await postingPlanView(ctx,wo).catch(()=>null),
+            pmTimingWindows:wo.data.source==='preventive_maintenance'?Object.fromEntries(await Promise.all(rows(wo.data.pmOccurrences).map(async o=>{const tid=str(o.taskId)||str(o.id);try{const w=await pmTimingWindow(ctx,wo,o);return [tid,{start:new Date(w.start).toISOString(),end:new Date(w.end).toISOString(),label:w.label}];}catch{return [tid,null];}}))):{},
+            pmFindings:wo.data.source==='preventive_maintenance'?(await listDocs(root(ctx)+'/work_requests')).filter(x=>object(x.data.origin).woCode===wo.id).map(x=>({code:x.id,title:str(x.data.title),status:str(x.data.status),taskId:str(object(x.data.origin).taskId),woCode:str(x.data.woCode)})):[],
+            executedBreakIn:executedBreakIn?await (async()=>{
+                const issue=await breakInIssueState(ctx,wo),e=Object.values(object(wo.data.taskExecution)).map(object)[0]||{};
+                let costStatus=breakInCostView(wo.data);
+                if(costStatus.status==='pending'&&costStatus.requestId){const req=await getDoc(root(ctx)+'/fin_requests/'+identifier(costStatus.requestId));if(['rejected','withdrawn'].includes(str(req?.data.status)))costStatus={...costStatus,status:str(req?.data.status)};}
+                let canSubmitCost=false;try{await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');canSubmitCost=!['approved','pending','not_required'].includes(costStatus.status)&&!['closed','cancelled'].includes(str(wo.data.status));}catch{/* planners only */}
+                return {issue,cost:costStatus,canConfirmUsage:e.status==='awaiting_issue'&&issue.complete&&(texts(e.performers).includes(ctx.uid)||bypass(ctx,'mnt.task.execution_team')),canSubmitCost,booking:object(wo.data.breakInBooking)};
+            })():null,
             serviceReportUrls:Object.fromEntries(await Promise.all(Object.values(object(wo.data.serviceReports)).flatMap(v=>Object.values(object(v))).map(object).filter(v=>str(v.path)).map(async v=>[str(v.path),await signedUrl(str(v.path)).catch(()=> '')]))),
             statusReview:summarizeWorkOrderReview(d,nowIso(),dueAt),
             readiness: readinessData,
+            pmPlanningBlocker,pmPendingScheduleIds,
             ...await (async()=>{
-                if(retrospective)return {checklist:null,readinessModel:null};
+                if(windowFree)return {checklist:null,readinessModel:null};
                 const check=await planChecklist(ctx, wo, readinessData);
                 const win=str(wo.data.planningWindowId)?await getDoc(root(ctx)+'/mnt_planning_windows/'+identifier(wo.data.planningWindowId)):null;
                 const approved=maintenanceAssessmentReady(wo.data,configuredMaintenanceRole({...ctx,testMode:false},'MNT.ASSESS.REVIEW',recordPath(wo),(await getDoc(root(ctx)+'/maintenance_workflow_settings/default'))?.data.approverRoles));
@@ -2468,9 +3081,157 @@ export async function maintenanceOperations(ctx: OrgContext) {
                 .map((i) => ({ id: i.id, ...i.data })),
         };
     }
-    // Serializes the read/validate/write sequence across task, window and closure mutations.
-    return withLock(ctx.orgId, 'maintenance_operations', async () => {
+    // Read-only PM previews must not compete with each other for the organization mutation lock.
+    // Every write still reloads current records and uses the existing lock and commit preconditions.
+    const runOperation = async () => {
         ctx.workGroupPolicy=await loadWorkGroupPolicy(ctx.orgId,ctx.me);
+        if(action==='window_gantt_settings')return windowGanttSettings(ctx,planningDeps());
+        if(action==='window_reschedule')return windowReschedule(ctx,planningDeps());
+        if(action==='pm_paper_reconcile'){
+            const wo=await order(ctx,b.code),d=wo.data,paper=object(d.pmPaper);
+            await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');
+            await pmRole(ctx,'reconcile',recordPath(wo));
+            if(d.source!=='preventive_maintenance'||['closed','cancelled'].includes(str(d.status))||object(d.earlyClosureRequest).at||object(d.safetySignoff).at||paper.channel!=='paper'||!str(paper.returnedAt))throw new HttpError(409,'Return the open paper work order before independent reconciliation.');
+            const revision=str(b.revision);
+            if(revision!==str(paper.revision)||b.signedDocumentVerified!==true||b.safetyEvidenceVerified!==true||b.noResourcesConfirmed!==true)throw new HttpError(400,'Confirm the current signed document, safety evidence and absence of resource use.');
+            const orderPath=root(ctx)+'/work_orders/'+wo.id,collection=orderPath+'/pm_paper_events';
+            const entry=await getDoc(collection+'/returned-'+revision);
+            if(!entry)throw new HttpError(409,'Returned record not found.');
+            const prior=await getDoc(collection+'/reconciled-'+revision);
+            if(prior)return {ok:true,reused:true};
+            if(entry.data.by===ctx.uid||paper.issuedBy===ctx.uid)throw new HttpError(403,'An independent authorized reviewer must reconcile paper feedback.');
+            const paperScope=pmPaperPlanningScope(d,pmStoredZone(d)),submitted=rows(entry.data.checks),occurrences=rows(paperScope.pmOccurrences),tasks=tasksOf(wo),executions=object(d.taskExecution);
+            if(submitted.length!==occurrences.length||Object.values(executions).some(x=>!!object(x).startedAt||!!object(x).status))throw new HttpError(409,'Paper scope or execution changed. Resolve the conflict before reconciliation.');
+            const [issues,links,reservations,times]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings')]);
+            if(issues.some(x=>x.data.workOrderId===wo.id)||links.some(x=>x.data.woCode===wo.id&&x.data.status==='active')||reservations.some(x=>x.data.workOrderId===wo.id&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||times.some(x=>x.data.woCode===wo.id))throw new HttpError(409,'Resource or time transactions require controlled reconciliation, not paper-only completion.');
+            const next:Obj={...executions},at=nowIso(),windows=new Map<string,Doc>();
+            for(const o of occurrences){
+                const task=tasks.find(t=>t.id===o.taskId),v=submitted.find(x=>x.id===o.id);
+                if(!task||!v)throw new HttpError(409,'Returned check does not match the called occurrence.');
+                const tid=str(task.id),s=object(task.registrySafety);
+                if(task.pmActivityMode!=='check'||(!task.pmMasterSafetyReference&&texts(s.classCodes)[0]!=='AC01')||task.lotoRequired===true||texts(task.permitCodes).length||rows(task.spares).length||rows(task.services).length||rows(task.toolRequirements).length||str(object(task.externalResource).type))throw new HttpError(409,'This check is not eligible for paper-only reconciliation.');
+                await pmRegistrySafety(ctx,wo,task);
+                const w=await requireApprovedWindow(ctx,wo,tid);windows.set(w.id,w);
+                const allocated=texts(object(object(object(d.taskPlanning)[tid]).allocation).personnel),artisan=str(v.artisan);
+                if(!allocated.includes(artisan))throw new HttpError(409,'Returned check must identify an allocated employee by employee ID.');
+                if(v.outcome==='not_executed'){
+                    next[tid]={taskId:tid,status:'not_executed',windowId:w.id,feedback:{actualHours:0,actualMinutes:0,workPerformed:'No work performed',followUp:str(v.comments)},outcomeReason:str(v.comments),outcomeAt:at,outcomeBy:ctx.uid,reconciled:true,reconciliationMode:'no_resources_or_work',consumption:[],paperRevision:revision};
+                }else{
+                    const a=Date.parse(str(v.actualStart)),z=Date.parse(str(v.actualEnd));
+                    if(a<Date.parse(str(w.data.start))||z>Date.parse(str(w.data.end)))throw new HttpError(409,'Actual paper execution falls outside its authorized window; investigate before recording completion.');
+                    try{verifyMachineState(str(o.requiredMachineState),str(v.actualMachineState),object(object(d.pmTaskExceptions)[tid]).status==='open');}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Machine state not verified');}
+                    if(v.safetyConfirmed!==true)throw new HttpError(409,'Signed safety confirmation is required for each performed check.');
+
+                    const minutes=Number(v.minutes),feedback={workPerformed:str(v.reading),followUp:str(v.comments),actualHours:minutes/60,actualMinutes:minutes,pmOutcome:str(v.outcome),paperEvidenceReference:str(entry.data.signedReference)};
+                    taskCompletion(task,feedback);
+                    next[tid]={taskId:tid,status:str(v.outcome),windowId:w.id,startedAt:str(v.actualStart),startedBy:artisan,performers:[artisan],physicalFinishedAt:str(v.actualEnd),completedAt:str(v.actualEnd),completedBy:artisan,feedback,pmTiming:{actualStartAt:str(v.actualStart),actualEndAt:str(v.actualEnd),actualMinutes:minutes,mode:'paper',recordedAt:at,recordedBy:ctx.uid},reconciled:true,reconciliationMode:'paper_no_resources',reconciledAt:at,reconciledBy:ctx.uid,consumption:[],paperRevision:revision,pmStateChecks:[{requiredState:str(o.requiredMachineState),actualState:str(v.actualMachineState),at:str(v.actualStart),by:artisan,source:'signed_paper',verifiedBy:ctx.uid}]};
+                }
+            }
+            const register=await listDocs(collection),proof={type:'reconciled',revision,sequence:register.length+1,by:ctx.uid,byName:name(ctx),at,signedReference:str(entry.data.signedReference),sourceReturnId:entry.id};
+            const allFinished=tasks.every(t=>terminalTask(d.source,object(next[str(t.id)]).status));
+            const patch={taskExecution:next,...(allFinished?{status:'completed',completedAt:at,completedBy:ctx.uid}:{}),pmPaper:{...paper,lastEvent:'reconciled',lastEventAt:at,returnVerification:'reconciled',reconciledAt:at,reconciledBy:ctx.uid},updatedAt:at,history:history(ctx,d,'pm.paper.reconciled',revision)};
+            const writes:Write[]=[{path:collection+'/reconciled-'+revision,fields:proof,exists:false},{path:orderPath,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime}];
+            for(const w of windows.values()){
+                let complete=true;for(const selected of rows(w.data.tasks)){
+                    const related=selected.woCode===wo.id?{...wo,data:{...d,taskExecution:next}}:await internalOrder(ctx,selected.woCode);
+                    if(!terminalTask(related.data.source,object(object(related.data.taskExecution)[str(selected.taskId)]).status))complete=false;
+                }
+                if(complete)writes.push({path:root(ctx)+'/maintenance_windows/'+w.id,fields:{status:'completed',executionCompletedAt:at},mask:['status','executionCompletedAt'],updateTime:w.updateTime});
+            }
+            await commit(writes);await event(ctx,'pm.paper.reconciled',wo.id,revision);await syncOrderAfter(ctx,wo.id,'pm.paper.reconciled');
+            return {ok:true};
+        }
+        if(['pm_paper_issue','pm_paper_return'].includes(action)){
+            const wo=await order(ctx,b.code),d=wo.data,paper=object(d.pmPaper);
+            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            if(d.source!=='preventive_maintenance'||object(d.pmPlanningScope).source!=='published_catalogue'||['closed','cancelled'].includes(str(d.status))||object(d.earlyClosureRequest).at||object(d.safetySignoff).at)throw new HttpError(409,'Choose an open catalogue PM order not pending closure.');
+            const orderPath=root(ctx)+'/work_orders/'+wo.id,collection=orderPath+'/pm_paper_events',revision=str(b.revision),at=nowIso();
+            if(!/^[a-f0-9]{32}$/.test(revision)||revision!==str(paper.revision))throw new HttpError(409,'Select the current controlled paper revision.');
+            const register=(await listDocs(collection)).map(x=>x.data).sort((a,b)=>Number(a.sequence)-Number(b.sequence));
+            const sequence=register.length+1;if(sequence>500)throw new HttpError(409,'Paper register capacity reached.');
+            const issued=register.find(x=>x.revision===revision&&x.type==='issued');
+            const type=action==='pm_paper_issue'?'issued':'returned',eventId=type+'-'+revision;
+            const existing=await getDoc(collection+'/'+eventId);
+            if(existing)return {ok:true,reused:true,revision,events:register};
+            const recipient=str(b.recipient).trim(),entry:PaperEvent={type,revision,by:ctx.uid,at,...(type==='issued'?{recipient}:{})};
+            let checks:ReturnType<typeof normalizePaperReturn>|null=null;const paperScope=pmPaperPlanningScope(d,pmStoredZone(d)),paperTaskIds=new Set(rows(paperScope.assessmentTasks).map(t=>str(t.id)));
+            if(type==='issued'){
+                const blocker=await pmSchedulePlanningBlocker(ctx,wo);if(blocker)throw new HttpError(409,blocker);const check=await planChecklist(ctx,wo);if(!check.ready)throw new HttpError(409,'Complete all PM planning and readiness before paper issue.');
+                if(paper.channel==='paper'||Object.values(object(d.taskExecution)).some(x=>!!object(x).startedAt||!!object(x).status)||!['scheduled','released'].includes(str(d.status)))throw new HttpError(409,'Paper issue requires scheduled, unstarted work.');
+                if(!recipient||recipient.length>120||b.custodyConfirmed!==true)throw new HttpError(400,'Confirm physical handover and name the recipient.');
+                const [issues,links,reservations,times]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/maintenance_time_bookings')]);
+                if(issues.some(x=>x.data.workOrderId===wo.id)||links.some(x=>x.data.woCode===wo.id&&x.data.status==='active')||reservations.some(x=>x.data.workOrderId===wo.id&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||times.some(x=>x.data.woCode===wo.id))throw new HttpError(409,'Existing resource or time transactions require mobile execution.');
+                for(const task of tasksOf(wo).filter(t=>paperTaskIds.has(str(t.id)))){
+                    await pmRegistrySafety(ctx,wo,task);
+                    // Paper release must not silently bypass exceptional-work authorization.
+                    const snapshot=object(task.registrySafety);
+                    if(task.pmActivityMode!=='check'||(!task.pmMasterSafetyReference&&texts(snapshot.classCodes)[0]!=='AC01')||object(snapshot.classificationVerdict).exception===true||task.lotoRequired===true||texts(task.permitCodes).length||rows(task.spares).length||rows(task.services).length||rows(task.toolRequirements).length||str(object(task.externalResource).type))throw new HttpError(409,'Paper execution is currently limited to routine checks without special permits, isolation or resource commitments. Use the existing controlled execution workflow for other tasks.');
+                    await requireApprovedWindow(ctx,wo,str(task.id));
+                    const allocation=object(object(object(d.taskPlanning)[str(task.id)]).allocation);
+                    if(!texts(allocation.personnel).length)throw new HttpError(409,'Allocate personnel for every check before paper issuance.');
+                }
+                await requireStageApproval(ctx,wo,'before_assessment');await requireStageApproval(ctx,wo,'after_readiness');await requireStageApproval(ctx,wo,'before_execution');
+                const timeZone=str(object(d.cycleAdmission).timeZone)||(await getMaintenanceCycle(ctx)).timeZone;
+                if(hash(pmPrintSnapshot(paperScope,'pending',timeZone)).slice(0,32)!==revision)throw new HttpError(409,'Safety or work scope changed. Regenerate and print the current revision.');
+            }else{
+                if(paper.channel!=='paper'||!issued||b.custodyConfirmed!==true||str(b.signedReference).trim().length<5||str(b.signedReference).length>200)throw new HttpError(409,'Confirm receipt of the issued signed paper checklist and its filing reference.');
+                try{checks=normalizePaperReturn(rows(paperScope.pmOccurrences).map(o=>str(o.id)),b.checks,str(issued.at),at);}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid returned checks');}
+            }
+            try{validatePaperEvent(register as unknown as PaperEvent[],entry,null,false);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Invalid paper custody event');}
+            const data:Obj={...entry,sequence,byName:name(ctx),...(checks?{checks:checks as unknown as Obj[],verification:'pending_reconciliation',signedReference:str(b.signedReference).trim()}:{})};
+            const state:Obj={...paper,channel:'paper',lastEvent:type,lastEventAt:at,...(type==='issued'?{issuedAt:at,issuedTo:recipient,issuedBy:ctx.uid,issuedCheckIds:rows(paperScope.pmOccurrences).map(o=>str(o.id))}:{returnedAt:at,returnVerification:'pending_reconciliation'})};
+            await commit([{path:collection+'/'+eventId,fields:data,exists:false},{path:orderPath,fields:{pmPaper:state,updatedAt:at},mask:['pmPaper','updatedAt'],updateTime:wo.updateTime}]);
+            await event(ctx,'pm.paper.'+type,wo.id,revision);
+            return {ok:true,revision,events:[...register,data]};
+        }
+        if(['pm_paper_register','pm_paper_generate','pm_paper_printed'].includes(action)){
+            const wo=await order(ctx,b.code),d=wo.data;
+            if(action==='pm_paper_register'){try{await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');}catch{await authority(ctx,wo,'MNT.WO.safety','MNT.SAFETY.SIGNOFF');}}else await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            if(d.source!=='preventive_maintenance'||object(d.pmPlanningScope).source!=='published_catalogue')throw new HttpError(409,'Choose a catalogue-generated PM order.');
+            const requestedWindow=str(b.windowId);if(!requestedWindow)throw new HttpError(400,'Open the relevant Maintenance Window to access the PM checklist.');
+            const paperWindow=await getDoc(root(ctx)+'/maintenance_windows/'+identifier(requestedWindow));
+            if(!paperWindow||!canAt(ctx,'MNT.view',texts(paperWindow.data.path),await scopeOf(ctx))||!rows(paperWindow.data.tasks).some(t=>t.woCode===wo.id))throw new HttpError(403,'This work order does not belong to the selected accessible Maintenance Window.');
+            const orderPath=root(ctx)+'/work_orders/'+wo.id,collection=orderPath+'/pm_paper_events',revisionCollection=orderPath+'/pm_paper_documents';
+            const register=(await listDocs(collection)).map(x=>x.data).sort((a,b)=>Number(a.sequence)-Number(b.sequence));
+            const paperScope=pmPaperPlanningScope(d,pmStoredZone(d)),paperTaskIds=new Set(rows(paperScope.assessmentTasks).map(t=>str(t.id)));
+            if(action==='pm_paper_register')return {revision:str(object(d.pmPaper).revision),events:register,state:object(d.pmPaper),checks:rows(paperScope.pmOccurrences).map(o=>({id:str(o.id),dueDate:str(o.dueDate),localTime:str(o.localTime),taskName:str(tasksOf(wo).find(t=>t.id===o.taskId)?.title),personnel:texts(object(object(object(d.taskPlanning)[str(o.taskId)]).allocation).personnel)}))};
+            if(['closed','cancelled'].includes(str(d.status))||object(d.earlyClosureRequest).at||object(d.safetySignoff).at)throw new HttpError(409,'Final or closing work orders cannot receive new print events.');
+            if(object(d.pmPaper).channel==='paper'||Object.values(object(d.taskExecution)).some(x=>!!object(x).startedAt||!!object(x).status))throw new HttpError(409,'Use existing execution records; this work order has already entered execution.');
+            for(const task of tasksOf(wo).filter(t=>paperTaskIds.has(str(t.id)))){const assigned=await requireApprovedWindow(ctx,wo,str(task.id));if(!canAt(ctx,'MNT.view',texts(assigned.data.path),await scopeOf(ctx)))throw new HttpError(403,'A linked Maintenance Window is outside your access scope.');await pmRegistrySafety(ctx,wo,task);}
+            const timeZone=str(object(d.cycleAdmission).timeZone)||(await getMaintenanceCycle(ctx)).timeZone;
+            let snapshot:ReturnType<typeof pmPrintSnapshot>;
+            try{snapshot=pmPrintSnapshot(paperScope,'pending',timeZone);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Incomplete print scope');}
+            const revision=hash(snapshot).slice(0,32);
+            snapshot={...snapshot,revision};
+            const docPath=revisionCollection+'/'+revision;
+            const previous=await getDoc(docPath),at=nowIso(),sequence=register.length+1;
+            if(sequence>500)throw new HttpError(409,'Paper register capacity reached. Contact the maintenance administrator.');
+            const prior=register as unknown as PaperEvent[];
+            const type=action==='pm_paper_generate'?'generated':'printed';
+            const eventData:PaperEvent={type,revision,by:ctx.uid,at,...(type==='printed'?{copies:Number(b.copies),reason:str(b.reason).trim().slice(0,500)}:{})};
+            if(type==='generated'&&previous)return {revision,pdf:str(previous.data.pdf),reused:true,events:register};
+            if(type==='printed'&&(str(b.revision)!==revision||!previous))throw new HttpError(409,'The printable scope changed. Generate the current PDF first.');
+            const mutationId=str(b.mutationId);
+            if(type==='printed'&&!/^[a-zA-Z0-9_-]{12,100}$/.test(mutationId))throw new HttpError(400,'A print confirmation reference is required.');
+            const eventId=type==='generated'?'generated-'+revision:'printed-'+hash([ctx.uid,mutationId]);
+            const existing=await getDoc(collection+'/'+eventId);
+            if(existing){
+                if(existing.data.revision!==revision||Number(existing.data.copies)!==eventData.copies||str(existing.data.reason)!==str(eventData.reason))throw new HttpError(409,'Print confirmation reference already used for different details.');
+                return {ok:true,revision,reused:true,events:register};
+            }
+            try{validatePaperEvent(prior,eventData,null,false);}catch(e){throw new HttpError(409,e instanceof Error?e.message:'Invalid print event');}
+            let pdf='';
+            const writes:Write[]=[];
+            if(type==='generated'){
+                try{pdf=Buffer.from(renderPmPrintPdf(snapshot)).toString('base64');}catch(e){throw new HttpError(409,e instanceof Error?e.message:'PDF generation failed');}
+                if(pdf.length>750000)throw new HttpError(409,'Printable document too large; split this work order before generation.');
+                writes.push({path:docPath,fields:{revision,pdf,createdAt:at,createdBy:ctx.uid,checksum:hash(pdf)},exists:false});
+            }
+            const entry={...eventData,sequence,byName:name(ctx)};
+            await commit([...writes,{path:collection+'/'+eventId,fields:entry,exists:false},{path:orderPath,fields:{pmPaper:{...object(d.pmPaper),revision,lastEvent:type,lastEventAt:at,confirmedCopies:register.filter(x=>x.type==='printed'&&x.revision===revision).reduce((n,x)=>n+(Number(x.copies)||0),0)+(type==='printed'?Number(b.copies):0)},updatedAt:at},mask:['pmPaper','updatedAt'],updateTime:wo.updateTime}]);
+            await event(ctx,'pm.paper.'+type,wo.id,revision);
+            return {ok:true,revision,...(pdf?{pdf}:{}),events:[...register,entry]};
+        }
         if (action === 'map_line') {
             const equipmentId = identifier(b.equipmentId),
                 lineId = identifier(b.lineId),
@@ -2559,16 +3320,238 @@ export async function maintenanceOperations(ctx: OrgContext) {
             ].includes(action)
         )
             {const result=await windowAction(ctx,action);if(action!=='preview_window'&&action!=='save_window'&&b.windowId){const w=await getDoc(root(ctx)+'/maintenance_windows/'+str(b.windowId));for(const id of texts(w?.data.workOrderIds))await syncOrderAfter(ctx,id,'window.'+action);}return result;}
+        if(['pm_direct_plan','pm_planning_risk_setup','pm_planning_risk','pm_reference_safety_setup','pm_reference_safety_confirm'].includes(action)){
+            const wo=await order(ctx,b.code),d=wo.data;
+            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            const referenceAction=action==='pm_reference_safety_setup'||action==='pm_reference_safety_confirm';
+            if(d.source!=='preventive_maintenance'||!['planning','plan_ready'].includes(str(d.status))||str(d.windowId)||object(d.earlyClosureRequest).at||object(d.safetySignoff).at||object(d.closureFeedback).at)throw new HttpError(409,'This PM work order is no longer open for planning.');
+            if(referenceAction){
+                const tid=str(b.taskId),executions=object(d.taskExecution),current=object(executions[tid]);
+                if(current.startedAt||current.status||str(object(d.taskWindows)[tid]))throw new HttpError(409,'This occurrence is already scheduled, started or closed.');
+                // A missed sibling is terminal evidence, not an indication that this occurrence has started.
+                if(Object.entries(executions).some(([id,value])=>{const e=object(value);return id!==tid&&(e.startedAt||e.status)&&!missedSiblingAllowsPlanning(e);})||Object.keys(object(d.taskWindows)).length)throw new HttpError(409,'Other work on this order has already been scheduled or executed. Review its planning state before changing safety.');
+            }else if(Object.keys(object(d.taskWindows)).length||Object.values(object(d.taskExecution)).some(x=>object(x).startedAt||object(x).status))throw new HttpError(409,'Only open unstarted PM work in planning can be changed.');
+            if(action==='pm_direct_plan'){
+                const draft=object(d.assessmentDraft),tasks=rows(draft.tasks),occ=rows(d.pmOccurrences);
+                if(!tasks.length||rows(d.assessmentTasks).length||d.assessmentTasksAt||d.assessedAt||d.technicalEvaluation||Object.keys(object(d.taskPlanning)).length||draft.updatedAt!==d.createdAt||draft.updatedBy!==d.createdBy)throw new HttpError(409,'This is not an untouched generated draft. Preserve the existing assessment work.');
+                if(!occ.length||tasks.some(t=>!occ.some(o=>o.taskId===t.id&&o.taskCode===object(t.catalogueReference).taskCode&&o.releaseId===object(t.catalogueReference).releaseId))||occ.some(o=>!tasks.some(t=>t.id===o.taskId)))throw new HttpError(409,'Catalogue occurrence lineage no longer matches the draft.');
+                const at=nowIso();
+                await saveWo(ctx,wo,{assessmentDraft:null,assessmentTasks:tasks,assessmentTasksVersion:1,assessmentTasksAt:at,assessmentTasksBy:ctx.uid,pmPlanningScope:{source:'published_catalogue',version:1,at,by:ctx.uid},tasks:tasks.map(t=>({id:t.id,description:t.description,disciplineCode:t.disciplineCode,resourceTypeCode:t.resourceTypeCode,persons:t.persons,hours:t.hours,rate:t.rate}))},'pm.catalogue_direct_planning','Untouched generated PM scope moved to planning; risk review and readiness still required.');return {ok:true};
+            }
+            if(object(d.pmPlanningScope).source!=='published_catalogue')throw new HttpError(409,'Use the existing risk assessment for previously assessed work.');
+            const task=tasksOf(wo).find(t=>t.id===str(b.taskId));if(!task)throw new HttpError(404,'Task not found.');
+            if(action==='pm_reference_safety_setup'||action==='pm_reference_safety_confirm'){
+                const reference=await pmReferenceSafety(ctx,wo,task,str(b.programReference));
+                if(action==='pm_reference_safety_setup')return {outcome:reference.outcome,decision:reference.verdict,requiredState:reference.requiredState,reason:reference.reason,ready:!!reference.snapshot||reference.masterOnly,version:Number(d.assessmentTasksVersion),programChoices:reference.programChoices,selectedProgram:reference.snapshot?.taskId||'',referenceHash:hash({snapshot:reference.snapshot,verdict:reference.verdict,state:reference.requiredState,ref:task.catalogueReference})};
+                if(Number(b.version)!==Number(d.assessmentTasksVersion)||b.safetyConfirmed!==true||(b.referenceHash!==undefined&&b.referenceHash!==hash({snapshot:reference.snapshot,verdict:reference.verdict,state:reference.requiredState,ref:task.catalogueReference})))throw new HttpError(409,'Reload and confirm the current safety reference.');
+                if(object(d.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before revising safety controls.');
+                if(reference.masterOnly){const at=nowIso(),version=Number(d.assessmentTasksVersion)+1;await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,pmMasterSafetyReference:hash({verdict:reference.verdict,state:reference.requiredState,ref:t.catalogueReference}),pmReferenceSafetyOutcome:reference.outcome,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid,lotoRequired:false,liveEquipment:reference.requiredState==='run',isolation:'Verify unchanged routine scope, no credible exposure, and normal safe working conditions before starting.'}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.master_safety_confirmed',reference.outcome);return {ok:true};}
+                if(!reference.snapshot)throw new HttpError(409,reference.reason);
+                const snapshot=reference.snapshot,at=nowIso(),version=Number(d.assessmentTasksVersion)+1;
+                const retained=rows(task.risk).filter(r=>r.registryInherited!==true);
+                const matrix=((await getDoc(root(ctx)+'/saf/risk_matrix'))?.data.configuration||defaultMaintenanceRiskMatrix) as unknown as RiskMatrix;
+                const hazards=[...snapshot.inheritedRisks.map(r=>({...r,registryInherited:true})),...retained].map(r=>{const before=scoreMaintenanceRisk(matrix,object(r.beforeRatings) as Record<string,number>),after=scoreMaintenanceRisk(matrix,object(r.afterRatings) as Record<string,number>);if(after.tolerability==='Intolerable')throw new HttpError(409,'Residual risk is intolerable. Resolve in Safety before planning.');return {...r,before:before.score+' · '+before.band,after:after.score+' · '+after.band,beforeScore:before,afterScore:after};});
+                await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,registryTaskId:snapshot.taskId,registryVersion:snapshot.version,pmMasterSafetyReference:'',pmEquipmentProgramReference:snapshot.taskId?'':hash({snapshot,verdict:reference.verdict,state:reference.requiredState,ref:t.catalogueReference}),registrySafety:snapshot as unknown as Obj,permitCodes:snapshot.permitCodes,lotoRequired:snapshot.classCodes[0]==='AC03'||snapshot.isolationCodes.length>0,liveEquipment:reference.requiredState==='run',energySourceCodes:snapshot.isolationCodes,isolation:reference.outcome+' — follow current equipment Safety reference and verify before execution.',pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid,pmReferenceSafetyOutcome:reference.outcome}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.reference_safety_confirmed',reference.outcome);return {ok:true};
+            }
+            const matrix=((await getDoc(root(ctx)+'/saf/risk_matrix'))?.data.configuration||defaultMaintenanceRiskMatrix) as unknown as RiskMatrix,catalogue=await safetyCatalogue(ctx),energy=await getDoc(root(ctx)+'/equipment_stored_energy/'+str(d.unitId)),requiredState=str(rows(d.pmOccurrences).find(o=>o.taskId===task.id)?.requiredMachineState);
+            const pmMode=str(task.pmActivityMode),catalogueSafetyClass=str(task.pmCatalogueSafetyClass),mandatoryFullLoto=pmMode==='execute'&&requiredState==='non_run'||catalogueSafetyClass==='AC03';
+            const recommendedSafety=mandatoryFullLoto?'full_loto':catalogueSafetyClass==='AC02'?'short_intervention':catalogueSafetyClass==='AC01'?'no_additional_intervention':'review_required';
+            const registryChoices=await pmRegistryChoices(ctx,wo,task);
+            if(action==='pm_planning_risk_setup')return {registryChoices,registryTaskId:str(task.registryTaskId),inheritedRisks:rows(task.risk).filter(r=>r.registryInherited===true),pmActivityMode:pmMode||'unclassified',catalogueSafetyClass,recommendedSafety,mandatoryFullLoto,matrix,energySources:rows(catalogue.hazardousEnergy),storedEnergy:rows(energy?.data.items).map(x=>({energyCode:str(x.energyCode),notes:str(x.notes)})),energyInitialized:energy?.data.initialized===true,requiredState,risks:rows(task.risk).filter(r=>r.registryInherited!==true),lotoRequired:task.lotoRequired===true||mandatoryFullLoto,energySourceCodes:texts(task.energySourceCodes),isolation:str(task.isolation),version:Number(d.assessmentTasksVersion)};
+            if(Number(b.version)!==Number(d.assessmentTasksVersion))throw new HttpError(409,'Risk scope changed. Reload before saving.');
+            if(object(d.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before revising task safety requirements.');
+            if(b.safetyConfirmed!==true)throw new HttpError(400,'Confirm the equipment Safety definition and any additional task hazards.');
+            if(!['check','execute'].includes(pmMode))throw new HttpError(409,'PM task classification is unverified. Reconcile the legacy schedule and work scope before release.');
+            const chosen=registryChoices.find(r=>r.id===str(b.registryTaskId)&&r.version===Number(b.registryVersion));
+            if(!chosen||!chosen.complete)throw new HttpError(409,'Select a completed equipment-specific Safety task matching the exact catalogue revision.');
+            const snapshot=await equipmentTaskSafetySnapshot(ctx,str(d.unitId),{...task,registryTaskId:chosen.id,registryVersion:chosen.version});
+            const primary=snapshot.classCodes[0],full=primary==='AC03',short=primary==='AC02',energyCodes=snapshot.isolationCodes;
+            if(mandatoryFullLoto&&!full)throw new HttpError(409,'Full LOTO is mandatory. Reconcile the equipment Safety classification before planning.');
+            if(requiredState==='run'&&(full||energyCodes.length||short))throw new HttpError(409,'Equipment Safety requires a stopped or isolated state. Reconcile the PM machine state and window; do not downgrade the safety decision.');
+            if(short&&!snapshot.controlPrograms.shortIntervention.length)throw new HttpError(409,'Adopt the current approved Short Intervention safeguards.');
+            if(!['run','non_run'].includes(requiredState))throw new HttpError(409,'Verify the required machine state.');
+            if(['AC05','AC22'].includes(primary)&&requiredState!=='run')throw new HttpError(409,'The equipment Safety decision requires live or controlled-motion work. Reconcile the required PM machine state.');
+            const raw=rows(b.risks).filter(r=>str(r.hazard)||str(r.impact)||str(r.controls));if(raw.length>30)throw new HttpError(400,'Enter up to 30 additional task hazards.');
+            const inherited=snapshot.inheritedRisks;
+            if(raw.some(r=>inherited.some(v=>v.hazard.toLowerCase()===str(r.hazard).trim().toLowerCase())))throw new HttpError(400,'Do not duplicate inherited equipment or class hazards. Update the Safety register instead.');
+            const riskRows:Obj[]=[...inherited.map(r=>({...r,registryInherited:true} as unknown as Obj)),...raw.map(r=>({...r,registryInherited:false}))];
+            const hazards=riskRows.map(r=>{const hazard=requiredText(r.hazard,'Hazard',3,500),impact=requiredText(r.impact,'Impact',3,500),controls=requiredText(r.controls,'Controls',3,1000),before=scoreMaintenanceRisk(matrix,object(r.beforeRatings) as Record<string,number>),after=scoreMaintenanceRisk(matrix,object(r.afterRatings) as Record<string,number>);if(after.tolerability==='Intolerable')throw new HttpError(409,'Residual risk is intolerable. Improve controls before planning.');return {hazard,impact,controls,permit:str(r.permit).slice(0,200),before:before.score+' · '+before.band,after:after.score+' · '+after.band,beforeRatings:before.ratings,afterRatings:after.ratings,beforeScore:before,afterScore:after,registryInherited:r.registryInherited===true};});
+            const isolation=requiredText(b.isolation,'Isolation / safe working method',10,1000),at=nowIso(),version=Number(d.assessmentTasksVersion)+1;
+            await saveWo(ctx,wo,{assessmentTasks:tasksOf(wo).map(t=>t.id===task.id?{...t,risk:hazards,registryTaskId:snapshot.taskId,registryVersion:snapshot.version,registrySafety:snapshot as unknown as Obj,permitCodes:snapshot.permitCodes,lotoRequired:full||energyCodes.length>0,liveEquipment:requiredState==='run',energySourceCodes:energyCodes,isolation,pmSafetyReviewedAt:at,pmSafetyReviewedBy:ctx.uid}:t),assessmentTasksVersion:version,assessmentTasksAt:at,riskReview:null,readiness:null,...(object(d.costApproval).status==='approved'?{costApproval:{...object(d.costApproval),status:'superseded'}}:{})},'pm.planning_risk_saved',str(task.title)||str(task.id));return {ok:true};
+        }
+
+        if(action==='pm_common_plan_read'||action==='pm_common_plan_save'||action==='pm_named_assignments_save'){
+            const scheduleId=identifier(b.scheduleId),week=str(b.week);
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(week))throw new HttpError(400,'Select a maintenance week.');
+            const batches=(await runQuery({from:[{collectionId:'maintenance_pm_batches'}],where:fieldEq('scheduleId',scheduleId)},root(ctx))).filter(x=>x.data.weekStart===week&&x.data.status==='called');
+            if(!batches.length)throw new HttpError(404,'No called occurrences for this schedule and week.');
+            const first=batches[0].data,minutes=Number(first.durationMinutes);
+            if(!Number.isFinite(minutes)||minutes<=0||batches.some(x=>Number(x.data.durationMinutes)!==minutes||x.data.releaseId!==first.releaseId||x.data.taskVersion!==first.taskVersion||x.data.taskCode!==first.taskCode))throw new HttpError(409,'Called activity revisions or durations differ. Reconcile the schedule before common planning.');
+            const ids=[...new Set(batches.flatMap(x=>texts(x.data.workOrderIds)))],targets:{wo:Doc;tasks:Obj[]}[]=[];
+            if(!ids.length||ids.length>200)throw new HttpError(409,'Missing or excessive called work orders; reconcile the batch.');
+            const batchIds=new Set(batches.map(x=>x.id));
+            for(const id of ids){const wo=await order(ctx,id);await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');const selected=rows(wo.data.pmOccurrences).filter(o=>o.scheduleId===scheduleId&&batchIds.has(str(o.batchId))),taskIds=new Set(selected.map(o=>str(o.taskId)||str(o.id))),tasks=tasksOf(wo).filter(t=>taskIds.has(str(t.id)));
+                if(wo.data.source!=='preventive_maintenance'||object(wo.data.pmPlanningScope).source!=='published_catalogue'||!tasks.length||tasks.length!==taskIds.size||tasks.some(t=>Math.abs(Number(t.hours)*60-minutes)>1e-6))throw new HttpError(409,'Called activity duration or scope does not match the catalogue snapshot.');
+                if(rows(wo.data.pmOccurrences).some(o=>taskIds.has(str(o.taskId)||str(o.id))&&o.scheduleId!==scheduleId))throw new HttpError(409,'This task shares execution with another schedule. Reconcile shared scope before changing resources.');
+                targets.push({wo,tasks});}
+            for(const batch of batches)for(const occurrence of rows(batch.data.occurrences))if(!targets.some(({wo})=>rows(wo.data.pmOccurrences).some(o=>o.id===occurrence.id&&o.batchId===batch.id)))throw new HttpError(409,'Called occurrence missing from linked work orders.');
+            const planningNow=Date.now(),activeTargets=targets.map(({wo,tasks})=>({wo,tasks:tasks.filter(t=>pmNeedsPlanning(wo.data,str(t.id),pmStoredZone(wo.data),planningNow))})).filter(x=>x.tasks.length);
+            const base=activeTargets[0]||targets[0],baseTask=base.tasks[0],baseWo=base.wo,pmPolicy=await pmPersonnelPolicy(ctx.orgId);
+            const pmPositions=await listDocs(root(ctx)+'/positions');
+            const disciplinesFor=(t:Obj,wo:Doc)=>{const req=normalizeDisciplineRequirements(t.disciplineRequirements);return req.length?req:[{code:str(t.disciplineCode)||str(wo.data.disciplineCode),requirement:'M' as const}];};
+            const roleContexts=await Promise.all((activeTargets.length?activeTargets:[base]).map(async ({wo,tasks})=>{
+                const requirements=normalizeDisciplineRequirements(tasks.flatMap(t=>disciplinesFor(t,wo))),byDiscipline=await Promise.all(requirements.map(async r=>({code:r.code,requirement:r.requirement,...await pmPlanningRoles(ctx,wo,pmPolicy,[r.code],pmPositions)})));
+                const first=byDiscipline[0]||await pmPlanningRoles(ctx,wo,pmPolicy,[],pmPositions);
+                return {id:wo.id,...first,requirements,byDiscipline,roles:[...new Map(byDiscipline.flatMap(d=>d.roles).map(r=>[r.code,r])).values()]};
+            }));
+            const roles=roleContexts[0].roles.filter(r=>roleContexts.every(c=>c.roles.some(x=>x.code===r.code)));
+            const roleReason=roles.length?'':roleContexts.find(c=>c.reason)?.reason||'No common eligible job role covers all linked occurrences.';
+            const peopleCache=new Map<string,Promise<{id:string;name:string;roles:string[]}[]>>();
+            const peopleFor=async(wo:Doc)=>{const group=groupAt(ctx.workGroupPolicy,recordPath(wo)),allowed=roleContexts.find(c=>c.id===wo.id)?.roles||[],key=JSON.stringify([group?.id||wo.id,allowed.map(r=>r.code)]);const cached=peopleCache.get(key);if(cached)return cached;const pending=workGroupResourcePool(ctx.orgId,wo).then(pool=>pool.people.filter(p=>p.inWorkGroup).map(p=>({id:p.id,name:p.name,roles:allowed.filter(r=>(pmPolicy.standardTitles||[]).some(title=>p.genericTitles.includes(title)&&(group?.members[title]||[]).some(m=>m.uid===p.id&&m.positionCode===r.code)&&(ctx.workGroupPolicy?.config.roleAlignment[title]||[]).includes(r.code))).map(r=>r.code)})).filter(p=>p.roles.length));peopleCache.set(key,pending);return pending;};
+            const eligibility:Record<string,{id:string;roles:string[];match:number;operator:boolean;advisory:string[]}[]>={};
+            if(action!=='pm_common_plan_save'){const {timeZone}=await getMaintenanceCycle(ctx),capacity=await capacityContext(ctx,week);for(const {wo,tasks} of activeTargets){const people=await peopleFor(wo);for(const task of tasks){const tid=str(task.id),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===tid&&x.scheduleId===scheduleId);if(!o)continue;const exact=str(o.dueAt)?Date.parse(str(o.dueAt)):undefined,from=exact!==undefined&&Number.isFinite(exact)?localDate(new Date(exact),timeZone):str(o.scheduledStart),through=exact!==undefined&&Number.isFinite(exact)?localDate(new Date(exact+Number(task.hours)*3600000-1),timeZone):str(o.scheduledEnd),discipline=str(task.disciplineCode)||str(wo.data.disciplineCode),group=groupAt(ctx.workGroupPolicy,recordPath(wo));eligibility[wo.id+'_'+tid]=people.map(p=>({p,advisory:[...(pmRotaAllows(capacity.adjustments,p.id,from,through,timeZone,exact,Number(task.hours))?[]:['off duty on the published rota']),...(capacity.approvedLeave.some(l=>l.uid===p.id&&(exact!==undefined?l.start<=through&&l.end>=from:l.start<=from&&l.end>=through))?['approved leave']:[])]})).map(({p,advisory})=>({id:p.id,advisory,match:skillMatch(texts(task.skillCodes),capacity.artisans.find(a=>a.id===p.id)?.skills||[]).match,operator:(group?.members.Operator||[]).some(m=>m.uid===p.id&&(ctx.workGroupPolicy?.config.roleAlignment.Operator||[]).includes(m.positionCode)),roles:p.roles.filter(code=>disciplinesFor(task,wo).some(d=>pmPositionAllowed(pmPolicy,code,d.code)&&pmTitlesForDiscipline(pmPolicy,d.code).some(title=>(group?.members[title]||[]).some(m=>m.uid===p.id&&m.positionCode===code)&&(ctx.workGroupPolicy?.config.roleAlignment[title]||[]).includes(code))))})).filter(p=>p.roles.length);}}}
+            const defaultTask=activeTargets[0]?.tasks[0]||baseTask;
+            const defaultResourceShape=(t:Obj)=>({roles:rows(t.internalRoleRequirements).map(r=>({roleCode:str(r.roleCode),persons:Number(r.persons)})),spares:rows(t.spares),services:rows(t.services),tools:rows(t.toolRequirements),toolboxSufficient:typeof t.toolboxSufficient==='boolean'?t.toolboxSufficient:!rows(t.toolRequirements).some(r=>r.kind==='Tools'),persons:Number(t.persons)||1});
+            const defaults=defaultResourceShape(defaultTask),defaultsConsistent=activeTargets.every(({tasks})=>tasks.every(t=>hash(defaultResourceShape(t))===hash(defaults)));
+            const current=object(defaultTask.pmCommonResourcePlan),count=batches.reduce((n,x)=>n+rows(x.data.occurrences).length,0);
+            const same=!!current.hash&&activeTargets.every(({tasks})=>tasks.every(t=>object(t.pmCommonResourcePlan).hash===current.hash));
+            const editable=activeTargets.length>0&&activeTargets.every(({wo,tasks})=>['planning','plan_ready'].includes(str(wo.data.status))&&!object(wo.data.earlyClosureRequest).at&&tasks.every(t=>!object(object(wo.data.taskExecution)[str(t.id)]).startedAt&&!object(object(wo.data.taskExecution)[str(t.id)]).status&&!str(object(wo.data.taskWindows)[str(t.id)])));
+            if(action==='pm_common_plan_read'){
+                const metadataKeys=['maintenanceTypes','disciplines','activities','pmActivities','amActivities','riskLevels'];
+                const [structure,...metadata]=await Promise.all([listDocs(root(ctx)+'/structure'),...metadataKeys.map(key=>getDoc('module_workspaces/MNT/metadata/'+key))]);
+                const labels:Record<string,Record<string,string>>={};
+                for(const [i,key] of metadataKeys.entries()){const defaults=DEFAULT_MODULE_METADATA.MNT.find(x=>x.key===key)?.items||[];labels[key]=Object.fromEntries([...defaults,...rows(metadata[i]?.data.items)].map(x=>[str(x.code),str(x.label)]));}
+                labels.activities={...labels.activities,...labels.pmActivities,...labels.amActivities};
+                const details=calledScheduleDetails(scheduleId,week,batches,targets,structure,labels);
+                return {details,disciplineRequirements:roleContexts.flatMap(c=>c.requirements),defaultResources:defaults,defaultsConsistent,skillTarget:pmPolicy.skillMatching?pmPolicy.skillTarget:0,operational:str(first.discipline)==='DIS-001',operatorRoleCodes:roles.filter(r=>(ctx.workGroupPolicy?.config.roleAlignment.Operator||[]).includes(r.code)).map(r=>r.code),people:[...new Map((await Promise.all(activeTargets.map(({wo})=>peopleFor(wo)))).flat().map(p=>[p.id,p])).values()],eligiblePersonnel:eligibility,roleReason,workGroups:[...new Set(roleContexts.map(c=>c.group?.code).filter(Boolean))],alignmentVersion:pmPolicy.alignmentVersion||0,code:baseWo.id,taskId:baseTask.id,title:str(baseTask.title),equipmentId:str(baseWo.data.unitId),equipmentName:str(baseWo.data.unitName),machineState:str(first.machineState),frequencyUnit:str(first.frequencyUnit),frequency:Number(first.frequency),minutes,count,roles,editable,configured:same,resources:same?current.resources:null,targets:targets.flatMap(({wo,tasks})=>tasks.map(t=>({code:wo.id,taskId:t.id})))};}
+
+            if(action==='pm_named_assignments_save'){
+                if(!activeTargets.length)return {ok:true,saved:0};
+                if(!same)throw new HttpError(409,'Save the common resource plan first.');
+                const submitted=object(b.namedAssignments),writes:Write[]=[],flagged:string[]=[];let saved=0;
+                for(const {wo,tasks} of activeTargets){const pool=new Set((await workGroupResourcePool(ctx.orgId,wo)).people.filter(p=>p.inWorkGroup).map(p=>p.id)),next={...object(wo.data.pmNamedAssignments)};let changed=false;
+                    for(const task of tasks){const tid=str(task.id),key=wo.id+'_'+tid,e=object(object(wo.data.taskExecution)[tid]);if(e.startedAt||e.status||str(object(wo.data.taskWindows)[tid]))continue;const ids=texts(submitted[key]),eligible=eligibility[key]||[],slots=rows(task.internalRoleRequirements).flatMap(r=>Array.from({length:Number(r.persons)||0},()=>str(r.roleCode)));if(ids.length!==Number(task.persons)||ids.length!==slots.length||new Set(ids).size!==ids.length||ids.some((id,i)=>!pool.has(id)||!eligible.some(p=>p.id===id&&p.roles.includes(slots[i]))))throw new HttpError(400,'Choose distinct work-group employees holding the configured PM role for each slot.');const group=groupAt(ctx.workGroupPolicy,recordPath(wo));
+                    for(const requirement of disciplinesFor(task,wo).filter(d=>d.requirement==='M'))if(!ids.some((id,i)=>pmPositionAllowed(pmPolicy,slots[i],requirement.code)&&pmTitlesForDiscipline(pmPolicy,requirement.code).some(title=>(group?.members[title]||[]).some(m=>m.uid===id&&m.positionCode===slots[i])&&(ctx.workGroupPolicy?.config.roleAlignment[title]||[]).includes(slots[i]))))throw new HttpError(400,'Mandatory discipline '+requirement.code+' is not covered by the assigned personnel.');
+                    const advisories=ids.flatMap(id=>{const e=eligible.find(p=>p.id===id);return e?.advisory?.length?[id+': '+e.advisory.join(', ')]:[];});if(advisories.length)flagged.push(...advisories.map(a=>wo.id+'/'+tid+' '+a));next[tid]={personnel:ids,at:nowIso(),by:ctx.uid,commonPlanHash:str(object(task.pmCommonResourcePlan).hash),...(advisories.length?{plannerConfirmedDespite:advisories}:{})};changed=true;saved++;}
+                    if(changed){const patch:Obj={pmNamedAssignments:next,updatedAt:nowIso(),history:history(ctx,wo.data,'pm.named_assignments_saved',scheduleId)};writes.push({path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime});}}
+                if(writes.length){await commit(writes);await event(ctx,'pm.named_assignments_saved',baseWo.id,scheduleId+' · '+saved+' task records'+(flagged.length?' · planner-confirmed despite: '+flagged.join('; ').slice(0,800):''));}return {ok:true,saved,advisories:flagged};
+            }
+            if(!activeTargets.length)return {ok:true,saved:0};
+            if(!editable)throw new HttpError(409,'Common resource requirements are locked after readiness release, scheduling or execution.');
+            const raw=object(b.resources),roleRows=rows(raw.roles),toolRows=rows(raw.tools),spareRows=rows(raw.spares),serviceRows=rows(raw.services);
+            if(raw.toolboxSufficient!==true&&raw.toolboxSufficient!==false)throw new HttpError(400,'Confirm whether the toolbox is sufficient.');
+            const allowed=new Map(roles.map(r=>[r.code,r]));
+            if(!roleRows.length||roleRows.length>30||new Set(roleRows.map(r=>str(r.roleCode))).size!==roleRows.length)throw new HttpError(400,'Select the required internal job roles once for this schedule.');
+            const internalRoleRequirements=roleRows.map(r=>{const role=allowed.get(str(r.roleCode)),persons=Number(r.persons);if(!role||!Number.isInteger(persons)||persons<1||persons>50)throw new HttpError(400,'Choose an active job role and whole headcount.');return {roleCode:role.code,roleLabel:role.label,persons,hours:minutes/60};});
+            for(const context of roleContexts)for(const requirement of context.byDiscipline.filter(d=>d.requirement==='M'))if(!internalRoleRequirements.some(r=>requirement.roles.some(role=>role.code===r.roleCode)))throw new HttpError(400,'Mandatory discipline '+requirement.code+' is not covered by the selected PM roles.');
+            const persons=internalRoleRequirements.reduce((n,r)=>n+r.persons,0);
+            if(persons>50)throw new HttpError(400,'Maximum 50 people per activity.');
+            const setup={spares:!!spareRows.length,services:!!serviceRows.length,tools:raw.toolboxSufficient===true||toolRows.some(t=>t.kind==='Tools'),equipment:toolRows.some(t=>t.kind==='Equipment')};
+            if(raw.toolboxSufficient===false&&!toolRows.some(t=>t.kind==='Tools'))throw new HttpError(400,'Add the required tools when the toolbox is insufficient.');
+            let validated:ReturnType<typeof validateAssessmentTasks>[number];
+            try{validated=validateAssessmentTasks([{id:'pm_resource_validation',description:'Common PM resource requirements',risk:[],persons:1,hours:Math.max(.25,minutes/60),rate:0,internalRoles:['technician'],spares:spareRows,services:serviceRows.map(v=>({...v,...(v.specialistRequired===true||v.durationHours?{durationHours:minutes/60}:{})})),toolRequirements:toolRows,assessmentSetup:setup,toolboxSufficient:raw.toolboxSufficient}],new Set(['pm_resource_validation']))[0];}catch(e){throw new HttpError(400,e instanceof Error?e.message:'Invalid PM resources.');}
+            for(const spare of validated.spares){if(!['warehouse','material'].includes(spare.source)||!spare.materialId||!spare.warehouseId)throw new HttpError(400,'Select an approved warehouse material for each common spare.');const m=await materialIn(ctx.orgId,identifier(spare.materialId),identifier(spare.warehouseId));if(!m||!['active','approved'].includes(str(m.data.status)))throw new HttpError(409,'Spare material is not approved in the selected warehouse.');}
+            const resources={roles:internalRoleRequirements.map(({roleCode,persons})=>({roleCode,persons})),spares:validated.spares,services:validated.services,tools:validated.toolRequirements||[],toolboxSufficient:raw.toolboxSufficient};
+            const fingerprint=hash(resources);
+            if(same&&current.hash===fingerprint)return {ok:true,count,reused:true};
+            const writes:Write[]=[];
+            for(const {wo,tasks} of activeTargets){
+                if(object(wo.data.costApproval).status==='pending')throw new HttpError(409,'Resolve pending cost approval before editing common resources.');
+                const roleSet=new Set((roleContexts.find(c=>c.id===wo.id)?.roles||[]).map(r=>r.code));if(internalRoleRequirements.some(r=>!roleSet.has(r.roleCode)))throw new HttpError(409,'Required role is not available in every linked work group.');
+                const planning=object(wo.data.taskPlanning),nextPlanning={...planning},selected=new Set(tasks.map(t=>str(t.id)));
+                for(const t of tasks){const existing=object(planning[str(t.id)]);if(Object.entries(existing).some(([k,v])=>k!=='allocation'&&Object.keys(object(v)).length))throw new HttpError(409,'A linked task already has reserved, sourced or booked resources. Reconcile commitments before changing the common plan.');delete nextPlanning[str(t.id)];}
+                const next:Obj[]=tasksOf(wo).map(t=>selected.has(str(t.id))?({...t,persons,internalRoleRequirements,spares:validated.spares,services:validated.services,toolRequirements:validated.toolRequirements||[],toolboxSufficient:raw.toolboxSufficient,assessmentSetup:setup,pmCommonResourcePlan:{hash:fingerprint,resources,at:nowIso(),by:ctx.uid},hours:Number(t.hours)} as unknown as Obj):t);
+                const patch:Obj={assessmentTasks:next,assessmentTasksVersion:Number(wo.data.assessmentTasksVersion)+1,taskPlanning:nextPlanning,riskReview:null,readiness:null,...(object(wo.data.costApproval).status==='approved'?{costApproval:{...object(wo.data.costApproval),status:'superseded'}}:{}),tasks:next.map(t=>({id:t.id,description:t.description,disciplineCode:t.disciplineCode,resourceTypeCode:t.resourceTypeCode,persons:t.persons,hours:t.hours,rate:t.rate})),updatedAt:nowIso(),history:history(ctx,wo.data,'pm.common_resources_saved',scheduleId+' · '+count+' called occurrences')};
+                writes.push({path:root(ctx)+'/work_orders/'+wo.id,fields:patch,mask:Object.keys(patch),updateTime:wo.updateTime});
+            }
+            await commit(writes);await event(ctx,'pm.common_resources_saved',baseWo.id,scheduleId+' · '+count+' occurrences');
+            return {ok:true,count};
+        }
+        if(action==='pm_close_overdue_unissued'){
+            const wo=await order(ctx,b.code),d=wo.data,tid=identifier(b.taskId),task=tasksOf(wo).find(t=>t.id===tid),occ=rows(d.pmOccurrences).filter(o=>(str(o.taskId)||str(o.id))===tid);
+            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            if(d.source!=='preventive_maintenance'||!task||!occ.length||!occ.some(o=>o.scheduleId===b.scheduleId))throw new HttpError(400,'Select a called PM occurrence.');
+            const executions=object(d.taskExecution),e=object(executions[tid]);
+            if(terminalTask(d.source,e.status))return {ok:true,reused:true};
+            if(!['planning','plan_ready'].includes(str(d.status))||e.status||e.startedAt||str(object(d.taskWindows)[tid])||str(d.windowId)||object(d.pmPaper).issuedAt||Number(object(d.pmPaper).confirmedCopies)>0||object(d.earlyClosureRequest).at||b.noWorkConfirmed!==true)throw new HttpError(409,'Only confirmed unissued, unprinted and unstarted planning tasks can be closed here.');
+            const {timeZone}=await getMaintenanceCycle(ctx),today=localDate(new Date(),timeZone);
+            if(!occ.every(o=>str(o.dueAt)?Number.isFinite(Date.parse(str(o.dueAt)))&&Date.parse(str(o.dueAt))+Number(task.hours)*3600000<=Date.now():!!str(o.scheduledEnd)&&str(o.scheduledEnd)<today))throw new HttpError(409,'Occurrence interval has not elapsed.');
+            return withLock(ctx.orgId,'maintenance_po_commitment',()=>withLock(ctx.orgId,'inventory_movements',async()=>{
+                const [issues,times,reservations,links,windows,paperEvents,check]=await Promise.all([listDocs(root(ctx)+'/goods_issues'),listDocs(root(ctx)+'/maintenance_time_bookings'),listDocs(root(ctx)+'/inventory_reservations'),listDocs(root(ctx)+'/mnt_supply_links'),listDocs(root(ctx)+'/maintenance_windows'),listDocs(root(ctx)+'/work_orders/'+wo.id+'/pm_paper_events'),earlyClosureCommitments(ctx,wo,tid)]);
+                const applies=(x:Obj)=>!str(x.taskId)||x.taskId===tid;
+                if(paperEvents.some(x=>['printed','issued','returned','reconciled'].includes(str(x.data.type)))||check.owned.some(x=>!['cancelled','rejected'].includes(str(x.data.status)))||issues.some(x=>x.data.workOrderId===wo.id&&applies(x.data))||times.some(x=>x.data.woCode===wo.id&&applies(x.data))||reservations.some(x=>x.data.workOrderId===wo.id&&applies(x.data)&&(Number(x.data.qty)>0||Number(x.data.issued)>0))||links.some(x=>x.data.woCode===wo.id&&applies(x.data)&&x.data.status==='active')||windows.some(x=>rows(x.data.tasks).some(t=>t.woCode===wo.id&&t.taskId===tid))||check.blocked.length||check.uncommitted.length||check.unownedIds.length||check.missingPoIds.length||Object.entries(object(object(d.taskPlanning)[tid])).some(([k,v])=>k!=='allocation'&&Object.keys(object(v)).length)||Object.keys(object(object(d.serviceReports)[tid])).length||e.feedback||e.physicalFinishedAt)throw new HttpError(409,'Existing issue, booking, purchase or execution evidence needs reconciliation; zero-hour closure blocked.');
+                const at=nowIso(),reason='Overdue — not printed / not issued; no work performed',next={...executions,[tid]:{status:'not_executed',feedback:{actualHours:0,actualMinutes:0,workPerformed:'No work performed',followUp:reason},outcomeReason:reason,outcomeAt:at,outcomeBy:ctx.uid,reconciled:true,reconciliationMode:'no_resources_or_work',consumption:[],issueStatus:'not_printed'}};
+                const complete=tasksOf(wo).every(t=>terminalTask(d.source,object(next[str(t.id)]).status)),planning={...object(d.taskPlanning)},named={...object(d.pmNamedAssignments)};delete planning[tid];delete named[tid];
+                await saveWo(ctx,wo,{taskExecution:next,taskPlanning:planning,pmNamedAssignments:named,...(complete?{status:'completed',completedAt:at,completedBy:ctx.uid}:{}),riskReview:null,readiness:null},'pm.overdue_unissued_closed',tid+' · '+reason);return {ok:true};
+            }));
+        }
+        if(action==='pm_finalize_plan'){
+            let wo=await order(ctx,b.code);if(wo.data.source!=='preventive_maintenance'||!rows(wo.data.pmOccurrences).some(o=>o.scheduleId===b.scheduleId))throw new HttpError(409,'Choose a work order belonging to this PM schedule.');
+            await authority(ctx,wo,'MNT.WO.plan','MNT.WO.PLAN');
+            if(b.planningConfirmed!==true)throw new HttpError(400,'Confirm the reviewed planning scope.');
+            const note=requiredText(b.note,'Planning review evidence',10,1000);
+            if(tasksOf(wo).length&&tasksOf(wo).every(t=>pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))))return {ok:true,overdue:true,reason:'No available calls remain. Original overdue work stays open.'};
+            if(['released','scheduled','in_progress'].includes(str(wo.data.status))){const check=await planChecklist(ctx,wo);if(!check.ready)throw new HttpError(409,'Current readiness has outstanding items: '+[...check.items.filter(i=>!i.done).map(i=>i.label),...check.problems].slice(0,5).join('; '));return {ok:true};}
+            if(!['planning','plan_ready'].includes(str(wo.data.status)))throw new HttpError(409,'Work order is not open for planning.');
+            for(const t of tasksOf(wo).filter(t=>!pmPastUnassigned(wo.data,str(t.id),pmStoredZone(wo.data))))await pmRegistrySafety(ctx,wo,t);
+            const ready=await readiness(ctx,wo);if(!ready.ready)throw new HttpError(409,'Complete resources for every task: '+ready.problems.slice(0,5).join('; '));
+            if(!object(wo.data.riskReview).at||Number(object(wo.data.riskReview).version)!==Number(wo.data.assessmentTasksVersion)){await planningAction({...ctx,body:{...b,note}},wo,'review_risk');wo=await order(ctx,b.code);}
+            if(!object(wo.data.scheduleLock).at||object(wo.data.scheduleLock).start!==wo.data.scheduledStart||object(wo.data.scheduleLock).end!==wo.data.scheduledEnd){await planningAction({...ctx,body:{...b,scheduledStart:wo.data.scheduledStart,scheduledEnd:wo.data.scheduledEnd,note}},wo,'lock_schedule');wo=await order(ctx,b.code);}
+            const result=await planningAction(ctx,wo,'confirm_readiness');await syncOrderAfter(ctx,wo.id,action);return result;
+        }
+        if(action==='pm_adopt_proposal'||action==='pm_book_proposal'||action==='pm_auto_book'){
+            const wo=await order(ctx,b.code),task=tasksOf(wo).find(t=>t.id===str(b.taskId)),o=rows(wo.data.pmOccurrences).find(x=>(str(x.taskId)||str(x.id))===str(b.taskId));
+            if(wo.data.source!=='preventive_maintenance'||!task||!o||object(wo.data.earlyClosureRequest).at)throw new HttpError(409,'Choose an active assessed PM task.');
+            await pmRole(ctx,action==='pm_adopt_proposal'?'allocation':'booking',recordPath(wo));
+            if(action==='pm_auto_book'&&!rows(wo.data.pmOccurrences).some(x=>(str(x.taskId)||str(x.id))===str(task.id)&&x.scheduleId===b.scheduleId))throw new HttpError(409,'Choose an occurrence of this called schedule.');
+            const tid=str(task.id),p=object(object(wo.data.taskPlanning)[tid]),e=object(object(wo.data.taskExecution)[tid]),v=object(object(p.allocation).pmVerification);
+            if(action==='pm_auto_book'&&str(object(wo.data.taskWindows)[tid])){const wid=str(object(wo.data.taskWindows)[tid]);const existing=await getDoc(root(ctx)+'/maintenance_windows/'+identifier(wid));if(existing&&['scheduled','authorized','in_progress','completed'].includes(str(existing.data.status))&&rows(existing.data.tasks).some(t=>t.woCode===wo.id&&t.taskId===tid))return {ok:true,windowId:wid,reused:true};throw new HttpError(409,'Existing window assignment needs reconciliation.');}
+            if(e.startedAt||e.status||str(object(wo.data.taskWindows)[tid]))throw new HttpError(409,'This task is already scheduled or has execution history.');
+            if((action==='pm_adopt_proposal'||action==='pm_auto_book')&&pmPastUnassigned(wo.data,tid,pmStoredZone(wo.data)))return {ok:true,overdue:true,reason:'Occurrence interval elapsed; retained open for follow-up.'};
+            const start=Date.parse(str(action==='pm_auto_book'?v.start:b.start)),end=start+Number(task.hours)*3600000;
+            if(start<Date.now()||!Number.isFinite(start)||!Number.isFinite(end)||end<=start)throw new HttpError(409,'Choose a future proposed interval.');
+            const cycle=await getMaintenanceCycle(ctx);
+            if(localDate(new Date(start),cycle.timeZone)<str(o.scheduledStart)||localDate(new Date(end-1),cycle.timeZone)>str(o.scheduledEnd)||str(o.dueAt)&&Date.parse(str(o.dueAt))!==start)throw new HttpError(409,'Proposal falls outside occurrence due boundaries.');
+            if(action==='pm_adopt_proposal'){
+                if(b.pmPersonnelVerified!==true||b.competenciesConfirmed!==true||(task.toolboxSufficient===true&&b.toolsReady!==true))throw new HttpError(400,'Verify proposed team, skills and tool availability before adoption.');
+                if(v.verifiedAt&&b.revise!==true)throw new HttpError(409,'Personnel already verified; choose change allocation to revise.');
+                const result=await resourceAction({...ctx,body:{...b,personnel:texts(b.personnel),pmProposedStart:new Date(start).toISOString(),includeOutsideGroup:false,pmWarningsAcknowledged:true,note:requiredText(b.note,'Allocation evidence',10)}},wo,'allocate');
+                await syncOrderAfter(ctx,wo.id,action);return result;
+            }
+            if(!['released','scheduled','in_progress'].includes(str(wo.data.status))||str(v.start)!==new Date(start).toISOString()||str(v.end)!==new Date(end).toISOString())throw new HttpError(409,'Confirm full order readiness and verify the same personnel interval before booking.');
+            const durationHours=Math.ceil((end-start)/900000)/4;
+            if(action==='pm_auto_book'){
+                // Keep compatible occurrences of the same schedule and order together whenever
+                // verified maintenance intervals and personnel capacity permit it.
+                const day=localDate(new Date(start),cycle.timeZone),members=tasksOf(wo).flatMap(t=>{const id=str(t.id),occ=rows(wo.data.pmOccurrences).find(x=>x.taskId===id&&x.scheduleId===b.scheduleId),execution=object(object(wo.data.taskExecution)[id]),verification=object(object(object(object(wo.data.taskPlanning)[id]).allocation).pmVerification),from=Date.parse(str(verification.start)),to=Date.parse(str(verification.end));if(!occ||occ.requiredMachineState!==o.requiredMachineState||execution.startedAt||execution.status||str(object(wo.data.taskWindows)[id])||!verification.verifiedAt||!Number.isFinite(from)||!Number.isFinite(to)||to<=from||from<Date.now()||localDate(new Date(from),cycle.timeZone)!==day)return [];return [{id:wo.id+'_'+id,taskId:id,requiredState:str(occ.requiredMachineState),start:str(verification.start),end:str(verification.end)}];});
+                let groupBody:Obj|null=null;
+                if(members.length>1&&members.length<=30&&members.some(x=>x.taskId===tid))try{
+                    const verified=verifiedPlan(members),groupStart=Date.parse(verified.start),groupEnd=groupStart+verified.durationHours*3600000;
+                    if(Number.isFinite(groupEnd)){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(groupStart)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
+                    const body:Obj={action:'save_window',title:str(wo.data.pmWindowName)+' · '+day,equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:members.map(x=>({woCode:wo.id,taskId:x.taskId})),date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours:verified.durationHours,manualOffsets:verified.offsets,pmConfirmedState:verified.requiredState};
+                    const preview=await windowSave({...ctx,body:{...body,action:'preview_window'}});if('schedule' in preview&&preview.schedule&&!preview.schedule.conflicts.length&&Number(preview.neededHours)<=verified.durationHours+1e-6)groupBody=body;}
+                }catch(e){if(!(e instanceof HttpError)&&!(e instanceof Error))throw e;/* combined preview failed: validate the individual interval normally */}
+                if(groupBody)return windowSave({...ctx,body:groupBody});
+            }
+
+            const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cycle.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(start)),part=(k:string)=>parts.find(p=>p.type===k)?.value||'';
+            if(start%60000!==0)throw new HttpError(409,'Align the execution start to a whole minute.');
+            return windowSave({...ctx,body:{action:'save_window',equipmentId:str(wo.data.unitId),workOrderIds:[wo.id],tasks:[{woCode:wo.id,taskId:tid}],date:part('year')+'-'+part('month')+'-'+part('day'),startTime:part('hour')+':'+part('minute'),timeZone:cycle.timeZone,durationHours,manualOffsets:{[wo.id+'_'+tid]:0},pmConfirmedState:str(o.requiredMachineState)}});
+        }
         const wo = await order(ctx, b.code);
+        if(action==='reassess'&&wo.data.source==='preventive_maintenance')throw new HttpError(409,'Catalogue PM scope is locked; use planning risk and resource controls.');
         if(['closed','cancelled'].includes(str(wo.data.status)))throw new HttpError(409,'A closed or cancelled work order cannot be modified.');
         if(object(wo.data.earlyClosureRequest).at&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','lock_schedule','review_risk','submit_cost','confirm_readiness','reassess','return_to_planning'].includes(action))throw new HttpError(409,'Work order is pending early closure. Resource and scope changes are locked.');
+        if(wo.data.source==='preventive_maintenance'&&b.taskId&&terminalTask(wo.data.source,object(object(wo.data.taskExecution)[str(b.taskId)]).status)&&['match_spare','candidate','reserve','procure','secure_spare','service_sourcing','secure_service','allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))throw new HttpError(409,'Final task resource configuration is immutable.');
         let result;
-        if(isRequestClosureOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);
-        else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);
-        else if (['lock_schedule', 'review_risk', 'submit_cost', 'confirm_readiness'].includes(action))result=await planningAction(ctx, wo, action);
+        if(isWindowFreeOrder(wo.data))result=await executeMaintenanceAction(ctx,wo,action);
+        else if (['match_spare', 'candidate', 'reserve', 'procure', 'secure_spare', 'service_sourcing', 'secure_service', 'allocate','skill_check','confirm_external_specialist','procure_external','secure_external','book_task_resource','release_task_resource'].includes(action))result=await resourceAction(ctx, wo, action);
+        else if (['lock_schedule', 'review_risk', 'verify_posting', 'submit_cost', 'confirm_readiness'].includes(action))result=await planningAction(ctx, wo, action);
         else result=await executeMaintenanceAction(ctx, wo, action);
-        await syncOrderAfter(ctx,wo.id,action);return result;
-    });
+        if(action!=='skill_check')await syncOrderAfter(ctx,wo.id,action);return result;
+    };
+    if(['pm_common_plan_read','pm_reference_safety_setup','pm_planning_risk_setup','skill_check'].includes(action))return runOperation();
+    return withLock(ctx.orgId,'maintenance_operations',runOperation);
 }
 export const maintenanceOperationRoutes = {
     // prettier-ignore

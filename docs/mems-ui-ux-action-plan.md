@@ -199,3 +199,191 @@ The previous consolidated revision 640d7fd5b123c20b841bdd0b2b3007fe60805bb2 pass
 - [Browser fixture](../tests/browser/interface-fixture.tsx) and [runner](../tests/browser/interface-acceptance.mjs) retain all previous cases and add four mobile/desktop Daylight/Emerald operational and Finance layout cases, screenshots, view switching, authorized record opening, full table toggle, overflow and section navigation. [Responsive regression](../tests/independent/responsive-ui.test.mjs) adds actual consumer/source guardrails. New tests not yet reported passed; fixtures use fictional records and shared components, not authenticated full operational screens.
 
 Acceptance still requires exact new revision CI, deployment, and user before/after review of these real screens. Remaining specialized interfaces, all other forms/dashboards and actual role-based acceptance are not represented as completed. Existing theme values, backend endpoints, transaction rules, access controls and live records unchanged. Only develop modified.
+
+## 18. Preventive Maintenance lifecycle workspace — 2026-12-08
+
+Scope: Maintenance › Preventive Maintenance Schedules. Interface and navigation only; no PM business rule, approval, safety, rota or posting logic changed.
+
+- [Shared model](../src/shared/pmWorkspace.ts) defines six ordered lifecycle stages (Schedules → Staging → Calling → Planning & scheduling → Execution → Closing & compliance), each with its own status vocabulary, and pure role-based view access. The model never grants an action; every mutation is still authorized by the existing backend routes.
+- [Workspace shell](../src/org/MntPreventiveMaintenance.tsx) replaces the 11-item drawer with the shared [SubmoduleHeader](../src/components/SubmoduleHeader.tsx) menu and a sticky [lifecycle rail](../src/org/MntPmStageRail.tsx) with live counts. Each view is deep-linked as `organization_home/mnt_preventive_maintenance/<view>[/<id or status>]`, so stage navigation is captured by the existing client audit tracker; legacy tab ids redirect to the new views. Restricted views show a permission-restricted state.
+- New read-only endpoint `POST /api/org/mnt/pm/workspace` (MNT.view) returns menu-level capabilities (canAnywhere / pmEditable / PM governance) and separation-of-duty badges. `POST /api/org/mnt/pm/dashboard` gains read-only metrics `awaitingPlanning`, `awaitingClosure`, `closed` and a `summaryOnly` option.
+- [Overview](../src/org/MntPmOverview.tsx): role-filtered next actions, weekly pipeline funnel, attention tiles, Work Group breakdown and schedule portfolio statistics. [Stage boards](../src/org/MntPmDashboard.tsx) show only each stage's statuses. [Staging and calling](../src/org/MntPmGeneration.tsx) are separate stages over the same batch store. Planning keeps the one-time common plan per called schedule; discipline and duty rota are optional links.
+- [My PM tasks](../src/org/MntPmMyExecution.tsx) is the technician landing view: day-grouped cards, machine-state chip, safety prerequisite reminder, QR scan and encrypted offline observation drafts unchanged. Technicians do not see staging, calling, planning, hierarchy or governance.
+- Schedule detail adds a lifecycle stepper, the default catalogue activity (steps, outcomes, skills) and the safety basis (machine state, CHECK/EXECUTE, risk level, catalogue class and permits) with links to Safety risk assessments and LOTO when the Safety module is available.
+- Tests: [workspace navigation](../tests/independent/maintenance-pm-workspace-navigation.test.mjs) and extended [dashboard core](../backend/maintenancePmDashboardCore.test.ts). Fixture screenshots reviewed at 390 and 1280 CSS pixels in Daylight and dark presets; live role-based acceptance with real accounts is still pending.
+
+## 19. Maintenance window workspace and dynamic Gantt — 2026-12-08
+
+Scope: Maintenance › Maintenance windows (execution windows and weekly PM windows). Opening a window shows one [workspace](../src/org/MntWindowWorkspace.tsx) with seven tabs: Pre-maintenance checklist, Mapped orders, Gantt chart, Resources loading, Equipment loading, Costs and Post-maintenance checklist. Tab changes are recorded by the client audit tracker (`mnt.window.tab`).
+
+- [Plan model](../src/shared/maintenanceWindowPlan.ts) (pure): order sequence (finish-to-start, lag, snap to 15/30/60 min), same-person overlap (flag in red or resolve automatically), resource-aware critical path with float, loading arithmetic and time-zone helpers.
+- [Gantt](../src/org/MntWindowGantt.tsx): week grid of work orders × the seven dates; tapping a date opens the day timeline with each order and its activities, finish-to-start links, critical path stripe, float whiskers, red overlaps, equipment row with other windows, shift band of a focused person, zoom, drag (mouse/pen), arrow-key nudges and a start-time editor on touch.
+- [Loading](../src/org/MntWindowLoading.tsx): personnel loading against workforce shift rules (holidays and leave removed; planner default when no rule) with a critical-people register, and equipment loading against the work centre calendar or the planner's hours per day; both with RichTable table views (Excel, templates).
+- Backend [window planning](../backend/maintenanceWindowPlanning.ts): `window_insight` (read, MNT.view scope), `window_gantt_settings` (MNT.WO.plan or schedule; optimistic version; audited `mnt.window.gantt_settings`; critical people limited to people of the window) and `window_reschedule` (MNT.WO.schedule with the window lock role; reason 10–500 characters; future quarter-hour starts; PM fixed due times and occurrence intervals respected; PM verified intervals moved with the same named team and restored if the governed `save_window` refuses; audited `mnt.window.rescheduled`). `POST /api/org/mnt/costing` accepts `codes` (up to 60) for the read-only Costs tab; currencies are never added together.
+- Tests: [window workspace](../tests/independent/maintenance-window-workspace.test.mjs) and the end-to-end maintenance scenario (insight, settings version conflict, reason, quarter-hour, foreign activity and a successful reschedule). Fixture screenshots reviewed at 390 and 1280 CSS pixels; live acceptance with real accounts is still pending.
+
+## 20. PM task feedback by CHECK / EXECUTE, PM findings and executed break-in sub-orders — 2026-12-09
+
+Scope: Preventive Maintenance task feedback, work requests from PM findings and break-in sub-orders.
+
+- [PM feedback](../src/org/MntPmFeedback.tsx) (rules in [maintenancePmFeedback](../backend/maintenancePmFeedback.ts)): EXECUTE → *Executed successfully*; CHECK → *All is well* or *Issue observed*; *Stopped before completion* stays the safe exception (no full PM credit). Actual time comes from End task. Failure mode, cause and solution types are asked only for a break-in job.
+- **Issue observed:** a work request is raised immediately (origin and parent PM order recorded, audited `mnt.wr.raised_from_task_feedback`) and goes through the normal independent review. Confirming it (or closing it at review) creates a sub-order of the PM order (`WO…_n`, origin `pm_finding`) instead of a new number.
+- **Break-in job done on the spot** (CHECK or EXECUTE): booked immediately as an executed sub-order ([maintenanceBreakIn](../backend/maintenanceBreakIn.ts); Break-in Maintenance type, no planning or window) with classification, people and minutes, tools, external service note and spares used. Spares are validated against stock, reserved and put on a stores issue voucher for the person who used them; stores issues (maker-checker), the executor confirms actual usage, stores reconciles. The actual spares cost is submitted under the Chart of Authority (MNT.WO.costApprove; the booker and people who did the work cannot approve; planners resubmit with a reason). Safety sign-off and technical closure follow the governance policy. Booking and the finding request are idempotent per PM task.
+- Sub-order numbering is shared ([maintenanceSubOrders](../backend/maintenanceSubOrders.ts)) by planned break-in, executed break-in and PM-finding orders; no number is reused.
+- Tests: [PM feedback](../tests/independent/maintenance-pm-feedback.test.mjs) and the end-to-end maintenance scenario (booking, voucher, issue, usage, reconciliation, CoA cost approval, safety sign-off; PM finding confirmed into a sub-order).
+
+## 21. Gantt optimization, work order drill-down, closure verification and PM time correction — 2026-12-09
+
+Scope: Maintenance window Gantt and PM task end / time correction. Window saves, PM intervals, safety, capacity and Chart of Authority rules are unchanged; new actions are role-gated and audited.
+
+- **Work order drill-down** ([MntWindowOrder](../src/org/MntWindowOrder.tsx)): tap an order in the week grid, day Gantt or Mapped orders. Pinned header, closure progress (executed / reconciled / closure verified), the order's tasks in scenario sequence with times, people, critical / float / overlap chips, each task's activity steps laid out in time, and its break-in jobs.
+- **Sequencing:** move tasks up or down; the sequence is saved in the window plan settings (`taskOrder`) before a scenario is applied. A task never moves ahead of a task it technically depends on (client guard and server refusal, `taskOrderViolations`).
+- **Optimize** (pure `optimizePlan`): *Shortest finish* (critical path first, as early as people are free) or *Resolve clashes only* (never earlier than the current start). Started, finished, fixed-time and closed-window activities stay put; PM work never starts before its occurrence interval. Before/after metrics; nothing is saved until Apply with a reason through the governed window save. **Critical path** sheet lists the critical chain and zero-float activities.
+- **Closure verification checkboxes:** `task_closure_verify` needs MNT.WO.technicalApprove and the configured MNT.WO.CLOSE_APPROVAL role, never the task performer, locked after safety sign-off; withdrawal needs a reason. Audited `task.closure_verified` / `task.closure_verification_withdrawn`. Optional plan setting *Require closure verification before window sign-off* blocks window safety sign-off until every executed task is verified.
+- **Break-in from the Gantt:** `book_break_in` (MNT.WO.execute / MNT.TASK.FEEDBACK; started or finished task; before sign-off) uses the shared break-in fields and books an executed sub-order (origin `executed_break_in`, idempotent booking reference). The booker must have taken part.
+- **PM actual time:** End task offers Now, Start & end, Start & duration, End & duration ([MntPmTiming](../src/org/MntPmTiming.tsx), [pmTimeEntry](../src/shared/pmTimeEntry.ts)), entered in the plant time zone, minute precision, past times allowed inside the occurrence's schedule window (hourly, shift, daily, weekly — `pmScheduleWindow`), never in the future. *Correct actual time* (`pm_adjust_timing`, execution team only, before feedback, reason ≥ 10) keeps the previous times; audited `pm.timing_adjusted`.
+- Tests: [Gantt, closure and timing](../tests/independent/maintenance-gantt-closure-timing.test.mjs) and the end-to-end maintenance scenario (role-gated, independent and withdrawable closure verification; idempotent Gantt break-in booking). Fixture screenshots reviewed at 390 CSS pixels.
+
+## 22. Weekly window structure, Gantt saves without confirmation and personal step checks — 2026-12-09
+
+Scope: Maintenance windows list, window Gantt saving and task execution steps.
+
+- **Windows list:** execution windows created for a weekly PM window are no longer listed in the general table; they appear in the weekly window's new *Execution windows* tab (same RichTable columns, [mntWindowColumns](../src/org/mntWindowColumns.tsx)). The weekly card shows how many are inside; opening one returns to its weekly window on Back.
+- **Gantt saves directly:** start edits (saved together a moment after the last nudge), task re-sequencing, plan settings and **Optimize** (goal set in plan settings: shortest finish or resolve clashes) save straight through the governed `window_reschedule` with no reason dialog. The server records the Gantt action as the audit reason (`GANTT_SOURCES`), and scheduling authority, PM intervals, people, capacity and safety are still re-checked. The banner offers **Undo** of the last save.
+- **Personal step checks:** each task step is ticked complete by a member of the execution team with the minutes it took (`task_step_check`; in progress only; time bounded by the time since the task started; only the person who ticked can change it; audited `task.step_checked` / `task.step_unchecked`). Every step must be checked before End task / Physical work complete and before completion. A PM task may end with open steps only by confirming it stopped before completion, which then allows only the *stopped before completion* outcome. Paper executions keep the controlled paper record. The Gantt drill-down shows who did each step and the actual minutes.
+- Tests: [Gantt, closure, timing and steps](../tests/independent/maintenance-gantt-closure-timing.test.mjs), [window workspace](../tests/independent/maintenance-window-workspace.test.mjs) and the end-to-end maintenance scenario (step checks before completion, bounds, ownership, idempotency, audit).
+
+## 23. Corrective maintenance path end to end — 2026-12-09
+
+Scope: work orders other than PM schedules (breakdown, corrective, requested work). No PM behaviour changes.
+
+- **Maintenance path** ([MntWoPath](../src/org/MntWoPath.tsx), [maintenancePath](../src/shared/maintenancePath.ts), [gatherer](../backend/maintenancePath.ts)), at the top of the work order. The path has 12 distinct stages:
+  1. work request
+  2. work order
+  3. assessment
+  4. cost approval (CoA)
+  5. planning and readiness
+  6. maintenance window
+  7. spares issue
+  8. execution
+  9. feedback and reconciliation
+  10. safety sign-off
+  11. technical closure
+  12. financial settlement
+
+  Each stage shows its state (done, current, blocked, warning, pending, skipped), who acted and when. A next-step card names the owner and the action.
+- **Alignment panel:** procurement (requirements and purchase orders awaiting delivery), safety (risk review, permits, hazards, open incidents), the asset (equipment, asset tag, criticality), and people (allocated people and anyone on approved leave during the window).
+- **Plan confirmed → window:** confirming readiness opens the windows page in "Schedule WO…" mode. From there you either attach the order to an open future window of its equipment, with an automatic reason, or create a new window prefilled from the planned date and task hours. The governed window save re-checks people, leave and working hours, overlap, capacity and safety, then returns to the work order.
+- **Stores issue voucher with posting confirmation:** raising a voucher shows the work order cost center, the expense GL account of each line and the amount at moving average. These come from the same account determination as the goods issue (`goodsIssuePostingPreview`). The planner confirms them, and the server refuses a confirmation that no longer matches (`postingDifferences`).
+  - **At issue:** stores re-check the GL accounts and cost center. If finance changed them, the planner re-confirms first (`/siv/reconfirm`).
+  - **Journal:** the goods issue journal (GI_WO) posts immediately at issue. The voucher shows the posted amounts and journals.
+- **Financial settlement at closure:** technical closure, or safety closure when no technical approval is required, and early closure journal the internal labour (`MNT_LABOUR`: debit MAINT_LABOUR, credit MAINT_LABOUR_APPLIED on the work order cost center; actual hours × approved costing rate; one journal per work order).
+  - Materials (GI_WO) and services (SVC_ACCEPT) are already journalled when issued or accepted.
+  - Closure never waits for finance: when labour cannot post (finance not live, accounts not mapped, rate currency), the reason is recorded on the work order and shown as a warning for Finance.
+- Tests: [corrective path](../tests/independent/maintenance-corrective-path.test.mjs); the end-to-end maintenance scenario covers:
+  - voucher posting confirmation and its refusals
+  - the settlement record after closure
+  - the 12-stage path on the closed order
+
+## 24. Test-mode safety bypass, posting verification with cost center split, and PO responsibility notice — 2026-12-09
+
+- Safety bypass (Maintenance setup → Safety bypass, TEST MODE ONLY):
+  - Only the organization super admin, only while MEMS test mode is in force (development environment); typed phrase `BYPASS SAFETY`, reason, 1–24 hours, never longer than test mode; switching off is always allowed.
+  - Relaxes, for that super admin's own requests only, the safety gates of work order assessment (machine status, energy sources, permits, LOTO, live work, incomplete equipment safety, intolerable residual risk) and planning (risk review readiness, every-task risk).
+  - Execution, isolation, window safety prerequisites and safety sign-off are never relaxed. Enable/disable is audited; each relaxed gate is recorded in the test mode audit; a red banner shows on work orders while it is on.
+- Posting plan of corrective work orders (planning, before readiness):
+  - The planner verifies the work order cost center and the GL account of each spare; the cost center (never the GL account) can be split by percentage, to 5 decimals, adding up to exactly 100%, across open cost centers of the same legal entity.
+  - New readiness item "Posting verified"; changing the assessment makes it stale.
+  - Goods issue splits the expense debit to the cent (largest remainder); the inventory credit is not split. Service acceptance uses the same split unless strict budget control applies. Stores issue vouchers show and can adjust the split.
+- Mandatory cost center / GL verification:
+  - Maintenance purchase requirements (procure, secure spare, external procurement), purchase requirement submission, order creation from a requisition (new and consolidate) and order confirmation. The server re-checks each line as it stands now and records who verified it.
+- PO approval: a versioned notice of responsibility (Chart of Authority, personal accountability, permanent record, disciplinary consequences) must be accepted; the acceptance is stored with the approval step.
+- Tests: [posting and safety bypass](../tests/independent/maintenance-posting-safety-bypass.test.mjs); the maintenance scenario covers verify_posting, the split on the stores issue voucher and goods issue, and the refusals; the test mode scenario covers the bypass gates.
+
+## 25. Safety bypass fixed for all work orders; procurement verification and posting end to end — 2026-12-09
+
+- Safety bypass (test mode, super admin), fixed:
+  - Equipment safety snapshot: each condition is now relaxed as a whole (several were written `a || b && !relax()`, so only the last part was bypassed), and a task with no equipment safety record is accepted as an empty, marked snapshot.
+  - The assessment screen no longer blocks on equipment safety gaps while the bypass applies to the signed-in user.
+  - Work request assessments may be saved without a task risk assessment (audited).
+  - Applies to every work order type, PM included: the PM equipment safety review, the risk review and the readiness item. It also covers the stored-energy check when scheduling windows.
+  - At readiness the bypass is recorded on the order (risk review marked bypassed, PM tasks marked). Later checks accept it only while the bypass stays in force, so they block again once it ends.
+  - A red notice shows on every open order where checks were bypassed. Window safety prerequisites and safety sign-off are never bypassed.
+- Procurement verification of cost center and GL:
+  - Every goods receipt (procurement or warehouse) verifies each line's cost center or warehouse, debit account (inventory, asset clearing or line GL) and the GR/IR credit; the warehouse sees no prices.
+  - Also verified: service acceptance (with any work order split), requisition confirmation, supplier invoice capture and every approval level, payment preparation and every approval level.
+  - PO approval shows where each line is charged.
+  - The server re-checks each verification against the accounts as they stand now and records it.
+- Posting:
+  - Direct (non-stock) goods for a corrective work order follow its verified cost center split; the GL is never split, and GR/IR stays on the line's cost center.
+  - Reversal and re-posting of such receipts credit the shares as posted. A split line can be re-posted onto one cost center, including its own.
+- Tests:
+  - [posting and safety bypass](../tests/independent/maintenance-posting-safety-bypass.test.mjs)
+  - test mode scenario: bypassed snapshot, work request risk, bypass in force
+  - AP scenarios: verification, refusals, direct split receipt, reversal and re-post
+
+## 26. Task resource limits named and checked in the assessment form — 2026-12-10
+
+- The generic "Invalid task resource quantity or cost." is replaced by messages that name the task, the item (spare, service, job role, subtask, external resource), the field, the allowed range and the value entered.
+- The limits live in one shared module (`src/shared/taskResourceLimits.ts`), used by both the server and the assessment form. The form lists out-of-range values in the Spares, Services and Resources sections, so commit is no longer refused unexpectedly.
+- Catalogue subtask estimates are rounded up to whole quarter hours, with a minimum of 15 minutes (the planning minimum). Steps without an estimate stay at 0 and are flagged for entry.
+- Tests: [task resource limits](../tests/independent/task-resource-limits.test.mjs).
+
+## 27. Spare pricing from agreements, advisory competency match, agreement Actual Benefits — 2026-12-10
+
+- Spare cost in planning: what is reserved from the warehouse is priced at the stock's moving average. What is still to buy (or all of it, when the stock has no value) is priced at the active purchase agreement's price where the material has one in date, else the material's standard price. The assessment estimate also uses the agreement price. The spare card shows the source and the saving per unit against the standard price, and units show by name.
+- Competency matching is advisory for every work order:
+  - a live "Competency match" shows which task skills the chosen people hold;
+  - a gap does not stop the plan, but must be acknowledged;
+  - the missing skills are recorded on the allocation and in the audit note.
+- Purchase agreement › **Actual Benefits** tab:
+  - After each goods receipt posts, the saving on lines bought under the agreement is logged: net quantity × (standard price − price paid). The amount is in the agreement currency and the organization currency, and the record keeps the receipt, order and journals.
+  - Reversals reduce it.
+  - "Rebuild" (agreement manager) logs any receipt not yet logged, and never double counts.
+- Tables no longer total numeric identifier columns such as line or item numbers. This fixes the clipped "Σ 60" footer on agreement materials.
+- Tests: [agreement benefits and spare price](../tests/independent/agreement-benefits-spare-price.test.mjs); the AP live scenario covers benefit logging and rebuild.
+
+## 28. Maintenance activity metadata: duration unit and quantity, skills, asset energy and energy-aligned SAF decisions — 2026-12-12
+
+- Every inherited catalogue activity and task (V3 database activities, statutory candidates, the V4 GitHub preview and the site catalogue) now carries a determined duration:
+  - unit code from the GitHub MNT `maintenanceDurations` list (DUR-001 Minutes, DUR-002 Hours, DUR-003 Days), now included in the GitHub → database synchronization;
+  - a quantity that converts back to the exact minutes;
+  - a basis: catalogue, sum of tasks, split across tasks by working method, or a standard estimate flagged for confirmation.
+- Hazardous energy for each asset:
+  - broad equipment rules recommend codes from the SAF `hazardousEnergy` families (SAF_03_01 Electrical … SAF_03_10 Specialized) and the utility categories (UTL-xx);
+  - powered equipment with no other electrical source gets "Electrical power supply — type to verify";
+  - every recommended code is checked against the masters by a test.
+- SAF decision questions follow the asset energy:
+  - for stopped physical work, "moving parts or stored energy" is answered from the Mechanical, Hydraulic and Pneumatic families;
+  - "other hazardous-energy exposure" is answered from the Electrical, Gravity, Pressure, Chemical, Thermal, Radiant, Specialized, Hydraulic and Pneumatic families;
+  - each isolated task lists the energy sources to isolate;
+  - hand-offs (escalate, raise, request…) and record reviews are no longer proposed as Full LOTO;
+  - "under de-energized inspection" is proposed as isolated work.
+- Catalogue alignment checks against the live database lists:
+  - duration units, SAF activity classes and the SAF decision-question wording (GitHub-editable labels are shown);
+  - alignment stats and acceptance now also require durations, asset energy and energy-aligned answers;
+  - the gap report lists the tasks that fall short.
+- Screens:
+  - preloaded activity tables show Duration (unit), Duration basis, Hazardous energy and Metadata status, on phone records too;
+  - the inherited defaults drill-down shows the duration, energy families, proposed SAF class and energy basis;
+  - the V4 preview shows the proposed answers and energy alignment per task.
+- Tests: [activity metadata determination](../backend/activityMetadataDetermination.test.ts) audits all 61 V4 activities (183 tasks) and the statutory candidates offline.
+- First dev readback over the 16,906 V3 activities:
+  - durations were complete (16,906 activities and 62,728 tasks);
+  - only 8,925 activities had asset energy.
+- Follow-up:
+  - energy is now also evidenced by each task's linked SAF risk scenarios, through the hazard category and exposure wording;
+  - the V3 component vocabulary was added to the energy rules;
+  - passive structures (frames, roofs, finishes, track, hulls…) are recorded as having no hazardous energy rather than flagged;
+  - read-only tasks count as energy-aligned whatever the asset energy, because their method excludes exposure.
+
+## 29. Every task reaches an SAF class; M/D disciplines and skills on every task and activity — 2026-12-12
+
+- SAF decision tree: a task whose working method is undefined or mixed now takes a conservative stopped and fully isolated path, so it ends in Full LOTO (AC03) instead of no class. Explicit live electrical or high-voltage switching work routes to Working on Live Equipment (AC05), with AC21 or AC08 as its routing class. Defined methods are unchanged.
+- Disciplines: every task and activity has at least one mandatory (M) discipline. Where the task wording gives none, the fallback order is:
+  1. a desired discipline promoted to M;
+  2. a discipline from the asset energy (Mechanical, Electrical, Hydraulic, Pneumatic, Pressure/Thermal, Lifting);
+  3. Mechanical.
+  Activities combine their tasks' disciplines: M wins over D, so an activity with an electrical task and a mechanical task lists both as M.
+- Skills: `skillRequirements` marks technical competencies M and work-method and baseline competencies D, for each task and merged per activity.
+- Schema 2026.12.12.15: catalogue projections and PM local catalogues recompute.

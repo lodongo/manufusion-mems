@@ -1,3 +1,11 @@
+# Production dependencies are installed in their own stage so BuildKit runs them in parallel with the
+# web build, instead of installing everything and pruning afterwards.
+FROM node:22-bookworm-slim AS deps
+WORKDIR /app
+COPY package*.json ./
+# Exact, integrity-checked runtime dependencies from the reviewed package-lock.json.
+RUN npm ci --omit=dev --no-audit --no-fund
+
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
 COPY package*.json ./
@@ -20,13 +28,12 @@ RUN if [ -n "$GCP_PROD_PROJECT_ID" ]; then \
       test -n "$VITE_FIREBASE_APP_ID"; \
     else node scripts/dev-preflight.mjs build; fi
 RUN npm run build
-RUN npm prune --omit=dev
 
 FROM node:22-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080
 COPY --from=build /app/package.json ./package.json
-COPY --from=build /app/node_modules ./node_modules
+COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/backend ./backend
 # Server-side HR eligibility imports the shared leave schema at runtime.

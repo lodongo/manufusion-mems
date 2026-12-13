@@ -131,6 +131,7 @@ import { roleDocRoutes } from './roleDocs';
 import { documentationRoutes } from './securityDocumentation';
 import { testModeRoutes, testModeSession } from './testMode';
 import { storesIssueVoucherRoutes } from './storesIssueVouchers';
+import { maintenanceSafetyBypassRoutes } from './maintenanceSafetyBypass';
 import { levelRoleRoutes } from './levelRoleRoutes';
 import { hrEmployeeAdminRoutes } from './hrEmployeeAdmin';
 import { workflowTraceRoutes } from './workflowTrace';
@@ -155,6 +156,7 @@ import { finLedgerRoutes } from './finLedger';
 import { finOpsRoutes } from './finOps';
 import { vendorRoutes } from './vendors';
 import { purchaseAgreementRoutes } from './purchaseAgreements';
+import { agreementBenefitRoutes } from './agreementBenefits';
 import { vendorInsightRoutes } from './vendorInsights';
 import { supplierEvaluationRoutes } from './supplierEvaluation';
 import { orgHomeRoutes } from './orgHome';
@@ -195,6 +197,11 @@ import { astTransferRoutes } from './astTransfers';
 import {skillRoutes} from './skills';
 import { procurementRoutes } from './procurement';
 import { supplierRelationshipRoutes } from './supplierRelationshipTemplate';
+import { haccpMasterRoutes, HACCP_KEY } from './haccpMaster';
+import {assetFailureRoutes,ASSET_FAILURE_KEYS} from './assetFailureMaster';
+import { MNT_PROGRAM_KEY } from './maintenanceProgramMaster';
+import {maintenanceClassificationRoutes} from './maintenanceClassificationMaster';
+import { haccpAssessmentRoutes } from './haccpAssessment';
 import { stockTakeRoutes } from './stockTake';
 import { criticalityRoutes } from './criticality';
 import { forecastingRoutes } from './forecasting';
@@ -205,6 +212,7 @@ import { storesReleaseRoutes } from './storesRelease';
 import { requirementAnalyticsRoutes } from './requirementAnalytics';
 import { shortcutRoutes } from './shortcuts';
 import { maintenanceRoutes } from './maintenance';
+import { preventiveMaintenanceRoutes } from './preventiveMaintenance';
 import { maintenanceOperationRoutes } from './maintenanceOperations';
 import { maintenancePlanningRoutes } from './maintenancePlanning';
 import {maintenanceMaterialCandidateRoutes} from './maintenanceMaterialCandidates';
@@ -1259,6 +1267,9 @@ export const handler = router(recordWiredRoutes({
             if (!/^[A-Z]{3}$/.test(code) || !(await getDoc(`module_workspaces/${code}`))) throw new HttpError(400, 'Initialise the module before adding metadata.');
             const raw = (isObj(ctx.body.list) ? ctx.body.list : {}) as Record<string, unknown>;
             const key = str(raw.key).trim();
+            if(code==='AST'&&([...ASSET_FAILURE_KEYS,'failureDiagnosticsRelease'] as string[]).includes(key))throw new HttpError(400,'Failure metadata is managed in GitHub and seeded automatically.');
+            if(code==='QLT'&&key===HACCP_KEY)throw new HttpError(400,'HACCP master is versioned controlled metadata.');
+            if(code==='MNT'&&key===MNT_PROGRAM_KEY)throw new HttpError(400,'Universal Maintenance Program is controlled versioned metadata; use its dedicated browser.');
             if(code==='SAF'&&['hazards','hazardousEnergy','externalEnergySources','mitigationHierarchy','hazardMitigations','injuryNatures','safetyDevices'].includes(key))throw new HttpError(400,'This unified safety master is maintained through controlled catalogue updates and shared color configuration.');
             if (code === 'AST' && AST_PROTECTED_METADATA.includes(key)) throw new HttpError(400, 'Asset lifecycle lists are maintained under Modules › AST › Lifecycle & ISO 55000.');
             if (!/^[a-z][a-zA-Z0-9_]{1,39}$/.test(key)) throw new HttpError(400, 'The list key must start with a lower-case letter and use letters, numbers or underscores (2 to 40).');
@@ -1336,6 +1347,9 @@ export const handler = router(recordWiredRoutes({
         staff('admin.modules.metadata.delete', 'write', async (ctx) => {
             const code = str(ctx.body.code);
             const key = str(ctx.body.key);
+            if(code==='AST'&&([...ASSET_FAILURE_KEYS,'failureDiagnosticsRelease'] as string[]).includes(key))throw new HttpError(400,'Failure metadata is managed in GitHub and seeded automatically.');
+            if(code==='QLT'&&key===HACCP_KEY)throw new HttpError(400,'HACCP master cannot be deleted through generic metadata.');
+            if(code==='MNT'&&key===MNT_PROGRAM_KEY)throw new HttpError(400,'Universal Maintenance Program is controlled versioned metadata; use its dedicated browser.');
             if(code==='SAF'&&['hazards','hazardousEnergy','externalEnergySources','statutoryInspections','mitigationHierarchy','hazardMitigations','injuryNatures','safetyDevices'].includes(key))throw new HttpError(400,'The controlled shared safety catalogue cannot be deleted. Use adoption instead.');
             if (!/^[A-Z]{3}$/.test(code) || !/^[a-z][a-zA-Z0-9_]{1,39}$/.test(key)) throw new HttpError(400, 'Invalid metadata list.');
             if (code === 'AST' && AST_PROTECTED_METADATA.includes(key)) throw new HttpError(400, 'Asset lifecycle lists cannot be deleted. Disable entries instead.');
@@ -1703,6 +1717,7 @@ export const handler = router(recordWiredRoutes({
     ...documentationRoutes,
     ...testModeRoutes,
     ...storesIssueVoucherRoutes,
+    ...maintenanceSafetyBypassRoutes,
     ...levelRoleRoutes,
     ...hrEmployeeAdminRoutes,
     ...workflowTraceRoutes,
@@ -1728,6 +1743,7 @@ export const handler = router(recordWiredRoutes({
     ...finOpsRoutes,
     ...vendorRoutes,
     ...purchaseAgreementRoutes,
+    ...agreementBenefitRoutes,
     ...vendorInsightRoutes,
     ...supplierEvaluationRoutes,
     ...orgHomeRoutes,
@@ -1769,6 +1785,10 @@ export const handler = router(recordWiredRoutes({
     ...skillRoutes,
     ...procurementRoutes,
     ...supplierRelationshipRoutes,
+    ...haccpMasterRoutes,
+    ...assetFailureRoutes,
+    ...maintenanceClassificationRoutes,
+    ...haccpAssessmentRoutes,
     ...stockTakeRoutes,
     ...criticalityRoutes,
     ...forecastingRoutes,
@@ -1779,6 +1799,7 @@ export const handler = router(recordWiredRoutes({
     ...requirementAnalyticsRoutes,
     ...shortcutRoutes,
     ...maintenanceRoutes,
+    ...preventiveMaintenanceRoutes,
     ...maintenanceOperationRoutes,
     ...maintenancePlanningRoutes,
     ...maintenanceMaterialCandidateRoutes,

@@ -12,13 +12,13 @@ type Attr={code:string;name:string;required?:boolean;unit?:string};
 export default function MntExternalProcurement({code,taskId,kind,resourceId='',entry,canPlan,defaultDate,onDone}:{code:string;taskId:string;kind:'specialist'|'hire';resourceId?:string;entry:ExternalEntry|undefined;canPlan:boolean;defaultDate?:string;onDone:()=>void}){
  const [mode,setMode]=useState<''|'raise'|'link'>(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const [item,setItem]=useState<{code:string;name:string}|null>(null),[attrs,setAttrs]=useState<Attr[]>([]),[values,setValues]=useState<Record<string,string>>({});
- const [form,setForm]=useState({glCode:'',dateRequired:defaultDate||'',budget:'',urgency:'medium',poId:'',lineNo:''});
+ const [form,setForm]=useState({glCode:'',dateRequired:defaultDate||'',budget:'',urgency:'medium',poId:'',lineNo:''}),[verified,setVerified]=useState(false);
  const set=(k:keyof typeof form,v:string)=>setForm(old=>({...old,[k]:v}));
  const label=kind==='specialist'?'specialist':'hire';
  const pick=async(x:{code:string;name:string})=>{setItem(x);setError('');try{const r=await callBackend<{spec:{attributes?:Attr[]}}>('/api/org/mnt/operations',{action:'catalog_spec',code,kind:'services',catalogCode:x.code});setAttrs(r.spec.attributes||[]);}catch(e){setError(e instanceof Error?e.message:'Could not load the service specification.');}};
- const missing=mode==='raise'?[!item&&'service',!form.glCode.trim()&&'GL account',!/^\d{4}-\d{2}-\d{2}$/.test(form.dateRequired)&&'date required',form.budget!==''&&!(Number(form.budget)>=0)&&'valid estimate',...attrs.filter(a=>a.required&&!String(values[a.code]??'').trim()).map(a=>a.name)].filter(Boolean):[!form.poId.trim()&&'order number',!(Number(form.lineNo)>0)&&'line number'].filter(Boolean);
+ const missing=mode==='raise'?[!item&&'service',!form.glCode.trim()&&'GL account',!verified&&'verification of the cost center and GL account',!/^\d{4}-\d{2}-\d{2}$/.test(form.dateRequired)&&'date required',form.budget!==''&&!(Number(form.budget)>=0)&&'valid estimate',...attrs.filter(a=>a.required&&!String(values[a.code]??'').trim()).map(a=>a.name)].filter(Boolean):[!form.poId.trim()&&'order number',!(Number(form.lineNo)>0)&&'line number'].filter(Boolean);
  const submit=async()=>{if(missing.length)return setError('Complete: '+missing.join(', ')+'.');setBusy(true);setError('');try{
-   if(mode==='raise')await callBackend('/api/org/mnt/operations',{action:'procure_external',code,taskId,kind,resourceId,catalogCode:item!.code,attributes:values,glCode:form.glCode.trim(),dateRequired:form.dateRequired,budget:form.budget,urgency:form.urgency});
+   if(mode==='raise')await callBackend('/api/org/mnt/operations',{action:'procure_external',code,taskId,kind,resourceId,catalogCode:item!.code,attributes:values,glCode:form.glCode.trim(),dateRequired:form.dateRequired,budget:form.budget,urgency:form.urgency,postingVerified:verified});
    else await callBackend('/api/org/mnt/operations',{action:'secure_external',code,taskId,kind,resourceId,poId:form.poId.trim(),lineNo:Number(form.lineNo)});
    setMode('');onDone();
   }catch(e){setError(e instanceof Error?e.message:'Could not save.');}finally{setBusy(false);}};
@@ -34,7 +34,8 @@ export default function MntExternalProcurement({code,taskId,kind,resourceId='',e
    <CatalogPicker kind='services' onSelect={x=>void pick(x)}/>
    {item&&<p className='rounded-lg border border-line p-2 text-sm'>{item.name} · {item.code}</p>}
    {attrs.map(a=><Field key={a.code} label={a.name+(a.required?' *':'')+(a.unit?' ('+a.unit+')':'')} value={values[a.code]??''} onChange={e=>setValues(v=>({...v,[a.code]:e.target.value}))}/>)}
-   <Field label='Approved GL account *' value={form.glCode} onChange={e=>set('glCode',e.target.value)}/>
+   <Field label='Approved GL account *' value={form.glCode} onChange={e=>{set('glCode',e.target.value);setVerified(false);}}/>
+   <label className='flex min-h-11 items-start gap-2 rounded-xl border border-line p-2 text-sm'><input type='checkbox' className='mt-0.5 h-5 w-5' checked={verified} onChange={e=>setVerified(e.target.checked)}/><span>I verified the posting: the work order cost center and GL account <b className='font-mono'>{form.glCode.trim()||'—'}</b>.</span></label>
    <Field label='Date required *' type='date' value={form.dateRequired} onChange={e=>set('dateRequired',e.target.value)}/>
    <Field label='Estimated cost (optional)' type='number' min={0} value={form.budget} onChange={e=>set('budget',e.target.value)}/>
    <MntSelect label='Urgency' value={form.urgency} onChange={e=>set('urgency',e.target.value)}><option value='low'>Low</option><option value='medium'>Medium</option><option value='high'>High</option></MntSelect>

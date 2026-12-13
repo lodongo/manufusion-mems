@@ -9,3 +9,11 @@ dist
 *.key
 *.p12
 service-account*.json
+.github
+.tsbuild
+tests
+docs
+android-dev-wrapper
+imports
+artifacts
+firestore-debug.log

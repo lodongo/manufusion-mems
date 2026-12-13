@@ -1,6 +1,11 @@
+import {syncAllAssetMetadata,assetMetadataSyncHealth} from '../assetCatalogueV3';
+import {syncControlledSafetyMetadata} from '../moduleDefaults';
 /** Independent Cloud Run / local HTTP entrypoint for MEMS. */
 import {ensureToolCatalogue} from '../maintenanceToolCatalogue';
 import {ensureSupplierRelationshipTemplate} from '../supplierRelationshipTemplate';
+import {ensureHaccpMaster} from '../haccpMaster';
+import {ensureAssetFailureMaster,failureMasterHealth} from '../assetFailureMaster';
+import {ensureMaintenanceClassification,classificationHealth} from '../maintenanceClassificationMaster';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -29,7 +34,11 @@ const server = createServer(async (req, res) => {
         const url = new URL(req.url || '/', 'http://localhost');
         const path = url.pathname;
         // Cloud Run reserves some paths ending in z. Use /health for external verification.
-        if (path === '/health' || path === '/healthz') return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local' });
+        if (path === '/health' || path === '/healthz') {
+            const draft=url.searchParams.get('maintenanceDraft')==='1'&&process.env.MEMS_ENVIRONMENT==='development'?await classificationHealth():undefined;
+            const masterSync=url.searchParams.get('masterSync')==='1'&&process.env.MEMS_ENVIRONMENT==='development'&&process.env.MEMS_FIREBASE_PROJECT_ID&&process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'?{failureDiagnostics:await failureMasterHealth().catch(e=>({verified:false,error:e instanceof Error?e.message:String(e)})),asset:await assetMetadataSyncHealth(true),safety:await syncControlledSafetyMetadata(false).then(s=>({verified:s.changed===0&&s.changes.some(x=>x.module==='HRM'&&x.key==='skillsMaster'&&x.unchanged),lists:s.changes.length,changed:s.changed,hrSkills:s.changes.find(x=>x.module==='HRM'&&x.key==='skillsMaster')?.sourceCount||0}))}:undefined;
+            return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local', ...(draft?{maintenanceDraft:draft}:{}),...(masterSync?{masterSync}:{}) });
+        }
         if (path.startsWith('/api/')) {
             if (!process.env.MEMS_FIREBASE_PROJECT_ID || !process.env.MEMS_STORAGE_BUCKET) {
                 return sendJson(res, 503, { error: 'Independent environment is not configured.' });
@@ -93,9 +102,16 @@ const server = createServer(async (req, res) => {
 server.requestTimeout = 90000;
 async function start(){
  if(process.env.MEMS_ENVIRONMENT==='development'){try{const c=await ensureToolCatalogue();console.log('Maintenance tool catalogue published: '+c.count+' entries, '+c.version);}catch(e){console.error('Maintenance tool catalogue import failed; retry from MEMS Admin.',e);}}
+ if(process.env.MEMS_ENVIRONMENT==='development' && process.env.MEMS_FIREBASE_PROJECT_ID && process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'){
+  try{const s=await ensureMaintenanceClassification();console.log('Maintenance classification: '+s.status+' · '+s.categories+' categories · '+s.subcategories+' subcategories');}
+  catch(e){console.error('Maintenance classification seed incomplete; retry from Maintenance metadata.',e);}
+ }
  server.listen(port, '0.0.0.0', () => {
   console.log('Independent MEMS HTTP service listening on :' + port);
   if(process.env.MEMS_ENVIRONMENT==='development' && process.env.MEMS_FIREBASE_PROJECT_ID && process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026') {
+   void syncControlledSafetyMetadata(true).then(async s=>{console.log('GitHub HR, Safety and PM metadata synchronized: '+s.changed+' changed lists');await syncAllAssetMetadata();console.log('Asset master synchronization finished; see revision verification report.');}).catch(e=>console.error('Controlled metadata synchronization failed; retry from MEMS Admin.',e));
+   void (async()=>{for(let i=0;i<5;i++){try{console.log('Asset failure metadata: '+JSON.stringify(await ensureAssetFailureMaster()));return;}catch(e){console.error('Asset failure metadata seed attempt '+(i+1),e);if(i<4)await new Promise(r=>setTimeout(r,5000*(i+1)));}}})();
+   void ensureHaccpMaster().then(s=>console.log('HACCP master database verified: '+s.loaded+', '+s.version)).catch(e=>console.error('HACCP master publication failed; retry from Quality metadata.',e));
    void ensureSupplierRelationshipTemplate().then(s=>console.log('SRM template database verified: '+s.questionCount+' questions, '+s.version)).catch(e=>console.error('SRM template publication failed; retry from MEMS Admin.',e));
   }
  });

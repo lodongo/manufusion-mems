@@ -1,3 +1,4 @@
+import {terminalTask,skippedPmTask} from './maintenancePmTaskOutcome';
 import { HttpError, isObj, str, type Obj } from './core';
 
 export const rows = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
@@ -130,16 +131,26 @@ export function isRequestClosureOrder(wo:Obj):boolean{
  const source=object(wo.directCompletion);
  return wo.executionMode==='request_closure'&&/^WR\d{8}$/.test(str(wo.wrCode))&&source.requestCode===wo.wrCode&&source.noSparesOrServices===true;
 }
+/**
+ * A break-in job already executed on the spot and booked from task feedback as a sub-order. It has no maintenance
+ * window: its spares are issued by stores against the sub-order, then reconciled, cost-approved and safety signed off.
+ */
+export function isExecutedBreakIn(wo:Obj):boolean{
+ return wo.executionMode==='executed_break_in'&&wo.breakIn===true&&/^WO\d{8}$/.test(str(wo.rootWoCode))&&/^WO\d{8}(?:_[1-9]\d{0,8})?$/.test(str(wo.parentWoCode));
+}
+/** Orders that record work already done and therefore never run in a maintenance window. */
+export function isWindowFreeOrder(wo:Obj):boolean{return isRequestClosureOrder(wo)||isExecutedBreakIn(wo);}
 export function closurePrerequisites(wo: Obj) {
     const tasks = rows(wo.assessmentTasks),
         execution = object(wo.taskExecution);
     if (!tasks.length) throw new HttpError(409, 'Complete the task assessment first.');
     for (const t of tasks) {
         const e = object(execution[str(t.id)]);
-        if (e.status !== 'completed') throw new HttpError(409, `Complete task: ${str(t.description)}.`);
-        taskCompletion(t, object(e.feedback));
+        if (!terminalTask(wo.source,e.status)) throw new HttpError(409, `Finalize task: ${str(t.description)}.`);
+        if (!skippedPmTask(wo.source,e.status))taskCompletion(t, object(e.feedback));
+        else if(e.startedAt||e.reconciliationMode==='unused_resources_released'&&!object(e.resourceClosure).at||e.reconciliationMode!=='unused_resources_released'&&(rows(t.spares).length||rows(t.services).length||rows(t.toolRequirements).length||str(object(t.externalResource).type)||e.reconciliationMode!=='no_resources_or_work'))throw new HttpError(409,'Unexecuted task requires actual resource reconciliation.');
         if (e.reconciled !== true) throw new HttpError(409, 'Reconcile actual spares and BOM for every task.');
     }
     if (!object(wo.safetySignoff).at) throw new HttpError(409, 'Safety sign-off is required.');
-    if (!isRequestClosureOrder(wo)&&!wo.windowId) throw new HttpError(409, 'An approved maintenance window is required.');
+    if (!isWindowFreeOrder(wo)&&!wo.windowId) throw new HttpError(409, 'An approved maintenance window is required.');
 }

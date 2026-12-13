@@ -20,3 +20,8 @@ export function postingPermitted(status:string,approvedAdjustment:boolean):boole
  return status==='open'||(status==='closing'&&approvedAdjustment);
 }
 export function requestedPeriodStatus(from:string,to:string):string{return to==='reopen'||(to==='open'&&from==='closed')?'closing':to;}
+
+/** Routine posting may resume only in the normal period containing the legal entity's local date. */
+export function canResumeCurrentPeriod(p:{start:string;end:string;special:boolean;status:string},date:string):boolean{
+ return !p.special&&p.status==='closing'&&p.start<=date&&date<=p.end;
+}

@@ -1,0 +1,1612 @@
+{
+  "schemaVersion": "2.0.0",
+  "status": "draft_foundation_not_for_execution",
+  "scope": "development_only",
+  "classificationCodeEndsAt": "subcategory",
+  "safetyMaster": "SAF",
+  "maintenanceTypes": [
+    {
+      "code": "MT01",
+      "name": "Breakdown Maintenance",
+      "color": "#DC2626",
+      "subcategories": [
+        {
+          "code": "MT01.01",
+          "name": "Total Breakdown",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "expedited",
+            "resourcePlanning": "expedited",
+            "scheduling": "expedited",
+            "rca": "threshold_or_recurrence",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": [
+            {
+              "id": "a37b3c01-6a88-4a64-8a18-000000000001",
+              "name": "Drive Roller Chain Replacement",
+              "activityType": "Replacement",
+              "tasks": [
+                {
+                  "id": "cfd54401-2594-44ef-a2bf-9cdca0340001",
+                  "name": "Failed roller drive chain investigation and replacement",
+                  "version": 1,
+                  "nature": "CHECK_AND_DO",
+                  "disciplines": [
+                    "Mechanical"
+                  ],
+                  "objective": "Restore failed transmission and document immediate failure evidence.",
+                  "applicability": {
+                    "equipmentClasses": [
+                      "Roller chain transmission"
+                    ],
+                    "configuration": "Accessible conventional steel roller drive chain; manual oil lubrication",
+                    "exclusions": [
+                      "Lifting chains",
+                      "Sealed or lubrication-free chains",
+                      "Enclosed oil-bath chains"
+                    ]
+                  },
+                  "personnel": {
+                    "minimum": 1,
+                    "competencies": [
+                      "Mechanical transmission maintenance",
+                      "Equipment-specific hazardous energy isolation",
+                      "Chain inspection and measurement"
+                    ],
+                    "additionalPersonnelWhenRequired": true
+                  },
+                  "safety": {
+                    "status": "candidate_only",
+                    "siteRiskReviewRequired": true,
+                    "executionAuthorized": false,
+                    "requiredSiteInputs": [
+                      "Approved equipment-specific isolation procedure",
+                      "Stored energy and connected load assessment",
+                      "Guarding and restart procedure",
+                      "Approved risk assessment"
+                    ],
+                    "hazards": [
+                      {
+                        "hazardCode": "SAF_01_01_004",
+                        "exposure": "Exposed chain and sprocket; unexpected motion and stored mechanical energy",
+                        "mitigations": [
+                          {
+                            "hazardCode": "SAF_01_01_004",
+                            "mitigationCode": "CTL-ROT-HC03-06",
+                            "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                            "critical": true,
+                            "verificationRequired": true
+                          },
+                          {
+                            "hazardCode": "SAF_01_01_004",
+                            "mitigationCode": "CTL-ROT-HC04-01",
+                            "instruction": "Verify standstill and applicable isolation before exposure.",
+                            "critical": true,
+                            "verificationRequired": true
+                          },
+                          {
+                            "hazardCode": "SAF_01_01_004",
+                            "mitigationCode": "CTL-ROT-HC03-01",
+                            "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                            "critical": true,
+                            "verificationRequired": true
+                          }
+                        ]
+                      },
+                      {
+                        "hazardCode": "SAF_01_04_001",
+                        "exposure": "Lubricant drips on walking surfaces",
+                        "mitigations": [
+                          {
+                            "hazardCode": "SAF_01_04_001",
+                            "mitigationCode": "CTL-SLIP-HC03-01",
+                            "instruction": "Place suitable drip containment before lubricant handling.",
+                            "critical": false,
+                            "verificationRequired": true
+                          },
+                          {
+                            "hazardCode": "SAF_01_04_001",
+                            "mitigationCode": "CTL-SLIP-HC04-01",
+                            "instruction": "Remove spilled lubricant and verify walking surfaces are clean.",
+                            "critical": false,
+                            "verificationRequired": true
+                          }
+                        ]
+                      }
+                    ],
+                    "additionalHazardReviewRequired": true
+                  },
+                  "resources": [
+                    "Approved isolation kit",
+                    "Chain wear gauge or calibrated caliper",
+                    "Approved chain tension measurement tool",
+                    "Correct guard fastener tools",
+                    "Inspection torch",
+                    "Drip containment",
+                    "Approved lubricant",
+                    "Approved replacement chain and connecting link",
+                    "Approved chain fitting and removal tooling"
+                  ],
+                  "steps": [
+                    {
+                      "sequence": 1,
+                      "title": "Secure failed drive",
+                      "instruction": "Confirm affected equipment, prevent restart, apply approved isolation and secure connected loads.",
+                      "estimatedMinutes": 10,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Failed drive safely isolated."
+                    },
+                    {
+                      "sequence": 2,
+                      "title": "Document failed condition",
+                      "instruction": "Record failed link position, sprocket damage and surrounding evidence before disturbing assembly.",
+                      "estimatedMinutes": 8,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "As-found evidence recorded."
+                    },
+                    {
+                      "sequence": 3,
+                      "title": "Expose transmission",
+                      "instruction": "Support and remove guard; inspect connected components for secondary damage.",
+                      "estimatedMinutes": 6,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Transmission safely accessible."
+                    },
+                    {
+                      "sequence": 4,
+                      "title": "Remove failed chain",
+                      "instruction": "Use equipment-specific approved removal procedure with stored tension controlled; retain failed parts for investigation.",
+                      "estimatedMinutes": 15,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Failed chain removed without uncontrolled movement."
+                    },
+                    {
+                      "sequence": 5,
+                      "title": "Verify replacement and sprockets",
+                      "instruction": "Check approved chain specification, sprocket condition and compatibility; stop if secondary damage exceeds scope.",
+                      "estimatedMinutes": 10,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Replacement suitability confirmed."
+                    },
+                    {
+                      "sequence": 6,
+                      "title": "Install replacement",
+                      "instruction": "Follow approved chain manufacturer and machine fitting procedure; verify connecting link, alignment and tension.",
+                      "estimatedMinutes": 20,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Replacement fitted to approved specifications."
+                    },
+                    {
+                      "sequence": 7,
+                      "title": "Lubricate and restore",
+                      "instruction": "Apply approved lubricant, account for tools and restore guards before release.",
+                      "estimatedMinutes": 10,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC03-01",
+                          "instruction": "Place suitable drip containment before lubricant handling.",
+                          "critical": false,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC04-01",
+                          "instruction": "Remove spilled lubricant and verify walking surfaces are clean.",
+                          "critical": false,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-01",
+                          "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Guarding and housekeeping verified."
+                    },
+                    {
+                      "sequence": 8,
+                      "title": "Restore functionality",
+                      "instruction": "Authorize controlled restart only after safety review; check guarded engagement and function.",
+                      "estimatedMinutes": 8,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-01",
+                          "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Function restored or safe hold recorded."
+                    },
+                    {
+                      "sequence": 9,
+                      "title": "Record failure and downtime",
+                      "instruction": "Capture failed parts, stop and restoration timestamps, suspected cause and RCA trigger.",
+                      "estimatedMinutes": 8,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [],
+                      "expectedResult": "Breakdown history and follow-up recorded."
+                    }
+                  ],
+                  "durationMinutes": 95,
+                  "durationBasis": "engineering_estimate_pending_field_validation",
+                  "measurements": [
+                    {
+                      "name": "Chain elongation",
+                      "unit": "%",
+                      "method": "Approved measurement over known chain pitches; compare against equipment-specific limit",
+                      "limitSource": "OEM_AND_SITE_APPROVED_SPECIFICATION",
+                      "limit": null
+                    },
+                    {
+                      "name": "Chain slack or deflection",
+                      "unit": "mm",
+                      "method": "Measure at approved position using specified method",
+                      "limitSource": "OEM_AND_SITE_APPROVED_SPECIFICATION",
+                      "limit": null
+                    }
+                  ],
+                  "expectedEndState": "Failed chain replaced, transmission functional or held safe, downtime and failure evidence captured.",
+                  "acceptanceCriteria": [
+                    "No unresolved critical defects",
+                    "All applicable approved equipment limits satisfied",
+                    "All required critical controls verified",
+                    "Guarding restored and authorized release or safe hold documented"
+                  ],
+                  "followUp": [
+                    {
+                      "trigger": "Recurring failure or configured downtime threshold",
+                      "action": "Propose RCA",
+                      "targetSubcategory": "MT03.03"
+                    }
+                  ],
+                  "technicalReferences": [
+                    {
+                      "title": "Tsubaki roller chain inspection",
+                      "url": "https://en.tt-net.tsubakimoto.co.jp/tecs/engd/cdc/engd_cdc_tri_tkn.asp",
+                      "application": "Chain inspection and elongation measurement; verify installed chain applicability",
+                      "verificationStatus": "pending_technical_review"
+                    },
+                    {
+                      "title": "Tsubaki roller chain lubrication",
+                      "url": "https://en.tt-net.tsubakimoto.co.jp/tecs/engd/cdc/engd_cdc_tri_jyn.asp",
+                      "application": "Lubricant application to chain joints; verify installed chain applicability",
+                      "verificationStatus": "pending_technical_review"
+                    },
+                    {
+                      "title": "ISO 14118:2017",
+                      "application": "Prevention of unexpected start-up; review applicable site procedure",
+                      "verificationStatus": "pending_technical_review"
+                    }
+                  ],
+                  "governance": {
+                    "status": "draft_review",
+                    "technicalValidation": "pending",
+                    "safetyValidation": "pending",
+                    "durationValidation": "pending",
+                    "plannerDurationEditable": false,
+                    "siteApprovalRequired": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "MT01.02",
+          "name": "Partial Breakdown",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "expedited",
+            "resourcePlanning": "expedited",
+            "scheduling": "expedited",
+            "rca": "threshold_or_recurrence",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT01.03",
+          "name": "Intermittent Breakdown",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "expedited",
+            "resourcePlanning": "expedited",
+            "scheduling": "expedited",
+            "rca": "threshold_or_recurrence",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        }
+      ]
+    },
+    {
+      "code": "MT02",
+      "name": "Preventive Maintenance",
+      "color": "#16A34A",
+      "subcategories": [
+        {
+          "code": "MT02.01",
+          "name": "Routine Preventive Maintenance",
+          "workflowDefaults": {
+            "workRequest": false,
+            "assessment": "adopted_task",
+            "resourcePlanning": "personnel_and_exceptions",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": [
+            {
+              "id": "a37b3c01-6a88-4a64-8a18-000000000002",
+              "name": "Drive Roller Chain Inspection & Lubrication",
+              "activityType": "Lubrication",
+              "tasks": [
+                {
+                  "id": "cfd54401-2594-44ef-a2bf-9cdca0340021",
+                  "name": "Drive roller chain inspection and lubrication",
+                  "version": 1,
+                  "nature": "CHECK_AND_DO",
+                  "disciplines": [
+                    "Mechanical"
+                  ],
+                  "objective": "Detect deterioration and maintain chain lubrication before failure.",
+                  "applicability": {
+                    "equipmentClasses": [
+                      "Roller chain transmission"
+                    ],
+                    "configuration": "Accessible conventional steel roller drive chain; manual oil lubrication",
+                    "exclusions": [
+                      "Lifting chains",
+                      "Sealed or lubrication-free chains",
+                      "Enclosed oil-bath chains"
+                    ]
+                  },
+                  "personnel": {
+                    "minimum": 1,
+                    "competencies": [
+                      "Mechanical transmission maintenance",
+                      "Equipment-specific hazardous energy isolation",
+                      "Chain inspection and measurement"
+                    ],
+                    "additionalPersonnelWhenRequired": true
+                  },
+                  "safety": {
+                    "status": "candidate_only",
+                    "siteRiskReviewRequired": true,
+                    "executionAuthorized": false,
+                    "requiredSiteInputs": [
+                      "Approved equipment-specific isolation procedure",
+                      "Stored energy and connected load assessment",
+                      "Guarding and restart procedure",
+                      "Approved risk assessment"
+                    ],
+                    "hazards": [
+                      {
+                        "hazardCode": "SAF_01_01_004",
+                        "exposure": "Exposed chain and sprocket; unexpected motion and stored mechanical energy",
+                        "mitigations": [
+                          {
+                            "hazardCode": "SAF_01_01_004",
+                            "mitigationCode": "CTL-ROT-HC03-06",
+                            "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                            "critical": true,
+                            "verificationRequired": true
+                          },
+                          {
+                            "hazardCode": "SAF_01_01_004",
+                            "mitigationCode": "CTL-ROT-HC04-01",
+                            "instruction": "Verify standstill and applicable isolation before exposure.",
+                            "critical": true,
+                            "verificationRequired": true
+                          },
+                          {
+                            "hazardCode": "SAF_01_01_004",
+                            "mitigationCode": "CTL-ROT-HC03-01",
+                            "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                            "critical": true,
+                            "verificationRequired": true
+                          }
+                        ]
+                      },
+                      {
+                        "hazardCode": "SAF_01_04_001",
+                        "exposure": "Lubricant drips on walking surfaces",
+                        "mitigations": [
+                          {
+                            "hazardCode": "SAF_01_04_001",
+                            "mitigationCode": "CTL-SLIP-HC03-01",
+                            "instruction": "Place suitable drip containment before lubricant handling.",
+                            "critical": false,
+                            "verificationRequired": true
+                          },
+                          {
+                            "hazardCode": "SAF_01_04_001",
+                            "mitigationCode": "CTL-SLIP-HC04-01",
+                            "instruction": "Remove spilled lubricant and verify walking surfaces are clean.",
+                            "critical": false,
+                            "verificationRequired": true
+                          }
+                        ]
+                      }
+                    ],
+                    "additionalHazardReviewRequired": true
+                  },
+                  "resources": [
+                    "Approved isolation kit",
+                    "Chain wear gauge or calibrated caliper",
+                    "Approved chain tension measurement tool",
+                    "Correct guard fastener tools",
+                    "Inspection torch",
+                    "Drip containment",
+                    "Approved lubricant"
+                  ],
+                  "steps": [
+                    {
+                      "sequence": 1,
+                      "title": "Confirm chain specification",
+                      "instruction": "Confirm asset, chain pitch, lubricant and approved wear and deflection limits.",
+                      "estimatedMinutes": 3,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [],
+                      "expectedResult": "Correct specifications available."
+                    },
+                    {
+                      "sequence": 2,
+                      "title": "Observe guarded operation",
+                      "instruction": "If safely visible, observe engagement, noise and movement outside intact guarding.",
+                      "estimatedMinutes": 2,
+                      "mandatory": false,
+                      "unforgivable": false,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-01",
+                          "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Initial observations recorded."
+                    },
+                    {
+                      "sequence": 3,
+                      "title": "Isolate and verify",
+                      "instruction": "Apply approved equipment-specific LOTO, secure connected loads and stored tension and verify isolation.",
+                      "estimatedMinutes": 7,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Isolation verified."
+                    },
+                    {
+                      "sequence": 4,
+                      "title": "Remove guard",
+                      "instruction": "Support guard and retain fasteners using correct tools.",
+                      "estimatedMinutes": 3,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Safe access established."
+                    },
+                    {
+                      "sequence": 5,
+                      "title": "Clean accessible chain",
+                      "instruction": "Remove loose abrasive deposits with compatible materials; do not strip internal lubrication.",
+                      "estimatedMinutes": 4,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC03-01",
+                          "instruction": "Place suitable drip containment before lubricant handling.",
+                          "critical": false,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC04-01",
+                          "instruction": "Remove spilled lubricant and verify walking surfaces are clean.",
+                          "critical": false,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Chain surfaces suitable for inspection."
+                    },
+                    {
+                      "sequence": 6,
+                      "title": "Inspect chain and sprockets",
+                      "instruction": "Inspect pins, plates, rollers, connecting links and teeth for damage, seizure or abnormal wear.",
+                      "estimatedMinutes": 5,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Condition findings recorded."
+                    },
+                    {
+                      "sequence": 7,
+                      "title": "Measure elongation",
+                      "instruction": "Use the approved secured measurement method across known pitches.",
+                      "estimatedMinutes": 5,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Elongation recorded and compared."
+                    },
+                    {
+                      "sequence": 8,
+                      "title": "Verify deflection",
+                      "instruction": "Measure slack at the approved position; do not release uncontrolled tension.",
+                      "estimatedMinutes": 3,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Deflection recorded."
+                    },
+                    {
+                      "sequence": 9,
+                      "title": "Lubricate joints",
+                      "instruction": "Apply approved oil to accessible joints while isolated; use approved safe repositioning only.",
+                      "estimatedMinutes": 6,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC03-01",
+                          "instruction": "Place suitable drip containment before lubricant handling.",
+                          "critical": false,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC04-01",
+                          "instruction": "Remove spilled lubricant and verify walking surfaces are clean.",
+                          "critical": false,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Correct lubricant applied."
+                    },
+                    {
+                      "sequence": 10,
+                      "title": "Final isolated checks",
+                      "instruction": "Account for tools, remove excess oil and record unresolved defects.",
+                      "estimatedMinutes": 3,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC03-01",
+                          "instruction": "Place suitable drip containment before lubricant handling.",
+                          "critical": false,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC04-01",
+                          "instruction": "Remove spilled lubricant and verify walking surfaces are clean.",
+                          "critical": false,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Area clean and defects recorded."
+                    },
+                    {
+                      "sequence": 11,
+                      "title": "Restore guards",
+                      "instruction": "Refit guards, confirm clearance and follow approved release process only if safe.",
+                      "estimatedMinutes": 4,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-01",
+                          "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Guarding verified; release or safe hold documented."
+                    },
+                    {
+                      "sequence": 12,
+                      "title": "Functional check",
+                      "instruction": "If authorized, observe controlled restart from outside guards; otherwise record safe hold.",
+                      "estimatedMinutes": 3,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-01",
+                          "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Function verified or safe hold recorded."
+                    },
+                    {
+                      "sequence": 13,
+                      "title": "Record feedback",
+                      "instruction": "Capture measurements, lubricant, actual time and follow-up requirements.",
+                      "estimatedMinutes": 2,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [],
+                      "expectedResult": "Maintenance record complete."
+                    }
+                  ],
+                  "durationMinutes": 50,
+                  "durationBasis": "engineering_estimate_pending_field_validation",
+                  "measurements": [
+                    {
+                      "name": "Chain elongation",
+                      "unit": "%",
+                      "method": "Approved measurement over known chain pitches; compare against equipment-specific limit",
+                      "limitSource": "OEM_AND_SITE_APPROVED_SPECIFICATION",
+                      "limit": null
+                    },
+                    {
+                      "name": "Chain slack or deflection",
+                      "unit": "mm",
+                      "method": "Measure at approved position using specified method",
+                      "limitSource": "OEM_AND_SITE_APPROVED_SPECIFICATION",
+                      "limit": null
+                    }
+                  ],
+                  "expectedEndState": "Chain condition and lubrication verified, guarding restored and equipment release decided by authorized personnel.",
+                  "acceptanceCriteria": [
+                    "No unresolved critical defects",
+                    "All applicable approved equipment limits satisfied",
+                    "All required critical controls verified",
+                    "Guarding restored and authorized release or safe hold documented"
+                  ],
+                  "followUp": [
+                    {
+                      "trigger": "Wear exceeds approved limit",
+                      "action": "Propose corrective work request",
+                      "targetSubcategory": "MT03.01"
+                    },
+                    {
+                      "trigger": "Critical defect",
+                      "action": "Maintain safe hold and escalate"
+                    }
+                  ],
+                  "technicalReferences": [
+                    {
+                      "title": "Tsubaki roller chain inspection",
+                      "url": "https://en.tt-net.tsubakimoto.co.jp/tecs/engd/cdc/engd_cdc_tri_tkn.asp",
+                      "application": "Chain inspection and elongation measurement; verify installed chain applicability",
+                      "verificationStatus": "pending_technical_review"
+                    },
+                    {
+                      "title": "Tsubaki roller chain lubrication",
+                      "url": "https://en.tt-net.tsubakimoto.co.jp/tecs/engd/cdc/engd_cdc_tri_jyn.asp",
+                      "application": "Lubricant application to chain joints; verify installed chain applicability",
+                      "verificationStatus": "pending_technical_review"
+                    },
+                    {
+                      "title": "ISO 14118:2017",
+                      "application": "Prevention of unexpected start-up; review applicable site procedure",
+                      "verificationStatus": "pending_technical_review"
+                    }
+                  ],
+                  "governance": {
+                    "status": "draft_review",
+                    "technicalValidation": "pending",
+                    "safetyValidation": "pending",
+                    "durationValidation": "pending",
+                    "plannerDurationEditable": false,
+                    "siteApprovalRequired": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "MT02.02",
+          "name": "Autonomous Maintenance",
+          "workflowDefaults": {
+            "workRequest": false,
+            "assessment": "adopted_task",
+            "resourcePlanning": "personnel_and_exceptions",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT02.03",
+          "name": "Condition-Based Maintenance",
+          "workflowDefaults": {
+            "workRequest": false,
+            "assessment": "adopted_task",
+            "resourcePlanning": "personnel_and_exceptions",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT02.04",
+          "name": "Predictive Maintenance",
+          "workflowDefaults": {
+            "workRequest": false,
+            "assessment": "adopted_task",
+            "resourcePlanning": "personnel_and_exceptions",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT02.05",
+          "name": "Statutory & Regulatory Maintenance",
+          "workflowDefaults": {
+            "workRequest": false,
+            "assessment": "adopted_task",
+            "resourcePlanning": "personnel_and_exceptions",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT02.06",
+          "name": "Preventive Overhaul",
+          "workflowDefaults": {
+            "workRequest": false,
+            "assessment": "adopted_task",
+            "resourcePlanning": "personnel_and_exceptions",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT02.07",
+          "name": "Failure-Finding Maintenance",
+          "workflowDefaults": {
+            "workRequest": false,
+            "assessment": "adopted_task",
+            "resourcePlanning": "personnel_and_exceptions",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT02.08",
+          "name": "Preservation Maintenance",
+          "workflowDefaults": {
+            "workRequest": false,
+            "assessment": "adopted_task",
+            "resourcePlanning": "personnel_and_exceptions",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "conditional",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        }
+      ]
+    },
+    {
+      "code": "MT03",
+      "name": "Corrective Maintenance",
+      "color": "#EA580C",
+      "subcategories": [
+        {
+          "code": "MT03.01",
+          "name": "Defect Elimination",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "full",
+            "resourcePlanning": "full",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "required",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": [
+            {
+              "id": "a37b3c01-6a88-4a64-8a18-000000000003",
+              "name": "Drive Roller Chain Replacement",
+              "activityType": "Replacement",
+              "tasks": [
+                {
+                  "id": "cfd54401-2594-44ef-a2bf-9cdca0340031",
+                  "name": "Worn roller drive chain replacement",
+                  "version": 1,
+                  "nature": "CHECK_AND_DO",
+                  "disciplines": [
+                    "Mechanical"
+                  ],
+                  "objective": "Eliminate a documented chain wear defect before functional failure.",
+                  "applicability": {
+                    "equipmentClasses": [
+                      "Roller chain transmission"
+                    ],
+                    "configuration": "Accessible conventional steel roller drive chain; manual oil lubrication",
+                    "exclusions": [
+                      "Lifting chains",
+                      "Sealed or lubrication-free chains",
+                      "Enclosed oil-bath chains"
+                    ]
+                  },
+                  "personnel": {
+                    "minimum": 1,
+                    "competencies": [
+                      "Mechanical transmission maintenance",
+                      "Equipment-specific hazardous energy isolation",
+                      "Chain inspection and measurement"
+                    ],
+                    "additionalPersonnelWhenRequired": true
+                  },
+                  "safety": {
+                    "status": "candidate_only",
+                    "siteRiskReviewRequired": true,
+                    "executionAuthorized": false,
+                    "requiredSiteInputs": [
+                      "Approved equipment-specific isolation procedure",
+                      "Stored energy and connected load assessment",
+                      "Guarding and restart procedure",
+                      "Approved risk assessment"
+                    ],
+                    "hazards": [
+                      {
+                        "hazardCode": "SAF_01_01_004",
+                        "exposure": "Exposed chain and sprocket; unexpected motion and stored mechanical energy",
+                        "mitigations": [
+                          {
+                            "hazardCode": "SAF_01_01_004",
+                            "mitigationCode": "CTL-ROT-HC03-06",
+                            "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                            "critical": true,
+                            "verificationRequired": true
+                          },
+                          {
+                            "hazardCode": "SAF_01_01_004",
+                            "mitigationCode": "CTL-ROT-HC04-01",
+                            "instruction": "Verify standstill and applicable isolation before exposure.",
+                            "critical": true,
+                            "verificationRequired": true
+                          },
+                          {
+                            "hazardCode": "SAF_01_01_004",
+                            "mitigationCode": "CTL-ROT-HC03-01",
+                            "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                            "critical": true,
+                            "verificationRequired": true
+                          }
+                        ]
+                      },
+                      {
+                        "hazardCode": "SAF_01_04_001",
+                        "exposure": "Lubricant drips on walking surfaces",
+                        "mitigations": [
+                          {
+                            "hazardCode": "SAF_01_04_001",
+                            "mitigationCode": "CTL-SLIP-HC03-01",
+                            "instruction": "Place suitable drip containment before lubricant handling.",
+                            "critical": false,
+                            "verificationRequired": true
+                          },
+                          {
+                            "hazardCode": "SAF_01_04_001",
+                            "mitigationCode": "CTL-SLIP-HC04-01",
+                            "instruction": "Remove spilled lubricant and verify walking surfaces are clean.",
+                            "critical": false,
+                            "verificationRequired": true
+                          }
+                        ]
+                      }
+                    ],
+                    "additionalHazardReviewRequired": true
+                  },
+                  "resources": [
+                    "Approved isolation kit",
+                    "Chain wear gauge or calibrated caliper",
+                    "Approved chain tension measurement tool",
+                    "Correct guard fastener tools",
+                    "Inspection torch",
+                    "Drip containment",
+                    "Approved lubricant",
+                    "Approved replacement chain and connecting link",
+                    "Approved chain fitting and removal tooling"
+                  ],
+                  "steps": [
+                    {
+                      "sequence": 1,
+                      "title": "Review defect evidence",
+                      "instruction": "Confirm recorded wear measurements, approved replacement threshold and scope.",
+                      "estimatedMinutes": 5,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [],
+                      "expectedResult": "Defect and scope confirmed."
+                    },
+                    {
+                      "sequence": 2,
+                      "title": "Isolate and secure",
+                      "instruction": "Apply approved LOTO and secure connected loads and tension before access.",
+                      "estimatedMinutes": 10,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Isolation verified."
+                    },
+                    {
+                      "sequence": 3,
+                      "title": "Inspect as-found assembly",
+                      "instruction": "Support and remove guard; record baseline wear, alignment, sprocket condition and likely contributing defects.",
+                      "estimatedMinutes": 10,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Baseline and secondary defects recorded."
+                    },
+                    {
+                      "sequence": 4,
+                      "title": "Remove worn chain",
+                      "instruction": "Use approved equipment-specific removal method and restrain stored tension.",
+                      "estimatedMinutes": 12,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Worn chain safely removed."
+                    },
+                    {
+                      "sequence": 5,
+                      "title": "Verify components",
+                      "instruction": "Confirm replacement specification and sprocket compatibility; refer additional defects for review.",
+                      "estimatedMinutes": 8,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Approved components confirmed."
+                    },
+                    {
+                      "sequence": 6,
+                      "title": "Fit and verify chain",
+                      "instruction": "Install according to approved OEM method; verify connecting link, alignment and tension.",
+                      "estimatedMinutes": 18,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Installation meets approved limits."
+                    },
+                    {
+                      "sequence": 7,
+                      "title": "Lubricate and restore guard",
+                      "instruction": "Use specified lubricant, contain drips, restore all guarding and verify clearance.",
+                      "estimatedMinutes": 8,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-06",
+                          "instruction": "Maintain equipment-specific verified isolation and restraint of residual movement.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC04-01",
+                          "instruction": "Verify standstill and applicable isolation before exposure.",
+                          "critical": true,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC03-01",
+                          "instruction": "Place suitable drip containment before lubricant handling.",
+                          "critical": false,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_04_001",
+                          "mitigationCode": "CTL-SLIP-HC04-01",
+                          "instruction": "Remove spilled lubricant and verify walking surfaces are clean.",
+                          "critical": false,
+                          "verificationRequired": true
+                        },
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-01",
+                          "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Guarding and cleanliness verified."
+                    },
+                    {
+                      "sequence": 8,
+                      "title": "Verify rectification",
+                      "instruction": "If authorized, conduct guarded functional check; compare condition against original defect.",
+                      "estimatedMinutes": 6,
+                      "mandatory": true,
+                      "unforgivable": true,
+                      "controls": [
+                        {
+                          "hazardCode": "SAF_01_01_004",
+                          "mitigationCode": "CTL-ROT-HC03-01",
+                          "instruction": "Confirm intact secured guarding before authorized movement or observation.",
+                          "critical": true,
+                          "verificationRequired": true
+                        }
+                      ],
+                      "expectedResult": "Rectification verified or safe hold recorded."
+                    },
+                    {
+                      "sequence": 9,
+                      "title": "Close feedback",
+                      "instruction": "Record as-left measurements, replaced component, actual duration and effectiveness review requirement.",
+                      "estimatedMinutes": 3,
+                      "mandatory": true,
+                      "unforgivable": false,
+                      "controls": [],
+                      "expectedResult": "Defect outcome documented."
+                    }
+                  ],
+                  "durationMinutes": 80,
+                  "durationBasis": "engineering_estimate_pending_field_validation",
+                  "measurements": [
+                    {
+                      "name": "Chain elongation",
+                      "unit": "%",
+                      "method": "Approved measurement over known chain pitches; compare against equipment-specific limit",
+                      "limitSource": "OEM_AND_SITE_APPROVED_SPECIFICATION",
+                      "limit": null
+                    },
+                    {
+                      "name": "Chain slack or deflection",
+                      "unit": "mm",
+                      "method": "Measure at approved position using specified method",
+                      "limitSource": "OEM_AND_SITE_APPROVED_SPECIFICATION",
+                      "limit": null
+                    }
+                  ],
+                  "expectedEndState": "Original wear defect eliminated or outstanding condition documented with safe hold.",
+                  "acceptanceCriteria": [
+                    "No unresolved critical defects",
+                    "All applicable approved equipment limits satisfied",
+                    "All required critical controls verified",
+                    "Guarding restored and authorized release or safe hold documented"
+                  ],
+                  "followUp": [
+                    {
+                      "trigger": "Defect persists or recurs",
+                      "action": "Propose root cause elimination",
+                      "targetSubcategory": "MT03.03"
+                    }
+                  ],
+                  "technicalReferences": [
+                    {
+                      "title": "Tsubaki roller chain inspection",
+                      "url": "https://en.tt-net.tsubakimoto.co.jp/tecs/engd/cdc/engd_cdc_tri_tkn.asp",
+                      "application": "Chain inspection and elongation measurement; verify installed chain applicability",
+                      "verificationStatus": "pending_technical_review"
+                    },
+                    {
+                      "title": "Tsubaki roller chain lubrication",
+                      "url": "https://en.tt-net.tsubakimoto.co.jp/tecs/engd/cdc/engd_cdc_tri_jyn.asp",
+                      "application": "Lubricant application to chain joints; verify installed chain applicability",
+                      "verificationStatus": "pending_technical_review"
+                    },
+                    {
+                      "title": "ISO 14118:2017",
+                      "application": "Prevention of unexpected start-up; review applicable site procedure",
+                      "verificationStatus": "pending_technical_review"
+                    }
+                  ],
+                  "governance": {
+                    "status": "draft_review",
+                    "technicalValidation": "pending",
+                    "safetyValidation": "pending",
+                    "durationValidation": "pending",
+                    "plannerDurationEditable": false,
+                    "siteApprovalRequired": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "MT03.02",
+          "name": "Permanent Rectification",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "full",
+            "resourcePlanning": "full",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "required",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT03.03",
+          "name": "Root Cause Elimination",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "full",
+            "resourcePlanning": "full",
+            "scheduling": "planned",
+            "rca": "required",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "required",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT03.04",
+          "name": "Reliability Improvement",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "full",
+            "resourcePlanning": "full",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "required",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT03.05",
+          "name": "Safety Rectification",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "full",
+            "resourcePlanning": "full",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "required",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT03.06",
+          "name": "Quality Rectification",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "full",
+            "resourcePlanning": "full",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "required",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT03.07",
+          "name": "Performance Restoration",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "full",
+            "resourcePlanning": "full",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "required",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        },
+        {
+          "code": "MT03.08",
+          "name": "Corrective Overhaul",
+          "workflowDefaults": {
+            "workRequest": true,
+            "assessment": "full",
+            "resourcePlanning": "full",
+            "scheduling": "planned",
+            "rca": "conditional",
+            "approval": "organization_policy",
+            "technicalClosure": "required",
+            "effectivenessVerification": "required",
+            "mandatorySafetyControls": "non_bypassable"
+          },
+          "activities": []
+        }
+      ]
+    }
+  ]
+}

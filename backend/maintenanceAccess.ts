@@ -54,11 +54,12 @@ export async function maintenancePermission(ctx: OrgContext, permission: string,
 }
 export const maintenancePath = (d: { path?: unknown }) => texts(d.path);
 
-import {maintenanceAssessmentApprovalRequired} from './maintenanceGovernancePolicy';
 import {stageApprovalPending} from './maintenanceStageApproval';
+import {maintenanceAssessmentApprovalRequired} from './maintenanceGovernancePolicy';
 /** One edit-authority check for the work order screen, draft and final submission. No saved assessment is required. */
 export async function requireWorkOrderAssessor(ctx:OrgContext,wo:Doc){
  const d=wo.data,path=maintenancePath(d);
+ if(d.source==='preventive_maintenance')throw new HttpError(409,'PM bypasses technical assessment. Use catalogue planning and task safety controls.');
  if(str(d.status)!=='planning'||d.executionMode==='request_closure')throw new HttpError(409,'This work order is not in the assessment/planning stage.');
  if(object(d.earlyClosureRequest).at)throw new HttpError(409,'Early closure is already in progress.');
  if(str(d.assessmentTasksAt)&&object(d.assessmentReview).status!=='changes_requested')throw new HttpError(409,'Submitted assessment is read-only. It cannot be edited.');
@@ -67,5 +68,6 @@ export async function requireWorkOrderAssessor(ctx:OrgContext,wo:Doc){
  if(Object.keys(object(d.taskPlanning)).length)throw new HttpError(409,'Task planning has already been recorded. Open controlled reassessment before editing.');
  await maintenancePermission(ctx,'MNT.assessment.edit',path);
  if(groupAt(ctx.workGroupPolicy,path))await requireMaintenanceRole(ctx,'MNT.WR.ASSESS',path);
- if(maintenanceAssessmentApprovalRequired(d)&&workGroupGateAllowed(ctx.workGroupPolicy,'MNT.ASSESS.REVIEW',path)===true&&!(ctx.role==='org_super_admin'&&bypass(ctx,'mnt.assessment.assessor_reviewer_separation')))throw new HttpError(403,'The independent assessment reviewer cannot also assess this work order.');
+ if(!str(d.wrCode)&&maintenanceAssessmentApprovalRequired(d)&&workGroupGateAllowed(ctx.workGroupPolicy,'MNT.ASSESS.REVIEW',path)===true&&!(ctx.role==='org_super_admin'&&bypass(ctx,'mnt.assessment.assessor_reviewer_separation')))throw new HttpError(403,'The independent assessment reviewer cannot also assess this work order.');
+
 }

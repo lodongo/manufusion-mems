@@ -11,7 +11,7 @@ import { MAINTENANCE_GATES,RETIRED_MAINTENANCE_KEYS } from './maintenanceWorkflo
 import {WORK_GROUP_TITLES,externalGates,externalPermissions,DEFAULT_WORK_GROUP_TASKS,activeWorkGroupPath,type ActiveWorkGroups,type ActiveGroup} from './maintenanceWorkGroupPolicy';
 export {WORK_GROUP_TITLES} from './maintenanceWorkGroupPolicy';
 type Title = typeof WORK_GROUP_TITLES[number];
-type Member = { positionCode:string; uid:string };
+type Member = { positionCode:string; uid:string; shiftBased?:boolean };
 type Task = { code:string; label:string; permission:string|null; mode:string; owner:string; separation:string; external:boolean; requires:readonly string[] };
 /** The shipped registries, not a second hand-maintained list. Gates with the same permission remain distinct. */
 export const WORK_GROUP_TASKS: Task[] = [
@@ -36,7 +36,7 @@ const masterPath=(orgId:string)=>'organizations/'+orgId+'/maintenance_work_group
 const memberIds=(value:unknown):string[]=>isObj(value)?[...new Set(Object.values(value).flatMap(ms=>objects(ms).map(m=>str(m.uid)).filter(Boolean)))]:[];
 export const mapOfStrings=(value:unknown):Record<string,string[]>=>isObj(value)?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,strings(v)])):{};
 export function memberMap(value:unknown):Record<string,Member[]>{
- return Object.fromEntries(WORK_GROUP_TITLES.map(t=>[t,objects(isObj(value)?value[t]:null).map(m=>({uid:str(m.uid),positionCode:str(m.positionCode)})).filter(m=>m.uid&&m.positionCode)]));
+ return Object.fromEntries(WORK_GROUP_TITLES.map(t=>[t,objects(isObj(value)?value[t]:null).map(m=>({uid:str(m.uid),positionCode:str(m.positionCode),...(typeof m.shiftBased==='boolean'?{shiftBased:m.shiftBased}:{})})).filter(m=>m.uid&&m.positionCode)]));
 }
 export function workGroupConflicts(groups:readonly Doc[], groupId:string, costCenterIds:readonly string[], members:unknown):string[]{
  const ids=new Set(memberIds(members));const issues:string[]=[];
@@ -326,7 +326,8 @@ export const maintenanceWorkGroupRoutes={
     const uid=str(m.uid),positionCode=str(m.positionCode),u=d.users.get(uid);
     if(!(alignment[t]||[]).includes(positionCode)||!d.positions.has(positionCode))throw new HttpError(400,'The organizational role must be aligned to '+t+' in Master setup.');
     if(!u||!eligiblePaths.some(p=>workGroupHolder(u,positionCode,p,today)))throw new HttpError(400,'A named employee must currently hold the selected organization role within the group scope.');
-    const key=positionCode+'|'+uid;if(!seen.has(key)){seen.add(key);members[t].push({uid,positionCode});}
+    if(m.shiftBased!==undefined&&typeof m.shiftBased!=='boolean')throw new HttpError(400,'Shift-based must be a boolean.');
+    const key=positionCode+'|'+uid;if(!seen.has(key)){seen.add(key);const previous=memberMap(prior.data.members)[t].find(x=>x.uid===uid&&x.positionCode===positionCode);const shiftBased=typeof m.shiftBased==='boolean'?m.shiftBased:previous?.shiftBased;members[t].push({uid,positionCode,...(typeof shiftBased==='boolean'?{shiftBased}:{})});}
    }
   }
   const conflicts=workGroupConflicts(d.groups,id,costCenterIds,members);

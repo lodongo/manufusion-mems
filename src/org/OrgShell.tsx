@@ -23,6 +23,7 @@ const ProcurementCatalog = lazy(() => import('./ProcurementCatalog'));
 const WorkRequests = lazy(() => import('./WorkRequests'));
 const WorkOrders = lazy(() => import('./WorkOrders'));
 const MntHome = lazy(() => import('./MntHome'));
+const MntPreventiveMaintenance = lazy(() => import('./MntPreventiveMaintenance'));
 const MntDashboard = lazy(() => import('./MntDashboard'));
 const MntWorkforce = lazy(() => import('./MntWorkforce'));
 const MntWorkGroups = lazy(() => import('./MntWorkGroups'));
@@ -92,20 +93,6 @@ const MENU: Array<{ title: string; items: MenuItem[] }> = [
     {
         title: 'Safety (SAF)',
         items: [{key:'saf_risk_assessments',label:'Risk Assessments',Icon:ShieldCheck,perm:'SAF.view',module:'SAF'},{ key: 'saf_configuration', label: 'Risk matrix configuration', Icon: ShieldCheck, perm: 'SAF.', module: 'SAF' }, {key:'saf_loto',label:'LOTO',Icon:ShieldCheck,perm:'SAF.',module:'SAF'}],
-    },
-    {
-        title: 'Maintenance (MNT)',
-        items: [
-            { key: 'mnt_dashboard', label: 'Dashboard', Icon: LayoutDashboard, perm: 'MNT.view', module: 'MNT' },
-            { key: 'mnt_workforce', label: 'Artisan capacity & time', Icon: ClipboardList, perm: 'MNT.view', module: 'MNT' },
-            { key: 'mnt', label: 'Maintenance workspace', Icon: Wrench, perm: 'MNT.', module: 'MNT' },
-            { key: 'work_requests', label: 'Work requests', Icon: Wrench, perm: 'MNT.', module: 'MNT' },
-            { key: 'work_orders', label: 'Work orders', Icon: ClipboardList, perm: 'MNT.', module: 'MNT' },
-            { key: 'maintenance_windows', label: 'Maintenance windows', Icon: ClipboardList, perm: 'MNT.', module: 'MNT' },
-            { key: 'mnt_work_groups', label: 'Work Groups', Icon: Briefcase, perm: 'ADM.workflows', module: 'MNT' },
-            { key: 'mnt_setup', label: 'Setup', Icon: Settings, perm: 'ADM.workflows', module: 'MNT' },
-            { key: 'mnt_budgets', label: 'Budgets & cost approvals', Icon: ClipboardList, perm: 'MNT.', module: 'MNT' },
-        ],
     },
     {
         title: 'Manufacturing (MFG)',
@@ -200,6 +187,7 @@ const TITLES: Record<string, string> = {
     service_catalog: 'Service catalog',
     gl_accounts: 'GL account master',
     mnt_dashboard: 'Maintenance Dashboard',
+    mnt_preventive_maintenance: 'Preventive Maintenance Schedules',
     mfg_foundation: 'Manufacturing Masters',
     pln_foundation: 'Production Planning & MRP',
     mnt_workforce: 'Artisan capacity & time',
@@ -217,6 +205,7 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
     const { data, error, loading } = useLoad(() => callBackend<OrgContextData>('/api/org/context'));
     const setup = useLoad(() => callBackend<SetupProgress>('/api/org/setup/progress'), [session.organization?.id]);
     const [open, setOpen] = useState(false);
+    useEffect(()=>{if(/^organization_admin\/(mnt|mnt_dashboard|mnt_workforce|mnt_setup|mnt_work_groups|mnt_workflows|mnt_budgets|mnt_preventive_maintenance|mnt_task_validation|maintenance_windows|work_requests|work_assessments|work_orders)(\/|$)/.test(route))navigate(route);},[route]);
     const parts = route.split('/');
     const section = parts[0] === 'organization_admin' ? (parts[1] ?? '') : '';
     const id = parts[2];
@@ -317,8 +306,11 @@ export default function OrgShell({ session, route, onSignOut, onSessionChange }:
         case 'mnt_work_groups':
             content = <MntWorkGroups />;
             break;
+        case 'mnt_preventive_maintenance':
+            content = <MntPreventiveMaintenance />;
+            break;
         case 'maintenance_windows':
-            content = <MntWindows />;
+            content = <MntWindows key={id||'list'} initialWindowId={id}/>;
             break;
         case 'mnt_budgets':
             content = <MntBudgets />;

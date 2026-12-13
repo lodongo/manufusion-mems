@@ -1,6 +1,7 @@
 /** Operational state derived from facts; coarse transaction flags remain internal authorization gates. */
+import {terminalTask,skippedPmTask} from './maintenancePmTaskOutcome';
 import {str,type Obj} from './core';
-import {object,rows,texts,isRequestClosureOrder} from './maintenanceDomain';
+import {object,rows,texts,isRequestClosureOrder,isExecutedBreakIn} from './maintenanceDomain';
 import {reviewAssessmentPrerequisites} from './maintenanceAssessmentReview';
 import {stageApprovalPending} from './maintenanceStageApproval';
 export const WO_STATES=[
@@ -23,15 +24,15 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
  const make=(code:StateCode,reason='')=>({code,label:WO_STATES.find(x=>x[0]===code)![1],reason});
  const status=str(d.status),tasks=rows(d.assessmentTasks),exec=object(d.taskExecution),plan=object(d.taskPlanning);
  if(status==='closed')return make('WO900',d.closureMode==='early'?'Closed early; unfinished work was not certified complete':'');if(status==='cancelled')return make('WO990');
- const retrospective=isRequestClosureOrder(d);
+ const retrospective=isRequestClosureOrder(d),executedBreakIn=isExecutedBreakIn(d);
  if(object(d.procurementClosureRequest).at&&!object(d.procurementClosureRequest).resolvedAt)return make('WO220','Awaiting procurement confirmation of all linked PO cancellations');
  if(object(d.technicalClosurePending).at){if(f.openIncident)return make('WO190');if(f.closureResource)return make(f.closureResource.code,f.closureResource.reason);return make('WO210');}
  if(!retrospective&&object(d.earlyClosureRequest).at){
    if(d.closureFeedbackRequired===true&&!object(d.closureFeedback).at)return make('WO175','Record reason and actual closure dates');
-   const started=tasks.filter(t=>{const e=object(exec[str(t.id)]);return !!e.startedAt||['in_progress','blocked','awaiting_feedback','completed'].includes(str(e.status));});
+   const started=tasks.filter(t=>{const e=object(exec[str(t.id)]);return !!e.startedAt||['in_progress','blocked','awaiting_feedback','completed','partial'].includes(str(e.status));});
    if(started.some(t=>object(exec[str(t.id)]).status==='in_progress'))return make('WO160','Complete actual work before early closure');
    if(started.some(t=>object(exec[str(t.id)]).status==='blocked'))return make('WO165','Resolve or record the stopped task');
-   if(started.some(t=>object(exec[str(t.id)]).status!=='completed'))return make('WO170','Record actual feedback for work performed');
+   if(started.some(t=>!terminalTask(d.source,object(exec[str(t.id)]).status)))return make('WO170','Record actual feedback for work performed');
    if(started.some(t=>object(exec[str(t.id)]).reconciled!==true))return make('WO180','Reconcile actual spares before early closure');
    if(f.openIncident)return make('WO190');
    if(object(d.closureFeedback).rcaRequired===true&&!object(d.closureRca).at)return make('WO205','Published linked RCA required');
@@ -39,7 +40,7 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
  }
  if(!retrospective&&['planning','plan_ready','released','scheduled'].includes(status)){
   if(stageApprovalPending(d,'before_assessment'))return make('WO015');
-  if(!f.approved){if(!tasks.length||reviewAssessmentPrerequisites(d,'__workflow__')||object(d.assessmentReview).status==='changes_requested')return make('WO010','Complete or correct assessment');return make('WO020','Independent approval of current assessment');}
+  if(!f.approved){if(d.source==='preventive_maintenance')return make('WO060','Repair or initialize catalogue-derived PM planning scope; no work assessment is required');if(!tasks.length||reviewAssessmentPrerequisites(d,'__workflow__')||object(d.assessmentReview).status==='changes_requested')return make('WO010','Complete or correct assessment');return make('WO020','Independent approval of current assessment');}
   const items=f.items||[],openSpare=items.find(i=>i.spareId&&i.status!=='reserved'),openService=items.find(i=>i.kind==='service'&&i.status!=='secured');
   if(openSpare)return make('WO030',str(openSpare.description)||str(openSpare.status));
   if(openService)return make('WO040',str(openService.description)||str(openService.status));
@@ -58,8 +59,9 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
   if(stageApprovalPending(d,'before_execution'))return make('WO145');
   return make('WO150');
  }
- const pending=tasks.filter(t=>object(exec[str(t.id)]).status!=='completed');
+ const pending=tasks.filter(t=>!terminalTask(d.source,object(exec[str(t.id)]).status));
  if(retrospective&&pending.length)return make('WO200','Work feedback recorded on the original request; safety sign-off required');
+ if(executedBreakIn&&pending.length)return make('WO186','Stores to issue the spares used on the break-in job; the executor then confirms actual usage');
  if(pending.length){
   if(pending.some(t=>object(exec[str(t.id)]).status==='in_progress'))return make('WO160');
   if(pending.some(t=>object(exec[str(t.id)]).status==='blocked'))return make('WO165','Resolve recorded task block');
@@ -72,9 +74,10 @@ export function stateOf(d:Obj,f:FactSet):{code:StateCode;label:string;reason:str
  if(tasks.some(t=>object(exec[str(t.id)]).reconciled!==true))return make('WO180');
  if(f.openIncident)return make('WO190');
  if(f.closureResource)return make(f.closureResource.code,f.closureResource.reason);
- if(tasks.some(t=>rows(t.services).some(s=>!rows(object(object(exec[str(t.id)]).feedback).services).some(v=>v.id===s.id&&v.accepted===true)||!str(object(object(object(d.serviceReports)[str(t.id)])[str(s.id)]).path))))return make('WO185','Complete service feedback and attach reports');
+ if(tasks.some(t=>!skippedPmTask(d.source,object(exec[str(t.id)]).status)&&rows(t.services).some(s=>!rows(object(object(exec[str(t.id)]).feedback).services).some(v=>v.id===s.id&&v.accepted===true)||!str(object(object(object(d.serviceReports)[str(t.id)])[str(s.id)]).path))))return make('WO185','Complete service feedback and attach reports');
  if(!object(d.closureFeedback).at&&!retrospective)return make('WO175');
  if(object(d.closureFeedback).rcaRequired===true&&!object(d.closureRca).at)return make('WO205','Published linked RCA required');
+ if(executedBreakIn&&Number(object(d.costApproval).amount)>0&&object(d.costApproval).status!=='approved')return make(object(d.costApproval).status==='pending'?'WO110':'WO100',object(d.costApproval).status==='pending'?'Actual break-in cost awaiting Chart of Authority approval':'Submit the actual break-in cost for Chart of Authority approval');
  if(!object(d.safetySignoff).at)return make('WO200');
  return make('WO200','Finalize closure from recorded safety sign-off');
 }

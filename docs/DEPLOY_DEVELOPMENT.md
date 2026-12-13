@@ -43,7 +43,14 @@ Do not set `MEMS_ALLOW_LIVE_DATA`. Do not place any service-account private keys
 
 ## Deployment
 
-Open **GitHub → Actions → Deploy MEMS to isolated development Cloud Run → Run workflow** and choose branch `develop`. This is manual only. The pipeline validates every project reference, authenticates with short-lived GitHub OIDC credentials, builds the container, pushes to Artifact Registry and deploys a **restricted, non-public** `mems-dev` service. It sets `MEMS_PUBLIC_URL` to the actual Cloud Run URL after the first deployment.
+A develop push deploys automatically once validation is green; **GitHub → Actions → Deploy MEMS to isolated development Cloud Run → Run workflow** on `develop` remains available manually. The pipeline validates every project reference, authenticates with short-lived GitHub OIDC credentials, builds the container, smoke-tests the final image, pushes to Artifact Registry and deploys a **restricted, non-public** `mems-dev` service as a single revision (the stable service URL is set as `MEMS_PUBLIC_URL` in the same deploy; only the very first deployment needs a follow-up update).
+
+### Fast validation and release path (2026-12-08)
+1. `check.yml` runs in parallel: `typecheck` (web and backend together, incremental type information cached from develop, route audits), `build`, and `tests` in three shards covering every `backend/*.test.ts`, `tests/independent` and `automation/test` suite (including the former maintenance, PLN and governance workflows).
+2. `code-check` is the single result: it fails unless all of the above passed. On a pull request it records the validated git tree on the PR head (`mems/validated-tree`).
+3. After a squash merge, the develop push compares its tree with that record; an identical, already validated tree is not validated a second time. Anything else gets full validation.
+4. `deploy-on-green` dispatches the deployment only for the current develop head; the deployment re-verifies the exact-revision `code-check`, refuses superseded commits, and confirms `/health` reports the deployed commit.
+5. The Android APK workflow is manual only.
 
 The initial service deliberately uses `--no-allow-unauthenticated`. An authorized tester needs Google Cloud Run Invoker access and a suitable authenticated access method (for example `gcloud run services proxy`) to inspect the UI. Granting public access is a **separate**, security-reviewed decision. Add the Cloud Run hostname to Firebase Authentication's authorized domains before login testing.
 

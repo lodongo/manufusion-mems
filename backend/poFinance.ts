@@ -5,7 +5,8 @@ import { nextOrgCounter } from './positions';
 import { record } from './org';
 import { can, requireProcurement } from './procurementSetup';
 import { catalogSummary } from './procurement';
-import { acceptService } from './finOps';
+import { acceptService, servicePostingPreview } from './finOps';
+import { verificationProblems } from '../src/shared/postingVerification';
 import {periodAt,yearsOf} from './finCore';
 import {prepareServiceAcceptanceBudget} from './corporateServiceBudget';
 import { getAuthority } from './procurementPolicy';
@@ -227,6 +228,16 @@ export const poFinanceRoutes = {
 
     // ===== Services: accepted by the cost center owner, which reconciles and posts the journal =====
 
+    // Where accepting a service receipt posts (cost center, GL account, work order split), shown before acceptance.
+    'POST /api/org/procurement/orders/service/posting-preview': [
+        orgRoute('org.procurement.orders.service.posting_preview', 'PRC.service.accept', async (ctx) => {
+            requireProcurement(ctx);
+            const doc = await loadPo(ctx, str(ctx.body.id));
+            const r = objs(doc.data.receipts).find((x) => str(x.id) === str(ctx.body.receiptId));
+            if (!r) throw new HttpError(404, 'Service receipt not found.');
+            return { lines: await servicePostingPreview(ctx.orgId, doc.data, r), budgetControlled: doc.data.budgetControlled === true };
+        }),
+    ],
     'POST /api/org/procurement/orders/service/accept': [
         orgRoute('org.procurement.orders.service.accept', 'PRC.service.accept', async (ctx) => {
             requireProcurement(ctx);
@@ -252,6 +263,10 @@ export const poFinanceRoutes = {
                 if (str(r.renderedBy) === ctx.uid && !bypass(ctx, 'prc.service.acceptor_independence')) throw new HttpError(403, 'You recorded this service, so the cost center owner must be someone else.');
                 if ((ownerOf(d) === ctx.uid || str(d.createdBy) === ctx.uid) && !bypass(ctx, 'prc.service.acceptor_independence')) throw new HttpError(403, 'You prepared this order, so someone else must accept the service.');
                 if (!objs(r.files).length || (['timesheet', 'report', 'invoice'] as const).some((k) => !objs(r.files).some((f) => str(f.kind) === k)) || r.signedStamped !== true) throw new HttpError(409, 'The signed timesheet, report and invoice are not all attached.');
+                // Mandatory: the cost center owner verifies the cost center and GL account of every accepted line as it stands now.
+                if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every line before accepting.');
+                const verifyGaps = verificationProblems(rlines.map((x) => ({ key: String(Number(x.no)), costCenterId: ccOf(pl(Number(x.no)) ?? {}), glCode: str(pl(Number(x.no))?.glCode) })), ctx.body.posting);
+                if (verifyGaps.length) throw new HttpError(409, verifyGaps.join(' '));
                 const tol = authority.controls.matchTolerancePct;
                 const amount = Number(r.amount) || 0;
                 const invoice = Number(r.invoiceAmount) || 0;
@@ -279,7 +294,7 @@ export const poFinanceRoutes = {
                 return {
                     patch: {
                         lines,
-                        receipts: receipts.map((x) => (str(x.id) === rid ? { ...x, recNo, status: 'accepted', decidedBy: ctx.uid, decidedByName: nameOfUser(ctx.me), decidedAt: at, decisionNote: note, journalId, financeNote: posted.note } : x)),
+                        receipts: receipts.map((x) => (str(x.id) === rid ? { ...x, recNo, status: 'accepted', decidedBy: ctx.uid, decidedByName: nameOfUser(ctx.me), decidedAt: at, decisionNote: note, journalId, financeNote: posted.note, postingVerification: { at, by: ctx.uid, lines: rlines.map((y) => ({ no: Number(y.no), costCenterId: ccOf(pl(Number(y.no)) ?? {}), glCode: str(pl(Number(y.no))?.glCode) })) } } : x)),
                         deliveries: [...objs(d.deliveries), delivery],
                         deliverySeq: seqD,
                         status: full ? 'full' : 'partial',

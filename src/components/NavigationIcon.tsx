@@ -13,7 +13,7 @@ const modules: Record<string, Entry> = {
 function WarehouseIcon(): LucideIcon { return Boxes; }
 const routes: Record<string, Entry> = {
  mnt_dashboard:[ChartNoAxesColumn,'brand'], mnt_workforce:[Clock3,'amber'], mnt:[Wrench,'brand'], mnt_setup:[Settings,'blue'],
- work_requests:[ClipboardCheck,'green'], work_orders:[ClipboardList,'blue'], maintenance_windows:[CalendarDays,'violet'],
+ work_requests:[ClipboardCheck,'green'], work_orders:[ClipboardList,'blue'], mnt_preventive_maintenance:[CalendarDays,'teal'], maintenance_windows:[CalendarDays,'violet'],
  mnt_budgets:[Coins,'amber'], mnt_work_groups:[Users,'teal'], mnt_workflows:[Workflow,'violet'], mnt_task_validation:[FileCheck,'green'],
  pln_foundation:[SlidersHorizontal,'blue'], pln_masters:[Database,'teal'], pln_capacity:[Activity,'amber'], pln_planning:[CalendarDays,'brand'], pln_guide:[BookOpen,'violet'],
  mfg_foundation:[Factory,'teal'], fin_gl:[BookOpen,'green'], gl_accounts:[BookOpen,'green'], fin_cc:[Network,'blue'],

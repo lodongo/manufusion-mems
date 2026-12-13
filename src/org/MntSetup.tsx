@@ -7,6 +7,7 @@ import { Alert, Field, TextArea } from '../components/ui';
 import {callBackend} from '../lib/backend';
 import {workspaceNavigate} from '../lib/route';
 import type {MntSetup as AdoptedSetup} from './mntShared';
+import { SafetyBypassSetup } from './MntSafetyBypass';
 type Key='workRequest'|'workOrder'|'technicalClosure';
 type Field='maintenanceType'|'priority'|'criticality'|'estimatedCost'|'riskScore'|'requiresSpares'|'requiresExternalService'|'requiresExternalSpecialist';
 type Condition={field:Field;op:'eq'|'gte'|'lte';value:string|number|boolean};
@@ -18,13 +19,18 @@ type Policy=Record<Key,Rule>&{workOrderStage:string};
 type Data={employees?:{uid:string;name:string}[];policy:Policy;version:number;updatedAt:string;transactionCodes:Record<Key,string>;activationReady:boolean;activationBlockers:string[];active:{version:number;activatedAt:string;policy:Policy}|null};
 const fieldLabels:Record<Field,string>={maintenanceType:'Maintenance type code',priority:'Priority code',criticality:'Equipment criticality code',estimatedCost:'Estimated cost (LE functional currency)',riskScore:'Maximum initial risk score',requiresSpares:'Requires spares',requiresExternalService:'Requires external service',requiresExternalSpecialist:'Requires external specialist'};
 const stages=[['before_assessment','Before assessment'],['after_assessment','After assessment'],['after_readiness','After resource readiness'],['before_execution','Before execution']];
-const approvals:Array<{key:Key;label:string;description:string}>=[{key:'workRequest',label:'Work request approval',description:'Approval before confirmation and conversion to a work order.'},{key:'workOrder',label:'Work order approval',description:'Formal authorization at the selected workflow stage.'},{key:'technicalClosure',label:'Technical closure approval',description:'Technical Lead by default, with alternative roles through Workflow & Roles.'}];
+const approvals:Array<{key:Key;label:string;description:string}>=[{key:'workOrder',label:'Work order approval',description:'Formal authorization at the selected workflow stage.'},{key:'technicalClosure',label:'Technical closure approval',description:'Technical Lead by default, with alternative roles through Workflow & Roles.'}];
 
 const numeric=(field:Field)=>field==='estimatedCost'||field==='riskScore';
 const resource=(field:Field)=>field.startsWith('requires');
 const newStep=():Step=>({stream:'main',level:1,quorum:{mode:'any'},approverUids:[]});
 const dateValue=(v:string)=>v?new Date(v).toISOString().slice(0,16):'';
-export default function MntSetup(){
+export default function MntSetup({section}:{section?:string}){
+ if(section==='approvals')return <MaintenanceApprovalSetup/>;
+ if(section==='safety_bypass')return <div className='space-y-3'><PageTitle title='Maintenance · Test-mode safety bypass' subtitle='Organization super admin · MEMS test mode only'/><SafetyBypassSetup/></div>;
+ return <div className='space-y-3'><PageTitle title='Maintenance · Setup' subtitle='Authorized configuration only'/>{[{id:'work_groups',label:'Work Groups',detail:'Roles, named employees, PM eligibility and duty rota'},{id:'workflows',label:'Workflows and approval roles',detail:'Maintenance workflow configuration'},{id:'approvals',label:'Maintenance approvals and catalogues',detail:'Governance, tasks, tools and closure rules'},{id:'pm',label:'Preventive maintenance setup',detail:'Cycle, calling and consolidation rules'},{id:'governance',label:'PM governance and approvals',detail:'PM authorization configuration'},{id:'safety_bypass',label:'Test-mode safety bypass',detail:'Temporarily bypass assessment and planning safety gates (super admin, test mode only)'}].map(x=><button type='button' key={x.id} onClick={()=>workspaceNavigate('organization_home/mnt_setup/'+x.id)} className='w-full rounded-xl border border-line bg-panel p-4 text-left'><b>{x.label}</b><p className='text-xs text-soft'>{x.detail}</p></button>)}</div>;
+}
+function MaintenanceApprovalSetup(){
  const [data,setData]=useState<Data|null>(null),[policy,setPolicy]=useState<Policy|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[reason,setReason]=useState(''),[busy,setBusy]=useState(false),[activationText,setActivationText]=useState('');
  const [adopted,setAdopted]=useState<AdoptedSetup['lists']>(null);
  useEffect(()=>{callBackend<AdoptedSetup>('/api/org/mnt/setup',{}).then(d=>setAdopted(d.lists)).catch(()=>setAdopted(null));},[]);
@@ -36,13 +42,13 @@ export default function MntSetup(){
  const dirty=!!data&&!!policy&&JSON.stringify(data.policy)!==JSON.stringify(policy);
  const activate=async()=>{if(!data||dirty||!data.activationReady)return;setBusy(true);setError('');setNotice('');try{const d=await callBackend<Data>('/api/org/mnt/setup/governance/activate',{expectedVersion:data.version,expectedActiveVersion:data.active?.version||0,confirm:activationText,reason});setData(d);setPolicy(d.policy);setReason('');setActivationText('');setNotice('Active version '+d.active?.version+' will apply only to newly created transactions.');}catch(e){setError(e instanceof Error?e.message:'Activation failed');}finally{setBusy(false);}};
  const save=async()=>{if(!policy||!data)return;setBusy(true);setError('');setNotice('');try{const d=await callBackend<Data>('/api/org/mnt/setup/governance/save',{policy,reason,expectedVersion:data.version});setData(d);setPolicy(d.policy);setReason('');setNotice('Draft revision '+d.version+' saved. No runtime workflow changes have been applied.');}catch(e){setError(e instanceof Error?e.message:'Save failed');}finally{setBusy(false);}};
- return <div className="space-y-4"><PageTitle title="Maintenance Management · Setup" subtitle="Organization-wide governance" action={<Button variant='secondary' onClick={()=>workspaceNavigate('organization_admin/mnt_dashboard')}>Dashboard & KPI targets</Button>}/>
+ return <div className="space-y-4"><PageTitle title="Maintenance Management · Setup" subtitle="Organization-wide governance" action={<Button variant='secondary' onClick={()=>workspaceNavigate('organization_home/mnt_setup')}>Back to Setup</Button>}/>
  <MntTaskCatalogueAdoption/>
  <MntToolAdoption/>
  <ClosurePolicy/>
  {error&&<Alert tone="error">{error}</Alert>}{notice&&<Alert tone="info">{notice}</Alert>}
  {!policy||!data?(busy?<Spinner/>:<Button onClick={()=>void load()}>Reload</Button>):<>
- <Alert tone="info">Existing work requests and work orders retain their original governance. Newly activated policies apply only to new transactions. If a condition cannot be evaluated from trusted facts at its approval stage, approval is required conservatively.</Alert>
+ <Alert tone="info">Work Requests use role and location permissions only; the previous independent Work Request approval is retired. Existing Work Order and closure governance is retained. Newly activated Work Order policies apply only to new transactions. Uncertain approval conditions are evaluated conservatively.</Alert>
  {!!data.activationBlockers?.length&&<Alert tone="warn">{data.activationBlockers.join(' ')}</Alert>}
  <Card className="space-y-2"><h2 className="font-semibold">Governance configuration</h2><p className="text-sm text-soft">Organization-wide · Draft version {data.version} · {data.active?'Active version '+data.active.version:'Default v0 · optional approvals off for new transactions'} · New transactions only.</p></Card>
  {approvals.map(a=><Card key={a.key} className="space-y-3"><label className="flex items-start justify-between gap-3"><span><span className="block font-semibold">{a.label}</span><span className="block text-sm text-soft">{a.description}</span></span><input className="mt-1 h-5 w-5" type="checkbox" checked={policy[a.key].enabled} onChange={e=>change(a.key,{enabled:e.target.checked})}/></label>

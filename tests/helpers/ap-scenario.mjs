@@ -32,7 +32,11 @@ const detail = await call('/api/org/inventory/receipts/po', 'STORE', { poId: 'PO
 assert.equal(detail.lines[0].kind, 'stock');
 assert.ok(!('netUnitPrice' in detail.lines[0]), 'stores see no prices');
 await assert.rejects(() => call('/api/org/inventory/receipts/receive', 'STORE', { poId: 'PO00000001', ref: 'DN1', date: '2026-11-05', lines: [{ no: 10, qty: 4 }] }), /delivery note/);
-const rec = await call('/api/org/inventory/receipts/receive', 'STORE', { poId: 'PO00000001', ref: 'DN1', date: '2026-11-05', lines: [{ no: 10, qty: 4 }], deliveryNote: { kind: 'delivery_note', ...pdf } });
+// Finance not live: the receiver still verifies the warehouse (no GL account is posted, so none is shown).
+const verified = (accounts) => ({ postingVerified: true, posting: accounts.map((a) => ({ key: a.key, costCenterId: a.costCenterId, glCode: a.glCode })) });
+const dl = detail.lines[0];
+assert.equal(dl.debitGlCode, '', 'nothing posts while finance is not live');
+const rec = await call('/api/org/inventory/receipts/receive', 'STORE', { poId: 'PO00000001', ref: 'DN1', date: '2026-11-05', lines: [{ no: 10, qty: 4 }], deliveryNote: { kind: 'delivery_note', ...pdf }, postingVerified: true, posting: [{ key: String(dl.no), costCenterId: dl.costCenterId, glCode: dl.debitGlCode }] });
 assert.match(rec.recNo, /^REC_\d{8}$/);
 let po = snapshot(r + '/procurement_orders/PO00000001').data;
 assert.equal(po.status, 'partial');
@@ -44,7 +48,7 @@ assert.ok(snapshot(r + '/goods_receipts/' + rec.recNo), 'receipt register writte
 await assert.rejects(() => call('/api/org/fin/ap/invoices/prepare', 'CLERK', { poId: 'PO00000001', scope: 'order' }), /delivered in full/);
 const prep = await call('/api/org/fin/ap/invoices/prepare', 'CLERK', { poId: 'PO00000001', scope: 'receipt', deliveryId: po.deliveries[0].id });
 assert.equal(prep.expected.total, 400);
-const inv = await call('/api/org/fin/ap/invoices/create', 'CLERK', { poId: 'PO00000001', scope: 'receipt', deliveryId: po.deliveries[0].id, number: 'SUP-77', date: '2026-11-06', amount: 464, taxAmount: 64, varianceReason: '', file: { kind: 'invoice', ...pdf } });
+const inv = await call('/api/org/fin/ap/invoices/create', 'CLERK', { ...verified(prep.postingAccounts), poId: 'PO00000001', scope: 'receipt', deliveryId: po.deliveries[0].id, number: 'SUP-77', date: '2026-11-06', amount: 464, taxAmount: 64, varianceReason: '', file: { kind: 'invoice', ...pdf } });
 assert.match(inv.id, /^INV_\d{8}$/);
 assert.equal(inv.status, 'on_hold', 'finance is not live, so nothing can go to payables');
 assert.ok(inv.checks.some((c) => c.code === 'match.finance' && c.result === 'fail'));
@@ -52,7 +56,7 @@ assert.ok(inv.checks.some((c) => c.code === 'match.price' && c.result === 'fail'
 po = snapshot(r + '/procurement_orders/PO00000001').data;
 assert.equal(po.deliveries[0].invoiceId, inv.id);
 // A duplicate supplier invoice number is refused.
-await assert.rejects(() => call('/api/org/fin/ap/invoices/create', 'CLERK', { poId: 'PO00000001', scope: 'receipt', deliveryId: po.deliveries[0].id, number: 'sup-77', date: '2026-11-06', amount: 400, taxAmount: 0, file: { kind: 'invoice', ...pdf } }), /already/);
+await assert.rejects(() => call('/api/org/fin/ap/invoices/create', 'CLERK', { ...verified(prep.postingAccounts), poId: 'PO00000001', scope: 'receipt', deliveryId: po.deliveries[0].id, number: 'sup-77', date: '2026-11-06', amount: 400, taxAmount: 0, file: { kind: 'invoice', ...pdf } }), /already/);
 // Receipt correction is blocked while the invoice is live.
 await assert.rejects(() => call('/api/org/fin/ap/adjust/request', 'SPEC', { poId: 'PO00000001', deliveryId: po.deliveries[0].id, kind: 'reverse', lines: [{ no: 10, qty: 1 }], reason: 'Two bearings were found damaged on unpacking' }, { testMode: true }), /Withdraw or reverse the invoice first/);
 await call('/api/org/fin/ap/invoices/withdraw', 'CLERK', { id: inv.id, reason: 'Supplier will reissue the invoice' });

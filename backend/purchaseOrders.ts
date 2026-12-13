@@ -15,6 +15,7 @@ import { chargesTotal, rescaleCharges, type Charge } from '../src/shared/procure
 import {preparePoApprovalBudget,preparePoCancellationBudget,parsePoGatePolicy,PO_GATE_PATH} from './corporatePoBudget';
 import { agreementLinker, loadLinkData } from './agreementPerformance';
 import { orderDateOf } from './vendorPerformanceModel';
+import { RESPONSIBILITY_VERSION, verificationProblems } from '../src/shared/postingVerification';
 
 // Purchase requisitions (PRQ + 9 digits) and purchase orders (PO + 9 digits).
 //   organizations/{org}/procurement_requisitions/{PRQ000000001}   one per recommended quotation
@@ -921,6 +922,17 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
     if (onlyLines && given.some((g) => !onlyLines.has(g.no))) throw new HttpError(403, 'A line is not received through a warehouse you work in.');
     if (given.some((g) => !Number.isFinite(g.qty) || g.qty > 1e9)) throw new HttpError(400, 'Enter valid quantities.');
     const aligned = await alignPosting(ctx, doc.data, given, body);
+    // Mandatory: the receiver verifies the cost center and the GL account each received line posts to, as they stand now
+    // (warehouse and inventory account for stock, asset clearing for assets, the line account otherwise).
+    if (body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account each line posts to before recording the receipt.');
+    const plan = await receiptPlan(ctx.orgId, doc.data);
+    const verified = aligned.lines.map((g) => {
+        const p = plan.find((x) => Number(x.no) === g.no) ?? {};
+        const fixed = p.warehouse === true || str(p.type) === 'asset';
+        return { key: String(g.no), costCenterId: g.costCenterId || str(p.costCenterId), glCode: fixed ? str(p.debitGlCode) : g.glCode || str(p.glCode) };
+    });
+    const verifyGaps = verificationProblems(verified, body.posting);
+    if (verifyGaps.length) throw new HttpError(409, verifyGaps.join(' '));
     const { docNoFor } = await import('./accountsPayable');
     const recNo = await docNoFor(ctx.orgId, 'REC');
     let register: Obj | null = null;
@@ -942,7 +954,7 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
         const posted = await receiveGoods(ctx, { po: d, poId: doc.id, deliveryId, date, ref, lines: aligned.lines });
         const [noteStored] = await storeFiles(ctx, doc.id, [noteFile], ref);
         const files = [{ id: str(noteStored.id), kind: 'delivery_note', name: str(noteStored.name) }];
-        const entry = { id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), lines: aligned.lines, realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
+        const entry = { postingVerification: { at, by: ctx.uid, lines: verified }, id: deliveryId, recNo, status: 'posted', kind: 'goods', via, at, date, ref, by: ctx.uid, byName: nameOfUser(ctx.me), note: cleanText(body.note).slice(0, 300), lines: aligned.lines, realigned: aligned.changes, postingReason: aligned.reason, files, invoiceId: '', journals: posted.journals, financeNote: posted.note, rates: posted.rates, posted: posted.posted };
         register = { recNo, poId: doc.id, poNumber: str(d.number) || doc.id, vendorId: str(d.vendorId), vendorName: str(d.vendorName), currency: str(d.currency), deliveryId, kind: 'goods', via, date, ref, status: 'posted', lines: posted.posted.map((x) => ({ ...x, itemName: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.itemName) || str(objs(d.lines).find((l) => Number(l.no) === x.no)?.requirement), unit: str(objs(d.lines).find((l) => Number(l.no) === x.no)?.unit) })), warehouseIds: Array.from(new Set(posted.posted.filter((x) => x.warehouse).map((x) => x.costCenterId))), legalEntityIds: Array.from(new Set(posted.posted.map((x) => x.leId))), journals: posted.journals, invoiceId: '', by: ctx.uid, byName: nameOfUser(ctx.me), at };
         return {
             patch: { lines, deliveries: [...objs(d.deliveries), entry], deliverySeq: seq, status: full ? 'full' : 'partial', ...(full ? { deliveredAt: at } : {}), ...(!str(d.firstDeliveryAt) ? { firstDeliveryAt: at } : {}) },
@@ -955,6 +967,9 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
     if (register) {
         const { writeReceipt } = await import('./accountsPayable');
         await writeReceipt(ctx, register);
+        // After posting: the saving on lines bought under a purchase agreement is logged on the agreement (Actual Benefits).
+        const { logBenefitsAfterPosting } = await import('./agreementBenefits');
+        await logBenefitsAfterPosting(ctx, doc.id);
     }
     return out;
 }
@@ -1337,8 +1352,13 @@ export const purchaseOrderRoutes = {
             return mutate(ctx, 'req', doc.id, 'confirm', async (d) => {
                 if (str(d.status) !== 'draft') throw new HttpError(409, 'This requisition is no longer waiting for confirmation.');
                 if (str(d.validUntil) && str(d.validUntil) < today()) throw new HttpError(409, `The quote expired on ${str(d.validUntil)}. Ask procurement to revise the requisition with a current price.`);
+                // Mandatory: the requester verifies the cost center and GL account of every line as it stands now.
+                if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every line before confirming.');
+                const rqLines = objs(d.lines).map((l, i) => ({ key: String(i + 1), costCenterId: str(l.costCenterId), glCode: str(l.glCode) }));
+                const verifyGaps = verificationProblems(rqLines, ctx.body.posting);
+                if (verifyGaps.length) throw new HttpError(409, verifyGaps.join(' '));
                 const at = nowIso();
-                return { patch: { status: 'confirmed', confirmedAt: at, confirmedBy: ctx.uid }, event: 'confirmed by the requester', note: Number(d.rqRev) > 1 ? `Revision ${Number(d.rqRev)}` : '', label: 'Requisition confirmed by the requester' };
+                return { patch: { status: 'confirmed', confirmedAt: at, confirmedBy: ctx.uid, postingVerification: { at, by: ctx.uid, lines: rqLines } }, event: 'confirmed by the requester', note: Number(d.rqRev) > 1 ? `Revision ${Number(d.rqRev)}` : '', label: 'Requisition confirmed by the requester' };
             });
         }),
     ],
@@ -1651,6 +1671,10 @@ export const purchaseOrderRoutes = {
             const mode = str(ctx.body.mode);
             if (!['new', 'consolidate'].includes(mode)) throw new HttpError(400, 'Choose a new order or an existing order.');
             if (str(rqDoc.data.status) !== 'confirmed') throw new HttpError(409, 'Only a requisition confirmed by its requester can be turned into an order.');
+            // Mandatory: the buyer verifies the cost center and GL account of every line the order takes over.
+            if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every line before creating the order.');
+            const verify = verificationProblems(objs(rqDoc.data.lines).map((l, i) => ({ key: String(i + 1), costCenterId: str(l.costCenterId), glCode: str(l.glCode) })), ctx.body.posting);
+            if (verify.length) throw new HttpError(409, verify.join(' '));
             if (str(rqDoc.data.validUntil) && str(rqDoc.data.validUntil) < today()) throw new HttpError(409, `The quote expired on ${str(rqDoc.data.validUntil)}. Suspend the requisition and revise it with a current price first.`);
             const vendor = await getDoc(`${vendorsPath(ctx.orgId)}/${str(rqDoc.data.vendorId)}`);
             if (!vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'The vendor is not an approved vendor.');
@@ -2089,6 +2113,10 @@ export const purchaseOrderRoutes = {
                 if (recheck.length) throw new HttpError(409, `Something changed since validation: ${recheck.map((c) => c.label).join(', ')}. Validate the order again.`);
                 const warns = Number(val.warns) || 0;
                 if (warns > 0 && (ctx.body.acknowledge !== true || reason.length < 20)) throw new HttpError(400, `${warns} warning(s) need your written reason (at least 20 characters) before you confirm.`);
+                // Mandatory: every line's cost center and GL account verified, as they stand now, before approval starts.
+                if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every line before confirming the order.');
+                const verify = verificationProblems(objs(d.lines).map((l) => ({ key: String(Number(l.no)), costCenterId: str(l.costCenterId), glCode: str(l.glCode) })), ctx.body.posting);
+                if (verify.length) throw new HttpError(409, verify.join(' '));
                 // The approval route is worked out again now, on the value and the people of today.
                 const authority = await getAuthority(ctx.orgId);
                 const users = await orgUsers(ctx.orgId);
@@ -2104,6 +2132,7 @@ export const purchaseOrderRoutes = {
                         confirmedBy: ctx.uid,
                         confirmedByName: nameOfUser(ctx.me),
                         validation: { ...val, ackReason: reason },
+                        postingVerification: { at, by: ctx.uid, byName: nameOfUser(ctx.me), lines: objs(d.lines).map((l) => ({ no: Number(l.no), costCenterId: str(l.costCenterId), costCenterCode: str(l.costCenterCode), glCode: str(l.glCode) })) },
                         approval: { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, startedAt: at },
                     },
                     event: 'submitted for approval',
@@ -2118,6 +2147,8 @@ export const purchaseOrderRoutes = {
         orgRoute('org.procurement.orders.approve', 'PRC.po.approve', async (ctx) => {
             const doc = await loadPo(ctx, str(ctx.body.id));
             if (ctx.body.acknowledge !== true) throw new HttpError(400, 'Confirm that you have reviewed the order, its validation results and the amount.');
+            // The approver accepts the notice of personal responsibility (versioned and recorded with the approval).
+            if (ctx.body.responsibilityAcknowledged !== true || Number(ctx.body.responsibilityVersion) !== RESPONSIBILITY_VERSION) throw new HttpError(400, 'Read the notice of responsibility and accept it before approving.');
             const note = oneLine(ctx.body.note, 300);
             let prevId = '';
             const result = await mutate(ctx, 'po', doc.id, 'approve', async (d) => {
@@ -2126,7 +2157,7 @@ export const purchaseOrderRoutes = {
                 if (chk.testMode) bypass(ctx, 'prc.po.approver_authority');
                 const cur = currentStep(d)!;
                 const at = nowIso();
-                const list = steps(d).map((s) => (s.level === cur.level ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at, note } : s));
+                const list = steps(d).map((s) => (s.level === cur.level ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at, note, responsibility: { version: RESPONSIBILITY_VERSION, acceptedAt: at } } : s));
                 const done = list.every((s) => s.status === 'approved');
                 const patch: Obj = { approval: { ...o(d.approval), steps: list } };
                 if (done) {
@@ -2151,7 +2182,7 @@ export const purchaseOrderRoutes = {
                 }
                 const budget=done?await preparePoApprovalBudget(ctx,doc.id,d,at):null;
                 if(budget)Object.assign(patch,budget.summary);
-                return { patch,atomicWrites:budget?.writes,event: `approved ${cur.level} (${cur.positionTitle})`, note, label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
+                return { patch,atomicWrites:budget?.writes,event: `approved ${cur.level} (${cur.positionTitle})`, note: `${note ? note + ' · ' : ''}Responsibility notice v${RESPONSIBILITY_VERSION} accepted`.slice(0, 300), label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
             });
             if (result.done === true) {
                 if (prevId) {

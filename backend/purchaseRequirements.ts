@@ -11,6 +11,7 @@ import { PROCUREMENT_UNITS } from './procurementUnits';
 import { buyingPolicy, requirementNeedsApproval } from './procurementPolicy';
 import { covers, deskScope } from './buyerGroups';
 import { checkChosenGl, choosableAccounts } from './finCore';
+import { verificationProblems } from '../src/shared/postingVerification';
 import { requireAt } from './scopeGuard';
 import { STORAGE_COST_TYPES } from './warehouse';
 import { KIND_LABEL, LINE_KINDS, OPEN_STATUSES, adopted, can, isSuper, kindOf, masterSummary, requireProcurement, requirementsPath, type LineKind } from './procurementSetup';
@@ -1201,8 +1202,13 @@ export const purchaseRequirementRoutes = {
                 const gaps = lines.map((l) => ({ no: Number(l.no), missing: missingOf(l) })).filter((x) => x.missing.length);
                 if (gaps.length)
                     throw new HttpError(400, `Complete these items first: ${gaps.slice(0, 5).map((x) => `item ${x.no} needs ${x.missing.join(', ')}`).join('; ')}${gaps.length > 5 ? ` and ${gaps.length - 5} more` : ''}.`);
+                // Mandatory: the requester verifies the cost center and GL account of every item as they stand now.
+                if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every item before submitting.');
+                const verify = verificationProblems(lines.map((l) => ({ key: String(Number(l.no)), costCenterId: str(l.costCenterId), glCode: str(l.glCode) })), ctx.body.posting);
+                if (verify.length) throw new HttpError(409, verify.join(' '));
                 const at = nowIso();
-                const routing = { requesterPosition: approver.position, approverPosition: approver.managerPosition, approverTitle: approver.managerTitle, submittedAt: at, policyVersion: policy.version };
+                const routing = { requesterPosition: approver.position, approverPosition: approver.managerPosition, approverTitle: approver.managerTitle, submittedAt: at, policyVersion: policy.version,
+                    postingVerification: { at, by: ctx.uid, lines: lines.map((l) => ({ no: Number(l.no), costCenterId: str(l.costCenterId), costCenterCode: str(l.costCenterCode), glCode: str(l.glCode) })) } };
                 const event = str(d.status) === 'draft' ? 'submitted' : 'resubmitted';
                 if (!requirementNeedsApproval(policy.requirementApproval, lines.map((l) => numOf(l.budget)))) {
                     // Within the review limit of the buying rules: straight to procurement, the manager reviews and may return it.

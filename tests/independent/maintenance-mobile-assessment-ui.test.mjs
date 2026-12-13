@@ -47,7 +47,7 @@ test('reviewer is read-only and task changes are not lost silently on navigation
  assert.match(ui,/if \(can.assess && !can.reviewAssessment\)/);
 });
 
-test('awaiting assessment action is visible without a saved draft and explains denied authority',()=>{const ui=src('MntWorkOrder.tsx');assert.match(ui,/wo\.workflowCode==='WO010'/);assert.match(ui,/Continue assessment/);assert.match(ui,/disabled=\{!can\.assess\} onClick=\{openAssessment\}/);assert.match(ui,/assessmentBlockReason/);assert.match(ui,/!wo\.assessedAt\|\|wo\.assessmentDraft\?\.header/);});
+test('awaiting assessment action is visible without a saved draft and explains denied authority',()=>{const ui=src('MntWorkOrder.tsx');assert.match(ui,/wo\.workflowCode==='WO010'/);assert.match(ui,/Continue assessment/);assert.match(ui,/disabled=\{!can\.assess\} onClick=\{openAssessment\}/);assert.match(ui,/assessmentBlockReason/);assert.match(ui,/classificationSaved\(wo\)/);});
 
 test('service assessment excludes commercial sourcing and Resources is internal-only',()=>{const ui=src('MntTaskAssessment.tsx'),sourcing=src('mntSourcing.tsx');assert.match(ui,/title='Resources'/);assert.match(sourcing,/Specialist personnel required for this service/);assert.doesNotMatch(ui,/title='External specialist resource'/);assert.doesNotMatch(sourcing.slice(sourcing.indexOf('export function ServiceEditor'),sourcing.indexOf('// ----- Work-order task')),/Supplier category and vendors|Execution date|num\('expectedCost'/);});
 
@@ -88,4 +88,42 @@ test('assessment footer keeps Back, icon-only Delete and Next on a single center
  assert.match(footer,/<Trash2 className='h-5 w-5' aria-hidden='true'\/><\/Button>/);
  assert.match(footer,/setDirty\(true\);setTasks\(old=>old.filter\(\(_,i\)=>i!==current\)\);setCurrent\(null\)/);
  assert.doesNotMatch(footer,/Previous section|Next section|>Remove task</);
+});
+
+test('Confirmed work order classification is sequential and gates all task entry',()=>{
+ const ui=src('MntWorkOrder.tsx'),wr=src('WorkRequests.tsx'),api=readFileSync('backend/maintenance.ts','utf8');
+ const confirm=wr.slice(wr.indexOf("{mode === 'to_assess'"),wr.indexOf("{mode === 'assess'",wr.indexOf("{mode === 'to_assess'")));
+ assert.doesNotMatch(confirm,/type='date'|scheduledStart:|scheduledEnd:/);
+ assert.match(ui,/data-technical-classification/);
+ assert.match(ui,/Save &amp; continue/);
+ assert.match(ui,/Confirm conversion of all/);
+ assert.match(wr,/Start Technical Classification/);
+ assert.doesNotMatch(ui,/Which maintenance type\?/);
+ assert.match(ui,/!classificationSaved\(wo\)/);
+ assert.match(ui,/Today or any future date/);
+ assert.match(api,/technicalClassificationIssue\(d\)/);
+ assert.match(api,/expectedStart:'',expectedEnd:'',expectedDateSource:'unavailable'/);
+});
+
+test('classification uses a bounded full-screen workspace, vertical scroll and fixed confirmation footer',()=>{
+ const wr=src('WorkRequests.tsx'),ui=src('MntWorkOrder.tsx');
+ assert.match(wr,/if\(classifying\)return <div data-wr-classification className=\{screen.className\+' min-h-0 min-w-0 overflow-hidden gap-2'\}/);
+ assert.match(ui,/data-classification-scroll className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto/);
+ assert.match(ui,/touchAction:'pan-y'/);
+ assert.match(ui,/scrollBody.current.scrollTop=0/);
+ assert.match(ui,/data-assembly-confirmation/);assert.match(ui,/!changingAssembly\?<Card/);
+ assert.match(ui,/setChangingAssembly\(true\)\}>Change/);
+ assert.match(ui,/onClick=\{advance\}><CheckCircle2 size=\{18\}\/> OK/);
+ assert.match(ui,/onPick=\{v=>\{set\('assemblyId',v\);setChangingAssembly\(false\);\}\}/);
+ assert.match(ui,/data-classification-actions[\s\S]*Confirm conversion of all[\s\S]*onClick=\{saveDraft\}/);
+ assert.match(wr,/setConfirmedOrders\(codes\)/);
+ assert.match(wr,/confirmedOrders.map/);
+});
+
+test('priority belongs to the request and the original brief stays above scrolling content',()=>{
+ const wr=src('WorkRequests.tsx'),ui=src('MntWorkOrder.tsx'),api=readFileSync('backend/maintenance.ts','utf8');
+ assert.match(wr,/classificationVersion:4,maintenanceCategoryCode:categoryCode,priorityCode/);assert.match(wr,/action: 'edit', title, description, priorityCode/);
+ assert.doesNotMatch(ui,/What is the priority\?/);assert.doesNotMatch(wr,/id='as-prio'/);assert.match(api,/priority=pick\(l.priorities,str\(request.data.priorityCode\),'Work Request priority'\)/);
+ const brief=wr.indexOf('data-wr-pinned-brief'),scroll=wr.indexOf("overflow-x-hidden overflow-y-auto overscroll-contain px-1 py-3 sm:px-4",brief);assert.ok(brief>0&&scroll>brief);
+ assert.match(wr,/data-wr-pinned-brief className='shrink-0/);assert.ok(ui.indexOf('data-original-notification')<ui.indexOf('<TextArea label="Describe the technical gap observed *"'));
 });

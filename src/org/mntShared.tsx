@@ -1,5 +1,5 @@
 import MntSelect from './MntSelect';
-import { useEffect, useState, type FocusEvent } from 'react';
+import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import { ArrowLeft, Check, CheckCircle2, ChevronRight, Cog, Home, Layers, Search, Wrench, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert, Field, SearchField } from '../components/ui';
@@ -88,7 +88,14 @@ export const LEVEL_LABEL: Record<string, string> = { group: 'Group', legal_entit
 const CRIT_FALLBACK = ['#dc2626', '#ea580c', '#d97706', '#16a34a', '#64748b'];
 export const critColor = (code: string, color: string, list?: ListItem[]) => color || CRIT_FALLBACK[Math.max(0, list?.findIndex((c) => c.code === code) ?? 0)] || '#64748b';
 
+function photoDeadline<T>(promise:Promise<T>,message:string,ms=15000):Promise<T>{
+    return new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error(message)),ms);
+        promise.then(v=>{clearTimeout(timer);resolve(v);},e=>{clearTimeout(timer);reject(e);});
+    });
+}
 export async function compressPhoto(file: File): Promise<string> {
+    if(!file.size)throw new Error('The selected image is empty or cannot be read. Reopen the gallery and choose it again.');
     // Do not reject an original image based on file size. Decode it on the device,
     // then progressively reduce its dimensions/quality to fit the upload payload.
     if (!file.type.startsWith('image/') && !/\.(jpe?g|png|webp|heic|heif|bmp)$/i.test(file.name))
@@ -102,7 +109,8 @@ export async function compressPhoto(file: File): Promise<string> {
     try {
         try {
             if (typeof createImageBitmap !== 'function') throw new Error('Bitmap API unavailable');
-            bitmap = await createImageBitmap(file);
+            const decoding=createImageBitmap(file);
+            try{bitmap=await photoDeadline(decoding,'Image decoding timed out.');}catch(e){void decoding.then(b=>b.close(),()=>{});throw e;}
             source = bitmap;
             width = bitmap.width;
             height = bitmap.height;
@@ -110,11 +118,11 @@ export async function compressPhoto(file: File): Promise<string> {
             // Android WebViews commonly lack createImageBitmap for gallery images.
             objectUrl = URL.createObjectURL(file);
             const img = new Image();
-            img.src = objectUrl;
-            await new Promise<void>((resolve, reject) => {
+            await photoDeadline(new Promise<void>((resolve, reject) => {
                 img.onload = () => resolve();
-                img.onerror = () => reject(new Error('Could not decode this gallery image. Please choose a JPEG/PNG image.'));
-            });
+                img.onerror = () => reject(new Error('Could not read this image. Choose a JPEG, PNG or a gallery image supported by your device.'));
+                img.src = objectUrl;
+            }),'Gallery image could not be read in time. Check photo access or choose a JPEG/PNG copy.');
             source = img;
             width = img.naturalWidth;
             height = img.naturalHeight;
@@ -135,16 +143,16 @@ export async function compressPhoto(file: File): Promise<string> {
 
         let blob: Blob | null = null;
         for (const [maxSide, quality] of [[1920, 0.84], [1600, 0.75], [1200, 0.65], [900, 0.55], [640, 0.45], [420, 0.38]] as Array<[number, number]>) {
-            blob = await encode(maxSide, quality);
+            blob = await photoDeadline(encode(maxSide, quality),'Photo compression timed out. Try a smaller copy.');
             if (blob.size <= 1_350_000) break;
         }
         if (!blob || blob.size > 1_350_000) throw new Error('Unable to compress the image sufficiently for upload.');
-        return await new Promise<string>((resolve, reject) => {
+        return await photoDeadline(new Promise<string>((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
             reader.onerror = () => reject(new Error('Could not read the compressed photo.'));
             reader.readAsDataURL(blob);
-        });
+        }),'Unable to read the compressed photo in time.');
     } finally {
         bitmap?.close();
         if (objectUrl) URL.revokeObjectURL(objectUrl);
@@ -229,7 +237,7 @@ export function ChoicePicker({ title, groups, selected, onToggle, multi = false,
 
 /**
  * Full-screen working mode for phones (raising a request, assessing): the screen covers the app header and footer,
- * asks the browser for full screen where allowed, and keeps the focused field in view above the keyboard.
+ * uses a fixed viewport overlay and keeps the focused field in view above the keyboard.
  */
 export function useFullScreen(active: boolean) {
     const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
@@ -240,21 +248,7 @@ export function useFullScreen(active: boolean) {
         return () => mq.removeEventListener('change', on);
     }, []);
     const full = active && phone;
-    useEffect(() => {
-        if (!full) return;
-        let entered = false;
-        const el = document.documentElement;
-        if (!document.fullscreenElement && el.requestFullscreen)
-            el.requestFullscreen({ navigationUI: 'hide' })
-                .then(() => (entered = true))
-                .catch(() => undefined);
-        const overflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.body.style.overflow = overflow;
-            if (entered && document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
-        };
-    }, [full]);
+    // The fixed workspace uses a DOM-scoped CSS scroll lock, never an inline body lock.
     const keepInView = (e: FocusEvent<HTMLElement>) => {
         const t = e.target as HTMLElement;
         if (t.matches('input, textarea, select')) setTimeout(() => t.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
@@ -262,7 +256,7 @@ export function useFullScreen(active: boolean) {
     return {
         full,
         className: full
-            ? 'fixed inset-0 z-[80] flex flex-col bg-page px-3 pb-[env(safe-area-inset-bottom)] pt-[max(env(safe-area-inset-top),0.5rem)]'
+            ? 'mnt-full-screen fixed inset-0 z-[80] flex flex-col bg-page px-3 pb-[env(safe-area-inset-bottom)] pt-[max(env(safe-area-inset-top),0.5rem)]'
             : 'flex h-[calc(100dvh-7rem)] flex-col',
         keepInView,
     };
@@ -338,12 +332,15 @@ export function GroupPicker({ title, groups, selected, onToggle, multi = false, 
 }
 
 /** Drill down the organization design to an assembly, or search assemblies directly. */
-export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipment = false, initialBrowseId, onBrowseChange, onBackReady }: {
-    selected?: string; onPick: (id: string) => void; purpose?: 'wr' | 'wo'; allowEquipment?: boolean;
-    initialBrowseId?: string; onBrowseChange?: (id: string) => void; onBackReady?: (back: (() => boolean) | null) => void;
+export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipment = false, guided = false, initialBrowseId, onBrowseChange, onBackReady, onNextReady }: {
+    selected?: string; onPick: (id: string) => void; purpose?: 'wr' | 'wo'; allowEquipment?: boolean; guided?: boolean;
+    initialBrowseId?: string; onBrowseChange?: (id: string) => void; onBackReady?: (back: (() => boolean) | null) => void; onNextReady?: (next: (() => void) | null) => void;
 }) {
     const { data, error, loading } = useLoad(() => callBackend<{ nodes: LocNode[]; homeId?: string; lastSiteId?: string }>('/api/org/mnt/locations', { purpose }), [purpose]);
     const [at, setAt] = useState('root');
+    const [candidate,setCandidate]=useState(selected||'');
+    const cardScroll=useRef<HTMLDivElement>(null);
+    useEffect(()=>{if(cardScroll.current)cardScroll.current.scrollTop=0;},[at]);
     const [q, setQ] = useState('');
     const [homed, setHomed] = useState(false);
     const [preferenceError, setPreferenceError] = useState('');
@@ -359,6 +356,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
     }, [data, homed, initialBrowseId, purpose, onBrowseChange]);
     const moveTo = (id: string, remember = true) => {
         setAt(id);
+        setCandidate('');
         setQ('');
         onBrowseChange?.(id);
         if (remember && purpose === 'wr' && data?.nodes.some((n) => n.id === id && n.level === 'site')) {
@@ -379,6 +377,12 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
         onBackReady?.(back);
         return () => onBackReady?.(null);
     });
+    const guidedNodes=data?.nodes||[];
+    const guidedChoices=guidedNodes.filter(n=>(at==='root'?!guidedNodes.some(p=>p.id===n.parentId):n.parentId===at)&&(n.level!=='assembly'||n.inScope));
+    const picked=guidedChoices.find(n=>n.id===candidate&&(!q.trim()||[n.name,n.code].some(v=>v.toLowerCase().includes(q.trim().toLowerCase()))));
+    const advance=()=>{if(!picked)return;if(picked.level==='assembly'){if(picked.inScope)onPick(picked.id);}else moveTo(picked.id);};
+    useEffect(()=>{if(guided)onNextReady?.(picked&&homed&&!error?advance:null);});
+    useEffect(()=>()=>onNextReady?.(null),[onNextReady]);
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load your locations.'}</Alert>;
     const nodes = data.nodes;
@@ -406,6 +410,46 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                 <p className='text-sm text-amber-300'>{allowEquipment ? 'No equipment or assemblies are available within your access.' : 'No assemblies are available within your access.'}</p>
             </Card>
         );
+
+    if(guided){
+        const question= isUnit(here) ? 'Which assembly has the issue?' : children.length&&children.every(n=>isUnit(n))?'Which equipment has the issue?':children.length&&children.every(n=>n.level==='site')?'Which site?':children.length&&children.every(n=>n.level===children[0].level)?'Choose '+(LEVEL_LABEL[children[0].level]||children[0].level).toLowerCase():'Choose the next location';
+        const visible=guidedChoices.filter(n=>!term||[n.name,n.code].some(v=>v.toLowerCase().includes(term)));
+        const equipmentFallback=allowEquipment&&isUnit(here)&&here!.inScope;
+        return <div className='flex min-h-0 flex-1 flex-col gap-2' data-guided-location>
+            <div className='shrink-0 space-y-2'>
+                {preferenceError&&<Alert tone='warn'>{preferenceError}</Alert>}
+                <div className='flex items-center gap-2'>
+                    {here&&<button type='button' onClick={back} aria-label='Previous hierarchy level' className='flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line text-brand'><ArrowLeft className='h-4 w-4'/></button>}
+                    <div className='min-w-0 flex-1'>
+                        <p className='truncate text-xs text-soft'>{here?trail.map(n=>n.name).slice(-2).join(' › '):'Asset hierarchy'}</p>
+                        <h2 className='text-lg font-bold leading-tight text-ink'>{question}</h2>
+                    </div>
+                    {at!=='root'&&<button type='button' onClick={()=>moveTo('root')} className='min-h-11 rounded-lg px-2 text-xs font-semibold text-brand'>All sites</button>}
+                </div>
+                {guidedChoices.length>6&&<Field label='Search this level' hideLabel value={q} onChange={e=>setQ(e.target.value)} placeholder={isUnit(here)?'Find an assembly…':'Find a location…'}/>}
+                <div className='flex items-center justify-between gap-2 text-xs text-soft'><span>{visible.length} {isUnit(here)?'assemblies':'choices'}</span><span>{picked?'Selected · swipe left or tap Next':'Tap a card, then swipe left'}</span></div>
+            </div>
+            <div ref={cardScroll} className='min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2' data-location-card-list>
+                <div className='grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4'>
+                    {visible.map(n=>{
+                        const active=picked?.id===n.id;
+                        const Icon=n.level==='assembly'?Wrench:isUnit(n)?Cog:Layers;
+                        return <button type='button' key={n.id} aria-pressed={active} onClick={()=>setCandidate(n.id)}
+                            className={'relative flex min-h-[7.5rem] min-w-0 flex-col items-start gap-2 rounded-2xl border-2 p-3 text-left transition-colors '+(active?'border-brand bg-brand/10 shadow-sm':'border-line bg-panel active:bg-brand/5')}>
+                            <span className='flex w-full items-center justify-between'><Icon className={'h-6 w-6 '+(active?'text-brand':'text-soft')}/>{active?<CheckCircle2 className='h-5 w-5 text-brand'/>:<span className='h-5 w-5 rounded-full border border-line'/>}</span>
+                            <span className='w-full break-words text-sm font-semibold leading-snug text-ink'>{n.name}</span>
+                            <span className='mt-auto w-full break-all text-xs leading-tight text-soft'>{n.code}</span>
+                        </button>;
+                    })}
+                </div>
+                {!visible.length&&<p className='rounded-xl border border-line p-3 text-sm text-soft'>{term?'No matching cards.':equipmentFallback?'No assemblies are configured for this equipment.':'No accessible locations at this level.'}</p>}
+            </div>
+            {equipmentFallback&&<footer className='shrink-0 border-t border-line bg-page pt-2 pb-1' data-equipment-fallback>
+                <p className='mb-1 text-xs text-soft'>{guidedChoices.length?'Assembly not listed or not sure?':'No assemblies are configured for this equipment.'}</p>
+                <button type='button' onClick={()=>onPick(here!.id)} className='flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border border-brand bg-brand/10 px-3 py-2 text-left font-semibold text-ink'><span>Raise against this equipment<span className='block text-xs font-normal text-soft'>{here!.name}</span></span><ChevronRight className='h-5 w-5 shrink-0 text-brand'/></button>
+            </footer>}
+        </div>;
+    }
 
     return (
         <div className='space-y-3'>
@@ -474,7 +518,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                                 </li>
                             )
                         )}
-                        {children.length === 0 && <p className='text-xs text-slate-500'>Nothing here.</p>}
+                        {children.length === 0 && !isUnit(here) && <p className='text-xs text-slate-500'>Nothing here.</p>}
                     </ul>
                 </>
             )}

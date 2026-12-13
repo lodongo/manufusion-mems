@@ -2,7 +2,7 @@ import {str,type Obj} from './core';
 import {object,rows,texts} from './maintenanceDomain';
 export function resourceWindow(d:Obj){const start=str(d.scheduledStart)||str(d.expectedStart),end=str(d.scheduledEnd)||str(d.expectedEnd)||start;return /^\d{4}-\d{2}-\d{2}$/.test(start)&&/^\d{4}-\d{2}-\d{2}$/.test(end)&&end>=start?{start,end}:null;}
 export function bookingConflict(orders:{id:string;data:Obj}[],woId:string,taskId:string,requirementId:string,tag:string,start:string,end:string){
- for(const wo of orders){if(['closed','cancelled'].includes(str(wo.data.status)))continue;for(const [tid,p] of Object.entries(object(wo.data.taskPlanning)))for(const [rid,v] of Object.entries(object(object(p).resourceBookings))){if(wo.id===woId&&tid===taskId&&rid===requirementId)continue;const b=object(v);if(!texts(b.assetTags).includes(tag))continue;const otherStart=str(b.start),otherEnd=str(b.end);if(otherStart&&otherEnd&&start<=otherEnd&&otherStart<=end)return wo.id;}}
+ for(const wo of orders){if(['closed','cancelled'].includes(str(wo.data.status)))continue;for(const [tid,p] of Object.entries(object(wo.data.taskPlanning)))for(const [rid,v] of Object.entries(object(object(p).resourceBookings))){if(wo.data.source==='preventive_maintenance'&&object(object(wo.data.taskExecution)[tid]).status==='not_executed')continue;if(wo.id===woId&&tid===taskId&&rid===requirementId)continue;const b=object(v);if(!texts(b.assetTags).includes(tag))continue;const otherStart=str(b.start),otherEnd=str(b.end);if(otherStart&&otherEnd&&start<=otherEnd&&otherStart<=end)return wo.id;}}
  return '';
 }
 export function requirementCovered(r:Obj,p:Obj,window:{start:string;end:string}|null){

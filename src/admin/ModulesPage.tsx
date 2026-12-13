@@ -10,6 +10,9 @@ import DefaultLists from './DefaultLists';
 import {MntTaskCatalogueAdmin} from '../org/MntTaskCatalogue';
 import {MntToolCatalogueAdmin} from '../org/MntToolCatalogue';
 import SupplierRelationshipAdmin from './SupplierRelationshipAdmin';
+import HaccpMetadataBrowser from './HaccpMetadataBrowser';
+import AssetFailureMetadataBrowser from './AssetFailureMetadataBrowser';
+import MaintenanceProgramMetadataBrowser from './MaintenanceProgramMetadataBrowser';
 import SafMetadataBrowser from './SafMetadataBrowser';
 import MfgContainerMetadataBrowser, {type MfgContainerMetadataRow} from './MfgContainerMetadataBrowser';
 import MfgPackagingMetadataBrowser, {type PackagingMetadataRow} from './MfgPackagingMetadataBrowser';
@@ -20,6 +23,12 @@ import ProcurementUnits, { type UomEntry } from './ProcurementUnits';
 import { appConfirm } from '../components/dialogs';
 import DocScanningCard from './DocScanningCard';
 
+type SafetySyncResult={applied:boolean;changed:number;changes:{module:string;key:string;sourceCount:number;added:number;updated:number;custom:number;unchanged:boolean}[]};
+function GitHubSafetySync({onDone}:{onDone:()=>void}){
+ const [data,setData]=useState<SafetySyncResult|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function run(apply:boolean){setBusy(true);setError('');try{if(apply&&!await appConfirm('Synchronize GitHub-controlled Safety and PM reference lists? Site matrices, adoption and custom codes will be retained.'))return;const r=await callBackend<SafetySyncResult>('/api/admin/modules/metadata/safety-sync',{apply});setData(r);if(apply)onDone();}catch(e){setError(e instanceof Error?e.message:String(e));}finally{setBusy(false);}}
+ return <Card className='space-y-2'><h3 className='font-semibold'>GitHub HR, Asset, Safety &amp; PM metadata synchronization</h3><p className='text-xs text-soft'>Canonical HR skill categories, subcategories and competencies, discipline codes, decision questions, energy sources and scoring reference definitions. Custom records and site risk matrices are preserved.</p><div className='flex flex-wrap gap-2'><Button variant='secondary' busy={busy} onClick={()=>run(false)}>Check source alignment</Button><Button busy={busy} onClick={()=>run(true)}>Synchronize from GitHub</Button></div>{data&&<><p className='text-sm'>{data.applied?'Synchronized':'Detected'} {data.changed} of {data.changes.length} lists.</p><div className='max-h-64 overflow-y-auto space-y-1'>{data.changes.map(r=><div key={r.module+'/'+r.key} className='rounded-lg border border-line p-2 text-xs'><b>{r.module} · {r.key}</b><p>{r.sourceCount} source · {r.added} new · {r.updated} changed · {r.custom} custom retained</p></div>)}</div></>}{error&&<Alert tone='warn'>{error}</Alert>}</Card>;
+}
 export interface Module {
     code: string;
     name: string;
@@ -314,6 +323,8 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
 
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the module workspace.'}</Alert>;
+    if (!data.workspace && view==='metadata' && module.code==='AST') return <AssetFailureMetadataBrowser/>;
+    if (!data.workspace && view==='metadata' && module.code==='QLT') return <HaccpMetadataBrowser canWrite={canWrite}/>;
     if (!data.workspace) return <Card tone='danger'><p className='text-sm text-slate-300'>Initialise this module first.</p></Card>;
 
     if (view === 'files') {
@@ -353,6 +364,8 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
     if (editing && editing !== 'new' && module.code === 'MFG' && editing.key === 'primaryContainers')
         return <MfgContainerMetadataBrowser items={editing.items as MfgContainerMetadataRow[]} onBack={()=>{setEditing(null);reload();}}/>;
 
+    if (module.code==='MNT') return <MaintenanceProgramMetadataBrowser canWrite={canWrite}/>;
+
     if (editing && editing !== 'new' && module.code === 'AST' && editing.key === 'utilitySupplies') return <UtilityBrowser items={editing.items as Utility[]} onBack={()=>setEditing(null)}/>;
 
     if (editing && editing !== 'new' && module.code === 'SAF') return <SafMetadataBrowser title={editing.title} items={editing.items} canWrite={canWrite} hazardColors={['hazards','hazardousEnergy','externalEnergySources'].includes(editing.key)} onCancel={()=>{setEditing(null);reload();}}/>;
@@ -379,6 +392,9 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
 
     return (
         <div className='space-y-3'>
+            {module.code==='QLT' && <HaccpMetadataBrowser canWrite={canWrite}/>}
+            {module.code==='AST' && <AssetFailureMetadataBrowser/>}
+            {['SAF','HRM'].includes(module.code)&&canWrite&&<GitHubSafetySync onDone={reload}/>}
             {canWrite && (data.defaultsAvailable?.length ?? 0) > 0 && <DefaultLists code={module.code} keys={data.defaultsAvailable ?? []} onDone={reload} />}
             {module.code === 'INV' && (
                 <Card className='border-emerald-500/40'>
@@ -398,7 +414,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
             {data.metadata.length === 0 ? (
                 <Empty>No metadata lists yet.</Empty>
             ) : (
-                data.metadata.filter(list => !(module.code === 'AST' && ['lifecycleStatuses', 'amPrinciples', 'lifecycleValuation'].includes(list.key)) && !(module.code === 'PRC' && list.key === 'stockingPolicies') && !(module.code === 'HRM' && list.key === 'skillsMaster')).map((list) => (
+                data.metadata.filter(list => !(module.code==='QLT' && list.key==='haccpMaturity') && !(module.code === 'AST' && ['lifecycleStatuses', 'amPrinciples', 'lifecycleValuation','failureCharacteristics','failureModes','failureDiagnosticsRelease'].includes(list.key)) && !(module.code === 'PRC' && list.key === 'stockingPolicies') && !(module.code === 'HRM' && list.key === 'skillsMaster')).map((list) => (
                     <button key={list.key} onClick={() => setEditing(list)} className='block w-full text-left'>
                         <Card>
                             <div className='flex items-start justify-between gap-3'>

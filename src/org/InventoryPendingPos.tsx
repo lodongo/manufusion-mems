@@ -8,6 +8,7 @@ import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
 import { Screen, useConfirm } from '../components/screen';
 import { FilePick } from './PoExtras';
 import { type Upload } from './fileTools';
+import { ReceiptPostingCheck, receiptPostingOf, type ReceiptPostingLine } from './PostingCheck';
 
 // Inventory > Pending POs: purchase orders waiting for the warehouses this person receives into (stock lines of the
 // warehouse, and non-stock materials and assets of the categories the warehouse is mapped to). A mirror of receiving:
@@ -47,7 +48,14 @@ interface Line {
     materialName: string;
     options: Array<{ id: string; number: string; name: string }>;
     finance: string;
+    costCenterId: string;
     costCenterCode: string;
+    costCenterName: string;
+    debitGlCode: string;
+    debitGlName: string;
+    creditGlCode: string;
+    creditGlName: string;
+    split: Array<{ code: string; name: string; pct: number }>;
 }
 interface Detail {
     poId: string;
@@ -83,6 +91,11 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
     const confirm = useConfirm();
     const open = d.lines.filter((l) => l.outstanding > 0);
     const given = open.map((l) => ({ no: l.no, qty: Number(qty[l.no]) || 0, materialId: mat[l.no] ?? '' })).filter((g) => g.qty > 0);
+    // Where each line posts (no prices shown here); the receiver verifies it and the server checks it again.
+    const postingLines: ReceiptPostingLine[] = given.map((g) => {
+        const l = open.find((x) => x.no === g.no)!;
+        return { no: l.no, item: l.item, warehouse: l.kind === 'stock', type: l.kind === 'asset' ? 'asset' : 'material', costCenterId: l.costCenterId, costCenterCode: l.costCenterCode, costCenterName: l.costCenterName, glCode: l.kind === 'stock' || l.kind === 'asset' ? '' : l.debitGlCode, debitGlCode: l.debitGlCode, debitGlName: l.debitGlName, creditGlCode: l.creditGlCode, creditGlName: l.creditGlName, split: l.split?.length ? l.split : null };
+    });
     const missing = [
         ref.trim().length < 2 ? 'The delivery note number' : '',
         !date || date > today() ? 'A delivery date that is not in the future' : '',
@@ -125,8 +138,8 @@ function Receive({ d, onDone, onClose }: { d: Detail; onDone: (m: string) => voi
             <Button
                 disabled={missing.length > 0}
                 onClick={() =>
-                    confirm.ask({ title: 'Record the delivery', message: `${given.length} line(s) on delivery note ${ref.trim()}. Stock and the ledger are posted now.`, confirmLabel: 'Record delivery', acknowledge: 'The quantities were physically received and counted, and the delivery note is the supplier’s.' }, async () => {
-                        const out = await callBackend<{ recNo?: string }>(`${API}/receive`, { poId: d.poId, ref, date, note, lines: given, deliveryNote: { kind: 'delivery_note', ...file } });
+                    confirm.ask({ title: 'Record the delivery', message: <div className='space-y-2'><p>{`${given.length} line(s) on delivery note ${ref.trim()}. Stock and the ledger are posted now.`}</p><ReceiptPostingCheck lines={postingLines} /></div>, confirmLabel: 'Record delivery', acknowledge: 'The quantities were physically received and counted, and the delivery note is the supplier’s. I verified the warehouse or cost center and the GL account each line posts to.' }, async () => {
+                        const out = await callBackend<{ recNo?: string }>(`${API}/receive`, { poId: d.poId, ref, date, note, lines: given, deliveryNote: { kind: 'delivery_note', ...file }, ...receiptPostingOf(postingLines) });
                         onDone(`${out.recNo ?? 'Delivery'} recorded.`);
                     })
                 }

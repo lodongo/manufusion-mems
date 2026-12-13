@@ -1,4 +1,5 @@
 /** Operational maintenance permissions, independent of route initialization. */
+import {PM_SECURITY_ACTIVITIES} from './maintenancePmActivityCatalog';
 import {RETIRED_MAINTENANCE_KEYS} from './maintenanceWorkflowConfig';
 export const MNT_ACTIVITIES: Array<{ key: string; label: string }> = [
     { key: 'MNT.view', label: 'View work requests and work orders' },
@@ -29,6 +30,7 @@ export const MNT_ACTIVITIES: Array<{ key: string; label: string }> = [
     { key: 'MNT.activities.view', label: 'Assembly activities: view PM/AM activities' },
     { key: 'MNT.activities.edit', label: 'Assembly activities: define PM/AM activities' },
     { key: 'MNT.admin', label: 'Administer maintenance settings' },
+    ...PM_SECURITY_ACTIVITIES,
 ];
 
 export const CURRENT_MNT_ACTIVITIES=MNT_ACTIVITIES.filter(a=>!RETIRED_MAINTENANCE_KEYS.has(a.key));

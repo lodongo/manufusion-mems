@@ -1,3 +1,4 @@
+import SiteActivityAdoption from './SiteActivityAdoption';
 import MultiSelectField from '../components/MultiSelectField';
 import { useEffect, useState } from 'react';
 import { Warehouse, ArrowDown, Briefcase, Building, Building2, ChevronRight, Cog, Eye, FileText, Home, Layers, Lock, Pencil, Plus, Trash2, Wrench, X, Zap } from 'lucide-react';
@@ -8,6 +9,8 @@ import CostCenterUtilitySupplies from './CostCenterUtilitySupplies';
 import StoredEnergy from './StoredEnergy';
 import StoredEnergyReview from './StoredEnergyReview';
 import AssemblyActivities from './AssemblyActivities';
+import LoadDefaultAssemblies from './LoadDefaultAssemblies';
+import AssetMaintenanceDefaults from './AssetMaintenanceDefaults';
 import ActivityRiskRegister from './ActivityRiskRegister';
 import ActivityRiskLegacy from './ActivityRiskLegacy';
 import {EquipmentEnergySources,ActivityClassRisks} from './SafEquipment';
@@ -47,6 +50,9 @@ interface Node {
     managerRoleTitle?: string;
     managerHolders?: string[];
     childCount?: number;
+    catalogueAssembly?: {mappingCode:string;reviewRequired:boolean}|null;
+    defaultAssemblyPending?:boolean;
+    defaultAssemblyImport?:{state?:string;manualMatches?:string[]}|null;
 }
 
 interface BomLine {
@@ -81,7 +87,7 @@ interface NodeData {
     design: Design;
 }
 
-type Mode = null | { type: 'create'; level: string } | { type: 'edit' } | { type: 'bom'; bom?: Bom } | { type: 'levels' } | { type: 'expand' } | { type: 'roles' } | { type: 'details' } | { type: 'planning' } | { type: 'asset'; configure?: boolean } | { type: 'utilities' } | { type: 'cost-center-utilities' } | { type: 'hazardous-energy' } | { type: 'class-risk' } | {type:'equipment-tasks'} | { type: 'stored-energy' } | { type: 'activity-risk' } | { type: 'activity-risk-review' } | { type: 'loto-program' } | {type:'short-intervention'} | {type:'equipment-safety-devices'} | { type: 'stored-energy-review' } | { type: 'storage' } | { type: 'activities' };
+type Mode = null | { type: 'create'; level: string } | { type: 'edit' } | { type: 'bom'; bom?: Bom } | { type: 'levels' } | { type: 'expand' } | { type: 'roles' } | { type: 'details' } | { type: 'planning' } | { type: 'asset'; configure?: boolean } | { type: 'utilities' } | { type: 'cost-center-utilities' } | { type: 'hazardous-energy' } | { type: 'class-risk' } | {type:'equipment-tasks'} | { type: 'stored-energy' } | { type: 'activity-risk' } | { type: 'activity-risk-review' } | { type: 'loto-program' } | {type:'short-intervention'} | {type:'equipment-safety-devices'} | { type: 'stored-energy-review' } | { type: 'storage' } | { type: 'activities' } | { type: 'site-activity-adoption' };
 
 const open = (id: string) => navigate(id === 'root' ? 'organization_admin/structure' : `organization_admin/structure/${id}`);
 
@@ -172,7 +178,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
             />
         );
     }
-    if (mode?.type === 'bom' && node) return <BomForm canEdit={canEdit} assembly={node} bom={mode.bom} onDone={done} onCancel={() => setMode(null)} />;
+    if (mode?.type === 'bom' && node) return <BomForm canEdit={canEdit} assemblies={data.children.filter(c=>c.level==='assembly')} assembly={node} bom={mode.bom} onDone={done} onCancel={() => setMode(null)} />;
     if (mode?.type === 'asset' && node)
         return (
             <WorkCenterAsset
@@ -189,6 +195,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
      if (mode?.type === 'class-risk' && node) return <ActivityClassRisks workCenterId={node.id} onBack={()=>setMode(null)} onLegacy={()=>setMode({type:'activity-risk'})}/>;
     if (mode?.type === 'activities' && node) return <AssemblyActivities assemblyId={node.id} onBack={()=>setMode(null)}/>;
     if (mode?.type === 'utilities' && node) return <EquipmentUtilities workCenterId={node.id} onBack={()=>setMode(null)}/>;
+    if(mode?.type==='site-activity-adoption'&&node)return <SiteActivityAdoption siteId={node.id} onBack={()=>setMode(null)}/>;
     if (mode?.type === 'activity-risk' && node) return <ActivityRiskLegacy workCenterId={node.id} onBack={()=>setMode(null)} onReview={()=>setMode({type:'activity-risk-review'})} hierarchy={[...(data?.ancestors||[]),node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
     if (mode?.type === 'activity-risk-review' && node) return <ActivityRiskReview workCenterId={node.id} onBack={()=>setMode({type:'activity-risk'})} hierarchy={[...(data?.ancestors||[]),node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
     if(mode?.type==='short-intervention'&&node)return <EquipmentSafetyDevices workCenterId={node.id} program onBack={()=>setMode(null)} onConfigure={()=>setMode({type:'equipment-safety-devices'})}/>;
@@ -292,6 +299,11 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
     return (
         <div className='space-y-3'>
             <PageTitle title='Organization design' subtitle='Choose a unit to configure it or add lower levels. Changes can be made later.' />
+            {node?.level==='work_center'&&node.attributes.equipmentClass&&<LoadDefaultAssemblies key={node.id} pendingIds={canEdit&&node.defaultAssemblyPending?[node.id]:[]} count={data.children.filter(c=>c.level==='assembly').length} onLoaded={reload}/>}
+            {node?.level==='work_center'&&node.defaultAssemblyImport?.state==='review_manual_matches'&&<p className='text-xs text-soft'>Existing same-name assemblies retained for reconciliation: {node.defaultAssemblyImport.manualMatches?.join(', ')}</p>}
+            {node?.level==='cost_center'&&canEdit&&data.children.some(c=>c.defaultAssemblyPending)&&<LoadDefaultAssemblies key={node.id} pendingIds={data.children.filter(c=>c.defaultAssemblyPending).map(c=>c.id)} onLoaded={reload}/>}
+
+            {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id}/>}
             <nav aria-label='Path' className='flex flex-wrap items-center gap-1 text-sm'>
                 <button onClick={() => open('root')} className='flex items-center gap-1 rounded-lg px-2 py-1 text-emerald-300'>
                     <Home className='h-4 w-4' />
@@ -396,6 +408,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
             {(node || design.mode) && (
                 <Card className='p-0'>
                     <ul className='divide-y divide-slate-800'>
+                        {node?.level==='site'&&<li><button type='button' onClick={()=>setMode({type:'site-activity-adoption'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-400'/><div className='flex-1'><p className='text-sm font-medium'>Activity adoption &amp; risk assessments</p><p className='text-xs text-soft'>All applicable activities adopted by default · site equipment registers</p></div><ChevronRight className='h-4 w-4'/></button></li>}
                         {node?.level === 'site' && (
                             <li>
                                 <button onClick={() => canEdit && setMode({ type: 'roles' })} className='flex w-full items-center gap-3 px-4 py-3 text-left'>
@@ -459,7 +472,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
                             </li>
                         )}
                         {node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'utilities'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-400'/><div className='min-w-0 flex-1'><p className='text-sm text-white'>Utilities</p><p className='truncate text-xs text-slate-500'>Add electrical, water, steam, CIP and other supplies</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}
-                        {node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'hazardous-energy'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-amber-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Hazardous Energy Sources</p><p className='truncate text-xs text-muted'>Adopted sources, equipment tags and photos</p></div><ChevronRight className='h-4 w-4 shrink-0 text-muted'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'short-intervention'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Short Intervention Program</p><p className='truncate text-xs text-slate-500'>Documented alternative safeguarding · review required</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'loto-program'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>LOTO Program</p><p className='truncate text-xs text-slate-500'>Energy isolation register and locking responsibilities</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'equipment-safety-devices'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Equipment Interlocks and Safety Devices</p><p className='truncate text-xs text-slate-500'>Register, tag and configure Short Intervention devices</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'class-risk'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-orange-400'/><div className='min-w-0 flex-1'><p className='text-sm'>Task Class Risk Assessment</p><p className='truncate text-xs text-slate-500'>Adopted task classes and optional global risk assessments</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level==='work_center'&&(<li><button type='button' onClick={()=>setMode({type:'equipment-tasks'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Tasks</p><p className='truncate text-xs text-slate-500'>Task register · skills, permits and risk classification</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}
+                        {node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'hazardous-energy'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-amber-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Hazardous Energy Sources</p><p className='truncate text-xs text-muted'>Adopted sources, equipment tags and photos</p></div><ChevronRight className='h-4 w-4 shrink-0 text-muted'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'short-intervention'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Short Intervention Program</p><p className='truncate text-xs text-slate-500'>Documented alternative safeguarding · review required</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'loto-program'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>LOTO Program</p><p className='truncate text-xs text-slate-500'>Energy isolation register and locking responsibilities</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'equipment-safety-devices'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Equipment Interlocks and Safety Devices</p><p className='truncate text-xs text-slate-500'>Register, tag and configure Short Intervention devices</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'activity-risk'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-orange-400'/><div className='min-w-0 flex-1'><p className='text-sm'>Activity-based Risk Assessment</p><p className='truncate text-xs text-slate-500'>Inherited activities and site risk assessments</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level==='work_center'&&(<li><button type='button' onClick={()=>setMode({type:'class-risk'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-400'/><div className='min-w-0 flex-1'><p className='text-sm'>Task Class Risk Assessment</p><p className='text-xs text-muted'>Existing class-level safety configuration</p></div><ChevronRight className='h-4 w-4'/></button></li>)}{node?.level==='work_center'&&(<li><button type='button' onClick={()=>setMode({type:'equipment-tasks'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Tasks</p><p className='truncate text-xs text-slate-500'>Task register · skills, permits and risk classification</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}
                         {data.children.map((c) => (
                             <li key={c.id} className='mx-2 my-2 rounded-xl border border-line bg-panel shadow-sm'>
                                 <button onClick={() => open(c.id)} className='flex w-full items-center gap-3 px-3 py-3 text-left'>
@@ -468,7 +481,7 @@ function NodeView({ id, canEdit, start }: { id: string; canEdit: boolean; start?
                                         <p className='truncate text-sm font-medium text-ink'>{c.name}</p>
                                         <p className='truncate text-xs text-muted'>
                                             <span className='font-mono'>{c.code}</span> · {labelOf(c, names)}
-                                            {c.status === 'inactive' ? ' · inactive' : ''}
+                                            {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.reviewRequired?' · catalogue candidate':''}
                                         </p>
                                         <p className='mt-1 text-xs text-brand'>{c.childCount ?? 0} lower units configured · tap to configure</p>
                                     </div>
@@ -556,7 +569,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
             />
         );
     }
-    if (mode?.type === 'bom' && node) return <BomForm canEdit={canEdit} assembly={node} bom={mode.bom} onDone={done} onCancel={() => setMode(null)} />;
+    if (mode?.type === 'bom' && node) return <BomForm canEdit={canEdit} assemblies={data.children.filter(c=>c.level==='assembly')} assembly={node} bom={mode.bom} onDone={done} onCancel={() => setMode(null)} />;
     if (mode?.type === 'asset' && node)
         return (
             <WorkCenterAsset
@@ -572,7 +585,8 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
     if (mode?.type === 'hazardous-energy' && node) return <EquipmentEnergySources workCenterId={node.id} onBack={()=>setMode(null)}/>;
     if(mode?.type==='equipment-tasks'&&node)return <EquipmentTasks workCenterId={node.id} onBack={()=>setMode(null)}/>;
      if (mode?.type === 'class-risk' && node) return <ActivityClassRisks workCenterId={node.id} onBack={()=>setMode(null)} onLegacy={()=>setMode({type:'activity-risk'})}/>;
-    if(mode?.type==='activity-risk'&&node)return <ActivityRiskLegacy workCenterId={node.id} onBack={()=>setMode({type:'class-risk'})} onReview={()=>setMode({type:'activity-risk-review'})} hierarchy={[...data.ancestors,node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
+    if(mode?.type==='site-activity-adoption'&&node)return <SiteActivityAdoption siteId={node.id} onBack={()=>setMode(null)}/>;
+    if(mode?.type==='activity-risk'&&node)return <ActivityRiskLegacy workCenterId={node.id} onBack={()=>setMode(null)} onReview={()=>setMode({type:'activity-risk-review'})} hierarchy={[...data.ancestors,node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
     if(mode?.type==='activity-risk-review'&&node)return <ActivityRiskReview workCenterId={node.id} onBack={()=>setMode({type:'activity-risk'})} hierarchy={[...data.ancestors,node].map(n=>({level:n.level,code:n.code,name:n.name}))}/>;
     if(mode?.type==='short-intervention'&&node)return <EquipmentSafetyDevices workCenterId={node.id} program onBack={()=>setMode(null)} onConfigure={()=>setMode({type:'equipment-safety-devices'})}/>;
      if(mode?.type==='equipment-safety-devices'&&node)return <EquipmentSafetyDevices workCenterId={node.id} onBack={()=>setMode(null)} onConfigure={()=>setMode({type:'short-intervention'})}/>;
@@ -610,6 +624,11 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
     return (
         <div className='space-y-4'>
             <PageTitle title='Organization design' subtitle='Build your structure from the top down' />
+            {node?.level==='work_center'&&node.attributes.equipmentClass&&<LoadDefaultAssemblies key={node.id} pendingIds={canEdit&&node.defaultAssemblyPending?[node.id]:[]} count={data.children.filter(c=>c.level==='assembly').length} onLoaded={reload}/>}
+            {node?.level==='work_center'&&node.defaultAssemblyImport?.state==='review_manual_matches'&&<p className='text-xs text-soft'>Existing same-name assemblies retained for reconciliation: {node.defaultAssemblyImport.manualMatches?.join(', ')}</p>}
+            {node?.level==='cost_center'&&canEdit&&data.children.some(c=>c.defaultAssemblyPending)&&<LoadDefaultAssemblies key={node.id} pendingIds={data.children.filter(c=>c.defaultAssemblyPending).map(c=>c.id)} onLoaded={reload}/>}
+
+            {node?.level==='assembly'&&node.catalogueAssembly&&<AssetMaintenanceDefaults key={node.id} assemblyId={node.id}/>}
             <nav aria-label='Path' className='-mt-2 flex flex-wrap items-center gap-1 text-sm'>
                 <button onClick={() => open('root')} className='flex items-center gap-1 rounded-lg px-2 py-1 text-emerald-300'>
                     <Home className='h-4 w-4' />
@@ -733,6 +752,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
                 </Card>
             )}
 
+            {node?.level==='site'&&<Card><Button variant='secondary' onClick={()=>setMode({type:'site-activity-adoption'})}>Activity adoption &amp; risk assessments</Button><p className='text-xs text-soft mt-2'>All applicable activities adopted by default.</p></Card>}
             {node?.level === 'site' && (
                 <Card className='space-y-3'>
                     <div className='flex items-center justify-between gap-3'>
@@ -764,7 +784,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
                     ) : (
                         <Card className='p-0'>
                             <ul className='divide-y divide-slate-800'>
-                                {node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'hazardous-energy'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-amber-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Hazardous Energy Sources</p><p className='truncate text-xs text-muted'>Adopted sources, equipment tags and photos</p></div><ChevronRight className='h-4 w-4 shrink-0 text-muted'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'short-intervention'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Short Intervention Program</p><p className='truncate text-xs text-slate-500'>Documented alternative safeguarding · review required</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'loto-program'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>LOTO Program</p><p className='truncate text-xs text-slate-500'>Energy isolation register and locking responsibilities</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'equipment-safety-devices'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Equipment Interlocks and Safety Devices</p><p className='truncate text-xs text-slate-500'>Register, tag and configure Short Intervention devices</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'class-risk'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-orange-400'/><div className='min-w-0 flex-1'><p className='text-sm'>Task Class Risk Assessment</p><p className='truncate text-xs text-slate-500'>Adopted task classes and optional global risk assessments</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level==='work_center'&&(<li><button type='button' onClick={()=>setMode({type:'equipment-tasks'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Tasks</p><p className='truncate text-xs text-slate-500'>Task register · skills, permits and risk classification</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}
+                                {node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'hazardous-energy'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-amber-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Hazardous Energy Sources</p><p className='truncate text-xs text-muted'>Adopted sources, equipment tags and photos</p></div><ChevronRight className='h-4 w-4 shrink-0 text-muted'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'short-intervention'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Short Intervention Program</p><p className='truncate text-xs text-slate-500'>Documented alternative safeguarding · review required</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'loto-program'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>LOTO Program</p><p className='truncate text-xs text-slate-500'>Energy isolation register and locking responsibilities</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'equipment-safety-devices'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Equipment Interlocks and Safety Devices</p><p className='truncate text-xs text-slate-500'>Register, tag and configure Short Intervention devices</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level === 'work_center' && (<li><button type='button' onClick={()=>setMode({type:'activity-risk'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-orange-400'/><div className='min-w-0 flex-1'><p className='text-sm'>Activity-based Risk Assessment</p><p className='truncate text-xs text-slate-500'>Inherited activities and site risk assessments</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}{node?.level==='work_center'&&(<li><button type='button' onClick={()=>setMode({type:'class-risk'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-400'/><div className='min-w-0 flex-1'><p className='text-sm'>Task Class Risk Assessment</p><p className='text-xs text-muted'>Existing class-level safety configuration</p></div><ChevronRight className='h-4 w-4'/></button></li>)}{node?.level==='work_center'&&(<li><button type='button' onClick={()=>setMode({type:'equipment-tasks'})} className='flex w-full items-center gap-3 px-4 py-3 text-left'><Cog className='h-5 w-5 shrink-0 text-blue-500'/><div className='min-w-0 flex-1'><p className='text-sm'>Tasks</p><p className='truncate text-xs text-slate-500'>Task register · skills, permits and risk classification</p></div><ChevronRight className='h-4 w-4 shrink-0 text-slate-500'/></button></li>)}
                         {data.children.map((c) => (
                                     <li key={c.id}>
                                         <button onClick={() => open(c.id)} className='flex w-full items-center gap-3 px-4 py-3 text-left'>
@@ -774,7 +794,7 @@ export function LegacyNodeView({ id, canEdit }: { id: string; canEdit: boolean }
                                                 <p className='truncate text-sm text-white'>{c.name}</p>
                                                 <p className='text-xs text-slate-500'>
                                                     {labelOf(c, names)}
-                                                    {c.status === 'inactive' ? ' · inactive' : ''}
+                                                    {c.status === 'inactive' ? ' · inactive' : ''}{c.catalogueAssembly?.reviewRequired?' · catalogue candidate':''}
                                                 </p>
                                             </div>
                                             <ChevronRight className='h-4 w-4 shrink-0 text-slate-500' />
@@ -1204,14 +1224,16 @@ function NodeForm({
                     const res = await callBackend<{ id: string }>('/api/org/structure/recode', { id, segment });
                     id = res.id;
                 }
-                await callBackend('/api/org/structure/update', { id, name, description, status, managerRoleCode: allowsManager ? managerRoleCode : '', attributes: payloadAttributes });
+                const result=await callBackend<{assemblyWarning?:string}>('/api/org/structure/update', { id, name, description, status, managerRoleCode: allowsManager ? managerRoleCode : '', attributes: payloadAttributes });
+                if(result.assemblyWarning)await appConfirm('Equipment saved. Automatic default loading reported: '+result.assemblyWarning);
                 onDone(id !== existing.id ? id : undefined);
             } else {
-                const res = await callBackend<{ id: string }>('/api/org/structure/create', {
+                const res = await callBackend<{ id: string; assemblyWarning?:string }>('/api/org/structure/create', {
                     parentId: parent?.id ?? 'root', level, segment, name, description,
                     managerRoleCode: allowsManager ? managerRoleCode : '', attributes: payloadAttributes,
                     ...(level === 'work_center' ? { existingAssetTag } : {}),
                 });
+                if(res.assemblyWarning)await appConfirm('Equipment saved. Default assemblies were not fully loaded: '+res.assemblyWarning+' The equipment page will automatically retry pending defaults.');
                 onDone(res.id);
             }
         } catch (err) {
@@ -1466,7 +1488,8 @@ function NodeForm({
     );
 }
 
-function BomForm({ assembly, bom, onDone, onCancel,canEdit=true }: {canEdit?:boolean; assembly: Node; bom?: Bom; onDone: () => void; onCancel: () => void }) {
+function BomForm({ assembly, assemblies=[], bom, onDone, onCancel,canEdit=true }: {canEdit?:boolean; assemblies?:Node[]; assembly: Node; bom?: Bom; onDone: () => void; onCancel: () => void }) {
+    const [targetId,setTargetId]=useState(assembly.id);
     const [name, setName] = useState(bom?.name ?? assembly.name);
     const [status, setStatus] = useState(bom?.status ?? 'draft');
     const [lines, setLines] = useState<Array<{ component: string; description: string; quantity: string; unit: string }>>(
@@ -1480,7 +1503,7 @@ function BomForm({ assembly, bom, onDone, onCancel,canEdit=true }: {canEdit?:boo
         setError('');
         setBusy('save');
         try {
-            await callBackend('/api/org/bom/save', { assemblyId: assembly.id, bomId: bom?.id, name, status, lines: lines.filter((l) => l.component.trim()).map((l) => ({ ...l, quantity: Number(l.quantity) })) });
+            await callBackend('/api/org/bom/save', { assemblyId: targetId, bomId: bom?.id, name, status, lines: lines.filter((l) => l.component.trim()).map((l) => ({ ...l, quantity: Number(l.quantity) })) });
             onDone();
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Could not save.');
@@ -1511,6 +1534,8 @@ function BomForm({ assembly, bom, onDone, onCancel,canEdit=true }: {canEdit?:boo
             {!canEdit&&bom?<Card><h2 className='font-semibold'>{bom.name}</h2>{bom.lines.map((l,i)=><div key={i} className='border-b border-line py-3'><p className='font-semibold'>{l.component} · {l.description}</p><p>{l.quantity} {l.unit}</p>{l.installations?.map((x,j)=><p key={j} className='mt-2 text-xs'>Installed from <button className='underline' onClick={()=>navigate('organization_admin/work_orders/'+x.woCode)}>{x.woCode}</button> · task {x.taskId} · issue {x.issueId} · {x.quantity} · {x.installedAt}</p>)}</div>)}</Card>:<>
             <Card className='space-y-4'>
                 {!bom && <p className='text-xs text-slate-500'>Bills of materials are not codified. Each is identified by its assembly and version; components will be picked from inventory.</p>}
+                {!bom&&assemblies.length>0&&<SelectField id='bom-target' label='Equipment / assembly' value={targetId} onChange={e=>{setTargetId(e.target.value);setName(assemblies.find(a=>a.id===e.target.value)?.name||assembly.name);}}><option value={assembly.id}>{assembly.name} — equipment-level BOM</option>{assemblies.map(a=><option key={a.id} value={a.id}>{a.code} · {a.name}{a.catalogueAssembly?' (candidate)':''}</option>)}</SelectField>}
+                {!bom&&<p className='text-xs text-soft'>Catalogue assemblies are structural definitions; enter actual verified material codes and quantities below.</p>}
                 <Field id='bom-name' label='Name' maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
                 <SelectField id='bom-status' label='Status' value={status} onChange={(e) => setStatus(e.target.value)}>
                     <option value='draft'>Draft</option>

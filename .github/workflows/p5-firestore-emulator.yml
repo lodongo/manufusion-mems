@@ -35,7 +35,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
+      # Type check and unit suites run in code-check; this job only adds the Firestore emulator tests.
       - name: Verify no Google Cloud project can be touched by these tests
         env:
           MEMS_FIREBASE_PROJECT_ID: mems-p5-emulator-test

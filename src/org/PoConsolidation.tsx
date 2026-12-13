@@ -11,6 +11,7 @@ import { Alert, Field, SelectField } from '../components/ui';
 import { Segmented, useConfirm } from '../components/screen';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { API, PO_BASE, RQ_BASE, money, Section } from './PoExtras';
+import { PostingCheck, VERIFY_ACK, postingOf, rqKey, type PostingLine } from './PostingCheck';
 
 const KIND_LABEL: Record<string, string> = { material: 'Materials', service: 'Services', asset: 'Assets' };
 interface Scope {
@@ -219,10 +220,12 @@ export function WindowBanner({ w }: { w: WindowInfo }) {
 export function ConsolidationView({ id, onAttached }: { id: string; onAttached: (m: string) => void }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<ConsolidationData>(`${API}/orders/consolidation`, { id }), [id]);
     const confirm = useConfirm();
+    const [loadErr, setLoadErr] = useState('');
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not look for requisitions to consolidate.'}</Alert>;
     return (
         <div className='space-y-3'>
+            {loadErr && <Alert tone='error'>{loadErr}</Alert>}
             <WindowBanner w={data.window} />
             {data.spec.length > 0 && (
                 <Section title='Specification'>
@@ -251,13 +254,15 @@ export function ConsolidationView({ id, onAttached }: { id: string; onAttached: 
                         {data.canAttach && (
                             <Button
                                 variant='secondary'
-                                onClick={() =>
-                                    confirm.ask({ title: `Add ${r.number}`, message: `Its ${r.items} item(s) become lines of this order, which must then be validated again.`, confirmLabel: 'Add to order' }, async () => {
-                                        await callBackend(`${API}/orders/create`, { requisitionId: r.id, mode: 'consolidate', orderId: id });
+                                onClick={() => {
+                                    setLoadErr('');
+                                    void callBackend<{ lines: PostingLine[] }>(`${API}/requisitions/get`, { id: r.id }).then((full) =>
+                                    confirm.ask({ title: `Add ${r.number}`, message: <div className='space-y-2'><p>{`Its ${r.items} item(s) become lines of this order, which must then be validated again.`}</p><PostingCheck lines={full.lines} keyOf={rqKey} /></div>, confirmLabel: 'Add to order', acknowledge: VERIFY_ACK }, async () => {
+                                        await callBackend(`${API}/orders/create`, { requisitionId: r.id, mode: 'consolidate', orderId: id, ...postingOf(full.lines, rqKey) });
                                         reload();
                                         onAttached(`${r.number} added. Validate the order again.`);
-                                    })
-                                }
+                                    })).catch((e: unknown) => setLoadErr(e instanceof Error ? e.message : 'Could not load the requisition lines.'));
+                                }}
                             >
                                 Add
                             </Button>

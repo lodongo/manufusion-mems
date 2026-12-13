@@ -1,11 +1,11 @@
+import {MAINTENANCE_PROGRAM_V2,requestEngineType} from '../shared/maintenanceProgramClassification';
 import {WorkspaceViewPicker} from '../components/WorkspaceViewPicker';
 import {Screen} from '../components/screen';
-import {ExpectedDateHelp} from './MntExpectedDates';
 import MntTestDeletion from './MntTestDeletion';
 import MntApprovalProgress from './MntApprovalProgress';
 import {MaintenanceResponsibility,workGroupText,responsibleText,type MaintenanceRouting} from './mntShared';
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode, type TouchEvent } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Check, CheckCircle2, ClipboardList, ImagePlus, MapPin, Pencil, Send, Trash2, Undo2, Wrench, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type Dispatch, type SetStateAction, type ReactNode, type TouchEvent } from 'react';
+import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Check, CheckCircle2, ClipboardList, ImagePlus, Layers, Search, ShieldCheck, Factory, Activity, FileCheck, Pencil, Send, Trash2, Undo2, Wrench, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { workspaceNavigate as navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -16,12 +16,13 @@ import { fmtDate } from '../admin/format';
 import { AssemblyPicker, ChoicePicker, GroupPicker, Info, useFullScreen, LEVEL_LABEL, compressPhoto, critColor, findIn, type ListGroup, type MntLists, type MntSetup, type Place } from './mntShared';
 import { appConfirm } from '../components/dialogs';
 import MntGateHint from './MntGateHint';
+import {OrderAssessmentHeader} from './MntWorkOrder';
 
 // Maintenance (MNT): work requests, numbered WR + 8 digits by the server. Raising one only needs the place (the
 // equipment at least, the assembly when known); everything else is optional and is completed at review or assessment,
 // which build on the request without overwriting what the requester wrote. A reviewer (Artisan) either closes it when
 // no planning is needed (cause, solution, maintenance type; a supervisor confirms) or it is assessed, approved by a
-// technical supervisor and converted to a work order by a planner. The requester can never review their own request.
+// technical supervisor and converted to a work order by a planner. Authorized requesters may process their own request.
 // Mobile first: one decision per screen, big touch targets, action bar on top, content scrolls underneath.
 
 interface Row extends MaintenanceRouting {
@@ -47,8 +48,10 @@ interface Row extends MaintenanceRouting {
     criticalityColor: string;
     impactLabels: string[];
     photoCount: number;
+    priorityCode: string;
     priorityLabel: string;
     maintenanceTypeLabel: string;
+    maintenanceCategoryCode?:string; maintenanceCategoryLabel?:string; maintenanceSubcategoryCode?:string; maintenanceSubcategoryLabel?:string;
     requestedBy: string;
     requestedByName: string;
     requestedAt: string;
@@ -93,6 +96,8 @@ interface Closure {
 }
 interface Detail extends Row {
     description: string;
+    origin?: { kind: string; woCode: string; taskId: string; taskTitle: string } | null;
+    parentWoCode?: string;
     sourceCode: string;
     reviewAssignedName?: string;
     reviewRoleCode?: string;
@@ -101,6 +106,8 @@ interface Detail extends Row {
     testModeOverride?: boolean;
     reviewDecision?: string;
     requestApprovalEnabled?:boolean;
+    progress?:WrProgress;
+    conversionDraft?:Record<string,any>; linkedOrders?:Array<{code:string;title:string;scope:string;durability:string;status:string;statusLabel:string;owner:string;role:string;pendingAction:string;expectedStart:string;expectedEnd:string;scheduledStart:string;scheduledEnd:string;lateDays:number;completedTasks:number;taskCount:number;history:WrHistory[];canOpen:boolean}>;
     approvalPreview?:Parameters<typeof MntApprovalProgress>[0]['preview'];
     requestApproval?:{flow?:Parameters<typeof MntApprovalProgress>[0]['evidence'];status:string;submittedByName?:string;maintenanceTypeLabel?:string;scheduledStart?:string;scheduledEnd?:string;decisionNote?:string;decidedByName?:string};
     reviewCancellationCategory?: string;
@@ -165,16 +172,16 @@ export function NotEnabled() {
     );
 }
 
-export default function WorkRequests({ id, sub, area = 'requests' }: { id?: string; sub?: string; area?: 'requests' | 'assessments' }) {
+export default function WorkRequests({ id, sub, area = 'requests', category }: { id?: string; sub?: string; area?: 'requests' | 'assessments'; category?:string }) {
     const setup = useMntSetup();
     if (setup.loading && !setup.data) return <Spinner />;
     if (setup.error || !setup.data) return <Alert tone='error'>{setup.error || 'Could not load maintenance.'}</Alert>;
     const s = setup.data;
     if (!s.enabled) return <NotEnabled />;
     if (id === 'new' && area === 'assessments') return <Alert tone='error'>Create work requests in the Work Requests submodule.</Alert>;
-    if (id === 'new') return s.can.WR_create ? <NewRequest key={sub ?? 'new'} setup={s} assemblyId={sub} /> : <Alert tone='error'>Your job role or security role does not include raising work requests.</Alert>;
+    if (id === 'new') return s.can.WR_create ? <NewRequest key={sub ?? 'new'} setup={s} assemblyId={sub} category={category} /> : <Alert tone='error'>Your job role or security role does not include raising work requests.</Alert>;
     if (id && (/^WR\d{8}$/.test(id) || (area === 'assessments' && /^ASSM_\d{8}$/.test(id)))) return <RequestDetail key={id} code={id} setup={s} area={area} />;
-    return <RequestList setup={s} area={area} />;
+    return <RequestList key={category||area} setup={s} area={area} category={category} />;
 }
 
 // ---------------------------------------------------------------------------
@@ -207,8 +214,9 @@ function useColumns(): Array<Column<Row>> {
             { key: 'unit', label: 'Equipment unit', value: (r) => `${r.unitCode} ${r.unitName}` },
             { key: 'cc', label: 'Cost center', value: (r) => `${r.costCenterCode} ${r.costCenterName}`, hidden: true },
             { key: 'source', label: 'Source', value: (r) => `${r.sourceGroup} · ${r.sourceLabel}`, hidden: true },
-            { key: 'priority', label: 'Priority', value: (r) => r.priorityLabel },
-            { key: 'mtype', label: 'Maintenance type', value: (r) => r.maintenanceTypeLabel, hidden: true },
+            { key: 'priority', label: 'Priority', value: (r) => r.priorityLabel || 'Not set' },
+            { key: 'mtype', label: 'Maintenance category', value: (r) => r.maintenanceCategoryLabel || r.maintenanceTypeLabel || 'Unclassified' },
+            {key:'msub',label:'Subcategory',value:r=>r.maintenanceSubcategoryLabel||''},
             { key: 'impacts', label: 'Impacts', value: (r) => r.impactLabels.join(', '), hidden: true },
             { key: 'by', label: 'Requested by', value: (r) => r.requestedByName },
             { key: 'at', label: 'Requested', type: 'date', value: (r) => r.requestedAt, render: (r) => fmtDate(r.requestedAt) },
@@ -218,7 +226,7 @@ function useColumns(): Array<Column<Row>> {
     );
 }
 
-function RequestList({ setup, area }: { setup: MntSetup; area: 'requests' | 'assessments' }) {
+function RequestList({ setup, area, category }: { setup: MntSetup; area: 'requests' | 'assessments'; category?:string }) {
     const can = setup.can;
     type Tab = 'all' | 'open' | 'mine' | 'review';
     const [tab, setTab] = useState<Tab>(() => {
@@ -231,7 +239,7 @@ function RequestList({ setup, area }: { setup: MntSetup; area: 'requests' | 'ass
         return (['all', 'open', 'mine', 'review'].includes(requested) && (requested !== 'review' || can.WR_review || can.WR_close)
             ? requested : (can.WR_review || can.WR_close ? 'review' : 'all')) as Tab;
     });
-    const { data, error, loading, reload } = useLoad(() => callBackend<{ rows: Row[];testDeletionEnabled?:boolean }>('/api/org/mnt/wr/list', { view: area === 'assessments' ? 'legacy_assessment' : tab }), [tab, area]);
+    const { data, error, loading, reload } = useLoad(() => callBackend<{ rows: Row[];testDeletionEnabled?:boolean }>('/api/org/mnt/wr/list', { view: area === 'assessments' ? 'legacy_assessment' : tab, maintenanceCategoryCode:category||'' }), [tab, area,category]);
     const columns = useColumns();
     const tabs: Array<[Tab, string]> = [...((can.WR_review || can.WR_close) ? ([['review', 'To review']] as Array<[Tab, string]>) : []), ['open', 'Open'], ['mine', 'Mine'], ['all', 'All']];
     return (
@@ -243,7 +251,7 @@ function RequestList({ setup, area }: { setup: MntSetup; area: 'requests' | 'ass
                 <Spinner />
             ) : (
                 <RichTable
-                    id={area === 'assessments' ? 'mnt.assessments' : `mnt.wr.${tab}`}
+                    id={area === 'assessments' ? 'mnt.assessments' : `mnt.wr.${category||'all'}.${tab}`}
                     tabKey={tab}
                     title={area === 'assessments' ? 'Legacy assessments' : tabs.find(([value])=>value===tab)?.[1]??'Work requests'}
                     mobileRecordFields={['code','title','status','asset','priority','at']}
@@ -256,7 +264,7 @@ function RequestList({ setup, area }: { setup: MntSetup; area: 'requests' | 'ass
                     height='flex-1 min-h-[16rem]'
                     actions={
                         can.WR_create && area === 'requests' ? (
-                            <Button onClick={() => navigate('organization_admin/work_requests/new')}>
+                            <Button onClick={() => navigate(category==='MT01'?'organization_home/mnt_breakdown/new':category==='MT03'?'organization_home/mnt_corrective/new':'organization_admin/work_requests/new')}>
                                 <Wrench className='h-4 w-4' />
                                 New
                             </Button>
@@ -272,7 +280,7 @@ function RequestList({ setup, area }: { setup: MntSetup; area: 'requests' | 'ass
 // New request wizard
 // ---------------------------------------------------------------------------
 
-const STEPS = ['Where', 'Details', 'Photos', 'Review'] as const;
+const STEPS = ['Where is the issue?', 'Describe the issue', 'How did you find it?', 'What is affected?', 'Add photos (optional)', 'Review and submit'] as const;
 const MAX_IMPACTS = 5;
 const toggleImpact = (c: string) => (cur: string[]) => (cur.includes(c) ? cur.filter((x) => x !== c) : cur.length >= MAX_IMPACTS ? cur : [...cur, c]);
 interface GembaWrHandoff { id: string; observationId: string; assemblyId: string; assetTag: string; title: string; description: string; gembaTypeCode?: string; gembaTypeName?: string; photoPath?: string; photoUrl?: string }
@@ -286,22 +294,76 @@ function pendingGembaWr(assemblyId: string): GembaWrHandoff | null {
     } catch { return null; }
 }
 
-function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: string }) {
+type WrPhoto={token:string;url:string;preview?:string};
+function useWrPhotoUpload(setPhotos:Dispatch<SetStateAction<WrPhoto[]>>){
+    const [uploading,setUploading]=useState(0);
+    const [photoError,setPhotoError]=useState('');
+    const [photoStatus,setPhotoStatus]=useState('');
+    const busyRef=useRef(false);
+    const addPhotos=async(e:ChangeEvent<HTMLInputElement>)=>{
+        const files=Array.from(e.currentTarget.files??[]);
+        e.currentTarget.value='';
+        if(!files.length){setPhotoStatus('No photo selected.');return;}
+        if(busyRef.current)return;
+        busyRef.current=true;setUploading(files.length);setPhotoError('');
+        let uploaded=0;const errors:string[]=[];
+        try{
+            for(const [index,file] of files.entries()){
+                const name=file.name||'Photo '+(index+1);
+                try{
+                    setPhotoStatus('Preparing '+(index+1)+' of '+files.length+': '+name);
+                    const data=await compressPhoto(file);
+                    setPhotoStatus('Uploading '+(index+1)+' of '+files.length+': '+name);
+                    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+                    try{
+                        const res=await callBackend<{token:string;url:string;warning?:string}>('/api/org/mnt/wr/photo',{data},controller.signal);
+                        if(!res.token)throw new Error('The server did not confirm storage. Please retry.');
+                        setPhotos(p=>[...p,{token:res.token,url:res.url,preview:'data:image/jpeg;base64,'+data}]);
+                        uploaded++;if(res.warning)errors.push(name+': '+res.warning);
+                    }finally{clearTimeout(timer);}
+                }catch(err){errors.push(name+': '+(err instanceof Error?err.message:'Could not upload photo.'));}
+                finally{setUploading(n=>Math.max(0,n-1));}
+            }
+        }finally{
+            busyRef.current=false;setUploading(0);
+            setPhotoStatus(uploaded+' of '+files.length+' photos attached.');
+            setPhotoError(errors.join(' • '));
+        }
+    };
+    return {uploading,photoError,photoStatus,addPhotos};
+}
+function WrPhotoImage({photo,alt,className}:{photo:WrPhoto;alt:string;className:string}){
+    const [failed,setFailed]=useState(false);
+    const src=photo.preview||photo.url;
+    useEffect(()=>setFailed(false),[src]);
+    return src&&!failed?<img src={src} alt={alt} className={className} onError={()=>setFailed(true)}/>:<span className={'flex items-center justify-center bg-page p-2 text-center text-xs text-ink '+className}>Photo attached · preview unavailable</span>;
+}
+
+function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyId?: string;category?:string }) {
     const lists = setup.lists!;
     const [step, setStep] = useState(0);
+    const [categoryCode,setCategoryCode]=useState('');
+    const classification=MAINTENANCE_PROGRAM_V2.find(g=>g.code===categoryCode&&(g.code==='MT01'||g.code==='MT03'));
     const [place, setPlace] = useState<Place | null>(null);
     const browseId = useRef<string | undefined>(undefined);
     const pickerBack = useRef<(() => boolean) | null>(null);
+    const pickerNext=useRef<(() => void)|null>(null);
+    const [pickerCanNext,setPickerCanNext]=useState(false);
+    const registerPickerNext=useCallback((next:(()=>void)|null)=>{pickerNext.current=next;setPickerCanNext(!!next);},[]);
     const [placeError, setPlaceError] = useState('');
     const [loadingPlace, setLoadingPlace] = useState(false);
     const [assetTag, setAssetTag] = useState('');
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
+    const [priorityCode,setPriorityCode]=useState('');
     const [sourceCode, setSourceCode] = useState('');
+    const [sourceGroup,setSourceGroup]=useState('');
+    const [sourceGroupChoice,setSourceGroupChoice]=useState('');
+    const [impactGroup,setImpactGroup]=useState('');
+    const [impactGroupChoice,setImpactGroupChoice]=useState('');
     const [impactCodes, setImpactCodes] = useState<string[]>([]);
-    const [photos, setPhotos] = useState<Array<{ token: string; url: string }>>([]);
-    const [uploading, setUploading] = useState(0);
-    const [photoError, setPhotoError] = useState('');
+    const [photos,setPhotos]=useState<WrPhoto[]>([]);
+    const {uploading,photoError,photoStatus,addPhotos}=useWrPhotoUpload(setPhotos);
     const galleryRef = useRef<HTMLInputElement>(null);
     const cameraRef = useRef<HTMLInputElement>(null);
     const [busy, setBusy] = useState(false);
@@ -361,9 +423,12 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
 
     const again = () => {
         setCreated('');
+        setCategoryCode('');
         setTitle('');
         setDescription('');
+        setPriorityCode('');
         setSourceCode('');
+        setSourceGroup('');setSourceGroupChoice('');setImpactGroup('');setImpactGroupChoice('');
         setImpactCodes([]);
         setPhotos([]);
         setError('');
@@ -379,15 +444,29 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
     // All finding fields, including impacts, are required before request submission.
     const problems: string[][] = [
         place && asset && assetTag===place.defaultAssetTag ? [] : ['Choose the equipment (or its assembly) with a valid linked asset.'],
-        [...(title.trim().length < 3 ? ['Short title is required (at least 3 characters).'] : []), ...(description.trim().length < 10 ? ['What did you find? is required (at least 10 characters).'] : []), ...(!sourceCode ? ['Source of the finding is required.'] : []), ...(!impactCodes.length ? ['Choose at least one impact.'] : [])],
+        [...(title.trim().length < 3 ? ['Enter a short title (at least 3 characters).'] : []), ...(description.trim().length < 10 ? ['Describe what you found (at least 10 characters).'] : []),...(!lists.priorities.some(p=>p.code===priorityCode)?['Choose the request priority.']:[])],
+        !sourceCode ? ['Choose how you found the issue.'] : [],
+        !impactCodes.length ? ['Choose at least one impact.'] : [],
         [...(uploading ? ['Wait for the photos to finish uploading.'] : [])],
         [...(uploading ? ['Wait for the photos to finish uploading.'] : [])],
     ];
-    const canNext = step === STEPS.length - 1 ? problems.every((p) => !p.length) : problems[step].length === 0;
+    const canNext = !!classification && (step === STEPS.length - 1 ? problems.every((p) => !p.length) : problems[step].length === 0);
+    const sourceActive=lists.sources.find(g=>g.code===sourceGroup);
+    const impactActive=lists.impacts.find(g=>g.code===impactGroup);
+    const canAdvance=step===0?!loadingPlace&&pickerCanNext:step===2?(sourceActive?sourceActive.items.some(i=>i.code===sourceCode):lists.sources.some(g=>g.code===sourceGroupChoice)):step===3?(impactActive?impactCodes.length>0:!!impactGroupChoice||impactCodes.length>0):canNext;
     const screen = useFullScreen(!created);
+    const goNext=()=>{
+        if(!canAdvance)return;
+        if(step===0){if(!loadingPlace)pickerNext.current?.();return;}
+        if(step===2&&!sourceActive){setSourceGroup(sourceGroupChoice);return;}
+        if(step===3&&!impactActive&&impactGroupChoice){setImpactGroup(impactGroupChoice);return;}
+        if(step<STEPS.length-1)setStep(step+1);
+    };
     const goBack = () => {
+        if(step===2&&sourceActive){setSourceGroup('');return;}
+        if(step===3&&impactActive){setImpactGroup('');return;}
         if (step > 0) setStep(step - 1);
-        else if (!loadingPlace && !pickerBack.current?.()) navigate('organization_admin/work_requests');
+        else if (!loadingPlace && !pickerBack.current?.()) setCategoryCode('');
     };
     const swipeStart = useRef<{ x: number; y: number; at: number } | null>(null);
     const startSwipe = (event: TouchEvent<HTMLDivElement>) => {
@@ -405,29 +484,7 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
         const touch = event.changedTouches[0];
         const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
         if (Date.now() - start.at > 800 || Math.abs(dx) < 70 || Math.abs(dy) > 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-        if (dx < 0 && canNext && step < STEPS.length - 1) setStep(step + 1);
-        if (dx > 0 && (step > 0 || pickerBack.current)) {
-            if (step > 0) setStep(step - 1);
-            else pickerBack.current?.();
-        }
-    };
-
-    const addPhotos = async (e: ChangeEvent<HTMLInputElement>) => {
-        const files = Array.from(e.target.files ?? []);
-        e.target.value = '';
-        setPhotoError('');
-        for (const file of files) {
-            setUploading((n) => n + 1);
-            try {
-                const data = await compressPhoto(file);
-                const res = await callBackend<{ token: string; url: string }>('/api/org/mnt/wr/photo', { data });
-                setPhotos((p) => [...p, res]);
-            } catch (err) {
-                setPhotoError(err instanceof Error ? err.message : 'The photo could not be uploaded.');
-            } finally {
-                setUploading((n) => n - 1);
-            }
-        }
+        if(dx<0)goNext();else if(dx>0)goBack();
     };
 
     const submit = async () => {
@@ -435,6 +492,7 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
         setError('');
         try {
             const res = await callBackend<{ code: string }>('/api/org/mnt/wr/create', {
+                classificationVersion:4,maintenanceCategoryCode:categoryCode,priorityCode,
                 assemblyId: place?.assembly?.id || '',
                 equipmentId: place?.assembly ? '' : place?.unit?.id || '',
                 assetTag,
@@ -457,6 +515,24 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
         }
     };
 
+    if(!classification&&!created)return <div className={screen.className}>
+        <div className="shrink-0 border-b border-line pb-3 flex items-center gap-2">
+            <Button variant="secondary" onClick={()=>navigate(category==='MT01'?'organization_home/mnt_breakdown':category==='MT03'?'organization_home/mnt_corrective':'organization_admin/work_requests')}><ArrowLeft size={16}/> Back</Button>
+            <div><p className="text-xs text-soft">New work request · step 1 of {STEPS.length+1}</p><p className="font-semibold text-ink">Maintenance type</p></div>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto space-y-4 py-5">
+            <h2 className="text-2xl font-bold text-ink">Is this a breakdown?</h2>
+            <p className="text-sm text-soft">Has the equipment stopped working, lost part of its required function, or is the fault recurring intermittently?</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+                <button type="button" onClick={()=>setCategoryCode('MT01')} className="flex min-h-28 items-center gap-4 rounded-2xl border-2 border-red-500/60 bg-red-500/10 p-5 text-left shadow-sm active:scale-[0.98]">
+                    <AlertTriangle className="h-9 w-9 shrink-0 text-red-500"/><span className="min-w-0 flex-1"><span className="block text-xl font-bold text-ink">Yes</span><span className="block text-sm text-soft">Equipment has failed or lost function.</span></span><ArrowRight className="h-5 w-5 text-red-500"/>
+                </button>
+                <button type="button" onClick={()=>setCategoryCode('MT03')} className="flex min-h-28 items-center gap-4 rounded-2xl border-2 border-amber-500/60 bg-amber-500/10 p-5 text-left shadow-sm active:scale-[0.98]">
+                    <Wrench className="h-9 w-9 shrink-0 text-amber-500"/><span className="min-w-0 flex-1"><span className="block text-xl font-bold text-ink">No</span><span className="block text-sm text-soft">There is a defect or issue to correct.</span></span><ArrowRight className="h-5 w-5 text-amber-500"/>
+                </button>
+            </div>
+            <p className="text-xs text-soft">The maintenance reviewer will choose the technical subcategory later.</p>
+        </div></div>;
     if (created)
         return (
             <Card className='space-y-4 text-center'>
@@ -464,7 +540,7 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
                 <div>
                     <p className='text-sm text-slate-400'>Work request submitted</p>
                     <p className='mt-1 font-mono text-3xl font-bold tracking-wider text-white'>{created}</p>
-                    <p className='mt-2 text-sm text-slate-400'>It now waits for review by another authorised person.</p>
+                    <p className='mt-2 text-sm text-slate-400'>Review is available to authorized employees, including you if your role permits.</p>
                     {linkedGemba && <p className='mt-2 text-xs text-emerald-300'>Linked to its Gemba observation.</p>}
                     {linkError && <p className='mt-2 text-xs text-amber-400'>Request submitted, but Gemba linking needs attention: {linkError}</p>}
                 </div>
@@ -496,12 +572,12 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
                     </Button>
                     <div className='min-w-0 flex-1'>
                         <p className='text-xs text-slate-500'>
-                            New work request · step {step + 1} of {STEPS.length}
+                            New work request · step {step + 2} of {STEPS.length+1}
                         </p>
-                        <p className='truncate font-semibold text-white'>{STEPS[step]}</p>
+                        <p className='font-semibold leading-tight text-ink'>{STEPS[step]}</p>
                     </div>
                     {step < STEPS.length - 1 ? (
-                        <Button disabled={!canNext} onClick={() => setStep(step + 1)}>
+                        <Button disabled={!canAdvance} onClick={goNext}>
                             Next
                             <ArrowRight className='h-4 w-4' />
                         </Button>
@@ -513,82 +589,88 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
                     )}
                 </div>
                 <div className='flex gap-1'>
+                    <button type='button' aria-label='Maintenance type' onClick={()=>setCategoryCode('')} className='h-1.5 flex-1 rounded-full bg-brand'/>
                     {STEPS.map((label, i) => (
                         <button
                             key={label}
                             type='button'
                             aria-label={label}
-                            disabled={i > step && problems.slice(0, i).some((p) => p.length)}
+                            disabled={i > step}
                             onClick={() => setStep(i)}
                             className={`h-1.5 flex-1 rounded-full ${i < step ? 'bg-emerald-500' : i === step ? 'bg-emerald-300' : 'bg-slate-800'}`}
                         />
                     ))}
                 </div>
-                <p className='text-xs text-slate-500 sm:hidden mems-compact-hide'>Swipe left for next, right for back.</p>
-                {place && step > 0 && (
-                    <p className='flex items-center gap-1 truncate text-xs text-slate-400 mems-compact-hide'>
-                        <MapPin className='h-3 w-3 shrink-0' />
-                        {place.path.map((p) => p.code).join(' › ')}
-                    </p>
-                )}
+                <button type='button' className='text-sm text-left text-brand' onClick={()=>setCategoryCode('')}>{classification?.name} · Change</button>
+
             </div>
 
             {/* Step content scrolls; the page does not */}
-            <div className='min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain py-3' style={{ touchAction: 'pan-y' }} onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={() => { swipeStart.current = null; }}>
+            <div className={step===0?'flex min-h-0 flex-1 flex-col gap-2 overflow-hidden py-2':'min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain py-3'} style={{ touchAction: 'pan-y' }} onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={() => { swipeStart.current = null; }}>
                 {step === 0 && (
                     <>
                         {placeError && <Alert tone='error'>{placeError}</Alert>}
-                        {loadingPlace ? <Spinner /> : <AssemblyPicker allowEquipment selected={place?.assembly?.id ?? place?.unit?.id} onPick={choose}
+                        {loadingPlace ? <Spinner /> : <AssemblyPicker allowEquipment guided selected={place?.assembly?.id ?? place?.unit?.id} onPick={choose}
                             initialBrowseId={browseId.current} onBrowseChange={(id) => { browseId.current = id; }}
-                            onBackReady={(back) => { pickerBack.current = back; }} />}
+                            onBackReady={(back) => { pickerBack.current = back; }} onNextReady={registerPickerNext} />}
                     </>
                 )}
 
                 {step === 1 && (
-                    <>
-                        {place&&<MaintenanceResponsibility record={place}/>}
-                        <Field id='wr-title' label='Short title *' maxLength={120} placeholder='e.g. Oil leak at gearbox output seal' value={title} onChange={(e) => setTitle(e.target.value)} />
-                        <TextArea id='wr-desc' label='What did you find? *' rows={3} maxLength={2000} placeholder='What, where exactly, since when, anything already done.' value={description} onChange={(e) => setDescription(e.target.value)} />
-                        <p className='text-right text-xs text-slate-500'>{description.length}/2000</p>
-                        {pendingLink?.gembaTypeName && <p className='rounded-lg bg-brand/10 px-3 py-2 text-xs text-brand'>From {pendingLink.gembaTypeName} · linked Gemba observation</p>}
-                        <div className='rounded-2xl border-2 border-brand bg-brand/10 p-4 shadow-sm'>
-                            <p className='mb-2 text-base font-bold text-ink'>Source of the finding *</p>
-                            <p className='mb-3 text-sm text-soft'>Choose where this finding originated. This is required before submission.</p>
-                            <GroupPicker title='Select the source' groups={lists.sources} selected={sourceCode ? [sourceCode] : []} onToggle={(c) => setSourceCode(c === sourceCode ? '' : c)} />
+                    <div className='flex min-h-full items-center justify-center px-1 py-4' data-wr-finding>
+                        <div className='mx-auto w-full max-w-xl space-y-5 rounded-2xl border border-line bg-panel p-4 sm:p-6'>
+                            <div className='space-y-2 text-center'>
+                                <span className='mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand'><Pencil className='h-6 w-6'/></span>
+                                <h2 className='text-xl font-bold text-ink'>What is the issue?</h2>
+                                <p className='text-sm text-soft'>Give the issue a short title and describe what you observed.</p>
+                            </div>
+                            <Field id='wr-title' label='Short title *' required maxLength={120} minLength={3} placeholder='e.g. Oil leak at gearbox seal' hint='At least 3 characters' value={title} onChange={e=>setTitle(e.target.value)}/>
+                            <TextArea id='wr-desc' label='What did you find? *' required rows={5} maxLength={2000} minLength={10} placeholder='Describe what happened, where and when.' hint='At least 10 characters' value={description} onChange={e=>setDescription(e.target.value)}/>
+                            <RequestPriorityPicker lists={lists} value={priorityCode} onChange={setPriorityCode}/>
+                            {pendingLink?.gembaTypeName&&<p className='text-sm text-soft'>From {pendingLink.gembaTypeName} · linked Gemba observation</p>}
                         </div>
-                        <ChoicePicker
-                            title='Impact'
-                            multi
-                            required
-                            max={MAX_IMPACTS}
-                            hint='Up to 5 impacts: choose a category, tick the impacts, then change category to add more.'
-                            groups={lists.impacts}
-                            selected={impactCodes}
-                            onToggle={(c) => setImpactCodes(toggleImpact(c))}
-                        />
-                    </>
+                    </div>
                 )}
-
-                {step === 2 && (
+                {step === 2 && <WrChoiceCards
+                    title={sourceActive?'Choose the source':'How did you find it?'}
+                    hint={sourceActive?'Select a source, then swipe left or tap Next.':'Select a group, then swipe left or tap Next.'}
+                    group={sourceActive?.label}
+                    onGroups={sourceActive?()=>setSourceGroup(''):undefined}
+                    choices={sourceActive?sourceActive.items:lists.sources}
+                    selected={sourceActive?[sourceCode]:[sourceGroupChoice]}
+                    onSelect={code=>sourceActive?setSourceCode(code):setSourceGroupChoice(code)}
+                    kind='source'/>}
+                {step === 3 && <WrChoiceCards
+                    title={impactActive?'Choose the impacts':'What is affected?'}
+                    hint={impactActive?'Select all relevant impacts in this group.':'Select an impact group, then swipe left or tap Next.'}
+                    group={impactActive?.label}
+                    onGroups={impactActive?()=>{setImpactGroup('');setImpactGroupChoice('');}:undefined}
+                    choices={impactActive?impactActive.items:lists.impacts}
+                    selected={impactActive?impactCodes:[impactGroupChoice]}
+                    onSelect={code=>impactActive?setImpactCodes(toggleImpact(code)):setImpactGroupChoice(code)}
+                    kind='impact' count={impactCodes.length}
+                    maxReached={!!impactActive&&impactCodes.length>=MAX_IMPACTS}/>}
+                {step === 4 && (
                     <>
                         <p className='text-sm text-slate-400'>Photos are optional. Select images of any original size; each is compressed on your device before upload. Gemba photos transfer automatically.</p>
                         <div className='grid grid-cols-2 gap-2'>
-                            <button type='button' onClick={() => cameraRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-emerald-500/50 text-sm text-emerald-300'>
+                            <button type='button' disabled={!!uploading} onClick={() => cameraRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-emerald-500/50 text-sm text-emerald-300'>
                                 <Camera className='h-7 w-7' />
                                 Take photo
                             </button>
-                            <button type='button' onClick={() => galleryRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-slate-700 text-sm text-slate-300'>
+                            <button type='button' disabled={!!uploading} onClick={() => galleryRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-slate-700 text-sm text-slate-300'>
                                 <ImagePlus className='h-7 w-7' />
                                 From gallery
                             </button>
                             <input ref={cameraRef} type='file' accept='image/*' capture='environment' className='sr-only' onChange={addPhotos} aria-label='Take a photo' />
-                            <input ref={galleryRef} type='file' accept='image/*,.heic,.heif' multiple className='sr-only' onChange={addPhotos} aria-label='Choose photos from gallery' />
+                            <input ref={galleryRef} type='file' accept='image/*' multiple className='sr-only' onChange={addPhotos} aria-label='Choose photos from gallery' />
                         </div>
+                        <div role='status' aria-live='polite' className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'>{uploading>0?<div className='flex items-center gap-2'><Spinner/><span>{photoStatus}</span></div>:<span>{photoStatus||'Select a photo to attach. Large images are compressed automatically.'}</span>}</div>
                         {photoError && <Alert tone='error'>{photoError}</Alert>}
                         <div className='grid grid-cols-2 gap-2'>
                             {photos.map((p, i) => (
                                 <div key={p.token} className='relative overflow-hidden rounded-2xl border border-slate-800'>
-                                    <img src={p.url} alt={`Photo ${i + 1}`} className='aspect-square w-full object-cover' />
+                                    <WrPhotoImage photo={p} alt={`Photo ${i + 1}`} className='aspect-square w-full object-cover' />
                                     <button type='button' aria-label='Remove photo' onClick={() => setPhotos((cur) => cur.filter((x) => x.token !== p.token))} className='absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-slate-950/80 text-red-300'>
                                         <Trash2 className='h-4 w-4' />
                                     </button>
@@ -603,13 +685,14 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
                     </>
                 )}
 
-                {step === 3 && place && (
+                {step === 5 && place && (
                     <>
+                        <ReviewBlock label='Maintenance type' onEdit={()=>setCategoryCode('')}><p>{classification?.name}</p><p className='text-xs text-soft'>Technical subcategory is assigned during review.</p></ReviewBlock>
                         <ReviewBlock label='Where' onEdit={() => setStep(0)}>
                             <p className='text-white'>
                                 {place.assembly ? `${place.assembly.code} · ${place.assembly.name}` : `${place.unit?.code} · ${place.unit?.name}`}
                             </p>
-                            {!place.assembly && <p className='text-xs text-soft'>Equipment selected · assemblies are available beneath it.</p>}
+                            {!place.assembly && <p className='text-xs text-soft'>Equipment-level request · assembly not specified.</p>}
                             <p className='text-xs text-slate-400'>{place.path.map((p) => `${LEVEL_LABEL[p.level] ?? p.level} ${p.code}`).join(' › ')}</p>
                         </ReviewBlock>
                         <ReviewBlock label='Equipment-linked asset'>
@@ -618,14 +701,17 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
                             </p>
                             <p className='text-xs text-slate-400'>{asset?.className}</p>
                         </ReviewBlock>
-                        <ReviewBlock label='Details' onEdit={() => setStep(1)}>
+                        <ReviewBlock label='Short title' onEdit={() => setStep(1)}>
                             <p className='font-medium text-white'>{title.trim() || 'No title: one is made from the place'}</p>
-                            <p className='whitespace-pre-wrap text-sm text-slate-300'>{description.trim() || 'No description given.'}</p>
+                            </ReviewBlock>
+                        <ReviewBlock label='Finding' onEdit={()=>setStep(1)}><p className='whitespace-pre-wrap text-sm text-slate-300'>{description.trim() || 'No description given.'}</p></ReviewBlock>
+                        <ReviewBlock label='Priority' onEdit={()=>setStep(1)}><p className='font-semibold text-ink'>{lists.priorities.find(p=>p.code===priorityCode)?.label||'Not set'}</p></ReviewBlock>
+                        <ReviewBlock label='Source' onEdit={()=>{setSourceGroup('');setStep(2);}}>
                             <p className='mt-1 text-xs text-slate-400'>
                                 Source: {source ? `${source.group} · ${source.label}` : 'not given'}
                             </p>
                         </ReviewBlock>
-                        <ReviewBlock label={`Impact (${impactCodes.length}/${MAX_IMPACTS})`} onEdit={() => setStep(1)}>
+                        <ReviewBlock label={`Impact (${impactCodes.length}/${MAX_IMPACTS})`} onEdit={() => {setImpactGroup('');setImpactGroupChoice('');setStep(3);}}>
                             {!impactCodes.length && <p className='text-sm text-amber-300'>At least one impact is required.</p>}
                             <div className='flex flex-wrap gap-1'>
                                 {impactCodes.map((c) => {
@@ -635,10 +721,10 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
                             </div>
                             <p className='mt-1 text-xs text-slate-400'>Criticality is set by the assessor.</p>
                         </ReviewBlock>
-                        <ReviewBlock label={`Photos (${photos.length})`} onEdit={() => setStep(2)}>
+                        <ReviewBlock label={`Photos (${photos.length})`} onEdit={() => setStep(4)}>
                             <div className='flex gap-2 overflow-x-auto'>
                                 {photos.map((p, i) => (
-                                    <img key={p.token} src={p.url} alt={`Photo ${i + 1}`} className='h-20 w-20 shrink-0 rounded-xl object-cover' />
+                                    <WrPhotoImage key={p.token} photo={p} alt={`Photo ${i + 1}`} className='h-20 w-20 shrink-0 rounded-xl object-cover' />
                                 ))}
                             </div>
                         </ReviewBlock>
@@ -646,16 +732,48 @@ function NewRequest({ setup, assemblyId }: { setup: MntSetup; assemblyId?: strin
                     </>
                 )}
 
-                {problems[step].length > 0 && step !== 0 && (
-                    <ul className='space-y-0.5 text-xs text-amber-300'>
-                        {problems[step].map((p) => (
-                            <li key={p}>• {p}</li>
-                        ))}
-                    </ul>
-                )}
+
             </div>
         </div>
     );
+}
+
+function WrChoiceCards({title,hint,group,onGroups,choices,selected,onSelect,kind,count,maxReached=false}:{
+    title:string;hint:string;group?:string;onGroups?:()=>void;
+    choices:Array<{code:string;label:string;items?:Array<{code:string}>}>;
+    selected:string[];onSelect:(code:string)=>void;kind:'source'|'impact';count?:number;maxReached?:boolean;
+}){
+    const cardIcon=(label:string)=>{
+        if(/safety|hazard|health/i.test(label))return ShieldCheck;
+        if(/quality|audit|inspect|check/i.test(label))return FileCheck;
+        if(/production|operation|output/i.test(label))return Factory;
+        if(/maintenance|equipment|technical/i.test(label))return Wrench;
+        if(/monitor|condition|performance|downtime/i.test(label))return Activity;
+        return group?(kind==='source'?Search:AlertTriangle):Layers;
+    };
+    return <section className='mx-auto w-full max-w-3xl space-y-3 px-1 py-2' data-wr-choice-cards={kind}>
+        <div className='space-y-1 text-center'>
+            <h2 className='text-xl font-bold text-ink'>{title}</h2>
+            {group&&<p className='text-sm font-semibold text-brand'>{group}</p>}
+            <p className='text-sm text-soft'>{hint}</p>
+            {count!==undefined&&<p className='text-sm font-semibold text-ink'>{count} of {MAX_IMPACTS} impacts selected</p>}
+        </div>
+        <div className='grid grid-cols-2 gap-3 sm:grid-cols-3'>
+            {choices.map(item=>{
+                const active=selected.includes(item.code),Icon=cardIcon(item.label);
+                return <button type='button' key={item.code} aria-pressed={active} disabled={maxReached&&!active} onClick={()=>onSelect(item.code)}
+                    className={'flex min-h-28 min-w-0 flex-col items-start gap-2 rounded-2xl border-2 p-3 text-left disabled:opacity-50 '+(active?'border-brand bg-brand/10':'border-line bg-panel')}>
+                    <span className='flex w-full items-center justify-between'><Icon className={'h-6 w-6 '+(active?'text-brand':'text-soft')}/>{active?<CheckCircle2 className='h-5 w-5 text-brand'/>:<span className='h-5 w-5 rounded-full border border-line'/>}</span>
+                    <span className='break-words text-sm font-semibold leading-snug text-ink'>{item.label}</span>
+                    {item.items&&<span className='mt-auto text-xs text-soft'>{item.items.length} choices</span>}
+                </button>;
+            })}
+        </div>
+        {!choices.length&&<Alert tone='warn'>No choices are configured for this group.</Alert>}
+        {onGroups&&<div className='sticky bottom-0 border-t border-line bg-page py-2'>
+            <Button variant='secondary' className='w-full' onClick={onGroups}><Layers className='h-4 w-4'/>{kind==='impact'?'Choose another impact group':'Back to source groups'}</Button>
+        </div>}
+    </section>;
 }
 
 function ReviewBlock({ label, onEdit, children }: { label: string; onEdit?: () => void; children: ReactNode }) {
@@ -690,6 +808,10 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
     const [confirmationType,setConfirmationType]=useState('');
+    const [reviewSubcategory,setReviewSubcategory]=useState('');
+    const [classifying,setClassifying]=useState(false);
+    const [confirmedOrders,setConfirmedOrders]=useState<string[]>([]);
+    const [showFullBrief,setShowFullBrief]=useState(false);
     const [section,setSection]=useState<'request'|'assessment'|'tasks'|'summary'>(area === 'assessments' ? 'assessment' : 'request');
     const [tasksDirty,setTasksDirty]=useState(false);
     const goSection=async (next:'request'|'assessment'|'tasks'|'summary')=>{
@@ -697,12 +819,14 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
         setMode('');setActionError('');setSection(next);
     };
     // Phones: assessing (classification or tasks) runs full screen, above the app header and footer.
-    const screen = useFullScreen(section === 'tasks' || section === 'assessment' || mode === 'assess');
+    const screen = useFullScreen(section === 'tasks' || section === 'assessment' || mode === 'assess' || classifying);
 
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the work request.'}</Alert>;
     const r = data;
     const can = r.can;
+    const effectiveConfirmationType=requestEngineType(r.maintenanceCategoryCode||'')||confirmationType||String(r.conversionDraft?.reviewMaintenanceType||'');
+    const reviewSub=reviewSubcategory||String(r.conversionDraft?.reviewSubcategory||'')||r.maintenanceSubcategoryCode||'';
 
     const run = async (action: string, extra: Record<string, unknown> = {}) => {
         setBusy(true);
@@ -722,6 +846,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
         }
     };
 
+    if(classifying)return <div data-wr-classification className={screen.className+' min-h-0 min-w-0 overflow-hidden gap-2'} onFocusCapture={screen.keepInView}><div className='shrink-0 flex items-center gap-2'><Button variant='secondary' onClick={()=>setClassifying(false)}><ArrowLeft size={18}/></Button><p className='font-semibold text-ink'>{r.code} · Technical Classification</p></div><OrderAssessmentHeader wo={{...r,maintenanceTypeCode:effectiveConfirmationType}} options={r.assemblyOptions} cycle={setup.maintenanceCycle} can={can.toAssessment} testOverride={!!r.testModeOverride} conversion={{subcategory:reviewSub,maintenanceType:effectiveConfirmationType,onConfirmed:(codes)=>{setConfirmedOrders(codes);setClassifying(false);setMode('');setSection('request');reload();}}} onDone={reload} onBack={()=>setClassifying(false)}/></div>;
     if (mode === 'edit') return <EditRequest detail={r} lists={lists} onDone={() => (setMode(''), reload())} onCancel={() => setMode('')} />;
     if (mode === 'close') return <CloseAtReview detail={r} lists={lists} onDone={(woCode) => {setMode('');if(woCode)navigate(`organization_admin/work_orders/${woCode}`);else reload();}} onCancel={() => setMode('')} />;
     if (mode === 'review_cancel') return <CancelAtReview detail={r} onDone={() => (setMode(''), reload())} onCancel={() => setMode('')} />;
@@ -735,7 +860,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     if (can.startReview) buttons.push({ key: 'start', label: 'Start review', icon: <ClipboardList className='h-4 w-4' />, onClick: () => run('start_review') });
     if (can.close) buttons.push({ key: 'close', label: r.status==='returned'?'Close returned request':Number(r.reviewProcessVersion) >= 2 ? 'Close (no assessment)' : 'Close – no planning needed', icon: <Check className='h-4 w-4' />, variant: 'secondary', onClick: () => setMode('close') });
     if (can.reviewCancel && Number(r.reviewProcessVersion)<2) buttons.push({ key: 'reviewCancel', label: 'Cancel (review)', icon: <X className='h-4 w-4' />, variant: 'danger', onClick: () => setMode('review_cancel') });
-    if (can.toAssessment) buttons.push({ key: 'toAssessment', label: 'Confirm', icon: <ClipboardList className='h-4 w-4' />, onClick: () => setMode('to_assess') });
+    if (can.toAssessment) buttons.push({ key: 'toAssessment', label: 'Classify & convert', icon: <ClipboardList className='h-4 w-4' />, onClick: () => setMode('to_assess') });
     if (can.assess && !can.reviewAssessment) buttons.push({ key: 'assess', label: assessed ? 'Update work assessment' : 'Start work assessment', icon: <ClipboardList className='h-4 w-4' />, variant: assessed ? 'secondary' : 'primary', onClick: () => {setSection('assessment');setMode('assess');} });
     if (can.reviewAssessment && assessed && r.assessmentTasks.length>0) buttons.push({ key: 'reviewAssessment', label: 'Approve assessment', icon: <CheckCircle2 className='h-4 w-4' />, variant: 'primary', onClick: () => {setSection('summary');setMode('review_assessment');} });
     if (can.convert) buttons.push({ key: 'convert', label: 'Convert to work order', icon: <Wrench className='h-4 w-4' />, variant: assessed ? 'primary' : 'secondary', onClick: () => setMode('convert') });
@@ -754,7 +879,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     const minNote = mode === 'review_assessment' || mode === 'return_assessment' || mode === 'reject_closure' ? 10 : 5;
 
     return (
-        <div className={screen.className} onFocusCapture={screen.keepInView}>
+        <div className={screen.className+' min-h-0 overflow-hidden'} onFocusCapture={screen.keepInView}>
             {/* Action bar on top */}
             <div className='shrink-0 space-y-2 border-b border-line bg-page pb-2'>
                 <div className='flex items-center gap-2'>
@@ -766,7 +891,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                         <p className='truncate text-xs text-slate-400'>{r.statusLabel}</p>
                     </div>
                     {area === 'assessments' && <Button variant='secondary' onClick={() => navigate(`organization_admin/work_requests/${r.code}`)}>Original request</Button>}
-                    {r.woCode && (
+                    {r.woCode && r.progress?.workOrder?.canOpen && (
                         <Button variant='secondary' onClick={() => navigate(`organization_admin/work_orders/${r.woCode}`)}>
                             {r.woCode}
                         </Button>
@@ -775,6 +900,18 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
 
             </div>
 
+            <section data-wr-pinned-brief className='shrink-0 rounded-xl border border-brand/40 border-l-4 border-l-brand bg-panel p-3 shadow-sm'>
+                <h2 className='break-words text-lg font-bold leading-snug text-ink'>{r.title}</h2>
+                <p className='mt-1 line-clamp-3 whitespace-pre-wrap break-words text-sm leading-snug text-ink'>{r.description||'No description recorded.'}</p>
+                {(r.description.length>100||r.description.includes('\n'))&&<button type='button' className='mt-1 text-xs font-semibold text-brand' onClick={()=>setShowFullBrief(true)}>Full description</button>}
+                <div className='mt-2 flex flex-wrap items-center gap-1.5'>
+                    <Badge tone={WR_TONE[r.status]??'muted'}>{r.statusLabel}</Badge>
+                    <span className='rounded-full border border-line px-2 py-0.5 text-xs font-semibold text-ink'>Priority: {r.priorityLabel||'Not set'}</span>
+                    {r.criticalityCode?<span className='rounded-full px-2 py-0.5 text-xs font-semibold text-white' style={{background:critColor(r.criticalityCode,r.criticalityColor)}}>{r.criticalityLabel}</span>:<Badge>Criticality: set at assessment</Badge>}
+                    {r.criticalityOriginalLabel&&<Badge>Raised as {r.criticalityOriginalLabel}</Badge>}
+                </div>
+            </section>
+            {showFullBrief&&<div role='dialog' aria-modal='true' aria-label='Full request description' className='fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4' onClick={()=>setShowFullBrief(false)}><div className='max-h-[80dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-panel p-4' onClick={e=>e.stopPropagation()}><h2 className='text-lg font-bold text-ink'>{r.title}</h2><p className='my-3 whitespace-pre-wrap break-words text-ink'>{r.description}</p><Button className='w-full' onClick={()=>setShowFullBrief(false)}>Close</Button></div></div>}
             {r.testModeOverride&&(!code.startsWith('ASSM_')||area==='assessments')&&<div className="shrink-0"><MntTestDeletion kind={code.startsWith('ASSM_')?'assessment':'request'} code={code} onDeleted={()=>navigate(area==='assessments'?'organization_admin/work_orders/legacy_assessments':'organization_admin/work_requests')}/></div>}
             <div className='flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden'>
               <nav aria-label='Work request menu' className='flex shrink-0 gap-1 overflow-x-auto border-b border-slate-800 py-2'>
@@ -789,9 +926,16 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                   {icon}<span>{title}</span></button>)}
               </nav>
               <div className='min-h-0 min-w-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain px-1 py-3 sm:px-4'>
+                {confirmedOrders.length>0&&<Card className='space-y-2'><div className='flex items-center gap-2 text-ink'><CheckCircle2 className='h-5 w-5 text-emerald-500'/><p className='font-semibold'>{confirmedOrders.length} Work Order(s) confirmed</p></div><p className='text-sm text-soft'>All proposed actions have been converted. Each order requires its own task assessment.</p>{confirmedOrders.map(c=><p key={c} className='font-mono text-sm font-semibold text-ink'>{c}</p>)}</Card>}
+                {r.origin?.kind==='pm_check'&&<div className='rounded-xl border border-amber-500/50 bg-amber-500/5 p-3 text-sm'>
+                   <p className='font-semibold'>Issue observed on a PM check</p>
+                   <p className='text-soft'>Raised from {r.origin.woCode}{r.origin.taskTitle?' · '+r.origin.taskTitle:''}. Confirming this request creates a sub-order of {r.parentWoCode||r.origin.woCode}.</p>
+                   <Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+r.origin!.woCode)}>Open {r.origin.woCode}</Button>
+                </div>}
+                {r.maintenanceCategoryCode&&<p className='rounded-xl border border-line p-3 text-sm font-medium'>{r.maintenanceCategoryLabel} · {r.maintenanceSubcategoryLabel||'Subcategory to be assigned during review'}</p>}
                 <MaintenanceResponsibility record={r}/>
                 <MntApprovalProgress preview={r.approvalPreview} evidence={r.requestApproval?.flow}/>
-                {r.requestApproval&&<Card className='space-y-2'><p className='font-semibold'>Work Request approval · {r.requestApproval.status}</p><p className='text-sm text-soft'>Submitted by {r.requestApproval.submittedByName||'reviewer'} · {r.requestApproval.maintenanceTypeLabel} · {r.requestApproval.scheduledStart} to {r.requestApproval.scheduledEnd}</p>{r.requestApproval.decisionNote&&<p className='text-sm text-soft'>{r.requestApproval.decidedByName}: {r.requestApproval.decisionNote}</p>}{can.approveRequest&&<><TextArea label='Decision notes (minimum 10 characters)' rows={3} value={note} onChange={e=>setNote(e.target.value)}/><div className='flex flex-wrap gap-2'><Button busy={busy} disabled={note.trim().length<10} onClick={()=>void run('approve_request')}>Approve and create Work Order</Button><Button variant='secondary' disabled={busy||note.trim().length<10} onClick={()=>void run('return_request_approval')}>Return for correction</Button></div></>}</Card>}
+                {r.requestApproval&&<Card className='space-y-2'><p className='font-semibold'>Work Request approval · {r.requestApproval.status}</p><p className='text-sm text-soft'>Submitted by {r.requestApproval.submittedByName||'reviewer'} · {r.requestApproval.maintenanceTypeLabel} · Dates set during assessment</p>{r.requestApproval.decisionNote&&<p className='text-sm text-soft'>{r.requestApproval.decidedByName}: {r.requestApproval.decisionNote}</p>}{can.approveRequest&&<><TextArea label='Decision notes (minimum 10 characters)' rows={3} value={note} onChange={e=>setNote(e.target.value)}/><div className='flex flex-wrap gap-2'><Button busy={busy} disabled={note.trim().length<10} onClick={()=>void run('approve_request')}>Approve and create Work Order</Button><Button variant='secondary' disabled={busy||note.trim().length<10} onClick={()=>void run('return_request_approval')}>Return for correction</Button></div></>}</Card>}
                 {actionError && !mode && <MntGateHint message={actionError}/>}
                 {section==='assessment' && !mode && <Card className='space-y-3'>
                    <p className='text-xs font-semibold uppercase tracking-wider text-emerald-300'>Separate stage · Work Assessment</p>
@@ -817,13 +961,13 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
 
                 {mode === 'to_assess' && <Card className='space-y-3'>
                     <h2 className='text-lg font-semibold text-ink'>Confirm Work Request</h2>
-                    <p className='text-sm text-soft'>{r.requestApprovalEnabled?'If the configured approval rule applies, MEMS submits the confirmation to an independent approver before creating the Work Order.':'MEMS will create the numbered Work Order immediately.'} Assessment is its first step. The confirmed request remains linked and read-only.</p>
-                    <SelectField id='confirm-maintenance-type' label='Maintenance type *' value={confirmationType} onChange={e=>{setConfirmationType(e.target.value);setStartDate('');setEndDate('');}}><option value=''>Choose maintenance type</option>{lists.maintenanceTypes.map(t=><option key={t.code} value={t.code}>{t.label}</option>)}</SelectField>
-                    <p className='text-sm text-soft'>{setup.maintenanceCycle?.restrictedTypes.includes(confirmationType)?'Expected window: next cycle '+setup.maintenanceCycle.nextStart:confirmationType?'Same-cycle work is allowed.':''} {setup.maintenanceCycle?.timeZone}</p>
-                    <ExpectedDateHelp/><p className='text-xs text-soft'>Scheduled dates initially match these dates. Expected dates are locked once assessment is completed.</p><div className='grid grid-cols-1 gap-3 sm:grid-cols-2'><Field label='Expected start date *' className='mt-1' type='date' min={setup.maintenanceCycle?.restrictedTypes.includes(confirmationType)?setup.maintenanceCycle.nextStart:setup.maintenanceCycle?.today} max={setup.maintenanceCycle?.restrictedTypes.includes(confirmationType)?(setup.maintenanceCycle?.nextStart?new Date(Date.parse(setup.maintenanceCycle.nextStart+'T00:00:00Z')+6*86400000).toISOString().slice(0,10):undefined):undefined} value={startDate} onChange={e=>{setStartDate(e.target.value);if(endDate<e.target.value)setEndDate('');}} required/><Field label='Expected end date *' className='mt-1' type='date' min={startDate} max={setup.maintenanceCycle?.restrictedTypes.includes(confirmationType)?(setup.maintenanceCycle?.nextStart?new Date(Date.parse(setup.maintenanceCycle.nextStart+'T00:00:00Z')+6*86400000).toISOString().slice(0,10):undefined):undefined} value={endDate} onChange={e=>setEndDate(e.target.value)} required/></div>
+                    <p className='text-sm text-soft'>Complete Technical Classification first, then review and confirm all proposed Work Orders together.</p>
+                    {r.maintenanceCategoryCode?<ReviewSubcategory category={r.maintenanceCategoryCode} value={reviewSub} onChange={setReviewSubcategory}/>:<SelectField id='confirm-maintenance-type' label='Maintenance type *' value={confirmationType} onChange={e=>{setConfirmationType(e.target.value);}}><option value=''>Choose maintenance type</option>{lists.maintenanceTypes.map(t=><option key={t.code} value={t.code}>{t.label}</option>)}</SelectField>}
+                    {!r.priorityCode&&<Alert tone='warn'>Set the Work Request priority before conversion. {can.edit&&<Button variant='secondary' onClick={()=>setMode('edit')}>Edit request priority</Button>}</Alert>}
+                    <p className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'>Each proposed solution will have its own scope, temporary or permanent designation and expected dates. No order is created until you confirm the final review.</p>
                     {actionError && <Alert tone='error'>{actionError}</Alert>}
                     <div className='flex gap-2'>
-                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!confirmationType||!startDate||!endDate||endDate<startDate||startDate<(setup.maintenanceCycle?.restrictedTypes.includes(confirmationType)?setup.maintenanceCycle.nextStart:setup.maintenanceCycle?.today||'')} onClick={() => run('confirm_review',{maintenanceTypeCode:confirmationType,scheduledStart:startDate,scheduledEnd:endDate})}>{r.requestApprovalEnabled?'Confirm / submit for approval':'Confirm & create Work Order'}</Button>
+                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!r.priorityCode||!effectiveConfirmationType||!!r.maintenanceCategoryCode&&!reviewSub} onClick={() => setClassifying(true)}>Start Technical Classification</Button>
                         <Button variant='secondary' onClick={() => setMode('')}>Back</Button>
                     </div>
                 </Card>}
@@ -903,7 +1047,9 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                       {b.icon}<span className='min-w-0 break-words text-center'>{b.label}</span>
                     </Button>)}
                   </div>}
-                  {can.ownRequest&&['submitted','under_review'].includes(r.status)&&<p className='text-xs text-slate-400'>You raised this request. You may edit or cancel it until technical assessment is first saved.</p>}
+                  {can.ownRequest&&<p className='text-sm text-soft'>You raised this request. Processing actions are available only where your role and location permissions allow them.</p>}
+                  {!!r.linkedOrders?.length&&<Card className='space-y-3'><h3 className='font-semibold text-ink'>Linked Work Orders ({r.linkedOrders.length})</h3>{r.linkedOrders.map(o=><details key={o.code} className='rounded-xl border border-line p-3'><summary className='cursor-pointer font-semibold text-ink'>{o.code} · {o.durability||'Work Order'} · {o.statusLabel}</summary><p className='mt-2 text-sm text-ink'>{o.scope}</p><p className='text-sm text-soft'>Expected {o.expectedStart||'Not set'} → {o.expectedEnd||'Not set'} · Tasks {o.completedTasks}/{o.taskCount}</p><p className='text-sm text-soft'>Pending: {o.pendingAction} · {[o.owner,o.role].filter(Boolean).join(' · ')}</p>{o.lateDays>0&&<Alert tone='warn'>{o.lateDays} day(s) overdue</Alert>}{o.canOpen&&<Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+o.code)}>Open order</Button>}<HistoryCard history={o.history}/></details>)}</Card>}
+                  {r.progress&&<WrProgressCard progress={r.progress} requestHistory={r.history} onRefresh={reload}/>}
                 {r.status === 'returned' && r.returnNote && (
                     <Card>
                         <p className='text-xs font-semibold uppercase tracking-wider text-red-300'>Information requested</p>
@@ -925,32 +1071,11 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                     </Card>
                 )}
 
-                <Card>
-                    <div className='flex items-start gap-3'>
-                        <span className='mt-1 h-10 w-2 shrink-0 rounded-full' style={{ background: critColor(r.criticalityCode, r.criticalityColor) }} />
-                        <div className='min-w-0 flex-1'>
-                            <h2 className='text-lg font-semibold text-white'>{r.title}</h2>
-                            <div className='mt-2 flex flex-wrap gap-1'>
-                                <Badge tone={WR_TONE[r.status] ?? 'muted'}>{r.statusLabel}</Badge>
-                                {r.criticalityCode ? (
-                                    <span className='rounded-full px-2 py-0.5 text-xs font-semibold text-white' style={{ background: critColor(r.criticalityCode, r.criticalityColor) }}>
-                                        {r.criticalityLabel}
-                                    </span>
-                                ) : (
-                                    <Badge>Criticality: set at assessment</Badge>
-                                )}
-                                {r.criticalityOriginalLabel && <Badge>Raised as {r.criticalityOriginalLabel}</Badge>}
-                            </div>
-                        </div>
-                    </div>
-                    <p className='mt-3 whitespace-pre-wrap text-sm text-slate-300'>{r.description || 'No description yet: added at review.'}</p>
-                </Card>
-
                 {r.photos.length > 0 && (
                     <div className='flex gap-2 overflow-x-auto pb-1'>
                         {r.photos.map((p, i) => (
-                            <button key={p.token} type='button' onClick={() => setZoom(p.url)} className='shrink-0'>
-                                <img src={p.url} alt={`Photo ${i + 1}`} className='h-28 w-28 rounded-2xl object-cover' />
+                            <button key={p.token} type='button' disabled={!p.url} onClick={() => setZoom(p.url)} className='shrink-0'>
+                                <WrPhotoImage photo={p} alt={`Photo ${i + 1}`} className='h-28 w-28 rounded-2xl object-cover' />
                             </button>
                         ))}
                     </div>
@@ -994,7 +1119,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                     <Info label='Requested by' value={`${r.requestedByName} · ${fmtDate(r.requestedAt)}`} />
                 </Card>
 
-                <HistoryCard history={r.history} />
+                {!r.progress&&<HistoryCard history={r.history} />}
                 </>}
                 {section==='tasks' && <MntTaskAssessment key={r.code} code={r.code} initial={r.assessmentTasks||[]} editable={can.assess&&!can.reviewAssessment} onSaved={reload} onDirtyChange={setTasksDirty}
                     context={{asset:`${r.assetTag} · ${r.assetName}`,assembly:`${r.assemblyCode} · ${r.assemblyName}`,equipment:`${r.unitCode} · ${r.unitName}`}}/>}
@@ -1098,6 +1223,32 @@ function AssessmentSummary({detail,canReview,busy,onApprove,onReturn}:{detail:De
     </div>;
 }
 
+type WrTrackedResource={label:string;status:string;reference:string};
+type WrHistory={at:string;name:string;action:string;note:string};
+type WrProgress={asOf:string;terminal:boolean;stage:string;owner:string;role:string;diagnostic:string;ageHours:number|null;stageHours:number|null;requestTransitions:WrHistory[];workOrder:null|{code:string;title:string;description:string;status:string;statusLabel:string;createdAt:string;updatedAt:string;expectedStart:string;expectedEnd:string;scheduledStart:string;scheduledEnd:string;expectedLateDays:number;scheduledLateDays:number;technicalEvaluation:string;natureLabel:string;maintenanceTypeLabel:string;criticalityLabel:string;priorityLabel:string;solutions:string[];tasks:{id:string;title:string;status:string;description:string;hours:number;spares:WrTrackedResource[];services:WrTrackedResource[]}[];taskCount:number;completedTasks:number;states:{label:string;hours:number;waiting:boolean}[];history:WrHistory[];transitions:WrHistory[];dateChanges:WrHistory[];canOpen:boolean}};
+function WrProgressCard({progress:p,requestHistory,onRefresh}:{progress:WrProgress;requestHistory:WrHistory[];onRefresh:()=>void}){
+ const w=p.workOrder,age=(n:number|null)=>n===null?'Not recorded':n<24?Math.round(n)+'h':Math.floor(n/24)+'d '+Math.round(n%24)+'h';
+ const history=[...[...requestHistory,...p.requestTransitions].map(e=>({...e,action:'Request · '+e.action})),...(w?[...w.history,...w.transitions,...w.dateChanges].map(e=>({...e,action:'Work Order · '+e.action})):[])].sort((a,b)=>a.at.localeCompare(b.at));
+ return <div className='space-y-3' data-request-progress>
+   <Card className='space-y-3'><div className='flex items-center justify-between gap-2'><div><p className='text-xs text-soft'>Request pathway</p><h3 className='text-lg font-bold text-ink'>{p.stage||'Awaiting update'}</h3></div><Button variant='secondary' onClick={onRefresh}>Refresh</Button></div>
+    <div className='grid grid-cols-2 gap-2'>{[['Request age',age(p.ageHours)],['Time in current stage',p.terminal?'Completed':age(p.stageHours)]].map(([k,v])=><div key={k} className='rounded-xl border border-line bg-page p-3'><p className='text-xs text-soft'>{k}</p><p className='font-bold text-ink'>{v}</p></div>)}</div>
+    {!p.terminal&&<div className='rounded-xl border border-line bg-page p-3'><p className='text-xs text-soft'>Pending action</p><p className='font-semibold text-ink'>{p.stage}</p><p className='text-sm text-soft'>{[p.owner,p.role].filter(Boolean).join(' · ')||'Responsible employee not resolved'}</p>{p.diagnostic&&<p className='text-sm text-soft'>{p.diagnostic}</p>}</div>}
+    <p className='text-xs text-soft'>As of {new Date(p.asOf).toLocaleString()}</p>
+   </Card>
+   {w&&<Card className='space-y-3'><div><p className='text-xs text-soft'>Linked Work Order · {w.code}</p><h3 className='text-lg font-semibold text-ink'>{w.title}</h3><p className='text-sm text-ink'>{w.statusLabel}</p></div>
+    {w.canOpen&&<Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+w.code)}>Open Work Order</Button>}
+    <div className='grid grid-cols-2 gap-2'>{[['Expected start',w.expectedStart],['Expected end',w.expectedEnd],['Scheduled start',w.scheduledStart],['Scheduled end',w.scheduledEnd]].map(([k,v])=><div key={k} className='rounded-lg border border-line p-2'><p className='text-xs text-soft'>{k}</p><p className='text-sm font-medium text-ink'>{v||'Not set'}</p></div>)}</div>
+    {(w.expectedLateDays>0||w.scheduledLateDays>0)&&<Alert tone='warn'>Expected target delay: {w.expectedLateDays} day(s) · Scheduled delay: {w.scheduledLateDays} day(s)</Alert>}
+    <p className='text-sm text-soft'>{w.description}</p>{w.technicalEvaluation&&<p className='text-sm text-ink'>{w.technicalEvaluation}</p>}
+    <p className='text-sm text-soft'>{[w.natureLabel,w.maintenanceTypeLabel,w.criticalityLabel,w.priorityLabel,...w.solutions].filter(Boolean).join(' · ')}</p>
+    <p className='font-semibold text-ink'>Tasks completed: {w.completedTasks}/{w.taskCount}</p><div className='h-2 overflow-hidden rounded-full bg-page border border-line'><div className='h-full bg-brand' style={{width:(w.taskCount?100*w.completedTasks/w.taskCount:0)+'%'}}/></div>
+    {w.tasks.map(t=><details key={t.id} className='rounded-xl border border-line p-3'><summary className='cursor-pointer text-sm font-semibold text-ink'>{t.title} · {t.status}</summary><p className='mt-2 text-sm text-soft'>{t.description}</p><p className='text-xs text-soft'>Estimated duration: {t.hours}h</p>{[['Spares',t.spares],['Services',t.services]].map(([label,resources])=>(resources as WrTrackedResource[]).length>0&&<div key={String(label)} className='mt-2'><p className='text-xs font-semibold text-ink'>{String(label)}</p>{(resources as WrTrackedResource[]).map((v,i)=><p key={i} className='text-sm text-soft'>{v.label} · {v.status.replace(/_/g,' ')} {v.reference&&' · '+v.reference}</p>)}</div>)}</details>)}
+    {w.states.length>0&&<details className='rounded-xl border border-line p-3'><summary className='cursor-pointer text-sm font-semibold text-ink'>Time spent at each stage</summary>{w.states.map((s,i)=><div key={i} className='flex justify-between gap-2 py-2 text-sm text-ink'><span>{s.label}</span><span>{age(s.hours)}</span></div>)}</details>}
+   </Card>}
+   <details className='rounded-xl border border-line p-3'><summary className='cursor-pointer font-semibold text-ink'>Full request and Work Order history ({history.length})</summary><HistoryCard history={history}/></details>
+ </div>;
+}
+
 export function HistoryCard({ history }: { history: Array<{ at: string; name: string; action: string; note: string }> }) {
     return (
         <Card>
@@ -1108,7 +1259,7 @@ export function HistoryCard({ history }: { history: Array<{ at: string; name: st
                         <p className='text-white'>
                             {h.action} · {h.name}
                         </p>
-                        <p className='text-xs text-slate-500'>{fmtDate(h.at)}</p>
+                        <p className='text-xs text-slate-500'>{h.at&&Number.isFinite(Date.parse(h.at))?new Date(h.at).toLocaleString():h.at}</p>
                         {h.note && <p className='text-xs text-slate-300'>{h.note}</p>}
                     </li>
                 ))}
@@ -1126,7 +1277,6 @@ function AssessPanel({ detail, lists, onDone, onCancel }: { detail: Detail; list
     const [severity, setSeverity] = useState(a.severityCode || detail.criticalityCode);
     const [solutions, setSolutions] = useState<string[]>(a.solutions.map((x) => x.code));
     const [mtype, setMtype] = useState(a.maintenanceTypeCode);
-    const [prio, setPrio] = useState(a.priorityCode);
     const [note, setNote] = useState(a.note);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
@@ -1141,7 +1291,7 @@ function AssessPanel({ detail, lists, onDone, onCancel }: { detail: Detail; list
         setBusy(true);
         setError('');
         try {
-            await callBackend('/api/org/mnt/wr/action', { code: detail.code, action: 'assess', technicalEvaluation: evaluation.trim(), assemblyId, natureCode: nature, severityCode: severity, solutionCodes: solutions, maintenanceTypeCode: mtype, priorityCode: prio, note: note.trim() });
+            await callBackend('/api/org/mnt/wr/action', { code: detail.code, action: 'assess', technicalEvaluation: evaluation.trim(), assemblyId, natureCode: nature, severityCode: severity, solutionCodes: solutions, maintenanceTypeCode: mtype, note: note.trim() });
             onDone();
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Could not save the assessment.');
@@ -1181,10 +1331,6 @@ function AssessPanel({ detail, lists, onDone, onCancel }: { detail: Detail; list
                 <option value=''>Select…</option>
                 {lists.maintenanceTypes.map((i) => <option key={i.code} value={i.code}>{i.label}</option>)}
             </SelectField>
-            <SelectField id='as-prio' label='Priority (optional)' value={prio} onChange={(e) => setPrio(e.target.value)}>
-                <option value=''>Not set</option>
-                {lists.priorities.map((i) => <option key={i.code} value={i.code}>{i.label}</option>)}
-            </SelectField>
             <TextArea id='as-note' label='Assessment note (optional)' rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
             {missing.length > 0 && <p className='text-xs text-amber-300'>Still needed: {missing.join(', ')}.</p>}
             {error && <Alert tone='error'>{error}</Alert>}
@@ -1223,6 +1369,11 @@ export function ClosureCard({ closure, pending = false }: { closure: Closure; pe
 }
 
 /** Fixed on the spot: close at review with cause, solution and maintenance type. A supervisor confirms. */
+function ReviewSubcategory({category,value,onChange}:{category:string;value:string;onChange:(v:string)=>void}){
+    const group=MAINTENANCE_PROGRAM_V2.find(g=>g.code===category);
+    return <div className='space-y-2'><p className='font-medium text-ink'>{group?.name}</p><SelectField label='Technical subcategory *' value={value} onChange={e=>onChange(e.target.value)}><option value=''>Choose subcategory</option>{group?.subcategories.map(s=><option key={s.code} value={s.code}>{s.name}</option>)}</SelectField><p className='text-xs text-soft'>{group?.subcategories.find(s=>s.code===value)?.description||'Classify the issue after technical review.'}</p></div>;
+}
+
 function CloseAtReview({ detail, lists, onDone, onCancel }: { detail: Detail; lists: MntLists; onDone: (woCode?:string) => void; onCancel: () => void }) {
     const [cause, setCause] = useState('');
     const [failureMode, setFailureMode] = useState(detail.failureModeCode || '');
@@ -1231,7 +1382,8 @@ function CloseAtReview({ detail, lists, onDone, onCancel }: { detail: Detail; li
     const [employeeQuery,setEmployeeQuery] = useState('');
     const people = detail.closurePeople || [];
     const visiblePeople = people.filter(p=>p.uid===closedByUid || p.name.toLowerCase().includes(employeeQuery.trim().toLowerCase()));
-    const [mtype, setMtype] = useState(detail.assessment.maintenanceTypeCode||'');
+    const [mtype, setMtype] = useState(requestEngineType(detail.maintenanceCategoryCode||'')||detail.assessment.maintenanceTypeCode||'');
+    const [reviewSub,setReviewSub]=useState(detail.maintenanceSubcategoryCode||'');
     const [noResources,setNoResources]=useState(false);
     const [description, setDescription] = useState('');
     const [typed, setTyped] = useState('');
@@ -1242,12 +1394,12 @@ function CloseAtReview({ detail, lists, onDone, onCancel }: { detail: Detail; li
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const screen = useFullScreen(true);
-    const missing = [!failureMode ? 'failure mode' : '', !cause ? 'failure cause' : '', !solutions.length ? 'solution type' : '', !people.some(p=>p.uid===closedByUid) ? 'closed by' : '', description.trim().length < 10 ? 'what was done (10+ characters)' : '', !closedDate || closedDate>localToday ? 'closure date' : '', !Number.isInteger(Number(durationMinutes)) || Number(durationMinutes)<=0 || Number(durationMinutes)>525600 ? 'actual time taken (minutes)' : '', !mtype?'maintenance type':'',!noResources?'confirm no spares or services':'',...(!direct ? [typed.trim() !== detail.code ? `type ${detail.code}` : ''] : [])].filter(Boolean);
+    const missing = [!failureMode ? 'failure mode' : '', !cause ? 'failure cause' : '', !solutions.length ? 'solution type' : '', !people.some(p=>p.uid===closedByUid) ? 'closed by' : '', description.trim().length < 10 ? 'what was done (10+ characters)' : '', !closedDate || closedDate>localToday ? 'closure date' : '', !Number.isInteger(Number(durationMinutes)) || Number(durationMinutes)<=0 || Number(durationMinutes)>525600 ? 'actual time taken (minutes)' : '', !mtype?'maintenance type':'',detail.maintenanceCategoryCode&&!reviewSub?'technical subcategory':'',!noResources?'confirm no spares or services':'',...(!direct ? [typed.trim() !== detail.code ? `type ${detail.code}` : ''] : [])].filter(Boolean);
     const save = async () => {
         setBusy(true);
         setError('');
         try {
-            const result=await callBackend<{woCode?:string}>('/api/org/mnt/wr/action', { code: detail.code, action: 'close_review', causeCode: cause, failureModeCode:failureMode, solutionCodes:solutions, closedByUid, closedDate, durationMinutes: Number(durationMinutes), maintenanceTypeCode:mtype,noSparesOrServices:noResources,...(!direct ? {confirm: typed.trim()} : {}), description: description.trim() });
+            const result=await callBackend<{woCode?:string}>('/api/org/mnt/wr/action', { code: detail.code, action: 'close_review', causeCode: cause, failureModeCode:failureMode, solutionCodes:solutions, closedByUid, closedDate, durationMinutes: Number(durationMinutes), maintenanceTypeCode:mtype,maintenanceSubcategoryCode:reviewSub,noSparesOrServices:noResources,...(!direct ? {confirm: typed.trim()} : {}), description: description.trim() });
             onDone(result.woCode);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Could not close the request.');
@@ -1267,10 +1419,10 @@ function CloseAtReview({ detail, lists, onDone, onCancel }: { detail: Detail; li
                 <ChoicePicker title='Failure cause' required hint='Choose the category and specific cause.' groups={lists.rootCauses} selected={cause ? [cause] : []} onToggle={(c) => setCause(c === cause ? '' : c)} />
                 <ChoicePicker title='Solution types' required multi max={5} hint='Choose a category, then the applicable solution subcategories (up to five).' groups={lists.solutions} selected={solutions} onToggle={(code)=>setSolutions(old=>old.includes(code)?old.filter(x=>x!==code):old.length<5?[...old,code]:old)} />
                 <TextArea id='cl-desc' label='What was done? *' rows={4} maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)} />
-                <SelectField id='cl-mtype' label='Type of maintenance * (decides the GL account)' value={mtype} onChange={(e) => setMtype(e.target.value)}>
+                {detail.maintenanceCategoryCode?<ReviewSubcategory category={detail.maintenanceCategoryCode} value={reviewSub} onChange={setReviewSub}/>:<SelectField id='cl-mtype' label='Type of maintenance * (decides the GL account)' value={mtype} onChange={(e) => setMtype(e.target.value)}>
                     <option value=''>Select…</option>
                     {lists.maintenanceTypes.map((i) => <option key={i.code} value={i.code}>{i.label}</option>)}
-                </SelectField>
+                </SelectField>}
                 <label className='flex min-h-11 items-start gap-3 rounded-xl border border-line p-3 text-sm'><input type='checkbox' checked={noResources} onChange={e=>setNoResources(e.target.checked)}/><span>No spare parts or external services were used. The linked Work Order reuses these completion details.</span></label>
                 <div className='grid gap-3 sm:grid-cols-2'>
                     <Field id='cl-date' type='date' label='Closure date *' max={localToday} value={closedDate} onChange={(e) => setClosedDate(e.target.value)} />
@@ -1349,38 +1501,26 @@ function CancelAtReview({ detail, onDone, onCancel }: { detail: Detail; onDone: 
     </Card>;
 }
 
+function RequestPriorityPicker({lists,value,onChange}:{lists:MntLists;value:string;onChange:(code:string)=>void}){return <section data-wr-priority className='space-y-2'><p className='text-sm font-semibold text-ink'>Priority *</p><p className='text-xs text-soft'>How urgently does the issue need attention?</p><div className='grid grid-cols-2 gap-2'>{lists.priorities.map(p=><button key={p.code} type='button' aria-pressed={value===p.code} onClick={()=>onChange(p.code)} className={'min-h-12 rounded-xl border-2 p-3 text-left text-sm font-semibold text-ink '+(value===p.code?'border-brand bg-brand/10':'border-line bg-panel')}><span className='flex items-center gap-2'><span className='h-2.5 w-2.5 shrink-0 rounded-full' style={{background:p.color||'currentColor'}}/>{p.label}{value===p.code&&<CheckCircle2 className='ml-auto h-4 w-4 shrink-0 text-brand'/>}</span></button>)}</div>{!lists.priorities.length&&<Alert tone='warn'>No priorities configured.</Alert>}</section>;}
+
 function EditRequest({ detail, lists, onDone, onCancel }: { detail: Detail; lists: MntLists; onDone: () => void; onCancel: () => void }) {
     const [title, setTitle] = useState(detail.titleAuto ? '' : detail.title);
     const [description, setDescription] = useState(detail.description);
+    const [priorityCode,setPriorityCode]=useState(detail.priorityCode||detail.assessment.priorityCode||'');
     const [sourceCode, setSourceCode] = useState(detail.sourceCode);
     const [impactCodes, setImpactCodes] = useState(detail.impacts.map((i) => i.code));
-    const [photos, setPhotos] = useState(detail.photos);
-    const [uploading, setUploading] = useState(0);
+    const [photos,setPhotos]=useState<WrPhoto[]>(detail.photos);
+    const {uploading,photoError,photoStatus,addPhotos}=useWrPhotoUpload(setPhotos);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
-    const ok = title.trim().length >= 3 && description.trim().length >= 10 && !!sourceCode && impactCodes.length > 0 && impactCodes.length <= MAX_IMPACTS && !uploading;
+    const ok = title.trim().length >= 3 && description.trim().length >= 10 && lists.priorities.some(p=>p.code===priorityCode) && !!sourceCode && impactCodes.length > 0 && impactCodes.length <= MAX_IMPACTS && !uploading;
     const screen = useFullScreen(true);
 
-    const addPhotos = async (e: ChangeEvent<HTMLInputElement>) => {
-        const files = Array.from(e.target.files ?? []);
-        e.target.value = '';
-        for (const file of files) {
-            setUploading((n) => n + 1);
-            try {
-                const res = await callBackend<{ token: string; url: string }>('/api/org/mnt/wr/photo', { data: await compressPhoto(file) });
-                setPhotos((p) => [...p, res]);
-            } catch (err) {
-                setError(err instanceof Error ? err.message : 'The photo could not be uploaded.');
-            } finally {
-                setUploading((n) => n - 1);
-            }
-        }
-    };
     const save = async () => {
         setBusy(true);
         setError('');
         try {
-            await callBackend('/api/org/mnt/wr/action', { code: detail.code, action: 'edit', title, description, sourceCode, impactCodes, photos: photos.map((p) => p.token) });
+            await callBackend('/api/org/mnt/wr/action', { code: detail.code, action: 'edit', title, description, priorityCode, sourceCode, impactCodes, photos: photos.map((p) => p.token) });
             onDone();
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Could not save.');
@@ -1404,12 +1544,13 @@ function EditRequest({ detail, lists, onDone, onCancel }: { detail: Detail; list
                 {detail.returnNote && <Alert tone='info'>Requested: {detail.returnNote}</Alert>}
                 <Field id='ed-title' label='Short title *' maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} />
                 <TextArea id='ed-desc' label='What did you find? *' rows={4} maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)} />
+                <RequestPriorityPicker lists={lists} value={priorityCode} onChange={setPriorityCode}/>
                 <GroupPicker title='Source of the finding *' groups={lists.sources} selected={sourceCode ? [sourceCode] : []} onToggle={(c) => setSourceCode(c === sourceCode ? '' : c)} />
                 <ChoicePicker title='Impact' required multi max={MAX_IMPACTS} groups={lists.impacts} selected={impactCodes} onToggle={(c) => setImpactCodes(toggleImpact(c))} />
                 <div className='grid grid-cols-3 gap-2'>
                     {photos.map((p) => (
                         <div key={p.token} className='relative overflow-hidden rounded-xl border border-slate-800'>
-                            <img src={p.url} alt='Photo' className='aspect-square w-full object-cover' />
+                            <WrPhotoImage photo={p} alt='Photo' className='aspect-square w-full object-cover' />
                             <button type='button' aria-label='Remove photo' onClick={() => setPhotos((cur) => cur.filter((x) => x.token !== p.token))} className='absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-full bg-slate-950/80 text-red-300'>
                                 <Trash2 className='h-4 w-4' />
                             </button>
@@ -1419,10 +1560,13 @@ function EditRequest({ detail, lists, onDone, onCancel }: { detail: Detail; list
                         <label className='flex aspect-square cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-500/50 text-xs text-emerald-300'>
                             <Camera className='h-6 w-6' />
                             Add photo
-                            <input type='file' accept='image/*' capture='environment' className='sr-only' onChange={addPhotos} />
+                            <input type='file' accept='image/*' capture='environment' disabled={!!uploading} className='sr-only' onChange={addPhotos} />
                         </label>
                     )}
                 </div>
+                <label className='flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-panel p-3 text-sm font-semibold text-ink'><ImagePlus className='h-5 w-5'/> From gallery<input type='file' accept='image/*' multiple disabled={!!uploading} className='sr-only' onChange={addPhotos}/></label>
+                <p role='status' aria-live='polite' className='text-sm text-ink'>{photoStatus||'Choose a photo to attach.'}</p>
+                {photoError&&<Alert tone='error'>{photoError}</Alert>}
                 {error && <Alert tone='error'>{error}</Alert>}
             </div>
         </div>

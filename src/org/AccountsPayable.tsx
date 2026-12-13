@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Check, Paperclip, Plus, RefreshCw, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
@@ -8,6 +8,7 @@ import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { openStored } from './fileTools';
+import { ACCOUNTS_ACK, AccountsCheck, accountsOf, type PostingAccount } from './PostingCheck';
 
 // Finance > Accounts Payable: supplier invoices (matched, approved under the chart of authority, then posted to
 // payables), supplier payments (approved, then posted Dr payables Cr bank and withholding tax), receipt corrections
@@ -54,6 +55,7 @@ interface StepT {
     note: string;
 }
 interface InvFull extends InvRow {
+    postingAccounts: PostingAccount[];
     lines: Array<{ no: number; qty: number; value: number }>;
     expectedDetail: { goods: number; charges: number; tax: number; total: number };
     varianceReason: string;
@@ -96,8 +98,8 @@ function InvoiceDetail({ id }: { id: string }) {
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Invoice not found.'}</Alert>;
     const d = data;
-    const act = (title: string, message: string, url: string, body: Record<string, unknown>, done: string, reason?: { label: string; minLength: number }, danger = false) =>
-        confirm.ask({ title, message, confirmLabel: title, ...(reason ? { reason } : {}), ...(danger ? { tone: 'danger' as const } : {}) }, async (r) => {
+    const act = (title: string, message: ReactNode, url: string, body: Record<string, unknown>, done: string, reason?: { label: string; minLength: number }, danger = false, acknowledge?: string) =>
+        confirm.ask({ title, message, confirmLabel: title, ...(reason ? { reason } : {}), ...(danger ? { tone: 'danger' as const } : {}), ...(acknowledge ? { acknowledge } : {}) }, async (r) => {
             await callBackend(url, { id, ...body, ...(reason ? { reason: r } : {}) });
             setNotice(done);
             reload();
@@ -164,7 +166,7 @@ function InvoiceDetail({ id }: { id: string }) {
             <div className='flex flex-wrap gap-2'>
                 {d.can.decide && (
                     <>
-                        <Button onClick={() => act('Approve', `Approve ${d.id} for ${money(d.amount, d.currency)}. If this is the last level it is posted to payables.`, `${AP}/invoices/decide`, { action: 'approve' }, 'Approved.')}>
+                        <Button onClick={() => act('Approve', <div className='space-y-2'><p>{`Approve ${d.id} for ${money(d.amount, d.currency)}. If this is the last level it is posted to payables.`}</p><AccountsCheck accounts={d.postingAccounts ?? []} /></div>, `${AP}/invoices/decide`, { action: 'approve', ...accountsOf(d.postingAccounts ?? []) }, 'Approved.', undefined, false, ACCOUNTS_ACK)}>
                             <Check className='mr-1 h-4 w-4' /> Approve
                         </Button>
                         <Button variant='danger' onClick={() => act('Reject', 'The invoice is rejected and its receipts are free to be invoiced again.', `${AP}/invoices/decide`, { action: 'reject' }, 'Rejected.', { label: 'Reason', minLength: 10 }, true)}>
@@ -234,6 +236,7 @@ function Invoices() {
 
 interface PayRow {
     id: string;
+    legalEntityId: string;
     vendorName: string;
     currency: string;
     gross: number;
@@ -256,6 +259,7 @@ interface PayRow {
 function NewPayment({ onDone, onClose }: { onDone: (m: string) => void; onClose: () => void }) {
     const opts = useLoad(() => callBackend<{ methods: Array<{ value: string; label: string }>; invoices: Array<InvRow & { vendorId: string; legalEntityId: string; legalEntityCode: string; available: number }> }>(`${AP}/payments/options`, {}), []);
     const [group, setGroup] = useState('');
+    const [payProblem, setPayProblem] = useState('');
     const [amt, setAmt] = useState<Record<string, string>>({});
     const [date, setDate] = useState(today());
     const [method, setMethod] = useState('bank_transfer');
@@ -335,13 +339,14 @@ function NewPayment({ onDone, onClose }: { onDone: (m: string) => void; onClose:
                         </>
                     )}
                     {missing.length > 0 && group && <p className='text-xs text-amber-300'>Still needed: {missing.join('; ')}</p>}
+                    {payProblem && <Alert tone='error'>{payProblem}</Alert>}
                     <Button
                         disabled={!group || missing.length > 0}
                         onClick={() =>
-                            confirm.ask({ title: 'Send for approval', message: `Payment of ${money(gross, cur)} for ${chosen.length} invoice(s). It is approved under the chart of authority; the final approval posts it.`, confirmLabel: 'Send for approval', acknowledge: 'The supplier bank details were verified independently.' }, async () => {
-                                const out = await callBackend<{ id: string }>(`${AP}/payments/create`, { invoices: chosen.map(({ id, amount }) => ({ id, amount })), date, method, reference, whtAmount: Number(wht || 0), whtNote, note });
+                            void callBackend<{ accounts: PostingAccount[] }>(`${AP}/payments/accounts`, { legalEntityId: list[0]?.legalEntityId ?? '', wht: Number(wht || 0) }).then(({ accounts }) => confirm.ask({ title: 'Send for approval', message: <div className='space-y-2'><p>{`Payment of ${money(gross, cur)} for ${chosen.length} invoice(s). It is approved under the chart of authority; the final approval posts it.`}</p><AccountsCheck accounts={accounts} /></div>, confirmLabel: 'Send for approval', acknowledge: 'The supplier bank details were verified independently.' + ' ' + ACCOUNTS_ACK }, async () => {
+                                const out = await callBackend<{ id: string }>(`${AP}/payments/create`, { ...accountsOf(accounts), invoices: chosen.map(({ id, amount }) => ({ id, amount })), date, method, reference, whtAmount: Number(wht || 0), whtNote, note });
                                 onDone(`${out.id} sent for approval.`);
-                            })
+                            })).catch((e: unknown) => setPayProblem(messageOf(e)))
                         }
                     >
                         Send for approval
@@ -356,6 +361,7 @@ function NewPayment({ onDone, onClose }: { onDone: (m: string) => void; onClose:
 function Payments({ canPay }: { canPay: boolean }) {
     const { data, error, loading, reload } = useLoad(() => callBackend<{ rows: PayRow[] }>(`${AP}/payments/list`, {}), []);
     const [adding, setAdding] = useState(false);
+    const [failure, setFailure] = useState('');
     const [notice, setNotice] = useState('');
     const [sel, setSel] = useState<PayRow | null>(null);
     const confirm = useConfirm();
@@ -378,6 +384,7 @@ function Payments({ canPay }: { canPay: boolean }) {
     return (
         <div className='space-y-3'>
             {notice && <Alert tone='success'>{notice}</Alert>}
+            {failure && <Alert tone='error'>{failure}</Alert>}
             {adding && <NewPayment onClose={() => setAdding(false)} onDone={(m) => { setAdding(false); setNotice(m); reload(); }} />}
             {sel && (
                 <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
@@ -396,7 +403,7 @@ function Payments({ canPay }: { canPay: boolean }) {
                     {!sel.canDecide && sel.why && <p className='text-xs text-muted'>{sel.why}</p>}
                     {sel.canDecide && (
                         <div className='flex gap-2'>
-                            <Button onClick={() => confirm.ask({ title: 'Approve payment', message: `Approve ${sel.id}. The last level posts Dr payables, Cr bank and withholding tax.`, confirmLabel: 'Approve' }, async () => { await callBackend(`${AP}/payments/decide`, { id: sel.id, action: 'approve' }); setSel(null); setNotice('Approved.'); reload(); })}>
+                            <Button onClick={() => void callBackend<{ accounts: PostingAccount[] }>(`${AP}/payments/accounts`, { legalEntityId: sel.legalEntityId, wht: sel.wht }).then(({ accounts }) => confirm.ask({ title: 'Approve payment', message: <div className='space-y-2'><p>{`Approve ${sel.id}. The last level posts Dr payables, Cr bank and withholding tax.`}</p><AccountsCheck accounts={accounts} /></div>, confirmLabel: 'Approve', acknowledge: ACCOUNTS_ACK }, async () => { await callBackend(`${AP}/payments/decide`, { id: sel.id, action: 'approve', ...accountsOf(accounts) }); setSel(null); setNotice('Approved.'); reload(); })).catch((e: unknown) => setFailure(messageOf(e)))}>
                                 <Check className='mr-1 h-4 w-4' /> Approve
                             </Button>
                             <Button variant='danger' onClick={() => confirm.ask({ title: 'Reject payment', message: 'The invoices become open for payment again.', confirmLabel: 'Reject', tone: 'danger', reason: { label: 'Reason', minLength: 10 } }, async (reason) => { await callBackend(`${AP}/payments/decide`, { id: sel.id, action: 'reject', reason }); setSel(null); setNotice('Rejected.'); reload(); })}>

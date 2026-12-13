@@ -17,7 +17,7 @@ import MntGateHint from './MntGateHint';
 const money = (n: number, currency: string) => `${currency} ${Number(n || 0).toLocaleString('en', { maximumFractionDigits: 2 })}`;
 const COST_LABEL: Record<string, string> = { none: 'Not submitted', pending: 'Waiting for approval', approved: 'Approved', stale: 'Changed since approval: submit again', rejected: 'Rejected: submit again', withdrawn: 'Withdrawn', superseded: 'Dates moved to another period: submit again' };
 
-export default function MntReadiness({ code, wo, cycle, checklist, canPlan, currency, onDone, testModeOverride = false }: { code: string; wo: MntData; cycle?:MntData; checklist: MntData; canPlan: boolean; currency: string; onDone: () => void; testModeOverride?: boolean }) {
+export default function MntReadiness({ code, wo, cycle, checklist, canPlan, currency, onDone, onReadinessConfirmed, testModeOverride = false }: { code: string; wo: MntData; cycle?:MntData; checklist: MntData; canPlan: boolean; currency: string; onReadinessConfirmed?: () => void; onDone: () => void; testModeOverride?: boolean }) {
     const [specialist,setSpecialist]=useState<Record<string,MntData>>({});
     const [start, setStart] = useState<string>(wo.scheduledStart || '');
     const [end, setEnd] = useState<string>(wo.scheduledEnd || '');
@@ -53,6 +53,8 @@ export default function MntReadiness({ code, wo, cycle, checklist, canPlan, curr
             const r = await mntApi({ code, action, ...body });
             setInfo(r.requestId ? `${ok} (${r.requestId}).` : ok);
             onDone();
+            // Plan confirmed: go straight to creating or attaching the maintenance window.
+            if (action === 'confirm_readiness') onReadinessConfirmed?.();
         } catch (e) {
             setFailure(e instanceof Error ? e.message : 'Could not save.');
         } finally {

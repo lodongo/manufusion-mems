@@ -39,7 +39,8 @@ export function detectValueColumns(columns: Array<{ key: string; label: string; 
     const out: string[] = [];
     for (const c of columns) {
         if (c.type === 'number') {
-            out.push(c.key);
+            // A numeric identifier (line or item number, key `no`, `seq`…) is never totalled.
+            if (!ID_WORDS.test(c.key)) out.push(c.key);
             continue;
         }
         if (c.type === 'date' || ID_WORDS.test(c.label) || ID_WORDS.test(c.key)) continue;

@@ -10,7 +10,7 @@ import {sameCalendarPeriods,budgetPeriodEnabled,budgetYearEnabled} from './calen
 import {laterClosedPeriods,normalizedPeriodSelection,reopensClosedPeriod,sequentialCloseReadiness} from './calendarPeriodSelection';
 import {memoized,newRequestMemo,type RequestMemo} from './requestMemo';
 import {chainAdjustments,consecutiveCloseProblem,type PeriodDiffs} from './periodCloseChain';
-import {financeLocalDate,requestedPeriodStatus} from './calendarLifecycle';
+import {financeLocalDate,requestedPeriodStatus,canResumeCurrentPeriod} from './calendarLifecycle';
 import {advanceFinancePeriods} from './finCore';
 import {forceDeletableCalendarRecord,calendarDependencyFingerprint,forceDeleteYearReview} from './calendarResetDependencies';
 import {legacyGlIssues} from './legacyGlCleanup';
@@ -1040,7 +1040,7 @@ export const finRoutes = {
                 const p = y.periods.find((x) => x.no === nos[0]);
                 if (!p) throw new HttpError(404, 'Period not found.');
                 const from = to === 'closing' ? 'open' : 'closing';
-                if(to==='reopen_from_closing'&&p.end<financeLocalDate(new Date(),(await entityOf(ctx.orgId,e.le.id)).settings?.timeZone))throw new HttpError(409,'Past periods remain Transitioning; use period-end corrections.');
+                if(to==='reopen_from_closing'&&!canResumeCurrentPeriod(p,financeLocalDate(new Date(),(await entityOf(ctx.orgId,e.le.id)).settings?.timeZone)))throw new HttpError(409,'Only the current normal Transitioning period can resume routine posting. Historical periods use approved period-end corrections.');
                 const next = to === 'closing' ? 'closing' : 'open';
                 if (p.status !== from) throw new HttpError(409, `${p.name} is ${PERIOD_STATUS[p.status]}.`);
                 const reason = reasonOf(ctx.body);
