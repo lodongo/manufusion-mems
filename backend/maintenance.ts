@@ -1,4 +1,4 @@
-import {requestClassification,requestEngineType} from '../src/shared/maintenanceProgramClassification';
+import {requestClassification,requestEngineType,requestCategoryOnly,reviewRequestClassification} from '../src/shared/maintenanceProgramClassification';
 import {closureThreshold} from './maintenanceClosureFeedback';
 import {equipmentTaskSafetySnapshot} from './safEquipment';
 import { relaxSafety, safetyBypassActive } from './maintenanceSafetyBypass';
@@ -966,7 +966,10 @@ export async function createWorkRequestRecord(ctx: OrgContext, b: Record<string,
     if(ctx.workGroupPolicy&&!groupAt(ctx.workGroupPolicy,loc.path)&&!(ctx.role==='org_super_admin'&&bypass(ctx,'mnt.work_group.new_request.unassigned_cost_center')))throw new HttpError(409,'Activate a Work Group for this cost center before raising new requests.');
     let classification:Obj={};
     // Existing integrations without V2 classification are preserved until the coordinated cutover.
-    if(b.classificationVersion===2||b.maintenanceCategoryCode!==undefined||b.maintenanceSubcategoryCode!==undefined){
+    if(b.classificationVersion===3){
+        try{classification=requestCategoryOnly(str(b.maintenanceCategoryCode));}
+        catch(e){throw new HttpError(400,e instanceof Error?e.message:'Answer whether this is a breakdown.');}
+    }else if(b.classificationVersion===2||b.maintenanceCategoryCode!==undefined||b.maintenanceSubcategoryCode!==undefined){
         try{classification=requestClassification(str(b.maintenanceCategoryCode),str(b.maintenanceSubcategoryCode));}
         catch(e){throw new HttpError(400,e instanceof Error?e.message:'Choose category and subcategory.');}
     }
@@ -1832,6 +1835,10 @@ export const maintenanceRoutes = {
                 if (!assignedReviewer && str(doc.data.reviewerUid)) bypass(ctx,'mnt.wr.assigned_reviewer');
             }
             const reviewNew = Number(doc.data.reviewProcessVersion) >= 2;
+            const reviewerClassification=()=>{
+                try{return reviewRequestClassification(str(doc.data.maintenanceCategoryCode),str(doc.data.maintenanceSubcategoryCode),str(ctx.body.maintenanceSubcategoryCode));}
+                catch(e){throw new HttpError(400,e instanceof Error?e.message:'Choose the technical subcategory at review.');}
+            };
             if(doc.data.status==='approval_pending'&&!['approve_request','return_request_approval'].includes(action))throw new HttpError(409,'Work request confirmation is pending independent approval. Approve or return it before any change.');
             switch (action) {
                 case 'edit': {
@@ -1921,6 +1928,8 @@ export const maintenanceRoutes = {
                     // Fixed on the spot: no planning needed. Recorded with cause, solution and maintenance type (the
                     // same maintenance type list Finance uses for GL account rules); closure is immediate.
                     deny(can.close, can.ownRequest ? 'You cannot close your own request.' : 'You cannot close this request.');
+                    const classification=reviewerClassification();
+                    const classifiedDoc={...doc,data:{...doc.data,...classification}};
                     const failureMode = pickGrouped(l.failureModes,str(ctx.body.failureModeCode),'failure mode')!;
                     const solutionCodes = [...new Set(strs(ctx.body.solutionCodes).length ? strs(ctx.body.solutionCodes) : strs([ctx.body.solutionCode]))];
                     if (!solutionCodes.length || solutionCodes.length > 5) throw new HttpError(400,'Choose between 1 and 5 solution types.');
@@ -1956,7 +1965,7 @@ export const maintenanceRoutes = {
                         const closure = { ...classifications, causeCode: cause.code, causeLabel: cause.label, causeGroup: cause.group,
                             description, dateClosed: closedDate, durationMinutes,maintenanceTypeCode:mtype.code,maintenanceTypeLabel:mtype.label, by: ctx.uid,
                             name: displayName(ctx), at: now };
-                        const woCode=await closeRequestWithOrder(ctx,doc,closure,{reviewDecision:'closed',failureModeCode:failureMode.code,failureModeLabel:failureMode.group+' · '+failureMode.label,solutions:classifications.solutions,maintenanceTypeCode:mtype.code,maintenanceTypeLabel:mtype.label,reviewer:ctx.uid,reviewerName:displayName(ctx),reviewCompletedAt:now});
+                        const woCode=await closeRequestWithOrder(ctx,classifiedDoc,closure,{...classification,reviewDecision:'closed',failureModeCode:failureMode.code,failureModeLabel:failureMode.group+' · '+failureMode.label,solutions:classifications.solutions,maintenanceTypeCode:mtype.code,maintenanceTypeLabel:mtype.label,reviewer:ctx.uid,reviewerName:displayName(ctx),reviewCompletedAt:now});
                         return {ok:true,woCode};
                     }
                     const cause = pickGrouped(l.rootCauses, str(ctx.body.causeCode), 'cause')!;
@@ -1970,7 +1979,7 @@ export const maintenanceRoutes = {
                         maintenanceTypeCode: mtype.code, maintenanceTypeLabel: mtype.label,
                         description, dateClosed:closedDate,durationMinutes, by: ctx.uid, name: displayName(ctx), at: now,
                     };
-                    const woCode=await closeRequestWithOrder(ctx,doc,closure,{reviewDecision:'closed',failureModeCode:failureMode.code,failureModeLabel:failureMode.group+' · '+failureMode.label,solutions:classifications.solutions,maintenanceTypeCode:mtype.code,maintenanceTypeLabel:mtype.label,reviewer:ctx.uid,reviewerName:displayName(ctx),reviewCompletedAt:now});
+                    const woCode=await closeRequestWithOrder(ctx,classifiedDoc,closure,{...classification,reviewDecision:'closed',failureModeCode:failureMode.code,failureModeLabel:failureMode.group+' · '+failureMode.label,solutions:classifications.solutions,maintenanceTypeCode:mtype.code,maintenanceTypeLabel:mtype.label,reviewer:ctx.uid,reviewerName:displayName(ctx),reviewCompletedAt:now});
                     return {ok:true,woCode};
                 }
                 case 'close_pending_request':{
@@ -2038,16 +2047,18 @@ export const maintenanceRoutes = {
                     if(action==='confirm_review'||Number(doc.data.reviewProcessVersion)>=3){
                         if(str(doc.data.woCode)){if(!can.view)throw new HttpError(403,'Work request is outside your access.');if(str(doc.data.status)!=='confirmed')throw new HttpError(409,'This request already has a different review outcome.');return {ok:true,woCode:str(doc.data.woCode)};}
                         deny(can.toAssessment,'Only the assigned reviewer can confirm this request.');
+                        const classification=reviewerClassification();
+                        const classifiedDoc={...doc,data:{...doc.data,...classification}};
                         if(str(doc.data.title).length<3||doc.data.titleAuto===true||str(doc.data.description).length<10||!str(doc.data.sourceCode)||!objs(doc.data.impacts).length)throw new HttpError(400,'Complete the request title, finding, source and impacts before confirmation.');
                         const type=pick(l.maintenanceTypes,requestEngineType(str(doc.data.maintenanceCategoryCode))||str(ctx.body.maintenanceTypeCode),'maintenance type')!;
                         const start=str(ctx.body.scheduledStart),end=str(ctx.body.scheduledEnd);
                         if(workRequestApprovalRequired(doc.data,type.code)){
                             const cycle=await getMaintenanceCycle(ctx);validateExpectedWindow(type.code,start,end,cycle);
                             const pending={status:'pending',submittedBy:ctx.uid,submittedByName:displayName(ctx),submittedAt:now,maintenanceTypeCode:type.code,maintenanceTypeLabel:type.label,scheduledStart:start,scheduledEnd:end,note,policyVersion:readMaintenancePolicySnapshot(doc.data.maintenanceGovernance)!.version};
-                            await done({status:'approval_pending',requestApproval:pending,requestApprovalHistory:[...objs(doc.data.requestApprovalHistory),pending]},'Confirmation submitted for approval','mnt.wr.approval_submitted',note);
+                            await done({...classification,status:'approval_pending',requestApproval:pending,requestApprovalHistory:[...objs(doc.data.requestApprovalHistory),pending]},'Confirmation submitted for approval','mnt.wr.approval_submitted',note);
                             return {ok:true,pendingApproval:true};
                         }
-                        const woCode=await confirmRequestWithOrder(ctx,doc,note,type,start,end);return {ok:true,woCode};
+                        const woCode=await confirmRequestWithOrder(ctx,classifiedDoc,note,type,start,end);return {ok:true,woCode};
                     }
                     if (str(doc.data.assessmentCode) && str(doc.data.status) === 'to_be_assessed')
                         return { ok: true, assessmentCode: str(doc.data.assessmentCode) };

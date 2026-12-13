@@ -277,7 +277,7 @@ function RequestList({ setup, area, category }: { setup: MntSetup; area: 'reques
 // New request wizard
 // ---------------------------------------------------------------------------
 
-const STEPS = ['Where', 'Details', 'Photos', 'Review'] as const;
+const STEPS = ['Where is the issue?', 'What is the issue?', 'What did you find?', 'How did you find it?', 'What is affected?', 'Add photos (optional)', 'Review and submit'] as const;
 const MAX_IMPACTS = 5;
 const toggleImpact = (c: string) => (cur: string[]) => (cur.includes(c) ? cur.filter((x) => x !== c) : cur.length >= MAX_IMPACTS ? cur : [...cur, c]);
 interface GembaWrHandoff { id: string; observationId: string; assemblyId: string; assetTag: string; title: string; description: string; gembaTypeCode?: string; gembaTypeName?: string; photoPath?: string; photoUrl?: string }
@@ -294,10 +294,8 @@ function pendingGembaWr(assemblyId: string): GembaWrHandoff | null {
 function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyId?: string;category?:string }) {
     const lists = setup.lists!;
     const [step, setStep] = useState(0);
-    const [categoryCode,setCategoryCode]=useState(category||'');
-    const [subcategoryCode,setSubcategoryCode]=useState('');
-    const classification=MAINTENANCE_PROGRAM_V2.find(g=>g.code===categoryCode&&g.code!=='MT02');
-    const selectedSub=classification?.subcategories.find(s=>s.code===subcategoryCode);
+    const [categoryCode,setCategoryCode]=useState('');
+    const classification=MAINTENANCE_PROGRAM_V2.find(g=>g.code===categoryCode&&(g.code==='MT01'||g.code==='MT03'));
     const [place, setPlace] = useState<Place | null>(null);
     const browseId = useRef<string | undefined>(undefined);
     const pickerBack = useRef<(() => boolean) | null>(null);
@@ -370,7 +368,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
 
     const again = () => {
         setCreated('');
-        setCategoryCode(category||'');setSubcategoryCode('');
+        setCategoryCode('');
         setTitle('');
         setDescription('');
         setSourceCode('');
@@ -389,15 +387,18 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
     // All finding fields, including impacts, are required before request submission.
     const problems: string[][] = [
         place && asset && assetTag===place.defaultAssetTag ? [] : ['Choose the equipment (or its assembly) with a valid linked asset.'],
-        [...(title.trim().length < 3 ? ['Short title is required (at least 3 characters).'] : []), ...(description.trim().length < 10 ? ['What did you find? is required (at least 10 characters).'] : []), ...(!sourceCode ? ['Source of the finding is required.'] : []), ...(!impactCodes.length ? ['Choose at least one impact.'] : [])],
+        title.trim().length < 3 ? ['Enter a short title (at least 3 characters).'] : [],
+        description.trim().length < 10 ? ['Describe what you found (at least 10 characters).'] : [],
+        !sourceCode ? ['Choose how you found the issue.'] : [],
+        !impactCodes.length ? ['Choose at least one impact.'] : [],
         [...(uploading ? ['Wait for the photos to finish uploading.'] : [])],
         [...(uploading ? ['Wait for the photos to finish uploading.'] : [])],
     ];
-    const canNext = !!selectedSub && (step === STEPS.length - 1 ? problems.every((p) => !p.length) : problems[step].length === 0);
+    const canNext = !!classification && (step === STEPS.length - 1 ? problems.every((p) => !p.length) : problems[step].length === 0);
     const screen = useFullScreen(!created);
     const goBack = () => {
         if (step > 0) setStep(step - 1);
-        else if (!loadingPlace && !pickerBack.current?.()) navigate('organization_admin/work_requests');
+        else if (!loadingPlace && !pickerBack.current?.()) setCategoryCode('');
     };
     const swipeStart = useRef<{ x: number; y: number; at: number } | null>(null);
     const startSwipe = (event: TouchEvent<HTMLDivElement>) => {
@@ -445,7 +446,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
         setError('');
         try {
             const res = await callBackend<{ code: string }>('/api/org/mnt/wr/create', {
-                classificationVersion:2,maintenanceCategoryCode:categoryCode,maintenanceSubcategoryCode:subcategoryCode,
+                classificationVersion:3,maintenanceCategoryCode:categoryCode,
                 assemblyId: place?.assembly?.id || '',
                 equipmentId: place?.assembly ? '' : place?.unit?.id || '',
                 assetTag,
@@ -468,9 +469,24 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
         }
     };
 
-    if(!selectedSub&&!created)return <div className={screen.className}><div className="shrink-0 border-b border-line pb-3 flex items-center gap-2"><Button variant="secondary" onClick={()=>{if(categoryCode&&!category)setCategoryCode('');else navigate(category==='MT01'?'organization_home/mnt_breakdown':category==='MT03'?'organization_home/mnt_corrective':'organization_home/work_requests');}}><ArrowLeft size={16}/> Back</Button><div><p className="font-semibold">New Work Request</p><p className="text-xs text-soft">Choose maintenance classification</p></div></div><div className="min-h-0 flex-1 overflow-y-auto space-y-3 py-3">
-      {!classification?<><h2 className="font-semibold">Maintenance category</h2><div className="grid gap-3 sm:grid-cols-2">{MAINTENANCE_PROGRAM_V2.filter(g=>g.code!=='MT02').map(g=><button key={g.code} type="button" onClick={()=>setCategoryCode(g.code)} className="rounded-2xl border border-line p-5 text-left bg-panel" style={{borderLeft:'4px solid '+g.color}}><p className="text-xs text-soft">{g.code}</p><p className="font-semibold">{g.name}</p><p className="text-sm text-soft">{g.subcategories.length} subcategories →</p></button>)}</div></>:<><h2 className="font-semibold">{classification.name} · select subcategory</h2><div className="grid gap-3 sm:grid-cols-2">{classification.subcategories.map(s=><button key={s.code} type="button" onClick={()=>setSubcategoryCode(s.code)} className="rounded-xl border border-line bg-panel p-4 text-left" style={{borderLeft:'4px solid '+classification.color}}><p className="text-xs text-soft">{s.code}</p><p className="font-semibold">{s.name} →</p></button>)}</div></>}
-      <p className="text-xs text-soft">Preventive maintenance originates in the Preventive Maintenance Program, not Work Requests.</p></div></div>;
+    if(!classification&&!created)return <div className={screen.className}>
+        <div className="shrink-0 border-b border-line pb-3 flex items-center gap-2">
+            <Button variant="secondary" onClick={()=>navigate(category==='MT01'?'organization_home/mnt_breakdown':category==='MT03'?'organization_home/mnt_corrective':'organization_admin/work_requests')}><ArrowLeft size={16}/> Back</Button>
+            <div><p className="text-xs text-soft">New work request · step 1 of {STEPS.length+1}</p><p className="font-semibold text-ink">Maintenance type</p></div>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto space-y-4 py-5">
+            <h2 className="text-2xl font-bold text-ink">Is this a breakdown?</h2>
+            <p className="text-sm text-soft">Has the equipment stopped working, lost part of its required function, or is the fault recurring intermittently?</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+                <button type="button" onClick={()=>setCategoryCode('MT01')} className="flex min-h-28 items-center gap-4 rounded-2xl border-2 border-red-500/60 bg-red-500/10 p-5 text-left shadow-sm active:scale-[0.98]">
+                    <AlertTriangle className="h-9 w-9 shrink-0 text-red-500"/><span className="min-w-0 flex-1"><span className="block text-xl font-bold text-ink">Yes</span><span className="block text-sm text-soft">Equipment has failed or lost function.</span></span><ArrowRight className="h-5 w-5 text-red-500"/>
+                </button>
+                <button type="button" onClick={()=>setCategoryCode('MT03')} className="flex min-h-28 items-center gap-4 rounded-2xl border-2 border-amber-500/60 bg-amber-500/10 p-5 text-left shadow-sm active:scale-[0.98]">
+                    <Wrench className="h-9 w-9 shrink-0 text-amber-500"/><span className="min-w-0 flex-1"><span className="block text-xl font-bold text-ink">No</span><span className="block text-sm text-soft">There is a defect or issue to correct.</span></span><ArrowRight className="h-5 w-5 text-amber-500"/>
+                </button>
+            </div>
+            <p className="text-xs text-soft">The maintenance reviewer will choose the technical subcategory later.</p>
+        </div></div>;
     if (created)
         return (
             <Card className='space-y-4 text-center'>
@@ -510,7 +526,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                     </Button>
                     <div className='min-w-0 flex-1'>
                         <p className='text-xs text-slate-500'>
-                            New work request · step {step + 1} of {STEPS.length}
+                            New work request · step {step + 2} of {STEPS.length+1}
                         </p>
                         <p className='truncate font-semibold text-white'>{STEPS[step]}</p>
                     </div>
@@ -538,7 +554,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                         />
                     ))}
                 </div>
-                <button type='button' className='text-sm text-left text-brand' onClick={()=>{setSubcategoryCode('');if(!category)setCategoryCode('');}}>{classification?.name} › {selectedSub?.name} · Change</button>
+                <button type='button' className='text-sm text-left text-brand' onClick={()=>setCategoryCode('')}>{classification?.name} · Change</button>
                 <p className='text-xs text-slate-500 sm:hidden mems-compact-hide'>Swipe left for next, right for back.</p>
                 {place && step > 0 && (
                     <p className='flex items-center gap-1 truncate text-xs text-slate-400 mems-compact-hide'>
@@ -553,7 +569,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                 {step === 0 && (
                     <>
                         {placeError && <Alert tone='error'>{placeError}</Alert>}
-                        {loadingPlace ? <Spinner /> : <AssemblyPicker allowEquipment selected={place?.assembly?.id ?? place?.unit?.id} onPick={choose}
+                        {loadingPlace ? <Spinner /> : <AssemblyPicker allowEquipment guided selected={place?.assembly?.id ?? place?.unit?.id} onPick={choose}
                             initialBrowseId={browseId.current} onBrowseChange={(id) => { browseId.current = id; }}
                             onBackReady={(back) => { pickerBack.current = back; }} />}
                     </>
@@ -561,17 +577,20 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
 
                 {step === 1 && (
                     <>
-                        {place&&<MaintenanceResponsibility record={place}/>}
                         <Field id='wr-title' label='Short title *' maxLength={120} placeholder='e.g. Oil leak at gearbox output seal' value={title} onChange={(e) => setTitle(e.target.value)} />
+                    </>
+                )}
+                {step === 2 && <>
                         <TextArea id='wr-desc' label='What did you find? *' rows={3} maxLength={2000} placeholder='What, where exactly, since when, anything already done.' value={description} onChange={(e) => setDescription(e.target.value)} />
                         <p className='text-right text-xs text-slate-500'>{description.length}/2000</p>
                         {pendingLink?.gembaTypeName && <p className='rounded-lg bg-brand/10 px-3 py-2 text-xs text-brand'>From {pendingLink.gembaTypeName} · linked Gemba observation</p>}
-                        <div className='rounded-2xl border-2 border-brand bg-brand/10 p-4 shadow-sm'>
+                        </>}
+                {step === 3 && <div className='rounded-2xl border-2 border-brand bg-brand/10 p-4 shadow-sm'>
                             <p className='mb-2 text-base font-bold text-ink'>Source of the finding *</p>
                             <p className='mb-3 text-sm text-soft'>Choose where this finding originated. This is required before submission.</p>
-                            <GroupPicker title='Select the source' groups={lists.sources} selected={sourceCode ? [sourceCode] : []} onToggle={(c) => setSourceCode(c === sourceCode ? '' : c)} />
-                        </div>
-                        <ChoicePicker
+                            <GroupPicker title='Select the source' groups={lists.sources} selected={sourceCode ? [sourceCode] : []} onToggle={(c) => {setSourceCode(c);setStep(4);}} />
+                        </div>}
+                {step === 4 && <ChoicePicker
                             title='Impact'
                             multi
                             required
@@ -580,11 +599,9 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                             groups={lists.impacts}
                             selected={impactCodes}
                             onToggle={(c) => setImpactCodes(toggleImpact(c))}
-                        />
-                    </>
-                )}
+                        />}
 
-                {step === 2 && (
+                {step === 5 && (
                     <>
                         <p className='text-sm text-slate-400'>Photos are optional. Select images of any original size; each is compressed on your device before upload. Gemba photos transfer automatically.</p>
                         <div className='grid grid-cols-2 gap-2'>
@@ -618,14 +635,14 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                     </>
                 )}
 
-                {step === 3 && place && (
+                {step === 6 && place && (
                     <>
-                        <ReviewBlock label='Classification' onEdit={()=>{setSubcategoryCode('');if(!category)setCategoryCode('');}}><p>{classification?.name} › {selectedSub?.name}</p></ReviewBlock>
+                        <ReviewBlock label='Maintenance type' onEdit={()=>setCategoryCode('')}><p>{classification?.name}</p><p className='text-xs text-soft'>Technical subcategory is assigned during review.</p></ReviewBlock>
                         <ReviewBlock label='Where' onEdit={() => setStep(0)}>
                             <p className='text-white'>
                                 {place.assembly ? `${place.assembly.code} · ${place.assembly.name}` : `${place.unit?.code} · ${place.unit?.name}`}
                             </p>
-                            {!place.assembly && <p className='text-xs text-soft'>Equipment selected · assemblies are available beneath it.</p>}
+                            {!place.assembly && <p className='text-xs text-soft'>Equipment-level request · assembly not specified.</p>}
                             <p className='text-xs text-slate-400'>{place.path.map((p) => `${LEVEL_LABEL[p.level] ?? p.level} ${p.code}`).join(' › ')}</p>
                         </ReviewBlock>
                         <ReviewBlock label='Equipment-linked asset'>
@@ -634,14 +651,16 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                             </p>
                             <p className='text-xs text-slate-400'>{asset?.className}</p>
                         </ReviewBlock>
-                        <ReviewBlock label='Details' onEdit={() => setStep(1)}>
+                        <ReviewBlock label='Short title' onEdit={() => setStep(1)}>
                             <p className='font-medium text-white'>{title.trim() || 'No title: one is made from the place'}</p>
-                            <p className='whitespace-pre-wrap text-sm text-slate-300'>{description.trim() || 'No description given.'}</p>
+                            </ReviewBlock>
+                        <ReviewBlock label='Finding' onEdit={()=>setStep(2)}><p className='whitespace-pre-wrap text-sm text-slate-300'>{description.trim() || 'No description given.'}</p></ReviewBlock>
+                        <ReviewBlock label='Source' onEdit={()=>setStep(3)}>
                             <p className='mt-1 text-xs text-slate-400'>
                                 Source: {source ? `${source.group} · ${source.label}` : 'not given'}
                             </p>
                         </ReviewBlock>
-                        <ReviewBlock label={`Impact (${impactCodes.length}/${MAX_IMPACTS})`} onEdit={() => setStep(1)}>
+                        <ReviewBlock label={`Impact (${impactCodes.length}/${MAX_IMPACTS})`} onEdit={() => setStep(4)}>
                             {!impactCodes.length && <p className='text-sm text-amber-300'>At least one impact is required.</p>}
                             <div className='flex flex-wrap gap-1'>
                                 {impactCodes.map((c) => {
@@ -651,7 +670,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                             </div>
                             <p className='mt-1 text-xs text-slate-400'>Criticality is set by the assessor.</p>
                         </ReviewBlock>
-                        <ReviewBlock label={`Photos (${photos.length})`} onEdit={() => setStep(2)}>
+                        <ReviewBlock label={`Photos (${photos.length})`} onEdit={() => setStep(5)}>
                             <div className='flex gap-2 overflow-x-auto'>
                                 {photos.map((p, i) => (
                                     <img key={p.token} src={p.url} alt={`Photo ${i + 1}`} className='h-20 w-20 shrink-0 rounded-xl object-cover' />
@@ -706,6 +725,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
     const [confirmationType,setConfirmationType]=useState('');
+    const [reviewSubcategory,setReviewSubcategory]=useState('');
     const [section,setSection]=useState<'request'|'assessment'|'tasks'|'summary'>(area === 'assessments' ? 'assessment' : 'request');
     const [tasksDirty,setTasksDirty]=useState(false);
     const goSection=async (next:'request'|'assessment'|'tasks'|'summary')=>{
@@ -720,6 +740,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     const r = data;
     const can = r.can;
     const effectiveConfirmationType=requestEngineType(r.maintenanceCategoryCode||'')||confirmationType;
+    const reviewSub=reviewSubcategory||r.maintenanceSubcategoryCode||'';
 
     const run = async (action: string, extra: Record<string, unknown> = {}) => {
         setBusy(true);
@@ -811,7 +832,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                    <p className='text-soft'>Raised from {r.origin.woCode}{r.origin.taskTitle?' · '+r.origin.taskTitle:''}. Confirming this request creates a sub-order of {r.parentWoCode||r.origin.woCode}.</p>
                    <Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+r.origin!.woCode)}>Open {r.origin.woCode}</Button>
                 </div>}
-                {r.maintenanceCategoryCode&&<p className='rounded-xl border border-line p-3 text-sm font-medium'>{r.maintenanceCategoryLabel} › {r.maintenanceSubcategoryLabel}</p>}
+                {r.maintenanceCategoryCode&&<p className='rounded-xl border border-line p-3 text-sm font-medium'>{r.maintenanceCategoryLabel} · {r.maintenanceSubcategoryLabel||'Subcategory to be assigned during review'}</p>}
                 <MaintenanceResponsibility record={r}/>
                 <MntApprovalProgress preview={r.approvalPreview} evidence={r.requestApproval?.flow}/>
                 {r.requestApproval&&<Card className='space-y-2'><p className='font-semibold'>Work Request approval · {r.requestApproval.status}</p><p className='text-sm text-soft'>Submitted by {r.requestApproval.submittedByName||'reviewer'} · {r.requestApproval.maintenanceTypeLabel} · {r.requestApproval.scheduledStart} to {r.requestApproval.scheduledEnd}</p>{r.requestApproval.decisionNote&&<p className='text-sm text-soft'>{r.requestApproval.decidedByName}: {r.requestApproval.decisionNote}</p>}{can.approveRequest&&<><TextArea label='Decision notes (minimum 10 characters)' rows={3} value={note} onChange={e=>setNote(e.target.value)}/><div className='flex flex-wrap gap-2'><Button busy={busy} disabled={note.trim().length<10} onClick={()=>void run('approve_request')}>Approve and create Work Order</Button><Button variant='secondary' disabled={busy||note.trim().length<10} onClick={()=>void run('return_request_approval')}>Return for correction</Button></div></>}</Card>}
@@ -841,12 +862,12 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                 {mode === 'to_assess' && <Card className='space-y-3'>
                     <h2 className='text-lg font-semibold text-ink'>Confirm Work Request</h2>
                     <p className='text-sm text-soft'>{r.requestApprovalEnabled?'If the configured approval rule applies, MEMS submits the confirmation to an independent approver before creating the Work Order.':'MEMS will create the numbered Work Order immediately.'} Assessment is its first step. The confirmed request remains linked and read-only.</p>
-                    {r.maintenanceCategoryCode?<p className='font-medium'>{r.maintenanceCategoryLabel} › {r.maintenanceSubcategoryLabel}</p>:<SelectField id='confirm-maintenance-type' label='Maintenance type *' value={confirmationType} onChange={e=>{setConfirmationType(e.target.value);setStartDate('');setEndDate('');}}><option value=''>Choose maintenance type</option>{lists.maintenanceTypes.map(t=><option key={t.code} value={t.code}>{t.label}</option>)}</SelectField>}
+                    {r.maintenanceCategoryCode?<ReviewSubcategory category={r.maintenanceCategoryCode} value={reviewSub} onChange={setReviewSubcategory}/>:<SelectField id='confirm-maintenance-type' label='Maintenance type *' value={confirmationType} onChange={e=>{setConfirmationType(e.target.value);setStartDate('');setEndDate('');}}><option value=''>Choose maintenance type</option>{lists.maintenanceTypes.map(t=><option key={t.code} value={t.code}>{t.label}</option>)}</SelectField>}
                     <p className='text-sm text-soft'>{setup.maintenanceCycle?.restrictedTypes.includes(effectiveConfirmationType)?'Expected window: next cycle '+setup.maintenanceCycle.nextStart:effectiveConfirmationType?'Same-cycle work is allowed.':''} {setup.maintenanceCycle?.timeZone}</p>
                     <ExpectedDateHelp/><p className='text-xs text-soft'>Scheduled dates initially match these dates. Expected dates are locked once assessment is completed.</p><div className='grid grid-cols-1 gap-3 sm:grid-cols-2'><Field label='Expected start date *' className='mt-1' type='date' min={setup.maintenanceCycle?.restrictedTypes.includes(effectiveConfirmationType)?setup.maintenanceCycle.nextStart:setup.maintenanceCycle?.today} max={setup.maintenanceCycle?.restrictedTypes.includes(effectiveConfirmationType)?(setup.maintenanceCycle?.nextStart?new Date(Date.parse(setup.maintenanceCycle.nextStart+'T00:00:00Z')+6*86400000).toISOString().slice(0,10):undefined):undefined} value={startDate} onChange={e=>{setStartDate(e.target.value);if(endDate<e.target.value)setEndDate('');}} required/><Field label='Expected end date *' className='mt-1' type='date' min={startDate} max={setup.maintenanceCycle?.restrictedTypes.includes(effectiveConfirmationType)?(setup.maintenanceCycle?.nextStart?new Date(Date.parse(setup.maintenanceCycle.nextStart+'T00:00:00Z')+6*86400000).toISOString().slice(0,10):undefined):undefined} value={endDate} onChange={e=>setEndDate(e.target.value)} required/></div>
                     {actionError && <Alert tone='error'>{actionError}</Alert>}
                     <div className='flex gap-2'>
-                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!effectiveConfirmationType||!startDate||!endDate||endDate<startDate||startDate<(setup.maintenanceCycle?.restrictedTypes.includes(effectiveConfirmationType)?setup.maintenanceCycle.nextStart:setup.maintenanceCycle?.today||'')} onClick={() => run('confirm_review',{maintenanceTypeCode:effectiveConfirmationType,scheduledStart:startDate,scheduledEnd:endDate})}>{r.requestApprovalEnabled?'Confirm / submit for approval':'Confirm & create Work Order'}</Button>
+                        <Button testOverride={r.testModeOverride} busy={busy} disabled={!effectiveConfirmationType||!!r.maintenanceCategoryCode&&!reviewSub||!startDate||!endDate||endDate<startDate||startDate<(setup.maintenanceCycle?.restrictedTypes.includes(effectiveConfirmationType)?setup.maintenanceCycle.nextStart:setup.maintenanceCycle?.today||'')} onClick={() => run('confirm_review',{maintenanceTypeCode:effectiveConfirmationType,maintenanceSubcategoryCode:reviewSub,scheduledStart:startDate,scheduledEnd:endDate})}>{r.requestApprovalEnabled?'Confirm / submit for approval':'Confirm & create Work Order'}</Button>
                         <Button variant='secondary' onClick={() => setMode('')}>Back</Button>
                     </div>
                 </Card>}
@@ -1246,6 +1267,11 @@ export function ClosureCard({ closure, pending = false }: { closure: Closure; pe
 }
 
 /** Fixed on the spot: close at review with cause, solution and maintenance type. A supervisor confirms. */
+function ReviewSubcategory({category,value,onChange}:{category:string;value:string;onChange:(v:string)=>void}){
+    const group=MAINTENANCE_PROGRAM_V2.find(g=>g.code===category);
+    return <div className='space-y-2'><p className='font-medium text-ink'>{group?.name}</p><SelectField label='Technical subcategory *' value={value} onChange={e=>onChange(e.target.value)}><option value=''>Choose subcategory</option>{group?.subcategories.map(s=><option key={s.code} value={s.code}>{s.name}</option>)}</SelectField><p className='text-xs text-soft'>{group?.subcategories.find(s=>s.code===value)?.description||'Classify the issue after technical review.'}</p></div>;
+}
+
 function CloseAtReview({ detail, lists, onDone, onCancel }: { detail: Detail; lists: MntLists; onDone: (woCode?:string) => void; onCancel: () => void }) {
     const [cause, setCause] = useState('');
     const [failureMode, setFailureMode] = useState(detail.failureModeCode || '');
@@ -1255,6 +1281,7 @@ function CloseAtReview({ detail, lists, onDone, onCancel }: { detail: Detail; li
     const people = detail.closurePeople || [];
     const visiblePeople = people.filter(p=>p.uid===closedByUid || p.name.toLowerCase().includes(employeeQuery.trim().toLowerCase()));
     const [mtype, setMtype] = useState(requestEngineType(detail.maintenanceCategoryCode||'')||detail.assessment.maintenanceTypeCode||'');
+    const [reviewSub,setReviewSub]=useState(detail.maintenanceSubcategoryCode||'');
     const [noResources,setNoResources]=useState(false);
     const [description, setDescription] = useState('');
     const [typed, setTyped] = useState('');
@@ -1265,12 +1292,12 @@ function CloseAtReview({ detail, lists, onDone, onCancel }: { detail: Detail; li
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const screen = useFullScreen(true);
-    const missing = [!failureMode ? 'failure mode' : '', !cause ? 'failure cause' : '', !solutions.length ? 'solution type' : '', !people.some(p=>p.uid===closedByUid) ? 'closed by' : '', description.trim().length < 10 ? 'what was done (10+ characters)' : '', !closedDate || closedDate>localToday ? 'closure date' : '', !Number.isInteger(Number(durationMinutes)) || Number(durationMinutes)<=0 || Number(durationMinutes)>525600 ? 'actual time taken (minutes)' : '', !mtype?'maintenance type':'',!noResources?'confirm no spares or services':'',...(!direct ? [typed.trim() !== detail.code ? `type ${detail.code}` : ''] : [])].filter(Boolean);
+    const missing = [!failureMode ? 'failure mode' : '', !cause ? 'failure cause' : '', !solutions.length ? 'solution type' : '', !people.some(p=>p.uid===closedByUid) ? 'closed by' : '', description.trim().length < 10 ? 'what was done (10+ characters)' : '', !closedDate || closedDate>localToday ? 'closure date' : '', !Number.isInteger(Number(durationMinutes)) || Number(durationMinutes)<=0 || Number(durationMinutes)>525600 ? 'actual time taken (minutes)' : '', !mtype?'maintenance type':'',detail.maintenanceCategoryCode&&!reviewSub?'technical subcategory':'',!noResources?'confirm no spares or services':'',...(!direct ? [typed.trim() !== detail.code ? `type ${detail.code}` : ''] : [])].filter(Boolean);
     const save = async () => {
         setBusy(true);
         setError('');
         try {
-            const result=await callBackend<{woCode?:string}>('/api/org/mnt/wr/action', { code: detail.code, action: 'close_review', causeCode: cause, failureModeCode:failureMode, solutionCodes:solutions, closedByUid, closedDate, durationMinutes: Number(durationMinutes), maintenanceTypeCode:mtype,noSparesOrServices:noResources,...(!direct ? {confirm: typed.trim()} : {}), description: description.trim() });
+            const result=await callBackend<{woCode?:string}>('/api/org/mnt/wr/action', { code: detail.code, action: 'close_review', causeCode: cause, failureModeCode:failureMode, solutionCodes:solutions, closedByUid, closedDate, durationMinutes: Number(durationMinutes), maintenanceTypeCode:mtype,maintenanceSubcategoryCode:reviewSub,noSparesOrServices:noResources,...(!direct ? {confirm: typed.trim()} : {}), description: description.trim() });
             onDone(result.woCode);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Could not close the request.');
@@ -1290,7 +1317,7 @@ function CloseAtReview({ detail, lists, onDone, onCancel }: { detail: Detail; li
                 <ChoicePicker title='Failure cause' required hint='Choose the category and specific cause.' groups={lists.rootCauses} selected={cause ? [cause] : []} onToggle={(c) => setCause(c === cause ? '' : c)} />
                 <ChoicePicker title='Solution types' required multi max={5} hint='Choose a category, then the applicable solution subcategories (up to five).' groups={lists.solutions} selected={solutions} onToggle={(code)=>setSolutions(old=>old.includes(code)?old.filter(x=>x!==code):old.length<5?[...old,code]:old)} />
                 <TextArea id='cl-desc' label='What was done? *' rows={4} maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)} />
-                {detail.maintenanceCategoryCode?<p className='font-medium'>{detail.maintenanceCategoryLabel} › {detail.maintenanceSubcategoryLabel}</p>:<SelectField id='cl-mtype' label='Type of maintenance * (decides the GL account)' value={mtype} onChange={(e) => setMtype(e.target.value)}>
+                {detail.maintenanceCategoryCode?<ReviewSubcategory category={detail.maintenanceCategoryCode} value={reviewSub} onChange={setReviewSub}/>:<SelectField id='cl-mtype' label='Type of maintenance * (decides the GL account)' value={mtype} onChange={(e) => setMtype(e.target.value)}>
                     <option value=''>Select…</option>
                     {lists.maintenanceTypes.map((i) => <option key={i.code} value={i.code}>{i.label}</option>)}
                 </SelectField>}

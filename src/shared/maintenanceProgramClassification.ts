@@ -140,3 +140,15 @@ export function requestClassification(category:string,subcategory:string){
  const sub=group.subcategories.find(s=>s.code===subcategory)!;
  return {maintenanceCategoryCode:group.code,maintenanceCategoryLabel:group.name,maintenanceSubcategoryCode:sub.code,maintenanceSubcategoryLabel:sub.name};
 }
+
+/** A requester knows whether function has failed, not the technical subcategory. */
+export function requestCategoryOnly(category:string){
+ const group=MAINTENANCE_PROGRAM_V2.find(g=>g.code===category&&(g.code==='MT01'||g.code==='MT03'));
+ if(!group)throw new Error('Answer whether this is a breakdown.');
+ return {maintenanceCategoryCode:group.code,maintenanceCategoryLabel:group.name,maintenanceSubcategoryCode:'',maintenanceSubcategoryLabel:''};
+}
+/** The assigned reviewer completes the classification before confirmation or direct closure. */
+export function reviewRequestClassification(category:string,existingSubcategory:string,selectedSubcategory:string){
+ if(!category)return {};
+ return requestClassification(category,selectedSubcategory||existingSubcategory);
+}
