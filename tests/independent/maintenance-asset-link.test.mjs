@@ -26,7 +26,7 @@ test('Guided Work Request asks simple questions, allows equipment fallback, and 
  assert.match(ui,/Is this a breakdown\?/);
  assert.match(ui,/setCategoryCode\('MT01'\)/);
  assert.match(ui,/setCategoryCode\('MT03'\)/);
- assert.match(ui,/STEPS = \['Where is the issue\?', 'What is the issue\?', 'What did you find\?', 'How did you find it\?', 'What is affected\?', 'Add photos \(optional\)', 'Review and submit'\]/);
+ assert.match(ui,/STEPS = \['Where is the issue\?', 'Describe the issue', 'How did you find it\?', 'What is affected\?', 'Add photos \(optional\)', 'Review and submit'\]/);
  assert.match(ui,/classificationVersion:3,maintenanceCategoryCode:categoryCode,/);
  assert.doesNotMatch(ui,/setSubcategoryCode/);
  const picker=readFileSync(new URL('../../src/org/mntShared.tsx',import.meta.url),'utf8');
@@ -53,7 +53,20 @@ test('Guided hierarchy uses selectable cards and one navigation path for Next an
  assert.match(picker,/data-location-card-list/);
  assert.match(picker,/<footer className='shrink-0[^']*' data-equipment-fallback/);
  assert.match(picker,/if\(picked.level==='assembly'\)\{if\(picked.inScope\)onPick\(picked.id\);\}else moveTo\(picked.id\)/);
- assert.match(ui,/if\(step===0\)\{if\(!loadingPlace\)pickerNext.current\?\.\(\);\}/);
+ assert.match(ui,/if\(step===0\)\{if\(!loadingPlace\)pickerNext.current\?\.\(\);return;\}/);
  assert.match(ui,/onNextReady=\{registerPickerNext\}/);
  assert.match(ui,/step===0\?'flex min-h-0 flex-1 flex-col gap-2 overflow-hidden/);
+});
+
+test('Combined finding and guided source and impact cards preserve required values and navigation',()=>{
+ const ui=readFileSync(new URL('../../src/org/WorkRequests.tsx',import.meta.url),'utf8');
+ const wizard=ui.slice(ui.indexOf('function NewRequest'),ui.indexOf('function ReviewBlock'));
+ assert.match(wizard,/data-wr-finding[\s\S]*?id='wr-title'[\s\S]*?id='wr-desc'/);
+ assert.match(wizard,/title.trim\(\).length < 3[\s\S]*?description.trim\(\).length < 10/);
+ assert.match(wizard,/sourceActive\?sourceActive.items:lists.sources/);
+ assert.match(wizard,/impactActive\?impactActive.items:lists.impacts/);
+ assert.match(wizard,/if\(step===2&&!sourceActive\)\{setSourceGroup\(sourceGroupChoice\);return;\}/);
+ assert.match(wizard,/if\(dx<0\)goNext\(\);else if\(dx>0\)goBack\(\)/);
+ assert.match(wizard,/Choose another impact group/);
+ assert.doesNotMatch(wizard,/MapPin|<GroupPicker|<ChoicePicker/);
 });

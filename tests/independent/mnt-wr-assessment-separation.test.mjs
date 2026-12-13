@@ -36,7 +36,7 @@ test('Work Order owns assessment and all four finding fields remain required',()
  assert.match(ui,/\['assessment','Work Assessment'/);
  assert.match(ui,/Short title \*/);
  assert.match(ui,/What did you find\? \*/);
- assert.match(ui,/Source of the finding \*/);
+ assert.match(ui,/sourceActive\?sourceActive.items:lists.sources/);
  assert.doesNotMatch(ui,/Complete missing request details and impacts|function EnrichRequest|Add assembly & details/);
  assert.ok(ui.includes("label='Assembly to assess (optional)'"));
  assert.ok(ui.includes("title='2. Failure mode *'"));

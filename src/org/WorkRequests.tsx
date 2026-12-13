@@ -6,7 +6,7 @@ import MntTestDeletion from './MntTestDeletion';
 import MntApprovalProgress from './MntApprovalProgress';
 import {MaintenanceResponsibility,workGroupText,responsibleText,type MaintenanceRouting} from './mntShared';
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode, type TouchEvent } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Check, CheckCircle2, ClipboardList, ImagePlus, MapPin, Pencil, Send, Trash2, Undo2, Wrench, X } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Check, CheckCircle2, ClipboardList, ImagePlus, Layers, Search, ShieldCheck, Factory, Activity, FileCheck, Pencil, Send, Trash2, Undo2, Wrench, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { workspaceNavigate as navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -277,7 +277,7 @@ function RequestList({ setup, area, category }: { setup: MntSetup; area: 'reques
 // New request wizard
 // ---------------------------------------------------------------------------
 
-const STEPS = ['Where is the issue?', 'What is the issue?', 'What did you find?', 'How did you find it?', 'What is affected?', 'Add photos (optional)', 'Review and submit'] as const;
+const STEPS = ['Where is the issue?', 'Describe the issue', 'How did you find it?', 'What is affected?', 'Add photos (optional)', 'Review and submit'] as const;
 const MAX_IMPACTS = 5;
 const toggleImpact = (c: string) => (cur: string[]) => (cur.includes(c) ? cur.filter((x) => x !== c) : cur.length >= MAX_IMPACTS ? cur : [...cur, c]);
 interface GembaWrHandoff { id: string; observationId: string; assemblyId: string; assetTag: string; title: string; description: string; gembaTypeCode?: string; gembaTypeName?: string; photoPath?: string; photoUrl?: string }
@@ -308,6 +308,10 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [sourceCode, setSourceCode] = useState('');
+    const [sourceGroup,setSourceGroup]=useState('');
+    const [sourceGroupChoice,setSourceGroupChoice]=useState('');
+    const [impactGroup,setImpactGroup]=useState('');
+    const [impactGroupChoice,setImpactGroupChoice]=useState('');
     const [impactCodes, setImpactCodes] = useState<string[]>([]);
     const [photos, setPhotos] = useState<Array<{ token: string; url: string }>>([]);
     const [uploading, setUploading] = useState(0);
@@ -375,6 +379,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
         setTitle('');
         setDescription('');
         setSourceCode('');
+        setSourceGroup('');setSourceGroupChoice('');setImpactGroup('');setImpactGroupChoice('');
         setImpactCodes([]);
         setPhotos([]);
         setError('');
@@ -390,16 +395,27 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
     // All finding fields, including impacts, are required before request submission.
     const problems: string[][] = [
         place && asset && assetTag===place.defaultAssetTag ? [] : ['Choose the equipment (or its assembly) with a valid linked asset.'],
-        title.trim().length < 3 ? ['Enter a short title (at least 3 characters).'] : [],
-        description.trim().length < 10 ? ['Describe what you found (at least 10 characters).'] : [],
+        [...(title.trim().length < 3 ? ['Enter a short title (at least 3 characters).'] : []), ...(description.trim().length < 10 ? ['Describe what you found (at least 10 characters).'] : [])],
         !sourceCode ? ['Choose how you found the issue.'] : [],
         !impactCodes.length ? ['Choose at least one impact.'] : [],
         [...(uploading ? ['Wait for the photos to finish uploading.'] : [])],
         [...(uploading ? ['Wait for the photos to finish uploading.'] : [])],
     ];
     const canNext = !!classification && (step === STEPS.length - 1 ? problems.every((p) => !p.length) : problems[step].length === 0);
+    const sourceActive=lists.sources.find(g=>g.code===sourceGroup);
+    const impactActive=lists.impacts.find(g=>g.code===impactGroup);
+    const canAdvance=step===0?!loadingPlace&&pickerCanNext:step===2?(sourceActive?sourceActive.items.some(i=>i.code===sourceCode):lists.sources.some(g=>g.code===sourceGroupChoice)):step===3?(impactActive?impactCodes.length>0:!!impactGroupChoice||impactCodes.length>0):canNext;
     const screen = useFullScreen(!created);
+    const goNext=()=>{
+        if(!canAdvance)return;
+        if(step===0){if(!loadingPlace)pickerNext.current?.();return;}
+        if(step===2&&!sourceActive){setSourceGroup(sourceGroupChoice);return;}
+        if(step===3&&!impactActive&&impactGroupChoice){setImpactGroup(impactGroupChoice);return;}
+        if(step<STEPS.length-1)setStep(step+1);
+    };
     const goBack = () => {
+        if(step===2&&sourceActive){setSourceGroup('');return;}
+        if(step===3&&impactActive){setImpactGroup('');return;}
         if (step > 0) setStep(step - 1);
         else if (!loadingPlace && !pickerBack.current?.()) setCategoryCode('');
     };
@@ -419,10 +435,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
         const touch = event.changedTouches[0];
         const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
         if (Date.now() - start.at > 800 || Math.abs(dx) < 70 || Math.abs(dy) > 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-        if(dx<0){
-            if(step===0){if(!loadingPlace)pickerNext.current?.();}
-            else if(canNext&&step<STEPS.length-1)setStep(step+1);
-        }else if(dx>0)goBack();
+        if(dx<0)goNext();else if(dx>0)goBack();
     };
 
     const addPhotos = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -530,10 +543,10 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                         <p className='text-xs text-slate-500'>
                             New work request · step {step + 2} of {STEPS.length+1}
                         </p>
-                        <p className='truncate font-semibold text-white'>{STEPS[step]}</p>
+                        <p className='font-semibold leading-tight text-ink'>{STEPS[step]}</p>
                     </div>
                     {step < STEPS.length - 1 ? (
-                        <Button disabled={step===0?loadingPlace||!pickerCanNext:!canNext} onClick={() => {if(step===0)pickerNext.current?.();else setStep(step+1);}}>
+                        <Button disabled={!canAdvance} onClick={goNext}>
                             Next
                             <ArrowRight className='h-4 w-4' />
                         </Button>
@@ -545,25 +558,20 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                     )}
                 </div>
                 <div className='flex gap-1'>
+                    <button type='button' aria-label='Maintenance type' onClick={()=>setCategoryCode('')} className='h-1.5 flex-1 rounded-full bg-brand'/>
                     {STEPS.map((label, i) => (
                         <button
                             key={label}
                             type='button'
                             aria-label={label}
-                            disabled={i > step && (step===0||problems.slice(0, i).some((p) => p.length))}
+                            disabled={i > step}
                             onClick={() => setStep(i)}
                             className={`h-1.5 flex-1 rounded-full ${i < step ? 'bg-emerald-500' : i === step ? 'bg-emerald-300' : 'bg-slate-800'}`}
                         />
                     ))}
                 </div>
                 <button type='button' className='text-sm text-left text-brand' onClick={()=>setCategoryCode('')}>{classification?.name} · Change</button>
-                <p className='text-xs text-slate-500 sm:hidden mems-compact-hide'>Swipe left for next, right for back.</p>
-                {place && step > 0 && (
-                    <p className='flex items-center gap-1 truncate text-xs text-slate-400 mems-compact-hide'>
-                        <MapPin className='h-3 w-3 shrink-0' />
-                        {place.path.map((p) => p.code).join(' › ')}
-                    </p>
-                )}
+
             </div>
 
             {/* Step content scrolls; the page does not */}
@@ -578,32 +586,39 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                 )}
 
                 {step === 1 && (
-                    <>
-                        <Field id='wr-title' label='Short title *' maxLength={120} placeholder='e.g. Oil leak at gearbox output seal' value={title} onChange={(e) => setTitle(e.target.value)} />
-                    </>
+                    <div className='flex min-h-full items-center justify-center px-1 py-4' data-wr-finding>
+                        <div className='mx-auto w-full max-w-xl space-y-5 rounded-2xl border border-line bg-panel p-4 sm:p-6'>
+                            <div className='space-y-2 text-center'>
+                                <span className='mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand'><Pencil className='h-6 w-6'/></span>
+                                <h2 className='text-xl font-bold text-ink'>What is the issue?</h2>
+                                <p className='text-sm text-soft'>Give the issue a short title and describe what you observed.</p>
+                            </div>
+                            <Field id='wr-title' label='Short title *' required maxLength={120} minLength={3} placeholder='e.g. Oil leak at gearbox seal' hint='At least 3 characters' value={title} onChange={e=>setTitle(e.target.value)}/>
+                            <TextArea id='wr-desc' label='What did you find? *' required rows={5} maxLength={2000} minLength={10} placeholder='Describe what happened, where and when.' hint='At least 10 characters' value={description} onChange={e=>setDescription(e.target.value)}/>
+                            {pendingLink?.gembaTypeName&&<p className='text-sm text-soft'>From {pendingLink.gembaTypeName} · linked Gemba observation</p>}
+                        </div>
+                    </div>
                 )}
-                {step === 2 && <>
-                        <TextArea id='wr-desc' label='What did you find? *' rows={3} maxLength={2000} placeholder='What, where exactly, since when, anything already done.' value={description} onChange={(e) => setDescription(e.target.value)} />
-                        <p className='text-right text-xs text-slate-500'>{description.length}/2000</p>
-                        {pendingLink?.gembaTypeName && <p className='rounded-lg bg-brand/10 px-3 py-2 text-xs text-brand'>From {pendingLink.gembaTypeName} · linked Gemba observation</p>}
-                        </>}
-                {step === 3 && <div className='rounded-2xl border-2 border-brand bg-brand/10 p-4 shadow-sm'>
-                            <p className='mb-2 text-base font-bold text-ink'>Source of the finding *</p>
-                            <p className='mb-3 text-sm text-soft'>Choose where this finding originated. This is required before submission.</p>
-                            <GroupPicker title='Select the source' groups={lists.sources} selected={sourceCode ? [sourceCode] : []} onToggle={(c) => {setSourceCode(c);setStep(4);}} />
-                        </div>}
-                {step === 4 && <ChoicePicker
-                            title='Impact'
-                            multi
-                            required
-                            max={MAX_IMPACTS}
-                            hint='Up to 5 impacts: choose a category, tick the impacts, then change category to add more.'
-                            groups={lists.impacts}
-                            selected={impactCodes}
-                            onToggle={(c) => setImpactCodes(toggleImpact(c))}
-                        />}
-
-                {step === 5 && (
+                {step === 2 && <WrChoiceCards
+                    title={sourceActive?'Choose the source':'How did you find it?'}
+                    hint={sourceActive?'Select a source, then swipe left or tap Next.':'Select a group, then swipe left or tap Next.'}
+                    group={sourceActive?.label}
+                    onGroups={sourceActive?()=>setSourceGroup(''):undefined}
+                    choices={sourceActive?sourceActive.items:lists.sources}
+                    selected={sourceActive?[sourceCode]:[sourceGroupChoice]}
+                    onSelect={code=>sourceActive?setSourceCode(code):setSourceGroupChoice(code)}
+                    kind='source'/>}
+                {step === 3 && <WrChoiceCards
+                    title={impactActive?'Choose the impacts':'What is affected?'}
+                    hint={impactActive?'Select all relevant impacts in this group.':'Select an impact group, then swipe left or tap Next.'}
+                    group={impactActive?.label}
+                    onGroups={impactActive?()=>{setImpactGroup('');setImpactGroupChoice('');}:undefined}
+                    choices={impactActive?impactActive.items:lists.impacts}
+                    selected={impactActive?impactCodes:[impactGroupChoice]}
+                    onSelect={code=>impactActive?setImpactCodes(toggleImpact(code)):setImpactGroupChoice(code)}
+                    kind='impact' count={impactCodes.length}
+                    maxReached={!!impactActive&&impactCodes.length>=MAX_IMPACTS}/>}
+                {step === 4 && (
                     <>
                         <p className='text-sm text-slate-400'>Photos are optional. Select images of any original size; each is compressed on your device before upload. Gemba photos transfer automatically.</p>
                         <div className='grid grid-cols-2 gap-2'>
@@ -637,7 +652,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                     </>
                 )}
 
-                {step === 6 && place && (
+                {step === 5 && place && (
                     <>
                         <ReviewBlock label='Maintenance type' onEdit={()=>setCategoryCode('')}><p>{classification?.name}</p><p className='text-xs text-soft'>Technical subcategory is assigned during review.</p></ReviewBlock>
                         <ReviewBlock label='Where' onEdit={() => setStep(0)}>
@@ -656,13 +671,13 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                         <ReviewBlock label='Short title' onEdit={() => setStep(1)}>
                             <p className='font-medium text-white'>{title.trim() || 'No title: one is made from the place'}</p>
                             </ReviewBlock>
-                        <ReviewBlock label='Finding' onEdit={()=>setStep(2)}><p className='whitespace-pre-wrap text-sm text-slate-300'>{description.trim() || 'No description given.'}</p></ReviewBlock>
-                        <ReviewBlock label='Source' onEdit={()=>setStep(3)}>
+                        <ReviewBlock label='Finding' onEdit={()=>setStep(1)}><p className='whitespace-pre-wrap text-sm text-slate-300'>{description.trim() || 'No description given.'}</p></ReviewBlock>
+                        <ReviewBlock label='Source' onEdit={()=>{setSourceGroup('');setStep(2);}}>
                             <p className='mt-1 text-xs text-slate-400'>
                                 Source: {source ? `${source.group} · ${source.label}` : 'not given'}
                             </p>
                         </ReviewBlock>
-                        <ReviewBlock label={`Impact (${impactCodes.length}/${MAX_IMPACTS})`} onEdit={() => setStep(4)}>
+                        <ReviewBlock label={`Impact (${impactCodes.length}/${MAX_IMPACTS})`} onEdit={() => {setImpactGroup('');setImpactGroupChoice('');setStep(3);}}>
                             {!impactCodes.length && <p className='text-sm text-amber-300'>At least one impact is required.</p>}
                             <div className='flex flex-wrap gap-1'>
                                 {impactCodes.map((c) => {
@@ -672,7 +687,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                             </div>
                             <p className='mt-1 text-xs text-slate-400'>Criticality is set by the assessor.</p>
                         </ReviewBlock>
-                        <ReviewBlock label={`Photos (${photos.length})`} onEdit={() => setStep(5)}>
+                        <ReviewBlock label={`Photos (${photos.length})`} onEdit={() => setStep(4)}>
                             <div className='flex gap-2 overflow-x-auto'>
                                 {photos.map((p, i) => (
                                     <img key={p.token} src={p.url} alt={`Photo ${i + 1}`} className='h-20 w-20 shrink-0 rounded-xl object-cover' />
@@ -683,16 +698,48 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                     </>
                 )}
 
-                {problems[step].length > 0 && step !== 0 && (
-                    <ul className='space-y-0.5 text-xs text-amber-300'>
-                        {problems[step].map((p) => (
-                            <li key={p}>• {p}</li>
-                        ))}
-                    </ul>
-                )}
+
             </div>
         </div>
     );
+}
+
+function WrChoiceCards({title,hint,group,onGroups,choices,selected,onSelect,kind,count,maxReached=false}:{
+    title:string;hint:string;group?:string;onGroups?:()=>void;
+    choices:Array<{code:string;label:string;items?:Array<{code:string}>}>;
+    selected:string[];onSelect:(code:string)=>void;kind:'source'|'impact';count?:number;maxReached?:boolean;
+}){
+    const cardIcon=(label:string)=>{
+        if(/safety|hazard|health/i.test(label))return ShieldCheck;
+        if(/quality|audit|inspect|check/i.test(label))return FileCheck;
+        if(/production|operation|output/i.test(label))return Factory;
+        if(/maintenance|equipment|technical/i.test(label))return Wrench;
+        if(/monitor|condition|performance|downtime/i.test(label))return Activity;
+        return group?(kind==='source'?Search:AlertTriangle):Layers;
+    };
+    return <section className='mx-auto w-full max-w-3xl space-y-3 px-1 py-2' data-wr-choice-cards={kind}>
+        <div className='space-y-1 text-center'>
+            <h2 className='text-xl font-bold text-ink'>{title}</h2>
+            {group&&<p className='text-sm font-semibold text-brand'>{group}</p>}
+            <p className='text-sm text-soft'>{hint}</p>
+            {count!==undefined&&<p className='text-sm font-semibold text-ink'>{count} of {MAX_IMPACTS} impacts selected</p>}
+        </div>
+        <div className='grid grid-cols-2 gap-3 sm:grid-cols-3'>
+            {choices.map(item=>{
+                const active=selected.includes(item.code),Icon=cardIcon(item.label);
+                return <button type='button' key={item.code} aria-pressed={active} disabled={maxReached&&!active} onClick={()=>onSelect(item.code)}
+                    className={'flex min-h-28 min-w-0 flex-col items-start gap-2 rounded-2xl border-2 p-3 text-left disabled:opacity-50 '+(active?'border-brand bg-brand/10':'border-line bg-panel')}>
+                    <span className='flex w-full items-center justify-between'><Icon className={'h-6 w-6 '+(active?'text-brand':'text-soft')}/>{active?<CheckCircle2 className='h-5 w-5 text-brand'/>:<span className='h-5 w-5 rounded-full border border-line'/>}</span>
+                    <span className='break-words text-sm font-semibold leading-snug text-ink'>{item.label}</span>
+                    {item.items&&<span className='mt-auto text-xs text-soft'>{item.items.length} choices</span>}
+                </button>;
+            })}
+        </div>
+        {!choices.length&&<Alert tone='warn'>No choices are configured for this group.</Alert>}
+        {onGroups&&<div className='sticky bottom-0 border-t border-line bg-page py-2'>
+            <Button variant='secondary' className='w-full' onClick={onGroups}><Layers className='h-4 w-4'/>{kind==='impact'?'Choose another impact group':'Back to source groups'}</Button>
+        </div>}
+    </section>;
 }
 
 function ReviewBlock({ label, onEdit, children }: { label: string; onEdit?: () => void; children: ReactNode }) {
