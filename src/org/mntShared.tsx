@@ -371,7 +371,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
     });
     const guidedNodes=data?.nodes||[];
     const guidedChoices=guidedNodes.filter(n=>(at==='root'?!guidedNodes.some(p=>p.id===n.parentId):n.parentId===at)&&(n.level!=='assembly'||n.inScope));
-    const picked=guidedChoices.find(n=>n.id===candidate);
+    const picked=guidedChoices.find(n=>n.id===candidate&&(!q.trim()||[n.name,n.code].some(v=>v.toLowerCase().includes(q.trim().toLowerCase()))));
     const advance=()=>{if(!picked)return;if(picked.level==='assembly'){if(picked.inScope)onPick(picked.id);}else moveTo(picked.id);};
     useEffect(()=>{if(guided)onNextReady?.(picked&&homed&&!error?advance:null);});
     useEffect(()=>()=>onNextReady?.(null),[onNextReady]);
