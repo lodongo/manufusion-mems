@@ -1,7 +1,7 @@
 /** Independent approval snapshot tied to the exact assessment revision. */
 import {maintenanceAssessmentApprovalRequired} from './maintenanceGovernancePolicy';
 export interface AssessmentRecord {
- assessmentDraft?:unknown; assessmentTasks?: unknown; assessmentTasksVersion?: unknown; assessmentTasksAt?: unknown;
+ code?:unknown; assessmentDraft?:unknown; assessmentTasks?: unknown; assessmentTasksVersion?: unknown; assessmentTasksAt?: unknown;
  assessedAt?: unknown; assessmentReview?: unknown; requestedBy?: unknown;
  createdBy?: unknown; assessedBy?: unknown; assessmentTasksBy?: unknown; executionMode?:unknown; technicalEvaluation?:unknown;natureCode?:unknown;criticalityCode?:unknown;severitySetBy?:unknown;solutions?:unknown;maintenanceTypeCode?:unknown;
 }
@@ -11,7 +11,7 @@ const value=(v:unknown)=>typeof v==='string'?v:'';
 export function reviewAssessmentPrerequisites(record:AssessmentRecord,reviewerId:string):string {
  if(record.assessmentDraft&&typeof record.assessmentDraft==='object'&&!Array.isArray(record.assessmentDraft))return 'Complete and submit the saved assessment draft before review.';
  if(!reviewerId)return 'A signed-in reviewer is required.';
- if([record.requestedBy,record.executionMode==='confirmed_request'?undefined:record.createdBy,record.assessedBy,record.assessmentTasksBy].some(id=>value(id)===reviewerId))
+ if(!/^WR\d{8}$/.test(value(record.code))&&[record.requestedBy,record.executionMode==='confirmed_request'?undefined:record.createdBy,record.assessedBy,record.assessmentTasksBy].some(id=>value(id)===reviewerId))
   return 'The requester, work order creator or assessment author cannot approve their own assessment.';
  if(record.executionMode==='confirmed_request'&&(!value(record.technicalEvaluation)||value(record.technicalEvaluation).length<20||!value(record.natureCode)||!value(record.criticalityCode)||!value(record.severitySetBy)||!Array.isArray(record.solutions)||!record.solutions.length||!value(record.maintenanceTypeCode)))return 'Complete the technical assessment classification before review.';
  if(!Array.isArray(record.assessmentTasks)||record.assessmentTasks.length===0)

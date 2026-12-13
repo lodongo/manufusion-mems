@@ -18,8 +18,9 @@ import {requestTransition,requestTransitionInitial} from './maintenanceAnalytics
 import {previewPmScheduleDeletion,purgePmScheduleDeletion} from './maintenancePmScheduleDeletion';
 import {testDeletionEnabled,listTestMaintenanceDeletion,purgeTestMaintenance,previewBulkTestMaintenance,purgeBulkTestMaintenance} from './maintenanceTestDeletion';
 import {cleanupAuthorizationStatus,setCleanupAuthorization} from './maintenanceCleanupAuthorization';
-import {defaultMaintenanceGovernance,validateMaintenanceGovernance,MAINTENANCE_APPROVAL_TRANSACTION_CODES,maintenanceActivationBlockers,maintenanceAssessmentApprovalRequired,readMaintenancePolicySnapshot,workRequestApprovalRequired} from './maintenanceGovernancePolicy';
+import {defaultMaintenanceGovernance,validateMaintenanceGovernance,MAINTENANCE_APPROVAL_TRANSACTION_CODES,maintenanceActivationBlockers,maintenanceAssessmentApprovalRequired,readMaintenancePolicySnapshot} from './maintenanceGovernancePolicy';
 import {shortWorkOrderStatus} from './maintenanceWorkflowState';
+import {summarizeWorkOrderReview} from './maintenanceStatusReview';
 import {requireStageApproval} from './maintenanceStageApproval';
 import {decideMaintenanceFlow,flowPlain} from './maintenanceApprovalFlow';
 import {approvalInput} from './maintenanceApprovalFlowCore';
@@ -69,7 +70,7 @@ import {defaultMaintenanceRiskMatrix,finalizeAssessedTaskRisks,type RiskMatrix} 
 //
 // Every activity is a permission (MNT.WR.review, MNT.WO.plan, ...) checked at the record's location, so a
 // person only acts where their job role (or direct security role) applies. Segregation of duties:
-//   the requester never reviews, returns, declines or converts their own request;
+//   Work Request processing is permission-based, including for the requester;
 //   high-risk work is safety-assessed by someone other than the planner;
 //   the planner never releases their own plan;
 //   nobody verifies work they completed or booked time on.
@@ -535,8 +536,7 @@ function holdsReviewRole(user: Doc, role: string, path: string[]): boolean {
         && (!str(a.endsOn) || str(a.endsOn) >= today));
 }
 function eligibleReview(ctx: OrgContext, doc: Doc, scope: Scope, role: string): boolean {
-    return str(doc.data.requestedBy) !== ctx.uid
-        && (workGroupGateAllowed(ctx.workGroupPolicy,WR_REVIEW_GATE,pathOf(doc)) ?? holdsReviewRole(ctx.me, role, pathOf(doc)))
+    return (workGroupGateAllowed(ctx.workGroupPolicy,WR_REVIEW_GATE,pathOf(doc)) ?? holdsReviewRole(ctx.me, role, pathOf(doc)))
         && canAt(ctx, P.WR_review, pathOf(doc), scope)
         && canAt(ctx, P.view, pathOf(doc), scope);
 }
@@ -547,7 +547,7 @@ async function automaticWrReviewer(ctx: OrgContext, role: string, path: string[]
     const group=groupAt(ctx.workGroupPolicy,path);
     if(group){const data=await responsibilityData(ctx);const route=responsibilityFor(data,{path,status:'created',requestedBy:ctx.uid},'wr');return route.responsibility.uid?data.users.get(route.responsibility.uid)||null:null;}
     const groupIds=group?new Set(Object.values(group.members).flatMap(ms=>ms.map(m=>m.uid))):null;
-    const candidates = (await orgUsers(ctx.orgId)).filter(u => u.id !== ctx.uid && (groupIds?groupIds.has(u.id):holdsReviewRole(u, role, path)));
+    const candidates = (await orgUsers(ctx.orgId)).filter(u => (groupIds?groupIds.has(u.id):holdsReviewRole(u, role, path)));
     const eligible = [];
     for (const user of candidates) {
         const storedRole = str(user.data.role);
@@ -570,35 +570,36 @@ function wrCan(ctx: OrgContext, doc: Doc, scope: Scope, reviewRole = '') {
     const approved=liveAssessmentRole===null?assessmentReviewCurrent(doc.data):!!liveAssessmentRole&&assessmentReviewCurrent(doc.data,liveAssessmentRole);
     const assigned = str(doc.data.reviewerUid);
     const workflowNamed = doc.data.reviewAssignmentSource === 'workflow' && str(doc.data.reviewRoleCode) === reviewRole;
+    const ownAuthorized=mine&&workflowEligible;
+    const reviewerAuthorized=workflowEligible&&(testing||assigned===ctx.uid||ownAuthorized);
     const at = (perm: string) => canAt(ctx, perm, path, scope);
     const gate=(code:string)=>workGroupGateAllowed(ctx.workGroupPolicy,code,path)!==false||(testing&&bypass(ctx,'mnt.work_group.gate.'+code));
     return {
         view: mine || at(P.view),
-        edit: !str(doc.data.woCode)&&!assessmentStarted&&((mine&&['created','submitted','under_review','returned'].includes(status)&&at(P.WR_edit))||(status==='under_review'&&Number(doc.data.reviewProcessVersion)>=2&&workflowEligible&&(testing||assigned===ctx.uid))),
+        edit: !str(doc.data.woCode)&&!assessmentStarted&&((mine&&['created','submitted','under_review','returned'].includes(status)&&at(P.WR_edit))||(['created','submitted','under_review','returned'].includes(status)&&Number(doc.data.reviewProcessVersion)>=2&&at(P.WR_edit)&&(reviewerAuthorized||workflowEligible&&!assigned))),
         resubmit: mine && status === 'returned' && !assessmentStarted && at(P.WR_edit),
         cancel: mine && ['created', 'submitted', 'under_review', 'returned'].includes(status) && !assessmentStarted && at(P.WR_cancel),
-        startReview: status === 'created' ? workflowEligible && (testing || !workflowNamed || !assigned || assigned === ctx.uid)
-            : status === 'submitted' && at(P.WR_review) && gate('MNT.WR.REVIEW') && independent(ctx, !mine, 'mnt.wr.reviewer_independence'),
+        startReview: status === 'created' ? workflowEligible && (testing || ownAuthorized || !workflowNamed || !assigned || assigned === ctx.uid)
+            : status === 'submitted' && at(P.WR_review) && gate('MNT.WR.REVIEW'),
         reviewCancel: status === 'under_review' && Number(doc.data.reviewProcessVersion) === 2
-            && (testing || assigned === ctx.uid) && workflowEligible,
-        toAssessment: status === 'under_review' && Number(doc.data.reviewProcessVersion) >= 2
-            && (testing || assigned === ctx.uid) && workflowEligible,
+            && reviewerAuthorized,
+        toAssessment: (status === 'under_review' && reviewerAuthorized || status==='approval_pending'&&workflowEligible) && Number(doc.data.reviewProcessVersion) >= 2 && !str(doc.data.woCode),
         assess: ['under_review', 'to_be_assessed'].includes(status) && (status !== 'under_review' || Number(doc.data.reviewProcessVersion) < 2)
-            && at(P.assessment_edit) && gate('MNT.WR.ASSESS') && (workGroupGateAllowed(ctx.workGroupPolicy,'MNT.ASSESS.REVIEW',path)!==true||(testing&&bypass(ctx,'mnt.assessment.assessor_reviewer_separation'))) && !str(doc.data.woCode) && !approved,
-        return: status === 'under_review' && Number(doc.data.reviewProcessVersion) < 2 && !assessmentStarted && at(P.WR_return) && independent(ctx, !mine, 'mnt.wr.reviewer_independence'),
-        decline: status === 'under_review' && Number(doc.data.reviewProcessVersion) < 2 && at(P.WR_decline) && independent(ctx, !mine, 'mnt.wr.reviewer_independence'),
+            && at(P.assessment_edit) && gate('MNT.WR.ASSESS') && !str(doc.data.woCode) && !approved,
+        return: status === 'under_review' && Number(doc.data.reviewProcessVersion) < 2 && !assessmentStarted && at(P.WR_return),
+        decline: status === 'under_review' && Number(doc.data.reviewProcessVersion) < 2 && at(P.WR_decline),
         // Legacy compatibility only for records created before the dedicated assessment flow.
         enrich: Number(doc.data.reviewProcessVersion) < 2 && ['submitted', 'under_review'].includes(status) && (at(P.WR_review) || at(P.assessment_edit)) && !assessmentReviewCurrent(doc.data),
         close: ['submitted', 'under_review','returned'].includes(status) && !str(doc.data.woCode) && gate('MNT.WR.CLOSE') && (Number(doc.data.reviewProcessVersion) >= 2 ? at(P.WR_review) : at(P.WR_close))
-            && independent(ctx, !mine, 'mnt.wr.reviewer_independence')
-            && (Number(doc.data.reviewProcessVersion) < 2 || (['under_review','returned'].includes(status) && (testing || assigned === ctx.uid || status==='returned'&&!assigned) && workflowEligible))
+           
+            && (Number(doc.data.reviewProcessVersion) < 2 || (['under_review','returned'].includes(status) && (testing || ownAuthorized || assigned === ctx.uid || status==='returned'&&!assigned) && workflowEligible))
             && !assessmentReviewCurrent(doc.data),
         confirmClosure: status === 'closure_pending' && (at(P.WR_close)||at(P.WR_review)),
         reviewAssessment: ['under_review', 'to_be_assessed'].includes(status) && (status !== 'under_review' || Number(doc.data.reviewProcessVersion) < 2)
-            && !str(doc.data.woCode) && at(P.assessment_review) && gate('MNT.ASSESS.REVIEW') && independent(ctx, !mine && ![doc.data.assessedBy,doc.data.assessmentTasksBy].includes(ctx.uid), 'mnt.assessment.review_independence'),
+            && !str(doc.data.woCode) && at(P.assessment_review) && gate('MNT.ASSESS.REVIEW'),
         convert: ['under_review', 'to_be_assessed'].includes(status) && (status !== 'under_review' || Number(doc.data.reviewProcessVersion) < 2)
-            && !str(doc.data.woCode) && at(P.WR_convert) && gate('MNT.WR.CONVERT') && approved && independent(ctx, !mine, 'mnt.wr.reviewer_independence'),
-        approveRequest: status==='approval_pending'&&!str(doc.data.woCode)&&at('MNT.WR.approve')&&gate('MNT.WR.APPROVAL')&&(testing||![str(doc.data.requestedBy),str(object(doc.data.requestApproval).submittedBy)].includes(ctx.uid)),
+            && !str(doc.data.woCode) && at(P.WR_convert) && gate('MNT.WR.CONVERT') && approved,
+        approveRequest: false,
         ownRequest: mine,
     };
 }
@@ -822,7 +823,6 @@ async function closeRequestWithOrder(ctx:OrgContext,request:Doc,closure:Obj,patc
 
 /** Confirmation creates the order before any assessment or planning. */
 async function confirmRequestWithOrder(ctx:OrgContext,request:Doc,note:string,maintenanceType:ListItem):Promise<string>{
- if(workRequestApprovalRequired(request.data,maintenanceType.code)&&object(request.data.requestApproval).status!=='approved')throw new HttpError(409,'Independent Work Request approval is required before conversion.');
  const cycle=await getMaintenanceCycle(ctx);
  const now=nowIso(),{code,sub}=await orderNumberFor(ctx,request);
  const path=pathOf(request),group=groupFields(ctx.workGroupPolicy,path);
@@ -1630,11 +1630,7 @@ export const maintenanceRoutes = {
                     const mine = str(d.data.requestedBy) === ctx.uid;
                     if (view === 'assessment'||view==='legacy_assessment') return (view!=='legacy_assessment'||!str(d.data.woCode)) && (s === 'under_review' && Number(d.data.reviewProcessVersion) < 2 || s === 'to_be_assessed') && (canAt(ctx, P.assessment_edit, pathOf(d), scope) || canAt(ctx, P.assessment_review, pathOf(d), scope) || canAt(ctx, P.WR_convert, pathOf(d), scope));
                     if (view === 'mine') return mine;
-                    if (view === 'review') return (s==='approval_pending'&&wrCan(ctx,d,scope,reviewRole).approveRequest&&(()=>{const p=approvalPreviewFor(routing,d.data,'workRequest',pathOf(d));return !p||p.actions.some(a=>a.actorUid===ctx.uid);})())||(s==='closure_pending'&&wrCan(ctx,d,scope,reviewRole).confirmClosure)
-                        || (s === 'created' && wrCan(ctx,d,scope,reviewRole).startReview)
-                        || ((!mine || ctx.testMode === true) && ['submitted', 'under_review'].includes(s)
-                            && (Number(d.data.reviewProcessVersion) < 2 || wrCan(ctx,d,scope,reviewRole).toAssessment)
-                            && (canAt(ctx, P.WR_review, pathOf(d), scope) || canAt(ctx, P.WR_close, pathOf(d), scope)));
+                    if (view === 'review') {const c=wrCan(ctx,d,scope,reviewRole);return c.startReview||c.toAssessment||c.close||c.confirmClosure||c.reviewCancel||c.return||c.decline;}
                     if (view === 'open') return ['created', 'submitted', 'under_review','approval_pending', 'returned', 'closure_pending'].includes(s);
                     return true;
                 })
@@ -1676,18 +1672,9 @@ export const maintenanceRoutes = {
             const reviewRole = reviewRoleOf(ctx,workflowConfig,pathOf(doc));
             const can = wrCan(ctx, doc, scope, reviewRole);
             const assignedReviewerRole=configuredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',pathOf(doc),workflowConfig?.data.approverRoles);
-            // The configured assessment approver reviews only; technical assessors edit.
-            // Never offer editing to the same assigned Maintenance Lead.
-            if (assignedReviewerRole && ctx.testMode !== true) {
-                try {
-                    await requireConfiguredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',pathOf(doc));
-                    can.assess = false;
-                } catch { /* Not assigned to this location: normal assessor permissions apply. */ }
-            }
             const currentReview=!!assignedReviewerRole&&assessmentReviewCurrent(doc.data,assignedReviewerRole);
             can.convert = can.convert && currentReview;
-            const approvalPreview=doc.data.status==='approval_pending'?approvalPreviewFor(routing,doc.data,'workRequest',pathOf(doc)):null;
-            if(can.approveRequest)try{await requireConfiguredMaintenanceRole(ctx,'MNT.WR.APPROVAL',pathOf(doc));if(approvalPreview&&!approvalPreview.actions.some(a=>a.actorUid===ctx.uid))can.approveRequest=false;}catch{can.approveRequest=false;}
+            const approvalPreview=null;
             // Return precise, actionable review readiness instead of silently hiding approval.
             const reviewBlockers: string[] = [];
             if (!['under_review','to_be_assessed'].includes(str(doc.data.status))) reviewBlockers.push('Send the work request to assessment first.');
@@ -1697,8 +1684,6 @@ export const maintenanceRoutes = {
                 try { await requireConfiguredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',pathOf(doc)); }
                 catch { reviewBlockers.push('Assign your employee to the configured Maintenance Lead organizational position at this asset/location.'); }
             }
-            if ([doc.data.requestedBy,doc.data.createdBy,doc.data.assessedBy,doc.data.assessmentTasksBy].includes(ctx.uid) && !bypass(ctx,'mnt.assessment.review_independence'))
-                reviewBlockers.push('A requester or technical assessor cannot approve their own assessment.');
             {const header=assessmentHeaderIssue(doc.data);if(header)reviewBlockers.push('The technical assessor must '+header.charAt(0).toLowerCase()+header.slice(1));}
             if (!Array.isArray(doc.data.assessmentTasks)||doc.data.assessmentTasks.length===0)
                 reviewBlockers.push('The technical assessor must save at least one fully assessed task.');
@@ -1719,10 +1704,28 @@ export const maintenanceRoutes = {
                     .sort((a, b) => a.code.localeCompare(b.code));
             }
             const closurePool=can.close?closureExecutionPeople(routing,pathOf(doc)):{people:[],diagnostic:''};
+            const linkedCode=str(d.woCode);
+            const candidate=WO_RE.test(linkedCode)?await getDoc(woCol(ctx.orgId)+'/'+linkedCode):null;
+            const linked=candidate&&str(candidate.data.wrCode)===doc.id?candidate:null;
+            const linkedData=linked?.data;
+            const currentAt=nowIso(),cycle=await getMaintenanceCycle(ctx);
+            const terminal=linkedData?['closed','cancelled'].includes(str(linkedData.status)):['closed','cancelled','declined'].includes(str(d.status));
+            const end=linkedData?str(linkedData.closedAt||linkedData.cancelledAt):str(d.closedAt||d.cancelledAt);
+            const elapsed=(start:string,finish:string)=>{const ms=Date.parse(finish)-Date.parse(start);return Number.isFinite(ms)?Math.max(0,Math.floor(ms/3600000)):null;};
+            const h=(value:unknown)=>objs(value).map(e=>({at:str(e.at),name:str(e.name)||str(e.byName),action:str(e.action)||str(e.label)||str(e.to),note:str(e.note)}));
+            const tracking=linkedData?responsibilityFor(routing,linkedData,'wo').responsibility:responsibilityFor(routing,d,'wr').responsibility;
+            const since=linkedData?str(linkedData.workflowSince)||str(linkedData.createdAt):str(d.reviewStartedAt)||str(d.requestedAt)||str(d.createdAt);
+            const report=linkedData?summarizeWorkOrderReview(linkedData,currentAt,null):null;
+            const dates=linkedData?expectedDates(linkedData):null;
+            const finishDay=terminal&&end?end.slice(0,10):cycle.today;
+            const late=(date:string)=>date&&finishDay>date?Math.floor((Date.parse(finishDay)-Date.parse(date))/86400000):0;
+            const progress={asOf:currentAt,terminal,stage:tracking.stage,owner:tracking.name,role:tracking.role,diagnostic:tracking.diagnostic,ageHours:elapsed(str(d.requestedAt)||str(d.createdAt),terminal&&end?end:currentAt),stageHours:terminal?null:elapsed(since,currentAt),
+                workOrder:linked&&linkedData?{code:linked.id,title:str(linkedData.title),description:str(linkedData.description),status:str(linkedData.status),statusLabel:str(linkedData.workflowLabel)||WO_STATUS[str(linkedData.status)]||str(linkedData.status),createdAt:str(linkedData.createdAt),updatedAt:str(linkedData.updatedAt),expectedStart:dates?.expectedStart||'',expectedEnd:dates?.expectedEnd||'',scheduledStart:str(linkedData.scheduledStart),scheduledEnd:str(linkedData.scheduledEnd),expectedLateDays:late(dates?.expectedEnd||''),scheduledLateDays:late(str(linkedData.scheduledEnd)),technicalEvaluation:str(linkedData.technicalEvaluation),natureLabel:str(linkedData.natureLabel),maintenanceTypeLabel:str(linkedData.maintenanceTypeLabel),criticalityLabel:str(linkedData.criticalityLabel),priorityLabel:str(linkedData.priorityLabel),solutions:objs(linkedData.solutions).map(v=>str(v.label)),tasks:objs(linkedData.assessmentTasks).map(task=>{const execution=object(object(linkedData.taskExecution)[str(task.id)]);return {id:str(task.id),title:str(task.title)||str(task.description),status:str(execution.status)||'Not started',description:str(task.description),hours:Number(task.hours)||0,spares:objs(task.spares).map(v=>str(v.description)||str(v.name)),services:objs(task.services).map(v=>str(v.description)||str(v.name))};}),completedTasks:report?.completedTasks||0,taskCount:report?.taskCount||0,states:report?.states.map(v=>({label:v.label,hours:v.hours,waiting:v.waiting}))||[],history:h(linkedData.history),transitions:h(linkedData.workflowTransitions),dateChanges:objs(linkedData.dateChanges).map(v=>({at:str(v.at),name:str(v.byName)||str(v.name),action:'Schedule changed',note:[str(v.fromStart)+' → '+str(v.toStart),str(v.reason)||str(v.note)].filter(Boolean).join(' · ')})),canOpen:canAt(ctx,P.view,pathOf(linked),scope)}:null};
             const photoPaths = objs(d.photos).map((p) => str(p.path));
             const urls = await Promise.all(photoPaths.map((p) => signedUrl(p)));
             return {
                 ...wrOut(doc),
+                progress,
                 ...responsibilityFor(routing,doc.data,'wr'),
                 description: str(d.description),
                 sourceCode: str(d.sourceCode),
@@ -1775,7 +1778,7 @@ export const maintenanceRoutes = {
                 reviewWorkflowConfigured: !!reviewRole,
                 requestApproval: isObj(d.requestApproval)?d.requestApproval:null,
                 approvalPreview,
-                requestApprovalEnabled: readMaintenancePolicySnapshot(d.maintenanceGovernance)?.policy.workRequest.enabled===true,
+                requestApprovalEnabled:false,
                 reviewDecision: str(d.reviewDecision),
                 reviewCancellationCategory: str(d.reviewCancellationCategory),
                 repeatRequestCode: str(d.repeatRequestCode),
@@ -1800,14 +1803,6 @@ export const maintenanceRoutes = {
             const workflowSettings = await getDoc(`organizations/${ctx.orgId}/maintenance_workflow_settings/default`);
             const reviewRole = reviewRoleOf(ctx,workflowSettings,pathOf(doc));
             const can = wrCan(ctx, doc, scope, reviewRole);
-            // Enforce assessor/approver separation on the server as well as in the UI.
-            const assessmentLeadRole = configuredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',pathOf(doc),workflowSettings?.data.approverRoles);
-            if (assessmentLeadRole && ctx.testMode !== true) {
-                try {
-                    await requireConfiguredMaintenanceRole(ctx,'MNT.ASSESS.REVIEW',pathOf(doc));
-                    can.assess = false;
-                } catch { /* The employee is not assigned as Maintenance Lead at this location. */ }
-            }
             const ref = `${wrCol(ctx.orgId)}/${doc.id}`;
             const now = nowIso();
             const done = async (fields: Record<string, Plain>, label: string, auditAction: string, details = note) => {
@@ -1834,7 +1829,7 @@ export const maintenanceRoutes = {
                 if (!allowed) throw new HttpError(403, why);
             };
             const l = await lists();
-            const assignedReviewer = str(doc.data.reviewerUid) === ctx.uid;
+            const assignedReviewer = str(doc.data.reviewerUid) === ctx.uid || (str(doc.data.requestedBy)===ctx.uid&&eligibleReview(ctx,doc,scope,reviewRole));
             const reviewOverride = ctx.role === 'org_super_admin' && ctx.testMode === true;
             if (reviewOverride && ['start_review','close_review','cancel_review','to_assessment','confirm_review','edit'].includes(action) && Number(doc.data.reviewProcessVersion) >= 2) {
                 if (!reviewRole) bypass(ctx,'mnt.wr.review_role_unconfigured');
@@ -1846,7 +1841,7 @@ export const maintenanceRoutes = {
                 try{return reviewRequestClassification(str(doc.data.maintenanceCategoryCode),str(doc.data.maintenanceSubcategoryCode),str(ctx.body.maintenanceSubcategoryCode));}
                 catch(e){throw new HttpError(400,e instanceof Error?e.message:'Choose the technical subcategory at review.');}
             };
-            if(doc.data.status==='approval_pending'&&!['approve_request','return_request_approval'].includes(action))throw new HttpError(409,'Work request confirmation is pending independent approval. Approve or return it before any change.');
+            if(doc.data.status==='approval_pending'&&!['confirm_review','to_assessment'].includes(action))throw new HttpError(409,'A historical confirmation is pending. An authorized reviewer can confirm and create the Work Order directly.');
             switch (action) {
                 case 'edit': {
                     deny(can.edit, 'Only the requester or assigned reviewer can edit before technical assessment is saved.');
@@ -1934,7 +1929,7 @@ export const maintenanceRoutes = {
                 case 'close_review': {
                     // Fixed on the spot: no planning needed. Recorded with cause, solution and maintenance type (the
                     // same maintenance type list Finance uses for GL account rules); closure is immediate.
-                    deny(can.close, can.ownRequest ? 'You cannot close your own request.' : 'You cannot close this request.');
+                    deny(can.close, 'You lack Work Request closure authority or the request is not in a closable stage.');
                     const classification=reviewerClassification();
                     const classifiedDoc={...doc,data:{...doc.data,...classification}};
                     const failureMode = pickGrouped(l.failureModes,str(ctx.body.failureModeCode),'failure mode')!;
@@ -2000,7 +1995,7 @@ export const maintenanceRoutes = {
                 case 'start_review':
                     if (wrStatus(doc) === 'created' && !reviewRole && !reviewOverride)
                         throw new HttpError(409, 'Configure MNT.WR.REVIEW in Maintenance Workflows before proceeding.');
-                    deny(can.startReview, can.ownRequest ? 'You cannot review your own request.' : 'You are not the assigned workflow reviewer or lack the required job role and security permission.');
+                    deny(can.startReview, 'You are not the assigned workflow reviewer or lack the required job role and security permission.');
                     await done({ status: 'under_review', reviewer: ctx.uid, reviewerUid: ctx.uid, reviewerName: displayName(ctx),
                         reviewAssignedName: displayName(ctx), reviewStartedAt: now,
                         ...(reviewNew ? {reviewRoleCode: reviewRole, reviewAssignmentSource: 'workflow', reviewerAssignedBy:reviewOverride && (!eligibleReview(ctx,doc,scope,reviewRole) || (str(doc.data.reviewerUid) && !assignedReviewer)) ? 'test_override' : 'workflow', reviewerAssignedAt: str(doc.data.reviewerAssignedAt) || now,
@@ -2030,25 +2025,7 @@ export const maintenanceRoutes = {
                     return { ok: true };
                 }
                 case 'approve_request':
-                case 'return_request_approval': {
-                    deny(can.approveRequest,'Only an independent, authorized Work Request approver can decide.');
-                    const pending=object(doc.data.requestApproval);
-                    if(pending.status!=='pending'||!str(pending.submittedBy)||!str(pending.maintenanceTypeCode)||!Number(doc.data.reviewProcessVersion)||!workRequestApprovalRequired(doc.data,str(pending.maintenanceTypeCode)))throw new HttpError(409,'No valid pending Work Request approval.');
-                    const role=await requireConfiguredMaintenanceRole(ctx,'MNT.WR.APPROVAL',pathOf(doc));
-                    if([str(doc.data.requestedBy),str(pending.submittedBy)].includes(ctx.uid)&&!bypass(ctx,'mnt.wr.approval_independence'))throw new HttpError(403,'The request and review authors cannot approve their own confirmation.');
-                    if(note.length<10)throw new HttpError(400,'Enter decision notes (at least 10 characters).');
-                    const input=approvalInput(doc.data,'workRequest'),flow=await decideMaintenanceFlow(ctx,doc,'workRequest',input.payload,input.startedAt,input.previous,input.exclude,action==='approve_request'?'approve':'return',note);
-                    const decision={...pending,status:flow?flow.status:action==='approve_request'?'approved':'returned',...(flow?{flow:flowPlain(flow)}:{}),decidedBy:ctx.uid,decidedByName:displayName(ctx),decidedAt:now,jobRole:role.role,decisionNote:note};
-                    const requestApprovalHistory=[...objs(doc.data.requestApprovalHistory),decision];
-                    if(decision.status==='pending'){await done({requestApproval:decision,requestApprovalHistory},'Work Request approval vote recorded','mnt.wr.approval_vote',note);return {ok:true,pendingApproval:true};}
-                    if(action==='return_request_approval'){
-                        await done({status:'under_review',requestApproval:decision,requestApprovalHistory},'Confirmation returned by approver','mnt.wr.approval_returned',note);return {ok:true};
-                    }
-                    const type=pick(l.maintenanceTypes,str(pending.maintenanceTypeCode),'maintenance type')!;
-                    const approvedDoc={...doc,data:{...doc.data,requestApproval:decision,requestApprovalHistory}};
-                    const woCode=await confirmRequestWithOrder(ctx,approvedDoc,str(pending.note),type);
-                    await rec(ctx,'mnt.wr.approved',doc.id,note);return {ok:true,woCode};
-                }
+                case 'return_request_approval':throw new HttpError(409,'Work Request approval is retired. Confirm through the authorized Work Request reviewer.');
                 case 'confirm_review':
                 case 'to_assessment': {
                     if(action==='confirm_review'||Number(doc.data.reviewProcessVersion)>=3){
@@ -2058,12 +2035,10 @@ export const maintenanceRoutes = {
                         const classifiedDoc={...doc,data:{...doc.data,...classification}};
                         if(str(doc.data.title).length<3||doc.data.titleAuto===true||str(doc.data.description).length<10||!str(doc.data.sourceCode)||!objs(doc.data.impacts).length)throw new HttpError(400,'Complete the request title, finding, source and impacts before confirmation.');
                         const type=pick(l.maintenanceTypes,requestEngineType(str(doc.data.maintenanceCategoryCode))||str(ctx.body.maintenanceTypeCode),'maintenance type')!;
-                        if(workRequestApprovalRequired(doc.data,type.code)){
-                            const pending={status:'pending',submittedBy:ctx.uid,submittedByName:displayName(ctx),submittedAt:now,maintenanceTypeCode:type.code,maintenanceTypeLabel:type.label,note,policyVersion:readMaintenancePolicySnapshot(doc.data.maintenanceGovernance)!.version};
-                            await done({...classification,status:'approval_pending',requestApproval:pending,requestApprovalHistory:[...objs(doc.data.requestApprovalHistory),pending]},'Confirmation submitted for approval','mnt.wr.approval_submitted',note);
-                            return {ok:true,pendingApproval:true};
-                        }
-                        const woCode=await confirmRequestWithOrder(ctx,classifiedDoc,note,type);return {ok:true,woCode};
+                        const previous=object(doc.data.requestApproval);
+                        const superseded=doc.data.status==='approval_pending'?{...previous,status:'superseded',decidedBy:ctx.uid,decidedByName:displayName(ctx),decidedAt:now,decisionNote:'Historical Work Request approval retired; confirmed by authorized reviewer.'}:null;
+                        const confirmationDoc=superseded?{...classifiedDoc,data:{...classifiedDoc.data,requestApproval:superseded,requestApprovalHistory:[...objs(doc.data.requestApprovalHistory),superseded]}}:classifiedDoc;
+                        const woCode=await confirmRequestWithOrder(ctx,confirmationDoc,note,type);return {ok:true,woCode};
                     }
                     if (str(doc.data.assessmentCode) && str(doc.data.status) === 'to_be_assessed')
                         return { ok: true, assessmentCode: str(doc.data.assessmentCode) };
@@ -2252,7 +2227,7 @@ export const maintenanceRoutes = {
                     await done({ status: 'declined', declineReason: note, closedAt: now }, 'Declined', 'mnt.wr.declined');
                     return { ok: true };
                 case 'convert': {
-                    deny(can.convert, can.ownRequest ? 'You cannot convert your own request.' : 'You cannot convert this request.');
+                    deny(can.convert, 'You lack Work Request conversion authority or the assessment is incomplete.');
                     const d = doc.data;
                     {const header=assessmentHeaderIssue(d);if(header)throw new HttpError(400,header.replace(/\.$/,' before converting.'));}
                     // The planner sets the scheduled start and end dates of the work order.

@@ -111,9 +111,9 @@ function currentAssessment(data:Data,d:Obj,path:string[]){
  return maintenanceAssessmentReady(d,role);
 }
 const assess=():Stage=>({label:'Technical work assessment',gate:'MNT.WR.ASSESS',permission:'MNT.assessment.edit'});
-const approval=(d:Obj):Stage=>({label:'Assessment approval',gate:'MNT.ASSESS.REVIEW',permission:'MNT.assessment.review',exclude:[str(d.requestedBy),d.executionMode==='confirmed_request'?'':str(d.createdBy),str(d.assessedBy),str(d.assessmentTasksBy)].filter(Boolean)});
+const approval=(d:Obj):Stage=>({label:'Assessment approval',gate:'MNT.ASSESS.REVIEW',permission:'MNT.assessment.review',exclude:/^WR\d{8}$/.test(str(d.code))?[]:[str(d.requestedBy),d.executionMode==='confirmed_request'?'':str(d.createdBy),str(d.assessedBy),str(d.assessmentTasksBy)].filter(Boolean)});
 function assessmentStage(data:Data,d:Obj,path:string[]):Stage{
- if(obj(d.assessmentReview).status==='changes_requested'||reviewAssessmentPrerequisites(d,'__routing__')||(/^WR\d/.test(str(d.code))&&(!str(d.title)||str(d.description).length<10||!str(d.sourceCode)||!rows(d.impacts).length)))return {...assess(),requireIndependentAssessor:maintenanceAssessmentApprovalRequired(d)};
+ if(obj(d.assessmentReview).status==='changes_requested'||reviewAssessmentPrerequisites(d,'__routing__')||(/^WR\d/.test(str(d.code))&&(!str(d.title)||str(d.description).length<10||!str(d.sourceCode)||!rows(d.impacts).length)))return {...assess(),requireIndependentAssessor:false};
  return maintenanceAssessmentApprovalRequired(d)?approval(d):{...assess(),requireIndependentAssessor:false};
 }
 function wrStage(data:Data,d:Obj,path:string[]):Stage{
@@ -121,9 +121,9 @@ function wrStage(data:Data,d:Obj,path:string[]):Stage{
  if(str(d.woCode)||['closed','cancelled','declined','converted','confirmed'].includes(s))return {label:str(d.woCode)?(s==='closed'?'Closed · linked work order':s==='confirmed'?'Confirmed · Work Order created':'Converted to work order'):'Completed'};
  if(s==='returned')return {label:'Requester correction',fixed:str(d.requestedBy),fixedRole:'Requester'};
  if(s==='closure_pending')return {label:'Close historical request',permission:'MNT.WR.close'};
- if(s==='approval_pending')return {label:'Work request approval',gate:'MNT.WR.APPROVAL',permission:'MNT.WR.approve',exclude:[str(d.requestedBy),str(obj(d.requestApproval).submittedBy)]};
- if(['created','submitted','under_review'].includes(s)&&!(s==='under_review'&&Number(d.reviewProcessVersion)<2))return {label:'Work request review',gate:'MNT.WR.REVIEW',permission:'MNT.WR.review',exclude:[str(d.requestedBy)],preferred:str(d.reviewerUid)};
- if(s==='to_be_assessed'||s==='under_review')return currentAssessment(data,d,path)?{label:'Convert to work order',gate:'MNT.WR.CONVERT',permission:'MNT.WR.convert',exclude:[str(d.requestedBy)]}:assessmentStage(data,d,path);
+ if(s==='approval_pending')return {label:'Confirm historical Work Request',gate:'MNT.WR.REVIEW',permission:'MNT.WR.review',preferred:str(d.reviewerUid)};
+ if(['created','submitted','under_review'].includes(s)&&!(s==='under_review'&&Number(d.reviewProcessVersion)<2))return {label:'Work request review',gate:'MNT.WR.REVIEW',permission:'MNT.WR.review',preferred:str(d.reviewerUid)};
+ if(s==='to_be_assessed'||s==='under_review')return currentAssessment(data,d,path)?{label:'Convert to work order',gate:'MNT.WR.CONVERT',permission:'MNT.WR.convert'}:assessmentStage(data,d,path);
  return {label:'Awaiting workflow stage'};
 }
 function woStage(data:Data,d:Obj,path:string[]):Stage{
@@ -135,7 +135,7 @@ function woStage(data:Data,d:Obj,path:string[]):Stage{
  if(workflow==='WO210')return {label:'Technical closure approval',gate:'MNT.WO.CLOSE_APPROVAL',permission:'MNT.WO.technicalApprove',exclude:[str(obj(d.technicalClosurePending).by),str(obj(d.safetySignoff).by),...Object.values(obj(d.taskExecution)).flatMap(e=>ids(obj(e).performers)),...rows(d.timeLogs).map(e=>str(e.uid))].filter(Boolean)};
  if(workflow==='WO200')return {label:label||'Safety sign-off',gate:'MNT.SAFETY.SIGNOFF',external:true,fixedRole:'Safety signatory'};
  if(['WO015','WO125','WO145'].includes(workflow))return {label,gate:'MNT.ASSESS.REVIEW',permission:'MNT.assessment.review',exclude:[str(d.requestedBy),str(d.createdBy),...(workflow==='WO015'?[]:[str(d.assessedBy),str(d.assessmentTasksBy),str(d.plannedBy),str(obj(d.readiness).by)])].filter(Boolean)};
- if(workflow==='WO010')return {...assess(),label,requireIndependentAssessor:maintenanceAssessmentApprovalRequired(d)};if(workflow==='WO020')return {...approval(d),label};
+ if(workflow==='WO010')return {...assess(),label,requireIndependentAssessor:false};if(workflow==='WO020')return {...approval(d),label};
  if(['WO030','WO040','WO050','WO060','WO070','WO075','WO080','WO090','WO100','WO120'].includes(workflow))return {label,gate:workflow==='WO120'&&groupAt(data.policy,path)?'MNT.WO.RELEASE':'MNT.WO.PLAN',permission:'MNT.WO.plan'};
  if(workflow==='WO130'||workflow==='WO140')return {label,gate:groupAt(data.policy,path)?'MNT.WINDOW.LOCK':'MNT.WO.PLAN',permission:'MNT.WO.schedule'};
  if(workflow==='WO186'||workflow==='WO180')return {label,gate:'MNT.SPARES.RECONCILE',permission:'MNT.view'};
@@ -190,7 +190,7 @@ export function responsibilityFor(data:Data,d:Obj,kind:'wr'|'wo'|'window'|'valid
    }
   }else{const role=str(data.legacy[s.gate||'']);people=legacyPeople(data,role,path,s.exclude);fallback=positionLabel(data,role);source=location.workGroupStatus==='draft'?'draft_group':'legacy';diagnostic=location.workGroupStatus==='draft'?'Work Group is saved but not activated.':'No active Work Group for this cost center.';}
  }
- const approvalKey:ApprovalKey|null=kind==='wr'&&d.status==='approval_pending'?'workRequest':kind==='wo'&&d.workflowCode==='WO210'?'technicalClosure':kind==='wo'&&['WO015','WO020','WO125','WO145'].includes(str(d.workflowCode))?'workOrder':null;
+ const approvalKey:ApprovalKey|null=kind==='wo'&&d.workflowCode==='WO210'?'technicalClosure':kind==='wo'&&['WO015','WO020','WO125','WO145'].includes(str(d.workflowCode))?'workOrder':null;
  if(approvalKey){
   const preview=approvalPreviewFor(data,d,approvalKey,path);
   if(preview){people=people.filter(p=>preview.actions.some(a=>a.actorUid===p.uid));diagnostic=preview.diagnostic||diagnostic;}

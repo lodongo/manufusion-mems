@@ -1141,7 +1141,7 @@ assert.equal(eq.description, 'Loud knocking noise from the drive end.', 'The req
 assert.ok(eq.path.includes('GEARBOX'));
 assert.ok(eq.history.some((h) => h.action === 'Details added' && /Assembly/.test(h.note)), 'Every change is logged');
 const closeBody = { code: eqWr.code, action: 'close_review', causeCode: first(l.rootCauses), failureModeCode:first(l.failureModes), closedByUid:people.tech[0], solutionCode: first(l.solutions), maintenanceTypeCode: l.maintenanceTypes[0].code, description: 'Retightened the loose gearbox mounting bolts.', confirm: eqWr.code,closedDate:new Date().toISOString().slice(0,10),durationMinutes:25,noSparesOrServices:true };
-await assert.rejects(() => route(maintenanceRoutes, '/api/org/mnt/wr/action', 'requester', closeBody), /own request/);
+await assert.rejects(() => route(maintenanceRoutes, '/api/org/mnt/wr/action', 'requester', closeBody), /workflow reviewer|closure authority|cannot close|not in a closable stage/i);
 await assert.rejects(() => route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...closeBody, description: 'short' }), /at least 10/);
 await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{...closeBody,closedByUid:people.requester[0]}),/maintenance execution rights/i);
 const closureDetail=await route(maintenanceRoutes,'/api/org/mnt/wr/get','assessor',{code:eqWr.code});
@@ -1195,6 +1195,18 @@ const createCurrentWorkRequest = (body) => maintenanceRoutes['POST /api/org/mnt/
     ...body,
 }));
 const createNewWorkRequest=async body=>{const result=await createCurrentWorkRequest(body);const key=r+'/work_requests/'+result.code;seed(key,{...snapshot(key).data,reviewProcessVersion:2});return result;};
+// The authorized reviewer can raise and process the same request without an override.
+const selfWr=await maintenanceRoutes['POST /api/org/mnt/wr/create'][0](context('assessor',{...finding,title:'Authorized self-raised request',description:'Check and repair an authorized self-raised work request.'}));
+const selfBefore=await route(maintenanceRoutes,'/api/org/mnt/wr/get','assessor',{code:selfWr.code});
+assert.equal(selfBefore.can.ownRequest,true);
+assert.equal(selfBefore.can.startReview,true);
+await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:selfWr.code,action:'start_review'});
+const selfConfirmed=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:selfWr.code,action:'confirm_review',maintenanceTypeCode:l.maintenanceTypes[0].code});
+assert.ok(selfConfirmed.woCode);
+const selfProgress=await route(maintenanceRoutes,'/api/org/mnt/wr/get','assessor',{code:selfWr.code});
+assert.equal(selfProgress.progress.workOrder.code,selfConfirmed.woCode);
+assert.equal(selfProgress.progress.workOrder.expectedStart,'');
+assert.ok(selfProgress.progress.workOrder.history.length);
 const noReviewer = await createNewWorkRequest({ reviewerUid: '', title: 'Unassigned conveyor defect' });
 assert.equal(snapshot(r + '/work_requests/' + noReviewer.code).data.status, 'created');
 await assert.rejects(
@@ -1224,7 +1236,7 @@ const spoofed=await createNewWorkRequest({reviewerUid:people.reviewer[0],title:'
 assert.equal(snapshot(r+'/work_requests/'+spoofed.code).data.reviewerUid,people.assessor[0]);
 assert.equal(snapshot(r+'/work_requests/'+spoofed.code).data.reviewerAssignedBy,'workflow');
 await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','reviewer',{code:spoofed.code,action:'start_review'}),/workflow reviewer/);
-await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','requester',{code:spoofed.code,action:'start_review'}),/own request/);
+await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','requester',{code:spoofed.code,action:'start_review'}),/workflow reviewer|closure authority|cannot close|not in a closable stage/i);
 const deniedSecurity=context('assessor',{code:spoofed.code,action:'start_review'});
 deniedSecurity.role='org_user'; deniedSecurity.permissions=['MNT.view']; deniedSecurity.directPermissions=['MNT.view']; deniedSecurity.grants=[];
 await assert.rejects(()=>maintenanceRoutes['POST /api/org/mnt/wr/action'][0](deniedSecurity),/workflow reviewer|security permission/);
