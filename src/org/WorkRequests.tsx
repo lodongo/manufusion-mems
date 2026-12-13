@@ -1003,7 +1003,6 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                     <p className='text-xs font-semibold uppercase tracking-wider text-emerald-300'>Work request</p>
                     <h2 className='text-lg font-semibold text-white'>Request details</h2>
                   </div>
-                  {r.progress&&<WrProgressCard progress={r.progress} requestHistory={r.history} onRefresh={reload}/>}
                   {!!r.reviewAssignedName && <p className='text-sm text-soft'>Assigned reviewer: <strong>{r.reviewAssignedName}</strong></p>}
                   {r.status === 'created' && <Card className='space-y-1'>
                       <p className='text-sm font-semibold text-ink'>Workflow review</p>
@@ -1024,6 +1023,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                     </Button>)}
                   </div>}
                   {can.ownRequest&&<p className='text-sm text-soft'>You raised this request. Processing actions are available only where your role and location permissions allow them.</p>}
+                  {r.progress&&<WrProgressCard progress={r.progress} requestHistory={r.history} onRefresh={reload}/>}
                 {r.status === 'returned' && r.returnNote && (
                     <Card>
                         <p className='text-xs font-semibold uppercase tracking-wider text-red-300'>Information requested</p>
@@ -1218,11 +1218,12 @@ function AssessmentSummary({detail,canReview,busy,onApprove,onReturn}:{detail:De
     </div>;
 }
 
+type WrTrackedResource={label:string;status:string;reference:string};
 type WrHistory={at:string;name:string;action:string;note:string};
-type WrProgress={asOf:string;terminal:boolean;stage:string;owner:string;role:string;diagnostic:string;ageHours:number|null;stageHours:number|null;workOrder:null|{code:string;title:string;description:string;status:string;statusLabel:string;createdAt:string;updatedAt:string;expectedStart:string;expectedEnd:string;scheduledStart:string;scheduledEnd:string;expectedLateDays:number;scheduledLateDays:number;technicalEvaluation:string;natureLabel:string;maintenanceTypeLabel:string;criticalityLabel:string;priorityLabel:string;solutions:string[];tasks:{id:string;title:string;status:string;description:string;hours:number;spares:string[];services:string[]}[];taskCount:number;completedTasks:number;states:{label:string;hours:number;waiting:boolean}[];history:WrHistory[];transitions:WrHistory[];dateChanges:WrHistory[];canOpen:boolean}};
+type WrProgress={asOf:string;terminal:boolean;stage:string;owner:string;role:string;diagnostic:string;ageHours:number|null;stageHours:number|null;requestTransitions:WrHistory[];workOrder:null|{code:string;title:string;description:string;status:string;statusLabel:string;createdAt:string;updatedAt:string;expectedStart:string;expectedEnd:string;scheduledStart:string;scheduledEnd:string;expectedLateDays:number;scheduledLateDays:number;technicalEvaluation:string;natureLabel:string;maintenanceTypeLabel:string;criticalityLabel:string;priorityLabel:string;solutions:string[];tasks:{id:string;title:string;status:string;description:string;hours:number;spares:WrTrackedResource[];services:WrTrackedResource[]}[];taskCount:number;completedTasks:number;states:{label:string;hours:number;waiting:boolean}[];history:WrHistory[];transitions:WrHistory[];dateChanges:WrHistory[];canOpen:boolean}};
 function WrProgressCard({progress:p,requestHistory,onRefresh}:{progress:WrProgress;requestHistory:WrHistory[];onRefresh:()=>void}){
  const w=p.workOrder,age=(n:number|null)=>n===null?'Not recorded':n<24?Math.round(n)+'h':Math.floor(n/24)+'d '+Math.round(n%24)+'h';
- const history=[...requestHistory.map(e=>({...e,action:'Request · '+e.action})),...(w?[...w.history,...w.transitions,...w.dateChanges].map(e=>({...e,action:'Work Order · '+e.action})):[])].sort((a,b)=>a.at.localeCompare(b.at));
+ const history=[...[...requestHistory,...p.requestTransitions].map(e=>({...e,action:'Request · '+e.action})),...(w?[...w.history,...w.transitions,...w.dateChanges].map(e=>({...e,action:'Work Order · '+e.action})):[])].sort((a,b)=>a.at.localeCompare(b.at));
  return <div className='space-y-3' data-request-progress>
    <Card className='space-y-3'><div className='flex items-center justify-between gap-2'><div><p className='text-xs text-soft'>Request pathway</p><h3 className='text-lg font-bold text-ink'>{p.stage||'Awaiting update'}</h3></div><Button variant='secondary' onClick={onRefresh}>Refresh</Button></div>
     <div className='grid grid-cols-2 gap-2'>{[['Request age',age(p.ageHours)],['Time in current stage',p.terminal?'Completed':age(p.stageHours)]].map(([k,v])=><div key={k} className='rounded-xl border border-line bg-page p-3'><p className='text-xs text-soft'>{k}</p><p className='font-bold text-ink'>{v}</p></div>)}</div>
@@ -1236,10 +1237,10 @@ function WrProgressCard({progress:p,requestHistory,onRefresh}:{progress:WrProgre
     <p className='text-sm text-soft'>{w.description}</p>{w.technicalEvaluation&&<p className='text-sm text-ink'>{w.technicalEvaluation}</p>}
     <p className='text-sm text-soft'>{[w.natureLabel,w.maintenanceTypeLabel,w.criticalityLabel,w.priorityLabel,...w.solutions].filter(Boolean).join(' · ')}</p>
     <p className='font-semibold text-ink'>Tasks completed: {w.completedTasks}/{w.taskCount}</p><div className='h-2 overflow-hidden rounded-full bg-page border border-line'><div className='h-full bg-brand' style={{width:(w.taskCount?100*w.completedTasks/w.taskCount:0)+'%'}}/></div>
-    {w.tasks.map(t=><details key={t.id} className='rounded-xl border border-line p-3'><summary className='cursor-pointer text-sm font-semibold text-ink'>{t.title} · {t.status}</summary><p className='mt-2 text-sm text-soft'>{t.description}</p><p className='text-xs text-soft'>Estimated duration: {t.hours}h</p>{t.spares.length>0&&<p className='text-sm text-soft'>Spares: {t.spares.join('; ')}</p>}{t.services.length>0&&<p className='text-sm text-soft'>Services: {t.services.join('; ')}</p>}</details>)}
+    {w.tasks.map(t=><details key={t.id} className='rounded-xl border border-line p-3'><summary className='cursor-pointer text-sm font-semibold text-ink'>{t.title} · {t.status}</summary><p className='mt-2 text-sm text-soft'>{t.description}</p><p className='text-xs text-soft'>Estimated duration: {t.hours}h</p>{[['Spares',t.spares],['Services',t.services]].map(([label,resources])=>(resources as WrTrackedResource[]).length>0&&<div key={String(label)} className='mt-2'><p className='text-xs font-semibold text-ink'>{String(label)}</p>{(resources as WrTrackedResource[]).map((v,i)=><p key={i} className='text-sm text-soft'>{v.label} · {v.status.replace(/_/g,' ')} {v.reference&&' · '+v.reference}</p>)}</div>)}</details>)}
     {w.states.length>0&&<details className='rounded-xl border border-line p-3'><summary className='cursor-pointer text-sm font-semibold text-ink'>Time spent at each stage</summary>{w.states.map((s,i)=><div key={i} className='flex justify-between gap-2 py-2 text-sm text-ink'><span>{s.label}</span><span>{age(s.hours)}</span></div>)}</details>}
    </Card>}
-   <HistoryCard history={history}/>
+   <details className='rounded-xl border border-line p-3'><summary className='cursor-pointer font-semibold text-ink'>Full request and Work Order history ({history.length})</summary><HistoryCard history={history}/></details>
  </div>;
 }
 
@@ -1253,7 +1254,7 @@ export function HistoryCard({ history }: { history: Array<{ at: string; name: st
                         <p className='text-white'>
                             {h.action} · {h.name}
                         </p>
-                        <p className='text-xs text-slate-500'>{fmtDate(h.at)}</p>
+                        <p className='text-xs text-slate-500'>{h.at&&Number.isFinite(Date.parse(h.at))?new Date(h.at).toLocaleString():h.at}</p>
                         {h.note && <p className='text-xs text-slate-300'>{h.note}</p>}
                     </li>
                 ))}
