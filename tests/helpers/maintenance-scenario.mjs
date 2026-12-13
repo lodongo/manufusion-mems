@@ -1559,6 +1559,44 @@ assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration
     assert.equal(followOrder.parentWoCode, wo); assert.equal(followOrder.origin, 'pm_finding'); assert.equal(followOrder.wrCode, wrCode);
 }
 
+
+// Classification-first conversion against the real published master projection.
+// All proposed orders are committed atomically, each with its own dates and task records.
+{
+ const {ensureAssetFailureMaster,getPublishedFailureMaster}=await import('../../backend/assetFailureMaster.ts');
+ seed('modules/AST',{code:'AST'});
+ await ensureAssetFailureMaster();
+ const master=await getPublishedFailureMaster();
+ seed(r+'/maintenance_workflow_settings/default',{version:1,approverRoles:{...roles,'MNT.WR.REVIEW':'ASSESS'}});
+ const wr=await createCurrentWorkRequest({title:'Temporary containment and permanent repair',description:'The conveyor seal leaks under normal operating conditions.'});
+ await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'start_review'});
+ const current=snapshot(r+'/work_requests/'+wr.code).data;
+ const item=master.fc.categories.flatMap(c=>c.subcategories.flatMap(s=>s.items)).find(i=>!i.requiresFreeText&&i.suggestedFailureModeCodes.length);
+ const modeCode=item.suggestedFailureModeCodes.find(c=>!master.fm.categories.flatMap(g=>g.subcategories.flatMap(s=>s.items)).find(v=>v.code===c)?.requiresFreeText);
+ const action=(code,durability,scope,expectedEnd)=>({code,durability,scope,expectedStart:date,expectedEnd});
+ const firstAction=action('SOL-013-02','temporary','Approved temporary containment pending replacement',date);
+ const permanentAction=action('SOL-002-01','permanent','Replace failed component and verify required function','2099-12-31');
+ const classification={technicalEvaluation:'The assembly has lost its required containment function.',assemblyId:current.assemblyId||'',severityCode:first(l.criticality),priorityCode:'',failureDiagnostics:{releaseId:master.id,indications:[{code:item.code,evidence:[{code:item.diagnosticMethods[0].code,result:'Observed and recorded the abnormal condition at the equipment'}]}],modeCode,status:'suspected'},solutionPlan:[firstAction,permanentAction]};
+ const body={code:wr.code,action:'confirm_review',maintenanceTypeCode:plannedHeader.maintenanceTypeCode,classification};
+ await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{code:wr.code,action:'save_conversion_draft',classification});
+ assert.equal(snapshot(r+'/work_requests/'+wr.code).data.woCode||'','');
+ const before=(await listDocs(r+'/work_orders')).length;
+ await assert.rejects(()=>route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',{...body,classification:{...classification,solutionPlan:[firstAction]}}),/permanent/);
+ assert.equal((await listDocs(r+'/work_orders')).length,before);
+ const result=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',body);
+ assert.equal(result.woCodes.length,2);assert.equal(result.woCodes[1],result.woCodes[0]+'_1');
+ assert.equal((await listDocs(r+'/work_orders')).length,before+2);
+ const a=snapshot(r+'/work_orders/'+result.woCodes[0]).data,b=snapshot(r+'/work_orders/'+result.woCodes[1]).data;
+ assert.equal(a.solutionDurability,'temporary');assert.equal(b.solutionDurability,'permanent');assert.deepEqual(a.permanentFollowUpCodes,[b.code]);
+ assert.equal(a.expectedEnd,date);assert.equal(b.expectedEnd,'2099-12-31');assert.equal(a.conversionClassification,true);assert.equal(b.conversionClassification,true);
+ assert.deepEqual(a.assessmentTasks,[]);assert.deepEqual(b.assessmentTasks,[]);
+ await route(maintenanceRoutes,'/api/org/mnt/wo/action','assessor',{code:a.code,action:'save_assessment_draft',tasks:[]});
+ assert.ok(snapshot(r+'/work_orders/'+a.code).data.assessmentDraft);assert.equal(snapshot(r+'/work_orders/'+b.code).data.assessmentDraft,undefined);
+ const retry=await route(maintenanceRoutes,'/api/org/mnt/wr/action','assessor',body);assert.deepEqual(retry.woCodes,result.woCodes);
+ const read=context('requester',{code:wr.code});read.role='org_user';read.permissions=['MNT.WR.create'];read.directPermissions=['MNT.WR.create'];read.grants=[];
+ const tracking=await maintenanceRoutes['POST /api/org/mnt/wr/get'][0](read);assert.equal(tracking.linkedOrders.length,2);assert.ok(tracking.linkedOrders.every(o=>!o.canOpen));assert.equal(tracking.can.toAssessment,false);
+}
+
 // The no-incident confirmation also has a separate successful, explicit path.
 import { safetyDeclaration } from '../../backend/maintenanceDomain.ts';
 safetyDeclaration({ declaration: 'none', noIncidentsConfirmed: true });

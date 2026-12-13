@@ -10,7 +10,7 @@ export function validateSolutionPlan(raw:unknown,groups:Group[],type:string,cycl
   if(!choice||seen.has(code))throw new HttpError(400,'Choose distinct active solution subcategories.');seen.add(code);
   if(!['temporary','permanent'].includes(durability))throw new HttpError(400,'Classify each solution as temporary or permanent.');
   if(scope.length<10||scope.length>1000)throw new HttpError(400,'Describe each proposed intervention (10–1000 characters).');
-  if(['SOL-006','SOL-007','SOL-015','SOL-016'].includes(choice.categoryCode)&&durability==='permanent')throw new HttpError(400,'Inspection, testing, specialist support or no intervention alone cannot be the permanent rectification. Choose a durable corrective intervention.');
+  if((['SOL-006','SOL-007','SOL-016'].includes(choice.categoryCode)||['SOL-015-02','SOL-015-52','SOL-015-53'].includes(choice.code))&&durability==='permanent')throw new HttpError(400,'Inspection, testing, specialist support or no intervention alone cannot be the permanent rectification. Choose a durable corrective intervention.');
   if(choice.code==='SOL-013-02'&&durability!=='temporary')throw new HttpError(400,'Temporary repair must be marked temporary.');
   validateExpectedWindow(type,start,end,cycle);
   return {...choice,scope,durability,expectedStart:start,expectedEnd:end};

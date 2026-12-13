@@ -818,8 +818,8 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the work request.'}</Alert>;
     const r = data;
     const can = r.can;
-    const effectiveConfirmationType=requestEngineType(r.maintenanceCategoryCode||'')||confirmationType;
-    const reviewSub=reviewSubcategory||r.maintenanceSubcategoryCode||'';
+    const effectiveConfirmationType=requestEngineType(r.maintenanceCategoryCode||'')||confirmationType||String(r.conversionDraft?.reviewMaintenanceType||'');
+    const reviewSub=reviewSubcategory||String(r.conversionDraft?.reviewSubcategory||'')||r.maintenanceSubcategoryCode||'';
 
     const run = async (action: string, extra: Record<string, unknown> = {}) => {
         setBusy(true);
