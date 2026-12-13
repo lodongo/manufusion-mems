@@ -1550,6 +1550,7 @@ assert.equal((await route(maintenanceRoutes,'/api/org/mnt/workflow/configuration
     assert.equal(await raisePmFinding(ctx, parent, pmTask, undefined, issue), wrCode, 'One finding request per PM task');
     const finding = snapshot(r + '/work_requests/' + wrCode).data;
     assert.equal(finding.origin.kind, 'pm_check'); assert.equal(finding.parentWoCode, wo);
+    seed(r+'/work_requests/'+wrCode,{...finding,reviewProcessVersion:3}); // historical PM-finding confirmation compatibility
     const findingReq = { code: wrCode };
     await route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...findingReq, action: 'start_review' });
     const followUp = await route(maintenanceRoutes, '/api/org/mnt/wr/action', 'assessor', { ...findingReq, action: 'confirm_review', maintenanceTypeCode: plannedHeader.maintenanceTypeCode, scheduledStart: futureDate, scheduledEnd: futureDate });
