@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {MAINTENANCE_PROGRAM_V2,requestClassification,requestEngineType} from '../src/shared/maintenanceProgramClassification';
+import {MAINTENANCE_PROGRAM_V2,requestClassification,requestEngineType,requestCategoryOnly,reviewRequestClassification} from '../src/shared/maintenanceProgramClassification';
 import {readPmIssue} from './maintenancePmFeedback';
 test('all eleven request subcategories retain canonical names and codes',()=>{
  let count=0;
@@ -25,4 +25,20 @@ test('PM findings preserve validated V2 classifications and reject preventive or
  assert.equal(result.maintenanceCategoryLabel,'Corrective Maintenance');
  assert.throws(()=>readPmIssue({...finding,maintenanceCategoryCode:'MT02',maintenanceSubcategoryCode:'MT02.01'}));
  assert.throws(()=>readPmIssue({...finding,maintenanceCategoryCode:'MT01'}));
+});
+
+test('guided requests accept only breakdown or corrective without inventing a subcategory',()=>{
+ for(const category of ['MT01','MT03']){
+  const initial=requestCategoryOnly(category);
+  assert.equal(initial.maintenanceCategoryCode,category);
+  assert.equal(initial.maintenanceSubcategoryCode,'');
+  assert.equal(initial.maintenanceSubcategoryLabel,'');
+  assert.throws(()=>reviewRequestClassification(category,'',''));
+  const selected=category+'.01';
+  assert.deepEqual(reviewRequestClassification(category,'',selected),requestClassification(category,selected));
+  assert.deepEqual(reviewRequestClassification(category,selected,''),requestClassification(category,selected));
+ }
+ for(const category of ['','MT02','MT99'])assert.throws(()=>requestCategoryOnly(category));
+ assert.throws(()=>reviewRequestClassification('MT01','','MT03.01'));
+ assert.deepEqual(reviewRequestClassification('','',''),{});
 });

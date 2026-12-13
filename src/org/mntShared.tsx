@@ -324,8 +324,8 @@ export function GroupPicker({ title, groups, selected, onToggle, multi = false, 
 }
 
 /** Drill down the organization design to an assembly, or search assemblies directly. */
-export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipment = false, initialBrowseId, onBrowseChange, onBackReady }: {
-    selected?: string; onPick: (id: string) => void; purpose?: 'wr' | 'wo'; allowEquipment?: boolean;
+export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipment = false, guided = false, initialBrowseId, onBrowseChange, onBackReady }: {
+    selected?: string; onPick: (id: string) => void; purpose?: 'wr' | 'wo'; allowEquipment?: boolean; guided?: boolean;
     initialBrowseId?: string; onBrowseChange?: (id: string) => void; onBackReady?: (back: (() => boolean) | null) => void;
 }) {
     const { data, error, loading } = useLoad(() => callBackend<{ nodes: LocNode[]; homeId?: string; lastSiteId?: string }>('/api/org/mnt/locations', { purpose }), [purpose]);
@@ -397,7 +397,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
         <div className='space-y-3'>
             {!onBackReady && (at !== 'root' || q.trim()) && <button type='button' onClick={back} className='flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm font-semibold text-ink'><ArrowLeft className='h-4 w-4' />Back one level</button>}
             {preferenceError && <Alert tone='warn'>{preferenceError}</Alert>}
-            <p className='text-sm text-slate-400'>{allowEquipment ? 'Choose equipment or an assembly. An assembly is optional. Browse your sites or search.' : 'Open the assembly. Go through your sites and equipment units, or search.'}</p>
+            <p className='text-sm text-slate-400'>{guided ? (isUnit(here) ? 'Which assembly has the issue?' : 'Where is the equipment? Choose the next location below, or search.') : allowEquipment ? 'Choose equipment or an assembly. An assembly is optional. Browse your sites or search.' : 'Open the assembly. Go through your sites and equipment units, or search.'}</p>
             <div className='relative'>
                 <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500' />
                 <Field label={allowEquipment ? `Search ${equipment.length} equipment and ${assemblies.length} assemblies…` : `Search ${assemblies.length} assemblies…`} hideLabel value={q} onChange={(e) => setQ(e.target.value)} placeholder={allowEquipment ? `Search ${equipment.length} equipment and ${assemblies.length} assemblies…` : `Search ${assemblies.length} assemblies…`}/>
@@ -407,7 +407,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                     {hits.length ? (
                         hits.map((a) => (
                             <li key={a.id}>
-                                <AssemblyButton node={a} sub={isUnit(a) ? `Equipment · ${label(a)}` : label(a)} selected={selected === a.id} onPick={onPick} />
+                                <AssemblyButton node={a} sub={isUnit(a) ? `Equipment · ${label(a)}` : label(a)} selected={selected === a.id} onPick={guided&&isUnit(a)?()=>moveTo(a.id):onPick} />
                             </li>
                         ))
                     ) : (
@@ -431,7 +431,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                         ))}
                     </nav>
                     {here && <div className='rounded-xl border border-line bg-panel px-3 py-2'><p className='text-xs text-soft'>{LEVEL_LABEL[here.level] ?? here.level}</p><p className='font-semibold text-ink'>{here.name} <span className='text-xs font-normal text-soft'>· {here.code}</span></p>{(here.workGroupCode||here.level==='cost_center')&&<p className='mt-1 text-xs text-soft'>Work group: <strong>{workGroupText(here)}</strong></p>}</div>}
-                    {isUnit(here) && here!.inScope && allowEquipment && (
+                    {!guided && isUnit(here) && here!.inScope && allowEquipment && (
                         <div className='space-y-1'>
                             <AssemblyButton node={here!} sub='This equipment · no assembly required' selected={selected === here!.id} onPick={onPick} />
                             {countAssemblies(here!.id)>0 && <p className='text-xs text-slate-500'>Or choose a specific assembly below.</p>}
@@ -460,8 +460,9 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                                 </li>
                             )
                         )}
-                        {children.length === 0 && <p className='text-xs text-slate-500'>Nothing here.</p>}
+                        {children.length === 0 && !isUnit(here) && <p className='text-xs text-slate-500'>Nothing here.</p>}
                     </ul>
+                    {guided&&isUnit(here)&&here!.inScope&&allowEquipment&&<div className='space-y-2 rounded-2xl border border-line bg-panel p-3'><p className='text-sm font-semibold text-ink'>{countAssemblies(here!.id)>0?'Assembly not listed or not sure?':'No assemblies are configured for this equipment.'}</p><button type='button' onClick={()=>onPick(here!.id)} className='flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border border-brand bg-brand/10 px-3 py-3 text-left font-semibold text-ink'>Raise against this equipment<ChevronRight className='h-4 w-4 shrink-0'/></button></div>}
                 </>
             )}
         </div>
