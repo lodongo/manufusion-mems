@@ -1,3 +1,4 @@
+import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
 import {requestClassification,requestEngineType,requestCategoryOnly,reviewRequestClassification} from '../src/shared/maintenanceProgramClassification';
 import {closureThreshold} from './maintenanceClosureFeedback';
 import {equipmentTaskSafetySnapshot} from './safEquipment';
@@ -1295,6 +1296,34 @@ export const maintenanceRoutes = {
         if(isOrder)await requireWorkOrderAssessor(ctx,doc);else if(!wrCan(ctx,doc,await scopeOf(ctx)).assess)throw new HttpError(403,'Assessment editing required.');
         return addServiceRequirement(ctx,str(doc.data.siteId),ctx.body);
     })],
+    // The Work Order is authoritative: never accept an assembly or classification from the client.
+    'POST /api/org/mnt/assessment/activities': [
+        orgRoute('org.mnt.assessment.activities',null,async ctx=>{
+            requireMnt(ctx);
+            const doc=await getWo(ctx,str(ctx.body.code)),scope=await scopeOf(ctx);
+            if(!woCan(ctx,doc,scope,await lists()).view)throw new HttpError(403,'Work Order access is required.');
+            await requireWorkOrderAssessor(ctx,doc);
+            const d=doc.data,assemblyId=str(d.assemblyId),categoryCode=str(d.maintenanceCategoryCode),subcategoryCode=str(d.maintenanceSubcategoryCode),solution=str(d.solutionScope);
+            const result={assemblyId,categoryCode,subcategoryCode,solution};
+            if(!assemblyId||!categoryCode||!subcategoryCode)return {...result,items:[],reason:'No confirmed assembly or maintenance subcategory. Create a local activity or complete the classification.'};
+            const place=await assemblyContext(ctx,assemblyId,P.assessment_edit);
+            if(!place.assembly||place.unit?.id!==str(d.unitId)||place.defaultAssetTag!==str(d.assetTag))throw new HttpError(409,'Work Order assembly does not belong to the recorded equipment and asset.');
+            const reference=place.assembly.data.catalogueAssembly;
+            if(!isObj(reference))return {...result,items:[],reason:'No published asset catalogue mapping for this assembly.'};
+            const activityCode=str(ctx.body.activityCode);
+            if(activityCode){
+                const detail=await readCandidateActivityDetail(reference,activityCode);
+                if(str(detail.activity.maintenanceCategoryCode)!==categoryCode||str(detail.activity.maintenanceSubcategoryCode)!==subcategoryCode)throw new HttpError(404,'Activity is not in the confirmed maintenance subcategory.');
+                return {...result,...detail};
+            }
+            const words=new Set(solution.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2));
+            const score=(name:string)=>name.toLowerCase().split(/[^a-z0-9]+/).filter(w=>words.has(w)).length;
+            const items=(await readCandidateActivityIndex([{assemblyId,assemblyName:str(place.assembly.data.name),reference}]))
+                .filter(a=>a.assemblyId===assemblyId&&a.categoryCode===categoryCode&&a.subcategoryCode===subcategoryCode)
+                .sort((a,b)=>score(b.name)-score(a.name)||a.name.localeCompare(b.name));
+            return {...result,items,reason:items.length?'':'No catalogue activities match this exact assembly and maintenance subcategory.'};
+        })
+    ],
     'POST /api/org/mnt/tasks/generic': [
         orgRoute('org.mnt.tasks.generic',null,async ctx=>{
             requireMnt(ctx);
