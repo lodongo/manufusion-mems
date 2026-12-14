@@ -1,3 +1,4 @@
+import {fmeaMappingSelectionRevision} from './assetFmeaTransition';
 import {normalizeDisciplineRequirements,primaryDiscipline,legacyDisciplineIdentity,resolveLegacyDisciplineRequirements} from '../src/shared/disciplineRequirements';
 import {reconcileLiveSkills,ASSET_PM_SCHEMA_VERSION,frequency as catalogueFrequency} from './assetPmMasterDefaults';
 import {readSiteCatalogueActivity,validCatalogueActivityIdentity} from './siteCatalogueActivity';
@@ -496,7 +497,11 @@ export const preventiveMaintenanceRoutes={
  // and immutable generated orders are independent of the snapshot.
  type Candidate=Awaited<ReturnType<typeof readCandidateActivityIndex>>[number];
  const snapshotPath=(id:string)=>root(ctx)+'/maintenance_pm_local_catalogues/'+createHash('sha256').update(id).digest('hex');
- const refKey=(r:Obj)=>[str(r.version),str(r.manifestSha256),str(r.classCode),str(r.mappingCode),str(r.assemblyTypeCode)].join('|');
+ const baseRefKey=(r:Obj)=>[str(r.version),str(r.manifestSha256),str(r.classCode),str(r.mappingCode),str(r.assemblyTypeCode)].join('|');
+ const transitionVersions=new Map<string,Promise<string>>();
+ for(const r of refs){const key=baseRefKey(r.reference);if(!transitionVersions.has(key))transitionVersions.set(key,fmeaMappingSelectionRevision(r.reference));}
+ const resolvedVersions=new Map(await Promise.all([...transitionVersions].map(async ([key,pending])=>[key,await pending] as const)));
+ const refKey=(r:Obj)=>{const key=baseRefKey(r),revision=resolvedVersions.get(key);return revision?key+'|FMEA:'+revision:key;};
  const snapshotDocs=saving||importSet.size||bootstrap?await Promise.all(refs.map(r=>getDoc(snapshotPath(r.assemblyId)))):await listDocs(root(ctx)+'/maintenance_pm_local_catalogues');
  const snapshots=new Map(snapshotDocs.filter(d=>!!d).map(d=>[str(d!.data.assemblyId),d!]));
  const refresh=b.refreshCatalogue===true&&!saving;
