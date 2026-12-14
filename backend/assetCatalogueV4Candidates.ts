@@ -1,4 +1,5 @@
 import {TASK_QUESTIONS,TASK_DECISION_REVISION} from './safTaskDecision';
+import {FILLER_BOWL_FMEA_ACTIVITIES} from './assetFmeaFillerBowl';
 // Authored V4 engineering candidate library. Bundled with GitHub source, not a V3 replacement.
 // Every row describes a specific physical assembly and a distinct failure/operating scenario.
 // No row grants permission to work; actual OEM procedures, applicability and SAF ratings are required.
@@ -72,7 +73,7 @@ const rows:Entry[]=[
  ['Commercial refrigeration','Ammonia refrigeration plant','Screw compressor','Oil separator and gas detection',P,'Condition monitoring','Oil differential and gas-detector status','DIS-022',[safe,sensors],['day',1],20,'Toxic ammonia and pressure','Toxic inhalation or chemical burns','Remote monitoring; respond to gas alarms under approved emergency procedure.',['Review oil differential, temperature and gas detection status.','Compare with approved refrigeration system operating limits.','Escalate detector faults or containment alarms; no unapproved intervention.']]
 ];
 export const V4_OPERATION_SUBCATEGORIES=['Startups','Shutdowns','Changeovers','CIPs','COPs','Minor Operational Interventions'] as const;
-export const V4_CANDIDATE_ACTIVITIES=rows.map((r,i)=>{
+const originalCandidates=rows.map((r,i)=>{
  const [sector,asset,technology,assembly,category,subcategory,name,primaryDisciplineCode,requiredSkills,frequency,duration,exposure,injury,controlMeasure,steps]=r;
  const code='V4-ENG-'+String(i+1).padStart(5,'0');
  return {code,sector,asset,technology,assembly,category,subcategory,name,primaryDisciplineCode,requiredSkills,estimatedDurationMinutes:duration,durationStatus:'planning estimate only',frequency:frequency?{unit:frequency[0],cycleLength:frequency[1],referenceCode:frequency[0]==='shift'?'FRQ-001':frequency[0]==='day'?'FRQ-002':frequency[0]==='week'?'FRQ-003':frequency[0]==='month'?'FRQ-005':'FRQ-008',status:'suggested review required',oemConfirmationRequired:true}:null,
@@ -80,4 +81,5 @@ export const V4_CANDIDATE_ACTIVITIES=rows.map((r,i)=>{
   tasks:steps.map((action,j)=>({code:code+'-T'+(j+1),sequence:j+1,action,component:assembly,decisionTree:{revision:TASK_DECISION_REVISION,questions:TASK_QUESTIONS.map(([key,question])=>({key,question,answer:null})),context:action+' | '+assembly+' | '+exposure+'; '+controlMeasure,engine:'safTaskDecision.taskDecisionPath',status:'site screening required'},risk:{hazard:exposure,potentialInjury:injury,mitigation:controlMeasure,initialRatings:null,residualRatings:null,scoreStatus:'active site SAF matrix and verified controls required',unverifiedControlsReduceRisk:false},executionAuthorized:false})),
   expectedEndState:steps[2],sourceStatus:'engineering candidate; OEM and site procedure not independently verified'};
 });
-export const V4_CANDIDATE_COUNTS={sectors:new Set(rows.map(r=>r[0])).size,assetTechnologyFamilies:new Set(rows.map(r=>r[1]+'|'+r[2])).size,assemblyContexts:new Set(rows.map(r=>r[1]+'|'+r[3])).size,activities:V4_CANDIDATE_ACTIVITIES.length,tasks:V4_CANDIDATE_ACTIVITIES.reduce((n,a)=>n+a.tasks.length,0)};
+export const V4_CANDIDATE_ACTIVITIES=[...originalCandidates,...FILLER_BOWL_FMEA_ACTIVITIES];
+export const V4_CANDIDATE_COUNTS={sectors:new Set(V4_CANDIDATE_ACTIVITIES.map(r=>r.sector)).size,assetTechnologyFamilies:new Set(V4_CANDIDATE_ACTIVITIES.map(r=>r.asset+'|'+r.technology)).size,assemblyContexts:new Set(V4_CANDIDATE_ACTIVITIES.map(r=>r.asset+'|'+r.assembly)).size,activities:V4_CANDIDATE_ACTIVITIES.length,tasks:V4_CANDIDATE_ACTIVITIES.reduce((n,a)=>n+a.tasks.length,0)};
