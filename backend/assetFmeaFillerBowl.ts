@@ -70,8 +70,13 @@ function risk(key:Hazard){
  const unresolvedProfileReferences=[...injuryCodes.filter(code=>!profile?.injuries.some(x=>x.code===code)),...mitigationCodes.filter(code=>!profile?.layers.some(l=>l.measures.some(x=>x.code===code&&!x.guidance)))];
  return {hazard:h.exposure,potentialInjury:h.injury,mitigation:h.control,hazardCodes:hazard?[h.code]:[],injuryCodes,mitigationCodes,unresolvedProfileReferences,profileReviewRequired:true,sourceProfileAvailable:!!profile,initialRatings:null,residualRatings:null,scoreStatus:'Use actual site matrix and verified controls; no assumed residual score',unverifiedControlsReduceRisk:false,executionAuthorized:false};
 }
-const frequencyByKey:Record<string,{unit:'shift'|'day'|'week'|'month'|'year';cycleLength:number;referenceCode:string;status:string;oemConfirmationRequired:boolean}>={};
+const frequencyByKey:Record<string,{unit:'shift'|'day'|'week'|'month'|'year';cycleLength:number;referenceCode:string;status:string;oemConfirmationRequired:boolean;planningOnly?:boolean}>={};
 for(const [keys,unit,referenceCode] of [[['operator-leak','operator-level'],'shift','FRQ-001'],[['seal-inspect','surface-inspect','drain-check'],'month','FRQ-005']] as const)for(const key of keys)frequencyByKey[key]={unit,cycleLength:1,referenceCode,status:'Suggested planning cadence; confirm OEM and site conditions',oemConfirmationRequired:true};
+// The review cadence is not the intervention trigger, statutory due date or overhaul life.
+for(const key of ['seal-condition','level-drift','predict-seal','predict-level','pressure-statutory','overhaul-planned','hidden-high','hidden-relief','preserve']){
+ const weekly=key==='preserve'||key==='level-drift'||key==='seal-condition';
+ frequencyByKey[key]={unit:weekly?'week':'month',cycleLength:1,referenceCode:weekly?'FRQ-003':'FRQ-005',status:'Review/planning cadence only; actual intervention, proof test or legal due date follows approved condition, OEM or statutory criteria',oemConfirmationRequired:true,planningOnly:true};
+}
 export const FILLER_BOWL_FMEA_ACTIVITIES=rows.map(r=>{
  const [key,subcategoryCode,name,fn,mode,cause,effect,trigger,end,primaryDisciplineCode,requiredSkills,tasks]=r;
  const classification=groups.find(x=>x.subcategoryCode===subcategoryCode)!;
