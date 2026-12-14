@@ -169,3 +169,18 @@ test('confirmed solution preloads the initial local activity and ordered catalog
  assert.match(ui,/a.taskPreview.map\(t=>/);
  assert.match(ui,/\+ Add task/);
 });
+
+test('WO activity adoption uses configured assembly task and SAF proposals, not just master summaries',()=>{
+ const api=readFileSync('backend/maintenance.ts','utf8'),ui=src('MntTaskAssessment.tsx'),safety=src('EquipmentTasks.tsx');
+ assert.match(api,/await readSiteCatalogueActivity\(ctx,assemblyId,reference,activityCode\)/);
+ assert.match(api,/site_catalogue_activities\/\$\{assemblyId\}~\$\{a.activityCode\}/);
+ assert.match(api,/saved\?\.data.adopted===false/);
+ assert.match(api,/configuredSafety:\{revision:configured.revision,matrixVersion:configured.matrixVersion,tasks:configuredTasks,executionAuthorized:false\}/);
+ assert.match(ui,/assemblySafety=\{configuredSafety.data\?\.assetActivityReference.activityCode===task.assetActivityReference\?\.activityCode/);
+ assert.match(safety,/initialProposalRows\(assemblySafety,data\)/);
+ assert.match(safety,/p.decision.code!==first.decision.code/);
+ assert.match(safety,/count.get\(h\)===1&&!inherited.has\(h\)/);
+ assert.match(safety,/before:sameMatrix\?row.before:\{\},after:sameMatrix\?row.after:\{\}/);
+ assert.match(safety,/Adopt configured risk/);
+ assert.match(ui,/Verify the selected assembly and scope before adopting an activity/);
+});
