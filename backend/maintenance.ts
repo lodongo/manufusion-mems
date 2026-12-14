@@ -1341,7 +1341,7 @@ export const maintenanceRoutes = {
                 const saved=await getDoc(`organizations/${ctx.orgId}/site_catalogue_activities/${assemblyId}~${activityCode}`);
                 if(saved?.data.adopted===false)throw new HttpError(409,'This activity is not adopted for the assembly.');
                 const configured=await readSiteCatalogueActivity(ctx,assemblyId,reference,activityCode);
-                const configuredTasks=configured.tasks.map(t=>({...t,executionAuthorized:false}));
+                const configuredTasks:Obj[]=configured.tasks.map(t=>({...t,executionAuthorized:false}));
                 return {...result,...detail,activity:{...detail.activity,name:configured.name,expectedEndState:configured.expectedEndState,requiredSkills:[...new Set(configuredTasks.flatMap(t=>strs(t.requiredSkills)))],tasks:configuredTasks.map(t=>({...t,estimatedDurationMinutes:Number(t.duration)||0}))},configuredSafety:{revision:configured.revision,matrixVersion:configured.matrixVersion,tasks:configuredTasks,executionAuthorized:false},assetActivityReference:{assemblyId,activityCode,version:detail.version,categoryCode,subcategoryCode}};
             }
             const words=new Set(solution.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2));
@@ -1358,7 +1358,7 @@ export const maintenanceRoutes = {
                 return {...a,name,expectedEndState:str(saved.data.expectedEndState)||a.expectedEndState,taskCount:taskRows.length,duration:taskRows.reduce((n,t)=>n+(Number(t.duration)||0),0),skillCodes:[...new Set(taskRows.flatMap(t=>strs(t.requiredSkills)))],taskPreview:taskRows.map((t,i)=>({sequence:i+1,name:str(t.name),durationMinutes:Number(t.duration)||0})),siteRevision:Number(saved.data.revision)||0};
             }));
             const visibleItems=configuredItems.filter((a):a is NonNullable<typeof a>=>a!==null).sort((a,b)=>score(b.name)-score(a.name)||a.name.localeCompare(b.name));
-            return {...result,assemblyName:place.assembly.name,items:visibleItems,reason:visibleItems.length?'':'No catalogue activities match this exact assembly and maintenance subcategory.'};
+            return {...result,assemblyName:place.assembly.name,solutionNameMatch:visibleItems.some(a=>score(a.name)>0),items:visibleItems,reason:visibleItems.length?'':'No catalogue activities match this exact assembly and maintenance subcategory.'};
         })
     ],
     'POST /api/org/mnt/tasks/generic': [
