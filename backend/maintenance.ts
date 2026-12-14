@@ -1338,9 +1338,11 @@ export const maintenanceRoutes = {
             if(activityCode){
                 const detail=await readCandidateActivityDetail(reference,activityCode);
                 if(str(detail.activity.maintenanceCategoryCode)!==categoryCode||str(detail.activity.maintenanceSubcategoryCode)!==subcategoryCode)throw new HttpError(404,'Activity is not in the confirmed maintenance subcategory.');
+                const saved=await getDoc(`organizations/${ctx.orgId}/site_catalogue_activities/${assemblyId}~${activityCode}`);
+                if(saved?.data.adopted===false)throw new HttpError(409,'This activity is not adopted for the assembly.');
                 const configured=await readSiteCatalogueActivity(ctx,assemblyId,reference,activityCode);
                 const configuredTasks=configured.tasks.map(t=>({...t,executionAuthorized:false}));
-                return {...result,...detail,activity:{...detail.activity,name:configured.name,expectedEndState:configured.expectedEndState,tasks:configuredTasks.map(t=>({...t,estimatedDurationMinutes:Number(t.duration)||0}))},configuredSafety:{revision:configured.revision,matrixVersion:configured.matrixVersion,tasks:configuredTasks,executionAuthorized:false},assetActivityReference:{assemblyId,activityCode,version:detail.version,categoryCode,subcategoryCode}};
+                return {...result,...detail,activity:{...detail.activity,name:configured.name,expectedEndState:configured.expectedEndState,requiredSkills:[...new Set(configuredTasks.flatMap(t=>strs(t.requiredSkills)))],tasks:configuredTasks.map(t=>({...t,estimatedDurationMinutes:Number(t.duration)||0}))},configuredSafety:{revision:configured.revision,matrixVersion:configured.matrixVersion,tasks:configuredTasks,executionAuthorized:false},assetActivityReference:{assemblyId,activityCode,version:detail.version,categoryCode,subcategoryCode}};
             }
             const words=new Set(solution.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2));
             const score=(name:string)=>name.toLowerCase().split(/[^a-z0-9]+/).filter(w=>words.has(w)).length;
