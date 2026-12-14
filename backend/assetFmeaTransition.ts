@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {HttpError,getDoc,commitChecked,writeDoc,isObj,str,nowIso,type Obj} from './core';
 export const FMEA_BOWL_TYPE='ASM-T-0144';
 const base='module_workspaces/AST/dictionary_versions/v3_0_0/fmea_transitions';
-const valid=(s:string)=>/^[A-Za-z0-9_-]{1,120}$/.test(s);
+const valid=(s:string)=>/^[A-Za-z0-9_.-]{1,128}$/.test(s)&&s!=='.'&&s!=='..';
 const canonical=(v:unknown):string=>JSON.stringify(v,(_k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
 const sha=(s:string)=>createHash('sha256').update(s,'utf8').digest('hex');
 const scope=(classCode:string,mappingCode:string)=>{if(!valid(classCode)||!valid(mappingCode))throw new HttpError(400,'Invalid verified asset mapping identity.');return base+'/'+classCode+'~'+mappingCode;};
@@ -53,6 +53,11 @@ export async function readHistoricalFmeaActivity(classCode:string,mappingCode:st
  if(!isObj(a)||a.code!==activityCode||a.assetClassCode!==classCode||a.assemblyMappingCode!==mappingCode||a.executionAuthorized!==false)throw new HttpError(409,'FMEA activity scope mismatch.');
  return a;
 }
+export async function readPublishedFmeaActivity(classCode:string,mappingCode:string,activityCode:string){
+ if(!activityCode.startsWith('FMEA-')||!valid(activityCode)||!valid(classCode)||!valid(mappingCode))return null;
+ const published=await getDoc(scope(classCode,mappingCode)+'/published/'+activityCode);
+ return published?readHistoricalFmeaActivity(classCode,mappingCode,activityCode):null;
+}
 export async function readActiveFmeaMapping(classCode:string,mappingCode:string,assemblyTypeCode:string):Promise<Obj[]>{
  if(assemblyTypeCode!==FMEA_BOWL_TYPE||!valid(classCode)||!valid(mappingCode))return [];
  const root=scope(classCode,mappingCode),p=await getDoc(root);
@@ -63,7 +68,7 @@ export async function readActiveFmeaMapping(classCode:string,mappingCode:string,
  if(!release||release.data.digest!==digest||release.data.classCode!==classCode||release.data.mappingCode!==mappingCode||release.data.assemblyTypeCode!==assemblyTypeCode||!ids.length||ids.length>200||new Set(ids).size!==ids.length||ids.some(id=>!strings(release.data.activityCodes).includes(id)))throw new HttpError(409,'FMEA mapping release mismatch.');
  const rows=await Promise.all(ids.map(id=>readHistoricalFmeaActivity(classCode,mappingCode,id)));
  if(rows.some(a=>!a))throw new HttpError(409,'FMEA mapping activity unavailable.');
- return rows.filter(isObj);
+ return rows.filter((a):a is Obj=>a!==null);
 }
 // Publication is additive. An explicit applicability set and validated metadata are
 // required; no schedule, site override or historical activity is rewritten.
@@ -72,8 +77,10 @@ export async function activateFmeaMapping(classCode:string,mappingCode:string,as
  const root=scope(classCode,mappingCode),release=await getDoc(root+'/releases/'+digest);
  if(!release||release.data.digest!==digest||release.data.assemblyTypeCode!==assemblyTypeCode||release.data.classCode!==classCode||release.data.mappingCode!==mappingCode||ids.some(id=>!strings(release.data.activityCodes).includes(id)))throw new HttpError(409,'FMEA release is not staged for this mapping.');
  for(const id of ids){const a=await readHistoricalFmeaActivity(classCode,mappingCode,id);if(!a)throw new HttpError(409,'FMEA activity unavailable.');validate(a);}
- const old=await getDoc(root);
- if(!await writeDoc(root,{status:'active',digest,assemblyTypeCode,activityCodes:[...ids].sort(),activatedAt:nowIso(),activatedBy:actor,executionAuthorized:false},old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'FMEA mapping changed; retry.');
+ const old=await getDoc(root),at=nowIso();
+ const published=[] as {path:string;data:Obj;precondition:{exists:boolean}}[];
+ for(const id of ids){const path=root+'/published/'+id;if(!await getDoc(path))published.push({path,data:{activityCode:id,publishedAt:at,executionAuthorized:false},precondition:{exists:false}});}
+ if(!await commitChecked([...published,{path:root,data:{status:'active',digest,assemblyTypeCode,activityCodes:[...ids].sort(),activatedAt:at,activatedBy:actor,executionAuthorized:false},precondition:old?{updateTime:old.updateTime}:{exists:false}}]))throw new HttpError(409,'FMEA mapping changed; retry.');
  const actual=await readActiveFmeaMapping(classCode,mappingCode,assemblyTypeCode);
  if(actual.length!==ids.length)throw new HttpError(409,'FMEA activation readback failed.');
  return {active:true,digest,activityCodes:actual.map(a=>a.code),executionAuthorized:false};
