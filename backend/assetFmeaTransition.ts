@@ -58,6 +58,12 @@ export async function readPublishedFmeaActivity(classCode:string,mappingCode:str
  const published=await getDoc(scope(classCode,mappingCode)+'/published/'+activityCode);
  return published?readHistoricalFmeaActivity(classCode,mappingCode,activityCode):null;
 }
+export async function fmeaMappingSelectionRevision(reference:Obj):Promise<string>{
+ const classCode=str(reference.classCode),mappingCode=str(reference.mappingCode);
+ if(str(reference.assemblyTypeCode)!==FMEA_BOWL_TYPE||!valid(classCode)||!valid(mappingCode))return '';
+ const p=await getDoc(scope(classCode,mappingCode));
+ return p?.data.status==='active'?sha(canonical({digest:p.data.digest,activityCodes:strings(p.data.activityCodes).sort()})):'';
+}
 export async function readActiveFmeaMapping(classCode:string,mappingCode:string,assemblyTypeCode:string):Promise<Obj[]>{
  if(assemblyTypeCode!==FMEA_BOWL_TYPE||!valid(classCode)||!valid(mappingCode))return [];
  const root=scope(classCode,mappingCode),p=await getDoc(root);
