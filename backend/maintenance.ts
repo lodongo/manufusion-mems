@@ -1,3 +1,4 @@
+import {readSiteCatalogueActivity} from './siteCatalogueActivity';
 import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
 import {requestClassification,requestEngineType,requestCategoryOnly,reviewRequestClassification} from '../src/shared/maintenanceProgramClassification';
 import {closureThreshold} from './maintenanceClosureFeedback';
@@ -1337,14 +1338,25 @@ export const maintenanceRoutes = {
             if(activityCode){
                 const detail=await readCandidateActivityDetail(reference,activityCode);
                 if(str(detail.activity.maintenanceCategoryCode)!==categoryCode||str(detail.activity.maintenanceSubcategoryCode)!==subcategoryCode)throw new HttpError(404,'Activity is not in the confirmed maintenance subcategory.');
-                return {...result,...detail,assetActivityReference:{assemblyId,activityCode,version:detail.version,categoryCode,subcategoryCode}};
+                const configured=await readSiteCatalogueActivity(ctx,assemblyId,reference,activityCode);
+                const configuredTasks=configured.tasks.map(t=>({...t,executionAuthorized:false}));
+                return {...result,...detail,activity:{...detail.activity,name:configured.name,expectedEndState:configured.expectedEndState,tasks:configuredTasks.map(t=>({...t,estimatedDurationMinutes:Number(t.duration)||0}))},configuredSafety:{revision:configured.revision,matrixVersion:configured.matrixVersion,tasks:configuredTasks,executionAuthorized:false},assetActivityReference:{assemblyId,activityCode,version:detail.version,categoryCode,subcategoryCode}};
             }
             const words=new Set(solution.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2));
             const score=(name:string)=>name.toLowerCase().split(/[^a-z0-9]+/).filter(w=>words.has(w)).length;
             const items=(await readCandidateActivityIndex([{assemblyId,assemblyName:place.assembly.name,reference}],true))
                 .filter(a=>a.assemblyId===assemblyId&&a.categoryCode===categoryCode&&a.subcategoryCode===subcategoryCode)
                 .sort((a,b)=>score(b.name)-score(a.name)||a.name.localeCompare(b.name));
-            return {...result,items,reason:items.length?'':'No catalogue activities match this exact assembly and maintenance subcategory.'};
+            // Use the assembly's locally configured activity revisions, not just inherited master summaries.
+            const configuredItems=await Promise.all(items.map(async a=>{
+                const saved=await getDoc(`organizations/${ctx.orgId}/site_catalogue_activities/${assemblyId}~${a.activityCode}`);
+                if(!saved||saved.data.adopted===false)return saved?.data.adopted===false?null:a;
+                const taskRows=objs(saved.data.tasks);
+                const name=str(saved.data.name)||a.name;
+                return {...a,name,expectedEndState:str(saved.data.expectedEndState)||a.expectedEndState,taskCount:taskRows.length,duration:taskRows.reduce((n,t)=>n+(Number(t.duration)||0),0),skillCodes:[...new Set(taskRows.flatMap(t=>strs(t.requiredSkills)))],taskPreview:taskRows.map((t,i)=>({sequence:i+1,name:str(t.name),durationMinutes:Number(t.duration)||0})),siteRevision:Number(saved.data.revision)||0};
+            }));
+            const visibleItems=configuredItems.filter((a):a is NonNullable<typeof a>=>a!==null).sort((a,b)=>score(b.name)-score(a.name)||a.name.localeCompare(b.name));
+            return {...result,assemblyName:place.assembly.name,items:visibleItems,reason:visibleItems.length?'':'No catalogue activities match this exact assembly and maintenance subcategory.'};
         })
     ],
     'POST /api/org/mnt/tasks/generic': [
