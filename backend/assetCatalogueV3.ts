@@ -68,6 +68,7 @@ export function assetCatalogueV3Routes(validate:Validate,readCurrent:ReadCurrent
   if(ctx.body.fmeaTransition){
    const action=str(ctx.body.fmeaTransition),classCode=str(ctx.body.classCode),mappingCode=str(ctx.body.mappingCode),digest=str(ctx.body.digest);
    if(!['stage','activate','pause'].includes(action))throw new HttpError(400,'Choose stage, activate or pause.');
+   const pointer=await getDoc(POINTER);if(str(pointer?.data.activeVid)!==VID||str(pointer?.data.activeVersion)!==V3_VERSION)throw new HttpError(409,'The verified V3 base must remain active for this mapping transition.');
    const [assets,types,mappings,live]=await Promise.all([verifiedRows('assetClasses',r=>str(r.code)===classCode),verifiedRows('assemblyTypes',r=>str(r.code)===FMEA_BOWL_TYPE),verifiedRows('assetClassAssemblies',r=>str(r.code)===mappingCode&&str(r.assetClassCode)===classCode,MAPPING_PARTS[classCode.split('-')[0]]),liveAlignmentReferences()]);
    if(!assets[0]||!types[0]||!mappings[0]||!exactBowlMapping(assets[0],types[0],mappings[0],classCode,mappingCode))throw new HttpError(409,'The exact filler bowl asset and assembly mapping could not be verified.');
    const assembly={...types[0],energyDefaults:assetEnergyDefaults(types[0])};
