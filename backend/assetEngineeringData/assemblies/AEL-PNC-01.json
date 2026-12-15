@@ -1,0 +1,107 @@
+{
+ "code": "AEL-PNC-01",
+ "name": "Machine pneumatics (FRL, valve manifold, cylinders)",
+ "family": "Fluid power",
+ "status": "PLANNED",
+ "description": "Filter-regulator-lubricator, dump valve, valve manifold and cylinders on a machine.",
+ "function": "Actuate machine motions with the required force and speed.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-PNC-01-C01",
+   "name": "FRL and dump valve",
+   "function": ""
+  },
+  {
+   "code": "AEL-PNC-01-C02",
+   "name": "Valve manifold",
+   "function": ""
+  },
+  {
+   "code": "AEL-PNC-01-C03",
+   "name": "Cylinders",
+   "function": ""
+  },
+  {
+   "code": "AEL-PNC-01-C04",
+   "name": "Flow controls",
+   "function": ""
+  },
+  {
+   "code": "AEL-PNC-01-C05",
+   "name": "Tubing and fittings",
+   "function": ""
+  },
+  {
+   "code": "AEL-PNC-01-C06",
+   "name": "Sensors",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 6,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

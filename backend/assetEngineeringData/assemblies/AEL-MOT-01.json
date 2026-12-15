@@ -956,7 +956,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while test motor and cable insulation and winding resistance; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Test motor and cable insulation and winding resistance’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -1058,7 +1058,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_127",
        "energySourceLabel": "Power factor correction capacitor bank",
-       "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the motor hold charge after isolation while test motor and cable insulation and winding resistance.",
+       "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the motor hold charge after isolation during ‘Test motor and cable insulation and winding resistance’.",
        "consequence": "Shock or arc burn from stored charge",
        "injuryCodes": [
         "INJ-BAT-01"
@@ -1343,7 +1343,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while disconnect and remove the failed motor; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Disconnect and remove the failed motor’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -1445,7 +1445,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while disconnect and remove the failed motor; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Disconnect and remove the failed motor’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -1513,16 +1513,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -1535,7 +1535,7 @@
        "hazardCategory": "Lifting",
        "energySourceCode": "SAF_03_03_001",
        "energySourceLabel": "Suspended load",
-       "exposure": "Lifting motor components with a hoist, crane or chain block while disconnect and remove the failed motor; failure of a lifting point, sling or hoist drops the load.",
+       "exposure": "Lifting motor components with a hoist, crane or chain block during ‘Disconnect and remove the failed motor’; failure of a lifting point, sling or hoist drops the load.",
        "consequence": "Struck or crushed by a dropped load",
        "injuryCodes": [
         "INJ-LIFT-01",
@@ -1635,7 +1635,7 @@
        "hazardCategory": "Ergonomics",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Lifting and carrying motor components, tools and spares while disconnect and remove the failed motor; awkward reach into the frame increases the load on the back.",
+       "exposure": "Lifting and carrying motor components, tools and spares during ‘Disconnect and remove the failed motor’; awkward reach into the frame increases the load on the back.",
        "consequence": "Back and shoulder strain from manual handling",
        "injuryCodes": [
         "INJ-ERG-01",
@@ -1879,7 +1879,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while install and align the replacement motor; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Install and align the replacement motor’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -1947,16 +1947,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -1969,7 +1969,7 @@
        "hazardCategory": "Lifting",
        "energySourceCode": "SAF_03_03_001",
        "energySourceLabel": "Suspended load",
-       "exposure": "Lifting motor components with a hoist, crane or chain block while install and align the replacement motor; failure of a lifting point, sling or hoist drops the load.",
+       "exposure": "Lifting motor components with a hoist, crane or chain block during ‘Install and align the replacement motor’; failure of a lifting point, sling or hoist drops the load.",
        "consequence": "Struck or crushed by a dropped load",
        "injuryCodes": [
         "INJ-LIFT-01",
@@ -2069,7 +2069,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Fingers and hands between heavy parts of the motor while install and align the replacement motor; parts can slip, roll or close when fasteners are released.",
+       "exposure": "Fingers and hands between heavy parts of the motor during ‘Install and align the replacement motor’; parts can slip, roll or close when fasteners are released.",
        "consequence": "Crushed fingers or hands between components",
        "injuryCodes": [
         "INJ-CRU-01",
@@ -2157,7 +2157,7 @@
        "hazardCategory": "Physical agents",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Laser alignment or speed measurement beams at the motor while install and align the replacement motor.",
+       "exposure": "Laser alignment or speed measurement beams at the motor during ‘Install and align the replacement motor’.",
        "consequence": "Eye exposure to the alignment laser",
        "injuryCodes": [
         "INJ-OPT-01"
@@ -2380,7 +2380,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while reconnect, check rotation and test-run the motor; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Reconnect, check rotation and test-run the motor’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -2482,7 +2482,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "First run of the motor after reconnect, check rotation and test-run the motor; a tool left inside, an unsecured key, coupling insert or fastener can be thrown out, and people may still be inside the danger zone.",
+       "exposure": "First run of the motor after ‘Reconnect, check rotation and test-run the motor’; a tool left inside, an unsecured key, coupling insert or fastener can be thrown out, and people may still be inside the danger zone.",
        "consequence": "Struck by ejected parts or caught by the drive during the first run",
        "injuryCodes": [
         "INJ-ROT-04",
@@ -2548,16 +2548,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 6,
+         "scoreAfterClosure": 8,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 3,
+        "S": 4,
         "E": 1,
         "A": 2,
-        "score": 6,
+        "score": 8,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -2565,7 +2565,7 @@
       }
      ],
      "maxInitialScore": 48,
-     "maxResidualScore": 6,
+     "maxResidualScore": 8,
      "activityCode": "AEL-MOT-01-A002"
     }
    ]
@@ -2748,7 +2748,7 @@
        "hazardCategory": "Ergonomics",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Lifting and carrying motor components, tools and spares while remove bearings and inspect shaft seats; awkward reach into the frame increases the load on the back.",
+       "exposure": "Lifting and carrying motor components, tools and spares during ‘Remove bearings and inspect shaft seats’; awkward reach into the frame increases the load on the back.",
        "consequence": "Back and shoulder strain from manual handling",
        "injuryCodes": [
         "INJ-ERG-01",
@@ -2824,7 +2824,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Fingers and hands between heavy parts of the motor while remove bearings and inspect shaft seats; parts can slip, roll or close when fasteners are released.",
+       "exposure": "Fingers and hands between heavy parts of the motor during ‘Remove bearings and inspect shaft seats’; parts can slip, roll or close when fasteners are released.",
        "consequence": "Crushed fingers or hands between components",
        "injuryCodes": [
         "INJ-CRU-01",
@@ -3054,7 +3054,7 @@
        "hazardCategory": "Thermal",
        "energySourceCode": "SAF_03_08_004",
        "energySourceLabel": "Hot surface",
-       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown while fit new bearings with an induction heater and relubricate.",
+       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown during ‘Fit new bearings with an induction heater and relubricate’.",
        "consequence": "Contact burns or scalds from residual heat",
        "injuryCodes": [
         "INJ-HOT-01",
@@ -3130,7 +3130,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Fingers and hands between heavy parts of the motor while fit new bearings with an induction heater and relubricate; parts can slip, roll or close when fasteners are released.",
+       "exposure": "Fingers and hands between heavy parts of the motor during ‘Fit new bearings with an induction heater and relubricate’; parts can slip, roll or close when fasteners are released.",
        "consequence": "Crushed fingers or hands between components",
        "injuryCodes": [
         "INJ-CRU-01",
@@ -3261,7 +3261,7 @@
     "SAF_08_01_003"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -3409,7 +3409,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Energized measurement inside the open motor enclosure while measure running current balance and supply voltage under load; test probes or tools can slip and bridge live parts.",
+       "exposure": "Energized measurement inside the open motor enclosure during ‘Measure running current balance and supply voltage under load’; test probes or tools can slip and bridge live parts.",
        "consequence": "Electric shock or arc burn during live testing",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -3674,7 +3674,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while clean the cooling path and replace a damaged fan; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Clean the cooling path and replace a damaged fan’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -3742,16 +3742,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -3764,7 +3764,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Sharp edges of worn motor parts, broken components, sheet covers and cut ties while clean the cooling path and replace a damaged fan.",
+       "exposure": "Sharp edges of worn motor parts, broken components, sheet covers and cut ties during ‘Clean the cooling path and replace a damaged fan’.",
        "consequence": "Hand lacerations from sharp edges",
        "injuryCodes": [
         "INJ-CUT-01",
@@ -3835,7 +3835,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A004"
     }
    ]
@@ -4045,7 +4045,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while remake the terminal connections and replace damaged parts; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Remake the terminal connections and replace damaged parts’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -4303,7 +4303,7 @@
        "hazardCategory": "Human factors",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Changing software, parameters or settings of the motor while capture trip history and settings; a wrong version, wrong device or untested change alters machine behaviour.",
+       "exposure": "Changing software, parameters or settings of the motor during ‘Capture trip history and settings’; a wrong version, wrong device or untested change alters machine behaviour.",
        "consequence": "Unexpected machine behaviour, failed protection or process upset after the change",
        "injuryCodes": [
         "INJ-HUM-01"
@@ -4532,7 +4532,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while inspect the terminal box for moisture and tracking after the event; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Inspect the terminal box for moisture and tracking after the event’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -4667,7 +4667,7 @@
    ],
    "permits": [],
    "maxInitialScore": 20,
-   "maxResidualScore": 4,
+   "maxResidualScore": 5,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -4812,7 +4812,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Person standing at the running motor while regrease drive-end and non-drive-end bearings while running; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
+       "exposure": "Person standing at the running motor during ‘Regrease drive-end and non-drive-end bearings while running’; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
        "consequence": "Entanglement of clothing, hair or fingers on rotating parts",
        "injuryCodes": [
         "INJ-ROT-01",
@@ -4878,16 +4878,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 4,
+         "scoreAfterClosure": 5,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 1,
         "A": 1,
-        "score": 4,
+        "score": 5,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -4900,7 +4900,7 @@
        "hazardCategory": "Thermal",
        "energySourceCode": "SAF_03_08_004",
        "energySourceLabel": "Hot surface",
-       "exposure": "Hot surfaces of the running motor within reach while regrease drive-end and non-drive-end bearings while running.",
+       "exposure": "Hot surfaces of the running motor within reach during ‘Regrease drive-end and non-drive-end bearings while running’.",
        "consequence": "Contact burns during inspection",
        "injuryCodes": [
         "INJ-HOT-01"
@@ -4962,7 +4962,7 @@
        "hazardCategory": "Physical agents",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "High noise at the running motor while regrease drive-end and non-drive-end bearings while running.",
+       "exposure": "High noise at the running motor during ‘Regrease drive-end and non-drive-end bearings while running’.",
        "consequence": "Temporary threshold shift and long-term hearing loss",
        "injuryCodes": [
         "INJ-NOISE-01"
@@ -5031,7 +5031,7 @@
       }
      ],
      "maxInitialScore": 20,
-     "maxResidualScore": 4,
+     "maxResidualScore": 5,
      "activityCode": "AEL-MOT-01-A007"
     }
    ]
@@ -5074,7 +5074,7 @@
     "SAF_08_01_003"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -5226,7 +5226,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while clean fins, cowl and fan with the motor isolated; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Clean fins, cowl and fan with the motor isolated’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -5294,16 +5294,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -5316,7 +5316,7 @@
        "hazardCategory": "Chemicals",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Dust, fibres and microbial growth released from motor filters, coils and drain pans while clean fins, cowl and fan with the motor isolated.",
+       "exposure": "Dust, fibres and microbial growth released from motor filters, coils and drain pans during ‘Clean fins, cowl and fan with the motor isolated’.",
        "consequence": "Respiratory irritation, allergy or infection from dust and bioaerosol",
        "injuryCodes": [
         "INJ-DUST-01",
@@ -5387,7 +5387,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A008"
     }
    ]
@@ -5582,7 +5582,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while torque-check terminals, earth and gland; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Torque-check terminals, earth and gland’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -5723,7 +5723,7 @@
     "SAF_08_01_003"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -5875,7 +5875,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while inspect mounting, bolts and guard; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Inspect mounting, bolts and guard’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -5943,16 +5943,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -5960,7 +5960,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A010"
     }
    ]
@@ -6001,7 +6001,7 @@
    ],
    "permits": [],
    "maxInitialScore": 20,
-   "maxResidualScore": 4,
+   "maxResidualScore": 5,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -6149,7 +6149,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Person standing at the running motor while walk-round check of the running motor; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
+       "exposure": "Person standing at the running motor during ‘Walk-round check of the running motor’; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
        "consequence": "Entanglement of clothing, hair or fingers on rotating parts",
        "injuryCodes": [
         "INJ-ROT-01",
@@ -6215,16 +6215,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 4,
+         "scoreAfterClosure": 5,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 1,
         "A": 1,
-        "score": 4,
+        "score": 5,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -6237,7 +6237,7 @@
        "hazardCategory": "Thermal",
        "energySourceCode": "SAF_03_08_004",
        "energySourceLabel": "Hot surface",
-       "exposure": "Hot surfaces of the running motor within reach while walk-round check of the running motor.",
+       "exposure": "Hot surfaces of the running motor within reach during ‘Walk-round check of the running motor’.",
        "consequence": "Contact burns during inspection",
        "injuryCodes": [
         "INJ-HOT-01"
@@ -6294,7 +6294,7 @@
       }
      ],
      "maxInitialScore": 20,
-     "maxResidualScore": 4,
+     "maxResidualScore": 5,
      "activityCode": "AEL-MOT-01-A011"
     }
    ]
@@ -6450,7 +6450,7 @@
        "hazardCategory": "Slips and trips",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Wet or contaminated floor around the motor while clear debris from around the stopped motor.",
+       "exposure": "Wet or contaminated floor around the motor during ‘Clear debris from around the stopped motor’.",
        "consequence": "Slip or trip at floor level",
        "injuryCodes": [
         "INJ-SLIP-01"
@@ -6559,7 +6559,7 @@
    ],
    "permits": [],
    "maxInitialScore": 20,
-   "maxResidualScore": 4,
+   "maxResidualScore": 5,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -6686,7 +6686,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Person standing at the running motor while collect vibration readings at the bearing housings; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
+       "exposure": "Person standing at the running motor during ‘Collect vibration readings at the bearing housings’; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
        "consequence": "Entanglement of clothing, hair or fingers on rotating parts",
        "injuryCodes": [
         "INJ-ROT-01",
@@ -6752,16 +6752,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 4,
+         "scoreAfterClosure": 5,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 1,
         "A": 1,
-        "score": 4,
+        "score": 5,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -6774,7 +6774,7 @@
        "hazardCategory": "Physical agents",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "High noise at the running motor while collect vibration readings at the bearing housings.",
+       "exposure": "High noise at the running motor during ‘Collect vibration readings at the bearing housings’.",
        "consequence": "Temporary threshold shift and long-term hearing loss",
        "injuryCodes": [
         "INJ-NOISE-01"
@@ -6843,7 +6843,7 @@
       }
      ],
      "maxInitialScore": 20,
-     "maxResidualScore": 4,
+     "maxResidualScore": 5,
      "activityCode": "AEL-MOT-01-A013"
     }
    ]
@@ -6883,7 +6883,7 @@
    ],
    "permits": [],
    "maxInitialScore": 20,
-   "maxResidualScore": 4,
+   "maxResidualScore": 5,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -7012,7 +7012,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Person standing at the running motor while infrared scan of motor frame, bearings and terminal box; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
+       "exposure": "Person standing at the running motor during ‘Infrared scan of motor frame, bearings and terminal box’; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
        "consequence": "Entanglement of clothing, hair or fingers on rotating parts",
        "injuryCodes": [
         "INJ-ROT-01",
@@ -7078,16 +7078,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 4,
+         "scoreAfterClosure": 5,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 1,
         "A": 1,
-        "score": 4,
+        "score": 5,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -7100,7 +7100,7 @@
        "hazardCategory": "Thermal",
        "energySourceCode": "SAF_03_08_004",
        "energySourceLabel": "Hot surface",
-       "exposure": "Hot surfaces of the running motor within reach while infrared scan of motor frame, bearings and terminal box.",
+       "exposure": "Hot surfaces of the running motor within reach during ‘Infrared scan of motor frame, bearings and terminal box’.",
        "consequence": "Contact burns during inspection",
        "injuryCodes": [
         "INJ-HOT-01"
@@ -7157,7 +7157,7 @@
       }
      ],
      "maxInitialScore": 20,
-     "maxResidualScore": 4,
+     "maxResidualScore": 5,
      "activityCode": "AEL-MOT-01-A014"
     }
    ]
@@ -7361,7 +7361,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while measure insulation resistance and polarization index; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Measure insulation resistance and polarization index’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -7463,7 +7463,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_127",
        "energySourceLabel": "Power factor correction capacitor bank",
-       "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the motor hold charge after isolation while measure insulation resistance and polarization index.",
+       "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the motor hold charge after isolation during ‘Measure insulation resistance and polarization index’.",
        "consequence": "Shock or arc burn from stored charge",
        "injuryCodes": [
         "INJ-BAT-01"
@@ -7721,7 +7721,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Energized measurement inside the open motor enclosure while record current spectrum at the starter under steady load; test probes or tools can slip and bridge live parts.",
+       "exposure": "Energized measurement inside the open motor enclosure during ‘Record current spectrum at the starter under steady load’; test probes or tools can slip and bridge live parts.",
        "consequence": "Electric shock or arc burn during live testing",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -7866,7 +7866,7 @@
    ],
    "permits": [],
    "maxInitialScore": 20,
-   "maxResidualScore": 4,
+   "maxResidualScore": 5,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -7986,7 +7986,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Person standing at the running motor while collect high-resolution envelope spectra; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
+       "exposure": "Person standing at the running motor during ‘Collect high-resolution envelope spectra’; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
        "consequence": "Entanglement of clothing, hair or fingers on rotating parts",
        "injuryCodes": [
         "INJ-ROT-01",
@@ -8052,16 +8052,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 4,
+         "scoreAfterClosure": 5,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 1,
         "A": 1,
-        "score": 4,
+        "score": 5,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -8074,7 +8074,7 @@
        "hazardCategory": "Physical agents",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "High noise at the running motor while collect high-resolution envelope spectra.",
+       "exposure": "High noise at the running motor during ‘Collect high-resolution envelope spectra’.",
        "consequence": "Temporary threshold shift and long-term hearing loss",
        "injuryCodes": [
         "INJ-NOISE-01"
@@ -8143,7 +8143,7 @@
       }
      ],
      "maxInitialScore": 20,
-     "maxResidualScore": 4,
+     "maxResidualScore": 5,
      "activityCode": "AEL-MOT-01-A017"
     },
     {
@@ -8588,7 +8588,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while test protective conductor continuity with the circuit isolated; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Test protective conductor continuity with the circuit isolated’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -8831,7 +8831,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Energized measurement inside the open motor enclosure while measure earth fault loop impedance and check disconnection time; test probes or tools can slip and bridge live parts.",
+       "exposure": "Energized measurement inside the open motor enclosure during ‘Measure earth fault loop impedance and check disconnection time’; test probes or tools can slip and bridge live parts.",
        "consequence": "Electric shock or arc burn during live testing",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -9138,7 +9138,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while detailed inspection of the Ex motor enclosure and glands; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Detailed inspection of the Ex motor enclosure and glands’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -9439,7 +9439,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while remove the motor and transport it to the workshop; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Remove the motor and transport it to the workshop’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -9541,7 +9541,7 @@
        "hazardCategory": "Lifting",
        "energySourceCode": "SAF_03_03_001",
        "energySourceLabel": "Suspended load",
-       "exposure": "Lifting motor components with a hoist, crane or chain block while remove the motor and transport it to the workshop; failure of a lifting point, sling or hoist drops the load.",
+       "exposure": "Lifting motor components with a hoist, crane or chain block during ‘Remove the motor and transport it to the workshop’; failure of a lifting point, sling or hoist drops the load.",
        "consequence": "Struck or crushed by a dropped load",
        "injuryCodes": [
         "INJ-LIFT-01",
@@ -9641,7 +9641,7 @@
        "hazardCategory": "Ergonomics",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Lifting and carrying motor components, tools and spares while remove the motor and transport it to the workshop; awkward reach into the frame increases the load on the back.",
+       "exposure": "Lifting and carrying motor components, tools and spares during ‘Remove the motor and transport it to the workshop’; awkward reach into the frame increases the load on the back.",
        "consequence": "Back and shoulder strain from manual handling",
        "injuryCodes": [
         "INJ-ERG-01",
@@ -9849,7 +9849,7 @@
        "hazardCategory": "Ergonomics",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Lifting and carrying motor components, tools and spares while dismantle, clean and inspect the motor; awkward reach into the frame increases the load on the back.",
+       "exposure": "Lifting and carrying motor components, tools and spares during ‘Dismantle, clean and inspect the motor’; awkward reach into the frame increases the load on the back.",
        "consequence": "Back and shoulder strain from manual handling",
        "injuryCodes": [
         "INJ-ERG-01",
@@ -9925,7 +9925,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Fingers and hands between heavy parts of the motor while dismantle, clean and inspect the motor; parts can slip, roll or close when fasteners are released.",
+       "exposure": "Fingers and hands between heavy parts of the motor during ‘Dismantle, clean and inspect the motor’; parts can slip, roll or close when fasteners are released.",
        "consequence": "Crushed fingers or hands between components",
        "injuryCodes": [
         "INJ-CRU-01",
@@ -10013,7 +10013,7 @@
        "hazardCategory": "Chemicals",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Degreasing solvent or cleaner used on motor parts while dismantle, clean and inspect the motor.",
+       "exposure": "Degreasing solvent or cleaner used on motor parts during ‘Dismantle, clean and inspect the motor’.",
        "consequence": "Skin irritation and vapour inhalation from solvent",
        "injuryCodes": [
         "INJ-TOX-01",
@@ -10216,7 +10216,7 @@
        "hazardCategory": "Thermal",
        "energySourceCode": "SAF_03_08_004",
        "energySourceLabel": "Hot surface",
-       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown while dry, varnish and test the winding.",
+       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown during ‘Dry, varnish and test the winding’.",
        "consequence": "Contact burns or scalds from residual heat",
        "injuryCodes": [
         "INJ-HOT-01",
@@ -10292,7 +10292,7 @@
        "hazardCategory": "Chemicals",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Degreasing solvent or cleaner used on motor parts while dry, varnish and test the winding.",
+       "exposure": "Degreasing solvent or cleaner used on motor parts during ‘Dry, varnish and test the winding’.",
        "consequence": "Skin irritation and vapour inhalation from solvent",
        "injuryCodes": [
         "INJ-TOX-01",
@@ -10516,7 +10516,7 @@
        "hazardCategory": "Thermal",
        "energySourceCode": "SAF_03_08_004",
        "energySourceLabel": "Hot surface",
-       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown while fit new bearings, balance and test-run on the bench.",
+       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown during ‘Fit new bearings, balance and test-run on the bench’.",
        "consequence": "Contact burns or scalds from residual heat",
        "injuryCodes": [
         "INJ-HOT-01",
@@ -10592,7 +10592,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "First run of the motor after fit new bearings, balance and test-run on the bench; a tool left inside, an unsecured key, coupling insert or fastener can be thrown out, and people may still be inside the danger zone.",
+       "exposure": "First run of the motor after ‘Fit new bearings, balance and test-run on the bench’; a tool left inside, an unsecured key, coupling insert or fastener can be thrown out, and people may still be inside the danger zone.",
        "consequence": "Struck by ejected parts or caught by the drive during the first run",
        "injuryCodes": [
         "INJ-ROT-04",
@@ -10658,16 +10658,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 6,
+         "scoreAfterClosure": 8,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 3,
+        "S": 4,
         "E": 1,
         "A": 2,
-        "score": 6,
+        "score": 8,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -10680,7 +10680,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Energized measurement inside the open motor enclosure while fit new bearings, balance and test-run on the bench; test probes or tools can slip and bridge live parts.",
+       "exposure": "Energized measurement inside the open motor enclosure during ‘Fit new bearings, balance and test-run on the bench’; test probes or tools can slip and bridge live parts.",
        "consequence": "Electric shock or arc burn during live testing",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -10787,7 +10787,7 @@
       }
      ],
      "maxInitialScore": 48,
-     "maxResidualScore": 6,
+     "maxResidualScore": 8,
      "activityCode": "AEL-MOT-01-A021"
     }
    ]
@@ -10994,7 +10994,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Energized measurement inside the open motor enclosure while secondary-inject the overload relay and test the thermistor trip; test probes or tools can slip and bridge live parts.",
+       "exposure": "Energized measurement inside the open motor enclosure during ‘Secondary-inject the overload relay and test the thermistor trip’; test probes or tools can slip and bridge live parts.",
        "consequence": "Electric shock or arc burn during live testing",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -11106,7 +11106,7 @@
        "hazardCategory": "Human factors",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Protective functions of the motor inhibited or tested while secondary-inject the overload relay and test the thermistor trip; the protected hazard is uncovered until the function is restored.",
+       "exposure": "Protective functions of the motor inhibited or tested during ‘Secondary-inject the overload relay and test the thermistor trip’; the protected hazard is uncovered until the function is restored.",
        "consequence": "Hazard unprotected during testing; protection left defeated after work",
        "injuryCodes": [
         "INJ-PROC-01"
@@ -11386,7 +11386,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Energized measurement inside the open motor enclosure while measure heater current and check thermostat operation; test probes or tools can slip and bridge live parts.",
+       "exposure": "Energized measurement inside the open motor enclosure during ‘Measure heater current and check thermostat operation’; test probes or tools can slip and bridge live parts.",
        "consequence": "Electric shock or arc burn during live testing",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -11541,7 +11541,7 @@
     "SAF_08_01_001"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -11673,7 +11673,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while rotate the shaft and check storage conditions; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Rotate the shaft and check storage conditions’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -11741,16 +11741,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -11758,7 +11758,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A024"
     },
     {
@@ -11902,7 +11902,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while measure insulation resistance before return to service; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Measure insulation resistance before return to service’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -12004,7 +12004,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_127",
        "energySourceLabel": "Power factor correction capacitor bank",
-       "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the motor hold charge after isolation while measure insulation resistance before return to service.",
+       "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the motor hold charge after isolation during ‘Measure insulation resistance before return to service’.",
        "consequence": "Shock or arc burn from stored charge",
        "injuryCodes": [
         "INJ-BAT-01"
@@ -12273,7 +12273,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while fit a correctly sized gland and new box gasket; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Fit a correctly sized gland and new box gasket’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -12413,7 +12413,7 @@
     "SAF_08_01_003"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -12566,7 +12566,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while replace the fan and cowl; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Replace the fan and cowl’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -12634,16 +12634,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -12656,7 +12656,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Sharp edges of worn motor parts, broken components, sheet covers and cut ties while replace the fan and cowl.",
+       "exposure": "Sharp edges of worn motor parts, broken components, sheet covers and cut ties during ‘Replace the fan and cowl’.",
        "consequence": "Hand lacerations from sharp edges",
        "injuryCodes": [
         "INJ-CUT-01",
@@ -12727,7 +12727,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A026"
     }
    ]
@@ -12921,7 +12921,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while re-terminate the motor cable permanently; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Re-terminate the motor cable permanently’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -13068,7 +13068,7 @@
     "SAF_08_01_001"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -13212,7 +13212,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Person standing at the running motor while confirm shaft voltage on the running motor; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
+       "exposure": "Person standing at the running motor during ‘Confirm shaft voltage on the running motor’; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
        "consequence": "Entanglement of clothing, hair or fingers on rotating parts",
        "injuryCodes": [
         "INJ-ROT-01",
@@ -13278,16 +13278,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 4,
+         "scoreAfterClosure": 5,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 1,
         "A": 1,
-        "score": 4,
+        "score": 5,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -13300,7 +13300,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Energized measurement inside the open motor enclosure while confirm shaft voltage on the running motor; test probes or tools can slip and bridge live parts.",
+       "exposure": "Energized measurement inside the open motor enclosure during ‘Confirm shaft voltage on the running motor’; test probes or tools can slip and bridge live parts.",
        "consequence": "Electric shock or arc burn during live testing",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -13407,7 +13407,7 @@
       }
      ],
      "maxInitialScore": 30,
-     "maxResidualScore": 4,
+     "maxResidualScore": 5,
      "activityCode": "AEL-MOT-01-A028"
     },
     {
@@ -13563,7 +13563,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while install a shaft grounding ring and insulated NDE bearing; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Install a shaft grounding ring and insulated NDE bearing’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -13631,16 +13631,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -13653,7 +13653,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while install a shaft grounding ring and insulated NDE bearing; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Install a shaft grounding ring and insulated NDE bearing’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -13755,7 +13755,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Fingers and hands between heavy parts of the motor while install a shaft grounding ring and insulated NDE bearing; parts can slip, roll or close when fasteners are released.",
+       "exposure": "Fingers and hands between heavy parts of the motor during ‘Install a shaft grounding ring and insulated NDE bearing’; parts can slip, roll or close when fasteners are released.",
        "consequence": "Crushed fingers or hands between components",
        "injuryCodes": [
         "INJ-CRU-01",
@@ -13838,7 +13838,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A028"
     },
     {
@@ -13993,7 +13993,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while improve high-frequency earthing between motor and drive; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Improve high-frequency earthing between motor and drive’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -14095,7 +14095,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_127",
        "energySourceLabel": "Power factor correction capacitor bank",
-       "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the motor hold charge after isolation while improve high-frequency earthing between motor and drive.",
+       "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the motor hold charge after isolation during ‘Improve high-frequency earthing between motor and drive’.",
        "consequence": "Shock or arc burn from stored charge",
        "injuryCodes": [
         "INJ-BAT-01"
@@ -14207,7 +14207,7 @@
     "SAF_08_02_001"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -14362,7 +14362,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while install filtered or ducted cooling and shade; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Install filtered or ducted cooling and shade’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -14430,16 +14430,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -14452,7 +14452,7 @@
        "hazardCategory": "Fire and explosion",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Welding, cutting or grinding on the motor while install filtered or ducted cooling and shade; sparks and hot slag reach combustible material, oil residues or a flammable atmosphere, and fume is generated.",
+       "exposure": "Welding, cutting or grinding on the motor during ‘Install filtered or ducted cooling and shade’; sparks and hot slag reach combustible material, oil residues or a flammable atmosphere, and fume is generated.",
        "consequence": "Fire, burns and welding fume exposure",
        "injuryCodes": [
         "INJ-FIRE-01",
@@ -14547,7 +14547,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A029"
     }
    ]
@@ -14592,7 +14592,7 @@
     "SAF_08_01_001"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -14748,7 +14748,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while mount sensors and connect to the monitoring system; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Mount sensors and connect to the monitoring system’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -14816,16 +14816,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -14838,7 +14838,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while mount sensors and connect to the monitoring system; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Mount sensors and connect to the monitoring system’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -14935,7 +14935,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A030"
     }
    ]
@@ -14977,7 +14977,7 @@
     "SAF_08_01_003"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -15128,7 +15128,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while fit and set automatic lubricators; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Fit and set automatic lubricators’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -15196,16 +15196,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -15213,7 +15213,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A031"
     }
    ]
@@ -15255,7 +15255,7 @@
     "SAF_08_01_003"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -15401,7 +15401,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while refit or replace coupling guard and cowl; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Refit or replace coupling guard and cowl’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -15469,16 +15469,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -15491,7 +15491,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Sharp edges of worn motor parts, broken components, sheet covers and cut ties while refit or replace coupling guard and cowl.",
+       "exposure": "Sharp edges of worn motor parts, broken components, sheet covers and cut ties during ‘Refit or replace coupling guard and cowl’.",
        "consequence": "Hand lacerations from sharp edges",
        "injuryCodes": [
         "INJ-CUT-01",
@@ -15562,7 +15562,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A032"
     }
    ]
@@ -15754,7 +15754,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while reconnect and test the protective earth; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Reconnect and test the protective earth’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -15896,7 +15896,7 @@
     "SAF_08_01_003"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -16015,7 +16015,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Person standing at the running motor while measure actual speed and compare with specification; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
+       "exposure": "Person standing at the running motor during ‘Measure actual speed and compare with specification’; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
        "consequence": "Entanglement of clothing, hair or fingers on rotating parts",
        "injuryCodes": [
         "INJ-ROT-01",
@@ -16081,16 +16081,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 4,
+         "scoreAfterClosure": 5,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 1,
         "A": 1,
-        "score": 4,
+        "score": 5,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -16103,7 +16103,7 @@
        "hazardCategory": "Physical agents",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Laser alignment or speed measurement beams at the motor while measure actual speed and compare with specification.",
+       "exposure": "Laser alignment or speed measurement beams at the motor during ‘Measure actual speed and compare with specification’.",
        "consequence": "Eye exposure to the alignment laser",
        "injuryCodes": [
         "INJ-OPT-01"
@@ -16160,7 +16160,7 @@
       }
      ],
      "maxInitialScore": 20,
-     "maxResidualScore": 4,
+     "maxResidualScore": 5,
      "activityCode": "AEL-MOT-01-A034"
     },
     {
@@ -16302,7 +16302,7 @@
        "hazardCategory": "Human factors",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Changing software, parameters or settings of the motor while correct drive or pulley settings; a wrong version, wrong device or untested change alters machine behaviour.",
+       "exposure": "Changing software, parameters or settings of the motor during ‘Correct drive or pulley settings’; a wrong version, wrong device or untested change alters machine behaviour.",
        "consequence": "Unexpected machine behaviour, failed protection or process upset after the change",
        "injuryCodes": [
         "INJ-HUM-01"
@@ -16388,7 +16388,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while correct drive or pulley settings; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Correct drive or pulley settings’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -16456,16 +16456,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -16473,7 +16473,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A034"
     }
    ]
@@ -16522,7 +16522,7 @@
     "SAF_08_01_001"
    ],
    "maxInitialScore": 60,
-   "maxResidualScore": 8,
+   "maxResidualScore": 10,
    "status": "AUTHORED",
    "tasks": [
     {
@@ -16668,7 +16668,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Energized measurement inside the open motor enclosure while measure power, power factor and unbalance; test probes or tools can slip and bridge live parts.",
+       "exposure": "Energized measurement inside the open motor enclosure during ‘Measure power, power factor and unbalance’; test probes or tools can slip and bridge live parts.",
        "consequence": "Electric shock or arc burn during live testing",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -16927,7 +16927,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Conductors and terminals of the motor exposed while correct the cause of excess losses; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+       "exposure": "Conductors and terminals of the motor exposed during ‘Correct the cause of excess losses’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
        "consequence": "Electric shock or electrocution from contact with conductors believed dead",
        "injuryCodes": [
         "INJ-ELE-01",
@@ -17029,7 +17029,7 @@
        "hazardCategory": "Mechanical",
        "energySourceCode": "SAF_03_02_001",
        "energySourceLabel": "Rotating shaft",
-       "exposure": "Hands and arms inside the motor drive envelope while correct the cause of excess losses; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+       "exposure": "Hands and arms inside the motor drive envelope during ‘Correct the cause of excess losses’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
        "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
        "injuryCodes": [
         "INJ-ROT-02",
@@ -17097,16 +17097,16 @@
          "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
          "critical": true,
          "status": "PROPOSED",
-         "scoreAfterClosure": 8,
+         "scoreAfterClosure": 10,
          "bandAfterClosure": "Low"
         }
        ],
        "residual": {
         "P": 1,
-        "S": 4,
+        "S": 5,
         "E": 2,
         "A": 1,
-        "score": 8,
+        "score": 10,
         "band": "Low",
         "tolerable": true,
         "basis": "ALL_MITIGATIONS_CLOSED"
@@ -17114,7 +17114,7 @@
       }
      ],
      "maxInitialScore": 60,
-     "maxResidualScore": 8,
+     "maxResidualScore": 10,
      "activityCode": "AEL-MOT-01-A035"
     }
    ]
@@ -17293,7 +17293,7 @@
        "hazardCategory": "Thermal",
        "energySourceCode": "SAF_03_08_004",
        "energySourceLabel": "Hot surface",
-       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown while record winding data, strip and test the core.",
+       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown during ‘Record winding data, strip and test the core’.",
        "consequence": "Contact burns or scalds from residual heat",
        "injuryCodes": [
         "INJ-HOT-01",
@@ -17369,7 +17369,7 @@
        "hazardCategory": "Chemicals",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Dust, fibres and microbial growth released from motor filters, coils and drain pans while record winding data, strip and test the core.",
+       "exposure": "Dust, fibres and microbial growth released from motor filters, coils and drain pans during ‘Record winding data, strip and test the core’.",
        "consequence": "Respiratory irritation, allergy or infection from dust and bioaerosol",
        "injuryCodes": [
         "INJ-DUST-01",
@@ -17590,7 +17590,7 @@
        "hazardCategory": "Chemicals",
        "energySourceCode": "",
        "energySourceLabel": "",
-       "exposure": "Degreasing solvent or cleaner used on motor parts while rewind, impregnate and surge-test.",
+       "exposure": "Degreasing solvent or cleaner used on motor parts during ‘Rewind, impregnate and surge-test’.",
        "consequence": "Skin irritation and vapour inhalation from solvent",
        "injuryCodes": [
         "INJ-TOX-01",
@@ -17666,7 +17666,7 @@
        "hazardCategory": "Thermal",
        "energySourceCode": "SAF_03_08_004",
        "energySourceLabel": "Hot surface",
-       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown while rewind, impregnate and surge-test.",
+       "exposure": "Hot casings, bearings, pipework or fluid of the motor after shutdown during ‘Rewind, impregnate and surge-test’.",
        "consequence": "Contact burns or scalds from residual heat",
        "injuryCodes": [
         "INJ-HOT-01",
@@ -17742,7 +17742,7 @@
        "hazardCategory": "Electrical",
        "energySourceCode": "SAF_03_01_001",
        "energySourceLabel": "AC mains",
-       "exposure": "Energized measurement inside the open motor enclosure while rewind, impregnate and surge-test; test probes or tools can slip and bridge live parts.",
+       "exposure": "Energized measurement inside the open motor enclosure during ‘Rewind, impregnate and surge-test’; test probes or tools can slip and bridge live parts.",
        "consequence": "Electric shock or arc burn during live testing",
        "injuryCodes": [
         "INJ-ELE-01",

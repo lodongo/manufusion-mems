@@ -1,0 +1,97 @@
+{
+ "code": "AEL-MCC-01",
+ "name": "LV switchboard and motor control centre",
+ "family": "Electrical distribution",
+ "status": "PLANNED",
+ "description": "Busbars, incomer breaker, feeder breakers and motor starters in form-separated panels.",
+ "function": "Distribute and protect LV supply to loads.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-MCC-01-C01",
+   "name": "Busbars",
+   "function": ""
+  },
+  {
+   "code": "AEL-MCC-01-C02",
+   "name": "Circuit breakers",
+   "function": ""
+  },
+  {
+   "code": "AEL-MCC-01-C03",
+   "name": "Motor starters",
+   "function": ""
+  },
+  {
+   "code": "AEL-MCC-01-C04",
+   "name": "Protection relays",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 4,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

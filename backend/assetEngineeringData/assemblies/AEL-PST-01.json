@@ -1,0 +1,83 @@
+{
+ "code": "AEL-PST-01",
+ "name": "Pasteurizer and HTST unit",
+ "family": "Thermal processing",
+ "status": "PLANNED",
+ "description": "Plate heat exchanger sections, holding tube, flow diversion valve and controls.",
+ "function": "Heat product to the validated time and temperature.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-PST-01-C01",
+   "name": "Regeneration, heating and cooling sections",
+   "function": ""
+  },
+  {
+   "code": "AEL-PST-01-C02",
+   "name": "Holding tube",
+   "function": ""
+  },
+  {
+   "code": "AEL-PST-01-C03",
+   "name": "Flow diversion valve",
+   "function": ""
+  },
+  {
+   "code": "AEL-PST-01-C04",
+   "name": "Booster and timing pumps",
+   "function": ""
+  },
+  {
+   "code": "AEL-PST-01-C05",
+   "name": "Recorder controller",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

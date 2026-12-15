@@ -1,0 +1,85 @@
+{
+ "code": "AEL-BLR-01",
+ "name": "Fire-tube steam boiler (pressure parts and water side)",
+ "family": "Steam and heating",
+ "status": "PLANNED",
+ "description": "Shell boiler with furnace, tubes, water level controls and blowdown.",
+ "function": "Generate steam at the rated pressure safely.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-CHE",
+  "SEC-PPR",
+  "SEC-PHA",
+  "SEC-TXT",
+  "SEC-HLT",
+  "SEC-BLD",
+  "SEC-PWR"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-BLR-01-C01",
+   "name": "Shell and furnace",
+   "function": ""
+  },
+  {
+   "code": "AEL-BLR-01-C02",
+   "name": "Tubes",
+   "function": ""
+  },
+  {
+   "code": "AEL-BLR-01-C03",
+   "name": "Level controls",
+   "function": ""
+  },
+  {
+   "code": "AEL-BLR-01-C04",
+   "name": "Blowdown",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 4,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

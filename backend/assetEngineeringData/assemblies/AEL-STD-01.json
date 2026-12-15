@@ -1,0 +1,93 @@
+{
+ "code": "AEL-STD-01",
+ "name": "Steam distribution, traps and condensate return",
+ "family": "Steam and heating",
+ "status": "PLANNED",
+ "description": "Steam mains, pressure reducing stations, traps, strainers and condensate return.",
+ "function": "Deliver dry steam at the required pressure and return condensate.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-CHE",
+  "SEC-PPR",
+  "SEC-PHA",
+  "SEC-TXT",
+  "SEC-HLT"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-STD-01-C01",
+   "name": "Steam mains and drip legs",
+   "function": ""
+  },
+  {
+   "code": "AEL-STD-01-C02",
+   "name": "Pressure reducing valves",
+   "function": ""
+  },
+  {
+   "code": "AEL-STD-01-C03",
+   "name": "Steam traps",
+   "function": ""
+  },
+  {
+   "code": "AEL-STD-01-C04",
+   "name": "Strainers",
+   "function": ""
+  },
+  {
+   "code": "AEL-STD-01-C05",
+   "name": "Condensate return pumps",
+   "function": ""
+  },
+  {
+   "code": "AEL-STD-01-C06",
+   "name": "Insulation",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 6,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

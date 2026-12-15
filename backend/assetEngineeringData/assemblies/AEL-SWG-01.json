@@ -1,0 +1,96 @@
+{
+ "code": "AEL-SWG-01",
+ "name": "Medium-voltage switchgear (vacuum circuit breaker)",
+ "family": "Electrical distribution",
+ "status": "PLANNED",
+ "description": "Metal-clad MV panels with withdrawable vacuum circuit breakers, protection relays and earthing switches.",
+ "function": "Switch and protect MV feeders safely.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-PWR",
+  "SEC-MIN",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-MFG",
+  "SEC-WTR",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-SWG-01-C01",
+   "name": "Vacuum circuit breaker",
+   "function": ""
+  },
+  {
+   "code": "AEL-SWG-01-C02",
+   "name": "Busbars",
+   "function": ""
+  },
+  {
+   "code": "AEL-SWG-01-C03",
+   "name": "Protection relays",
+   "function": ""
+  },
+  {
+   "code": "AEL-SWG-01-C04",
+   "name": "Current and voltage transformers",
+   "function": ""
+  },
+  {
+   "code": "AEL-SWG-01-C05",
+   "name": "Earthing switch",
+   "function": ""
+  },
+  {
+   "code": "AEL-SWG-01-C06",
+   "name": "Interlocks",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 6,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

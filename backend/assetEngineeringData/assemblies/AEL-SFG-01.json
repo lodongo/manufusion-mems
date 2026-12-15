@@ -1,0 +1,102 @@
+{
+ "code": "AEL-SFG-01",
+ "name": "Machine safeguarding system",
+ "family": "Safety systems",
+ "status": "PLANNED",
+ "description": "Guards, interlock switches, light curtains, emergency stops and safety relay or PLC.",
+ "function": "Stop hazardous motion when a person can reach it.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-SFG-01-C01",
+   "name": "Guards",
+   "function": ""
+  },
+  {
+   "code": "AEL-SFG-01-C02",
+   "name": "Interlocks",
+   "function": ""
+  },
+  {
+   "code": "AEL-SFG-01-C03",
+   "name": "Light curtains",
+   "function": ""
+  },
+  {
+   "code": "AEL-SFG-01-C04",
+   "name": "Emergency stops",
+   "function": ""
+  },
+  {
+   "code": "AEL-SFG-01-C05",
+   "name": "Safety relay",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

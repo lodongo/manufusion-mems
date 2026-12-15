@@ -22,7 +22,122 @@
   {
    "code": "SEC-MFG",
    "name": "Discrete manufacturing",
-   "description": "Assembly, machining and fabrication plants."
+   "description": "Machining, fabrication, assembly and finishing plants."
+  },
+  {
+   "code": "SEC-FNB",
+   "name": "Food and beverage",
+   "description": "Processing, filling and packaging of food, dairy, beverages and brewing."
+  },
+  {
+   "code": "SEC-PHA",
+   "name": "Pharmaceutical and life sciences",
+   "description": "Sterile and non-sterile manufacturing, laboratories and cleanrooms."
+  },
+  {
+   "code": "SEC-CHE",
+   "name": "Chemicals and petrochemicals",
+   "description": "Batch and continuous chemical processing, storage and handling."
+  },
+  {
+   "code": "SEC-OIL",
+   "name": "Oil and gas",
+   "description": "Upstream, midstream and downstream production, pipelines and terminals."
+  },
+  {
+   "code": "SEC-PWR",
+   "name": "Power generation and distribution",
+   "description": "Thermal, hydro and distribution utilities."
+  },
+  {
+   "code": "SEC-ENR",
+   "name": "Renewable energy",
+   "description": "Solar, wind, battery storage and biogas."
+  },
+  {
+   "code": "SEC-WTR",
+   "name": "Water and wastewater",
+   "description": "Abstraction, treatment, distribution, sewage and effluent treatment."
+  },
+  {
+   "code": "SEC-MIN",
+   "name": "Mining and mineral processing",
+   "description": "Surface and underground mining, crushing, milling and concentration."
+  },
+  {
+   "code": "SEC-CEM",
+   "name": "Cement, lime and building materials",
+   "description": "Kilns, mills and handling of cement, lime, bricks and aggregates."
+  },
+  {
+   "code": "SEC-MET",
+   "name": "Metals and foundry",
+   "description": "Steelmaking, smelting, rolling, casting and heat treatment."
+  },
+  {
+   "code": "SEC-PPR",
+   "name": "Pulp, paper and tissue",
+   "description": "Pulping, paper machines, converting and tissue."
+  },
+  {
+   "code": "SEC-PLS",
+   "name": "Plastics, rubber and packaging materials",
+   "description": "Moulding, extrusion, film, bottles and corrugated board."
+  },
+  {
+   "code": "SEC-TXT",
+   "name": "Textiles and apparel",
+   "description": "Spinning, weaving, knitting, dyeing and finishing."
+  },
+  {
+   "code": "SEC-AUT",
+   "name": "Automotive and equipment assembly",
+   "description": "Body, paint and assembly lines, component plants."
+  },
+  {
+   "code": "SEC-AGR",
+   "name": "Agriculture and agro-processing",
+   "description": "Farms, irrigation, grain handling, sugar, tea, coffee and flowers."
+  },
+  {
+   "code": "SEC-LOG",
+   "name": "Logistics and warehousing",
+   "description": "Distribution centres, cold stores, ports and material handling."
+  },
+  {
+   "code": "SEC-TRN",
+   "name": "Transport and fleet",
+   "description": "Road fleets, rail, airports and depots."
+  },
+  {
+   "code": "SEC-MAR",
+   "name": "Marine and ports",
+   "description": "Vessels, cranes, harbours and dry docks."
+  },
+  {
+   "code": "SEC-BLD",
+   "name": "Buildings and facilities",
+   "description": "Offices, malls, campuses, hotels and public buildings."
+  },
+  {
+   "code": "SEC-HLT",
+   "name": "Healthcare",
+   "description": "Hospitals, clinics and laboratories."
+  },
+  {
+   "code": "SEC-TEL",
+   "name": "Telecoms and data centres",
+   "description": "Data halls, exchanges, towers and network sites."
+  },
+  {
+   "code": "SEC-WST",
+   "name": "Waste and recycling",
+   "description": "Collection, sorting, recycling, composting and incineration."
+  },
+  {
+   "code": "SEC-CON",
+   "name": "Construction and heavy equipment",
+   "description": "Contractors’ plant and earthmoving fleets."
   }
  ],
  "assets": [
@@ -31,14 +146,2490 @@
    "name": "Centrifugal pump set",
    "assetGroup": "Pumps",
    "sectors": [
-    "SEC-MFG"
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
    ],
-   "description": "Motor-driven centrifugal pump on a common baseplate.",
+   "description": "Electric-motor-driven end-suction centrifugal pump on a common baseplate.",
    "aliases": [],
    "assemblies": [
     {
      "assemblyCode": "AEL-MOT-01",
      "role": "Driver",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CPL-01",
+     "role": "Coupling",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Pump",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0002",
+   "name": "Rotary lobe pump set",
+   "assetGroup": "Pumps",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE"
+   ],
+   "description": "Geared motor driving a hygienic rotary lobe pump.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Driver",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Reducer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-02",
+     "role": "Pump",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0003",
+   "name": "Progressive cavity pump set",
+   "assetGroup": "Pumps",
+   "sectors": [
+    "SEC-WTR",
+    "SEC-FNB",
+    "SEC-MIN",
+    "SEC-CHE",
+    "SEC-OIL"
+   ],
+   "description": "Geared motor and progressive cavity pump for sludge and viscous fluids.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Driver",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Reducer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-03",
+     "role": "Pump",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0004",
+   "name": "Air-operated diaphragm pump",
+   "assetGroup": "Pumps",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Stand-alone AODD transfer pump.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-PMP-04",
+     "role": "Pump",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PNC-01",
+     "role": "Air supply",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0005",
+   "name": "Submersible sewage pump station",
+   "assetGroup": "Pumps",
+   "sectors": [
+    "SEC-WTR",
+    "SEC-BLD",
+    "SEC-WST"
+   ],
+   "description": "Duty/standby submersible pumps in a wet well with control panel.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-PMP-05",
+     "role": "Pumps",
+     "quantity": "2"
+    },
+    {
+     "assemblyCode": "AEL-MCC-01",
+     "role": "Control panel",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PIP-01",
+     "role": "Rising main",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0006",
+   "name": "Chemical dosing skid",
+   "assetGroup": "Pumps",
+   "sectors": [
+    "SEC-WTR",
+    "SEC-CHE",
+    "SEC-FNB",
+    "SEC-PWR"
+   ],
+   "description": "Day tank, metering pumps, calibration column and injection.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-PMP-06",
+     "role": "Dosing pumps",
+     "quantity": "2"
+    },
+    {
+     "assemblyCode": "AEL-TNK-01",
+     "role": "Day tank",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PIP-01",
+     "role": "Dosing lines",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0007",
+   "name": "Boiler feed pump set",
+   "assetGroup": "Pumps",
+   "sectors": [
+    "SEC-PWR",
+    "SEC-FNB",
+    "SEC-CHE",
+    "SEC-PPR",
+    "SEC-TXT"
+   ],
+   "description": "Multistage pump and motor feeding the boiler.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Driver",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CPL-01",
+     "role": "Coupling",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Pump",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0010",
+   "name": "Rotary screw air compressor",
+   "assetGroup": "Compressors",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Packaged oil-injected screw compressor with dryer and receiver.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CMP-01",
+     "role": "Compressor package",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Main motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-VFD-01",
+     "role": "Speed drive",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-DRY-01",
+     "role": "Dryer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-REC-01",
+     "role": "Receiver",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0011",
+   "name": "Reciprocating compressor",
+   "assetGroup": "Compressors",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-OIL",
+    "SEC-CHE",
+    "SEC-PWR"
+   ],
+   "description": "Belt-driven or direct-driven piston compressor.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CMP-02",
+     "role": "Compressor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Driver",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BLT-01",
+     "role": "Belt drive",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-REC-01",
+     "role": "Receiver",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0012",
+   "name": "Centrifugal air compressor",
+   "assetGroup": "Compressors",
+   "sectors": [
+    "SEC-OIL",
+    "SEC-CHE",
+    "SEC-PWR",
+    "SEC-MFG"
+   ],
+   "description": "Multistage centrifugal compressor with HV motor.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CMP-03",
+     "role": "Compressor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Driver",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SWG-01",
+     "role": "Motor switchgear",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0013",
+   "name": "Aeration blower",
+   "assetGroup": "Fans and blowers",
+   "sectors": [
+    "SEC-WTR"
+   ],
+   "description": "Rotary lobe blower supplying aeration air.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-BLW-01",
+     "role": "Blower",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Driver",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BLT-01",
+     "role": "Belt drive",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-VFD-01",
+     "role": "Speed drive",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0020",
+   "name": "Process exhaust fan",
+   "assetGroup": "Fans and blowers",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Centrifugal fan with motor and belt or direct drive.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FAN-01",
+     "role": "Fan",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Driver",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BLT-01",
+     "role": "Belt drive",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0021",
+   "name": "Air handling unit",
+   "assetGroup": "HVAC",
+   "sectors": [
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-PHA",
+    "SEC-FNB",
+    "SEC-TEL",
+    "SEC-MFG"
+   ],
+   "description": "AHU with fan, coils, filters and controls.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-AHU-01",
+     "role": "AHU",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-FAN-01",
+     "role": "Supply fan",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Fan motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-VFD-01",
+     "role": "Fan drive",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0022",
+   "name": "Water chiller plant",
+   "assetGroup": "HVAC",
+   "sectors": [
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-TEL",
+    "SEC-PLS",
+    "SEC-MFG"
+   ],
+   "description": "Chiller with chilled and condenser water pumps.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CHL-01",
+     "role": "Chiller",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Chilled water pumps",
+     "quantity": "2"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Pump motors",
+     "quantity": "2"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0023",
+   "name": "Cooling tower cell",
+   "assetGroup": "HVAC",
+   "sectors": [
+    "SEC-PWR",
+    "SEC-CHE",
+    "SEC-BLD",
+    "SEC-FNB",
+    "SEC-PLS",
+    "SEC-MFG"
+   ],
+   "description": "Induced-draft cooling tower cell with fan and gear drive.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CTW-01",
+     "role": "Tower",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Fan motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Fan gearbox",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Circulating pump",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0024",
+   "name": "Ammonia refrigeration plant",
+   "assetGroup": "Refrigeration",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-LOG",
+    "SEC-CHE"
+   ],
+   "description": "Central ammonia plant for cold stores and process.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-NH3-01",
+     "role": "Refrigeration plant",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Compressor motors",
+     "quantity": "3"
+    },
+    {
+     "assemblyCode": "AEL-PVS-01",
+     "role": "Receivers",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0030",
+   "name": "Fire-tube steam boiler",
+   "assetGroup": "Steam and heating",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-CHE",
+    "SEC-PPR",
+    "SEC-PHA",
+    "SEC-TXT",
+    "SEC-HLT",
+    "SEC-BLD",
+    "SEC-PWR"
+   ],
+   "description": "Packaged shell boiler with burner, feed system and safety valves.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-BLR-01",
+     "role": "Boiler pressure parts",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BRN-01",
+     "role": "Burner",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PSV-01",
+     "role": "Safety valves",
+     "quantity": "2"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Feed pumps",
+     "quantity": "2"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Level and pressure instruments",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0031",
+   "name": "Steam distribution network",
+   "assetGroup": "Steam and heating",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-CHE",
+    "SEC-PPR",
+    "SEC-PHA",
+    "SEC-TXT",
+    "SEC-HLT"
+   ],
+   "description": "Steam mains, PRV stations, traps and condensate return.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-STD-01",
+     "role": "Steam and condensate",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PSV-01",
+     "role": "PRV station safety valves",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CVL-01",
+     "role": "Pressure reducing valves",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0040",
+   "name": "Belt conveyor",
+   "assetGroup": "Conveyors",
+   "sectors": [
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-AGR",
+    "SEC-PWR",
+    "SEC-LOG",
+    "SEC-WST",
+    "SEC-MAR"
+   ],
+   "description": "Troughed belt conveyor with drive, pulleys, idlers and take-up.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CNV-01",
+     "role": "Conveyor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drive motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Drive gearbox",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CPL-01",
+     "role": "Couplings",
+     "quantity": "2"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0041",
+   "name": "Screw conveyor",
+   "assetGroup": "Conveyors",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-CEM",
+    "SEC-AGR",
+    "SEC-CHE",
+    "SEC-WST"
+   ],
+   "description": "Screw conveyor with geared motor.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-SCW-01",
+     "role": "Screw conveyor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Gearbox",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0042",
+   "name": "Bucket elevator",
+   "assetGroup": "Conveyors",
+   "sectors": [
+    "SEC-AGR",
+    "SEC-CEM",
+    "SEC-MIN",
+    "SEC-FNB",
+    "SEC-CHE"
+   ],
+   "description": "Bucket elevator with head drive and backstop.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-BUE-01",
+     "role": "Elevator",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Gearbox",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0043",
+   "name": "Bottle and container conveyor",
+   "assetGroup": "Conveyors",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PLS",
+    "SEC-PHA"
+   ],
+   "description": "Table-top chain conveyor with drives and sensors.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CHC-01",
+     "role": "Conveyor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drive motors",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Gear units",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-VFD-01",
+     "role": "Drives",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0044",
+   "name": "Pallet roller conveyor",
+   "assetGroup": "Conveyors",
+   "sectors": [
+    "SEC-LOG",
+    "SEC-FNB",
+    "SEC-AUT"
+   ],
+   "description": "Powered roller conveyor for pallets.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-RLC-01",
+     "role": "Conveyor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Motors",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CHN-01",
+     "role": "Chain drives",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0050",
+   "name": "Jaw crusher station",
+   "assetGroup": "Crushing",
+   "sectors": [
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-CON"
+   ],
+   "description": "Primary jaw crusher with vibrating grizzly feeder.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CRS-01",
+     "role": "Crusher",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-VFS-01",
+     "role": "Feeder",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Crusher motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BLT-01",
+     "role": "V-belt drive",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0051",
+   "name": "Ball mill",
+   "assetGroup": "Grinding",
+   "sectors": [
+    "SEC-MIN",
+    "SEC-CEM"
+   ],
+   "description": "Ball mill with girth gear drive and lubrication.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-MIL-01",
+     "role": "Mill",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Main motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Main gearbox",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CPL-01",
+     "role": "Couplings",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0052",
+   "name": "Rotary kiln",
+   "assetGroup": "Thermal processing",
+   "sectors": [
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-CHE"
+   ],
+   "description": "Rotary kiln with burner and drive.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-KLN-01",
+     "role": "Kiln",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BRN-01",
+     "role": "Main burner",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drive motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Drive gearbox",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0053",
+   "name": "Vibrating screen",
+   "assetGroup": "Screening",
+   "sectors": [
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-AGR",
+    "SEC-WST"
+   ],
+   "description": "Inclined vibrating screen.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-VFS-01",
+     "role": "Screen",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Vibrator motors",
+     "quantity": "2"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0060",
+   "name": "Mixing vessel with agitator",
+   "assetGroup": "Process vessels",
+   "sectors": [
+    "SEC-CHE",
+    "SEC-FNB",
+    "SEC-PHA"
+   ],
+   "description": "Jacketed vessel with agitator and instruments.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-AGT-01",
+     "role": "Agitator",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PVS-01",
+     "role": "Vessel",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Agitator motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Agitator gearbox",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Instruments",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0061",
+   "name": "Decanter centrifuge",
+   "assetGroup": "Separation",
+   "sectors": [
+    "SEC-WTR",
+    "SEC-FNB",
+    "SEC-CHE",
+    "SEC-OIL"
+   ],
+   "description": "Decanter with main and back drives.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CFG-01",
+     "role": "Centrifuge",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Main motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-VFD-01",
+     "role": "Drives",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BLT-01",
+     "role": "Belt drive",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0062",
+   "name": "Plate heat exchanger",
+   "assetGroup": "Heat transfer",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Gasketed plate heat exchanger.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-HEX-01",
+     "role": "Exchanger",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0063",
+   "name": "Atmospheric storage tank",
+   "assetGroup": "Storage",
+   "sectors": [
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-WTR",
+    "SEC-FNB",
+    "SEC-AGR"
+   ],
+   "description": "Bunded storage tank with level protection.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-TNK-01",
+     "role": "Tank",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Level instruments",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PIP-01",
+     "role": "Tank piping",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0064",
+   "name": "Pressure vessel",
+   "assetGroup": "Storage",
+   "sectors": [
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-FNB",
+    "SEC-PHA"
+   ],
+   "description": "Process pressure vessel with relief protection.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-PVS-01",
+     "role": "Vessel",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PSV-01",
+     "role": "Relief valve",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Instruments",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0065",
+   "name": "Control valve station",
+   "assetGroup": "Piping",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Control valve with isolation and bypass valves.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CVL-01",
+     "role": "Control valve",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PIP-01",
+     "role": "Station piping",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0070",
+   "name": "Rotary filler",
+   "assetGroup": "Packaging lines",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA"
+   ],
+   "description": "Rotary filler with drives and CIP connections.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FIL-01",
+     "role": "Filler",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Main drive motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Main gearbox",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Guarding and interlocks",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PLC-01",
+     "role": "Control",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0071",
+   "name": "Capper",
+   "assetGroup": "Packaging lines",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE"
+   ],
+   "description": "Rotary capper.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CAP-01",
+     "role": "Capper",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drive motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Guarding",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0072",
+   "name": "Labeller",
+   "assetGroup": "Packaging lines",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE"
+   ],
+   "description": "Rotary labeller.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-LAB-01",
+     "role": "Labeller",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drive motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Guarding",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0073",
+   "name": "Shrink wrapper",
+   "assetGroup": "Packaging lines",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PLS"
+   ],
+   "description": "Shrink wrapper and tunnel.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-WRP-01",
+     "role": "Wrapper",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drives",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Guarding",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0074",
+   "name": "Palletizer",
+   "assetGroup": "Packaging lines",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-LOG",
+    "SEC-PLS",
+    "SEC-CHE"
+   ],
+   "description": "Layer palletizer cell.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-PAL-01",
+     "role": "Palletizer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drives",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Safety fencing",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PLC-01",
+     "role": "Control",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0075",
+   "name": "CIP station",
+   "assetGroup": "Hygiene",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA"
+   ],
+   "description": "Central clean-in-place station.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CIP-01",
+     "role": "CIP",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Supply pump",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-HEX-01",
+     "role": "Heater",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-06",
+     "role": "Chemical dosing",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Instruments",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0076",
+   "name": "HTST pasteurizer",
+   "assetGroup": "Thermal processing",
+   "sectors": [
+    "SEC-FNB"
+   ],
+   "description": "Plate pasteurizer with holding tube and diversion.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-PST-01",
+     "role": "Pasteurizer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-HEX-01",
+     "role": "Plate pack",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Booster pump",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Temperature recording",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0077",
+   "name": "Homogenizer",
+   "assetGroup": "Process machinery",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA"
+   ],
+   "description": "High-pressure homogenizer.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-HOM-01",
+     "role": "Homogenizer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Main motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BLT-01",
+     "role": "Belt drive",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0078",
+   "name": "Tunnel or rack oven",
+   "assetGroup": "Thermal processing",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-MFG"
+   ],
+   "description": "Gas-fired conveyor oven.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-OVN-01",
+     "role": "Oven",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BRN-01",
+     "role": "Burners",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-FAN-01",
+     "role": "Circulation fans",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Motors",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0079",
+   "name": "Spiral freezer",
+   "assetGroup": "Refrigeration",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-LOG"
+   ],
+   "description": "Spiral freezer with evaporators.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FRZ-01",
+     "role": "Freezer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-FAN-01",
+     "role": "Evaporator fans",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Belt drive motor",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0080",
+   "name": "Retort",
+   "assetGroup": "Thermal processing",
+   "sectors": [
+    "SEC-FNB"
+   ],
+   "description": "Water spray retort.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-RET-01",
+     "role": "Retort",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PSV-01",
+     "role": "Safety valve",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "Circulation pump",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Temperature probes",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0081",
+   "name": "Metal detector and checkweigher",
+   "assetGroup": "Inspection",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA"
+   ],
+   "description": "Inspection unit with rejects.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-MDT-01",
+     "role": "Detector and checkweigher",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PNC-01",
+     "role": "Reject pneumatics",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0082",
+   "name": "Stretch blow moulder",
+   "assetGroup": "Plastics",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PLS"
+   ],
+   "description": "PET blow moulder with high-pressure air.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-BLM-01",
+     "role": "Blow moulder",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CMP-02",
+     "role": "HP compressor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Guarding",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0090",
+   "name": "Injection moulding machine",
+   "assetGroup": "Plastics",
+   "sectors": [
+    "SEC-PLS",
+    "SEC-AUT",
+    "SEC-MFG"
+   ],
+   "description": "Hydraulic injection moulding machine.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-INJ-01",
+     "role": "Moulding unit",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-HPU-01",
+     "role": "Hydraulic power unit",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Guarding",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PLC-01",
+     "role": "Control",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0091",
+   "name": "Extrusion line",
+   "assetGroup": "Plastics",
+   "sectors": [
+    "SEC-PLS",
+    "SEC-FNB"
+   ],
+   "description": "Extruder with downstream haul-off.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-EXT-01",
+     "role": "Extruder",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Main motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Gearbox",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-VFD-01",
+     "role": "Drive",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0092",
+   "name": "CNC machining centre",
+   "assetGroup": "Machine tools",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-AUT",
+    "SEC-MET"
+   ],
+   "description": "Vertical machining centre.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CNC-01",
+     "role": "Machine tool",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Guarding",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PNC-01",
+     "role": "Pneumatics",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0093",
+   "name": "Hydraulic press",
+   "assetGroup": "Forming",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-AUT",
+    "SEC-MET"
+   ],
+   "description": "Hydraulic press with light curtains.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-PRS-01",
+     "role": "Press",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-HPU-01",
+     "role": "Hydraulics",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Safety system",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0094",
+   "name": "Robot cell",
+   "assetGroup": "Robotics",
+   "sectors": [
+    "SEC-AUT",
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-LOG"
+   ],
+   "description": "Robot cell with fencing.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-ROB-01",
+     "role": "Robot",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Safety system",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PNC-01",
+     "role": "Gripper pneumatics",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PLC-01",
+     "role": "Cell control",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0100",
+   "name": "LV main switchboard and MCC",
+   "assetGroup": "Electrical",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Main LV distribution and motor control centre.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-MCC-01",
+     "role": "Switchboard and MCC",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PFC-01",
+     "role": "PFC bank",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-ELP-01",
+     "role": "Earthing",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0101",
+   "name": "MV substation",
+   "assetGroup": "Electrical",
+   "sectors": [
+    "SEC-PWR",
+    "SEC-MIN",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-MFG",
+    "SEC-WTR",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL"
+   ],
+   "description": "MV switchgear and distribution transformers.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-SWG-01",
+     "role": "MV switchgear",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-TRF-01",
+     "role": "Transformers",
+     "quantity": "2"
+    },
+    {
+     "assemblyCode": "AEL-ELP-01",
+     "role": "Earthing",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0102",
+   "name": "Standby generator",
+   "assetGroup": "Electrical",
+   "sectors": [
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-MFG",
+    "SEC-WTR",
+    "SEC-FNB",
+    "SEC-MIN",
+    "SEC-AGR"
+   ],
+   "description": "Diesel standby generator with ATS.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-GEN-01",
+     "role": "Generator set",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0103",
+   "name": "UPS system",
+   "assetGroup": "Electrical",
+   "sectors": [
+    "SEC-TEL",
+    "SEC-HLT",
+    "SEC-BLD",
+    "SEC-MFG",
+    "SEC-PWR",
+    "SEC-CHE"
+   ],
+   "description": "Critical power UPS.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-UPS-01",
+     "role": "UPS and batteries",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0104",
+   "name": "Variable speed drive panel",
+   "assetGroup": "Electrical",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "VFD panel feeding a process motor.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-VFD-01",
+     "role": "Drive",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MCC-01",
+     "role": "Panel",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0105",
+   "name": "Solar PV plant",
+   "assetGroup": "Renewable energy",
+   "sectors": [
+    "SEC-ENR",
+    "SEC-AGR",
+    "SEC-BLD",
+    "SEC-TEL",
+    "SEC-WTR"
+   ],
+   "description": "Grid-tied rooftop or ground PV plant.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-SPV-01",
+     "role": "PV array and inverters",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-ELP-01",
+     "role": "Earthing and surge protection",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0110",
+   "name": "PLC control system",
+   "assetGroup": "Automation",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Machine or process PLC with remote I/O and HMI.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-PLC-01",
+     "role": "PLC",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-NET-01",
+     "role": "Network",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SCD-01",
+     "role": "HMI",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0111",
+   "name": "Process instrument loop",
+   "assetGroup": "Instrumentation",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Transmitter, cabling and control system input.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Transmitter",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0112",
+   "name": "Online process analyser",
+   "assetGroup": "Instrumentation",
+   "sectors": [
+    "SEC-WTR",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-PHA",
+    "SEC-FNB"
+   ],
+   "description": "Analyser with sample system.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-ANL-01",
+     "role": "Analyser",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0113",
+   "name": "Tank weighing system",
+   "assetGroup": "Instrumentation",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-CHE",
+    "SEC-PHA",
+    "SEC-LOG",
+    "SEC-MIN",
+    "SEC-AGR"
+   ],
+   "description": "Load-cell weighing of a tank or hopper.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-WGH-01",
+     "role": "Weighing system",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0120",
+   "name": "Hydraulic power unit",
+   "assetGroup": "Fluid power",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Stand-alone hydraulic power unit.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-HPU-01",
+     "role": "Power unit",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Pump motor",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0121",
+   "name": "Machine pneumatic system",
+   "assetGroup": "Fluid power",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Machine air preparation and actuators.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-PNC-01",
+     "role": "Pneumatics",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0130",
+   "name": "Overhead travelling crane",
+   "assetGroup": "Lifting",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-MET",
+    "SEC-PWR",
+    "SEC-LOG",
+    "SEC-AUT",
+    "SEC-MIN",
+    "SEC-PPR"
+   ],
+   "description": "Electric overhead travelling crane.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CRN-01",
+     "role": "Crane",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Travel and hoist motors",
+     "quantity": "3"
+    },
+    {
+     "assemblyCode": "AEL-BRK-01",
+     "role": "Brakes",
+     "quantity": "3"
+    },
+    {
+     "assemblyCode": "AEL-VFD-01",
+     "role": "Drives",
+     "quantity": "3"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0131",
+   "name": "Monorail chain hoist",
+   "assetGroup": "Lifting",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Electric chain hoist on a monorail.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-HST-01",
+     "role": "Hoist",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0132",
+   "name": "Forklift truck",
+   "assetGroup": "Mobile equipment",
+   "sectors": [
+    "SEC-LOG",
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-AGR",
+    "SEC-AUT"
+   ],
+   "description": "Counterbalanced forklift.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FLT-01",
+     "role": "Forklift",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0133",
+   "name": "Passenger lift",
+   "assetGroup": "Building services",
+   "sectors": [
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-LOG"
+   ],
+   "description": "Traction lift.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-LFT-01",
+     "role": "Lift",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0134",
+   "name": "Loading bay door and leveller",
+   "assetGroup": "Building services",
+   "sectors": [
+    "SEC-LOG",
+    "SEC-FNB",
+    "SEC-MFG",
+    "SEC-BLD"
+   ],
+   "description": "Dock door with hydraulic leveller.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-DOR-01",
+     "role": "Door and leveller",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0140",
+   "name": "Machine safety system",
+   "assetGroup": "Safety systems",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Guard interlocks, light curtains and emergency stops on a machine.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Safety system",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0141",
+   "name": "Fire pump house",
+   "assetGroup": "Fire protection",
+   "sectors": [
+    "SEC-BLD",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-LOG",
+    "SEC-HLT",
+    "SEC-MFG"
+   ],
+   "description": "Electric and diesel fire pumps.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FPS-01",
+     "role": "Fire pumps",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PIP-01",
+     "role": "Ring main",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0142",
+   "name": "Fire alarm system",
+   "assetGroup": "Fire protection",
+   "sectors": [
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-LOG",
+    "SEC-MFG",
+    "SEC-CHE"
+   ],
+   "description": "Addressable fire alarm system.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FAS-01",
+     "role": "Fire alarm",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0143",
+   "name": "Dust extraction system",
+   "assetGroup": "Environmental",
+   "sectors": [
+    "SEC-CEM",
+    "SEC-FNB",
+    "SEC-MFG",
+    "SEC-PHA",
+    "SEC-WST",
+    "SEC-AGR"
+   ],
+   "description": "Bag filter with fan.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-DCL-01",
+     "role": "Dust collector",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-FAN-01",
+     "role": "Extraction fan",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Fan motor",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0144",
+   "name": "Reverse osmosis plant",
+   "assetGroup": "Water treatment",
+   "sectors": [
+    "SEC-WTR",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-PWR",
+    "SEC-HLT"
+   ],
+   "description": "RO plant with pretreatment.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-RO-01",
+     "role": "RO train",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PMP-01",
+     "role": "High-pressure and feed pumps",
+     "quantity": "2"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Instruments",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0150",
+   "name": "Building structure and access",
+   "assetGroup": "Structures",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Structural steel, platforms and roof.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-STR-01",
+     "role": "Steelwork and access",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-ROF-01",
+     "role": "Roof and envelope",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0160",
+   "name": "Delivery truck",
+   "assetGroup": "Fleet",
+   "sectors": [
+    "SEC-TRN",
+    "SEC-LOG",
+    "SEC-AGR",
+    "SEC-WST"
+   ],
+   "description": "Rigid delivery truck.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-VEH-01",
+     "role": "Vehicle",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0161",
+   "name": "Excavator",
+   "assetGroup": "Mobile equipment",
+   "sectors": [
+    "SEC-CON",
+    "SEC-MIN",
+    "SEC-WST"
+   ],
+   "description": "Hydraulic excavator.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-EXC-01",
+     "role": "Excavator",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0170",
+   "name": "Hospital steam steriliser",
+   "assetGroup": "Medical equipment",
+   "sectors": [
+    "SEC-HLT",
+    "SEC-PHA"
+   ],
+   "description": "Steam steriliser for instruments.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-STC-01",
+     "role": "Steriliser",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PSV-01",
+     "role": "Safety valve",
      "quantity": "1"
     }
    ]

@@ -1,8 +1,11 @@
 import type {Asm,Planned} from '../dsl';
 import {MOTOR_LV_TEFC} from './electric-motor';
+import {PUMP_CENTRIFUGAL} from './pump-centrifugal';
+import {GEARBOX,COUPLING,BELT_DRIVE} from './power-transmission';
 import {SECTORS,ASSETS,PLANNED_ASSEMBLIES} from './catalogue';
 
 export const LIBRARY_VERSION='2026.12.16-batch1';
-export const ASSEMBLIES:Asm[]=[MOTOR_LV_TEFC];
-export const PLANNED:Planned[]=PLANNED_ASSEMBLIES;
+export const ASSEMBLIES:Asm[]=[MOTOR_LV_TEFC,PUMP_CENTRIFUGAL,GEARBOX,COUPLING,BELT_DRIVE];
+const authored=new Set(ASSEMBLIES.map(a=>a.code));
+export const PLANNED:Planned[]=PLANNED_ASSEMBLIES.filter(p=>!authored.has(p.code));
 export {SECTORS,ASSETS};

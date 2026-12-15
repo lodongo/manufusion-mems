@@ -1,0 +1,84 @@
+{
+ "code": "AEL-BLM-01",
+ "name": "Stretch blow moulder",
+ "family": "Plastics machinery",
+ "status": "PLANNED",
+ "description": "Preform oven, blowing wheel, moulds and high-pressure air system.",
+ "function": "Blow PET bottles to specification.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PLS"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-BLM-01-C01",
+   "name": "Preform oven lamps",
+   "function": ""
+  },
+  {
+   "code": "AEL-BLM-01-C02",
+   "name": "Blowing stations",
+   "function": ""
+  },
+  {
+   "code": "AEL-BLM-01-C03",
+   "name": "Moulds",
+   "function": ""
+  },
+  {
+   "code": "AEL-BLM-01-C04",
+   "name": "High-pressure air valves",
+   "function": ""
+  },
+  {
+   "code": "AEL-BLM-01-C05",
+   "name": "Transfer wheels",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

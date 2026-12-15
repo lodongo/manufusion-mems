@@ -1,0 +1,88 @@
+{
+ "code": "AEL-FAS-01",
+ "name": "Fire detection and alarm system",
+ "family": "Fire protection",
+ "status": "PLANNED",
+ "description": "Control panel, detectors, call points, sounders and interfaces.",
+ "function": "Detect fire and warn occupants and responders.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-LOG",
+  "SEC-MFG",
+  "SEC-CHE"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-FAS-01-C01",
+   "name": "Control panel",
+   "function": ""
+  },
+  {
+   "code": "AEL-FAS-01-C02",
+   "name": "Detectors",
+   "function": ""
+  },
+  {
+   "code": "AEL-FAS-01-C03",
+   "name": "Manual call points",
+   "function": ""
+  },
+  {
+   "code": "AEL-FAS-01-C04",
+   "name": "Sounders and beacons",
+   "function": ""
+  },
+  {
+   "code": "AEL-FAS-01-C05",
+   "name": "Interfaces and batteries",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

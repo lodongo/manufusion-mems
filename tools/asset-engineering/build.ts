@@ -23,13 +23,14 @@ const ISOLATE_ROLES=['ELEC','MCC','VFD','HV','HYD','PNE','STEAM','FUEL_GAS','FUE
 
 const FALLBACK:Record<string,string[]>={MCC:['ELEC'],VFD:['ELEC'],CAPACITOR:['VFD','ELEC'],HV:['ELEC'],TRANSFORMER:['HV','ELEC'],UPS:['BATTERY','ELEC'],GENERATOR:['ELEC'],
  IMPELLER:['ROTATION'],FAN:['ROTATION'],GEAR:['ROTATION'],BELT:['ROTATION'],CHAIN:['ROTATION'],CONVEYOR:['ROTATION'],COMPRESSOR:['ROTATION'],TAKEUP:['TENSION','GRAVITY'],TENSION:['SPRING'],
- HOT_WATER:['HOT'],CONDENSATE:['STEAM'],BOILER:['STEAM','PRESSURE'],PROCESS:['PRESSURE'],WATER:['PRESSURE'],AIR_RECEIVER:['PNE'],ACCUM:['HYD'],FUEL_OIL:['FUEL_GAS']};
+ HOT_WATER:['HOT'],CONDENSATE:['STEAM'],BOILER:['STEAM','PRESSURE'],PROCESS:['PRESSURE'],WATER:['PRESSURE'],AIR_RECEIVER:['PNE'],ACCUM:['HYD'],FUEL_OIL:['FUEL_GAS'],SPRING:['TENSION','TAKEUP'],HOT:['HOT_WATER','STEAM'],GRAVITY:['TAKEUP']};
+const roleErrors:string[]=[];
 function energyCodes(a:Asm,role:string|undefined,where:string){
  if(!role)return [];
  const chain=[role,...(FALLBACK[role]||[])];
  const found=chain.map(r=>a.energy[r as keyof Asm['energy']]).find(c=>c?.length);
  const c=found;
- if(!c?.length)throw Error(a.code+' '+where+': profile needs energy role '+role+' which the assembly does not declare');
+ if(!c?.length){roleErrors.push(a.code+' '+where+': profile needs energy role '+role);return [];}
  return c;
 }
 function profilesOf(t:Task,where:string){
@@ -143,4 +144,5 @@ const total=(k:string)=>summaries.reduce((n,s)=>n+(Number(s[k])||0),0);
 console.log(JSON.stringify({sectors:index.sectors.length,assets:index.assets.length,assemblies:summaries.length,authored:summaries.filter(s=>s.status==='AUTHORED').length,
  failureModes:total('failureModes'),activities:total('activities'),tasks:total('tasks'),steps:total('steps'),risks:total('risks'),mitigations:total('mitigations'),intolerableResidual:total('intolerableResidual'),warnings:total('warnings')},null,0));
 if(readdirSync(join(outDir,'assemblies')).length!==summaries.length)failed=true;
+if(roleErrors.length){failed=true;console.error([...new Set(roleErrors)].join('\n'));}
 if(failed){console.error('Build failed.');process.exit(1);}
