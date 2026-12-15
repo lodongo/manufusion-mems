@@ -91,7 +91,7 @@ function buildAssembly(a:Asm){
  const fmKey=(k:string)=>a.code+'-'+k;
  const failureModes=a.fm.map(([key,component,failureMode,master,mechanism,causes,localEffect,endEffect,detectionMethods,severity,occurrence,detection])=>{
   const failureMasterCode=fmByLabel.get(master.toLowerCase());
-  if(!failureMasterCode)throw Error(a.code+' '+key+': failure master label not found: '+master);
+  if(!failureMasterCode)roleErrors.push(a.code+' '+key+': failure master label not found: '+master);
   return {code:fmKey(key),component,failureMode,failureMasterCode,mechanism,causes,localEffect,endEffect,detectionMethods,severity,occurrence,detection};
  });
  const keys=new Set(a.fm.map(f=>f[0]));
