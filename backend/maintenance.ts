@@ -1543,6 +1543,10 @@ export const maintenanceRoutes = {
     'POST /api/org/mnt/assessment/options': [
         orgRoute('org.mnt.assessment.options',null,async(ctx)=>{
             requireMnt(ctx);
+            // This returns organisation-wide supplier, safety, skill and risk-matrix master data, so a signed-in employee with no
+            // maintenance permission at all must not reach it. Any MNT permission is enough (planners, assessors and PM planners
+            // all hold one); record-level visibility is still enforced below when a work request or order is named.
+            if(!Object.values(P).some(perm=>canAnywhere(ctx,perm)))throw new HttpError(403,'You do not have permission to do this.');
             const vendors=await listDocs(`organizations/${ctx.orgId}/vendors`);
             const serviceVendors=vendors.filter(d=>str(d.data.status)==='approved'&&objs(d.data.scopes).some(x=>str(x.kind)==='service'));
             const [riskDoc,serviceHierarchy,energy,permits,machineStates,hazards,impacts,controls]=await Promise.all([

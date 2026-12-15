@@ -17,6 +17,8 @@ import { AssemblyPicker, ChoicePicker, GroupPicker, Info, useFullScreen, LEVEL_L
 import { appConfirm } from '../components/dialogs';
 import MntGateHint from './MntGateHint';
 import {OrderAssessmentHeader} from './MntWorkOrder';
+import {ActionMenu,ClassificationLine,FactRows,PlaceSummary,StatusBadge,type MenuAction} from './MntReference';
+import {assemblyText,assetText,costCenterText,equipmentText,placeOf} from '../shared/maintenanceReference';
 
 // Maintenance (MNT): work requests, numbered WR + 8 digits by the server. Raising one only needs the place (the
 // equipment at least, the assembly when known); everything else is optional and is completed at review or assessment,
@@ -207,12 +209,12 @@ function useColumns(): Array<Column<Row>> {
                     </span>
                 ),
             },
-            { key: 'status', label: 'Status', value: (r) => r.statusLabel, render: (r) => <Badge tone={WR_TONE[r.status] ?? 'muted'}>{r.statusLabel}</Badge> },
+            { key: 'status', label: 'Status', value: (r) => r.statusLabel, render: (r) => <StatusBadge tone={WR_TONE[r.status] ?? 'muted'}>{r.statusLabel}</StatusBadge> },
             { key: 'wo', label: 'Work order', value: (r) => r.woCode, className: 'font-mono whitespace-nowrap' },
-            { key: 'asset', label: 'Asset', value: (r) => `${r.assetTag} ${r.assetName}` },
-            { key: 'assembly', label: 'Assembly', value: (r) => `${r.assemblyCode} ${r.assemblyName}` },
-            { key: 'unit', label: 'Equipment unit', value: (r) => `${r.unitCode} ${r.unitName}` },
-            { key: 'cc', label: 'Cost center', value: (r) => `${r.costCenterCode} ${r.costCenterName}`, hidden: true },
+            { key: 'asset', label: 'Asset', value: (r) => assetText(r) },
+            { key: 'assembly', label: 'Assembly', value: (r) => assemblyText(r) },
+            { key: 'unit', label: 'Equipment', value: (r) => equipmentText(r) },
+            { key: 'cc', label: 'Cost center', value: (r) => costCenterText(r), hidden: true },
             { key: 'source', label: 'Source', value: (r) => `${r.sourceGroup} · ${r.sourceLabel}`, hidden: true },
             { key: 'priority', label: 'Priority', value: (r) => r.priorityLabel || 'Not set' },
             { key: 'mtype', label: 'Maintenance category', value: (r) => r.maintenanceCategoryLabel || r.maintenanceTypeLabel || 'Unclassified' },
@@ -811,7 +813,6 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
     const [reviewSubcategory,setReviewSubcategory]=useState('');
     const [classifying,setClassifying]=useState(false);
     const [confirmedOrders,setConfirmedOrders]=useState<string[]>([]);
-    const [showFullBrief,setShowFullBrief]=useState(false);
     const [section,setSection]=useState<'request'|'assessment'|'tasks'|'summary'>(area === 'assessments' ? 'assessment' : 'request');
     const [tasksDirty,setTasksDirty]=useState(false);
     const goSection=async (next:'request'|'assessment'|'tasks'|'summary')=>{
@@ -874,65 +875,71 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
         ? buttons.filter((b) => ['assess', 'reviewAssessment', 'convert'].includes(b.key))
         : buttons.filter((b) => !['assess', 'reviewAssessment'].includes(b.key) && !(b.key === 'convert' && !!r.assessmentCode));
 
+    // The pinned bar keeps ONE primary action; every other permitted action sits in the More menu, so the bar stays short.
+    // The same server `can` flags decide what exists; nothing here grants or removes an action.
+    const primaryAction = visibleButtons.find((b) => !b.variant || b.variant === 'primary');
+    const menuActions: MenuAction[] = visibleButtons.filter((b) => b !== primaryAction).map((b) => ({
+        key: b.key, label: b.label, icon: b.icon, danger: b.variant === 'danger', disabled: busy && b.key !== 'edit', onClick: b.onClick,
+        testOverride: !!r.testModeOverride && ['start','close','reviewCancel','toAssessment','reviewAssessment','convert','confirmClosure','rejectClosure','return','decline','assess'].includes(b.key),
+    }));
+    const tabs = ([
+        ['request','Work Request',<ClipboardList key='r' className='h-4 w-4'/>],
+        ['assessment','Work Assessment',<ClipboardList key='a' className='h-4 w-4'/>],
+        ['tasks','Assessment Tasks'+(r.assessmentTasks?.length?' ('+r.assessmentTasks.length+')':''),<Wrench key='t' className='h-4 w-4'/>],
+        ['summary','Summary',<CheckCircle2 key='s' className='h-4 w-4'/>],
+    ] as const).filter(([key]) => area === 'assessments' ? key !== 'request' : key === 'request');
+    const place = placeOf(r);
+
     const typedNeeded = mode === 'decline' || mode === 'convert' || mode === 'cancel';
     const noteNeeded = mode === 'return' || mode === 'decline' || mode === 'cancel' || mode === 'review_assessment' || mode === 'return_assessment' || mode === 'reject_closure';
     const minNote = mode === 'review_assessment' || mode === 'return_assessment' || mode === 'reject_closure' ? 10 : 5;
 
     return (
         <div className={screen.className+' min-h-0 overflow-hidden'} onFocusCapture={screen.keepInView}>
-            {/* Action bar on top */}
-            <div className='shrink-0 space-y-2 border-b border-line bg-page pb-2'>
+            {/* Action bar on top: back, record, status, the one primary action and the More menu. Always visible. */}
+            <div className='shrink-0 border-b border-line bg-page pb-2' data-wr-action-bar>
                 <div className='flex items-center gap-2'>
-                    <Button variant='secondary' aria-label='Back' onClick={async () => { if(tasksDirty&&!(await appConfirm('You have unsaved task changes. Leave without saving?')))return; navigate(area === 'assessments' ? 'organization_admin/work_orders/legacy_assessments' : 'organization_admin/work_requests'); }}>
+                    <Button variant='secondary' aria-label='Back' className='h-11 w-11 shrink-0 justify-center px-0' onClick={async () => { if(tasksDirty&&!(await appConfirm('You have unsaved task changes. Leave without saving?')))return; navigate(area === 'assessments' ? 'organization_admin/work_orders/legacy_assessments' : 'organization_admin/work_requests'); }}>
                         <ArrowLeft className='h-4 w-4' />
                     </Button>
-                    <div className='min-w-0 flex-1'>
-                        <p className='font-mono text-sm font-bold tracking-wider text-emerald-300'>{area === 'assessments' ? r.assessmentCode || r.code : r.code}</p>
-                        <p className='truncate text-xs text-slate-400'>{r.statusLabel}</p>
-                    </div>
-                    {area === 'assessments' && <Button variant='secondary' onClick={() => navigate(`organization_admin/work_requests/${r.code}`)}>Original request</Button>}
+                    <p className='shrink-0 whitespace-nowrap font-mono text-xs font-bold tracking-wider text-brandsoft sm:text-sm'>{area === 'assessments' ? r.assessmentCode || r.code : r.code}</p><span className='min-w-0 flex-1'/>
+                    {area === 'assessments' && <Button variant='secondary' className='h-11 shrink-0' onClick={() => navigate(`organization_admin/work_requests/${r.code}`)}>Original request</Button>}
                     {r.woCode && r.progress?.workOrder?.canOpen && (
-                        <Button variant='secondary' onClick={() => navigate(`organization_admin/work_orders/${r.woCode}`)}>
+                        <Button variant='secondary' className='h-11 shrink-0' onClick={() => navigate(`organization_admin/work_orders/${r.woCode}`)}>
                             {r.woCode}
                         </Button>
                     )}
+                    {!mode && section==='request' && primaryAction && <Button data-primary-action testOverride={r.testModeOverride && ['start','close','reviewCancel','toAssessment','reviewAssessment','convert','confirmClosure','rejectClosure','return','decline','assess'].includes(primaryAction.key)} variant='primary' busy={busy&&primaryAction.key!=='edit'} title={primaryAction.label} className='min-w-0 shrink justify-center gap-1.5 px-3 sm:px-4' onClick={primaryAction.onClick}><span aria-hidden className='shrink-0'>{primaryAction.icon}</span><span className='max-w-[9.5rem] text-center text-xs font-semibold leading-tight sm:max-w-none sm:text-sm'>{primaryAction.label}</span></Button>}
+                    {!mode && section==='request' && <ActionMenu actions={menuActions}/>}
                 </div>
-
             </div>
 
-            <section data-wr-pinned-brief className='shrink-0 rounded-xl border border-brand/40 border-l-4 border-l-brand bg-panel p-3 shadow-sm'>
-                <h2 className='break-words text-lg font-bold leading-snug text-ink'>{r.title}</h2>
-                <p className='mt-1 line-clamp-3 whitespace-pre-wrap break-words text-sm leading-snug text-ink'>{r.description||'No description recorded.'}</p>
-                {(r.description.length>100||r.description.includes('\n'))&&<button type='button' className='mt-1 text-xs font-semibold text-brand' onClick={()=>setShowFullBrief(true)}>Full description</button>}
-                <div className='mt-2 flex flex-wrap items-center gap-1.5'>
-                    <Badge tone={WR_TONE[r.status]??'muted'}>{r.statusLabel}</Badge>
+            <section data-wr-pinned-brief className='shrink-0 space-y-1.5 rounded-xl border border-brand/40 border-l-4 border-l-brand bg-panel p-3 shadow-sm'>
+                <h2 className='line-clamp-2 break-words text-base font-bold leading-snug text-ink sm:text-lg'>{r.title}</h2>
+                <div className='flex flex-wrap items-center gap-1.5'>
+                    <StatusBadge tone={WR_TONE[r.status]??'muted'}>{r.statusLabel}</StatusBadge>
                     <span className='rounded-full border border-line px-2 py-0.5 text-xs font-semibold text-ink'>Priority: {r.priorityLabel||'Not set'}</span>
-                    {r.criticalityCode?<span className='rounded-full px-2 py-0.5 text-xs font-semibold text-white' style={{background:critColor(r.criticalityCode,r.criticalityColor)}}>{r.criticalityLabel}</span>:<Badge>Criticality: set at assessment</Badge>}
+                    {r.criticalityCode?<span className='rounded-full px-2 py-0.5 text-xs font-semibold text-white' style={{background:critColor(r.criticalityCode,r.criticalityColor)}}>Criticality: {r.criticalityLabel}</span>:<Badge>Criticality: set at assessment</Badge>}
                     {r.criticalityOriginalLabel&&<Badge>Raised as {r.criticalityOriginalLabel}</Badge>}
                 </div>
+                <ClassificationLine value={r}/>
+                <PlaceSummary place={place} variant='line'/>
             </section>
-            {showFullBrief&&<div role='dialog' aria-modal='true' aria-label='Full request description' className='fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4' onClick={()=>setShowFullBrief(false)}><div className='max-h-[80dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-panel p-4' onClick={e=>e.stopPropagation()}><h2 className='text-lg font-bold text-ink'>{r.title}</h2><p className='my-3 whitespace-pre-wrap break-words text-ink'>{r.description}</p><Button className='w-full' onClick={()=>setShowFullBrief(false)}>Close</Button></div></div>}
             {r.testModeOverride&&(!code.startsWith('ASSM_')||area==='assessments')&&<div className="shrink-0"><MntTestDeletion kind={code.startsWith('ASSM_')?'assessment':'request'} code={code} onDeleted={()=>navigate(area==='assessments'?'organization_admin/work_orders/legacy_assessments':'organization_admin/work_requests')}/></div>}
             <div className='flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden'>
-              <nav aria-label='Work request menu' className='flex shrink-0 gap-1 overflow-x-auto border-b border-slate-800 py-2'>
-                {([
-                   ['request','Work Request',<ClipboardList key='r' className='h-4 w-4'/>],
-                   ['assessment','Work Assessment',<ClipboardList key='a' className='h-4 w-4'/>],
-                   ['tasks','Assessment Tasks'+(r.assessmentTasks?.length?' ('+r.assessmentTasks.length+')':''),<Wrench key='t' className='h-4 w-4'/>],
-                   ['summary','Summary',<CheckCircle2 key='s' className='h-4 w-4'/>],
-                ] as const).filter(([key]) => area === 'assessments' ? key !== 'request' : key === 'request').map(([key,title,icon])=><button type='button' key={key} aria-current={section===key?'page':undefined}
+              {tabs.length>1&&<nav aria-label='Work request menu' className='flex shrink-0 gap-1 overflow-x-auto border-b border-line py-2'>
+                {tabs.map(([key,title,icon])=><button type='button' key={key} aria-current={section===key?'page':undefined}
                   onClick={()=>goSection(key)}
-                  className={'flex min-h-[44px] flex-1 shrink-0 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold '+(section===key?'bg-emerald-900/50 text-emerald-200 ring-1 ring-emerald-700':'text-slate-400')}>
+                  className={'flex min-h-[44px] flex-1 shrink-0 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand '+(section===key?'bg-brand/10 text-brand ring-1 ring-brand/40':'text-muted')}>
                   {icon}<span>{title}</span></button>)}
-              </nav>
+              </nav>}
               <div className='min-h-0 min-w-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain px-1 py-3 sm:px-4'>
                 {confirmedOrders.length>0&&<Card className='space-y-2'><div className='flex items-center gap-2 text-ink'><CheckCircle2 className='h-5 w-5 text-emerald-500'/><p className='font-semibold'>{confirmedOrders.length} Work Order(s) confirmed</p></div><p className='text-sm text-soft'>All proposed actions have been converted. Each order requires its own task assessment.</p>{confirmedOrders.map(c=><p key={c} className='font-mono text-sm font-semibold text-ink'>{c}</p>)}</Card>}
-                {r.origin?.kind==='pm_check'&&<div className='rounded-xl border border-amber-500/50 bg-amber-500/5 p-3 text-sm'>
+                {r.origin?.kind==='pm_check'&&<div className='mems-warning rounded-xl p-3 text-sm'>
                    <p className='font-semibold'>Issue observed on a PM check</p>
                    <p className='text-soft'>Raised from {r.origin.woCode}{r.origin.taskTitle?' · '+r.origin.taskTitle:''}. Confirming this request creates a sub-order of {r.parentWoCode||r.origin.woCode}.</p>
                    <Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+r.origin!.woCode)}>Open {r.origin.woCode}</Button>
                 </div>}
-                {r.maintenanceCategoryCode&&<p className='rounded-xl border border-line p-3 text-sm font-medium'>{r.maintenanceCategoryLabel} · {r.maintenanceSubcategoryLabel||'Subcategory to be assigned during review'}</p>}
                 <MaintenanceResponsibility record={r}/>
                 <MntApprovalProgress preview={r.approvalPreview} evidence={r.requestApproval?.flow}/>
                 {r.requestApproval&&<Card className='space-y-2'><p className='font-semibold'>Work Request approval · {r.requestApproval.status}</p><p className='text-sm text-soft'>Submitted by {r.requestApproval.submittedByName||'reviewer'} · {r.requestApproval.maintenanceTypeLabel} · Dates set during assessment</p>{r.requestApproval.decisionNote&&<p className='text-sm text-soft'>{r.requestApproval.decidedByName}: {r.requestApproval.decisionNote}</p>}{can.approveRequest&&<><TextArea label='Decision notes (minimum 10 characters)' rows={3} value={note} onChange={e=>setNote(e.target.value)}/><div className='flex flex-wrap gap-2'><Button busy={busy} disabled={note.trim().length<10} onClick={()=>void run('approve_request')}>Approve and create Work Order</Button><Button variant='secondary' disabled={busy||note.trim().length<10} onClick={()=>void run('return_request_approval')}>Return for correction</Button></div></>}</Card>}
@@ -945,18 +952,18 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                    <Info label='Finding description' value={r.description||'Not provided'}/>
                    <Info label='Source of finding' value={r.sourceLabel||'Not provided'}/>
                    <Info label='Impacts' value={r.impacts.length?r.impacts.map(i=>i.label).join('; '):'REQUIRED: add at least one impact'}/>
-                   <Info label='Assembly' value={r.assemblyCode||'Equipment level (no assembly selected)'}/>
-                   {r.assessment.headerIssue&&<p className='rounded-xl border border-amber-700/50 p-3 text-sm text-amber-200'>{r.assessment.headerIssue}</p>}
+                   <Info label='Assembly' value={assemblyText(place)}/>
+                   {r.assessment.headerIssue&&<p className='mems-warning rounded-xl p-3 text-sm'>{r.assessment.headerIssue}</p>}
                    {can.assess&&<Button testOverride={r.testModeOverride} onClick={()=>setMode('assess')}>{assessed?'Update technical assessment':'Start technical assessment'}</Button>}
                    <Button variant='secondary' onClick={()=>void goSection('tasks')}>Open assessment tasks, spares, services and safety</Button>
                  </Card>}
                  {section==='summary' && !r.assessmentReviewCurrent && !can.reviewAssessment && (r.assessmentReviewBlockers?.length||0)>0 && (
-                  <Card className='space-y-2'>
-                    <p className='font-semibold text-amber-200'>Why assessment approval is unavailable</p>
-                    <ul className='list-disc space-y-1 pl-5 text-sm text-slate-200'>
+                  <div className='mems-warning space-y-2 rounded-xl p-3'>
+                    <p className='font-semibold'>Why assessment approval is unavailable</p>
+                    <ul className='list-disc space-y-1 pl-5 text-sm'>
                       {r.assessmentReviewBlockers?.map((reason,i)=><li key={i}>{reason}</li>)}
                     </ul>
-                  </Card>
+                  </div>
                 )}
 
                 {mode === 'to_assess' && <Card className='space-y-3'>
@@ -990,7 +997,7 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                             <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
                                 <Field id='wr-start' type='date' label='Start date *' min={conversionMin} value={startDate} onChange={(e) => setStartDate(e.target.value)} />
                                 <Field id='wr-end' type='date' label='End date *' min={startDate || conversionMin} value={endDate} onChange={(e) => setEndDate(e.target.value)} />
-                                {startDate && endDate && !datesOk && <p className='col-span-2 text-xs text-amber-300'>The earliest permitted start is {conversionMin}. End date cannot be before start date.</p>}
+                                {startDate && endDate && !datesOk && <p className='mems-warning col-span-2 rounded-lg px-2 py-1 text-xs'>The earliest permitted start is {conversionMin}. End date cannot be before start date.</p>}
                             </div>
                         )}
                         {(noteNeeded || mode === 'convert' || mode === 'confirm_closure') && (
@@ -1024,68 +1031,70 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                 )}
 
                 {section==='request' && !mode && <>
-                  <div className='space-y-1'>
-                    <p className='text-xs font-semibold uppercase tracking-wider text-emerald-300'>Work request</p>
-                    <h2 className='text-lg font-semibold text-white'>Request details</h2>
-                  </div>
-                  {!!r.reviewAssignedName && <p className='text-sm text-soft'>Assigned reviewer: <strong>{r.reviewAssignedName}</strong></p>}
+                  {r.status === 'returned' && r.returnNote && <Card className='space-y-1'>
+                      <p className='text-xs font-semibold uppercase tracking-wider text-danger'>Information requested</p>
+                      <p className='text-sm text-ink'>{r.returnNote}</p>
+                  </Card>}
+                  {r.status === 'declined' && r.declineReason && <Card className='space-y-1'>
+                      <p className='text-xs font-semibold uppercase tracking-wider text-muted'>Declined</p>
+                      <p className='text-sm text-ink'>{r.declineReason}</p>
+                  </Card>}
+                  {r.closure && <ClosureCard closure={r.closure} pending={r.status==='closure_pending'} />}
+                  {r.closureRejections.length > 0 && r.status === 'under_review' && <Card className='space-y-1'>
+                      <p className='text-xs font-semibold uppercase tracking-wider text-danger'>Closure not accepted</p>
+                      <p className='text-sm text-ink'>{r.closureRejections[r.closureRejections.length - 1].reason}</p>
+                      <p className='text-xs text-muted'>{r.closureRejections[r.closureRejections.length - 1].rejectedName} · {fmtDate(r.closureRejections[r.closureRejections.length - 1].rejectedAt)}</p>
+                  </Card>}
                   {r.status === 'created' && <Card className='space-y-1'>
                       <p className='text-sm font-semibold text-ink'>Workflow review</p>
                       {r.reviewWorkflowConfigured ? <p className='text-xs text-soft'>Routed to {r.reviewRoleName || r.reviewRoleCode}. {r.reviewAssignedName ? 'The assigned reviewer can start review.' : 'An eligible employee can start review from their review queue.'}</p> : <Alert tone='warn'>{r.testModeOverride ? 'Test mode allows review before this workflow role is configured.' : 'Awaiting configuration of MNT.WR.REVIEW in Maintenance Workflows. Your request is saved.'}</Alert>}
                   </Card>}
+                  {!!r.reviewAssignedName && !r.responsibility?.name && <p className='text-sm text-soft'>Assigned reviewer: <strong className='text-ink'>{r.reviewAssignedName}</strong></p>}
                   {!!r.assessmentCode && <Card className='space-y-2'>
                       <p className='text-xs font-semibold uppercase tracking-wide text-soft'>Independent work assessment</p>
-                      <button type='button' className='text-left font-semibold text-emerald-600 underline' onClick={() => navigate(`organization_admin/work_assessments/${r.assessmentCode}`)}>{r.assessmentCode}</button>
+                      <button type='button' className='min-h-11 text-left font-semibold text-brand underline' onClick={() => navigate(`organization_admin/work_assessments/${r.assessmentCode}`)}>{r.assessmentCode}</button>
                       <p className='text-xs text-soft'>This work request is final: To Be Assessed. Further technical work and approval belong to its assessment document.</p>
                   </Card>}
                   {r.status === 'cancelled' && r.reviewCancellationCategory && <Card className='space-y-1 text-sm'>
                       <strong>Review cancellation: {r.reviewCancellationCategory.replace(/_/g, ' ')}</strong>
                       {r.repeatRequestCode && <p>Repeat of {r.repeatRequestCode}</p>}
                   </Card>}
-                  {visibleButtons.length>0&&<div className='grid grid-cols-2 gap-2'>
-                    {visibleButtons.map(b=><Button testOverride={r.testModeOverride && ['start','close','reviewCancel','toAssessment','reviewAssessment','convert','confirmClosure','rejectClosure','return','decline','assess'].includes(b.key)} key={b.key} variant={b.variant??'primary'} busy={busy&&b.key!=='edit'} className='min-w-0 justify-center text-xs' onClick={b.onClick}>
-                      {b.icon}<span className='min-w-0 break-words text-center'>{b.label}</span>
-                    </Button>)}
-                  </div>}
                   {can.ownRequest&&<p className='text-sm text-soft'>You raised this request. Processing actions are available only where your role and location permissions allow them.</p>}
-                  {!!r.linkedOrders?.length&&<Card className='space-y-3'><h3 className='font-semibold text-ink'>Linked Work Orders ({r.linkedOrders.length})</h3>{r.linkedOrders.map(o=><details key={o.code} className='rounded-xl border border-line p-3'><summary className='cursor-pointer font-semibold text-ink'>{o.code} · {o.durability||'Work Order'} · {o.statusLabel}</summary><p className='mt-2 text-sm text-ink'>{o.scope}</p><p className='text-sm text-soft'>Expected {o.expectedStart||'Not set'} → {o.expectedEnd||'Not set'} · Tasks {o.completedTasks}/{o.taskCount}</p><p className='text-sm text-soft'>Pending: {o.pendingAction} · {[o.owner,o.role].filter(Boolean).join(' · ')}</p>{o.lateDays>0&&<Alert tone='warn'>{o.lateDays} day(s) overdue</Alert>}{o.canOpen&&<Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+o.code)}>Open order</Button>}<HistoryCard history={o.history}/></details>)}</Card>}
-                  {r.progress&&<WrProgressCard progress={r.progress} requestHistory={r.history} onRefresh={reload}/>}
-                {r.status === 'returned' && r.returnNote && (
-                    <Card>
-                        <p className='text-xs font-semibold uppercase tracking-wider text-red-300'>Information requested</p>
-                        <p className='mt-1 text-sm text-slate-200'>{r.returnNote}</p>
-                    </Card>
-                )}
-                {r.closure && <ClosureCard closure={r.closure} pending={r.status==='closure_pending'} />}
-                {r.closureRejections.length > 0 && r.status === 'under_review' && (
-                    <Card>
-                        <p className='text-xs font-semibold uppercase tracking-wider text-red-300'>Closure not accepted</p>
-                        <p className='mt-1 text-sm text-slate-200'>{r.closureRejections[r.closureRejections.length - 1].reason}</p>
-                        <p className='text-xs text-slate-500'>{r.closureRejections[r.closureRejections.length - 1].rejectedName} · {fmtDate(r.closureRejections[r.closureRejections.length - 1].rejectedAt)}</p>
-                    </Card>
-                )}
-                {r.status === 'declined' && r.declineReason && (
-                    <Card>
-                        <p className='text-xs font-semibold uppercase tracking-wider text-slate-400'>Declined</p>
-                        <p className='mt-1 text-sm text-slate-200'>{r.declineReason}</p>
-                    </Card>
-                )}
 
-                {r.photos.length > 0 && (
-                    <div className='flex gap-2 overflow-x-auto pb-1'>
-                        {r.photos.map((p, i) => (
-                            <button key={p.token} type='button' disabled={!p.url} onClick={() => setZoom(p.url)} className='shrink-0'>
-                                <WrPhotoImage photo={p} alt={`Photo ${i + 1}`} className='h-28 w-28 rounded-2xl object-cover' />
-                            </button>
-                        ))}
-                    </div>
-                )}
+                  <Card className='space-y-3' data-wr-finding>
+                      <p className='text-xs font-semibold uppercase tracking-wider text-brandsoft'>Finding</p>
+                      <p className='whitespace-pre-wrap break-words text-sm leading-relaxed text-ink'>{r.description||'No description recorded.'}</p>
+                      {r.photos.length > 0 && (
+                          <div className='flex gap-2 overflow-x-auto pb-1'>
+                              {r.photos.map((p, i) => (
+                                  <button key={p.token} type='button' disabled={!p.url} onClick={() => setZoom(p.url)} className='shrink-0' aria-label={`Open photo ${i + 1}`}>
+                                      <WrPhotoImage photo={p} alt={`Photo ${i + 1}`} className='h-28 w-28 rounded-2xl object-cover' />
+                                  </button>
+                              ))}
+                          </div>
+                      )}
+                  </Card>
 
+                  <Card className='space-y-3 text-sm' data-wr-place>
+                      <p className='text-xs font-semibold uppercase tracking-wider text-brandsoft'>Where and why</p>
+                      <PlaceSummary place={place} extra={[['Source',r.sourceLabel ? `${r.sourceGroup} · ${r.sourceLabel}` : 'Not given']]}/>
+                      <div className='border-t border-line pt-2'>
+                          <p className='text-xs text-muted'>Impacts</p>
+                          {!r.impacts.length && <p className='text-xs text-soft'>None given.</p>}
+                          <div className='mt-1 flex flex-wrap gap-1'>
+                              {r.impacts.map((i) => (
+                                  <Badge key={i.code}>
+                                      {i.group} · {i.label}
+                                  </Badge>
+                              ))}
+                          </div>
+                      </div>
+                      <FactRows rows={[['Requested by',`${r.requestedByName} · ${fmtDate(r.requestedAt)}`]]}/>
+                  </Card>
 
-
-                 {(r.assessment.maintenanceTypeLabel || r.assessment.note || r.assessment.technicalEvaluation) && (
+                  {(r.assessment.maintenanceTypeLabel || r.assessment.note || r.assessment.technicalEvaluation) && (
                     <Card className='space-y-2 text-sm'>
-                        <p className='text-xs font-semibold uppercase tracking-wider text-slate-500'>Assessment</p>
+                        <p className='text-xs font-semibold uppercase tracking-wider text-brandsoft'>Assessment</p>
                         {r.assessment.technicalEvaluation && <Info label='Technical evaluation' value={r.assessment.technicalEvaluation} />}
                         {r.assessment.natureLabel && <Info label='Failure mode' value={r.assessment.natureLabel} />}
                         {r.assessment.severityCode && <Info label='Severity' value={r.criticalityLabel} />}
@@ -1097,32 +1106,14 @@ function RequestDetail({ code, setup, area }: { code: string; setup: MntSetup; a
                         {r.assessment.note && <Info label='Reviewer note' value={r.assessment.note} />}
                         {r.reviewerName && <Info label='Reviewer' value={r.reviewerName} />}
                     </Card>
-                )}
+                  )}
 
-                <Card className='space-y-2 text-sm'>
-                    <Info label='Asset' value={`${r.assetTag} · ${r.assetName}`} sub={r.assetClass} />
-                    <Info label='Assembly' value={r.assemblyCode ? `${r.assemblyCode} · ${r.assemblyName}` : 'Not given: added at review'} />
-                    <Info label='Equipment unit' value={`${r.unitCode} · ${r.unitName}`} />
-                    <Info label='Cost center' value={`${r.costCenterCode} · ${r.costCenterName}`} />
-                    <Info label='Source of finding' value={r.sourceLabel ? `${r.sourceGroup} · ${r.sourceLabel}` : 'Not given'} />
-                    <div className='border-t border-slate-800 pt-2'>
-                        <p className='text-xs text-slate-500'>Impacts</p>
-                        {!r.impacts.length && <p className='text-xs text-slate-400'>None given.</p>}
-                        <div className='mt-1 flex flex-wrap gap-1'>
-                            {r.impacts.map((i) => (
-                                <Badge key={i.code}>
-                                    {i.group} · {i.label}
-                                </Badge>
-                            ))}
-                        </div>
-                    </div>
-                    <Info label='Requested by' value={`${r.requestedByName} · ${fmtDate(r.requestedAt)}`} />
-                </Card>
-
-                {!r.progress&&<HistoryCard history={r.history} />}
+                  {!!r.linkedOrders?.length&&<Card className='space-y-3'><h3 className='font-semibold text-ink'>Linked Work Orders ({r.linkedOrders.length})</h3>{r.linkedOrders.map(o=><details key={o.code} className='rounded-xl border border-line p-3'><summary className='min-h-11 cursor-pointer py-2 font-semibold text-ink'>{o.code} · {o.durability||'Work Order'} · {o.statusLabel}</summary><p className='mt-2 text-sm text-ink'>{o.scope}</p><p className='text-sm text-soft'>Expected {o.expectedStart||'Not set'} → {o.expectedEnd||'Not set'} · Tasks {o.completedTasks}/{o.taskCount}</p><p className='text-sm text-soft'>Pending: {o.pendingAction} · {[o.owner,o.role].filter(Boolean).join(' · ')}</p>{o.lateDays>0&&<Alert tone='warn'>{o.lateDays} day(s) overdue</Alert>}{o.canOpen&&<Button variant='secondary' onClick={()=>navigate('organization_admin/work_orders/'+o.code)}>Open order</Button>}<HistoryCard history={o.history}/></details>)}</Card>}
+                  {r.progress&&<WrProgressCard progress={r.progress} requestHistory={r.history} onRefresh={reload}/>}
+                  {!r.progress&&<HistoryCard history={r.history} />}
                 </>}
                 {section==='tasks' && <MntTaskAssessment key={r.code} code={r.code} initial={r.assessmentTasks||[]} editable={can.assess&&!can.reviewAssessment} onSaved={reload} onDirtyChange={setTasksDirty}
-                    context={{asset:`${r.assetTag} · ${r.assetName}`,assembly:`${r.assemblyCode} · ${r.assemblyName}`,equipment:`${r.unitCode} · ${r.unitName}`}}/>}
+                    context={{asset:assetText(place),assembly:assemblyText(place),equipment:equipmentText(place)}}/>}
                 {section==='summary' && <AssessmentSummary
                     detail={r}
                     canReview={!!can.reviewAssessment&&assessed&&r.assessmentTasks.length>0}

@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import type { ReactNode } from 'react';
 import SelectField from './SearchableSelect';
 
 export type StepNavItem = {
@@ -13,15 +14,18 @@ export type StepNavItem = {
  * Phones: one compact header (step n of N, the current section and its status), a tappable progress
  * bar and the standard dropdown to jump to any section, so the form itself starts on the first screen.
  * Larger screens: every section as a button in a grid.
+ * `compact` is for a nav that already sits inside a pinned header card: no second card and no repeated section name
+ * on phones (the dropdown already shows it), so the form keeps its height. `trailing` is an optional control that
+ * shares the dropdown row on phones, such as a More menu.
  */
-export default function StepNav({ steps, current, onChange, label, noun = 'Step' }: { steps: StepNavItem[]; current: string; onChange: (key: string) => void; label: string; noun?: 'Step' | 'Section' }) {
+export default function StepNav({ steps, current, onChange, label, noun = 'Step', compact = false, trailing }: { steps: StepNavItem[]; current: string; onChange: (key: string) => void; label: string; noun?: 'Step' | 'Section'; compact?: boolean; trailing?: ReactNode }) {
     const index = Math.max(0, steps.findIndex((s) => s.key === current));
     const active = steps[index];
     const status = (s: StepNavItem) => (s.state === 'done' ? 'Complete' : s.state === 'open' ? 'Needs attention' : '');
     return (
         <nav aria-label={label} className='min-w-0 space-y-2'>
-            <div className='space-y-2 rounded-xl border border-line bg-panel p-3 sm:hidden'>
-                <div className='flex items-baseline justify-between gap-2'>
+            <div className={compact ? 'space-y-1 sm:hidden' : 'space-y-2 rounded-xl border border-line bg-panel p-3 sm:hidden'}>
+                <div className={compact ? 'sr-only' : 'flex items-baseline justify-between gap-2'}>
                     <p className='min-w-0 truncate text-sm font-semibold text-ink'>
                         <span className='text-muted'>{noun} {index + 1} of {steps.length} · </span>
                         {active?.label}
@@ -45,13 +49,18 @@ export default function StepNav({ steps, current, onChange, label, noun = 'Step'
                         </li>
                     ))}
                 </ol>
-                <SelectField label='Go to section' hideLabel value={active?.key ?? ''} onChange={(e) => onChange(e.target.value)}>
-                    {steps.map((s, i) => (
-                        <option key={s.key} value={s.key}>
-                            {`${i + 1}. ${s.label}${s.state === 'done' ? ' ✓' : ''}`}
-                        </option>
-                    ))}
-                </SelectField>
+                <div className={trailing ? 'flex items-center gap-2' : undefined}>
+                    <div className='min-w-0 flex-1'>
+                        <SelectField label='Go to section' hideLabel value={active?.key ?? ''} onChange={(e) => onChange(e.target.value)}>
+                            {steps.map((s, i) => (
+                                <option key={s.key} value={s.key}>
+                                    {`${i + 1}. ${s.label}${s.state === 'done' ? ' ✓' : ''}`}
+                                </option>
+                            ))}
+                        </SelectField>
+                    </div>
+                    {trailing}
+                </div>
             </div>
             <div className='hidden gap-2 sm:grid sm:grid-cols-2 lg:grid-cols-3'>
                 {steps.map((s, i) => (
