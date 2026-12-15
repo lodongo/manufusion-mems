@@ -1,0 +1,47 @@
+{
+ "metadataKey": "assetEngineeringLibrary",
+ "schemaVersion": "1.0.0",
+ "libraryVersion": "2026.12.16-batch1",
+ "displayName": "Asset Engineering Library",
+ "description": "FMEA-led asset maintenance reference: sectors and assets, their assemblies, failure modes, maintenance activities by subcategory, ordered tasks, hazardous energy, task-level risk assessment with the mitigation hierarchy and the SAF decision-tree verdict. Reference data only: sites adopt, re-rate against their own matrix and approve before execution.",
+ "limitations": [
+  "Reference engineering content, not a certified procedure. Installed equipment manuals, OEM limits, site isolation procedures and legal requirements govern and must be checked at adoption.",
+  "Risk ratings use the SAF default matrix and a published reference rule for mitigation effect; each site re-rates against its approved organization matrix.",
+  "Decision-tree answers describe the typical method; a site that changes the method must re-answer the tree.",
+  "Frequencies are reference starting points; set them from OEM data, operating context, criticality and condition history."
+ ],
+ "references": [
+  "IEC 60812 Failure modes and effects analysis",
+  "ISO 14224 Collection and exchange of reliability and maintenance data",
+  "ISO 55000 Asset management",
+  "ISO 12100 Safety of machinery – risk assessment and risk reduction",
+  "ISO 45001 Occupational health and safety management (hierarchy of controls)",
+  "SAE JA1011 Evaluation criteria for RCM processes"
+ ],
+ "sectors": [
+  {
+   "code": "SEC-MFG",
+   "name": "Discrete manufacturing",
+   "description": "Assembly, machining and fabrication plants."
+  }
+ ],
+ "assets": [
+  {
+   "code": "AEL-AST-0001",
+   "name": "Centrifugal pump set",
+   "assetGroup": "Pumps",
+   "sectors": [
+    "SEC-MFG"
+   ],
+   "description": "Motor-driven centrifugal pump on a common baseplate.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Driver",
+     "quantity": "1"
+    }
+   ]
+  }
+ ]
+}
