@@ -860,6 +860,12 @@
        "instruction": "Connect test gauges and a flowmeter at test points; compare with specification.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1650,6 +1656,12 @@
        "instruction": "Sample oil; check solenoid signals and spool movement.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2266,6 +2278,12 @@
        "instruction": "Read oil level and temperature; look for leaks; never feel for leaks with hands.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2485,6 +2503,12 @@
       {
        "step": 2,
        "instruction": "Sample from the test point; request ISO 4406, water and viscosity.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2747,6 +2771,12 @@
       {
        "step": 2,
        "instruction": "Measure and trend case drain flow.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3785,6 +3815,12 @@
        "instruction": "Hold a load and measure drift; check relief setting with a gauge.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -4123,6 +4159,12 @@
       {
        "step": 2,
        "instruction": "Run and cycle actuators monthly; keep breather sealed.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6881,7 +6923,7 @@
   "highCriticality": 3,
   "activities": 19,
   "tasks": 20,
-  "steps": 68,
+  "steps": 75,
   "risks": 32,
   "mitigations": 142,
   "activitiesBySubcategory": {

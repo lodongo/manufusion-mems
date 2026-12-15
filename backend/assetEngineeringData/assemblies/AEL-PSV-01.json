@@ -782,6 +782,12 @@
        "instruction": "On the bench, release spring, lap disc and seat, reassemble, set and seal.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1103,6 +1109,12 @@
        "instruction": "Compare pressure peaks with set pressure; check control instability.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1240,6 +1252,12 @@
       {
        "step": 2,
        "instruction": "Check seal wire, drain open, pipe supported and terminating at a safe location.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -1443,6 +1461,12 @@
       {
        "step": 2,
        "instruction": "Check for vapour or flow from the discharge.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -1654,6 +1678,12 @@
        "instruction": "Measure tail pipe temperature or acoustic level.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1849,6 +1879,12 @@
        "instruction": "Use as-found pop results to adjust the test interval under the scheme.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2002,6 +2038,12 @@
       {
        "step": 3,
        "instruction": "Overhaul, set, seat test and seal; issue certificate.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2334,6 +2376,12 @@
        "instruction": "Replace disc, guide and spring as required; set and seal.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2579,6 +2627,12 @@
       {
        "step": 2,
        "instruction": "At more than 75 % of set pressure, lift the lever fully and release; confirm reseat.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2937,6 +2991,12 @@
       {
        "step": 2,
        "instruction": "Store capped and upright with certificates; retest before use if beyond shelf life.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -5107,6 +5167,12 @@
        "instruction": "Set operating pressure ≤ 90 % of set pressure.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -5340,6 +5406,12 @@
       {
        "step": 2,
        "instruction": "Machine seat, replace parts, set and certify.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -5615,7 +5687,7 @@
   "highCriticality": 2,
   "activities": 19,
   "tasks": 19,
-  "steps": 55,
+  "steps": 67,
   "risks": 26,
   "mitigations": 104,
   "activitiesBySubcategory": {

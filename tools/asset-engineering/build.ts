@@ -59,10 +59,12 @@ function wrapSteps(a:Asm,t:Task,isolate:string[],stored:string[]){
   pre.push(`Confirm the ${a.short} identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.`);
   pre.push(`Isolate and lock out: ${iso.length?iso.join('; '):'every energy source'}.${st.length?' Release or restrain stored energy: '+st.join('; ')+'.':''} Then ${proofs.join(', ')}.`);
   post.push('Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.');
- }else if(t.st==='R')pre.push(`Confirm the ${a.short} identity and that every guard and cover is fitted before approaching the running equipment.`);
+ }
+ else if(t.st==='R')pre.push(`Confirm the ${a.short} identity and that every guard and cover is fitted before approaching the running equipment.`);
  else if(t.st==='N')pre.push(`Stop the ${a.short} with its normal control and confirm it is stopped; do not open guards or reach into moving parts.`);
  else if(t.st==='W')pre.push('Identify the removed part by tag or serial number and set it on a stable bench or stand.');
  else pre.push(`Confirm the ${a.short} is in its standby or lay-up state and isolated as the preservation plan requires.`);
+ if(t.st!=='I')post.push('Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.');
  return {pre,post};
 }
 function buildTask(a:Asm,t:Task,sub:string,actNature:string,where:string){

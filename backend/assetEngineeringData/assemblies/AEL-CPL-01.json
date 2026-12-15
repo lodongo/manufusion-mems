@@ -2149,6 +2149,12 @@
        "instruction": "Look for rubber dust, grease fling or debris under the guard.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2392,6 +2398,12 @@
        "instruction": "High 2× axial or phase shift across the coupling indicates misalignment.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2614,6 +2626,12 @@
        "instruction": "Record backlash and element condition at each inspection and estimate replacement date.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2742,6 +2760,12 @@
       {
        "step": 2,
        "instruction": "Check the guard prevents reach to the coupling per the safety-distance table and needs a tool to remove.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3496,6 +3520,12 @@
       {
        "step": 2,
        "instruction": "Coat exposed hub surfaces with preservative and keep elastomer elements out of sunlight and ozone.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4342,6 +4372,12 @@
       {
        "step": 4,
        "instruction": "Upsize the coupling or change type where under-rated.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -5747,6 +5783,12 @@
        "instruction": "Machine new hub bores to the repaired shaft size and fit with the specified interference.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6007,7 +6049,7 @@
   "highCriticality": 1,
   "activities": 20,
   "tasks": 20,
-  "steps": 79,
+  "steps": 86,
   "risks": 29,
   "mitigations": 106,
   "activitiesBySubcategory": {

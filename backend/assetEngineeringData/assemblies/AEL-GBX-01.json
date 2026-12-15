@@ -1887,6 +1887,12 @@
        "instruction": "Compare the load with the gearbox thermal rating.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2931,6 +2937,12 @@
        "instruction": "Listen for knocking or new whining noise.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 6,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -3247,6 +3259,12 @@
       {
        "step": 4,
        "instruction": "Compare with baseline and trend.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3567,6 +3585,12 @@
        "instruction": "Request viscosity, water, particle count (ISO 4406), iron and PQ index.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -3769,6 +3793,12 @@
       {
        "step": 3,
        "instruction": "Estimate when they will reach the alert limits and plan an inspection before then.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4285,6 +4315,12 @@
        "instruction": "Run-in on a test bench and record temperature and noise.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 6,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -4767,6 +4803,12 @@
        "instruction": "Confirm no reverse movement of the belt; mark the pulley and check after 5 minutes.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -5090,6 +5132,12 @@
       {
        "step": 3,
        "instruction": "Seal the breather port; rotate the input shaft several turns each month.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6117,6 +6165,12 @@
        "instruction": "Change to a higher viscosity or synthetic oil, or upsize the gearbox, as the analysis shows.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6979,6 +7033,12 @@
        "instruction": "Correct a wrong exchange unit or pulley ratio.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -7621,6 +7681,12 @@
        "instruction": "Check contact pattern and run-in test.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -7957,7 +8023,7 @@
   "highCriticality": 2,
   "activities": 21,
   "tasks": 22,
-  "steps": 102,
+  "steps": 113,
   "risks": 46,
   "mitigations": 161,
   "activitiesBySubcategory": {

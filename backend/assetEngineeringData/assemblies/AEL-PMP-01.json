@@ -667,6 +667,12 @@
        "instruction": "Stop the pump if there is no discharge pressure to prevent dry running of the seal.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2754,6 +2760,12 @@
        "instruction": "Check the seal for leakage over 30 minutes and record flush temperature, vibration and bearing temperature.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -3067,6 +3079,12 @@
        "instruction": "A head deficit of more than 5–10 % at the same flow indicates internal wear.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -3271,6 +3289,12 @@
       {
        "step": 4,
        "instruction": "Dynamically balance the impeller to ISO 21940 G6.3 after any repair or trim.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4048,6 +4072,12 @@
       {
        "step": 4,
        "instruction": "Look for air entrainment: vortices at low tank level, leaking suction joints.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -5495,6 +5525,12 @@
        "instruction": "Check the oiler bottle has oil.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 7,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -5887,6 +5923,12 @@
        "instruction": "Record the volume added; frequent top-ups indicate an inner seal leak.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6158,6 +6200,12 @@
       {
        "step": 4,
        "instruction": "Compare with ISO 10816-7 and the previous readings; vane-pass and broadband noise indicate hydraulic problems.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6479,6 +6527,12 @@
        "instruction": "Label with asset, date and running hours; send for water content, viscosity and wear metals.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6705,6 +6759,12 @@
       {
        "step": 4,
        "instruction": "Compare with the baseline and the seal manufacturer limit.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -7007,6 +7067,12 @@
       {
        "step": 4,
        "instruction": "Fit a trend and forecast when efficiency drops below the overhaul trigger (typically 10 % below new).",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -8012,6 +8078,12 @@
        "instruction": "Balance the impeller and record all measurements on the overhaul sheet.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 6,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -8993,6 +9065,12 @@
        "instruction": "Check the duty pump non-return valve holds when the duty pump stops (no reverse rotation).",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -9326,6 +9404,12 @@
        "instruction": "Remove the simulation and record the result.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -9656,6 +9740,12 @@
       {
        "step": 4,
        "instruction": "Check bearing frame oil level and condition.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -10799,6 +10889,12 @@
       {
        "step": 4,
        "instruction": "Confirm the seal type and flush plan suit the liquid and temperature.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -12600,6 +12696,12 @@
        "instruction": "Reinstall and confirm the new operating point.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -12886,6 +12988,12 @@
       {
        "step": 3,
        "instruction": "Rebuild with new bearings, seal and wear rings and record all measurements.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -13248,7 +13356,7 @@
   "highCriticality": 1,
   "activities": 27,
   "tasks": 35,
-  "steps": 175,
+  "steps": 193,
   "risks": 77,
   "mitigations": 293,
   "activitiesBySubcategory": {

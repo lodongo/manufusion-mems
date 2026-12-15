@@ -862,6 +862,12 @@
        "instruction": "Test both low-water cut-offs by controlled blowdown of their chambers before re-light.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1808,6 +1814,12 @@
        "instruction": "Test TDS and alkalinity; review level control and sudden load changes.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2037,6 +2049,12 @@
       {
        "step": 4,
        "instruction": "Record results in the boiler log.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2890,6 +2908,12 @@
        "instruction": "Check gauge glasses for leaks.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -3191,6 +3215,12 @@
       {
        "step": 3,
        "instruction": "Test hardness, TDS, alkalinity, oxygen scavenger and pH; adjust dosing and blowdown.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3531,6 +3561,12 @@
       {
        "step": 2,
        "instruction": "Correct stack temperature for load; forecast when it exceeds baseline +30 °C.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4747,6 +4783,12 @@
        "instruction": "Raise the operating set point under supervision and confirm the limit trips and locks out below safety valve set pressure.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -5084,6 +5126,12 @@
       {
        "step": 2,
        "instruction": "Fill completely with treated water (wet lay-up) or drain and dry with desiccant (dry lay-up) as specified.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6168,6 +6216,12 @@
       {
        "step": 2,
        "instruction": "Check softener regeneration, condensate return quality and dosing; correct.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -8403,7 +8457,7 @@
   "highCriticality": 2,
   "activities": 20,
   "tasks": 21,
-  "steps": 80,
+  "steps": 89,
   "risks": 47,
   "mitigations": 185,
   "activitiesBySubcategory": {

@@ -3514,6 +3514,12 @@
        "instruction": "Record any alarm.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 6,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -3810,6 +3816,12 @@
       {
        "step": 3,
        "instruction": "Sample oil for analysis.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4171,6 +4183,12 @@
       {
        "step": 2,
        "instruction": "Calculate kW per m³/min from controller data; measure leak load during non-production.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4785,6 +4803,12 @@
        "instruction": "Dismantle, renew bearings and seals, set rotor clearances to specification.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -5188,6 +5212,12 @@
        "instruction": "With the vessel at more than 75 % of set pressure, operate the safety valve lever and confirm it lifts and reseats.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -5493,6 +5523,12 @@
       {
        "step": 2,
        "instruction": "Run the standby unit loaded for 30 minutes weekly to purge condensate from the oil.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -7673,6 +7709,12 @@
        "instruction": "Measure oil, particles and dew point at the point of use; upgrade filters or dryer as needed.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -7903,6 +7945,12 @@
       {
        "step": 2,
        "instruction": "Measure FAD by receiver pump-up test; correct inlet filter or valve.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -8548,7 +8596,7 @@
   "highCriticality": 2,
   "activities": 20,
   "tasks": 21,
-  "steps": 86,
+  "steps": 94,
   "risks": 51,
   "mitigations": 196,
   "activitiesBySubcategory": {

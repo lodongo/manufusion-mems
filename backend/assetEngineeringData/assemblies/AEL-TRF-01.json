@@ -1274,6 +1274,12 @@
        "instruction": "Sample Buchholz gas and oil for DGA from ground-level sampling points.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1484,6 +1490,12 @@
        "instruction": "Replace silica gel when two thirds has changed colour, from the designated safe position.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1680,6 +1692,12 @@
        "instruction": "Read oil and winding temperatures and look for leaks and noise from outside the fence.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1823,6 +1841,12 @@
       {
        "step": 2,
        "instruction": "Take a sample from the bottom valve into a gas-tight syringe; test BDV, moisture, acidity and dissolved gases.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2020,6 +2044,12 @@
       {
        "step": 2,
        "instruction": "Use furan analysis and hot-spot history to estimate degree of polymerization and remaining life.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3426,6 +3456,12 @@
       {
        "step": 2,
        "instruction": "Check oil level and breather on stored spares; test oil yearly.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -5566,6 +5602,12 @@
        "instruction": "Repair fencing, locks, signage and bund; reconnect fence earthing.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6554,6 +6596,12 @@
        "instruction": "Untank, dry out, retighten windings and replace gaskets; factory test.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6939,7 +6987,7 @@
   "highCriticality": 3,
   "activities": 19,
   "tasks": 19,
-  "steps": 63,
+  "steps": 71,
   "risks": 39,
   "mitigations": 161,
   "activitiesBySubcategory": {

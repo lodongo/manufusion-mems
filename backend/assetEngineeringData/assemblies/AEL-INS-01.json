@@ -1211,6 +1211,12 @@
        "instruction": "Measure loop current and check screening and earthing.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1858,6 +1864,12 @@
        "instruction": "Compare the HMI value with the local gauge and report deviations.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1995,6 +2007,12 @@
        "instruction": "Read device status and plugged-line diagnostics.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2123,6 +2141,12 @@
       {
        "step": 2,
        "instruction": "Use as-found history to lengthen or shorten intervals.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3273,6 +3297,12 @@
       {
        "step": 2,
        "instruction": "Store with covers on; verify calibration before installation.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6218,7 +6248,7 @@
   "highCriticality": 0,
   "activities": 19,
   "tasks": 19,
-  "steps": 71,
+  "steps": 76,
   "risks": 28,
   "mitigations": 131,
   "activitiesBySubcategory": {

@@ -351,6 +351,12 @@
        "instruction": "If the program is corrupted, download the controlled backup matching the record; never a laptop copy.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1364,6 +1370,12 @@
        "instruction": "Read switch and module error counters; check cable routing and connectors.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1499,6 +1511,12 @@
       {
        "step": 3,
        "instruction": "Replace the backup battery with the CPU powered so data is retained.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -1718,6 +1736,12 @@
        "instruction": "Check status LEDs and HMI alarms; listen for panel fans.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1868,6 +1892,12 @@
       {
        "step": 2,
        "instruction": "Measure panel temperature and supply voltage; inspect filters.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2134,6 +2164,12 @@
        "instruction": "Compare module lifecycle status and failure history; plan spares or migration.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2264,6 +2300,12 @@
       {
        "step": 2,
        "instruction": "Review accounts and remote access paths; verify firmware patch status and antivirus on engineering stations.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2763,6 +2805,12 @@
        "instruction": "With operations agreement, switch the redundant CPU or power supply and confirm seamless operation.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2978,6 +3026,12 @@
       {
        "step": 2,
        "instruction": "Store in ESD packaging; power up spares periodically where capacitors need forming.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3386,6 +3440,12 @@
       {
        "step": 2,
        "instruction": "Remove forces and temporary code under change control and test.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4250,6 +4310,12 @@
        "instruction": "Correct under management of change with independent check and test.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -4555,6 +4621,12 @@
        "instruction": "Compare recipes with the approved master and correct.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -4770,6 +4842,12 @@
       {
        "step": 2,
        "instruction": "Review and optimize timers under change control.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -5392,7 +5470,7 @@
   "highCriticality": 1,
   "activities": 19,
   "tasks": 20,
-  "steps": 60,
+  "steps": 73,
   "risks": 23,
   "mitigations": 101,
   "activitiesBySubcategory": {

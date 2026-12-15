@@ -723,6 +723,12 @@
        "instruction": "Do not reset an earth-fault or short-circuit trip before the motor and cable have been tested.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2655,6 +2661,12 @@
        "instruction": "Inspect the failed bearing for the damage pattern: fluting, smearing, contamination or fatigue; record it for root cause.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 7,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2954,6 +2966,12 @@
       {
        "step": 5,
        "instruction": "Reassemble end shields, checking the rotor turns freely by hand.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 6,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3304,6 +3322,12 @@
       {
        "step": 4,
        "instruction": "Compare current with nameplate full-load current corrected for actual voltage; calculate current and voltage unbalance.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4226,6 +4250,12 @@
        "instruction": "Compare overload and thermistor settings with the motor nameplate and duty.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -4722,6 +4752,12 @@
       {
        "step": 6,
        "instruction": "Record quantity and bearing temperature before and 1 hour after.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 7,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6058,6 +6094,12 @@
        "instruction": "Report any abnormality on a defect tag and to the supervisor.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 7,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6365,6 +6407,12 @@
        "instruction": "Report damaged cowls or missing fixings.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6600,6 +6648,12 @@
       {
        "step": 4,
        "instruction": "Compare with ISO 20816 zones and the previous readings; flag a 25 % rise or zone C.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6926,6 +6980,12 @@
       {
        "step": 4,
        "instruction": "Save images with load and ambient recorded.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -7621,6 +7681,12 @@
        "instruction": "Measure the amplitude of the pole-pass sidebands; a difference below 45 dB from the line component indicates rotor bar damage.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -7903,6 +7969,12 @@
        "instruction": "Identify bearing defect frequencies (BPFO, BPFI, BSF, FTF) from the bearing designation.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -8182,6 +8254,12 @@
        "instruction": "Raise a planned bearing replacement before the forecast date with the forecast confidence recorded.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -8326,6 +8404,12 @@
       {
        "step": 4,
        "instruction": "Recommend rewind, overhaul or replacement timing for motors approaching end of life.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -8728,6 +8812,12 @@
       {
        "step": 4,
        "instruction": "Record results on the inspection certificate.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -9758,6 +9848,12 @@
        "instruction": "Inspect the shaft and keyway with dye penetrant; measure bearing seats.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 6,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -10127,6 +10223,12 @@
        "instruction": "Measure insulation resistance and PI after cure.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -10411,6 +10513,12 @@
       {
        "step": 4,
        "instruction": "Run the motor uncoupled on the test bench supply; record no-load current, vibration and bearing temperature.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -11582,6 +11690,12 @@
       {
        "step": 4,
        "instruction": "Check the heater is energized or the store is dry, and the shaft and openings are protected against corrosion.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -13108,6 +13222,12 @@
       {
        "step": 3,
        "instruction": "Record peak discharge voltage and frequency of events.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -15933,6 +16053,12 @@
        "instruction": "Compare with the nameplate speed at the measured load and the process requirement.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -16566,6 +16692,12 @@
       {
        "step": 4,
        "instruction": "Compare with the motor efficiency curve and identify losses.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -17203,6 +17335,12 @@
        "instruction": "Test the core with a loop or core-loss tester and repair hot spots.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -17485,6 +17623,12 @@
       {
        "step": 4,
        "instruction": "Perform surge comparison, high-potential and resistance tests.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -17861,7 +18005,7 @@
   "highCriticality": 3,
   "activities": 36,
   "tasks": 53,
-  "steps": 283,
+  "steps": 307,
   "risks": 92,
   "mitigations": 373,
   "activitiesBySubcategory": {

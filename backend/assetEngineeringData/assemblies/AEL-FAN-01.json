@@ -1464,6 +1464,12 @@
        "instruction": "Measure vibration at different damper positions and speeds to separate unbalance, resonance and aerodynamic causes.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -1767,6 +1773,12 @@
       {
        "step": 2,
        "instruction": "Grease through extended lines from outside the guard with the specified quantity.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2074,6 +2086,12 @@
       {
        "step": 2,
        "instruction": "Listen for rumble or squeal; check damper position indicator matches demand.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2388,6 +2406,12 @@
        "instruction": "Measure velocity and envelope at both bearings and compare with ISO 14694.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2683,6 +2707,12 @@
       {
        "step": 2,
        "instruction": "Fit the build-up rate and schedule cleaning.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3893,6 +3923,12 @@
        "instruction": "Simulate loss of airflow and confirm the interlock acts.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -4118,6 +4154,12 @@
       {
        "step": 2,
        "instruction": "Turn the impeller by hand monthly and lock it against windmilling.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6536,6 +6578,12 @@
        "instruction": "Traverse the duct and correct damper or speed.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -7561,7 +7609,7 @@
   "highCriticality": 1,
   "activities": 19,
   "tasks": 19,
-  "steps": 64,
+  "steps": 72,
   "risks": 44,
   "mitigations": 194,
   "activitiesBySubcategory": {

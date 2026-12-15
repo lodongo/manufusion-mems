@@ -1690,6 +1690,12 @@
        "instruction": "Measure supply voltage, DC link ripple and braking resistor current with approved meters.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2396,6 +2402,12 @@
        "instruction": "Read the keypad for active warnings; listen for panel fan; feel for abnormal heat at the door.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2546,6 +2558,12 @@
       {
        "step": 2,
        "instruction": "Scan the drive and terminals through the IR window; trend heatsink temperature from the drive.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -2813,6 +2831,12 @@
       {
        "step": 2,
        "instruction": "Estimate consumed life from temperature history and manufacturer curves.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -3588,6 +3612,12 @@
        "instruction": "Test each STO channel separately where the design allows and confirm discrepancy detection.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -3909,6 +3939,12 @@
       {
        "step": 2,
        "instruction": "Apply reforming voltage per manufacturer schedule to drives stored over a year.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -5328,6 +5364,12 @@
        "instruction": "Store parameter files in the controlled repository; connect drive diagnostics to the monitoring system.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -5825,6 +5867,12 @@
       {
        "step": 2,
        "instruction": "Run auto-tune or adjust speed loop gains; verify stability.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6613,6 +6661,12 @@
        "instruction": "Replace IGBTs and gate drivers; test on load bank.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6904,7 +6958,7 @@
   "highCriticality": 1,
   "activities": 19,
   "tasks": 20,
-  "steps": 72,
+  "steps": 81,
   "risks": 36,
   "mitigations": 152,
   "activitiesBySubcategory": {

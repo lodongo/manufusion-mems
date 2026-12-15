@@ -2381,6 +2381,12 @@
        "instruction": "Check hook and latch, rope, upper limit, brakes and emergency stop without load.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -2984,6 +2990,12 @@
       {
        "step": 2,
        "instruction": "Trend and forecast discard.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4120,6 +4132,12 @@
        "instruction": "Test upper limit at slow speed; test overload with calibrated weight.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -4422,6 +4440,12 @@
       {
        "step": 2,
        "instruction": "Park at the designated position, lubricate rope.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -7663,7 +7687,7 @@
   "highCriticality": 5,
   "activities": 19,
   "tasks": 19,
-  "steps": 72,
+  "steps": 76,
   "risks": 41,
   "mitigations": 195,
   "activitiesBySubcategory": {

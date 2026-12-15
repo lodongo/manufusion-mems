@@ -3247,6 +3247,12 @@
        "instruction": "Check for build-up on pulleys and return idlers.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -3633,6 +3639,12 @@
       {
        "step": 3,
        "instruction": "Wipe excess grease and check seals.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -4409,6 +4421,12 @@
       {
        "step": 4,
        "instruction": "Check pull-wires are taut and the switches are not damaged.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -5233,6 +5251,12 @@
        "instruction": "Mark idlers hotter than 20 °C above neighbours or with bearing noise for replacement.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -5912,6 +5936,12 @@
        "instruction": "Plot cover thickness against tonnage conveyed; forecast when the minimum cover will be reached.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 3,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -6046,6 +6076,12 @@
       {
        "step": 3,
        "instruction": "Check guards prevent reach to in-running nips per the safety-distance table.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -6885,6 +6921,12 @@
        "instruction": "Simulate under-speed at the speed switch.",
        "holdPoint": false,
        "record": ""
+      },
+      {
+       "step": 5,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+       "holdPoint": false,
+       "record": ""
       }
      ],
      "acceptanceCriteria": [
@@ -7209,6 +7251,12 @@
       {
        "step": 3,
        "instruction": "Release take-up tension for long lay-ups and protect the belt from sunlight.",
+       "holdPoint": false,
+       "record": ""
+      },
+      {
+       "step": 4,
+       "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
        "holdPoint": false,
        "record": ""
       }
@@ -11310,7 +11358,7 @@
   "highCriticality": 1,
   "activities": 23,
   "tasks": 25,
-  "steps": 108,
+  "steps": 116,
   "risks": 73,
   "mitigations": 296,
   "activitiesBySubcategory": {
