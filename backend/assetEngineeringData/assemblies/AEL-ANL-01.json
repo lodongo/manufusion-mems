@@ -1,0 +1,88 @@
+{
+ "code": "AEL-ANL-01",
+ "name": "Process analyser",
+ "family": "Instrumentation",
+ "status": "PLANNED",
+ "description": "pH, conductivity, dissolved oxygen, turbidity or gas analyser with sample system.",
+ "function": "Measure process quality accurately and continuously.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-WTR",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-PHA",
+  "SEC-FNB"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-ANL-01-C01",
+   "name": "Sensor",
+   "function": ""
+  },
+  {
+   "code": "AEL-ANL-01-C02",
+   "name": "Transmitter",
+   "function": ""
+  },
+  {
+   "code": "AEL-ANL-01-C03",
+   "name": "Sample conditioning",
+   "function": ""
+  },
+  {
+   "code": "AEL-ANL-01-C04",
+   "name": "Calibration fluids",
+   "function": ""
+  },
+  {
+   "code": "AEL-ANL-01-C05",
+   "name": "Cleaning system",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

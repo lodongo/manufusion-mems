@@ -1,0 +1,89 @@
+{
+ "code": "AEL-MIL-01",
+ "name": "Tumbling mill (ball or SAG)",
+ "family": "Bulk processing",
+ "status": "PLANNED",
+ "description": "Rotating shell with liners and grinding media, girth gear and pinion or gearless drive, trunnion bearings.",
+ "function": "Grind ore or clinker to a target particle size.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-MIN",
+  "SEC-CEM"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-MIL-01-C01",
+   "name": "Shell and liners",
+   "function": ""
+  },
+  {
+   "code": "AEL-MIL-01-C02",
+   "name": "Girth gear and pinion",
+   "function": ""
+  },
+  {
+   "code": "AEL-MIL-01-C03",
+   "name": "Trunnion bearings",
+   "function": ""
+  },
+  {
+   "code": "AEL-MIL-01-C04",
+   "name": "Feed and discharge trommel",
+   "function": ""
+  },
+  {
+   "code": "AEL-MIL-01-C05",
+   "name": "Lubrication systems",
+   "function": ""
+  },
+  {
+   "code": "AEL-MIL-01-C06",
+   "name": "Inching drive",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 6,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

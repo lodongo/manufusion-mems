@@ -1,0 +1,85 @@
+{
+ "code": "AEL-LAB-01",
+ "name": "Labeller",
+ "family": "Packaging machinery",
+ "status": "PLANNED",
+ "description": "Wet glue, hot melt or self-adhesive labeller with label stations and container handling.",
+ "function": "Apply labels accurately and legibly.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-LAB-01-C01",
+   "name": "Label stations",
+   "function": ""
+  },
+  {
+   "code": "AEL-LAB-01-C02",
+   "name": "Glue system",
+   "function": ""
+  },
+  {
+   "code": "AEL-LAB-01-C03",
+   "name": "Container turntable",
+   "function": ""
+  },
+  {
+   "code": "AEL-LAB-01-C04",
+   "name": "Infeed screw and star wheels",
+   "function": ""
+  },
+  {
+   "code": "AEL-LAB-01-C05",
+   "name": "Sensors",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

@@ -1,0 +1,86 @@
+{
+ "code": "AEL-DOR-01",
+ "name": "Industrial doors and dock levellers",
+ "family": "Building services",
+ "status": "PLANNED",
+ "description": "Rapid roll or sectional doors and hydraulic dock levellers with safety edges.",
+ "function": "Provide access while keeping environment separation and safe loading.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-LOG",
+  "SEC-FNB",
+  "SEC-MFG",
+  "SEC-BLD"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-DOR-01-C01",
+   "name": "Door curtain or panels",
+   "function": ""
+  },
+  {
+   "code": "AEL-DOR-01-C02",
+   "name": "Drive and brake",
+   "function": ""
+  },
+  {
+   "code": "AEL-DOR-01-C03",
+   "name": "Springs and counterbalance",
+   "function": ""
+  },
+  {
+   "code": "AEL-DOR-01-C04",
+   "name": "Safety edges and photocells",
+   "function": ""
+  },
+  {
+   "code": "AEL-DOR-01-C05",
+   "name": "Dock leveller hydraulics",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

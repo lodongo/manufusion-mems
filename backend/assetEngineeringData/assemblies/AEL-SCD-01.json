@@ -1,0 +1,102 @@
+{
+ "code": "AEL-SCD-01",
+ "name": "SCADA, HMI and historian servers",
+ "family": "Automation",
+ "status": "PLANNED",
+ "description": "Servers, operator stations, software and network for supervisory control.",
+ "function": "Present process information and accept operator commands reliably and securely.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-SCD-01-C01",
+   "name": "Servers",
+   "function": ""
+  },
+  {
+   "code": "AEL-SCD-01-C02",
+   "name": "Operator stations",
+   "function": ""
+  },
+  {
+   "code": "AEL-SCD-01-C03",
+   "name": "Software and licences",
+   "function": ""
+  },
+  {
+   "code": "AEL-SCD-01-C04",
+   "name": "Backups",
+   "function": ""
+  },
+  {
+   "code": "AEL-SCD-01-C05",
+   "name": "Network switches",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

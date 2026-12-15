@@ -1,0 +1,94 @@
+{
+ "code": "AEL-CIP-01",
+ "name": "Clean-in-place system",
+ "family": "Hygiene systems",
+ "status": "PLANNED",
+ "description": "Tanks, supply pump, heat exchanger, chemical dosing and return for automated cleaning.",
+ "function": "Clean and sanitize process circuits to a validated standard.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-CIP-01-C01",
+   "name": "Detergent and water tanks",
+   "function": ""
+  },
+  {
+   "code": "AEL-CIP-01-C02",
+   "name": "Supply pump",
+   "function": ""
+  },
+  {
+   "code": "AEL-CIP-01-C03",
+   "name": "Heat exchanger",
+   "function": ""
+  },
+  {
+   "code": "AEL-CIP-01-C04",
+   "name": "Chemical dosing",
+   "function": ""
+  },
+  {
+   "code": "AEL-CIP-01-C05",
+   "name": "Return pump",
+   "function": ""
+  },
+  {
+   "code": "AEL-CIP-01-C06",
+   "name": "Conductivity and flow sensors",
+   "function": ""
+  },
+  {
+   "code": "AEL-CIP-01-C07",
+   "name": "Spray devices",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 7,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

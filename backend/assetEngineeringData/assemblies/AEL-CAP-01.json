@@ -1,0 +1,85 @@
+{
+ "code": "AEL-CAP-01",
+ "name": "Capper and closure applicator",
+ "family": "Packaging machinery",
+ "status": "PLANNED",
+ "description": "Rotary screw or crown capper with capping heads, cap feed and torque control.",
+ "function": "Apply closures at the specified torque and alignment.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-CAP-01-C01",
+   "name": "Capping heads and clutches",
+   "function": ""
+  },
+  {
+   "code": "AEL-CAP-01-C02",
+   "name": "Cap chute and sorter",
+   "function": ""
+  },
+  {
+   "code": "AEL-CAP-01-C03",
+   "name": "Star wheels",
+   "function": ""
+  },
+  {
+   "code": "AEL-CAP-01-C04",
+   "name": "Torque control",
+   "function": ""
+  },
+  {
+   "code": "AEL-CAP-01-C05",
+   "name": "Drive",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

@@ -1,0 +1,86 @@
+{
+ "code": "AEL-ROB-01",
+ "name": "Industrial robot cell",
+ "family": "Robotics",
+ "status": "PLANNED",
+ "description": "Articulated robot with controller, end effector, safety fencing and interlocks.",
+ "function": "Perform repeatable handling, welding or assembly motions safely.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-AUT",
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-LOG"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-ROB-01-C01",
+   "name": "Robot arm and reducers",
+   "function": ""
+  },
+  {
+   "code": "AEL-ROB-01-C02",
+   "name": "Controller",
+   "function": ""
+  },
+  {
+   "code": "AEL-ROB-01-C03",
+   "name": "End effector",
+   "function": ""
+  },
+  {
+   "code": "AEL-ROB-01-C04",
+   "name": "Cables and dress pack",
+   "function": ""
+  },
+  {
+   "code": "AEL-ROB-01-C05",
+   "name": "Safety fence and interlocks",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

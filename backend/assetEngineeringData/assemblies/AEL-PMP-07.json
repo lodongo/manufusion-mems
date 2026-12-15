@@ -1,0 +1,85 @@
+{
+ "code": "AEL-PMP-07",
+ "name": "High-pressure plunger pump",
+ "family": "Pumps",
+ "status": "PLANNED",
+ "description": "Reciprocating triplex plunger pump with crankcase, packings and valves for high-pressure duty.",
+ "function": "Generate high-pressure liquid flow for injection, cleaning or homogenizing.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-OIL",
+  "SEC-MFG",
+  "SEC-FNB"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-PMP-07-C01",
+   "name": "Crankshaft and connecting rods",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-07-C02",
+   "name": "Plungers and packings",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-07-C03",
+   "name": "Suction and discharge valves",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-07-C04",
+   "name": "Crankcase lubrication",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-07-C05",
+   "name": "Safety relief valve",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "activities": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false
+}

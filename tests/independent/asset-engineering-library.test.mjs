@@ -1,0 +1,157 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {engineeringSource} from '../../backend/assetEngineeringLibrary.ts';
+import {loadMasters,normalizeAssembly,normalizeIndex,applyMitigations,assignCodes,fmeaRpn,Issues,AEL_METADATA_KEY,AEL_SCHEMA_VERSION} from '../../backend/assetEngineeringModel.ts';
+import {ENGINEERING_LIBRARY_SCHEMA} from '../../backend/assetEngineeringSchema.ts';
+import {MAINTENANCE_PROGRAM_V2} from '../../src/shared/maintenanceProgramClassification.ts';
+
+const read=(p)=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+const fmItems=JSON.parse(read('backend/assetFailureData/failure-modes.json')).categories.flatMap(c=>c.subcategories.flatMap(s=>s.items));
+const masters=loadMasters(fmItems);
+const source=engineeringSource();
+const SUBS=MAINTENANCE_PROGRAM_V2.flatMap(g=>g.subcategories.map(s=>s.code));
+const asm=(code)=>JSON.parse(read('backend/assetEngineeringData/assemblies/'+code+'.json'));
+const authored=readdirSync(new URL('../../backend/assetEngineeringData/assemblies/',import.meta.url)).map(f=>asm(f.replace('.json',''))).filter(a=>a.status==='AUTHORED');
+
+test('the GitHub source validates against every controlled master with no errors',()=>{
+ assert.deepEqual(source.errors,[],source.errors.slice(0,10).join('\n'));
+ assert.ok(source.statistics.authored>=19,'cross-sector core batch authored');
+ assert.ok(source.statistics.activities>=390&&source.statistics.tasks>=420&&source.statistics.risks>=790);
+ assert.equal(source.statistics.intolerableResidual,0);
+ assert.ok(source.statistics.sectors>=20&&source.statistics.assets>=70,'assets across sectors');
+});
+
+test('every authored assembly covers all 19 maintenance subcategories, FMEA-traceable',()=>{
+ for(const a of authored){
+  for(const s of SUBS)assert.ok(a.activities.some(x=>x.subcategoryCode===s),a.code+' has no activity in '+s);
+  assert.ok(a.failureModes.length>=4,a.code+' FMEA rows');
+  for(const f of a.failureModes){assert.equal(f.rpn,f.severity*f.occurrence*f.detection);assert.ok(f.failureMasterCode,a.code+' '+f.code+' linked to the failure mode master');}
+  for(const act of a.activities){assert.ok(act.addressesFailureModes.length,act.code+' addresses a failure mode');assert.ok(act.tasks.length,act.code+' has tasks');}
+  for(const f of a.failureModes.filter(f=>f.criticality!=='Low'))assert.ok(f.recommendedActions.length,a.code+' '+f.code+' critical failure mode has an activity');
+ }
+});
+
+test('every task has a complete SAF decision-tree verdict, permits from its class and energy sources',()=>{
+ for(const a of authored)for(const act of a.activities)for(const t of act.tasks){
+  assert.ok(t.decision.verdict.complete&&/^AC\d\d$/.test(t.decision.verdict.code),t.code+' verdict');
+  assert.ok(t.decision.path.length>=3,t.code+' decision path recorded');
+  const required=masters.classes.get(t.decision.verdict.code).requiredPermits;
+  for(const p of required)assert.ok(t.decision.permits.includes(p),t.code+' carries the class permit '+p);
+  if(t.machineState==='STOPPED_ISOLATED'){assert.ok(t.decision.verdict.code==='AC03'||(t.decision.verdict.exception&&['AC05','AC06'].includes(t.decision.verdict.code)),t.code+' isolated work is Full LOTO unless energy is deliberately kept live for testing');assert.ok(t.energySourceCodes.length,t.code+' lists the energy to isolate');}
+  if(t.decision.verdict.code!=='AC01')assert.ok(t.risks.length,t.code+' risk-bearing task has a risk assessment');
+  assert.ok(t.steps.length>=3&&t.steps.every(s=>s.instruction.length>=6));
+ }
+});
+
+test('every hazard risk uses SAF hazard, injury and control codes, mitigations in hierarchy order, residual after closure',()=>{
+ const order=['HC01','HC02','HC03','HC04','HC05'];
+ for(const a of authored)for(const act of a.activities)for(const t of act.tasks)for(const r of t.risks){
+  assert.ok(masters.hazards.has(r.hazardCode)&&r.injuryCodes.every(c=>masters.injuries.has(c)));
+  if(r.energySourceCode)assert.ok(t.energySourceCodes.includes(r.energySourceCode),r.code+' energy belongs to the task');
+  const hcs=r.mitigations.map(m=>m.hierarchyCode);
+  assert.deepEqual(hcs,[...hcs].sort((x,y)=>order.indexOf(x)-order.indexOf(y)),r.code+' hierarchy order');
+  for(const m of r.mitigations)assert.equal(masters.mitigations.get(m.controlCode).hierarchyCode,m.hierarchyCode);
+  assert.ok(r.residual.score<=r.initial.score,r.code+' residual not above initial');
+  assert.equal(r.residual.score,r.mitigations.at(-1).scoreAfterClosure);
+  assert.equal(r.residual.basis,'ALL_MITIGATIONS_CLOSED');
+  assert.equal(r.initial.score,r.initial.P*r.initial.S*r.initial.E*r.initial.A);
+ }
+});
+
+test('derived values are recomputed and cannot be forged in GitHub, upload or Admin edits',()=>{
+ const a=structuredClone(asm('AEL-PMP-01'));
+ const t=a.activities[0].tasks[1],r=t.risks[0];
+ r.residual={P:1,S:1,E:1,A:1,score:1,band:'Low'};r.initial.score=999;t.decision.verdict={code:'AC01',reason:'forged'};a.failureModes[0].rpn=1;a.failureModes[0].criticality='Low';
+ const {assembly,errors}=normalizeAssembly(masters,a);
+ assert.deepEqual(errors,[]);
+ const n=assembly.activities[0].tasks[1];
+ assert.equal(n.decision.verdict.code,'AC03');
+ assert.equal(n.risks[0].initial.score,n.risks[0].initial.P*n.risks[0].initial.S*n.risks[0].initial.E*n.risks[0].initial.A);
+ assert.notEqual(n.risks[0].residual.score,1);
+ assert.equal(assembly.failureModes[0].rpn,7*6*3);
+});
+
+test('invalid references, incomplete decision trees and missing FMEA links are rejected',()=>{
+ const a=structuredClone(asm('AEL-MOT-01'));
+ a.activities[1].tasks[0].risks[0].hazardCode='SAF_01_99_999';
+ a.activities[1].tasks[0].risks[0].mitigations[0].controlCode='CTL-NOPE-HC01-01';
+ a.activities[2].tasks[0].decision.answers={routine:'no'};
+ a.activities[3].addressesFailureModes=['AEL-MOT-01-FM99'];
+ a.activities[4].subcategoryCode='MT09.09';
+ const {errors}=normalizeAssembly(masters,a);
+ const text=errors.join('\n');
+ assert.match(text,/unknown SAF hazard/);assert.match(text,/unknown SAF mitigation/);assert.match(text,/decision tree is incomplete/);
+ assert.match(text,/unknown failure mode AEL-MOT-01-FM99/);assert.match(text,/unknown maintenance subcategory/);
+});
+
+test('record codes are stable: existing codes are kept and new records get the next free number',()=>{
+ const is=new Issues();
+ assert.deepEqual(assignCodes(is,'x',[{code:'A-T02'},{},{code:'A-T07'},{code:'bad'}],'A-T',2),['A-T02','A-T08','A-T07','A-T09']);
+ assert.deepEqual(is.errors,[]);
+});
+
+test('mitigation hierarchy scoring rule',()=>{
+ const r=applyMitigations(masters,{P:4,S:5,E:3,A:1},[{hierarchyCode:'HC03',pack:'ROT'},{hierarchyCode:'HC04',pack:'ROT'},{hierarchyCode:'HC05',pack:'ROT'}]);
+ assert.deepEqual(r.after.map(x=>x.score),[30,10,10],'PPE does not lower severity for entanglement');
+ const e=applyMitigations(masters,{P:3,S:5,E:2,A:1},[{hierarchyCode:'HC01',pack:'ELE'}]);
+ assert.equal(e.residual.score,5,'elimination removes probability and exposure');
+ assert.deepEqual(fmeaRpn(9,2,2),{rpn:36,criticality:'High'});
+ assert.deepEqual(fmeaRpn(5,4,4),{rpn:80,criticality:'Low'});
+});
+
+test('library index: sectors and assets reference only known sectors and assemblies',()=>{
+ const lib=JSON.parse(read('backend/assetEngineeringData/library.json'));
+ assert.equal(lib.metadataKey,AEL_METADATA_KEY);assert.equal(lib.schemaVersion,AEL_SCHEMA_VERSION);
+ const codes=new Set(readdirSync(new URL('../../backend/assetEngineeringData/assemblies/',import.meta.url)).map(f=>f.replace('.json','')));
+ assert.deepEqual(normalizeIndex(lib,codes).errors,[]);
+ const broken={...lib,assets:[{...lib.assets[0],assemblies:[{assemblyCode:'AEL-NOPE-01'}],sectors:['SEC-NOPE']}]};
+ const errs=normalizeIndex(broken,codes).errors.join(' ');
+ assert.match(errs,/unknown assembly AEL-NOPE-01/);assert.match(errs,/unknown sector SEC-NOPE/);
+});
+
+test('schema is downloadable and marks derived values read-only',()=>{
+ const s=ENGINEERING_LIBRARY_SCHEMA;
+ assert.equal(s.$schema,'https://json-schema.org/draft/2020-12/schema');
+ const task=s.properties.assemblies.items.properties.activities.items.properties.tasks.items;
+ assert.equal(task.properties.risks.items.properties.residual.readOnly,true);
+ assert.equal(task.properties.decision.properties.verdict.readOnly,true);
+ assert.equal(s.properties.assemblies.items.properties.failureModes.items.properties.rpn.readOnly,true);
+});
+
+test('GitHub to database: immutable verified releases, database-only runtime reads, no silent override of approved edits',()=>{
+ const src=read('backend/assetEngineeringLibrary.ts');
+ const runtime=src.slice(src.indexOf('// Runtime reads (database only)'));
+ assert.doesNotMatch(runtime,/readFileSync|engineeringSource\(/,'runtime reads never fall back to bundled files');
+ assert.match(src,/verifyParts\(base,p\.parts\)/,'database readback verified before a release is marked verified');
+ assert.match(src,/Immutable engineering library part conflict/);
+ assert.match(src,/const takeOver=!ptr\?\.data\.activeReleaseId\|\|activeSource==='github';/,'GitHub replaces only a GitHub-sourced active release');
+ assert.match(src,/githubPending:ptr\?\.data\.activeReleaseId!==id/);
+ assert.match(read('backend/platform/server.ts'),/ensureEngineeringLibrary\(\)/);
+ assert.match(read('backend/index.ts'),/\.\.\.assetEngineeringRoutes,/);
+});
+
+test('Admin workflow: staff-only, segregation of duties on approval, super approval, reasons and audit on every write',()=>{
+ const src=read('backend/assetEngineeringLibrary.ts');
+ const routes=src.slice(src.indexOf('export const assetEngineeringRoutes'));
+ const names=[...routes.matchAll(/'POST (\/api\/admin\/asset\/engineering\/[^']+)':\[staff\('([^']+)','(read|write|super)'/g)];
+ assert.ok(names.length>=17,'every route behind the staff guard');
+ const level=Object.fromEntries(names.map(m=>[m[1].split('/engineering/')[1],m[3]]));
+ for(const k of ['draft/approve','draft/return','activate'])assert.equal(level[k],'super',k+' needs a super administrator');
+ for(const k of ['draft/create','draft/index','draft/assembly/save','draft/assembly/delete','draft/submit','draft/withdraw','draft/discard'])assert.equal(level[k],'write');
+ assert.match(routes,/Segregation of duties: a person who created, edited or submitted the draft cannot approve it\./);
+ assert.match(routes,/p\.checksum!==d\.data\.submittedChecksum/,'approves exactly what was submitted');
+ for(const k of ['draft.create','draft.index','draft.assembly.save','draft.assembly.delete','draft.submit','draft.withdraw','draft.return','release.approve','draft.discard','release.activate'])assert.match(routes,new RegExp("action:'asset\\.engineering\\."+k.replace('.','\\.')+"'"),k+' audited');
+ assert.match(routes,/reqReason\(ctx\.body\.reason\)/);
+ assert.match(routes,/MAX_OPEN_DRAFTS/);
+});
+
+test('Admin browser: mobile drill-down to every level with rich tables, verification, upload, download and schema',()=>{
+ const ui=read('src/admin/AssetEngineeringLibraryBrowser.tsx');
+ for(const lvl of ['LibraryLevel','AssemblyLevel','ActivityLevel','TaskLevel','RiskLevel'])assert.match(ui,new RegExp('function '+lvl));
+ assert.match(ui,/import RichTable/);assert.match(ui,/function verify\(defs:FieldDef\[\],v:Row\):string\[\]/);
+ assert.match(ui,/data-ael-action-bar/);assert.match(ui,/min-h-0 flex-1 overflow-y-auto overscroll-contain p-3' data-ael-scroll/);
+ assert.match(ui,/'draft\/assembly\/save'/);assert.match(ui,/'draft\/create',\{title,upload:/);assert.match(ui,/call<\{schema:Row\}>\('schema'\)/);
+ assert.match(ui,/download\('asset-engineering-library-'/);
+ assert.match(read('src/admin/ModulesPage.tsx'),/<AssetEngineeringLibraryBrowser canWrite=\{canWrite\} isSuper=\{isSuper\}\/>/);
+});
