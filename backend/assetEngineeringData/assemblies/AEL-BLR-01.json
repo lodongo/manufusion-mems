@@ -382,8 +382,7 @@
     "SAF_03_01_001",
     "SAF_03_01_107",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -394,8 +393,7 @@
     "AC mains",
     "Distribution panel",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 180,
    "governingClass": "AC03",
@@ -430,8 +428,7 @@
       "SAF_03_01_001",
       "SAF_03_01_107",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -442,8 +439,7 @@
       "AC mains",
       "Distribution panel",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -454,7 +450,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -1162,8 +1158,7 @@
     "SAF_03_01_107",
     "SAF_03_07_115",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -1174,8 +1169,7 @@
     "Distribution panel",
     "Natural gas inventory",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 480,
    "governingClass": "AC03",
@@ -1212,8 +1206,7 @@
       "SAF_03_01_107",
       "SAF_03_07_115",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -1224,8 +1217,7 @@
       "Distribution panel",
       "Natural gas inventory",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -1236,7 +1228,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -2327,8 +2319,7 @@
     "SAF_03_06_001",
     "SAF_03_06_002",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Natural gas inventory",
@@ -2339,8 +2330,7 @@
     "Boiler",
     "Steam line",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -2374,8 +2364,7 @@
       "SAF_03_06_001",
       "SAF_03_06_002",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Natural gas inventory",
@@ -2386,8 +2375,7 @@
       "Boiler",
       "Steam line",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -2398,7 +2386,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -3675,8 +3663,7 @@
     "SAF_03_01_001",
     "SAF_03_01_107",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -3687,8 +3674,7 @@
     "AC mains",
     "Distribution panel",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 960,
    "governingClass": "AC03",
@@ -3725,8 +3711,7 @@
       "SAF_03_01_001",
       "SAF_03_01_107",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -3737,8 +3722,7 @@
       "AC mains",
       "Distribution panel",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -3749,7 +3733,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -4267,8 +4251,7 @@
     "SAF_03_01_107",
     "SAF_03_07_115",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -4280,8 +4263,7 @@
     "Distribution panel",
     "Natural gas inventory",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 960,
    "governingClass": "AC03",
@@ -4316,8 +4298,7 @@
       "SAF_03_01_107",
       "SAF_03_07_115",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -4329,8 +4310,7 @@
       "Distribution panel",
       "Natural gas inventory",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -4341,7 +4321,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Release or restrain stored energy: Hot surface; Hot water circuit; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Release or restrain stored energy: Hot surface; Hot water circuit; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -5444,8 +5424,7 @@
     "SAF_03_01_107",
     "SAF_03_07_115",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -5456,8 +5435,7 @@
     "Distribution panel",
     "Natural gas inventory",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 60,
    "governingClass": "AC03",
@@ -5491,8 +5469,7 @@
       "SAF_03_01_107",
       "SAF_03_07_115",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -5503,8 +5480,7 @@
       "Distribution panel",
       "Natural gas inventory",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -5515,7 +5491,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -5812,8 +5788,7 @@
     "SAF_03_01_107",
     "SAF_03_07_115",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -5824,8 +5799,7 @@
     "Distribution panel",
     "Natural gas inventory",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -5859,8 +5833,7 @@
       "SAF_03_01_107",
       "SAF_03_07_115",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -5871,8 +5844,7 @@
       "Distribution panel",
       "Natural gas inventory",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -5883,7 +5855,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -6442,8 +6414,7 @@
     "SAF_03_01_107",
     "SAF_03_07_115",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -6452,8 +6423,7 @@
     "Distribution panel",
     "Natural gas inventory",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 480,
    "governingClass": "AC03",
@@ -6486,8 +6456,7 @@
       "SAF_03_01_107",
       "SAF_03_07_115",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -6496,8 +6465,7 @@
       "Distribution panel",
       "Natural gas inventory",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -6508,7 +6476,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -6833,8 +6801,7 @@
     "SAF_03_01_107",
     "SAF_03_07_115",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -6843,8 +6810,7 @@
     "Distribution panel",
     "Natural gas inventory",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -6877,8 +6843,7 @@
       "SAF_03_01_107",
       "SAF_03_07_115",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -6887,8 +6852,7 @@
       "Distribution panel",
       "Natural gas inventory",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -6899,7 +6863,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -7224,8 +7188,7 @@
     "SAF_03_01_107",
     "SAF_03_07_115",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -7234,8 +7197,7 @@
     "Distribution panel",
     "Natural gas inventory",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 480,
    "governingClass": "AC03",
@@ -7267,8 +7229,7 @@
       "SAF_03_01_107",
       "SAF_03_07_115",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -7277,8 +7238,7 @@
       "Distribution panel",
       "Natural gas inventory",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -7289,7 +7249,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -7511,8 +7471,7 @@
     "SAF_03_06_001",
     "SAF_03_06_002",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Natural gas inventory",
@@ -7523,8 +7482,7 @@
     "Boiler",
     "Steam line",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 480,
    "governingClass": "AC03",
@@ -7558,8 +7516,7 @@
       "SAF_03_06_001",
       "SAF_03_06_002",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Natural gas inventory",
@@ -7570,8 +7527,7 @@
       "Boiler",
       "Steam line",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -7582,7 +7538,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Release or restrain stored energy: Hot surface; Hot water circuit. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -7879,8 +7835,7 @@
     "SAF_03_01_107",
     "SAF_03_07_115",
     "SAF_03_06_005",
-    "SAF_03_06_003",
-    "SAF_03_07_102"
+    "SAF_03_06_003"
    ],
    "energySourceLabels": [
     "Boiler",
@@ -7889,8 +7844,7 @@
     "Distribution panel",
     "Natural gas inventory",
     "Pressurized hot water",
-    "Condensate line",
-    "Caustic inventory"
+    "Condensate line"
    ],
    "durationMinutes": 2400,
    "governingClass": "AC03",
@@ -7925,8 +7879,7 @@
       "SAF_03_01_107",
       "SAF_03_07_115",
       "SAF_03_06_005",
-      "SAF_03_06_003",
-      "SAF_03_07_102"
+      "SAF_03_06_003"
      ],
      "energySourceLabels": [
       "Boiler",
@@ -7935,8 +7888,7 @@
       "Distribution panel",
       "Natural gas inventory",
       "Pressurized hot water",
-      "Condensate line",
-      "Caustic inventory"
+      "Condensate line"
      ],
      "steps": [
       {
@@ -7947,7 +7899,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line; Caustic inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Distribution panel; Boiler; Steam line; Natural gas inventory; Pressurized hot water; Condensate line. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },

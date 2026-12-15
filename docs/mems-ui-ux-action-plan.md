@@ -414,3 +414,12 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - **Not changed.** `STEPS` and the pinned test strings; the Android wrapper (`MainActivity.java`) already handles the camera, ClipData and single content URIs, and an installed APK older than the repository wrapper cannot be fixed from the web layer; no APK was built.
 - **Evidence.** A phone-size browser walk-through (touch, 360, 390 and 768px, Daylight and Dark; 94 checks each) covering the location card, priority colours, double tap on every page, impact remove/add/empty, gallery files (good, empty, undecodable, silent picker), the review page, and that a double tap never submits: no horizontal overflow and no page errors. Unit tests in `tests/independent/wr-wizard-flow.test.mjs`; web and backend type checks; route audits; build; full test suite.
 - **Recorded deviation.** The root cause of "From gallery does nothing" on the reporting phone could not be reproduced here, since no device or APK was available. The change removes the script-opened hidden input, the early reset and the silent paths, and makes the remaining failure visible, but it has not been confirmed on that phone.
+
+## 32. Asset Engineering Library browser (MEMS Admin, Asset Management metadata) — 2026-12-16
+
+- New `src/admin/AssetEngineeringLibraryBrowser.tsx`, shown in MEMS Admin → Modules → Asset Management → Metadata, above Universal Failure Diagnostics.
+- Mobile-first drill-down with a pinned action bar (`data-ael-action-bar`: back, record, status, save, validate, submit, approve or return, download) and a single lazy-scrolling content area (`data-ael-scroll`). Levels go library → assembly → activity → task → hazard risk.
+- Lists use the shared `RichTable` with global search, column management, criteria filters, Excel export and saved templates: assemblies, assets, sectors, FMEA and activities. Record editors use the shared `Sheet`, with field verification before Apply and server validation on save.
+- Theme roles only (`text-ink`, `text-soft`, `text-muted`, `border-line`, `bg-panel`, `bg-page`, `bg-brand`); warnings use `.mems-warning`.
+- Evidence: phone-size walk-through at 390 px in Daylight and Dark, reaching every level with no page errors and no horizontal overflow (fixture-based; live data not opened).
+- Details: [Asset Engineering Library](asset-engineering-library.md).

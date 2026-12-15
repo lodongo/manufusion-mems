@@ -294,13 +294,11 @@
    ],
    "energySourceCodes": [
     "SAF_03_01_101",
-    "SAF_03_01_003",
-    "SAF_03_07_117"
+    "SAF_03_01_003"
    ],
    "energySourceLabels": [
     "Transformer",
-    "High voltage network",
-    "Fuel oil inventory"
+    "High voltage network"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -329,13 +327,11 @@
      ],
      "energySourceCodes": [
       "SAF_03_01_101",
-      "SAF_03_01_003",
-      "SAF_03_07_117"
+      "SAF_03_01_003"
      ],
      "energySourceLabels": [
       "Transformer",
-      "High voltage network",
-      "Fuel oil inventory"
+      "High voltage network"
      ],
      "steps": [
       {
@@ -346,7 +342,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -677,13 +673,11 @@
    ],
    "energySourceCodes": [
     "SAF_03_01_101",
-    "SAF_03_01_003",
-    "SAF_03_07_117"
+    "SAF_03_01_003"
    ],
    "energySourceLabels": [
     "Transformer",
-    "High voltage network",
-    "Fuel oil inventory"
+    "High voltage network"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -712,13 +706,11 @@
      ],
      "energySourceCodes": [
       "SAF_03_01_101",
-      "SAF_03_01_003",
-      "SAF_03_07_117"
+      "SAF_03_01_003"
      ],
      "energySourceLabels": [
       "Transformer",
-      "High voltage network",
-      "Fuel oil inventory"
+      "High voltage network"
      ],
      "steps": [
       {
@@ -729,7 +721,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -2149,13 +2141,11 @@
    ],
    "energySourceCodes": [
     "SAF_03_01_101",
-    "SAF_03_01_003",
-    "SAF_03_07_117"
+    "SAF_03_01_003"
    ],
    "energySourceLabels": [
     "Transformer",
-    "High voltage network",
-    "Fuel oil inventory"
+    "High voltage network"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -2183,13 +2173,11 @@
      ],
      "energySourceCodes": [
       "SAF_03_01_101",
-      "SAF_03_01_003",
-      "SAF_03_07_117"
+      "SAF_03_01_003"
      ],
      "energySourceLabels": [
       "Transformer",
-      "High voltage network",
-      "Fuel oil inventory"
+      "High voltage network"
      ],
      "steps": [
       {
@@ -2200,7 +2188,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -2520,13 +2508,11 @@
    ],
    "energySourceCodes": [
     "SAF_03_01_101",
-    "SAF_03_01_003",
-    "SAF_03_07_117"
+    "SAF_03_01_003"
    ],
    "energySourceLabels": [
     "Transformer",
-    "High voltage network",
-    "Fuel oil inventory"
+    "High voltage network"
    ],
    "durationMinutes": 960,
    "governingClass": "AC03",
@@ -2555,13 +2541,11 @@
      ],
      "energySourceCodes": [
       "SAF_03_01_101",
-      "SAF_03_01_003",
-      "SAF_03_07_117"
+      "SAF_03_01_003"
      ],
      "energySourceLabels": [
       "Transformer",
-      "High voltage network",
-      "Fuel oil inventory"
+      "High voltage network"
      ],
      "steps": [
       {
@@ -2572,7 +2556,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -3074,13 +3058,11 @@
    ],
    "energySourceCodes": [
     "SAF_03_01_101",
-    "SAF_03_01_003",
-    "SAF_03_07_117"
+    "SAF_03_01_003"
    ],
    "energySourceLabels": [
     "Transformer",
-    "High voltage network",
-    "Fuel oil inventory"
+    "High voltage network"
    ],
    "durationMinutes": 180,
    "governingClass": "AC03",
@@ -3107,13 +3089,11 @@
      ],
      "energySourceCodes": [
       "SAF_03_01_101",
-      "SAF_03_01_003",
-      "SAF_03_07_117"
+      "SAF_03_01_003"
      ],
      "energySourceLabels": [
       "Transformer",
-      "High voltage network",
-      "Fuel oil inventory"
+      "High voltage network"
      ],
      "steps": [
       {
@@ -3124,7 +3104,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -3641,14 +3621,12 @@
    "energySourceCodes": [
     "SAF_03_01_101",
     "SAF_03_01_003",
-    "SAF_03_03_001",
-    "SAF_03_07_117"
+    "SAF_03_03_001"
    ],
    "energySourceLabels": [
     "Transformer",
     "High voltage network",
-    "Suspended load",
-    "Fuel oil inventory"
+    "Suspended load"
    ],
    "durationMinutes": 480,
    "governingClass": "AC03",
@@ -3677,14 +3655,12 @@
      "energySourceCodes": [
       "SAF_03_01_101",
       "SAF_03_01_003",
-      "SAF_03_03_001",
-      "SAF_03_07_117"
+      "SAF_03_03_001"
      ],
      "energySourceLabels": [
       "Transformer",
       "High voltage network",
-      "Suspended load",
-      "Fuel oil inventory"
+      "Suspended load"
      ],
      "steps": [
       {
@@ -3695,7 +3671,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Release or restrain stored energy: Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Release or restrain stored energy: Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -4196,14 +4172,12 @@
    "energySourceCodes": [
     "SAF_03_01_101",
     "SAF_03_01_003",
-    "SAF_03_03_001",
-    "SAF_03_07_117"
+    "SAF_03_03_001"
    ],
    "energySourceLabels": [
     "Transformer",
     "High voltage network",
-    "Suspended load",
-    "Fuel oil inventory"
+    "Suspended load"
    ],
    "durationMinutes": 480,
    "governingClass": "AC03",
@@ -4232,14 +4206,12 @@
      "energySourceCodes": [
       "SAF_03_01_101",
       "SAF_03_01_003",
-      "SAF_03_03_001",
-      "SAF_03_07_117"
+      "SAF_03_03_001"
      ],
      "energySourceLabels": [
       "Transformer",
       "High voltage network",
-      "Suspended load",
-      "Fuel oil inventory"
+      "Suspended load"
      ],
      "steps": [
       {
@@ -4250,7 +4222,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Release or restrain stored energy: Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Release or restrain stored energy: Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -4750,13 +4722,11 @@
    ],
    "energySourceCodes": [
     "SAF_03_01_101",
-    "SAF_03_01_003",
-    "SAF_03_07_117"
+    "SAF_03_01_003"
    ],
    "energySourceLabels": [
     "Transformer",
-    "High voltage network",
-    "Fuel oil inventory"
+    "High voltage network"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -4784,13 +4754,11 @@
      ],
      "energySourceCodes": [
       "SAF_03_01_101",
-      "SAF_03_01_003",
-      "SAF_03_07_117"
+      "SAF_03_01_003"
      ],
      "energySourceLabels": [
       "Transformer",
-      "High voltage network",
-      "Fuel oil inventory"
+      "High voltage network"
      ],
      "steps": [
       {
@@ -4801,7 +4769,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -5120,13 +5088,11 @@
    ],
    "energySourceCodes": [
     "SAF_03_01_101",
-    "SAF_03_01_003",
-    "SAF_03_07_117"
+    "SAF_03_01_003"
    ],
    "energySourceLabels": [
     "Transformer",
-    "High voltage network",
-    "Fuel oil inventory"
+    "High voltage network"
    ],
    "durationMinutes": 480,
    "governingClass": "AC03",
@@ -5154,13 +5120,11 @@
      ],
      "energySourceCodes": [
       "SAF_03_01_101",
-      "SAF_03_01_003",
-      "SAF_03_07_117"
+      "SAF_03_01_003"
      ],
      "energySourceLabels": [
       "Transformer",
-      "High voltage network",
-      "Fuel oil inventory"
+      "High voltage network"
      ],
      "steps": [
       {
@@ -5171,7 +5135,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -5704,13 +5668,11 @@
    ],
    "energySourceCodes": [
     "SAF_03_01_101",
-    "SAF_03_01_003",
-    "SAF_03_07_117"
+    "SAF_03_01_003"
    ],
    "energySourceLabels": [
     "Transformer",
-    "High voltage network",
-    "Fuel oil inventory"
+    "High voltage network"
    ],
    "durationMinutes": 120,
    "governingClass": "AC03",
@@ -5738,13 +5700,11 @@
      ],
      "energySourceCodes": [
       "SAF_03_01_101",
-      "SAF_03_01_003",
-      "SAF_03_07_117"
+      "SAF_03_01_003"
      ],
      "energySourceLabels": [
       "Transformer",
-      "High voltage network",
-      "Fuel oil inventory"
+      "High voltage network"
      ],
      "steps": [
       {
@@ -5755,7 +5715,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },
@@ -6074,13 +6034,11 @@
    ],
    "energySourceCodes": [
     "SAF_03_01_101",
-    "SAF_03_01_003",
-    "SAF_03_07_117"
+    "SAF_03_01_003"
    ],
    "energySourceLabels": [
     "Transformer",
-    "High voltage network",
-    "Fuel oil inventory"
+    "High voltage network"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -6109,13 +6067,11 @@
      ],
      "energySourceCodes": [
       "SAF_03_01_101",
-      "SAF_03_01_003",
-      "SAF_03_07_117"
+      "SAF_03_01_003"
      ],
      "energySourceLabels": [
       "Transformer",
-      "High voltage network",
-      "Fuel oil inventory"
+      "High voltage network"
      ],
      "steps": [
       {
@@ -6126,7 +6082,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: Transformer; High voltage network; Fuel oil inventory. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+       "instruction": "Isolate and lock out: Transformer; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
        "holdPoint": true,
        "record": ""
       },

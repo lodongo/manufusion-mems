@@ -596,8 +596,7 @@
     "SAF_03_08_004",
     "SAF_03_06_101",
     "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_07_126"
+    "SAF_03_01_106"
    ],
    "energySourceLabels": [
     "Rotating shaft",
@@ -605,8 +604,7 @@
     "Hot surface",
     "Pressurized process liquid",
     "AC mains",
-    "Motor control centre",
-    "Mixed incompatible chemical inventory"
+    "Motor control centre"
    ],
    "durationMinutes": 80,
    "governingClass": "AC03",
@@ -920,8 +918,7 @@
       "SAF_03_08_114",
       "SAF_03_08_004",
       "SAF_03_01_001",
-      "SAF_03_01_106",
-      "SAF_03_07_126"
+      "SAF_03_01_106"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
@@ -929,8 +926,7 @@
       "Hot liquid product",
       "Hot surface",
       "AC mains",
-      "Motor control centre",
-      "Mixed incompatible chemical inventory"
+      "Motor control centre"
      ],
      "steps": [
       {
@@ -941,7 +937,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft; Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft; Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -1431,7 +1427,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -1847,16 +1843,14 @@
       "SAF_03_03_001",
       "SAF_03_01_001",
       "SAF_03_01_106",
-      "SAF_03_06_101",
-      "SAF_03_07_126"
+      "SAF_03_06_101"
      ],
      "energySourceLabels": [
       "Rotating shaft",
       "Suspended load",
       "AC mains",
       "Motor control centre",
-      "Pressurized process liquid",
-      "Mixed incompatible chemical inventory"
+      "Pressurized process liquid"
      ],
      "steps": [
       {
@@ -1867,7 +1861,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -2284,16 +2278,14 @@
       "SAF_03_03_001",
       "SAF_03_01_001",
       "SAF_03_01_106",
-      "SAF_03_06_101",
-      "SAF_03_07_126"
+      "SAF_03_06_101"
      ],
      "energySourceLabels": [
       "Rotating shaft",
       "Suspended load",
       "AC mains",
       "Motor control centre",
-      "Pressurized process liquid",
-      "Mixed incompatible chemical inventory"
+      "Pressurized process liquid"
      ],
      "steps": [
       {
@@ -2304,7 +2296,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -3638,16 +3630,14 @@
     "SAF_03_08_114",
     "SAF_03_08_004",
     "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_07_126"
+    "SAF_03_01_106"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "Hot liquid product",
     "Hot surface",
     "AC mains",
-    "Motor control centre",
-    "Mixed incompatible chemical inventory"
+    "Motor control centre"
    ],
    "durationMinutes": 90,
    "governingClass": "AC03",
@@ -3677,16 +3667,14 @@
       "SAF_03_08_114",
       "SAF_03_08_004",
       "SAF_03_01_001",
-      "SAF_03_01_106",
-      "SAF_03_07_126"
+      "SAF_03_01_106"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "Hot liquid product",
       "Hot surface",
       "AC mains",
-      "Motor control centre",
-      "Mixed incompatible chemical inventory"
+      "Motor control centre"
      ],
      "steps": [
       {
@@ -3697,7 +3685,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -4275,8 +4263,7 @@
     "SAF_03_08_004",
     "SAF_03_01_001",
     "SAF_03_01_106",
-    "SAF_03_06_101",
-    "SAF_03_07_126"
+    "SAF_03_06_101"
    ],
    "energySourceLabels": [
     "Rotating shaft",
@@ -4284,8 +4271,7 @@
     "Hot surface",
     "AC mains",
     "Motor control centre",
-    "Pressurized process liquid",
-    "Mixed incompatible chemical inventory"
+    "Pressurized process liquid"
    ],
    "durationMinutes": 30,
    "governingClass": "AC03",
@@ -4315,8 +4301,7 @@
       "SAF_03_08_004",
       "SAF_03_01_001",
       "SAF_03_01_106",
-      "SAF_03_06_101",
-      "SAF_03_07_126"
+      "SAF_03_06_101"
      ],
      "energySourceLabels": [
       "Rotating shaft",
@@ -4324,8 +4309,7 @@
       "Hot surface",
       "AC mains",
       "Motor control centre",
-      "Pressurized process liquid",
-      "Mixed incompatible chemical inventory"
+      "Pressurized process liquid"
      ],
      "steps": [
       {
@@ -4336,7 +4320,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft; Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft; Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -4723,16 +4707,14 @@
     "SAF_03_08_114",
     "SAF_03_08_004",
     "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_07_126"
+    "SAF_03_01_106"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "Hot liquid product",
     "Hot surface",
     "AC mains",
-    "Motor control centre",
-    "Mixed incompatible chemical inventory"
+    "Motor control centre"
    ],
    "durationMinutes": 30,
    "governingClass": "AC03",
@@ -4762,16 +4744,14 @@
       "SAF_03_08_114",
       "SAF_03_08_004",
       "SAF_03_01_001",
-      "SAF_03_01_106",
-      "SAF_03_07_126"
+      "SAF_03_01_106"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "Hot liquid product",
       "Hot surface",
       "AC mains",
-      "Motor control centre",
-      "Mixed incompatible chemical inventory"
+      "Motor control centre"
      ],
      "steps": [
       {
@@ -4782,7 +4762,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -5102,15 +5082,13 @@
     "SAF_03_02_001",
     "SAF_03_01_001",
     "SAF_03_01_106",
-    "SAF_03_06_101",
-    "SAF_03_07_126"
+    "SAF_03_06_101"
    ],
    "energySourceLabels": [
     "Rotating shaft",
     "AC mains",
     "Motor control centre",
-    "Pressurized process liquid",
-    "Mixed incompatible chemical inventory"
+    "Pressurized process liquid"
    ],
    "durationMinutes": 60,
    "governingClass": "AC03",
@@ -5138,15 +5116,13 @@
       "SAF_03_02_001",
       "SAF_03_01_001",
       "SAF_03_01_106",
-      "SAF_03_06_101",
-      "SAF_03_07_126"
+      "SAF_03_06_101"
      ],
      "energySourceLabels": [
       "Rotating shaft",
       "AC mains",
       "Motor control centre",
-      "Pressurized process liquid",
-      "Mixed incompatible chemical inventory"
+      "Pressurized process liquid"
      ],
      "steps": [
       {
@@ -5157,7 +5133,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -7175,16 +7151,14 @@
     "SAF_03_08_114",
     "SAF_03_08_004",
     "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_07_126"
+    "SAF_03_01_106"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "Hot liquid product",
     "Hot surface",
     "AC mains",
-    "Motor control centre",
-    "Mixed incompatible chemical inventory"
+    "Motor control centre"
    ],
    "durationMinutes": 60,
    "governingClass": "AC03",
@@ -7215,16 +7189,14 @@
       "SAF_03_08_114",
       "SAF_03_08_004",
       "SAF_03_01_001",
-      "SAF_03_01_106",
-      "SAF_03_07_126"
+      "SAF_03_01_106"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "Hot liquid product",
       "Hot surface",
       "AC mains",
-      "Motor control centre",
-      "Mixed incompatible chemical inventory"
+      "Motor control centre"
      ],
      "steps": [
       {
@@ -7235,7 +7207,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Hot liquid product; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -7562,7 +7534,6 @@
     "SAF_03_03_001",
     "SAF_03_01_001",
     "SAF_03_01_106",
-    "SAF_03_07_126",
     "SAF_03_08_114",
     "SAF_03_08_004"
    ],
@@ -7572,7 +7543,6 @@
     "Suspended load",
     "AC mains",
     "Motor control centre",
-    "Mixed incompatible chemical inventory",
     "Hot liquid product",
     "Hot surface"
    ],
@@ -7604,16 +7574,14 @@
       "SAF_03_02_001",
       "SAF_03_03_001",
       "SAF_03_01_001",
-      "SAF_03_01_106",
-      "SAF_03_07_126"
+      "SAF_03_01_106"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "Rotating shaft",
       "Suspended load",
       "AC mains",
-      "Motor control centre",
-      "Mixed incompatible chemical inventory"
+      "Motor control centre"
      ],
      "steps": [
       {
@@ -7624,7 +7592,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -8510,16 +8478,14 @@
       "SAF_03_03_001",
       "SAF_03_01_001",
       "SAF_03_01_106",
-      "SAF_03_06_101",
-      "SAF_03_07_126"
+      "SAF_03_06_101"
      ],
      "energySourceLabels": [
       "Rotating shaft",
       "Suspended load",
       "AC mains",
       "Motor control centre",
-      "Pressurized process liquid",
-      "Mixed incompatible chemical inventory"
+      "Pressurized process liquid"
      ],
      "steps": [
       {
@@ -8530,7 +8496,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -9949,15 +9915,13 @@
     "SAF_03_06_101",
     "SAF_03_03_001",
     "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_07_126"
+    "SAF_03_01_106"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "Suspended load",
     "AC mains",
-    "Motor control centre",
-    "Mixed incompatible chemical inventory"
+    "Motor control centre"
    ],
    "durationMinutes": 120,
    "governingClass": "AC03",
@@ -9986,15 +9950,13 @@
       "SAF_03_06_101",
       "SAF_03_03_001",
       "SAF_03_01_001",
-      "SAF_03_01_106",
-      "SAF_03_07_126"
+      "SAF_03_01_106"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "Suspended load",
       "AC mains",
-      "Motor control centre",
-      "Mixed incompatible chemical inventory"
+      "Motor control centre"
      ],
      "steps": [
       {
@@ -10005,7 +9967,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -10353,15 +10315,13 @@
     "SAF_03_06_101",
     "SAF_03_02_001",
     "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_07_126"
+    "SAF_03_01_106"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "Rotating shaft",
     "AC mains",
-    "Motor control centre",
-    "Mixed incompatible chemical inventory"
+    "Motor control centre"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -10390,15 +10350,13 @@
       "SAF_03_06_101",
       "SAF_03_02_001",
       "SAF_03_01_001",
-      "SAF_03_01_106",
-      "SAF_03_07_126"
+      "SAF_03_01_106"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "Rotating shaft",
       "AC mains",
-      "Motor control centre",
-      "Mixed incompatible chemical inventory"
+      "Motor control centre"
      ],
      "steps": [
       {
@@ -10409,7 +10367,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -10830,15 +10788,13 @@
     "SAF_03_06_101",
     "SAF_03_02_001",
     "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_07_126"
+    "SAF_03_01_106"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "Rotating shaft",
     "AC mains",
-    "Motor control centre",
-    "Mixed incompatible chemical inventory"
+    "Motor control centre"
    ],
    "durationMinutes": 420,
    "governingClass": "AC03",
@@ -11066,15 +11022,13 @@
       "SAF_03_06_101",
       "SAF_03_02_001",
       "SAF_03_01_001",
-      "SAF_03_01_106",
-      "SAF_03_07_126"
+      "SAF_03_01_106"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "Rotating shaft",
       "AC mains",
-      "Motor control centre",
-      "Mixed incompatible chemical inventory"
+      "Motor control centre"
      ],
      "steps": [
       {
@@ -11085,7 +11039,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -11510,15 +11464,13 @@
     "SAF_03_02_001",
     "SAF_03_01_001",
     "SAF_03_01_106",
-    "SAF_03_06_101",
-    "SAF_03_07_126"
+    "SAF_03_06_101"
    ],
    "energySourceLabels": [
     "Rotating shaft",
     "AC mains",
     "Motor control centre",
-    "Pressurized process liquid",
-    "Mixed incompatible chemical inventory"
+    "Pressurized process liquid"
    ],
    "durationMinutes": 180,
    "governingClass": "AC03",
@@ -11548,15 +11500,13 @@
       "SAF_03_02_001",
       "SAF_03_01_001",
       "SAF_03_01_106",
-      "SAF_03_06_101",
-      "SAF_03_07_126"
+      "SAF_03_06_101"
      ],
      "energySourceLabels": [
       "Rotating shaft",
       "AC mains",
       "Motor control centre",
-      "Pressurized process liquid",
-      "Mixed incompatible chemical inventory"
+      "Pressurized process liquid"
      ],
      "steps": [
       {
@@ -11567,7 +11517,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -11895,15 +11845,13 @@
     "SAF_03_02_001",
     "SAF_03_01_001",
     "SAF_03_01_106",
-    "SAF_03_06_101",
-    "SAF_03_07_126"
+    "SAF_03_06_101"
    ],
    "energySourceLabels": [
     "Rotating shaft",
     "AC mains",
     "Motor control centre",
-    "Pressurized process liquid",
-    "Mixed incompatible chemical inventory"
+    "Pressurized process liquid"
    ],
    "durationMinutes": 60,
    "governingClass": "AC03",
@@ -11931,15 +11879,13 @@
       "SAF_03_02_001",
       "SAF_03_01_001",
       "SAF_03_01_106",
-      "SAF_03_06_101",
-      "SAF_03_07_126"
+      "SAF_03_06_101"
      ],
      "energySourceLabels": [
       "Rotating shaft",
       "AC mains",
       "Motor control centre",
-      "Pressurized process liquid",
-      "Mixed incompatible chemical inventory"
+      "Pressurized process liquid"
      ],
      "steps": [
       {
@@ -11950,7 +11896,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },
@@ -12304,7 +12250,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+       "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
        "holdPoint": true,
        "record": ""
       },

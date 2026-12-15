@@ -233,15 +233,13 @@
     "SAF_03_06_101",
     "SAF_03_08_004",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "Hot surface",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 90,
    "governingClass": "AC03",
@@ -270,15 +268,13 @@
       "SAF_03_06_101",
       "SAF_03_08_004",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "Hot surface",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -289,7 +285,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Release or restrain stored energy: Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -758,7 +754,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Release or restrain stored energy: Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Release or restrain stored energy: Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -1448,14 +1444,12 @@
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 60,
    "governingClass": "AC03",
@@ -1483,14 +1477,12 @@
      "energySourceCodes": [
       "SAF_03_06_101",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -1501,7 +1493,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -2246,14 +2238,12 @@
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 120,
    "governingClass": "AC03",
@@ -2281,14 +2271,12 @@
      "energySourceCodes": [
       "SAF_03_06_101",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -2299,7 +2287,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -2529,14 +2517,12 @@
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 90,
    "governingClass": "AC03",
@@ -2564,14 +2550,12 @@
      "energySourceCodes": [
       "SAF_03_06_101",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -2582,7 +2566,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -2898,14 +2882,12 @@
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 90,
    "governingClass": "AC03",
@@ -2933,14 +2915,12 @@
      "energySourceCodes": [
       "SAF_03_06_101",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -2951,7 +2931,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -3402,14 +3382,12 @@
    "energySourceCodes": [
     "SAF_03_01_002",
     "SAF_03_06_002",
-    "SAF_03_06_101",
-    "SAF_03_07_126"
+    "SAF_03_06_101"
    ],
    "energySourceLabels": [
     "DC supply",
     "Steam line",
-    "Pressurized process liquid",
-    "Mixed incompatible chemical inventory"
+    "Pressurized process liquid"
    ],
    "durationMinutes": 60,
    "governingClass": "AC03",
@@ -3437,14 +3415,12 @@
      "energySourceCodes": [
       "SAF_03_01_002",
       "SAF_03_06_002",
-      "SAF_03_06_101",
-      "SAF_03_07_126"
+      "SAF_03_06_101"
      ],
      "energySourceLabels": [
       "DC supply",
       "Steam line",
-      "Pressurized process liquid",
-      "Mixed incompatible chemical inventory"
+      "Pressurized process liquid"
      ],
      "steps": [
       {
@@ -3455,7 +3431,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -3770,14 +3746,12 @@
    "energySourceCodes": [
     "SAF_03_01_002",
     "SAF_03_06_002",
-    "SAF_03_06_101",
-    "SAF_03_07_126"
+    "SAF_03_06_101"
    ],
    "energySourceLabels": [
     "DC supply",
     "Steam line",
-    "Pressurized process liquid",
-    "Mixed incompatible chemical inventory"
+    "Pressurized process liquid"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -3805,14 +3779,12 @@
      "energySourceCodes": [
       "SAF_03_01_002",
       "SAF_03_06_002",
-      "SAF_03_06_101",
-      "SAF_03_07_126"
+      "SAF_03_06_101"
      ],
      "energySourceLabels": [
       "DC supply",
       "Steam line",
-      "Pressurized process liquid",
-      "Mixed incompatible chemical inventory"
+      "Pressurized process liquid"
      ],
      "steps": [
       {
@@ -3823,7 +3795,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -4138,14 +4110,12 @@
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -4174,14 +4144,12 @@
      "energySourceCodes": [
       "SAF_03_06_101",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -4192,7 +4160,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -4527,14 +4495,12 @@
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 240,
    "governingClass": "AC03",
@@ -4563,14 +4529,12 @@
      "energySourceCodes": [
       "SAF_03_06_101",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -4581,7 +4545,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -4916,14 +4880,12 @@
    "energySourceCodes": [
     "SAF_03_01_002",
     "SAF_03_06_101",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "DC supply",
     "Pressurized process liquid",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 120,
    "governingClass": "AC03",
@@ -4952,14 +4914,12 @@
      "energySourceCodes": [
       "SAF_03_01_002",
       "SAF_03_06_101",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "DC supply",
       "Pressurized process liquid",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -4970,7 +4930,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -5306,14 +5266,12 @@
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 120,
    "governingClass": "AC03",
@@ -5342,14 +5300,12 @@
      "energySourceCodes": [
       "SAF_03_06_101",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -5360,7 +5316,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -5589,14 +5545,12 @@
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 120,
    "governingClass": "AC03",
@@ -5624,14 +5578,12 @@
      "energySourceCodes": [
       "SAF_03_06_101",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -5642,7 +5594,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
@@ -5872,14 +5824,12 @@
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_01_002",
-    "SAF_03_06_002",
-    "SAF_03_07_126"
+    "SAF_03_06_002"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "DC supply",
-    "Steam line",
-    "Mixed incompatible chemical inventory"
+    "Steam line"
    ],
    "durationMinutes": 480,
    "governingClass": "AC03",
@@ -5908,14 +5858,12 @@
      "energySourceCodes": [
       "SAF_03_06_101",
       "SAF_03_01_002",
-      "SAF_03_06_002",
-      "SAF_03_07_126"
+      "SAF_03_06_002"
      ],
      "energySourceLabels": [
       "Pressurized process liquid",
       "DC supply",
-      "Steam line",
-      "Mixed incompatible chemical inventory"
+      "Steam line"
      ],
      "steps": [
       {
@@ -5926,7 +5874,7 @@
       },
       {
        "step": 2,
-       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid; Mixed incompatible chemical inventory. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+       "instruction": "Isolate and lock out: DC supply; Steam line; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
        "holdPoint": true,
        "record": ""
       },
