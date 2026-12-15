@@ -1,0 +1,488 @@
+{
+ "code": "AEL-PLC-01-A040",
+ "name": "Reliability improvement assessment",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.03",
+ "subcategoryName": "Root Cause Elimination",
+ "activityTypeCode": "AT04",
+ "activityTypeName": "Diagnosis and Engineering Analysis",
+ "nature": "CHECK",
+ "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure through reliability improvement assessment.",
+ "trigger": "Eliminate or investigate validated underlying cause of recurring defect or failure: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-PLC-01-FM01"
+ ],
+ "disciplineCodes": [
+  "DIS-004"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 53,
+ "governingClass": "AC01",
+ "taskClasses": [
+  "AC01"
+ ],
+ "permits": [],
+ "maxInitialScore": 16,
+ "maxResidualScore": 8,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "33ace469-bf61-5599-9bab-94a49b6ddc27"
+ },
+ "tasks": [
+  {
+   "code": "AEL-PLC-01-A040-T01",
+   "sequence": 1,
+   "name": "Assess obsolete PLC or drive replacement compatibility",
+   "nature": "CHECK",
+   "machineState": "NO_INTERVENTION",
+   "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure. Assess obsolete PLC or drive replacement compatibility.",
+   "disciplineCodes": [
+    "DIS-004"
+   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope. Confirm asset/assembly identity and applicability of assess obsolete plc or drive replacement compatibility.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Verify evidence and access authorization",
+     "instruction": "Confirm offline/disconnected or read-only task boundary, asset identity and approved reference records for Obsolete PLC or VFD platform. No unauthorized equipment operation or operational command.",
+     "phase": "PREPARE",
+     "minutes": 3,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Correct evidence and authorized access verified.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Inventory hardware versions, I/O, firmware, network and safety dependencies",
+     "phase": "EXECUTE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Current configuration documented",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Review approved replacement options and identify interface, timing and certification gaps",
+     "phase": "EXECUTE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Compatibility matrix created",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Define change approval, offline test and rollback requirements",
+     "phase": "EXECUTE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Engineering decision package complete",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record cause verification or action effectiveness evidence, remaining uncertainty and recurrence review date.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Unsupported parts documented against approved equipment-specific acceptance criteria",
+    "Compatibility documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Replacement recommendation and validation plan complete without live changes"
+   ],
+   "expectedEndState": "Replacement recommendation and validation plan complete without live changes",
+   "measurements": [
+    {
+     "code": "AEL-PLC-01-A040-T01-M01",
+     "name": "Unsupported parts",
+     "unit": "count",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Obsolete PLC or VFD platform test/inspection procedure for unsupported parts; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Obsolete PLC or VFD platform OEM/design/quality/legal acceptance specification for unsupported parts"
+     }
+    },
+    {
+     "code": "AEL-PLC-01-A040-T01-M02",
+     "name": "Compatibility",
+     "unit": "",
+     "dataType": "LIST",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Obsolete PLC or VFD platform test/inspection procedure for compatibility; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Obsolete PLC or VFD platform OEM/design/quality/legal acceptance specification for compatibility"
+     }
+    }
+   ],
+   "tools": [
+    "Hardware register",
+    "OEM migration documentation",
+    "Approved drawings"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent automation personnel for Obsolete PLC or VFD platform",
+    "Approved assess obsolete plc or drive replacement compatibility method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Obsolete PLC or VFD platform"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [],
+   "durationMinutes": 53,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.03",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Obsolete PLC or VFD platform manufacturer/model maintenance or approved engineering procedure: Assess obsolete PLC or drive replacement compatibility",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "no"
+    },
+    "verdict": {
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [
+    {
+     "code": "AEL-PLC-01-A040-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Assess obsolete PLC or drive replacement compatibility’ on the obsolete plc or vfd platform, at step 1 confirm maintenance objective and scope; 2 verify evidence and access authorization; 3 inventory hardware versions, i/o, firmware, network and safety…; 4 review approved replacement options and identify interface, timing and…; 5 define change approval, offline test and rollback requirements; 6 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PLC-01-A040-T01-R02",
+     "hazardCode": "SAF_01_18_010",
+     "hazardLabel": "Process control failure",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Process control failure during ‘Assess obsolete PLC or drive replacement compatibility’ on the obsolete plc or vfd platform, at step 2 verify evidence and access authorization; 3 inventory hardware versions, i/o, firmware, network and safety…; 4 review approved replacement options and identify interface, timing and…; 5 define change approval, offline test and rollback requirements.",
+     "consequence": "Uncontrolled process or protective function loss",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-06",
+       "controlLabel": "Utilities redundancy where justified",
+       "hierarchyCode": "HC03",
+       "instruction": "Start the standby unit or connect temporary supply before the obsolete plc or vfd platform is isolated.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-01",
+       "controlLabel": "Process hazard analysis and management of change",
+       "hierarchyCode": "HC04",
+       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 16,
+   "maxResidualScore": 8,
+   "activityCode": "AEL-PLC-01-A040",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "33ace469-bf61-5599-9bab-94a49b6ddc27",
+    "taskId": "81070dc7-9f03-55e6-9f8e-c00f157b8a94",
+    "patternId": "ba307589-942b-5c98-b015-7891f5a57bda"
+   }
+  }
+ ]
+}

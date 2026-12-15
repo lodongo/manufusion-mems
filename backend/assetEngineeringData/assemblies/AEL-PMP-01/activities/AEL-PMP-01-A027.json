@@ -1,0 +1,511 @@
+{
+ "code": "AEL-PMP-01-A027",
+ "name": "Rebuild a pump after casing or shaft damage",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.08",
+ "subcategoryName": "Corrective Overhaul",
+ "activityTypeCode": "AT09",
+ "activityTypeName": "Overhaul and Refurbishment",
+ "nature": "DO",
+ "objective": "Rectify major damage found during inspection.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-PMP-01-FM06",
+  "AEL-PMP-01-FM08"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "Suspended load"
+ ],
+ "durationMinutes": 480,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-PMP-01-A027-T01",
+   "sequence": 1,
+   "name": "Replace damaged casing or shaft",
+   "nature": "DO",
+   "machineState": "REMOVED_TO_WORKSHOP",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_03_001"
+   ],
+   "energySourceLabels": [
+    "Suspended load"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Identify the removed part by tag or serial number and set it on a stable bench or stand.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Replace a casing that is below minimum thickness, or a shaft that exceeds run-out limits or shows cracks.",
+     "phase": "EXECUTE",
+     "minutes": 235,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_101",
+      "SAF_01_13_001",
+      "SAF_01_01_006"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Rebuild with new bearings, seal and wear rings and record all measurements.",
+     "phase": "EXECUTE",
+     "minutes": 235,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_101",
+      "SAF_01_13_001",
+      "SAF_01_01_006"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Rebuild record complete"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "End-suction centrifugal pump with mechanical seal"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_001",
+    "SAF_09_04_001",
+    "SAF_09_03_001"
+   ],
+   "durationMinutes": 480,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 2,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "yes",
+     "otherExposure": "no",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-PMP-01-A027-T01-R01",
+     "hazardCode": "SAF_01_06_101",
+     "hazardLabel": "Dropped lifted equipment",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_03_001",
+     "energySourceLabel": "Suspended load",
+     "exposure": "Lifting pump components with a hoist, crane or chain block during ‘Replace damaged casing or shaft’; failure of a lifting point, sling or hoist drops the load.",
+     "consequence": "Struck or crushed by a dropped load",
+     "injuryCodes": [
+      "INJ-LIFT-01",
+      "INJ-LIFT-02"
+     ],
+     "injuryLabels": [
+      "Crush fracture",
+      "Hand injury during rigging"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-LIFT-HC03-01",
+       "controlLabel": "Rated lifting equipment and certified lifting points",
+       "hierarchyCode": "HC03",
+       "instruction": "Use the designed lifting eyes or certified lifting points of the pump; never lift by shafts, pipes or cable glands.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-LIFT-HC04-03",
+       "controlLabel": "Verify load mass and centre of gravity",
+       "hierarchyCode": "HC04",
+       "instruction": "Confirm the part mass and centre of gravity from the drawing or nameplate and select slings and shackles with tagged safe working load.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-LIFT-HC04-02",
+       "controlLabel": "Inspect lifting accessories and equipment",
+       "hierarchyCode": "HC04",
+       "instruction": "Inspect the hoist, slings and shackles before the lift; remove damaged or untagged accessories.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-LIFT-HC04-04",
+       "controlLabel": "Control communications and exclusion zone",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the lift area and keep everyone clear of the load path; one person gives signals.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-LIFT-HC05-01",
+       "controlLabel": "Safety helmet for overhead exposure",
+       "hierarchyCode": "HC05",
+       "instruction": "Safety helmet for everyone in the lift area.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PMP-01-A027-T01-R02",
+     "hazardCode": "SAF_01_13_001",
+     "hazardLabel": "Heavy manual lifting",
+     "hazardCategory": "Ergonomics",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Lifting and carrying pump components, tools and spares during ‘Replace damaged casing or shaft’; awkward reach into the frame increases the load on the back.",
+     "consequence": "Back and shoulder strain from manual handling",
+     "injuryCodes": [
+      "INJ-ERG-01",
+      "INJ-ERG-02"
+     ],
+     "injuryLabels": [
+      "Lumbar strain",
+      "Disc or nerve injury"
+     ],
+     "impactCode": "SAF_02_01_017",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ERG-HC03-01",
+       "controlLabel": "Lift assist and mechanical handling",
+       "hierarchyCode": "HC03",
+       "instruction": "Use a trolley, pallet truck, chain block or lifting table for any pump part above 20 kg or awkward in shape.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ERG-HC03-02",
+       "controlLabel": "Height-adjustable workstations",
+       "hierarchyCode": "HC03",
+       "instruction": "Bring the part to waist height on a stand before dismantling it further.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ERG-HC04-01",
+       "controlLabel": "Task ergonomic assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Plan the lift: check the mass on the drawing or nameplate, use two persons where the part cannot be handled close to the body.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PMP-01-A027-T01-R03",
+     "hazardCode": "SAF_01_01_006",
+     "hazardLabel": "Crushing between machine parts",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Fingers and hands between heavy parts of the pump during ‘Replace damaged casing or shaft’; parts can slip, roll or close when fasteners are released.",
+     "consequence": "Crushed fingers or hands between components",
+     "injuryCodes": [
+      "INJ-CRU-01",
+      "INJ-CRU-02"
+     ],
+     "injuryLabels": [
+      "Finger crush fracture",
+      "Hand or limb amputation"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-CRU-HC03-03",
+       "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
+       "hierarchyCode": "HC03",
+       "instruction": "Support and block heavy parts of the pump with stands, wedges or jacking screws before fasteners are released.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-CRU-HC03-06",
+       "controlLabel": "Physical stops and guarded access to pinch points",
+       "hierarchyCode": "HC03",
+       "instruction": "Use guide studs, dowels and lifting eyes so parts are positioned without hands between mating faces.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-CRU-HC04-04",
+       "controlLabel": "Inspect fixtures and restraint condition",
+       "hierarchyCode": "HC04",
+       "instruction": "Inspect stands, blocks and lifting points before use; keep hands on the outside of the part when it moves.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-CRU-HC05-01",
+       "controlLabel": "Safety footwear for dropped parts",
+       "hierarchyCode": "HC05",
+       "instruction": "Safety footwear for dropped parts.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-PMP-01-A027"
+  }
+ ]
+}

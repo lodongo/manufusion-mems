@@ -1,6 +1,7 @@
 // Asset Engineering Library: GitHub source → verified database release → runtime reads from the database.
 //
-// Source of truth in GitHub: backend/assetEngineeringData (library.json and one JSON file per assembly).
+// Source of truth in GitHub: backend/assetEngineeringData (library.json, then one folder per assembly holding
+// assembly.json and one JSON file per activity).
 // On start-up in development the bundled source is validated, every derived value is recomputed (assetEngineeringModel)
 // and it is published as an immutable, checksum-verified release. Runtime reads come only from the database.
 //
@@ -21,7 +22,7 @@ import {gzipSync,gunzipSync} from 'node:zlib';
 import {getDoc as rawGet,listDocs as rawList,writeDoc,commitChecked,deleteDoc,nowIso,HttpError} from './core';
 import {staff} from './guards';
 import {audit} from './audit';
-import {loadMasters,normalizeAssembly,normalizeIndex,assemblySummary,AEL_SCHEMA_VERSION,AEL_METADATA_KEY,type Obj,type Masters} from './assetEngineeringModel';
+import {loadMasters,normalizeAssembly,normalizeIndex,assemblySummary,AEL_SCHEMA_VERSION,AEL_METADATA_KEY,ACTIVITY_TYPES,MACHINE_STATES,MACHINE_STATE_LABELS,STEP_PHASES,MEASUREMENT_TYPES,FOLLOW_UP_TRIGGERS,FOLLOW_UP_ACTIONS,type Obj,type Masters} from './assetEngineeringModel';
 import {ENGINEERING_LIBRARY_SCHEMA} from './assetEngineeringSchema';
 
 const ROOT='module_workspaces/AST/engineering_library/pointer';
@@ -81,13 +82,30 @@ function project(rawIndex:Obj,rawAssemblies:Obj[]):Projection&{errors:string[];w
  return {index:idx.index,indexJson,indexSha,parts,checksum,statistics,errors,warnings};
 }
 
+/**
+ * Reads the GitHub source layout: assemblies/<CODE>/assembly.json (header, components, FMEA) and
+ * assemblies/<CODE>/activities/<ACTIVITY CODE>.json, one small file per activity so each stays editable in GitHub.
+ * Folder and file names must equal the record codes; activities are ordered by code.
+ */
+export function readEngineeringAssemblies(dir:URL){
+ const root=new URL('assemblies/',dir);
+ const codes=readdirSync(root,{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name).sort();
+ const stray=readdirSync(root,{withFileTypes:true}).filter(d=>!d.isDirectory()).map(d=>d.name);
+ if(stray.length)throw Error('Only assembly folders are allowed in assemblies/: '+stray.slice(0,5).join(', '));
+ return codes.map(code=>{
+  const head=JSON.parse(readFileSync(new URL(code+'/assembly.json',root),'utf8'));
+  if(head.code!==code)throw Error('Assembly folder name must match its code: '+code);
+  if(Array.isArray(head.activities)&&head.activities.length)throw Error(code+'/assembly.json must not contain activities; use the activities folder');
+  let files:string[]=[];
+  try{files=readdirSync(new URL(code+'/activities/',root)).filter(f=>f.endsWith('.json')).sort();}catch{files=[];}
+  const activities=files.map(f=>{const a=JSON.parse(readFileSync(new URL(code+'/activities/'+f,root),'utf8'));if(a.code+'.json'!==f)throw Error('Activity file name must match its code: '+code+'/'+f);return a;});
+  return {...head,activities};
+ });
+}
 export function engineeringSource(){
  const dir=new URL('./assetEngineeringData/',import.meta.url);
  const index=JSON.parse(readFileSync(new URL('library.json',dir),'utf8'));
- const files=readdirSync(new URL('assemblies/',dir)).filter(f=>f.endsWith('.json')).sort();
- const assemblies=files.map(f=>JSON.parse(readFileSync(new URL('assemblies/'+f,dir),'utf8')));
- for(const [i,f] of files.entries())if(assemblies[i].code+'.json'!==f)throw Error('Assembly file name must match its code: '+f);
- return project(index,assemblies);
+ return project(index,readEngineeringAssemblies(dir));
 }
 
 const releaseIdFor=(source:'github'|'admin',p:Projection)=>(source==='github'?'gh-':'adm-')+String(p.index.libraryVersion).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)+'-'+p.checksum.slice(0,16);
@@ -256,7 +274,10 @@ export const assetEngineeringRoutes={
   // Pick-lists for the editor: controlled codes only, never free text references.
   const m=masters(),list=(mp:Map<string,Obj>,extra:(x:Obj)=>Obj=()=>({}))=>[...mp.values()].filter(x=>x.active!==false).map(x=>({code:x.code,label:x.label,category:x.category||'',...extra(x)}));
   return {hazards:list(m.hazards),energy:list(m.energy),mitigations:list(m.mitigations,x=>({hierarchyCode:x.hierarchyCode,subcategory:x.subcategory})),injuries:list(m.injuries),impacts:list(m.impacts),permits:list(m.permits),ppe:list(m.ppe),disciplines:list(m.disciplines),frequencies:list(m.frequencies),
-   classes:[...m.classes.values()].map(c=>({code:c.code,label:c.label})),subcategories:[...m.subcategories.values()],failureModes:[...m.failureModes.values()].map(x=>({code:x.code,label:x.label})),matrix:m.matrix};
+   classes:[...m.classes.values()].map(c=>({code:c.code,label:c.label})),subcategories:[...m.subcategories.values()],failureModes:[...m.failureModes.values()].map(x=>({code:x.code,label:x.label})),matrix:m.matrix,
+   activityTypes:ACTIVITY_TYPES.map(t=>({code:t.code,label:t.name})),machineStates:MACHINE_STATES.map(c=>({code:c,label:MACHINE_STATE_LABELS[c]})),
+   stepPhases:STEP_PHASES.map(c=>({code:c,label:c.charAt(0)+c.slice(1).toLowerCase()})),measurementTypes:MEASUREMENT_TYPES.map(c=>({code:c,label:c})),
+   followUpTriggers:FOLLOW_UP_TRIGGERS.map(c=>({code:c,label:c.toLowerCase().replaceAll('_',' ')})),followUpActions:FOLLOW_UP_ACTIONS.map(c=>({code:c,label:c.toLowerCase().replaceAll('_',' ')}))};
  })],
  'POST /api/admin/asset/engineering/draft':[staff('admin.asset.engineering.draft.read','read',async ctx=>{
   const d=await draftDoc(str(ctx.body.draftId,100));
@@ -296,8 +317,8 @@ export const assetEngineeringRoutes={
   const r=normalizeIndex({...(ctx.body.index as Obj),metadataKey:AEL_METADATA_KEY,schemaVersion:AEL_SCHEMA_VERSION},codes);
   if(r.errors.length)throw new HttpError(400,'Fix '+r.errors.length+' problem(s): '+r.errors.slice(0,8).join(' · '));
   const raw=ctx.body.index as Obj;
-  const kept={...raw,metadataKey:AEL_METADATA_KEY,schemaVersion:AEL_SCHEMA_VERSION,sectors:r.index.sectors,assets:r.index.assets,libraryVersion:r.index.libraryVersion};
-  await touchDraft(d,ctx,{indexGz:pack(canon(kept)),indexSha:sha(canon(kept))},'Updated library header, sectors and assets ('+r.index.sectors.length+' sectors, '+r.index.assets.length+' assets)');
+  const kept={...raw,metadataKey:AEL_METADATA_KEY,schemaVersion:AEL_SCHEMA_VERSION,sectors:r.index.sectors,assets:r.index.assets,libraryVersion:r.index.libraryVersion,subcategoryWorkflow:r.index.subcategoryWorkflow,technicalReferences:r.index.technicalReferences};
+  await touchDraft(d,ctx,{indexGz:pack(canon(kept)),indexSha:sha(canon(kept))},'Updated library header, sectors, assets and standards ('+r.index.sectors.length+' sectors, '+r.index.assets.length+' assets, '+r.index.technicalReferences.length+' references)');
   await audit([{category:'admin',action:'asset.engineering.draft.index',actor:ctx.actor,meta:ctx.meta,target:target(String(d.data.id),String(d.data.title)),details:'Sectors '+r.index.sectors.length+', assets '+r.index.assets.length}]);
   return {ok:true,warnings:r.warnings.slice(0,50)};
  })],

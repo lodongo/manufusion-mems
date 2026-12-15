@@ -1,0 +1,360 @@
+{
+ "code": "AEL-PLC-01",
+ "name": "PLC control system",
+ "family": "Automation",
+ "status": "AUTHORED",
+ "description": "Programmable logic controller with CPU, redundant or single 24 V DC power supply, local and remote I/O modules, communication modules (industrial Ethernet, fieldbus), memory card, backup battery, application program and HMI connection, in a ventilated control panel.",
+ "function": "Read inputs, execute the approved application logic and drive outputs every scan, maintain communication with HMIs and other controllers, and retain the program and data through power loss.",
+ "performanceStandard": "Scan time within design; no unplanned stops from controller faults; program version matches the controlled backup; panel temperature below 40 °C; network diagnostics without errors.",
+ "operatingContext": "Control panels near machines or in control rooms; electrical noise, heat, dust and humidity; remote access for support may exist.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Machine controller",
+  "Process unit controller",
+  "Utility plant controller"
+ ],
+ "disciplineCodes": [
+  "DIS-004",
+  "DIS-034",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_002",
+  "SAF_03_01_107",
+  "SAF_03_02_010",
+  "SAF_03_05_005"
+ ],
+ "energySourceLabels": [
+  "DC supply",
+  "Distribution panel",
+  "Moving machine element",
+  "Air operated valve"
+ ],
+ "components": [
+  {
+   "code": "AEL-PLC-01-C01",
+   "name": "CPU and memory card",
+   "function": "Execute and store the program"
+  },
+  {
+   "code": "AEL-PLC-01-C02",
+   "name": "Power supply",
+   "function": "Supply 24 V DC to the controller and I/O"
+  },
+  {
+   "code": "AEL-PLC-01-C03",
+   "name": "I/O modules",
+   "function": "Interface field signals"
+  },
+  {
+   "code": "AEL-PLC-01-C04",
+   "name": "Communication modules and network",
+   "function": "Connect to HMIs, drives and remote I/O"
+  },
+  {
+   "code": "AEL-PLC-01-C05",
+   "name": "Backup battery",
+   "function": "Retains data on power loss"
+  },
+  {
+   "code": "AEL-PLC-01-C06",
+   "name": "Application program and configuration",
+   "function": "Defines machine behaviour"
+  },
+  {
+   "code": "AEL-PLC-01-C07",
+   "name": "Panel cooling and filters",
+   "function": "Keep electronics within temperature"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-PLC-01-FM01",
+   "component": "Application program and configuration",
+   "function": "",
+   "failureMode": "Program changed or corrupted without control",
+   "failureMasterCode": "FM-I-588C608DD9F2",
+   "failureMasterLabel": "Configuration fails to implement intended behavior",
+   "mechanism": "Unapproved online edits, wrong version download or corruption",
+   "causes": [
+    "No change control",
+    "Shared engineering laptops",
+    "Malware"
+   ],
+   "localEffect": "Unexpected machine behaviour",
+   "endEffect": "Unsafe or wrong operation, production loss",
+   "detectionMethods": [
+    "Version comparison with backup",
+    "Change log review"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 162,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PLC-01-A001",
+    "AEL-PLC-01-A004",
+    "AEL-PLC-01-A008",
+    "AEL-PLC-01-A013",
+    "AEL-PLC-01-A016",
+    "AEL-PLC-01-A017",
+    "AEL-PLC-01-A018",
+    "AEL-PLC-01-A020",
+    "AEL-PLC-01-A021",
+    "AEL-PLC-01-A022",
+    "AEL-PLC-01-A023",
+    "AEL-PLC-01-A024",
+    "AEL-PLC-01-A025",
+    "AEL-PLC-01-A026",
+    "AEL-PLC-01-A027",
+    "AEL-PLC-01-A028",
+    "AEL-PLC-01-A029",
+    "AEL-PLC-01-A030",
+    "AEL-PLC-01-A031",
+    "AEL-PLC-01-A032",
+    "AEL-PLC-01-A033",
+    "AEL-PLC-01-A034",
+    "AEL-PLC-01-A035",
+    "AEL-PLC-01-A036",
+    "AEL-PLC-01-A037",
+    "AEL-PLC-01-A038",
+    "AEL-PLC-01-A039",
+    "AEL-PLC-01-A040",
+    "AEL-PLC-01-A041",
+    "AEL-PLC-01-A042",
+    "AEL-PLC-01-A043",
+    "AEL-PLC-01-A044",
+    "AEL-PLC-01-A045",
+    "AEL-PLC-01-A046",
+    "AEL-PLC-01-A047",
+    "AEL-PLC-01-A048"
+   ]
+  },
+  {
+   "code": "AEL-PLC-01-FM02",
+   "component": "Power supply",
+   "function": "",
+   "failureMode": "24 V supply fails",
+   "failureMasterCode": "FM-I-EAE280795283",
+   "failureMasterLabel": "Source fails to supply voltage",
+   "mechanism": "Electrolytic capacitor ageing and overheating",
+   "causes": [
+    "High panel temperature",
+    "Age"
+   ],
+   "localEffect": "Controller stops, I/O lost",
+   "endEffect": "Machine stops",
+   "detectionMethods": [
+    "Output voltage check",
+    "Redundancy alarm"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PLC-01-A001",
+    "AEL-PLC-01-A006",
+    "AEL-PLC-01-A007",
+    "AEL-PLC-01-A009",
+    "AEL-PLC-01-A010",
+    "AEL-PLC-01-A014",
+    "AEL-PLC-01-A015",
+    "AEL-PLC-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-PLC-01-FM03",
+   "component": "I/O modules",
+   "function": "",
+   "failureMode": "I/O channel fails",
+   "failureMasterCode": "FM-I-6A84563FCEC6",
+   "failureMasterLabel": "Input channel fails to acquire signal",
+   "mechanism": "Overvoltage, short circuits or moisture damage channels",
+   "causes": [
+    "Field wiring faults",
+    "Surges"
+   ],
+   "localEffect": "Signal frozen or wrong",
+   "endEffect": "Wrong control action",
+   "detectionMethods": [
+    "Diagnostics",
+    "Loop check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PLC-01-A002",
+    "AEL-PLC-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-PLC-01-FM04",
+   "component": "Communication modules and network",
+   "function": "",
+   "failureMode": "Communication lost",
+   "failureMasterCode": "FM-I-8B131D595593",
+   "failureMasterLabel": "Network path fails to carry messages",
+   "mechanism": "Cable damage, connector failure, switch failure or address conflict",
+   "causes": [
+    "Damaged cables",
+    "Unmanaged changes"
+   ],
+   "localEffect": "Communication alarms, HMI frozen",
+   "endEffect": "Loss of control and visibility",
+   "detectionMethods": [
+    "Network diagnostics"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PLC-01-A003",
+    "AEL-PLC-01-A010",
+    "AEL-PLC-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-PLC-01-FM05",
+   "component": "Backup battery",
+   "function": "",
+   "failureMode": "Backup battery depleted",
+   "failureMasterCode": "FM-I-EA12D9692465",
+   "failureMasterLabel": "Battery fails to retain charge",
+   "mechanism": "Battery end of life",
+   "causes": [
+    "Not replaced at interval"
+   ],
+   "localEffect": "Battery low warning",
+   "endEffect": "Retained data or program lost at power loss",
+   "detectionMethods": [
+    "Battery status"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PLC-01-A001",
+    "AEL-PLC-01-A004",
+    "AEL-PLC-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-PLC-01-FM06",
+   "component": "Panel cooling and filters",
+   "function": "",
+   "failureMode": "Panel overheats",
+   "failureMasterCode": "FM-I-5869B24C04EC",
+   "failureMasterLabel": "Cooling system fails to maintain operating condition",
+   "mechanism": "Blocked filters or failed fans",
+   "causes": [
+    "Dust",
+    "Fan failure"
+   ],
+   "localEffect": "High panel temperature",
+   "endEffect": "Electronic failures",
+   "detectionMethods": [
+    "Panel temperature"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PLC-01-A005",
+    "AEL-PLC-01-A006",
+    "AEL-PLC-01-A009"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 7,
+  "failureModes": 6,
+  "highCriticality": 1,
+  "activities": 48,
+  "tasks": 49,
+  "steps": 263,
+  "risks": 106,
+  "mitigations": 388,
+  "measurements": 56,
+  "criticalSteps": 175,
+  "importedTasks": 29,
+  "activitiesBySubcategory": {
+   "MT01.01": 3,
+   "MT01.02": 3,
+   "MT01.03": 3,
+   "MT02.01": 2,
+   "MT02.02": 1,
+   "MT02.03": 3,
+   "MT02.04": 3,
+   "MT02.05": 1,
+   "MT02.06": 3,
+   "MT02.07": 2,
+   "MT02.08": 1,
+   "MT03.01": 2,
+   "MT03.02": 3,
+   "MT03.03": 5,
+   "MT03.04": 5,
+   "MT03.05": 1,
+   "MT03.06": 2,
+   "MT03.07": 2,
+   "MT03.08": 3
+  },
+  "activitiesByType": {
+   "AT02": 17,
+   "AT11": 4,
+   "AT04": 13,
+   "AT07": 2,
+   "AT05": 3,
+   "AT09": 1,
+   "AT15": 1,
+   "AT10": 1,
+   "AT13": 2,
+   "AT03": 4
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC01": 33,
+   "AC03": 7,
+   "AC05": 1,
+   "AC06": 8
+  }
+ },
+ "references": [
+  "IEC 61131 Programmable controllers",
+  "IEC 62443 Industrial communication networks – security"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

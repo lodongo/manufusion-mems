@@ -1,0 +1,722 @@
+{
+ "code": "AEL-CMP-01-A021",
+ "name": "Compressor inspection",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.02",
+ "subcategoryName": "Partial Breakdown",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Restore lost subsystem or degraded required function through compressor inspection.",
+ "trigger": "Restore lost subsystem or degraded required function: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-CMP-01-FM02",
+  "AEL-CMP-01-FM03",
+  "AEL-CMP-01-FM01"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_02_119",
+  "SAF_03_06_114",
+  "SAF_03_05_001",
+  "SAF_03_08_004",
+  "SAF_03_08_006"
+ ],
+ "energySourceLabels": [
+  "Compressor rotor",
+  "Gas compressor discharge",
+  "Compressed air header",
+  "Hot surface",
+  "Residual heat"
+ ],
+ "durationMinutes": 27,
+ "governingClass": "AC01",
+ "taskClasses": [
+  "AC01"
+ ],
+ "permits": [],
+ "maxInitialScore": 20,
+ "maxResidualScore": 5,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "0241fd22-35be-5d81-bf07-1637be307007"
+ },
+ "tasks": [
+  {
+   "code": "AEL-CMP-01-A021-T01",
+   "sequence": 1,
+   "name": "Check rotary screw compressor operating indicators",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "Restore lost subsystem or degraded required function. Check rotary screw compressor operating indicators.",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_119",
+    "SAF_03_06_114",
+    "SAF_03_05_001",
+    "SAF_03_08_004",
+    "SAF_03_08_006"
+   ],
+   "energySourceLabels": [
+    "Compressor rotor",
+    "Gas compressor discharge",
+    "Compressed air header",
+    "Hot surface",
+    "Residual heat"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs. Confirm asset/assembly identity and applicability of check rotary screw compressor operating indicators.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Confirm safe external observation boundary",
+     "instruction": "Observe Rotary screw air compressor only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
+     "phase": "PREPARE",
+     "minutes": 4,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_09_010",
+      "SAF_01_10_001",
+      "SAF_01_11_001"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Read discharge pressure, temperature and oil level at approved safe display or sight glass",
+     "phase": "EXECUTE",
+     "minutes": 4,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Operating values captured",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_09_010",
+      "SAF_01_10_001",
+      "SAF_01_11_001",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Review separator differential pressure and service alarms",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Restriction and alarms recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_09_010",
+      "SAF_01_10_001",
+      "SAF_01_11_001",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Observe external leaks and abnormal sound from safe location",
+     "phase": "EXECUTE",
+     "minutes": 4,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Defects documented",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_09_010",
+      "SAF_01_10_001",
+      "SAF_01_11_001",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record subsystem recovery, remaining restrictions and actual functional loss duration.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Discharge pressure documented against approved equipment-specific acceptance criteria",
+    "Discharge temperature documented against approved equipment-specific acceptance criteria",
+    "Separator differential documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Compressor condition classified with operating context"
+   ],
+   "expectedEndState": "Compressor condition classified with operating context",
+   "measurements": [
+    {
+     "code": "AEL-CMP-01-A021-T01-M01",
+     "name": "Discharge pressure",
+     "unit": "kPa",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Rotary screw air compressor test/inspection procedure for discharge pressure; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Rotary screw air compressor OEM/design/quality/legal acceptance specification for discharge pressure"
+     }
+    },
+    {
+     "code": "AEL-CMP-01-A021-T01-M02",
+     "name": "Discharge temperature",
+     "unit": "°C",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Rotary screw air compressor test/inspection procedure for discharge temperature; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Rotary screw air compressor OEM/design/quality/legal acceptance specification for discharge temperature"
+     }
+    },
+    {
+     "code": "AEL-CMP-01-A021-T01-M03",
+     "name": "Separator differential",
+     "unit": "kPa",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Rotary screw air compressor test/inspection procedure for separator differential; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Rotary screw air compressor OEM/design/quality/legal acceptance specification for separator differential"
+     }
+    }
+   ],
+   "tools": [
+    "HMI or installed instruments",
+    "Approved trend sheet"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent mechanical personnel for Rotary screw air compressor",
+    "Approved check rotary screw compressor operating indicators method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Rotary screw air compressor"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_01_005",
+    "SAF_09_03_002",
+    "SAF_09_03_003",
+    "SAF_09_02_002"
+   ],
+   "durationMinutes": 27,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Rotary screw air compressor manufacturer/model maintenance or approved engineering procedure: Check rotary screw compressor operating indicators",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "no"
+    },
+    "verdict": {
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [
+    {
+     "code": "AEL-CMP-01-A021-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Check rotary screw compressor operating indicators’ on the rotary screw air compressor, at step 1 confirm maintenance objective and scope; 3 read discharge pressure, temperature and oil level at approved safe…; 4 review separator differential pressure and service alarms; 5 observe external leaks and abnormal sound from safe location; 6 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CMP-01-A021-T01-R02",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_119",
+     "energySourceLabel": "Compressor rotor",
+     "exposure": "Exposed rotating shaft during ‘Check rotary screw compressor operating indicators’ on the rotary screw air compressor, at step 2 confirm safe external observation boundary; 3 read discharge pressure, temperature and oil level at approved safe…; 4 review separator differential pressure and service alarms; 5 observe external leaks and abnormal sound from safe location.",
+     "consequence": "Entanglement if guarding is breached",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 20,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CMP-01-A021-T01-R03",
+     "hazardCode": "SAF_01_09_010",
+     "hazardLabel": "Pressurized pipe opening",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_114",
+     "energySourceLabel": "Gas compressor discharge",
+     "exposure": "Pressurized pipe opening during ‘Check rotary screw compressor operating indicators’ on the rotary screw air compressor, at step 2 confirm safe external observation boundary; 3 read discharge pressure, temperature and oil level at approved safe…; 4 review separator differential pressure and service alarms; 5 observe external leaks and abnormal sound from safe location.",
+     "consequence": "Fluid jet, pressure release or fragmentation injury",
+     "injuryCodes": [
+      "INJ-PRS-01"
+     ],
+     "injuryLabels": [
+      "Blunt or penetrating injury from fragments"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 20,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PRS-HC03-02",
+       "controlLabel": "Lockable isolation and monitored pressure indication",
+       "hierarchyCode": "HC03",
+       "instruction": "Close and lock the suction, discharge and bypass valves of the rotary screw air compressor; fit blanks or double block and bleed where the isolation must be positive.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PRS-HC04-02",
+       "controlLabel": "Verify isolation and residual pressure",
+       "hierarchyCode": "HC04",
+       "instruction": "Do not open pressurized boundary during external observation; use existing approved indicators.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CMP-01-A021-T01-R04",
+     "hazardCode": "SAF_01_10_001",
+     "hazardLabel": "Hot surface contact",
+     "hazardCategory": "Thermal",
+     "energySourceCode": "SAF_03_08_004",
+     "energySourceLabel": "Hot surface",
+     "exposure": "Hot surface contact during ‘Check rotary screw compressor operating indicators’ on the rotary screw air compressor, at step 2 confirm safe external observation boundary; 3 read discharge pressure, temperature and oil level at approved safe…; 4 review separator differential pressure and service alarms; 5 observe external leaks and abnormal sound from safe location.",
+     "consequence": "Contact burns or scalding",
+     "injuryCodes": [
+      "INJ-HOT-01"
+     ],
+     "injuryLabels": [
+      "Contact burn"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 2,
+      "S": 2,
+      "E": 3,
+      "A": 1,
+      "score": 12,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HOT-HC03-01",
+       "controlLabel": "Thermal insulation and guarded hot surfaces",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain thermal insulation and barriers; use noncontact observation from approved position.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HOT-HC04-01",
+       "controlLabel": "Verify safe temperature before maintenance",
+       "hierarchyCode": "HC04",
+       "instruction": "Do not touch potentially hot equipment; check approved temperature limits.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 2,
+      "E": 2,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CMP-01-A021-T01-R05",
+     "hazardCode": "SAF_01_11_001",
+     "hazardLabel": "Excessive continuous noise",
+     "hazardCategory": "Physical agents",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Excessive continuous noise during ‘Check rotary screw compressor operating indicators’ on the rotary screw air compressor, at step 2 confirm safe external observation boundary; 3 read discharge pressure, temperature and oil level at approved safe…; 4 review separator differential pressure and service alarms; 5 observe external leaks and abnormal sound from safe location.",
+     "consequence": "Noise-induced hearing loss",
+     "injuryCodes": [
+      "INJ-NOISE-01"
+     ],
+     "injuryLabels": [
+      "Noise-induced sensorineural hearing loss"
+     ],
+     "impactCode": "SAF_02_01_010",
+     "initial": {
+      "P": 3,
+      "S": 2,
+      "E": 3,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-NOISE-HC03-01",
+       "controlLabel": "Acoustic enclosure and isolation",
+       "hierarchyCode": "HC03",
+       "instruction": "Keep acoustic enclosures and silencers of the rotary screw air compressor fitted and closed.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-NOISE-HC04-01",
+       "controlLabel": "Noise survey and personal dosimetry",
+       "hierarchyCode": "HC04",
+       "instruction": "Use approved noise survey/exposure information for the designated work location.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-NOISE-HC05-01",
+       "controlLabel": "Hearing protectors selected for measured exposure and communication needs",
+       "hierarchyCode": "HC05",
+       "instruction": "Use hearing protection selected for assessed noise exposure where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 1,
+      "E": 2,
+      "A": 1,
+      "score": 2,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 20,
+   "maxResidualScore": 5,
+   "activityCode": "AEL-CMP-01-A021",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "0241fd22-35be-5d81-bf07-1637be307007",
+    "taskId": "db583f10-2b35-56c6-a04c-d230d945b141",
+    "patternId": "59055f7d-9799-5b31-a643-272777f81bb3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1054 @@
+{
+ "code": "AEL-VFD-01-A001",
+ "name": "Restore a drive that will not reset after a power fault",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.01",
+ "subcategoryName": "Total Breakdown",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "CHECK_AND_DO",
+ "objective": "Find and replace the failed drive part after a short-circuit or earth-fault trip.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-VFD-01-FM03",
+  "AEL-VFD-01-FM07"
+ ],
+ "disciplineCodes": [
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_107",
+  "SAF_03_01_113"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Distribution panel",
+  "DC link bus"
+ ],
+ "durationMinutes": 180,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_01_001"
+ ],
+ "maxInitialScore": 48,
+ "maxResidualScore": 6,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-VFD-01-A001-T01",
+   "sequence": 1,
+   "name": "Read fault history and test motor and cable insulation",
+   "nature": "CHECK",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-003"
+   ],
+   "energySourceCodes": [
+    "SAF_03_01_001",
+    "SAF_03_01_107",
+    "SAF_03_01_113"
+   ],
+   "energySourceLabels": [
+    "AC mains",
+    "Distribution panel",
+    "DC link bus"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the drive identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Distribution panel; DC link bus. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_02_108"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Record the fault code and history from the keypad or software before resetting anything.",
+     "phase": "EXECUTE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_02_108"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Isolate, wait the DC link discharge time and measure DC link voltage below 50 V.",
+     "phase": "EXECUTE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_02_108"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Disconnect the motor cable at the drive and test motor and cable insulation at 1000 V.",
+     "phase": "EXECUTE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_02_108"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Motor and cable insulation known before power is reapplied"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Low-voltage variable frequency drive"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_03_004",
+    "SAF_09_01_003"
+   ],
+   "durationMinutes": 60,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC07"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-VFD-01-A001-T01-R01",
+     "hazardCode": "SAF_01_02_101",
+     "hazardLabel": "Direct contact with energized parts",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Conductors and terminals of the drive exposed during ‘Read fault history and test motor and cable insulation’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+     "consequence": "Electric shock or electrocution from contact with conductors believed dead",
+     "injuryCodes": [
+      "INJ-ELE-01",
+      "INJ-ELE-02",
+      "INJ-ELE-03"
+     ],
+     "injuryLabels": [
+      "Electric shock with tetanic contraction",
+      "Ventricular fibrillation or cardiac arrest",
+      "Deep electrical burns and tissue necrosis"
+     ],
+     "impactCode": "SAF_02_01_012",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ELE-HC03-04",
+       "controlLabel": "Lockable disconnects for every credible supply and backfeed",
+       "hierarchyCode": "HC03",
+       "instruction": "Open and lock the drive supply at its identified isolator; withdraw fuses or rack out the breaker where that is the designed isolation.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ELE-HC04-02",
+       "controlLabel": "Identify all sources and verify absence of voltage using approved method",
+       "hierarchyCode": "HC04",
+       "instruction": "Prove absence of voltage at the point of work phase to phase and phase to earth with an approved tester proved before and after on a known source.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ELE-HC04-03",
+       "controlLabel": "Equipment-specific LOTO and reaccumulation review",
+       "hierarchyCode": "HC04",
+       "instruction": "Identify every source on the drawing: control supplies, anti-condensation heaters, interposing circuits and backfeed through drives or capacitors; isolate each.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ELE-HC04-01",
+       "controlLabel": "Qualified electrical persons only",
+       "hierarchyCode": "HC04",
+       "instruction": "Only competent, authorized electrical persons isolate, test and work on the conductors.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ELE-HC05-01",
+       "controlLabel": "Voltage-rated insulating gloves with protectors as required",
+       "hierarchyCode": "HC05",
+       "instruction": "Voltage-rated insulating gloves while proving dead.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-VFD-01-A001-T01-R02",
+     "hazardCode": "SAF_01_02_108",
+     "hazardLabel": "DC link stored charge",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_113",
+     "energySourceLabel": "DC link bus",
+     "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the drive hold charge after isolation during ‘Read fault history and test motor and cable insulation’.",
+     "consequence": "Shock or arc burn from stored charge",
+     "injuryCodes": [
+      "INJ-BAT-01"
+     ],
+     "injuryLabels": [
+      "Electrical shock or arc burn"
+     ],
+     "impactCode": "SAF_02_01_012",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-BAT-HC03-02",
+       "controlLabel": "Interlocked isolation and verified discharge monitoring",
+       "hierarchyCode": "HC03",
+       "instruction": "Wait the discharge time marked on the drive and use the designed discharge provision.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-BAT-HC04-01",
+       "controlLabel": "Manufacturer-specific isolation and discharge verification",
+       "hierarchyCode": "HC04",
+       "instruction": "Measure DC link or capacitor voltage at the terminals and confirm it is below the safe limit before touching.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-BAT-HC05-01",
+       "controlLabel": "Electrical or arc-rated PPE based on assessment",
+       "hierarchyCode": "HC05",
+       "instruction": "Insulating gloves while measuring residual voltage.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 30,
+   "maxResidualScore": 4,
+   "activityCode": "AEL-VFD-01-A001"
+  },
+  {
+   "code": "AEL-VFD-01-A001-T02",
+   "sequence": 2,
+   "name": "Replace the drive or power module and restore parameters",
+   "nature": "CHECK_AND_DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-003"
+   ],
+   "energySourceCodes": [
+    "SAF_03_01_001",
+    "SAF_03_01_107",
+    "SAF_03_01_113"
+   ],
+   "energySourceLabels": [
+    "AC mains",
+    "Distribution panel",
+    "DC link bus"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the drive identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Distribution panel; DC link bus. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 2,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_02_108"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Replace the drive or module with an identical type, rating and firmware compatible unit.",
+     "phase": "EXECUTE",
+     "minutes": 30,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_02_108",
+      "SAF_01_19_118",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Download parameters from the controlled backup and compare with the record.",
+     "phase": "EXECUTE",
+     "minutes": 30,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_02_108",
+      "SAF_01_19_118",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Run the motor identification routine if required, then test-run with the load.",
+     "phase": "TEST",
+     "minutes": 30,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_02_108",
+      "SAF_01_19_118",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Parameters match backup",
+    "Motor runs at reference speed"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [
+    "Exchange drive or power module of the same type and rating"
+   ],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Low-voltage variable frequency drive"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_03_004",
+    "SAF_09_01_003",
+    "SAF_09_04_001"
+   ],
+   "durationMinutes": 120,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 2,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC07"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-VFD-01-A001-T02-R01",
+     "hazardCode": "SAF_01_02_101",
+     "hazardLabel": "Direct contact with energized parts",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Conductors and terminals of the drive exposed during ‘Replace the drive or power module and restore parameters’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+     "consequence": "Electric shock or electrocution from contact with conductors believed dead",
+     "injuryCodes": [
+      "INJ-ELE-01",
+      "INJ-ELE-02",
+      "INJ-ELE-03"
+     ],
+     "injuryLabels": [
+      "Electric shock with tetanic contraction",
+      "Ventricular fibrillation or cardiac arrest",
+      "Deep electrical burns and tissue necrosis"
+     ],
+     "impactCode": "SAF_02_01_012",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ELE-HC03-04",
+       "controlLabel": "Lockable disconnects for every credible supply and backfeed",
+       "hierarchyCode": "HC03",
+       "instruction": "Open and lock the drive supply at its identified isolator; withdraw fuses or rack out the breaker where that is the designed isolation.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ELE-HC04-02",
+       "controlLabel": "Identify all sources and verify absence of voltage using approved method",
+       "hierarchyCode": "HC04",
+       "instruction": "Prove absence of voltage at the point of work phase to phase and phase to earth with an approved tester proved before and after on a known source.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ELE-HC04-03",
+       "controlLabel": "Equipment-specific LOTO and reaccumulation review",
+       "hierarchyCode": "HC04",
+       "instruction": "Identify every source on the drawing: control supplies, anti-condensation heaters, interposing circuits and backfeed through drives or capacitors; isolate each.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ELE-HC04-01",
+       "controlLabel": "Qualified electrical persons only",
+       "hierarchyCode": "HC04",
+       "instruction": "Only competent, authorized electrical persons isolate, test and work on the conductors.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ELE-HC05-01",
+       "controlLabel": "Voltage-rated insulating gloves with protectors as required",
+       "hierarchyCode": "HC05",
+       "instruction": "Voltage-rated insulating gloves while proving dead.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-VFD-01-A001-T02-R02",
+     "hazardCode": "SAF_01_02_108",
+     "hazardLabel": "DC link stored charge",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_113",
+     "energySourceLabel": "DC link bus",
+     "exposure": "DC link capacitors, power factor capacitors or long cable capacitance of the drive hold charge after isolation during ‘Replace the drive or power module and restore parameters’.",
+     "consequence": "Shock or arc burn from stored charge",
+     "injuryCodes": [
+      "INJ-BAT-01"
+     ],
+     "injuryLabels": [
+      "Electrical shock or arc burn"
+     ],
+     "impactCode": "SAF_02_01_012",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-BAT-HC03-02",
+       "controlLabel": "Interlocked isolation and verified discharge monitoring",
+       "hierarchyCode": "HC03",
+       "instruction": "Wait the discharge time marked on the drive and use the designed discharge provision.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-BAT-HC04-01",
+       "controlLabel": "Manufacturer-specific isolation and discharge verification",
+       "hierarchyCode": "HC04",
+       "instruction": "Measure DC link or capacitor voltage at the terminals and confirm it is below the safe limit before touching.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-BAT-HC05-01",
+       "controlLabel": "Electrical or arc-rated PPE based on assessment",
+       "hierarchyCode": "HC05",
+       "instruction": "Insulating gloves while measuring residual voltage.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-VFD-01-A001-T02-R03",
+     "hazardCode": "SAF_01_19_118",
+     "hazardLabel": "Software or control configuration error",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Changing software, parameters or settings of the drive during ‘Replace the drive or power module and restore parameters’; a wrong version, wrong device or untested change alters machine behaviour.",
+     "consequence": "Unexpected machine behaviour, failed protection or process upset after the change",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 48,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC02-03",
+       "controlLabel": "Replace manual data transfer with validated controlled workflow",
+       "hierarchyCode": "HC02",
+       "instruction": "Download parameters and programs from the controlled backup, never from a laptop copy.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 24,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm the drive identity on the device display and network address before connecting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-04",
+       "controlLabel": "Manage change and verify drawings",
+       "hierarchyCode": "HC04",
+       "instruction": "Raise a change record; back up the current version before changing it.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "A second competent person checks critical settings and safety parameters before restart.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 2,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-VFD-01-A001-T02-R04",
+     "hazardCode": "SAF_01_13_001",
+     "hazardLabel": "Heavy manual lifting",
+     "hazardCategory": "Ergonomics",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Lifting and carrying drive components, tools and spares during ‘Replace the drive or power module and restore parameters’; awkward reach into the frame increases the load on the back.",
+     "consequence": "Back and shoulder strain from manual handling",
+     "injuryCodes": [
+      "INJ-ERG-01",
+      "INJ-ERG-02"
+     ],
+     "injuryLabels": [
+      "Lumbar strain",
+      "Disc or nerve injury"
+     ],
+     "impactCode": "SAF_02_01_017",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ERG-HC03-01",
+       "controlLabel": "Lift assist and mechanical handling",
+       "hierarchyCode": "HC03",
+       "instruction": "Use a trolley, pallet truck, chain block or lifting table for any drive part above 20 kg or awkward in shape.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ERG-HC03-02",
+       "controlLabel": "Height-adjustable workstations",
+       "hierarchyCode": "HC03",
+       "instruction": "Bring the part to waist height on a stand before dismantling it further.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ERG-HC04-01",
+       "controlLabel": "Task ergonomic assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Plan the lift: check the mass on the drawing or nameplate, use two persons where the part cannot be handled close to the body.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 48,
+   "maxResidualScore": 6,
+   "activityCode": "AEL-VFD-01-A001"
+  }
+ ]
+}

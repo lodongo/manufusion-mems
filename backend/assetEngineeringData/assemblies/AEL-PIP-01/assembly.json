@@ -1,0 +1,309 @@
+{
+ "code": "AEL-PIP-01",
+ "name": "Process piping, isolation valves and hygienic joints",
+ "family": "Piping",
+ "status": "AUTHORED",
+ "description": "Pipework with isolation valves, spools, flanged and hygienic clamp joints, gaskets, supports and drains and vents.",
+ "function": "Contain and convey the process fluid at the design pressure and temperature, allow positive isolation and, in hygienic service, remain cleanable.",
+ "performanceStandard": "No leaks; valves isolate and hold tight shut-off; joints clean and gaskets of the approved material; supports carry the load without strain on equipment.",
+ "operatingContext": "Opening lines releases pressure and stored fluid; hygienic joints are product-contact surfaces; valves left unexercised seize.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Process lines",
+  "Utility lines",
+  "Hygienic product lines"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-011"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_06_102",
+  "SAF_03_08_114",
+  "SAF_03_07_126",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "Water main",
+  "Hot liquid product",
+  "Mixed incompatible chemical inventory",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-PIP-01-C01",
+   "name": "Isolation valves",
+   "function": "Positive isolation of sections"
+  },
+  {
+   "code": "AEL-PIP-01-C02",
+   "name": "Pipe spools",
+   "function": "Removable sections"
+  },
+  {
+   "code": "AEL-PIP-01-C03",
+   "name": "Flanged joints and gaskets",
+   "function": "Seal bolted connections"
+  },
+  {
+   "code": "AEL-PIP-01-C04",
+   "name": "Hygienic clamp joints",
+   "function": "Cleanable product-contact joints"
+  },
+  {
+   "code": "AEL-PIP-01-C05",
+   "name": "Supports",
+   "function": "Carry pipe loads"
+  },
+  {
+   "code": "AEL-PIP-01-C06",
+   "name": "Drains and vents",
+   "function": "Depressurize and drain sections"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-PIP-01-FM01",
+   "component": "Isolation valves",
+   "function": "",
+   "failureMode": "Valve passes when closed",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Seat erosion or debris prevents tight shut-off",
+   "causes": [
+    "Throttling service",
+    "Debris",
+    "Not exercised"
+   ],
+   "localEffect": "Leakage past the closed valve",
+   "endEffect": "Failed isolation; release when line opened",
+   "detectionMethods": [
+    "Isolation proving (bleed test)",
+    "Seat leak test"
+   ],
+   "severity": 9,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 180,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PIP-01-A002",
+    "AEL-PIP-01-A003",
+    "AEL-PIP-01-A004",
+    "AEL-PIP-01-A005",
+    "AEL-PIP-01-A006",
+    "AEL-PIP-01-A007",
+    "AEL-PIP-01-A008",
+    "AEL-PIP-01-A009",
+    "AEL-PIP-01-A010",
+    "AEL-PIP-01-A011",
+    "AEL-PIP-01-A012",
+    "AEL-PIP-01-A013",
+    "AEL-PIP-01-A014",
+    "AEL-PIP-01-A015",
+    "AEL-PIP-01-A016",
+    "AEL-PIP-01-A017",
+    "AEL-PIP-01-A018",
+    "AEL-PIP-01-A019",
+    "AEL-PIP-01-A020",
+    "AEL-PIP-01-A021",
+    "AEL-PIP-01-A022",
+    "AEL-PIP-01-A023",
+    "AEL-PIP-01-A024"
+   ]
+  },
+  {
+   "code": "AEL-PIP-01-FM02",
+   "component": "Flanged joints and gaskets",
+   "function": "",
+   "failureMode": "Joint leaks",
+   "failureMasterCode": "FM-I-41A347CAF2DF",
+   "failureMasterLabel": "Static seal fails to contain liquid",
+   "mechanism": "Gasket relaxation, wrong gasket or uneven bolt load",
+   "causes": [
+    "Thermal cycling",
+    "Wrong torque sequence"
+   ],
+   "localEffect": "Drip or spray",
+   "endEffect": "Release of process fluid",
+   "detectionMethods": [
+    "Visual leak check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PIP-01-A005",
+    "AEL-PIP-01-A007",
+    "AEL-PIP-01-A010",
+    "AEL-PIP-01-A012",
+    "AEL-PIP-01-A014",
+    "AEL-PIP-01-A019",
+    "AEL-PIP-01-A022"
+   ]
+  },
+  {
+   "code": "AEL-PIP-01-FM03",
+   "component": "Hygienic clamp joints",
+   "function": "",
+   "failureMode": "Gasket degraded or misaligned in hygienic joint",
+   "failureMasterCode": "FM-I-70DC75A27FF8",
+   "failureMasterLabel": "Product barrier fails to exclude contamination",
+   "mechanism": "Elastomer swelling, cracking or extrusion into the bore creates crevices",
+   "causes": [
+    "Wrong elastomer for CIP chemistry",
+    "Overtightening",
+    "Age"
+   ],
+   "localEffect": "Crevice and residue at joint",
+   "endEffect": "Microbial contamination of product",
+   "detectionMethods": [
+    "Joint inspection and swab"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 160,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PIP-01-A005",
+    "AEL-PIP-01-A007",
+    "AEL-PIP-01-A010",
+    "AEL-PIP-01-A012",
+    "AEL-PIP-01-A014",
+    "AEL-PIP-01-A019",
+    "AEL-PIP-01-A022"
+   ]
+  },
+  {
+   "code": "AEL-PIP-01-FM04",
+   "component": "Supports",
+   "function": "",
+   "failureMode": "Support failed or missing",
+   "failureMasterCode": "FM-I-403DC7144F85",
+   "failureMasterLabel": "Support fails to maintain stiffness",
+   "mechanism": "Corrosion, vibration or removed support leaves pipe overstressed",
+   "causes": [
+    "Corrosion",
+    "Vibration",
+    "Support not refitted"
+   ],
+   "localEffect": "Sagging, vibration",
+   "endEffect": "Fatigue cracking and strain on equipment nozzles",
+   "detectionMethods": [
+    "Support survey"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PIP-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-PIP-01-FM05",
+   "component": "Pipe spools",
+   "function": "",
+   "failureMode": "Wall thinning",
+   "failureMasterCode": "FM-I-CCACB3F1A807",
+   "failureMasterLabel": "Metal barrier fails to retain thickness",
+   "mechanism": "Internal corrosion or erosion",
+   "causes": [
+    "Corrosive fluid",
+    "High velocity"
+   ],
+   "localEffect": "Wall loss",
+   "endEffect": "Leak or rupture",
+   "detectionMethods": [
+    "Thickness survey"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 144,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PIP-01-A015",
+    "AEL-PIP-01-A017",
+    "AEL-PIP-01-A018",
+    "AEL-PIP-01-A020",
+    "AEL-PIP-01-A023"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 24,
+  "tasks": 24,
+  "steps": 190,
+  "risks": 125,
+  "mitigations": 382,
+  "measurements": 46,
+  "criticalSteps": 161,
+  "importedTasks": 23,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 3,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 2,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 3,
+   "MT03.03": 1,
+   "MT03.04": 0,
+   "MT03.05": 1,
+   "MT03.06": 3,
+   "MT03.07": 0,
+   "MT03.08": 3
+  },
+  "activitiesByType": {
+   "AT07": 1,
+   "AT12": 11,
+   "AT13": 7,
+   "AT11": 5
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC20": 1,
+   "AC03": 23
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

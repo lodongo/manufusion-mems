@@ -1,0 +1,209 @@
+{
+ "code": "AEL-MCC-01-A005",
+ "name": "Operator switchroom check",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.02",
+ "subcategoryName": "Autonomous Maintenance",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Notice smells, noise, alarms and access issues.",
+ "trigger": "",
+ "frequencyCode": "FRQ-002",
+ "frequencyLabel": "Daily",
+ "addressesFailureModes": [
+  "AEL-MCC-01-FM01",
+  "AEL-MCC-01-FM05"
+ ],
+ "disciplineCodes": [
+  "DIS-001"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 5,
+ "governingClass": "AC01",
+ "taskClasses": [
+  "AC01"
+ ],
+ "permits": [],
+ "maxInitialScore": 0,
+ "maxResidualScore": 0,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-MCC-01-A005-T01",
+   "sequence": 1,
+   "name": "Switchroom walk-round",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-001"
+   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the switchboard identity and that every guard and cover is fitted before approaching the running equipment.",
+     "phase": "PREPARE",
+     "minutes": 2,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Check for burning smell, buzzing, alarms on meters and that doors are closed and the room is clear.",
+     "phase": "EXECUTE",
+     "minutes": 1,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+     "phase": "CLOSE",
+     "minutes": 2,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Reported"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "LV switchboard and motor control centre"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [],
+   "durationMinutes": 5,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "yes",
+     "stop": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "no"
+    },
+    "verdict": {
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "yes"
+     },
+     {
+      "key": "stop",
+      "question": "Does the equipment need to stop to perform the task?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [],
+   "maxInitialScore": 0,
+   "maxResidualScore": 0,
+   "activityCode": "AEL-MCC-01-A005"
+  }
+ ]
+}

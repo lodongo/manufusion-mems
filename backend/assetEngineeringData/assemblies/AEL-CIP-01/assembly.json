@@ -1,0 +1,278 @@
+{
+ "code": "AEL-CIP-01",
+ "name": "Clean-in-place system",
+ "family": "Hygiene systems",
+ "status": "AUTHORED",
+ "description": "CIP set with detergent and rinse tanks, supply pump, heat exchanger, chemical dosing, conductivity, temperature and flow instruments, return pump and the hygienic valves and spray devices in the circuits.",
+ "function": "Deliver each cleaning step at the validated time, temperature, concentration and flow to every product-contact surface.",
+ "performanceStandard": "Validated parameters achieved and recorded on every cycle; instruments within calibration; spray devices verified; hygienic valves leak-tight and cleanable.",
+ "operatingContext": "Hot caustic and acid in pressurized lines; a failed CIP is a food safety failure; valve seats and seals are frequent leak points.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE"
+ ],
+ "typicalAssets": [
+  "Central CIP sets",
+  "Satellite CIP units",
+  "Filler CIP"
+ ],
+ "disciplineCodes": [
+  "DIS-011",
+  "DIS-042",
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_117",
+  "SAF_03_06_101",
+  "SAF_03_06_134",
+  "SAF_03_07_103",
+  "SAF_03_07_102",
+  "SAF_03_07_101",
+  "SAF_03_08_115",
+  "SAF_03_05_005"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Pump impeller",
+  "Pressurized process liquid",
+  "Pressurized chemical dosing line",
+  "CIP chemical circuit",
+  "Caustic inventory",
+  "Acid inventory",
+  "Hot CIP solution",
+  "Air operated valve"
+ ],
+ "components": [
+  {
+   "code": "AEL-CIP-01-C01",
+   "name": "Detergent and rinse tanks",
+   "function": "Store solutions"
+  },
+  {
+   "code": "AEL-CIP-01-C02",
+   "name": "Supply and return pumps",
+   "function": "Circulate solutions"
+  },
+  {
+   "code": "AEL-CIP-01-C03",
+   "name": "Heat exchanger",
+   "function": "Heats solutions"
+  },
+  {
+   "code": "AEL-CIP-01-C04",
+   "name": "Chemical dosing",
+   "function": "Maintains concentration"
+  },
+  {
+   "code": "AEL-CIP-01-C05",
+   "name": "Instruments",
+   "function": "Conductivity, temperature and flow"
+  },
+  {
+   "code": "AEL-CIP-01-C06",
+   "name": "Hygienic valves and spray devices",
+   "function": "Route flow and wet surfaces"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CIP-01-FM01",
+   "component": "Chemical dosing",
+   "function": "",
+   "failureMode": "Concentration below target",
+   "failureMasterCode": "FM-I-9E2BC1FBA086",
+   "failureMasterLabel": "Chemical dosing fails to maintain concentration",
+   "mechanism": "Dosing pump failure, empty drum or conductivity drift",
+   "causes": [
+    "Empty chemical",
+    "Pump diaphragm failure",
+    "Sensor drift"
+   ],
+   "localEffect": "Low conductivity",
+   "endEffect": "Ineffective cleaning",
+   "detectionMethods": [
+    "Conductivity record",
+    "Titration check"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CIP-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-CIP-01-FM02",
+   "component": "Supply and return pumps",
+   "function": "",
+   "failureMode": "Flow below validated rate",
+   "failureMasterCode": "FM-I-2F005D0CEB4B",
+   "failureMasterLabel": "Pump fails to deliver required flow",
+   "mechanism": "Impeller wear, air entrainment or return pump failure",
+   "causes": [
+    "Return pump cavitation",
+    "Air in circuit"
+   ],
+   "localEffect": "Low flow",
+   "endEffect": "Surfaces not cleaned",
+   "detectionMethods": [
+    "Flow record"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CIP-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-CIP-01-FM03",
+   "component": "Hygienic valves and spray devices",
+   "function": "",
+   "failureMode": "Spray device blocked",
+   "failureMasterCode": "FM-I-D8E343C00397",
+   "failureMasterLabel": "Cleaning flow fails to reach required surfaces",
+   "mechanism": "Debris blocks spray ball holes or rotation stops",
+   "causes": [
+    "Debris",
+    "Bearing wear in rotating heads"
+   ],
+   "localEffect": "Shadow areas in vessel",
+   "endEffect": "Residue and contamination",
+   "detectionMethods": [
+    "Spray coverage test",
+    "Rotation check"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 160,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CIP-01-A002"
+   ]
+  },
+  {
+   "code": "AEL-CIP-01-FM04",
+   "component": "Hygienic valves and spray devices",
+   "function": "",
+   "failureMode": "Valve seat leak",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Seat or seal wear lets cleaning solution reach product",
+   "causes": [
+    "Seal wear",
+    "Wrong elastomer"
+   ],
+   "localEffect": "Leakage at leakage chamber",
+   "endEffect": "Chemical contamination of product",
+   "detectionMethods": [
+    "Leakage chamber inspection"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CIP-01-A003",
+    "AEL-CIP-01-A004",
+    "AEL-CIP-01-A006",
+    "AEL-CIP-01-A009",
+    "AEL-CIP-01-A011",
+    "AEL-CIP-01-A013",
+    "AEL-CIP-01-A015",
+    "AEL-CIP-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-CIP-01-FM05",
+   "component": "Instruments",
+   "function": "",
+   "failureMode": "Temperature or conductivity reading wrong",
+   "failureMasterCode": "FM-I-DF46F308B1D1",
+   "failureMasterLabel": "Sensor fails to maintain accuracy",
+   "mechanism": "Drift or fouling",
+   "causes": [
+    "No calibration",
+    "Fouling"
+   ],
+   "localEffect": "False pass",
+   "endEffect": "Unvalidated clean released",
+   "detectionMethods": [
+    "Calibration check"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CIP-01-A005",
+    "AEL-CIP-01-A007",
+    "AEL-CIP-01-A008",
+    "AEL-CIP-01-A010",
+    "AEL-CIP-01-A012",
+    "AEL-CIP-01-A014",
+    "AEL-CIP-01-A016",
+    "AEL-CIP-01-A017"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 18,
+  "tasks": 18,
+  "steps": 126,
+  "risks": 71,
+  "mitigations": 231,
+  "measurements": 40,
+  "criticalSteps": 100,
+  "importedTasks": 16,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 0,
+   "MT02.03": 3,
+   "MT02.04": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 2,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT07": 9,
+   "AT11": 9
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 10,
+   "AC01": 8
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

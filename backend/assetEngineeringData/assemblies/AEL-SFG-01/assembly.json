@@ -1,0 +1,371 @@
+{
+ "code": "AEL-SFG-01",
+ "name": "Machine safeguarding system",
+ "family": "Safety systems",
+ "status": "AUTHORED",
+ "description": "Fixed and interlocked movable guards with coded or guard-locking switches, safety light curtains or scanners, emergency stop devices, a safety relay or safety PLC, and safe outputs to contactors or drive STO.",
+ "function": "Prevent access to hazardous motion or stop it before a person can reach it, and prevent unexpected start-up, at the required performance level.",
+ "performanceStandard": "Each safety function stops hazardous motion within the validated stopping time; no defeated interlocks; light curtain resolution and safety distance correct; emergency stops latch and require reset.",
+ "operatingContext": "Production machinery, frequent operator interventions, wash-down environments, high temptation to bypass.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Packaging machine guarding",
+  "Press and robot cell safeguarding",
+  "Conveyor transfer guarding"
+ ],
+ "disciplineCodes": [
+  "DIS-038",
+  "DIS-004",
+  "DIS-003",
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_002",
+  "SAF_03_01_107",
+  "SAF_03_02_010",
+  "SAF_03_05_003",
+  "SAF_03_02_004"
+ ],
+ "energySourceLabels": [
+  "DC supply",
+  "Distribution panel",
+  "Moving machine element",
+  "Pneumatic cylinder",
+  "Robot arm"
+ ],
+ "components": [
+  {
+   "code": "AEL-SFG-01-C01",
+   "name": "Fixed guards",
+   "function": "Prevent access"
+  },
+  {
+   "code": "AEL-SFG-01-C02",
+   "name": "Interlocked movable guards and switches",
+   "function": "Stop motion when opened"
+  },
+  {
+   "code": "AEL-SFG-01-C03",
+   "name": "Safety light curtains and scanners",
+   "function": "Detect presence"
+  },
+  {
+   "code": "AEL-SFG-01-C04",
+   "name": "Emergency stop devices",
+   "function": "Stop on demand"
+  },
+  {
+   "code": "AEL-SFG-01-C05",
+   "name": "Safety relay or safety PLC",
+   "function": "Evaluate inputs and control outputs"
+  },
+  {
+   "code": "AEL-SFG-01-C06",
+   "name": "Safety outputs (contactors, STO, valves)",
+   "function": "Remove hazardous energy"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-SFG-01-FM01",
+   "component": "Interlocked movable guards and switches",
+   "function": "",
+   "failureMode": "Interlock defeated or bypassed",
+   "failureMasterCode": "FM-I-5C3DA3ADAB3B",
+   "failureMasterLabel": "Safety input fails to represent guard state",
+   "mechanism": "Spare actuator fitted, switch taped or relocated",
+   "causes": [
+    "Process difficulties",
+    "Nuisance stops"
+   ],
+   "localEffect": "Machine runs with guard open",
+   "endEffect": "Serious injury or amputation",
+   "detectionMethods": [
+    "Interlock test",
+    "Observation"
+   ],
+   "severity": 10,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 160,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SFG-01-A002",
+    "AEL-SFG-01-A003",
+    "AEL-SFG-01-A005",
+    "AEL-SFG-01-A007",
+    "AEL-SFG-01-A008",
+    "AEL-SFG-01-A013",
+    "AEL-SFG-01-A014",
+    "AEL-SFG-01-A015",
+    "AEL-SFG-01-A020",
+    "AEL-SFG-01-A021",
+    "AEL-SFG-01-A022",
+    "AEL-SFG-01-A024",
+    "AEL-SFG-01-A025",
+    "AEL-SFG-01-A027",
+    "AEL-SFG-01-A028",
+    "AEL-SFG-01-A029",
+    "AEL-SFG-01-A032",
+    "AEL-SFG-01-A033",
+    "AEL-SFG-01-A034",
+    "AEL-SFG-01-A039",
+    "AEL-SFG-01-A040",
+    "AEL-SFG-01-A041",
+    "AEL-SFG-01-A044",
+    "AEL-SFG-01-A045",
+    "AEL-SFG-01-A046",
+    "AEL-SFG-01-A049",
+    "AEL-SFG-01-A050",
+    "AEL-SFG-01-A051",
+    "AEL-SFG-01-A054"
+   ]
+  },
+  {
+   "code": "AEL-SFG-01-FM02",
+   "component": "Safety light curtains and scanners",
+   "function": "",
+   "failureMode": "Light curtain misaligned or wrong safety distance",
+   "failureMasterCode": "FM-I-6850D6093603",
+   "failureMasterLabel": "Detection alignment fails to maintain coverage",
+   "mechanism": "Mounting moved or changed without recalculation",
+   "causes": [
+    "Impact",
+    "Modification"
+   ],
+   "localEffect": "Gaps in protected zone",
+   "endEffect": "Access before stop",
+   "detectionMethods": [
+    "Test rod check",
+    "Stopping time measurement"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 150,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SFG-01-A003",
+    "AEL-SFG-01-A005",
+    "AEL-SFG-01-A006",
+    "AEL-SFG-01-A008",
+    "AEL-SFG-01-A016",
+    "AEL-SFG-01-A018",
+    "AEL-SFG-01-A030",
+    "AEL-SFG-01-A032",
+    "AEL-SFG-01-A037",
+    "AEL-SFG-01-A042",
+    "AEL-SFG-01-A044",
+    "AEL-SFG-01-A046",
+    "AEL-SFG-01-A052",
+    "AEL-SFG-01-A054"
+   ]
+  },
+  {
+   "code": "AEL-SFG-01-FM03",
+   "component": "Safety outputs (contactors, STO, valves)",
+   "function": "",
+   "failureMode": "Safety output fails to remove energy",
+   "failureMasterCode": "FM-I-C5F548D4F843",
+   "failureMasterLabel": "Safety output fails to remove hazardous energy",
+   "mechanism": "Welded contactor or stuck valve not detected",
+   "causes": [
+    "No feedback monitoring",
+    "Wear"
+   ],
+   "localEffect": "Motion continues on demand",
+   "endEffect": "Injury",
+   "detectionMethods": [
+    "Proof test",
+    "Feedback monitoring"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 140,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SFG-01-A001",
+    "AEL-SFG-01-A006",
+    "AEL-SFG-01-A009",
+    "AEL-SFG-01-A010",
+    "AEL-SFG-01-A011",
+    "AEL-SFG-01-A019",
+    "AEL-SFG-01-A035",
+    "AEL-SFG-01-A036"
+   ]
+  },
+  {
+   "code": "AEL-SFG-01-FM04",
+   "component": "Emergency stop devices",
+   "function": "",
+   "failureMode": "Emergency stop fails to stop the machine",
+   "failureMasterCode": "FM-I-3F0FA26DED26",
+   "failureMasterLabel": "Safety function fails to stop hazardous motion",
+   "mechanism": "Contact block detached or wiring fault",
+   "causes": [
+    "Damage",
+    "Wiring changes"
+   ],
+   "localEffect": "No stop on demand",
+   "endEffect": "Injury",
+   "detectionMethods": [
+    "Function test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SFG-01-A001",
+    "AEL-SFG-01-A005",
+    "AEL-SFG-01-A010",
+    "AEL-SFG-01-A021",
+    "AEL-SFG-01-A022",
+    "AEL-SFG-01-A024",
+    "AEL-SFG-01-A027",
+    "AEL-SFG-01-A030",
+    "AEL-SFG-01-A031",
+    "AEL-SFG-01-A032",
+    "AEL-SFG-01-A033",
+    "AEL-SFG-01-A035",
+    "AEL-SFG-01-A037",
+    "AEL-SFG-01-A038",
+    "AEL-SFG-01-A039",
+    "AEL-SFG-01-A042",
+    "AEL-SFG-01-A043",
+    "AEL-SFG-01-A044",
+    "AEL-SFG-01-A046",
+    "AEL-SFG-01-A047",
+    "AEL-SFG-01-A049",
+    "AEL-SFG-01-A052",
+    "AEL-SFG-01-A053",
+    "AEL-SFG-01-A054"
+   ]
+  },
+  {
+   "code": "AEL-SFG-01-FM05",
+   "component": "Fixed guards",
+   "function": "",
+   "failureMode": "Fixed guard missing or damaged",
+   "failureMasterCode": "FM-I-B2725802E90A",
+   "failureMasterLabel": "Guard fails to prevent access to hazard",
+   "mechanism": "Removed for maintenance and not refitted",
+   "causes": [
+    "Fixings lost",
+    "Damage"
+   ],
+   "localEffect": "Opening in guarding",
+   "endEffect": "Injury",
+   "detectionMethods": [
+    "Inspection"
+   ],
+   "severity": 9,
+   "occurrence": 4,
+   "detection": 2,
+   "rpn": 72,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SFG-01-A004",
+    "AEL-SFG-01-A008",
+    "AEL-SFG-01-A012",
+    "AEL-SFG-01-A017",
+    "AEL-SFG-01-A020",
+    "AEL-SFG-01-A023",
+    "AEL-SFG-01-A025",
+    "AEL-SFG-01-A026",
+    "AEL-SFG-01-A028",
+    "AEL-SFG-01-A029",
+    "AEL-SFG-01-A034",
+    "AEL-SFG-01-A040",
+    "AEL-SFG-01-A041",
+    "AEL-SFG-01-A045",
+    "AEL-SFG-01-A048",
+    "AEL-SFG-01-A050",
+    "AEL-SFG-01-A051"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 5,
+  "activities": 54,
+  "tasks": 69,
+  "steps": 426,
+  "risks": 304,
+  "mitigations": 972,
+  "measurements": 79,
+  "criticalSteps": 323,
+  "importedTasks": 50,
+  "activitiesBySubcategory": {
+   "MT01.01": 3,
+   "MT01.02": 2,
+   "MT01.03": 1,
+   "MT02.01": 4,
+   "MT02.02": 2,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 7,
+   "MT02.06": 1,
+   "MT02.07": 7,
+   "MT02.08": 1,
+   "MT03.01": 7,
+   "MT03.02": 3,
+   "MT03.03": 2,
+   "MT03.04": 1,
+   "MT03.05": 8,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 15,
+   "AT06": 19,
+   "AT04": 1,
+   "AT07": 10,
+   "AT15": 1,
+   "AT03": 1,
+   "AT14": 1,
+   "AT10": 1,
+   "AT05": 3,
+   "AT13": 2
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 36,
+   "AC01": 14,
+   "AC06": 19
+  }
+ },
+ "references": [
+  "ISO 13849-1/-2 Safety-related parts of control systems",
+  "IEC 62061 Functional safety of machinery",
+  "ISO 14119 Interlocking devices",
+  "ISO 13855 Positioning of safeguards"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

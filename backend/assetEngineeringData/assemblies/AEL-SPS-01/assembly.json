@@ -1,0 +1,234 @@
+{
+ "code": "AEL-SPS-01",
+ "name": "Stored spares and equipment preservation",
+ "family": "Stores",
+ "status": "AUTHORED",
+ "description": "Critical and rotable spares in storage: motors and gearboxes, shafts, bearings and machined parts, elastomer seals and gaskets and moisture-sensitive packaged equipment, with their preservation records.",
+ "function": "Keep stored spares fit for immediate use: free of corrosion, brinelling, ageing and moisture damage, and traceable.",
+ "performanceStandard": "Preservation tasks done at the plan interval; no corrosion; elastomers within shelf life; desiccant and humidity indicators within limits; records complete.",
+ "operatingContext": "Spares fail in storage from corrosion, false brinelling, elastomer ageing and moisture; failures are found only when the spare is needed.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Critical spares store",
+  "Rotables store",
+  "Seal and gasket store"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-015"
+ ],
+ "energySourceCodes": [
+  "SAF_03_03_001",
+  "SAF_03_03_004"
+ ],
+ "energySourceLabels": [
+  "Suspended load",
+  "Unsecured stacked material"
+ ],
+ "components": [
+  {
+   "code": "AEL-SPS-01-C01",
+   "name": "Stored motors and gearboxes",
+   "function": "Rotable drive spares"
+  },
+  {
+   "code": "AEL-SPS-01-C02",
+   "name": "Stored shafts and machined parts",
+   "function": "Precision spares"
+  },
+  {
+   "code": "AEL-SPS-01-C03",
+   "name": "Stored bearings",
+   "function": "Rolling bearing spares"
+  },
+  {
+   "code": "AEL-SPS-01-C04",
+   "name": "Elastomer seals and gaskets",
+   "function": "Shelf-life items"
+  },
+  {
+   "code": "AEL-SPS-01-C05",
+   "name": "Moisture-sensitive packaging",
+   "function": "Barrier bags and desiccants"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-SPS-01-FM01",
+   "component": "Stored shafts and machined parts",
+   "function": "",
+   "failureMode": "Corrosion on machined surfaces",
+   "failureMasterCode": "FM-I-AACC3FA0B614",
+   "failureMasterLabel": "Coating fails to protect substrate",
+   "mechanism": "Preservative film lost or packaging damaged",
+   "causes": [
+    "Humidity",
+    "Damaged wrapping"
+   ],
+   "localEffect": "Rust on fits",
+   "endEffect": "Spare unusable when needed",
+   "detectionMethods": [
+    "Preservation inspection"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SPS-01-A002",
+    "AEL-SPS-01-A003",
+    "AEL-SPS-01-A004",
+    "AEL-SPS-01-A005",
+    "AEL-SPS-01-A006",
+    "AEL-SPS-01-A007",
+    "AEL-SPS-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-SPS-01-FM02",
+   "component": "Stored motors and gearboxes",
+   "function": "",
+   "failureMode": "False brinelling or seized bearings",
+   "failureMasterCode": "FM-I-1EA1063C5697",
+   "failureMasterLabel": "Bearing fails to support smooth rotation",
+   "mechanism": "Vibration without rotation damages raceways; grease settles",
+   "causes": [
+    "No periodic rotation",
+    "Store vibration"
+   ],
+   "localEffect": "Rough rotation",
+   "endEffect": "Early failure after installation",
+   "detectionMethods": [
+    "Hand rotation check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SPS-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-SPS-01-FM03",
+   "component": "Elastomer seals and gaskets",
+   "function": "",
+   "failureMode": "Elastomer aged beyond shelf life",
+   "failureMasterCode": "FM-I-41A347CAF2DF",
+   "failureMasterLabel": "Static seal fails to contain liquid",
+   "mechanism": "Oxidation, ozone and UV harden and crack elastomers",
+   "causes": [
+    "Light and heat exposure",
+    "FIFO not followed"
+   ],
+   "localEffect": "Hard, cracked seals",
+   "endEffect": "Leaks after installation",
+   "detectionMethods": [
+    "Shelf-life check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SPS-01-A003",
+    "AEL-SPS-01-A007"
+   ]
+  },
+  {
+   "code": "AEL-SPS-01-FM04",
+   "component": "Moisture-sensitive packaging",
+   "function": "",
+   "failureMode": "Moisture ingress",
+   "failureMasterCode": "FM-I-F0C09CE2296F",
+   "failureMasterLabel": "Containment fails to prevent release",
+   "mechanism": "Barrier damaged or desiccant saturated",
+   "causes": [
+    "Bag damage",
+    "Desiccant not replaced"
+   ],
+   "localEffect": "Humidity indicator changed colour",
+   "endEffect": "Corrosion or insulation damage",
+   "detectionMethods": [
+    "Humidity indicator check"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-SPS-01-A004"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 0,
+  "activities": 8,
+  "tasks": 9,
+  "steps": 55,
+  "risks": 19,
+  "mitigations": 50,
+  "measurements": 16,
+  "criticalSteps": 16,
+  "importedTasks": 8,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 1,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 5,
+   "MT03.01": 2,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {
+   "AT10": 5,
+   "AT07": 3
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC01": 9
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

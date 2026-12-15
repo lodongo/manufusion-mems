@@ -1,0 +1,579 @@
+{
+ "code": "AEL-CMP-01-A003",
+ "name": "Correct oil carry-over",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.02",
+ "subcategoryName": "Partial Breakdown",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Stop oil passing into the air system.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-CMP-01-FM03"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_06_114",
+  "SAF_03_05_001",
+  "SAF_03_08_004",
+  "SAF_03_08_006",
+  "SAF_03_05_002"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Gas compressor discharge",
+  "Compressed air header",
+  "Hot surface",
+  "Residual heat",
+  "Air receiver"
+ ],
+ "durationMinutes": 120,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_01_001"
+ ],
+ "maxInitialScore": 30,
+ "maxResidualScore": 4,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-CMP-01-A003-T01",
+   "sequence": 1,
+   "name": "Replace separator element and clear scavenge line",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_06_114",
+    "SAF_03_05_001",
+    "SAF_03_08_004",
+    "SAF_03_08_006",
+    "SAF_03_05_002"
+   ],
+   "energySourceLabels": [
+    "AC mains",
+    "Motor control centre",
+    "Gas compressor discharge",
+    "Compressed air header",
+    "Hot surface",
+    "Residual heat",
+    "Air receiver"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the compressor identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Gas compressor discharge; Compressed air header; Air receiver. Release or restrain stored energy: Hot surface; Residual heat. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_09_107",
+      "SAF_01_10_113"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Confirm zero pressure in the separator vessel before opening.",
+     "phase": "EXECUTE",
+     "minutes": 30,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_09_107",
+      "SAF_01_10_113"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Replace the element, ensuring the earthing clip is fitted.",
+     "phase": "EXECUTE",
+     "minutes": 30,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_09_107",
+      "SAF_01_10_113"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Clean the scavenge line orifice and strainer.",
+     "phase": "EXECUTE",
+     "minutes": 30,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_101",
+      "SAF_01_09_107",
+      "SAF_01_10_113"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Oil consumption normal"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [
+    "Separator element",
+    "Gaskets"
+   ],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Oil-injected rotary screw compressor package"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_03_004",
+    "SAF_09_01_003",
+    "SAF_09_03_003"
+   ],
+   "durationMinutes": 120,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC07"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-CMP-01-A003-T01-R01",
+     "hazardCode": "SAF_01_02_101",
+     "hazardLabel": "Direct contact with energized parts",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Conductors and terminals of the compressor exposed during ‘Replace separator element and clear scavenge line’; a wrong isolation point, a failed isolator or re-energization would give contact with live parts.",
+     "consequence": "Electric shock or electrocution from contact with conductors believed dead",
+     "injuryCodes": [
+      "INJ-ELE-01",
+      "INJ-ELE-02",
+      "INJ-ELE-03"
+     ],
+     "injuryLabels": [
+      "Electric shock with tetanic contraction",
+      "Ventricular fibrillation or cardiac arrest",
+      "Deep electrical burns and tissue necrosis"
+     ],
+     "impactCode": "SAF_02_01_012",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ELE-HC03-04",
+       "controlLabel": "Lockable disconnects for every credible supply and backfeed",
+       "hierarchyCode": "HC03",
+       "instruction": "Open and lock the compressor supply at its identified isolator; withdraw fuses or rack out the breaker where that is the designed isolation.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ELE-HC04-02",
+       "controlLabel": "Identify all sources and verify absence of voltage using approved method",
+       "hierarchyCode": "HC04",
+       "instruction": "Prove absence of voltage at the point of work phase to phase and phase to earth with an approved tester proved before and after on a known source.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ELE-HC04-03",
+       "controlLabel": "Equipment-specific LOTO and reaccumulation review",
+       "hierarchyCode": "HC04",
+       "instruction": "Identify every source on the drawing: control supplies, anti-condensation heaters, interposing circuits and backfeed through drives or capacitors; isolate each.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ELE-HC04-01",
+       "controlLabel": "Qualified electrical persons only",
+       "hierarchyCode": "HC04",
+       "instruction": "Only competent, authorized electrical persons isolate, test and work on the conductors.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ELE-HC05-01",
+       "controlLabel": "Voltage-rated insulating gloves with protectors as required",
+       "hierarchyCode": "HC05",
+       "instruction": "Voltage-rated insulating gloves while proving dead.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CMP-01-A003-T01-R02",
+     "hazardCode": "SAF_01_09_107",
+     "hazardLabel": "Trapped pneumatic pressure",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_114",
+     "energySourceLabel": "Gas compressor discharge",
+     "exposure": "Compressed air trapped in the compressor pipework, valves or actuators during ‘Replace separator element and clear scavenge line’; opening a fitting releases it or moves an actuator.",
+     "consequence": "Air jet injury, whipping hose or actuator motion",
+     "injuryCodes": [
+      "INJ-PNE-01",
+      "INJ-PNE-04",
+      "INJ-PNE-05"
+     ],
+     "injuryLabels": [
+      "Eye injury from particles or air jet",
+      "Crushing by actuator",
+      "Laceration from whipping hose"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PNE-HC03-01",
+       "controlLabel": "Lockable supply isolation and controlled exhaust",
+       "hierarchyCode": "HC03",
+       "instruction": "Close and lock the compressor air supply valve and open the lockable dump valve to exhaust downstream air.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PNE-HC03-02",
+       "controlLabel": "Pressure indicator at trapped circuits",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm zero on the downstream gauge; exhaust trapped air at each actuator port before removing it.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PNE-HC04-04",
+       "controlLabel": "Assess secondary air supplies and gravity",
+       "hierarchyCode": "HC04",
+       "instruction": "Support loads held by cylinders before exhausting air so they cannot drop.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PNE-HC05-01",
+       "controlLabel": "Eye protection with side shields",
+       "hierarchyCode": "HC05",
+       "instruction": "Safety glasses with side shields while venting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CMP-01-A003-T01-R03",
+     "hazardCode": "SAF_01_10_113",
+     "hazardLabel": "Inadequate cooling before maintenance",
+     "hazardCategory": "Thermal",
+     "energySourceCode": "SAF_03_08_004",
+     "energySourceLabel": "Hot surface",
+     "exposure": "Hot casings, bearings, pipework or fluid of the compressor after shutdown during ‘Replace separator element and clear scavenge line’.",
+     "consequence": "Contact burns or scalds from residual heat",
+     "injuryCodes": [
+      "INJ-HOT-01",
+      "INJ-HOT-02"
+     ],
+     "injuryLabels": [
+      "Contact burn",
+      "Scalding of face, hands or torso"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HOT-HC01-03",
+       "controlLabel": "Design maintenance only after verified cool-down",
+       "hierarchyCode": "HC01",
+       "instruction": "Allow the compressor to cool; plan the work after the cool-down time.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HOT-HC04-01",
+       "controlLabel": "Verify safe temperature before maintenance",
+       "hierarchyCode": "HC04",
+       "instruction": "Measure surface temperature with a contact or infrared thermometer before touching; below 50 °C for bare-hand work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HOT-HC05-01",
+       "controlLabel": "Heat-rated gloves for assessed contact",
+       "hierarchyCode": "HC05",
+       "instruction": "Heat-resistant gloves for any handling above the bare-hand limit.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 2,
+      "E": 1,
+      "A": 1,
+      "score": 2,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 30,
+   "maxResidualScore": 4,
+   "activityCode": "AEL-CMP-01-A003"
+  }
+ ]
+}

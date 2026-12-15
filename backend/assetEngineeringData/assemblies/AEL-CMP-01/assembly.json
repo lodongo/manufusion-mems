@@ -1,0 +1,466 @@
+{
+ "code": "AEL-CMP-01",
+ "name": "Oil-injected rotary screw compressor package",
+ "family": "Compressors",
+ "status": "AUTHORED",
+ "description": "Packaged oil-injected screw compressor: airend with male and female rotors, inlet valve and air filter, oil reservoir and separator element, minimum pressure valve, thermostatic valve, oil and after-coolers (air- or water-cooled), oil filter, cooling fan, controller with safety shutdowns and a safety valve on the separator vessel.",
+ "function": "Deliver compressed air at the set pressure and the demanded flow, with discharge oil carry-over below 3 mg/m³ and discharge temperature within limits.",
+ "performanceStandard": "Free air delivery within 5 % of datasheet at set pressure; airend discharge temperature below 100 °C; oil carry-over ≤ 3 mg/m³; specific power within 10 % of datasheet.",
+ "operatingContext": "Compressor room with ambient up to 40 °C, dusty inlet air possible, continuous or load/unload duty, often one of several units with sequencer control.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Plant air compressor",
+  "Instrument air compressor",
+  "Packaged air station"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-003",
+  "DIS-030",
+  "DIS-018"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_01_010",
+  "SAF_03_01_113",
+  "SAF_03_02_119",
+  "SAF_03_02_118",
+  "SAF_03_06_114",
+  "SAF_03_05_001",
+  "SAF_03_05_002",
+  "SAF_03_08_004",
+  "SAF_03_08_006",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Variable speed drive",
+  "DC link bus",
+  "Compressor rotor",
+  "Fan impeller",
+  "Gas compressor discharge",
+  "Compressed air header",
+  "Air receiver",
+  "Hot surface",
+  "Residual heat",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-CMP-01-C01",
+   "name": "Airend (male and female rotors, bearings)",
+   "function": "Compresses the air"
+  },
+  {
+   "code": "AEL-CMP-01-C02",
+   "name": "Inlet valve and air filter",
+   "function": "Admits clean air and unloads the compressor"
+  },
+  {
+   "code": "AEL-CMP-01-C03",
+   "name": "Oil reservoir and separator element",
+   "function": "Separates oil from compressed air"
+  },
+  {
+   "code": "AEL-CMP-01-C04",
+   "name": "Minimum pressure valve",
+   "function": "Holds pressure for oil circulation"
+  },
+  {
+   "code": "AEL-CMP-01-C05",
+   "name": "Thermostatic valve and oil cooler",
+   "function": "Keeps oil at operating temperature"
+  },
+  {
+   "code": "AEL-CMP-01-C06",
+   "name": "After-cooler and condensate drain",
+   "function": "Cools discharge air and removes water"
+  },
+  {
+   "code": "AEL-CMP-01-C07",
+   "name": "Oil filter",
+   "function": "Removes particles from oil"
+  },
+  {
+   "code": "AEL-CMP-01-C08",
+   "name": "Cooling fan",
+   "function": "Moves air across coolers"
+  },
+  {
+   "code": "AEL-CMP-01-C09",
+   "name": "Controller and safety shutdowns",
+   "function": "Control pressure and protect the machine"
+  },
+  {
+   "code": "AEL-CMP-01-C10",
+   "name": "Separator vessel safety valve",
+   "function": "Protects the vessel from overpressure"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CMP-01-FM01",
+   "component": "Airend (male and female rotors, bearings)",
+   "function": "",
+   "failureMode": "Airend bearings wear and rotors contact",
+   "failureMasterCode": "FM-I-78F11C8EF362",
+   "failureMasterLabel": "Compressor fails to develop required pressure ratio",
+   "mechanism": "Bearing fatigue from degraded or contaminated oil lets rotors touch the housing",
+   "causes": [
+    "Oil not changed",
+    "Wrong oil",
+    "High discharge temperature",
+    "Dust past the air filter"
+   ],
+   "localEffect": "Rising noise and vibration, rising discharge temperature, reduced output",
+   "endEffect": "Airend seizure and total loss of air supply",
+   "detectionMethods": [
+    "Vibration and SPM",
+    "Oil analysis",
+    "Discharge temperature"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CMP-01-A002",
+    "AEL-CMP-01-A005",
+    "AEL-CMP-01-A007",
+    "AEL-CMP-01-A010",
+    "AEL-CMP-01-A012",
+    "AEL-CMP-01-A019",
+    "AEL-CMP-01-A020",
+    "AEL-CMP-01-A021",
+    "AEL-CMP-01-A022",
+    "AEL-CMP-01-A023",
+    "AEL-CMP-01-A026",
+    "AEL-CMP-01-A027",
+    "AEL-CMP-01-A030",
+    "AEL-CMP-01-A034",
+    "AEL-CMP-01-A037"
+   ]
+  },
+  {
+   "code": "AEL-CMP-01-FM02",
+   "component": "Thermostatic valve and oil cooler",
+   "function": "",
+   "failureMode": "High discharge temperature trip",
+   "failureMasterCode": "FM-I-2732D7726E8C",
+   "failureMasterLabel": "Cooling system fails to remove required heat",
+   "mechanism": "Blocked cooler fins, failed thermostatic valve or low oil level",
+   "causes": [
+    "Dust on cooler",
+    "Room ventilation inadequate",
+    "Thermostatic element failed"
+   ],
+   "localEffect": "Temperature alarm and trip",
+   "endEffect": "Air supply lost; oil degradation; fire risk at very high temperature",
+   "detectionMethods": [
+    "Discharge temperature trend",
+    "Cooler differential temperature"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CMP-01-A001",
+    "AEL-CMP-01-A005",
+    "AEL-CMP-01-A006",
+    "AEL-CMP-01-A015",
+    "AEL-CMP-01-A016",
+    "AEL-CMP-01-A021",
+    "AEL-CMP-01-A022",
+    "AEL-CMP-01-A023",
+    "AEL-CMP-01-A024",
+    "AEL-CMP-01-A026",
+    "AEL-CMP-01-A027",
+    "AEL-CMP-01-A028",
+    "AEL-CMP-01-A030",
+    "AEL-CMP-01-A031",
+    "AEL-CMP-01-A032",
+    "AEL-CMP-01-A034",
+    "AEL-CMP-01-A035",
+    "AEL-CMP-01-A037",
+    "AEL-CMP-01-A039"
+   ]
+  },
+  {
+   "code": "AEL-CMP-01-FM03",
+   "component": "Oil reservoir and separator element",
+   "function": "",
+   "failureMode": "Separator element fails and oil carries over",
+   "failureMasterCode": "FM-I-C1122D3D17EB",
+   "failureMasterLabel": "Separator fails to remove oil",
+   "mechanism": "Element clogs or ruptures; scavenge line blocked",
+   "causes": [
+    "Element past its life",
+    "Scavenge orifice blocked",
+    "Running at low pressure"
+   ],
+   "localEffect": "High separator differential pressure, oil in the air lines, high oil consumption",
+   "endEffect": "Contaminated air damages downstream equipment and product",
+   "detectionMethods": [
+    "Separator differential pressure",
+    "Oil consumption",
+    "Carry-over test"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CMP-01-A003",
+    "AEL-CMP-01-A005",
+    "AEL-CMP-01-A008",
+    "AEL-CMP-01-A018",
+    "AEL-CMP-01-A021",
+    "AEL-CMP-01-A022",
+    "AEL-CMP-01-A023",
+    "AEL-CMP-01-A024",
+    "AEL-CMP-01-A026",
+    "AEL-CMP-01-A027",
+    "AEL-CMP-01-A028",
+    "AEL-CMP-01-A030",
+    "AEL-CMP-01-A031",
+    "AEL-CMP-01-A032",
+    "AEL-CMP-01-A034",
+    "AEL-CMP-01-A035",
+    "AEL-CMP-01-A037",
+    "AEL-CMP-01-A039"
+   ]
+  },
+  {
+   "code": "AEL-CMP-01-FM04",
+   "component": "Inlet valve and air filter",
+   "function": "",
+   "failureMode": "Inlet valve fails to load or unload",
+   "failureMasterCode": "FM-I-463342D3B36B",
+   "failureMasterLabel": "Directional valve fails to switch reliably",
+   "mechanism": "Sticking valve, failed diaphragm or solenoid",
+   "causes": [
+    "Dirt",
+    "Diaphragm ageing",
+    "Solenoid coil failure"
+   ],
+   "localEffect": "Compressor will not load or will not unload; pressure swings",
+   "endEffect": "Insufficient air or over-pressure trips",
+   "detectionMethods": [
+    "Controller event log",
+    "Load cycle observation"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CMP-01-A004",
+    "AEL-CMP-01-A008",
+    "AEL-CMP-01-A019",
+    "AEL-CMP-01-A025",
+    "AEL-CMP-01-A029",
+    "AEL-CMP-01-A033",
+    "AEL-CMP-01-A036",
+    "AEL-CMP-01-A038",
+    "AEL-CMP-01-A040"
+   ]
+  },
+  {
+   "code": "AEL-CMP-01-FM05",
+   "component": "Separator vessel safety valve",
+   "function": "",
+   "failureMode": "Safety valve fails to relieve",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Valve seized by corrosion or oil varnish",
+   "causes": [
+    "Never tested",
+    "Contaminated by oil"
+   ],
+   "localEffect": "No external sign",
+   "endEffect": "Separator vessel overpressure if control fails",
+   "detectionMethods": [
+    "Periodic lift test",
+    "Bench test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 8,
+   "rpn": 160,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CMP-01-A009",
+    "AEL-CMP-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-CMP-01-FM06",
+   "component": "After-cooler and condensate drain",
+   "function": "",
+   "failureMode": "Condensate drain fails",
+   "failureMasterCode": "FM-I-C1122D3D17EB",
+   "failureMasterLabel": "Separator fails to remove oil",
+   "mechanism": "Drain valve blocked or timer failed so water passes downstream",
+   "causes": [
+    "Debris in drain",
+    "Electronic drain failure"
+   ],
+   "localEffect": "Water in the air lines",
+   "endEffect": "Corrosion and failure of downstream equipment; product contamination",
+   "detectionMethods": [
+    "Drain function check",
+    "Dew point check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CMP-01-A006",
+    "AEL-CMP-01-A013",
+    "AEL-CMP-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-CMP-01-FM07",
+   "component": "Airend (male and female rotors, bearings)",
+   "function": "",
+   "failureMode": "Shaft seal leaks oil",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Airend shaft seal wear",
+   "causes": [
+    "Age",
+    "Misalignment of drive"
+   ],
+   "localEffect": "Oil at the drive coupling area",
+   "endEffect": "Oil loss and fire risk",
+   "detectionMethods": [
+    "Visual inspection"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 54,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CMP-01-A010",
+    "AEL-CMP-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-CMP-01-FM08",
+   "component": "Controller and safety shutdowns",
+   "function": "",
+   "failureMode": "Safety shutdown fails to act",
+   "failureMasterCode": "FM-I-84F80634A173",
+   "failureMasterLabel": "Protection device fails to interrupt on demand",
+   "mechanism": "Failed temperature sensor or bypassed shutdown",
+   "causes": [
+    "Sensor drift",
+    "Shutdown bypassed during fault-finding"
+   ],
+   "localEffect": "No external sign until overheating",
+   "endEffect": "Airend damage or fire",
+   "detectionMethods": [
+    "Shutdown test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 126,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CMP-01-A001",
+    "AEL-CMP-01-A011",
+    "AEL-CMP-01-A017"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 10,
+  "failureModes": 8,
+  "highCriticality": 2,
+  "activities": 40,
+  "tasks": 41,
+  "steps": 238,
+  "risks": 151,
+  "mitigations": 436,
+  "measurements": 36,
+  "criticalSteps": 150,
+  "importedTasks": 20,
+  "activitiesBySubcategory": {
+   "MT01.01": 2,
+   "MT01.02": 2,
+   "MT01.03": 2,
+   "MT02.01": 4,
+   "MT02.02": 2,
+   "MT02.03": 4,
+   "MT02.04": 3,
+   "MT02.05": 1,
+   "MT02.06": 3,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 4,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 3,
+   "MT03.08": 3
+  },
+  "activitiesByType": {
+   "AT11": 6,
+   "AT04": 1,
+   "AT12": 7,
+   "AT07": 10,
+   "AT03": 2,
+   "AT09": 8,
+   "AT15": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT13": 2
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 28,
+   "AC01": 13
+  }
+ },
+ "references": [
+  "ISO 1217 Displacement compressors – acceptance tests",
+  "ISO 8573-1 Compressed air – contaminants and purity classes"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

@@ -1,0 +1,448 @@
+{
+ "code": "AEL-MCC-01",
+ "name": "LV switchboard and motor control centre",
+ "family": "Electrical distribution",
+ "status": "AUTHORED",
+ "description": "Form-separated LV assembly with incomer air circuit breaker, busbars, moulded case feeder breakers, motor starters (contactors, overloads), protection relays, metering, control transformers and cable terminations.",
+ "function": "Distribute LV supply to loads, switch and protect motors and feeders, and isolate circuits safely for maintenance.",
+ "performanceStandard": "Connections within 10 °C rise of similar connections at load; breakers trip within their curves; insulation and earthing intact; doors and shutters keep IP2X internal protection.",
+ "operatingContext": "Electrical rooms, sometimes dusty or humid process areas; fault levels up to the rated short-circuit withstand.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Main LV switchboard",
+  "Motor control centre",
+  "Sub-distribution board"
+ ],
+ "disciplineCodes": [
+  "DIS-003",
+  "DIS-019"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_01_102",
+  "SAF_03_01_011",
+  "SAF_03_01_127",
+  "SAF_03_08_004",
+  "SAF_03_03_001",
+  "SAF_03_02_005"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Switchgear busbar",
+  "Backfeed",
+  "Power factor correction capacitor bank",
+  "Hot surface",
+  "Suspended load",
+  "Spring"
+ ],
+ "components": [
+  {
+   "code": "AEL-MCC-01-C01",
+   "name": "Incomer air circuit breaker",
+   "function": "Switches and protects the main supply"
+  },
+  {
+   "code": "AEL-MCC-01-C02",
+   "name": "Busbars and supports",
+   "function": "Carry current to the functional units"
+  },
+  {
+   "code": "AEL-MCC-01-C03",
+   "name": "Feeder breakers",
+   "function": "Protect outgoing circuits"
+  },
+  {
+   "code": "AEL-MCC-01-C04",
+   "name": "Motor starters (contactors and overload relays)",
+   "function": "Switch and protect motors"
+  },
+  {
+   "code": "AEL-MCC-01-C05",
+   "name": "Protection relays and metering",
+   "function": "Detect faults and measure"
+  },
+  {
+   "code": "AEL-MCC-01-C06",
+   "name": "Control transformer and wiring",
+   "function": "Supply control circuits"
+  },
+  {
+   "code": "AEL-MCC-01-C07",
+   "name": "Cable terminations",
+   "function": "Connect incoming and outgoing cables"
+  },
+  {
+   "code": "AEL-MCC-01-C08",
+   "name": "Doors, shutters and interlocks",
+   "function": "Prevent access to live parts"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-MCC-01-FM01",
+   "component": "Busbars and supports",
+   "function": "",
+   "failureMode": "Busbar joint overheats",
+   "failureMasterCode": "FM-I-76ED97E6D5F2",
+   "failureMasterLabel": "Connection develops excessive resistance",
+   "mechanism": "Loss of bolt preload and oxidation raise joint resistance",
+   "causes": [
+    "Thermal cycling",
+    "Incorrect torque",
+    "Corrosion"
+   ],
+   "localEffect": "Hot spot on thermography, discolouration",
+   "endEffect": "Arcing fault and fire",
+   "detectionMethods": [
+    "Thermography",
+    "Torque check"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MCC-01-A004",
+    "AEL-MCC-01-A005",
+    "AEL-MCC-01-A006",
+    "AEL-MCC-01-A012",
+    "AEL-MCC-01-A014",
+    "AEL-MCC-01-A015",
+    "AEL-MCC-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-MCC-01-FM02",
+   "component": "Feeder breakers",
+   "function": "",
+   "failureMode": "Breaker fails to trip on fault",
+   "failureMasterCode": "FM-I-84F80634A173",
+   "failureMasterLabel": "Protection device fails to interrupt on demand",
+   "mechanism": "Mechanism stiffens from lack of operation; trip unit fails",
+   "causes": [
+    "No exercise",
+    "Dust",
+    "Age"
+   ],
+   "localEffect": "No sign until a fault",
+   "endEffect": "Fault not cleared: fire and arc flash, upstream trip",
+   "detectionMethods": [
+    "Trip test by secondary or primary injection"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 140,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MCC-01-A001",
+    "AEL-MCC-01-A004",
+    "AEL-MCC-01-A007",
+    "AEL-MCC-01-A008",
+    "AEL-MCC-01-A009",
+    "AEL-MCC-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-MCC-01-FM03",
+   "component": "Motor starters (contactors and overload relays)",
+   "function": "",
+   "failureMode": "Contactor contacts weld or burn",
+   "failureMasterCode": "FM-I-D1DC63F87274",
+   "failureMasterLabel": "Contactor fails to maintain commanded state",
+   "mechanism": "Contact erosion from switching and overload",
+   "causes": [
+    "High switching frequency",
+    "Undersized contactor"
+   ],
+   "localEffect": "Single phasing, motor not stopping",
+   "endEffect": "Motor damage; machine fails to stop",
+   "detectionMethods": [
+    "Contact inspection",
+    "Thermography"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MCC-01-A002",
+    "AEL-MCC-01-A006",
+    "AEL-MCC-01-A007",
+    "AEL-MCC-01-A020",
+    "AEL-MCC-01-A021",
+    "AEL-MCC-01-A023",
+    "AEL-MCC-01-A024",
+    "AEL-MCC-01-A027",
+    "AEL-MCC-01-A028",
+    "AEL-MCC-01-A031",
+    "AEL-MCC-01-A034",
+    "AEL-MCC-01-A035",
+    "AEL-MCC-01-A037",
+    "AEL-MCC-01-A038",
+    "AEL-MCC-01-A039",
+    "AEL-MCC-01-A040",
+    "AEL-MCC-01-A042",
+    "AEL-MCC-01-A043",
+    "AEL-MCC-01-A047",
+    "AEL-MCC-01-A051",
+    "AEL-MCC-01-A054",
+    "AEL-MCC-01-A058",
+    "AEL-MCC-01-A059"
+   ]
+  },
+  {
+   "code": "AEL-MCC-01-FM04",
+   "component": "Cable terminations",
+   "function": "",
+   "failureMode": "Cable termination loosens or overheats",
+   "failureMasterCode": "FM-I-A3F079317BB1",
+   "failureMasterLabel": "Terminal fails to retain secure connection",
+   "mechanism": "Cold flow of conductors and vibration loosen terminations",
+   "causes": [
+    "Incorrect torque",
+    "Aluminium conductors"
+   ],
+   "localEffect": "Hot spot",
+   "endEffect": "Fire and outage",
+   "detectionMethods": [
+    "Thermography"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MCC-01-A001",
+    "AEL-MCC-01-A004",
+    "AEL-MCC-01-A006",
+    "AEL-MCC-01-A012",
+    "AEL-MCC-01-A013",
+    "AEL-MCC-01-A020",
+    "AEL-MCC-01-A022",
+    "AEL-MCC-01-A023",
+    "AEL-MCC-01-A026",
+    "AEL-MCC-01-A027",
+    "AEL-MCC-01-A030",
+    "AEL-MCC-01-A031",
+    "AEL-MCC-01-A034",
+    "AEL-MCC-01-A038",
+    "AEL-MCC-01-A039",
+    "AEL-MCC-01-A042",
+    "AEL-MCC-01-A045",
+    "AEL-MCC-01-A049",
+    "AEL-MCC-01-A053",
+    "AEL-MCC-01-A054",
+    "AEL-MCC-01-A056",
+    "AEL-MCC-01-A058",
+    "AEL-MCC-01-A061"
+   ]
+  },
+  {
+   "code": "AEL-MCC-01-FM05",
+   "component": "Doors, shutters and interlocks",
+   "function": "",
+   "failureMode": "Interlock or shutter fails, exposing live parts",
+   "failureMasterCode": "FM-I-B2725802E90A",
+   "failureMasterLabel": "Guard fails to prevent access to hazard",
+   "mechanism": "Damaged shutters, defeated door interlocks, missing barriers",
+   "causes": [
+    "Interlock defeated",
+    "Missing screws on barriers"
+   ],
+   "localEffect": "Live parts accessible",
+   "endEffect": "Electric shock or arc flash",
+   "detectionMethods": [
+    "Visual inspection"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MCC-01-A005",
+    "AEL-MCC-01-A008",
+    "AEL-MCC-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-MCC-01-FM06",
+   "component": "Protection relays and metering",
+   "function": "",
+   "failureMode": "Protection settings wrong",
+   "failureMasterCode": "FM-I-02D9B592A0A9",
+   "failureMasterLabel": "Protection setting fails to match duty",
+   "mechanism": "Settings changed or not coordinated after modifications",
+   "causes": [
+    "Changes without study",
+    "Relay replaced"
+   ],
+   "localEffect": "Nuisance trips or no discrimination",
+   "endEffect": "Wider outage or unprotected faults",
+   "detectionMethods": [
+    "Settings audit"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 144,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MCC-01-A001",
+    "AEL-MCC-01-A003",
+    "AEL-MCC-01-A010",
+    "AEL-MCC-01-A017",
+    "AEL-MCC-01-A025",
+    "AEL-MCC-01-A029",
+    "AEL-MCC-01-A032",
+    "AEL-MCC-01-A033",
+    "AEL-MCC-01-A036",
+    "AEL-MCC-01-A041",
+    "AEL-MCC-01-A044",
+    "AEL-MCC-01-A046",
+    "AEL-MCC-01-A048",
+    "AEL-MCC-01-A050",
+    "AEL-MCC-01-A052",
+    "AEL-MCC-01-A055",
+    "AEL-MCC-01-A057",
+    "AEL-MCC-01-A060"
+   ]
+  },
+  {
+   "code": "AEL-MCC-01-FM07",
+   "component": "Incomer air circuit breaker",
+   "function": "",
+   "failureMode": "Insulation contaminated by dust and moisture",
+   "failureMasterCode": "FM-I-A99543E984D3",
+   "failureMasterLabel": "Insulation fails to isolate live parts from earth",
+   "mechanism": "Conductive dust and condensation track across insulation",
+   "causes": [
+    "Panel filters missing",
+    "Condensation"
+   ],
+   "localEffect": "Low insulation resistance, tracking marks",
+   "endEffect": "Phase to earth fault and arc flash",
+   "detectionMethods": [
+    "Insulation resistance",
+    "Visual inspection"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 135,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MCC-01-A003",
+    "AEL-MCC-01-A004",
+    "AEL-MCC-01-A008",
+    "AEL-MCC-01-A011",
+    "AEL-MCC-01-A019",
+    "AEL-MCC-01-A020",
+    "AEL-MCC-01-A022",
+    "AEL-MCC-01-A023",
+    "AEL-MCC-01-A026",
+    "AEL-MCC-01-A027",
+    "AEL-MCC-01-A030",
+    "AEL-MCC-01-A031",
+    "AEL-MCC-01-A034",
+    "AEL-MCC-01-A038",
+    "AEL-MCC-01-A039",
+    "AEL-MCC-01-A042",
+    "AEL-MCC-01-A045",
+    "AEL-MCC-01-A049",
+    "AEL-MCC-01-A053",
+    "AEL-MCC-01-A054",
+    "AEL-MCC-01-A056",
+    "AEL-MCC-01-A058",
+    "AEL-MCC-01-A061"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 8,
+  "failureModes": 7,
+  "highCriticality": 4,
+  "activities": 61,
+  "tasks": 62,
+  "steps": 404,
+  "risks": 187,
+  "mitigations": 596,
+  "measurements": 70,
+  "criticalSteps": 304,
+  "importedTasks": 42,
+  "activitiesBySubcategory": {
+   "MT01.01": 4,
+   "MT01.02": 5,
+   "MT01.03": 5,
+   "MT02.01": 4,
+   "MT02.02": 1,
+   "MT02.03": 4,
+   "MT02.04": 2,
+   "MT02.05": 2,
+   "MT02.06": 4,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 6,
+   "MT03.02": 5,
+   "MT03.03": 4,
+   "MT03.04": 1,
+   "MT03.05": 5,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 5
+  },
+  "activitiesByType": {
+   "AT11": 28,
+   "AT04": 1,
+   "AT07": 12,
+   "AT03": 2,
+   "AT15": 1,
+   "AT09": 1,
+   "AT06": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT13": 2,
+   "AT12": 10
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC05": 8,
+   "AC03": 51,
+   "AC01": 3
+  }
+ },
+ "references": [
+  "IEC 61439 Low-voltage switchgear and controlgear assemblies",
+  "NFPA 70B Electrical equipment maintenance",
+  "IEC 60364-6 Verification of LV installations"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

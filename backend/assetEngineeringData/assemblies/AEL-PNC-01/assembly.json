@@ -1,0 +1,296 @@
+{
+ "code": "AEL-PNC-01",
+ "name": "Machine pneumatics (FRL, valve manifold, cylinders)",
+ "family": "Fluid power",
+ "status": "AUTHORED",
+ "description": "Filter-regulator-lubricator unit with soft-start dump valve, solenoid valve manifold, flow controls, tubing and pneumatic cylinders with cushions and position sensors.",
+ "function": "Provide clean air at the set pressure and move each actuator through its stroke at the set speed and force, holding position when commanded.",
+ "performanceStandard": "Set pressure held at the FRL; filter bowl drained; cylinder stroke times within the machine specification; no audible leaks; dump valve exhausts the system on isolation.",
+ "operatingContext": "Machine mounted, often in washdown; leaks and contamination cause most failures; trapped air between valves can move actuators after isolation.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-PLS",
+  "SEC-AUT",
+  "SEC-PPR",
+  "SEC-TXT",
+  "SEC-LOG",
+  "SEC-CHE"
+ ],
+ "typicalAssets": [
+  "Packaging machines",
+  "Assembly machines",
+  "Palletizers",
+  "Process valve actuation"
+ ],
+ "disciplineCodes": [
+  "DIS-025",
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_05_001",
+  "SAF_03_05_003",
+  "SAF_03_05_113",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_010"
+ ],
+ "energySourceLabels": [
+  "Compressed air header",
+  "Pneumatic cylinder",
+  "Trapped pneumatic pressure between valves",
+  "AC mains",
+  "Motor control centre",
+  "Moving machine element"
+ ],
+ "components": [
+  {
+   "code": "AEL-PNC-01-C01",
+   "name": "Filter-regulator-lubricator",
+   "function": "Conditions and regulates supply air"
+  },
+  {
+   "code": "AEL-PNC-01-C02",
+   "name": "Soft-start and dump valve",
+   "function": "Pressurizes gradually and exhausts on isolation"
+  },
+  {
+   "code": "AEL-PNC-01-C03",
+   "name": "Valve manifold",
+   "function": "Directs air to actuators"
+  },
+  {
+   "code": "AEL-PNC-01-C04",
+   "name": "Flow controls",
+   "function": "Set actuator speed"
+  },
+  {
+   "code": "AEL-PNC-01-C05",
+   "name": "Pneumatic cylinders",
+   "function": "Produce linear motion"
+  },
+  {
+   "code": "AEL-PNC-01-C06",
+   "name": "Tubing and fittings",
+   "function": "Carry air"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-PNC-01-FM01",
+   "component": "Pneumatic cylinders",
+   "function": "",
+   "failureMode": "Cylinder seal leak or rod wear",
+   "failureMasterCode": "FM-I-8442E88E59AB",
+   "failureMasterLabel": "Cylinder fails to develop required force",
+   "mechanism": "Piston and rod seals wear from contaminated or dry air and side load",
+   "causes": [
+    "Side load",
+    "Contaminated air",
+    "Seal end of life"
+   ],
+   "localEffect": "Slow or weak stroke, exhaust leak",
+   "endEffect": "Machine cycle faults and jams",
+   "detectionMethods": [
+    "Stroke time check",
+    "Leak check at exhaust"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 100,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PNC-01-A003",
+    "AEL-PNC-01-A004",
+    "AEL-PNC-01-A005",
+    "AEL-PNC-01-A006",
+    "AEL-PNC-01-A007",
+    "AEL-PNC-01-A009",
+    "AEL-PNC-01-A012",
+    "AEL-PNC-01-A013",
+    "AEL-PNC-01-A014",
+    "AEL-PNC-01-A016",
+    "AEL-PNC-01-A017",
+    "AEL-PNC-01-A018",
+    "AEL-PNC-01-A020",
+    "AEL-PNC-01-A021",
+    "AEL-PNC-01-A023",
+    "AEL-PNC-01-A024",
+    "AEL-PNC-01-A025",
+    "AEL-PNC-01-A026",
+    "AEL-PNC-01-A027"
+   ]
+  },
+  {
+   "code": "AEL-PNC-01-FM02",
+   "component": "Filter-regulator-lubricator",
+   "function": "",
+   "failureMode": "Filter element blocked or bowl full",
+   "failureMasterCode": "FM-I-862562E1060C",
+   "failureMasterLabel": "Filter fails to pass required flow",
+   "mechanism": "Particulate loading and water accumulation",
+   "causes": [
+    "Drain not operated",
+    "Element not replaced"
+   ],
+   "localEffect": "Pressure drop at demand",
+   "endEffect": "Slow actuators, water in valves",
+   "detectionMethods": [
+    "Differential pressure indicator",
+    "Bowl check"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PNC-01-A008",
+    "AEL-PNC-01-A010",
+    "AEL-PNC-01-A011",
+    "AEL-PNC-01-A015",
+    "AEL-PNC-01-A019",
+    "AEL-PNC-01-A022",
+    "AEL-PNC-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-PNC-01-FM03",
+   "component": "Valve manifold",
+   "function": "",
+   "failureMode": "Valve sticks or fails to shift",
+   "failureMasterCode": "FM-I-463342D3B36B",
+   "failureMasterLabel": "Directional valve fails to switch reliably",
+   "mechanism": "Varnish, water or debris in the spool; coil failure",
+   "causes": [
+    "Wet or oily air",
+    "Coil overheating"
+   ],
+   "localEffect": "Actuator does not move",
+   "endEffect": "Machine stop or wrong sequence",
+   "detectionMethods": [
+    "Manual override test",
+    "Coil check"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PNC-01-A002"
+   ]
+  },
+  {
+   "code": "AEL-PNC-01-FM04",
+   "component": "Soft-start and dump valve",
+   "function": "",
+   "failureMode": "Air not exhausted on isolation",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Dump valve sticks or silencer blocked so pressure remains downstream",
+   "causes": [
+    "Blocked silencer",
+    "Valve failure"
+   ],
+   "localEffect": "Residual pressure in actuators",
+   "endEffect": "Unexpected actuator movement during maintenance",
+   "detectionMethods": [
+    "Gauge reads zero after isolation",
+    "Dump function test"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 135,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PNC-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-PNC-01-FM05",
+   "component": "Tubing and fittings",
+   "function": "",
+   "failureMode": "Air leaks",
+   "failureMasterCode": "FM-I-7E669A073BC7",
+   "failureMasterLabel": "Connection fails to seal",
+   "mechanism": "Push-in fittings and tubing wear or are damaged",
+   "causes": [
+    "Abrasion",
+    "Kinking",
+    "Bad cutting"
+   ],
+   "localEffect": "Pressure loss",
+   "endEffect": "Energy waste, weak actuation",
+   "detectionMethods": [
+    "Ultrasonic leak survey"
+   ],
+   "severity": 4,
+   "occurrence": 7,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PNC-01-A005",
+    "AEL-PNC-01-A007",
+    "AEL-PNC-01-A009",
+    "AEL-PNC-01-A012",
+    "AEL-PNC-01-A014",
+    "AEL-PNC-01-A017",
+    "AEL-PNC-01-A021",
+    "AEL-PNC-01-A026"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 28,
+  "tasks": 28,
+  "steps": 204,
+  "risks": 120,
+  "mitigations": 320,
+  "measurements": 45,
+  "criticalSteps": 167,
+  "importedTasks": 26,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 3,
+   "MT01.03": 2,
+   "MT02.01": 3,
+   "MT02.02": 2,
+   "MT02.03": 3,
+   "MT02.04": 2,
+   "MT02.05": 0,
+   "MT02.06": 2,
+   "MT02.07": 1,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 2,
+   "MT03.08": 2
+  },
+  "activitiesByType": {
+   "AT15": 1,
+   "AT11": 12,
+   "AT07": 8,
+   "AT12": 7
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 20,
+   "AC01": 8
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

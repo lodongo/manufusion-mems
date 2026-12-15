@@ -18,14 +18,40 @@ import {TASK_QUESTIONS,taskClassificationVerdict,TASK_DECISION_REVISION} from '.
 import {defaultMaintenanceRiskMatrix,scoreMaintenanceRisk,type RiskMatrix} from './maintenanceTaskRisk';
 import {MAINTENANCE_PROGRAM_V2} from '../src/shared/maintenanceProgramClassification';
 
-export const AEL_SCHEMA_VERSION='1.0.0';
+export const AEL_SCHEMA_VERSION='1.1.0';
 export const AEL_METADATA_KEY='assetEngineeringLibrary';
 export type Obj=Record<string,any>;
 
 const CODE=/^[A-Z0-9][A-Z0-9._-]{1,63}$/;
 const HC=['HC01','HC02','HC03','HC04','HC05'] as const;
 export const NATURES=['CHECK','DO','CHECK_AND_DO'] as const;
-export const MACHINE_STATES=['RUNNING','STOPPED_ISOLATED','STOPPED_NOT_ISOLATED','REMOVED_TO_WORKSHOP','OFFLINE_STANDBY'] as const;
+export const MACHINE_STATES=['RUNNING','STOPPED_ISOLATED','STOPPED_NOT_ISOLATED','CONTROLLED_TEST','REMOVED_TO_WORKSHOP','OFFLINE_STANDBY','NO_INTERVENTION'] as const;
+export const MACHINE_STATE_LABELS:Record<string,string>={RUNNING:'Running, guarded, external access only',STOPPED_ISOLATED:'Stopped and isolated (full LOTO)',STOPPED_NOT_ISOLATED:'Stopped, not isolated',CONTROLLED_TEST:'Authorized controlled test state',REMOVED_TO_WORKSHOP:'Removed to workshop',OFFLINE_STANDBY:'Offline standby, lay-up or storage',NO_INTERVENTION:'No equipment intervention (records, data or read-only)'};
+/** Activity types of the universal maintenance program (v2 catalogue identifiers kept for traceability). */
+export const ACTIVITY_TYPES=[
+ ['AT01','Adjustment, Alignment and Balancing','e7abb7ad-0051-52cd-825e-de8a06127f65'],['AT02','Automation and Digital Systems','7b2b603d-6a6b-5c41-bb91-8dc9850222a6'],
+ ['AT03','Condition Monitoring and Prognostics','889bc893-427d-5081-9bae-97d4f70ef29a'],['AT04','Diagnosis and Engineering Analysis','c72988a3-0918-508f-944e-bb612956b3ec'],['AT05','Engineering Improvement','187cf965-03c6-5467-bbe9-b3323245481d'],
+ ['AT06','Functional Safety / Proof Testing','f8033cf2-b9fc-578f-817b-357883644495'],['AT07','Inspection and Verification','309bc945-c8f2-50af-a0b2-edbcf8b119f1'],['AT08','Lubrication','3a41d5fb-3136-564b-ab8a-2a52c159fd22'],['AT09','Overhaul and Refurbishment','cd72d751-7002-55ab-a224-fe2af7af1019'],
+ ['AT10','Preservation and Return to Service','d6389fda-e713-5728-a6cb-10d5b278d822'],['AT11','Repair and Replacement','b441cb58-4ba4-59d8-a545-8b3aebc49ec4'],['AT12','Servicing and Cleaning','c581dd7d-ca29-51bb-8730-790dc1d5263a'],['AT13','Specialized Maintenance','9bf8f9bb-f23c-5776-8371-049060666b34'],
+ ['AT14','Statutory Examination and Compliance','b3453c6d-3c3d-5c91-9b74-14e65640ae39'],['AT15','Testing, Measurement and Calibration','63056656-0ba7-5021-a873-bcb87f41d194'],
+].map(([code,name,sourceId])=>({code,name,sourceId}));
+const ACTIVITY_TYPE_CODES=new Map(ACTIVITY_TYPES.map(t=>[t.code,t]));
+export const STEP_PHASES=['PREPARE','ISOLATE','EXECUTE','TEST','CLOSE'] as const;
+export const MEASUREMENT_TYPES=['DECIMAL','INTEGER','TEXT','BOOLEAN','LIST','DATE'] as const;
+export const FOLLOW_UP_TRIGGERS=['UNACCEPTABLE_RESULT_OR_DEFECT','CRITICAL_CONTROL_FAILED_OR_UNSAFE','RECURRING_FAILURE_OR_DEFECT','FUNCTIONAL_FAILURE_FOUND'] as const;
+export const FOLLOW_UP_ACTIONS=['PROPOSE_LINKED_WORK_REQUEST','PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK','STOP_WORK_AND_MAINTAIN_SAFE_HOLD','PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW'] as const;
+const FOLLOW_UP_TARGET:Record<string,string>={'MT02.07':'MT03.05','MT03.03':'MT03.03','MT03.05':'MT03.05','MT03.06':'MT03.06','MT03.07':'MT03.07'};
+/** Standard follow-up rules for a task in a subcategory: every proposal requires human review; a failed critical control holds the work safe. */
+export function defaultFollowUp(subcategoryCode:string){
+ return [
+  {trigger:'UNACCEPTABLE_RESULT_OR_DEFECT',action:subcategoryCode==='MT02.04'?'PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK':'PROPOSE_LINKED_WORK_REQUEST',targetSubcategory:FOLLOW_UP_TARGET[subcategoryCode]||'MT03.01',condition:'Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.'},
+  {trigger:'CRITICAL_CONTROL_FAILED_OR_UNSAFE',action:'STOP_WORK_AND_MAINTAIN_SAFE_HOLD',targetSubcategory:'',condition:'Stop, make safe and hold until a competent person releases the equipment.'},
+  {trigger:'RECURRING_FAILURE_OR_DEFECT',action:'PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW',targetSubcategory:'MT03.03',condition:'Recurrence within the organization threshold or a repeat of the same failure mode.'},
+ ];
+}
+export const TASK_OUTCOMES=['COMPLETED_SATISFACTORY','COMPLETED_WITH_DEFECTS','UNSAFE_SAFE_HOLD','INCOMPLETE','NOT_EXECUTED','NOT_APPLICABLE_APPROVED'] as const;
+/** Workflow defaults a subcategory may carry; organizations configure the live workflow. */
+export const WORKFLOW_FIELDS=['workRequestAllowed','assessment','planning','scheduling','approval','rca','closure','effectivenessVerification','mandatorySafetyControls','configurableByOrganization'] as const;
 export const FM_CRITICALITY=['High','Medium','Low'] as const;
 export const STATUSES=['AUTHORED','PLANNED','RETIRED'] as const;
 
@@ -91,6 +117,16 @@ const strList=(v:unknown,max:number,maxItems:number)=>Array.isArray(v)?v.map(x=>
 const int=(v:unknown,min:number,max:number)=>Number.isInteger(v)&&(v as number)>=min&&(v as number)<=max?v as number:null;
 const codeOk=(v:unknown):v is string=>typeof v==='string'&&CODE.test(v);
 const uniq=<T,>(a:T[])=>[...new Set(a)];
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** Optional provenance of a record imported from an external catalogue (kept for upsert and audit traceability). */
+function sourceRef(is:Issues,path:string,v:Obj|undefined){
+ if(v===undefined||v===null)return undefined;
+ const out:Obj={catalogue:optText(v?.catalogue,120),version:optText(v?.version,60)};
+ if(!out.catalogue)is.err(path+'.catalogue','source catalogue name required');
+ for(const k of ['activityId','taskId','patternId'])if(v?.[k]!==undefined){if(typeof v[k]!=='string'||!UUID.test(v[k]))is.err(path+'.'+k,'must be a UUID');else out[k]=v[k].toLowerCase();}
+ return out;
+}
+const num=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)?v:null;
 function refCodes(is:Issues,path:string,v:unknown,master:Map<string,Obj>,what:string,{min=0,max=40}={}){
  const out:string[]=[];
  if(v!==undefined&&!Array.isArray(v)){is.err(path,what+' must be a list');return out;}
@@ -209,36 +245,80 @@ function normalizeRisk(m:Masters,is:Issues,path:string,raw:Obj,code:string){
 
 function normalizeTask(m:Masters,is:Issues,path:string,raw:Obj,code:string,sequence:number,activity:Obj){
  const steps=(Array.isArray(raw?.steps)?raw.steps:[]).slice(0,40).map((s:any,i:number)=>{
-  const st=typeof s==='string'?{instruction:s}:s||{};
-  return {step:i+1,instruction:reqText(is,path+'.steps['+i+']',st.instruction,500,6),holdPoint:st.holdPoint===true,record:optText(st.record,200)};
+  const st=typeof s==='string'?{instruction:s}:s||{},sp=path+'.steps['+i+']';
+  const minutes=st.minutes===undefined||st.minutes===null?null:int(st.minutes,1,7*24*60);
+  if(st.minutes!==undefined&&st.minutes!==null&&minutes===null)is.err(sp+'.minutes','whole minutes 1–10080');
+  const crew=st.crew===undefined||st.crew===null?null:int(st.crew,1,40);
+  if(st.crew!==undefined&&st.crew!==null&&crew===null)is.err(sp+'.crew','crew 1–40');
+  const phase=st.phase===undefined||st.phase===''?'':String(st.phase);
+  if(phase&&!STEP_PHASES.includes(phase as typeof STEP_PHASES[number]))is.err(sp+'.phase','phase must be one of '+STEP_PHASES.join(', '));
+  return {step:i+1,title:optText(st.title,120),instruction:reqText(is,sp,st.instruction,700,6),phase,minutes,crew,
+   holdPoint:st.holdPoint===true,critical:st.critical===true,expectedResult:optText(st.expectedResult,300),record:optText(st.record,200),
+   hazardCodes:uniq((Array.isArray(st.hazardCodes)?st.hazardCodes:[]).filter((x:unknown)=>typeof x==='string')) as string[]};
  });
  if(steps.length<2)is.err(path+'.steps','at least two steps required');
+ const timed=steps.filter((s:Obj)=>s.minutes!==null).length;
+ if(timed&&timed!==steps.length)is.err(path+'.steps','time every step or none: '+timed+' of '+steps.length+' steps have minutes');
  const nature=NATURES.includes(raw?.nature)?raw.nature:'';
  if(!nature)is.err(path+'.nature','CHECK, DO or CHECK_AND_DO required');
  const machineState=MACHINE_STATES.includes(raw?.machineState)?raw.machineState:'';
  if(!machineState)is.err(path+'.machineState','machine state required');
- const durationMinutes=int(raw?.durationMinutes,1,7*24*60);
- if(durationMinutes===null)is.err(path+'.durationMinutes','whole minutes 1–10080 required');
- const crew=int(raw?.crew,1,40);
+ // Task duration is the sum of the step estimates when every step is timed; otherwise the recorded task estimate.
+ const stepSum=timed===steps.length&&timed?steps.reduce((n:number,s:Obj)=>n+s.minutes,0):null;
+ const durationMinutes=stepSum??int(raw?.durationMinutes,1,7*24*60);
+ if(durationMinutes===null)is.err(path+'.durationMinutes','whole minutes 1–10080 required (or time every step)');
+ if(stepSum!==null&&stepSum>7*24*60)is.err(path+'.steps','step minutes add up to more than 10080');
+ const crew=Math.max(int(raw?.crew,1,40)??0,...steps.map((s:Obj)=>s.crew||0))||null;
  if(crew===null)is.err(path+'.crew','crew 1–40 required');
+ const rawMeas=(Array.isArray(raw?.measurements)?raw.measurements:[]).slice(0,15),measCodes=assignCodes(is,path+'.measurements',rawMeas,code+'-M',2);
+ const measurements=rawMeas.map((x:Obj,i:number)=>{
+  const mp=path+'.measurements['+i+']',dataType=MEASUREMENT_TYPES.includes(x?.dataType)?x.dataType:'';
+  if(!dataType)is.err(mp+'.dataType','one of '+MEASUREMENT_TYPES.join(', '));
+  const lim=x?.limits||{},min=num(lim.min),max=num(lim.max);
+  if(min!==null&&max!==null&&min>max)is.err(mp+'.limits','minimum above maximum');
+  return {code:measCodes[i],name:reqText(is,mp+'.name',x?.name,120,2),unit:optText(x?.unit,24),dataType,
+   asFoundAsLeft:x?.asFoundAsLeft!==false,trend:x?.trend!==false,method:optText(x?.method,400),
+   limits:{min,max,warning:num(lim.warning),allowedValues:strList(lim.allowedValues,60,20),source:optText(lim.source,300)||'Installed equipment OEM, design, quality or legal acceptance specification; no automatic pass without approved limits.'}};
+ });
+ if(new Set(measurements.map((x:Obj)=>x.name.toLowerCase())).size!==measurements.length)is.err(path+'.measurements','duplicate measurement name');
+ const followUp=(Array.isArray(raw?.followUp)?raw.followUp:[]).slice(0,8).map((f:Obj,i:number)=>{
+  const fp=path+'.followUp['+i+']';
+  const trigger=FOLLOW_UP_TRIGGERS.includes(f?.trigger)?f.trigger:'',action=FOLLOW_UP_ACTIONS.includes(f?.action)?f.action:'';
+  if(!trigger)is.err(fp+'.trigger','one of '+FOLLOW_UP_TRIGGERS.join(', '));
+  if(!action)is.err(fp+'.action','one of '+FOLLOW_UP_ACTIONS.join(', '));
+  const target=f?.targetSubcategory?String(f.targetSubcategory):'';
+  if(target&&!m.subcategories.has(target))is.err(fp+'.targetSubcategory','unknown maintenance subcategory '+target);
+  return {trigger,action,targetSubcategory:target,condition:optText(f?.condition,300),requiresHumanReview:true};
+ });
+ const references=(Array.isArray(raw?.references)?raw.references:[]).slice(0,10).map((r:any,i:number)=>{
+  const x=typeof r==='string'?{title:r}:r||{};const url=optText(x.url,400);
+  if(url&&!/^https:\/\//.test(url))is.err(path+'.references['+i+'].url','https URL required');
+  return {key:optText(x.key,60),title:reqText(is,path+'.references['+i+'].title',x.title,300,4),url,application:optText(x.application,400)};
+ });
+ const ap=raw?.applicability||{};
+ const applicability={equipmentClasses:strList(ap.equipmentClasses,160,20),conditions:strList(ap.conditions,300,12),exclusions:strList(ap.exclusions,300,12)};
  const rawRisks=(Array.isArray(raw?.risks)?raw.risks:[]).slice(0,15),riskCodes=assignCodes(is,path+'.risks',rawRisks,code+'-R',2);
  const risks=rawRisks.map((r:Obj,i:number)=>normalizeRisk(m,is,path+'.risks['+i+']',r,riskCodes[i]));
  const decision=taskDecision(m,is,path+'.decision',raw?.decision||{});
  if(decision.verdict.code&&decision.verdict.code!=='AC01'&&!risks.length)is.err(path+'.risks','a risk-bearing task needs at least one hazard risk assessment');
  if(new Set(risks.map((r:Obj)=>r.hazardCode)).size!==risks.length)is.err(path+'.risks','each hazard once per task');
+ const taskHazards=new Set(risks.map((r:Obj)=>r.hazardCode));
+ for(const s of steps)for(const h of s.hazardCodes)if(!taskHazards.has(h))is.err(path+'.steps['+(s.step-1)+'].hazardCodes','hazard '+h+' has no risk assessment in this task');
  const energySourceCodes=refCodes(is,path+'.energySourceCodes',raw?.energySourceCodes,m.energy,'hazardous energy source',{max:20});
  for(const r of risks)if(r.energySourceCode&&!energySourceCodes.includes(r.energySourceCode))is.err(path,'risk '+r.code+' energy '+r.energySourceCode+' is not in the task energy sources');
  return {
   code,sequence,name:reqText(is,path+'.name',raw?.name,160,4),nature,machineState,objective:optText(raw?.objective,400),
   disciplineCodes:refCodes(is,path+'.disciplineCodes',raw?.disciplineCodes,m.disciplines,'discipline',{min:1,max:6}),
   energySourceCodes,energySourceLabels:energySourceCodes.map(c=>String(m.energy.get(c)?.label||'')),
-  steps,acceptanceCriteria:strList(raw?.acceptanceCriteria,300,12),
-  tools:strList(raw?.tools,120,25),spares:strList(raw?.spares,120,25),
+  steps,acceptanceCriteria:strList(raw?.acceptanceCriteria,300,15),expectedEndState:optText(raw?.expectedEndState,300),measurements,
+  tools:strList(raw?.tools,120,25),spares:strList(raw?.spares,120,25),competencies:strList(raw?.competencies,200,10),applicability,
   ppeCodes:refCodes(is,path+'.ppeCodes',raw?.ppeCodes,m.ppe,'PPE',{max:12}),
-  durationMinutes:durationMinutes??1,crew:crew??1,
+  durationMinutes:durationMinutes??1,durationBasis:stepSum!==null?'SUM_OF_STEP_MINUTES':'TASK_ESTIMATE',crew:crew??1,
+  followUp,references,outcomes:[...TASK_OUTCOMES],
   decision,risks,
   maxInitialScore:Math.max(0,...risks.map((r:Obj)=>r.initial.score)),maxResidualScore:Math.max(0,...risks.map((r:Obj)=>r.residual.score)),
   activityCode:activity.code,
+  ...(raw?.source?{source:sourceRef(is,path+'.source',raw.source)}:{}),
  };
 }
 
@@ -251,6 +331,8 @@ function normalizeActivity(m:Masters,is:Issues,path:string,raw:Obj,code:string,f
  if(!addressesFailureModes.length)is.err(path+'.addressesFailureModes','each activity must address at least one failure mode (FMEA traceability)');
  const frequencyCode=raw?.frequencyCode?String(raw.frequencyCode):'';
  if(frequencyCode&&!m.frequencies.has(frequencyCode))is.err(path+'.frequencyCode','unknown frequency '+frequencyCode);
+ const activityTypeCode=String(raw?.activityTypeCode||'');
+ if(!ACTIVITY_TYPE_CODES.has(activityTypeCode))is.err(path+'.activityTypeCode','activity type required: one of '+ACTIVITY_TYPES.map(t=>t.code).join(', '));
  if(sub?.categoryCode==='MT02'&&!frequencyCode)is.warn(path+'.frequencyCode','preventive activity has no reference frequency');
  const act:Obj={code};
  const rawTasks=(Array.isArray(raw?.tasks)?raw.tasks:[]).slice(0,30),taskCodes=assignCodes(is,path+'.tasks',rawTasks,code+'-T',2);
@@ -262,6 +344,7 @@ function normalizeActivity(m:Masters,is:Issues,path:string,raw:Obj,code:string,f
  const governing=verdicts.slice().sort((a:string,b:string)=>classRank(b)-classRank(a))[0]||'';
  return {
   code,name:reqText(is,path+'.name',raw?.name,160,4),categoryCode:sub?.categoryCode||'',categoryName:sub?.categoryName||'',subcategoryCode:sub?.code||'',subcategoryName:sub?.name||'',
+  activityTypeCode,activityTypeName:ACTIVITY_TYPE_CODES.get(activityTypeCode)?.name||'',
   nature,objective:reqText(is,path+'.objective',raw?.objective,600,10),trigger:optText(raw?.trigger,400),frequencyCode,frequencyLabel:String(m.frequencies.get(frequencyCode)?.label||''),
   addressesFailureModes,
   disciplineCodes:uniq(tasks.flatMap((t:Obj)=>t.disciplineCodes)),
@@ -271,6 +354,7 @@ function normalizeActivity(m:Masters,is:Issues,path:string,raw:Obj,code:string,f
   governingClass:governing,taskClasses:uniq(verdicts),permits:uniq(tasks.flatMap((t:Obj)=>t.decision.permits)),
   maxInitialScore:Math.max(0,...tasks.map((t:Obj)=>t.maxInitialScore)),maxResidualScore:Math.max(0,...tasks.map((t:Obj)=>t.maxResidualScore)),
   status:STATUSES.includes(raw?.status)?raw.status:'AUTHORED',
+  ...(raw?.source?{source:sourceRef(is,path+'.source',raw.source)}:{}),
   tasks,
  };
 }
@@ -323,7 +407,11 @@ export function normalizeAssembly(m:Masters,raw:Obj){
    components:components.length,failureModes:fms.length,highCriticality:fms.filter((f:Obj)=>f.criticality==='High').length,activities:activities.length,tasks:tasks.length,
    steps:tasks.reduce((n:number,t:Obj)=>n+t.steps.length,0),risks:tasks.reduce((n:number,t:Obj)=>n+t.risks.length,0),
    mitigations:tasks.reduce((n:number,t:Obj)=>n+t.risks.reduce((k:number,r:Obj)=>k+r.mitigations.length,0),0),
+   measurements:tasks.reduce((n:number,t:Obj)=>n+t.measurements.length,0),
+   criticalSteps:tasks.reduce((n:number,t:Obj)=>n+t.steps.filter((s:Obj)=>s.critical).length,0),
+   importedTasks:tasks.filter((t:Obj)=>t.source).length,
    activitiesBySubcategory:bySub,
+   activitiesByType:activities.reduce((o:Record<string,number>,a:Obj)=>{o[a.activityTypeCode]=(o[a.activityTypeCode]||0)+1;return o;},{}),
    intolerableResidual:tasks.reduce((n:number,t:Obj)=>n+t.risks.filter((r:Obj)=>!r.residual.tolerable).length,0),
    tasksByClass:tasks.reduce((o:Record<string,number>,t:Obj)=>{const c=t.decision.verdict.code||'INCOMPLETE';o[c]=(o[c]||0)+1;return o;},{}),
   },
@@ -362,9 +450,29 @@ export function normalizeIndex(raw:Obj,assemblyCodes:Set<string>){
   return {code:String(a?.code||''),name:reqText(is,p+'.name',a?.name,160,3),assetGroup:reqText(is,p+'.assetGroup',a?.assetGroup,120,2),sectors:secs,description:optText(a?.description,800),aliases:strList(a?.aliases,120,20),assemblies:asm};
  });
  if(new Set(assets.map((a:Obj)=>a.code)).size!==assets.length)is.err('assets','duplicate asset code');
+ const subs=new Set(MAINTENANCE_PROGRAM_V2.flatMap(g=>g.subcategories.map(s=>s.code)));
+ const wfIn=raw?.subcategoryWorkflow&&typeof raw.subcategoryWorkflow==='object'?raw.subcategoryWorkflow:{};
+ const subcategoryWorkflow:Record<string,Obj>={};
+ for(const [k,v] of Object.entries(wfIn as Obj)){
+  if(!subs.has(k)){is.err('subcategoryWorkflow.'+k,'unknown maintenance subcategory');continue;}
+  const w:Obj={definition:optText((v as Obj)?.definition,300)};
+  for(const f of WORKFLOW_FIELDS){const x=(v as Obj)?.[f];if(x===undefined)continue;if(typeof x==='boolean')w[f]=x;else if(typeof x==='string'&&/^[A-Z0-9_]{2,60}$/.test(x))w[f]=x;else is.err('subcategoryWorkflow.'+k+'.'+f,'boolean or UPPER_CASE value required');}
+  if(w.mandatorySafetyControls!==undefined&&w.mandatorySafetyControls!=='NON_BYPASSABLE')is.err('subcategoryWorkflow.'+k+'.mandatorySafetyControls','mandatory safety controls are always NON_BYPASSABLE');
+  w.mandatorySafetyControls='NON_BYPASSABLE';
+  subcategoryWorkflow[k]=w;
+ }
+ const technicalReferences=(Array.isArray(raw?.technicalReferences)?raw.technicalReferences:[]).slice(0,300).map((r:Obj,i:number)=>{
+  const p='technicalReferences['+i+']',url=optText(r?.url,400);
+  if(!/^[a-z0-9_]{2,40}$/.test(String(r?.key||'')))is.err(p+'.key','lower-case key required');
+  if(url&&!/^https:\/\//.test(url))is.err(p+'.url','https URL required');
+  return {key:String(r?.key||''),title:reqText(is,p+'.title',r?.title,300,4),url,application:optText(r?.application,600),status:optText(r?.status,80)};
+ });
+ if(new Set(technicalReferences.map((r:Obj)=>r.key)).size!==technicalReferences.length)is.err('technicalReferences','duplicate key');
  return {index:{metadataKey:AEL_METADATA_KEY,schemaVersion:AEL_SCHEMA_VERSION,libraryVersion,displayName:optText(raw?.displayName,160)||'Asset Engineering Library',
   description:optText(raw?.description,2000),releaseStatus:'DRAFT_REVIEW',executionAuthorized:false,limitations:strList(raw?.limitations,600,30),references:strList(raw?.references,300,60),
   fmeaMethod:FMEA_METHOD,mitigationScoringRule:MITIGATION_SCORING_RULE,riskMatrix:{source:'SAF default matrix; the organization matrix governs at adoption',formula:defaultMaintenanceRiskMatrix.formula,factors:defaultMaintenanceRiskMatrix.factors,bands:defaultMaintenanceRiskMatrix.bands,tolerableMax:defaultMaintenanceRiskMatrix.tolerableMax},
+  activityTypes:ACTIVITY_TYPES,machineStates:MACHINE_STATES.map(c=>({code:c,label:MACHINE_STATE_LABELS[c]})),stepPhases:[...STEP_PHASES],taskOutcomes:[...TASK_OUTCOMES],
+  subcategoryWorkflow,technicalReferences,
   sectors,assets},errors:is.errors,warnings:is.warnings};
 }
 

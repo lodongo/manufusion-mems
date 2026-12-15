@@ -1,0 +1,363 @@
+{
+ "code": "AEL-PSV-01-A013",
+ "name": "Replace a temporary blank or gagging",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.02",
+ "subcategoryName": "Permanent Rectification",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Remove gagging after testing.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-PSV-01-FM01"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_133",
+  "SAF_03_06_004",
+  "SAF_03_01_002",
+  "SAF_03_06_002",
+  "SAF_03_05_002"
+ ],
+ "energySourceLabels": [
+  "Pressure-relief discharge",
+  "Pressure vessel",
+  "DC supply",
+  "Steam line",
+  "Air receiver"
+ ],
+ "durationMinutes": 30,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_04_002"
+ ],
+ "maxInitialScore": 30,
+ "maxResidualScore": 4,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-PSV-01-A013-T01",
+   "sequence": 1,
+   "name": "Remove gag",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_06_133",
+    "SAF_03_06_004",
+    "SAF_03_01_002",
+    "SAF_03_06_002",
+    "SAF_03_05_002"
+   ],
+   "energySourceLabels": [
+    "Pressure-relief discharge",
+    "Pressure vessel",
+    "DC supply",
+    "Steam line",
+    "Air receiver"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the safety valve identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 4,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: DC supply; Steam line; Pressure-relief discharge; Pressure vessel; Air receiver. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+     "phase": "ISOLATE",
+     "minutes": 14,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Remove the test gag and confirm removal on the override register.",
+     "phase": "EXECUTE",
+     "minutes": 3,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 9,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Gag removed"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Pressure safety valve"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_005",
+    "SAF_09_03_002"
+   ],
+   "durationMinutes": 30,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC04"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_04_002"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-PSV-01-A013-T01-R01",
+     "hazardCode": "SAF_01_09_010",
+     "hazardLabel": "Pressurized pipe opening",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_133",
+     "energySourceLabel": "Pressure-relief discharge",
+     "exposure": "Opening the safety valve pressure boundary (flanges, covers, plugs) during ‘Remove gag’; trapped pressure or a passing valve releases fluid and parts.",
+     "consequence": "Struck by released parts or fluid jet, injection or splash",
+     "injuryCodes": [
+      "INJ-PRS-01",
+      "INJ-PRS-02",
+      "INJ-PRS-04"
+     ],
+     "injuryLabels": [
+      "Blunt or penetrating injury from fragments",
+      "High-pressure injection injury",
+      "Eye injury"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PRS-HC03-02",
+       "controlLabel": "Lockable isolation and monitored pressure indication",
+       "hierarchyCode": "HC03",
+       "instruction": "Close and lock the suction, discharge and bypass valves of the safety valve; fit blanks or double block and bleed where the isolation must be positive.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PRS-HC03-03",
+       "controlLabel": "Engineered drain or vent to safe location",
+       "hierarchyCode": "HC03",
+       "instruction": "Drain and vent through the designed drain and vent points to a safe location before any fastener is loosened.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PRS-HC04-02",
+       "controlLabel": "Verify isolation and residual pressure",
+       "hierarchyCode": "HC04",
+       "instruction": "Confirm zero pressure on a gauge, then crack the joint furthest from the body first and keep the face clear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PRS-HC05-01",
+       "controlLabel": "Impact eye and face protection",
+       "hierarchyCode": "HC05",
+       "instruction": "Face shield over safety glasses while breaking the joint.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-PRS-HC05-02",
+       "controlLabel": "Medium-compatible protective clothing and gloves",
+       "hierarchyCode": "HC05",
+       "instruction": "Gloves and clothing compatible with the process fluid.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 30,
+   "maxResidualScore": 4,
+   "activityCode": "AEL-PSV-01-A013"
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "code": "AEL-PSV-01",
+ "name": "Pressure safety valve",
+ "family": "Pressure protection",
+ "status": "AUTHORED",
+ "description": "Direct spring-loaded safety or relief valve with nozzle, disc, spring, bonnet and easing lever, discharging to a safe location through a tail pipe with drain.",
+ "function": "Open at the set pressure and discharge the required relieving capacity, then reseat, so the protected equipment never exceeds its maximum allowable pressure plus allowable accumulation.",
+ "performanceStandard": "Opens within ±3 % of set pressure; reseats within the blowdown; seat tight at 90 % of set; set and sealed by an approved repairer.",
+ "operatingContext": "Steam, air, gas or liquid service; may be exposed to corrosive or fouling media.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Boiler and steam safety valves",
+  "Air receiver safety valve",
+  "Process relief valves",
+  "Thermal relief valves"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-005"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_133",
+  "SAF_03_06_004",
+  "SAF_03_06_002",
+  "SAF_03_05_002",
+  "SAF_03_08_004",
+  "SAF_03_02_005",
+  "SAF_03_03_001",
+  "SAF_03_01_002"
+ ],
+ "energySourceLabels": [
+  "Pressure-relief discharge",
+  "Pressure vessel",
+  "Steam line",
+  "Air receiver",
+  "Hot surface",
+  "Spring",
+  "Suspended load",
+  "DC supply"
+ ],
+ "components": [
+  {
+   "code": "AEL-PSV-01-C01",
+   "name": "Body and nozzle",
+   "function": "Pressure boundary and flow path"
+  },
+  {
+   "code": "AEL-PSV-01-C02",
+   "name": "Disc and seat",
+   "function": "Seal and open the flow"
+  },
+  {
+   "code": "AEL-PSV-01-C03",
+   "name": "Spring and adjusting screw",
+   "function": "Set the opening pressure"
+  },
+  {
+   "code": "AEL-PSV-01-C04",
+   "name": "Bonnet, cap and seal",
+   "function": "Protect the setting from tampering"
+  },
+  {
+   "code": "AEL-PSV-01-C05",
+   "name": "Easing lever",
+   "function": "Allows manual lift"
+  },
+  {
+   "code": "AEL-PSV-01-C06",
+   "name": "Discharge pipe and drain",
+   "function": "Route discharge safely"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-PSV-01-FM01",
+   "component": "Disc and seat",
+   "function": "",
+   "failureMode": "Valve fails to open at set pressure",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Disc sticks to seat from corrosion, deposits or polymer",
+   "causes": [
+    "Fouling service",
+    "Long periods without lifting",
+    "Wrong material"
+   ],
+   "localEffect": "No external sign",
+   "endEffect": "Overpressure and rupture of the protected equipment",
+   "detectionMethods": [
+    "Bench test",
+    "In-situ lift test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 8,
+   "rpn": 160,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PSV-01-A001",
+    "AEL-PSV-01-A007",
+    "AEL-PSV-01-A008",
+    "AEL-PSV-01-A010",
+    "AEL-PSV-01-A011",
+    "AEL-PSV-01-A013",
+    "AEL-PSV-01-A014",
+    "AEL-PSV-01-A016",
+    "AEL-PSV-01-A019",
+    "AEL-PSV-01-A020",
+    "AEL-PSV-01-A021",
+    "AEL-PSV-01-A022",
+    "AEL-PSV-01-A023",
+    "AEL-PSV-01-A024",
+    "AEL-PSV-01-A025",
+    "AEL-PSV-01-A026"
+   ]
+  },
+  {
+   "code": "AEL-PSV-01-FM02",
+   "component": "Disc and seat",
+   "function": "",
+   "failureMode": "Valve leaks (simmers) below set pressure",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Damaged seat from foreign matter or operating too close to set pressure",
+   "causes": [
+    "Operating pressure over 90 % of set",
+    "Debris"
+   ],
+   "localEffect": "Steam or fluid at the discharge",
+   "endEffect": "Loss and erosion; possible freezing of discharge",
+   "detectionMethods": [
+    "Discharge temperature",
+    "Acoustic monitoring"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PSV-01-A002",
+    "AEL-PSV-01-A003",
+    "AEL-PSV-01-A005",
+    "AEL-PSV-01-A006",
+    "AEL-PSV-01-A009",
+    "AEL-PSV-01-A015",
+    "AEL-PSV-01-A017",
+    "AEL-PSV-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-PSV-01-FM03",
+   "component": "Spring and adjusting screw",
+   "function": "",
+   "failureMode": "Set pressure drifts",
+   "failureMasterCode": "FM-I-467885391D6E",
+   "failureMasterLabel": "Regulator fails to limit pressure",
+   "mechanism": "Spring relaxation or tampering",
+   "causes": [
+    "High temperature",
+    "Unsealed cap"
+   ],
+   "localEffect": "Lift at wrong pressure",
+   "endEffect": "Overpressure or loss of process",
+   "detectionMethods": [
+    "Bench test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 126,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PSV-01-A001",
+    "AEL-PSV-01-A003",
+    "AEL-PSV-01-A004",
+    "AEL-PSV-01-A008",
+    "AEL-PSV-01-A020",
+    "AEL-PSV-01-A021",
+    "AEL-PSV-01-A022",
+    "AEL-PSV-01-A023",
+    "AEL-PSV-01-A024",
+    "AEL-PSV-01-A025",
+    "AEL-PSV-01-A026"
+   ]
+  },
+  {
+   "code": "AEL-PSV-01-FM04",
+   "component": "Discharge pipe and drain",
+   "function": "",
+   "failureMode": "Discharge pipe blocked or unsupported",
+   "failureMasterCode": "FM-I-2F3960F240D5",
+   "failureMasterLabel": "Flow path fails to pass required flow",
+   "mechanism": "Water accumulation, debris or nests; reaction forces break unsupported pipes",
+   "causes": [
+    "No drain",
+    "Poor support"
+   ],
+   "localEffect": "Back-pressure, pipe movement",
+   "endEffect": "Reduced capacity and injury from discharge",
+   "detectionMethods": [
+    "Inspection"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PSV-01-A004",
+    "AEL-PSV-01-A012",
+    "AEL-PSV-01-A020",
+    "AEL-PSV-01-A022",
+    "AEL-PSV-01-A024"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 26,
+  "tasks": 26,
+  "steps": 117,
+  "risks": 51,
+  "mitigations": 179,
+  "measurements": 14,
+  "criticalSteps": 57,
+  "importedTasks": 7,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 3,
+   "MT02.06": 1,
+   "MT02.07": 2,
+   "MT02.08": 1,
+   "MT03.01": 2,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 3,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 2
+  },
+  "activitiesByType": {
+   "AT11": 5,
+   "AT04": 1,
+   "AT12": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT15": 2,
+   "AT14": 1,
+   "AT09": 2,
+   "AT10": 1,
+   "AT05": 2,
+   "AT13": 2,
+   "AT06": 7
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 16,
+   "AC01": 10
+  }
+ },
+ "references": [
+  "ISO 4126-1 Safety devices for protection against excessive pressure",
+  "API 527 Seat tightness of pressure relief valves",
+  "API 576 Inspection of pressure-relieving devices"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

@@ -1,0 +1,249 @@
+{
+ "code": "AEL-ROF-01",
+ "name": "Roof, gutters and building envelope",
+ "family": "Structures",
+ "status": "AUTHORED",
+ "description": "Profiled or membrane roof with fixings, roof lights, gutters, outlets and downpipes, flashings and access routes with edge protection.",
+ "function": "Keep the building watertight and drain rainwater without overflow into production areas.",
+ "performanceStandard": "No leaks into the building; gutters and outlets clear; fixings and flashings intact; safe access maintained.",
+ "operatingContext": "Work at height and fragile roof lights; blocked gutters cause internal flooding and structural loads; inspection after storms.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Production halls",
+  "Warehouses",
+  "Workshops"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_03_002",
+  "SAF_03_03_004"
+ ],
+ "energySourceLabels": [
+  "Raised platform",
+  "Unsecured stacked material"
+ ],
+ "components": [
+  {
+   "code": "AEL-ROF-01-C01",
+   "name": "Roof sheets or membrane",
+   "function": "Weather barrier"
+  },
+  {
+   "code": "AEL-ROF-01-C02",
+   "name": "Fixings and flashings",
+   "function": "Hold and seal sheets"
+  },
+  {
+   "code": "AEL-ROF-01-C03",
+   "name": "Roof lights",
+   "function": "Admit light; fragile"
+  },
+  {
+   "code": "AEL-ROF-01-C04",
+   "name": "Gutters",
+   "function": "Collect water"
+  },
+  {
+   "code": "AEL-ROF-01-C05",
+   "name": "Outlets and downpipes",
+   "function": "Drain water"
+  },
+  {
+   "code": "AEL-ROF-01-C06",
+   "name": "Access routes and edge protection",
+   "function": "Safe access"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-ROF-01-FM01",
+   "component": "Gutters",
+   "function": "",
+   "failureMode": "Gutter or outlet blocked",
+   "failureMasterCode": "FM-I-1C53FBD9B0F5",
+   "failureMasterLabel": "Drainage path fails to pass water",
+   "mechanism": "Leaves, debris and silt block outlets",
+   "causes": [
+    "Debris",
+    "No leaf guards"
+   ],
+   "localEffect": "Overflow",
+   "endEffect": "Water ingress and structural load",
+   "detectionMethods": [
+    "Inspection after rain"
+   ],
+   "severity": 7,
+   "occurrence": 6,
+   "detection": 4,
+   "rpn": 168,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-ROF-01-A002",
+    "AEL-ROF-01-A004",
+    "AEL-ROF-01-A006",
+    "AEL-ROF-01-A007",
+    "AEL-ROF-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-ROF-01-FM02",
+   "component": "Roof sheets or membrane",
+   "function": "",
+   "failureMode": "Roof leak",
+   "failureMasterCode": "FM-I-D4834B6FD7AF",
+   "failureMasterLabel": "Building envelope fails to exclude water",
+   "mechanism": "Corroded sheets, failed laps or membrane splits",
+   "causes": [
+    "Corrosion",
+    "UV ageing",
+    "Foot traffic"
+   ],
+   "localEffect": "Leaks inside",
+   "endEffect": "Product and equipment damage",
+   "detectionMethods": [
+    "Roof survey",
+    "Internal leak reports"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-ROF-01-A002",
+    "AEL-ROF-01-A003",
+    "AEL-ROF-01-A004",
+    "AEL-ROF-01-A005",
+    "AEL-ROF-01-A006",
+    "AEL-ROF-01-A007",
+    "AEL-ROF-01-A008",
+    "AEL-ROF-01-A009",
+    "AEL-ROF-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-ROF-01-FM03",
+   "component": "Fixings and flashings",
+   "function": "",
+   "failureMode": "Fixings loose or flashing lifted",
+   "failureMasterCode": "FM-I-00E5C5E481B7",
+   "failureMasterLabel": "Fastener fails to retain clamping force",
+   "mechanism": "Thermal movement and wind loads loosen fixings",
+   "causes": [
+    "Wind",
+    "Corroded fixings"
+   ],
+   "localEffect": "Lifted sheets",
+   "endEffect": "Sheets lost in high wind",
+   "detectionMethods": [
+    "Roof survey"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-ROF-01-A002",
+    "AEL-ROF-01-A004",
+    "AEL-ROF-01-A006",
+    "AEL-ROF-01-A007",
+    "AEL-ROF-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-ROF-01-FM04",
+   "component": "Access routes and edge protection",
+   "function": "",
+   "failureMode": "Edge protection damaged",
+   "failureMasterCode": "FM-I-B2725802E90A",
+   "failureMasterLabel": "Guard fails to prevent access to hazard",
+   "mechanism": "Corrosion or removal not reinstated",
+   "causes": [
+    "Corrosion",
+    "Contractor removal"
+   ],
+   "localEffect": "Unprotected edge",
+   "endEffect": "Fall from height",
+   "detectionMethods": [
+    "Access route inspection"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-ROF-01-A001"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 10,
+  "tasks": 10,
+  "steps": 63,
+  "risks": 35,
+  "mitigations": 97,
+  "measurements": 9,
+  "criticalSteps": 49,
+  "importedTasks": 9,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 2,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 0,
+   "MT02.05": 2,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 2,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {
+   "AT07": 6,
+   "AT12": 4
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC20": 10
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

@@ -1,0 +1,250 @@
+{
+ "code": "AEL-OPC-01",
+ "name": "Machine exterior and operator care points",
+ "family": "Operator care",
+ "status": "AUTHORED",
+ "description": "The guarded exterior of production equipment and the points an authorized operator may care for without intrusive maintenance: external surfaces, inspection labels and gauge windows, drip and debris trays, waste bins and unpressurized lubrication reservoirs.",
+ "function": "Keep equipment clean, readable and inspectable so abnormalities are seen early, and keep operator care inside the authorized external boundary.",
+ "performanceStandard": "Exterior clean; gauges and labels readable; trays and bins not overflowing; reservoir levels within marks; abnormalities tagged and reported.",
+ "operatingContext": "Autonomous maintenance by operators; the boundary is external and non-intrusive; anything beyond is reported, not done.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Production machines",
+  "Packaging lines",
+  "Process units"
+ ],
+ "disciplineCodes": [
+  "DIS-001"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_010"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Moving machine element"
+ ],
+ "components": [
+  {
+   "code": "AEL-OPC-01-C01",
+   "name": "Equipment exterior",
+   "function": "Surfaces and guards visible during operation"
+  },
+  {
+   "code": "AEL-OPC-01-C02",
+   "name": "Inspection labels and gauge windows",
+   "function": "Show limits and readings"
+  },
+  {
+   "code": "AEL-OPC-01-C03",
+   "name": "Drip and debris trays",
+   "function": "Catch leaks and debris"
+  },
+  {
+   "code": "AEL-OPC-01-C04",
+   "name": "Waste collection bins",
+   "function": "Hold waste at the machine"
+  },
+  {
+   "code": "AEL-OPC-01-C05",
+   "name": "Unpressurized lubrication reservoirs",
+   "function": "Operator-refillable oil levels"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-OPC-01-FM01",
+   "component": "Equipment exterior",
+   "function": "",
+   "failureMode": "Abnormality hidden by dirt",
+   "failureMasterCode": "FM-I-C478A12AD3CE",
+   "failureMasterLabel": "Failure mode undetermined pending diagnosis",
+   "mechanism": "Dirt and spills hide leaks, cracks and loose parts",
+   "causes": [
+    "Cleaning not done",
+    "Leaks not reported"
+   ],
+   "localEffect": "Late detection",
+   "endEffect": "Breakdown from a defect that could have been seen",
+   "detectionMethods": [
+    "Daily operator inspection"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 5,
+   "rpn": 180,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-OPC-01-A001",
+    "AEL-OPC-01-A004",
+    "AEL-OPC-01-A005",
+    "AEL-OPC-01-A006",
+    "AEL-OPC-01-A009",
+    "AEL-OPC-01-A010",
+    "AEL-OPC-01-A011",
+    "AEL-OPC-01-A013",
+    "AEL-OPC-01-A014",
+    "AEL-OPC-01-A015",
+    "AEL-OPC-01-A017"
+   ]
+  },
+  {
+   "code": "AEL-OPC-01-FM02",
+   "component": "Inspection labels and gauge windows",
+   "function": "",
+   "failureMode": "Gauge or label unreadable",
+   "failureMasterCode": "FM-I-A11D6DC4AA06",
+   "failureMasterLabel": "Sensor fails to produce signal",
+   "mechanism": "Fogged window, faded label or damage",
+   "causes": [
+    "Cleaning chemicals",
+    "Ageing"
+   ],
+   "localEffect": "Readings not taken",
+   "endEffect": "Out-of-limit condition missed",
+   "detectionMethods": [
+    "Operator checklist"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 100,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-OPC-01-A002",
+    "AEL-OPC-01-A004",
+    "AEL-OPC-01-A005",
+    "AEL-OPC-01-A007",
+    "AEL-OPC-01-A009",
+    "AEL-OPC-01-A010",
+    "AEL-OPC-01-A011",
+    "AEL-OPC-01-A012",
+    "AEL-OPC-01-A013",
+    "AEL-OPC-01-A014",
+    "AEL-OPC-01-A017"
+   ]
+  },
+  {
+   "code": "AEL-OPC-01-FM03",
+   "component": "Unpressurized lubrication reservoirs",
+   "function": "",
+   "failureMode": "Reservoir low",
+   "failureMasterCode": "FM-I-63A35AB96436",
+   "failureMasterLabel": "Lubricant containment fails to retain fluid",
+   "mechanism": "Consumption or leak not noticed",
+   "causes": [
+    "Leak",
+    "Missed check"
+   ],
+   "localEffect": "Low level",
+   "endEffect": "Lubrication failure",
+   "detectionMethods": [
+    "Level check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-OPC-01-A003",
+    "AEL-OPC-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-OPC-01-FM04",
+   "component": "Drip and debris trays",
+   "function": "",
+   "failureMode": "Tray overflowing",
+   "failureMasterCode": "FM-I-F0C09CE2296F",
+   "failureMasterLabel": "Containment fails to prevent release",
+   "mechanism": "Not emptied; leak rate increasing",
+   "causes": [
+    "Missed emptying",
+    "Growing leak"
+   ],
+   "localEffect": "Spill on floor",
+   "endEffect": "Slip hazard and contamination",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 50,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-OPC-01-A016"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 0,
+  "activities": 17,
+  "tasks": 19,
+  "steps": 131,
+  "risks": 78,
+  "mitigations": 201,
+  "measurements": 21,
+  "criticalSteps": 91,
+  "importedTasks": 19,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 5,
+   "MT02.02": 5,
+   "MT02.03": 1,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 1,
+   "MT03.01": 2,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 3,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {
+   "AT07": 7,
+   "AT12": 10
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 15,
+   "AC01": 4
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

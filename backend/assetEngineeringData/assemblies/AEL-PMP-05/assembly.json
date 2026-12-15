@@ -1,0 +1,96 @@
+{
+ "code": "AEL-PMP-05",
+ "name": "Submersible pump",
+ "family": "Pumps",
+ "status": "PLANNED",
+ "description": "Close-coupled pump and sealed motor installed in a sump, well or wet well with guide rails.",
+ "function": "Lift water, wastewater or slurry from a wet well or borehole.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-BLD",
+  "SEC-WST",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-PMP-05-C01",
+   "name": "Hydraulic end",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-05-C02",
+   "name": "Sealed motor",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-05-C03",
+   "name": "Double mechanical seal and oil chamber",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-05-C04",
+   "name": "Power and control cable",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-05-C05",
+   "name": "Guide rail and coupling",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-05-C06",
+   "name": "Level controls",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "statistics": {
+  "components": 6,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "measurements": 0,
+  "criticalSteps": 0,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {},
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

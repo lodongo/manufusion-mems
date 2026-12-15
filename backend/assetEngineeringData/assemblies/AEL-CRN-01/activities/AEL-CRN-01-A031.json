@@ -1,0 +1,561 @@
+{
+ "code": "AEL-CRN-01-A031",
+ "name": "Statutory lifting inspection",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
+ "activityTypeCode": "AT14",
+ "activityTypeName": "Statutory Examination and Compliance",
+ "nature": "CHECK",
+ "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through statutory lifting inspection.",
+ "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-CRN-01-FM02"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_02_001",
+  "SAF_03_02_136"
+ ],
+ "energySourceLabels": [
+  "Rotating shaft",
+  "Winch drum"
+ ],
+ "durationMinutes": 44,
+ "governingClass": "AC20",
+ "taskClasses": [
+  "AC20"
+ ],
+ "permits": [],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "71b52a41-6ebf-5351-99f6-b9d6854b9769"
+ },
+ "tasks": [
+  {
+   "code": "AEL-CRN-01-A031-T01",
+   "sequence": 1,
+   "name": "Inspect crane examination documentation and external condition",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Inspect crane examination documentation and external condition.",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_001",
+    "SAF_03_02_136"
+   ],
+   "energySourceLabels": [
+    "Rotating shaft",
+    "Winch drum"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of inspect crane examination documentation and external condition.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Confirm safe external observation boundary",
+     "instruction": "Observe Overhead crane or hoist only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
+     "phase": "PREPARE",
+     "minutes": 4,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Verify crane identification, safe working load and competent examination due date",
+     "phase": "PREPARE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Records matched",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_003",
+      "SAF_01_01_001",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Observe accessible hooks, rope, guards and safety labels from approved safe location",
+     "phase": "EXECUTE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Visible issues recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Review examiner report and restrict equipment if examination or critical defect unresolved",
+     "phase": "PREPARE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Disposition recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Safe working load documented against approved equipment-specific acceptance criteria",
+    "Examination due documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Examination status known and unsafe or overdue equipment controlled"
+   ],
+   "expectedEndState": "Examination status known and unsafe or overdue equipment controlled",
+   "measurements": [
+    {
+     "code": "AEL-CRN-01-A031-T01-M01",
+     "name": "Safe working load",
+     "unit": "kg",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Overhead crane or hoist test/inspection procedure for safe working load; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Overhead crane or hoist OEM/design/quality/legal acceptance specification for safe working load"
+     }
+    },
+    {
+     "code": "AEL-CRN-01-A031-T01-M02",
+     "name": "Examination due",
+     "unit": "",
+     "dataType": "DATE",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Overhead crane or hoist test/inspection procedure for examination due; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Overhead crane or hoist OEM/design/quality/legal acceptance specification for examination due"
+     }
+    }
+   ],
+   "tools": [
+    "Crane register",
+    "Prior certificates",
+    "Inspection checklist"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent inspection personnel for Overhead crane or hoist",
+    "Approved inspect crane examination documentation and external condition method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Overhead crane or hoist"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_01_001",
+    "SAF_09_03_001"
+   ],
+   "durationMinutes": 44,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "crane",
+     "title": "OSHA 29 CFR 1910.179 — Overhead and gantry cranes",
+     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.179",
+     "application": "US technical reference for overhead crane inspections, repair and protective functions; verify local statutory requirements."
+    },
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Overhead crane or hoist manufacturer/model maintenance or approved engineering procedure: Inspect crane examination documentation and external condition",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "yes"
+    },
+    "verdict": {
+     "code": "AC20",
+     "label": "Other Hazardous / Nonroutine Work",
+     "reason": "Other hazards or permit-triggering conditions are present. Assess all applicable additional classes.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "yes"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [
+    {
+     "code": "AEL-CRN-01-A031-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Inspect crane examination documentation and external condition’ on the overhead crane or hoist, at step 1 confirm maintenance objective and scope; 3 verify crane identification, safe working load and competent…; 4 observe accessible hooks, rope, guards and safety labels from approved…; 5 review examiner report and restrict equipment if examination or…; 6 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CRN-01-A031-T01-R02",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Exposed rotating shaft during ‘Inspect crane examination documentation and external condition’ on the overhead crane or hoist, at step 2 confirm safe external observation boundary; 3 verify crane identification, safe working load and competent…; 4 observe accessible hooks, rope, guards and safety labels from approved…; 5 review examiner report and restrict equipment if examination or….",
+     "consequence": "Entanglement if guarding is breached",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 20,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CRN-01-A031-T01-R03",
+     "hazardCode": "SAF_01_06_003",
+     "hazardLabel": "Swinging suspended load",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_02_136",
+     "energySourceLabel": "Winch drum",
+     "exposure": "Swinging suspended load during ‘Inspect crane examination documentation and external condition’ on the overhead crane or hoist, at step 3 verify crane identification, safe working load and competent….",
+     "consequence": "Crush injury or fatal impact",
+     "injuryCodes": [
+      "INJ-GRV-01"
+     ],
+     "injuryLabels": [
+      "Crush injury or traumatic amputation"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-GRV-HC03-03",
+       "controlLabel": "Engineered lifting points and rated attachments",
+       "hierarchyCode": "HC03",
+       "instruction": "Use rated approved lifting points and attachments when handling heavy parts.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-GRV-HC04-01",
+       "controlLabel": "Competent lifting plan and inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify competent lift plan, load mass, capacity and lifting accessory condition before any lift.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-GRV-HC04-03",
+       "controlLabel": "Prohibit work beneath unsupported loads",
+       "hierarchyCode": "HC04",
+       "instruction": "No work beneath unsupported loads.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-CRN-01-A031",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "71b52a41-6ebf-5351-99f6-b9d6854b9769",
+    "taskId": "434e0eab-d0be-5323-b2e8-2c6e6e9260e0",
+    "patternId": "437af5fa-5d5f-52bc-9e1b-e61ccf5b2510"
+   }
+  }
+ ]
+}

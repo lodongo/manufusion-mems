@@ -1,0 +1,477 @@
+{
+ "code": "AEL-UPS-01-A001",
+ "name": "Supervised bypass transfer test",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.07",
+ "subcategoryName": "Failure-Finding Maintenance",
+ "activityTypeCode": "AT15",
+ "activityTypeName": "Testing, Measurement and Calibration",
+ "nature": "CHECK",
+ "objective": "Prove the UPS transfers to and from bypass without dropping the load.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
+ "addressesFailureModes": [
+  "AEL-UPS-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_01_006"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Battery bank"
+ ],
+ "durationMinutes": 60,
+ "governingClass": "AC06",
+ "taskClasses": [
+  "AC06"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_01_001"
+ ],
+ "maxInitialScore": 40,
+ "maxResidualScore": 8,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-UPS-01-A001-T01",
+   "sequence": 1,
+   "name": "Test static and maintenance bypass transfer",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-003"
+   ],
+   "energySourceCodes": [
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_01_006"
+   ],
+   "energySourceLabels": [
+    "AC mains",
+    "Motor control centre",
+    "Battery bank"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the UPS identity and that every guard and cover is fitted before approaching the running equipment.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Agree the test with the load owner.",
+     "phase": "EXECUTE",
+     "minutes": 13,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_007",
+      "SAF_01_02_013"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Transfer to static bypass from the UPS panel and confirm load supplied.",
+     "phase": "EXECUTE",
+     "minutes": 13,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_007",
+      "SAF_01_02_013"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Return to inverter and confirm.",
+     "phase": "EXECUTE",
+     "minutes": 12,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_007",
+      "SAF_01_02_013"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Follow the maintenance bypass sequence exactly as the manufacturer states and return.",
+     "phase": "EXECUTE",
+     "minutes": 12,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_007",
+      "SAF_01_02_013"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "No load interruption",
+    "No alarms after return"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [
+    "Power quality logger"
+   ],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "UPS and battery system"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_03_005",
+    "SAF_09_03_004",
+    "SAF_09_01_005"
+   ],
+   "durationMinutes": 60,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 2,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.05",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "yes",
+     "partial": "yes"
+    },
+    "verdict": {
+     "code": "AC06",
+     "label": "Partial LOTO",
+     "reason": "Partial LOTO candidate: isolate all energy not technically required and assess retained energy. Independent authorization required.",
+     "exception": true,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "yes"
+     },
+     {
+      "key": "partial",
+      "question": "Can unrelated hazardous energy be isolated while only technically necessary energy remains?",
+      "answer": "yes"
+     }
+    ],
+    "additionalClasses": [
+     "AC07"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-UPS-01-A001-T01-R01",
+     "hazardCode": "SAF_01_02_007",
+     "hazardLabel": "Arc flash",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Switching, racking or working with doors open on the energized UPS during ‘Test static and maintenance bypass transfer’; a fault or dropped tool initiates an arc flash.",
+     "consequence": "Arc flash burns, blast and hearing injury",
+     "injuryCodes": [
+      "INJ-ARC-01",
+      "INJ-ARC-02",
+      "INJ-ARC-05"
+     ],
+     "injuryLabels": [
+      "Deep partial- or full-thickness burns",
+      "Corneal or retinal injury",
+      "Fatal thermal or traumatic injury"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ARC-HC03-03",
+       "controlLabel": "Remote switching and racking provisions",
+       "hierarchyCode": "HC03",
+       "instruction": "Use remote racking or remote switching where provided; stand to the side of the cubicle door during operation.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ARC-HC04-01",
+       "controlLabel": "Competent arc flash and shock assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Use the arc flash assessment label for the UPS to set boundaries and PPE; do not work where no assessment exists.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ARC-HC04-04",
+       "controlLabel": "Establish assessed boundaries and authorized switching procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Establish the approach boundary with barriers and follow the authorized switching procedure.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ARC-HC05-01",
+       "controlLabel": "Arc-rated clothing and hood selected by engineering assessment",
+       "hierarchyCode": "HC05",
+       "instruction": "Arc-rated clothing and hood selected from the incident energy on the label.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-UPS-01-A001-T01-R02",
+     "hazardCode": "SAF_01_02_013",
+     "hazardLabel": "Battery short circuit",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_006",
+     "energySourceLabel": "Battery bank",
+     "exposure": "Battery strings of the UPS cannot be isolated internally; a tool bridging terminals during ‘Test static and maintenance bypass transfer’ causes a high-current short circuit.",
+     "consequence": "Arc burns, molten metal and cell rupture from a battery short",
+     "injuryCodes": [
+      "INJ-BAT-01",
+      "INJ-BAT-04",
+      "INJ-BAT-05"
+     ],
+     "injuryLabels": [
+      "Electrical shock or arc burn",
+      "Thermal runaway burn",
+      "Blast injuries from cell rupture"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-BAT-HC03-03",
+       "controlLabel": "Insulated terminal covers and barriers",
+       "hierarchyCode": "HC03",
+       "instruction": "Keep terminal covers on all intercell connectors not being worked on.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-BAT-HC04-02",
+       "controlLabel": "Control conductive tools and jewellery",
+       "hierarchyCode": "HC04",
+       "instruction": "Use insulated tools only; remove rings, watches and metal jewellery.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-BAT-HC04-01",
+       "controlLabel": "Manufacturer-specific isolation and discharge verification",
+       "hierarchyCode": "HC04",
+       "instruction": "Open the battery circuit breaker or string fuses per the UPS manufacturer procedure before touching connectors.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-BAT-HC05-01",
+       "controlLabel": "Electrical or arc-rated PPE based on assessment",
+       "hierarchyCode": "HC05",
+       "instruction": "Insulating gloves and face shield when working on connectors.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 40,
+   "maxResidualScore": 8,
+   "activityCode": "AEL-UPS-01-A001"
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "code": "AEL-TRF-01",
+ "name": "Oil-filled distribution transformer",
+ "family": "Electrical distribution",
+ "status": "AUTHORED",
+ "description": "Mineral-oil-immersed two-winding transformer, 11–33 kV primary, with off-circuit tap changer, conservator with silica gel breather or hermetic tank, bushings, Buchholz relay, oil and winding temperature indicators, pressure relief device and radiators.",
+ "function": "Transform medium voltage to the utilization voltage at rated load within winding temperature limits, with protection that disconnects it on internal faults.",
+ "performanceStandard": "Top oil below 95 °C and winding hot-spot within IEC 60076-7; dissolved gas within normal limits; oil breakdown voltage ≥ 50 kV; no oil leaks.",
+ "operatingContext": "Outdoor substation or indoor transformer room; ambient up to 40 °C; bunded where required.",
+ "sectors": [
+  "SEC-PWR",
+  "SEC-MIN",
+  "SEC-CHE",
+  "SEC-MFG",
+  "SEC-WTR",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-FNB",
+  "SEC-CEM",
+  "SEC-OIL"
+ ],
+ "typicalAssets": [
+  "Distribution substation transformer",
+  "Unit transformer"
+ ],
+ "disciplineCodes": [
+  "DIS-003",
+  "DIS-019"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_101",
+  "SAF_03_01_003",
+  "SAF_03_01_011",
+  "SAF_03_08_004",
+  "SAF_03_07_117",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "Transformer",
+  "High voltage network",
+  "Backfeed",
+  "Hot surface",
+  "Fuel oil inventory",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-TRF-01-C01",
+   "name": "Core and windings",
+   "function": "Transform voltage"
+  },
+  {
+   "code": "AEL-TRF-01-C02",
+   "name": "Insulating oil",
+   "function": "Insulates and cools"
+  },
+  {
+   "code": "AEL-TRF-01-C03",
+   "name": "Off-circuit tap changer",
+   "function": "Adjusts ratio"
+  },
+  {
+   "code": "AEL-TRF-01-C04",
+   "name": "Bushings",
+   "function": "Bring connections through the tank"
+  },
+  {
+   "code": "AEL-TRF-01-C05",
+   "name": "Conservator and breather",
+   "function": "Accommodate oil expansion and keep moisture out"
+  },
+  {
+   "code": "AEL-TRF-01-C06",
+   "name": "Buchholz and temperature protection",
+   "function": "Detect internal faults and overheating"
+  },
+  {
+   "code": "AEL-TRF-01-C07",
+   "name": "Radiators",
+   "function": "Dissipate heat"
+  },
+  {
+   "code": "AEL-TRF-01-C08",
+   "name": "Pressure relief device",
+   "function": "Relieves internal pressure"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-TRF-01-FM01",
+   "component": "Core and windings",
+   "function": "",
+   "failureMode": "Insulation degrades and an internal fault develops",
+   "failureMasterCode": "FM-I-EAB08A593B9B",
+   "failureMasterLabel": "High voltage insulation fails to maintain isolation",
+   "mechanism": "Thermal ageing, moisture and partial discharge break down paper insulation",
+   "causes": [
+    "Overloading",
+    "Moisture ingress",
+    "Oil degradation"
+   ],
+   "localEffect": "Dissolved gases rise, Buchholz alarm",
+   "endEffect": "Internal arcing, tank rupture and fire",
+   "detectionMethods": [
+    "Dissolved gas analysis",
+    "Insulation resistance",
+    "Furan analysis"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TRF-01-A001",
+    "AEL-TRF-01-A003",
+    "AEL-TRF-01-A006",
+    "AEL-TRF-01-A007",
+    "AEL-TRF-01-A015",
+    "AEL-TRF-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-TRF-01-FM02",
+   "component": "Insulating oil",
+   "function": "",
+   "failureMode": "Oil degrades or absorbs moisture",
+   "failureMasterCode": "FM-I-E93BBB441EC9",
+   "failureMasterLabel": "Lubricant fails to maintain required properties",
+   "mechanism": "Oxidation and moisture ingress through a saturated breather",
+   "causes": [
+    "Breather saturated",
+    "Leaks",
+    "Age"
+   ],
+   "localEffect": "Low breakdown voltage, high acidity",
+   "endEffect": "Insulation failure",
+   "detectionMethods": [
+    "Oil tests: BDV, moisture, acidity"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-TRF-01-A004",
+    "AEL-TRF-01-A006",
+    "AEL-TRF-01-A009",
+    "AEL-TRF-01-A011",
+    "AEL-TRF-01-A014",
+    "AEL-TRF-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-TRF-01-FM03",
+   "component": "Bushings",
+   "function": "",
+   "failureMode": "Bushing fails",
+   "failureMasterCode": "FM-I-88990E048413",
+   "failureMasterLabel": "Insulation fails to isolate conductors",
+   "mechanism": "Cracked porcelain, contamination and tracking",
+   "causes": [
+    "Pollution",
+    "Physical damage"
+   ],
+   "localEffect": "Tracking marks, oil leak at bushing",
+   "endEffect": "Flashover and outage",
+   "detectionMethods": [
+    "Visual inspection",
+    "Thermography"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TRF-01-A008",
+    "AEL-TRF-01-A009",
+    "AEL-TRF-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-TRF-01-FM04",
+   "component": "Radiators",
+   "function": "",
+   "failureMode": "Oil leaks",
+   "failureMasterCode": "FM-I-A92449EDCE52",
+   "failureMasterLabel": "Pipe or vessel fails to retain liquid",
+   "mechanism": "Gasket ageing and corrosion at radiators and valves",
+   "causes": [
+    "Gasket age",
+    "Corrosion"
+   ],
+   "localEffect": "Oil stains, low level",
+   "endEffect": "Low oil level, environmental release, fire load",
+   "detectionMethods": [
+    "Visual inspection",
+    "Level indicator"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 2,
+   "rpn": 56,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-TRF-01-A002",
+    "AEL-TRF-01-A004",
+    "AEL-TRF-01-A005",
+    "AEL-TRF-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-TRF-01-FM05",
+   "component": "Buchholz and temperature protection",
+   "function": "",
+   "failureMode": "Protection fails to trip",
+   "failureMasterCode": "FM-I-84F80634A173",
+   "failureMasterLabel": "Protection device fails to interrupt on demand",
+   "mechanism": "Failed relay, wiring or float",
+   "causes": [
+    "No testing",
+    "Wiring damage"
+   ],
+   "localEffect": "No sign until fault",
+   "endEffect": "Internal fault not cleared",
+   "detectionMethods": [
+    "Functional test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 140,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TRF-01-A001",
+    "AEL-TRF-01-A008",
+    "AEL-TRF-01-A010",
+    "AEL-TRF-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-TRF-01-FM06",
+   "component": "Core and windings",
+   "function": "",
+   "failureMode": "Overheating from overload or cooling loss",
+   "failureMasterCode": "FM-I-2732D7726E8C",
+   "failureMasterLabel": "Cooling system fails to remove required heat",
+   "mechanism": "Load above rating or blocked radiators",
+   "causes": [
+    "Load growth",
+    "Radiator fouling"
+   ],
+   "localEffect": "High oil temperature",
+   "endEffect": "Accelerated ageing",
+   "detectionMethods": [
+    "Temperature trend",
+    "Load monitoring"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-TRF-01-A005",
+    "AEL-TRF-01-A017",
+    "AEL-TRF-01-A018"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 8,
+  "failureModes": 6,
+  "highCriticality": 3,
+  "activities": 19,
+  "tasks": 19,
+  "steps": 71,
+  "risks": 39,
+  "mitigations": 161,
+  "measurements": 0,
+  "criticalSteps": 22,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 1,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 5,
+   "AT04": 1,
+   "AT12": 2,
+   "AT07": 1,
+   "AT03": 2,
+   "AT14": 1,
+   "AT15": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT13": 2,
+   "AT09": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 11,
+   "AC01": 7,
+   "AC20": 1
+  }
+ },
+ "references": [
+  "IEC 60076 Power transformers",
+  "IEC 60599 Interpretation of dissolved gas analysis",
+  "IEC 60422 Mineral insulating oils – supervision and maintenance"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

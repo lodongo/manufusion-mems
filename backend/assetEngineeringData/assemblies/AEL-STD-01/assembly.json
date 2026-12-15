@@ -1,0 +1,262 @@
+{
+ "code": "AEL-STD-01",
+ "name": "Steam distribution, traps and condensate return",
+ "family": "Steam and heating",
+ "status": "AUTHORED",
+ "description": "Trap station with isolation valves, strainer, steam trap (thermodynamic, float, inverted bucket or thermostatic), test valve, check valve and condensate return line.",
+ "function": "Discharge condensate and non-condensable gases without passing live steam, keeping equipment heated and the steam main free of water hammer.",
+ "performanceStandard": "Trap discharges condensate cyclically or continuously as designed and does not blow live steam; strainers clean; no leaks; condensate returned.",
+ "operatingContext": "Failed-open traps waste steam; failed-closed traps waterlog equipment and cause water hammer; hot surfaces and live steam are always present when in service.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PPR",
+  "SEC-TXT",
+  "SEC-HLT",
+  "SEC-PWR",
+  "SEC-MET"
+ ],
+ "typicalAssets": [
+  "Steam mains drip legs",
+  "Process heater trap sets",
+  "Tracing trap stations"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-018"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_002",
+  "SAF_03_06_003",
+  "SAF_03_08_116",
+  "SAF_03_08_004"
+ ],
+ "energySourceLabels": [
+  "Steam line",
+  "Condensate line",
+  "Hot condensate",
+  "Hot surface"
+ ],
+ "components": [
+  {
+   "code": "AEL-STD-01-C01",
+   "name": "Isolation valves",
+   "function": "Isolate the trap set"
+  },
+  {
+   "code": "AEL-STD-01-C02",
+   "name": "Strainer",
+   "function": "Protects the trap from debris"
+  },
+  {
+   "code": "AEL-STD-01-C03",
+   "name": "Steam trap",
+   "function": "Discharges condensate, holds steam"
+  },
+  {
+   "code": "AEL-STD-01-C04",
+   "name": "Test valve",
+   "function": "Allows discharge observation"
+  },
+  {
+   "code": "AEL-STD-01-C05",
+   "name": "Check valve",
+   "function": "Prevents back-flow"
+  },
+  {
+   "code": "AEL-STD-01-C06",
+   "name": "Condensate return line",
+   "function": "Returns condensate"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-STD-01-FM01",
+   "component": "Steam trap",
+   "function": "",
+   "failureMode": "Trap blowing live steam",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Valve seat wear or debris holds the trap open",
+   "causes": [
+    "Wire drawing of the seat",
+    "Debris",
+    "Wrong trap type"
+   ],
+   "localEffect": "Steam passing, high downstream temperature",
+   "endEffect": "Steam loss and condensate line pressurization",
+   "detectionMethods": [
+    "Ultrasonic and temperature test"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-STD-01-A003",
+    "AEL-STD-01-A004",
+    "AEL-STD-01-A005",
+    "AEL-STD-01-A006",
+    "AEL-STD-01-A007",
+    "AEL-STD-01-A008",
+    "AEL-STD-01-A009",
+    "AEL-STD-01-A010",
+    "AEL-STD-01-A011",
+    "AEL-STD-01-A012",
+    "AEL-STD-01-A013",
+    "AEL-STD-01-A014",
+    "AEL-STD-01-A015",
+    "AEL-STD-01-A016",
+    "AEL-STD-01-A017",
+    "AEL-STD-01-A018",
+    "AEL-STD-01-A019",
+    "AEL-STD-01-A020"
+   ]
+  },
+  {
+   "code": "AEL-STD-01-FM02",
+   "component": "Steam trap",
+   "function": "",
+   "failureMode": "Trap failed closed",
+   "failureMasterCode": "FM-I-13042B3734E3",
+   "failureMasterLabel": "Valve fails to open adequately",
+   "mechanism": "Blocked orifice, failed mechanism or air binding",
+   "causes": [
+    "Dirt",
+    "Mechanism failure"
+   ],
+   "localEffect": "Cold trap, condensate backing up",
+   "endEffect": "Waterlogging and water hammer",
+   "detectionMethods": [
+    "Temperature test"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-STD-01-A003",
+    "AEL-STD-01-A004",
+    "AEL-STD-01-A005",
+    "AEL-STD-01-A006",
+    "AEL-STD-01-A007",
+    "AEL-STD-01-A008",
+    "AEL-STD-01-A009",
+    "AEL-STD-01-A010",
+    "AEL-STD-01-A011",
+    "AEL-STD-01-A012",
+    "AEL-STD-01-A013",
+    "AEL-STD-01-A014",
+    "AEL-STD-01-A015",
+    "AEL-STD-01-A016",
+    "AEL-STD-01-A017",
+    "AEL-STD-01-A018",
+    "AEL-STD-01-A019",
+    "AEL-STD-01-A020"
+   ]
+  },
+  {
+   "code": "AEL-STD-01-FM03",
+   "component": "Strainer",
+   "function": "",
+   "failureMode": "Strainer blocked",
+   "failureMasterCode": "FM-I-11F6BA96F4C4",
+   "failureMasterLabel": "Flow path fails to pass fluid",
+   "mechanism": "Scale and debris loading the screen",
+   "causes": [
+    "Dirty system after maintenance"
+   ],
+   "localEffect": "Restricted discharge",
+   "endEffect": "Trap failure closed",
+   "detectionMethods": [
+    "Differential temperature",
+    "Strainer blowdown"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 5,
+   "rpn": 125,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-STD-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-STD-01-FM04",
+   "component": "Isolation valves",
+   "function": "",
+   "failureMode": "Gland or flange leak",
+   "failureMasterCode": "FM-I-7E669A073BC7",
+   "failureMasterLabel": "Connection fails to seal",
+   "mechanism": "Gasket and packing degradation from thermal cycling",
+   "causes": [
+    "Thermal cycling",
+    "Bolting relaxation"
+   ],
+   "localEffect": "Steam leak",
+   "endEffect": "Burn risk and energy loss",
+   "detectionMethods": [
+    "Visual and ultrasonic leak check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-STD-01-A002"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 4,
+  "highCriticality": 0,
+  "activities": 20,
+  "tasks": 20,
+  "steps": 140,
+  "risks": 78,
+  "mitigations": 201,
+  "measurements": 36,
+  "criticalSteps": 113,
+  "importedTasks": 18,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 2,
+   "MT01.03": 1,
+   "MT02.01": 2,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 2,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 2,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT12": 1,
+   "AT11": 11,
+   "AT07": 8
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 12,
+   "AC01": 8
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

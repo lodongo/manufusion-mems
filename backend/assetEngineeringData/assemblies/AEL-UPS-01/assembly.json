@@ -1,0 +1,330 @@
+{
+ "code": "AEL-UPS-01",
+ "name": "UPS and battery system",
+ "family": "Electrical generation",
+ "status": "AUTHORED",
+ "description": "Double-conversion or line-interactive UPS with rectifier, inverter, static and maintenance bypass, battery strings in cabinets or racks with interconnects and the battery monitoring.",
+ "function": "Supply the critical load without interruption for the design autonomy on loss of mains and transfer to bypass without dropping the load.",
+ "performanceStandard": "Autonomy test meets the design time; battery string and cell voltages and internal resistance within limits; no alarms; transfer to and from bypass without load loss.",
+ "operatingContext": "Valve-regulated lead-acid batteries age with temperature; the DC bus stays live after mains isolation; maintenance bypass misuse can drop the load.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Control system UPS",
+  "Data room UPS",
+  "Emergency lighting central battery"
+ ],
+ "disciplineCodes": [
+  "DIS-003",
+  "DIS-019"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_01_005",
+  "SAF_03_01_116",
+  "SAF_03_01_006",
+  "SAF_03_01_007",
+  "SAF_03_07_124",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "UPS",
+  "Uninterruptible bypass supply",
+  "Battery bank",
+  "Capacitor",
+  "Battery electrolyte",
+  "Hot surface",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-UPS-01-C01",
+   "name": "Rectifier and charger",
+   "function": "Charges the battery and feeds the inverter"
+  },
+  {
+   "code": "AEL-UPS-01-C02",
+   "name": "Inverter",
+   "function": "Produces the conditioned output"
+  },
+  {
+   "code": "AEL-UPS-01-C03",
+   "name": "Static and maintenance bypass",
+   "function": "Transfers load around the UPS"
+  },
+  {
+   "code": "AEL-UPS-01-C04",
+   "name": "Battery strings",
+   "function": "Store energy for autonomy"
+  },
+  {
+   "code": "AEL-UPS-01-C05",
+   "name": "Battery interconnects",
+   "function": "Join cells and strings"
+  },
+  {
+   "code": "AEL-UPS-01-C06",
+   "name": "Monitoring and alarms",
+   "function": "Report battery and UPS state"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-UPS-01-FM01",
+   "component": "Battery strings",
+   "function": "",
+   "failureMode": "Battery capacity below autonomy",
+   "failureMasterCode": "FM-I-56645B032932",
+   "failureMasterLabel": "Battery fails to retain usable capacity",
+   "mechanism": "Grid corrosion, sulphation and dry-out ageing accelerated by high temperature",
+   "causes": [
+    "High room temperature",
+    "End of service life",
+    "Over or under charging"
+   ],
+   "localEffect": "Short autonomy at test",
+   "endEffect": "Load lost during a mains failure",
+   "detectionMethods": [
+    "Autonomy discharge test",
+    "Internal resistance trend"
+   ],
+   "severity": 9,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 180,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-UPS-01-A002",
+    "AEL-UPS-01-A003",
+    "AEL-UPS-01-A004",
+    "AEL-UPS-01-A005",
+    "AEL-UPS-01-A006",
+    "AEL-UPS-01-A007",
+    "AEL-UPS-01-A008",
+    "AEL-UPS-01-A009",
+    "AEL-UPS-01-A010",
+    "AEL-UPS-01-A011",
+    "AEL-UPS-01-A012",
+    "AEL-UPS-01-A014",
+    "AEL-UPS-01-A016",
+    "AEL-UPS-01-A017",
+    "AEL-UPS-01-A018",
+    "AEL-UPS-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-UPS-01-FM02",
+   "component": "Battery interconnects",
+   "function": "",
+   "failureMode": "Interconnect loose or corroded",
+   "failureMasterCode": "FM-I-76ED97E6D5F2",
+   "failureMasterLabel": "Connection develops excessive resistance",
+   "mechanism": "Torque loss and terminal corrosion increase resistance and heat",
+   "causes": [
+    "Torque not checked",
+    "Electrolyte or vapour corrosion"
+   ],
+   "localEffect": "Hot terminal, voltage drop",
+   "endEffect": "Thermal damage, string failure",
+   "detectionMethods": [
+    "Thermography",
+    "Torque check",
+    "Interconnect resistance"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-UPS-01-A002",
+    "AEL-UPS-01-A003",
+    "AEL-UPS-01-A008",
+    "AEL-UPS-01-A010",
+    "AEL-UPS-01-A012",
+    "AEL-UPS-01-A013",
+    "AEL-UPS-01-A015",
+    "AEL-UPS-01-A016",
+    "AEL-UPS-01-A018",
+    "AEL-UPS-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-UPS-01-FM03",
+   "component": "Inverter",
+   "function": "",
+   "failureMode": "Inverter fails to supply output",
+   "failureMasterCode": "FM-I-615304FB9BDC",
+   "failureMasterLabel": "Power conversion unit fails to provide output",
+   "mechanism": "Power semiconductor, capacitor or fan failure",
+   "causes": [
+    "Capacitor ageing",
+    "Cooling fan failure",
+    "Dust"
+   ],
+   "localEffect": "Transfer to bypass, alarm",
+   "endEffect": "Unprotected load or load loss",
+   "detectionMethods": [
+    "Alarm review",
+    "Fan and capacitor checks"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-UPS-01-A004",
+    "AEL-UPS-01-A005",
+    "AEL-UPS-01-A006",
+    "AEL-UPS-01-A007",
+    "AEL-UPS-01-A009",
+    "AEL-UPS-01-A011",
+    "AEL-UPS-01-A014",
+    "AEL-UPS-01-A017"
+   ]
+  },
+  {
+   "code": "AEL-UPS-01-FM04",
+   "component": "Static and maintenance bypass",
+   "function": "",
+   "failureMode": "Transfer fails",
+   "failureMasterCode": "FM-I-8207D7568ABA",
+   "failureMasterLabel": "Backup source fails to transfer or supply load",
+   "mechanism": "Static switch or interlock fault; wrong manual sequence",
+   "causes": [
+    "Static switch failure",
+    "Procedure error"
+   ],
+   "localEffect": "Load dropped at transfer",
+   "endEffect": "Outage of critical load",
+   "detectionMethods": [
+    "Supervised transfer test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-UPS-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-UPS-01-FM05",
+   "component": "Rectifier and charger",
+   "function": "",
+   "failureMode": "Charger fails to charge correctly",
+   "failureMasterCode": "FM-I-4C991063107A",
+   "failureMasterLabel": "Charger fails to replenish charge",
+   "mechanism": "Float voltage drift or rectifier failure",
+   "causes": [
+    "Control drift",
+    "Component failure"
+   ],
+   "localEffect": "Undercharged or overcharged battery",
+   "endEffect": "Reduced autonomy or battery damage",
+   "detectionMethods": [
+    "Float voltage check"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-UPS-01-A002",
+    "AEL-UPS-01-A003",
+    "AEL-UPS-01-A004",
+    "AEL-UPS-01-A005",
+    "AEL-UPS-01-A006",
+    "AEL-UPS-01-A007",
+    "AEL-UPS-01-A008",
+    "AEL-UPS-01-A009",
+    "AEL-UPS-01-A010",
+    "AEL-UPS-01-A011",
+    "AEL-UPS-01-A012",
+    "AEL-UPS-01-A013",
+    "AEL-UPS-01-A014",
+    "AEL-UPS-01-A015",
+    "AEL-UPS-01-A016",
+    "AEL-UPS-01-A017",
+    "AEL-UPS-01-A018",
+    "AEL-UPS-01-A019"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 2,
+  "activities": 19,
+  "tasks": 19,
+  "steps": 134,
+  "risks": 86,
+  "mitigations": 226,
+  "measurements": 44,
+  "criticalSteps": 110,
+  "importedTasks": 18,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 2,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 2,
+   "MT02.04": 2,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 3,
+   "MT02.08": 1,
+   "MT03.01": 2,
+   "MT03.02": 1,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT15": 1,
+   "AT12": 8,
+   "AT07": 8,
+   "AT10": 2
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC06": 3,
+   "AC03": 8,
+   "AC01": 8
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

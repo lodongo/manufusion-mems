@@ -1,0 +1,553 @@
+{
+ "code": "AEL-CNV-01",
+ "name": "Troughed belt conveyor",
+ "family": "Conveyors",
+ "status": "AUTHORED",
+ "description": "Fabric or steel-cord belt on troughing and return idlers between a drive pulley and tail pulley, with snub and bend pulleys, gravity or screw take-up, primary and secondary belt cleaners, skirting at the loading chute, pull-wire emergency stops, belt misalignment and speed switches.",
+ "function": "Convey bulk material from the loading point to the discharge at the rated tonnage, without spillage, belt damage or uncontrolled stopping.",
+ "performanceStandard": "Rated tonnage at design belt speed; belt runs within its tracking band; no spillage or carry-back build-up; pull-wire stops and misalignment switches trip on demand.",
+ "operatingContext": "Dusty, abrasive and outdoor environments; inclined sections with backstops; possible combustible dust (coal, grain, sugar).",
+ "sectors": [
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-AGR",
+  "SEC-PWR",
+  "SEC-LOG",
+  "SEC-WST",
+  "SEC-MAR",
+  "SEC-FNB",
+  "SEC-CHE"
+ ],
+ "typicalAssets": [
+  "Overland and plant conveyors",
+  "Stacker and reclaimer conveyors",
+  "Grain and sugar conveyors",
+  "Coal and biomass feed conveyors"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-003",
+  "DIS-045",
+  "DIS-031"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_003",
+  "SAF_03_02_006",
+  "SAF_03_03_107",
+  "SAF_03_03_005",
+  "SAF_03_03_001",
+  "SAF_03_09_006"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Conveyor",
+  "Tensioned belt",
+  "Elevated conveyor take-up",
+  "Inclined conveyor",
+  "Suspended load",
+  "Induction heater"
+ ],
+ "components": [
+  {
+   "code": "AEL-CNV-01-C01",
+   "name": "Belt and splices",
+   "function": "Carry the material"
+  },
+  {
+   "code": "AEL-CNV-01-C02",
+   "name": "Drive pulley and lagging",
+   "function": "Transmit drive torque to the belt"
+  },
+  {
+   "code": "AEL-CNV-01-C03",
+   "name": "Tail, snub and bend pulleys",
+   "function": "Guide and wrap the belt"
+  },
+  {
+   "code": "AEL-CNV-01-C04",
+   "name": "Troughing and return idlers",
+   "function": "Support and shape the belt"
+  },
+  {
+   "code": "AEL-CNV-01-C05",
+   "name": "Take-up (gravity or screw)",
+   "function": "Maintain belt tension"
+  },
+  {
+   "code": "AEL-CNV-01-C06",
+   "name": "Primary and secondary belt cleaners",
+   "function": "Remove carry-back"
+  },
+  {
+   "code": "AEL-CNV-01-C07",
+   "name": "Loading chute and skirting",
+   "function": "Centre the load and contain spillage"
+  },
+  {
+   "code": "AEL-CNV-01-C08",
+   "name": "Pull-wire emergency stop switches",
+   "function": "Stop the conveyor from any point along it"
+  },
+  {
+   "code": "AEL-CNV-01-C09",
+   "name": "Belt misalignment and speed switches",
+   "function": "Detect belt wander and slip"
+  },
+  {
+   "code": "AEL-CNV-01-C10",
+   "name": "Stringers and structure",
+   "function": "Support the conveyor"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CNV-01-FM01",
+   "component": "Belt and splices",
+   "function": "",
+   "failureMode": "Belt splice fails",
+   "failureMasterCode": "FM-I-F7A108CF575B",
+   "failureMasterLabel": "Conveyor fails to transport material",
+   "mechanism": "Mechanical fastener pull-out or vulcanized splice delamination under cyclic tension",
+   "causes": [
+    "Splice made off-square or with wrong fasteners",
+    "Belt too tight on starts",
+    "Age and heat"
+   ],
+   "localEffect": "Lifting fastener plates, splice cracks",
+   "endEffect": "Belt parts and runs off; material spill and stoppage",
+   "detectionMethods": [
+    "Splice inspection",
+    "Belt monitoring system"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CNV-01-A001",
+    "AEL-CNV-01-A010",
+    "AEL-CNV-01-A011",
+    "AEL-CNV-01-A013",
+    "AEL-CNV-01-A017",
+    "AEL-CNV-01-A027",
+    "AEL-CNV-01-A030",
+    "AEL-CNV-01-A032",
+    "AEL-CNV-01-A034",
+    "AEL-CNV-01-A037",
+    "AEL-CNV-01-A044",
+    "AEL-CNV-01-A050",
+    "AEL-CNV-01-A052"
+   ]
+  },
+  {
+   "code": "AEL-CNV-01-FM02",
+   "component": "Belt and splices",
+   "function": "",
+   "failureMode": "Belt is ripped or cut",
+   "failureMasterCode": "FM-I-F7A108CF575B",
+   "failureMasterLabel": "Conveyor fails to transport material",
+   "mechanism": "Tramp metal or a jammed lump at the chute slits the belt longitudinally",
+   "causes": [
+    "Tramp metal in the feed",
+    "Worn chute liners trapping material",
+    "No magnet or metal detector"
+   ],
+   "localEffect": "Longitudinal slit, material leaking through",
+   "endEffect": "Long downtime and costly belt replacement",
+   "detectionMethods": [
+    "Rip detection",
+    "Visual inspection"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 144,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CNV-01-A010",
+    "AEL-CNV-01-A011",
+    "AEL-CNV-01-A013",
+    "AEL-CNV-01-A016",
+    "AEL-CNV-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-CNV-01-FM03",
+   "component": "Belt and splices",
+   "function": "",
+   "failureMode": "Belt runs off track",
+   "failureMasterCode": "FM-I-E53E06106F05",
+   "failureMasterLabel": "Belt fails to maintain tracking",
+   "mechanism": "Off-centre loading, seized idlers or out-of-square pulleys steer the belt to one side",
+   "causes": [
+    "Off-centre chute",
+    "Seized or misaligned idlers",
+    "Build-up on pulleys"
+   ],
+   "localEffect": "Belt edge wear, misalignment switch trip, spillage",
+   "endEffect": "Edge damage and structural contact; fire risk from friction",
+   "detectionMethods": [
+    "Misalignment switches",
+    "Edge wear inspection"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CNV-01-A004",
+    "AEL-CNV-01-A007",
+    "AEL-CNV-01-A014",
+    "AEL-CNV-01-A016",
+    "AEL-CNV-01-A019",
+    "AEL-CNV-01-A024",
+    "AEL-CNV-01-A025",
+    "AEL-CNV-01-A026",
+    "AEL-CNV-01-A027",
+    "AEL-CNV-01-A028",
+    "AEL-CNV-01-A029",
+    "AEL-CNV-01-A030",
+    "AEL-CNV-01-A031",
+    "AEL-CNV-01-A032",
+    "AEL-CNV-01-A034",
+    "AEL-CNV-01-A035",
+    "AEL-CNV-01-A036",
+    "AEL-CNV-01-A037",
+    "AEL-CNV-01-A039",
+    "AEL-CNV-01-A040",
+    "AEL-CNV-01-A042",
+    "AEL-CNV-01-A043",
+    "AEL-CNV-01-A044",
+    "AEL-CNV-01-A046",
+    "AEL-CNV-01-A047",
+    "AEL-CNV-01-A048",
+    "AEL-CNV-01-A049",
+    "AEL-CNV-01-A050",
+    "AEL-CNV-01-A051",
+    "AEL-CNV-01-A052",
+    "AEL-CNV-01-A053"
+   ]
+  },
+  {
+   "code": "AEL-CNV-01-FM04",
+   "component": "Troughing and return idlers",
+   "function": "",
+   "failureMode": "Idler seizes",
+   "failureMasterCode": "FM-I-5F53692E07D2",
+   "failureMasterLabel": "Roller fails to guide belt",
+   "mechanism": "Bearing seal failure lets in dust and water so the bearing seizes; the belt then wears the shell through",
+   "causes": [
+    "Poor idler seals",
+    "Material build-up",
+    "Overload"
+   ],
+   "localEffect": "Noisy or stationary rollers, hot shells, sharp shell edges",
+   "endEffect": "Belt damage, tracking problems; friction fire on combustible material",
+   "detectionMethods": [
+    "Thermal scan",
+    "Acoustic walk-down",
+    "Visual check of rotation"
+   ],
+   "severity": 7,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 126,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CNV-01-A002",
+    "AEL-CNV-01-A004",
+    "AEL-CNV-01-A007",
+    "AEL-CNV-01-A009",
+    "AEL-CNV-01-A015",
+    "AEL-CNV-01-A019",
+    "AEL-CNV-01-A024",
+    "AEL-CNV-01-A026",
+    "AEL-CNV-01-A029",
+    "AEL-CNV-01-A036",
+    "AEL-CNV-01-A039",
+    "AEL-CNV-01-A040",
+    "AEL-CNV-01-A043",
+    "AEL-CNV-01-A047",
+    "AEL-CNV-01-A049",
+    "AEL-CNV-01-A053"
+   ]
+  },
+  {
+   "code": "AEL-CNV-01-FM05",
+   "component": "Drive pulley and lagging",
+   "function": "",
+   "failureMode": "Drive pulley lagging wears and the belt slips",
+   "failureMasterCode": "FM-I-A46C15494135",
+   "failureMasterLabel": "Drive fails to transmit required torque",
+   "mechanism": "Abrasion and wet conditions wear the lagging so friction drops",
+   "causes": [
+    "Wet sticky material",
+    "Low take-up tension",
+    "Worn lagging"
+   ],
+   "localEffect": "Slip at start, speed switch alarm, burnt smell",
+   "endEffect": "Belt slip, heating and possible fire",
+   "detectionMethods": [
+    "Speed switch",
+    "Lagging inspection"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CNV-01-A003",
+    "AEL-CNV-01-A014",
+    "AEL-CNV-01-A022",
+    "AEL-CNV-01-A023"
+   ]
+  },
+  {
+   "code": "AEL-CNV-01-FM06",
+   "component": "Take-up (gravity or screw)",
+   "function": "",
+   "failureMode": "Take-up cannot maintain tension",
+   "failureMasterCode": "FM-I-24F1367E3B73",
+   "failureMasterLabel": "Tensioner fails to maintain tension",
+   "mechanism": "Gravity take-up jammed or at end of travel; screw take-up not adjusted",
+   "causes": [
+    "Take-up carriage seized in guides",
+    "Belt stretch beyond travel",
+    "Counterweight changed"
+   ],
+   "localEffect": "Slip, sagging belt, take-up at stop",
+   "endEffect": "Slip and spillage",
+   "detectionMethods": [
+    "Take-up position indicator",
+    "Visual inspection"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CNV-01-A003"
+   ]
+  },
+  {
+   "code": "AEL-CNV-01-FM07",
+   "component": "Primary and secondary belt cleaners",
+   "function": "",
+   "failureMode": "Belt cleaners stop removing carry-back",
+   "failureMasterCode": "FM-I-BECE86E2D477",
+   "failureMasterLabel": "Cleaning system fails to complete required cycle",
+   "mechanism": "Blade wear and incorrect tension leave material on the return belt",
+   "causes": [
+    "Blades worn",
+    "Tensioner not adjusted"
+   ],
+   "localEffect": "Build-up on return idlers and pulleys, spillage under the conveyor",
+   "endEffect": "Tracking problems, housekeeping exposure near moving parts",
+   "detectionMethods": [
+    "Carry-back inspection",
+    "Spillage observation"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CNV-01-A004",
+    "AEL-CNV-01-A006",
+    "AEL-CNV-01-A007",
+    "AEL-CNV-01-A008",
+    "AEL-CNV-01-A021",
+    "AEL-CNV-01-A024",
+    "AEL-CNV-01-A025",
+    "AEL-CNV-01-A026",
+    "AEL-CNV-01-A027",
+    "AEL-CNV-01-A028",
+    "AEL-CNV-01-A029",
+    "AEL-CNV-01-A030",
+    "AEL-CNV-01-A031",
+    "AEL-CNV-01-A032",
+    "AEL-CNV-01-A034",
+    "AEL-CNV-01-A035",
+    "AEL-CNV-01-A036",
+    "AEL-CNV-01-A037",
+    "AEL-CNV-01-A039",
+    "AEL-CNV-01-A040",
+    "AEL-CNV-01-A042",
+    "AEL-CNV-01-A043",
+    "AEL-CNV-01-A044",
+    "AEL-CNV-01-A046",
+    "AEL-CNV-01-A047",
+    "AEL-CNV-01-A048",
+    "AEL-CNV-01-A049",
+    "AEL-CNV-01-A050",
+    "AEL-CNV-01-A051",
+    "AEL-CNV-01-A052",
+    "AEL-CNV-01-A053"
+   ]
+  },
+  {
+   "code": "AEL-CNV-01-FM08",
+   "component": "Pull-wire emergency stop switches",
+   "function": "",
+   "failureMode": "Pull-wire emergency stop does not trip",
+   "failureMasterCode": "FM-I-3F0FA26DED26",
+   "failureMasterLabel": "Safety function fails to stop hazardous motion",
+   "mechanism": "Slack wire, seized switch, corrosion or a bypassed circuit",
+   "causes": [
+    "Wire tension not maintained",
+    "Switch corrosion",
+    "Bypass left after testing"
+   ],
+   "localEffect": "No trip on pull",
+   "endEffect": "Person caught in the conveyor cannot stop it",
+   "detectionMethods": [
+    "Functional test of each switch"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 140,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CNV-01-A012",
+    "AEL-CNV-01-A014",
+    "AEL-CNV-01-A020"
+   ]
+  },
+  {
+   "code": "AEL-CNV-01-FM09",
+   "component": "Loading chute and skirting",
+   "function": "",
+   "failureMode": "Chute blocks or skirting wears",
+   "failureMasterCode": "FM-I-11F6BA96F4C4",
+   "failureMasterLabel": "Flow path fails to pass fluid",
+   "mechanism": "Wet or sticky material bridges in the chute; worn skirt rubber lets material escape",
+   "causes": [
+    "Wet material",
+    "Worn liners",
+    "Wrong skirt clearance"
+   ],
+   "localEffect": "Chute blocked switch trip, spillage at loading point",
+   "endEffect": "Stoppage; manual clearing exposure",
+   "detectionMethods": [
+    "Blocked chute switch",
+    "Visual inspection"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CNV-01-A007",
+    "AEL-CNV-01-A008",
+    "AEL-CNV-01-A021",
+    "AEL-CNV-01-A022"
+   ]
+  },
+  {
+   "code": "AEL-CNV-01-FM10",
+   "component": "Tail, snub and bend pulleys",
+   "function": "",
+   "failureMode": "Pulley bearing or shell fails",
+   "failureMasterCode": "FM-I-1EA1063C5697",
+   "failureMasterLabel": "Bearing fails to support smooth rotation",
+   "mechanism": "Bearing lubrication failure or shell fatigue at the end disc weld",
+   "causes": [
+    "Missed greasing",
+    "Overload",
+    "Fatigue at weld"
+   ],
+   "localEffect": "Noise, heat, wobble",
+   "endEffect": "Belt damage and stoppage",
+   "detectionMethods": [
+    "Vibration and temperature",
+    "Inspection"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CNV-01-A002",
+    "AEL-CNV-01-A005",
+    "AEL-CNV-01-A015",
+    "AEL-CNV-01-A023",
+    "AEL-CNV-01-A033",
+    "AEL-CNV-01-A038",
+    "AEL-CNV-01-A041",
+    "AEL-CNV-01-A045",
+    "AEL-CNV-01-A054"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 10,
+  "failureModes": 10,
+  "highCriticality": 1,
+  "activities": 54,
+  "tasks": 56,
+  "steps": 343,
+  "risks": 223,
+  "mitigations": 719,
+  "measurements": 39,
+  "criticalSteps": 231,
+  "importedTasks": 31,
+  "activitiesBySubcategory": {
+   "MT01.01": 3,
+   "MT01.02": 4,
+   "MT01.03": 4,
+   "MT02.01": 5,
+   "MT02.02": 3,
+   "MT02.03": 6,
+   "MT02.04": 2,
+   "MT02.05": 1,
+   "MT02.06": 3,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 5,
+   "MT03.02": 3,
+   "MT03.03": 3,
+   "MT03.04": 1,
+   "MT03.05": 2,
+   "MT03.06": 1,
+   "MT03.07": 3,
+   "MT03.08": 3
+  },
+  "activitiesByType": {
+   "AT11": 17,
+   "AT10": 2,
+   "AT01": 11,
+   "AT08": 6,
+   "AT07": 11,
+   "AT03": 1,
+   "AT06": 1,
+   "AT05": 2,
+   "AT13": 2,
+   "AT09": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 40,
+   "AC01": 16
+  }
+ },
+ "references": [
+  "ISO 5048 Continuous mechanical handling equipment – belt conveyors",
+  "CEMA Belt Conveyors for Bulk Materials",
+  "ISO 13857 Safety distances"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

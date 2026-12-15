@@ -1,0 +1,445 @@
+{
+ "code": "AEL-FHR-01-A001",
+ "name": "Hose reel valve exercise and nozzle inspection",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.05",
+ "subcategoryName": "Statutory & Regulatory Maintenance",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK_AND_DO",
+ "objective": "Keep the hose reel valve operable and the nozzle serviceable for first-aid firefighting.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
+ "addressesFailureModes": [
+  "AEL-FHR-01-FM02",
+  "AEL-FHR-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-039"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_103"
+ ],
+ "energySourceLabels": [
+  "Firewater ring main"
+ ],
+ "durationMinutes": 20,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 40,
+ "maxResidualScore": 6,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-FHR-01-A001-T01",
+   "sequence": 1,
+   "name": "Operate the valve, run out the hose and test the nozzle",
+   "nature": "CHECK_AND_DO",
+   "machineState": "RUNNING",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-039"
+   ],
+   "energySourceCodes": [
+    "SAF_03_06_103"
+   ],
+   "energySourceLabels": [
+    "Firewater ring main"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the hose reel identity and that every guard and cover is fitted before approaching the running equipment.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Open the isolating valve fully and close it; free a stiff valve with the approved lubricant.",
+     "phase": "EXECUTE",
+     "minutes": 3,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_112",
+      "SAF_01_04_002"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Run out the full hose length, checking for cracks and kinks.",
+     "phase": "TEST",
+     "minutes": 3,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_112",
+      "SAF_01_04_002"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Open the nozzle, check jet and spray patterns and shut-off.",
+     "phase": "EXECUTE",
+     "minutes": 2,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_112",
+      "SAF_01_04_002"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Rewind the hose evenly and replace a missing or damaged nozzle.",
+     "phase": "EXECUTE",
+     "minutes": 2,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_112",
+      "SAF_01_04_002"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Valve operates freely",
+    "Nozzle shuts off fully",
+    "Hose free of damage"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [
+    "Bucket",
+    "Cloths"
+   ],
+   "spares": [
+    "Nozzle if missing"
+   ],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Fire hose reel and cabinet"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_005",
+    "SAF_09_04_003"
+   ],
+   "durationMinutes": 20,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-FHR-01-A001-T01-R01",
+     "hazardCode": "SAF_01_09_112",
+     "hazardLabel": "Pressure test rupture",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_103",
+     "energySourceLabel": "Firewater ring main",
+     "exposure": "Pressure or leak testing of the hose reel during ‘Operate the valve, run out the hose and test the nozzle’; a failed joint or component releases stored energy.",
+     "consequence": "Struck by fragments or jet during a pressure test",
+     "injuryCodes": [
+      "INJ-PRS-01",
+      "INJ-PRS-05"
+     ],
+     "injuryLabels": [
+      "Blunt or penetrating injury from fragments",
+      "Fatal rupture or blast trauma"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PRS-HC02-01",
+       "controlLabel": "Select lower pressure process where feasible",
+       "hierarchyCode": "HC02",
+       "instruction": "Use hydrostatic rather than pneumatic testing wherever the design allows.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PRS-HC03-01",
+       "controlLabel": "Design-rated vessels, piping, fittings and relief protection",
+       "hierarchyCode": "HC03",
+       "instruction": "Fit a calibrated gauge and a relief valve set at the test pressure on the test rig.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PRS-HC04-03",
+       "controlLabel": "Control pressure testing with exclusion zone",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the test area; nobody approaches the hose reel until pressure is held and stable at the inspection stage.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PRS-HC05-01",
+       "controlLabel": "Impact eye and face protection",
+       "hierarchyCode": "HC05",
+       "instruction": "Face shield for the person inspecting joints under test.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 2,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-FHR-01-A001-T01-R02",
+     "hazardCode": "SAF_01_04_002",
+     "hazardLabel": "Wet floor",
+     "hazardCategory": "Slips and trips",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Wet or contaminated floor around the hose reel during ‘Operate the valve, run out the hose and test the nozzle’.",
+     "consequence": "Slip or trip at floor level",
+     "injuryCodes": [
+      "INJ-SLIP-01"
+     ],
+     "injuryLabels": [
+      "Ankle sprain"
+     ],
+     "impactCode": "SAF_02_01_007",
+     "initial": {
+      "P": 3,
+      "S": 2,
+      "E": 3,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-SLIP-HC01-02",
+       "controlLabel": "Repair leaks and remove spill source",
+       "hierarchyCode": "HC01",
+       "instruction": "Stop the leak at its source before working in the area.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-SLIP-HC04-01",
+       "controlLabel": "Prompt spill response and housekeeping inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Mop or absorb spills and keep the access route to the hose reel clear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-SLIP-HC05-01",
+       "controlLabel": "Slip-resistant footwear selected for surface and contaminant",
+       "hierarchyCode": "HC05",
+       "instruction": "Slip-resistant safety footwear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 1,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 1,
+      "E": 1,
+      "A": 1,
+      "score": 1,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 40,
+   "maxResidualScore": 6,
+   "activityCode": "AEL-FHR-01-A001"
+  }
+ ]
+}

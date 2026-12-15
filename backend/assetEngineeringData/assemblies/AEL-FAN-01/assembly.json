@@ -1,0 +1,338 @@
+{
+ "code": "AEL-FAN-01",
+ "name": "Centrifugal fan",
+ "family": "Fans and blowers",
+ "status": "AUTHORED",
+ "description": "Backward-curved or radial-blade centrifugal fan with impeller on a shaft in plummer block bearings or direct on the motor, scroll housing, inlet cone, inlet vane or outlet damper, flexible connections and vibration isolators.",
+ "function": "Move the required air or gas flow against the system resistance continuously, with stable vibration and without leakage from the casing.",
+ "performanceStandard": "Flow and pressure within 5 % of the fan curve; vibration within ISO 14694 category limits; bearing temperature below 80 °C.",
+ "operatingContext": "Clean, dusty, hot or corrosive gas streams; outdoor or in plant rooms; build-up on blades in dusty service.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Process exhaust fan",
+  "Boiler forced and induced draught fan",
+  "Dust extraction fan",
+  "AHU supply and return fan"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-031"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_118",
+  "SAF_03_08_117",
+  "SAF_03_08_004",
+  "SAF_03_03_001",
+  "SAF_03_02_006"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Fan impeller",
+  "Hot exhaust duct",
+  "Hot surface",
+  "Suspended load",
+  "Tensioned belt"
+ ],
+ "components": [
+  {
+   "code": "AEL-FAN-01-C01",
+   "name": "Impeller",
+   "function": "Moves the gas"
+  },
+  {
+   "code": "AEL-FAN-01-C02",
+   "name": "Shaft and bearings",
+   "function": "Support the impeller"
+  },
+  {
+   "code": "AEL-FAN-01-C03",
+   "name": "Housing and inlet cone",
+   "function": "Guide the gas flow"
+  },
+  {
+   "code": "AEL-FAN-01-C04",
+   "name": "Damper or inlet vanes",
+   "function": "Regulate flow"
+  },
+  {
+   "code": "AEL-FAN-01-C05",
+   "name": "Flexible connections",
+   "function": "Isolate vibration from ductwork"
+  },
+  {
+   "code": "AEL-FAN-01-C06",
+   "name": "Anti-vibration mounts",
+   "function": "Isolate vibration from structure"
+  },
+  {
+   "code": "AEL-FAN-01-C07",
+   "name": "Inspection door",
+   "function": "Allows internal inspection"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-FAN-01-FM01",
+   "component": "Impeller",
+   "function": "",
+   "failureMode": "Impeller becomes unbalanced by build-up or erosion",
+   "failureMasterCode": "FM-I-603ECB5F1444",
+   "failureMasterLabel": "Rotor fails to maintain balance",
+   "mechanism": "Dust deposits unevenly on blades or erosion removes metal",
+   "causes": [
+    "Sticky dust",
+    "Erosive particles",
+    "Liquid droplets"
+   ],
+   "localEffect": "High 1× radial vibration",
+   "endEffect": "Bearing failure and structural fatigue",
+   "detectionMethods": [
+    "Vibration trend",
+    "Inspection"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FAN-01-A002",
+    "AEL-FAN-01-A003",
+    "AEL-FAN-01-A005",
+    "AEL-FAN-01-A006",
+    "AEL-FAN-01-A007",
+    "AEL-FAN-01-A014",
+    "AEL-FAN-01-A015",
+    "AEL-FAN-01-A018",
+    "AEL-FAN-01-A020",
+    "AEL-FAN-01-A021",
+    "AEL-FAN-01-A022",
+    "AEL-FAN-01-A023",
+    "AEL-FAN-01-A024",
+    "AEL-FAN-01-A025",
+    "AEL-FAN-01-A026",
+    "AEL-FAN-01-A027",
+    "AEL-FAN-01-A028",
+    "AEL-FAN-01-A030",
+    "AEL-FAN-01-A032",
+    "AEL-FAN-01-A033",
+    "AEL-FAN-01-A035",
+    "AEL-FAN-01-A037",
+    "AEL-FAN-01-A038",
+    "AEL-FAN-01-A039",
+    "AEL-FAN-01-A040"
+   ]
+  },
+  {
+   "code": "AEL-FAN-01-FM02",
+   "component": "Shaft and bearings",
+   "function": "",
+   "failureMode": "Fan bearings fail",
+   "failureMasterCode": "FM-I-1EA1063C5697",
+   "failureMasterLabel": "Bearing fails to support smooth rotation",
+   "mechanism": "Lubrication failure or heat from the gas stream",
+   "causes": [
+    "Missed greasing",
+    "Heat soak"
+   ],
+   "localEffect": "Rising temperature and envelope vibration",
+   "endEffect": "Seizure and impeller rub",
+   "detectionMethods": [
+    "Vibration",
+    "Temperature"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FAN-01-A001",
+    "AEL-FAN-01-A004",
+    "AEL-FAN-01-A005",
+    "AEL-FAN-01-A006",
+    "AEL-FAN-01-A009",
+    "AEL-FAN-01-A011",
+    "AEL-FAN-01-A015",
+    "AEL-FAN-01-A016",
+    "AEL-FAN-01-A029",
+    "AEL-FAN-01-A031",
+    "AEL-FAN-01-A034",
+    "AEL-FAN-01-A036",
+    "AEL-FAN-01-A041"
+   ]
+  },
+  {
+   "code": "AEL-FAN-01-FM03",
+   "component": "Impeller",
+   "function": "",
+   "failureMode": "Impeller cracks",
+   "failureMasterCode": "FM-I-75ECFA5D24AD",
+   "failureMasterLabel": "Component fails to resist cyclic loading",
+   "mechanism": "Fatigue at blade roots from resonance or corrosion",
+   "causes": [
+    "Operation near resonance",
+    "Corrosion"
+   ],
+   "localEffect": "Changes in vibration, cracks on inspection",
+   "endEffect": "Impeller disintegration and housing penetration",
+   "detectionMethods": [
+    "Dye penetrant inspection",
+    "Vibration"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FAN-01-A003",
+    "AEL-FAN-01-A008",
+    "AEL-FAN-01-A009",
+    "AEL-FAN-01-A013",
+    "AEL-FAN-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-FAN-01-FM04",
+   "component": "Damper or inlet vanes",
+   "function": "",
+   "failureMode": "Damper seizes",
+   "failureMasterCode": "FM-I-106765454136",
+   "failureMasterLabel": "Actuator fails to produce movement",
+   "mechanism": "Corrosion and deposits on linkages",
+   "causes": [
+    "No exercise",
+    "Dust"
+   ],
+   "localEffect": "Flow cannot be adjusted",
+   "endEffect": "Process flow out of control",
+   "detectionMethods": [
+    "Stroke test"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FAN-01-A005",
+    "AEL-FAN-01-A010",
+    "AEL-FAN-01-A017",
+    "AEL-FAN-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-FAN-01-FM05",
+   "component": "Flexible connections",
+   "function": "",
+   "failureMode": "Flexible connection tears",
+   "failureMasterCode": "FM-I-7E669A073BC7",
+   "failureMasterLabel": "Connection fails to seal",
+   "mechanism": "Fabric fatigue and heat ageing",
+   "causes": [
+    "Age",
+    "Heat"
+   ],
+   "localEffect": "Air leak and noise",
+   "endEffect": "Loss of flow and dust release",
+   "detectionMethods": [
+    "Visual inspection"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FAN-01-A008",
+    "AEL-FAN-01-A012"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 7,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 41,
+  "tasks": 41,
+  "steps": 232,
+  "risks": 125,
+  "mitigations": 428,
+  "measurements": 44,
+  "criticalSteps": 136,
+  "importedTasks": 22,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 3,
+   "MT01.03": 3,
+   "MT02.01": 2,
+   "MT02.02": 2,
+   "MT02.03": 3,
+   "MT02.04": 3,
+   "MT02.05": 1,
+   "MT02.06": 3,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 4,
+   "MT03.02": 1,
+   "MT03.03": 3,
+   "MT03.04": 2,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 3,
+   "MT03.08": 3
+  },
+  "activitiesByType": {
+   "AT11": 5,
+   "AT01": 10,
+   "AT03": 17,
+   "AT08": 1,
+   "AT07": 1,
+   "AT12": 1,
+   "AT09": 1,
+   "AT15": 1,
+   "AT10": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 17,
+   "AC01": 15,
+   "AC06": 9
+  }
+ },
+ "references": [
+  "ISO 5801 Fans – performance testing",
+  "ISO 14694 Industrial fans – balance quality and vibration levels"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

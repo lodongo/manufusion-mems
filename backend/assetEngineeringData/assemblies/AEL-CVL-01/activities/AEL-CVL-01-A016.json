@@ -1,0 +1,443 @@
+{
+ "code": "AEL-CVL-01-A016",
+ "name": "Correct wrong fail action",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.05",
+ "subcategoryName": "Safety Rectification",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "CHECK_AND_DO",
+ "objective": "Rectify unsafe fail position.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-CVL-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-005"
+ ],
+ "energySourceCodes": [
+  "SAF_03_05_005",
+  "SAF_03_05_102",
+  "SAF_03_02_108",
+  "SAF_03_01_002",
+  "SAF_03_06_002",
+  "SAF_03_06_101"
+ ],
+ "energySourceLabels": [
+  "Air operated valve",
+  "Instrument air manifold",
+  "Chuck",
+  "DC supply",
+  "Steam line",
+  "Pressurized process liquid"
+ ],
+ "durationMinutes": 240,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 24,
+ "maxResidualScore": 3,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-CVL-01-A016-T01",
+   "sequence": 1,
+   "name": "Reverse actuator action",
+   "nature": "CHECK_AND_DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-005"
+   ],
+   "energySourceCodes": [
+    "SAF_03_05_005",
+    "SAF_03_05_102",
+    "SAF_03_02_108",
+    "SAF_03_01_002",
+    "SAF_03_06_002",
+    "SAF_03_06_101"
+   ],
+   "energySourceLabels": [
+    "Air operated valve",
+    "Instrument air manifold",
+    "Chuck",
+    "DC supply",
+    "Steam line",
+    "Pressurized process liquid"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the control valve identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: DC supply; Air operated valve; Instrument air manifold; Steam line; Pressurized process liquid. Release or restrain stored energy: Chuck. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_107",
+      "SAF_01_01_104"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Reconfigure actuator for the safe fail action per the hazard study.",
+     "phase": "EXECUTE",
+     "minutes": 210,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_107",
+      "SAF_01_01_104"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Tested"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Control valve with pneumatic actuator and positioner"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_01_005"
+   ],
+   "durationMinutes": 240,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.05",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-CVL-01-A016-T01-R01",
+     "hazardCode": "SAF_01_09_107",
+     "hazardLabel": "Trapped pneumatic pressure",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_05_005",
+     "energySourceLabel": "Air operated valve",
+     "exposure": "Compressed air trapped in the control valve pipework, valves or actuators during ‘Reverse actuator action’; opening a fitting releases it or moves an actuator.",
+     "consequence": "Air jet injury, whipping hose or actuator motion",
+     "injuryCodes": [
+      "INJ-PNE-01",
+      "INJ-PNE-04",
+      "INJ-PNE-05"
+     ],
+     "injuryLabels": [
+      "Eye injury from particles or air jet",
+      "Crushing by actuator",
+      "Laceration from whipping hose"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PNE-HC03-01",
+       "controlLabel": "Lockable supply isolation and controlled exhaust",
+       "hierarchyCode": "HC03",
+       "instruction": "Close and lock the control valve air supply valve and open the lockable dump valve to exhaust downstream air.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PNE-HC03-02",
+       "controlLabel": "Pressure indicator at trapped circuits",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm zero on the downstream gauge; exhaust trapped air at each actuator port before removing it.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PNE-HC04-04",
+       "controlLabel": "Assess secondary air supplies and gravity",
+       "hierarchyCode": "HC04",
+       "instruction": "Support loads held by cylinders before exhausting air so they cannot drop.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PNE-HC05-01",
+       "controlLabel": "Eye protection with side shields",
+       "hierarchyCode": "HC05",
+       "instruction": "Safety glasses with side shields while venting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CVL-01-A016-T01-R02",
+     "hazardCode": "SAF_01_01_104",
+     "hazardLabel": "Stored spring release",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_108",
+     "energySourceLabel": "Chuck",
+     "exposure": "Releasing spring, belt or brake tension in the control valve during ‘Reverse actuator action’; uncontrolled release propels parts along the line of action.",
+     "consequence": "Struck by released spring, tensioner or component",
+     "injuryCodes": [
+      "INJ-SPR-01",
+      "INJ-SPR-03",
+      "INJ-SPR-04"
+     ],
+     "injuryLabels": [
+      "Blunt impact injury",
+      "Eye globe injury",
+      "Fracture or tendon rupture"
+     ],
+     "impactCode": "SAF_02_01_007",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-SPR-HC03-03",
+       "controlLabel": "Engineered tension release mechanism",
+       "hierarchyCode": "HC03",
+       "instruction": "Release spring or tensioner energy with the designed adjusting screw or release tool, never by removing a retaining fastener under load.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-SPR-HC04-05",
+       "controlLabel": "Verify restraint before disassembly",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify the tension is fully released and the parts are restrained before dismantling.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-SPR-HC04-04",
+       "controlLabel": "Keep personnel outside line of fire",
+       "hierarchyCode": "HC04",
+       "instruction": "Keep body and head out of the line of action of the spring or tensioner during release.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-SPR-HC05-01",
+       "controlLabel": "Impact-rated face and eye protection",
+       "hierarchyCode": "HC05",
+       "instruction": "Impact-rated face and eye protection during release.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 24,
+   "maxResidualScore": 3,
+   "activityCode": "AEL-CVL-01-A016"
+  }
+ ]
+}

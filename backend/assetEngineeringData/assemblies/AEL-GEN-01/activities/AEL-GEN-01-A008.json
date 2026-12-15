@@ -1,0 +1,941 @@
+{
+ "code": "AEL-GEN-01-A008",
+ "name": "Standby function proof testing",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.07",
+ "subcategoryName": "Failure-Finding Maintenance",
+ "activityTypeCode": "AT06",
+ "activityTypeName": "Functional Safety / Proof Testing",
+ "nature": "CHECK_AND_DO",
+ "objective": "Reveal hidden failure of a protective or standby function through approved proof testing through standby function proof testing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
+ "addressesFailureModes": [
+  "AEL-GEN-01-FM01"
+ ],
+ "disciplineCodes": [
+  "DIS-018"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_08_004",
+  "SAF_03_08_117"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Hot surface",
+  "Hot exhaust duct"
+ ],
+ "durationMinutes": 75,
+ "governingClass": "AC06",
+ "taskClasses": [
+  "AC06"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_01_001"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "50e7017a-7fd3-5c12-9a83-a019b6cfe4bb"
+ },
+ "tasks": [
+  {
+   "code": "AEL-GEN-01-A008-T01",
+   "sequence": 1,
+   "name": "Conduct approved standby generator and transfer-system test",
+   "nature": "CHECK_AND_DO",
+   "machineState": "CONTROLLED_TEST",
+   "objective": "Reveal hidden failure of a protective or standby function through approved proof testing. Conduct approved standby generator and transfer-system test.",
+   "disciplineCodes": [
+    "DIS-018"
+   ],
+   "energySourceCodes": [
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_02_001",
+    "SAF_03_08_004",
+    "SAF_03_08_117"
+   ],
+   "energySourceLabels": [
+    "AC mains",
+    "Motor control centre",
+    "Rotating shaft",
+    "Hot surface",
+    "Hot exhaust duct"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements. Confirm asset/assembly identity and applicability of conduct approved standby generator and transfer-system test.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Authorize controlled test or specialist intervention",
+     "instruction": "Confirm approved test/commissioning procedure for Generator and automatic transfer system, competent persons, test limits, protection and emergency stop criteria, isolation for any physical changes and restoration plan. No unauthorized live intervention or bypass.",
+     "phase": "PREPARE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Authorized safe test boundary and approved method confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_001",
+      "SAF_01_01_001",
+      "SAF_01_10_001",
+      "SAF_01_18_010",
+      "SAF_01_11_001",
+      "SAF_01_02_007",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Confirm electrical authorization, transfer consequences, critical load plan and exclusion boundary",
+     "phase": "PREPARE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Test plan approved",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_001",
+      "SAF_01_01_001",
+      "SAF_01_10_001",
+      "SAF_01_18_010",
+      "SAF_01_11_001",
+      "SAF_01_02_007",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Conduct OEM and site-approved controlled test with responsible switching authority",
+     "phase": "TEST",
+     "minutes": 20,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Start and transfer response recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_10_001",
+      "SAF_01_18_010",
+      "SAF_01_11_001",
+      "SAF_01_02_007",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Restore normal arrangement and confirm no alarms or unresolved impairments",
+     "phase": "PREPARE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Restoration evidence complete",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_001",
+      "SAF_01_01_001",
+      "SAF_01_10_001",
+      "SAF_01_18_010",
+      "SAF_01_11_001",
+      "SAF_01_02_007",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Verify normal configuration and safe handover",
+     "instruction": "Confirm Generator and automatic transfer system restored to approved normal state; record unresolved impairments, failed results and responsible authority release or safe hold.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Test configuration restored or impairment controlled.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_001",
+      "SAF_01_01_001",
+      "SAF_01_18_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record proof-test readiness or actual result, normal protection restoration and impairment disposition; create corrective request for detected faults.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Start time documented against approved equipment-specific acceptance criteria",
+    "Transfer time documented against approved equipment-specific acceptance criteria",
+    "Voltage documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Standby function verified or managed impairment declared"
+   ],
+   "expectedEndState": "Standby function verified or managed impairment declared",
+   "measurements": [
+    {
+     "code": "AEL-GEN-01-A008-T01-M01",
+     "name": "Start time",
+     "unit": "s",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Generator and automatic transfer system test/inspection procedure for start time; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Generator and automatic transfer system OEM/design/quality/legal acceptance specification for start time"
+     }
+    },
+    {
+     "code": "AEL-GEN-01-A008-T01-M02",
+     "name": "Transfer time",
+     "unit": "s",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Generator and automatic transfer system test/inspection procedure for transfer time; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Generator and automatic transfer system OEM/design/quality/legal acceptance specification for transfer time"
+     }
+    },
+    {
+     "code": "AEL-GEN-01-A008-T01-M03",
+     "name": "Voltage",
+     "unit": "V",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Generator and automatic transfer system test/inspection procedure for voltage; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Generator and automatic transfer system OEM/design/quality/legal acceptance specification for voltage"
+     }
+    }
+   ],
+   "tools": [
+    "Approved test plan",
+    "Installed instrumentation",
+    "Qualified switching authority"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent utilities personnel for Generator and automatic transfer system",
+    "Approved conduct approved standby generator and transfer-system test method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Generator and automatic transfer system"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_03_004",
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_03_003",
+    "SAF_09_02_002",
+    "SAF_09_03_005"
+   ],
+   "durationMinutes": 75,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.05",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Generator and automatic transfer system manufacturer/model maintenance or approved engineering procedure: Conduct approved standby generator and transfer-system test",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "yes",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "yes",
+     "partial": "yes"
+    },
+    "verdict": {
+     "code": "AC06",
+     "label": "Partial LOTO",
+     "reason": "Partial LOTO candidate: isolate all energy not technically required and assess retained energy. Independent authorization required.",
+     "exception": true,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "yes"
+     },
+     {
+      "key": "partial",
+      "question": "Can unrelated hazardous energy be isolated while only technically necessary energy remains?",
+      "answer": "yes"
+     }
+    ],
+    "additionalClasses": [
+     "AC07"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-GEN-01-A008-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Conduct approved standby generator and transfer-system test’ on the generator and automatic transfer system, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 confirm electrical authorization, transfer consequences, critical load…; 4 conduct oem and site-approved controlled test with responsible…; 5 restore normal arrangement and confirm no alarms or unresolved…; 6 verify normal configuration and safe handover; 7 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GEN-01-A008-T01-R02",
+     "hazardCode": "SAF_01_18_010",
+     "hazardLabel": "Process control failure",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Process control failure during ‘Conduct approved standby generator and transfer-system test’ on the generator and automatic transfer system, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 confirm electrical authorization, transfer consequences, critical load…; 4 conduct oem and site-approved controlled test with responsible…; 5 restore normal arrangement and confirm no alarms or unresolved…; 6 verify normal configuration and safe handover; 7 complete category-specific maintenance feedback.",
+     "consequence": "Uncontrolled process or protective function loss",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 32,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-06",
+       "controlLabel": "Utilities redundancy where justified",
+       "hierarchyCode": "HC03",
+       "instruction": "Start the standby unit or connect temporary supply before the generator and automatic transfer system is isolated.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-01",
+       "controlLabel": "Process hazard analysis and management of change",
+       "hierarchyCode": "HC04",
+       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GEN-01-A008-T01-R03",
+     "hazardCode": "SAF_01_02_001",
+     "hazardLabel": "Exposed live conductor",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Exposed live conductor during ‘Conduct approved standby generator and transfer-system test’ on the generator and automatic transfer system, at step 2 authorize controlled test or specialist intervention; 3 confirm electrical authorization, transfer consequences, critical load…; 5 restore normal arrangement and confirm no alarms or unresolved…; 6 verify normal configuration and safe handover.",
+     "consequence": "Electrical shock, burns or fatal electrocution",
+     "injuryCodes": [
+      "INJ-ELE-01"
+     ],
+     "injuryLabels": [
+      "Electric shock with tetanic contraction"
+     ],
+     "impactCode": "SAF_02_01_012",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ELE-HC03-04",
+       "controlLabel": "Lockable disconnects for every credible supply and backfeed",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate all credible electrical supplies and backfeeds using approved lockable disconnects.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ELE-HC04-01",
+       "controlLabel": "Qualified electrical persons only",
+       "hierarchyCode": "HC04",
+       "instruction": "Restrict electrical intervention and verification to competent authorized electrical persons.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ELE-HC04-02",
+       "controlLabel": "Identify all sources and verify absence of voltage using approved method",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify absence of voltage by approved method before contact; do not perform unauthorized energized work.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GEN-01-A008-T01-R04",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Exposed rotating shaft during ‘Conduct approved standby generator and transfer-system test’ on the generator and automatic transfer system, at step 2 authorize controlled test or specialist intervention; 3 confirm electrical authorization, transfer consequences, critical load…; 4 conduct oem and site-approved controlled test with responsible…; 5 restore normal arrangement and confirm no alarms or unresolved…; 6 verify normal configuration and safe handover.",
+     "consequence": "Entanglement if guarding is breached",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 4,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GEN-01-A008-T01-R05",
+     "hazardCode": "SAF_01_10_001",
+     "hazardLabel": "Hot surface contact",
+     "hazardCategory": "Thermal",
+     "energySourceCode": "SAF_03_08_004",
+     "energySourceLabel": "Hot surface",
+     "exposure": "Hot surface contact during ‘Conduct approved standby generator and transfer-system test’ on the generator and automatic transfer system, at step 2 authorize controlled test or specialist intervention; 3 confirm electrical authorization, transfer consequences, critical load…; 4 conduct oem and site-approved controlled test with responsible…; 5 restore normal arrangement and confirm no alarms or unresolved….",
+     "consequence": "Contact burns or scalding",
+     "injuryCodes": [
+      "INJ-HOT-01"
+     ],
+     "injuryLabels": [
+      "Contact burn"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HOT-HC03-01",
+       "controlLabel": "Thermal insulation and guarded hot surfaces",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain thermal insulation and barriers during external observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HOT-HC04-01",
+       "controlLabel": "Verify safe temperature before maintenance",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify approved safe temperature before contact, draining or component removal.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GEN-01-A008-T01-R06",
+     "hazardCode": "SAF_01_11_001",
+     "hazardLabel": "Excessive continuous noise",
+     "hazardCategory": "Physical agents",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Excessive continuous noise during ‘Conduct approved standby generator and transfer-system test’ on the generator and automatic transfer system, at step 2 authorize controlled test or specialist intervention; 3 confirm electrical authorization, transfer consequences, critical load…; 4 conduct oem and site-approved controlled test with responsible…; 5 restore normal arrangement and confirm no alarms or unresolved….",
+     "consequence": "Noise-induced hearing loss",
+     "injuryCodes": [
+      "INJ-NOISE-01"
+     ],
+     "injuryLabels": [
+      "Noise-induced sensorineural hearing loss"
+     ],
+     "impactCode": "SAF_02_01_010",
+     "initial": {
+      "P": 3,
+      "S": 2,
+      "E": 3,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-NOISE-HC03-01",
+       "controlLabel": "Acoustic enclosure and isolation",
+       "hierarchyCode": "HC03",
+       "instruction": "Keep acoustic enclosures and silencers of the generator and automatic transfer system fitted and closed.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-NOISE-HC04-01",
+       "controlLabel": "Noise survey and personal dosimetry",
+       "hierarchyCode": "HC04",
+       "instruction": "Use approved noise survey/exposure information for the designated work location.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-NOISE-HC05-01",
+       "controlLabel": "Hearing protectors selected for measured exposure and communication needs",
+       "hierarchyCode": "HC05",
+       "instruction": "Use hearing protection selected for assessed noise exposure where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 1,
+      "E": 2,
+      "A": 1,
+      "score": 2,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GEN-01-A008-T01-R07",
+     "hazardCode": "SAF_01_02_007",
+     "hazardLabel": "Arc flash",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Arc flash during ‘Conduct approved standby generator and transfer-system test’ on the generator and automatic transfer system, at step 2 authorize controlled test or specialist intervention; 3 confirm electrical authorization, transfer consequences, critical load…; 4 conduct oem and site-approved controlled test with responsible…; 5 restore normal arrangement and confirm no alarms or unresolved….",
+     "consequence": "Severe electrical burns or blast injury during switching or verification",
+     "injuryCodes": [
+      "INJ-ARC-01"
+     ],
+     "injuryLabels": [
+      "Deep partial- or full-thickness burns"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ARC-HC03-03",
+       "controlLabel": "Remote switching and racking provisions",
+       "hierarchyCode": "HC03",
+       "instruction": "Use remote racking or remote switching where provided; stand to the side of the cubicle door during operation.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ARC-HC04-01",
+       "controlLabel": "Competent arc flash and shock assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Qualified electrical personnel assess arc flash and shock exposure for switching and verification; use approved boundaries and PPE where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ARC-HC04-04",
+       "controlLabel": "Establish assessed boundaries and authorized switching procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Follow authorized switching and assessed approach boundaries; no unauthorized energized work.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-GEN-01-A008",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "50e7017a-7fd3-5c12-9a83-a019b6cfe4bb",
+    "taskId": "b1d0511f-a272-5fe7-ac98-0da25a70eac5",
+    "patternId": "6d1133d9-48cd-560e-a54f-fb9bd4e76180"
+   }
+  }
+ ]
+}

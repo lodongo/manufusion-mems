@@ -1,0 +1,94 @@
+{
+ "code": "AEL-PMP-02",
+ "name": "Rotary lobe pump",
+ "family": "Pumps",
+ "status": "PLANNED",
+ "description": "Positive displacement pump with two synchronised lobed rotors, timing gears and mechanical seals for viscous or shear-sensitive product.",
+ "function": "Transfer viscous or particulate product at a flow proportional to speed without damaging it.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-PMP-02-C01",
+   "name": "Rotor case and lobes",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-02-C02",
+   "name": "Timing gears",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-02-C03",
+   "name": "Shafts and bearings",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-02-C04",
+   "name": "Mechanical seals",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-02-C05",
+   "name": "Front cover",
+   "function": ""
+  },
+  {
+   "code": "AEL-PMP-02-C06",
+   "name": "Relief valve",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "statistics": {
+  "components": 6,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "measurements": 0,
+  "criticalSteps": 0,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {},
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

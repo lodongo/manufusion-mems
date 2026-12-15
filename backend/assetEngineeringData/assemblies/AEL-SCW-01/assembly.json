@@ -1,0 +1,96 @@
+{
+ "code": "AEL-SCW-01",
+ "name": "Screw conveyor",
+ "family": "Conveyors",
+ "status": "PLANNED",
+ "description": "Helical flight rotating in a trough or tube with hanger bearings and drive.",
+ "function": "Convey and meter bulk solids.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-CEM",
+  "SEC-AGR",
+  "SEC-CHE",
+  "SEC-WST"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-SCW-01-C01",
+   "name": "Screw flight and shaft",
+   "function": ""
+  },
+  {
+   "code": "AEL-SCW-01-C02",
+   "name": "Trough or tube",
+   "function": ""
+  },
+  {
+   "code": "AEL-SCW-01-C03",
+   "name": "Hanger bearings",
+   "function": ""
+  },
+  {
+   "code": "AEL-SCW-01-C04",
+   "name": "End bearings and seals",
+   "function": ""
+  },
+  {
+   "code": "AEL-SCW-01-C05",
+   "name": "Drive unit",
+   "function": ""
+  },
+  {
+   "code": "AEL-SCW-01-C06",
+   "name": "Inlet and outlet",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "statistics": {
+  "components": 6,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "measurements": 0,
+  "criticalSteps": 0,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {},
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

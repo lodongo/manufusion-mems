@@ -1,0 +1,264 @@
+{
+ "code": "AEL-SNS-01",
+ "name": "Discrete machine sensors (proximity and photoelectric)",
+ "family": "Instrumentation",
+ "status": "AUTHORED",
+ "description": "Inductive proximity sensors, photoelectric sensors with reflectors, their mounting brackets, cables and connectors and the PLC inputs.",
+ "function": "Detect target presence or position reliably at the machine speed and pass the signal to the control system.",
+ "performanceStandard": "Sensor switches at the set distance with margin; lens and reflector clean; bracket secure; no false or missed detections recorded.",
+ "operatingContext": "Washdown, dust, vibration and impacts disturb sensors; most faults are alignment, dirt and cables rather than sensor electronics.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-PLS",
+  "SEC-AUT",
+  "SEC-LOG",
+  "SEC-PPR",
+  "SEC-TXT",
+  "SEC-CHE"
+ ],
+ "typicalAssets": [
+  "Packaging machines",
+  "Conveyors",
+  "Assembly machines"
+ ],
+ "disciplineCodes": [
+  "DIS-005",
+  "DIS-004"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_002",
+  "SAF_03_02_010",
+  "SAF_03_05_003"
+ ],
+ "energySourceLabels": [
+  "DC supply",
+  "Moving machine element",
+  "Pneumatic cylinder"
+ ],
+ "components": [
+  {
+   "code": "AEL-SNS-01-C01",
+   "name": "Inductive proximity sensor",
+   "function": "Detects metal targets"
+  },
+  {
+   "code": "AEL-SNS-01-C02",
+   "name": "Photoelectric sensor",
+   "function": "Detects objects by light"
+  },
+  {
+   "code": "AEL-SNS-01-C03",
+   "name": "Reflector",
+   "function": "Returns the light beam"
+  },
+  {
+   "code": "AEL-SNS-01-C04",
+   "name": "Mounting bracket",
+   "function": "Holds sensor alignment"
+  },
+  {
+   "code": "AEL-SNS-01-C05",
+   "name": "Cable and connector",
+   "function": "Carry power and signal"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-SNS-01-FM01",
+   "component": "Photoelectric sensor",
+   "function": "",
+   "failureMode": "Missed detection from dirty optics or misalignment",
+   "failureMasterCode": "FM-I-1AB37F159555",
+   "failureMasterLabel": "Detector fails to detect target",
+   "mechanism": "Lens or reflector contamination, bracket knocked out of alignment",
+   "causes": [
+    "Washdown residue",
+    "Dust",
+    "Impact"
+   ],
+   "localEffect": "Missed or late detection",
+   "endEffect": "Jams, rejects or wrong sequence",
+   "detectionMethods": [
+    "Signal margin indicator",
+    "Detection test"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SNS-01-A003",
+    "AEL-SNS-01-A005",
+    "AEL-SNS-01-A007",
+    "AEL-SNS-01-A008",
+    "AEL-SNS-01-A009",
+    "AEL-SNS-01-A010",
+    "AEL-SNS-01-A012",
+    "AEL-SNS-01-A015",
+    "AEL-SNS-01-A017",
+    "AEL-SNS-01-A018",
+    "AEL-SNS-01-A020",
+    "AEL-SNS-01-A021",
+    "AEL-SNS-01-A022",
+    "AEL-SNS-01-A023",
+    "AEL-SNS-01-A025",
+    "AEL-SNS-01-A026",
+    "AEL-SNS-01-A027",
+    "AEL-SNS-01-A029"
+   ]
+  },
+  {
+   "code": "AEL-SNS-01-FM02",
+   "component": "Inductive proximity sensor",
+   "function": "",
+   "failureMode": "Sensing gap out of range",
+   "failureMasterCode": "FM-I-6850D6093603",
+   "failureMasterLabel": "Detection alignment fails to maintain coverage",
+   "mechanism": "Sensor moved, target worn or gap set wrong",
+   "causes": [
+    "Vibration loosening",
+    "Changeover"
+   ],
+   "localEffect": "Intermittent signal",
+   "endEffect": "Machine faults and stops",
+   "detectionMethods": [
+    "Switching test at target"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 100,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SNS-01-A002",
+    "AEL-SNS-01-A004",
+    "AEL-SNS-01-A006",
+    "AEL-SNS-01-A011",
+    "AEL-SNS-01-A013",
+    "AEL-SNS-01-A014",
+    "AEL-SNS-01-A016",
+    "AEL-SNS-01-A018",
+    "AEL-SNS-01-A019",
+    "AEL-SNS-01-A020",
+    "AEL-SNS-01-A021",
+    "AEL-SNS-01-A023",
+    "AEL-SNS-01-A024",
+    "AEL-SNS-01-A027",
+    "AEL-SNS-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-SNS-01-FM03",
+   "component": "Cable and connector",
+   "function": "",
+   "failureMode": "Intermittent signal from damaged cable",
+   "failureMasterCode": "FM-I-1CDD6C5968FC",
+   "failureMasterLabel": "Signal path fails to maintain continuity",
+   "mechanism": "Flexing, water ingress or crushed cable",
+   "causes": [
+    "Flexing",
+    "Water ingress at connector"
+   ],
+   "localEffect": "Intermittent input",
+   "endEffect": "Random machine stops",
+   "detectionMethods": [
+    "Input monitoring",
+    "Cable inspection"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 5,
+   "rpn": 150,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SNS-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-SNS-01-FM04",
+   "component": "Photoelectric sensor",
+   "function": "",
+   "failureMode": "False detection",
+   "failureMasterCode": "FM-I-5997D04EE51A",
+   "failureMasterLabel": "Detector produces unintended detection",
+   "mechanism": "Background reflection, ambient light or wrong sensitivity",
+   "causes": [
+    "Wrong setting",
+    "Shiny background"
+   ],
+   "localEffect": "Spurious signal",
+   "endEffect": "Wrong sequence or unnecessary rejects",
+   "detectionMethods": [
+    "Setting verification"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-SNS-01-A008",
+    "AEL-SNS-01-A012",
+    "AEL-SNS-01-A017",
+    "AEL-SNS-01-A018",
+    "AEL-SNS-01-A020",
+    "AEL-SNS-01-A021",
+    "AEL-SNS-01-A023",
+    "AEL-SNS-01-A025",
+    "AEL-SNS-01-A027",
+    "AEL-SNS-01-A029"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 0,
+  "activities": 29,
+  "tasks": 29,
+  "steps": 205,
+  "risks": 127,
+  "mitigations": 390,
+  "measurements": 41,
+  "criticalSteps": 149,
+  "importedTasks": 28,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 2,
+   "MT01.03": 2,
+   "MT02.01": 2,
+   "MT02.02": 1,
+   "MT02.03": 3,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 4,
+   "MT03.02": 2,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 0,
+   "MT03.06": 4,
+   "MT03.07": 4,
+   "MT03.08": 0
+  },
+  "activitiesByType": {
+   "AT11": 11,
+   "AT07": 8,
+   "AT12": 5,
+   "AT05": 5
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 21,
+   "AC01": 8
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

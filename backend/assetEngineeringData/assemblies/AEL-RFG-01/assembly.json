@@ -1,0 +1,298 @@
+{
+ "code": "AEL-RFG-01",
+ "name": "Industrial vapour-compression refrigeration circuit",
+ "family": "Refrigeration",
+ "status": "AUTHORED",
+ "description": "Refrigeration compressor (reciprocating or screw) with oil system, condenser, receiver, liquid line filter drier and sight glass, expansion device, evaporator and safety controls.",
+ "function": "Remove the design heat load at the specified evaporating temperature while containing the refrigerant.",
+ "performanceStandard": "Suction and discharge pressures and superheat within design; sight glass clear and dry; leak-tightness verified; safety cut-outs tested.",
+ "operatingContext": "Refrigerant releases harm people and the environment and are regulated; moisture and contamination are removed by the drier; compressors depend on oil return.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-LOG",
+  "SEC-HLT",
+  "SEC-BLD",
+  "SEC-TEL"
+ ],
+ "typicalAssets": [
+  "Cold rooms",
+  "Process chillers",
+  "Glycol systems",
+  "Blast chillers"
+ ],
+ "disciplineCodes": [
+  "DIS-022",
+  "DIS-002",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_119",
+  "SAF_03_02_001",
+  "SAF_03_08_008",
+  "SAF_03_06_112",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Compressor rotor",
+  "Rotating shaft",
+  "Refrigeration system",
+  "Refrigerant circuit pressure",
+  "Hot surface",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-RFG-01-C01",
+   "name": "Compressor",
+   "function": "Raises refrigerant pressure"
+  },
+  {
+   "code": "AEL-RFG-01-C02",
+   "name": "Oil system",
+   "function": "Lubricates the compressor and returns oil"
+  },
+  {
+   "code": "AEL-RFG-01-C03",
+   "name": "Condenser",
+   "function": "Rejects heat"
+  },
+  {
+   "code": "AEL-RFG-01-C04",
+   "name": "Liquid line filter drier",
+   "function": "Removes moisture and particles"
+  },
+  {
+   "code": "AEL-RFG-01-C05",
+   "name": "Sight glass and moisture indicator",
+   "function": "Shows liquid and moisture state"
+  },
+  {
+   "code": "AEL-RFG-01-C06",
+   "name": "Expansion device",
+   "function": "Meters refrigerant to the evaporator"
+  },
+  {
+   "code": "AEL-RFG-01-C07",
+   "name": "Safety controls",
+   "function": "High and low pressure and oil cut-outs"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-RFG-01-FM01",
+   "component": "Compressor",
+   "function": "",
+   "failureMode": "Compressor loses capacity",
+   "failureMasterCode": "FM-I-78F11C8EF362",
+   "failureMasterLabel": "Compressor fails to develop required pressure ratio",
+   "mechanism": "Valve or rotor wear and internal leakage",
+   "causes": [
+    "Liquid slugging",
+    "Oil starvation",
+    "Contamination"
+   ],
+   "localEffect": "Rising suction pressure, long run times",
+   "endEffect": "Loss of cooling",
+   "detectionMethods": [
+    "Pressures and capacity trend",
+    "Current draw"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RFG-01-A003",
+    "AEL-RFG-01-A004",
+    "AEL-RFG-01-A005",
+    "AEL-RFG-01-A006",
+    "AEL-RFG-01-A008",
+    "AEL-RFG-01-A010",
+    "AEL-RFG-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-RFG-01-FM02",
+   "component": "Liquid line filter drier",
+   "function": "",
+   "failureMode": "Drier saturated or blocked",
+   "failureMasterCode": "FM-I-CB9F39035CB4",
+   "failureMasterLabel": "Filtration fails to remove contaminants",
+   "mechanism": "Moisture and acid saturate the desiccant; particles block the core",
+   "causes": [
+    "Moisture ingress during service",
+    "Burnout debris"
+   ],
+   "localEffect": "Moisture indicator wet, pressure drop across drier",
+   "endEffect": "Ice at expansion device, acid attack, compressor failure",
+   "detectionMethods": [
+    "Moisture indicator",
+    "Temperature drop across drier"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RFG-01-A002",
+    "AEL-RFG-01-A007",
+    "AEL-RFG-01-A009",
+    "AEL-RFG-01-A011",
+    "AEL-RFG-01-A012",
+    "AEL-RFG-01-A014",
+    "AEL-RFG-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-RFG-01-FM03",
+   "component": "Refrigerant circuit",
+   "function": "",
+   "failureMode": "Refrigerant leak",
+   "failureMasterCode": "FM-I-A430665F9385",
+   "failureMasterLabel": "Gas seal fails to contain gas",
+   "mechanism": "Joints, valves and seals leak under vibration and thermal cycling",
+   "causes": [
+    "Vibration",
+    "Corrosion",
+    "Poor brazing"
+   ],
+   "localEffect": "Undercharge, bubbles in sight glass",
+   "endEffect": "Loss of cooling; release of refrigerant",
+   "detectionMethods": [
+    "Leak detection survey",
+    "Sight glass",
+    "Charge records"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RFG-01-A002",
+    "AEL-RFG-01-A007",
+    "AEL-RFG-01-A009",
+    "AEL-RFG-01-A011",
+    "AEL-RFG-01-A012",
+    "AEL-RFG-01-A014",
+    "AEL-RFG-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-RFG-01-FM04",
+   "component": "Condenser",
+   "function": "",
+   "failureMode": "Condenser fouled",
+   "failureMasterCode": "FM-I-41ABB8C69106",
+   "failureMasterLabel": "Heat transfer surface fails to transfer heat",
+   "mechanism": "Dirt or scale on the condenser surface",
+   "causes": [
+    "Airborne dust",
+    "Water scale"
+   ],
+   "localEffect": "High discharge pressure",
+   "endEffect": "High-pressure trips and capacity loss",
+   "detectionMethods": [
+    "Discharge pressure trend",
+    "Visual check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-RFG-01-A003",
+    "AEL-RFG-01-A004",
+    "AEL-RFG-01-A005",
+    "AEL-RFG-01-A006",
+    "AEL-RFG-01-A008",
+    "AEL-RFG-01-A010",
+    "AEL-RFG-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-RFG-01-FM05",
+   "component": "Safety controls",
+   "function": "",
+   "failureMode": "Pressure cut-out fails to trip",
+   "failureMasterCode": "FM-I-84F80634A173",
+   "failureMasterLabel": "Protection device fails to interrupt on demand",
+   "mechanism": "Switch drift or wiring fault",
+   "causes": [
+    "Not tested",
+    "Contact welding"
+   ],
+   "localEffect": "No protection",
+   "endEffect": "Compressor or vessel overpressure",
+   "detectionMethods": [
+    "Cut-out function test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 126,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-RFG-01-A001"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 7,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 97,
+  "risks": 93,
+  "mitigations": 234,
+  "measurements": 35,
+  "criticalSteps": 77,
+  "importedTasks": 14,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 1,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 2,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT15": 1,
+   "AT12": 7,
+   "AT03": 7
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC05": 1,
+   "AC03": 7,
+   "AC01": 7
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

@@ -1,0 +1,406 @@
+{
+ "code": "AEL-HPU-01",
+ "name": "Hydraulic power unit and circuit",
+ "family": "Fluid power",
+ "status": "AUTHORED",
+ "description": "Reservoir with breather, motor-driven pump (gear, vane or piston), relief valve, pressure and return filters, accumulator, directional and proportional valves, hoses and cylinders, oil cooler and level and temperature switches.",
+ "function": "Supply clean hydraulic oil at the set pressure and flow to move and hold loads, without leakage or uncontrolled motion.",
+ "performanceStandard": "Pressure within ±5 % of setting; oil cleanliness ISO 4406 to the component requirement (e.g. 17/15/12); oil temperature 40–55 °C; no external leaks.",
+ "operatingContext": "Machines and mobile plant; high pressure up to 350 bar; heat and contamination sensitive.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Press hydraulics",
+  "Injection moulding hydraulics",
+  "Crusher setting hydraulics",
+  "Mobile plant hydraulics"
+ ],
+ "disciplineCodes": [
+  "DIS-024",
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_04_002",
+  "SAF_03_04_003",
+  "SAF_03_04_117",
+  "SAF_03_04_101",
+  "SAF_03_04_006",
+  "SAF_03_03_001",
+  "SAF_03_02_001",
+  "SAF_03_08_004"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Hydraulic power pack",
+  "Pressurized hose",
+  "Trapped hydraulic pressure between valves",
+  "Gas-charged hydraulic accumulator",
+  "Hydraulic lifting circuit",
+  "Suspended load",
+  "Rotating shaft",
+  "Hot surface"
+ ],
+ "components": [
+  {
+   "code": "AEL-HPU-01-C01",
+   "name": "Reservoir and breather",
+   "function": "Store and condition oil"
+  },
+  {
+   "code": "AEL-HPU-01-C02",
+   "name": "Pump",
+   "function": "Generate flow"
+  },
+  {
+   "code": "AEL-HPU-01-C03",
+   "name": "Relief valve",
+   "function": "Limit pressure"
+  },
+  {
+   "code": "AEL-HPU-01-C04",
+   "name": "Filters",
+   "function": "Remove contamination"
+  },
+  {
+   "code": "AEL-HPU-01-C05",
+   "name": "Accumulator",
+   "function": "Store energy"
+  },
+  {
+   "code": "AEL-HPU-01-C06",
+   "name": "Directional and proportional valves",
+   "function": "Control motion"
+  },
+  {
+   "code": "AEL-HPU-01-C07",
+   "name": "Hoses and pipes",
+   "function": "Carry oil"
+  },
+  {
+   "code": "AEL-HPU-01-C08",
+   "name": "Cylinders",
+   "function": "Produce force"
+  },
+  {
+   "code": "AEL-HPU-01-C09",
+   "name": "Cooler",
+   "function": "Remove heat"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-HPU-01-FM01",
+   "component": "Filters",
+   "function": "",
+   "failureMode": "Oil contaminated",
+   "failureMasterCode": "FM-I-D9951FCAD589",
+   "failureMasterLabel": "Filter fails to retain particles",
+   "mechanism": "Filter bypass, ingress through breather or seals",
+   "causes": [
+    "Filter not changed",
+    "Poor breather"
+   ],
+   "localEffect": "High particle count, valve sticking",
+   "endEffect": "Component wear and erratic motion",
+   "detectionMethods": [
+    "Oil analysis",
+    "Filter indicator"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-HPU-01-A003",
+    "AEL-HPU-01-A004",
+    "AEL-HPU-01-A006",
+    "AEL-HPU-01-A011",
+    "AEL-HPU-01-A014",
+    "AEL-HPU-01-A015",
+    "AEL-HPU-01-A019",
+    "AEL-HPU-01-A020",
+    "AEL-HPU-01-A021",
+    "AEL-HPU-01-A023",
+    "AEL-HPU-01-A025",
+    "AEL-HPU-01-A026",
+    "AEL-HPU-01-A029",
+    "AEL-HPU-01-A030",
+    "AEL-HPU-01-A032",
+    "AEL-HPU-01-A034",
+    "AEL-HPU-01-A035",
+    "AEL-HPU-01-A036",
+    "AEL-HPU-01-A037",
+    "AEL-HPU-01-A039",
+    "AEL-HPU-01-A040",
+    "AEL-HPU-01-A041",
+    "AEL-HPU-01-A043",
+    "AEL-HPU-01-A044"
+   ]
+  },
+  {
+   "code": "AEL-HPU-01-FM02",
+   "component": "Hoses and pipes",
+   "function": "",
+   "failureMode": "Hose bursts",
+   "failureMasterCode": "FM-I-DFD7F5FFF583",
+   "failureMasterLabel": "Pipe or fitting fails to retain pressure",
+   "mechanism": "Age, abrasion and wrong fitting crimps",
+   "causes": [
+    "Age beyond life",
+    "Abrasion"
+   ],
+   "localEffect": "Leak, sudden spray",
+   "endEffect": "Injection injury, fire, uncontrolled motion",
+   "detectionMethods": [
+    "Hose inspection",
+    "Age tracking"
+   ],
+   "severity": 9,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-HPU-01-A001",
+    "AEL-HPU-01-A005",
+    "AEL-HPU-01-A009",
+    "AEL-HPU-01-A012",
+    "AEL-HPU-01-A013",
+    "AEL-HPU-01-A016",
+    "AEL-HPU-01-A022",
+    "AEL-HPU-01-A024",
+    "AEL-HPU-01-A027",
+    "AEL-HPU-01-A028",
+    "AEL-HPU-01-A031",
+    "AEL-HPU-01-A033",
+    "AEL-HPU-01-A038",
+    "AEL-HPU-01-A042"
+   ]
+  },
+  {
+   "code": "AEL-HPU-01-FM03",
+   "component": "Pump",
+   "function": "",
+   "failureMode": "Pump wears and loses flow",
+   "failureMasterCode": "FM-I-4413F96EBBE9",
+   "failureMasterLabel": "Hydraulic pump fails to deliver required flow",
+   "mechanism": "Contamination and cavitation wear the pump",
+   "causes": [
+    "Dirty oil",
+    "Suction restriction"
+   ],
+   "localEffect": "Slow motion, noise, heat",
+   "endEffect": "Slow cycles and stoppage",
+   "detectionMethods": [
+    "Case drain flow",
+    "Noise"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-HPU-01-A002",
+    "AEL-HPU-01-A007",
+    "AEL-HPU-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-HPU-01-FM04",
+   "component": "Accumulator",
+   "function": "",
+   "failureMode": "Accumulator loses precharge",
+   "failureMasterCode": "FM-I-40AD63A5773F",
+   "failureMasterLabel": "Delivery system fails to maintain required quantity",
+   "mechanism": "Bladder permeation or failure",
+   "causes": [
+    "Age"
+   ],
+   "localEffect": "Pressure fluctuations",
+   "endEffect": "Reduced emergency function; unexpected energy if not discharged",
+   "detectionMethods": [
+    "Precharge check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-HPU-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-HPU-01-FM05",
+   "component": "Cylinders",
+   "function": "",
+   "failureMode": "Cylinder drifts under load",
+   "failureMasterCode": "FM-I-7CCCEA65B1A0",
+   "failureMasterLabel": "Cylinder fails to retain position",
+   "mechanism": "Seal bypass or valve leakage",
+   "causes": [
+    "Seal wear",
+    "Contamination"
+   ],
+   "localEffect": "Load drifts",
+   "endEffect": "Dropped load",
+   "detectionMethods": [
+    "Drift test"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-HPU-01-A010",
+    "AEL-HPU-01-A017",
+    "AEL-HPU-01-A022",
+    "AEL-HPU-01-A024",
+    "AEL-HPU-01-A027",
+    "AEL-HPU-01-A028",
+    "AEL-HPU-01-A031",
+    "AEL-HPU-01-A033",
+    "AEL-HPU-01-A038",
+    "AEL-HPU-01-A042"
+   ]
+  },
+  {
+   "code": "AEL-HPU-01-FM06",
+   "component": "Relief valve",
+   "function": "",
+   "failureMode": "Relief valve misset or stuck",
+   "failureMasterCode": "FM-I-467885391D6E",
+   "failureMasterLabel": "Regulator fails to limit pressure",
+   "mechanism": "Tampering or contamination",
+   "causes": [
+    "Unauthorized adjustment"
+   ],
+   "localEffect": "Overpressure",
+   "endEffect": "Component rupture",
+   "detectionMethods": [
+    "Pressure check"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-HPU-01-A002",
+    "AEL-HPU-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-HPU-01-FM07",
+   "component": "Cooler",
+   "function": "",
+   "failureMode": "Oil overheats",
+   "failureMasterCode": "FM-I-18178C37853F",
+   "failureMasterLabel": "Cooler fails to remove heat",
+   "mechanism": "Fouled cooler or high losses",
+   "causes": [
+    "Fouled cooler",
+    "Internal leakage"
+   ],
+   "localEffect": "High temperature",
+   "endEffect": "Oil degradation and seal failure",
+   "detectionMethods": [
+    "Temperature trend"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-HPU-01-A005",
+    "AEL-HPU-01-A015"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 9,
+  "failureModes": 7,
+  "highCriticality": 3,
+  "activities": 44,
+  "tasks": 45,
+  "steps": 259,
+  "risks": 154,
+  "mitigations": 442,
+  "measurements": 33,
+  "criticalSteps": 185,
+  "importedTasks": 25,
+  "activitiesBySubcategory": {
+   "MT01.01": 2,
+   "MT01.02": 3,
+   "MT01.03": 3,
+   "MT02.01": 4,
+   "MT02.02": 2,
+   "MT02.03": 4,
+   "MT02.04": 3,
+   "MT02.05": 1,
+   "MT02.06": 3,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 4,
+   "MT03.02": 2,
+   "MT03.03": 2,
+   "MT03.04": 1,
+   "MT03.05": 2,
+   "MT03.06": 1,
+   "MT03.07": 2,
+   "MT03.08": 3
+  },
+  "activitiesByType": {
+   "AT11": 17,
+   "AT04": 1,
+   "AT08": 1,
+   "AT07": 10,
+   "AT03": 1,
+   "AT12": 6,
+   "AT02": 1,
+   "AT15": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT13": 2,
+   "AT09": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 36,
+   "AC01": 9
+  }
+ },
+ "references": [
+  "ISO 4413 Hydraulic fluid power – safety",
+  "ISO 4406 Contamination code"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

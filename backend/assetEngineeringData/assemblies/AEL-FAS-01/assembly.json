@@ -1,0 +1,253 @@
+{
+ "code": "AEL-FAS-01",
+ "name": "Fire detection and alarm system",
+ "family": "Fire protection",
+ "status": "AUTHORED",
+ "description": "Fire alarm control panel with power supplies and batteries, detection loops, smoke and heat detectors, call points, sounders and beacons, and interfaces to plant shutdown.",
+ "function": "Detect fire at an early stage, raise the alarm throughout the affected area and signal plant and fire service interfaces.",
+ "performanceStandard": "Every detector and call point responds to test within the period required by the local code; panel free of faults; batteries meet standby; sounders audible.",
+ "operatingContext": "Standby system with hidden failures found only by testing; work in the area may require disabling zones under control.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Building fire alarm",
+  "Plant room detection",
+  "Warehouse aspirating detection"
+ ],
+ "disciplineCodes": [
+  "DIS-039",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_002",
+  "SAF_03_01_006"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "DC supply",
+  "Battery bank"
+ ],
+ "components": [
+  {
+   "code": "AEL-FAS-01-C01",
+   "name": "Control panel",
+   "function": "Processes signals"
+  },
+  {
+   "code": "AEL-FAS-01-C02",
+   "name": "Power supplies and batteries",
+   "function": "Main and standby power"
+  },
+  {
+   "code": "AEL-FAS-01-C03",
+   "name": "Detectors",
+   "function": "Detect smoke or heat"
+  },
+  {
+   "code": "AEL-FAS-01-C04",
+   "name": "Manual call points",
+   "function": "Manual alarm"
+  },
+  {
+   "code": "AEL-FAS-01-C05",
+   "name": "Sounders and beacons",
+   "function": "Warn occupants"
+  },
+  {
+   "code": "AEL-FAS-01-C06",
+   "name": "Interfaces",
+   "function": "Plant shutdown and alarm transmission"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-FAS-01-FM01",
+   "component": "Detectors",
+   "function": "",
+   "failureMode": "Detector fails to respond",
+   "failureMasterCode": "FM-I-D815AC1FC428",
+   "failureMasterLabel": "Detector fails to detect hazard",
+   "mechanism": "Contamination, ageing or damage",
+   "causes": [
+    "Dust",
+    "Covered during works",
+    "Age"
+   ],
+   "localEffect": "No response to test",
+   "endEffect": "Delayed alarm in a fire",
+   "detectionMethods": [
+    "Functional test"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 180,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FAS-01-A004",
+    "AEL-FAS-01-A005",
+    "AEL-FAS-01-A007",
+    "AEL-FAS-01-A009",
+    "AEL-FAS-01-A010",
+    "AEL-FAS-01-A011",
+    "AEL-FAS-01-A013",
+    "AEL-FAS-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-FAS-01-FM02",
+   "component": "Sounders and beacons",
+   "function": "",
+   "failureMode": "Alarm not given",
+   "failureMasterCode": "FM-I-2DD76EE98435",
+   "failureMasterLabel": "Alarm circuit fails to transmit warning",
+   "mechanism": "Circuit fault or device failure",
+   "causes": [
+    "Wiring damage",
+    "Device failure"
+   ],
+   "localEffect": "Silent zone",
+   "endEffect": "Occupants not warned",
+   "detectionMethods": [
+    "Sounder test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FAS-01-A004",
+    "AEL-FAS-01-A007",
+    "AEL-FAS-01-A009",
+    "AEL-FAS-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-FAS-01-FM03",
+   "component": "Power supplies and batteries",
+   "function": "",
+   "failureMode": "Standby power insufficient",
+   "failureMasterCode": "FM-I-6E3FC2DD9130",
+   "failureMasterLabel": "Emergency source fails to supply load",
+   "mechanism": "Battery ageing",
+   "causes": [
+    "Age",
+    "High temperature"
+   ],
+   "localEffect": "Battery fault",
+   "endEffect": "Panel failure during mains loss",
+   "detectionMethods": [
+    "Battery test"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FAS-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-FAS-01-FM04",
+   "component": "Control panel",
+   "function": "",
+   "failureMode": "Panel fault or disablement left in place",
+   "failureMasterCode": "FM-I-3E819674FF52",
+   "failureMasterLabel": "Fire panel fails to process alarm",
+   "mechanism": "Zone disabled for works and not restored",
+   "causes": [
+    "Procedure lapse"
+   ],
+   "localEffect": "Disabled zone",
+   "endEffect": "No detection in that area",
+   "detectionMethods": [
+    "Daily panel check",
+    "Disablement log"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FAS-01-A002",
+    "AEL-FAS-01-A003",
+    "AEL-FAS-01-A006",
+    "AEL-FAS-01-A008",
+    "AEL-FAS-01-A012"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 4,
+  "highCriticality": 4,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 92,
+  "risks": 36,
+  "mitigations": 126,
+  "measurements": 22,
+  "criticalSteps": 73,
+  "importedTasks": 13,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 4,
+   "MT02.06": 0,
+   "MT02.07": 2,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 1,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 3,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {
+   "AT15": 1,
+   "AT07": 5,
+   "AT06": 4,
+   "AT11": 4
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC06": 1,
+   "AC01": 9,
+   "AC03": 4
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

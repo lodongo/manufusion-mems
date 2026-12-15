@@ -1,0 +1,880 @@
+{
+ "code": "AEL-MOT-01",
+ "name": "Low-voltage induction motor (TEFC, squirrel cage)",
+ "family": "Electric motors and drives",
+ "status": "AUTHORED",
+ "description": "Three-phase squirrel-cage induction motor up to 1 kV, 0.75–500 kW, foot or flange mounted, with a shaft-mounted cooling fan under a cowl, grease-lubricated rolling bearings and a terminal box. Fed direct on line, star-delta, soft starter or variable frequency drive.",
+ "function": "Convert three-phase electrical supply into shaft torque at rated speed, continuously, within the rated winding temperature rise and without excessive vibration, noise or leakage current.",
+ "performanceStandard": "Delivers rated torque at nameplate speed ±slip; winding temperature within insulation class limit (class F, B rise); vibration within ISO 20816-1/-3 zone A/B; insulation resistance ≥ 100 MΩ at 40 °C and polarization index ≥ 2.",
+ "operatingContext": "Indoor or outdoor plant, ambient −20 to 40 °C, IP55 enclosure, possibly dusty, humid or wash-down environments; may be one of a duty/standby pair or in a hazardous area (Ex version).",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-MIN",
+  "SEC-WTR",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-CHE",
+  "SEC-PHA",
+  "SEC-BLD",
+  "SEC-AGR",
+  "SEC-PPR",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-TXT",
+  "SEC-LOG"
+ ],
+ "typicalAssets": [
+  "Pump drive",
+  "Fan and blower drive",
+  "Conveyor drive",
+  "Compressor drive",
+  "Mixer and agitator drive",
+  "Machine tool spindle drive"
+ ],
+ "disciplineCodes": [
+  "DIS-003",
+  "DIS-002",
+  "DIS-031",
+  "DIS-030"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_08_004",
+  "SAF_03_01_127",
+  "SAF_03_01_010",
+  "SAF_03_01_113",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Hot surface",
+  "Power factor correction capacitor bank",
+  "Variable speed drive",
+  "DC link bus",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-MOT-01-C01",
+   "name": "Stator core and winding",
+   "function": "Produces the rotating magnetic field; insulation system class F"
+  },
+  {
+   "code": "AEL-MOT-01-C02",
+   "name": "Squirrel-cage rotor",
+   "function": "Carries induced current and develops torque"
+  },
+  {
+   "code": "AEL-MOT-01-C03",
+   "name": "Drive-end bearing",
+   "function": "Carries radial and axial load from the driven machine"
+  },
+  {
+   "code": "AEL-MOT-01-C04",
+   "name": "Non-drive-end bearing",
+   "function": "Locates the rotor; insulated on drive-fed frames above 100 kW"
+  },
+  {
+   "code": "AEL-MOT-01-C05",
+   "name": "Shaft and key",
+   "function": "Transmits torque to the coupling, pulley or gear"
+  },
+  {
+   "code": "AEL-MOT-01-C06",
+   "name": "Cooling fan and cowl",
+   "function": "Moves air over the finned frame"
+  },
+  {
+   "code": "AEL-MOT-01-C07",
+   "name": "Terminal box, cable glands and terminal block",
+   "function": "Connects the supply cable and keeps out water and dust"
+  },
+  {
+   "code": "AEL-MOT-01-C08",
+   "name": "Frame, feet and foundation bolts",
+   "function": "Holds alignment and transfers reaction torque"
+  },
+  {
+   "code": "AEL-MOT-01-C09",
+   "name": "Protective earth connection",
+   "function": "Keeps exposed metal at earth potential during a fault"
+  },
+  {
+   "code": "AEL-MOT-01-C10",
+   "name": "Winding thermistors or RTDs",
+   "function": "Signal over-temperature to the protection relay"
+  },
+  {
+   "code": "AEL-MOT-01-C11",
+   "name": "Anti-condensation heater",
+   "function": "Keeps the winding above dew point when stopped"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-MOT-01-FM01",
+   "component": "Stator core and winding",
+   "function": "",
+   "failureMode": "Winding insulation breaks down to earth",
+   "failureMasterCode": "FM-I-AD7385C76849",
+   "failureMasterLabel": "Motor winding fails to maintain insulation",
+   "mechanism": "Thermal ageing and contamination of the slot and end-winding insulation",
+   "causes": [
+    "Sustained overload or high ambient",
+    "Blocked cooling air path",
+    "Moisture ingress while standing idle without heater",
+    "Conductive dust or oil on end windings",
+    "Voltage spikes from drive switching"
+   ],
+   "localEffect": "Earth fault trip, burnt smell, insulation resistance near zero",
+   "endEffect": "Drive stops; process stops until the motor is replaced or rewound",
+   "detectionMethods": [
+    "Insulation resistance and polarization index trend",
+    "Winding temperature trend",
+    "Earth leakage alarm"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 160,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MOT-01-A001",
+    "AEL-MOT-01-A002",
+    "AEL-MOT-01-A006",
+    "AEL-MOT-01-A015",
+    "AEL-MOT-01-A018",
+    "AEL-MOT-01-A021",
+    "AEL-MOT-01-A024",
+    "AEL-MOT-01-A036",
+    "AEL-MOT-01-A038",
+    "AEL-MOT-01-A039",
+    "AEL-MOT-01-A041",
+    "AEL-MOT-01-A043",
+    "AEL-MOT-01-A044",
+    "AEL-MOT-01-A045",
+    "AEL-MOT-01-A047",
+    "AEL-MOT-01-A049",
+    "AEL-MOT-01-A050",
+    "AEL-MOT-01-A051",
+    "AEL-MOT-01-A052",
+    "AEL-MOT-01-A053",
+    "AEL-MOT-01-A054",
+    "AEL-MOT-01-A055",
+    "AEL-MOT-01-A056",
+    "AEL-MOT-01-A058",
+    "AEL-MOT-01-A060",
+    "AEL-MOT-01-A061",
+    "AEL-MOT-01-A062",
+    "AEL-MOT-01-A064",
+    "AEL-MOT-01-A066",
+    "AEL-MOT-01-A067",
+    "AEL-MOT-01-A068",
+    "AEL-MOT-01-A071",
+    "AEL-MOT-01-A072",
+    "AEL-MOT-01-A076",
+    "AEL-MOT-01-A077",
+    "AEL-MOT-01-A078",
+    "AEL-MOT-01-A079",
+    "AEL-MOT-01-A081",
+    "AEL-MOT-01-A084",
+    "AEL-MOT-01-A087",
+    "AEL-MOT-01-A088",
+    "AEL-MOT-01-A090",
+    "AEL-MOT-01-A093",
+    "AEL-MOT-01-A094"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM02",
+   "component": "Stator core and winding",
+   "function": "",
+   "failureMode": "Turn-to-turn or phase-to-phase short in the winding",
+   "failureMasterCode": "FM-I-88990E048413",
+   "failureMasterLabel": "Insulation fails to isolate conductors",
+   "mechanism": "Partial discharge and insulation erosion between turns, accelerated by fast-rising drive voltage pulses",
+   "causes": [
+    "VFD without output filter on long cables",
+    "Winding not rated for inverter duty",
+    "Previous overheating"
+   ],
+   "localEffect": "Unbalanced current, local hot spot, overcurrent trip",
+   "endEffect": "Sudden loss of the drive, often with winding burn-out",
+   "detectionMethods": [
+    "Surge comparison test",
+    "Current unbalance from MCSA",
+    "Partial discharge test on large motors"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 7,
+   "rpn": 168,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MOT-01-A001",
+    "AEL-MOT-01-A002",
+    "AEL-MOT-01-A018",
+    "AEL-MOT-01-A036",
+    "AEL-MOT-01-A038",
+    "AEL-MOT-01-A039",
+    "AEL-MOT-01-A042",
+    "AEL-MOT-01-A043",
+    "AEL-MOT-01-A044",
+    "AEL-MOT-01-A048",
+    "AEL-MOT-01-A049",
+    "AEL-MOT-01-A050",
+    "AEL-MOT-01-A053",
+    "AEL-MOT-01-A059",
+    "AEL-MOT-01-A060",
+    "AEL-MOT-01-A061",
+    "AEL-MOT-01-A065",
+    "AEL-MOT-01-A066",
+    "AEL-MOT-01-A067",
+    "AEL-MOT-01-A071",
+    "AEL-MOT-01-A072",
+    "AEL-MOT-01-A077",
+    "AEL-MOT-01-A078",
+    "AEL-MOT-01-A081",
+    "AEL-MOT-01-A083",
+    "AEL-MOT-01-A084",
+    "AEL-MOT-01-A086",
+    "AEL-MOT-01-A087",
+    "AEL-MOT-01-A089",
+    "AEL-MOT-01-A093",
+    "AEL-MOT-01-A094"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM03",
+   "component": "Terminal box, cable glands and terminal block",
+   "function": "",
+   "failureMode": "Loose or corroded terminal connection causing single phasing",
+   "failureMasterCode": "FM-I-A3F079317BB1",
+   "failureMasterLabel": "Terminal fails to retain secure connection",
+   "mechanism": "Thermal cycling and vibration relax terminal nuts; oxidation increases contact resistance",
+   "causes": [
+    "Incorrect torque at installation",
+    "Aluminium cable without proper lugs",
+    "Vibration from the driven machine"
+   ],
+   "localEffect": "Hot terminal, current imbalance, overload trip, motor hums on start",
+   "endEffect": "Motor fails to start or trips under load; winding damage if it runs single-phase",
+   "detectionMethods": [
+    "Thermographic survey of terminal box",
+    "Current balance check",
+    "Terminal torque check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MOT-01-A001",
+    "AEL-MOT-01-A004",
+    "AEL-MOT-01-A005",
+    "AEL-MOT-01-A006",
+    "AEL-MOT-01-A009",
+    "AEL-MOT-01-A014",
+    "AEL-MOT-01-A016",
+    "AEL-MOT-01-A027",
+    "AEL-MOT-01-A035",
+    "AEL-MOT-01-A042",
+    "AEL-MOT-01-A048",
+    "AEL-MOT-01-A059",
+    "AEL-MOT-01-A065",
+    "AEL-MOT-01-A070",
+    "AEL-MOT-01-A073",
+    "AEL-MOT-01-A083",
+    "AEL-MOT-01-A086",
+    "AEL-MOT-01-A089",
+    "AEL-MOT-01-A092"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM04",
+   "component": "Drive-end bearing",
+   "function": "",
+   "failureMode": "Bearing lubrication fails and rolling surfaces wear or spall",
+   "failureMasterCode": "FM-I-B2729E89AD1F",
+   "failureMasterLabel": "Bearing fails to maintain lubrication film",
+   "mechanism": "Grease degradation, under- or over-greasing and contamination break down the lubricant film",
+   "causes": [
+    "Missed regreasing interval",
+    "Wrong grease or mixing incompatible greases",
+    "Over-greasing causing churning heat",
+    "Water or dust ingress past the seal"
+   ],
+   "localEffect": "Rising bearing temperature and high-frequency vibration, noise",
+   "endEffect": "Bearing seizure, rotor rub on stator, unplanned stop",
+   "detectionMethods": [
+    "Vibration envelope and acceleration trend",
+    "Ultrasonic grease monitoring",
+    "Bearing temperature"
+   ],
+   "severity": 7,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 126,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MOT-01-A002",
+    "AEL-MOT-01-A003",
+    "AEL-MOT-01-A007",
+    "AEL-MOT-01-A011",
+    "AEL-MOT-01-A013",
+    "AEL-MOT-01-A014",
+    "AEL-MOT-01-A017",
+    "AEL-MOT-01-A021",
+    "AEL-MOT-01-A024",
+    "AEL-MOT-01-A030",
+    "AEL-MOT-01-A031",
+    "AEL-MOT-01-A037",
+    "AEL-MOT-01-A040",
+    "AEL-MOT-01-A045",
+    "AEL-MOT-01-A046",
+    "AEL-MOT-01-A051",
+    "AEL-MOT-01-A054",
+    "AEL-MOT-01-A056",
+    "AEL-MOT-01-A057",
+    "AEL-MOT-01-A062",
+    "AEL-MOT-01-A063",
+    "AEL-MOT-01-A068",
+    "AEL-MOT-01-A069",
+    "AEL-MOT-01-A075",
+    "AEL-MOT-01-A079",
+    "AEL-MOT-01-A080",
+    "AEL-MOT-01-A082",
+    "AEL-MOT-01-A085",
+    "AEL-MOT-01-A090",
+    "AEL-MOT-01-A091"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM05",
+   "component": "Non-drive-end bearing",
+   "function": "",
+   "failureMode": "Electrical fluting of bearing races from shaft currents",
+   "failureMasterCode": "FM-I-BF6E1C89D390",
+   "failureMasterLabel": "Bearing electrical isolation fails to limit current through rolling contacts",
+   "mechanism": "Common-mode voltage from the drive discharges through the bearing, etching races into a washboard pattern",
+   "causes": [
+    "No shaft grounding on drive-fed motor",
+    "Insulated bearing bridged by a sensor or paint",
+    "Poor high-frequency earthing between motor and drive"
+   ],
+   "localEffect": "Increasing noise at ball-pass frequencies, frosted grease",
+   "endEffect": "Repeated bearing failures at short intervals",
+   "detectionMethods": [
+    "Shaft voltage measurement",
+    "Vibration spectrum with bearing defect frequencies",
+    "Bearing inspection after removal"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MOT-01-A003",
+    "AEL-MOT-01-A013",
+    "AEL-MOT-01-A017",
+    "AEL-MOT-01-A021",
+    "AEL-MOT-01-A028",
+    "AEL-MOT-01-A037",
+    "AEL-MOT-01-A040",
+    "AEL-MOT-01-A041",
+    "AEL-MOT-01-A042",
+    "AEL-MOT-01-A046",
+    "AEL-MOT-01-A047",
+    "AEL-MOT-01-A048",
+    "AEL-MOT-01-A052",
+    "AEL-MOT-01-A055",
+    "AEL-MOT-01-A057",
+    "AEL-MOT-01-A058",
+    "AEL-MOT-01-A059",
+    "AEL-MOT-01-A063",
+    "AEL-MOT-01-A064",
+    "AEL-MOT-01-A065",
+    "AEL-MOT-01-A069",
+    "AEL-MOT-01-A074",
+    "AEL-MOT-01-A075",
+    "AEL-MOT-01-A076",
+    "AEL-MOT-01-A080",
+    "AEL-MOT-01-A082",
+    "AEL-MOT-01-A083",
+    "AEL-MOT-01-A085",
+    "AEL-MOT-01-A086",
+    "AEL-MOT-01-A088",
+    "AEL-MOT-01-A089",
+    "AEL-MOT-01-A091"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM06",
+   "component": "Cooling fan and cowl",
+   "function": "",
+   "failureMode": "Cooling air flow is lost and the winding overheats",
+   "failureMasterCode": "FM-I-8F53AD94105A",
+   "failureMasterLabel": "Motor fails to dissipate heat",
+   "mechanism": "Fins and cowl inlet clog with dust or product; broken fan blade; low-speed operation on a drive without forced cooling",
+   "causes": [
+    "Dusty environment without cleaning",
+    "Fan blade cracked by impact",
+    "Motor run at low speed for long periods",
+    "Cowl crushed onto the fan"
+   ],
+   "localEffect": "High frame temperature, thermistor trip",
+   "endEffect": "Shortened insulation life; trip and production stop",
+   "detectionMethods": [
+    "Thermography of frame",
+    "Winding RTD trend",
+    "Visual check of cowl inlet"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MOT-01-A004",
+    "AEL-MOT-01-A008",
+    "AEL-MOT-01-A011",
+    "AEL-MOT-01-A012",
+    "AEL-MOT-01-A014",
+    "AEL-MOT-01-A026",
+    "AEL-MOT-01-A029",
+    "AEL-MOT-01-A030",
+    "AEL-MOT-01-A035",
+    "AEL-MOT-01-A041",
+    "AEL-MOT-01-A045",
+    "AEL-MOT-01-A047",
+    "AEL-MOT-01-A051",
+    "AEL-MOT-01-A052",
+    "AEL-MOT-01-A054",
+    "AEL-MOT-01-A055",
+    "AEL-MOT-01-A056",
+    "AEL-MOT-01-A058",
+    "AEL-MOT-01-A062",
+    "AEL-MOT-01-A064",
+    "AEL-MOT-01-A068",
+    "AEL-MOT-01-A076",
+    "AEL-MOT-01-A079",
+    "AEL-MOT-01-A088",
+    "AEL-MOT-01-A090"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM07",
+   "component": "Squirrel-cage rotor",
+   "function": "",
+   "failureMode": "Broken rotor bars or cracked end ring",
+   "failureMasterCode": "FM-I-2CD15C93BAAA",
+   "failureMasterLabel": "Motor fails to deliver required torque",
+   "mechanism": "Thermal and mechanical stress during frequent or long starts cracks bars at the end-ring joint",
+   "causes": [
+    "Frequent direct-on-line starts",
+    "High-inertia load",
+    "Manufacturing porosity in cast rotor"
+   ],
+   "localEffect": "Speed and current oscillation at twice slip frequency, sparking in the air gap",
+   "endEffect": "Reduced torque, overheating, eventually failure to start the load",
+   "detectionMethods": [
+    "Motor current signature analysis",
+    "Vibration sidebands at pole-pass frequency"
+   ],
+   "severity": 6,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-MOT-01-A016",
+    "AEL-MOT-01-A034"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM08",
+   "component": "Frame, feet and foundation bolts",
+   "function": "",
+   "failureMode": "Misalignment or soft foot distorts the frame and loads the bearings",
+   "failureMasterCode": "FM-I-572A6AE1398D",
+   "failureMasterLabel": "Mounting fails to retain position",
+   "mechanism": "Uneven foot contact or movement after maintenance leaves the shafts out of alignment",
+   "causes": [
+    "No alignment check after maintenance",
+    "Thermal growth not allowed for",
+    "Corroded or cracked shims"
+   ],
+   "localEffect": "High 1× and 2× vibration, coupling wear, warm bearings",
+   "endEffect": "Premature bearing and coupling failure",
+   "detectionMethods": [
+    "Vibration phase analysis",
+    "Laser alignment check",
+    "Soft-foot measurement"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-MOT-01-A010",
+    "AEL-MOT-01-A013",
+    "AEL-MOT-01-A037",
+    "AEL-MOT-01-A040",
+    "AEL-MOT-01-A046",
+    "AEL-MOT-01-A057",
+    "AEL-MOT-01-A063",
+    "AEL-MOT-01-A069",
+    "AEL-MOT-01-A075",
+    "AEL-MOT-01-A080",
+    "AEL-MOT-01-A082",
+    "AEL-MOT-01-A085",
+    "AEL-MOT-01-A091"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM09",
+   "component": "Shaft and key",
+   "function": "",
+   "failureMode": "Shaft or keyway cracks under cyclic load",
+   "failureMasterCode": "FM-I-9CF26BEAB88D",
+   "failureMasterLabel": "Key or spline fails to transmit torque",
+   "mechanism": "Fatigue crack starts at the keyway root, increased by belt over-tension or overhung load",
+   "causes": [
+    "Excessive belt tension",
+    "Loose fit of coupling hub",
+    "Shock loads from the driven machine"
+   ],
+   "localEffect": "Key fretting, coupling movement, rising 1× vibration",
+   "endEffect": "Shaft fracture and uncontrolled stop of the drive",
+   "detectionMethods": [
+    "Visual and dye-penetrant inspection at overhaul",
+    "Run-out check"
+   ],
+   "severity": 8,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MOT-01-A002",
+    "AEL-MOT-01-A021"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM10",
+   "component": "Terminal box, cable glands and terminal block",
+   "function": "",
+   "failureMode": "Water or dust enters the terminal box",
+   "failureMasterCode": "FM-I-A99543E984D3",
+   "failureMasterLabel": "Insulation fails to isolate live parts from earth",
+   "mechanism": "Damaged gasket, wrong gland or open drain lets wash-down water and dust reach the terminals",
+   "causes": [
+    "Gland not sized for the cable",
+    "Box lid gasket damaged",
+    "Hosing directed at the motor"
+   ],
+   "localEffect": "Tracking on the terminal block, earth fault, corrosion",
+   "endEffect": "Earth fault trip; exposed metal can become live if earthing is also defective",
+   "detectionMethods": [
+    "Visual inspection of gland and gasket",
+    "Insulation resistance test",
+    "Thermography"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 135,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MOT-01-A005",
+    "AEL-MOT-01-A006",
+    "AEL-MOT-01-A009",
+    "AEL-MOT-01-A011",
+    "AEL-MOT-01-A020",
+    "AEL-MOT-01-A025",
+    "AEL-MOT-01-A070",
+    "AEL-MOT-01-A073",
+    "AEL-MOT-01-A092"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM11",
+   "component": "Protective earth connection",
+   "function": "",
+   "failureMode": "Protective earth connection is broken or high resistance",
+   "failureMasterCode": "FM-I-FD1F81CE646E",
+   "failureMasterLabel": "Protective conductor fails to maintain required continuity",
+   "mechanism": "Corrosion or loosening of the earth stud and conductor; conductor not reconnected after maintenance",
+   "causes": [
+    "Earth not reconnected after motor change",
+    "Corrosion at the frame stud",
+    "Paint under the lug"
+   ],
+   "localEffect": "No local effect until an insulation fault occurs",
+   "endEffect": "Motor frame becomes live during an earth fault: electric shock without warning",
+   "detectionMethods": [
+    "Protective conductor continuity test",
+    "Earth loop impedance test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 140,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MOT-01-A009",
+    "AEL-MOT-01-A019",
+    "AEL-MOT-01-A020",
+    "AEL-MOT-01-A033",
+    "AEL-MOT-01-A070",
+    "AEL-MOT-01-A073",
+    "AEL-MOT-01-A092"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM12",
+   "component": "Squirrel-cage rotor",
+   "function": "",
+   "failureMode": "Rotor unbalance",
+   "failureMasterCode": "FM-I-603ECB5F1444",
+   "failureMasterLabel": "Rotor fails to maintain balance",
+   "mechanism": "Build-up on the fan, loss of a balance weight or uneven bar heating moves the mass centre",
+   "causes": [
+    "Product build-up on the cooling fan",
+    "Fan replaced without balancing",
+    "Rotor bow after overheating"
+   ],
+   "localEffect": "High 1× radial vibration in phase",
+   "endEffect": "Accelerated bearing wear and fatigue of supports",
+   "detectionMethods": [
+    "Vibration analysis",
+    "Balance check at overhaul"
+   ],
+   "severity": 5,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 45,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-MOT-01-A013",
+    "AEL-MOT-01-A021"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM13",
+   "component": "Winding thermistors or RTDs",
+   "function": "",
+   "failureMode": "Motor protection does not match the duty",
+   "failureMasterCode": "FM-I-02D9B592A0A9",
+   "failureMasterLabel": "Protection setting fails to match duty",
+   "mechanism": "Overload or thermistor relay set too high, bypassed, or thermistor circuit open, so overload is not cleared before damage",
+   "causes": [
+    "Setting changed during fault-finding",
+    "Wrong full-load current entered after motor change",
+    "Thermistor circuit disconnected"
+   ],
+   "localEffect": "Motor runs hot without tripping, or nuisance trips",
+   "endEffect": "Winding burn-out on overload, or lost production from false trips",
+   "detectionMethods": [
+    "Protection relay setting review",
+    "Secondary injection or thermistor trip test"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 7,
+   "rpn": 147,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MOT-01-A001",
+    "AEL-MOT-01-A004",
+    "AEL-MOT-01-A006",
+    "AEL-MOT-01-A019",
+    "AEL-MOT-01-A022",
+    "AEL-MOT-01-A034"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM14",
+   "component": "Frame, feet and foundation bolts",
+   "function": "",
+   "failureMode": "Foundation bolts loosen or the baseplate corrodes",
+   "failureMasterCode": "FM-I-00E5C5E481B7",
+   "failureMasterLabel": "Fastener fails to retain clamping force",
+   "mechanism": "Vibration and corrosion reduce preload so the motor moves on its base",
+   "causes": [
+    "No locking or under-torqued bolts",
+    "Grout cracked",
+    "Corrosion in wet areas"
+   ],
+   "localEffect": "Rising vibration, visible movement marks",
+   "endEffect": "Misalignment and coupling failure; motor can walk off the base",
+   "detectionMethods": [
+    "Bolt torque check",
+    "Visual inspection of base and grout"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-MOT-01-A010",
+    "AEL-MOT-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM15",
+   "component": "Anti-condensation heater",
+   "function": "",
+   "failureMode": "Anti-condensation heater fails while the motor is idle",
+   "failureMasterCode": "FM-I-485FC1573506",
+   "failureMasterLabel": "Heater fails to deliver required heat",
+   "mechanism": "Heater element burns out or its supply is left switched off, so condensation forms in the winding",
+   "causes": [
+    "Heater supply isolated with the motor",
+    "Element open circuit",
+    "Thermostat failed"
+   ],
+   "localEffect": "Low insulation resistance on standby motor",
+   "endEffect": "Standby motor fails to start or trips on earth fault when called",
+   "detectionMethods": [
+    "Heater current check",
+    "Insulation resistance of standby motor"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 7,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MOT-01-A015",
+    "AEL-MOT-01-A023",
+    "AEL-MOT-01-A024",
+    "AEL-MOT-01-A038",
+    "AEL-MOT-01-A039",
+    "AEL-MOT-01-A043",
+    "AEL-MOT-01-A044",
+    "AEL-MOT-01-A049",
+    "AEL-MOT-01-A050",
+    "AEL-MOT-01-A053",
+    "AEL-MOT-01-A060",
+    "AEL-MOT-01-A061",
+    "AEL-MOT-01-A066",
+    "AEL-MOT-01-A067",
+    "AEL-MOT-01-A071",
+    "AEL-MOT-01-A072",
+    "AEL-MOT-01-A074",
+    "AEL-MOT-01-A077",
+    "AEL-MOT-01-A078",
+    "AEL-MOT-01-A081",
+    "AEL-MOT-01-A084",
+    "AEL-MOT-01-A087",
+    "AEL-MOT-01-A093",
+    "AEL-MOT-01-A094"
+   ]
+  },
+  {
+   "code": "AEL-MOT-01-FM16",
+   "component": "Cooling fan and cowl",
+   "function": "",
+   "failureMode": "Cowl or guard detached or damaged exposing the fan or shaft end",
+   "failureMasterCode": "FM-I-B2725802E90A",
+   "failureMasterLabel": "Guard fails to prevent access to hazard",
+   "mechanism": "Impact, missing fasteners or corrosion leaves the fan or shaft end accessible",
+   "causes": [
+    "Cowl fixings not refitted",
+    "Forklift impact",
+    "Corroded cowl"
+   ],
+   "localEffect": "Fan or shaft accessible to fingers",
+   "endEffect": "Entanglement or cut injury to a person",
+   "detectionMethods": [
+    "Visual guard inspection",
+    "Operator round"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 81,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MOT-01-A008",
+    "AEL-MOT-01-A010",
+    "AEL-MOT-01-A011",
+    "AEL-MOT-01-A026",
+    "AEL-MOT-01-A032"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 11,
+  "failureModes": 16,
+  "highCriticality": 3,
+  "activities": 94,
+  "tasks": 111,
+  "steps": 715,
+  "risks": 371,
+  "mitigations": 1206,
+  "measurements": 115,
+  "criticalSteps": 343,
+  "importedTasks": 58,
+  "activitiesBySubcategory": {
+   "MT01.01": 6,
+   "MT01.02": 8,
+   "MT01.03": 7,
+   "MT02.01": 7,
+   "MT02.02": 4,
+   "MT02.03": 10,
+   "MT02.04": 8,
+   "MT02.05": 2,
+   "MT02.06": 5,
+   "MT02.07": 2,
+   "MT02.08": 3,
+   "MT03.01": 7,
+   "MT03.02": 3,
+   "MT03.03": 5,
+   "MT03.04": 5,
+   "MT03.05": 2,
+   "MT03.06": 1,
+   "MT03.07": 4,
+   "MT03.08": 5
+  },
+  "activitiesByType": {
+   "AT04": 2,
+   "AT11": 31,
+   "AT08": 2,
+   "AT12": 2,
+   "AT07": 12,
+   "AT03": 14,
+   "AT15": 12,
+   "AT09": 2,
+   "AT06": 1,
+   "AT10": 5,
+   "AT05": 2,
+   "AT13": 9
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC01": 34,
+   "AC03": 68,
+   "AC05": 9
+  }
+ },
+ "references": [
+  "IEC 60034-1 Rotating electrical machines – Rating and performance",
+  "ISO 20816-3 Mechanical vibration – industrial machines",
+  "IEEE 43 Testing insulation resistance of rotating machinery",
+  "IEC 60079-17 Explosive atmospheres – inspection and maintenance",
+  "EASA AR100 Repair of rotating electrical apparatus"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

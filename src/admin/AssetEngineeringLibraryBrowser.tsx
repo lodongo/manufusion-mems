@@ -12,13 +12,16 @@ import Sheet from '../components/Sheet';
 // The server recomputes every derived value (RPN, risk scores, residual, decision-tree verdict, permits) on save.
 
 type Row=Record<string,any>;
-type Masters={hazards:Row[];energy:Row[];mitigations:Row[];injuries:Row[];impacts:Row[];permits:Row[];ppe:Row[];disciplines:Row[];frequencies:Row[];classes:Row[];subcategories:Row[];failureModes:Row[]};
+type Masters={hazards:Row[];energy:Row[];mitigations:Row[];injuries:Row[];impacts:Row[];permits:Row[];ppe:Row[];disciplines:Row[];frequencies:Row[];classes:Row[];subcategories:Row[];failureModes:Row[];activityTypes?:Row[];machineStates?:Row[];stepPhases?:Row[];measurementTypes?:Row[]};
 type Status={activeReleaseId:string;activeSource:string;githubReleaseId:string;githubPending:boolean;githubRevision:string;activatedAt:string;activatedBy:string;releases:Row[];drafts:Row[];schemaVersion:string};
 type Source={kind:'release';id:string}|{kind:'draft';id:string};
 const API='/api/admin/asset/engineering/';
 const call=<T,>(p:string,b:Record<string,unknown>={})=>callBackend<T>(API+p,b);
 const DECISION_KEYS:Array<[string,string]>=[['routine','Routine task integral to production?'],['stop','Equipment must stop?'],['body','Body part enters the danger zone?'],['door','Guard or door opened or bypassed?'],['moving','Moving parts or stored energy possible?'],['otherExposure','Other hazardous energy exposure?'],['nonEnergy','Other hazards or permit conditions?'],['inching','Controlled inching needed?'],['minorProtected','Minor servicing with validated safeguards?'],['loss','Full isolation causes substantial loss?'],['infeasible','Full isolation infeasible or less safe?'],['partial','Unrelated energy can be isolated?']];
-const STATES=['RUNNING','STOPPED_ISOLATED','STOPPED_NOT_ISOLATED','REMOVED_TO_WORKSHOP','OFFLINE_STANDBY'];
+const STATES=['RUNNING','STOPPED_ISOLATED','STOPPED_NOT_ISOLATED','CONTROLLED_TEST','REMOVED_TO_WORKSHOP','OFFLINE_STANDBY','NO_INTERVENTION'];
+const FOLLOW_TRIGGERS=['UNACCEPTABLE_RESULT_OR_DEFECT','CRITICAL_CONTROL_FAILED_OR_UNSAFE','RECURRING_FAILURE_OR_DEFECT','FUNCTIONAL_FAILURE_FOUND'];
+const FOLLOW_ACTIONS=['PROPOSE_LINKED_WORK_REQUEST','PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK','STOP_WORK_AND_MAINTAIN_SAFE_HOLD','PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW'];
+const words=(c:string)=>c.charAt(0)+c.slice(1).toLowerCase().replaceAll('_',' ');
 const NATURES=['CHECK','DO','CHECK_AND_DO'];
 const band=(b:string)=>b==='Critical'||b==='High'?'danger':b==='Moderate'?'warn':'brand';
 function download(name:string,data:unknown){
@@ -190,7 +193,7 @@ type Nav={level:'library'}|{level:'assembly';code:string}|{level:'activity';code
 function LibraryView({source,masters,canWrite,isSuper,onBack,onExport,onOpenRelease}:{source:Source;masters:Masters|null|undefined;canWrite:boolean;isSuper:boolean;onBack:()=>void;onExport:()=>void;onOpenRelease:(id:string)=>void}){
  const head=useLoad(()=>source.kind==='release'?call<Row>('release',{releaseId:source.id}):call<Row>('draft',{draftId:source.id}),[source.kind,source.id]);
  const [nav,setNav]=useState<Nav>({level:'library'});
- const [tab,setTab]=useState<'assemblies'|'assets'|'sectors'>('assemblies');
+ const [tab,setTab]=useState<'assemblies'|'assets'|'sectors'|'standards'>('assemblies');
  const [asm,setAsm]=useState<Row|null>(null);const [asmDirty,setAsmDirty]=useState(false);
  const [index,setIndex]=useState<Row|null>(null);const [indexDirty,setIndexDirty]=useState(false);
  const [edit,setEdit]=useState<{title:string;defs:FieldDef[];initial:Row;save:(v:Row)=>void;del?:()=>void}|null>(null);
@@ -245,7 +248,7 @@ function LibraryView({source,masters,canWrite,isSuper,onBack,onExport,onOpenRele
    </div>
    <div className='flex gap-2 overflow-x-auto pb-1'>
     {asmDirty&&isEditable&&<Button type='button' busy={busy==='Saving assembly'} onClick={saveAssembly}><Save className='h-4 w-4'/>Save assembly</Button>}
-    {indexDirty&&isEditable&&nav.level==='library'&&<Button type='button' busy={busy==='Saving library header'} onClick={saveIndex}><Save className='h-4 w-4'/>Save sectors and assets</Button>}
+    {indexDirty&&isEditable&&nav.level==='library'&&<Button type='button' busy={busy==='Saving library header'} onClick={saveIndex}><Save className='h-4 w-4'/>Save library header</Button>}
     {nav.level==='library'&&<Button variant='secondary' type='button' onClick={onExport}><Download className='h-4 w-4'/>JSON</Button>}
     {draft&&nav.level==='library'&&<Button variant='secondary' type='button' busy={busy==='Validating'} onClick={()=>lifecycle('draft/validate','Validating')}><ShieldCheck className='h-4 w-4'/>Validate</Button>}
     {isEditable&&nav.level==='library'&&!dirty&&<Button type='button' onClick={()=>{const note=window.prompt('Note for the reviewer (optional)')??null;if(note!==null)void lifecycle('draft/submit','Submitting',{note},'Submitted for approval. A super administrator who did not edit the draft must approve it.');}}><Send className='h-4 w-4'/>Submit</Button>}
@@ -287,8 +290,32 @@ const assemblyDefs=(opts:OptsFn,index:Row|null):FieldDef[]=>[
  {key:'energySourceCodes',label:'Hazardous energy sources (SAF)',type:'multi',options:opts('energy')},{key:'references',label:'References',type:'list'},
 ];
 const codeCell=(c:string)=><span className='font-mono text-xs'>{c}</span>;
+const stateLabel=(opts:OptsFn,c:string)=>opts('machineStates').find(o=>o.code===c)?.label||words(String(c||''));
+function StandardsTab({index,editable,opts,setEdit,changeIndex}:{index:Row;editable:boolean;opts:OptsFn;setEdit:EditFn;changeIndex:(fn:(x:Row)=>void)=>void}){
+ const refs:Row[]=index.technicalReferences||[];
+ const wf:Row=index.subcategoryWorkflow||{};
+ const refDefs:FieldDef[]=[{key:'key',label:'Key (lower case, a–z, 0–9, _)',type:'text',required:true,min:2,maxLength:40},{key:'title',label:'Title',type:'text',required:true,min:4,maxLength:300},{key:'url',label:'Link (https)',type:'text',maxLength:400},{key:'application',label:'Application',type:'textarea',maxLength:600},{key:'status',label:'Status',type:'text',maxLength:80}];
+ const wfFields=['workRequestAllowed','assessment','planning','scheduling','approval','rca','closure','effectivenessVerification','configurableByOrganization'];
+ const WF_LABEL:Record<string,string>={workRequestAllowed:'Work request allowed',assessment:'Assessment',planning:'Planning',scheduling:'Scheduling',approval:'Approval',rca:'RCA',closure:'Closure',effectivenessVerification:'Effectiveness verification',configurableByOrganization:'Configurable by organization'};
+ const wfDefs:FieldDef[]=[{key:'definition',label:'Definition',type:'textarea',maxLength:300},...wfFields.map((k):FieldDef=>k==='workRequestAllowed'||k==='configurableByOrganization'?{key:k,label:WF_LABEL[k],type:'bool'}:{key:k,label:WF_LABEL[k],type:'text',maxLength:60,hint:'UPPER_CASE value, e.g. EXPEDITED, FULL, PLANNED'})];
+ const okRef=(v:Row)=>{if(!/^[a-z0-9_]{2,40}$/.test(String(v.key||'')))return 'Key must be lower case letters, digits or underscore';if(v.url&&!/^https:\/\//.test(v.url))return 'Link must start with https://';return '';};
+ const refCols:Column<Row>[]=[{key:'key',label:'Key',value:r=>r.key,render:r=>codeCell(r.key)},{key:'title',label:'Title',value:r=>r.title},{key:'application',label:'Application',value:r=>r.application},{key:'url',label:'Link',value:r=>r.url,hidden:true},{key:'status',label:'Status',value:r=>r.status,hidden:true}];
+ const editRef=(r:Row|null,i:number)=>setEdit({title:r?'Reference '+r.key:'New reference',defs:refDefs,initial:r||{},save:v=>{const e=okRef(v);if(e){window.alert(e);return;}changeIndex(x=>{x.technicalReferences=x.technicalReferences||[];if(r)x.technicalReferences[i]=v;else x.technicalReferences.push(v);});setEdit(null);},del:r&&editable?()=>{changeIndex(x=>{x.technicalReferences.splice(i,1);});setEdit(null);}:undefined});
+ return <div className='space-y-4'>
+  <Section title='Workflow defaults by subcategory'>
+   <p className='text-xs text-muted'>Reference defaults for each maintenance subcategory. Organizations configure their live workflow; mandatory safety controls are always non-bypassable.</p>
+   <ul className='space-y-2'>{opts('subcategories').map(o=>{const w=wf[o.code]||{};return <li key={o.code}><button type='button' disabled={!editable} onClick={()=>setEdit({title:'Workflow '+o.code,defs:wfDefs,initial:w,save:v=>{changeIndex(x=>{x.subcategoryWorkflow={...(x.subcategoryWorkflow||{}),[o.code]:{...v,mandatorySafetyControls:'NON_BYPASSABLE'}};});setEdit(null);}})} className='w-full rounded-xl border border-line p-3 text-left text-sm active:bg-page'>
+    <span className='block font-semibold text-ink'>{o.code} {o.label}</span>{w.definition&&<span className='block text-xs text-soft'>{w.definition}</span>}
+    <span className='mt-1 flex flex-wrap gap-1'>{wfFields.filter(k=>w[k]!==undefined).map(k=><Badge key={k} tone='muted'>{WF_LABEL[k]}: {String(w[k]===true?'yes':w[k]===false?'no':words(String(w[k])))}</Badge>)}<Badge tone='danger'>Safety controls non-bypassable</Badge></span></button></li>;})}</ul>
+  </Section>
+  <Section title={'Technical reference library ('+refs.length+')'}>
+   <RichTable id='admin.ael.references' title='Technical references' columns={refCols} rows={refs} rowKey={r=>r.key} onRowClick={r=>editable?editRef(r,refs.indexOf(r)):r.url&&window.open(r.url,'_blank','noopener,noreferrer')} fileName='ael-references' height='h-[24rem]'
+    actions={editable?<Button type='button' onClick={()=>editRef(null,-1)}><Plus className='h-4 w-4'/>Reference</Button>:undefined} mobileRecordFields={['key','title']}/>
+  </Section>
+ </div>;
+}
 
-function LibraryLevel({head,index,tab,setTab,editable,opts,open,setEdit,changeIndex,newAssembly,deleteAssembly}:{head:Row;index:Row;tab:string;setTab:(t:'assemblies'|'assets'|'sectors')=>void;editable:boolean;opts:OptsFn;open:(c:string)=>void;setEdit:EditFn;changeIndex:(fn:(x:Row)=>void)=>void;newAssembly:()=>void;deleteAssembly:(c:string)=>void}){
+function LibraryLevel({head,index,tab,setTab,editable,opts,open,setEdit,changeIndex,newAssembly,deleteAssembly}:{head:Row;index:Row;tab:string;setTab:(t:'assemblies'|'assets'|'sectors'|'standards')=>void;editable:boolean;opts:OptsFn;open:(c:string)=>void;setEdit:EditFn;changeIndex:(fn:(x:Row)=>void)=>void;newAssembly:()=>void;deleteAssembly:(c:string)=>void}){
  const asmOpts:Opt[]=(head.assemblies||[]).map((a:Row)=>({code:a.code,label:a.name}));
  const secOpts:Opt[]=(index.sectors||[]).map((x:Row)=>({code:x.code,label:x.name}));
  const assetDefs:FieldDef[]=[{key:'code',label:'Asset code',type:'text',required:true,maxLength:64},{key:'name',label:'Name',type:'text',required:true,min:3,maxLength:160},{key:'assetGroup',label:'Asset group',type:'text',required:true,min:2,maxLength:120},
@@ -302,7 +329,7 @@ function LibraryLevel({head,index,tab,setTab,editable,opts,open,setEdit,changeIn
  const editAsset=(r:Row,i:number)=>setEdit({title:'Asset '+r.code,defs:assetDefs,initial:r,save:v=>{changeIndex(x=>{x.assets[i]=v;});setEdit(null);},del:editable?()=>{changeIndex(x=>{x.assets.splice(i,1);});setEdit(null);}:undefined});
  const editSector=(r:Row,i:number)=>setEdit({title:'Sector '+r.code,defs:sectorDefs,initial:r,save:v=>{changeIndex(x=>{x.sectors[i]=v;});setEdit(null);},del:editable?()=>{changeIndex(x=>{x.sectors.splice(i,1);});setEdit(null);}:undefined});
  return <div className='space-y-3'>
-  <div className='flex gap-2 overflow-x-auto' role='tablist'>{(['assemblies','assets','sectors'] as const).map(t=><button key={t} role='tab' aria-selected={tab===t} type='button' onClick={()=>setTab(t)} className={'min-h-11 shrink-0 rounded-xl px-4 text-sm font-semibold '+(tab===t?'bg-brand text-onbrand':'border border-line text-ink')}>{t==='assemblies'?'Assemblies ('+(head.assemblies||[]).length+')':t==='assets'?'Assets ('+(index.assets||[]).length+')':'Sectors ('+(index.sectors||[]).length+')'}</button>)}</div>
+  <div className='flex gap-2 overflow-x-auto' role='tablist'>{(['assemblies','assets','sectors','standards'] as const).map(t=><button key={t} role='tab' aria-selected={tab===t} type='button' onClick={()=>setTab(t)} className={'min-h-11 shrink-0 rounded-xl px-4 text-sm font-semibold '+(tab===t?'bg-brand text-onbrand':'border border-line text-ink')}>{t==='assemblies'?'Assemblies ('+(head.assemblies||[]).length+')':t==='assets'?'Assets ('+(index.assets||[]).length+')':t==='sectors'?'Sectors ('+(index.sectors||[]).length+')':'Standards'}</button>)}</div>
   {tab==='assemblies'&&<RichTable id='admin.ael.assemblies' title='Assemblies' columns={asmCols} rows={[...(head.assemblies||[])].sort((x:Row,y:Row)=>(x.status==='AUTHORED'?0:1)-(y.status==='AUTHORED'?0:1)||String(x.code).localeCompare(String(y.code)))} rowKey={r=>r.code} onRowClick={r=>open(r.code)} fileName='ael-assemblies' height='h-[calc(100dvh-24rem)]'
    actions={editable?<><Button type='button' onClick={newAssembly}><Plus className='h-4 w-4'/>Assembly</Button></>:undefined} mobileRecordFields={['code','name','family','act','tasks']}/>}
   {tab==='assemblies'&&editable&&<details className='rounded-xl border border-line p-3 text-sm'><summary className='min-h-11 cursor-pointer py-2 font-semibold text-ink'>Delete an assembly</summary><div className='mt-2'><SearchSelect value='' options={asmOpts} onChange={c=>{if(c&&window.confirm('Delete assembly '+c+' from the draft? Assets must not use it.'))deleteAssembly(c);}} placeholder='Choose the assembly to delete'/></div></details>}
@@ -310,7 +337,8 @@ function LibraryLevel({head,index,tab,setTab,editable,opts,open,setEdit,changeIn
    actions={editable?<Button type='button' onClick={()=>setEdit({title:'New asset',defs:assetDefs,initial:{sectors:[],assemblies:[{}],aliases:[]},save:v=>{changeIndex(x=>{x.assets.push(v);});setEdit(null);}})}><Plus className='h-4 w-4'/>Asset</Button>:undefined} mobileRecordFields={['code','name','group','asm']}/>}
   {tab==='sectors'&&<RichTable id='admin.ael.sectors' title='Sectors' columns={sectorCols} rows={index.sectors||[]} rowKey={r=>r.code} onRowClick={r=>editable?editSector(r,(index.sectors||[]).indexOf(r)):undefined} fileName='ael-sectors' height='h-[calc(100dvh-24rem)]'
    actions={editable?<Button type='button' onClick={()=>setEdit({title:'New sector',defs:sectorDefs,initial:{},save:v=>{changeIndex(x=>{x.sectors.push(v);});setEdit(null);}})}><Plus className='h-4 w-4'/>Sector</Button>:undefined}/>}
-  {editable&&tab==='assemblies'&&<p className='text-xs text-muted'>Open an assembly to edit its components, failure modes, activities, tasks and risks. Sectors and assets are saved together with “Save sectors and assets”.</p>}
+  {tab==='standards'&&<StandardsTab index={index} editable={editable} opts={opts} setEdit={setEdit} changeIndex={changeIndex}/>}
+  {editable&&tab==='assemblies'&&<p className='text-xs text-muted'>Open an assembly to edit its components, failure modes, activities, tasks and risks. Sectors, assets, workflow defaults and references are saved together with “Save library header”.</p>}
  </div>;
 }
 
@@ -328,7 +356,7 @@ function AssemblyLevel({asm,editable,opts,index,setEdit,change,openActivity}:{as
   {key:'crit',label:'Criticality',value:r=>r.criticality,render:r=><Badge tone={r.criticality==='High'?'danger':r.criticality==='Medium'?'warn':'muted'}>{r.criticality}</Badge>},{key:'S',label:'S',type:'number',value:r=>r.severity,hidden:true},{key:'O',label:'O',type:'number',value:r=>r.occurrence,hidden:true},{key:'D',label:'D',type:'number',value:r=>r.detection,hidden:true},
   {key:'mech',label:'Mechanism',value:r=>r.mechanism,hidden:true},{key:'acts',label:'Activities',type:'number',value:r=>(r.recommendedActions||[]).length}];
  const actRows=(asm.activities||[]).map((a:Row,i:number)=>({...a,_i:i})).filter((a:Row)=>!sub||a.subcategoryCode===sub);
- const actCols:Column<Row>[]=[{key:'code',label:'Code',value:r=>r.code,render:r=>codeCell(r.code||'new')},{key:'sub',label:'Subcategory',value:r=>(r.subcategoryCode||'')+' '+(r.subcategoryName||'')},{key:'name',label:'Activity',value:r=>r.name},{key:'nature',label:'Nature',value:r=>r.nature},
+ const actCols:Column<Row>[]=[{key:'code',label:'Code',value:r=>r.code,render:r=>codeCell(r.code||'new')},{key:'sub',label:'Subcategory',value:r=>(r.subcategoryCode||'')+' '+(r.subcategoryName||'')},{key:'name',label:'Activity',value:r=>r.name},{key:'type',label:'Activity type',value:r=>r.activityTypeName},{key:'nature',label:'Nature',value:r=>r.nature},{key:'src',label:'Source',value:r=>r.source?'v2 catalogue':'Authored',hidden:true},
   {key:'tasks',label:'Tasks',type:'number',value:r=>(r.tasks||[]).length},{key:'class',label:'Governing class',value:r=>r.governingClass},{key:'freq',label:'Frequency',value:r=>r.frequencyLabel,hidden:true},{key:'res',label:'Max residual',type:'number',value:r=>r.maxResidualScore,hidden:true}];
  const subs=[...new Set((asm.activities||[]).map((a:Row)=>a.subcategoryCode))].sort() as string[];
  return <div className='space-y-4'>
@@ -356,6 +384,7 @@ function AssemblyLevel({asm,editable,opts,index,setEdit,change,openActivity}:{as
 const activityDefs=(opts:OptsFn,asm:Row):FieldDef[]=>[
  {key:'name',label:'Activity name',type:'text',required:true,min:4,maxLength:160},
  {key:'subcategoryCode',label:'Maintenance subcategory',type:'select',required:true,options:opts('subcategories')},
+ {key:'activityTypeCode',label:'Activity type',type:'select',required:true,options:opts('activityTypes')},
  {key:'nature',label:'Nature',type:'select',required:true,options:NATURES.map(c=>({code:c,label:c}))},
  {key:'objective',label:'Objective',type:'textarea',required:true,min:10,maxLength:600},{key:'trigger',label:'Trigger',type:'textarea',maxLength:400},
  {key:'frequencyCode',label:'Reference frequency',type:'select',options:opts('frequencies')},
@@ -367,45 +396,62 @@ function ActivityLevel({asm,ai,editable,opts,setEdit,change,openTask,onDeleted}:
  const fm=(c:string)=>asm.failureModes.find((f:Row)=>f.code===c);
  return <div className='space-y-3'>
   <section className='space-y-2 rounded-xl border border-line p-3'>
-   <div className='flex items-start gap-2'><div className='min-w-0 flex-1'><p className='font-mono text-xs text-muted'>{act.code||'New activity'}</p><h3 className='font-semibold text-ink'>{act.name}</h3><p className='text-sm text-soft'>{act.subcategoryCode} {act.subcategoryName} · {act.nature}</p></div>
+   <div className='flex items-start gap-2'><div className='min-w-0 flex-1'><p className='font-mono text-xs text-muted'>{act.code||'New activity'}</p><h3 className='font-semibold text-ink'>{act.name}</h3><p className='text-sm text-soft'>{act.subcategoryCode} {act.subcategoryName} · {act.activityTypeName||'No activity type'} · {act.nature}</p></div>
     {editable&&<Button variant='secondary' type='button' onClick={()=>setEdit({title:'Activity',defs:activityDefs(opts,asm),initial:act,save:v=>{change(a=>{a.activities[ai]={...a.activities[ai],...v};});setEdit(null);},del:()=>{change(a=>{a.activities.splice(ai,1);});setEdit(null);onDeleted();}})}><Pencil className='h-4 w-4'/>Edit</Button>}</div>
-   <Facts rows={[['Objective',act.objective],['Trigger',act.trigger],['Frequency',act.frequencyLabel],['Governing class',act.governingClass],['Permits',(act.permits||[]).join(', ')],['Energy',(act.energySourceLabels||[]).join(', ')],['Duration',act.durationMinutes?act.durationMinutes+' min':'']]}/>
+   <Facts rows={[['Objective',act.objective],['Trigger',act.trigger],['Frequency',act.frequencyLabel],['Governing class',act.governingClass],['Permits',(act.permits||[]).join(', ')],['Energy',(act.energySourceLabels||[]).join(', ')],['Duration',act.durationMinutes?act.durationMinutes+' min':''],['Source',act.source?act.source.catalogue+' '+act.source.version:'']]}/>
   </section>
   <Section title='Failure modes addressed'>{(act.addressesFailureModes||[]).map((c:string)=><p key={c} className='rounded-xl border border-line p-2 text-sm text-ink'><span className='font-mono text-xs text-muted'>{c}</span> {fm(c)?.failureMode} <span className='text-muted'>· RPN {fm(c)?.rpn}</span></p>)}</Section>
   <Section title={'Tasks ('+(act.tasks||[]).length+')'}>
    {(act.tasks||[]).map((t:Row,i:number)=><button key={i} type='button' onClick={()=>openTask(i)} className='flex min-h-11 w-full items-center gap-2 rounded-xl border border-line p-3 text-left active:bg-page'>
     <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-page text-sm font-bold text-ink'>{i+1}</span>
-    <span className='min-w-0 flex-1'><span className='block text-sm font-semibold text-ink'>{t.name}</span><span className='block text-xs text-muted'>{t.machineState} · {t.durationMinutes} min · crew {t.crew}</span></span>
+    <span className='min-w-0 flex-1'><span className='block text-sm font-semibold text-ink'>{t.name}</span><span className='block text-xs text-muted'>{stateLabel(opts,t.machineState)} · {t.durationMinutes} min · crew {t.crew}{(t.measurements||[]).length?' · '+t.measurements.length+' measurements':''}</span></span>
     {t.decision?.verdict?.code&&<Badge tone={t.decision.verdict.exception?'warn':'muted'}>{t.decision.verdict.code}</Badge>}</button>)}
-   {editable&&<Button type='button' onClick={()=>setEdit({title:'New task',defs:taskDefs(opts,asm),initial:{steps:[{},{}],risks:[],nature:act.nature,crew:1,disciplineCodes:[],energySourceCodes:[]},save:v=>{change(a=>{a.activities[ai].tasks.push(fromTaskForm(v,{risks:[]}));});setEdit(null);}})}><Plus className='h-4 w-4'/>Task</Button>}
+   {editable&&<Button type='button' onClick={()=>setEdit({title:'New task',defs:taskDefs(opts,asm),initial:toTaskForm({steps:[{},{}],risks:[],nature:act.nature,crew:1,disciplineCodes:[],energySourceCodes:[],measurements:[],followUp:[],references:[]}),save:v=>{change(a=>{a.activities[ai].tasks.push(fromTaskForm(v,{risks:[]}));});setEdit(null);}})}><Plus className='h-4 w-4'/>Task</Button>}
   </Section>
  </div>;
 }
-const taskDefs=(opts:OptsFn,asm:Row):FieldDef[]=>[
+const taskDefs=(opts:OptsFn,asm:Row,t?:Row):FieldDef[]=>[
  {key:'name',label:'Task name',type:'text',required:true,min:4,maxLength:160},{key:'nature',label:'Nature',type:'select',required:true,options:NATURES.map(c=>({code:c,label:c}))},
- {key:'machineState',label:'Machine state',type:'select',required:true,options:STATES.map(c=>({code:c,label:c}))},{key:'objective',label:'Objective',type:'textarea',maxLength:400},
+ {key:'machineState',label:'Machine state',type:'select',required:true,options:opts('machineStates').length?opts('machineStates'):STATES.map(c=>({code:c,label:words(c)}))},{key:'objective',label:'Objective',type:'textarea',maxLength:400},
  {key:'disciplineCodes',label:'Disciplines',type:'multi',required:true,options:opts('disciplines')},
  {key:'energySourceCodes',label:'Hazardous energy sources',type:'multi',options:opts('energy').filter(o=>(asm.energySourceCodes||[]).includes(o.code)),hint:'Only the assembly energy sources can be chosen'},
- {key:'steps',label:'Step',type:'rows',required:true,rows:[{key:'instruction',label:'Instruction',type:'textarea',required:true,min:6,maxLength:500},{key:'holdPoint',label:'Hold point',type:'bool'},{key:'record',label:'Record',type:'text',maxLength:200}]},
- {key:'acceptanceCriteria',label:'Acceptance criteria',type:'list'},{key:'tools',label:'Tools',type:'list'},{key:'spares',label:'Spares',type:'list'},
- {key:'ppeCodes',label:'PPE',type:'multi',options:opts('ppe')},{key:'durationMinutes',label:'Duration (minutes)',type:'int',required:true,min:1,max:10080},{key:'crew',label:'Crew',type:'int',required:true,min:1,max:40},
+ {key:'steps',label:'Step',type:'rows',required:true,rows:[{key:'title',label:'Title',type:'text',maxLength:120},{key:'instruction',label:'Instruction',type:'textarea',required:true,min:6,maxLength:700},
+  {key:'phase',label:'Phase',type:'select',options:opts('stepPhases')},{key:'minutes',label:'Minutes',type:'int',min:1,max:10080,hint:'Time every step or none; the task duration is then their sum'},{key:'crew',label:'Crew',type:'int',min:1,max:40},
+  {key:'holdPoint',label:'Hold point',type:'bool'},{key:'critical',label:'Critical step (cannot be skipped)',type:'bool'},{key:'expectedResult',label:'Expected result',type:'text',maxLength:300},
+  {key:'hazardCodes',label:'Hazards present at this step',type:'multi',options:(t?.risks||[]).map((r:Row)=>({code:r.hazardCode,label:r.hazardLabel||r.hazardCode}))},{key:'record',label:'Record',type:'text',maxLength:200}]},
+ {key:'measurements',label:'Measurement',type:'rows',rows:[{key:'name',label:'Measurement',type:'text',required:true,min:2,maxLength:120},{key:'unit',label:'Unit',type:'text',maxLength:24},
+  {key:'dataType',label:'Data type',type:'select',required:true,options:opts('measurementTypes').length?opts('measurementTypes'):['DECIMAL','INTEGER','TEXT','BOOLEAN','LIST','DATE'].map(c=>({code:c,label:c}))},
+  {key:'method',label:'Method',type:'textarea',maxLength:400},{key:'asFoundAsLeft',label:'Capture as found and as left',type:'bool'},{key:'trend',label:'Trend this value',type:'bool'}]},
+ {key:'acceptanceCriteria',label:'Acceptance criteria',type:'list'},{key:'expectedEndState',label:'Expected end state',type:'textarea',maxLength:300},
+ {key:'tools',label:'Tools',type:'list'},{key:'spares',label:'Spares',type:'list'},{key:'competencies',label:'Competencies',type:'list'},
+ {key:'apClasses',label:'Applies to equipment classes',type:'list'},{key:'apConditions',label:'Required conditions',type:'list'},{key:'apExclusions',label:'Exclusions',type:'list'},
+ {key:'ppeCodes',label:'PPE',type:'multi',options:opts('ppe')},{key:'durationMinutes',label:'Duration (minutes)',type:'int',min:1,max:10080,hint:'Used only when steps are not timed'},{key:'crew',label:'Crew',type:'int',required:true,min:1,max:40},
+ {key:'followUp',label:'Follow-up rule',type:'rows',rows:[{key:'trigger',label:'Trigger',type:'select',required:true,options:FOLLOW_TRIGGERS.map(c=>({code:c,label:words(c)}))},{key:'action',label:'Action',type:'select',required:true,options:FOLLOW_ACTIONS.map(c=>({code:c,label:words(c)}))},
+  {key:'targetSubcategory',label:'Target subcategory',type:'select',options:opts('subcategories')},{key:'condition',label:'Condition',type:'text',maxLength:300}]},
+ {key:'references',label:'Reference',type:'rows',rows:[{key:'title',label:'Title',type:'text',required:true,min:4,maxLength:300},{key:'url',label:'Link (https)',type:'text',maxLength:400},{key:'application',label:'Application',type:'text',maxLength:400}]},
  ...DECISION_KEYS.map(([k,q]):FieldDef=>({key:'q_'+k,label:'Decision tree: '+q,type:'select',options:[{code:'yes',label:'Yes'},{code:'no',label:'No'}]})),
  {key:'additionalClasses',label:'Additional SAF activity classes',type:'multi',options:opts('classes')},{key:'additionalPermits',label:'Additional permits',type:'multi',options:opts('permits')},
 ];
-const toTaskForm=(t:Row):Row=>({...t,...Object.fromEntries(DECISION_KEYS.map(([k])=>['q_'+k,t.decision?.answers?.[k]||''])),additionalClasses:t.decision?.additionalClasses||[],additionalPermits:t.decision?.additionalPermits||[]});
+const toTaskForm=(t:Row):Row=>({...t,...Object.fromEntries(DECISION_KEYS.map(([k])=>['q_'+k,t.decision?.answers?.[k]||''])),additionalClasses:t.decision?.additionalClasses||[],additionalPermits:t.decision?.additionalPermits||[],
+ apClasses:t.applicability?.equipmentClasses||[],apConditions:t.applicability?.conditions||[],apExclusions:t.applicability?.exclusions||[]});
+const numOrNull=(x:unknown)=>x===''||x===undefined||x===null?null:Number(x);
 const fromTaskForm=(v:Row,base:Row):Row=>{
  const answers=Object.fromEntries(DECISION_KEYS.map(([k])=>[k,v['q_'+k]]).filter(([,x])=>x==='yes'||x==='no'));
- const out:Row={...base,...v,durationMinutes:Number(v.durationMinutes),crew:Number(v.crew),decision:{...(base.decision||{}),answers,additionalClasses:v.additionalClasses||[],additionalPermits:v.additionalPermits||[]}};
- for(const [k] of DECISION_KEYS)delete out['q_'+k];delete out.additionalClasses;delete out.additionalPermits;
+ const out:Row={...base,...v,durationMinutes:numOrNull(v.durationMinutes),crew:Number(v.crew),decision:{...(base.decision||{}),answers,additionalClasses:v.additionalClasses||[],additionalPermits:v.additionalPermits||[]},
+  steps:(v.steps||[]).map((x:Row)=>({...x,minutes:numOrNull(x.minutes),crew:numOrNull(x.crew)})),
+  applicability:{equipmentClasses:v.apClasses||[],conditions:v.apConditions||[],exclusions:v.apExclusions||[]}};
+ for(const [k] of DECISION_KEYS)delete out['q_'+k];for(const k of ['additionalClasses','additionalPermits','apClasses','apConditions','apExclusions'])delete out[k];
  return out;
 };
 function TaskLevel({asm,ai,ti,editable,opts,setEdit,change,openRisk,onDeleted}:{asm:Row;ai:number;ti:number;editable:boolean;opts:OptsFn;setEdit:EditFn;change:(fn:(a:Row)=>void)=>void;openRisk:(i:number)=>void;onDeleted:()=>void}){
  const t=asm.activities[ai].tasks[ti],v=t.decision?.verdict||{};
  return <div className='space-y-3'>
   <section className='space-y-2 rounded-xl border border-line p-3'>
-   <div className='flex items-start gap-2'><div className='min-w-0 flex-1'><p className='font-mono text-xs text-muted'>{t.code||'New task'}</p><h3 className='font-semibold text-ink'>{t.name}</h3><p className='text-sm text-soft'>{t.nature} · {t.machineState} · {t.durationMinutes} min · crew {t.crew}</p></div>
-    {editable&&<Button variant='secondary' type='button' onClick={()=>setEdit({title:'Task',defs:taskDefs(opts,asm),initial:toTaskForm(t),save:x=>{change(a=>{a.activities[ai].tasks[ti]=fromTaskForm(x,a.activities[ai].tasks[ti]);});setEdit(null);},del:()=>{change(a=>{a.activities[ai].tasks.splice(ti,1);});setEdit(null);onDeleted();}})}><Pencil className='h-4 w-4'/>Edit</Button>}</div>
-   <Facts rows={[['Energy',(t.energySourceLabels||[]).join(', ')],['PPE',(t.ppeCodes||[]).map((c:string)=>opts('ppe').find(o=>o.code===c)?.label||c).join(', ')],['Tools',(t.tools||[]).join(', ')],['Spares',(t.spares||[]).join(', ')]]}/>
+   <div className='flex items-start gap-2'><div className='min-w-0 flex-1'><p className='font-mono text-xs text-muted'>{t.code||'New task'}</p><h3 className='font-semibold text-ink'>{t.name}</h3><p className='text-sm text-soft'>{t.nature} · {stateLabel(opts,t.machineState)} · {t.durationMinutes} min{t.durationBasis==='SUM_OF_STEP_MINUTES'?' (sum of steps)':''} · crew {t.crew}</p></div>
+    {editable&&<Button variant='secondary' type='button' onClick={()=>setEdit({title:'Task',defs:taskDefs(opts,asm,t),initial:toTaskForm(t),save:x=>{change(a=>{a.activities[ai].tasks[ti]=fromTaskForm(x,a.activities[ai].tasks[ti]);});setEdit(null);},del:()=>{change(a=>{a.activities[ai].tasks.splice(ti,1);});setEdit(null);onDeleted();}})}><Pencil className='h-4 w-4'/>Edit</Button>}</div>
+   <Facts rows={[['Energy',(t.energySourceLabels||[]).join(', ')],['PPE',(t.ppeCodes||[]).map((c:string)=>opts('ppe').find(o=>o.code===c)?.label||c).join(', ')],['Tools',(t.tools||[]).join(', ')],['Spares',(t.spares||[]).join(', ')],['Competencies',(t.competencies||[]).join('; ')],
+    ['Applies to',(t.applicability?.equipmentClasses||[]).join(', ')],['Conditions',(t.applicability?.conditions||[]).join('; ')],['Exclusions',(t.applicability?.exclusions||[]).join('; ')],['End state',t.expectedEndState],
+    ['Source',t.source?t.source.catalogue+' '+t.source.version+' · task '+String(t.source.taskId||'').slice(0,8):'']]}/>
   </section>
   <section className='space-y-2 rounded-xl border border-line p-3'>
    <h4 className='text-sm font-semibold text-ink'>SAF decision tree</h4>
@@ -413,8 +459,16 @@ function TaskLevel({asm,ai,ti,editable,opts,setEdit,change,openRisk,onDeleted}:{
    <ol className='space-y-1 text-sm'>{(t.decision?.path||[]).map((q:Row)=><li key={q.key} className='flex gap-2'><span className='min-w-0 flex-1 text-soft'>{q.question}</span><span className='font-semibold text-ink'>{q.answer}</span></li>)}</ol>
    {(t.decision?.permits||[]).length>0&&<p className='text-xs text-muted'>Permits: {t.decision.permits.map((c:string)=>opts('permits').find(o=>o.code===c)?.label||c).join(', ')}</p>}
   </section>
-  <Section title={'Steps ('+(t.steps||[]).length+')'}><ol className='space-y-2'>{(t.steps||[]).map((s:Row,i:number)=><li key={i} className='flex gap-2 rounded-xl border border-line p-2 text-sm text-ink'><span className='font-bold text-muted'>{i+1}</span><span className='min-w-0 flex-1'>{s.instruction}{s.holdPoint&&<Badge tone='warn'>Hold point</Badge>}</span></li>)}</ol></Section>
+  <Section title={'Steps ('+(t.steps||[]).length+')'}><ol className='space-y-2'>{(t.steps||[]).map((s:Row,i:number)=><li key={i} className='flex gap-2 rounded-xl border border-line p-2 text-sm text-ink'><span className='font-bold text-muted'>{i+1}</span><span className='min-w-0 flex-1 space-y-1'>
+    <span className='flex flex-wrap items-center gap-1 text-xs text-muted'>{s.phase&&<Badge tone='muted'>{words(s.phase)}</Badge>}{s.minutes?<span>{s.minutes} min{s.crew>1?' · crew '+s.crew:''}</span>:null}{s.critical&&<Badge tone='danger'>Critical</Badge>}{s.holdPoint&&<Badge tone='warn'>Hold point</Badge>}</span>
+    {s.title&&<span className='block font-semibold'>{s.title}</span>}<span className='block'>{s.instruction}</span>
+    {s.expectedResult&&<span className='block text-xs text-soft'>Expected: {s.expectedResult}</span>}
+    {(s.hazardCodes||[]).length>0&&<span className='block text-xs text-muted'>Hazards: {s.hazardCodes.map((h:string)=>(t.risks||[]).find((r:Row)=>r.hazardCode===h)?.hazardLabel||h).join(', ')}</span>}</span></li>)}</ol></Section>
+  {(t.measurements||[]).length>0&&<Section title={'Measurements ('+t.measurements.length+')'}><ul className='space-y-2'>{t.measurements.map((m:Row,i:number)=><li key={i} className='rounded-xl border border-line p-2 text-sm text-ink'><span className='font-semibold'>{m.name}</span>{m.unit&&<span className='text-muted'> ({m.unit})</span>} <Badge tone='muted'>{m.dataType}</Badge>{m.asFoundAsLeft&&<span className='text-xs text-muted'> · as found and as left</span>}{m.trend&&<span className='text-xs text-muted'> · trended</span>}
+    {m.method&&<span className='block text-xs text-soft'>{m.method}</span>}<span className='block text-xs text-muted'>Limits: {m.limits?.min!==null&&m.limits?.min!==undefined?'min '+m.limits.min+' ':''}{m.limits?.max!==null&&m.limits?.max!==undefined?'max '+m.limits.max+' ':''}{m.limits?.source}</span></li>)}</ul></Section>}
   {(t.acceptanceCriteria||[]).length>0&&<Section title='Acceptance criteria'><ul className='list-disc space-y-1 pl-5 text-sm text-ink'>{t.acceptanceCriteria.map((c:string,i:number)=><li key={i}>{c}</li>)}</ul></Section>}
+  {(t.followUp||[]).length>0&&<Section title='Follow-up rules'><ul className='space-y-1 text-sm text-ink'>{t.followUp.map((f:Row,i:number)=><li key={i} className='rounded-xl border border-line p-2'><span className='font-semibold'>{words(f.trigger)}</span> → {words(f.action)}{f.targetSubcategory?' ('+f.targetSubcategory+')':''}{f.condition&&<span className='block text-xs text-soft'>{f.condition}</span>}</li>)}</ul></Section>}
+  {(t.references||[]).length>0&&<Section title='References'><ul className='space-y-1 text-sm'>{t.references.map((r:Row,i:number)=><li key={i} className='rounded-xl border border-line p-2 text-ink'>{r.url?<a className='font-semibold text-brand underline' href={r.url} target='_blank' rel='noopener noreferrer'>{r.title}</a>:<span className='font-semibold'>{r.title}</span>}{r.application&&<span className='block text-xs text-soft'>{r.application}</span>}</li>)}</ul></Section>}
   <Section title={'Risk assessment ('+(t.risks||[]).length+')'}>
    {(t.risks||[]).map((r:Row,i:number)=><button key={i} type='button' onClick={()=>openRisk(i)} className='w-full space-y-1 rounded-xl border border-line p-3 text-left active:bg-page'>
     <span className='block text-sm font-semibold text-ink'>{r.hazardLabel||r.hazardCode}</span><span className='block text-xs text-muted'>{r.energySourceLabel}</span>

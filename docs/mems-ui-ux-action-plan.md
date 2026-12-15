@@ -423,3 +423,10 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - Theme roles only (`text-ink`, `text-soft`, `text-muted`, `border-line`, `bg-panel`, `bg-page`, `bg-brand`); warnings use `.mems-warning`.
 - Evidence: phone-size walk-through at 390 px in Daylight and Dark, reaching every level with no page errors and no horizontal overflow (fixture-based; live data not opened).
 - Details: [Asset Engineering Library](asset-engineering-library.md).
+
+## 33. Asset Engineering Library 1.1: v2 catalogue fields and Standards tab — 2026-12-16
+
+- Activity type field and column, task view with timed steps (phase, minutes, critical and hold-point badges, expected result, hazards at the step), measurements, follow-up rules, references, applicability, competencies and source; the task editor edits all of them with field verification.
+- New Standards tab: workflow defaults by subcategory (non-bypassable safety controls shown on every entry) and the technical reference library as a RichTable; saved with “Save library header”.
+- Machine states shown with plain labels from the masters API.
+- Evidence: phone-size walk-through at 360, 390 and 768 px in Daylight and Dark, through the Standards tab and an imported v2 task, with no page errors and no horizontal overflow (fixture-based; live data not opened).

@@ -1,0 +1,291 @@
+{
+ "code": "AEL-NET-01",
+ "name": "Industrial control network (Ethernet switches and links)",
+ "family": "Automation",
+ "status": "AUTHORED",
+ "description": "Managed industrial Ethernet switches in control panels, copper and fibre links, redundant ring or parallel paths, power supplies and the switch configuration and diagnostics.",
+ "function": "Carry control and diagnostic messages between controllers, drives, I/O and HMIs within the required latency, with failover through redundant links.",
+ "performanceStandard": "No port errors above the alarm threshold; redundant path healthy and failover tested; configuration backed up and matching the approved version.",
+ "operatingContext": "Failures are often intermittent: bad connectors, EMI, loops after changes; configuration changes need change control and cybersecurity care.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Machine networks",
+  "Plant OT backbone",
+  "Redundant ring networks"
+ ],
+ "disciplineCodes": [
+  "DIS-035",
+  "DIS-004",
+  "DIS-034"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_002",
+  "SAF_03_01_107"
+ ],
+ "energySourceLabels": [
+  "DC supply",
+  "Distribution panel"
+ ],
+ "components": [
+  {
+   "code": "AEL-NET-01-C01",
+   "name": "Managed switches",
+   "function": "Forward traffic between devices"
+  },
+  {
+   "code": "AEL-NET-01-C02",
+   "name": "Copper and fibre links",
+   "function": "Physical cabling"
+  },
+  {
+   "code": "AEL-NET-01-C03",
+   "name": "Redundant ring or link",
+   "function": "Provides an alternate path"
+  },
+  {
+   "code": "AEL-NET-01-C04",
+   "name": "Switch power supplies",
+   "function": "Feed the switches"
+  },
+  {
+   "code": "AEL-NET-01-C05",
+   "name": "Configuration and diagnostics",
+   "function": "Settings, backups and port statistics"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-NET-01-FM01",
+   "component": "Copper and fibre links",
+   "function": "",
+   "failureMode": "Link errors or loss",
+   "failureMasterCode": "FM-I-13AB5794C6AD",
+   "failureMasterLabel": "Network path fails to maintain reliable transfer",
+   "mechanism": "Damaged cable, poor termination, EMI or dirty fibre connectors",
+   "causes": [
+    "Vibration",
+    "Poor routing near power cables",
+    "Connector contamination"
+   ],
+   "localEffect": "CRC errors, intermittent device loss",
+   "endEffect": "Machine stops and communication faults",
+   "detectionMethods": [
+    "Port error counters",
+    "Cable test"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-NET-01-A001",
+    "AEL-NET-01-A003",
+    "AEL-NET-01-A005",
+    "AEL-NET-01-A007",
+    "AEL-NET-01-A008",
+    "AEL-NET-01-A010",
+    "AEL-NET-01-A013",
+    "AEL-NET-01-A017",
+    "AEL-NET-01-A021"
+   ]
+  },
+  {
+   "code": "AEL-NET-01-FM02",
+   "component": "Redundant ring or link",
+   "function": "",
+   "failureMode": "Redundant path not available",
+   "failureMasterCode": "FM-I-9E3254E4E0DD",
+   "failureMasterLabel": "Redundancy controller fails to detect primary loss",
+   "mechanism": "Ring broken unnoticed or failover misconfigured",
+   "causes": [
+    "Alarm not monitored",
+    "Configuration error"
+   ],
+   "localEffect": "No failover",
+   "endEffect": "Total loss of communication on the next fault",
+   "detectionMethods": [
+    "Redundancy status check",
+    "Failover test"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 144,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-NET-01-A001",
+    "AEL-NET-01-A002",
+    "AEL-NET-01-A003",
+    "AEL-NET-01-A004",
+    "AEL-NET-01-A005",
+    "AEL-NET-01-A006",
+    "AEL-NET-01-A007",
+    "AEL-NET-01-A008",
+    "AEL-NET-01-A009",
+    "AEL-NET-01-A010",
+    "AEL-NET-01-A011",
+    "AEL-NET-01-A012",
+    "AEL-NET-01-A013",
+    "AEL-NET-01-A014",
+    "AEL-NET-01-A015",
+    "AEL-NET-01-A016",
+    "AEL-NET-01-A017",
+    "AEL-NET-01-A018",
+    "AEL-NET-01-A019",
+    "AEL-NET-01-A020",
+    "AEL-NET-01-A021",
+    "AEL-NET-01-A022",
+    "AEL-NET-01-A023"
+   ]
+  },
+  {
+   "code": "AEL-NET-01-FM03",
+   "component": "Managed switches",
+   "function": "",
+   "failureMode": "Switch fails",
+   "failureMasterCode": "FM-I-757D5361319F",
+   "failureMasterLabel": "Device fails to respond to communication",
+   "mechanism": "Electronics or power failure, overheating",
+   "causes": [
+    "Panel heat",
+    "Power supply failure"
+   ],
+   "localEffect": "All ports down",
+   "endEffect": "Loss of control communication",
+   "detectionMethods": [
+    "Status LEDs and diagnostics"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-NET-01-A001",
+    "AEL-NET-01-A002",
+    "AEL-NET-01-A003",
+    "AEL-NET-01-A004",
+    "AEL-NET-01-A005",
+    "AEL-NET-01-A006",
+    "AEL-NET-01-A007",
+    "AEL-NET-01-A008",
+    "AEL-NET-01-A009",
+    "AEL-NET-01-A010",
+    "AEL-NET-01-A011",
+    "AEL-NET-01-A012",
+    "AEL-NET-01-A013",
+    "AEL-NET-01-A014",
+    "AEL-NET-01-A015",
+    "AEL-NET-01-A017",
+    "AEL-NET-01-A019",
+    "AEL-NET-01-A021",
+    "AEL-NET-01-A023"
+   ]
+  },
+  {
+   "code": "AEL-NET-01-FM04",
+   "component": "Configuration and diagnostics",
+   "function": "",
+   "failureMode": "Unauthorized or lost configuration",
+   "failureMasterCode": "FM-I-A308B26DDB91",
+   "failureMasterLabel": "Configuration integrity fails to preserve authorized state",
+   "mechanism": "Change without control or switch replaced without restoring the configuration",
+   "causes": [
+    "No backup",
+    "Weak access control"
+   ],
+   "localEffect": "Wrong VLAN or loop",
+   "endEffect": "Network outage or security exposure",
+   "detectionMethods": [
+    "Configuration comparison with backup"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-NET-01-A002",
+    "AEL-NET-01-A004",
+    "AEL-NET-01-A006",
+    "AEL-NET-01-A009",
+    "AEL-NET-01-A011",
+    "AEL-NET-01-A012",
+    "AEL-NET-01-A014",
+    "AEL-NET-01-A015",
+    "AEL-NET-01-A019",
+    "AEL-NET-01-A023"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 0,
+  "activities": 23,
+  "tasks": 23,
+  "steps": 166,
+  "risks": 74,
+  "mitigations": 245,
+  "measurements": 46,
+  "criticalSteps": 143,
+  "importedTasks": 23,
+  "activitiesBySubcategory": {
+   "MT01.01": 2,
+   "MT01.02": 2,
+   "MT01.03": 2,
+   "MT02.01": 1,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 2,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 2,
+   "MT03.03": 2,
+   "MT03.04": 2,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 2,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT04": 9,
+   "AT02": 10,
+   "AT05": 4
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC01": 9,
+   "AC03": 10,
+   "AC06": 4
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}
