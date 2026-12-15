@@ -1,0 +1,516 @@
+{
+ "code": "AEL-GBX-01",
+ "name": "Industrial helical and bevel-helical gearbox",
+ "family": "Power transmission",
+ "status": "AUTHORED",
+ "description": "Enclosed gear reducer with two to four helical or bevel-helical stages, case-hardened ground gears, rolling element bearings, splash or forced oil lubrication, shaft seals, a breather and, on larger units, an oil cooler, heater, backstop and oil level and temperature switches.",
+ "function": "Reduce motor speed and multiply torque to the driven machine continuously at rated load and service factor, without oil leakage and within the permitted oil temperature.",
+ "performanceStandard": "Transmits rated output torque × service factor; sump oil temperature below 90 °C (typically 70–80 °C); oil cleanliness ISO 4406 ≤ 18/16/13; no visible oil leakage at seals; vibration within ISO 10816-3.",
+ "operatingContext": "Indoor or outdoor, dusty or wet environments, continuous or start-stop duty, shock loads on crushers and conveyors.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Conveyor drive",
+  "Mixer and agitator drive",
+  "Crusher and mill drive",
+  "Cooling tower fan drive",
+  "Extruder drive"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-030",
+  "DIS-031"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_103",
+  "SAF_03_08_004",
+  "SAF_03_03_001",
+  "SAF_03_02_009"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Gear train",
+  "Hot surface",
+  "Suspended load",
+  "Stored torsion"
+ ],
+ "components": [
+  {
+   "code": "AEL-GBX-01-C01",
+   "name": "Gear sets (helical and bevel)",
+   "function": "Transmit torque at the reduction ratio"
+  },
+  {
+   "code": "AEL-GBX-01-C02",
+   "name": "Input, intermediate and output shafts",
+   "function": "Carry the gears"
+  },
+  {
+   "code": "AEL-GBX-01-C03",
+   "name": "Rolling element bearings",
+   "function": "Locate the shafts and carry gear loads"
+  },
+  {
+   "code": "AEL-GBX-01-C04",
+   "name": "Housing and inspection covers",
+   "function": "Contain oil and hold gear centres"
+  },
+  {
+   "code": "AEL-GBX-01-C05",
+   "name": "Shaft seals",
+   "function": "Keep oil in and contaminants out"
+  },
+  {
+   "code": "AEL-GBX-01-C06",
+   "name": "Breather",
+   "function": "Lets the housing breathe without admitting dust and water"
+  },
+  {
+   "code": "AEL-GBX-01-C07",
+   "name": "Oil, pump, filter and cooler",
+   "function": "Lubricate and cool the gear mesh and bearings"
+  },
+  {
+   "code": "AEL-GBX-01-C08",
+   "name": "Backstop",
+   "function": "Prevents reverse running of inclined conveyors"
+  },
+  {
+   "code": "AEL-GBX-01-C09",
+   "name": "Torque arm or foot mounting",
+   "function": "Reacts output torque"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-GBX-01-FM01",
+   "component": "Gear sets (helical and bevel)",
+   "function": "",
+   "failureMode": "Gear tooth surface pits and spalls",
+   "failureMasterCode": "FM-I-87B9A8449720",
+   "failureMasterLabel": "Gear tooth surface fails to transmit load",
+   "mechanism": "Contact fatigue of the tooth flanks: micropitting progressing to macropitting and spalling",
+   "causes": [
+    "Oil viscosity too low or degraded",
+    "Overload above service factor",
+    "Misalignment of the mesh",
+    "Water in the oil"
+   ],
+   "localEffect": "Rising noise and gear-mesh vibration with sidebands, metal particles in the oil",
+   "endEffect": "Tooth breakage and loss of drive",
+   "detectionMethods": [
+    "Vibration spectrum (gear mesh and sidebands)",
+    "Oil analysis (ferrous density, PQ index)",
+    "Inspection through covers"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-GBX-01-A004",
+    "AEL-GBX-01-A006",
+    "AEL-GBX-01-A007",
+    "AEL-GBX-01-A008",
+    "AEL-GBX-01-A009",
+    "AEL-GBX-01-A011",
+    "AEL-GBX-01-A016",
+    "AEL-GBX-01-A021",
+    "AEL-GBX-01-A025",
+    "AEL-GBX-01-A026",
+    "AEL-GBX-01-A029",
+    "AEL-GBX-01-A030",
+    "AEL-GBX-01-A031",
+    "AEL-GBX-01-A033",
+    "AEL-GBX-01-A034",
+    "AEL-GBX-01-A036",
+    "AEL-GBX-01-A037",
+    "AEL-GBX-01-A038",
+    "AEL-GBX-01-A040",
+    "AEL-GBX-01-A041",
+    "AEL-GBX-01-A043",
+    "AEL-GBX-01-A044",
+    "AEL-GBX-01-A048",
+    "AEL-GBX-01-A050",
+    "AEL-GBX-01-A051"
+   ]
+  },
+  {
+   "code": "AEL-GBX-01-FM02",
+   "component": "Gear sets (helical and bevel)",
+   "function": "",
+   "failureMode": "Gear tooth breaks",
+   "failureMasterCode": "FM-I-3625A1731451",
+   "failureMasterLabel": "Gear tooth fails to transmit load",
+   "mechanism": "Bending fatigue or shock overload cracks the tooth root",
+   "causes": [
+    "Shock loads from jams",
+    "Backlash lost by bearing wear",
+    "Previous pitting"
+   ],
+   "localEffect": "Sudden knock once per revolution",
+   "endEffect": "Immediate loss of drive and secondary damage",
+   "detectionMethods": [
+    "Vibration impact detection",
+    "Inspection"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-GBX-01-A001",
+    "AEL-GBX-01-A007",
+    "AEL-GBX-01-A010",
+    "AEL-GBX-01-A019",
+    "AEL-GBX-01-A021"
+   ]
+  },
+  {
+   "code": "AEL-GBX-01-FM03",
+   "component": "Rolling element bearings",
+   "function": "",
+   "failureMode": "Bearing wears or spalls",
+   "failureMasterCode": "FM-I-6A45F718202F",
+   "failureMasterLabel": "Bearing fails to sustain cyclic rolling load",
+   "mechanism": "Rolling contact fatigue accelerated by contaminated or degraded oil",
+   "causes": [
+    "Particle and water contamination",
+    "Oil level too low",
+    "Overload"
+   ],
+   "localEffect": "Bearing defect frequencies in the spectrum, temperature rise",
+   "endEffect": "Shaft displacement, gear misalignment, seizure",
+   "detectionMethods": [
+    "Vibration envelope",
+    "Oil analysis",
+    "Temperature"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-GBX-01-A001",
+    "AEL-GBX-01-A004",
+    "AEL-GBX-01-A007",
+    "AEL-GBX-01-A008",
+    "AEL-GBX-01-A009",
+    "AEL-GBX-01-A011",
+    "AEL-GBX-01-A013",
+    "AEL-GBX-01-A021",
+    "AEL-GBX-01-A026",
+    "AEL-GBX-01-A030",
+    "AEL-GBX-01-A031",
+    "AEL-GBX-01-A033",
+    "AEL-GBX-01-A034",
+    "AEL-GBX-01-A037",
+    "AEL-GBX-01-A041",
+    "AEL-GBX-01-A042",
+    "AEL-GBX-01-A043",
+    "AEL-GBX-01-A044",
+    "AEL-GBX-01-A045",
+    "AEL-GBX-01-A046",
+    "AEL-GBX-01-A048",
+    "AEL-GBX-01-A051",
+    "AEL-GBX-01-A052"
+   ]
+  },
+  {
+   "code": "AEL-GBX-01-FM04",
+   "component": "Oil, pump, filter and cooler",
+   "function": "",
+   "failureMode": "Oil overheats and degrades",
+   "failureMasterCode": "FM-I-E93BBB441EC9",
+   "failureMasterLabel": "Lubricant fails to maintain required properties",
+   "mechanism": "Oxidation and viscosity loss at high temperature; additive depletion",
+   "causes": [
+    "Blocked cooling fins or cooler",
+    "Overfilling causing churning",
+    "High ambient",
+    "Overload"
+   ],
+   "localEffect": "Sump temperature high, dark oil, varnish",
+   "endEffect": "Accelerated gear and bearing wear",
+   "detectionMethods": [
+    "Sump temperature trend",
+    "Oil analysis (viscosity, oxidation, TAN)"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-GBX-01-A003",
+    "AEL-GBX-01-A004",
+    "AEL-GBX-01-A006",
+    "AEL-GBX-01-A008",
+    "AEL-GBX-01-A013",
+    "AEL-GBX-01-A016",
+    "AEL-GBX-01-A017",
+    "AEL-GBX-01-A020",
+    "AEL-GBX-01-A031",
+    "AEL-GBX-01-A034",
+    "AEL-GBX-01-A044",
+    "AEL-GBX-01-A048"
+   ]
+  },
+  {
+   "code": "AEL-GBX-01-FM05",
+   "component": "Shaft seals",
+   "function": "",
+   "failureMode": "Oil leaks past shaft seals or covers",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Lip seal wear, hardened elastomer, scored shaft or blocked breather pressurizing the case",
+   "causes": [
+    "Breather blocked",
+    "Shaft groove under lip",
+    "Overfilling"
+   ],
+   "localEffect": "Oil on the housing, low oil level",
+   "endEffect": "Oil starvation and environmental contamination; slip hazard",
+   "detectionMethods": [
+    "Visual inspection",
+    "Oil level check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-GBX-01-A002",
+    "AEL-GBX-01-A003",
+    "AEL-GBX-01-A005",
+    "AEL-GBX-01-A006",
+    "AEL-GBX-01-A011",
+    "AEL-GBX-01-A015",
+    "AEL-GBX-01-A022",
+    "AEL-GBX-01-A023",
+    "AEL-GBX-01-A024",
+    "AEL-GBX-01-A027",
+    "AEL-GBX-01-A028",
+    "AEL-GBX-01-A032",
+    "AEL-GBX-01-A039",
+    "AEL-GBX-01-A047"
+   ]
+  },
+  {
+   "code": "AEL-GBX-01-FM06",
+   "component": "Breather",
+   "function": "",
+   "failureMode": "Breather admits water and dust or blocks",
+   "failureMasterCode": "FM-I-7AD6F99E4A40",
+   "failureMasterLabel": "Lubricant containment fails to exclude contamination",
+   "mechanism": "Saturated or missing breather element lets humid air and dust enter as the case cools",
+   "causes": [
+    "No desiccant breather in wet areas",
+    "Element not changed"
+   ],
+   "localEffect": "Water and particles in oil analysis",
+   "endEffect": "Bearing and gear wear, rust",
+   "detectionMethods": [
+    "Desiccant colour",
+    "Oil analysis water and particle count"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-GBX-01-A002",
+    "AEL-GBX-01-A005",
+    "AEL-GBX-01-A008",
+    "AEL-GBX-01-A017",
+    "AEL-GBX-01-A042",
+    "AEL-GBX-01-A045",
+    "AEL-GBX-01-A046",
+    "AEL-GBX-01-A052"
+   ]
+  },
+  {
+   "code": "AEL-GBX-01-FM07",
+   "component": "Torque arm or foot mounting",
+   "function": "",
+   "failureMode": "Mounting or torque arm loosens",
+   "failureMasterCode": "FM-I-572A6AE1398D",
+   "failureMasterLabel": "Mounting fails to retain position",
+   "mechanism": "Cyclic torque reaction loosens bolts and wears the torque arm bushes",
+   "causes": [
+    "Bolts not torqued or locked",
+    "Worn torque arm bush"
+   ],
+   "localEffect": "Movement, fretting dust, misalignment",
+   "endEffect": "Shaft and coupling overload, fatigue of the output shaft",
+   "detectionMethods": [
+    "Bolt torque check",
+    "Visual check of bushes"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-GBX-01-A005",
+    "AEL-GBX-01-A007",
+    "AEL-GBX-01-A014",
+    "AEL-GBX-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-GBX-01-FM08",
+   "component": "Backstop",
+   "function": "",
+   "failureMode": "Backstop fails to hold the load",
+   "failureMasterCode": "FM-I-4EAE66D22C3B",
+   "failureMasterLabel": "Holding device fails to retain position",
+   "mechanism": "Sprag or roller wear or wrong lubricant allows reverse rotation",
+   "causes": [
+    "Wrong oil (EP additives in sprag backstops)",
+    "Wear",
+    "Overload"
+   ],
+   "localEffect": "Conveyor runs back on stop",
+   "endEffect": "Material spill, injury risk, damage",
+   "detectionMethods": [
+    "Backstop hold test",
+    "Inspection"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-GBX-01-A010",
+    "AEL-GBX-01-A012",
+    "AEL-GBX-01-A026",
+    "AEL-GBX-01-A030",
+    "AEL-GBX-01-A033",
+    "AEL-GBX-01-A037",
+    "AEL-GBX-01-A041",
+    "AEL-GBX-01-A043",
+    "AEL-GBX-01-A051"
+   ]
+  },
+  {
+   "code": "AEL-GBX-01-FM09",
+   "component": "Input, intermediate and output shafts",
+   "function": "",
+   "failureMode": "Shaft or key fails in fatigue",
+   "failureMasterCode": "FM-I-9CF26BEAB88D",
+   "failureMasterLabel": "Key or spline fails to transmit torque",
+   "mechanism": "Fretting at the keyway and bending fatigue under overhung load",
+   "causes": [
+    "Excessive belt or chain overhung load",
+    "Loose hub fit"
+   ],
+   "localEffect": "Key fretting, 1× vibration",
+   "endEffect": "Output shaft fracture and dropped load on vertical drives",
+   "detectionMethods": [
+    "Inspection",
+    "Vibration"
+   ],
+   "severity": 8,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-GBX-01-A001",
+    "AEL-GBX-01-A010",
+    "AEL-GBX-01-A035",
+    "AEL-GBX-01-A049"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 9,
+  "failureModes": 9,
+  "highCriticality": 2,
+  "activities": 52,
+  "tasks": 53,
+  "steps": 325,
+  "risks": 179,
+  "mitigations": 496,
+  "measurements": 63,
+  "criticalSteps": 167,
+  "importedTasks": 31,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 2,
+   "MT01.03": 2,
+   "MT02.01": 5,
+   "MT02.02": 2,
+   "MT02.03": 6,
+   "MT02.04": 4,
+   "MT02.05": 1,
+   "MT02.06": 4,
+   "MT02.07": 1,
+   "MT02.08": 2,
+   "MT03.01": 4,
+   "MT03.02": 2,
+   "MT03.03": 4,
+   "MT03.04": 2,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 3,
+   "MT03.08": 5
+  },
+  "activitiesByType": {
+   "AT11": 5,
+   "AT04": 1,
+   "AT07": 11,
+   "AT03": 14,
+   "AT09": 4,
+   "AT15": 1,
+   "AT10": 2,
+   "AT08": 1,
+   "AT05": 6,
+   "AT13": 2,
+   "AT12": 5
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 33,
+   "AC01": 20
+  }
+ },
+ "references": [
+  "AGMA 6013 Industrial enclosed gear drives",
+  "ISO 6336 Calculation of load capacity of spur and helical gears",
+  "ISO 4406 Hydraulic fluid power – particle contamination code"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

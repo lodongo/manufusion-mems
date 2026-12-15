@@ -1,0 +1,1263 @@
+{
+ "code": "AEL-PMP-01-A053",
+ "name": "Preservation servicing",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.08",
+ "subcategoryName": "Preservation Maintenance",
+ "activityTypeCode": "AT10",
+ "activityTypeName": "Preservation and Return to Service",
+ "nature": "DO",
+ "objective": "Maintain or restore fitness of stored or idle equipment through preservation servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
+ "addressesFailureModes": [
+  "AEL-PMP-01-FM05",
+  "AEL-PMP-01-FM07",
+  "AEL-PMP-01-FM08"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_02_001",
+  "SAF_03_07_126",
+  "SAF_03_01_001",
+  "SAF_03_01_106"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "Rotating shaft",
+  "Mixed incompatible chemical inventory",
+  "AC mains",
+  "Motor control centre"
+ ],
+ "durationMinutes": 83,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC01",
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_04_002",
+  "SAF_08_04_007"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "4e7019f5-9095-5fc4-acc4-47b78a45d800"
+ },
+ "tasks": [
+  {
+   "code": "AEL-PMP-01-A053-T01",
+   "sequence": 1,
+   "name": "Fit approved protective covers to stored pipe flanges and nozzles",
+   "nature": "DO",
+   "machineState": "OFFLINE_STANDBY",
+   "objective": "Maintain or restore fitness of stored or idle equipment. Fit approved protective covers to stored pipe flanges and nozzles.",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Confirm storage state, OEM preservation plan, environmental condition, next inspection and depreservation restrictions. Confirm asset/assembly identity and applicability of fit approved protective covers to stored pipe flanges and nozzles.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Verify evidence and access authorization",
+     "instruction": "Confirm offline/disconnected or read-only task boundary, asset identity and approved reference records for Stored piping spool or pump nozzle. No unauthorized equipment operation or operational command.",
+     "phase": "PREPARE",
+     "minutes": 3,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Correct evidence and authorized access verified.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Confirm component ID, clean condition and approved end-protection method",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Correct protection selected",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Fit clean compatible caps without damaging gasket faces or trapping contamination",
+     "phase": "EXECUTE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Openings protected",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Label storage condition and verify protective covers are secure",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Storage record updated",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record preservation materials, date, storage condition and next review; retain return-to-service restrictions until formally released.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Openings protected documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "All applicable openings protected and traceable"
+   ],
+   "expectedEndState": "All applicable openings protected and traceable",
+   "measurements": [
+    {
+     "code": "AEL-PMP-01-A053-T01-M01",
+     "name": "Openings protected",
+     "unit": "count",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Stored piping spool or pump nozzle test/inspection procedure for openings protected; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Stored piping spool or pump nozzle OEM/design/quality/legal acceptance specification for openings protected"
+     }
+    }
+   ],
+   "tools": [
+    "Approved protective caps",
+    "Labels",
+    "Clean wipes"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent mechanical personnel for Stored piping spool or pump nozzle",
+    "Approved fit approved protective covers to stored pipe flanges and nozzles method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Stored piping spool or pump nozzle"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Confirm storage state, OEM preservation plan, environmental condition, next inspection and depreservation restrictions."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_04_001"
+   ],
+   "durationMinutes": 31,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Stored piping spool or pump nozzle manufacturer/model maintenance or approved engineering procedure: Fit approved protective covers to stored pipe flanges and nozzles",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "no"
+    },
+    "verdict": {
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [
+    {
+     "code": "AEL-PMP-01-A053-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Fit approved protective covers to stored pipe flanges and nozzles’ on the stored piping spool or pump nozzle, at step 1 confirm maintenance objective and scope; 2 verify evidence and access authorization; 3 confirm component id, clean condition and approved end-protection…; 4 fit clean compatible caps without damaging gasket faces or trapping…; 5 label storage condition and verify protective covers are secure; 6 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PMP-01-A053-T01-R02",
+     "hazardCode": "SAF_01_13_001",
+     "hazardLabel": "Heavy manual lifting",
+     "hazardCategory": "Ergonomics",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Heavy manual lifting during ‘Fit approved protective covers to stored pipe flanges and nozzles’ on the stored piping spool or pump nozzle, at step 3 confirm component id, clean condition and approved end-protection…; 4 fit clean compatible caps without damaging gasket faces or trapping…; 5 label storage condition and verify protective covers are secure.",
+     "consequence": "Musculoskeletal injury",
+     "injuryCodes": [
+      "INJ-ERG-01"
+     ],
+     "injuryLabels": [
+      "Lumbar strain"
+     ],
+     "impactCode": "SAF_02_01_017",
+     "initial": {
+      "P": 2,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ERG-HC03-01",
+       "controlLabel": "Lift assist and mechanical handling",
+       "hierarchyCode": "HC03",
+       "instruction": "Use suitable mechanical handling assistance for loads exceeding assessed manual-handling capability.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ERG-HC04-01",
+       "controlLabel": "Task ergonomic assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Assess load, reach, posture and staffing before handling.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 8,
+   "maxResidualScore": 4,
+   "activityCode": "AEL-PMP-01-A053",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "4e7019f5-9095-5fc4-acc4-47b78a45d800",
+    "taskId": "388141fe-b8d0-545d-a5cc-2c1dcd8f0137",
+    "patternId": "dc0aeb2c-6336-55b2-a0e9-f3757b9380d9"
+   }
+  },
+  {
+   "code": "AEL-PMP-01-A053-T02",
+   "sequence": 2,
+   "name": "Preserve idle centrifugal pump wet end under approved storage plan",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "Maintain or restore fitness of stored or idle equipment. Preserve idle centrifugal pump wet end under approved storage plan.",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_06_101",
+    "SAF_03_02_001",
+    "SAF_03_07_126",
+    "SAF_03_01_001",
+    "SAF_03_01_106"
+   ],
+   "energySourceLabels": [
+    "Pressurized process liquid",
+    "Rotating shaft",
+    "Mixed incompatible chemical inventory",
+    "AC mains",
+    "Motor control centre"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Confirm storage state, OEM preservation plan, environmental condition, next inspection and depreservation restrictions. Confirm asset/assembly identity and applicability of preserve idle centrifugal pump wet end under approved storage plan.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Establish verified safe intervention state",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "phase": "ISOLATE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_01_001",
+      "SAF_01_08_001",
+      "SAF_01_01_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Verify pump isolation, safe drained state and compatible preservation medium",
+     "phase": "EXECUTE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Safe state and medium approved",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_01_001",
+      "SAF_01_04_001",
+      "SAF_01_08_001",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Apply OEM-specified preservation treatment and close designated connections",
+     "phase": "EXECUTE",
+     "minutes": 12,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Wet end protected",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_01_001",
+      "SAF_01_08_001",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Label medium, storage orientation and depreservation requirements",
+     "phase": "EXECUTE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Preservation traceability established",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_01_001",
+      "SAF_01_08_001",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Restore protection and document release or safe hold",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Idle centrifugal pump. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "phase": "CLOSE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_01_001",
+      "SAF_01_04_001",
+      "SAF_01_01_010"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record preservation materials, date, storage condition and next review; retain return-to-service restrictions until formally released.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Preservation date documented against approved equipment-specific acceptance criteria",
+    "Fluid quantity documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Pump preserved and return-to-service precautions documented"
+   ],
+   "expectedEndState": "Pump preserved and return-to-service precautions documented",
+   "measurements": [
+    {
+     "code": "AEL-PMP-01-A053-T02-M01",
+     "name": "Preservation date",
+     "unit": "",
+     "dataType": "DATE",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Idle centrifugal pump test/inspection procedure for preservation date; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Idle centrifugal pump OEM/design/quality/legal acceptance specification for preservation date"
+     }
+    },
+    {
+     "code": "AEL-PMP-01-A053-T02-M02",
+     "name": "Fluid quantity",
+     "unit": "L",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Idle centrifugal pump test/inspection procedure for fluid quantity; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Idle centrifugal pump OEM/design/quality/legal acceptance specification for fluid quantity"
+     }
+    }
+   ],
+   "tools": [
+    "Approved preservative",
+    "Compatible caps",
+    "Labels"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent mechanical personnel for Idle centrifugal pump",
+    "Approved preserve idle centrifugal pump wet end under approved storage plan method",
+    "Site-specific safe work and stop-work authorization",
+    "Equipment-specific hazardous energy isolation"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Idle centrifugal pump"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Confirm storage state, OEM preservation plan, environmental condition, next inspection and depreservation restrictions."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_01_005",
+    "SAF_09_03_002",
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_01_004",
+    "SAF_09_04_003"
+   ],
+   "durationMinutes": 52,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "pump",
+     "title": "KSB Centrifugal Pump Lexicon — Maintenance",
+     "url": "https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/maintenance-1116120",
+     "application": "Pump bearing, shaft seal, coupling alignment and maintenance scope; installed operating manual controls details."
+    },
+    {
+     "key": "loto",
+     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
+     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
+    },
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Idle centrifugal pump manufacturer/model maintenance or approved engineering procedure: Preserve idle centrifugal pump wet end under approved storage plan",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC04",
+     "AC16"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_04_002",
+     "SAF_08_04_007"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-PMP-01-A053-T02-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Preserve idle centrifugal pump wet end under approved storage plan’ on the idle centrifugal pump, at step 1 confirm maintenance objective and scope; 3 verify pump isolation, safe drained state and compatible preservation…; 4 apply oem-specified preservation treatment and close designated…; 5 label medium, storage orientation and depreservation requirements; 7 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PMP-01-A053-T02-R02",
+     "hazardCode": "SAF_01_09_010",
+     "hazardLabel": "Pressurized pipe opening",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_101",
+     "energySourceLabel": "Pressurized process liquid",
+     "exposure": "Pressurized pipe opening during ‘Preserve idle centrifugal pump wet end under approved storage plan’ on the idle centrifugal pump, at step 2 establish verified safe intervention state; 3 verify pump isolation, safe drained state and compatible preservation…; 4 apply oem-specified preservation treatment and close designated…; 5 label medium, storage orientation and depreservation requirements; 6 restore protection and document release or safe hold.",
+     "consequence": "Fluid jet, pressure release or fragmentation injury",
+     "injuryCodes": [
+      "INJ-PRS-01"
+     ],
+     "injuryLabels": [
+      "Blunt or penetrating injury from fragments"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PRS-HC03-02",
+       "controlLabel": "Lockable isolation and monitored pressure indication",
+       "hierarchyCode": "HC03",
+       "instruction": "Where circuit opening is required, isolate all pressure sources and monitor residual pressure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PRS-HC04-02",
+       "controlLabel": "Verify isolation and residual pressure",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify residual pressure is safe before loosening any pressure boundary; no opening for external checks.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PMP-01-A053-T02-R03",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Exposed rotating shaft during ‘Preserve idle centrifugal pump wet end under approved storage plan’ on the idle centrifugal pump, at step 2 establish verified safe intervention state; 3 verify pump isolation, safe drained state and compatible preservation…; 4 apply oem-specified preservation treatment and close designated…; 5 label medium, storage orientation and depreservation requirements; 6 restore protection and document release or safe hold.",
+     "consequence": "Entanglement, crushing or amputation",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 4,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Restore required fixed guarding before authorized energization.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 15,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PMP-01-A053-T02-R04",
+     "hazardCode": "SAF_01_08_001",
+     "hazardLabel": "Corrosive chemical splash",
+     "hazardCategory": "Chemicals",
+     "energySourceCode": "SAF_03_07_126",
+     "energySourceLabel": "Mixed incompatible chemical inventory",
+     "exposure": "Corrosive chemical splash during ‘Preserve idle centrifugal pump wet end under approved storage plan’ on the idle centrifugal pump, at step 2 establish verified safe intervention state; 3 verify pump isolation, safe drained state and compatible preservation…; 4 apply oem-specified preservation treatment and close designated…; 5 label medium, storage orientation and depreservation requirements.",
+     "consequence": "Chemical skin or eye burn",
+     "injuryCodes": [
+      "INJ-ACID-01"
+     ],
+     "injuryLabels": [
+      "Chemical skin burns"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ACID-HC03-01",
+       "controlLabel": "Closed chemical transfer and dosing",
+       "hierarchyCode": "HC03",
+       "instruction": "Transfer chemical through the closed dosing pump or drum pump, not by pouring.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ACID-HC04-01",
+       "controlLabel": "SDS-based assessment and chemical compatibility review",
+       "hierarchyCode": "HC04",
+       "instruction": "Review actual substance SDS and material compatibility; apply only where corrosive substance exposure exists.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ACID-HC04-02",
+       "controlLabel": "Approved CIP and line-opening isolation",
+       "hierarchyCode": "HC04",
+       "instruction": "For chemical line opening, verify approved chemical isolation, draining and safe condition.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ACID-HC05-01",
+       "controlLabel": "Chemical-resistant gloves selected by permeation data",
+       "hierarchyCode": "HC05",
+       "instruction": "Select chemical-resistant gloves for actual substance using permeation data.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ACID-HC05-02",
+       "controlLabel": "Splash goggles and face shield",
+       "hierarchyCode": "HC05",
+       "instruction": "Use suitable splash eye/face protection for residual exposure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PMP-01-A053-T02-R05",
+     "hazardCode": "SAF_01_01_010",
+     "hazardLabel": "Unexpected machine startup",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Unexpected machine startup during ‘Preserve idle centrifugal pump wet end under approved storage plan’ on the idle centrifugal pump, at step 2 establish verified safe intervention state; 3 verify pump isolation, safe drained state and compatible preservation…; 4 apply oem-specified preservation treatment and close designated…; 5 label medium, storage orientation and depreservation requirements; 6 restore protection and document release or safe hold.",
+     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 45,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 15,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
+       "hierarchyCode": "HC04",
+       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PMP-01-A053-T02-R06",
+     "hazardCode": "SAF_01_04_001",
+     "hazardLabel": "Oil spill",
+     "hazardCategory": "Slips and trips",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Oil spill during ‘Preserve idle centrifugal pump wet end under approved storage plan’ on the idle centrifugal pump, at step 3 verify pump isolation, safe drained state and compatible preservation…; 6 restore protection and document release or safe hold.",
+     "consequence": "Slip/fall injury",
+     "injuryCodes": [
+      "INJ-SLIP-01"
+     ],
+     "injuryLabels": [
+      "Ankle sprain"
+     ],
+     "impactCode": "SAF_02_01_007",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-SLIP-HC03-01",
+       "controlLabel": "Drainage and containment",
+       "hierarchyCode": "HC03",
+       "instruction": "Provide compatible drip containment where lubricant or fluid can be released.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-SLIP-HC04-01",
+       "controlLabel": "Prompt spill response and housekeeping inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Clean spills promptly and verify walking surfaces before leaving.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-PMP-01-A053",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "4e7019f5-9095-5fc4-acc4-47b78a45d800",
+    "taskId": "fed219a2-26b7-5aa4-937b-0252f21ef9fc",
+    "patternId": "95deb60f-6057-5a7a-8a51-9bf208116df9"
+   }
+  }
+ ]
+}

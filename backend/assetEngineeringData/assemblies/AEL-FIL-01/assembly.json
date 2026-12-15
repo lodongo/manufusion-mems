@@ -1,0 +1,266 @@
+{
+ "code": "AEL-FIL-01",
+ "name": "Rotary filler (bowl and filling valves)",
+ "family": "Packaging machinery",
+ "status": "AUTHORED",
+ "description": "Rotary filler with product bowl or ring tank, filling valves and nozzles, centring and lifting devices, star wheels, drive, CIP connections and the product pressure and level control.",
+ "function": "Fill each container to the specified level or volume at the rated speed, hygienically and without spillage or contamination.",
+ "performanceStandard": "Fill level or weight within the legal and quality tolerance; filler efficiency at target; nozzles and valves clean after CIP; no product leaks.",
+ "operatingContext": "Product-contact machine under CIP and food safety control; changeovers and high speed make adjustment and jams common.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-PLS",
+  "SEC-LOG",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [
+  "Beverage fillers",
+  "Dairy fillers",
+  "Liquid detergent fillers"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-042",
+  "DIS-004"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_010",
+  "SAF_03_05_001",
+  "SAF_03_05_005",
+  "SAF_03_06_107",
+  "SAF_03_06_108",
+  "SAF_03_07_103",
+  "SAF_03_08_115",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Moving machine element",
+  "Compressed air header",
+  "Air operated valve",
+  "Bottling filler bowl",
+  "Carbonated product vessel",
+  "CIP chemical circuit",
+  "Hot CIP solution",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-FIL-01-C01",
+   "name": "Product bowl or ring tank",
+   "function": "Holds product at controlled pressure and level"
+  },
+  {
+   "code": "AEL-FIL-01-C02",
+   "name": "Filling valves and nozzles",
+   "function": "Dose product into containers"
+  },
+  {
+   "code": "AEL-FIL-01-C03",
+   "name": "Lifting and centring devices",
+   "function": "Hold containers at the valve"
+  },
+  {
+   "code": "AEL-FIL-01-C04",
+   "name": "Star wheels and guides",
+   "function": "Transfer containers"
+  },
+  {
+   "code": "AEL-FIL-01-C05",
+   "name": "Main drive",
+   "function": "Turns the carousel"
+  },
+  {
+   "code": "AEL-FIL-01-C06",
+   "name": "Level and pressure control",
+   "function": "Controls fill conditions"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-FIL-01-FM01",
+   "component": "Filling valves and nozzles",
+   "function": "",
+   "failureMode": "Fill level out of tolerance",
+   "failureMasterCode": "FM-I-A472F3298C40",
+   "failureMasterLabel": "Metering system fails to deliver required quantity",
+   "mechanism": "Valve seal wear, vent tube damage or level control drift",
+   "causes": [
+    "Seal wear",
+    "Bent vent tube",
+    "Control drift"
+   ],
+   "localEffect": "Under or over fills",
+   "endEffect": "Legal underfill or product loss",
+   "detectionMethods": [
+    "Fill level checks",
+    "Reject counts"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FIL-01-A004",
+    "AEL-FIL-01-A006",
+    "AEL-FIL-01-A009",
+    "AEL-FIL-01-A010",
+    "AEL-FIL-01-A012",
+    "AEL-FIL-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-FIL-01-FM02",
+   "component": "Filling valves and nozzles",
+   "function": "",
+   "failureMode": "Product residue or biofilm in nozzles",
+   "failureMasterCode": "FM-I-728952080C67",
+   "failureMasterLabel": "Cleaning system fails to remove residue",
+   "mechanism": "CIP not reaching all surfaces of valves and nozzles",
+   "causes": [
+    "CIP cycle shortened",
+    "Seal damage creates crevice"
+   ],
+   "localEffect": "Residue on swab",
+   "endEffect": "Product contamination",
+   "detectionMethods": [
+    "ATP or swab testing",
+    "Visual inspection"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 135,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FIL-01-A002",
+    "AEL-FIL-01-A003",
+    "AEL-FIL-01-A004",
+    "AEL-FIL-01-A005",
+    "AEL-FIL-01-A006",
+    "AEL-FIL-01-A007",
+    "AEL-FIL-01-A008",
+    "AEL-FIL-01-A009",
+    "AEL-FIL-01-A010",
+    "AEL-FIL-01-A011",
+    "AEL-FIL-01-A012",
+    "AEL-FIL-01-A013",
+    "AEL-FIL-01-A014",
+    "AEL-FIL-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-FIL-01-FM03",
+   "component": "Star wheels and guides",
+   "function": "",
+   "failureMode": "Container jams at transfer",
+   "failureMasterCode": "FM-I-807573C70537",
+   "failureMasterLabel": "Guide fails to maintain free passage",
+   "mechanism": "Wear, wrong change parts or timing error between star wheels",
+   "causes": [
+    "Change part error",
+    "Wear"
+   ],
+   "localEffect": "Broken containers, stoppages",
+   "endEffect": "Downtime and glass or foreign body risk",
+   "detectionMethods": [
+    "Jam log",
+    "Timing check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FIL-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-FIL-01-FM04",
+   "component": "Product bowl or ring tank",
+   "function": "",
+   "failureMode": "Bowl seal leak",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Rotary joint or seal wear",
+   "causes": [
+    "Seal wear",
+    "Wrong lubricant"
+   ],
+   "localEffect": "Leak",
+   "endEffect": "Product loss and contamination",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FIL-01-A004",
+    "AEL-FIL-01-A006",
+    "AEL-FIL-01-A009",
+    "AEL-FIL-01-A010",
+    "AEL-FIL-01-A012",
+    "AEL-FIL-01-A015"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 104,
+  "risks": 63,
+  "mitigations": 198,
+  "measurements": 28,
+  "criticalSteps": 85,
+  "importedTasks": 14,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 2,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 2,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 1,
+   "AT07": 8,
+   "AT13": 6
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 7,
+   "AC01": 8
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

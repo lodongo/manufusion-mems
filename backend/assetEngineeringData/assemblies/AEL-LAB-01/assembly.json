@@ -1,0 +1,255 @@
+{
+ "code": "AEL-LAB-01",
+ "name": "Labeller",
+ "family": "Packaging machinery",
+ "status": "AUTHORED",
+ "description": "Labeller with label magazine or reel, guide rollers and web path, applicator (glue pallets or peel plate), vacuum drum, star wheels, sensors and code printer.",
+ "function": "Apply the correct label straight, at the specified position and with readable coding on every container.",
+ "performanceStandard": "Label position within tolerance; no flags or missing labels; label and code verified correct at changeover.",
+ "operatingContext": "Wrong-label events are a recall risk; web path rollers and sensors set the accuracy; glue systems are hot.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-PLS",
+  "SEC-LOG",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [
+  "Wrap-around labellers",
+  "Pressure-sensitive labellers",
+  "Glue labellers"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-041",
+  "DIS-004"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_109",
+  "SAF_03_05_001",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Roller nip",
+  "Compressed air header",
+  "Hot surface",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-LAB-01-C01",
+   "name": "Label reel or magazine",
+   "function": "Holds labels"
+  },
+  {
+   "code": "AEL-LAB-01-C02",
+   "name": "Guide rollers and web path",
+   "function": "Guide the label web"
+  },
+  {
+   "code": "AEL-LAB-01-C03",
+   "name": "Applicator",
+   "function": "Transfers the label to the container"
+  },
+  {
+   "code": "AEL-LAB-01-C04",
+   "name": "Container handling",
+   "function": "Star wheels and turntable"
+  },
+  {
+   "code": "AEL-LAB-01-C05",
+   "name": "Label sensors",
+   "function": "Detect label gaps and position"
+  },
+  {
+   "code": "AEL-LAB-01-C06",
+   "name": "Code printer",
+   "function": "Applies date and batch code"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-LAB-01-FM01",
+   "component": "Guide rollers and web path",
+   "function": "",
+   "failureMode": "Label web wanders or slips",
+   "failureMasterCode": "FM-I-4A90B4999FCD",
+   "failureMasterLabel": "Labeling system fails to maintain placement",
+   "mechanism": "Worn or dirty guide rollers and tension changes",
+   "causes": [
+    "Adhesive build-up",
+    "Roller bearing wear"
+   ],
+   "localEffect": "Skewed labels",
+   "endEffect": "Rejects and stoppages",
+   "detectionMethods": [
+    "Placement check",
+    "Roller inspection"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-LAB-01-A002",
+    "AEL-LAB-01-A003",
+    "AEL-LAB-01-A004",
+    "AEL-LAB-01-A005",
+    "AEL-LAB-01-A006",
+    "AEL-LAB-01-A007",
+    "AEL-LAB-01-A008",
+    "AEL-LAB-01-A009",
+    "AEL-LAB-01-A010",
+    "AEL-LAB-01-A011",
+    "AEL-LAB-01-A012",
+    "AEL-LAB-01-A013",
+    "AEL-LAB-01-A014",
+    "AEL-LAB-01-A015",
+    "AEL-LAB-01-A016",
+    "AEL-LAB-01-A017",
+    "AEL-LAB-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-LAB-01-FM02",
+   "component": "Label sensors",
+   "function": "",
+   "failureMode": "Label gap missed",
+   "failureMasterCode": "FM-I-1AB37F159555",
+   "failureMasterLabel": "Detector fails to detect target",
+   "mechanism": "Sensor dirty or mis-set for the label stock",
+   "causes": [
+    "Dirty sensor",
+    "Changeover setting"
+   ],
+   "localEffect": "Missing or double labels",
+   "endEffect": "Rejects",
+   "detectionMethods": [
+    "Sensor test at changeover"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-LAB-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-LAB-01-FM03",
+   "component": "Label reel or magazine",
+   "function": "",
+   "failureMode": "Wrong label loaded",
+   "failureMasterCode": "FM-I-ABA76D297883",
+   "failureMasterLabel": "Identification system fails to apply correct data",
+   "mechanism": "Wrong reel issued or loaded at changeover",
+   "causes": [
+    "Changeover error",
+    "Similar labels"
+   ],
+   "localEffect": "Wrong label on product",
+   "endEffect": "Mislabelled product and recall",
+   "detectionMethods": [
+    "Label verification at changeover",
+    "Code reader"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-LAB-01-A003",
+    "AEL-LAB-01-A005",
+    "AEL-LAB-01-A007",
+    "AEL-LAB-01-A008",
+    "AEL-LAB-01-A009",
+    "AEL-LAB-01-A012",
+    "AEL-LAB-01-A014",
+    "AEL-LAB-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-LAB-01-FM04",
+   "component": "Code printer",
+   "function": "",
+   "failureMode": "Code unreadable or missing",
+   "failureMasterCode": "FM-I-6240EE8B1137",
+   "failureMasterLabel": "Marking system fails to apply readable information",
+   "mechanism": "Printhead dirty or ink supply failure",
+   "causes": [
+    "Ink",
+    "Printhead wear"
+   ],
+   "localEffect": "Unreadable code",
+   "endEffect": "Traceability loss",
+   "detectionMethods": [
+    "Code inspection"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-LAB-01-A001"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 18,
+  "tasks": 18,
+  "steps": 126,
+  "risks": 79,
+  "mitigations": 256,
+  "measurements": 25,
+  "criticalSteps": 103,
+  "importedTasks": 17,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 2,
+   "MT01.03": 2,
+   "MT02.01": 2,
+   "MT02.02": 1,
+   "MT02.03": 2,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 2,
+   "MT03.07": 2,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT07": 9,
+   "AT11": 9
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC01": 9,
+   "AC03": 9
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

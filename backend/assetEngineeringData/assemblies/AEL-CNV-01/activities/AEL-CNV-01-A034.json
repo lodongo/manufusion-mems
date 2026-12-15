@@ -1,0 +1,548 @@
+{
+ "code": "AEL-CNV-01-A034",
+ "name": "Conveyor inspection",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.02",
+ "subcategoryName": "Autonomous Maintenance",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Enable authorized operator care without intrusive maintenance through conveyor inspection.",
+ "trigger": "",
+ "frequencyCode": "FRQ-002",
+ "frequencyLabel": "Daily",
+ "addressesFailureModes": [
+  "AEL-CNV-01-FM03",
+  "AEL-CNV-01-FM07",
+  "AEL-CNV-01-FM01"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_02_001"
+ ],
+ "energySourceLabels": [
+  "Rotating shaft"
+ ],
+ "durationMinutes": 27,
+ "governingClass": "AC01",
+ "taskClasses": [
+  "AC01"
+ ],
+ "permits": [],
+ "maxInitialScore": 20,
+ "maxResidualScore": 5,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "70709122-3768-57df-8f11-872fd4f93742"
+ },
+ "tasks": [
+  {
+   "code": "AEL-CNV-01-A034-T01",
+   "sequence": 1,
+   "name": "Observe guarded belt tracking and transfer points",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "Enable authorized operator care without intrusive maintenance. Observe guarded belt tracking and transfer points.",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_001"
+   ],
+   "energySourceLabels": [
+    "Rotating shaft"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope. Confirm asset/assembly identity and applicability of observe guarded belt tracking and transfer points.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Confirm safe external observation boundary",
+     "instruction": "Observe Belt conveyor only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
+     "phase": "PREPARE",
+     "minutes": 4,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Observe belt edge position at designated viewing points",
+     "phase": "EXECUTE",
+     "minutes": 4,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Tracking recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Inspect external transfer points for spillage and damaged visible guards",
+     "phase": "EXECUTE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Defect locations captured",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Record abnormal noise, speed or repeated stoppages without entering conveyor",
+     "phase": "PREPARE",
+     "minutes": 4,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Operating evidence saved",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Confirm operator care complete, guards remain intact, abnormalities tagged and specialist defects referred.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Belt drift documented against approved equipment-specific acceptance criteria",
+    "Stoppages documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Conveyor external condition and defects documented"
+   ],
+   "expectedEndState": "Conveyor external condition and defects documented",
+   "measurements": [
+    {
+     "code": "AEL-CNV-01-A034-T01-M01",
+     "name": "Belt drift",
+     "unit": "mm",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Belt conveyor test/inspection procedure for belt drift; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Belt conveyor OEM/design/quality/legal acceptance specification for belt drift"
+     }
+    },
+    {
+     "code": "AEL-CNV-01-A034-T01-M02",
+     "name": "Stoppages",
+     "unit": "count",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Belt conveyor test/inspection procedure for stoppages; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Belt conveyor OEM/design/quality/legal acceptance specification for stoppages"
+     }
+    }
+   ],
+   "tools": [
+    "Torch",
+    "Approved visual inspection points"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent mechanical personnel for Belt conveyor",
+    "Approved observe guarded belt tracking and transfer points method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Belt conveyor"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_03_001"
+   ],
+   "durationMinutes": 27,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Belt conveyor manufacturer/model maintenance or approved engineering procedure: Observe guarded belt tracking and transfer points",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "yes",
+     "stop": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "no"
+    },
+    "verdict": {
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "yes"
+     },
+     {
+      "key": "stop",
+      "question": "Does the equipment need to stop to perform the task?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [
+    {
+     "code": "AEL-CNV-01-A034-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Observe guarded belt tracking and transfer points’ on the belt conveyor, at step 1 confirm maintenance objective and scope; 3 observe belt edge position at designated viewing points; 4 inspect external transfer points for spillage and damaged visible…; 5 record abnormal noise, speed or repeated stoppages without entering…; 6 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CNV-01-A034-T01-R02",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Exposed rotating shaft during ‘Observe guarded belt tracking and transfer points’ on the belt conveyor, at step 2 confirm safe external observation boundary; 3 observe belt edge position at designated viewing points; 4 inspect external transfer points for spillage and damaged visible…; 5 record abnormal noise, speed or repeated stoppages without entering….",
+     "consequence": "Entanglement if guarding is breached",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 20,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CNV-01-A034-T01-R03",
+     "hazardCode": "SAF_01_01_006",
+     "hazardLabel": "Crushing between machine parts",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Crushing between machine parts during ‘Observe guarded belt tracking and transfer points’ on the belt conveyor, at step 2 confirm safe external observation boundary; 3 observe belt edge position at designated viewing points; 4 inspect external transfer points for spillage and damaged visible…; 5 record abnormal noise, speed or repeated stoppages without entering….",
+     "consequence": "Crush injury or amputation",
+     "injuryCodes": [
+      "INJ-CRU-01"
+     ],
+     "injuryLabels": [
+      "Finger crush fracture"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 2,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 12,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-CRU-HC03-01",
+       "controlLabel": "Fixed or interlocked guards",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain required fixed/interlocked guards and safe separation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-CRU-HC04-03",
+       "controlLabel": "Mark exclusion zones and prohibit bypass",
+       "hierarchyCode": "HC04",
+       "instruction": "Keep personnel outside crush zone and prohibit bypass.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 20,
+   "maxResidualScore": 5,
+   "activityCode": "AEL-CNV-01-A034",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "70709122-3768-57df-8f11-872fd4f93742",
+    "taskId": "bcd84235-824e-5055-a5d4-9efccb39dee5",
+    "patternId": "752f93e8-2f32-5d60-afb0-3326403b2f28"
+   }
+  }
+ ]
+}

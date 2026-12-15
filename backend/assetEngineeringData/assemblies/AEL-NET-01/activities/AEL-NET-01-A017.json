@@ -1,0 +1,489 @@
+{
+ "code": "AEL-NET-01-A017",
+ "name": "Industrial network diagnostics",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.03",
+ "subcategoryName": "Root Cause Elimination",
+ "activityTypeCode": "AT04",
+ "activityTypeName": "Diagnosis and Engineering Analysis",
+ "nature": "CHECK",
+ "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure through industrial network diagnostics.",
+ "trigger": "Eliminate or investigate validated underlying cause of recurring defect or failure: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-NET-01-FM01",
+  "AEL-NET-01-FM03",
+  "AEL-NET-01-FM02"
+ ],
+ "disciplineCodes": [
+  "DIS-004"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 33,
+ "governingClass": "AC01",
+ "taskClasses": [
+  "AC01"
+ ],
+ "permits": [],
+ "maxInitialScore": 16,
+ "maxResidualScore": 8,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "d74ad459-34e2-552c-8a2a-19cfd0d6b270"
+ },
+ "tasks": [
+  {
+   "code": "AEL-NET-01-A017-T01",
+   "sequence": 1,
+   "name": "Analyze industrial Ethernet switch port and communication errors",
+   "nature": "CHECK",
+   "machineState": "NO_INTERVENTION",
+   "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure. Analyze industrial Ethernet switch port and communication errors.",
+   "disciplineCodes": [
+    "DIS-004"
+   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope. Confirm asset/assembly identity and applicability of analyze industrial ethernet switch port and communication errors.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Verify evidence and access authorization",
+     "instruction": "Confirm offline/disconnected or read-only task boundary, asset identity and approved reference records for Industrial Ethernet network. No unauthorized equipment operation or operational command.",
+     "phase": "PREPARE",
+     "minutes": 3,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Correct evidence and authorized access verified.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Collect topology, device identity and port statistics read-only",
+     "phase": "EXECUTE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Network baseline captured",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Review link flaps, CRC errors, loss and timestamps against affected machine events",
+     "phase": "PREPARE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Suspect link identified",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Document approved test or replacement scope; do not change running configuration",
+     "phase": "EXECUTE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Evidence and action recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record cause verification or action effectiveness evidence, remaining uncertainty and recurrence review date.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "CRC errors documented against approved equipment-specific acceptance criteria",
+    "Link interruptions documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Network fault evidence classified without process changes"
+   ],
+   "expectedEndState": "Network fault evidence classified without process changes",
+   "measurements": [
+    {
+     "code": "AEL-NET-01-A017-T01-M01",
+     "name": "CRC errors",
+     "unit": "count",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Industrial Ethernet network test/inspection procedure for crc errors; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Industrial Ethernet network OEM/design/quality/legal acceptance specification for crc errors"
+     }
+    },
+    {
+     "code": "AEL-NET-01-A017-T01-M02",
+     "name": "Link interruptions",
+     "unit": "count",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Industrial Ethernet network test/inspection procedure for link interruptions; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Industrial Ethernet network OEM/design/quality/legal acceptance specification for link interruptions"
+     }
+    }
+   ],
+   "tools": [
+    "Authorized network diagnostics",
+    "Topology drawing"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent automation personnel for Industrial Ethernet network",
+    "Approved analyze industrial ethernet switch port and communication errors method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Industrial Ethernet network"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [],
+   "durationMinutes": 33,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.03",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Industrial Ethernet network manufacturer/model maintenance or approved engineering procedure: Analyze industrial Ethernet switch port and communication errors",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "no"
+    },
+    "verdict": {
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [
+    {
+     "code": "AEL-NET-01-A017-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Analyze industrial Ethernet switch port and communication errors’ on the industrial ethernet network, at step 1 confirm maintenance objective and scope; 2 verify evidence and access authorization; 3 collect topology, device identity and port statistics read-only; 4 review link flaps, crc errors, loss and timestamps against affected…; 5 document approved test or replacement scope; 6 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-NET-01-A017-T01-R02",
+     "hazardCode": "SAF_01_18_010",
+     "hazardLabel": "Process control failure",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Process control failure during ‘Analyze industrial Ethernet switch port and communication errors’ on the industrial ethernet network, at step 2 verify evidence and access authorization; 3 collect topology, device identity and port statistics read-only; 4 review link flaps, crc errors, loss and timestamps against affected…; 5 document approved test or replacement scope.",
+     "consequence": "Uncontrolled process or protective function loss",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-06",
+       "controlLabel": "Utilities redundancy where justified",
+       "hierarchyCode": "HC03",
+       "instruction": "Start the standby unit or connect temporary supply before the industrial ethernet network is isolated.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-01",
+       "controlLabel": "Process hazard analysis and management of change",
+       "hierarchyCode": "HC04",
+       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 16,
+   "maxResidualScore": 8,
+   "activityCode": "AEL-NET-01-A017",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "d74ad459-34e2-552c-8a2a-19cfd0d6b270",
+    "taskId": "e07ac272-4ca3-5f42-bf82-dfdc21a71130",
+    "patternId": "1ee0b9ff-b490-5e3d-859f-37b1a593b3ba"
+   }
+  }
+ ]
+}

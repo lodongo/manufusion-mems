@@ -1,0 +1,487 @@
+{
+ "code": "AEL-PLC-01-A021",
+ "name": "Control system diagnosis",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.01",
+ "subcategoryName": "Total Breakdown",
+ "activityTypeCode": "AT04",
+ "activityTypeName": "Diagnosis and Engineering Analysis",
+ "nature": "CHECK",
+ "objective": "Restore completely lost required function through control system diagnosis.",
+ "trigger": "Restore completely lost required function: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-PLC-01-FM01"
+ ],
+ "disciplineCodes": [
+  "DIS-004"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 39,
+ "governingClass": "AC01",
+ "taskClasses": [
+  "AC01"
+ ],
+ "permits": [],
+ "maxInitialScore": 16,
+ "maxResidualScore": 8,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "fdff1e6c-71ca-564b-8c2c-5a0d221cdbd5"
+ },
+ "tasks": [
+  {
+   "code": "AEL-PLC-01-A021-T01",
+   "sequence": 1,
+   "name": "Analyze PLC sequence and intermittent input evidence",
+   "nature": "CHECK",
+   "machineState": "NO_INTERVENTION",
+   "objective": "Restore completely lost required function. Analyze PLC sequence and intermittent input evidence.",
+   "disciplineCodes": [
+    "DIS-004"
+   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Record affected function, stop time, failure evidence and immediate containment before work. Confirm asset/assembly identity and applicability of analyze plc sequence and intermittent input evidence.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Verify evidence and access authorization",
+     "instruction": "Confirm offline/disconnected or read-only task boundary, asset identity and approved reference records for PLC controlled equipment. No unauthorized equipment operation or operational command.",
+     "phase": "PREPARE",
+     "minutes": 3,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Correct evidence and authorized access verified.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Collect approved read-only sequence, alarm and timestamp data",
+     "phase": "EXECUTE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Sequence evidence preserved",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Compare failed transition to approved I/O and permissive logic without forcing signals",
+     "phase": "EXECUTE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Failed condition identified",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Correlate event with sensor, network and mechanical evidence",
+     "phase": "EXECUTE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Candidate cause and follow-up documented",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record restored function, machine restart time, downtime and RCA threshold evaluation.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Transition delay documented against approved equipment-specific acceptance criteria",
+    "Fault recurrence documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Evidence-based diagnostic report; no forced I/O or logic changes"
+   ],
+   "expectedEndState": "Evidence-based diagnostic report; no forced I/O or logic changes",
+   "measurements": [
+    {
+     "code": "AEL-PLC-01-A021-T01-M01",
+     "name": "Transition delay",
+     "unit": "ms",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved PLC controlled equipment test/inspection procedure for transition delay; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed PLC controlled equipment OEM/design/quality/legal acceptance specification for transition delay"
+     }
+    },
+    {
+     "code": "AEL-PLC-01-A021-T01-M02",
+     "name": "Fault recurrence",
+     "unit": "count",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved PLC controlled equipment test/inspection procedure for fault recurrence; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed PLC controlled equipment OEM/design/quality/legal acceptance specification for fault recurrence"
+     }
+    }
+   ],
+   "tools": [
+    "Authorized read-only engineering access",
+    "Approved logic baseline"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent automation personnel for PLC controlled equipment",
+    "Approved analyze plc sequence and intermittent input evidence method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "PLC controlled equipment"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Record affected function, stop time, failure evidence and immediate containment before work."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [],
+   "durationMinutes": 39,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed PLC controlled equipment manufacturer/model maintenance or approved engineering procedure: Analyze PLC sequence and intermittent input evidence",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "no"
+    },
+    "verdict": {
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [
+    {
+     "code": "AEL-PLC-01-A021-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Analyze PLC sequence and intermittent input evidence’ on the plc controlled equipment, at step 1 confirm maintenance objective and scope; 2 verify evidence and access authorization; 3 collect approved read-only sequence, alarm and timestamp data; 4 compare failed transition to approved i/o and permissive logic without…; 5 correlate event with sensor, network and mechanical evidence; 6 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PLC-01-A021-T01-R02",
+     "hazardCode": "SAF_01_18_010",
+     "hazardLabel": "Process control failure",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Process control failure during ‘Analyze PLC sequence and intermittent input evidence’ on the plc controlled equipment, at step 2 verify evidence and access authorization; 3 collect approved read-only sequence, alarm and timestamp data; 4 compare failed transition to approved i/o and permissive logic without…; 5 correlate event with sensor, network and mechanical evidence.",
+     "consequence": "Uncontrolled process or protective function loss",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-06",
+       "controlLabel": "Utilities redundancy where justified",
+       "hierarchyCode": "HC03",
+       "instruction": "Start the standby unit or connect temporary supply before the plc controlled equipment is isolated.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-01",
+       "controlLabel": "Process hazard analysis and management of change",
+       "hierarchyCode": "HC04",
+       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 16,
+   "maxResidualScore": 8,
+   "activityCode": "AEL-PLC-01-A021",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "fdff1e6c-71ca-564b-8c2c-5a0d221cdbd5",
+    "taskId": "2f3a8445-3c3d-53b2-8c41-578ed1aa4cc6",
+    "patternId": "677d26b3-cba3-554c-a985-1e0af66f66ca"
+   }
+  }
+ ]
+}

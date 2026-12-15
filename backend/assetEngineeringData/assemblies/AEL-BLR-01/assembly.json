@@ -1,0 +1,430 @@
+{
+ "code": "AEL-BLR-01",
+ "name": "Fire-tube steam boiler (pressure parts and water side)",
+ "family": "Steam and heating",
+ "status": "AUTHORED",
+ "description": "Horizontal three-pass shell boiler: furnace tube, reversal chamber, smoke tubes, front and rear smokeboxes, shell with manholes and handholes, feedwater control valve or on/off pumps, two independent low-water cut-offs, high-pressure limit, main steam stop valve, bottom blowdown and TDS control, gauge glasses and safety valves.",
+ "function": "Generate saturated steam at the set pressure and demanded rate, keeping the heating surfaces covered with water and the water chemistry within limits, so the pressure envelope is never overheated or overpressured.",
+ "performanceStandard": "Steam pressure within ±0.3 bar of set point; water level within the normal band; two low-water cut-offs trip on demand; TDS below the manufacturer limit (typically 3,000–3,500 ppm); flue gas temperature within 20 °C of the clean baseline.",
+ "operatingContext": "Boiler house, continuous or shift operation, may be unattended under a supervision scheme; feedwater softened and deaerated; chemical dosing.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-CHE",
+  "SEC-PPR",
+  "SEC-PHA",
+  "SEC-TXT",
+  "SEC-HLT",
+  "SEC-BLD",
+  "SEC-PWR"
+ ],
+ "typicalAssets": [
+  "Process steam boiler",
+  "Laundry and sterilization steam boiler",
+  "Heating boiler"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-018",
+  "DIS-005",
+  "DIS-057"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_001",
+  "SAF_03_06_002",
+  "SAF_03_06_003",
+  "SAF_03_08_004",
+  "SAF_03_08_102",
+  "SAF_03_06_005",
+  "SAF_03_07_115",
+  "SAF_03_07_102",
+  "SAF_03_01_001",
+  "SAF_03_01_107",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "Boiler",
+  "Steam line",
+  "Condensate line",
+  "Hot surface",
+  "Hot water circuit",
+  "Pressurized hot water",
+  "Natural gas inventory",
+  "Caustic inventory",
+  "AC mains",
+  "Distribution panel",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-BLR-01-C01",
+   "name": "Shell and end plates",
+   "function": "Contain water and steam at pressure"
+  },
+  {
+   "code": "AEL-BLR-01-C02",
+   "name": "Furnace tube",
+   "function": "Contains the flame"
+  },
+  {
+   "code": "AEL-BLR-01-C03",
+   "name": "Smoke tubes and reversal chamber",
+   "function": "Transfer heat to water"
+  },
+  {
+   "code": "AEL-BLR-01-C04",
+   "name": "Low-water cut-offs and level controls",
+   "function": "Keep heating surfaces covered"
+  },
+  {
+   "code": "AEL-BLR-01-C05",
+   "name": "Gauge glasses",
+   "function": "Show water level"
+  },
+  {
+   "code": "AEL-BLR-01-C06",
+   "name": "Feedwater system and control valve",
+   "function": "Supply water to replace steam"
+  },
+  {
+   "code": "AEL-BLR-01-C07",
+   "name": "Bottom blowdown and TDS control",
+   "function": "Remove sludge and dissolved solids"
+  },
+  {
+   "code": "AEL-BLR-01-C08",
+   "name": "Main steam stop valve",
+   "function": "Isolates the boiler from the steam main"
+  },
+  {
+   "code": "AEL-BLR-01-C09",
+   "name": "Manholes and handholes",
+   "function": "Allow internal inspection"
+  },
+  {
+   "code": "AEL-BLR-01-C10",
+   "name": "Refractory and insulation",
+   "function": "Protect and insulate"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-BLR-01-FM01",
+   "component": "Low-water cut-offs and level controls",
+   "function": "",
+   "failureMode": "Low-water cut-off fails to trip",
+   "failureMasterCode": "FM-I-7A56622CA17E",
+   "failureMasterLabel": "Safety device fails to detect demand",
+   "mechanism": "Float chamber fouled with sludge or probe coated with scale so it does not respond",
+   "causes": [
+    "No daily blowdown of the control chamber",
+    "Poor water treatment",
+    "Bypassed during fault-finding"
+   ],
+   "localEffect": "No sign until water falls below the furnace top",
+   "endEffect": "Furnace overheating, collapse and boiler explosion",
+   "detectionMethods": [
+    "Daily evaporation and blowdown test",
+    "Annual examination"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 140,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BLR-01-A001",
+    "AEL-BLR-01-A004",
+    "AEL-BLR-01-A006",
+    "AEL-BLR-01-A009",
+    "AEL-BLR-01-A011",
+    "AEL-BLR-01-A016",
+    "AEL-BLR-01-A017",
+    "AEL-BLR-01-A021",
+    "AEL-BLR-01-A022",
+    "AEL-BLR-01-A023",
+    "AEL-BLR-01-A024",
+    "AEL-BLR-01-A025",
+    "AEL-BLR-01-A026",
+    "AEL-BLR-01-A027",
+    "AEL-BLR-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-BLR-01-FM02",
+   "component": "Smoke tubes and reversal chamber",
+   "function": "",
+   "failureMode": "Scale forms on the water side",
+   "failureMasterCode": "FM-I-41ABB8C69106",
+   "failureMasterLabel": "Heat transfer surface fails to transfer heat",
+   "mechanism": "Hardness and silica precipitate on hot surfaces; metal overheats under scale",
+   "causes": [
+    "Softener exhausted",
+    "Insufficient blowdown",
+    "Poor feedwater treatment"
+   ],
+   "localEffect": "Rising flue gas temperature, falling efficiency",
+   "endEffect": "Tube and furnace overheating, cracking and leaks",
+   "detectionMethods": [
+    "Flue gas temperature trend",
+    "Water analysis",
+    "Internal inspection"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BLR-01-A002",
+    "AEL-BLR-01-A003",
+    "AEL-BLR-01-A005",
+    "AEL-BLR-01-A007",
+    "AEL-BLR-01-A008",
+    "AEL-BLR-01-A015",
+    "AEL-BLR-01-A019",
+    "AEL-BLR-01-A022",
+    "AEL-BLR-01-A025",
+    "AEL-BLR-01-A027",
+    "AEL-BLR-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-BLR-01-FM03",
+   "component": "Shell and end plates",
+   "function": "",
+   "failureMode": "Oxygen pitting and corrosion of the water side",
+   "failureMasterCode": "FM-I-CCACB3F1A807",
+   "failureMasterLabel": "Metal barrier fails to retain thickness",
+   "mechanism": "Dissolved oxygen and low pH attack carbon steel",
+   "causes": [
+    "Deaerator not hot enough",
+    "Oxygen scavenger dosing failed"
+   ],
+   "localEffect": "Pitting found at inspection, iron in water",
+   "endEffect": "Wall thinning and leaks",
+   "detectionMethods": [
+    "Water analysis",
+    "Ultrasonic thickness at inspection"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 135,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BLR-01-A007",
+    "AEL-BLR-01-A009",
+    "AEL-BLR-01-A012",
+    "AEL-BLR-01-A020"
+   ]
+  },
+  {
+   "code": "AEL-BLR-01-FM04",
+   "component": "Smoke tubes and reversal chamber",
+   "function": "",
+   "failureMode": "Tube-to-tubeplate joint leaks or tubeplate cracks",
+   "failureMasterCode": "FM-I-D73AC6EBA9C3",
+   "failureMasterLabel": "Joint fails to maintain integrity",
+   "mechanism": "Thermal cycling and overheating loosen expansions and crack ligaments",
+   "causes": [
+    "Frequent cold starts",
+    "Scale",
+    "Firing rate changes"
+   ],
+   "localEffect": "Wet smokebox, steam in flue, falling water level",
+   "endEffect": "Forced shutdown and repair",
+   "detectionMethods": [
+    "Fire-side inspection",
+    "Water consumption trend"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BLR-01-A002",
+    "AEL-BLR-01-A009",
+    "AEL-BLR-01-A020",
+    "AEL-BLR-01-A022",
+    "AEL-BLR-01-A025",
+    "AEL-BLR-01-A027",
+    "AEL-BLR-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-BLR-01-FM05",
+   "component": "Bottom blowdown and TDS control",
+   "function": "",
+   "failureMode": "Blowdown valve leaks or TDS control fails",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Erosion of the seat and failed TDS probe",
+   "causes": [
+    "Wear",
+    "Probe fouling"
+   ],
+   "localEffect": "Hot blowdown line, TDS out of limit",
+   "endEffect": "Water and energy loss, carry-over or foaming",
+   "detectionMethods": [
+    "Blowdown line temperature",
+    "TDS readings"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BLR-01-A003",
+    "AEL-BLR-01-A004",
+    "AEL-BLR-01-A010",
+    "AEL-BLR-01-A014",
+    "AEL-BLR-01-A016",
+    "AEL-BLR-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-BLR-01-FM06",
+   "component": "Feedwater system and control valve",
+   "function": "",
+   "failureMode": "Feedwater supply fails",
+   "failureMasterCode": "FM-I-2F005D0CEB4B",
+   "failureMasterLabel": "Pump fails to deliver required flow",
+   "mechanism": "Feed pump cavitation from hot feedwater, valve failure",
+   "causes": [
+    "Deaerator level low",
+    "Pump wear"
+   ],
+   "localEffect": "Falling level, low water alarm",
+   "endEffect": "Boiler trip on low water",
+   "detectionMethods": [
+    "Level trend",
+    "Pump performance"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BLR-01-A001",
+    "AEL-BLR-01-A006"
+   ]
+  },
+  {
+   "code": "AEL-BLR-01-FM07",
+   "component": "Gauge glasses",
+   "function": "",
+   "failureMode": "Gauge glass fails",
+   "failureMasterCode": "FM-I-C89D452A5CBD",
+   "failureMasterLabel": "Pressure boundary fails to retain pressure",
+   "mechanism": "Glass erosion and thermal shock break the glass",
+   "causes": [
+    "Not replaced at interval",
+    "Cold water on hot glass"
+   ],
+   "localEffect": "Leak, glass breakage",
+   "endEffect": "Scalding steam release",
+   "detectionMethods": [
+    "Visual inspection"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BLR-01-A006",
+    "AEL-BLR-01-A010",
+    "AEL-BLR-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-BLR-01-FM08",
+   "component": "Refractory and insulation",
+   "function": "",
+   "failureMode": "Refractory at the reversal chamber fails",
+   "failureMasterCode": "FM-I-274DE656C155",
+   "failureMasterLabel": "Component fails to withstand applied load",
+   "mechanism": "Thermal cycling cracks and spalls the refractory",
+   "causes": [
+    "Rapid starts",
+    "Age"
+   ],
+   "localEffect": "Hot spot on the rear door",
+   "endEffect": "Door distortion and flue gas leaks",
+   "detectionMethods": [
+    "Thermography of doors"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BLR-01-A005",
+    "AEL-BLR-01-A010",
+    "AEL-BLR-01-A019"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 10,
+  "failureModes": 8,
+  "highCriticality": 2,
+  "activities": 28,
+  "tasks": 29,
+  "steps": 145,
+  "risks": 87,
+  "mitigations": 301,
+  "measurements": 12,
+  "criticalSteps": 73,
+  "importedTasks": 8,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 2,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 3,
+   "MT02.06": 1,
+   "MT02.07": 2,
+   "MT02.08": 1,
+   "MT03.01": 3,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 3,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 2
+  },
+  "activitiesByType": {
+   "AT11": 6,
+   "AT04": 2,
+   "AT15": 2,
+   "AT12": 2,
+   "AT07": 1,
+   "AT14": 9,
+   "AT09": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT13": 2
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 26,
+   "AC01": 3
+  }
+ },
+ "references": [
+  "EN 12953 Shell boilers",
+  "BG01 Guidance on the safe operation of steam boilers",
+  "ASME Section I / VII"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

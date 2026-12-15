@@ -1,0 +1,728 @@
+{
+ "code": "AEL-PMP-01",
+ "name": "End-suction centrifugal pump with mechanical seal",
+ "family": "Pumps",
+ "status": "AUTHORED",
+ "description": "Overhung single-stage centrifugal pump with volute casing, closed or semi-open impeller, wear rings, cartridge mechanical seal with a seal support plan, and an oil- or grease-lubricated bearing frame; driven through a flexible coupling on a grouted baseplate with suction and discharge isolation, a non-return valve and a suction strainer.",
+ "function": "Deliver the rated flow at the rated head to the process within the preferred operating region (70–120 % of best efficiency flow), without leakage to atmosphere and with stable suction (NPSH available above NPSH required plus margin).",
+ "performanceStandard": "Flow and head on the published curve ±5 %; seal leakage not visible (≤ a few drops per hour for liquid lubricated faces); bearing housing vibration within ISO 10816-7 zone A/B; bearing temperature below 80 °C.",
+ "operatingContext": "Liquids from clean water to hot, corrosive, toxic or food product; may be duty/standby; may run from a VFD; suction from a tank, sump or line.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AGR",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL"
+ ],
+ "typicalAssets": [
+  "Process transfer pump",
+  "Cooling and chilled water pump",
+  "Boiler feed and condensate pump",
+  "CIP supply pump",
+  "Fire and service water pump"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-003",
+  "DIS-031",
+  "DIS-030",
+  "DIS-011"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_117",
+  "SAF_03_06_101",
+  "SAF_03_08_114",
+  "SAF_03_08_004",
+  "SAF_03_07_126",
+  "SAF_03_03_001",
+  "SAF_03_02_005"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Pump impeller",
+  "Pressurized process liquid",
+  "Hot liquid product",
+  "Hot surface",
+  "Mixed incompatible chemical inventory",
+  "Suspended load",
+  "Spring"
+ ],
+ "components": [
+  {
+   "code": "AEL-PMP-01-C01",
+   "name": "Volute casing and cover",
+   "function": "Contains the liquid and converts velocity to pressure"
+  },
+  {
+   "code": "AEL-PMP-01-C02",
+   "name": "Impeller",
+   "function": "Adds energy to the liquid"
+  },
+  {
+   "code": "AEL-PMP-01-C03",
+   "name": "Wear rings",
+   "function": "Limit internal recirculation between discharge and suction"
+  },
+  {
+   "code": "AEL-PMP-01-C04",
+   "name": "Cartridge mechanical seal",
+   "function": "Seals the shaft where it leaves the casing"
+  },
+  {
+   "code": "AEL-PMP-01-C05",
+   "name": "Seal support system (flush plan, quench, barrier pot)",
+   "function": "Keeps the seal faces cool, clean and lubricated"
+  },
+  {
+   "code": "AEL-PMP-01-C06",
+   "name": "Shaft and sleeve",
+   "function": "Carries the impeller and transmits torque"
+  },
+  {
+   "code": "AEL-PMP-01-C07",
+   "name": "Bearing frame, bearings and oil",
+   "function": "Locate the shaft and carry hydraulic loads"
+  },
+  {
+   "code": "AEL-PMP-01-C08",
+   "name": "Baseplate and grout",
+   "function": "Hold pump and driver in alignment"
+  },
+  {
+   "code": "AEL-PMP-01-C09",
+   "name": "Suction strainer",
+   "function": "Protects the impeller from debris"
+  },
+  {
+   "code": "AEL-PMP-01-C10",
+   "name": "Non-return valve",
+   "function": "Prevents reverse flow and reverse rotation"
+  },
+  {
+   "code": "AEL-PMP-01-C11",
+   "name": "Suction and discharge isolation valves",
+   "function": "Allow the pump to be isolated from the process"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-PMP-01-FM01",
+   "component": "Cartridge mechanical seal",
+   "function": "",
+   "failureMode": "Mechanical seal leaks to atmosphere",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Seal face wear, heat checking or elastomer degradation lets liquid pass the faces",
+   "causes": [
+    "Dry running at start-up or on loss of suction",
+    "Abrasive solids in the flush",
+    "Wrong seal or elastomer for the liquid",
+    "Thermal shock from cold flush on hot faces",
+    "Excessive shaft vibration"
+   ],
+   "localEffect": "Visible drips or spray at the seal gland, wetted bearing frame",
+   "endEffect": "Loss of product, slip hazard, exposure to hot or hazardous liquid; pump must be stopped",
+   "detectionMethods": [
+    "Operator round for leakage",
+    "Seal pot level trend",
+    "Leak detection switch on drain"
+   ],
+   "severity": 7,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 126,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-01-A002",
+    "AEL-PMP-01-A009",
+    "AEL-PMP-01-A013",
+    "AEL-PMP-01-A016",
+    "AEL-PMP-01-A018",
+    "AEL-PMP-01-A019",
+    "AEL-PMP-01-A021",
+    "AEL-PMP-01-A022",
+    "AEL-PMP-01-A023",
+    "AEL-PMP-01-A024",
+    "AEL-PMP-01-A025",
+    "AEL-PMP-01-A029",
+    "AEL-PMP-01-A033",
+    "AEL-PMP-01-A036",
+    "AEL-PMP-01-A041",
+    "AEL-PMP-01-A042",
+    "AEL-PMP-01-A045",
+    "AEL-PMP-01-A048",
+    "AEL-PMP-01-A050",
+    "AEL-PMP-01-A055",
+    "AEL-PMP-01-A059",
+    "AEL-PMP-01-A061",
+    "AEL-PMP-01-A065",
+    "AEL-PMP-01-A074",
+    "AEL-PMP-01-A076"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM02",
+   "component": "Impeller",
+   "function": "",
+   "failureMode": "Cavitation erodes the impeller and destabilizes flow",
+   "failureMasterCode": "FM-I-808FC6B1D137",
+   "failureMasterLabel": "Pump fails to sustain stable liquid delivery",
+   "mechanism": "Vapour bubbles form where pressure drops below vapour pressure and collapse on the impeller vanes",
+   "causes": [
+    "Insufficient NPSH available: low suction level, hot liquid, blocked strainer",
+    "Operation far right of best efficiency point",
+    "Suction line air ingress"
+   ],
+   "localEffect": "Crackling noise, fluctuating discharge pressure and motor current, pitting on vanes",
+   "endEffect": "Reduced flow, seal and bearing damage from vibration, eventual vane failure",
+   "detectionMethods": [
+    "Suction pressure monitoring",
+    "Noise and vibration spectrum",
+    "Impeller inspection"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-01-A001",
+    "AEL-PMP-01-A005",
+    "AEL-PMP-01-A009",
+    "AEL-PMP-01-A011",
+    "AEL-PMP-01-A014",
+    "AEL-PMP-01-A030",
+    "AEL-PMP-01-A034",
+    "AEL-PMP-01-A037",
+    "AEL-PMP-01-A038",
+    "AEL-PMP-01-A039",
+    "AEL-PMP-01-A043",
+    "AEL-PMP-01-A056",
+    "AEL-PMP-01-A069"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM03",
+   "component": "Wear rings",
+   "function": "",
+   "failureMode": "Internal clearance grows and the pump loses performance",
+   "failureMasterCode": "FM-I-2F005D0CEB4B",
+   "failureMasterLabel": "Pump fails to deliver required flow",
+   "mechanism": "Abrasive and corrosive wear of wear rings and impeller eye increases recirculation",
+   "causes": [
+    "Abrasive solids",
+    "Running at low flow",
+    "Shaft deflection rubbing the rings"
+   ],
+   "localEffect": "Lower discharge pressure at the same flow, higher power per unit flow",
+   "endEffect": "Process cannot reach required flow; energy use rises",
+   "detectionMethods": [
+    "Performance test against the curve",
+    "Specific energy trend"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-01-A003",
+    "AEL-PMP-01-A014",
+    "AEL-PMP-01-A016",
+    "AEL-PMP-01-A026",
+    "AEL-PMP-01-A028",
+    "AEL-PMP-01-A031",
+    "AEL-PMP-01-A032",
+    "AEL-PMP-01-A035",
+    "AEL-PMP-01-A040",
+    "AEL-PMP-01-A044",
+    "AEL-PMP-01-A046",
+    "AEL-PMP-01-A049",
+    "AEL-PMP-01-A051",
+    "AEL-PMP-01-A054",
+    "AEL-PMP-01-A057",
+    "AEL-PMP-01-A058",
+    "AEL-PMP-01-A060",
+    "AEL-PMP-01-A062",
+    "AEL-PMP-01-A063",
+    "AEL-PMP-01-A064",
+    "AEL-PMP-01-A066",
+    "AEL-PMP-01-A067",
+    "AEL-PMP-01-A068",
+    "AEL-PMP-01-A070",
+    "AEL-PMP-01-A071",
+    "AEL-PMP-01-A072",
+    "AEL-PMP-01-A075"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM04",
+   "component": "Bearing frame, bearings and oil",
+   "function": "",
+   "failureMode": "Bearing lubrication fails and the bearings wear",
+   "failureMasterCode": "FM-I-B2729E89AD1F",
+   "failureMasterLabel": "Bearing fails to maintain lubrication film",
+   "mechanism": "Oil degraded, contaminated by water or at wrong level; grease over or under supplied",
+   "causes": [
+    "Oil not changed at interval",
+    "Water ingress past lip seals during wash-down",
+    "Constant level oiler set wrong"
+   ],
+   "localEffect": "Rising bearing temperature and high-frequency vibration",
+   "endEffect": "Bearing seizure, shaft damage and seal failure",
+   "detectionMethods": [
+    "Vibration envelope trend",
+    "Oil analysis for water and wear metals",
+    "Bearing temperature"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-01-A006",
+    "AEL-PMP-01-A009",
+    "AEL-PMP-01-A011",
+    "AEL-PMP-01-A012",
+    "AEL-PMP-01-A016",
+    "AEL-PMP-01-A017",
+    "AEL-PMP-01-A019",
+    "AEL-PMP-01-A023"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM05",
+   "component": "Baseplate and grout",
+   "function": "",
+   "failureMode": "Pump and driver shafts are misaligned",
+   "failureMasterCode": "FM-I-C6C193AFD388",
+   "failureMasterLabel": "Coupling fails to maintain alignment",
+   "mechanism": "Pipe strain, soft foot or settlement moves the pump after installation or maintenance",
+   "causes": [
+    "Pipework forced onto the nozzles",
+    "No alignment after maintenance",
+    "Thermal growth not allowed for"
+   ],
+   "localEffect": "High 1× and 2× axial vibration, coupling element wear",
+   "endEffect": "Bearing and seal life shortened",
+   "detectionMethods": [
+    "Laser alignment check",
+    "Vibration phase analysis",
+    "Pipe strain check by dial indicator"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-01-A008",
+    "AEL-PMP-01-A011",
+    "AEL-PMP-01-A024",
+    "AEL-PMP-01-A053"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM06",
+   "component": "Volute casing and cover",
+   "function": "",
+   "failureMode": "Casing wall erodes or corrodes through",
+   "failureMasterCode": "FM-I-C89D452A5CBD",
+   "failureMasterLabel": "Pressure boundary fails to retain pressure",
+   "mechanism": "Erosion-corrosion at the cutwater and volute tongue thins the casing until it leaks or bursts",
+   "causes": [
+    "Abrasive slurry",
+    "Material not suited to the liquid",
+    "High velocity at off-design flow"
+   ],
+   "localEffect": "Weeping at the casing, wall loss on thickness survey",
+   "endEffect": "Sudden release of hot or hazardous liquid at pressure",
+   "detectionMethods": [
+    "Ultrasonic thickness survey",
+    "Visual inspection at overhaul"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PMP-01-A015",
+    "AEL-PMP-01-A027"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM07",
+   "component": "Suction strainer",
+   "function": "",
+   "failureMode": "Strainer or impeller passages block",
+   "failureMasterCode": "FM-I-11F6BA96F4C4",
+   "failureMasterLabel": "Flow path fails to pass fluid",
+   "mechanism": "Debris, scale or product solids collect in the strainer basket or impeller",
+   "causes": [
+    "No strainer cleaning schedule",
+    "Debris left after pipe maintenance",
+    "Product solidifying when the pump stands"
+   ],
+   "localEffect": "Rising differential across the strainer, falling flow, cavitation noise",
+   "endEffect": "Low flow, cavitation and dry running of the seal",
+   "detectionMethods": [
+    "Strainer differential pressure",
+    "Flow trend"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-01-A001",
+    "AEL-PMP-01-A005",
+    "AEL-PMP-01-A007",
+    "AEL-PMP-01-A053"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM08",
+   "component": "Shaft and sleeve",
+   "function": "",
+   "failureMode": "Shaft deflects or fatigues under hydraulic radial load",
+   "failureMasterCode": "FM-I-0004E655C802",
+   "failureMasterLabel": "Shaft fails to maintain concentricity",
+   "mechanism": "Sustained operation at low or high flow increases radial thrust and bending of the overhung shaft",
+   "causes": [
+    "Throttled discharge for long periods",
+    "Pump oversized for duty",
+    "Impeller unbalance"
+   ],
+   "localEffect": "Seal face opening, wear ring rub, rising 1× vibration",
+   "endEffect": "Repeated seal failures and eventually shaft fracture",
+   "detectionMethods": [
+    "Run-out check",
+    "Operating point review against the curve"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-01-A011",
+    "AEL-PMP-01-A016",
+    "AEL-PMP-01-A022",
+    "AEL-PMP-01-A026",
+    "AEL-PMP-01-A027",
+    "AEL-PMP-01-A028",
+    "AEL-PMP-01-A030",
+    "AEL-PMP-01-A031",
+    "AEL-PMP-01-A032",
+    "AEL-PMP-01-A034",
+    "AEL-PMP-01-A035",
+    "AEL-PMP-01-A037",
+    "AEL-PMP-01-A038",
+    "AEL-PMP-01-A039",
+    "AEL-PMP-01-A040",
+    "AEL-PMP-01-A043",
+    "AEL-PMP-01-A044",
+    "AEL-PMP-01-A049",
+    "AEL-PMP-01-A053",
+    "AEL-PMP-01-A056",
+    "AEL-PMP-01-A057",
+    "AEL-PMP-01-A058",
+    "AEL-PMP-01-A062",
+    "AEL-PMP-01-A063",
+    "AEL-PMP-01-A069",
+    "AEL-PMP-01-A070",
+    "AEL-PMP-01-A071",
+    "AEL-PMP-01-A075"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM09",
+   "component": "Non-return valve",
+   "function": "",
+   "failureMode": "Non-return valve fails to close",
+   "failureMasterCode": "FM-I-FD9D32B01A5F",
+   "failureMasterLabel": "Backflow device fails to prevent reverse flow",
+   "mechanism": "Disc wear, stuck hinge or debris holds the valve open",
+   "causes": [
+    "Debris",
+    "Hinge pin wear",
+    "Wrong valve type for slam-prone service"
+   ],
+   "localEffect": "Standby pump turns backwards, discharge pressure falls on stopping",
+   "endEffect": "Reverse rotation can unscrew the impeller and damage the seal; tank drains back",
+   "detectionMethods": [
+    "Reverse rotation check",
+    "Valve leak test"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-01-A001",
+    "AEL-PMP-01-A017",
+    "AEL-PMP-01-A020",
+    "AEL-PMP-01-A046",
+    "AEL-PMP-01-A047",
+    "AEL-PMP-01-A051",
+    "AEL-PMP-01-A052",
+    "AEL-PMP-01-A054",
+    "AEL-PMP-01-A067",
+    "AEL-PMP-01-A068",
+    "AEL-PMP-01-A073"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM10",
+   "component": "Volute casing and cover",
+   "function": "",
+   "failureMode": "Casing joint or flange gasket leaks",
+   "failureMasterCode": "FM-I-41A347CAF2DF",
+   "failureMasterLabel": "Static seal fails to contain liquid",
+   "mechanism": "Gasket relaxes or is damaged by thermal cycling, corrosion or over-compression",
+   "causes": [
+    "Wrong gasket material",
+    "Uneven bolt torque",
+    "Thermal cycling"
+   ],
+   "localEffect": "Drips or spray at a joint",
+   "endEffect": "Product loss and exposure; slip hazard",
+   "detectionMethods": [
+    "Visual inspection",
+    "Leak detection"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 54,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-01-A004",
+    "AEL-PMP-01-A025"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM11",
+   "component": "Impeller",
+   "function": "",
+   "failureMode": "Pump runs against a closed valve or at very low flow and overheats",
+   "failureMasterCode": "FM-I-2F3960F240D5",
+   "failureMasterLabel": "Flow path fails to pass required flow",
+   "mechanism": "Energy goes into the trapped liquid, which heats until it flashes",
+   "causes": [
+    "Discharge valve left closed after maintenance",
+    "Control valve closed with no minimum-flow line",
+    "Blocked recirculation orifice"
+   ],
+   "localEffect": "Rapid rise in casing temperature, vapour, seal failure",
+   "endEffect": "Seal destruction, casing overpressure; hot liquid release",
+   "detectionMethods": [
+    "Casing temperature trip",
+    "Minimum flow protection",
+    "Discharge pressure and flow monitoring"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 144,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-01-A001",
+    "AEL-PMP-01-A018",
+    "AEL-PMP-01-A030",
+    "AEL-PMP-01-A034",
+    "AEL-PMP-01-A037",
+    "AEL-PMP-01-A038",
+    "AEL-PMP-01-A039",
+    "AEL-PMP-01-A043",
+    "AEL-PMP-01-A046",
+    "AEL-PMP-01-A051",
+    "AEL-PMP-01-A054",
+    "AEL-PMP-01-A056",
+    "AEL-PMP-01-A060",
+    "AEL-PMP-01-A064",
+    "AEL-PMP-01-A066",
+    "AEL-PMP-01-A067",
+    "AEL-PMP-01-A068",
+    "AEL-PMP-01-A069",
+    "AEL-PMP-01-A072"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM12",
+   "component": "Baseplate and grout",
+   "function": "",
+   "failureMode": "Baseplate or hold-down bolts loosen",
+   "failureMasterCode": "FM-I-572A6AE1398D",
+   "failureMasterLabel": "Mounting fails to retain position",
+   "mechanism": "Cracked grout, corrosion or vibration reduces bolt preload",
+   "causes": [
+    "Grout voids",
+    "Corrosion in wet areas",
+    "Resonance"
+   ],
+   "localEffect": "Rising vibration, movement marks",
+   "endEffect": "Misalignment and accelerated wear",
+   "detectionMethods": [
+    "Visual inspection",
+    "Bolt torque check",
+    "Tap test for grout voids"
+   ],
+   "severity": 5,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM13",
+   "component": "Impeller",
+   "function": "",
+   "failureMode": "Impeller becomes unbalanced",
+   "failureMasterCode": "FM-I-603ECB5F1444",
+   "failureMasterLabel": "Rotor fails to maintain balance",
+   "mechanism": "Uneven erosion, build-up or lost material shifts the mass centre",
+   "causes": [
+    "Product build-up",
+    "Erosion",
+    "Impeller trimmed without balancing"
+   ],
+   "localEffect": "High 1× radial vibration",
+   "endEffect": "Bearing and seal wear",
+   "detectionMethods": [
+    "Vibration analysis",
+    "Balance check at overhaul"
+   ],
+   "severity": 5,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 45,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-01-A003",
+    "AEL-PMP-01-A011",
+    "AEL-PMP-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-PMP-01-FM14",
+   "component": "Seal support system (flush plan, quench, barrier pot)",
+   "function": "",
+   "failureMode": "Seal flush or barrier system stops supplying the seal",
+   "failureMasterCode": "FM-I-11F6BA96F4C4",
+   "failureMasterLabel": "Flow path fails to pass fluid",
+   "mechanism": "Flush orifice blocks, cyclone separator plugs, barrier pot runs low or loses pressure",
+   "causes": [
+    "Solids in the flush liquid",
+    "Barrier fluid not topped up",
+    "Quench supply valve closed"
+   ],
+   "localEffect": "Seal chamber temperature rises; barrier pot level or pressure alarm",
+   "endEffect": "Seal faces overheat and fail",
+   "detectionMethods": [
+    "Seal pot level and pressure alarms",
+    "Flush line temperature check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-01-A002",
+    "AEL-PMP-01-A005",
+    "AEL-PMP-01-A009",
+    "AEL-PMP-01-A010",
+    "AEL-PMP-01-A013",
+    "AEL-PMP-01-A022"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 11,
+  "failureModes": 14,
+  "highCriticality": 1,
+  "activities": 76,
+  "tasks": 85,
+  "steps": 548,
+  "risks": 347,
+  "mitigations": 1002,
+  "measurements": 103,
+  "criticalSteps": 338,
+  "importedTasks": 50,
+  "activitiesBySubcategory": {
+   "MT01.01": 4,
+   "MT01.02": 6,
+   "MT01.03": 4,
+   "MT02.01": 4,
+   "MT02.02": 3,
+   "MT02.03": 6,
+   "MT02.04": 5,
+   "MT02.05": 2,
+   "MT02.06": 5,
+   "MT02.07": 3,
+   "MT02.08": 3,
+   "MT03.01": 7,
+   "MT03.02": 3,
+   "MT03.03": 5,
+   "MT03.04": 2,
+   "MT03.05": 2,
+   "MT03.06": 1,
+   "MT03.07": 6,
+   "MT03.08": 5
+  },
+  "activitiesByType": {
+   "AT11": 17,
+   "AT04": 1,
+   "AT12": 3,
+   "AT01": 1,
+   "AT07": 18,
+   "AT03": 8,
+   "AT09": 9,
+   "AT15": 1,
+   "AT06": 6,
+   "AT10": 5,
+   "AT05": 5,
+   "AT08": 1,
+   "AT13": 1
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC01": 30,
+   "AC03": 50,
+   "AC06": 5
+  }
+ },
+ "references": [
+  "ISO 5199 Technical specifications for centrifugal pumps – Class II",
+  "ISO 10816-7 Vibration of rotodynamic pumps",
+  "API 682 Pumps – Shaft sealing systems",
+  "Hydraulic Institute ANSI/HI 9.6.3 Allowable operating region"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

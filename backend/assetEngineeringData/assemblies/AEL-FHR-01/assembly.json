@@ -1,0 +1,232 @@
+{
+ "code": "AEL-FHR-01",
+ "name": "Fire hose reel and cabinet",
+ "family": "Fire protection",
+ "status": "AUTHORED",
+ "description": "Hose reel with isolating valve, hose, nozzle, swinging arm or fixed drum and cabinet connected to the fire water main.",
+ "function": "Deliver water at the required flow and reach for first-aid firefighting immediately on demand.",
+ "performanceStandard": "Valve opens freely; hose free of damage and fully extends; flow and reach meet the code; cabinet accessible and signed.",
+ "operatingContext": "Standby equipment; obstruction and misuse are common; inspected and flow tested at intervals required by the local code.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Building hose reels",
+  "Plant area hose reels"
+ ],
+ "disciplineCodes": [
+  "DIS-039",
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_103",
+  "SAF_03_06_102"
+ ],
+ "energySourceLabels": [
+  "Firewater ring main",
+  "Water main"
+ ],
+ "components": [
+  {
+   "code": "AEL-FHR-01-C01",
+   "name": "Isolating valve",
+   "function": "Admits water"
+  },
+  {
+   "code": "AEL-FHR-01-C02",
+   "name": "Hose",
+   "function": "Conveys water"
+  },
+  {
+   "code": "AEL-FHR-01-C03",
+   "name": "Nozzle",
+   "function": "Shapes the jet and shuts off"
+  },
+  {
+   "code": "AEL-FHR-01-C04",
+   "name": "Reel and arm",
+   "function": "Stores and pays out hose"
+  },
+  {
+   "code": "AEL-FHR-01-C05",
+   "name": "Cabinet and signage",
+   "function": "Protects and identifies"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-FHR-01-FM01",
+   "component": "Hose",
+   "function": "",
+   "failureMode": "Hose leaks or kinks",
+   "failureMasterCode": "FM-I-2F3960F240D5",
+   "failureMasterLabel": "Flow path fails to pass required flow",
+   "mechanism": "Ageing, abrasion or kinking",
+   "causes": [
+    "Age",
+    "Damage"
+   ],
+   "localEffect": "Low flow at nozzle",
+   "endEffect": "Ineffective firefighting",
+   "detectionMethods": [
+    "Flow test",
+    "Visual inspection"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FHR-01-A002",
+    "AEL-FHR-01-A003",
+    "AEL-FHR-01-A004",
+    "AEL-FHR-01-A005",
+    "AEL-FHR-01-A006"
+   ]
+  },
+  {
+   "code": "AEL-FHR-01-FM02",
+   "component": "Isolating valve",
+   "function": "",
+   "failureMode": "Valve seized",
+   "failureMasterCode": "FM-I-13042B3734E3",
+   "failureMasterLabel": "Valve fails to open adequately",
+   "mechanism": "Corrosion from long periods closed",
+   "causes": [
+    "Not exercised"
+   ],
+   "localEffect": "Cannot open",
+   "endEffect": "No water on demand",
+   "detectionMethods": [
+    "Operation test"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FHR-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-FHR-01-FM03",
+   "component": "Cabinet and signage",
+   "function": "",
+   "failureMode": "Access obstructed",
+   "failureMasterCode": "FM-I-6CE22B01CCAB",
+   "failureMasterLabel": "Item fails to provide required function",
+   "mechanism": "Storage in front of cabinet",
+   "causes": [
+    "Housekeeping lapse"
+   ],
+   "localEffect": "Blocked access",
+   "endEffect": "Delay in firefighting",
+   "detectionMethods": [
+    "Inspection"
+   ],
+   "severity": 8,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 80,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FHR-01-A002",
+    "AEL-FHR-01-A003",
+    "AEL-FHR-01-A004",
+    "AEL-FHR-01-A005",
+    "AEL-FHR-01-A006"
+   ]
+  },
+  {
+   "code": "AEL-FHR-01-FM04",
+   "component": "Nozzle",
+   "function": "",
+   "failureMode": "Nozzle damaged or missing",
+   "failureMasterCode": "FM-I-6CE22B01CCAB",
+   "failureMasterLabel": "Item fails to provide required function",
+   "mechanism": "Misuse or damage",
+   "causes": [
+    "Misuse"
+   ],
+   "localEffect": "No jet control",
+   "endEffect": "Ineffective firefighting",
+   "detectionMethods": [
+    "Inspection"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 63,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FHR-01-A001"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 6,
+  "tasks": 6,
+  "steps": 36,
+  "risks": 12,
+  "mitigations": 42,
+  "measurements": 10,
+  "criticalSteps": 25,
+  "importedTasks": 5,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 2,
+   "MT02.06": 0,
+   "MT02.07": 1,
+   "MT02.08": 0,
+   "MT03.01": 1,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 1,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {
+   "AT07": 6
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 1,
+   "AC01": 5
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

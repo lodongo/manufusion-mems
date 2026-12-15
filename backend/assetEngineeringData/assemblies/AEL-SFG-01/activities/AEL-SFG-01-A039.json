@@ -1,0 +1,1490 @@
+{
+ "code": "AEL-SFG-01-A039",
+ "name": "Failure-finding test — Check",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
+ "activityTypeCode": "AT06",
+ "activityTypeName": "Functional Safety / Proof Testing",
+ "nature": "CHECK",
+ "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through failure-finding test.",
+ "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-SFG-01-FM01",
+  "AEL-SFG-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-038"
+ ],
+ "energySourceCodes": [
+  "SAF_03_02_010"
+ ],
+ "energySourceLabels": [
+  "Moving machine element"
+ ],
+ "durationMinutes": 112,
+ "governingClass": "AC06",
+ "taskClasses": [
+  "AC06"
+ ],
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "c4e13bba-0010-5071-a93d-8702af3ea4a1"
+ },
+ "tasks": [
+  {
+   "code": "AEL-SFG-01-A039-T01",
+   "sequence": 1,
+   "name": "Proof-test emergency stop function under approved machine procedure",
+   "nature": "CHECK",
+   "machineState": "CONTROLLED_TEST",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Proof-test emergency stop function under approved machine procedure.",
+   "disciplineCodes": [
+    "DIS-038"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_010"
+   ],
+   "energySourceLabels": [
+    "Moving machine element"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of proof-test emergency stop function under approved machine procedure.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Authorize controlled test or specialist intervention",
+     "instruction": "Confirm approved test/commissioning procedure for Emergency stop function, competent persons, test limits, protection and emergency stop criteria, isolation for any physical changes and restoration plan. No unauthorized live intervention or bypass.",
+     "phase": "PREPARE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Authorized safe test boundary and approved method confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_18_005",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Confirm approved safety function test plan, stop category and exclusion zone",
+     "phase": "PREPARE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Test authorized",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_18_005",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Execute prescribed functional test from protected position and record stop/reset behavior",
+     "phase": "TEST",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Safety response captured",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_18_005",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Verify no unintended restart and required restoration checks",
+     "phase": "TEST",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Proof test record and disposition complete",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_18_005",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Verify normal configuration and safe handover",
+     "instruction": "Confirm Emergency stop function restored to approved normal state; record unresolved impairments, failed results and responsible authority release or safe hold.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Test configuration restored or impairment controlled.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Stop time documented against approved equipment-specific acceptance criteria",
+    "Reset behavior documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Safety function passes approved criteria or equipment held safe"
+   ],
+   "expectedEndState": "Safety function passes approved criteria or equipment held safe",
+   "measurements": [
+    {
+     "code": "AEL-SFG-01-A039-T01-M01",
+     "name": "Stop time",
+     "unit": "ms",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Emergency stop function test/inspection procedure for stop time; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Emergency stop function OEM/design/quality/legal acceptance specification for stop time"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T01-M02",
+     "name": "Reset behavior",
+     "unit": "",
+     "dataType": "LIST",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Emergency stop function test/inspection procedure for reset behavior; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Emergency stop function OEM/design/quality/legal acceptance specification for reset behavior"
+     }
+    }
+   ],
+   "tools": [
+    "Approved safety validation plan",
+    "Calibrated timing instrument if required"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent safety personnel for Emergency stop function",
+    "Approved proof-test emergency stop function under approved machine procedure method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Emergency stop function"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_03_001"
+   ],
+   "durationMinutes": 55,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Emergency stop function manufacturer/model maintenance or approved engineering procedure: Proof-test emergency stop function under approved machine procedure",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "yes",
+     "otherExposure": "no",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "yes",
+     "partial": "yes"
+    },
+    "verdict": {
+     "code": "AC06",
+     "label": "Partial LOTO",
+     "reason": "Partial LOTO candidate: isolate all energy not technically required and assess retained energy. Independent authorization required.",
+     "exception": true,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "yes"
+     },
+     {
+      "key": "partial",
+      "question": "Can unrelated hazardous energy be isolated while only technically necessary energy remains?",
+      "answer": "yes"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-SFG-01-A039-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Proof-test emergency stop function under approved machine procedure’ on the emergency stop function, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 confirm approved safety function test plan, stop category and…; 4 execute prescribed functional test from protected position and record…; 5 verify no unintended restart and required restoration checks; 6 verify normal configuration and safe handover; 7 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T01-R02",
+     "hazardCode": "SAF_01_18_010",
+     "hazardLabel": "Process control failure",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Process control failure during ‘Proof-test emergency stop function under approved machine procedure’ on the emergency stop function, at step 2 authorize controlled test or specialist intervention; 3 confirm approved safety function test plan, stop category and…; 4 execute prescribed functional test from protected position and record…; 5 verify no unintended restart and required restoration checks; 6 verify normal configuration and safe handover.",
+     "consequence": "Uncontrolled process or protective function loss",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 32,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-06",
+       "controlLabel": "Utilities redundancy where justified",
+       "hierarchyCode": "HC03",
+       "instruction": "Start the standby unit or connect temporary supply before the emergency stop function is isolated.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-01",
+       "controlLabel": "Process hazard analysis and management of change",
+       "hierarchyCode": "HC04",
+       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T01-R03",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_010",
+     "energySourceLabel": "Moving machine element",
+     "exposure": "Exposed rotating shaft during ‘Proof-test emergency stop function under approved machine procedure’ on the emergency stop function, at step 2 authorize controlled test or specialist intervention; 3 confirm approved safety function test plan, stop category and…; 4 execute prescribed functional test from protected position and record…; 5 verify no unintended restart and required restoration checks; 6 verify normal configuration and safe handover.",
+     "consequence": "Entanglement if guarding is breached",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 4,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T01-R04",
+     "hazardCode": "SAF_01_01_006",
+     "hazardLabel": "Crushing between machine parts",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_010",
+     "energySourceLabel": "Moving machine element",
+     "exposure": "Crushing between machine parts during ‘Proof-test emergency stop function under approved machine procedure’ on the emergency stop function, at step 2 authorize controlled test or specialist intervention; 3 confirm approved safety function test plan, stop category and…; 4 execute prescribed functional test from protected position and record…; 5 verify no unintended restart and required restoration checks; 6 verify normal configuration and safe handover.",
+     "consequence": "Crush injury or amputation",
+     "injuryCodes": [
+      "INJ-CRU-01"
+     ],
+     "injuryLabels": [
+      "Finger crush fracture"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-CRU-HC03-03",
+       "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
+       "hierarchyCode": "HC03",
+       "instruction": "Where raised or spring-loaded mechanisms exist, fit approved rated blocking/restraints before exposure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-CRU-HC03-01",
+       "controlLabel": "Fixed or interlocked guards",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain required fixed/interlocked guards and safe separation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-CRU-HC04-01",
+       "controlLabel": "Isolation and stored energy verification before entry",
+       "hierarchyCode": "HC04",
+       "instruction": "Control all movement and verify isolation/stored energy before entry or physical contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-CRU-HC04-03",
+       "controlLabel": "Mark exclusion zones and prohibit bypass",
+       "hierarchyCode": "HC04",
+       "instruction": "Maintain safe hand placement and exclusion zone; never bypass protective functions.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T01-R05",
+     "hazardCode": "SAF_01_18_005",
+     "hazardLabel": "Failed safety interlock",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Failed safety interlock during ‘Proof-test emergency stop function under approved machine procedure’ on the emergency stop function, at step 2 authorize controlled test or specialist intervention; 3 confirm approved safety function test plan, stop category and…; 4 execute prescribed functional test from protected position and record…; 5 verify no unintended restart and required restoration checks.",
+     "consequence": "Injury from loss of required protective function",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-04",
+       "controlLabel": "Alarm and detection systems",
+       "hierarchyCode": "HC03",
+       "instruction": "Keep alarms active and provide an operator on watch or a process hold while the emergency stop function protection is inhibited.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify required interlock and protective function through competent approved validation procedure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control impairment, access and restart; do not bypass or operate with missing required protection.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-SFG-01-A039",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "c4e13bba-0010-5071-a93d-8702af3ea4a1",
+    "taskId": "187413a5-5b29-5993-8ea1-353014ffaf6f",
+    "patternId": "6a34975b-800f-5a30-8407-b7a93548f145"
+   }
+  },
+  {
+   "code": "AEL-SFG-01-A039-T02",
+   "sequence": 2,
+   "name": "Verify guard interlock and restart prevention function",
+   "nature": "CHECK",
+   "machineState": "CONTROLLED_TEST",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Verify guard interlock and restart prevention function.",
+   "disciplineCodes": [
+    "DIS-038"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_010"
+   ],
+   "energySourceLabels": [
+    "Moving machine element"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of verify guard interlock and restart prevention function.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Authorize controlled test or specialist intervention",
+     "instruction": "Confirm approved test/commissioning procedure for Interlocked access guard, competent persons, test limits, protection and emergency stop criteria, isolation for any physical changes and restoration plan. No unauthorized live intervention or bypass.",
+     "phase": "PREPARE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Authorized safe test boundary and approved method confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_006",
+      "SAF_01_01_001",
+      "SAF_01_18_005",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Review approved safety function test matrix, safe stop state and authorized personnel",
+     "phase": "PREPARE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Test boundary established",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_006",
+      "SAF_01_01_001",
+      "SAF_01_18_005",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Perform specified protected functional tests without bypassing safeguards",
+     "phase": "TEST",
+     "minutes": 12,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Interlock and restart response documented",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_006",
+      "SAF_01_01_001",
+      "SAF_01_18_005",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Restore approved operating configuration and record unresolved failures",
+     "phase": "PREPARE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Safe release or hold recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_006",
+      "SAF_01_01_001",
+      "SAF_01_18_005",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Verify normal configuration and safe handover",
+     "instruction": "Confirm Interlocked access guard restored to approved normal state; record unresolved impairments, failed results and responsible authority release or safe hold.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Test configuration restored or impairment controlled.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_01_006",
+      "SAF_01_01_001",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Interlock response documented against approved equipment-specific acceptance criteria",
+    "Restart prevention documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Guard safety functions verified against approved validation plan"
+   ],
+   "expectedEndState": "Guard safety functions verified against approved validation plan",
+   "measurements": [
+    {
+     "code": "AEL-SFG-01-A039-T02-M01",
+     "name": "Interlock response",
+     "unit": "",
+     "dataType": "LIST",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Interlocked access guard test/inspection procedure for interlock response; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Interlocked access guard OEM/design/quality/legal acceptance specification for interlock response"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T02-M02",
+     "name": "Restart prevention",
+     "unit": "",
+     "dataType": "LIST",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Interlocked access guard test/inspection procedure for restart prevention; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Interlocked access guard OEM/design/quality/legal acceptance specification for restart prevention"
+     }
+    }
+   ],
+   "tools": [
+    "Safety test protocol",
+    "Authorized specialist"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent safety personnel for Interlocked access guard",
+    "Approved verify guard interlock and restart prevention function method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Interlocked access guard"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_04_001",
+    "SAF_09_03_001",
+    "SAF_09_01_003"
+   ],
+   "durationMinutes": 57,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Interlocked access guard manufacturer/model maintenance or approved engineering procedure: Verify guard interlock and restart prevention function",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "yes",
+     "otherExposure": "no",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "yes",
+     "partial": "yes"
+    },
+    "verdict": {
+     "code": "AC06",
+     "label": "Partial LOTO",
+     "reason": "Partial LOTO candidate: isolate all energy not technically required and assess retained energy. Independent authorization required.",
+     "exception": true,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "yes"
+     },
+     {
+      "key": "partial",
+      "question": "Can unrelated hazardous energy be isolated while only technically necessary energy remains?",
+      "answer": "yes"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-SFG-01-A039-T02-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Verify guard interlock and restart prevention function’ on the interlocked access guard, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 review approved safety function test matrix, safe stop state and…; 4 perform specified protected functional tests without bypassing…; 5 restore approved operating configuration and record unresolved…; 6 verify normal configuration and safe handover; 7 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T02-R02",
+     "hazardCode": "SAF_01_18_010",
+     "hazardLabel": "Process control failure",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Process control failure during ‘Verify guard interlock and restart prevention function’ on the interlocked access guard, at step 2 authorize controlled test or specialist intervention; 3 review approved safety function test matrix, safe stop state and…; 4 perform specified protected functional tests without bypassing…; 5 restore approved operating configuration and record unresolved…; 6 verify normal configuration and safe handover.",
+     "consequence": "Uncontrolled process or protective function loss",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 32,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-06",
+       "controlLabel": "Utilities redundancy where justified",
+       "hierarchyCode": "HC03",
+       "instruction": "Start the standby unit or connect temporary supply before the interlocked access guard is isolated.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-01",
+       "controlLabel": "Process hazard analysis and management of change",
+       "hierarchyCode": "HC04",
+       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T02-R03",
+     "hazardCode": "SAF_01_01_006",
+     "hazardLabel": "Crushing between machine parts",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_010",
+     "energySourceLabel": "Moving machine element",
+     "exposure": "Crushing between machine parts during ‘Verify guard interlock and restart prevention function’ on the interlocked access guard, at step 2 authorize controlled test or specialist intervention; 3 review approved safety function test matrix, safe stop state and…; 4 perform specified protected functional tests without bypassing…; 5 restore approved operating configuration and record unresolved…; 6 verify normal configuration and safe handover.",
+     "consequence": "Crush injury or amputation",
+     "injuryCodes": [
+      "INJ-CRU-01"
+     ],
+     "injuryLabels": [
+      "Finger crush fracture"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-CRU-HC03-03",
+       "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
+       "hierarchyCode": "HC03",
+       "instruction": "Where raised or spring-loaded mechanisms exist, fit approved rated blocking/restraints before exposure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-CRU-HC03-01",
+       "controlLabel": "Fixed or interlocked guards",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain required fixed/interlocked guards and safe separation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-CRU-HC04-01",
+       "controlLabel": "Isolation and stored energy verification before entry",
+       "hierarchyCode": "HC04",
+       "instruction": "Control all movement and verify isolation/stored energy before entry or physical contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-CRU-HC04-03",
+       "controlLabel": "Mark exclusion zones and prohibit bypass",
+       "hierarchyCode": "HC04",
+       "instruction": "Maintain safe hand placement and exclusion zone; never bypass protective functions.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T02-R04",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_010",
+     "energySourceLabel": "Moving machine element",
+     "exposure": "Exposed rotating shaft during ‘Verify guard interlock and restart prevention function’ on the interlocked access guard, at step 2 authorize controlled test or specialist intervention; 3 review approved safety function test matrix, safe stop state and…; 4 perform specified protected functional tests without bypassing…; 5 restore approved operating configuration and record unresolved…; 6 verify normal configuration and safe handover.",
+     "consequence": "Entanglement if guarding is breached",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 4,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-SFG-01-A039-T02-R05",
+     "hazardCode": "SAF_01_18_005",
+     "hazardLabel": "Failed safety interlock",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Failed safety interlock during ‘Verify guard interlock and restart prevention function’ on the interlocked access guard, at step 2 authorize controlled test or specialist intervention; 3 review approved safety function test matrix, safe stop state and…; 4 perform specified protected functional tests without bypassing…; 5 restore approved operating configuration and record unresolved….",
+     "consequence": "Injury from loss of required protective function",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-04",
+       "controlLabel": "Alarm and detection systems",
+       "hierarchyCode": "HC03",
+       "instruction": "Keep alarms active and provide an operator on watch or a process hold while the interlocked access guard protection is inhibited.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify required interlock and protective function through competent approved validation procedure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control impairment, access and restart; do not bypass or operate with missing required protection.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-SFG-01-A039",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "c4e13bba-0010-5071-a93d-8702af3ea4a1",
+    "taskId": "186faef0-88dc-56cc-9bd3-0d7216de6745",
+    "patternId": "1a4afea3-4e35-5a75-8bbb-8473fd81cd3f"
+   }
+  }
+ ]
+}

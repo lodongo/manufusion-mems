@@ -1,0 +1,97 @@
+{
+ "code": "AEL-CTW-01",
+ "name": "Evaporative cooling tower",
+ "family": "HVAC",
+ "status": "PLANNED",
+ "description": "Fill, basin, fan and drive, drift eliminators and water treatment.",
+ "function": "Reject heat from the cooling water circuit to atmosphere.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-PWR",
+  "SEC-CHE",
+  "SEC-BLD",
+  "SEC-FNB",
+  "SEC-PLS",
+  "SEC-MFG"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-CTW-01-C01",
+   "name": "Fan and gear drive",
+   "function": ""
+  },
+  {
+   "code": "AEL-CTW-01-C02",
+   "name": "Fill",
+   "function": ""
+  },
+  {
+   "code": "AEL-CTW-01-C03",
+   "name": "Drift eliminators",
+   "function": ""
+  },
+  {
+   "code": "AEL-CTW-01-C04",
+   "name": "Basin and strainer",
+   "function": ""
+  },
+  {
+   "code": "AEL-CTW-01-C05",
+   "name": "Water distribution",
+   "function": ""
+  },
+  {
+   "code": "AEL-CTW-01-C06",
+   "name": "Water treatment",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "statistics": {
+  "components": 6,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "measurements": 0,
+  "criticalSteps": 0,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {},
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

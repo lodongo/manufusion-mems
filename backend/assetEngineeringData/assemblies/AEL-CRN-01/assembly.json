@@ -1,0 +1,374 @@
+{
+ "code": "AEL-CRN-01",
+ "name": "Overhead travelling crane",
+ "family": "Lifting equipment",
+ "status": "AUTHORED",
+ "description": "Single or double girder electric overhead travelling crane with bridge, end carriages, trolley, wire rope hoist with drum, rope reeving and hook block, hoist and travel brakes, limit switches, overload protection, festoon or conductor bar supply and pendant or radio control.",
+ "function": "Lift, hold and move loads up to the rated capacity within the designed area without dropping or uncontrolled movement.",
+ "performanceStandard": "Brakes hold 125 % of rated load; upper limits stop the hook; overload device trips at 110 %; rope within discard criteria; thorough examination current.",
+ "operatingContext": "Workshops and process bays; frequent lifts; people nearby.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-MET",
+  "SEC-PWR",
+  "SEC-LOG",
+  "SEC-AUT",
+  "SEC-MIN",
+  "SEC-PPR",
+  "SEC-CEM",
+  "SEC-OIL",
+  "SEC-WTR"
+ ],
+ "typicalAssets": [
+  "Workshop crane",
+  "Process bay crane",
+  "Powerhouse crane"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-003",
+  "DIS-064"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_109",
+  "SAF_03_02_136",
+  "SAF_03_03_102",
+  "SAF_03_03_001",
+  "SAF_03_02_001",
+  "SAF_03_02_008",
+  "SAF_03_02_121"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Traction power rail",
+  "Winch drum",
+  "Elevated hoist hook",
+  "Suspended load",
+  "Rotating shaft",
+  "Tensioned cable",
+  "Brake spring"
+ ],
+ "components": [
+  {
+   "code": "AEL-CRN-01-C01",
+   "name": "Bridge and end carriages",
+   "function": "Span the bay and travel"
+  },
+  {
+   "code": "AEL-CRN-01-C02",
+   "name": "Trolley",
+   "function": "Traverses the bridge"
+  },
+  {
+   "code": "AEL-CRN-01-C03",
+   "name": "Hoist drum and gearbox",
+   "function": "Wind the rope"
+  },
+  {
+   "code": "AEL-CRN-01-C04",
+   "name": "Wire rope and reeving",
+   "function": "Carry the load"
+  },
+  {
+   "code": "AEL-CRN-01-C05",
+   "name": "Hook block",
+   "function": "Attach the load"
+  },
+  {
+   "code": "AEL-CRN-01-C06",
+   "name": "Hoist and travel brakes",
+   "function": "Stop and hold"
+  },
+  {
+   "code": "AEL-CRN-01-C07",
+   "name": "Limit switches",
+   "function": "Stop at end of travel"
+  },
+  {
+   "code": "AEL-CRN-01-C08",
+   "name": "Overload protection",
+   "function": "Prevents overloading"
+  },
+  {
+   "code": "AEL-CRN-01-C09",
+   "name": "Power supply (festoon or conductor bar)",
+   "function": "Supply the crane"
+  },
+  {
+   "code": "AEL-CRN-01-C10",
+   "name": "Controls (pendant or radio)",
+   "function": "Operate the crane"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CRN-01-FM01",
+   "component": "Wire rope and reeving",
+   "function": "",
+   "failureMode": "Wire rope deteriorates beyond discard",
+   "failureMasterCode": "FM-I-A7B4DDFA82CE",
+   "failureMasterLabel": "Member fails to sustain required load",
+   "mechanism": "Broken wires, corrosion, kinks and crushing reduce strength",
+   "causes": [
+    "Poor lubrication",
+    "Drum spooling damage",
+    "Overload"
+   ],
+   "localEffect": "Broken wires visible",
+   "endEffect": "Rope failure and dropped load",
+   "detectionMethods": [
+    "Rope inspection",
+    "MRT where applicable"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CRN-01-A002",
+    "AEL-CRN-01-A004",
+    "AEL-CRN-01-A006",
+    "AEL-CRN-01-A007",
+    "AEL-CRN-01-A008",
+    "AEL-CRN-01-A011",
+    "AEL-CRN-01-A014",
+    "AEL-CRN-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-CRN-01-FM02",
+   "component": "Hoist and travel brakes",
+   "function": "",
+   "failureMode": "Hoist brake fails to hold",
+   "failureMasterCode": "FM-I-9E075EBE9DC4",
+   "failureMasterLabel": "Brake fails to retain suspended load",
+   "mechanism": "Lining wear or contamination; air gap out of adjustment",
+   "causes": [
+    "Wear",
+    "Oil contamination"
+   ],
+   "localEffect": "Load creep",
+   "endEffect": "Dropped load",
+   "detectionMethods": [
+    "Brake test",
+    "Air gap check"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 100,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CRN-01-A001",
+    "AEL-CRN-01-A004",
+    "AEL-CRN-01-A008",
+    "AEL-CRN-01-A009",
+    "AEL-CRN-01-A019",
+    "AEL-CRN-01-A020",
+    "AEL-CRN-01-A021",
+    "AEL-CRN-01-A022",
+    "AEL-CRN-01-A024",
+    "AEL-CRN-01-A025",
+    "AEL-CRN-01-A026",
+    "AEL-CRN-01-A027",
+    "AEL-CRN-01-A028",
+    "AEL-CRN-01-A029",
+    "AEL-CRN-01-A031",
+    "AEL-CRN-01-A032",
+    "AEL-CRN-01-A033",
+    "AEL-CRN-01-A035",
+    "AEL-CRN-01-A036"
+   ]
+  },
+  {
+   "code": "AEL-CRN-01-FM03",
+   "component": "Limit switches",
+   "function": "",
+   "failureMode": "Upper limit fails",
+   "failureMasterCode": "FM-I-3F0FA26DED26",
+   "failureMasterLabel": "Safety function fails to stop hazardous motion",
+   "mechanism": "Switch damage or wiring fault",
+   "causes": [
+    "Impact",
+    "Wiring"
+   ],
+   "localEffect": "Two-blocking",
+   "endEffect": "Rope failure and dropped hook",
+   "detectionMethods": [
+    "Limit test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 100,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CRN-01-A005",
+    "AEL-CRN-01-A008",
+    "AEL-CRN-01-A010",
+    "AEL-CRN-01-A013",
+    "AEL-CRN-01-A021",
+    "AEL-CRN-01-A023",
+    "AEL-CRN-01-A026",
+    "AEL-CRN-01-A028",
+    "AEL-CRN-01-A030",
+    "AEL-CRN-01-A032",
+    "AEL-CRN-01-A034"
+   ]
+  },
+  {
+   "code": "AEL-CRN-01-FM04",
+   "component": "Hook block",
+   "function": "",
+   "failureMode": "Hook or latch damaged",
+   "failureMasterCode": "FM-I-4EAE66D22C3B",
+   "failureMasterLabel": "Holding device fails to retain position",
+   "mechanism": "Deformation from overload, missing latch",
+   "causes": [
+    "Overload",
+    "Side loading"
+   ],
+   "localEffect": "Throat opening, missing latch",
+   "endEffect": "Load drop",
+   "detectionMethods": [
+    "Hook measurement"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 81,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CRN-01-A005",
+    "AEL-CRN-01-A006",
+    "AEL-CRN-01-A008",
+    "AEL-CRN-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-CRN-01-FM05",
+   "component": "Bridge and end carriages",
+   "function": "",
+   "failureMode": "Wheels and rails wear or misalign",
+   "failureMasterCode": "FM-I-3A415B5F286D",
+   "failureMasterLabel": "Guide fails to maintain dimensional fit",
+   "mechanism": "Crabbing wears wheel flanges",
+   "causes": [
+    "Rail misalignment",
+    "Wheel diameter mismatch"
+   ],
+   "localEffect": "Flange wear, noise",
+   "endEffect": "Derailment",
+   "detectionMethods": [
+    "Rail survey"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CRN-01-A004",
+    "AEL-CRN-01-A009",
+    "AEL-CRN-01-A016",
+    "AEL-CRN-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-CRN-01-FM06",
+   "component": "Controls (pendant or radio)",
+   "function": "",
+   "failureMode": "Control sticks or wrong motion",
+   "failureMasterCode": "FM-I-3149CFEF452D",
+   "failureMasterLabel": "Control system produces unintended output",
+   "mechanism": "Contactor welding or radio fault",
+   "causes": [
+    "Wear",
+    "Interference"
+   ],
+   "localEffect": "Motion continues",
+   "endEffect": "Collision or injury",
+   "detectionMethods": [
+    "Function test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CRN-01-A003",
+    "AEL-CRN-01-A005",
+    "AEL-CRN-01-A015",
+    "AEL-CRN-01-A017",
+    "AEL-CRN-01-A021",
+    "AEL-CRN-01-A026",
+    "AEL-CRN-01-A028",
+    "AEL-CRN-01-A032"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 10,
+  "failureModes": 6,
+  "highCriticality": 5,
+  "activities": 36,
+  "tasks": 36,
+  "steps": 197,
+  "risks": 138,
+  "mitigations": 487,
+  "measurements": 27,
+  "criticalSteps": 126,
+  "importedTasks": 17,
+  "activitiesBySubcategory": {
+   "MT01.01": 2,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 5,
+   "MT02.06": 2,
+   "MT02.07": 3,
+   "MT02.08": 1,
+   "MT03.01": 5,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 5,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 2
+  },
+  "activitiesByType": {
+   "AT11": 9,
+   "AT04": 1,
+   "AT12": 7,
+   "AT07": 2,
+   "AT14": 5,
+   "AT09": 2,
+   "AT15": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT13": 2,
+   "AT06": 4
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 26,
+   "AC01": 2,
+   "AC06": 4,
+   "AC20": 4
+  }
+ },
+ "references": [
+  "ISO 4309 Cranes – wire ropes – care and maintenance, inspection and discard",
+  "ISO 9927-1 Cranes – inspections",
+  "ASME B30.2 Overhead and gantry cranes"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

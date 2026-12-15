@@ -1,0 +1,754 @@
+{
+ "code": "AEL-GBX-01-A026",
+ "name": "Lubricant condition monitoring",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
+ "activityTypeCode": "AT03",
+ "activityTypeName": "Condition Monitoring and Prognostics",
+ "nature": "CHECK",
+ "objective": "Prevent deterioration at approved planned interval through lubricant condition monitoring.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
+ "addressesFailureModes": [
+  "AEL-GBX-01-FM01",
+  "AEL-GBX-01-FM03",
+  "AEL-GBX-01-FM08"
+ ],
+ "disciplineCodes": [
+  "DIS-015"
+ ],
+ "energySourceCodes": [
+  "SAF_03_02_001",
+  "SAF_03_08_004",
+  "SAF_03_01_001",
+  "SAF_03_01_106"
+ ],
+ "energySourceLabels": [
+  "Rotating shaft",
+  "Hot surface",
+  "AC mains",
+  "Motor control centre"
+ ],
+ "durationMinutes": 42,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "6d45ff7d-8887-5006-83fd-7de039179c2b"
+ },
+ "tasks": [
+  {
+   "code": "AEL-GBX-01-A026-T01",
+   "sequence": 1,
+   "name": "Collect representative gearbox oil sample",
+   "nature": "CHECK",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "Prevent deterioration at approved planned interval. Collect representative gearbox oil sample.",
+   "disciplineCodes": [
+    "DIS-015"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_001",
+    "SAF_03_08_004",
+    "SAF_03_01_001",
+    "SAF_03_01_106"
+   ],
+   "energySourceLabels": [
+    "Rotating shaft",
+    "Hot surface",
+    "AC mains",
+    "Motor control centre"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of collect representative gearbox oil sample.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Establish verified safe intervention state",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre. Release or restrain stored energy: Rotating shaft; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm a safe surface temperature. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "phase": "ISOLATE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_10_001",
+      "SAF_01_01_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Verify approved sample point, oil temperature and laboratory sample requirements",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Sample plan confirmed",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Collect sample using approved clean sampling procedure and compatible container",
+     "phase": "EXECUTE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Representative labeled sample obtained",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_04_001",
+      "SAF_01_10_001",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Record oil grade, running hours, top-ups and contamination observations",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Traceability established",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Restore protection and document release or safe hold",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Oil-lubricated gearbox with approved sample point. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "phase": "CLOSE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_04_001",
+      "SAF_01_01_010"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Viscosity documented against approved equipment-specific acceptance criteria",
+    "Water content documented against approved equipment-specific acceptance criteria",
+    "Wear debris documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Representative sample registered for lab interpretation; no unsupported pass decision"
+   ],
+   "expectedEndState": "Representative sample registered for lab interpretation; no unsupported pass decision",
+   "measurements": [
+    {
+     "code": "AEL-GBX-01-A026-T01-M01",
+     "name": "Viscosity",
+     "unit": "mm²/s",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Oil-lubricated gearbox with approved sample point test/inspection procedure for viscosity; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Oil-lubricated gearbox with approved sample point OEM/design/quality/legal acceptance specification for viscosity"
+     }
+    },
+    {
+     "code": "AEL-GBX-01-A026-T01-M02",
+     "name": "Water content",
+     "unit": "ppm",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Oil-lubricated gearbox with approved sample point test/inspection procedure for water content; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Oil-lubricated gearbox with approved sample point OEM/design/quality/legal acceptance specification for water content"
+     }
+    },
+    {
+     "code": "AEL-GBX-01-A026-T01-M03",
+     "name": "Wear debris",
+     "unit": "ppm",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Oil-lubricated gearbox with approved sample point test/inspection procedure for wear debris; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Oil-lubricated gearbox with approved sample point OEM/design/quality/legal acceptance specification for wear debris"
+     }
+    }
+   ],
+   "tools": [
+    "Clean sampling kit",
+    "Labels",
+    "Containment",
+    "Laboratory bottle"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent reliability personnel for Oil-lubricated gearbox with approved sample point",
+    "Approved collect representative gearbox oil sample method",
+    "Site-specific safe work and stop-work authorization",
+    "Equipment-specific hazardous energy isolation"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Oil-lubricated gearbox with approved sample point"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_03_003",
+    "SAF_09_04_003",
+    "SAF_09_03_002"
+   ],
+   "durationMinutes": 42,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "condition",
+     "title": "ISO 17359:2018 — Condition monitoring and diagnostics of machines — General guidelines",
+     "url": "https://www.iso.org/standard/71194.html",
+     "application": "Condition monitoring programme design and comparable data; not a universal numerical alarm threshold."
+    },
+    {
+     "key": "loto",
+     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
+     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
+    },
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Oil-lubricated gearbox with approved sample point manufacturer/model maintenance or approved engineering procedure: Collect representative gearbox oil sample",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-GBX-01-A026-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Collect representative gearbox oil sample’ on the oil-lubricated gearbox with approved sample point, at step 1 confirm maintenance objective and scope; 3 verify approved sample point, oil temperature and laboratory sample…; 4 collect sample using approved clean sampling procedure and compatible…; 5 record oil grade, running hours, top-ups and contamination…; 7 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GBX-01-A026-T01-R02",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Exposed rotating shaft during ‘Collect representative gearbox oil sample’ on the oil-lubricated gearbox with approved sample point, at step 2 establish verified safe intervention state; 3 verify approved sample point, oil temperature and laboratory sample…; 4 collect sample using approved clean sampling procedure and compatible…; 5 record oil grade, running hours, top-ups and contamination…; 6 restore protection and document release or safe hold.",
+     "consequence": "Entanglement, crushing or amputation",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 4,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Restore required fixed guarding before authorized energization.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 15,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GBX-01-A026-T01-R03",
+     "hazardCode": "SAF_01_10_001",
+     "hazardLabel": "Hot surface contact",
+     "hazardCategory": "Thermal",
+     "energySourceCode": "SAF_03_08_004",
+     "energySourceLabel": "Hot surface",
+     "exposure": "Hot surface contact during ‘Collect representative gearbox oil sample’ on the oil-lubricated gearbox with approved sample point, at step 2 establish verified safe intervention state; 4 collect sample using approved clean sampling procedure and compatible….",
+     "consequence": "Contact burns or scalding",
+     "injuryCodes": [
+      "INJ-HOT-01"
+     ],
+     "injuryLabels": [
+      "Contact burn"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HOT-HC03-01",
+       "controlLabel": "Thermal insulation and guarded hot surfaces",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain thermal insulation and barriers during external observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HOT-HC04-01",
+       "controlLabel": "Verify safe temperature before maintenance",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify approved safe temperature before contact, draining or component removal.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GBX-01-A026-T01-R04",
+     "hazardCode": "SAF_01_01_010",
+     "hazardLabel": "Unexpected machine startup",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Unexpected machine startup during ‘Collect representative gearbox oil sample’ on the oil-lubricated gearbox with approved sample point, at step 2 establish verified safe intervention state; 3 verify approved sample point, oil temperature and laboratory sample…; 4 collect sample using approved clean sampling procedure and compatible…; 5 record oil grade, running hours, top-ups and contamination…; 6 restore protection and document release or safe hold.",
+     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 45,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 15,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
+       "hierarchyCode": "HC04",
+       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-GBX-01-A026-T01-R05",
+     "hazardCode": "SAF_01_04_001",
+     "hazardLabel": "Oil spill",
+     "hazardCategory": "Slips and trips",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Oil spill during ‘Collect representative gearbox oil sample’ on the oil-lubricated gearbox with approved sample point, at step 4 collect sample using approved clean sampling procedure and compatible…; 6 restore protection and document release or safe hold.",
+     "consequence": "Slip/fall injury",
+     "injuryCodes": [
+      "INJ-SLIP-01"
+     ],
+     "injuryLabels": [
+      "Ankle sprain"
+     ],
+     "impactCode": "SAF_02_01_007",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-SLIP-HC03-01",
+       "controlLabel": "Drainage and containment",
+       "hierarchyCode": "HC03",
+       "instruction": "Provide compatible drip containment where lubricant or fluid can be released.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-SLIP-HC04-01",
+       "controlLabel": "Prompt spill response and housekeeping inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Clean spills promptly and verify walking surfaces before leaving.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-GBX-01-A026",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "6d45ff7d-8887-5006-83fd-7de039179c2b",
+    "taskId": "69501d89-251d-5fb3-82f4-3ee37b8e0c8f",
+    "patternId": "6decfb8d-49ea-515d-8b2f-eefb016ef808"
+   }
+  }
+ ]
+}

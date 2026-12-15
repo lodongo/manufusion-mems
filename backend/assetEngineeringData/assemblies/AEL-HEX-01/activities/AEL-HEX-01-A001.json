@@ -1,0 +1,843 @@
+{
+ "code": "AEL-HEX-01-A001",
+ "name": "Replace leaking plate heat exchanger gaskets",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Stop external leakage by replacing failed gaskets and retightening the pack correctly.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-HEX-01-FM03"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_08_108",
+  "SAF_03_08_114",
+  "SAF_03_07_103",
+  "SAF_03_08_102"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "Heat exchanger residual heat",
+  "Hot liquid product",
+  "CIP chemical circuit",
+  "Hot water circuit"
+ ],
+ "durationMinutes": 360,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_04_002",
+  "SAF_08_04_007"
+ ],
+ "maxInitialScore": 30,
+ "maxResidualScore": 6,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-HEX-01-A001-T01",
+   "sequence": 1,
+   "name": "Open the plate pack and replace gaskets",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_06_101",
+    "SAF_03_08_108",
+    "SAF_03_08_114",
+    "SAF_03_07_103",
+    "SAF_03_08_102"
+   ],
+   "energySourceLabels": [
+    "Pressurized process liquid",
+    "Heat exchanger residual heat",
+    "Hot liquid product",
+    "CIP chemical circuit",
+    "Hot water circuit"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the plate heat exchanger identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: Pressurized process liquid; Hot water circuit. Release or restrain stored energy: Heat exchanger residual heat; Hot liquid product. Then attempt a start from every start point, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 2,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_113"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Record the plate pack dimension A before opening.",
+     "phase": "EXECUTE",
+     "minutes": 42,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_113",
+      "SAF_01_08_131",
+      "SAF_01_01_007",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Drain both sides and confirm zero pressure and safe temperature.",
+     "phase": "EXECUTE",
+     "minutes": 42,
+     "crew": 2,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_113",
+      "SAF_01_08_131",
+      "SAF_01_01_007",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Loosen tie bars in the specified sequence and slide the pressure plate back.",
+     "phase": "EXECUTE",
+     "minutes": 41,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_113",
+      "SAF_01_08_131",
+      "SAF_01_01_007",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Remove the leaking plates in order and mark their position.",
+     "phase": "EXECUTE",
+     "minutes": 41,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_113",
+      "SAF_01_08_131",
+      "SAF_01_01_007",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "",
+     "instruction": "Remove old gaskets, clean the grooves and fit new clip-on or glued gaskets of the approved material.",
+     "phase": "EXECUTE",
+     "minutes": 41,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_113",
+      "SAF_01_08_131",
+      "SAF_01_01_007",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 8,
+     "title": "",
+     "instruction": "Rehang the plates in the original order and orientation.",
+     "phase": "EXECUTE",
+     "minutes": 41,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_113",
+      "SAF_01_08_131",
+      "SAF_01_01_007",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 9,
+     "title": "",
+     "instruction": "Tighten tie bars evenly in sequence to dimension A, never below the minimum.",
+     "phase": "EXECUTE",
+     "minutes": 41,
+     "crew": 2,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_113",
+      "SAF_01_08_131",
+      "SAF_01_01_007",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 10,
+     "title": "",
+     "instruction": "Pressure-test each side and check for leaks.",
+     "phase": "EXECUTE",
+     "minutes": 41,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_113",
+      "SAF_01_08_131",
+      "SAF_01_01_007",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 11,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Pack dimension within the plate maker’s range",
+    "No leaks at test pressure"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [
+    "Tie bar spanners",
+    "Steel tape",
+    "Gasket tool"
+   ],
+   "spares": [
+    "Gaskets of approved elastomer"
+   ],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Gasketed plate heat exchanger"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_005",
+    "SAF_09_03_002",
+    "SAF_09_03_003",
+    "SAF_09_01_004",
+    "SAF_09_03_001",
+    "SAF_09_04_001"
+   ],
+   "durationMinutes": 360,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 2,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC04",
+     "AC16"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_04_002",
+     "SAF_08_04_007"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-HEX-01-A001-T01-R01",
+     "hazardCode": "SAF_01_09_010",
+     "hazardLabel": "Pressurized pipe opening",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_101",
+     "energySourceLabel": "Pressurized process liquid",
+     "exposure": "Opening the plate heat exchanger pressure boundary (flanges, covers, plugs) during ‘Open the plate pack and replace gaskets’; trapped pressure or a passing valve releases fluid and parts.",
+     "consequence": "Struck by released parts or fluid jet, injection or splash",
+     "injuryCodes": [
+      "INJ-PRS-01",
+      "INJ-PRS-02",
+      "INJ-PRS-04"
+     ],
+     "injuryLabels": [
+      "Blunt or penetrating injury from fragments",
+      "High-pressure injection injury",
+      "Eye injury"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PRS-HC03-02",
+       "controlLabel": "Lockable isolation and monitored pressure indication",
+       "hierarchyCode": "HC03",
+       "instruction": "Close and lock the suction, discharge and bypass valves of the plate heat exchanger; fit blanks or double block and bleed where the isolation must be positive.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PRS-HC03-03",
+       "controlLabel": "Engineered drain or vent to safe location",
+       "hierarchyCode": "HC03",
+       "instruction": "Drain and vent through the designed drain and vent points to a safe location before any fastener is loosened.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PRS-HC04-02",
+       "controlLabel": "Verify isolation and residual pressure",
+       "hierarchyCode": "HC04",
+       "instruction": "Confirm zero pressure on a gauge, then crack the joint furthest from the body first and keep the face clear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PRS-HC05-01",
+       "controlLabel": "Impact eye and face protection",
+       "hierarchyCode": "HC05",
+       "instruction": "Face shield over safety glasses while breaking the joint.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-PRS-HC05-02",
+       "controlLabel": "Medium-compatible protective clothing and gloves",
+       "hierarchyCode": "HC05",
+       "instruction": "Gloves and clothing compatible with the process fluid.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-HEX-01-A001-T01-R02",
+     "hazardCode": "SAF_01_10_113",
+     "hazardLabel": "Inadequate cooling before maintenance",
+     "hazardCategory": "Thermal",
+     "energySourceCode": "SAF_03_08_108",
+     "energySourceLabel": "Heat exchanger residual heat",
+     "exposure": "Hot casings, bearings, pipework or fluid of the plate heat exchanger after shutdown during ‘Open the plate pack and replace gaskets’.",
+     "consequence": "Contact burns or scalds from residual heat",
+     "injuryCodes": [
+      "INJ-HOT-01",
+      "INJ-HOT-02"
+     ],
+     "injuryLabels": [
+      "Contact burn",
+      "Scalding of face, hands or torso"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HOT-HC01-03",
+       "controlLabel": "Design maintenance only after verified cool-down",
+       "hierarchyCode": "HC01",
+       "instruction": "Allow the plate heat exchanger to cool; plan the work after the cool-down time.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HOT-HC04-01",
+       "controlLabel": "Verify safe temperature before maintenance",
+       "hierarchyCode": "HC04",
+       "instruction": "Measure surface temperature with a contact or infrared thermometer before touching; below 50 °C for bare-hand work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HOT-HC05-01",
+       "controlLabel": "Heat-rated gloves for assessed contact",
+       "hierarchyCode": "HC05",
+       "instruction": "Heat-resistant gloves for any handling above the bare-hand limit.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 2,
+      "E": 1,
+      "A": 1,
+      "score": 2,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-HEX-01-A001-T01-R03",
+     "hazardCode": "SAF_01_08_131",
+     "hazardLabel": "Chemical burns from concentrated solution",
+     "hazardCategory": "Chemicals",
+     "energySourceCode": "SAF_03_07_103",
+     "energySourceLabel": "CIP chemical circuit",
+     "exposure": "Concentrated treatment chemical, acid or caustic used in the plate heat exchanger during ‘Open the plate pack and replace gaskets’.",
+     "consequence": "Chemical burns to eyes and skin",
+     "injuryCodes": [
+      "INJ-ACID-01",
+      "INJ-ACID-02"
+     ],
+     "injuryLabels": [
+      "Chemical skin burns",
+      "Corneal damage or permanent vision loss"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ACID-HC03-01",
+       "controlLabel": "Closed chemical transfer and dosing",
+       "hierarchyCode": "HC03",
+       "instruction": "Transfer chemical through the closed dosing pump or drum pump, not by pouring.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ACID-HC03-06",
+       "controlLabel": "Accessible emergency eyewash and shower as consequence mitigation",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm the eyewash and shower are working before starting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ACID-HC04-01",
+       "controlLabel": "SDS-based assessment and chemical compatibility review",
+       "hierarchyCode": "HC04",
+       "instruction": "Read the SDS for each chemical used at the plate heat exchanger; never mix chemicals.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ACID-HC05-01",
+       "controlLabel": "Chemical-resistant gloves selected by permeation data",
+       "hierarchyCode": "HC05",
+       "instruction": "Chemical-resistant gloves selected for the chemical.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ACID-HC05-02",
+       "controlLabel": "Splash goggles and face shield",
+       "hierarchyCode": "HC05",
+       "instruction": "Splash goggles and face shield.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-HEX-01-A001-T01-R04",
+     "hazardCode": "SAF_01_01_007",
+     "hazardLabel": "Shearing point",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Sharp edges of worn plate heat exchanger parts, broken components, sheet covers and cut ties during ‘Open the plate pack and replace gaskets’.",
+     "consequence": "Hand lacerations from sharp edges",
+     "injuryCodes": [
+      "INJ-CUT-01",
+      "INJ-CUT-02"
+     ],
+     "injuryLabels": [
+      "Finger laceration",
+      "Tendon or digital nerve transection"
+     ],
+     "impactCode": "SAF_02_01_008",
+     "initial": {
+      "P": 3,
+      "S": 2,
+      "E": 3,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-CUT-HC01-03",
+       "controlLabel": "Remove broken sharp fragments from work area",
+       "hierarchyCode": "HC01",
+       "instruction": "Remove broken fragments and burrs from the work area before handling.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-CUT-HC04-03",
+       "controlLabel": "Use approved handling and disposal method",
+       "hierarchyCode": "HC04",
+       "instruction": "Handle worn blades, vanes and sheet parts with the approved method and place them in a sharps or scrap container.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-CUT-HC05-01",
+       "controlLabel": "Cut-rated gloves for stationary handling only",
+       "hierarchyCode": "HC05",
+       "instruction": "Cut-rated gloves for stationary handling; never with powered rotating tools.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 1,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 1,
+      "E": 1,
+      "A": 1,
+      "score": 1,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-HEX-01-A001-T01-R05",
+     "hazardCode": "SAF_01_13_001",
+     "hazardLabel": "Heavy manual lifting",
+     "hazardCategory": "Ergonomics",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Lifting and carrying plate heat exchanger components, tools and spares during ‘Open the plate pack and replace gaskets’; awkward reach into the frame increases the load on the back.",
+     "consequence": "Back and shoulder strain from manual handling",
+     "injuryCodes": [
+      "INJ-ERG-01",
+      "INJ-ERG-02"
+     ],
+     "injuryLabels": [
+      "Lumbar strain",
+      "Disc or nerve injury"
+     ],
+     "impactCode": "SAF_02_01_017",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ERG-HC03-01",
+       "controlLabel": "Lift assist and mechanical handling",
+       "hierarchyCode": "HC03",
+       "instruction": "Use a trolley, pallet truck, chain block or lifting table for any plate heat exchanger part above 20 kg or awkward in shape.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ERG-HC03-02",
+       "controlLabel": "Height-adjustable workstations",
+       "hierarchyCode": "HC03",
+       "instruction": "Bring the part to waist height on a stand before dismantling it further.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ERG-HC04-01",
+       "controlLabel": "Task ergonomic assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Plan the lift: check the mass on the drawing or nameplate, use two persons where the part cannot be handled close to the body.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 30,
+   "maxResidualScore": 6,
+   "activityCode": "AEL-HEX-01-A001"
+  }
+ ]
+}

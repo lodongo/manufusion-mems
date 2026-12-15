@@ -1,14 +1,17 @@
 {
  "metadataKey": "assetEngineeringLibrary",
- "schemaVersion": "1.0.0",
- "libraryVersion": "2026.12.16-batch1",
+ "schemaVersion": "1.1.0",
+ "libraryVersion": "2026.12.16-batch2",
  "displayName": "Asset Engineering Library",
- "description": "FMEA-led asset maintenance reference: sectors and assets, their assemblies, failure modes, maintenance activities by subcategory, ordered tasks, hazardous energy, task-level risk assessment with the mitigation hierarchy and the SAF decision-tree verdict. Reference data only: sites adopt, re-rate against their own matrix and approve before execution.",
+ "description": "FMEA-led asset maintenance reference: sectors and assets, their assemblies, failure modes, maintenance activities by subcategory and activity type, ordered and timed tasks with measurements, hazardous energy, task-level risk assessment with the mitigation hierarchy and the SAF decision-tree verdict. Includes the MEMS Universal Maintenance Program v2 catalogue, mapped to assemblies and completed with risk scores, energy, verdicts and FMEA links. Reference data only: sites adopt, re-rate against their own matrix and approve before execution.",
  "limitations": [
   "Reference engineering content, not a certified procedure. Installed equipment manuals, OEM limits, site isolation procedures and legal requirements govern and must be checked at adoption.",
   "Risk ratings use the SAF default matrix and a published reference rule for mitigation effect; each site re-rates against its approved organization matrix.",
   "Decision-tree answers describe the typical method; a site that changes the method must re-answer the tree.",
-  "Frequencies are reference starting points; set them from OEM data, operating context, criticality and condition history."
+  "Frequencies are reference starting points; set them from OEM data, operating context, criticality and condition history.",
+  "Step minutes are planning estimates for one accessible item, not an OEM time study; they exclude waiting, permits, cure times and laboratory lead times.",
+  "Measurement limits are deliberately left to the installed equipment specification: no automatic pass without approved limits.",
+  "Tasks imported from the v2 catalogue keep its stable identifiers; their hazard ratings, energy sources, decision answers and FMEA links were derived here and need the same site review."
  ],
  "references": [
   "IEC 60812 Failure modes and effects analysis",
@@ -17,6 +20,327 @@
   "ISO 12100 Safety of machinery – risk assessment and risk reduction",
   "ISO 45001 Occupational health and safety management (hierarchy of controls)",
   "SAE JA1011 Evaluation criteria for RCM processes"
+ ],
+ "subcategoryWorkflow": {
+  "MT01.01": {
+   "definition": "Restore completely lost required function",
+   "workRequestAllowed": true,
+   "assessment": "EXPEDITED",
+   "planning": "EXPEDITED",
+   "scheduling": "IMMEDIATE_OR_APPROVED_WINDOW",
+   "approval": "ORG_CONFIGURED",
+   "rca": "DOWNTIME_OR_RECURRENCE_THRESHOLD",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT01.02": {
+   "definition": "Restore lost subsystem or degraded required function",
+   "workRequestAllowed": true,
+   "assessment": "EXPEDITED",
+   "planning": "EXPEDITED",
+   "scheduling": "IMMEDIATE_OR_APPROVED_WINDOW",
+   "approval": "ORG_CONFIGURED",
+   "rca": "DOWNTIME_OR_RECURRENCE_THRESHOLD",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT01.03": {
+   "definition": "Identify or eliminate intermittent functional failure",
+   "workRequestAllowed": true,
+   "assessment": "EXPEDITED",
+   "planning": "EXPEDITED",
+   "scheduling": "IMMEDIATE_OR_APPROVED_WINDOW",
+   "approval": "ORG_CONFIGURED",
+   "rca": "DOWNTIME_OR_RECURRENCE_THRESHOLD",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT02.01": {
+   "definition": "Prevent deterioration at approved planned interval",
+   "workRequestAllowed": false,
+   "assessment": "ADOPTED_TASK_DEFAULTS",
+   "planning": "PERSONNEL_AND_EXCEPTIONS",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT02.02": {
+   "definition": "Enable authorized operator care without intrusive maintenance",
+   "workRequestAllowed": false,
+   "assessment": "ADOPTED_TASK_DEFAULTS",
+   "planning": "PERSONNEL_AND_EXCEPTIONS",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT02.03": {
+   "definition": "Identify or act on measured condition deterioration",
+   "workRequestAllowed": false,
+   "assessment": "ADOPTED_TASK_DEFAULTS",
+   "planning": "PERSONNEL_AND_EXCEPTIONS",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT02.04": {
+   "definition": "Forecast or execute approved intervention before predicted failure",
+   "workRequestAllowed": false,
+   "assessment": "ADOPTED_TASK_DEFAULTS",
+   "planning": "PERSONNEL_AND_EXCEPTIONS",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT02.05": {
+   "definition": "Satisfy an applicable statutory or adopted mandatory inspection/service requirement",
+   "workRequestAllowed": false,
+   "assessment": "ADOPTED_TASK_DEFAULTS",
+   "planning": "PERSONNEL_AND_EXCEPTIONS",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT02.06": {
+   "definition": "Complete planned overhaul before expected failure",
+   "workRequestAllowed": false,
+   "assessment": "ADOPTED_TASK_DEFAULTS",
+   "planning": "PERSONNEL_AND_EXCEPTIONS",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT02.07": {
+   "definition": "Reveal hidden failure of a protective or standby function through approved proof testing",
+   "workRequestAllowed": false,
+   "assessment": "ADOPTED_TASK_DEFAULTS",
+   "planning": "PERSONNEL_AND_EXCEPTIONS",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT02.08": {
+   "definition": "Maintain or restore fitness of stored or idle equipment",
+   "workRequestAllowed": false,
+   "assessment": "ADOPTED_TASK_DEFAULTS",
+   "planning": "PERSONNEL_AND_EXCEPTIONS",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "CONDITIONAL",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT03.01": {
+   "definition": "Eliminate documented defect before or apart from immediate breakdown restoration",
+   "workRequestAllowed": true,
+   "assessment": "FULL",
+   "planning": "FULL",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "REQUIRED",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT03.02": {
+   "definition": "Implement durable permanent repair and remove temporary restriction only after approval",
+   "workRequestAllowed": true,
+   "assessment": "FULL",
+   "planning": "FULL",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "REQUIRED",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT03.03": {
+   "definition": "Eliminate or investigate validated underlying cause of recurring defect or failure",
+   "workRequestAllowed": true,
+   "assessment": "FULL",
+   "planning": "FULL",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "REQUIRED_WHERE_CAUSAL_ACTION",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "REQUIRED",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT03.04": {
+   "definition": "Assess or improve reliability/maintainability through approved change",
+   "workRequestAllowed": true,
+   "assessment": "FULL",
+   "planning": "FULL",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "REQUIRED",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT03.05": {
+   "definition": "Rectify identified occupational or machine safety deficiency",
+   "workRequestAllowed": true,
+   "assessment": "FULL",
+   "planning": "FULL",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "REQUIRED",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT03.06": {
+   "definition": "Restore equipment-related product quality or hygienic performance",
+   "workRequestAllowed": true,
+   "assessment": "FULL",
+   "planning": "FULL",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "REQUIRED",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT03.07": {
+   "definition": "Restore specified capacity, efficiency or functional performance",
+   "workRequestAllowed": true,
+   "assessment": "FULL",
+   "planning": "FULL",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "REQUIRED",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  },
+  "MT03.08": {
+   "definition": "Rehabilitate degraded equipment through approved corrective overhaul",
+   "workRequestAllowed": true,
+   "assessment": "FULL",
+   "planning": "FULL",
+   "scheduling": "PLANNED",
+   "approval": "ORG_CONFIGURED",
+   "rca": "CONDITIONAL",
+   "closure": "TECHNICAL_CLOSURE_REQUIRED",
+   "effectivenessVerification": "REQUIRED",
+   "mandatorySafetyControls": "NON_BYPASSABLE",
+   "configurableByOrganization": true
+  }
+ },
+ "technicalReferences": [
+  {
+   "key": "chain",
+   "title": "Tsubaki Roller Chain Inspection",
+   "url": "https://en.tt-net.tsubakimoto.co.jp/tecs/engd/cdc/engd_cdc_tri_tkn.asp",
+   "application": "Roller chain inspection, wear and sprocket condition; apply only to applicable chain models.",
+   "status": "public_guidance_checked"
+  },
+  {
+   "key": "chain_lube",
+   "title": "Tsubaki Installation & Maintenance Guide, page 10 — Lubrication",
+   "url": "https://catalog.ustsubaki.com/view/303394094/10/",
+   "application": "Chain joint lubrication and lubricant selection; verify installed chain type.",
+   "status": "public_guidance_checked"
+  },
+  {
+   "key": "bearing",
+   "title": "SKF — Lubrication of mounted roller bearing take-up units",
+   "url": "https://www.skf.com/mena/products/mounted-bearings/roller-bearing-units/take-up-units/lubrication",
+   "application": "Product-specific relubrication quantity for applicable SKF mounted bearing units; other bearing types require their own OEM instructions.",
+   "status": "public_guidance_checked"
+  },
+  {
+   "key": "belt",
+   "title": "Gates Industrial Belt catalogues and preventive maintenance manual directory",
+   "url": "https://www.gatesaustralia.com.au/catalogues-and-resources/product-catalogues/industrial-belts-sprockets-and-equipment-catalogues",
+   "application": "Source directory for installed belt selection and maintenance manual; individual manual and model must be checked.",
+   "status": "public_directory_checked_manual_required"
+  },
+  {
+   "key": "pump",
+   "title": "KSB Centrifugal Pump Lexicon — Maintenance",
+   "url": "https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/maintenance-1116120",
+   "application": "Pump bearing, shaft seal, coupling alignment and maintenance scope; installed operating manual controls details.",
+   "status": "public_guidance_checked"
+  },
+  {
+   "key": "condition",
+   "title": "ISO 17359:2018 — Condition monitoring and diagnostics of machines — General guidelines",
+   "url": "https://www.iso.org/standard/71194.html",
+   "application": "Condition monitoring programme design and comparable data; not a universal numerical alarm threshold.",
+   "status": "public_standard_scope_checked_full_text_not_reviewed"
+  },
+  {
+   "key": "vib",
+   "title": "ISO 20816-1:2026 — Mechanical vibration — Measurement and evaluation of machine vibration — Part 1: General guidelines",
+   "url": "https://committee.iso.org/standard/89921.html",
+   "application": "Machine vibration measurement scope; applicable machine-specific part and approved limits must be verified.",
+   "status": "public_standard_scope_checked_full_text_not_reviewed"
+  },
+  {
+   "key": "receiver",
+   "title": "OSHA 29 CFR 1910.169 — Air receivers",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.169",
+   "application": "US technical reference for air receiver drain/protective arrangements, not Kenyan law; competent local legal review required.",
+   "status": "public_regulatory_text_checked_applicability_required"
+  },
+  {
+   "key": "crane",
+   "title": "OSHA 29 CFR 1910.179 — Overhead and gantry cranes",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.179",
+   "application": "US technical reference for overhead crane inspections, repair and protective functions; verify local statutory requirements.",
+   "status": "public_regulatory_text_checked_applicability_required"
+  },
+  {
+   "key": "loto",
+   "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+   "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence.",
+   "status": "public_regulatory_text_checked_applicability_required"
+  }
  ],
  "sectors": [
   {
@@ -2630,6 +2954,245 @@
     {
      "assemblyCode": "AEL-PSV-01",
      "role": "Safety valve",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0180",
+   "name": "Bottle filling and capping monobloc",
+   "assetGroup": "Packaging machinery",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE"
+   ],
+   "description": "Rinser-filler-capper block with infeed and outfeed conveyors, inspection and reject.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FIL-01",
+     "role": "Filler",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CAP-01",
+     "role": "Capper",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-RLC-01",
+     "role": "Infeed and outfeed conveyors",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MDT-01",
+     "role": "Fill level and cap inspection with reject",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SNS-01",
+     "role": "Machine sensors",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-PNC-01",
+     "role": "Machine pneumatics",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-SFG-01",
+     "role": "Safeguarding",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Main drive motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-OPC-01",
+     "role": "Operator care points",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-FND-01",
+     "role": "Machine base and mounting",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0181",
+   "name": "Belt conveyor drive station",
+   "assetGroup": "Conveyors",
+   "sectors": [
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-PWR",
+    "SEC-AGR",
+    "SEC-WST",
+    "SEC-LOG",
+    "SEC-MFG"
+   ],
+   "description": "Head drive of a belt conveyor: motor, coupling, gearbox, pulley bearings and the drive base.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-CNV-01",
+     "role": "Conveyor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Drive motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-CPL-01",
+     "role": "High-speed coupling",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-GBX-01",
+     "role": "Reducer",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-BRG-01",
+     "role": "Pulley bearings",
+     "quantity": "4"
+    },
+    {
+     "assemblyCode": "AEL-RMT-01",
+     "role": "Drive train alignment and vibration",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-FND-01",
+     "role": "Drive base and foundation",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-OPC-01",
+     "role": "Operator care points",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0182",
+   "name": "Cold room refrigeration plant",
+   "assetGroup": "Refrigeration",
+   "sectors": [
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-LOG",
+    "SEC-HLT"
+   ],
+   "description": "Condensing unit and evaporators serving a cold room.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-RFG-01",
+     "role": "Refrigeration circuit",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-FAN-01",
+     "role": "Evaporator and condenser fans",
+     "quantity": "3"
+    },
+    {
+     "assemblyCode": "AEL-MOT-01",
+     "role": "Compressor motor",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-MCC-01",
+     "role": "Control panel",
+     "quantity": "1"
+    },
+    {
+     "assemblyCode": "AEL-INS-01",
+     "role": "Temperature instruments",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0183",
+   "name": "First-aid firefighting hose reels",
+   "assetGroup": "Fire protection",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Hose reels on the fire water main throughout a building.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-FHR-01",
+     "role": "Hose reels",
+     "quantity": "10"
+    },
+    {
+     "assemblyCode": "AEL-PIP-01",
+     "role": "Supply pipework",
+     "quantity": "1"
+    }
+   ]
+  },
+  {
+   "code": "AEL-AST-0184",
+   "name": "Critical spares store",
+   "assetGroup": "Stores",
+   "sectors": [
+    "SEC-MFG",
+    "SEC-FNB",
+    "SEC-PHA",
+    "SEC-CHE",
+    "SEC-OIL",
+    "SEC-PWR",
+    "SEC-WTR",
+    "SEC-MIN",
+    "SEC-CEM",
+    "SEC-MET",
+    "SEC-PPR",
+    "SEC-PLS",
+    "SEC-TXT",
+    "SEC-AUT",
+    "SEC-AGR",
+    "SEC-LOG",
+    "SEC-BLD",
+    "SEC-HLT",
+    "SEC-TEL",
+    "SEC-WST"
+   ],
+   "description": "Store holding critical and rotable spares under a preservation plan.",
+   "aliases": [],
+   "assemblies": [
+    {
+     "assemblyCode": "AEL-SPS-01",
+     "role": "Stored spares",
      "quantity": "1"
     }
    ]

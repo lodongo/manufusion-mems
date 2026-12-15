@@ -1,0 +1,277 @@
+{
+ "code": "AEL-FND-01",
+ "name": "Machine foundation, baseplate and mounting",
+ "family": "Structures",
+ "status": "AUTHORED",
+ "description": "Concrete plinth or steel frame with anchor bolts, grout, baseplate, mounting fasteners and shims and non-load-critical brackets.",
+ "function": "Support the machine rigidly in alignment and transmit loads to the structure without movement or resonance.",
+ "performanceStandard": "Anchor bolts at specified torque; grout sound without voids or cracks; no soft foot; brackets secure.",
+ "operatingContext": "Vibration loosens fasteners; oil and chemicals attack grout; poor foundations show as misalignment and looseness.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Pump and motor bases",
+  "Compressor skids",
+  "Machine plinths",
+  "Equipment brackets"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_02_001",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_03_001",
+  "SAF_03_03_003"
+ ],
+ "energySourceLabels": [
+  "Rotating shaft",
+  "AC mains",
+  "Motor control centre",
+  "Suspended load",
+  "Elevated machine component"
+ ],
+ "components": [
+  {
+   "code": "AEL-FND-01-C01",
+   "name": "Anchor bolts",
+   "function": "Fix the base to the plinth"
+  },
+  {
+   "code": "AEL-FND-01-C02",
+   "name": "Grout",
+   "function": "Transfers load from base to concrete"
+  },
+  {
+   "code": "AEL-FND-01-C03",
+   "name": "Baseplate or frame",
+   "function": "Carries the machine"
+  },
+  {
+   "code": "AEL-FND-01-C04",
+   "name": "Mounting fasteners and shims",
+   "function": "Fix and align the machine"
+  },
+  {
+   "code": "AEL-FND-01-C05",
+   "name": "Brackets",
+   "function": "Support ancillaries"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-FND-01-FM01",
+   "component": "Anchor bolts",
+   "function": "",
+   "failureMode": "Anchor bolt loose or broken",
+   "failureMasterCode": "FM-I-00E5C5E481B7",
+   "failureMasterLabel": "Fastener fails to retain clamping force",
+   "mechanism": "Preload loss under vibration, corrosion or fatigue",
+   "causes": [
+    "Not torqued",
+    "Vibration",
+    "Corrosion"
+   ],
+   "localEffect": "Base movement",
+   "endEffect": "Misalignment and machine damage",
+   "detectionMethods": [
+    "Torque check",
+    "Vibration"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FND-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-FND-01-FM02",
+   "component": "Grout",
+   "function": "",
+   "failureMode": "Grout cracked or with voids",
+   "failureMasterCode": "FM-I-C35F2CEC74CA",
+   "failureMasterLabel": "Foundation fails to maintain support",
+   "mechanism": "Oil attack, shrinkage or poor placement",
+   "causes": [
+    "Oil soakage",
+    "Poor installation"
+   ],
+   "localEffect": "Hollow sound, cracking",
+   "endEffect": "Looseness and vibration",
+   "detectionMethods": [
+    "Tap test",
+    "Visual inspection"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FND-01-A003",
+    "AEL-FND-01-A006",
+    "AEL-FND-01-A008",
+    "AEL-FND-01-A010",
+    "AEL-FND-01-A012",
+    "AEL-FND-01-A015",
+    "AEL-FND-01-A018",
+    "AEL-FND-01-A021",
+    "AEL-FND-01-A022",
+    "AEL-FND-01-A025",
+    "AEL-FND-01-A026",
+    "AEL-FND-01-A028",
+    "AEL-FND-01-A029",
+    "AEL-FND-01-A032",
+    "AEL-FND-01-A033"
+   ]
+  },
+  {
+   "code": "AEL-FND-01-FM03",
+   "component": "Mounting fasteners and shims",
+   "function": "",
+   "failureMode": "Soft foot",
+   "failureMasterCode": "FM-I-572A6AE1398D",
+   "failureMasterLabel": "Mounting fails to retain position",
+   "mechanism": "Uneven support under machine feet",
+   "causes": [
+    "Shims missing or corroded",
+    "Base distortion"
+   ],
+   "localEffect": "Frame distortion when tightened",
+   "endEffect": "Misalignment and bearing load",
+   "detectionMethods": [
+    "Soft foot measurement"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 5,
+   "rpn": 150,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FND-01-A002",
+    "AEL-FND-01-A004",
+    "AEL-FND-01-A005",
+    "AEL-FND-01-A007",
+    "AEL-FND-01-A009",
+    "AEL-FND-01-A011",
+    "AEL-FND-01-A013",
+    "AEL-FND-01-A014",
+    "AEL-FND-01-A016",
+    "AEL-FND-01-A017",
+    "AEL-FND-01-A019",
+    "AEL-FND-01-A020",
+    "AEL-FND-01-A023",
+    "AEL-FND-01-A024",
+    "AEL-FND-01-A027",
+    "AEL-FND-01-A030",
+    "AEL-FND-01-A031",
+    "AEL-FND-01-A034",
+    "AEL-FND-01-A035"
+   ]
+  },
+  {
+   "code": "AEL-FND-01-FM04",
+   "component": "Brackets",
+   "function": "",
+   "failureMode": "Bracket cracked or loose",
+   "failureMasterCode": "FM-I-A7B4DDFA82CE",
+   "failureMasterLabel": "Member fails to sustain required load",
+   "mechanism": "Fatigue from vibration or impact",
+   "causes": [
+    "Vibration",
+    "Impact"
+   ],
+   "localEffect": "Movement of mounted item",
+   "endEffect": "Item falls or misaligned sensor",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FND-01-A002",
+    "AEL-FND-01-A005",
+    "AEL-FND-01-A014",
+    "AEL-FND-01-A017",
+    "AEL-FND-01-A020",
+    "AEL-FND-01-A024",
+    "AEL-FND-01-A027",
+    "AEL-FND-01-A031",
+    "AEL-FND-01-A035"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 0,
+  "activities": 35,
+  "tasks": 35,
+  "steps": 269,
+  "risks": 181,
+  "mitigations": 479,
+  "measurements": 58,
+  "criticalSteps": 231,
+  "importedTasks": 34,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 3,
+   "MT01.03": 2,
+   "MT02.01": 3,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 3,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 3,
+   "MT03.03": 4,
+   "MT03.04": 3,
+   "MT03.05": 4,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 4
+  },
+  "activitiesByType": {
+   "AT07": 11,
+   "AT11": 14,
+   "AT12": 10
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 35
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

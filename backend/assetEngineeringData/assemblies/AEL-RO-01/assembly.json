@@ -1,0 +1,290 @@
+{
+ "code": "AEL-RO-01",
+ "name": "Reverse osmosis and water treatment train",
+ "family": "Water treatment",
+ "status": "AUTHORED",
+ "description": "Cartridge filters, high-pressure pump, pressure vessels with membrane elements, permeate and concentrate piping, antiscalant dosing, instruments and the CIP connection.",
+ "function": "Produce permeate at the design flow and quality at the design recovery.",
+ "performanceStandard": "Normalized permeate flow, salt passage and differential pressure within the alarm limits; no leaks at vessel end caps; cartridge differential within limit.",
+ "operatingContext": "Fouling and scaling show as normalized flow and differential pressure changes; membranes are cleaned on triggers; vessels operate at high pressure.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-HLT",
+  "SEC-CHE"
+ ],
+ "typicalAssets": [
+  "Process water RO",
+  "Boiler feed RO",
+  "Pharmaceutical purified water pretreatment"
+ ],
+ "disciplineCodes": [
+  "DIS-057",
+  "DIS-011",
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_117",
+  "SAF_03_06_106",
+  "SAF_03_06_101",
+  "SAF_03_07_126",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Pump impeller",
+  "Reverse osmosis pressure vessel",
+  "Pressurized process liquid",
+  "Mixed incompatible chemical inventory",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-RO-01-C01",
+   "name": "Cartridge filters",
+   "function": "Protect membranes from particles"
+  },
+  {
+   "code": "AEL-RO-01-C02",
+   "name": "High-pressure pump",
+   "function": "Provides feed pressure"
+  },
+  {
+   "code": "AEL-RO-01-C03",
+   "name": "Pressure vessels",
+   "function": "Contain membrane elements"
+  },
+  {
+   "code": "AEL-RO-01-C04",
+   "name": "Membrane elements",
+   "function": "Separate permeate"
+  },
+  {
+   "code": "AEL-RO-01-C05",
+   "name": "Antiscalant dosing",
+   "function": "Prevents scaling"
+  },
+  {
+   "code": "AEL-RO-01-C06",
+   "name": "Instruments",
+   "function": "Flow, pressure and conductivity"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-RO-01-FM01",
+   "component": "Membrane elements",
+   "function": "",
+   "failureMode": "Fouling or scaling",
+   "failureMasterCode": "FM-I-9CDAE5CE74AA",
+   "failureMasterLabel": "Treatment system fails to remove contaminants",
+   "mechanism": "Deposits on the membrane surface reduce flux and raise differential pressure",
+   "causes": [
+    "Antiscalant failure",
+    "Poor pretreatment",
+    "Recovery too high"
+   ],
+   "localEffect": "Normalized permeate flow drop, DP rise",
+   "endEffect": "Loss of capacity and quality",
+   "detectionMethods": [
+    "Normalized data trend"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RO-01-A003",
+    "AEL-RO-01-A004",
+    "AEL-RO-01-A005",
+    "AEL-RO-01-A006",
+    "AEL-RO-01-A007",
+    "AEL-RO-01-A008",
+    "AEL-RO-01-A009",
+    "AEL-RO-01-A010",
+    "AEL-RO-01-A011",
+    "AEL-RO-01-A012",
+    "AEL-RO-01-A013",
+    "AEL-RO-01-A014",
+    "AEL-RO-01-A015",
+    "AEL-RO-01-A016",
+    "AEL-RO-01-A017",
+    "AEL-RO-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-RO-01-FM02",
+   "component": "Membrane elements",
+   "function": "",
+   "failureMode": "Salt passage rising",
+   "failureMasterCode": "FM-I-E1C930218253",
+   "failureMasterLabel": "Filtration fails to retain required particles",
+   "mechanism": "Membrane oxidation, O-ring leak or interconnector failure",
+   "causes": [
+    "Chlorine exposure",
+    "O-ring damage"
+   ],
+   "localEffect": "Permeate conductivity rise",
+   "endEffect": "Water out of specification",
+   "detectionMethods": [
+    "Conductivity trend",
+    "Probing"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RO-01-A008",
+    "AEL-RO-01-A010",
+    "AEL-RO-01-A011",
+    "AEL-RO-01-A013",
+    "AEL-RO-01-A014",
+    "AEL-RO-01-A016",
+    "AEL-RO-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-RO-01-FM03",
+   "component": "Pressure vessels",
+   "function": "",
+   "failureMode": "End cap or vessel leak",
+   "failureMasterCode": "FM-I-C89D452A5CBD",
+   "failureMasterLabel": "Pressure boundary fails to retain pressure",
+   "mechanism": "Seal or retaining ring failure; vessel damage",
+   "causes": [
+    "Improper end cap installation",
+    "Pressure surge"
+   ],
+   "localEffect": "Leak, end cap movement",
+   "endEffect": "High-pressure release",
+   "detectionMethods": [
+    "Visual inspection"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-RO-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-RO-01-FM04",
+   "component": "Cartridge filters",
+   "function": "",
+   "failureMode": "Cartridges loaded",
+   "failureMasterCode": "FM-I-862562E1060C",
+   "failureMasterLabel": "Filter fails to pass required flow",
+   "mechanism": "Particle loading",
+   "causes": [
+    "Feed water quality"
+   ],
+   "localEffect": "Differential pressure rise",
+   "endEffect": "Low feed pressure, membrane fouling",
+   "detectionMethods": [
+    "Differential pressure"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-RO-01-A003",
+    "AEL-RO-01-A004",
+    "AEL-RO-01-A005",
+    "AEL-RO-01-A006",
+    "AEL-RO-01-A007",
+    "AEL-RO-01-A009",
+    "AEL-RO-01-A012",
+    "AEL-RO-01-A015",
+    "AEL-RO-01-A017"
+   ]
+  },
+  {
+   "code": "AEL-RO-01-FM05",
+   "component": "Antiscalant dosing",
+   "function": "",
+   "failureMode": "Antiscalant not dosed",
+   "failureMasterCode": "FM-I-84BBCEC58FD6",
+   "failureMasterLabel": "Dosing system fails to maintain target",
+   "mechanism": "Pump or supply failure",
+   "causes": [
+    "Empty tank",
+    "Pump failure"
+   ],
+   "localEffect": "No dosing",
+   "endEffect": "Membrane scaling",
+   "detectionMethods": [
+    "Dosing check",
+    "Tank level"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RO-01-A002"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 18,
+  "tasks": 18,
+  "steps": 120,
+  "risks": 73,
+  "mitigations": 254,
+  "measurements": 41,
+  "criticalSteps": 94,
+  "importedTasks": 16,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 2,
+   "MT02.02": 2,
+   "MT02.03": 2,
+   "MT02.04": 2,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 1,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 2,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT07": 2,
+   "AT03": 9,
+   "AT12": 7
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 9,
+   "AC01": 9
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

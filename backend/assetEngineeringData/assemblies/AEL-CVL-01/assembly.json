@@ -1,0 +1,313 @@
+{
+ "code": "AEL-CVL-01",
+ "name": "Control valve with pneumatic actuator and positioner",
+ "family": "Valves",
+ "status": "AUTHORED",
+ "description": "Globe or rotary control valve with body, trim (plug, seat, cage), packing, spring-diaphragm or piston actuator and digital positioner, with isolation and bypass valves in the station.",
+ "function": "Position the valve to the controller signal accurately and repeatably, with tight shut-off to its leakage class and no external leakage.",
+ "performanceStandard": "Positioning within ±1 % of signal; dead band below 0.5 %; seat leakage within IEC 60534-4 class; no packing leakage.",
+ "operatingContext": "Process lines in all utilities and processes; instrument air supply; may fail open or closed on air loss.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Flow, pressure, level and temperature control valves",
+  "Steam pressure reducing valves"
+ ],
+ "disciplineCodes": [
+  "DIS-005",
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_05_005",
+  "SAF_03_05_102",
+  "SAF_03_02_108",
+  "SAF_03_08_004",
+  "SAF_03_06_002",
+  "SAF_03_03_001",
+  "SAF_03_01_002"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "Air operated valve",
+  "Instrument air manifold",
+  "Chuck",
+  "Hot surface",
+  "Steam line",
+  "Suspended load",
+  "DC supply"
+ ],
+ "components": [
+  {
+   "code": "AEL-CVL-01-C01",
+   "name": "Body and bonnet",
+   "function": "Pressure boundary"
+  },
+  {
+   "code": "AEL-CVL-01-C02",
+   "name": "Trim (plug, seat, cage)",
+   "function": "Throttle and shut off"
+  },
+  {
+   "code": "AEL-CVL-01-C03",
+   "name": "Packing",
+   "function": "Seal the stem"
+  },
+  {
+   "code": "AEL-CVL-01-C04",
+   "name": "Actuator",
+   "function": "Move the stem"
+  },
+  {
+   "code": "AEL-CVL-01-C05",
+   "name": "Positioner",
+   "function": "Convert signal to position"
+  },
+  {
+   "code": "AEL-CVL-01-C06",
+   "name": "Station isolation and bypass valves",
+   "function": "Allow maintenance"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CVL-01-FM01",
+   "component": "Trim (plug, seat, cage)",
+   "function": "",
+   "failureMode": "Trim erodes or cavitates",
+   "failureMasterCode": "FM-I-4A47387459BA",
+   "failureMasterLabel": "Control valve fails to regulate steadily",
+   "mechanism": "High pressure drop, flashing or cavitation erodes trim",
+   "causes": [
+    "Sizing for wrong duty",
+    "Particles"
+   ],
+   "localEffect": "Noise, poor control, seat leakage",
+   "endEffect": "Loss of control and leakage",
+   "detectionMethods": [
+    "Diagnostics",
+    "Noise"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CVL-01-A007",
+    "AEL-CVL-01-A009",
+    "AEL-CVL-01-A014",
+    "AEL-CVL-01-A018",
+    "AEL-CVL-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-CVL-01-FM02",
+   "component": "Packing",
+   "function": "",
+   "failureMode": "Stem packing leaks",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Packing wear and loss of load",
+   "causes": [
+    "Stem scoring",
+    "Thermal cycling"
+   ],
+   "localEffect": "Visible leak at stem",
+   "endEffect": "Exposure to fluid, fire risk",
+   "detectionMethods": [
+    "Visual inspection"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CVL-01-A002",
+    "AEL-CVL-01-A004",
+    "AEL-CVL-01-A005",
+    "AEL-CVL-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-CVL-01-FM03",
+   "component": "Positioner",
+   "function": "",
+   "failureMode": "Positioner drifts or fails",
+   "failureMasterCode": "FM-I-C7C726DEB8B3",
+   "failureMasterLabel": "Final control element fails to follow demand",
+   "mechanism": "Air contamination, linkage wear, electronics fault",
+   "causes": [
+    "Wet air",
+    "Linkage wear"
+   ],
+   "localEffect": "Deviation alarms, hunting",
+   "endEffect": "Loss of control",
+   "detectionMethods": [
+    "Positioner diagnostics"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CVL-01-A003",
+    "AEL-CVL-01-A006",
+    "AEL-CVL-01-A013",
+    "AEL-CVL-01-A015",
+    "AEL-CVL-01-A017"
+   ]
+  },
+  {
+   "code": "AEL-CVL-01-FM04",
+   "component": "Actuator",
+   "function": "",
+   "failureMode": "Diaphragm ruptures",
+   "failureMasterCode": "FM-I-106765454136",
+   "failureMasterLabel": "Actuator fails to produce movement",
+   "mechanism": "Age and ozone crack the diaphragm",
+   "causes": [
+    "Age",
+    "Overpressure"
+   ],
+   "localEffect": "Air leak, valve goes to fail position",
+   "endEffect": "Process upset",
+   "detectionMethods": [
+    "Leak check"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CVL-01-A001",
+    "AEL-CVL-01-A008",
+    "AEL-CVL-01-A009",
+    "AEL-CVL-01-A010",
+    "AEL-CVL-01-A012",
+    "AEL-CVL-01-A016",
+    "AEL-CVL-01-A020",
+    "AEL-CVL-01-A021",
+    "AEL-CVL-01-A022",
+    "AEL-CVL-01-A023",
+    "AEL-CVL-01-A024",
+    "AEL-CVL-01-A025",
+    "AEL-CVL-01-A026",
+    "AEL-CVL-01-A027",
+    "AEL-CVL-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-CVL-01-FM05",
+   "component": "Trim (plug, seat, cage)",
+   "function": "",
+   "failureMode": "Valve sticks",
+   "failureMasterCode": "FM-I-5862CC082989",
+   "failureMasterLabel": "Mechanism develops excessive resistance",
+   "mechanism": "Deposits and galling increase friction",
+   "causes": [
+    "Fouling",
+    "Overtight packing"
+   ],
+   "localEffect": "Stick-slip, limit cycling",
+   "endEffect": "Poor control",
+   "detectionMethods": [
+    "Valve signature test"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CVL-01-A001",
+    "AEL-CVL-01-A003",
+    "AEL-CVL-01-A004",
+    "AEL-CVL-01-A006",
+    "AEL-CVL-01-A008",
+    "AEL-CVL-01-A011",
+    "AEL-CVL-01-A017"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 0,
+  "activities": 28,
+  "tasks": 29,
+  "steps": 124,
+  "risks": 76,
+  "mitigations": 225,
+  "measurements": 18,
+  "criticalSteps": 59,
+  "importedTasks": 9,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 2,
+   "MT01.03": 2,
+   "MT02.01": 2,
+   "MT02.02": 2,
+   "MT02.03": 2,
+   "MT02.04": 2,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 2,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 2,
+   "MT03.07": 2,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 5,
+   "AT04": 2,
+   "AT12": 2,
+   "AT07": 10,
+   "AT03": 1,
+   "AT09": 2,
+   "AT15": 1,
+   "AT10": 1,
+   "AT05": 2,
+   "AT13": 2
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 12,
+   "AC01": 17
+  }
+ },
+ "references": [
+  "IEC 60534 Industrial-process control valves",
+  "ISA 75.25 Control valve response measurement"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

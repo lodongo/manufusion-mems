@@ -1,0 +1,281 @@
+{
+ "code": "AEL-CRS-01",
+ "name": "Jaw or cone crusher",
+ "family": "Bulk processing",
+ "status": "AUTHORED",
+ "description": "Crusher with frame, crushing chamber and manganese liners (jaw dies or mantle and concave), eccentric shaft and bearings, flywheel and V-belt drive, setting adjustment and tramp release, lubrication system and feed chute.",
+ "function": "Reduce feed to the specified product size at the design throughput.",
+ "performanceStandard": "Closed side setting within specification; liner wear within limits; lube oil temperature, pressure and cleanliness within limits; throughput at target.",
+ "operatingContext": "Heavy shock loads, abrasive dust and silica; blocked chambers and liner changes are major hazards involving heavy lifts and stored energy.",
+ "sectors": [
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-CON",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Primary jaw crusher",
+  "Secondary cone crusher",
+  "Mobile crushing plant"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-030",
+  "DIS-064"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_114",
+  "SAF_03_02_006",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_04_101",
+  "SAF_03_03_001",
+  "SAF_03_03_113",
+  "SAF_03_03_115",
+  "SAF_03_08_004"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Crusher rotor",
+  "Tensioned belt",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Gas-charged hydraulic accumulator",
+  "Suspended load",
+  "Gravity-fed material column",
+  "Rock or loose overhead material",
+  "Hot surface"
+ ],
+ "components": [
+  {
+   "code": "AEL-CRS-01-C01",
+   "name": "Crushing liners",
+   "function": "Manganese wear parts"
+  },
+  {
+   "code": "AEL-CRS-01-C02",
+   "name": "Eccentric shaft and bearings",
+   "function": "Generate crushing motion"
+  },
+  {
+   "code": "AEL-CRS-01-C03",
+   "name": "Flywheel and V-belt drive",
+   "function": "Transmit power and store inertia"
+  },
+  {
+   "code": "AEL-CRS-01-C04",
+   "name": "Setting and tramp release",
+   "function": "Adjust the gap and protect against uncrushables"
+  },
+  {
+   "code": "AEL-CRS-01-C05",
+   "name": "Lubrication system",
+   "function": "Supplies oil to bearings"
+  },
+  {
+   "code": "AEL-CRS-01-C06",
+   "name": "Frame and feed chute",
+   "function": "Contain the material"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CRS-01-FM01",
+   "component": "Crushing liners",
+   "function": "",
+   "failureMode": "Liners worn beyond limit",
+   "failureMasterCode": "FM-I-55D1782FA1B4",
+   "failureMasterLabel": "Crushing surfaces fail to maintain geometry",
+   "mechanism": "Abrasive wear of manganese liners",
+   "causes": [
+    "Abrasive feed",
+    "Feed segregation"
+   ],
+   "localEffect": "Product size growth, throughput loss",
+   "endEffect": "Liner breakage and frame damage",
+   "detectionMethods": [
+    "Liner thickness measurement",
+    "Product size trend"
+   ],
+   "severity": 7,
+   "occurrence": 7,
+   "detection": 3,
+   "rpn": 147,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CRS-01-A004",
+    "AEL-CRS-01-A005",
+    "AEL-CRS-01-A006",
+    "AEL-CRS-01-A007",
+    "AEL-CRS-01-A008",
+    "AEL-CRS-01-A009",
+    "AEL-CRS-01-A010",
+    "AEL-CRS-01-A011",
+    "AEL-CRS-01-A012",
+    "AEL-CRS-01-A013",
+    "AEL-CRS-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-CRS-01-FM02",
+   "component": "Eccentric shaft and bearings",
+   "function": "",
+   "failureMode": "Bearing damage",
+   "failureMasterCode": "FM-I-6A45F718202F",
+   "failureMasterLabel": "Bearing fails to sustain cyclic rolling load",
+   "mechanism": "Shock loads and contaminated or hot lube oil",
+   "causes": [
+    "Oil contamination",
+    "Tramp events"
+   ],
+   "localEffect": "Oil temperature rise, debris in filter",
+   "endEffect": "Crusher failure",
+   "detectionMethods": [
+    "Oil analysis",
+    "Temperature trend"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CRS-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-CRS-01-FM03",
+   "component": "Setting and tramp release",
+   "function": "",
+   "failureMode": "Tramp release fails",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Hydraulic release or springs fail to open on uncrushable",
+   "causes": [
+    "Accumulator charge lost",
+    "Spring fatigue"
+   ],
+   "localEffect": "Overload on uncrushable",
+   "endEffect": "Frame or shaft damage",
+   "detectionMethods": [
+    "Release system test",
+    "Accumulator precharge check"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CRS-01-A002"
+   ]
+  },
+  {
+   "code": "AEL-CRS-01-FM04",
+   "component": "Lubrication system",
+   "function": "",
+   "failureMode": "Oil contaminated or low flow",
+   "failureMasterCode": "FM-I-E93BBB441EC9",
+   "failureMasterLabel": "Lubricant fails to maintain required properties",
+   "mechanism": "Dust ingress and water condense in oil",
+   "causes": [
+    "Breather failure",
+    "Seal wear"
+   ],
+   "localEffect": "Oil analysis alarm",
+   "endEffect": "Bearing failure",
+   "detectionMethods": [
+    "Oil analysis",
+    "Filter differential"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CRS-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-CRS-01-FM05",
+   "component": "Frame and feed chute",
+   "function": "",
+   "failureMode": "Chamber blocked",
+   "failureMasterCode": "FM-I-8BB6D1F3D2CF",
+   "failureMasterLabel": "Feed system fails to maintain material passage",
+   "mechanism": "Oversize or sticky feed bridges in the chamber",
+   "causes": [
+    "Oversize feed",
+    "Wet clay"
+   ],
+   "localEffect": "Blockage",
+   "endEffect": "Stoppage; hazardous manual clearing",
+   "detectionMethods": [
+    "Level and power monitoring"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CRS-01-A003"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 0,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 97,
+  "risks": 71,
+  "mitigations": 213,
+  "measurements": 22,
+  "criticalSteps": 73,
+  "importedTasks": 11,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 2,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 1,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 1,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT03": 1,
+   "AT06": 1,
+   "AT11": 1,
+   "AT09": 5,
+   "AT07": 6
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC01": 7,
+   "AC03": 7
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

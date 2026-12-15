@@ -1,0 +1,848 @@
+{
+ "code": "AEL-CNV-01-A049",
+ "name": "Conveyor component replacement",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.03",
+ "subcategoryName": "Root Cause Elimination",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure through conveyor component replacement.",
+ "trigger": "Eliminate or investigate validated underlying cause of recurring defect or failure: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-CNV-01-FM03",
+  "AEL-CNV-01-FM04",
+  "AEL-CNV-01-FM07"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_02_001",
+  "SAF_03_03_005",
+  "SAF_03_03_001",
+  "SAF_03_02_006",
+  "SAF_03_01_001",
+  "SAF_03_01_106"
+ ],
+ "energySourceLabels": [
+  "Rotating shaft",
+  "Inclined conveyor",
+  "Suspended load",
+  "Tensioned belt",
+  "AC mains",
+  "Motor control centre"
+ ],
+ "durationMinutes": 62,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "164fca34-1329-5ae6-932e-015b997ae1d5"
+ },
+ "tasks": [
+  {
+   "code": "AEL-CNV-01-A049-T01",
+   "sequence": 1,
+   "name": "Replace seized conveyor idler roller",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure. Replace seized conveyor idler roller.",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_001",
+    "SAF_03_03_005",
+    "SAF_03_03_001",
+    "SAF_03_02_006",
+    "SAF_03_01_001",
+    "SAF_03_01_106"
+   ],
+   "energySourceLabels": [
+    "Rotating shaft",
+    "Inclined conveyor",
+    "Suspended load",
+    "Tensioned belt",
+    "AC mains",
+    "Motor control centre"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope. Confirm asset/assembly identity and applicability of replace seized conveyor idler roller.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Establish verified safe intervention state",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre. Release or restrain stored energy: Rotating shaft; Inclined conveyor; Suspended load; Tensioned belt. Then attempt a start from every start point, prove absence of voltage at the point of work. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "phase": "ISOLATE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_06_003",
+      "SAF_01_01_104",
+      "SAF_01_01_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Secure belt and stored take-up energy using approved method",
+     "phase": "EXECUTE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Belt cannot move or collapse",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_01_104",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Remove seized roller with approved support and inspect mounting brackets",
+     "phase": "EXECUTE",
+     "minutes": 12,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Bracket condition recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_06_003",
+      "SAF_01_01_104",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Fit correct roller and verify free rotation and clearance in safe state",
+     "phase": "EXECUTE",
+     "minutes": 12,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Roller installed correctly",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_06_003",
+      "SAF_01_01_104",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Restore guarding and record authorized running observation",
+     "phase": "PREPARE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Roller and tracking verified",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_01_104",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Restore protection and document release or safe hold",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Belt conveyor idler. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "phase": "CLOSE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_06_003",
+      "SAF_01_01_104",
+      "SAF_01_01_010"
+     ]
+    },
+    {
+     "step": 8,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record cause verification or action effectiveness evidence, remaining uncertainty and recurrence review date.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Roller clearance documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Idler renewed and conveyor accepted for guarded use"
+   ],
+   "expectedEndState": "Idler renewed and conveyor accepted for guarded use",
+   "measurements": [
+    {
+     "code": "AEL-CNV-01-A049-T01-M01",
+     "name": "Roller clearance",
+     "unit": "mm",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Belt conveyor idler test/inspection procedure for roller clearance; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Belt conveyor idler OEM/design/quality/legal acceptance specification for roller clearance"
+     }
+    }
+   ],
+   "tools": [
+    "Approved roller",
+    "Rated supports",
+    "Fastener tools"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent mechanical personnel for Belt conveyor idler",
+    "Approved replace seized conveyor idler roller method",
+    "Site-specific safe work and stop-work authorization",
+    "Equipment-specific hazardous energy isolation"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Belt conveyor idler"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_03_001",
+    "SAF_09_01_001",
+    "SAF_09_01_005"
+   ],
+   "durationMinutes": 62,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.03",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "loto",
+     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
+     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
+    },
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Belt conveyor idler manufacturer/model maintenance or approved engineering procedure: Replace seized conveyor idler roller",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "no",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-CNV-01-A049-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Replace seized conveyor idler roller’ on the belt conveyor idler, at step 1 confirm maintenance objective and scope; 3 secure belt and stored take-up energy using approved method; 4 remove seized roller with approved support and inspect mounting…; 5 fit correct roller and verify free rotation and clearance in safe…; 6 restore guarding and record authorized running observation; 8 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CNV-01-A049-T01-R02",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Exposed rotating shaft during ‘Replace seized conveyor idler roller’ on the belt conveyor idler, at step 2 establish verified safe intervention state; 3 secure belt and stored take-up energy using approved method; 4 remove seized roller with approved support and inspect mounting…; 5 fit correct roller and verify free rotation and clearance in safe…; 6 restore guarding and record authorized running observation; 7 restore protection and document release or safe hold.",
+     "consequence": "Entanglement, crushing or amputation",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 4,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Restore required fixed guarding before authorized energization.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 15,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CNV-01-A049-T01-R03",
+     "hazardCode": "SAF_01_01_006",
+     "hazardLabel": "Crushing between machine parts",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Crushing between machine parts during ‘Replace seized conveyor idler roller’ on the belt conveyor idler, at step 2 establish verified safe intervention state; 3 secure belt and stored take-up energy using approved method; 4 remove seized roller with approved support and inspect mounting…; 5 fit correct roller and verify free rotation and clearance in safe…; 6 restore guarding and record authorized running observation; 7 restore protection and document release or safe hold.",
+     "consequence": "Crush injury or amputation",
+     "injuryCodes": [
+      "INJ-CRU-01"
+     ],
+     "injuryLabels": [
+      "Finger crush fracture"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-CRU-HC03-03",
+       "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
+       "hierarchyCode": "HC03",
+       "instruction": "Where raised or spring-loaded mechanisms exist, fit approved rated blocking/restraints before exposure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-CRU-HC04-01",
+       "controlLabel": "Isolation and stored energy verification before entry",
+       "hierarchyCode": "HC04",
+       "instruction": "Control all movement and verify isolation/stored energy before entry or physical contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-CRU-HC04-03",
+       "controlLabel": "Mark exclusion zones and prohibit bypass",
+       "hierarchyCode": "HC04",
+       "instruction": "Maintain safe hand placement and exclusion zone; never bypass protective functions.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CNV-01-A049-T01-R04",
+     "hazardCode": "SAF_01_06_003",
+     "hazardLabel": "Swinging suspended load",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_03_005",
+     "energySourceLabel": "Inclined conveyor",
+     "exposure": "Swinging suspended load during ‘Replace seized conveyor idler roller’ on the belt conveyor idler, at step 2 establish verified safe intervention state; 4 remove seized roller with approved support and inspect mounting…; 5 fit correct roller and verify free rotation and clearance in safe…; 7 restore protection and document release or safe hold.",
+     "consequence": "Crush injury or fatal impact",
+     "injuryCodes": [
+      "INJ-GRV-01"
+     ],
+     "injuryLabels": [
+      "Crush injury or traumatic amputation"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-GRV-HC03-03",
+       "controlLabel": "Engineered lifting points and rated attachments",
+       "hierarchyCode": "HC03",
+       "instruction": "Use rated approved lifting points and attachments when handling heavy parts.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-GRV-HC04-01",
+       "controlLabel": "Competent lifting plan and inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify competent lift plan, load mass, capacity and lifting accessory condition before any lift.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-GRV-HC04-03",
+       "controlLabel": "Prohibit work beneath unsupported loads",
+       "hierarchyCode": "HC04",
+       "instruction": "No work beneath unsupported loads.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CNV-01-A049-T01-R05",
+     "hazardCode": "SAF_01_01_104",
+     "hazardLabel": "Stored spring release",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_006",
+     "energySourceLabel": "Tensioned belt",
+     "exposure": "Stored spring release during ‘Replace seized conveyor idler roller’ on the belt conveyor idler, at step 2 establish verified safe intervention state; 3 secure belt and stored take-up energy using approved method; 4 remove seized roller with approved support and inspect mounting…; 5 fit correct roller and verify free rotation and clearance in safe…; 6 restore guarding and record authorized running observation; 7 restore protection and document release or safe hold.",
+     "consequence": "Impact injury or component ejection",
+     "injuryCodes": [
+      "INJ-SPR-01"
+     ],
+     "injuryLabels": [
+      "Blunt impact injury"
+     ],
+     "impactCode": "SAF_02_01_007",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-SPR-HC03-01",
+       "controlLabel": "Rated mechanical restraint and captive fasteners",
+       "hierarchyCode": "HC03",
+       "instruction": "Use rated restraints/captive retention to secure tension or spring force before disassembly.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-SPR-HC04-04",
+       "controlLabel": "Keep personnel outside line of fire",
+       "hierarchyCode": "HC04",
+       "instruction": "Keep personnel outside release and snapback path.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-SPR-HC04-05",
+       "controlLabel": "Verify restraint before disassembly",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify restraint before loosening tensioned parts.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CNV-01-A049-T01-R06",
+     "hazardCode": "SAF_01_01_010",
+     "hazardLabel": "Unexpected machine startup",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Unexpected machine startup during ‘Replace seized conveyor idler roller’ on the belt conveyor idler, at step 2 establish verified safe intervention state; 3 secure belt and stored take-up energy using approved method; 4 remove seized roller with approved support and inspect mounting…; 5 fit correct roller and verify free rotation and clearance in safe…; 6 restore guarding and record authorized running observation; 7 restore protection and document release or safe hold.",
+     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 45,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 15,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
+       "hierarchyCode": "HC04",
+       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-CNV-01-A049",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "164fca34-1329-5ae6-932e-015b997ae1d5",
+    "taskId": "e1ba6dd2-0e22-5e02-9d7b-f491583c37cc",
+    "patternId": "23c831c1-7795-51d7-9805-3708234a6b16"
+   }
+  }
+ ]
+}

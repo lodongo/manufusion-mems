@@ -1,0 +1,253 @@
+{
+ "code": "AEL-HEX-01",
+ "name": "Gasketed plate heat exchanger",
+ "family": "Heat transfer",
+ "status": "AUTHORED",
+ "description": "Frame and pressure plate with tie bars, corrugated plates with elastomer gaskets, connections and, in hygienic duty, leak-detection features.",
+ "function": "Transfer the design heat duty between two fluids without mixing them and within the allowed pressure drop.",
+ "performanceStandard": "Approach temperature and pressure drop within design; no external leaks; no cross-contamination proven by pressure or dye test; plate pack dimension within the tightening range.",
+ "operatingContext": "Fouling reduces heat transfer; gasket ageing causes leaks; a pinhole in a plate can contaminate product without visible leakage.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-PWR",
+  "SEC-OIL",
+  "SEC-WTR"
+ ],
+ "typicalAssets": [
+  "Pasteurizer regeneration sections",
+  "HVAC heat exchangers",
+  "Product coolers"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-011"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_08_108",
+  "SAF_03_08_114",
+  "SAF_03_08_102",
+  "SAF_03_07_103",
+  "SAF_03_03_001",
+  "SAF_03_03_003"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "Heat exchanger residual heat",
+  "Hot liquid product",
+  "Hot water circuit",
+  "CIP chemical circuit",
+  "Suspended load",
+  "Elevated machine component"
+ ],
+ "components": [
+  {
+   "code": "AEL-HEX-01-C01",
+   "name": "Plate pack",
+   "function": "Corrugated heat transfer plates"
+  },
+  {
+   "code": "AEL-HEX-01-C02",
+   "name": "Gaskets",
+   "function": "Seal channels and separate fluids"
+  },
+  {
+   "code": "AEL-HEX-01-C03",
+   "name": "Frame and pressure plate",
+   "function": "Compress the plate pack"
+  },
+  {
+   "code": "AEL-HEX-01-C04",
+   "name": "Tie bars",
+   "function": "Hold the compression"
+  },
+  {
+   "code": "AEL-HEX-01-C05",
+   "name": "Connections",
+   "function": "Inlet and outlet ports"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-HEX-01-FM01",
+   "component": "Plate pack",
+   "function": "",
+   "failureMode": "Plates fouled",
+   "failureMasterCode": "FM-I-41ABB8C69106",
+   "failureMasterLabel": "Heat transfer surface fails to transfer heat",
+   "mechanism": "Deposits of product, scale or biofilm on the plates",
+   "causes": [
+    "Inadequate CIP",
+    "Hard water"
+   ],
+   "localEffect": "Rising approach temperature and pressure drop",
+   "endEffect": "Product out of temperature specification",
+   "detectionMethods": [
+    "Approach and pressure drop trend"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-HEX-01-A002",
+    "AEL-HEX-01-A003",
+    "AEL-HEX-01-A004",
+    "AEL-HEX-01-A005",
+    "AEL-HEX-01-A006",
+    "AEL-HEX-01-A007",
+    "AEL-HEX-01-A008",
+    "AEL-HEX-01-A009",
+    "AEL-HEX-01-A010",
+    "AEL-HEX-01-A011",
+    "AEL-HEX-01-A012",
+    "AEL-HEX-01-A013",
+    "AEL-HEX-01-A014",
+    "AEL-HEX-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-HEX-01-FM02",
+   "component": "Plate pack",
+   "function": "",
+   "failureMode": "Plate pinhole or crack",
+   "failureMasterCode": "FM-I-536583CCBD91",
+   "failureMasterLabel": "Heat exchange barrier fails to separate fluids",
+   "mechanism": "Corrosion (chloride), fatigue or erosion perforates a plate",
+   "causes": [
+    "Chlorides",
+    "Pressure cycling"
+   ],
+   "localEffect": "Cross-leak between fluids",
+   "endEffect": "Product contamination",
+   "detectionMethods": [
+    "Pressure decay or dye penetrant test"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 7,
+   "rpn": 189,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-HEX-01-A005",
+    "AEL-HEX-01-A007",
+    "AEL-HEX-01-A009",
+    "AEL-HEX-01-A011",
+    "AEL-HEX-01-A012",
+    "AEL-HEX-01-A014",
+    "AEL-HEX-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-HEX-01-FM03",
+   "component": "Gaskets",
+   "function": "",
+   "failureMode": "Gasket leak",
+   "failureMasterCode": "FM-I-41A347CAF2DF",
+   "failureMasterLabel": "Static seal fails to contain liquid",
+   "mechanism": "Gasket hardening, chemical attack or displacement",
+   "causes": [
+    "Age",
+    "CIP chemistry",
+    "Over-compression"
+   ],
+   "localEffect": "External weeping",
+   "endEffect": "Fluid loss and contamination",
+   "detectionMethods": [
+    "Visual leak check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-HEX-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-HEX-01-FM04",
+   "component": "Tie bars",
+   "function": "",
+   "failureMode": "Plate pack compression lost",
+   "failureMasterCode": "FM-I-00E5C5E481B7",
+   "failureMasterLabel": "Fastener fails to retain clamping force",
+   "mechanism": "Tie bar nut loosening or uneven tightening",
+   "causes": [
+    "Unequal tightening",
+    "Thermal cycling"
+   ],
+   "localEffect": "Leaks at several gaskets",
+   "endEffect": "Loss of containment",
+   "detectionMethods": [
+    "Pack dimension check"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-HEX-01-A005",
+    "AEL-HEX-01-A007",
+    "AEL-HEX-01-A009",
+    "AEL-HEX-01-A011",
+    "AEL-HEX-01-A012",
+    "AEL-HEX-01-A014",
+    "AEL-HEX-01-A015"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 109,
+  "risks": 62,
+  "mitigations": 177,
+  "measurements": 28,
+  "criticalSteps": 88,
+  "importedTasks": 14,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 2,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 1,
+   "MT03.07": 2,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 1,
+   "AT07": 7,
+   "AT12": 7
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 7
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

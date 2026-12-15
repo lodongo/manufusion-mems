@@ -1,0 +1,89 @@
+{
+ "code": "AEL-RET-01",
+ "name": "Retort and autoclave",
+ "family": "Thermal processing",
+ "status": "PLANNED",
+ "description": "Pressure vessel with door, steam or water spray, controls and validated cycle.",
+ "function": "Sterilize product or loads to a validated lethality.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-HLT"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-RET-01-C01",
+   "name": "Pressure vessel and door",
+   "function": ""
+  },
+  {
+   "code": "AEL-RET-01-C02",
+   "name": "Door interlock",
+   "function": ""
+  },
+  {
+   "code": "AEL-RET-01-C03",
+   "name": "Steam and water system",
+   "function": ""
+  },
+  {
+   "code": "AEL-RET-01-C04",
+   "name": "Temperature probes",
+   "function": ""
+  },
+  {
+   "code": "AEL-RET-01-C05",
+   "name": "Cycle controller",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "statistics": {
+  "components": 5,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "measurements": 0,
+  "criticalSteps": 0,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {},
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

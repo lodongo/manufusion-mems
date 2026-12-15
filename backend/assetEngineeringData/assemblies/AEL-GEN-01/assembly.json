@@ -1,0 +1,311 @@
+{
+ "code": "AEL-GEN-01",
+ "name": "Standby diesel generator set and transfer system",
+ "family": "Electrical generation",
+ "status": "AUTHORED",
+ "description": "Diesel engine and alternator on a common base with fuel day tank, fuel lines and filters, starting batteries, cooling system, exhaust and the automatic transfer switch.",
+ "function": "Start automatically on mains failure, accept the emergency load within the required time and run for the specified duration.",
+ "performanceStandard": "Starts and accepts load within the design time; runs at rated load on test; fuel stock and quality within limits; no leaks; ATS transfers and retransfers correctly.",
+ "operatingContext": "Standby duty leaves failures hidden until demand; fuel degrades in storage; starting batteries are the most common cause of failure to start.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Site standby generator",
+  "Fire pump power supply",
+  "Hospital emergency power"
+ ],
+ "disciplineCodes": [
+  "DIS-003",
+  "DIS-002",
+  "DIS-019"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_01_004",
+  "SAF_03_01_011",
+  "SAF_03_01_006",
+  "SAF_03_02_001",
+  "SAF_03_02_118",
+  "SAF_03_07_117",
+  "SAF_03_07_001",
+  "SAF_03_08_004",
+  "SAF_03_08_117",
+  "SAF_03_08_102",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Generator",
+  "Backfeed",
+  "Battery bank",
+  "Rotating shaft",
+  "Fan impeller",
+  "Fuel oil inventory",
+  "Flammable liquid",
+  "Hot surface",
+  "Hot exhaust duct",
+  "Hot water circuit",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-GEN-01-C01",
+   "name": "Diesel engine",
+   "function": "Prime mover"
+  },
+  {
+   "code": "AEL-GEN-01-C02",
+   "name": "Alternator",
+   "function": "Produces electrical output"
+  },
+  {
+   "code": "AEL-GEN-01-C03",
+   "name": "Fuel system",
+   "function": "Day tank, lines, filters and transfer pump"
+  },
+  {
+   "code": "AEL-GEN-01-C04",
+   "name": "Starting system",
+   "function": "Batteries, charger and starter"
+  },
+  {
+   "code": "AEL-GEN-01-C05",
+   "name": "Cooling system",
+   "function": "Radiator, coolant and heater"
+  },
+  {
+   "code": "AEL-GEN-01-C06",
+   "name": "Automatic transfer switch",
+   "function": "Transfers load between mains and generator"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-GEN-01-FM01",
+   "component": "Starting system",
+   "function": "",
+   "failureMode": "Engine fails to crank",
+   "failureMasterCode": "FM-I-50E79FB3C468",
+   "failureMasterLabel": "Starter fails to crank engine",
+   "mechanism": "Starting battery discharged or sulphated; charger failure; starter motor fault",
+   "causes": [
+    "Battery ageing",
+    "Charger off or failed",
+    "Loose terminals"
+   ],
+   "localEffect": "No crank on demand",
+   "endEffect": "No standby power at mains failure",
+   "detectionMethods": [
+    "Battery voltage and load test",
+    "Start test"
+   ],
+   "severity": 9,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 144,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-GEN-01-A003",
+    "AEL-GEN-01-A004",
+    "AEL-GEN-01-A005",
+    "AEL-GEN-01-A008",
+    "AEL-GEN-01-A009",
+    "AEL-GEN-01-A011",
+    "AEL-GEN-01-A012",
+    "AEL-GEN-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-GEN-01-FM02",
+   "component": "Fuel system",
+   "function": "",
+   "failureMode": "Fuel contaminated or not delivered",
+   "failureMasterCode": "FM-I-66E61FC90B48",
+   "failureMasterLabel": "Fuel supply fails to maintain delivery",
+   "mechanism": "Water, microbial growth and sediment in stored diesel block filters",
+   "causes": [
+    "Long storage",
+    "Water ingress",
+    "Tank not drained"
+   ],
+   "localEffect": "Hunting, stalling under load",
+   "endEffect": "Generator stops during an outage",
+   "detectionMethods": [
+    "Fuel sample and water check",
+    "Filter differential"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 160,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-GEN-01-A002",
+    "AEL-GEN-01-A006",
+    "AEL-GEN-01-A007",
+    "AEL-GEN-01-A010",
+    "AEL-GEN-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-GEN-01-FM03",
+   "component": "Fuel system",
+   "function": "",
+   "failureMode": "Fuel leak near hot surfaces",
+   "failureMasterCode": "FM-I-A92449EDCE52",
+   "failureMasterLabel": "Pipe or vessel fails to retain liquid",
+   "mechanism": "Fuel line chafing, fitting loosening under vibration",
+   "causes": [
+    "Vibration",
+    "Hose ageing"
+   ],
+   "localEffect": "Fuel spray or pool",
+   "endEffect": "Fire",
+   "detectionMethods": [
+    "Visual leak check during run"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-GEN-01-A002",
+    "AEL-GEN-01-A006",
+    "AEL-GEN-01-A007",
+    "AEL-GEN-01-A010",
+    "AEL-GEN-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-GEN-01-FM04",
+   "component": "Automatic transfer switch",
+   "function": "",
+   "failureMode": "ATS fails to transfer",
+   "failureMasterCode": "FM-I-DF8EC0590CB8",
+   "failureMasterLabel": "Transfer device fails to connect backup source",
+   "mechanism": "Mechanism or control failure; incorrect settings",
+   "causes": [
+    "Mechanism wear",
+    "Control power loss"
+   ],
+   "localEffect": "Load not transferred",
+   "endEffect": "Loss of emergency supply",
+   "detectionMethods": [
+    "On-load transfer test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-GEN-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-GEN-01-FM05",
+   "component": "Cooling system",
+   "function": "",
+   "failureMode": "Engine overheats under load",
+   "failureMasterCode": "FM-I-2732D7726E8C",
+   "failureMasterLabel": "Cooling system fails to remove required heat",
+   "mechanism": "Low coolant, radiator blockage, belt or fan failure",
+   "causes": [
+    "Leak",
+    "Blocked core",
+    "Belt failure"
+   ],
+   "localEffect": "High temperature shutdown",
+   "endEffect": "Loss of standby power",
+   "detectionMethods": [
+    "Coolant check",
+    "Load test temperatures"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-GEN-01-A002",
+    "AEL-GEN-01-A006",
+    "AEL-GEN-01-A007",
+    "AEL-GEN-01-A010",
+    "AEL-GEN-01-A014"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 3,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 99,
+  "risks": 84,
+  "mitigations": 228,
+  "measurements": 25,
+  "criticalSteps": 79,
+  "importedTasks": 13,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 2,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 2,
+   "MT02.06": 1,
+   "MT02.07": 4,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 1,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT15": 1,
+   "AT12": 5,
+   "AT07": 4,
+   "AT06": 4
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC05": 1,
+   "AC03": 5,
+   "AC01": 4,
+   "AC06": 4
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

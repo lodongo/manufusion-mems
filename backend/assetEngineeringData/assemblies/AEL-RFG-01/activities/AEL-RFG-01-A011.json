@@ -1,0 +1,838 @@
+{
+ "code": "AEL-RFG-01-A011",
+ "name": "Refrigeration servicing",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
+ "activityTypeCode": "AT12",
+ "activityTypeName": "Servicing and Cleaning",
+ "nature": "DO",
+ "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through refrigeration servicing.",
+ "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-RFG-01-FM02",
+  "AEL-RFG-01-FM03"
+ ],
+ "disciplineCodes": [
+  "DIS-018"
+ ],
+ "energySourceCodes": [
+  "SAF_03_08_008",
+  "SAF_03_06_112",
+  "SAF_03_08_004",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_119"
+ ],
+ "energySourceLabels": [
+  "Refrigeration system",
+  "Refrigerant circuit pressure",
+  "Hot surface",
+  "AC mains",
+  "Motor control centre",
+  "Compressor rotor"
+ ],
+ "durationMinutes": 84,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_04_002",
+  "SAF_08_04_007",
+  "SAF_08_01_005"
+ ],
+ "maxInitialScore": 30,
+ "maxResidualScore": 5,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "b911fb4b-0374-5aa4-9d9b-c89db1e77758"
+ },
+ "tasks": [
+  {
+   "code": "AEL-RFG-01-A011-T01",
+   "sequence": 1,
+   "name": "Coordinate authorized refrigerant filter-drier replacement",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Coordinate authorized refrigerant filter-drier replacement.",
+   "disciplineCodes": [
+    "DIS-018"
+   ],
+   "energySourceCodes": [
+    "SAF_03_08_008",
+    "SAF_03_06_112",
+    "SAF_03_08_004",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_02_119"
+   ],
+   "energySourceLabels": [
+    "Refrigeration system",
+    "Refrigerant circuit pressure",
+    "Hot surface",
+    "AC mains",
+    "Motor control centre",
+    "Compressor rotor"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of coordinate authorized refrigerant filter-drier replacement.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Establish verified safe intervention state",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Refrigeration system; Refrigerant circuit pressure; Compressor rotor. Release or restrain stored energy: Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "phase": "ISOLATE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_001",
+      "SAF_01_08_001",
+      "SAF_01_08_125",
+      "SAF_01_10_119"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Confirm refrigerant and approved specialist recovery/isolation plan and compatible drier",
+     "phase": "PREPARE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Authorized scope verified",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_19_101",
+      "SAF_01_08_125",
+      "SAF_01_10_119"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Specialist executes approved recovery and isolated replacement procedure without uncontrolled refrigerant release",
+     "phase": "EXECUTE",
+     "minutes": 25,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Drier replaced and recovery documented",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_001",
+      "SAF_01_08_001",
+      "SAF_01_19_101",
+      "SAF_01_08_125",
+      "SAF_01_10_119"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Specialist completes prescribed tightness and commissioning checks Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
+     "phase": "TEST",
+     "minutes": 20,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "System acceptance evidence captured",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_10_001",
+      "SAF_01_19_101",
+      "SAF_01_08_125",
+      "SAF_01_10_119"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Restore protection and document release or safe hold",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Refrigeration liquid-line filter drier. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "phase": "CLOSE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_08_125",
+      "SAF_01_10_119"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Leak test documented against approved equipment-specific acceptance criteria",
+    "Refrigerant recovered documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Approved drier installed with specialist refrigerant handling and release documentation"
+   ],
+   "expectedEndState": "Approved drier installed with specialist refrigerant handling and release documentation",
+   "measurements": [
+    {
+     "code": "AEL-RFG-01-A011-T01-M01",
+     "name": "Leak test",
+     "unit": "",
+     "dataType": "LIST",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Refrigeration liquid-line filter drier test/inspection procedure for leak test; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Refrigeration liquid-line filter drier OEM/design/quality/legal acceptance specification for leak test"
+     }
+    },
+    {
+     "code": "AEL-RFG-01-A011-T01-M02",
+     "name": "Refrigerant recovered",
+     "unit": "kg",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Refrigeration liquid-line filter drier test/inspection procedure for refrigerant recovered; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Refrigeration liquid-line filter drier OEM/design/quality/legal acceptance specification for refrigerant recovered"
+     }
+    }
+   ],
+   "tools": [
+    "Approved drier",
+    "Authorized refrigeration specialist",
+    "Recovery and test equipment"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent utilities personnel for Refrigeration liquid-line filter drier",
+    "Approved coordinate authorized refrigerant filter-drier replacement method",
+    "Site-specific safe work and stop-work authorization",
+    "Equipment-specific hazardous energy isolation"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Refrigeration liquid-line filter drier"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_01_005",
+    "SAF_09_03_002",
+    "SAF_09_03_003",
+    "SAF_09_01_004"
+   ],
+   "durationMinutes": 84,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "loto",
+     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
+     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
+    },
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Refrigeration liquid-line filter drier manufacturer/model maintenance or approved engineering procedure: Coordinate authorized refrigerant filter-drier replacement",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC04",
+     "AC16",
+     "AC15"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_04_002",
+     "SAF_08_04_007",
+     "SAF_08_01_005"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-RFG-01-A011-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Coordinate authorized refrigerant filter-drier replacement’ on the refrigeration liquid-line filter drier, at step 1 confirm maintenance objective and scope; 3 confirm refrigerant and approved specialist recovery/isolation plan…; 4 specialist executes approved recovery and isolated replacement…; 5 specialist completes prescribed tightness and commissioning checks…; 7 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RFG-01-A011-T01-R02",
+     "hazardCode": "SAF_01_09_010",
+     "hazardLabel": "Pressurized pipe opening",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_08_008",
+     "energySourceLabel": "Refrigeration system",
+     "exposure": "Pressurized pipe opening during ‘Coordinate authorized refrigerant filter-drier replacement’ on the refrigeration liquid-line filter drier, at step 2 establish verified safe intervention state; 3 confirm refrigerant and approved specialist recovery/isolation plan…; 4 specialist executes approved recovery and isolated replacement…; 5 specialist completes prescribed tightness and commissioning checks…; 6 restore protection and document release or safe hold.",
+     "consequence": "Fluid jet, pressure release or fragmentation injury",
+     "injuryCodes": [
+      "INJ-PRS-01"
+     ],
+     "injuryLabels": [
+      "Blunt or penetrating injury from fragments"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PRS-HC03-02",
+       "controlLabel": "Lockable isolation and monitored pressure indication",
+       "hierarchyCode": "HC03",
+       "instruction": "Where circuit opening is required, isolate all pressure sources and monitor residual pressure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PRS-HC04-02",
+       "controlLabel": "Verify isolation and residual pressure",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify residual pressure is safe before loosening any pressure boundary; no opening for external checks.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RFG-01-A011-T01-R03",
+     "hazardCode": "SAF_01_10_001",
+     "hazardLabel": "Hot surface contact",
+     "hazardCategory": "Thermal",
+     "energySourceCode": "SAF_03_08_004",
+     "energySourceLabel": "Hot surface",
+     "exposure": "Hot surface contact during ‘Coordinate authorized refrigerant filter-drier replacement’ on the refrigeration liquid-line filter drier, at step 2 establish verified safe intervention state; 4 specialist executes approved recovery and isolated replacement…; 5 specialist completes prescribed tightness and commissioning checks….",
+     "consequence": "Contact burns or scalding",
+     "injuryCodes": [
+      "INJ-HOT-01"
+     ],
+     "injuryLabels": [
+      "Contact burn"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HOT-HC03-01",
+       "controlLabel": "Thermal insulation and guarded hot surfaces",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain thermal insulation and barriers during external observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HOT-HC04-01",
+       "controlLabel": "Verify safe temperature before maintenance",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify approved safe temperature before contact, draining or component removal.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RFG-01-A011-T01-R04",
+     "hazardCode": "SAF_01_08_001",
+     "hazardLabel": "Corrosive chemical splash",
+     "hazardCategory": "Chemicals",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Corrosive chemical splash during ‘Coordinate authorized refrigerant filter-drier replacement’ on the refrigeration liquid-line filter drier, at step 2 establish verified safe intervention state; 4 specialist executes approved recovery and isolated replacement….",
+     "consequence": "Chemical skin or eye burn",
+     "injuryCodes": [
+      "INJ-ACID-01"
+     ],
+     "injuryLabels": [
+      "Chemical skin burns"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ACID-HC03-01",
+       "controlLabel": "Closed chemical transfer and dosing",
+       "hierarchyCode": "HC03",
+       "instruction": "Transfer chemical through the closed dosing pump or drum pump, not by pouring.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ACID-HC04-01",
+       "controlLabel": "SDS-based assessment and chemical compatibility review",
+       "hierarchyCode": "HC04",
+       "instruction": "Review actual substance SDS and material compatibility; apply only where corrosive substance exposure exists.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ACID-HC04-02",
+       "controlLabel": "Approved CIP and line-opening isolation",
+       "hierarchyCode": "HC04",
+       "instruction": "For chemical line opening, verify approved chemical isolation, draining and safe condition.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ACID-HC05-01",
+       "controlLabel": "Chemical-resistant gloves selected by permeation data",
+       "hierarchyCode": "HC05",
+       "instruction": "Select chemical-resistant gloves for actual substance using permeation data.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ACID-HC05-02",
+       "controlLabel": "Splash goggles and face shield",
+       "hierarchyCode": "HC05",
+       "instruction": "Use suitable splash eye/face protection for residual exposure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RFG-01-A011-T01-R05",
+     "hazardCode": "SAF_01_08_125",
+     "hazardLabel": "Refrigerant inhalation",
+     "hazardCategory": "Chemicals",
+     "energySourceCode": "SAF_03_08_008",
+     "energySourceLabel": "Refrigeration system",
+     "exposure": "Refrigerant inhalation during ‘Coordinate authorized refrigerant filter-drier replacement’ on the refrigeration liquid-line filter drier, at step 2 establish verified safe intervention state; 3 confirm refrigerant and approved specialist recovery/isolation plan…; 4 specialist executes approved recovery and isolated replacement…; 5 specialist completes prescribed tightness and commissioning checks…; 6 restore protection and document release or safe hold.",
+     "consequence": "Respiratory injury or poisoning depending on refrigerant",
+     "injuryCodes": [
+      "INJ-TOX-01"
+     ],
+     "injuryLabels": [
+      "Acute poisoning"
+     ],
+     "impactCode": "SAF_02_01_014",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-TOX-HC03-03",
+       "controlLabel": "Gas detection where technically appropriate",
+       "hierarchyCode": "HC03",
+       "instruction": "Use appropriate refrigerant gas detection where required by the approved system and site risk assessment.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-TOX-HC04-02",
+       "controlLabel": "SDS and product-specific emergency arrangements",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify refrigerant identity, SDS, leak response, specialist authorization and approved emergency arrangements.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RFG-01-A011-T01-R06",
+     "hazardCode": "SAF_01_10_119",
+     "hazardLabel": "Refrigerant cold burn",
+     "hazardCategory": "Thermal",
+     "energySourceCode": "SAF_03_08_008",
+     "energySourceLabel": "Refrigeration system",
+     "exposure": "Refrigerant cold burn during ‘Coordinate authorized refrigerant filter-drier replacement’ on the refrigeration liquid-line filter drier, at step 2 establish verified safe intervention state; 3 confirm refrigerant and approved specialist recovery/isolation plan…; 4 specialist executes approved recovery and isolated replacement…; 5 specialist completes prescribed tightness and commissioning checks…; 6 restore protection and document release or safe hold.",
+     "consequence": "Frostbite or deep cold burns from liquid refrigerant",
+     "injuryCodes": [
+      "INJ-COLD-01"
+     ],
+     "injuryLabels": [
+      "Frostbite and deep cold burns"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-COLD-HC03-06",
+       "controlLabel": "Materials rated at minimum temperature",
+       "hierarchyCode": "HC03",
+       "instruction": "Verify components and equipment are rated for the minimum applicable refrigerant temperature.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-COLD-HC04-05",
+       "controlLabel": "Control access and exposure duration",
+       "hierarchyCode": "HC04",
+       "instruction": "Restrict exposure to refrigeration specialists and use approved handling, isolation and protection procedures.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 30,
+   "maxResidualScore": 5,
+   "activityCode": "AEL-RFG-01-A011",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "b911fb4b-0374-5aa4-9d9b-c89db1e77758",
+    "taskId": "5578c161-6311-5d81-88ba-59cd8f955065",
+    "patternId": "6258a638-787b-5248-82d5-bb51b3864bca"
+   }
+  }
+ ]
+}

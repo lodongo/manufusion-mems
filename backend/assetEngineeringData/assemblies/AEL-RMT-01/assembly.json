@@ -1,0 +1,313 @@
+{
+ "code": "AEL-RMT-01",
+ "name": "Rotating machine train (shaft line, alignment, vibration and reliability history)",
+ "family": "Rotating equipment",
+ "status": "AUTHORED",
+ "description": "The assembled driver, coupling and driven machine considered as one shaft line on a common base, with its alignment, balance, vibration and thermal history, failure records and any temporary or permanent repairs.",
+ "function": "Run the driven machine at its duty with shaft alignment, balance and vibration inside the acceptance limits, and keep the evidence needed to detect and eliminate recurring failure.",
+ "performanceStandard": "Overall vibration within ISO 20816 zone A/B for the machine class or the site limits; alignment within the coupling and machine tolerances; no unresolved temporary repair beyond its approved expiry.",
+ "operatingContext": "Most recurring failures of rotating trains trace to misalignment, unbalance, looseness, resonance and lubrication; condition history is the basis for intervals and root cause work.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Motor-pump sets",
+  "Motor-gearbox-conveyor drives",
+  "Fan sets",
+  "Compressor packages"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-015",
+  "DIS-031"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_08_004",
+  "SAF_03_03_001",
+  "SAF_03_03_003"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Hot surface",
+  "Suspended load",
+  "Elevated machine component"
+ ],
+ "components": [
+  {
+   "code": "AEL-RMT-01-C01",
+   "name": "Driver",
+   "function": "Motor, engine or turbine"
+  },
+  {
+   "code": "AEL-RMT-01-C02",
+   "name": "Coupling",
+   "function": "Transmits torque between shafts"
+  },
+  {
+   "code": "AEL-RMT-01-C03",
+   "name": "Driven machine",
+   "function": "Pump, fan, gearbox, compressor or conveyor"
+  },
+  {
+   "code": "AEL-RMT-01-C04",
+   "name": "Baseplate and foundation",
+   "function": "Holds the shaft line in alignment"
+  },
+  {
+   "code": "AEL-RMT-01-C05",
+   "name": "Condition and failure records",
+   "function": "Vibration, thermal, oil and failure history used for trending and RCA"
+  },
+  {
+   "code": "AEL-RMT-01-C06",
+   "name": "Temporary or permanent repairs",
+   "function": "Repairs under engineering approval and their expiry"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-RMT-01-FM01",
+   "component": "Shaft line",
+   "function": "",
+   "failureMode": "Shaft misalignment between driver and driven machine",
+   "failureMasterCode": "FM-I-C6C193AFD388",
+   "failureMasterLabel": "Coupling fails to maintain alignment",
+   "mechanism": "Offset or angular misalignment from thermal growth, pipe strain, soft foot or foundation movement",
+   "causes": [
+    "Alignment not corrected for thermal growth",
+    "Pipe strain",
+    "Soft foot",
+    "Foundation settlement"
+   ],
+   "localEffect": "2× running speed vibration, coupling wear, bearing heat",
+   "endEffect": "Bearing and seal failures, coupling failure",
+   "detectionMethods": [
+    "Laser alignment check",
+    "Vibration spectrum and phase",
+    "Coupling wear inspection"
+   ],
+   "severity": 7,
+   "occurrence": 6,
+   "detection": 4,
+   "rpn": 168,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RMT-01-A003",
+    "AEL-RMT-01-A004",
+    "AEL-RMT-01-A005",
+    "AEL-RMT-01-A006",
+    "AEL-RMT-01-A007",
+    "AEL-RMT-01-A008",
+    "AEL-RMT-01-A009",
+    "AEL-RMT-01-A011",
+    "AEL-RMT-01-A014",
+    "AEL-RMT-01-A016",
+    "AEL-RMT-01-A019",
+    "AEL-RMT-01-A023",
+    "AEL-RMT-01-A027",
+    "AEL-RMT-01-A029",
+    "AEL-RMT-01-A030"
+   ]
+  },
+  {
+   "code": "AEL-RMT-01-FM02",
+   "component": "Rotor",
+   "function": "",
+   "failureMode": "Rotor unbalance",
+   "failureMasterCode": "FM-I-603ECB5F1444",
+   "failureMasterLabel": "Rotor fails to maintain balance",
+   "mechanism": "Uneven mass from build-up, erosion, lost balance weights or bent shaft",
+   "causes": [
+    "Product build-up on impeller or fan",
+    "Erosion or corrosion",
+    "Repair without rebalancing"
+   ],
+   "localEffect": "1× running speed radial vibration",
+   "endEffect": "Bearing fatigue, structural cracking",
+   "detectionMethods": [
+    "Vibration at 1× with stable phase",
+    "Inspection for build-up"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RMT-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-RMT-01-FM03",
+   "component": "Baseplate and foundation",
+   "function": "",
+   "failureMode": "Mechanical looseness at the base",
+   "failureMasterCode": "FM-I-572A6AE1398D",
+   "failureMasterLabel": "Mounting fails to retain position",
+   "mechanism": "Hold-down bolt preload loss, grout deterioration or cracked base",
+   "causes": [
+    "Bolts not torqued",
+    "Grout voids or cracking",
+    "Resonance"
+   ],
+   "localEffect": "Harmonics of running speed, directional vibration",
+   "endEffect": "Misalignment, fatigue cracking",
+   "detectionMethods": [
+    "Vibration harmonics and phase",
+    "Bolt torque check",
+    "Grout tap test"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RMT-01-A002"
+   ]
+  },
+  {
+   "code": "AEL-RMT-01-FM04",
+   "component": "Condition and failure records",
+   "function": "",
+   "failureMode": "Developing failure not recognized from the history",
+   "failureMasterCode": "FM-I-C478A12AD3CE",
+   "failureMasterLabel": "Failure mode undetermined pending diagnosis",
+   "mechanism": "Trends, thermal rise or oil results not reviewed against limits, so the same failure mode recurs",
+   "causes": [
+    "No alarm limits set",
+    "Data not reviewed",
+    "Failure evidence discarded"
+   ],
+   "localEffect": "Late detection",
+   "endEffect": "Repeat breakdowns and secondary damage",
+   "detectionMethods": [
+    "Trend review against limits",
+    "RCA of repeat failures"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 6,
+   "rpn": 210,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-RMT-01-A006",
+    "AEL-RMT-01-A008",
+    "AEL-RMT-01-A013",
+    "AEL-RMT-01-A016",
+    "AEL-RMT-01-A017",
+    "AEL-RMT-01-A018",
+    "AEL-RMT-01-A021",
+    "AEL-RMT-01-A022",
+    "AEL-RMT-01-A025",
+    "AEL-RMT-01-A027",
+    "AEL-RMT-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-RMT-01-FM05",
+   "component": "Temporary or permanent repairs",
+   "function": "",
+   "failureMode": "Temporary repair kept beyond its approved limit",
+   "failureMasterCode": "FM-I-D5214D0FC483",
+   "failureMasterLabel": "Joint fails to transfer load",
+   "mechanism": "Clamp, wrap, weld or substitute part loaded beyond its design life or approval period",
+   "causes": [
+    "Permanent repair not planned",
+    "Approval expiry not tracked"
+   ],
+   "localEffect": "Leak, crack or movement at the repair",
+   "endEffect": "Unplanned failure of the repaired part",
+   "detectionMethods": [
+    "Repair register review",
+    "Inspection of the repair"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 6,
+   "rpn": 192,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RMT-01-A010",
+    "AEL-RMT-01-A012",
+    "AEL-RMT-01-A015",
+    "AEL-RMT-01-A020",
+    "AEL-RMT-01-A024",
+    "AEL-RMT-01-A026"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 30,
+  "tasks": 36,
+  "steps": 234,
+  "risks": 104,
+  "mitigations": 294,
+  "measurements": 82,
+  "criticalSteps": 134,
+  "importedTasks": 34,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 3,
+   "MT03.03": 5,
+   "MT03.04": 4,
+   "MT03.05": 2,
+   "MT03.06": 0,
+   "MT03.07": 5,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT01": 12,
+   "AT11": 7,
+   "AT03": 4,
+   "AT05": 4,
+   "AT04": 3
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 17,
+   "AC01": 19
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

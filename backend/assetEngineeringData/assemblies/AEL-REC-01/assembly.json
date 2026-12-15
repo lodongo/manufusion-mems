@@ -1,0 +1,293 @@
+{
+ "code": "AEL-REC-01",
+ "name": "Compressed-air receiver and distribution",
+ "family": "Compressed air",
+ "status": "AUTHORED",
+ "description": "Welded air receiver with safety valve, pressure gauge, automatic or manual condensate drain, inlet and outlet isolation valves and the distribution header.",
+ "function": "Store compressed air to buffer demand, separate condensate and supply the plant header at the set pressure without exceeding the vessel design pressure.",
+ "performanceStandard": "Operating pressure below the maximum allowable pressure; safety valve set and tested; drains discharging; shell free of corrosion beyond the allowance; statutory examination current.",
+ "operatingContext": "Condensate and oil carry-over corrode the shell bottom; a blocked drain floods the receiver; the vessel is subject to statutory pressure system rules.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Compressor house receivers",
+  "Point-of-use receivers",
+  "Plant air headers"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-025",
+  "DIS-018"
+ ],
+ "energySourceCodes": [
+  "SAF_03_05_001",
+  "SAF_03_05_002",
+  "SAF_03_06_004",
+  "SAF_03_01_002",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "Compressed air header",
+  "Air receiver",
+  "Pressure vessel",
+  "DC supply",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-REC-01-C01",
+   "name": "Receiver shell",
+   "function": "Pressure vessel that stores air"
+  },
+  {
+   "code": "AEL-REC-01-C02",
+   "name": "Safety valve",
+   "function": "Limits pressure to the design value"
+  },
+  {
+   "code": "AEL-REC-01-C03",
+   "name": "Pressure gauge",
+   "function": "Shows working pressure"
+  },
+  {
+   "code": "AEL-REC-01-C04",
+   "name": "Condensate drain",
+   "function": "Removes water and oil"
+  },
+  {
+   "code": "AEL-REC-01-C05",
+   "name": "Isolation valves",
+   "function": "Isolate the receiver from compressor and header"
+  },
+  {
+   "code": "AEL-REC-01-C06",
+   "name": "Distribution header",
+   "function": "Supplies the plant"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-REC-01-FM01",
+   "component": "Receiver shell",
+   "function": "",
+   "failureMode": "Internal corrosion thinning the shell",
+   "failureMasterCode": "FM-I-CCACB3F1A807",
+   "failureMasterLabel": "Metal barrier fails to retain thickness",
+   "mechanism": "Condensate standing in the shell bottom corrodes the plate",
+   "causes": [
+    "Drain not working",
+    "Wet air",
+    "Coating breakdown"
+   ],
+   "localEffect": "Wall loss below allowance",
+   "endEffect": "Loss of containment; vessel rupture risk",
+   "detectionMethods": [
+    "Ultrasonic thickness survey",
+    "Internal inspection at examination"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 150,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-REC-01-A003",
+    "AEL-REC-01-A006",
+    "AEL-REC-01-A007",
+    "AEL-REC-01-A008",
+    "AEL-REC-01-A010",
+    "AEL-REC-01-A011",
+    "AEL-REC-01-A012",
+    "AEL-REC-01-A013",
+    "AEL-REC-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-REC-01-FM02",
+   "component": "Condensate drain",
+   "function": "",
+   "failureMode": "Drain fails to discharge",
+   "failureMasterCode": "FM-I-4620B71CA2D3",
+   "failureMasterLabel": "Drainage fails to remove water",
+   "mechanism": "Float or timer drain blocked, failed or isolated",
+   "causes": [
+    "Sludge",
+    "Solenoid or float failure",
+    "Drain valve left closed"
+   ],
+   "localEffect": "Water carry-over to header",
+   "endEffect": "Corrosion and wet air in the plant",
+   "detectionMethods": [
+    "Drain discharge check",
+    "Water at point of use"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-REC-01-A003",
+    "AEL-REC-01-A006",
+    "AEL-REC-01-A008",
+    "AEL-REC-01-A010",
+    "AEL-REC-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-REC-01-FM03",
+   "component": "Safety valve",
+   "function": "",
+   "failureMode": "Safety valve fails to lift",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Seat stuck, spring set wrong or valve gagged",
+   "causes": [
+    "Corrosion or debris at seat",
+    "Not tested",
+    "Tampering"
+   ],
+   "localEffect": "No overpressure protection",
+   "endEffect": "Overpressure of the receiver",
+   "detectionMethods": [
+    "Test or bench set",
+    "Statutory examination"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 8,
+   "rpn": 160,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-REC-01-A007",
+    "AEL-REC-01-A011",
+    "AEL-REC-01-A013",
+    "AEL-REC-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-REC-01-FM04",
+   "component": "Pressure gauge",
+   "function": "",
+   "failureMode": "Gauge reading wrong",
+   "failureMasterCode": "FM-I-DF46F308B1D1",
+   "failureMasterLabel": "Sensor fails to maintain accuracy",
+   "mechanism": "Gauge mechanism damaged by pulsation or vibration",
+   "causes": [
+    "No snubber",
+    "Mechanical damage"
+   ],
+   "localEffect": "Wrong pressure indication",
+   "endEffect": "Undetected overpressure or underpressure",
+   "detectionMethods": [
+    "Comparison with calibrated gauge"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 100,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-REC-01-A002",
+    "AEL-REC-01-A004",
+    "AEL-REC-01-A005",
+    "AEL-REC-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-REC-01-FM05",
+   "component": "Distribution header",
+   "function": "",
+   "failureMode": "Leaks at joints and drops",
+   "failureMasterCode": "FM-I-7E669A073BC7",
+   "failureMasterLabel": "Connection fails to seal",
+   "mechanism": "Threaded and push-in joints loosen; hoses and fittings degrade",
+   "causes": [
+    "Vibration",
+    "Damaged hoses",
+    "Poor fitting"
+   ],
+   "localEffect": "Air loss, noise",
+   "endEffect": "Energy waste and pressure drop",
+   "detectionMethods": [
+    "Ultrasonic leak survey"
+   ],
+   "severity": 4,
+   "occurrence": 7,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-REC-01-A001"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 5,
+  "highCriticality": 2,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 97,
+  "risks": 47,
+  "mitigations": 119,
+  "measurements": 17,
+  "criticalSteps": 79,
+  "importedTasks": 13,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 2,
+   "MT02.02": 1,
+   "MT02.03": 2,
+   "MT02.04": 0,
+   "MT02.05": 2,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 2,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT07": 5,
+   "AT12": 5,
+   "AT14": 4
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC20": 1,
+   "AC01": 4,
+   "AC03": 9
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

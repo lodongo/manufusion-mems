@@ -1,0 +1,260 @@
+{
+ "code": "AEL-RLC-01",
+ "name": "Powered roller conveyor and guide rails",
+ "family": "Conveyors",
+ "status": "AUTHORED",
+ "description": "Line-shaft, chain-driven or motor-driven roller conveyor with side frames, guide rails and guide rollers, transfers, photo-eyes for accumulation and the drive.",
+ "function": "Convey cases, packs or pallets at the line rate with correct spacing and orientation and without jams or product damage.",
+ "performanceStandard": "Rated throughput without jams; rollers free-turning; guide rails set to the pack width with the specified clearance; product damage below the quality limit.",
+ "operatingContext": "Packaging halls and warehouses; frequent changeovers alter guide settings; jams invite operators to reach into nips.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-LOG",
+  "SEC-PLS",
+  "SEC-AUT",
+  "SEC-PPR",
+  "SEC-TXT"
+ ],
+ "typicalAssets": [
+  "Case and pallet conveyors",
+  "Packaging line conveyors",
+  "Accumulation conveyors"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-001"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_003",
+  "SAF_03_02_104",
+  "SAF_03_05_001",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Conveyor",
+  "Chain drive",
+  "Compressed air header",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-RLC-01-C01",
+   "name": "Carrying rollers",
+   "function": "Support and drive the product"
+  },
+  {
+   "code": "AEL-RLC-01-C02",
+   "name": "Drive (motor, chain or line shaft)",
+   "function": "Turns the rollers"
+  },
+  {
+   "code": "AEL-RLC-01-C03",
+   "name": "Side frames",
+   "function": "Hold the rollers in line"
+  },
+  {
+   "code": "AEL-RLC-01-C04",
+   "name": "Guide rails",
+   "function": "Keep packs on track"
+  },
+  {
+   "code": "AEL-RLC-01-C05",
+   "name": "Guide rollers",
+   "function": "Low-friction guiding at transfers"
+  },
+  {
+   "code": "AEL-RLC-01-C06",
+   "name": "Transfers and stops",
+   "function": "Divert and stop product"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-RLC-01-FM01",
+   "component": "Carrying rollers",
+   "function": "",
+   "failureMode": "Roller seized or not driven",
+   "failureMasterCode": "FM-I-5F53692E07D2",
+   "failureMasterLabel": "Roller fails to guide belt",
+   "mechanism": "Roller bearing seizure or drive O-ring or chain failure stops individual rollers",
+   "causes": [
+    "Bearing contamination",
+    "Drive band worn or broken",
+    "Product spill"
+   ],
+   "localEffect": "Flat spot on roller, pack stalls",
+   "endEffect": "Jams and product damage",
+   "detectionMethods": [
+    "Roller rotation check",
+    "Noise"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 100,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-RLC-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-RLC-01-FM02",
+   "component": "Guide rails",
+   "function": "",
+   "failureMode": "Guide rails out of setting",
+   "failureMasterCode": "FM-I-807573C70537",
+   "failureMasterLabel": "Guide fails to maintain free passage",
+   "mechanism": "Rail moved by impacts, loose clamps or wrong changeover setting",
+   "causes": [
+    "Changeover setting error",
+    "Clamp loosened",
+    "Impact damage"
+   ],
+   "localEffect": "Packs skew or wedge",
+   "endEffect": "Jams and rejects",
+   "detectionMethods": [
+    "Setting gauge check",
+    "Jam log"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-RLC-01-A002"
+   ]
+  },
+  {
+   "code": "AEL-RLC-01-FM03",
+   "component": "Guide rollers",
+   "function": "",
+   "failureMode": "Guide roller worn or seized",
+   "failureMasterCode": "FM-I-5D7B1F2B57B4",
+   "failureMasterLabel": "Mechanism fails to move freely",
+   "mechanism": "Bearing wear or debris jams the guide roller",
+   "causes": [
+    "Debris",
+    "Bearing wear"
+   ],
+   "localEffect": "Friction at transfer",
+   "endEffect": "Pack damage and jams",
+   "detectionMethods": [
+    "Rotation check",
+    "Visual wear"
+   ],
+   "severity": 4,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-RLC-01-A003",
+    "AEL-RLC-01-A004",
+    "AEL-RLC-01-A005",
+    "AEL-RLC-01-A006",
+    "AEL-RLC-01-A007",
+    "AEL-RLC-01-A008",
+    "AEL-RLC-01-A009",
+    "AEL-RLC-01-A010",
+    "AEL-RLC-01-A011",
+    "AEL-RLC-01-A012",
+    "AEL-RLC-01-A013",
+    "AEL-RLC-01-A014",
+    "AEL-RLC-01-A015",
+    "AEL-RLC-01-A016",
+    "AEL-RLC-01-A017",
+    "AEL-RLC-01-A018",
+    "AEL-RLC-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-RLC-01-FM04",
+   "component": "Drive (motor, chain or line shaft)",
+   "function": "",
+   "failureMode": "Drive fails to transmit torque",
+   "failureMasterCode": "FM-I-A46C15494135",
+   "failureMasterLabel": "Drive fails to transmit required torque",
+   "mechanism": "Chain, band or coupling failure; motor or gear failure",
+   "causes": [
+    "Chain wear",
+    "Overload from jams",
+    "Motor failure"
+   ],
+   "localEffect": "Section stops",
+   "endEffect": "Line stop",
+   "detectionMethods": [
+    "Drive inspection",
+    "Current trend"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-RLC-01-A006",
+    "AEL-RLC-01-A008",
+    "AEL-RLC-01-A010",
+    "AEL-RLC-01-A012",
+    "AEL-RLC-01-A015",
+    "AEL-RLC-01-A017",
+    "AEL-RLC-01-A019"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 4,
+  "highCriticality": 0,
+  "activities": 19,
+  "tasks": 19,
+  "steps": 140,
+  "risks": 73,
+  "mitigations": 207,
+  "measurements": 24,
+  "criticalSteps": 115,
+  "importedTasks": 17,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 2,
+   "MT02.02": 1,
+   "MT02.03": 2,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 2,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 1,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 2,
+   "MT03.07": 2,
+   "MT03.08": 2
+  },
+  "activitiesByType": {
+   "AT07": 8,
+   "AT01": 1,
+   "AT11": 10
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 19
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

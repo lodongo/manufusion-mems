@@ -1,0 +1,360 @@
+{
+ "code": "AEL-BLT-01",
+ "name": "V-belt and synchronous belt drive",
+ "family": "Power transmission",
+ "status": "AUTHORED",
+ "description": "Wedge or classical V-belts, or synchronous (toothed) belts, on pulleys with taper bushes, driven from a motor on a sliding base or tensioner, enclosed by a fixed guard.",
+ "function": "Transmit the drive power between parallel shafts at the design speed ratio without slip, with belt tension within the manufacturer range.",
+ "performanceStandard": "Belt tension within the design range (deflection or frequency method); pulley alignment ≤ 0.5° and 1 mm per 100 mm centre distance; no slip squeal; guard fitted.",
+ "operatingContext": "Dusty, oily or hot environments; frequent starts; may drive fans with high inertia.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Fan drives",
+  "Compressor drives",
+  "Crusher drives",
+  "Blower drives",
+  "Machine tool drives"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_006",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Tensioned belt",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-BLT-01-C01",
+   "name": "Belts",
+   "function": "Transmit power by friction or tooth engagement"
+  },
+  {
+   "code": "AEL-BLT-01-C02",
+   "name": "Pulleys and taper bushes",
+   "function": "Carry the belts on the shafts"
+  },
+  {
+   "code": "AEL-BLT-01-C03",
+   "name": "Tensioning base or idler",
+   "function": "Sets belt tension"
+  },
+  {
+   "code": "AEL-BLT-01-C04",
+   "name": "Guard",
+   "function": "Prevents contact with belts and pulleys"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-BLT-01-FM01",
+   "component": "Belts",
+   "function": "",
+   "failureMode": "Belt slips, glazes or burns",
+   "failureMasterCode": "FM-I-E47572E61210",
+   "failureMasterLabel": "Belt fails to transmit traction",
+   "mechanism": "Tension too low or overload causes slip that heats and glazes the belt sidewalls",
+   "causes": [
+    "Tension not set after running-in",
+    "Overload",
+    "Oil contamination"
+   ],
+   "localEffect": "Squeal at start, glazed sidewalls, speed loss",
+   "endEffect": "Reduced output, belt failure",
+   "detectionMethods": [
+    "Tension check",
+    "Speed measurement",
+    "Visual inspection"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BLT-01-A002",
+    "AEL-BLT-01-A003",
+    "AEL-BLT-01-A004",
+    "AEL-BLT-01-A005",
+    "AEL-BLT-01-A006",
+    "AEL-BLT-01-A014",
+    "AEL-BLT-01-A015",
+    "AEL-BLT-01-A017",
+    "AEL-BLT-01-A018",
+    "AEL-BLT-01-A020",
+    "AEL-BLT-01-A021",
+    "AEL-BLT-01-A022",
+    "AEL-BLT-01-A023",
+    "AEL-BLT-01-A024",
+    "AEL-BLT-01-A025",
+    "AEL-BLT-01-A026",
+    "AEL-BLT-01-A027",
+    "AEL-BLT-01-A028",
+    "AEL-BLT-01-A029",
+    "AEL-BLT-01-A030",
+    "AEL-BLT-01-A031",
+    "AEL-BLT-01-A032",
+    "AEL-BLT-01-A033",
+    "AEL-BLT-01-A034",
+    "AEL-BLT-01-A035",
+    "AEL-BLT-01-A036",
+    "AEL-BLT-01-A037",
+    "AEL-BLT-01-A038",
+    "AEL-BLT-01-A039",
+    "AEL-BLT-01-A040",
+    "AEL-BLT-01-A041",
+    "AEL-BLT-01-A042",
+    "AEL-BLT-01-A043"
+   ]
+  },
+  {
+   "code": "AEL-BLT-01-FM02",
+   "component": "Belts",
+   "function": "",
+   "failureMode": "Belt cracks or breaks",
+   "failureMasterCode": "FM-I-A46C15494135",
+   "failureMasterLabel": "Drive fails to transmit required torque",
+   "mechanism": "Flex fatigue, heat and ozone crack the belt; pulley misalignment cuts the cords",
+   "causes": [
+    "Small pulleys",
+    "Misalignment",
+    "Age"
+   ],
+   "localEffect": "Cracks across the belt base, missing belts in a set",
+   "endEffect": "Drive stops; whipping belt",
+   "detectionMethods": [
+    "Visual inspection"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BLT-01-A001",
+    "AEL-BLT-01-A004",
+    "AEL-BLT-01-A007",
+    "AEL-BLT-01-A009",
+    "AEL-BLT-01-A010",
+    "AEL-BLT-01-A011",
+    "AEL-BLT-01-A014",
+    "AEL-BLT-01-A020",
+    "AEL-BLT-01-A021",
+    "AEL-BLT-01-A022",
+    "AEL-BLT-01-A023",
+    "AEL-BLT-01-A024",
+    "AEL-BLT-01-A025",
+    "AEL-BLT-01-A026",
+    "AEL-BLT-01-A027",
+    "AEL-BLT-01-A028",
+    "AEL-BLT-01-A029",
+    "AEL-BLT-01-A030",
+    "AEL-BLT-01-A032",
+    "AEL-BLT-01-A033",
+    "AEL-BLT-01-A035",
+    "AEL-BLT-01-A036",
+    "AEL-BLT-01-A038",
+    "AEL-BLT-01-A039",
+    "AEL-BLT-01-A040",
+    "AEL-BLT-01-A042",
+    "AEL-BLT-01-A043"
+   ]
+  },
+  {
+   "code": "AEL-BLT-01-FM03",
+   "component": "Pulleys and taper bushes",
+   "function": "",
+   "failureMode": "Pulley grooves wear",
+   "failureMasterCode": "FM-I-4D87273B8114",
+   "failureMasterLabel": "Contact surface fails to maintain profile",
+   "mechanism": "Abrasion wears groove sidewalls so belts bottom out and slip",
+   "causes": [
+    "Dust",
+    "Slip"
+   ],
+   "localEffect": "Shiny groove bottoms, belts riding low",
+   "endEffect": "Slip and short belt life",
+   "detectionMethods": [
+    "Groove gauge"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BLT-01-A001",
+    "AEL-BLT-01-A002",
+    "AEL-BLT-01-A009",
+    "AEL-BLT-01-A012",
+    "AEL-BLT-01-A019"
+   ]
+  },
+  {
+   "code": "AEL-BLT-01-FM04",
+   "component": "Pulleys and taper bushes",
+   "function": "",
+   "failureMode": "Pulleys misaligned",
+   "failureMasterCode": "FM-I-E53E06106F05",
+   "failureMasterLabel": "Belt fails to maintain tracking",
+   "mechanism": "Motor moved during tensioning without alignment",
+   "causes": [
+    "No alignment tool used",
+    "Soft foot of the motor base"
+   ],
+   "localEffect": "Uneven belt wear, belt turning in groove",
+   "endEffect": "Belt failure, bearing overload",
+   "detectionMethods": [
+    "Laser pulley alignment"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BLT-01-A001",
+    "AEL-BLT-01-A004",
+    "AEL-BLT-01-A013",
+    "AEL-BLT-01-A014",
+    "AEL-BLT-01-A018",
+    "AEL-BLT-01-A020",
+    "AEL-BLT-01-A021",
+    "AEL-BLT-01-A022",
+    "AEL-BLT-01-A023",
+    "AEL-BLT-01-A024",
+    "AEL-BLT-01-A025",
+    "AEL-BLT-01-A026",
+    "AEL-BLT-01-A027",
+    "AEL-BLT-01-A028",
+    "AEL-BLT-01-A029",
+    "AEL-BLT-01-A030",
+    "AEL-BLT-01-A031",
+    "AEL-BLT-01-A032",
+    "AEL-BLT-01-A033",
+    "AEL-BLT-01-A034",
+    "AEL-BLT-01-A035",
+    "AEL-BLT-01-A036",
+    "AEL-BLT-01-A037",
+    "AEL-BLT-01-A038",
+    "AEL-BLT-01-A039",
+    "AEL-BLT-01-A040",
+    "AEL-BLT-01-A041",
+    "AEL-BLT-01-A042",
+    "AEL-BLT-01-A043"
+   ]
+  },
+  {
+   "code": "AEL-BLT-01-FM05",
+   "component": "Guard",
+   "function": "",
+   "failureMode": "Belt guard missing or damaged",
+   "failureMasterCode": "FM-I-B2725802E90A",
+   "failureMasterLabel": "Guard fails to prevent access to hazard",
+   "mechanism": "Guard not refitted after belt change",
+   "causes": [
+    "Guard removed and not refitted"
+   ],
+   "localEffect": "In-running nip points exposed",
+   "endEffect": "Entanglement or crush injury",
+   "detectionMethods": [
+    "Operator round"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 2,
+   "rpn": 54,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BLT-01-A005",
+    "AEL-BLT-01-A008",
+    "AEL-BLT-01-A016"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 4,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 43,
+  "tasks": 43,
+  "steps": 259,
+  "risks": 150,
+  "mitigations": 456,
+  "measurements": 44,
+  "criticalSteps": 181,
+  "importedTasks": 24,
+  "activitiesBySubcategory": {
+   "MT01.01": 3,
+   "MT01.02": 3,
+   "MT01.03": 3,
+   "MT02.01": 3,
+   "MT02.02": 1,
+   "MT02.03": 3,
+   "MT02.04": 3,
+   "MT02.05": 1,
+   "MT02.06": 4,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 4,
+   "MT03.02": 2,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 4,
+   "MT03.08": 3
+  },
+  "activitiesByType": {
+   "AT11": 14,
+   "AT04": 1,
+   "AT01": 4,
+   "AT07": 12,
+   "AT03": 5,
+   "AT09": 2,
+   "AT15": 1,
+   "AT05": 2,
+   "AT13": 2
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 36,
+   "AC01": 7
+  }
+ },
+ "references": [
+  "ISO 4184 Classical and narrow V-belts",
+  "ISO 5296 Synchronous belt drives",
+  "ISO 14120 Guards – general requirements"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

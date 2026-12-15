@@ -1,0 +1,95 @@
+{
+ "code": "AEL-CMP-03",
+ "name": "Centrifugal compressor",
+ "family": "Compressors",
+ "status": "PLANNED",
+ "description": "Multistage centrifugal compressor with impellers, diffusers, intercoolers, gearbox and lube oil system.",
+ "function": "Deliver large flows of compressed air or gas at stable pressure.",
+ "performanceStandard": "",
+ "operatingContext": "",
+ "sectors": [
+  "SEC-OIL",
+  "SEC-CHE",
+  "SEC-PWR",
+  "SEC-MFG"
+ ],
+ "typicalAssets": [],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "components": [
+  {
+   "code": "AEL-CMP-03-C01",
+   "name": "Impellers and diffusers",
+   "function": ""
+  },
+  {
+   "code": "AEL-CMP-03-C02",
+   "name": "Integral gearbox",
+   "function": ""
+  },
+  {
+   "code": "AEL-CMP-03-C03",
+   "name": "Intercoolers",
+   "function": ""
+  },
+  {
+   "code": "AEL-CMP-03-C04",
+   "name": "Inlet guide vanes",
+   "function": ""
+  },
+  {
+   "code": "AEL-CMP-03-C05",
+   "name": "Lube oil system",
+   "function": ""
+  },
+  {
+   "code": "AEL-CMP-03-C06",
+   "name": "Anti-surge control",
+   "function": ""
+  }
+ ],
+ "failureModes": [],
+ "statistics": {
+  "components": 6,
+  "failureModes": 0,
+  "highCriticality": 0,
+  "activities": 0,
+  "tasks": 0,
+  "steps": 0,
+  "risks": 0,
+  "mitigations": 0,
+  "measurements": 0,
+  "criticalSteps": 0,
+  "importedTasks": 0,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 0,
+   "MT02.02": 0,
+   "MT02.03": 0,
+   "MT02.04": 0,
+   "MT02.05": 0,
+   "MT02.06": 0,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 0,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 0,
+   "MT03.08": 0
+  },
+  "activitiesByType": {},
+  "intolerableResidual": 0,
+  "tasksByClass": {}
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

@@ -1,0 +1,417 @@
+{
+ "code": "AEL-VFD-01",
+ "name": "Low-voltage variable frequency drive",
+ "family": "Electric motors and drives",
+ "status": "AUTHORED",
+ "description": "Six-pulse or active-front-end AC drive up to 690 V: input fuses or breaker, line reactor or EMC filter, diode or IGBT rectifier, DC link capacitors, IGBT inverter, heatsink with cooling fans, control and I/O boards, braking chopper and resistor where fitted, fieldbus and safe torque off (STO) input.",
+ "function": "Supply the motor with variable frequency and voltage to follow the speed or torque reference, with motor and drive protection and a reliable safe torque off function where used for safety.",
+ "performanceStandard": "Follows speed reference within ±0.5 %; heatsink below its alarm temperature; DC link ripple within limit; no nuisance trips; STO responds within its rated response time.",
+ "operatingContext": "Panel or wall mounted in electrical rooms or near the machine; ambient up to 40–50 °C, dust and humidity affect cooling and boards.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Pump and fan speed control",
+  "Conveyor drives",
+  "Compressor speed control",
+  "Extruder and mixer drives"
+ ],
+ "disciplineCodes": [
+  "DIS-003",
+  "DIS-004"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_107",
+  "SAF_03_01_010",
+  "SAF_03_01_113",
+  "SAF_03_02_001",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Distribution panel",
+  "Variable speed drive",
+  "DC link bus",
+  "Rotating shaft",
+  "Hot surface",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-VFD-01-C01",
+   "name": "Input protection and line reactor",
+   "function": "Protect the drive and limit harmonics"
+  },
+  {
+   "code": "AEL-VFD-01-C02",
+   "name": "Rectifier",
+   "function": "Converts AC to DC"
+  },
+  {
+   "code": "AEL-VFD-01-C03",
+   "name": "DC link capacitors",
+   "function": "Store and smooth DC"
+  },
+  {
+   "code": "AEL-VFD-01-C04",
+   "name": "IGBT inverter",
+   "function": "Generates variable frequency output"
+  },
+  {
+   "code": "AEL-VFD-01-C05",
+   "name": "Heatsink and cooling fans",
+   "function": "Remove losses"
+  },
+  {
+   "code": "AEL-VFD-01-C06",
+   "name": "Control board and I/O",
+   "function": "Run the control algorithm and interfaces"
+  },
+  {
+   "code": "AEL-VFD-01-C07",
+   "name": "Braking chopper and resistor",
+   "function": "Dissipate regenerated energy"
+  },
+  {
+   "code": "AEL-VFD-01-C08",
+   "name": "Safe torque off input",
+   "function": "Removes motor torque on safety demand"
+  },
+  {
+   "code": "AEL-VFD-01-C09",
+   "name": "Parameters and firmware",
+   "function": "Configure the drive for the motor and application"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-VFD-01-FM01",
+   "component": "Heatsink and cooling fans",
+   "function": "",
+   "failureMode": "Drive overheats",
+   "failureMasterCode": "FM-I-31F63DF60227",
+   "failureMasterLabel": "Heatsink fails to transfer heat",
+   "mechanism": "Fan failure or dust-clogged heatsink reduces cooling",
+   "causes": [
+    "Fan bearing wear",
+    "Dusty panel without filters",
+    "Blocked panel ventilation"
+   ],
+   "localEffect": "Overtemperature alarm and derating",
+   "endEffect": "Trips and accelerated capacitor ageing",
+   "detectionMethods": [
+    "Heatsink temperature trend",
+    "Fan run-time counter"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-VFD-01-A002",
+    "AEL-VFD-01-A004",
+    "AEL-VFD-01-A005",
+    "AEL-VFD-01-A006",
+    "AEL-VFD-01-A007",
+    "AEL-VFD-01-A009",
+    "AEL-VFD-01-A020",
+    "AEL-VFD-01-A022",
+    "AEL-VFD-01-A024",
+    "AEL-VFD-01-A026",
+    "AEL-VFD-01-A027",
+    "AEL-VFD-01-A030",
+    "AEL-VFD-01-A034",
+    "AEL-VFD-01-A037",
+    "AEL-VFD-01-A039"
+   ]
+  },
+  {
+   "code": "AEL-VFD-01-FM02",
+   "component": "DC link capacitors",
+   "function": "",
+   "failureMode": "DC link capacitors lose capacitance",
+   "failureMasterCode": "FM-I-C4DEA0EF7AB9",
+   "failureMasterLabel": "Power stage fails to switch correctly",
+   "mechanism": "Electrolyte drying and ageing at high temperature",
+   "causes": [
+    "High ambient",
+    "Age beyond rated life",
+    "Ripple stress"
+   ],
+   "localEffect": "Rising DC ripple, overvoltage or undervoltage trips",
+   "endEffect": "Drive failure, possibly capacitor rupture",
+   "detectionMethods": [
+    "DC ripple measurement",
+    "Capacitance test at overhaul"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-VFD-01-A003",
+    "AEL-VFD-01-A007",
+    "AEL-VFD-01-A009",
+    "AEL-VFD-01-A011",
+    "AEL-VFD-01-A018"
+   ]
+  },
+  {
+   "code": "AEL-VFD-01-FM03",
+   "component": "IGBT inverter",
+   "function": "",
+   "failureMode": "IGBT short circuit",
+   "failureMasterCode": "FM-I-C4DEA0EF7AB9",
+   "failureMasterLabel": "Power stage fails to switch correctly",
+   "mechanism": "Thermal cycling fatigue or overcurrent destroys a power module",
+   "causes": [
+    "Motor or cable fault",
+    "Overheating",
+    "Moisture"
+   ],
+   "localEffect": "Short-circuit or earth-fault trip; drive will not reset",
+   "endEffect": "Loss of drive function",
+   "detectionMethods": [
+    "Fault log",
+    "Insulation test of motor and cable"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-VFD-01-A001",
+    "AEL-VFD-01-A006",
+    "AEL-VFD-01-A008",
+    "AEL-VFD-01-A016",
+    "AEL-VFD-01-A019",
+    "AEL-VFD-01-A020",
+    "AEL-VFD-01-A022",
+    "AEL-VFD-01-A024",
+    "AEL-VFD-01-A026",
+    "AEL-VFD-01-A027",
+    "AEL-VFD-01-A030",
+    "AEL-VFD-01-A034",
+    "AEL-VFD-01-A037",
+    "AEL-VFD-01-A039"
+   ]
+  },
+  {
+   "code": "AEL-VFD-01-FM04",
+   "component": "Parameters and firmware",
+   "function": "",
+   "failureMode": "Parameters wrong or lost",
+   "failureMasterCode": "FM-I-FD0FCBBE894E",
+   "failureMasterLabel": "Configuration fails to retain required parameters",
+   "mechanism": "Board replacement, firmware update or unauthorized change loads wrong settings",
+   "causes": [
+    "No parameter backup",
+    "Unauthorized changes"
+   ],
+   "localEffect": "Motor behaves differently, nuisance trips",
+   "endEffect": "Process upset; motor overheating if protection settings wrong",
+   "detectionMethods": [
+    "Parameter comparison with backup"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 126,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-VFD-01-A015",
+    "AEL-VFD-01-A017",
+    "AEL-VFD-01-A020",
+    "AEL-VFD-01-A022",
+    "AEL-VFD-01-A024",
+    "AEL-VFD-01-A026",
+    "AEL-VFD-01-A027",
+    "AEL-VFD-01-A030",
+    "AEL-VFD-01-A034",
+    "AEL-VFD-01-A037",
+    "AEL-VFD-01-A039"
+   ]
+  },
+  {
+   "code": "AEL-VFD-01-FM05",
+   "component": "Safe torque off input",
+   "function": "",
+   "failureMode": "Safe torque off fails to remove torque",
+   "failureMasterCode": "FM-I-C5F548D4F843",
+   "failureMasterLabel": "Safety output fails to remove hazardous energy",
+   "mechanism": "STO wiring fault, bypass or failed internal channel",
+   "causes": [
+    "Jumper left on STO terminals",
+    "Wiring damage",
+    "Wrong configuration"
+   ],
+   "localEffect": "No external sign until demand",
+   "endEffect": "Hazardous motion continues on safety demand",
+   "detectionMethods": [
+    "STO proof test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 8,
+   "rpn": 160,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-VFD-01-A010",
+    "AEL-VFD-01-A013",
+    "AEL-VFD-01-A021",
+    "AEL-VFD-01-A023",
+    "AEL-VFD-01-A025",
+    "AEL-VFD-01-A028",
+    "AEL-VFD-01-A029",
+    "AEL-VFD-01-A031",
+    "AEL-VFD-01-A032",
+    "AEL-VFD-01-A033",
+    "AEL-VFD-01-A035",
+    "AEL-VFD-01-A036",
+    "AEL-VFD-01-A038",
+    "AEL-VFD-01-A040"
+   ]
+  },
+  {
+   "code": "AEL-VFD-01-FM06",
+   "component": "Braking chopper and resistor",
+   "function": "",
+   "failureMode": "Braking resistor overheats or opens",
+   "failureMasterCode": "FM-I-2D2BC9379F90",
+   "failureMasterLabel": "Brake resistor circuit fails to dissipate energy",
+   "mechanism": "Excess regeneration or resistor element failure",
+   "causes": [
+    "Frequent fast stops",
+    "Resistor undersized"
+   ],
+   "localEffect": "DC overvoltage trips on deceleration",
+   "endEffect": "Uncontrolled stopping; fire risk at overheated resistor",
+   "detectionMethods": [
+    "Resistor resistance and temperature check"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-VFD-01-A003",
+    "AEL-VFD-01-A012",
+    "AEL-VFD-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-VFD-01-FM07",
+   "component": "Control board and I/O",
+   "function": "",
+   "failureMode": "Control or I/O board fails",
+   "failureMasterCode": "FM-I-5176F439C242",
+   "failureMasterLabel": "Drive fails to deliver commanded output",
+   "mechanism": "Moisture, dust, vibration or surge damages electronics",
+   "causes": [
+    "Condensation",
+    "Conductive dust",
+    "Surges"
+   ],
+   "localEffect": "Communication loss, random faults",
+   "endEffect": "Drive stops",
+   "detectionMethods": [
+    "Fault log",
+    "Panel inspection"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-VFD-01-A001",
+    "AEL-VFD-01-A003",
+    "AEL-VFD-01-A004"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 9,
+  "failureModes": 7,
+  "highCriticality": 1,
+  "activities": 40,
+  "tasks": 41,
+  "steps": 227,
+  "risks": 109,
+  "mitigations": 369,
+  "measurements": 42,
+  "criticalSteps": 115,
+  "importedTasks": 21,
+  "activitiesBySubcategory": {
+   "MT01.01": 3,
+   "MT01.02": 3,
+   "MT01.03": 3,
+   "MT02.01": 2,
+   "MT02.02": 1,
+   "MT02.03": 4,
+   "MT02.04": 3,
+   "MT02.05": 1,
+   "MT02.06": 2,
+   "MT02.07": 1,
+   "MT02.08": 2,
+   "MT03.01": 3,
+   "MT03.02": 2,
+   "MT03.03": 2,
+   "MT03.04": 2,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 2,
+   "MT03.08": 2
+  },
+  "activitiesByType": {
+   "AT11": 14,
+   "AT04": 10,
+   "AT12": 1,
+   "AT07": 2,
+   "AT03": 2,
+   "AT09": 2,
+   "AT06": 2,
+   "AT10": 3,
+   "AT05": 1,
+   "AT02": 1,
+   "AT13": 2
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 21,
+   "AC05": 4,
+   "AC01": 16
+  }
+ },
+ "references": [
+  "IEC 61800-5-1 Adjustable speed electrical power drive systems – safety",
+  "IEC 61800-5-2 Functional safety (STO)"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

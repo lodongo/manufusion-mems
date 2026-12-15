@@ -1,0 +1,255 @@
+{
+ "code": "AEL-CAP-01",
+ "name": "Capper and closure applicator",
+ "family": "Packaging machinery",
+ "status": "AUTHORED",
+ "description": "Capper turret with capping heads (magnetic or mechanical torque clutches), chucks, cap chute and sorter, star wheels and the torque tester used for verification.",
+ "function": "Apply each closure straight and at the specified application and removal torque so the pack is sealed.",
+ "performanceStandard": "Removal torque within specification on sampled containers; no cocked caps; capping heads within torque calibration; sorter feeding without jams.",
+ "operatingContext": "Seal integrity is a food safety and leak control; head wear causes torque drift; sampling with a calibrated torque tester verifies performance.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-PLS",
+  "SEC-LOG",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [
+  "Screw cappers",
+  "Crowners",
+  "Press-on cappers"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-041"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_010",
+  "SAF_03_05_001",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Moving machine element",
+  "Compressed air header",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-CAP-01-C01",
+   "name": "Capping heads",
+   "function": "Apply torque to the closure"
+  },
+  {
+   "code": "AEL-CAP-01-C02",
+   "name": "Chucks",
+   "function": "Grip the closure"
+  },
+  {
+   "code": "AEL-CAP-01-C03",
+   "name": "Cap sorter and chute",
+   "function": "Orient and feed closures"
+  },
+  {
+   "code": "AEL-CAP-01-C04",
+   "name": "Star wheels",
+   "function": "Transfer containers"
+  },
+  {
+   "code": "AEL-CAP-01-C05",
+   "name": "Turret drive",
+   "function": "Rotates the capper"
+  },
+  {
+   "code": "AEL-CAP-01-C06",
+   "name": "Torque tester",
+   "function": "Measures application and removal torque"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CAP-01-FM01",
+   "component": "Capping heads",
+   "function": "",
+   "failureMode": "Application torque out of specification",
+   "failureMasterCode": "FM-I-7DE3E71E6555",
+   "failureMasterLabel": "Closure system fails to achieve required seal",
+   "mechanism": "Clutch magnet weakening or spring wear changes slip torque",
+   "causes": [
+    "Wear",
+    "Wrong setting at changeover"
+   ],
+   "localEffect": "Loose or over-tight caps",
+   "endEffect": "Leaks, contamination or consumer opening difficulty",
+   "detectionMethods": [
+    "Removal torque sampling"
+   ],
+   "severity": 8,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CAP-01-A003",
+    "AEL-CAP-01-A004",
+    "AEL-CAP-01-A005",
+    "AEL-CAP-01-A006",
+    "AEL-CAP-01-A007",
+    "AEL-CAP-01-A008",
+    "AEL-CAP-01-A009",
+    "AEL-CAP-01-A010",
+    "AEL-CAP-01-A011",
+    "AEL-CAP-01-A012",
+    "AEL-CAP-01-A013",
+    "AEL-CAP-01-A014",
+    "AEL-CAP-01-A015",
+    "AEL-CAP-01-A016",
+    "AEL-CAP-01-A017",
+    "AEL-CAP-01-A018",
+    "AEL-CAP-01-A019",
+    "AEL-CAP-01-A020",
+    "AEL-CAP-01-A021",
+    "AEL-CAP-01-A022",
+    "AEL-CAP-01-A023",
+    "AEL-CAP-01-A024",
+    "AEL-CAP-01-A025"
+   ]
+  },
+  {
+   "code": "AEL-CAP-01-FM02",
+   "component": "Chucks",
+   "function": "",
+   "failureMode": "Chuck insert worn",
+   "failureMasterCode": "FM-I-BCA7B6322AC1",
+   "failureMasterLabel": "Applicator fails to apply closure correctly",
+   "mechanism": "Insert wear reduces grip and centring",
+   "causes": [
+    "Wear",
+    "Wrong insert"
+   ],
+   "localEffect": "Cocked caps, scuffing",
+   "endEffect": "Seal failure",
+   "detectionMethods": [
+    "Visual cap inspection",
+    "Reject trend"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CAP-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-CAP-01-FM03",
+   "component": "Cap sorter and chute",
+   "function": "",
+   "failureMode": "Closures not fed",
+   "failureMasterCode": "FM-I-F460CACDC92F",
+   "failureMasterLabel": "Feed system fails to supply required material",
+   "mechanism": "Jam or wrong orientation in the chute",
+   "causes": [
+    "Bad closures",
+    "Wear"
+   ],
+   "localEffect": "Missing caps",
+   "endEffect": "Uncapped containers and stops",
+   "detectionMethods": [
+    "Missing cap detection"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CAP-01-A002"
+   ]
+  },
+  {
+   "code": "AEL-CAP-01-FM04",
+   "component": "Torque tester",
+   "function": "",
+   "failureMode": "Torque tester out of calibration",
+   "failureMasterCode": "FM-I-DF46F308B1D1",
+   "failureMasterLabel": "Sensor fails to maintain accuracy",
+   "mechanism": "Transducer drift",
+   "causes": [
+    "Not calibrated",
+    "Overload"
+   ],
+   "localEffect": "Wrong torque readings",
+   "endEffect": "Release of non-conforming product",
+   "detectionMethods": [
+    "Calibration check against standard"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 6,
+   "rpn": 126,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CAP-01-A009",
+    "AEL-CAP-01-A013",
+    "AEL-CAP-01-A021",
+    "AEL-CAP-01-A024"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 6,
+  "failureModes": 4,
+  "highCriticality": 0,
+  "activities": 25,
+  "tasks": 25,
+  "steps": 174,
+  "risks": 103,
+  "mitigations": 335,
+  "measurements": 32,
+  "criticalSteps": 129,
+  "importedTasks": 23,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 2,
+   "MT01.03": 2,
+   "MT02.01": 3,
+   "MT02.02": 0,
+   "MT02.03": 2,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 3,
+   "MT03.02": 0,
+   "MT03.03": 2,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 3,
+   "MT03.07": 3,
+   "MT03.08": 1
+  },
+  "activitiesByType": {
+   "AT11": 2,
+   "AT13": 10,
+   "AT07": 9,
+   "AT15": 4
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 12,
+   "AC01": 13
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

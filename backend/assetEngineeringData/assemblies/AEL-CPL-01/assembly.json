@@ -1,0 +1,299 @@
+{
+ "code": "AEL-CPL-01",
+ "name": "Flexible shaft coupling",
+ "family": "Power transmission",
+ "status": "AUTHORED",
+ "description": "Flexible coupling joining driver and driven shafts: elastomeric jaw or tyre, grease-lubricated gear or grid, or dry disc pack type, with hubs on keyed or taper-bush fits and a fixed guard.",
+ "function": "Transmit full drive torque between two shafts while accommodating small parallel, angular and axial misalignment, damping torsional shock where designed.",
+ "performanceStandard": "Misalignment within the coupling limits and the machine alignment tolerance; no element cracking, lubricant leakage or hub movement; guard fitted.",
+ "operatingContext": "Every rotating drive train; may be exposed to heat, oil, product or wash-down.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Pump sets",
+  "Fan drives",
+  "Gearbox input and output",
+  "Compressor drives",
+  "Conveyor drives"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_009",
+  "SAF_03_09_006"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Stored torsion",
+  "Induction heater"
+ ],
+ "components": [
+  {
+   "code": "AEL-CPL-01-C01",
+   "name": "Hubs",
+   "function": "Grip the shafts"
+  },
+  {
+   "code": "AEL-CPL-01-C02",
+   "name": "Flexible element (insert, tyre, grid, gear sleeve or disc pack)",
+   "function": "Transmits torque and flexes"
+  },
+  {
+   "code": "AEL-CPL-01-C03",
+   "name": "Spacer (if fitted)",
+   "function": "Allows seal and bearing removal without moving machines"
+  },
+  {
+   "code": "AEL-CPL-01-C04",
+   "name": "Fasteners and locking",
+   "function": "Hold the coupling together"
+  },
+  {
+   "code": "AEL-CPL-01-C05",
+   "name": "Guard",
+   "function": "Prevents contact with the rotating coupling"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CPL-01-FM01",
+   "component": "Flexible element (insert, tyre, grid, gear sleeve or disc pack)",
+   "function": "",
+   "failureMode": "Flexible element wears, cracks or fatigues",
+   "failureMasterCode": "FM-I-26BB8B3BEF1D",
+   "failureMasterLabel": "Coupling fails to transmit torque",
+   "mechanism": "Misalignment, heat, oil attack or overload degrades the elastomer, grid or disc pack",
+   "causes": [
+    "Misalignment above limit",
+    "Oil or heat attack on elastomer",
+    "Shock overload",
+    "Lubricant loss on gear and grid types"
+   ],
+   "localEffect": "Rubber dust under the guard, backlash, noise at start",
+   "endEffect": "Loss of drive; flying fragments if the element breaks",
+   "detectionMethods": [
+    "Visual inspection through guard",
+    "Backlash check",
+    "Vibration 2× and axial"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CPL-01-A001",
+    "AEL-CPL-01-A003",
+    "AEL-CPL-01-A004",
+    "AEL-CPL-01-A006",
+    "AEL-CPL-01-A007",
+    "AEL-CPL-01-A008",
+    "AEL-CPL-01-A010",
+    "AEL-CPL-01-A012",
+    "AEL-CPL-01-A014",
+    "AEL-CPL-01-A015",
+    "AEL-CPL-01-A018",
+    "AEL-CPL-01-A021",
+    "AEL-CPL-01-A022",
+    "AEL-CPL-01-A023",
+    "AEL-CPL-01-A024",
+    "AEL-CPL-01-A025",
+    "AEL-CPL-01-A026",
+    "AEL-CPL-01-A027",
+    "AEL-CPL-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-CPL-01-FM02",
+   "component": "Hubs",
+   "function": "",
+   "failureMode": "Hub loosens or moves on the shaft",
+   "failureMasterCode": "FM-I-7C548B4AF943",
+   "failureMasterLabel": "Clamping interface fails to retain grip",
+   "mechanism": "Insufficient interference fit, loose set screw or taper bush allows fretting and movement",
+   "causes": [
+    "Set screw not locked",
+    "Taper bush under-torqued",
+    "Worn keyway"
+   ],
+   "localEffect": "Fretting rust at the hub, axial movement",
+   "endEffect": "Key shear and loss of drive; shaft damage",
+   "detectionMethods": [
+    "Inspection",
+    "Marking hub position"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CPL-01-A001",
+    "AEL-CPL-01-A002",
+    "AEL-CPL-01-A003",
+    "AEL-CPL-01-A010",
+    "AEL-CPL-01-A011",
+    "AEL-CPL-01-A020"
+   ]
+  },
+  {
+   "code": "AEL-CPL-01-FM03",
+   "component": "Flexible element (insert, tyre, grid, gear sleeve or disc pack)",
+   "function": "",
+   "failureMode": "Shafts run misaligned beyond the coupling capacity",
+   "failureMasterCode": "FM-I-C6C193AFD388",
+   "failureMasterLabel": "Coupling fails to maintain alignment",
+   "mechanism": "Machine movement or poor alignment loads the element and bearings",
+   "causes": [
+    "No alignment after maintenance",
+    "Thermal growth",
+    "Soft foot"
+   ],
+   "localEffect": "High 1× radial and 2× axial vibration",
+   "endEffect": "Element failure and bearing damage on both machines",
+   "detectionMethods": [
+    "Laser alignment",
+    "Vibration"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CPL-01-A005",
+    "AEL-CPL-01-A007",
+    "AEL-CPL-01-A015",
+    "AEL-CPL-01-A016",
+    "AEL-CPL-01-A019",
+    "AEL-CPL-01-A021",
+    "AEL-CPL-01-A022",
+    "AEL-CPL-01-A023",
+    "AEL-CPL-01-A024",
+    "AEL-CPL-01-A025",
+    "AEL-CPL-01-A026",
+    "AEL-CPL-01-A027",
+    "AEL-CPL-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-CPL-01-FM04",
+   "component": "Guard",
+   "function": "",
+   "failureMode": "Coupling guard missing or damaged",
+   "failureMasterCode": "FM-I-B2725802E90A",
+   "failureMasterLabel": "Guard fails to prevent access to hazard",
+   "mechanism": "Guard not refitted after maintenance or damaged by impact",
+   "causes": [
+    "Guard removed for inspection and not refitted",
+    "Corrosion"
+   ],
+   "localEffect": "Rotating coupling accessible",
+   "endEffect": "Entanglement injury",
+   "detectionMethods": [
+    "Operator round",
+    "Guard inspection"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 2,
+   "rpn": 54,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CPL-01-A006",
+    "AEL-CPL-01-A009",
+    "AEL-CPL-01-A013",
+    "AEL-CPL-01-A017",
+    "AEL-CPL-01-A021",
+    "AEL-CPL-01-A022",
+    "AEL-CPL-01-A023",
+    "AEL-CPL-01-A024",
+    "AEL-CPL-01-A025",
+    "AEL-CPL-01-A026",
+    "AEL-CPL-01-A027",
+    "AEL-CPL-01-A028"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 28,
+  "tasks": 28,
+  "steps": 142,
+  "risks": 61,
+  "mitigations": 194,
+  "measurements": 16,
+  "criticalSteps": 74,
+  "importedTasks": 8,
+  "activitiesBySubcategory": {
+   "MT01.01": 2,
+   "MT01.02": 2,
+   "MT01.03": 2,
+   "MT02.01": 3,
+   "MT02.02": 1,
+   "MT02.03": 2,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 2,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 2,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 2
+  },
+  "activitiesByType": {
+   "AT11": 5,
+   "AT04": 1,
+   "AT08": 1,
+   "AT01": 2,
+   "AT07": 11,
+   "AT03": 2,
+   "AT14": 1,
+   "AT09": 1,
+   "AT10": 1,
+   "AT05": 3
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 23,
+   "AC01": 5
+  }
+ },
+ "references": [
+  "ISO 14691 Petroleum and natural gas industries – Flexible couplings",
+  "ISO 13857 Safety distances to prevent reach into danger zones"
+ ],
+ "executionAuthorized": false,
+ "activities": []
+}

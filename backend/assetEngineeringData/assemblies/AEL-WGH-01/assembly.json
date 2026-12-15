@@ -1,0 +1,232 @@
+{
+ "code": "AEL-WGH-01",
+ "name": "Weighing system (platform scale)",
+ "family": "Instrumentation",
+ "status": "AUTHORED",
+ "description": "Platform scale with load cells, junction box, cables, weighing indicator and the test weights used for verification.",
+ "function": "Indicate mass within the accuracy class for trade, batching or quality use.",
+ "performanceStandard": "Zero, span, linearity and eccentric load within the class tolerance; legal verification current where used for trade.",
+ "operatingContext": "Debris under the platform, moisture in junction boxes and overloads are the common causes of error.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-LOG",
+  "SEC-MFG",
+  "SEC-AGR",
+  "SEC-MIN",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Platform scales",
+  "Batching scales",
+  "Dispatch scales"
+ ],
+ "disciplineCodes": [
+  "DIS-005",
+  "DIS-032"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_002",
+  "SAF_03_03_001",
+  "SAF_03_03_004"
+ ],
+ "energySourceLabels": [
+  "DC supply",
+  "Suspended load",
+  "Unsecured stacked material"
+ ],
+ "components": [
+  {
+   "code": "AEL-WGH-01-C01",
+   "name": "Platform",
+   "function": "Receives the load"
+  },
+  {
+   "code": "AEL-WGH-01-C02",
+   "name": "Load cells",
+   "function": "Convert force to signal"
+  },
+  {
+   "code": "AEL-WGH-01-C03",
+   "name": "Junction box",
+   "function": "Sums load cell signals"
+  },
+  {
+   "code": "AEL-WGH-01-C04",
+   "name": "Indicator",
+   "function": "Displays weight"
+  },
+  {
+   "code": "AEL-WGH-01-C05",
+   "name": "Test weights",
+   "function": "Verify accuracy"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-WGH-01-FM01",
+   "component": "Load cells",
+   "function": "",
+   "failureMode": "Span error",
+   "failureMasterCode": "FM-I-5601C4512E48",
+   "failureMasterLabel": "Weighing system fails to maintain span",
+   "mechanism": "Load cell damage from overload or shock",
+   "causes": [
+    "Overload",
+    "Impact"
+   ],
+   "localEffect": "Weight reads high or low",
+   "endEffect": "Batch or trade error",
+   "detectionMethods": [
+    "Test weight check"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-WGH-01-A003",
+    "AEL-WGH-01-A004",
+    "AEL-WGH-01-A005",
+    "AEL-WGH-01-A006",
+    "AEL-WGH-01-A007",
+    "AEL-WGH-01-A008",
+    "AEL-WGH-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-WGH-01-FM02",
+   "component": "Platform",
+   "function": "",
+   "failureMode": "Zero drift from debris or binding",
+   "failureMasterCode": "FM-I-8F1F19B509F3",
+   "failureMasterLabel": "Weighing system fails to maintain zero",
+   "mechanism": "Debris between platform and frame or binding stops",
+   "causes": [
+    "Debris",
+    "Bent stops"
+   ],
+   "localEffect": "Unstable zero",
+   "endEffect": "Weighing errors",
+   "detectionMethods": [
+    "Zero check",
+    "Visual clearance check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-WGH-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-WGH-01-FM03",
+   "component": "Junction box",
+   "function": "",
+   "failureMode": "Moisture in junction box",
+   "failureMasterCode": "FM-I-12603F30B4C1",
+   "failureMasterLabel": "Input channel fails to reject interference",
+   "mechanism": "Water ingress causes leakage between signals",
+   "causes": [
+    "Washdown",
+    "Seal failure"
+   ],
+   "localEffect": "Drifting reading",
+   "endEffect": "Weighing errors",
+   "detectionMethods": [
+    "Insulation and visual check"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-WGH-01-A002"
+   ]
+  },
+  {
+   "code": "AEL-WGH-01-FM04",
+   "component": "Load cells",
+   "function": "",
+   "failureMode": "Eccentric load error",
+   "failureMasterCode": "FM-I-E81C93BA869C",
+   "failureMasterLabel": "Load cell fails to represent applied load",
+   "mechanism": "Uneven load cell response or damaged mounting",
+   "causes": [
+    "Mount damage",
+    "Cell mismatch"
+   ],
+   "localEffect": "Corner errors",
+   "endEffect": "Weighing errors",
+   "detectionMethods": [
+    "Eccentric load test"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-WGH-01-A003",
+    "AEL-WGH-01-A004",
+    "AEL-WGH-01-A005",
+    "AEL-WGH-01-A006",
+    "AEL-WGH-01-A007",
+    "AEL-WGH-01-A008",
+    "AEL-WGH-01-A009"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 0,
+  "activities": 9,
+  "tasks": 9,
+  "steps": 68,
+  "risks": 40,
+  "mitigations": 124,
+  "measurements": 14,
+  "criticalSteps": 52,
+  "importedTasks": 7,
+  "activitiesBySubcategory": {
+   "MT01.01": 0,
+   "MT01.02": 0,
+   "MT01.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 0,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 0
+  },
+  "activitiesByType": {
+   "AT12": 1,
+   "AT11": 1,
+   "AT15": 7
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC01": 1,
+   "AC03": 8
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

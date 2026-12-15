@@ -1,0 +1,253 @@
+{
+ "code": "AEL-MDT-01",
+ "name": "Product inspection and reject system (metal detector, checkweigher, vision)",
+ "family": "Inspection equipment",
+ "status": "AUTHORED",
+ "description": "Inline inspection device (metal detector, checkweigher, fill-level or vision) with its reject actuator (pusher, air blast or diverter), reject bin with confirmation and the test pieces or reference packs.",
+ "function": "Detect every non-conforming pack and remove it from the line into a secure reject bin, proving the removal.",
+ "performanceStandard": "Test packs detected and rejected at every check; reject confirmation working; bin locked and full sensor working; false reject rate within the limit.",
+ "operatingContext": "A critical control point in food plants; verification checks at start-up, changeover and intervals are mandatory; failures must fail safe.",
+ "sectors": [
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-PLS",
+  "SEC-LOG",
+  "SEC-AGR"
+ ],
+ "typicalAssets": [
+  "Metal detectors",
+  "Checkweighers",
+  "Fill level inspectors",
+  "Vision systems"
+ ],
+ "disciplineCodes": [
+  "DIS-041",
+  "DIS-004",
+  "DIS-005"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_05_001",
+  "SAF_03_05_003",
+  "SAF_03_02_003",
+  "SAF_03_02_010"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Compressed air header",
+  "Pneumatic cylinder",
+  "Conveyor",
+  "Moving machine element"
+ ],
+ "components": [
+  {
+   "code": "AEL-MDT-01-C01",
+   "name": "Inspection head",
+   "function": "Detects the non-conformity"
+  },
+  {
+   "code": "AEL-MDT-01-C02",
+   "name": "Reject actuator",
+   "function": "Removes the pack"
+  },
+  {
+   "code": "AEL-MDT-01-C03",
+   "name": "Reject confirmation sensor",
+   "function": "Proves removal"
+  },
+  {
+   "code": "AEL-MDT-01-C04",
+   "name": "Reject bin",
+   "function": "Secure container for rejects"
+  },
+  {
+   "code": "AEL-MDT-01-C05",
+   "name": "Test pieces and reference packs",
+   "function": "Verify detection"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-MDT-01-FM01",
+   "component": "Inspection head",
+   "function": "",
+   "failureMode": "Non-conforming pack not detected",
+   "failureMasterCode": "FM-I-4D4D15021646",
+   "failureMasterLabel": "Inspection system fails to discriminate conformity",
+   "mechanism": "Sensitivity drift, wrong product setting or interference",
+   "causes": [
+    "Wrong recipe",
+    "Product effect",
+    "Vibration"
+   ],
+   "localEffect": "Test pack passes",
+   "endEffect": "Contaminated or non-conforming product released",
+   "detectionMethods": [
+    "Verification with test pieces"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MDT-01-A005",
+    "AEL-MDT-01-A006",
+    "AEL-MDT-01-A007",
+    "AEL-MDT-01-A008",
+    "AEL-MDT-01-A010",
+    "AEL-MDT-01-A013",
+    "AEL-MDT-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-MDT-01-FM02",
+   "component": "Reject actuator",
+   "function": "",
+   "failureMode": "Reject not removed",
+   "failureMasterCode": "FM-I-106765454136",
+   "failureMasterLabel": "Actuator fails to produce movement",
+   "mechanism": "Pusher or air blast failure, timing error",
+   "causes": [
+    "Low air pressure",
+    "Valve failure",
+    "Speed change"
+   ],
+   "localEffect": "Detected pack not rejected",
+   "endEffect": "Non-conforming product released",
+   "detectionMethods": [
+    "Reject confirmation",
+    "Verification test"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MDT-01-A002",
+    "AEL-MDT-01-A003",
+    "AEL-MDT-01-A004",
+    "AEL-MDT-01-A005",
+    "AEL-MDT-01-A006",
+    "AEL-MDT-01-A007",
+    "AEL-MDT-01-A008",
+    "AEL-MDT-01-A009",
+    "AEL-MDT-01-A010",
+    "AEL-MDT-01-A011",
+    "AEL-MDT-01-A012",
+    "AEL-MDT-01-A013",
+    "AEL-MDT-01-A014",
+    "AEL-MDT-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-MDT-01-FM03",
+   "component": "Reject confirmation sensor",
+   "function": "",
+   "failureMode": "Confirmation fails",
+   "failureMasterCode": "FM-I-1AB37F159555",
+   "failureMasterLabel": "Detector fails to detect target",
+   "mechanism": "Dirty or misaligned sensor",
+   "causes": [
+    "Dirt",
+    "Bracket moved"
+   ],
+   "localEffect": "Unconfirmed rejects",
+   "endEffect": "Line stop or undetected failure to reject",
+   "detectionMethods": [
+    "Sensor test"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MDT-01-A002",
+    "AEL-MDT-01-A003",
+    "AEL-MDT-01-A004",
+    "AEL-MDT-01-A009",
+    "AEL-MDT-01-A011",
+    "AEL-MDT-01-A012",
+    "AEL-MDT-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-MDT-01-FM04",
+   "component": "Reject bin",
+   "function": "",
+   "failureMode": "Bin full or unlocked",
+   "failureMasterCode": "FM-I-F0C09CE2296F",
+   "failureMasterLabel": "Containment fails to prevent release",
+   "mechanism": "Bin not emptied or lock not secured",
+   "causes": [
+    "Procedure lapse"
+   ],
+   "localEffect": "Rejects re-enter the line",
+   "endEffect": "Release of rejected product",
+   "detectionMethods": [
+    "Bin full sensor",
+    "Lock check"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MDT-01-A001"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 5,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 110,
+  "risks": 78,
+  "mitigations": 256,
+  "measurements": 28,
+  "criticalSteps": 91,
+  "importedTasks": 14,
+  "activitiesBySubcategory": {
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 2,
+   "MT02.02": 0,
+   "MT02.03": 1,
+   "MT02.04": 0,
+   "MT02.05": 1,
+   "MT02.06": 0,
+   "MT02.07": 1,
+   "MT02.08": 0,
+   "MT03.01": 2,
+   "MT03.02": 1,
+   "MT03.03": 0,
+   "MT03.04": 0,
+   "MT03.05": 0,
+   "MT03.06": 2,
+   "MT03.07": 2,
+   "MT03.08": 0
+  },
+  "activitiesByType": {
+   "AT07": 8,
+   "AT11": 7
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC01": 1,
+   "AC03": 7,
+   "AC06": 7
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

@@ -1,0 +1,352 @@
+{
+ "code": "AEL-CHN-01",
+ "name": "Roller chain drive",
+ "family": "Power transmission",
+ "status": "AUTHORED",
+ "description": "Simplex or multiplex roller chain running on drive and driven sprockets, with a connecting link, a spring or screw tensioner or idler, a fixed guard and drip, brush, bath or manual lubrication.",
+ "function": "Transmit the rated torque and speed from the driving shaft to the driven shaft at a fixed ratio without slip, jump or chain failure.",
+ "performanceStandard": "Chain elongation below the manufacturer’s replacement limit (typically 1.5 % for drives, 1 % for timing drives); slack within the specified sag for the centre distance; sprocket teeth without hooking; no stiff links.",
+ "operatingContext": "Often dusty, wet or washdown environments; shock loads at start; chain speed limits the lubrication method. Wear concentrates at the pin-bush interface and is strongly driven by lubrication and contamination.",
+ "sectors": [
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
+  "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
+ ],
+ "typicalAssets": [
+  "Conveyor drives",
+  "Bucket elevators",
+  "Packaging machine drives",
+  "Agricultural machinery",
+  "Mixers and agitator drives"
+ ],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-030"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_104",
+  "SAF_03_02_005",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Chain drive",
+  "Spring",
+  "Suspended load"
+ ],
+ "components": [
+  {
+   "code": "AEL-CHN-01-C01",
+   "name": "Drive sprocket",
+   "function": "Transfers torque from the driving shaft to the chain"
+  },
+  {
+   "code": "AEL-CHN-01-C02",
+   "name": "Driven sprocket",
+   "function": "Transfers chain pull to the driven shaft"
+  },
+  {
+   "code": "AEL-CHN-01-C03",
+   "name": "Roller chain",
+   "function": "Pins, bushes, rollers and link plates that articulate around the sprockets"
+  },
+  {
+   "code": "AEL-CHN-01-C04",
+   "name": "Connecting link",
+   "function": "Joins the chain ends; spring clip or riveted"
+  },
+  {
+   "code": "AEL-CHN-01-C05",
+   "name": "Tensioner or idler",
+   "function": "Holds the slack strand at the specified sag"
+  },
+  {
+   "code": "AEL-CHN-01-C06",
+   "name": "Chain guard",
+   "function": "Prevents access to the in-running nips"
+  },
+  {
+   "code": "AEL-CHN-01-C07",
+   "name": "Lubrication system",
+   "function": "Drip, brush, bath or manual oil supply to the pin-bush clearance"
+  }
+ ],
+ "failureModes": [
+  {
+   "code": "AEL-CHN-01-FM01",
+   "component": "Roller chain",
+   "function": "",
+   "failureMode": "Chain elongated beyond the wear limit",
+   "failureMasterCode": "FM-I-5CEA71902F07",
+   "failureMasterLabel": "Chain fails to maintain pitch",
+   "mechanism": "Pin and bush wear from articulation under load, accelerated by dry running and abrasive dust in the pin-bush clearance",
+   "causes": [
+    "Lubrication missed or wrong grade",
+    "Abrasive dust or product ingress",
+    "Overload and shock load at start",
+    "Sprocket misalignment"
+   ],
+   "localEffect": "Chain rides high on the teeth, noise, timing error",
+   "endEffect": "Chain jumps the sprocket or breaks; driven machine stops",
+   "detectionMethods": [
+    "Elongation measured over a set pitch count",
+    "Slack and deflection check",
+    "Tooth contact pattern"
+   ],
+   "severity": 7,
+   "occurrence": 6,
+   "detection": 4,
+   "rpn": 168,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CHN-01-A004",
+    "AEL-CHN-01-A005",
+    "AEL-CHN-01-A006",
+    "AEL-CHN-01-A007",
+    "AEL-CHN-01-A008",
+    "AEL-CHN-01-A009",
+    "AEL-CHN-01-A010",
+    "AEL-CHN-01-A011",
+    "AEL-CHN-01-A012",
+    "AEL-CHN-01-A013",
+    "AEL-CHN-01-A014",
+    "AEL-CHN-01-A015",
+    "AEL-CHN-01-A016",
+    "AEL-CHN-01-A017",
+    "AEL-CHN-01-A018",
+    "AEL-CHN-01-A019",
+    "AEL-CHN-01-A020",
+    "AEL-CHN-01-A021",
+    "AEL-CHN-01-A022",
+    "AEL-CHN-01-A023",
+    "AEL-CHN-01-A024",
+    "AEL-CHN-01-A025",
+    "AEL-CHN-01-A026",
+    "AEL-CHN-01-A027",
+    "AEL-CHN-01-A028",
+    "AEL-CHN-01-A029",
+    "AEL-CHN-01-A030",
+    "AEL-CHN-01-A031",
+    "AEL-CHN-01-A032",
+    "AEL-CHN-01-A033"
+   ]
+  },
+  {
+   "code": "AEL-CHN-01-FM02",
+   "component": "Sprockets",
+   "function": "",
+   "failureMode": "Sprocket teeth hooked or worn",
+   "failureMasterCode": "FM-I-4D87273B8114",
+   "failureMasterLabel": "Contact surface fails to maintain profile",
+   "mechanism": "Sliding wear of the tooth flank from a stretched chain and contamination; hooking at the tooth tip",
+   "causes": [
+    "Running a worn chain on the sprocket",
+    "Misalignment",
+    "Hardened tooth surface worn through"
+   ],
+   "localEffect": "Chain does not seat; vibration and noise",
+   "endEffect": "Accelerated chain wear and chain jump",
+   "detectionMethods": [
+    "Tooth profile gauge",
+    "Visual tooth wear check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 5,
+   "rpn": 150,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CHN-01-A001"
+   ]
+  },
+  {
+   "code": "AEL-CHN-01-FM03",
+   "component": "Roller chain",
+   "function": "",
+   "failureMode": "Link plate cracked or pin fractured",
+   "failureMasterCode": "FM-I-75ECFA5D24AD",
+   "failureMasterLabel": "Component fails to resist cyclic loading",
+   "mechanism": "Fatigue of link plates and pins under cyclic tension and shock, initiated at corrosion pits or bore damage",
+   "causes": [
+    "Shock loading or jams",
+    "Corrosion in wet service",
+    "Wrong chain strength for the duty",
+    "Bad connecting link installation"
+   ],
+   "localEffect": "Sudden chain separation",
+   "endEffect": "Unplanned stop; whipping chain and dropped load risk on elevators",
+   "detectionMethods": [
+    "Close visual inspection for cracks",
+    "Stiff link check",
+    "Failure evidence review"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 7,
+   "rpn": 168,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CHN-01-A006",
+    "AEL-CHN-01-A011",
+    "AEL-CHN-01-A026",
+    "AEL-CHN-01-A028"
+   ]
+  },
+  {
+   "code": "AEL-CHN-01-FM04",
+   "component": "Tensioner or idler",
+   "function": "",
+   "failureMode": "Slack not maintained",
+   "failureMasterCode": "FM-I-24F1367E3B73",
+   "failureMasterLabel": "Tensioner fails to maintain tension",
+   "mechanism": "Tensioner spring relaxed, screw adjuster backed off or idler bearing seized",
+   "causes": [
+    "Adjustment not locked",
+    "Spring fatigue",
+    "Idler bearing failure"
+   ],
+   "localEffect": "Excessive slack strand whip",
+   "endEffect": "Chain jumps or climbs sprocket teeth",
+   "detectionMethods": [
+    "Slack measurement at mid-span",
+    "Idler rotation check"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CHN-01-A003"
+   ]
+  },
+  {
+   "code": "AEL-CHN-01-FM05",
+   "component": "Lubrication system",
+   "function": "",
+   "failureMode": "Chain runs dry or with contaminated oil",
+   "failureMasterCode": "FM-I-276807FF1E8D",
+   "failureMasterLabel": "Distribution path fails to pass lubricant",
+   "mechanism": "Drip or brush feed blocked, bath level low or oil degraded so no film reaches the pin-bush clearance",
+   "causes": [
+    "Empty reservoir",
+    "Blocked drip nozzle or brush",
+    "Wrong oil viscosity",
+    "Washdown removing lubricant"
+   ],
+   "localEffect": "Rust-red wear debris, stiff links",
+   "endEffect": "Rapid elongation and chain failure",
+   "detectionMethods": [
+    "Oil level and feed check",
+    "Visual check for reddish debris and dry links"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 4,
+   "rpn": 144,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CHN-01-A002"
+   ]
+  },
+  {
+   "code": "AEL-CHN-01-FM06",
+   "component": "Sprockets",
+   "function": "",
+   "failureMode": "Sprockets misaligned or loose on the shaft",
+   "failureMasterCode": "FM-I-572A6AE1398D",
+   "failureMasterLabel": "Mounting fails to retain position",
+   "mechanism": "Axial offset or angular misalignment between sprocket planes; set screws or taper bush loosened",
+   "causes": [
+    "Poor installation",
+    "Key or bush loosening under vibration",
+    "Shaft bearing wear"
+   ],
+   "localEffect": "Side-plate wear, chain edge wear",
+   "endEffect": "Chain derailment and side-plate failure",
+   "detectionMethods": [
+    "Straight-edge alignment check",
+    "Side wear pattern on plates and teeth"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CHN-01-A001"
+   ]
+  }
+ ],
+ "statistics": {
+  "components": 7,
+  "failureModes": 6,
+  "highCriticality": 0,
+  "activities": 33,
+  "tasks": 33,
+  "steps": 248,
+  "risks": 152,
+  "mitigations": 432,
+  "measurements": 60,
+  "criticalSteps": 192,
+  "importedTasks": 30,
+  "activitiesBySubcategory": {
+   "MT01.01": 3,
+   "MT01.02": 2,
+   "MT01.03": 3,
+   "MT02.01": 4,
+   "MT02.02": 0,
+   "MT02.03": 3,
+   "MT02.04": 1,
+   "MT02.05": 0,
+   "MT02.06": 3,
+   "MT02.07": 0,
+   "MT02.08": 0,
+   "MT03.01": 4,
+   "MT03.02": 1,
+   "MT03.03": 2,
+   "MT03.04": 2,
+   "MT03.05": 0,
+   "MT03.06": 0,
+   "MT03.07": 2,
+   "MT03.08": 3
+  },
+  "activitiesByType": {
+   "AT01": 2,
+   "AT08": 7,
+   "AT07": 8,
+   "AT11": 12,
+   "AT04": 4
+  },
+  "intolerableResidual": 0,
+  "tasksByClass": {
+   "AC03": 29,
+   "AC01": 4
+  }
+ },
+ "references": [],
+ "executionAuthorized": false,
+ "activities": []
+}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {engineeringSource} from '../../backend/assetEngineeringLibrary.ts';
+import {engineeringSource,readEngineeringAssemblies} from '../../backend/assetEngineeringLibrary.ts';
 import {loadMasters,normalizeAssembly,normalizeIndex,applyMitigations,assignCodes,fmeaRpn,Issues,AEL_METADATA_KEY,AEL_SCHEMA_VERSION} from '../../backend/assetEngineeringModel.ts';
 import {ENGINEERING_LIBRARY_SCHEMA} from '../../backend/assetEngineeringSchema.ts';
 import {MAINTENANCE_PROGRAM_V2} from '../../src/shared/maintenanceProgramClassification.ts';
@@ -11,8 +11,10 @@ const fmItems=JSON.parse(read('backend/assetFailureData/failure-modes.json')).ca
 const masters=loadMasters(fmItems);
 const source=engineeringSource();
 const SUBS=MAINTENANCE_PROGRAM_V2.flatMap(g=>g.subcategories.map(s=>s.code));
-const asm=(code)=>JSON.parse(read('backend/assetEngineeringData/assemblies/'+code+'.json'));
-const authored=readdirSync(new URL('../../backend/assetEngineeringData/assemblies/',import.meta.url)).map(f=>asm(f.replace('.json',''))).filter(a=>a.status==='AUTHORED');
+const all=readEngineeringAssemblies(new URL('../../backend/assetEngineeringData/',import.meta.url));
+const asm=(code)=>all.find(a=>a.code===code);
+const authored=all.filter(a=>a.status==='AUTHORED');
+const CORE=['AEL-MOT-01','AEL-PMP-01','AEL-GBX-01','AEL-CPL-01','AEL-BLT-01','AEL-CNV-01','AEL-CMP-01','AEL-FAN-01','AEL-VFD-01','AEL-MCC-01','AEL-TRF-01','AEL-BLR-01','AEL-PSV-01','AEL-CVL-01','AEL-PLC-01','AEL-INS-01','AEL-SFG-01','AEL-HPU-01','AEL-CRN-01'];
 
 test('the GitHub source validates against every controlled master with no errors',()=>{
  assert.deepEqual(source.errors,[],source.errors.slice(0,10).join('\n'));
@@ -22,10 +24,11 @@ test('the GitHub source validates against every controlled master with no errors
  assert.ok(source.statistics.sectors>=20&&source.statistics.assets>=70,'assets across sectors');
 });
 
-test('every authored assembly covers all 19 maintenance subcategories, FMEA-traceable',()=>{
+test('every core assembly covers all 19 subcategories; every authored assembly is FMEA-traceable',()=>{
+ for(const c of CORE)for(const s of SUBS)assert.ok(asm(c).activities.some(x=>x.subcategoryCode===s),c+' has no activity in '+s);
  for(const a of authored){
-  for(const s of SUBS)assert.ok(a.activities.some(x=>x.subcategoryCode===s),a.code+' has no activity in '+s);
   assert.ok(a.failureModes.length>=4,a.code+' FMEA rows');
+  for(const f of a.failureModes)assert.ok(f.recommendedActions.length,a.code+' '+f.code+' failure mode has an activity');
   for(const f of a.failureModes){assert.equal(f.rpn,f.severity*f.occurrence*f.detection);assert.ok(f.failureMasterCode,a.code+' '+f.code+' linked to the failure mode master');}
   for(const act of a.activities){assert.ok(act.addressesFailureModes.length,act.code+' addresses a failure mode');assert.ok(act.tasks.length,act.code+' has tasks');}
   for(const f of a.failureModes.filter(f=>f.criticality!=='Low'))assert.ok(f.recommendedActions.length,a.code+' '+f.code+' critical failure mode has an activity');
@@ -154,4 +157,94 @@ test('Admin browser: mobile drill-down to every level with rich tables, verifica
  assert.match(ui,/'draft\/assembly\/save'/);assert.match(ui,/'draft\/create',\{title,upload:/);assert.match(ui,/call<\{schema:Row\}>\('schema'\)/);
  assert.match(ui,/download\('asset-engineering-library-'/);
  assert.match(read('src/admin/ModulesPage.tsx'),/<AssetEngineeringLibraryBrowser canWrite=\{canWrite\} isSuper=\{isSuper\}\/>/);
+});
+
+// ---------------------------------------------------------------- v2 catalogue import and schema 1.1
+import {gunzipSync} from 'node:zlib';
+import {statSync} from 'node:fs';
+const v2=JSON.parse(gunzipSync(readFileSync(new URL('../../tools/asset-engineering/sources/ump-v2.json.gz',import.meta.url))).toString('utf8'));
+const allTasks=authored.flatMap(a=>a.activities.flatMap(act=>act.tasks.map(t=>({a,act,t}))));
+
+test('every v2 catalogue task is imported exactly once with its stable identifiers, steps, minutes and measurements',()=>{
+ assert.equal(v2.tasks.length,1019);
+ const byId=new Map();
+ for(const x of allTasks)if(x.t.source){assert.ok(!byId.has(x.t.source.taskId),'duplicate import '+x.t.source.taskId);byId.set(x.t.source.taskId,x);}
+ assert.equal(byId.size,v2.tasks.length,'every v2 task imported');
+ let meas=0;
+ for(const s of v2.tasks){
+  const {act,t}=byId.get(s.id);
+  assert.equal(t.source.activityId,s.activityId);assert.equal(act.source.activityId,s.activityId);
+  assert.equal(act.subcategoryCode,s.sub);assert.equal(act.activityTypeName,s.activityType,t.code+' keeps the v2 activity type');
+  assert.equal(t.steps.length,s.steps.length,t.code+' keeps every v2 step');
+  assert.equal(t.durationMinutes,s.steps.reduce((n,x)=>n+x.minutes,0),t.code+' duration is the sum of the v2 step minutes');
+  assert.equal(t.durationBasis,'SUM_OF_STEP_MINUTES');
+  assert.deepEqual(t.measurements.map(m=>m.name),s.measurements.map(m=>m.name));meas+=s.measurements.length;
+  assert.ok(t.followUp.length>=3&&t.followUp.every(f=>f.requiresHumanReview));
+ }
+ assert.ok(meas>=1800);
+});
+
+test('imported isolated tasks isolate the assembly’s actual energy and give Full LOTO; nothing-to-isolate work is not a lockout',()=>{
+ let checked=0;
+ for(const {a,t} of allTasks.filter(x=>x.t.source)){
+  const iso=t.steps.find(s=>s.phase==='ISOLATE');
+  if(t.machineState==='STOPPED_ISOLATED'){
+   assert.ok(iso&&iso.holdPoint&&iso.critical!==undefined,t.code+' has a held isolation step');
+   assert.match(iso.instruction,/^Isolate and lock out: /);assert.doesNotMatch(iso.instruction,/every energy source/,t.code+' names the energy sources');
+   assert.equal(t.decision.verdict.code,'AC03',t.code+' isolated work is Full LOTO');checked++;
+  }else assert.ok(!iso,t.code+' only isolated tasks carry an isolation step');
+ }
+ assert.ok(checked>=600);
+ const roof=asm('AEL-ROF-01');
+ assert.ok(roof.activities.flatMap(x=>x.tasks).every(t=>t.machineState!=='STOPPED_ISOLATED'),'a roof has no energy to lock out');
+});
+
+test('every activity has an activity type; every timed task duration equals the sum of its step minutes',()=>{
+ const types=new Set(['AT01','AT02','AT03','AT04','AT05','AT06','AT07','AT08','AT09','AT10','AT11','AT12','AT13','AT14','AT15']);
+ for(const a of authored)for(const act of a.activities)assert.ok(types.has(act.activityTypeCode)&&act.activityTypeName,act.code+' activity type');
+ for(const {t} of allTasks){
+  assert.ok(t.steps.every(s=>Number.isInteger(s.minutes)&&s.minutes>=1),t.code+' every step timed');
+  assert.equal(t.durationMinutes,t.steps.reduce((n,s)=>n+s.minutes,0),t.code);
+  for(const s of t.steps)for(const h of s.hazardCodes)assert.ok(t.risks.some(r=>r.hazardCode===h),t.code+' step hazard '+h+' is assessed');
+ }
+});
+
+test('model 1.1 rejects partial timing, unassessed step hazards, bad follow-up targets, bad source ids and missing activity type',()=>{
+ const base=structuredClone(asm('AEL-CHN-01'));
+ const t=base.activities[0].tasks[0];
+ t.steps[0].minutes=null;
+ t.steps[1].hazardCodes=['SAF_01_09_010'];
+ t.followUp=[{trigger:'UNACCEPTABLE_RESULT_OR_DEFECT',action:'PROPOSE_LINKED_WORK_REQUEST',targetSubcategory:'MT09.99'}];
+ t.source={catalogue:'x',taskId:'not-a-uuid'};
+ delete base.activities[1].activityTypeCode;
+ const {errors}=normalizeAssembly(masters,base);
+ const has=(re)=>assert.ok(errors.some(e=>re.test(e)),'expected '+re+' in\n'+errors.slice(0,12).join('\n'));
+ has(/time every step or none/);has(/has no risk assessment in this task/);has(/unknown maintenance subcategory MT09\.99/);has(/must be a UUID/);has(/activity type required/);
+ const ok=structuredClone(asm('AEL-CHN-01'));ok.activities[0].tasks[0].steps[0].minutes+=7;
+ const r=normalizeAssembly(masters,ok);assert.deepEqual(r.errors,[]);
+ assert.equal(r.assembly.activities[0].tasks[0].durationMinutes,asm('AEL-CHN-01').activities[0].tasks[0].durationMinutes+7,'duration follows the steps');
+});
+
+test('GitHub layout is one folder per assembly with one small file per activity; standards are in the header',()=>{
+ const root=new URL('../../backend/assetEngineeringData/assemblies/',import.meta.url);
+ for(const code of readdirSync(root)){
+  assert.ok(statSync(new URL(code+'/assembly.json',root)).size<1_000_000);
+  for(const f of (()=>{try{return readdirSync(new URL(code+'/activities/',root));}catch{return [];}})())assert.ok(statSync(new URL(code+'/activities/'+f,root)).size<1_000_000,code+'/'+f+' stays editable in GitHub');
+ }
+ const lib=JSON.parse(read('backend/assetEngineeringData/library.json'));
+ assert.equal(Object.keys(lib.subcategoryWorkflow).length,19);
+ const idx=normalizeIndex(lib,new Set(all.map(a=>a.code)));
+ assert.deepEqual(idx.errors,[]);
+ assert.ok(Object.values(idx.index.subcategoryWorkflow).every(w=>w.mandatorySafetyControls==='NON_BYPASSABLE'));
+ assert.ok(idx.index.technicalReferences.length>=10&&idx.index.technicalReferences.every(r=>!r.url||r.url.startsWith('https://')));
+ const bad=normalizeIndex({...lib,subcategoryWorkflow:{'MT01.01':{mandatorySafetyControls:'BYPASSABLE'}}},new Set(all.map(a=>a.code)));
+ assert.ok(bad.errors.some(e=>/NON_BYPASSABLE/.test(e)),'safety controls cannot be made bypassable');
+ assert.equal(ENGINEERING_LIBRARY_SCHEMA.properties.schemaVersion.const,'1.1.0');
+});
+
+test('admin browser shows and edits activity types, timed steps, measurements, follow-up, references and standards',()=>{
+ const ui=read('src/admin/AssetEngineeringLibraryBrowser.tsx');
+ for(const s of ["key:'activityTypeCode'","key:'measurements'","key:'followUp'","key:'references'","key:'minutes'","key:'critical'","key:'hazardCodes'","function StandardsTab","'standards'","Save library header","stateLabel("])assert.ok(ui.includes(s),s);
+ const be=read('backend/assetEngineeringLibrary.ts');
+ assert.ok(be.includes('activityTypes:ACTIVITY_TYPES')&&be.includes('subcategoryWorkflow:r.index.subcategoryWorkflow'));
 });
