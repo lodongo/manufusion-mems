@@ -32,7 +32,8 @@ export function validateAddedOrgRoutes(diff) {
 }
 if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
   let diff='';
-  try{diff=execFileSync('git',['diff','--no-ext-diff','--unified=0','HEAD^','HEAD','--','backend'],{encoding:'utf8',maxBuffer:8_000_000});}
+  try{// Generated metadata JSON cannot declare routes; excluding it keeps large data commits from overflowing the diff.
+  diff=execFileSync('git',['diff','--no-ext-diff','--unified=0','HEAD^','HEAD','--','backend',':(exclude)backend/assetEngineeringData',':(exclude)backend/assetFailureData'],{encoding:'utf8',maxBuffer:64_000_000});}
   catch(e){console.error('Cannot compare new routes with the previous commit; release audit blocked.');process.exit(1);}
   const issues=validateAddedOrgRoutes(diff);
   if(issues.length){console.error(issues.join('\n'));process.exit(1);}
