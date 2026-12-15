@@ -5,7 +5,7 @@ import MntTestDeletion from './MntTestDeletion';
 import MntApprovalProgress from './MntApprovalProgress';
 import {MaintenanceResponsibility,workGroupText,responsibleText,type MaintenanceRouting} from './mntShared';
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type Dispatch, type SetStateAction, type ReactNode, type TouchEvent } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowRight, Camera, Check, CheckCircle2, ClipboardList, ImagePlus, Layers, Search, ShieldCheck, Factory, Activity, FileCheck, Pencil, Send, Trash2, Undo2, Wrench, X } from 'lucide-react';
+import { AlertOctagon, AlertTriangle, ArrowLeft, ArrowRight, Camera, Check, CheckCircle2, ClipboardList, Clock, Gauge, ImagePlus, Layers, MapPin, Plus, Search, ShieldCheck, Siren, Factory, Activity, FileCheck, Pencil, Send, Trash2, Undo2, Wrench, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { workspaceNavigate as navigate } from '../lib/route';
 import { Alert, Field, SelectField } from '../components/ui';
@@ -18,7 +18,10 @@ import { appConfirm } from '../components/dialogs';
 import MntGateHint from './MntGateHint';
 import {OrderAssessmentHeader} from './MntWorkOrder';
 import {ActionMenu,ClassificationLine,FactRows,PlaceSummary,StatusBadge,type MenuAction} from './MntReference';
-import {assemblyText,assetText,costCenterText,equipmentText,placeOf} from '../shared/maintenanceReference';
+import {assemblyText,assetText,costCenterText,equipmentText,placeOf,type PlaceFields} from '../shared/maintenanceReference';
+import {priorityColors,priorityRank} from '../shared/requestPriority';
+import {useDoubleActivate} from '../components/useDoubleActivate';
+import {useFilePickerWatch} from '../components/useFilePickerWatch';
 
 // Maintenance (MNT): work requests, numbered WR + 8 digits by the server. Raising one only needs the place (the
 // equipment at least, the assembly when known); everything else is optional and is completed at review or assessment,
@@ -302,12 +305,25 @@ function useWrPhotoUpload(setPhotos:Dispatch<SetStateAction<WrPhoto[]>>){
     const [photoError,setPhotoError]=useState('');
     const [photoStatus,setPhotoStatus]=useState('');
     const busyRef=useRef(false);
+    const {pickerHint,armPicker,pickerSettled}=useFilePickerWatch();
     const addPhotos=async(e:ChangeEvent<HTMLInputElement>)=>{
-        const files=Array.from(e.currentTarget.files??[]);
-        e.currentTarget.value='';
-        if(!files.length){setPhotoStatus('No photo selected.');return;}
-        if(busyRef.current)return;
+        // Keep the input: React clears currentTarget once this first synchronous part returns.
+        const input=e.currentTarget;
+        const files=Array.from(input.files??[]);
+        pickerSettled();
+        if(!files.length){
+            setPhotoError('');
+            setPhotoStatus('No photo came back from the picker. Tap the button and choose a photo again.');
+            input.value='';
+            return;
+        }
+        if(busyRef.current){
+            setPhotoStatus('Still adding the earlier photos. Please wait for them, then choose again.');
+            input.value='';
+            return;
+        }
         busyRef.current=true;setUploading(files.length);setPhotoError('');
+        setPhotoStatus('Reading '+files.length+(files.length===1?' photo':' photos')+'…');
         let uploaded=0;const errors:string[]=[];
         try{
             for(const [index,file] of files.entries()){
@@ -328,17 +344,88 @@ function useWrPhotoUpload(setPhotos:Dispatch<SetStateAction<WrPhoto[]>>){
             }
         }finally{
             busyRef.current=false;setUploading(0);
+            // Cleared only now: some Android pickers hand out files that stop being readable once the input resets.
+            input.value='';
             setPhotoStatus(uploaded+' of '+files.length+' photos attached.');
             setPhotoError(errors.join(' • '));
         }
     };
-    return {uploading,photoError,photoStatus,addPhotos};
+    return {uploading,photoError,photoStatus,addPhotos,pickerHint,armPicker};
 }
 function WrPhotoImage({photo,alt,className}:{photo:WrPhoto;alt:string;className:string}){
     const [failed,setFailed]=useState(false);
     const src=photo.preview||photo.url;
     useEffect(()=>setFailed(false),[src]);
     return src&&!failed?<img src={src} alt={alt} className={className} onError={()=>setFailed(true)}/>:<span className={'flex items-center justify-center bg-page p-2 text-center text-xs text-ink '+className}>Photo attached · preview unavailable</span>;
+}
+
+/** The wizard's Place as the shared place fields, so the cost centre, equipment, assembly and asset read the same everywhere. */
+function placeFields(place:Place,asset?:Place['assets'][number]):PlaceFields{
+    return {
+        assetTag:asset?.tag,assetName:asset?.name,assetClass:asset?.className,
+        unitCode:place.unit?.code,unitName:place.unit?.name,
+        assemblyCode:place.assembly?.code,assemblyName:place.assembly?.name,
+        costCenterCode:place.costCenter?.code,costCenterName:place.costCenter?.name,
+    };
+}
+
+/** What the request is raised against, highlighted at the top of the describe page. Change goes back to the picker. */
+function LocationHighlight({place,onChange}:{place:Place;onChange:()=>void}){
+    const f=placeFields(place);
+    const rows:Array<[string,string,string?]>=[
+        ['Cost center',costCenterText(f)],
+        ['Equipment',equipmentText(f)],
+        ['Assembly',assemblyText(f),place.assembly?undefined:'No assembly selected'],
+    ];
+    return <section data-wr-location aria-label='Selected location' className='rounded-2xl border-2 border-brand bg-brand/10 p-3'>
+        <div className='mb-1 flex items-center gap-2'>
+            <MapPin aria-hidden className='h-5 w-5 shrink-0 text-brand'/>
+            <p className='min-w-0 flex-1 text-xs font-bold uppercase tracking-wider text-brand'>Selected location</p>
+            <button type='button' onClick={onChange} className='min-h-11 shrink-0 rounded-lg px-3 text-sm font-semibold text-brand active:bg-brand/10'>Change</button>
+        </div>
+        <dl className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2'>
+            {rows.filter(([,value])=>value).map(([label,value,sub])=><div key={label} className='contents'>
+                <dt className='pt-0.5 text-xs text-soft'>{label}</dt>
+                <dd className='min-w-0 break-words text-sm font-bold text-ink'>{value}{sub&&<span className='block text-xs font-normal text-soft'>{sub}</span>}</dd>
+            </div>)}
+        </dl>
+    </section>;
+}
+
+/** The impacts picked so far, one row each with a remove control, and a way back to pick more. */
+function ImpactReview({lists,codes,onRemove,onAddMore}:{lists:MntLists;codes:string[];onRemove:(code:string)=>void;onAddMore:()=>void}){
+    const full=codes.length>=MAX_IMPACTS;
+    return <section className='mx-auto w-full max-w-3xl space-y-3 px-1 py-2' data-wr-impact-review>
+        <div className='space-y-1 text-center'>
+            <h2 className='text-xl font-bold text-ink'>Your impacts</h2>
+            <p className='text-sm text-soft'>Remove any that do not apply, add more if needed, then tap Next.</p>
+            <p className='text-sm font-semibold text-ink' role='status' aria-live='polite'>{codes.length} of {MAX_IMPACTS} impacts selected</p>
+        </div>
+        {codes.length?<ul className='space-y-2'>
+            {codes.map(code=>{
+                const i=findIn(lists.impacts,code),label=i?i.label:code;
+                return <li key={code} className='flex items-center gap-2 rounded-2xl border-2 border-brand/60 bg-brand/5 p-2 pl-3'>
+                    <AlertTriangle aria-hidden className='h-5 w-5 shrink-0 text-brand'/>
+                    <span className='min-w-0 flex-1'>
+                        <span className='block break-words text-sm font-semibold text-ink'>{label}</span>
+                        {i&&<span className='block text-xs text-soft'>{i.group}</span>}
+                    </span>
+                    <button type='button' aria-label={'Remove '+label} onClick={()=>onRemove(code)} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-panel text-danger active:bg-brand/10'><Trash2 className='h-5 w-5'/></button>
+                </li>;
+            })}
+        </ul>:<Alert tone='warn'>No impacts selected. Add at least one to continue.</Alert>}
+        <div className='sticky bottom-0 space-y-1 border-t border-line bg-page py-2'>
+            <Button variant='secondary' className='w-full' disabled={full} onClick={onAddMore}><Plus className='h-4 w-4'/>Add more</Button>
+            {full&&<p className='text-center text-xs text-soft'>You have reached the limit of {MAX_IMPACTS}. Remove one to add another.</p>}
+        </div>
+    </section>;
+}
+
+function RequestPriorityBadge({lists,code}:{lists:MntLists;code:string}){
+    const index=lists.priorities.findIndex(p=>p.code===code);
+    if(index<0)return <p className='text-sm text-soft'>Not set</p>;
+    const color=priorityColors(lists.priorities)[index];
+    return <p className='flex items-center gap-2 font-semibold text-ink'><span aria-hidden className='h-3 w-3 shrink-0 rounded-full' style={{background:color}}/>{lists.priorities[index].label}</p>;
 }
 
 function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyId?: string;category?:string }) {
@@ -365,9 +452,10 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
     const [impactGroupChoice,setImpactGroupChoice]=useState('');
     const [impactCodes, setImpactCodes] = useState<string[]>([]);
     const [photos,setPhotos]=useState<WrPhoto[]>([]);
-    const {uploading,photoError,photoStatus,addPhotos}=useWrPhotoUpload(setPhotos);
-    const galleryRef = useRef<HTMLInputElement>(null);
-    const cameraRef = useRef<HTMLInputElement>(null);
+    const {uploading,photoError,photoStatus,addPhotos,pickerHint,armPicker}=useWrPhotoUpload(setPhotos);
+    // Priority and the impact list are pages of their own inside steps 3 and 4 (the step list itself is unchanged).
+    const [priorityDone,setPriorityDone]=useState(false);
+    const [impactReview,setImpactReview]=useState(false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const [created, setCreated] = useState('');
@@ -431,6 +519,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
         setPriorityCode('');
         setSourceCode('');
         setSourceGroup('');setSourceGroupChoice('');setImpactGroup('');setImpactGroupChoice('');
+        setPriorityDone(false);setImpactReview(false);
         setImpactCodes([]);
         setPhotos([]);
         setError('');
@@ -444,10 +533,11 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
     const asset = place?.assets.find((a) => a.tag === place.defaultAssetTag && a.linked);
 
     // All finding fields, including impacts, are required before request submission.
+    const priorityOk=lists.priorities.some(p=>p.code===priorityCode);
     const problems: string[][] = [
         place && asset && assetTag===place.defaultAssetTag ? [] : ['Choose the equipment (or its assembly) with a valid linked asset.'],
-        [...(title.trim().length < 3 ? ['Enter a short title (at least 3 characters).'] : []), ...(description.trim().length < 10 ? ['Describe what you found (at least 10 characters).'] : []),...(!lists.priorities.some(p=>p.code===priorityCode)?['Choose the request priority.']:[])],
-        !sourceCode ? ['Choose how you found the issue.'] : [],
+        [...(title.trim().length < 3 ? ['Enter a short title (at least 3 characters).'] : []), ...(description.trim().length < 10 ? ['Describe what you found (at least 10 characters).'] : [])],
+        [...(!priorityOk?['Choose the request priority.']:[]),...(!sourceCode ? ['Choose how you found the issue.'] : [])],
         !impactCodes.length ? ['Choose at least one impact.'] : [],
         [...(uploading ? ['Wait for the photos to finish uploading.'] : [])],
         [...(uploading ? ['Wait for the photos to finish uploading.'] : [])],
@@ -455,17 +545,24 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
     const canNext = !!classification && (step === STEPS.length - 1 ? problems.every((p) => !p.length) : problems[step].length === 0);
     const sourceActive=lists.sources.find(g=>g.code===sourceGroup);
     const impactActive=lists.impacts.find(g=>g.code===impactGroup);
-    const canAdvance=step===0?!loadingPlace&&pickerCanNext:step===2?(sourceActive?sourceActive.items.some(i=>i.code===sourceCode):lists.sources.some(g=>g.code===sourceGroupChoice)):step===3?(impactActive?impactCodes.length>0:!!impactGroupChoice||impactCodes.length>0):canNext;
+    const canAdvance=step===0?!loadingPlace&&pickerCanNext:step===2?(!priorityDone?priorityOk:sourceActive?sourceActive.items.some(i=>i.code===sourceCode):lists.sources.some(g=>g.code===sourceGroupChoice)):step===3?(impactReview||impactActive?impactCodes.length>0:!!impactGroupChoice||impactCodes.length>0):canNext;
+    const stepLabel=step===2&&!priorityDone?'How urgent is it?':step===3&&impactReview?'Review your impacts':STEPS[step];
     const screen = useFullScreen(!created);
     const goNext=()=>{
         if(!canAdvance)return;
         if(step===0){if(!loadingPlace)pickerNext.current?.();return;}
+        if(step===2&&!priorityDone){setPriorityDone(true);return;}
         if(step===2&&!sourceActive){setSourceGroup(sourceGroupChoice);return;}
-        if(step===3&&!impactActive&&impactGroupChoice){setImpactGroup(impactGroupChoice);return;}
+        if(step===3&&impactReview){setStep(4);return;}
+        if(step===3&&impactActive){setImpactReview(true);return;}
+        if(step===3&&impactGroupChoice){setImpactGroup(impactGroupChoice);return;}
+        if(step===3){setImpactReview(true);return;}
         if(step<STEPS.length-1)setStep(step+1);
     };
     const goBack = () => {
         if(step===2&&sourceActive){setSourceGroup('');return;}
+        if(step===2&&priorityDone){setPriorityDone(false);return;}
+        if(step===3&&impactReview){setImpactReview(false);return;}
         if(step===3&&impactActive){setImpactGroup('');return;}
         if (step > 0) setStep(step - 1);
         else if (!loadingPlace && !pickerBack.current?.()) setCategoryCode('');
@@ -488,6 +585,21 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
         if (Date.now() - start.at > 800 || Math.abs(dx) < 70 || Math.abs(dy) > 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
         if(dx<0)goNext();else if(dx>0)goBack();
     };
+    // Double tap or double click anywhere on a page = Next, through the same validated goNext. Never on the last page,
+    // so a double tap can never submit the request.
+    const dbl=useDoubleActivate(({card})=>{
+        if(step>=STEPS.length-1||busy||uploading||loadingPlace)return;
+        if(step===3&&impactActive&&!impactReview){
+            // Choose this impact and go on: the second tap must never switch the card back off.
+            let next=impactCodes;
+            if(card&&!next.includes(card)&&next.length<MAX_IMPACTS){next=[...next,card];setImpactCodes(next);}
+            if(next.length)setImpactReview(true);
+            return;
+        }
+        goNext();
+    },!busy&&!uploading&&!loadingPlace&&step<STEPS.length-1);
+    const removeImpact=(code:string)=>setImpactCodes(cur=>cur.filter(c=>c!==code));
+    const addMoreImpacts=()=>{setImpactReview(false);setImpactGroup('');setImpactGroupChoice('');};
 
     const submit = async () => {
         setBusy(true);
@@ -520,7 +632,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
     if(!classification&&!created)return <div className={screen.className}>
         <div className="shrink-0 border-b border-line pb-3 flex items-center gap-2">
             <Button variant="secondary" onClick={()=>navigate(category==='MT01'?'organization_home/mnt_breakdown':category==='MT03'?'organization_home/mnt_corrective':'organization_admin/work_requests')}><ArrowLeft size={16}/> Back</Button>
-            <div><p className="text-xs text-soft">New work request · step 1 of {STEPS.length+1}</p><p className="font-semibold text-ink">Maintenance type</p></div>
+            <div><p className="text-xs text-soft">New request · step 1 of {STEPS.length+1}</p><p className="font-semibold text-ink">Maintenance type</p></div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto space-y-4 py-5">
             <h2 className="text-2xl font-bold text-ink">Is this a breakdown?</h2>
@@ -573,10 +685,10 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                         <ArrowLeft className='h-4 w-4' /> Back
                     </Button>
                     <div className='min-w-0 flex-1'>
-                        <p className='text-xs text-slate-500'>
-                            New work request · step {step + 2} of {STEPS.length+1}
+                        <p className='truncate text-xs text-muted' data-wr-step-count>
+                            New request · step {step + 2} of {STEPS.length+1}
                         </p>
-                        <p className='font-semibold leading-tight text-ink'>{STEPS[step]}</p>
+                        <p className='truncate font-semibold leading-tight text-ink'>{stepLabel}</p>
                     </div>
                     {step < STEPS.length - 1 ? (
                         <Button disabled={!canAdvance} onClick={goNext}>
@@ -590,17 +702,18 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                         </Button>
                     )}
                 </div>
-                <div className='flex gap-1'>
-                    <button type='button' aria-label='Maintenance type' onClick={()=>setCategoryCode('')} className='h-1.5 flex-1 rounded-full bg-brand'/>
+                <div className='flex gap-1' data-wr-progress>
+                    <button type='button' aria-label='Maintenance type' onClick={()=>setCategoryCode('')} className='flex h-5 flex-1 items-center'><span className='h-1.5 w-full rounded-full bg-brand'/></button>
                     {STEPS.map((label, i) => (
                         <button
                             key={label}
                             type='button'
                             aria-label={label}
+                            aria-current={i === step ? 'step' : undefined}
                             disabled={i > step}
                             onClick={() => setStep(i)}
-                            className={`h-1.5 flex-1 rounded-full ${i < step ? 'bg-emerald-500' : i === step ? 'bg-emerald-300' : 'bg-slate-800'}`}
-                        />
+                            className='flex h-5 flex-1 items-center disabled:cursor-default'
+                        ><span className={`h-1.5 w-full rounded-full ${i < step ? 'bg-brand' : i === step ? 'bg-brand/60' : 'bg-line'}`}/></button>
                     ))}
                 </div>
                 <button type='button' className='text-sm text-left text-brand' onClick={()=>setCategoryCode('')}>{classification?.name} · Change</button>
@@ -608,7 +721,7 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
             </div>
 
             {/* Step content scrolls; the page does not */}
-            <div className={step===0?'flex min-h-0 flex-1 flex-col gap-2 overflow-hidden py-2':'min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain py-3'} style={{ touchAction: 'pan-y' }} onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={() => { swipeStart.current = null; }}>
+            <div className={step===0?'flex min-h-0 flex-1 flex-col gap-2 overflow-hidden py-2':'min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain py-3'} style={{ touchAction: 'pan-y' }} onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={() => { swipeStart.current = null; }} onPointerDown={dbl.onPointerDown} onPointerUp={dbl.onPointerUp} onClickCapture={dbl.onClickCapture} data-wr-page>
                 {step === 0 && (
                     <>
                         {placeError && <Alert tone='error'>{placeError}</Alert>}
@@ -619,122 +732,124 @@ function NewRequest({ setup, assemblyId,category }: { setup: MntSetup; assemblyI
                 )}
 
                 {step === 1 && (
-                    <div className='flex min-h-full items-center justify-center px-1 py-4' data-wr-finding>
-                        <div className='mx-auto w-full max-w-xl space-y-5 rounded-2xl border border-line bg-panel p-4 sm:p-6'>
-                            <div className='space-y-2 text-center'>
-                                <span className='mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand'><Pencil className='h-6 w-6'/></span>
-                                <h2 className='text-xl font-bold text-ink'>What is the issue?</h2>
-                                <p className='text-sm text-soft'>Give the issue a short title and describe what you observed.</p>
+                    <div className='mx-auto w-full max-w-xl space-y-3 px-1 py-1' data-wr-finding>
+                        {place&&<LocationHighlight place={place} onChange={()=>setStep(0)}/>}
+                        <div className='space-y-4 rounded-2xl border border-line bg-panel p-4 sm:p-5'>
+                            <div className='flex items-center gap-3'>
+                                <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand'><Pencil className='h-5 w-5'/></span>
+                                <div className='min-w-0'>
+                                    <h2 className='text-lg font-bold leading-tight text-ink'>What is the issue?</h2>
+                                    <p className='text-sm text-soft'>A short title, then what you observed.</p>
+                                </div>
                             </div>
                             <Field id='wr-title' label='Short title *' required maxLength={120} minLength={3} placeholder='e.g. Oil leak at gearbox seal' hint='At least 3 characters' value={title} onChange={e=>setTitle(e.target.value)}/>
                             <TextArea id='wr-desc' label='What did you find? *' required rows={5} maxLength={2000} minLength={10} placeholder='Describe what happened, where and when.' hint='At least 10 characters' value={description} onChange={e=>setDescription(e.target.value)}/>
-                            <RequestPriorityPicker lists={lists} value={priorityCode} onChange={setPriorityCode}/>
                             {pendingLink?.gembaTypeName&&<p className='text-sm text-soft'>From {pendingLink.gembaTypeName} · linked Gemba observation</p>}
                         </div>
                     </div>
                 )}
-                {step === 2 && <WrChoiceCards
+                {step === 2 && !priorityDone && (
+                    <section className='mx-auto w-full max-w-3xl space-y-3 px-1 py-2' data-wr-priority-page>
+                        <div className='space-y-1 text-center'>
+                            <h2 className='text-xl font-bold text-ink'>How urgent is it?</h2>
+                            <p className='text-sm text-soft'>Choose the priority, then tap Next or double-tap the card.</p>
+                        </div>
+                        <RequestPriorityPicker page lists={lists} value={priorityCode} onChange={setPriorityCode}/>
+                    </section>
+                )}
+                {step === 2 && priorityDone && <WrChoiceCards
                     title={sourceActive?'Choose the source':'How did you find it?'}
-                    hint={sourceActive?'Select a source, then swipe left or tap Next.':'Select a group, then swipe left or tap Next.'}
+                    hint={sourceActive?'Select a source, then tap Next or double-tap it.':'Select a group, then tap Next or double-tap it.'}
                     group={sourceActive?.label}
                     onGroups={sourceActive?()=>setSourceGroup(''):undefined}
                     choices={sourceActive?sourceActive.items:lists.sources}
                     selected={sourceActive?[sourceCode]:[sourceGroupChoice]}
                     onSelect={code=>sourceActive?setSourceCode(code):setSourceGroupChoice(code)}
                     kind='source'/>}
-                {step === 3 && <WrChoiceCards
+                {step === 3 && impactReview && <ImpactReview lists={lists} codes={impactCodes} onRemove={removeImpact} onAddMore={addMoreImpacts}/>}
+                {step === 3 && !impactReview && <WrChoiceCards
                     title={impactActive?'Choose the impacts':'What is affected?'}
-                    hint={impactActive?'Select all relevant impacts in this group.':'Select an impact group, then swipe left or tap Next.'}
+                    hint={impactActive?'Select every impact that applies, then tap Next. A double-tap selects it and continues.':'Select an impact group, then tap Next or double-tap it.'}
                     group={impactActive?.label}
                     onGroups={impactActive?()=>{setImpactGroup('');setImpactGroupChoice('');}:undefined}
                     choices={impactActive?impactActive.items:lists.impacts}
                     selected={impactActive?impactCodes:[impactGroupChoice]}
-                    onSelect={code=>impactActive?setImpactCodes(toggleImpact(code)):setImpactGroupChoice(code)}
+                    onSelect={code=>{if(impactActive)setImpactCodes(toggleImpact(code));else setImpactGroupChoice(code);}}
                     kind='impact' count={impactCodes.length}
                     maxReached={!!impactActive&&impactCodes.length>=MAX_IMPACTS}/>}
                 {step === 4 && (
-                    <>
-                        <p className='text-sm text-slate-400'>Photos are optional. Select images of any original size; each is compressed on your device before upload. Gemba photos transfer automatically.</p>
-                        <div className='grid grid-cols-2 gap-2'>
-                            <button type='button' disabled={!!uploading} onClick={() => cameraRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-emerald-500/50 text-sm text-emerald-300'>
+                    <div className='mx-auto w-full max-w-xl space-y-3 px-1 py-1' data-wr-photos>
+                        <div className='space-y-1 text-center'>
+                            <h2 className='text-xl font-bold text-ink'>Add photos</h2>
+                            <p className='text-sm text-soft'>Optional. Each photo is compressed on your device before it is uploaded.</p>
+                        </div>
+                        <div className='grid grid-cols-2 gap-3'>
+                            <label className={'relative flex h-24 flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl border-2 border-dashed border-brand/60 bg-brand/5 text-sm font-semibold text-brand focus-within:ring-2 focus-within:ring-brand '+(uploading?'opacity-50':'cursor-pointer active:bg-brand/10')}>
                                 <Camera className='h-7 w-7' />
                                 Take photo
-                            </button>
-                            <button type='button' disabled={!!uploading} onClick={() => galleryRef.current?.click()} className='flex h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-slate-700 text-sm text-slate-300'>
+                                <input type='file' accept='image/*' capture='environment' disabled={!!uploading} onClick={()=>armPicker('camera')} onChange={addPhotos} aria-label='Take a photo' className='absolute inset-0 h-full w-full cursor-pointer opacity-0' />
+                            </label>
+                            <label className={'relative flex h-24 flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl border-2 border-dashed border-line bg-panel text-sm font-semibold text-ink focus-within:ring-2 focus-within:ring-brand '+(uploading?'opacity-50':'cursor-pointer active:bg-brand/10')}>
                                 <ImagePlus className='h-7 w-7' />
                                 From gallery
-                            </button>
-                            <input ref={cameraRef} type='file' accept='image/*' capture='environment' className='sr-only' onChange={addPhotos} aria-label='Take a photo' />
-                            <input ref={galleryRef} type='file' accept='image/*' multiple className='sr-only' onChange={addPhotos} aria-label='Choose photos from gallery' />
+                                <input type='file' accept='image/*' multiple disabled={!!uploading} onClick={()=>armPicker('gallery')} onChange={addPhotos} aria-label='Choose photos from gallery' className='absolute inset-0 h-full w-full cursor-pointer opacity-0' />
+                            </label>
                         </div>
                         <div role='status' aria-live='polite' className='rounded-xl border border-line bg-panel p-3 text-sm text-ink'>{uploading>0?<div className='flex items-center gap-2'><Spinner/><span>{photoStatus}</span></div>:<span>{photoStatus||'Select a photo to attach. Large images are compressed automatically.'}</span>}</div>
+                        {pickerHint&&<Alert tone='warn'>{pickerHint}</Alert>}
                         {photoError && <Alert tone='error'>{photoError}</Alert>}
-                        <div className='grid grid-cols-2 gap-2'>
+                        <div className='grid grid-cols-2 gap-2' data-no-dblnext>
                             {photos.map((p, i) => (
-                                <div key={p.token} className='relative overflow-hidden rounded-2xl border border-slate-800'>
+                                <div key={p.token} className='relative overflow-hidden rounded-2xl border border-line'>
                                     <WrPhotoImage photo={p} alt={`Photo ${i + 1}`} className='aspect-square w-full object-cover' />
-                                    <button type='button' aria-label='Remove photo' onClick={() => setPhotos((cur) => cur.filter((x) => x.token !== p.token))} className='absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-slate-950/80 text-red-300'>
+                                    <button type='button' aria-label='Remove photo' onClick={() => setPhotos((cur) => cur.filter((x) => x.token !== p.token))} className='absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-black/65 text-white'>
                                         <Trash2 className='h-4 w-4' />
                                     </button>
                                 </div>
                             ))}
                             {Array.from({ length: uploading }, (_, i) => (
-                                <div key={`u${i}`} className='flex aspect-square items-center justify-center rounded-2xl border border-slate-800 bg-slate-900'>
+                                <div key={`u${i}`} className='flex aspect-square items-center justify-center rounded-2xl border border-line bg-panel'>
                                     <Spinner />
                                 </div>
                             ))}
                         </div>
-                    </>
+                    </div>
                 )}
 
                 {step === 5 && place && (
                     <>
-                        <ReviewBlock label='Maintenance type' onEdit={()=>setCategoryCode('')}><p>{classification?.name}</p><p className='text-xs text-soft'>Technical subcategory is assigned during review.</p></ReviewBlock>
+                        <ReviewBlock label='Maintenance type' onEdit={()=>setCategoryCode('')}><p className='font-semibold text-ink'>{classification?.name}</p><p className='text-xs text-soft'>Technical subcategory is assigned during review.</p></ReviewBlock>
                         <ReviewBlock label='Where' onEdit={() => setStep(0)}>
-                            <p className='text-white'>
-                                {place.assembly ? `${place.assembly.code} · ${place.assembly.name}` : `${place.unit?.code} · ${place.unit?.name}`}
-                            </p>
-                            {!place.assembly && <p className='text-xs text-soft'>Equipment-level request · assembly not specified.</p>}
-                            <p className='text-xs text-slate-400'>{place.path.map((p) => `${LEVEL_LABEL[p.level] ?? p.level} ${p.code}`).join(' › ')}</p>
+                            <FactRows rows={[['Cost center',costCenterText(placeFields(place,asset))],['Equipment',equipmentText(placeFields(place,asset))],['Assembly',assemblyText(placeFields(place,asset)),place.assembly?undefined:'No assembly selected'],['Asset',assetText(placeFields(place,asset)),asset?.className]]}/>
                         </ReviewBlock>
-                        <ReviewBlock label='Equipment-linked asset'>
-                            <p className='text-white'>
-                                {asset?.tag} · {asset?.name}
-                            </p>
-                            <p className='text-xs text-slate-400'>{asset?.className}</p>
+                        <ReviewBlock label='Finding' onEdit={() => setStep(1)}>
+                            <p className='font-semibold text-ink'>{title.trim() || 'No title: one is made from the place'}</p>
+                            <p className='mt-1 whitespace-pre-wrap text-sm text-soft'>{description.trim() || 'No description given.'}</p>
                         </ReviewBlock>
-                        <ReviewBlock label='Short title' onEdit={() => setStep(1)}>
-                            <p className='font-medium text-white'>{title.trim() || 'No title: one is made from the place'}</p>
-                            </ReviewBlock>
-                        <ReviewBlock label='Finding' onEdit={()=>setStep(1)}><p className='whitespace-pre-wrap text-sm text-slate-300'>{description.trim() || 'No description given.'}</p></ReviewBlock>
-                        <ReviewBlock label='Priority' onEdit={()=>setStep(1)}><p className='font-semibold text-ink'>{lists.priorities.find(p=>p.code===priorityCode)?.label||'Not set'}</p></ReviewBlock>
-                        <ReviewBlock label='Source' onEdit={()=>{setSourceGroup('');setStep(2);}}>
-                            <p className='mt-1 text-xs text-slate-400'>
-                                Source: {source ? `${source.group} · ${source.label}` : 'not given'}
-                            </p>
+                        <ReviewBlock label='Priority' onEdit={()=>{setPriorityDone(false);setStep(2);}}><RequestPriorityBadge lists={lists} code={priorityCode}/></ReviewBlock>
+                        <ReviewBlock label='Source' onEdit={()=>{setPriorityDone(true);setSourceGroup('');setStep(2);}}>
+                            <p className='text-sm text-ink'>{source ? `${source.group} · ${source.label}` : 'Not given'}</p>
                         </ReviewBlock>
-                        <ReviewBlock label={`Impact (${impactCodes.length}/${MAX_IMPACTS})`} onEdit={() => {setImpactGroup('');setImpactGroupChoice('');setStep(3);}}>
-                            {!impactCodes.length && <p className='text-sm text-amber-300'>At least one impact is required.</p>}
+                        <ReviewBlock label={`Impact (${impactCodes.length}/${MAX_IMPACTS})`} onEdit={() => {setImpactReview(true);setStep(3);}}>
+                            {!impactCodes.length && <p className='mems-warning rounded-lg px-2 py-1 text-sm'>At least one impact is required.</p>}
                             <div className='flex flex-wrap gap-1'>
                                 {impactCodes.map((c) => {
                                     const i = findIn(lists.impacts, c);
                                     return <Badge key={c}>{i ? `${i.group} · ${i.label}` : c}</Badge>;
                                 })}
                             </div>
-                            <p className='mt-1 text-xs text-slate-400'>Criticality is set by the assessor.</p>
+                            <p className='mt-1 text-xs text-soft'>Criticality is set by the assessor.</p>
                         </ReviewBlock>
                         <ReviewBlock label={`Photos (${photos.length})`} onEdit={() => setStep(4)}>
-                            <div className='flex gap-2 overflow-x-auto'>
+                            {photos.length?<div className='flex gap-2 overflow-x-auto'>
                                 {photos.map((p, i) => (
                                     <WrPhotoImage key={p.token} photo={p} alt={`Photo ${i + 1}`} className='h-20 w-20 shrink-0 rounded-xl object-cover' />
                                 ))}
-                            </div>
+                            </div>:<p className='text-sm text-soft'>No photos added.</p>}
                         </ReviewBlock>
                         {error && <Alert tone='error'>{error}</Alert>}
                     </>
                 )}
-
-
             </div>
         </div>
     );
@@ -763,7 +878,7 @@ function WrChoiceCards({title,hint,group,onGroups,choices,selected,onSelect,kind
         <div className='grid grid-cols-2 gap-3 sm:grid-cols-3'>
             {choices.map(item=>{
                 const active=selected.includes(item.code),Icon=cardIcon(item.label);
-                return <button type='button' key={item.code} aria-pressed={active} disabled={maxReached&&!active} onClick={()=>onSelect(item.code)}
+                return <button type='button' key={item.code} aria-pressed={active} data-card-code={item.code} disabled={maxReached&&!active} onClick={()=>onSelect(item.code)}
                     className={'flex min-h-28 min-w-0 flex-col items-start gap-2 rounded-2xl border-2 p-3 text-left disabled:opacity-50 '+(active?'border-brand bg-brand/10':'border-line bg-panel')}>
                     <span className='flex w-full items-center justify-between'><Icon className={'h-6 w-6 '+(active?'text-brand':'text-soft')}/>{active?<CheckCircle2 className='h-5 w-5 text-brand'/>:<span className='h-5 w-5 rounded-full border border-line'/>}</span>
                     <span className='break-words text-sm font-semibold leading-snug text-ink'>{item.label}</span>
@@ -1492,7 +1607,27 @@ function CancelAtReview({ detail, onDone, onCancel }: { detail: Detail; onDone: 
     </Card>;
 }
 
-function RequestPriorityPicker({lists,value,onChange}:{lists:MntLists;value:string;onChange:(code:string)=>void}){return <section data-wr-priority className='space-y-2'><p className='text-sm font-semibold text-ink'>Priority *</p><p className='text-xs text-soft'>How urgently does the issue need attention?</p><div className='grid grid-cols-2 gap-2'>{lists.priorities.map(p=><button key={p.code} type='button' aria-pressed={value===p.code} onClick={()=>onChange(p.code)} className={'min-h-12 rounded-xl border-2 p-3 text-left text-sm font-semibold text-ink '+(value===p.code?'border-brand bg-brand/10':'border-line bg-panel')}><span className='flex items-center gap-2'><span className='h-2.5 w-2.5 shrink-0 rounded-full' style={{background:p.color||'currentColor'}}/>{p.label}{value===p.code&&<CheckCircle2 className='ml-auto h-4 w-4 shrink-0 text-brand'/>}</span></button>)}</div>{!lists.priorities.length&&<Alert tone='warn'>No priorities configured.</Alert>}</section>;}
+const PRIORITY_ICONS=[Siren,AlertOctagon,AlertTriangle,Gauge,Clock];
+/** Priority cards. Each has its own colour and icon, so the urgency reads at a glance and never by colour alone. */
+function RequestPriorityPicker({lists,value,onChange,page=false}:{lists:MntLists;value:string;onChange:(code:string)=>void;page?:boolean}){
+    const colors=priorityColors(lists.priorities);
+    return <section data-wr-priority className='space-y-2'>
+        {!page&&<><p className='text-sm font-semibold text-ink'>Priority *</p><p className='text-xs text-soft'>How urgently does the issue need attention?</p></>}
+        <div className={'grid gap-2 '+(page?'grid-cols-1 sm:grid-cols-2':'grid-cols-2')}>
+            {lists.priorities.map((p,i)=>{
+                const active=value===p.code,color=colors[i],Icon=PRIORITY_ICONS[Math.min(priorityRank(lists.priorities,p.code),PRIORITY_ICONS.length-1)];
+                return <button key={p.code} type='button' aria-pressed={active} data-card-code={p.code} onClick={()=>onChange(p.code)}
+                    className={'relative flex items-center gap-3 overflow-hidden rounded-2xl border-2 text-left font-semibold text-ink transition-colors '+(page?'min-h-16 p-4 text-base ':'min-h-12 p-3 text-sm ')+(active?'border-brand bg-brand/10':'border-line bg-panel active:bg-brand/5')}>
+                    <span aria-hidden className='absolute inset-y-0 left-0 w-1.5' style={{background:color}}/>
+                    <span aria-hidden className='ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl' style={{background:color+'26',color}}><Icon className='h-5 w-5'/></span>
+                    <span className='min-w-0 flex-1 break-words'>{p.label}</span>
+                    {active&&<CheckCircle2 className='h-5 w-5 shrink-0 text-brand'/>}
+                </button>;
+            })}
+        </div>
+        {!lists.priorities.length&&<Alert tone='warn'>No priorities configured.</Alert>}
+    </section>;
+}
 
 function EditRequest({ detail, lists, onDone, onCancel }: { detail: Detail; lists: MntLists; onDone: () => void; onCancel: () => void }) {
     const [title, setTitle] = useState(detail.titleAuto ? '' : detail.title);
@@ -1501,7 +1636,7 @@ function EditRequest({ detail, lists, onDone, onCancel }: { detail: Detail; list
     const [sourceCode, setSourceCode] = useState(detail.sourceCode);
     const [impactCodes, setImpactCodes] = useState(detail.impacts.map((i) => i.code));
     const [photos,setPhotos]=useState<WrPhoto[]>(detail.photos);
-    const {uploading,photoError,photoStatus,addPhotos}=useWrPhotoUpload(setPhotos);
+    const {uploading,photoError,photoStatus,addPhotos,pickerHint,armPicker}=useWrPhotoUpload(setPhotos);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const ok = title.trim().length >= 3 && description.trim().length >= 10 && lists.priorities.some(p=>p.code===priorityCode) && !!sourceCode && impactCodes.length > 0 && impactCodes.length <= MAX_IMPACTS && !uploading;
@@ -1548,15 +1683,16 @@ function EditRequest({ detail, lists, onDone, onCancel }: { detail: Detail; list
                         </div>
                     ))}
                     {(
-                        <label className='flex aspect-square cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-500/50 text-xs text-emerald-300'>
+                        <label className='relative flex aspect-square cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-brand/60 text-xs text-brand focus-within:ring-2 focus-within:ring-brand'>
                             <Camera className='h-6 w-6' />
                             Add photo
-                            <input type='file' accept='image/*' capture='environment' disabled={!!uploading} className='sr-only' onChange={addPhotos} />
+                            <input type='file' accept='image/*' capture='environment' disabled={!!uploading} aria-label='Take a photo' className='absolute inset-0 h-full w-full cursor-pointer opacity-0' onClick={()=>armPicker('camera')} onChange={addPhotos} />
                         </label>
                     )}
                 </div>
-                <label className='flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-panel p-3 text-sm font-semibold text-ink'><ImagePlus className='h-5 w-5'/> From gallery<input type='file' accept='image/*' multiple disabled={!!uploading} className='sr-only' onChange={addPhotos}/></label>
+                <label className='relative flex min-h-12 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl border border-line bg-panel p-3 text-sm font-semibold text-ink focus-within:ring-2 focus-within:ring-brand'><ImagePlus className='h-5 w-5'/> From gallery<input type='file' accept='image/*' multiple disabled={!!uploading} aria-label='Choose photos from gallery' className='absolute inset-0 h-full w-full cursor-pointer opacity-0' onClick={()=>armPicker('gallery')} onChange={addPhotos}/></label>
                 <p role='status' aria-live='polite' className='text-sm text-ink'>{photoStatus||'Choose a photo to attach.'}</p>
+                {pickerHint&&<Alert tone='warn'>{pickerHint}</Alert>}
                 {photoError&&<Alert tone='error'>{photoError}</Alert>}
                 {error && <Alert tone='error'>{error}</Alert>}
             </div>

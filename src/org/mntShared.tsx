@@ -427,7 +427,7 @@ export function AssemblyPicker({ selected, onPick, purpose = 'wr', allowEquipmen
                     {at!=='root'&&<button type='button' onClick={()=>moveTo('root')} className='min-h-11 rounded-lg px-2 text-xs font-semibold text-brand'>All sites</button>}
                 </div>
                 {guidedChoices.length>6&&<Field label='Search this level' hideLabel value={q} onChange={e=>setQ(e.target.value)} placeholder={isUnit(here)?'Find an assembly…':'Find a location…'}/>}
-                <div className='flex items-center justify-between gap-2 text-xs text-soft'><span>{visible.length} {isUnit(here)?'assemblies':'choices'}</span><span>{picked?'Selected · swipe left or tap Next':'Tap a card, then swipe left'}</span></div>
+                <div className='flex items-center justify-between gap-2 text-xs text-soft'><span>{visible.length} {isUnit(here)?'assemblies':'choices'}</span><span>{picked?'Selected · tap Next or double-tap':'Tap a card, then Next or double-tap'}</span></div>
             </div>
             <div ref={cardScroll} className='min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2' data-location-card-list>
                 <div className='grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4'>
