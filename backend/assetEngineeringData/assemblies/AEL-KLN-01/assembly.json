@@ -239,8 +239,8 @@
   "activities": 15,
   "tasks": 15,
   "steps": 67,
-  "risks": 27,
-  "mitigations": 97,
+  "risks": 28,
+  "mitigations": 101,
   "measurements": 0,
   "criticalSteps": 9,
   "importedTasks": 0,
@@ -280,8 +280,8 @@
   "intolerableResidual": 0,
   "tasksByClass": {
    "AC01": 9,
-   "AC03": 3,
-   "AC20": 3
+   "AC03": 4,
+   "AC20": 2
   }
  },
  "references": [],

@@ -4,17 +4,30 @@ MEMS Admin → Modules → Asset Management → Metadata → **Asset Engineering
 
 ## What it holds
 
-- **Sectors** (24) and **assets** found in them (77 asset types in this batch), each built from **assemblies**.
-- **Assemblies** (102 listed): 48 are authored (19 cross-sector core from batch 1, 29 grown from the v2 catalogue in batch 2); the rest are listed as `PLANNED` with their function and components so every asset is already traceable to its assemblies.
-- For every authored assembly:
+- **Sectors** (24) and **assets** found in them (82 asset types), each built from **assemblies**.
+- **Assemblies** (102), **all authored**: 19 cross-sector core (batch 1), 29 grown from the v2 catalogue (batch 2) and 54 written in full in batch 3. No assembly is listed-only.
+- For every assembly:
   - function, performance standard, operating context, components, disciplines and hazardous energy sources (SAF `hazardousEnergy` codes);
   - **FMEA**: failure mode, mechanism, causes, local and end effect, detection methods, severity, occurrence and detection ratings, RPN and criticality. Each row is linked to the universal failure mode master;
-  - **activities** in every one of the 19 maintenance subcategories (MT01.01 … MT03.08). Each activity addresses named failure modes, with nature, objective, trigger and reference frequency;
+  - **coverage of all 19 maintenance subcategories** (MT01.01 … MT03.08): each subcategory has activities, or a recorded engineering reason why it does not apply (for example, a structure has no hidden protective function to proof-test). An authored assembly with a subcategory that has neither is rejected on build, upload, Admin save and publication;
+  - **activities** that address named failure modes, with nature, objective, trigger and reference frequency;
   - **tasks** for each activity: machine state, ordered steps with hold points, acceptance criteria, tools, spares, PPE, duration, crew and disciplines. Isolation and reinstatement steps are generated from the energy sources;
   - **SAF decision tree** answers on every task, with the verdict (activity class, reason, exception flag), the question path and the permits required by the class and additional classes;
   - **risk assessment** per hazard on every task: SAF hazard, energy source, exposure, consequence, injuries, impact, initial rating (P × S × E × A), mitigations from the SAF control library in hierarchy order (HC01 elimination … HC05 PPE) with a task-specific instruction, verification and status, the score after each mitigation is closed, and the residual score when all are closed.
 
-Totals after batch 2: 266 failure modes, 1,428 activities, 1,488 tasks (1,019 from the v2 catalogue), 9,409 timed steps, 1,855 measurements, 5,413 hazard risk assessments and 16,492 mitigations. No residual risk is intolerable on the default matrix, and every failure mode has at least one activity.
+Totals after batch 3: 486 failure modes, 2,302 activities, 2,362 tasks (1,019 from the v2 catalogue), 13,685 steps, 1,855 measurements, 6,771 hazard risk assessments and 21,952 mitigations. Coverage is 102 of 102 assemblies complete, with 395 justified not-applicable subcategories. No residual risk is intolerable on the default matrix, every failure mode has at least one activity, and the build reports zero warnings.
+
+## One true reference and 100% coverage
+
+The library is the single reference for the asset catalogue: assemblies, FMEA, activities, tasks and task risk assessment. The retired Universal Maintenance Program draft modules (`maintenanceProgramMaster`, `maintenanceProgramExternal`, `maintenanceProgramV2`, the bundled `maintenanceProgramData` release and its unused Admin browser) were removed; the controlled 19-subcategory classification (`src/shared/maintenanceProgramClassification.ts`) stays.
+
+- `subcategoryExclusions` (schema 1.1): up to 19 entries of `{subcategoryCode, reason}`; the reason is 30–600 characters. A subcategory cannot have activities and an exclusion at the same time, and appears once.
+- `statistics.coverage`: covered, notApplicable, missing and complete (read-only, recomputed).
+- Build gate: `node --import tsx tools/asset-engineering/build.ts` fails when any assembly is planned or has a coverage gap. `AEL_ALLOW_INCOMPLETE=1` is for authoring only. A depth lint rejects objectives and steps under 20 characters.
+- Admin: the assemblies table has a Coverage column; each assembly has a Coverage section (one row per subcategory: covered, not applicable with its reason, or missing). Users with write access declare or edit a not-applicable reason with field verification; removing it is a draft change that goes through the usual submit and approval.
+- Long-interval renewals (10 years and longer, or mileage or hour counts beyond the frequency master) use the condition-based frequency, triggered by the inspection activity.
+
+Next phases (agreed 2026-12-16): bring the V3 asset dictionary (classes, attributes, profiles, categories) into the library and write each V3 assembly type in full; then switch the asset register, structure, PM, work orders and safety equipment to library codes through an audited, previewed super-admin migration that keeps history, and retire the V3 catalogue.
 
 ## Schema 1.1 additions
 

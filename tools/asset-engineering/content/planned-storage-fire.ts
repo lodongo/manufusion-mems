@@ -35,7 +35,7 @@ export const STORAGE_TANK:Asm={code:'AEL-TNK-01',name:'Atmospheric storage tank'
   ['MT02.05','Statutory internal tank inspection','C','Meet tank inspection requirements.',['FM01'],[
    t('Empty, clean, enter and inspect','I',['CONF-ENTRY','CHEM-CORROSIVE','FALL'],2880,['Empty, isolate by blinding, gas free and issue the entry permit.','Inspect the floor by scanning and the shell by thickness gauging.','Repair and return to service.'],['Report issued'],{c:4,hold:[1]})],'cond'],
   ['MT02.06','Planned floor and coating renewal','D','Renew floor plates and internal coating before leakage.',['FM01'],[
-   t('Replace floor plates and recoat','I',['CONF-ENTRY','FIRE-HOTWORK','CHEM-SOLVENT'],4320,['Prepare under the entry and hot work permits.','Replace thin plates and test welds.','Blast and recoat the floor and lower shell.'],['Tested and coated'],{c:4,hold:[1]})],'cond'],
+   t('Replace floor plates and recoat','I',['PRS-OPEN','CONF-ENTRY','FIRE-HOTWORK','CHEM-SOLVENT'],4320,['Prepare under the entry and hot work permits.','Replace thin plates and test welds.','Blast and recoat the floor and lower shell.'],['Tested and coated'],{c:4,hold:[1]})],'cond'],
   ['MT02.07','Proof-test overfill protection','C','Reveal hidden overfill alarm failure.',['FM03'],[
    t('Test the independent high-high level switch','R',['PROC-BYPASS','FALL'],60,['Test the switch by its test device or by raising the level under procedure.','Confirm the alarm and pump trip work.'],['Alarm and trip work'])],'6m'],
   ['MT03.01','Repair a bund crack','D','Restore bund integrity.',['FM04'],[
@@ -51,7 +51,7 @@ export const STORAGE_TANK:Asm={code:'AEL-TNK-01',name:'Atmospheric storage tank'
   ['MT03.06','Correct contaminated stock','CD','Handle stock contaminated by water or ingress.',['FM02','FM01'],[
    t('Drain water and assess the stock','R',['CHEM-CORROSIVE'],120,['Drain water bottoms and sample the stock.',QUAL],['Stock assessed'])]],
   ['MT03.08','Corrective shell repair','D','Repair a damaged or thinned shell.',['FM01'],[
-   t('Repair the shell to code','I',['CONF-ENTRY','FIRE-HOTWORK'],2880,['Empty and gas free the tank.','Repair the shell to the approved procedure and test.'],['Tested'],{c:4,hold:[1]})]],
+   t('Repair the shell to code','I',['PRS-OPEN','CONF-ENTRY','FIRE-HOTWORK'],2880,['Empty and gas free the tank.','Repair the shell to the approved procedure and test.'],['Tested'],{c:4,hold:[1]})]],
  ]};
 
 export const PRESSURE_VESSEL:Asm={code:'AEL-PVS-01',name:'Pressure vessel',short:'pressure vessel',family:'Storage',sectors:['SEC-CHE','SEC-OIL','SEC-PWR','SEC-FNB','SEC-PHA','SEC-MFG'],

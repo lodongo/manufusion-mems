@@ -430,3 +430,10 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - New Standards tab: workflow defaults by subcategory (non-bypassable safety controls shown on every entry) and the technical reference library as a RichTable; saved with “Save library header”.
 - Machine states shown with plain labels from the masters API.
 - Evidence: phone-size walk-through at 360, 390 and 768 px in Daylight and Dark, through the Standards tab and an imported v2 task, with no page errors and no horizontal overflow (fixture-based; live data not opened).
+
+## 34. Asset Engineering Library: one reference, 100% subcategory coverage — 2026-12-16
+
+- All 102 assemblies authored; each of the 19 subcategories has activities or a justified not-applicable reason, enforced by the model on build, upload, Admin save and publication.
+- Admin browser: Coverage column in the assemblies RichTable; Coverage section per assembly (RichTable, one row per subcategory, global search, Excel export) with a verified editor for not-applicable reasons. Existing Badge tones, Sheet editor and mobile record fields reused.
+- Retired Universal Maintenance Program draft modules, bundled release data and the unused external browser removed.
+

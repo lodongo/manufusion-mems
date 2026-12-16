@@ -75,7 +75,7 @@ export const COOLING_TOWER:Asm={code:'AEL-CTW-01',name:'Evaporative cooling towe
   ['MT01.01','Restore a tower with a failed fan drive','CD','Restore cooling after fan drive failure.',['FM03'],[
    t('Diagnose and repair the fan drive','I',['ROT-ISO','FALL','BIO-LEGIONELLA','LIFT'],240,['Lock the fan against wind milling before work.','Inspect gearbox, coupling and blades.','Repair and balance; check vibration switch.'],['Fan running smoothly'],{c:2,hold:[1]})]],
   ['MT01.02','Restore water distribution','CD','Restore uniform water distribution.',['FM02'],[
-   t('Clear blocked nozzles','I',['BIO-LEGIONELLA','FALL'],120,['Isolate the recirculation pump and the fan.','Clear blocked distribution nozzles.'],['Even distribution'],{hold:[1]})]],
+   t('Clear blocked nozzles','I',['ROT-ISO','BIO-LEGIONELLA','FALL'],120,['Isolate the recirculation pump and the fan.','Clear blocked distribution nozzles.'],['Even distribution'],{hold:[1]})]],
   ['MT02.01','Tower clean and disinfection','D','Keep the tower clean under the Legionella scheme.',['FM01','FM02'],[
    t('Clean and disinfect the tower','I',['BIO-LEGIONELLA','CHEM-CORROSIVE','FALL','CONF-ENTRY'],480,['Chlorinate before cleaning as the scheme requires.','Drain, clean basin, fill and eliminators.','Disinfect, refill and record.'],['Clean; records complete'],{c:2,hold:[1]})],'6m'],
   ['MT02.02','Operator water treatment check','C','Confirm dosing and conductivity.',['FM01'],[
@@ -87,11 +87,11 @@ export const COOLING_TOWER:Asm={code:'AEL-CTW-01',name:'Evaporative cooling towe
   ['MT02.05','Statutory Legionella risk review','C','Meet legal Legionella control duties.',['FM01','FM04'],[
    t('Review risk assessment and records','X',[],120,['Review the Legionella risk assessment and the written scheme.','Check records are complete and actions closed.'],['Review complete'])],'1y'],
   ['MT02.06','Planned fill and eliminator renewal','D','Renew before failure.',['FM02','FM04'],[
-   t('Replace fill and eliminators','I',['BIO-LEGIONELLA','FALL','LIFT'],1440,['Disinfect the tower.','Replace fill and eliminators.'],['Renewed'],{c:3,hold:[1]})],'5y'],
+   t('Replace fill and eliminators','I',['ROT-ISO','BIO-LEGIONELLA','FALL','LIFT'],1440,['Disinfect the tower.','Replace fill and eliminators.'],['Renewed'],{c:3,hold:[1]})],'5y'],
   ['MT02.07','Proof-test fan vibration switch','C','Reveal hidden failure.',['FM03'],[
    t('Test the vibration switch','R',['PROC-BYPASS'],30,['Trip the vibration switch with the test button.','Confirm the fan stops.'],['Fan stops'])],'6m'],
   ['MT03.01','Replace damaged drift eliminators','D','Stop excess drift and aerosol release from the cooling tower.',['FM04'],[
-   t('Replace eliminator sections','I',['BIO-LEGIONELLA','FALL'],180,['Disinfect, then replace damaged eliminator sections.','Check no gaps remain.'],['No gaps'],{hold:[1]})]],
+   t('Replace eliminator sections','I',['ROT-ISO','BIO-LEGIONELLA','FALL'],180,['Disinfect, then replace damaged eliminator sections.','Check no gaps remain.'],['No gaps'],{hold:[1]})]],
   ['MT03.03','Root cause of high bacteria counts','C','Remove causes of microbial growth.',['FM01'],[
    t('Analyse treatment and system design','X',[],120,['Review dosing, dead legs and stagnation.',ACT],['Agreed'])]],
   ['MT03.04','Improve treatment control','CD','Automate treatment control.',['FM01'],[
@@ -101,7 +101,7 @@ export const COOLING_TOWER:Asm={code:'AEL-CTW-01',name:'Evaporative cooling towe
   ['MT03.06','Restore cooling water quality','CD','Restore water chemistry.',['FM01'],[
    t('Correct water chemistry','R',['CHEM-CORROSIVE'],60,['Adjust bleed and dosing.',QUAL],['Chemistry restored'])]],
   ['MT03.07','Restore tower capacity','CD','Restore design approach.',['FM02'],[
-   t('Clean fill and nozzles','I',['BIO-LEGIONELLA','FALL'],360,['Clean fill and distribution.'],['Approach restored'],{c:2,hold:[1]})]],
+   t('Clean fill and nozzles','I',['ROT-ISO','BIO-LEGIONELLA','FALL'],360,['Clean fill and distribution.'],['Approach restored'],{c:2,hold:[1]})]],
   ['MT03.08','Corrective tower structure repair','D','Repair the tower structure.',['FM02'],[
-   t('Repair casing and structure','I',['BIO-LEGIONELLA','FALL','FIRE-HOTWORK'],1440,['Disinfect the tower.','Repair casing and structural members.'],['Repaired'],{c:3,hold:[1]})]],
+   t('Repair casing and structure','I',['ROT-ISO','BIO-LEGIONELLA','FALL','FIRE-HOTWORK'],1440,['Disinfect the tower.','Repair casing and structural members.'],['Repaired'],{c:3,hold:[1]})]],
  ]};

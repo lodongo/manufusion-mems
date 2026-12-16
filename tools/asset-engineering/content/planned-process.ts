@@ -145,7 +145,7 @@ export const ROTARY_KILN:Asm={code:'AEL-KLN-01',name:'Rotary kiln',short:'kiln',
   ['MT03.07','Restore kiln throughput','CD','Restore kiln output lost through seal leakage, rings or restrictions.',['FM04','FM01'],[
    t('Correct restrictions and seal leakage','R',['HOT-RUNNING'],180,['Identify throughput limits.','Repair seals and clear rings.'],['Output restored'])]],
   ['MT03.08','Shell section replacement','D','Restore a deformed shell.',['FM01'],[
-   t('Replace a deformed shell section','I',['LIFT-CRIT','FIRE-HOTWORK','CONF-ENTRY'],10080,['Cut out and replace the section with the shell contractor.','Weld and inspect to the approved procedure.','Reline the replaced section and dry out to the refractory curve.'],['Section replaced'],{c:12,hold:[1]})]],
+   t('Replace a deformed shell section','I',['ROT-ISO','LIFT-CRIT','FIRE-HOTWORK','CONF-ENTRY'],10080,['Cut out and replace the section with the shell contractor.','Weld and inspect to the approved procedure.','Reline the replaced section and dry out to the refractory curve.'],['Section replaced'],{c:12,hold:[1]})]],
  ]};
 
 export const AGITATOR:Asm={code:'AEL-AGT-01',name:'Agitator and mixer drive',short:'agitator',family:'Process machinery',sectors:['SEC-CHE','SEC-FNB','SEC-PHA','SEC-WTR','SEC-MIN','SEC-PPR','SEC-OIL'],
@@ -189,7 +189,7 @@ export const AGITATOR:Asm={code:'AEL-AGT-01',name:'Agitator and mixer drive',sho
   ['MT03.06','Restore batch uniformity','CD','Restore product uniformity.',['FM04'],[
    t('Verify mixing speed and impeller','R',['ROT-GUARDED'],60,['Check speed and power.','Inform quality of findings.'],['Uniformity restored'])]],
   ['MT03.07','Restore agitator power draw','CD','Restore mixing performance.',['FM04'],[
-   t('Correct impeller wear','I',['CONF-ENTRY'],240,['Inspect and replace worn impeller blades.'],['Power draw normal'],{c:3,hold:[1]})]],
+   t('Correct impeller wear','I',['ROT-ISO','CONF-ENTRY'],240,['Inspect and replace worn impeller blades.'],['Power draw normal'],{c:3,hold:[1]})]],
   ['MT03.08','Corrective rebuild of the agitator drive','D','Rebuild after damage.',['FM02','FM03'],[
    t('Rebuild shaft and gearbox','W',['LIFT','ERG-HEAVY'],600,['Straighten or replace the shaft.','Rebuild the gearbox.'],['Run-out within limits'],{c:2})]],
  ]};
@@ -223,7 +223,7 @@ export const CENTRIFUGE:Asm={code:'AEL-CFG-01',name:'Industrial centrifuge or se
   ['MT02.04','Forecast scroll overhaul from wear','C','Plan scroll hard-facing.',['FM02'],[
    t('Trend scroll wear and forecast','X',[],30,['Plot wear against operating hours.','Plan the scroll overhaul.'],['Planned'])],'6m'],
   ['MT02.06','Planned rotating assembly overhaul','D','Overhaul before failure.',['FM01','FM02','FM03'],[
-   t('Send the rotating assembly for overhaul','I',['LIFT','ERG-HEAVY'],960,['Remove the rotating assembly with rated lifting gear.','Send to the maker for overhaul and balancing.','Refit the rotating assembly and run up with vibration monitored.'],['Vibration acceptance met'],{c:3,hold:[1]})],'3y'],
+   t('Send the rotating assembly for overhaul','I',['ROT-ISO','LIFT','ERG-HEAVY'],960,['Remove the rotating assembly with rated lifting gear.','Send to the maker for overhaul and balancing.','Refit the rotating assembly and run up with vibration monitored.'],['Vibration acceptance met'],{c:3,hold:[1]})],'3y'],
   ['MT02.07','Proof-test vibration trip and lid interlock','C','Reveal hidden failure of protection.',['FM01'],[
    t('Test vibration trip and interlock','R',['PROC-BYPASS'],45,['Simulate high vibration and confirm the trip.','Confirm the lid cannot be opened before zero speed.'],['Trip and interlock act'])],'6m'],
   ['MT03.01','Rebalance after cleaning','D','Correct bowl imbalance found after cleaning or wear.',['FM01'],[

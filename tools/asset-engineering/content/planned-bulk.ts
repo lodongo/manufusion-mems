@@ -88,11 +88,11 @@ export const BUCKET_ELEVATOR:Asm={code:'AEL-BUE-01',name:'Bucket elevator',short
   ['MT03.04','Upgrade hazard monitoring for combustible dust','CD','Bring hazard monitoring up to the dust explosion standard.',['FM01','FM04'],[
    t('Assess hazard monitoring against ATEX/NFPA 61','X',[],180,['Compare installed sensors with the dust hazard assessment.','Specify bearing temperature, alignment and speed sensors and interlocks.',MOC],['Approved'])]],
   ['MT03.05','Rectify explosion venting and access','D','Restore explosion relief and safe access.',['FM01'],[
-   t('Repair vents, platforms and doors','I',['FALL','DUST-FILTER'],240,['Inspect explosion vent panels and ducting.','Repair access platforms and door seals.'],['Vents and access sound'],{c:2,hold:[1]})]],
+   t('Repair vents, platforms and doors','I',['ROT-ISO','FALL','DUST-FILTER'],240,['Inspect explosion vent panels and ducting.','Repair access platforms and door seals.'],['Vents and access sound'],{c:2,hold:[1]})]],
   ['MT03.07','Restore elevator throughput','CD','Restore design capacity.',['FM02','FM01'],[
    t('Restore bucket fill and speed','R',['ROT-GUARDED'],90,['Check bucket condition and missing buckets.','Check speed and feed distribution at the boot.'],['Design throughput'])]],
   ['MT03.08','Corrective rebuild of head or boot section','D','Rebuild after pulley or shaft failure.',['FM04'],[
-   t('Replace pulley, shaft and bearings','I',['LIFT','FALL','ERG-HEAVY'],960,['Secure the belt and remove the pulley with lifting gear.','Fit the new assembly and align.','Re-tension and test.'],['Running aligned'],{c:4,hold:[1]})]],
+   t('Replace pulley, shaft and bearings','I',['ROT-ISO','LIFT','FALL','ERG-HEAVY'],960,['Secure the belt and remove the pulley with lifting gear.','Fit the new assembly and align.','Re-tension and test.'],['Running aligned'],{c:4,hold:[1]})]],
  ]};
 
 export const SLAT_CONVEYOR:Asm={code:'AEL-CHC-01',name:'Chain and slat conveyor',short:'slat conveyor',family:'Conveyors',sectors:['SEC-FNB','SEC-PHA','SEC-PLS','SEC-LOG','SEC-MFG','SEC-CHE'],

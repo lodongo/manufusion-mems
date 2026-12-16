@@ -402,7 +402,7 @@ export function normalizeAssembly(m:Masters,raw:Obj){
  if(new Set(exclusions.map((x:Obj)=>x.subcategoryCode)).size!==exclusions.length)is.err(p+'.subcategoryExclusions','each subcategory once');
  const excluded=new Set(exclusions.map((x:Obj)=>x.subcategoryCode));
  const missing=Object.entries(bySub).filter(([k,n])=>!n&&!excluded.has(k)).map(([k])=>k);
- if(status==='AUTHORED'&&missing.length)is.warn(p,'subcategories with neither an activity nor a justified not-applicable reason: '+missing.join(', '));
+ if(status==='AUTHORED'&&missing.length)is.err(p+'.subcategoryExclusions','an authored assembly must cover all 19 subcategories; subcategories with neither an activity nor a justified not-applicable reason: '+missing.join(', '));
  const coverage={covered:Object.values(bySub).filter(n=>n>0).length,notApplicable:exclusions.length,missing,complete:status==='AUTHORED'&&!missing.length};
  const tasks=activities.flatMap((a:Obj)=>a.tasks);
  const assembly={

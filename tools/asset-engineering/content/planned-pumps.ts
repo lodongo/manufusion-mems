@@ -154,9 +154,9 @@ export const SUBMERSIBLE:Asm={code:'AEL-PMP-05',name:'Submersible pump',short:'s
   ['MT01.01','Restore a failed submersible pump','CD','Restore pumping after trip or failure.',['FM01','FM02','FM03'],[
    t('Lift, diagnose and replace the pump','I',['LIFT','ELE-ISO','BIO-LEGIONELLA','FALL'],240,['Lift the pump on its chain with the lifting equipment; nobody over the open well.','Check insulation, the impeller and the oil chamber.','Fit the standby pump or repair; lower onto the coupling.','Test start and level control.'],['Pump running','Level controlled'],{c:2,t:['Lifting davit','Insulation tester'],hold:[1]})]],
   ['MT01.02','Clear a blocked impeller','D','Restore flow after rag blockage.',['FM02'],[
-   t('Lift and clear the impeller','I',['LIFT','BIO-LEGIONELLA','CUT-EDGES','FALL'],120,['Lift the pump from the well with the davit.','Clear rags from the impeller and volute with cut-resistant gloves and tools.','Lower onto the coupling and check current and flow.'],['Current normal'],{c:2,hold:[1]})]],
+   t('Lift and clear the impeller','I',['ELE-ISO','LIFT','BIO-LEGIONELLA','CUT-EDGES','FALL'],120,['Lift the pump from the well with the davit.','Clear rags from the impeller and volute with cut-resistant gloves and tools.','Lower onto the coupling and check current and flow.'],['Current normal'],{c:2,hold:[1]})]],
   ['MT02.01','Pump inspection and oil chamber check','C','Check seals and impeller before failure.',['FM01','FM02'],[
-   t('Lift, inspect and check the oil','I',['LIFT','BIO-LEGIONELLA','FALL'],120,['Lift the pump from the well with the davit; nobody over the open well.','Check oil chamber for water; replace oil.','Check impeller clearance and cable.'],['Oil clean','Clearance in limit'],{c:2,sp:['Seal oil'],hold:[1]})],'1y'],
+   t('Lift, inspect and check the oil','I',['ELE-ISO','LIFT','BIO-LEGIONELLA','FALL'],120,['Lift the pump from the well with the davit; nobody over the open well.','Check oil chamber for water; replace oil.','Check impeller clearance and cable.'],['Oil clean','Clearance in limit'],{c:2,sp:['Seal oil'],hold:[1]})],'1y'],
   ['MT02.03','Insulation and current trending','C','Detect moisture and blockage.',['FM01','FM02'],[
    t('Measure insulation and record current','I',['ELE-ISO'],30,['Measure insulation at the panel.','Record running current and hours.'],['Trend recorded'],{hold:[1]})],'3m'],
   ['MT02.06','Planned seal and bearing renewal','D','Renew seals and bearings before failure.',['FM01'],[
@@ -216,7 +216,7 @@ export const DOSING_PUMP:Asm={code:'AEL-PMP-06',name:'Metering and dosing pump',
   ['MT03.06','Correct a product quality deviation from dosing','CD','Restore product or water quality after a deviation caused by wrong dosing.',['FM04'],[
    t('Verify and correct dosing after a deviation','R',['CHEM-CORROSIVE'],60,['Check dosing at deviation time.','Correct and inform quality.'],['Quality informed'])]],
   ['MT03.07','Restore rated dosing capacity','CD','Restore maximum rate.',['FM04'],[
-   t('Restore stroke mechanism','I',['CHEM-OIL'],120,['Inspect the stroke mechanism and drive for wear and play.','Replace worn stroke mechanism parts from the maker’s kit.'],['Maximum rate restored'],{hold:[1]})]],
+   t('Restore stroke mechanism','I',['ROT-ISO','CHEM-OIL'],120,['Inspect the stroke mechanism and drive for wear and play.','Replace worn stroke mechanism parts from the maker’s kit.'],['Maximum rate restored'],{hold:[1]})]],
  ]};
 
 export const PLUNGER_PUMP:Asm={code:'AEL-PMP-07',name:'High-pressure plunger pump',short:'plunger pump',family:'Pumps',sectors:['SEC-OIL','SEC-CHE','SEC-FNB','SEC-MIN','SEC-WTR','SEC-MFG'],

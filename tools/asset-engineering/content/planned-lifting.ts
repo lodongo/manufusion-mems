@@ -30,21 +30,21 @@ export const CHAIN_HOIST:Asm={code:'AEL-HST-01',name:'Electric chain hoist',shor
   ['MT02.02','Pre-use operator check','C','Confirm the hoist is safe before use.',['FM03','FM04'],[
    t('Check hook, chain, pendant and limits','N',[],5,['Look at the hook latch and chain for damage.','Test up and down limits and the emergency stop.'],['Safe to use'])],'shift'],
   ['MT02.03','Chain and hook gauging','C','Measure chain and hook wear.',['FM02','FM04'],[
-   t('Gauge chain pitch and hook throat','I',['LIFT','FALL'],45,['Gauge chain elongation over the specified pitches.','Measure hook throat opening.'],['Within limits'],{hold:[1]})],'3m'],
+   t('Gauge chain pitch and hook throat','I',['ELE-ISO','LIFT','FALL'],45,['Gauge chain elongation over the specified pitches.','Measure hook throat opening.'],['Within limits'],{hold:[1]})],'3m'],
   ['MT02.05','Thorough examination of the hoist','C','Meet lifting equipment regulations.',['FM01','FM02','FM03','FM04'],[
-   t('Present for thorough examination','I',['LIFT','FALL'],120,['Present the hoist to the competent person.','Correct defects and file the report.'],['Report issued'],{hold:[1]})],'6m'],
+   t('Present for thorough examination','I',['ELE-ISO','LIFT','FALL'],120,['Present the hoist to the competent person.','Correct defects and file the report.'],['Report issued'],{hold:[1]})],'6m'],
   ['MT02.06','Planned chain and brake renewal','D','Replace chain and brake parts before limits.',['FM01','FM02'],[
    t('Replace chain and brake disc','I',['LIFT','ELE-ISO','FALL'],180,['Land any load, isolate and tag the hoist.','Replace the load chain and brake disc.','Load test with the rated test weight.'],['Load test passed'],{c:2,hold:[1]})],'5y'],
   ['MT02.07','Proof-test limits and overload device','C','Reveal hidden failures of limits and overload protection.',['FM03'],[
-   t('Test limits and overload with a test weight','I',['LIFT'],60,['Test upper and lower limits.','Lift a test weight above the rating and confirm the overload device stops lifting.'],['All work'],{c:2,hold:[1]})],'1y'],
+   t('Test limits and overload with a test weight','I',['ELE-ISO','LIFT'],60,['Test upper and lower limits.','Lift a test weight above the rating and confirm the overload device stops lifting.'],['All work'],{c:2,hold:[1]})],'1y'],
   ['MT03.01','Replace a hook latch','D','Restore hook security.',['FM04'],[
-   t('Fit a new latch','I',['LIFT'],20,['Take the hoist out of service.','Fit a new hook latch.'],['Latch closes'],{hold:[1]})]],
+   t('Fit a new latch','I',['ELE-ISO','LIFT'],20,['Take the hoist out of service.','Fit a new hook latch.'],['Latch closes'],{hold:[1]})]],
   ['MT03.03','Root cause of hoist defects','C','Remove causes of hoist defects.',['FM02','FM04'],[
    t('Analyse defects and misuse','X',[],90,['Review examination reports and defect history.',ACT],['Agreed'])]],
   ['MT03.04','Upgrade hoist safety','CD','Reduce lifting risk.',['FM03','FM01'],[
    t('Assess radio control, soft start and load monitoring','X',[],90,['Assess radio control, soft start and load monitoring.',MOC],['Approved'])]],
   ['MT03.05','Rectify lifting safety defects','D','Close lifting safety defects.',['FM04'],[
-   t('Mark capacity and fix end stops','I',['LIFT','FALL'],90,['Mark the capacity on the hoist and the beam.','Repair trolley end stops.'],['Complete'],{hold:[1]})]],
+   t('Mark capacity and fix end stops','I',['ELE-ISO','LIFT','FALL'],90,['Mark the capacity on the hoist and the beam.','Repair trolley end stops.'],['Complete'],{hold:[1]})]],
   ['MT03.07','Restore lifting speed','CD','Return lifting speed to rating.',['FM01'],[
    t('Correct motor and brake drag','I',['ELE-ISO','LIFT'],90,['Check motor current and brake release.','Correct brake drag or contactor faults.'],['Speed normal'],{hold:[1]})]],
   ['MT03.08','Corrective gearbox repair','D','Repair a failed hoist gearbox.',['FM01'],[
