@@ -2,11 +2,11 @@
  "code": "AEL-ANL-01",
  "name": "Process analyser",
  "family": "Instrumentation",
- "status": "PLANNED",
- "description": "pH, conductivity, dissolved oxygen, turbidity or gas analyser with sample system.",
+ "status": "AUTHORED",
+ "description": "Sensor and transmitter with sample conditioning, calibration fluids and an automatic cleaning system.",
  "function": "Measure process quality accurately and continuously.",
- "performanceStandard": "",
- "operatingContext": "",
+ "performanceStandard": "Reading within tolerance of the reference; sample flow normal; calibration in date.",
+ "operatingContext": "Analysers drift and foul; wrong readings lead to off-spec product, discharge breaches or chemical overdosing.",
  "sectors": [
   "SEC-WTR",
   "SEC-CHE",
@@ -15,103 +15,260 @@
   "SEC-PHA",
   "SEC-FNB"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "pH and conductivity analysers",
+  "Dissolved oxygen analysers",
+  "Turbidity and chlorine analysers",
+  "Gas analysers"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-005"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_06_101"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Pressurized process liquid"
+ ],
  "components": [
   {
    "code": "AEL-ANL-01-C01",
    "name": "Sensor",
-   "function": ""
+   "function": "Senses the property"
   },
   {
    "code": "AEL-ANL-01-C02",
    "name": "Transmitter",
-   "function": ""
+   "function": "Converts and outputs"
   },
   {
    "code": "AEL-ANL-01-C03",
    "name": "Sample conditioning",
-   "function": ""
+   "function": "Delivers a representative sample"
   },
   {
    "code": "AEL-ANL-01-C04",
    "name": "Calibration fluids",
-   "function": ""
+   "function": "Provide references"
   },
   {
    "code": "AEL-ANL-01-C05",
    "name": "Cleaning system",
-   "function": ""
+   "function": "Keeps the sensor clean"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-ANL-01-FM01",
+   "component": "Sensor",
+   "function": "",
+   "failureMode": "Sensor drift",
+   "failureMasterCode": "FM-I-268D756991B5",
+   "failureMasterLabel": "Analyzer fails to maintain measurement accuracy",
+   "mechanism": "Electrode ageing and poisoning",
+   "causes": [
+    "Ageing",
+    "Process contamination"
+   ],
+   "localEffect": "Reading differs from reference",
+   "endEffect": "Off-spec product or overdosing",
+   "detectionMethods": [
+    "Calibration check"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-ANL-01-A003",
+    "AEL-ANL-01-A005",
+    "AEL-ANL-01-A007",
+    "AEL-ANL-01-A008",
+    "AEL-ANL-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-ANL-01-FM02",
+   "component": "Sensor",
+   "function": "",
+   "failureMode": "Sensor fouling",
+   "failureMasterCode": "FM-I-86B136E02B4D",
+   "failureMasterLabel": "Sensor fails to produce stable signal",
+   "mechanism": "Deposits on the sensor",
+   "causes": [
+    "Cleaning failure"
+   ],
+   "localEffect": "Sluggish or flat reading",
+   "endEffect": "Wrong control action",
+   "detectionMethods": [
+    "Response check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-ANL-01-A003",
+    "AEL-ANL-01-A004",
+    "AEL-ANL-01-A008",
+    "AEL-ANL-01-A009",
+    "AEL-ANL-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-ANL-01-FM03",
+   "component": "Sample conditioning",
+   "function": "",
+   "failureMode": "Sample flow lost",
+   "failureMasterCode": "FM-I-5A7EF099B9C0",
+   "failureMasterLabel": "Sample handling fails to deliver representative sample",
+   "mechanism": "Blocked filter or line",
+   "causes": [
+    "Solids",
+    "No flushing"
+   ],
+   "localEffect": "Low flow alarm",
+   "endEffect": "Reading not representative",
+   "detectionMethods": [
+    "Flow indicator"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-ANL-01-A001",
+    "AEL-ANL-01-A002",
+    "AEL-ANL-01-A004",
+    "AEL-ANL-01-A009",
+    "AEL-ANL-01-A010",
+    "AEL-ANL-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-ANL-01-FM04",
+   "component": "Transmitter",
+   "function": "",
+   "failureMode": "Transmitter failure",
+   "failureMasterCode": "FM-I-782B3EEDC46F",
+   "failureMasterLabel": "Signal path fails to transmit measurement",
+   "mechanism": "Electronics fault",
+   "causes": [
+    "Moisture",
+    "Ageing"
+   ],
+   "localEffect": "Signal fault",
+   "endEffect": "Loss of measurement",
+   "detectionMethods": [
+    "Diagnostics"
+   ],
+   "severity": 5,
+   "occurrence": 2,
+   "detection": 2,
+   "rpn": 20,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-ANL-01-A001",
+    "AEL-ANL-01-A006"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The analyser does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the analyser beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the analyser itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "subcategoryName": "Preventive Overhaul",
+   "reason": "The analyser is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The analyser is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the analyser because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The analyser is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 12,
+   "notApplicable": 7,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 12,
+  "tasks": 12,
+  "steps": 55,
+  "risks": 10,
+  "mitigations": 49,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 12,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
    "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
    "MT03.08": 0
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT04": 6,
+   "AT11": 2,
+   "AT07": 1,
+   "AT06": 1,
+   "AT13": 1,
+   "AT15": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 7,
+   "AC01": 5
+  }
  },
  "references": [],
  "executionAuthorized": false,

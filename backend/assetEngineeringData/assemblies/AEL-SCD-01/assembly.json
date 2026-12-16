@@ -2,11 +2,11 @@
  "code": "AEL-SCD-01",
  "name": "SCADA, HMI and historian servers",
  "family": "Automation",
- "status": "PLANNED",
- "description": "Servers, operator stations, software and network for supervisory control.",
+ "status": "AUTHORED",
+ "description": "Redundant servers, operator stations, SCADA software and licences, backups and the control network switches.",
  "function": "Present process information and accept operator commands reliably and securely.",
- "performanceStandard": "",
- "operatingContext": "",
+ "performanceStandard": "Availability at target; backups complete and restorable; patches and antivirus current; no unauthorized accounts.",
+ "operatingContext": "Cyber attacks and failed updates can stop the plant; changes are made under management of change in a test environment first.",
  "sectors": [
   "SEC-MFG",
   "SEC-FNB",
@@ -29,103 +29,261 @@
   "SEC-TEL",
   "SEC-WST"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "Plant SCADA",
+  "Operator HMI stations",
+  "Process historians"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-004",
+  "DIS-034",
+  "DIS-035"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre"
+ ],
  "components": [
   {
    "code": "AEL-SCD-01-C01",
    "name": "Servers",
-   "function": ""
+   "function": "Run SCADA and historian"
   },
   {
    "code": "AEL-SCD-01-C02",
    "name": "Operator stations",
-   "function": ""
+   "function": "Display and control"
   },
   {
    "code": "AEL-SCD-01-C03",
    "name": "Software and licences",
-   "function": ""
+   "function": "Provide functions"
   },
   {
    "code": "AEL-SCD-01-C04",
    "name": "Backups",
-   "function": ""
+   "function": "Allow recovery"
   },
   {
    "code": "AEL-SCD-01-C05",
    "name": "Network switches",
-   "function": ""
+   "function": "Connect devices"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-SCD-01-FM01",
+   "component": "Servers",
+   "function": "",
+   "failureMode": "Server hardware failure",
+   "failureMasterCode": "FM-I-4A836E523027",
+   "failureMasterLabel": "Application fails to provide required service",
+   "mechanism": "Disk, power supply or fan failure",
+   "causes": [
+    "Ageing",
+    "Heat"
+   ],
+   "localEffect": "Server alarm, failover",
+   "endEffect": "Loss of supervision if no redundancy",
+   "detectionMethods": [
+    "Hardware health monitoring"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 2,
+   "rpn": 48,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SCD-01-A001",
+    "AEL-SCD-01-A004",
+    "AEL-SCD-01-A005",
+    "AEL-SCD-01-A006",
+    "AEL-SCD-01-A007",
+    "AEL-SCD-01-A009",
+    "AEL-SCD-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-SCD-01-FM02",
+   "component": "Software and licences",
+   "function": "",
+   "failureMode": "Software or cyber compromise",
+   "failureMasterCode": "FM-I-BF1D162A9279",
+   "failureMasterLabel": "Access control fails to protect configuration",
+   "mechanism": "Malware or unpatched vulnerability",
+   "causes": [
+    "Unpatched",
+    "USB use",
+    "Weak passwords"
+   ],
+   "localEffect": "Unexpected behaviour, alerts",
+   "endEffect": "Plant stop and unsafe operation",
+   "detectionMethods": [
+    "Antivirus",
+    "Network monitoring"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 150,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SCD-01-A002",
+    "AEL-SCD-01-A003",
+    "AEL-SCD-01-A004",
+    "AEL-SCD-01-A005",
+    "AEL-SCD-01-A010",
+    "AEL-SCD-01-A011",
+    "AEL-SCD-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-SCD-01-FM03",
+   "component": "Backups",
+   "function": "",
+   "failureMode": "Backup not restorable",
+   "failureMasterCode": "FM-I-D98DDD12B696",
+   "failureMasterLabel": "Backup system fails to restore required data",
+   "mechanism": "Backup job failed or media corrupt",
+   "causes": [
+    "Not tested"
+   ],
+   "localEffect": "Restore test fails",
+   "endEffect": "Long outage after failure",
+   "detectionMethods": [
+    "Restore test"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 160,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SCD-01-A007"
+   ]
+  },
+  {
+   "code": "AEL-SCD-01-FM04",
+   "component": "Network switches",
+   "function": "",
+   "failureMode": "Network failure",
+   "failureMasterCode": "FM-I-8B131D595593",
+   "failureMasterLabel": "Network path fails to carry messages",
+   "mechanism": "Switch failure or loop",
+   "causes": [
+    "Ageing",
+    "Unmanaged changes"
+   ],
+   "localEffect": "Communication alarms",
+   "endEffect": "Loss of view",
+   "detectionMethods": [
+    "Network monitoring"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 63,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SCD-01-A004",
+    "AEL-SCD-01-A008",
+    "AEL-SCD-01-A009"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The SCADA system does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The SCADA system has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the SCADA system itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The SCADA system is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the SCADA system because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The SCADA system has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT03.07",
+   "subcategoryName": "Performance Restoration",
+   "reason": "The SCADA system has a single function with no independent subsystems: loss of function is total, so partial breakdown restoration does not apply."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 12,
+   "notApplicable": 7,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 12,
+  "tasks": 12,
+  "steps": 53,
+  "risks": 13,
+  "mitigations": 48,
   "measurements": 0,
   "criticalSteps": 0,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
+   "MT02.01": 1,
    "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
    "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 2,
+   "AT02": 5,
+   "AT03": 1,
+   "AT05": 2,
+   "AT04": 1,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 2,
+   "AC01": 10
+  }
  },
  "references": [],
  "executionAuthorized": false,
