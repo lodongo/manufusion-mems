@@ -93,7 +93,7 @@ const requireSuper=(ctx:OrgContext)=>{if(ctx.role!=='org_super_admin')throw new 
 
 export const structureLibraryRoutes={
  // Library assets and assemblies with suggestions for the selected equipment or assembly.
- 'POST /api/org/structure/library/catalogue':[orgRoute('org.structure.library.catalogue',null,async ctx=>{
+ 'POST /api/org/structure/library/catalogue':[orgRoute('org.structure.library.catalogue','ADM.structure',async ctx=>{
   if(!canRead(ctx))throw new HttpError(403,'Organization design, asset, maintenance or safety view rights are required.');
   const lib=await libraryAssets(),id=str(ctx.body.nodeId);
   let suggestedAssets:Obj[]=[],suggestedAssemblies:Obj[]=[],current:Obj|null=null,parentAsset='';
@@ -152,7 +152,7 @@ export const structureLibraryRoutes={
   return {ok:true,...r};
  })],
  // Preview of the migration from earlier inherited links to the library (organization super administrator).
- 'POST /api/org/structure/library/migration/preview':[orgRoute('org.structure.library.migration_preview',null,async ctx=>{
+ 'POST /api/org/structure/library/migration/preview':[orgRoute('org.structure.library.migration_preview','ADM.structure',async ctx=>{
   requireSuper(ctx);
   const [docs,lib,site,prefs]=await Promise.all([listDocs(col(ctx.orgId)),libraryAssets(),listDocs('organizations/'+ctx.orgId+'/site_catalogue_activities'),listDocs('organizations/'+ctx.orgId+'/maintenance_pm_asset_preferences')]);
   const count=(rows:Doc[])=>{const m=new Map<string,number>();for(const r of rows)if(!r.data.catalogueSuperseded){const k=str(r.data.assemblyId);m.set(k,(m.get(k)||0)+1);}return m;};
@@ -173,7 +173,7 @@ export const structureLibraryRoutes={
   return {releaseId:lib.releaseId,libraryVersion:lib.libraryVersion,assets:lib.assets.map(a=>({code:a.code,name:a.name,assetGroup:a.assetGroup})),libraryAssemblies:lib.assemblies.map(a=>({code:a.code,name:a.name,family:a.family})),equipment,assemblies,
    totals:{equipment:equipment.length,equipmentToLink:equipment.filter(e=>!e.assetCode).length,assemblies:assemblies.length,assembliesToLink:assemblies.filter(a=>a.state!=='linked').length,v3:assemblies.filter(a=>a.source==='v3').length}};
  })],
- 'POST /api/org/structure/library/migration/apply':[orgRoute('org.structure.library.migration_apply',null,async ctx=>{
+ 'POST /api/org/structure/library/migration/apply':[orgRoute('org.structure.library.migration_apply','ADM.structure',async ctx=>{
   requireSuper(ctx);
   const reason=reasonOf(ctx.body.reason,15);
   const eq=Array.isArray(ctx.body.equipment)?ctx.body.equipment.filter(isObj):[],as=Array.isArray(ctx.body.assemblies)?ctx.body.assemblies.filter(isObj):[];
