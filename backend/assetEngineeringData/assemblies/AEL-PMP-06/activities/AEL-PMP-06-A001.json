@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK_AND_DO",
- "objective": "Restore dosing.",
+ "objective": "Restore chemical dosing after the pump loses prime, gas-locks or the quill blocks.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

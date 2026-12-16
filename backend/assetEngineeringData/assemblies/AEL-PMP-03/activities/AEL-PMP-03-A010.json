@@ -8,7 +8,7 @@
  "activityTypeCode": "AT05",
  "activityTypeName": "Engineering Improvement",
  "nature": "CHECK_AND_DO",
- "objective": "Extend stator life.",
+ "objective": "Extend stator life with better dry-run protection and an elastomer suited to the product.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

@@ -111,7 +111,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Replace the cell.",
+     "instruction": "Replace the failed load cell with one of the same capacity and type.",
      "phase": "EXECUTE",
      "minutes": 40,
      "crew": 1,

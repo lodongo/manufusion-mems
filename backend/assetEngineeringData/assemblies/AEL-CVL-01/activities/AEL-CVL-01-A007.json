@@ -8,7 +8,7 @@
  "activityTypeCode": "AT03",
  "activityTypeName": "Condition Monitoring and Prognostics",
  "nature": "CHECK",
- "objective": "Plan overhaul.",
+ "objective": "Plan the control valve trim overhaul from travel, friction and seat leakage trends.",
  "trigger": "",
  "frequencyCode": "FRQ-008",
  "frequencyLabel": "Annual",

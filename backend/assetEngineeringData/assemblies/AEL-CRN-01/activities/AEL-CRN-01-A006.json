@@ -8,7 +8,7 @@
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Find deterioration.",
+ "objective": "Find rope, hook and sheave deterioration before it reaches the discard criteria.",
  "trigger": "",
  "frequencyCode": "FRQ-005",
  "frequencyLabel": "Monthly",

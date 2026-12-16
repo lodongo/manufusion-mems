@@ -38,11 +38,11 @@ export const LOBE_PUMP:Asm={code:'AEL-PMP-02',name:'Rotary lobe pump',short:'lob
   ['MT02.06','Planned pump head overhaul','D','Renew wear parts before expected failure.',['FM01','FM02','FM03','FM04'],[
    t('Overhaul pump head and gearbox','W',['LIFT','ERG-HEAVY','CHEM-OIL','CUT-EDGES'],480,['Strip the pump, clean and measure all parts.','Replace bearings, seals, lobes and timing gears as required.','Rebuild, time the lobes and test on the bench.'],['Rebuilt to maker’s clearances'],{c:2,t:['Bearing heater','Press'],sp:['Overhaul kit']})],'3y'],
   ['MT02.07','Proof-test the lobe pump relief valve','C','Reveal hidden failure of the relief valve.',['FM05'],[
-   t('Test relief valve opening','R',['PRS-TEST','FOOD-CONTACT'],45,['Close the discharge slowly with water in the circuit while watching the pressure gauge.','Confirm the relief opens at the set pressure and the pump does not overpressure.','Reopen and record.'],['Opens within ±5 % of set pressure'],{t:['Calibrated gauge']})],'1y'],
+   t('Test relief valve opening','R',['PRS-TEST','FOOD-CONTACT'],45,['Close the discharge slowly with water in the circuit while watching the pressure gauge.','Confirm the relief opens at the set pressure and the pump does not overpressure.','Reopen the discharge valve slowly and record the opening pressure.'],['Opens within ±5 % of set pressure'],{t:['Calibrated gauge']})],'1y'],
   ['MT03.01','Eliminate seal leakage','D','Stop a leaking seal.',['FM03'],[
    t('Replace the leaking mechanical seal','I',['ROT-ISO','PRS-OPEN','FOOD-CONTACT'],120,['Remove the front cover and rotor.','Replace the seal with the approved elastomer for the CIP chemistry.','Reassemble and leak test.'],['No leakage'],{sp:['Seal kit'],hold:[1]})]],
   ['MT03.03','Root cause of repeat lobe pump seal or lobe failures','C','Remove the cause of repeat failures.',['FM03','FM01'],[
-   t('Analyse failed seals and lobes','W',['CUT-EDGES'],180,['Examine seal faces and lobes.','Check dry-running events, pressure and CIP records.','Agree fixes.'],['Cause agreed'])]],
+   t('Analyse failed seals and lobes','W',['CUT-EDGES'],180,['Examine seal faces and lobes.','Check dry-running events, pressure and CIP records.','Agree corrective actions with owners and dates and the check that will prove they worked.'],['Cause agreed'])]],
   ['MT03.04','Add dry-run and overpressure protection','CD','Prevent dry running and closed-discharge overpressure.',['FM03','FM05'],[
    t('Specify dry-run and pressure protection','X',[],120,['Assess flow switch or power monitor for dry running.','Specify discharge pressure trip.','Raise the change through management of change with the expected benefit and get engineering approval.'],['Approved design'])]],
   ['MT03.05','Rectify front cover interlock and guards','D','Prevent opening the pump chamber while it can turn.',['FM01'],[
@@ -50,9 +50,9 @@ export const LOBE_PUMP:Asm={code:'AEL-PMP-02',name:'Rotary lobe pump',short:'lob
   ['MT03.06','Restore hygienic condition after a contamination finding','CD','Restore product safety after metal or residue is found.',['FM01','FM03'],[
    t('Strip, inspect and clean product-contact parts','I',['ROT-ISO','FOOD-CONTACT','CHEM-CORROSIVE'],180,['Hold product since the last good check.','Strip the head and find the source of particles or residue.','Repair, clean, swab and release with quality.'],['Swab results pass'],{hold:[1]})]],
   ['MT03.07','Restore pump speed and flow setting','CD','Restore duty flow after process changes.',['FM04'],[
-   t('Re-establish duty point','R',['ROT-GUARDED'],60,['Measure flow at set speed.','Adjust drive speed for the duty.','Record.'],['Flow at duty'])]],
+   t('Re-establish duty point','R',['ROT-GUARDED'],60,['Measure flow at set speed.','Adjust drive speed for the duty.','Record the results and the as-left condition in the work order.'],['Flow at duty'])]],
   ['MT03.08','Corrective overhaul of a damaged lobe pump','D','Rebuild after lobe contact damage.',['FM01','FM02','FM04'],[
-   t('Rebuild a damaged pump head','W',['LIFT','ERG-HEAVY','CUT-EDGES'],480,['Strip, measure and replace damaged parts.','Rebuild and time.','Bench test.'],['Rebuilt to tolerance'],{c:2,sp:['Lobes','Bearings','Gears']})]],
+   t('Rebuild a damaged pump head','W',['LIFT','ERG-HEAVY','CUT-EDGES'],480,['Strip, measure and replace damaged parts.','Rebuild with new seals and time the lobes to the maker’s clearances.','Bench test the rebuilt pump head for leaks and smooth rotation before refitting.'],['Rebuilt to tolerance'],{c:2,sp:['Lobes','Bearings','Gears']})]],
  ]};
 
 export const PC_PUMP:Asm={code:'AEL-PMP-03',name:'Progressive cavity pump',short:'progressive cavity pump',family:'Pumps',sectors:['SEC-WTR','SEC-WST','SEC-FNB','SEC-CHE','SEC-OIL','SEC-MIN','SEC-PPR'],
@@ -85,16 +85,16 @@ export const PC_PUMP:Asm={code:'AEL-PMP-03',name:'Progressive cavity pump',short
    t('Renew rotor, stator and joints','I',['ROT-ISO','PRS-OPEN','LIFT','ERG-HEAVY'],360,['Drain, isolate and dismantle.','Replace rotor, stator, joint pins and sleeves.','Reassemble and test.'],['Flow at duty'],{c:2,sp:['Wear part kit'],hold:[1]})],'2y'],
   ['MT02.07','Proof-test dry-run protection','C','Reveal hidden failure of dry-run protection.',['FM01'],[
    t('Simulate dry running','R',['PROC-LOSS'],30,['Simulate loss of flow or low level.','Confirm the pump stops within the set time.'],['Pump stops'])],'6m'],
-  ['MT03.01','Eliminate joint knocking','D','Repair worn joints.',['FM02'],[
+  ['MT03.01','Eliminate joint knocking','D','Repair worn coupling rod joints before the pins wear through and the rod breaks.',['FM02'],[
    t('Replace joint pins and sleeves','I',['ROT-ISO','PRS-OPEN'],150,['Remove the stator and dismantle the coupling rod from the rotor and drive shaft.','Replace joint pins, bushes and sleeves; fill the joints with the specified grease.','Reassemble with new sleeve clamps and check the rod turns without play.'],['No play'],{sp:['Joint kit'],hold:[1]})]],
   ['MT03.03','Root cause of short stator life','C','Find why stators fail early.',['FM01'],[
-   t('Analyse failed stators','W',['CUT-EDGES'],120,['Section the failed stator.','Classify burn, wear or swelling.','Agree fixes.'],['Cause agreed'])]],
-  ['MT03.04','Improve dry-run protection and material choice','CD','Extend stator life.',['FM01'],[
+   t('Analyse failed stators','W',['CUT-EDGES'],120,['Section the failed stator.','Classify burn, wear or swelling.','Agree corrective actions with owners and dates and the check that will prove they worked.'],['Cause agreed'])]],
+  ['MT03.04','Improve dry-run protection and material choice','CD','Extend stator life with better dry-run protection and an elastomer suited to the product.',['FM01'],[
    t('Specify stator temperature protection and elastomer','X',[],120,['Assess stator temperature sensor.','Review elastomer compatibility.','Raise the change through management of change with the expected benefit and get engineering approval.'],['Approved'])]],
   ['MT03.05','Guard the drive and inspection openings','D','Remove access to rotating coupling rod.',['FM02'],[
-   t('Fit guards to the drive and inspection port','I',['ROT-ISO'],60,['Fit shaft guard.','Fix the inspection cover with a tool fixing.'],['No access to rotation'],{hold:[1]})]],
-  ['MT03.07','Restore pump flow setting','CD','Restore duty flow.',['FM01'],[
-   t('Recalibrate speed for duty flow','R',['ROT-GUARDED'],45,['Measure flow by drawdown.','Adjust speed.'],['Flow at duty'])]],
+   t('Fit guards to the drive and inspection port','I',['ROT-ISO'],60,['Fit the drive shaft guard to ISO 13857 distances.','Fix the inspection cover with a tool fixing.'],['No access to rotation'],{hold:[1]})]],
+  ['MT03.07','Restore pump flow setting','CD','Restore the duty flow of the progressive cavity pump after process or wear changes.',['FM01'],[
+   t('Recalibrate speed for duty flow','R',['ROT-GUARDED'],45,['Measure flow by drawdown.','Adjust the drive speed to give the duty flow and record the setting.'],['Flow at duty'])]],
   ['MT03.08','Corrective overhaul of a damaged pump','D','Rebuild after major damage.',['FM01','FM02','FM03','FM04'],[
    t('Rebuild the pump','W',['LIFT','ERG-HEAVY'],360,['Strip the pump and measure rotor diameter, stator bore, joint play and bearing fits against the maker’s limits.','Replace every part outside its limit and renew all seals and sleeves.','Run on water at duty speed and check flow, pressure and seal leakage.'],['Rebuilt'],{c:2})]],
  ]};
@@ -126,9 +126,9 @@ export const AODD_PUMP:Asm={code:'AEL-PMP-04',name:'Air-operated double-diaphrag
   ['MT02.03','Stroke counting and leak detection check','C','Detect wear from stroke rate and leak detector.',['FM01','FM02'],[
    t('Check stroke rate and leak detector','R',['NOISE'],15,['Record strokes per minute at the air setting.','Test the diaphragm leak detector.'],['Recorded'])],'1m'],
   ['MT03.01','Eliminate manifold leakage','D','Stop manifold leaks.',['FM04'],[
-   t('Replace manifold seals','I',['PNE-OPEN','CHEM-CORROSIVE'],60,['Drain and isolate.','Replace seals and torque clamps.'],['No leaks'],{hold:[1]})]],
+   t('Replace manifold seals','I',['PNE-OPEN','CHEM-CORROSIVE'],60,['Drain the pump, isolate air and close product valves.','Replace seals and torque clamps.'],['No leaks'],{hold:[1]})]],
   ['MT03.03','Root cause of short diaphragm life','C','Find why diaphragms fail early.',['FM01'],[
-   t('Analyse failed diaphragms','W',['CHEM-CORROSIVE'],90,['Inspect failure location.','Check pressure, material and stroke rate.','Agree fixes.'],['Cause agreed'])]],
+   t('Analyse failed diaphragms','W',['CHEM-CORROSIVE'],90,['Inspect failure location.','Check pressure, material and stroke rate.','Agree corrective actions with owners and dates and the check that will prove they worked.'],['Cause agreed'])]],
   ['MT03.04','Add leak detection and air conditioning','CD','Detect rupture early and prevent icing.',['FM01','FM03'],[
    t('Specify leak detector and air treatment','X',[],90,['Specify diaphragm leak detector with air shut-off.','Specify filter-regulator and dryer.'],['Approved'])]],
   ['MT03.05','Pipe the exhaust to a safe location','D','Prevent hazardous discharge at a rupture.',['FM01'],[
@@ -156,23 +156,23 @@ export const SUBMERSIBLE:Asm={code:'AEL-PMP-05',name:'Submersible pump',short:'s
   ['MT01.02','Clear a blocked impeller','D','Restore flow after rag blockage.',['FM02'],[
    t('Lift and clear the impeller','I',['LIFT','BIO-LEGIONELLA','CUT-EDGES','FALL'],120,['Lift the pump from the well with the davit.','Clear rags from the impeller and volute with cut-resistant gloves and tools.','Lower onto the coupling and check current and flow.'],['Current normal'],{c:2,hold:[1]})]],
   ['MT02.01','Pump inspection and oil chamber check','C','Check seals and impeller before failure.',['FM01','FM02'],[
-   t('Lift, inspect and check the oil','I',['LIFT','BIO-LEGIONELLA','FALL'],120,['Lift the pump.','Check oil chamber for water; replace oil.','Check impeller clearance and cable.'],['Oil clean','Clearance in limit'],{c:2,sp:['Seal oil'],hold:[1]})],'1y'],
+   t('Lift, inspect and check the oil','I',['LIFT','BIO-LEGIONELLA','FALL'],120,['Lift the pump from the well with the davit; nobody over the open well.','Check oil chamber for water; replace oil.','Check impeller clearance and cable.'],['Oil clean','Clearance in limit'],{c:2,sp:['Seal oil'],hold:[1]})],'1y'],
   ['MT02.03','Insulation and current trending','C','Detect moisture and blockage.',['FM01','FM02'],[
    t('Measure insulation and record current','I',['ELE-ISO'],30,['Measure insulation at the panel.','Record running current and hours.'],['Trend recorded'],{hold:[1]})],'3m'],
   ['MT02.06','Planned seal and bearing renewal','D','Renew seals and bearings before failure.',['FM01'],[
-   t('Workshop seal and bearing renewal','W',['ERG-HEAVY','CHEM-OIL'],360,['Strip the pump.','Replace seals, bearings and O-rings.','Pressure test the motor housing.'],['Housing test passed'],{sp:['Seal kit','Bearings']})],'5y'],
+   t('Workshop seal and bearing renewal','W',['ERG-HEAVY','CHEM-OIL'],360,['Strip the pump in the workshop and inspect seals, bearings and impeller.','Replace seals, bearings and O-rings.','Pressure test the motor housing.'],['Housing test passed'],{sp:['Seal kit','Bearings']})],'5y'],
   ['MT02.07','Proof-test high-level alarm and standby start','C','Reveal hidden failure of the high-level alarm and duty-standby.',['FM04'],[
-   t('Lift the high-level float and test standby start','R',['BIO-LEGIONELLA','FALL'],30,['Lift the high-level float and confirm the alarm and standby start.','Reset.'],['Alarm and start confirmed'])],'3m'],
+   t('Lift the high-level float and test standby start','R',['BIO-LEGIONELLA','FALL'],30,['Lift the high-level float and confirm the alarm and standby start.','Reset the float and the alarm and return the controls to automatic.'],['Alarm and start confirmed'])],'3m'],
   ['MT03.01','Eliminate a cable defect','D','Repair cable damage.',['FM03'],[
    t('Replace the pump cable','I',['ELE-ISO','LIFT'],180,['Lift the pump from the well with the davit.','Replace the cable and the cable entry seal with the maker’s kit; do not splice in the well.','Test insulation resistance and earth continuity before refitting.'],['Insulation pass'],{hold:[1]})]],
   ['MT03.03','Root cause of repeat blockages or seal failures','C','Remove repeat failures.',['FM02','FM01'],[
    t('Analyse failures','X',[],90,['Review blockage and seal records.','Agree screens, impeller type or education.'],['Actions agreed'])]],
-  ['MT03.04','Fit a non-clog impeller or screen','CD','Reduce blockages.',['FM02'],[
+  ['MT03.04','Fit a non-clog impeller or screen','CD','Reduce rag blockages of the submersible pump with a non-clog impeller or inlet screen.',['FM02'],[
    t('Specify non-clog upgrade','X',[],120,['Compare the blockage record with impeller types and inlet screen options.','Raise the change through management of change with the expected benefit and get engineering approval.'],['Approved'])]],
   ['MT03.05','Rectify wet well access hazards','D','Make the well safe to work at.',['FM02'],[
-   t('Repair covers, grids and davit','N',['FALL','LIFT'],120,['Repair fall-through grids and covers.','Test the davit.'],['Covers and grids sound'])]],
+   t('Repair covers, grids and davit','N',['FALL','LIFT'],120,['Repair fall-through grids and covers.','Inspect and load test the lifting davit and its anchorage.'],['Covers and grids sound'])]],
   ['MT03.07','Restore pumping capacity','CD','Restore flow at duty.',['FM02'],[
-   t('Replace worn impeller and wear ring','W',['ERG-HEAVY','CUT-EDGES'],180,['Measure clearance.','Replace impeller and wear ring.'],['Duty restored'],{sp:['Impeller','Wear ring']})]],
+   t('Replace worn impeller and wear ring','W',['ERG-HEAVY','CUT-EDGES'],180,['Measure the impeller to wear ring clearance against the maker’s limit.','Replace impeller and wear ring.'],['Duty restored'],{sp:['Impeller','Wear ring']})]],
   ['MT03.08','Rewind or rebuild a flooded pump motor','D','Rebuild after water ingress.',['FM01'],[
    t('Workshop rebuild','W',['ERG-HEAVY'],600,['Dry the stator in the oven, or rewind it where insulation does not recover.','Replace both mechanical seals, bearings and O-rings and refill the oil chamber.','Pressure test the motor housing, test insulation and run on test.'],['Insulation and test pass'])]],
  ]};
@@ -193,30 +193,30 @@ export const DOSING_PUMP:Asm={code:'AEL-PMP-06',name:'Metering and dosing pump',
  ],
  na:{'MT01.03':'NOINTERMIT','MT02.04':'NOPREDICT','MT02.05':'NOSTAT','MT02.06':'NOOVERHAUL','MT02.08':'NOIDLE','MT03.02':'NOTEMP','MT03.08':'NOOVERHAUL'},
  acts:[
-  ['MT01.01','Restore a dosing pump that does not dose','CD','Restore dosing.',['FM01','FM03'],[
+  ['MT01.01','Restore a dosing pump that does not dose','CD','Restore chemical dosing after the pump loses prime, gas-locks or the quill blocks.',['FM01','FM03'],[
    t('Clear valves and quill and re-prime','I',['CHEM-CORROSIVE','PRS-OPEN'],60,['Isolate and relieve pressure at the discharge.','Clean the check valves and quill.','Re-prime and check rate.'],['Rate at set point'],{hold:[1]})]],
   ['MT01.02','Correct a wrong dosing rate','CD','Restore the dosing rate.',['FM04','FM01'],[
    t('Calibrate dosing rate','R',['CHEM-CORROSIVE'],30,['Measure draw-down in the calibration column.','Adjust stroke length or frequency.'],['Within ±2 %'],{t:['Stopwatch']})]],
   ['MT02.01','Valve and diaphragm service','D','Keep valves and diaphragm fit.',['FM01','FM02'],[
    t('Replace valve balls, seats and diaphragm','I',['CHEM-CORROSIVE','PRS-OPEN'],60,['Flush the pump head with water, isolate the suction and discharge and relieve pressure.','Replace the diaphragm, valve balls, seats and O-rings from the wet end kit.','Re-prime and calibrate the dosing rate at the calibration column.'],['Rate within ±2 %'],{sp:['Wet end kit'],hold:[1]})],'1y'],
   ['MT02.02','Operator dosing check','C','Confirm the pump is dosing.',['FM01'],[
-   t('Check stroke, tank level and leaks','R',['CHEM-CORROSIVE'],5,['Check stroke indicator and tank level.','Look for leaks.'],['Reported'])],'daily'],
-  ['MT02.03','Calibration column check','C','Verify rate.',['FM01','FM04'],[
-   t('Draw-down test','R',['CHEM-CORROSIVE'],20,['Run a draw-down test.','Compare and record.'],['Rate recorded'])],'1m'],
+   t('Check stroke, tank level and leaks','R',['CHEM-CORROSIVE'],5,['Check stroke indicator and tank level.','Look for leaks at the pump head, valves and tubing.'],['Reported'])],'daily'],
+  ['MT02.03','Calibration column check','C','Verify the actual dosing rate against the set point with the calibration column.',['FM01','FM04'],[
+   t('Draw-down test','R',['CHEM-CORROSIVE'],20,['Run a draw-down test.','Compare the measured rate with the set point and record it.'],['Rate recorded'])],'1m'],
   ['MT02.07','Proof-test the leak detection and low-level stop','C','Reveal hidden failures.',['FM02'],[
    t('Test leak detection and low-level stop','R',['CHEM-CORROSIVE'],20,['Simulate a diaphragm leak signal.','Simulate low tank level.'],['Both stop the pump'])],'6m'],
   ['MT03.01','Eliminate quill blockage','D','Stop recurring quill blockage.',['FM03'],[
    t('Clean or replace the quill','I',['CHEM-CORROSIVE','PRS-OPEN'],60,['Isolate the injection point and relieve line pressure.','Remove the quill and descale it in the approved acid.','Refit with a new seal and check discharge pressure falls to normal.'],['Discharge pressure normal'],{hold:[1]})]],
   ['MT03.03','Root cause of dosing excursions','C','Find why dosing drifts.',['FM01','FM04'],[
-   t('Analyse dosing records','X',[],90,['Correlate dosing with process results.','Agree fixes.'],['Cause agreed'])]],
+   t('Analyse dosing records','X',[],90,['Correlate dosing with process results.','Agree corrective actions with owners and dates and the check that will prove they worked.'],['Cause agreed'])]],
   ['MT03.04','Add flow verification to dosing','CD','Detect under-dosing automatically.',['FM01'],[
    t('Specify a dosing flow monitor','X',[],90,['Specify flow sensor and alarm.','Raise the change through management of change with the expected benefit and get engineering approval.'],['Approved'])]],
-  ['MT03.05','Rectify chemical containment','D','Contain leaks.',['FM02'],[
+  ['MT03.05','Rectify chemical containment','D','Contain dosing pump leaks so chemical cannot reach people, drains or product.',['FM02'],[
    t('Fit bund and splash guard','N',['CHEM-CORROSIVE'],90,['Fit a bund sized for the tank contents and a splash shield around the pump head.','Label the bund capacity and the chemical hazard.'],['Contained'])]],
-  ['MT03.06','Correct a product quality deviation from dosing','CD','Restore quality.',['FM04'],[
+  ['MT03.06','Correct a product quality deviation from dosing','CD','Restore product or water quality after a deviation caused by wrong dosing.',['FM04'],[
    t('Verify and correct dosing after a deviation','R',['CHEM-CORROSIVE'],60,['Check dosing at deviation time.','Correct and inform quality.'],['Quality informed'])]],
   ['MT03.07','Restore rated dosing capacity','CD','Restore maximum rate.',['FM04'],[
-   t('Restore stroke mechanism','I',['CHEM-OIL'],120,['Inspect the drive.','Replace worn parts.'],['Maximum rate restored'],{hold:[1]})]],
+   t('Restore stroke mechanism','I',['CHEM-OIL'],120,['Inspect the stroke mechanism and drive for wear and play.','Replace worn stroke mechanism parts from the maker’s kit.'],['Maximum rate restored'],{hold:[1]})]],
  ]};
 
 export const PLUNGER_PUMP:Asm={code:'AEL-PMP-07',name:'High-pressure plunger pump',short:'plunger pump',family:'Pumps',sectors:['SEC-OIL','SEC-CHE','SEC-FNB','SEC-MIN','SEC-WTR','SEC-MFG'],
@@ -237,10 +237,10 @@ export const PLUNGER_PUMP:Asm={code:'AEL-PMP-07',name:'High-pressure plunger pum
  acts:[
   ['MT01.01','Restore a plunger pump that has stopped','CD','Restore after failure.',['FM03','FM02'],[
    t('Diagnose and restore the plunger pump','I',['ROT-ISO','PRS-OPEN','CHEM-OIL'],240,['Release all pressure and prove zero.','Check oil, crank and valves.','Repair and run up slowly.'],['Pressure and flow at duty'],{hold:[1]})]],
-  ['MT01.02','Restore pressure lost by valve wear','CD','Restore pressure.',['FM02'],[
-   t('Replace worn valves','I',['ROT-ISO','PRS-OPEN'],150,['Release pressure.','Replace valve plates, seats and springs.'],['Pressure restored'],{sp:['Valve kit'],hold:[1]})]],
+  ['MT01.02','Restore pressure lost by valve wear','CD','Restore discharge pressure lost through worn suction or discharge valves.',['FM02'],[
+   t('Replace worn valves','I',['ROT-ISO','PRS-OPEN'],150,['Release discharge pressure and prove zero on the gauge.','Replace valve plates, seats and springs.'],['Pressure restored'],{sp:['Valve kit'],hold:[1]})]],
   ['MT02.01','Repack plungers and change crankcase oil','D','Keep packings and power end healthy.',['FM01','FM03'],[
-   t('Repack and change oil','I',['ROT-ISO','PRS-OPEN','CHEM-OIL'],180,['Release pressure.','Replace packings and inspect plungers.','Change crankcase oil.'],['No leakage','Oil clean'],{sp:['Packing kit','Oil'],hold:[1]})],'6m'],
+   t('Repack and change oil','I',['ROT-ISO','PRS-OPEN','CHEM-OIL'],180,['Release discharge pressure and prove zero on the gauge.','Replace packings and inspect plungers.','Change crankcase oil.'],['No leakage','Oil clean'],{sp:['Packing kit','Oil'],hold:[1]})],'6m'],
   ['MT02.02','Operator check of the plunger pump','C','Spot leaks and noise.',['FM01','FM03'],[
    t('Check leakage, oil and noise','R',['ROT-GUARDED','NOISE'],5,['Check packing leakage within allowance.','Check oil sight glass for water.'],['Reported'])],'shift'],
   ['MT02.03','Vibration and pressure pulsation check','C','Detect valve and bearing wear.',['FM02','FM03'],[
@@ -249,15 +249,15 @@ export const PLUNGER_PUMP:Asm={code:'AEL-PMP-07',name:'High-pressure plunger pum
    t('Overhaul the power end','W',['LIFT','ERG-HEAVY','CHEM-OIL'],480,['Drain and strip the crankcase; measure crankshaft journals and crosshead guides.','Replace main and rod bearings and crosshead parts outside limits.','Refill oil and run on test at rising pressure, checking temperatures.'],['Rebuilt'],{c:2})],'5y'],
   ['MT02.07','Proof-test the safety relief valve','C','Reveal hidden failure.',['FM04'],[
    t('Bench test the relief valve','W',['PRS-TEST'],60,['Remove the relief valve with the pump isolated and pressure released.','Bench test it, clean the seat and reset to the specified pressure; seal the setting.','Refit with a new gasket and record the set pressure.'],['Lifts at set pressure'])],'1y'],
-  ['MT03.01','Eliminate a packing leak','D','Stop leaks.',['FM01'],[
-   t('Repack the leaking plunger','I',['ROT-ISO','PRS-OPEN'],90,['Release pressure.','Repack.'],['No leak'],{hold:[1]})]],
-  ['MT03.03','Root cause of short packing life','C','Find causes.',['FM01'],[
-   t('Analyse packing failures','W',['CUT-EDGES'],90,['Inspect plungers and packings.','Agree fixes.'],['Cause agreed'])]],
+  ['MT03.01','Eliminate a packing leak','D','Stop a plunger packing leak before it scores the plunger or sprays high-pressure liquid.',['FM01'],[
+   t('Repack the leaking plunger','I',['ROT-ISO','PRS-OPEN'],90,['Release discharge pressure and prove zero on the gauge.','Repack the plunger with new packing rings and set the gland.'],['No leak'],{hold:[1]})]],
+  ['MT03.03','Root cause of short packing life','C','Find why plunger packings wear early: abrasives, dry running, misalignment or wrong material.',['FM01'],[
+   t('Analyse packing failures','W',['CUT-EDGES'],90,['Inspect plungers and packings.','Agree corrective actions with owners and dates and the check that will prove they worked.'],['Cause agreed'])]],
   ['MT03.04','Reduce cavitation','CD','Improve suction conditions.',['FM02'],[
-   t('Assess NPSH and fit pulsation damper','X',[],120,['Calculate NPSH.','Specify booster or damper.'],['Approved'])]],
+   t('Assess NPSH and fit pulsation damper','X',[],120,['Calculate NPSH available against NPSH required at the duty.','Specify booster or damper.'],['Approved'])]],
   ['MT03.05','Guard high-pressure lines and fit whip restraints','D','Prevent injection injury.',['FM04'],[
    t('Fit shields and restraints','I',['PRS-OPEN'],90,['Fit spray shields and hose restraints.'],['Fitted'],{hold:[1]})]],
-  ['MT03.07','Restore rated flow','CD','Restore flow.',['FM01','FM02'],[
+  ['MT03.07','Restore rated flow','CD','Restore the rated flow of the plunger pump after plunger or valve wear.',['FM01','FM02'],[
    t('Replace plungers and valves','I',['ROT-ISO','PRS-OPEN'],180,['Replace scored plungers and worn suction and discharge valves.','Run at rising pressure and confirm flow and pressure at duty.'],['Flow at duty'],{hold:[1]})]],
   ['MT03.08','Corrective overhaul after seizure','D','Rebuild the power and fluid ends after a seizure or major failure.',['FM03'],[
    t('Rebuild power and fluid ends','W',['LIFT','ERG-HEAVY'],600,['Strip the power and fluid ends; measure crankshaft, bearings, plungers and valve seats.','Replace all damaged parts and rebuild with new packings and bearings.','Run on test at rising pressure and record flow, pressure and temperatures.'],['Rebuilt'],{c:2})]],

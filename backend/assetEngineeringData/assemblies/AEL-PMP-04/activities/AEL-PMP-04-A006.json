@@ -97,7 +97,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Drain and isolate.",
+     "instruction": "Drain the pump, isolate air and close product valves.",
      "phase": "EXECUTE",
      "minutes": 15,
      "crew": 1,

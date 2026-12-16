@@ -8,7 +8,7 @@
  "activityTypeCode": "AT05",
  "activityTypeName": "Engineering Improvement",
  "nature": "CHECK_AND_DO",
- "objective": "Fix spooling.",
+ "objective": "Stop rope crushing by correcting drum spooling, fleet angle and rope guide.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

@@ -8,7 +8,7 @@
  "activityTypeCode": "AT15",
  "activityTypeName": "Testing, Measurement and Calibration",
  "nature": "CHECK",
- "objective": "Optimize intervals.",
+ "objective": "Set the test interval for each relief valve from its as-found bench test history.",
  "trigger": "",
  "frequencyCode": "FRQ-008",
  "frequencyLabel": "Annual",

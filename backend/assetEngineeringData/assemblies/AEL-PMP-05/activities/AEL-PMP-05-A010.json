@@ -85,8 +85,8 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Test the davit.",
-     "phase": "TEST",
+     "instruction": "Inspect and load test the lifting davit and its anchorage.",
+     "phase": "EXECUTE",
      "minutes": 55,
      "crew": 1,
      "holdPoint": false,

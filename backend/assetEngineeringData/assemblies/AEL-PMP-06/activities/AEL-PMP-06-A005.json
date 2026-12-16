@@ -8,7 +8,7 @@
  "activityTypeCode": "AT15",
  "activityTypeName": "Testing, Measurement and Calibration",
  "nature": "CHECK",
- "objective": "Verify rate.",
+ "objective": "Verify the actual dosing rate against the set point with the calibration column.",
  "trigger": "",
  "frequencyCode": "FRQ-005",
  "frequencyLabel": "Monthly",
@@ -90,7 +90,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Compare and record.",
+     "instruction": "Compare the measured rate with the set point and record it.",
      "phase": "EXECUTE",
      "minutes": 5,
      "crew": 1,

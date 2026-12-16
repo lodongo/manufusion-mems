@@ -101,7 +101,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Reopen and record.",
+     "instruction": "Reopen the discharge valve slowly and record the opening pressure.",
      "phase": "EXECUTE",
      "minutes": 11,
      "crew": 1,

@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Stop a leak.",
+ "objective": "Stop a hydraulic leak at a fitting before it causes injection, fire or loss of control.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

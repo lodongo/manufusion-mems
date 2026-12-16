@@ -8,7 +8,7 @@
  "activityTypeCode": "AT05",
  "activityTypeName": "Engineering Improvement",
  "nature": "DO",
- "objective": "Repair worn joints.",
+ "objective": "Repair worn coupling rod joints before the pins wear through and the rod breaks.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

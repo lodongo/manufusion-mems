@@ -100,7 +100,7 @@
     {
      "step": 5,
      "title": "",
-     "instruction": "Approve and train.",
+     "instruction": "Approve the new changeover standard and train every crew on it.",
      "phase": "EXECUTE",
      "minutes": 57,
      "crew": 1,

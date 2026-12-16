@@ -97,7 +97,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Lift the pump.",
+     "instruction": "Lift the pump from the well with the davit; nobody over the open well.",
      "phase": "EXECUTE",
      "minutes": 30,
      "crew": 2,

@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK_AND_DO",
- "objective": "Reduce blockages.",
+ "objective": "Reduce rag blockages of the submersible pump with a non-clog impeller or inlet screen.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

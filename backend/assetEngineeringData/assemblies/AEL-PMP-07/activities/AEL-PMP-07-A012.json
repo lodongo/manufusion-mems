@@ -8,7 +8,7 @@
  "activityTypeCode": "AT13",
  "activityTypeName": "Specialized Maintenance",
  "nature": "CHECK_AND_DO",
- "objective": "Restore flow.",
+ "objective": "Restore the rated flow of the plunger pump after plunger or valve wear.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

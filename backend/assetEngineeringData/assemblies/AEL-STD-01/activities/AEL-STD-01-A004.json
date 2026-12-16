@@ -99,7 +99,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Label.",
+     "instruction": "Label the insulated or guarded section with the hot surface warning.",
      "phase": "EXECUTE",
      "minutes": 56,
      "crew": 1,

@@ -89,7 +89,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Mark the platform.",
+     "instruction": "Mark the platform edges with hazard striping.",
      "phase": "EXECUTE",
      "minutes": 36,
      "crew": 1,

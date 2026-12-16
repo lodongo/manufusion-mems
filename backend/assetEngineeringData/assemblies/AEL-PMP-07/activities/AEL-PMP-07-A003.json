@@ -99,7 +99,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Release pressure.",
+     "instruction": "Release discharge pressure and prove zero on the gauge.",
      "phase": "EXECUTE",
      "minutes": 50,
      "crew": 1,

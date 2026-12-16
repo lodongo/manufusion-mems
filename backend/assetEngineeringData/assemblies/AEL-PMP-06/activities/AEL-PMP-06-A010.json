@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Contain leaks.",
+ "objective": "Contain dosing pump leaks so chemical cannot reach people, drains or product.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

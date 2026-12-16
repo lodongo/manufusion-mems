@@ -8,7 +8,7 @@
  "activityTypeCode": "AT05",
  "activityTypeName": "Engineering Improvement",
  "nature": "DO",
- "objective": "Detect lifts.",
+ "objective": "Detect relief valve lifts and passing so they are investigated and the valve is retested.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

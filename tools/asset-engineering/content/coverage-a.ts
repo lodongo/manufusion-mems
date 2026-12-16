@@ -136,7 +136,7 @@ export const COVERAGE_A:Record<string,Coverage>={
     a:['Approved plan'],t:['Layout drawing'],sp:[]}]],
   ['MT03.07','Restore hose reel flow and pressure','CD','Restore flow and reach when the flow test is below the requirement.',['FM01'],[
    {n:'Find and fix low flow',st:'N',h:['PRS-TEST'],m:90,d:['FIRE'],
-    s:['Measure flow and pressure at the nozzle.','Check the supply pressure and partly closed valves upstream.','Clear the strainer or replace the kinked or collapsed hose.','Retest.'],
+    s:['Measure flow and pressure at the nozzle.','Check the supply pressure and partly closed valves upstream.','Clear the strainer or replace the kinked or collapsed hose.','Retest after the correction and record the result against the requirement.'],
     a:['Flow and reach as specified'],t:['Flow meter','Pressure gauge'],sp:['Hose']}]],
  ]},
  'AEL-FIL-01':{na:{'MT02.05':'Legal metrology rules apply to the filled quantity, which is verified by the checkweigher or fill inspection under AEL-MDT-01 and the weighing system; the filler itself has no statutory examination.','MT03.02':'NOTEMP'},acts:[
@@ -162,7 +162,7 @@ export const COVERAGE_A:Record<string,Coverage>={
     a:['Cause stated with evidence'],t:['Reject records'],sp:[]}]],
   ['MT03.04','Improve filler changeover and efficiency','CD','Shorten changeovers and reduce jams.',['FM03'],[
    {n:'SMED review of filler changeover',st:'X',h:[],m:240,d:['MECH','OPS'],
-    s:['Record a full changeover with times for each task.','Separate tasks that can be done before stopping.','Specify quick-release change parts and colour coding.','Approve and train.'],
+    s:['Record a full changeover with times for each task.','Separate tasks that can be done before stopping.','Specify quick-release change parts and colour coding.','Approve the new changeover standard and train every crew on it.'],
     a:['New changeover standard approved'],t:['Video'],sp:[]}]],
   ['MT03.05','Rectify filler guard and glass breakage defects','D','Restore guarding and glass containment around the carousel.',['FM03'],[
    {n:'Repair carousel guards and glass containment',st:'I',h:['ROT-ISO','CUT-EDGES','FOOD-CONTACT'],m:120,d:['MECH'],hold:[1],

@@ -134,7 +134,7 @@
     {
      "step": 5,
      "title": "",
-     "instruction": "Retest and record.",
+     "instruction": "Retest after the correction and record the result against the requirement.",
      "phase": "EXECUTE",
      "minutes": 30,
      "crew": 1,

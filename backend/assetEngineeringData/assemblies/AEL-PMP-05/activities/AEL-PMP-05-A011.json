@@ -59,7 +59,7 @@
     {
      "step": 2,
      "title": "",
-     "instruction": "Measure clearance.",
+     "instruction": "Measure the impeller to wear ring clearance against the maker’s limit.",
      "phase": "EXECUTE",
      "minutes": 85,
      "crew": 1,

@@ -8,7 +8,7 @@
  "activityTypeCode": "AT13",
  "activityTypeName": "Specialized Maintenance",
  "nature": "CHECK_AND_DO",
- "objective": "Restore quality.",
+ "objective": "Restore product or water quality after a deviation caused by wrong dosing.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

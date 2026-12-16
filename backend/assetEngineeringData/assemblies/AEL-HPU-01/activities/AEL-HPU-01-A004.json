@@ -8,7 +8,7 @@
  "activityTypeCode": "AT08",
  "activityTypeName": "Lubrication",
  "nature": "DO",
- "objective": "Keep oil clean.",
+ "objective": "Keep hydraulic oil clean and at level so pumps, valves and seals are protected.",
  "trigger": "",
  "frequencyCode": "FRQ-019",
  "frequencyLabel": "Every 1000 hours",

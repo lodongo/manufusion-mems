@@ -59,7 +59,7 @@
     {
      "step": 2,
      "title": "",
-     "instruction": "Calculate NPSH.",
+     "instruction": "Calculate NPSH available against NPSH required at the duty.",
      "phase": "EXECUTE",
      "minutes": 55,
      "crew": 1,

@@ -10,7 +10,7 @@ export const COVERAGE_C:Record<string,Coverage>={
     a:['Fixes agreed for the top three jam points'],t:['Video'],sp:[]}]],
   ['MT03.04','Simplify guide rail changeover','CD','Remove changeover errors on guide rails.',['FM02'],[
    {n:'Fit indexed or motorized rail adjusters',st:'X',h:[],m:180,d:['MECH'],
-    s:['List formats and rail settings.','Specify indexed hand-wheels with counters or motorized adjusters linked to the recipe.','Approve and plan.'],
+    s:['List formats and rail settings.','Specify indexed hand-wheels with counters or motorized adjusters linked to the recipe.','Get engineering approval through management of change and plan the work.'],
     a:['Approved design'],t:[],sp:[]}]],
   ['MT03.05','Guard roller conveyor nips and transfers','D','Remove trapping points at drive chains, transfers and roller ends.',['FM04'],[
    {n:'Fit nip guards and transfer guards',st:'I',h:['ROT-ISO','CRU-PARTS'],m:120,d:['MECH'],hold:[1],
@@ -30,7 +30,7 @@ export const COVERAGE_C:Record<string,Coverage>={
     a:['Train running with permeate in specification'],t:[],sp:['Cartridges']}]],
   ['MT02.07','Proof-test RO low-suction and high-pressure trips','C','Reveal hidden failure of the protective trips.',['FM03'],[
    {n:'Test protective trips',st:'R',h:['PRS-TEST'],m:60,d:['WATER','INST'],
-    s:['Simulate low suction pressure and confirm the pump trips.','Simulate high discharge pressure and confirm the trip.','Reset and record.'],
+    s:['Simulate low suction pressure and confirm the pump trips.','Simulate high discharge pressure and confirm the trip.','Reset the protection, return to normal operation and record the results.'],
     a:['Both trips act at set points'],t:['Pressure calibrator'],sp:[]}],'1y'],
   ['MT02.08','Preserve RO membranes during shutdown','D','Prevent biological growth and drying of membranes during shutdown.',['FM01','FM02'],[
    {n:'Flush and preserve membranes',st:'O',h:['CHEM-CORROSIVE'],m:120,d:['WATER'],
@@ -42,7 +42,7 @@ export const COVERAGE_C:Record<string,Coverage>={
     a:['Foulant identified'],t:[],sp:[]}]],
   ['MT03.04','Improve RO recovery and energy use','CD','Improve recovery within scaling limits.',['FM01','FM05'],[
    {n:'Assess recovery and energy improvements',st:'X',h:[],m:180,d:['WATER','ENERGY'],
-    s:['Run the projection software with current feed analysis.','Assess recovery, antiscalant and VSD on the pump.','Approve changes.'],
+    s:['Run the projection software with current feed analysis.','Assess recovery, antiscalant and VSD on the pump.','Raise the changes through management of change with the expected benefit and get engineering approval.'],
     a:['Approved changes'],t:[],sp:[]}]],
   ['MT03.05','Restrain high-pressure RO piping and hoses','D','Remove whip and spray hazards on high-pressure lines.',['FM03'],[
    {n:'Fit restraints and spray shields',st:'I',h:['PRS-OPEN'],m:120,d:['MECH'],hold:[1],
@@ -64,19 +64,19 @@ export const COVERAGE_C:Record<string,Coverage>={
     a:['Surface renewed'],t:['Edge protection'],sp:['Coating']}],'5y'],
   ['MT03.03','Root cause of recurring roof leaks','C','Remove the cause of repeat leaks.',['FM02','FM01'],[
    {n:'Analyse repeat leak locations',st:'X',h:[],m:120,d:['MECH'],
-    s:['Map leaks against roof details.','Identify design or workmanship causes.','Agree repairs.'],
+    s:['Map leaks against roof details.','Identify design or workmanship causes.','Agree the repairs, their priority and the dry-weather window to do them.'],
     a:['Repairs agreed'],t:[],sp:[]}]],
   ['MT03.04','Improve roof drainage and safe access','CD','Reduce blockages and access risk.',['FM01','FM04'],[
    {n:'Specify leaf guards, outlets and walkways',st:'X',h:[],m:180,d:['MECH'],
-    s:['Assess outlet sizes against rainfall.','Specify guards, extra outlets and permanent walkways with edge protection.','Approve.'],
+    s:['Assess outlet sizes against rainfall.','Specify guards, extra outlets and permanent walkways with edge protection.','Raise the change through management of change with the expected benefit and get engineering approval.'],
     a:['Approved design'],t:[],sp:[]}]],
   ['MT03.06','Stop roof water reaching product areas','CD','Remove the risk of roof water contaminating product.',['FM02'],[
    {n:'Seal and protect roof penetrations over product areas',st:'N',h:['FALL'],m:240,d:['MECH','QUAL'],
-    s:['List penetrations and lights over open product.','Seal them and fit drip trays where needed.','Inform quality.'],
+    s:['List penetrations and lights over open product.','Seal them and fit drip trays where needed.','Inform quality of the affected area and product for their release decision.'],
     a:['No penetrations leaking over product'],t:[],sp:['Sealant']}]],
   ['MT03.08','Refurbish a degraded roof','D','Restore a roof with widespread corrosion.',['FM02','FM03'],[
    {n:'Replace corroded sheets and fixings',st:'N',h:['FALL','LIFT','CUT-EDGES'],m:4800,c:4,d:['MECH'],
-    s:['Survey sheets and fixings.','Replace sheets in sections with edge protection and nets.','Renew flashings.'],
+    s:['Survey sheets and fixings.','Replace sheets in sections with edge protection and nets.','Renew flashings and seal laps at ridges, verges and penetrations.'],
     a:['Weather-tight'],t:['MEWP','Nets'],sp:['Sheets','Fixings']}]],
  ]},
  'AEL-SNS-01':{na:{'MT02.05':'NOSTAT','MT02.07':'NOHIDDEN','MT02.08':'NOIDLE','MT03.05':'Discrete machine sensors are not safety-rated; safety sensors are part of the safeguarding assembly (AEL-SFG-01).','MT03.08':'NOOVERHAUL'},acts:[]},
@@ -91,19 +91,19 @@ export const COVERAGE_C:Record<string,Coverage>={
     a:['No damaged packaging'],t:[],sp:[]}],'weekly'],
   ['MT03.01','Rectify a damaged stored spare','D','Restore a spare found damaged in storage.',['FM01','FM04'],[
    {n:'Clean, re-preserve or quarantine a damaged spare',st:'W',h:['CHEM-SOLVENT','ERG-HEAVY'],m:90,d:['MECH'],
-    s:['Inspect the damage.','Clean and re-preserve if within limits; otherwise quarantine.','Update the record.'],
+    s:['Inspect the damage and compare it with the acceptance limits.','Clean and re-preserve if within limits; otherwise quarantine.','Update the preservation record and the stock status.'],
     a:['Spare re-preserved or quarantined'],t:[],sp:['Preservative']}]],
   ['MT03.03','Root cause of storage damage','C','Remove causes of damage in storage.',['FM01','FM02'],[
    {n:'Analyse storage damage findings',st:'X',h:[],m:90,d:['MECH','REL'],
-    s:['List damaged items.','Identify causes.','Agree fixes.'],
+    s:['List damaged stored items with the damage type and location.','Identify causes: humidity, handling, vibration or packaging.','Agree corrective actions with owners and dates and the check that will prove they worked.'],
     a:['Fixes agreed'],t:[],sp:[]}]],
   ['MT03.04','Improve storage conditions','CD','Improve racking, climate and packaging.',['FM01','FM02','FM04'],[
    {n:'Specify storage improvements',st:'X',h:[],m:120,d:['MECH'],
-    s:['Assess climate control, vibration-free racking and VCI packaging.','Approve.'],
+    s:['Assess climate control, vibration-free racking and VCI packaging.','Raise the change through management of change with the expected benefit and get engineering approval.'],
     a:['Approved'],t:[],sp:[]}]],
   ['MT03.05','Rectify unsafe storage of heavy spares','D','Prevent heavy spares falling.',['FM02'],[
    {n:'Re-rack and restrain heavy spares',st:'N',h:['LIFT','ERG-HEAVY'],m:120,c:2,d:['MECH'],
-    s:['Find heavy items stored high or unrestrained.','Move to low racking or restrain.','Label rack loads.'],
+    s:['Find heavy items stored high or unrestrained.','Move to low racking or restrain.','Label safe working loads on each rack bay.'],
     a:['No unrestrained heavy item'],t:['Forklift'],sp:[]}]],
  ]},
  'AEL-STD-01':{na:{'MT02.02':'NOOPERATOR','MT02.07':'NOHIDDEN','MT02.08':'NOIDLE'},acts:[
@@ -113,17 +113,17 @@ export const COVERAGE_C:Record<string,Coverage>={
     a:['Approved programme'],t:[],sp:[]}]],
   ['MT03.05','Rectify uninsulated hot steam pipework','D','Remove burn hazards from bare hot pipes and traps.',['FM04'],[
    {n:'Insulate or guard hot surfaces',st:'R',h:['HOT-SURFACE'],m:180,d:['UTIL'],
-    s:['Survey hot surfaces within reach.','Insulate or guard them.','Label.'],
+    s:['Survey hot surfaces within reach.','Insulate or guard them.','Label the insulated or guarded section with the hot surface warning.'],
     a:['No hot surface within reach'],t:['Infrared thermometer'],sp:['Insulation']}]],
   ['MT03.06','Restore culinary steam quality','CD','Restore steam quality for product contact.',['FM03','FM01'],[
    {n:'Test and restore culinary steam quality',st:'R',h:['STM-OPEN','HOT-SURFACE'],m:120,d:['UTIL','QUAL'],
-    s:['Sample condensate at the point of use.','Replace culinary filters and check separators and traps.','Retest.'],
+    s:['Sample condensate at the point of use.','Replace culinary filters and check separators and traps.','Retest after the correction and record the result against the requirement.'],
     a:['Steam quality within specification'],t:['Sample cooler'],sp:['Filter elements']}]],
  ]},
  'AEL-UPS-01':{na:{'MT02.05':'NOSTAT','MT03.06':'NOPRODUCT'},acts:[
   ['MT03.03','Root cause of early battery failure','C','Remove causes of short battery life.',['FM01','FM05'],[
    {n:'Analyse battery failures and room conditions',st:'X',h:[],m:120,d:['ELEC'],
-    s:['Compare battery age at failure with design life.','Check room temperature and float voltage history.','Agree fixes.'],
+    s:['Compare battery age at failure with design life.','Check room temperature and float voltage history.','Agree corrective actions with owners and dates and the check that will prove they worked.'],
     a:['Fixes agreed'],t:[],sp:[]}]],
   ['MT03.04','Improve UPS resilience','CD','Remove single points of failure.',['FM04','FM03'],[
    {n:'Assess redundancy and bypass arrangements',st:'X',h:[],m:180,d:['ELEC'],
@@ -145,7 +145,7 @@ export const COVERAGE_C:Record<string,Coverage>={
     a:['Calibrated within tolerance'],t:['Multimeter','Test weights'],sp:['Load cell']}]],
   ['MT01.02','Replace one failed load cell','D','Restore accuracy when one cell fails.',['FM01','FM04'],[
    {n:'Replace a load cell and corner adjust',st:'I',h:['ELE-ISO','GRV-RAISED'],m:150,d:['INST'],hold:[1],
-    s:['Jack and support the platform.','Replace the cell.','Corner adjust and calibrate.'],
+    s:['Jack and support the platform.','Replace the failed load cell with one of the same capacity and type.','Corner adjust and calibrate.'],
     a:['Corner and span within tolerance'],t:['Jack','Test weights'],sp:['Load cell']}]],
   ['MT03.03','Root cause of repeat load cell damage','C','Remove causes of overload or shock.',['FM01'],[
    {n:'Analyse load cell failures',st:'X',h:[],m:90,d:['INST'],
@@ -153,11 +153,11 @@ export const COVERAGE_C:Record<string,Coverage>={
     a:['Actions agreed'],t:[],sp:[]}]],
   ['MT03.04','Improve scale protection','CD','Reduce damage and drift.',['FM01','FM03'],[
    {n:'Specify overload stops and sealed cells',st:'X',h:[],m:120,d:['INST'],
-    s:['Assess overload stops and IP rating.','Approve upgrades.'],
+    s:['Assess overload stops and IP rating.','Get engineering approval for the upgrades through management of change.'],
     a:['Approved'],t:[],sp:[]}]],
   ['MT03.05','Rectify scale pit and edge hazards','D','Remove trip and fall hazards at the platform.',['FM02'],[
    {n:'Repair platform edges and pit covers',st:'N',h:['SLIP'],m:120,d:['MECH'],
-    s:['Survey the platform edges and pit.','Repair edges and covers.','Mark the platform.'],
+    s:['Survey the platform edges and pit.','Repair edges and covers.','Mark the platform edges with hazard striping.'],
     a:['No trip hazard'],t:[],sp:[]}]],
  ]},
 };

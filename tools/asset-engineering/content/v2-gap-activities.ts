@@ -205,7 +205,7 @@ export const GAP_ACTIVITIES:Record<string,Act[]>={
  'AEL-WGH-01':[
   ['MT02.02','Clean around the scale platform','D','Keep debris from bridging the platform to the frame.',['FM02'],[
    {n:'Clear debris from the platform gap',st:'N',h:['SLIP','ERG-AWKWARD'],m:15,d:['OPS'],
-    s:['Unload the scale.','Clear debris from the gap around the platform with a brush or vacuum.','Check the scale returns to zero.'],
+    s:['Unload the scale and stop its use until repaired.','Clear debris from the gap around the platform with a brush or vacuum.','Check the scale returns to zero.'],
     a:['Zero within tolerance'],t:['Brush','Vacuum'],sp:[]}],'daily'],
   ['MT03.01','Dry and reseal the load cell junction box','D','Remove moisture from the junction box that causes drifting readings.',['FM03'],[
    {n:'Dry the junction box and replace the seal',st:'I',h:['ELE-ISO'],m:60,d:['INST'],hold:[2],

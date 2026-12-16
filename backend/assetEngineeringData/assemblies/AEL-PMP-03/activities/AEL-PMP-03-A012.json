@@ -8,7 +8,7 @@
  "activityTypeCode": "AT01",
  "activityTypeName": "Adjustment, Alignment and Balancing",
  "nature": "CHECK_AND_DO",
- "objective": "Restore duty flow.",
+ "objective": "Restore the duty flow of the progressive cavity pump after process or wear changes.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
@@ -82,7 +82,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Adjust speed.",
+     "instruction": "Adjust the drive speed to give the duty flow and record the setting.",
      "phase": "EXECUTE",
      "minutes": 17,
      "crew": 1,

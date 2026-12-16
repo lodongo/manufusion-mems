@@ -103,7 +103,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Label rack loads.",
+     "instruction": "Label safe working loads on each rack bay.",
      "phase": "EXECUTE",
      "minutes": 36,
      "crew": 2,

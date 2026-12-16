@@ -102,7 +102,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Record.",
+     "instruction": "Record the results and the as-left condition in the work order.",
      "phase": "EXECUTE",
      "minutes": 6,
      "crew": 1,

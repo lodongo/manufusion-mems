@@ -93,7 +93,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Inform quality.",
+     "instruction": "Inform quality of the affected area and product for their release decision.",
      "phase": "EXECUTE",
      "minutes": 76,
      "crew": 1,

@@ -84,7 +84,15 @@ function buildTask(a:Asm,t:Task,sub:string,actNature:string,where:string){
   applicability:{equipmentClasses:[a.name],conditions:[],exclusions:[]},followUp:defaultFollowUp(sub),
   decision:{answers:ans,additionalClasses:classes,additionalPermits:permits},risks};
 }
+/** Depth lint for authored content: no one-word steps or objectives. */
+function lint(a:Asm){
+ for(const [sub,name,,objective,,tasks] of a.acts){
+  if(objective.length<20)errors.push(a.code+' '+sub+' '+name+': objective too short to be specific');
+  for(const x of tasks)for(const st of x.s)if(st.length<20)errors.push(a.code+' '+sub+' '+name+' / '+x.n+': step too short to be specific: "'+st+'"');
+ }
+}
 function buildAssembly(a:Asm,imported:Obj[]){
+ lint(a);
  const fmKey=(k:string)=>a.code+'-'+k;
  const failureModes=a.fm.map(([key,component,failureMode,master,mechanism,causes,localEffect,endEffect,detectionMethods,severity,occurrence,detection])=>{
   const failureMasterCode=fmByLabel.get(master.toLowerCase());

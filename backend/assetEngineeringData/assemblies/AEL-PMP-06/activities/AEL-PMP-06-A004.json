@@ -89,7 +89,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Look for leaks.",
+     "instruction": "Look for leaks at the pump head, valves and tubing.",
      "phase": "EXECUTE",
      "minutes": 1,
      "crew": 1,

@@ -105,7 +105,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Reset and record.",
+     "instruction": "Reset the protection, return to normal operation and record the results.",
      "phase": "EXECUTE",
      "minutes": 16,
      "crew": 1,

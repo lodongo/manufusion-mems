@@ -77,7 +77,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Reset.",
+     "instruction": "Reset the float and the alarm and return the controls to automatic.",
      "phase": "EXECUTE",
      "minutes": 10,
      "crew": 1,

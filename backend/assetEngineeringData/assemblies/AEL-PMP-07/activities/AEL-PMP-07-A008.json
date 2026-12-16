@@ -8,7 +8,7 @@
  "activityTypeCode": "AT05",
  "activityTypeName": "Engineering Improvement",
  "nature": "DO",
- "objective": "Stop leaks.",
+ "objective": "Stop a plunger packing leak before it scores the plunger or sprays high-pressure liquid.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
@@ -98,7 +98,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Release pressure.",
+     "instruction": "Release discharge pressure and prove zero on the gauge.",
      "phase": "EXECUTE",
      "minutes": 30,
      "crew": 1,
@@ -114,7 +114,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Repack.",
+     "instruction": "Repack the plunger with new packing rings and set the gland.",
      "phase": "EXECUTE",
      "minutes": 30,
      "crew": 1,

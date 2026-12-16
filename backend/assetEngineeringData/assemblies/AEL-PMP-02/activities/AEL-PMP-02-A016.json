@@ -86,7 +86,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Rebuild and time.",
+     "instruction": "Rebuild with new seals and time the lobes to the maker’s clearances.",
      "phase": "EXECUTE",
      "minutes": 157,
      "crew": 2,
@@ -103,7 +103,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Bench test.",
+     "instruction": "Bench test the rebuilt pump head for leaks and smooth rotation before refitting.",
      "phase": "EXECUTE",
      "minutes": 156,
      "crew": 2,

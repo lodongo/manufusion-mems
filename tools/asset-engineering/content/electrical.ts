@@ -192,7 +192,7 @@ export const TRANSFORMER:Asm={
   ['MT01.01','Restore supply after a transformer protection trip','CD','Determine whether the transformer can be re-energized after a Buchholz or differential trip.',['FM01','FM05'],[
    {n:'Inspect transformer and test oil and gas',k:'C',st:'I',h:['HV-SWITCH','ELE-ISO'],m:240,c:2,d:['ELEC','POWER'],s:['Isolate and earth on both sides under the switching programme.','Check Buchholz gas, take an oil sample for DGA and test insulation resistance.','Do not re-energize after a Buchholz trip with gas until analysis clears it.'],a:['Decision recorded by the authorized person']},
   ]],
-  ['MT01.02','Repair an oil leak','D','Stop oil loss.',['FM04'],[
+  ['MT01.02','Repair an oil leak','D','Stop oil loss from the transformer tank, radiators or bushings before the level falls below the safe limit.',['FM04'],[
    {n:'Replace gaskets and top up oil',st:'I',h:['HV-SWITCH','ELE-ISO','CHEM-OIL','FALL'],m:240,c:2,d:['ELEC'],s:['Isolate and earth; lower oil level below the leak as required; replace gaskets; top up with tested oil.'],a:['No leak','Level correct']},
   ]],
   ['MT01.03','Investigate intermittent Buchholz alarms','C','Find cause of gas accumulation.',['FM01'],[

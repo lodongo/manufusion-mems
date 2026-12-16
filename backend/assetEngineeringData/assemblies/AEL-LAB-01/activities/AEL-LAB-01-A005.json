@@ -137,7 +137,7 @@
     {
      "step": 5,
      "title": "",
-     "instruction": "Test interlocks.",
+     "instruction": "Test each interlock stops the labeller when its guard is opened.",
      "phase": "TEST",
      "minutes": 20,
      "crew": 1,

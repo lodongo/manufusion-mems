@@ -59,7 +59,7 @@
     {
      "step": 2,
      "title": "",
-     "instruction": "Strip the pump.",
+     "instruction": "Strip the pump in the workshop and inspect seals, bearings and impeller.",
      "phase": "EXECUTE",
      "minutes": 117,
      "crew": 1,

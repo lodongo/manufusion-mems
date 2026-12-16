@@ -88,7 +88,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Inspect the drive.",
+     "instruction": "Inspect the stroke mechanism and drive for wear and play.",
      "phase": "EXECUTE",
      "minutes": 45,
      "crew": 1,
@@ -103,7 +103,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Replace worn parts.",
+     "instruction": "Replace worn stroke mechanism parts from the maker’s kit.",
      "phase": "EXECUTE",
      "minutes": 45,
      "crew": 1,

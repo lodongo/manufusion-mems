@@ -86,7 +86,7 @@ export const COVERAGE_B:Record<string,Coverage>={
     a:['Approved design'],t:[],sp:[]}]],
   ['MT03.05','Rectify labeller guard and hot-melt hazards','D','Restore guarding of the applicator and protection from hot glue.',['FM01'],[
    {n:'Repair labeller guards and glue system covers',st:'I',h:['ROT-ISO','HOT-SURFACE'],m:90,d:['MECH'],hold:[1],
-    s:['Survey guards and interlocks around the drum and applicator.','Replace damaged guards and the hot-melt tank lid seal.','Test interlocks.'],
+    s:['Survey guards and interlocks around the drum and applicator.','Replace damaged guards and the hot-melt tank lid seal.','Test each interlock stops the labeller when its guard is opened.'],
     a:['Guards complete; interlocks stop the machine'],t:[],sp:['Guard panel']}]],
  ]},
  'AEL-MDT-01':{na:{'MT02.04':'NOPREDICT','MT02.06':'NOOVERHAUL','MT02.08':'NOIDLE','MT03.08':'NOOVERHAUL'},acts:[
@@ -138,7 +138,7 @@ export const COVERAGE_B:Record<string,Coverage>={
     a:['Report issued'],t:['Ultrasonic thickness gauge'],sp:[]}],'2y'],
   ['MT03.04','Improve piping drainability and joint reliability','CD','Reduce leaks and hygienic risk through design changes.',['FM02','FM03'],[
    {n:'Review leaking joints and dead legs',st:'X',h:[],m:180,d:['MECH','PROC'],
-    s:['List repeat leaking joints and hygienic dead legs.','Specify changes: welded joints, correct gasket materials, removal of dead legs.','Approve and plan.'],
+    s:['List repeat leaking joints and hygienic dead legs.','Specify changes: welded joints, correct gasket materials, removal of dead legs.','Get engineering approval through management of change and plan the work.'],
     a:['Approved changes'],t:[],sp:[]}]],
   ['MT03.07','Restore line flow capacity','CD','Restore flow when deposits or partly closed valves reduce it.',['FM01'],[
    {n:'Clean or descale a restricted line',st:'I',h:['PRS-OPEN','CHEM-CORROSIVE'],m:240,d:['MECH','PROC'],hold:[1],
@@ -156,7 +156,7 @@ export const COVERAGE_B:Record<string,Coverage>={
     a:['No reachable pinch point','Every circuit can be exhausted'],t:[],sp:['Guards','Valves']}]],
   ['MT03.06','Restore product-contact air quality','CD','Restore oil- and water-free air where air contacts product or packaging.',['FM02'],[
    {n:'Check and restore point-of-use air quality',st:'I',h:['PNE-OPEN','FOOD-CONTACT'],m:120,d:['PNE','QUAL'],hold:[1],
-    s:['Test air at the point of use for oil, water and particles against the ISO 8573 class required.','Replace coalescing and sterile filter elements.','Retest and record.'],
+    s:['Test air at the point of use for oil, water and particles against the ISO 8573 class required.','Replace coalescing and sterile filter elements.','Retest after the correction and record the result against the requirement.'],
     a:['Air quality class met'],t:['Air quality test kit'],sp:['Filter elements']}]],
  ]},
  'AEL-REC-01':{na:{'MT01.03':'NOINTERMIT','MT02.08':'NOIDLE','MT03.02':'NOTEMP'},acts:[
@@ -174,11 +174,11 @@ export const COVERAGE_B:Record<string,Coverage>={
     a:['Remaining life stated'],t:[],sp:[]}],'1y'],
   ['MT02.07','Proof-test the receiver safety valve','C','Reveal hidden failure of the receiver safety valve.',['FM03'],[
    {n:'Lift test or exchange the safety valve',st:'R',h:['PNE-RECEIVER','NOISE'],m:30,d:['PNE'],
-    s:['Lift the valve by its lever at working pressure where the scheme allows, or exchange it for a bench-tested valve.','Confirm it reseats tight.','Record.'],
+    s:['Lift the valve by its lever at working pressure where the scheme allows, or exchange it for a bench-tested valve.','Confirm it reseats tight.','Record the results and the as-left condition in the work order.'],
     a:['Valve lifts and reseats'],t:['Ear protection'],sp:['Tested valve if exchanged']}],'1y'],
   ['MT03.03','Root cause of receiver corrosion or water carry-over','C','Remove the cause of water in the air system.',['FM01','FM02'],[
    {n:'Analyse water carry-over',st:'X',h:[],m:120,d:['PNE'],
-    s:['Check dryer performance, drain operation and air temperatures.','Identify the cause.','Agree the fix.'],
+    s:['Check dryer performance, drain operation and air temperatures.','Identify the cause from dryer, drain and temperature evidence.','Agree the corrective action, its owner and the check that will prove it worked.'],
     a:['Cause and fix agreed'],t:[],sp:[]}]],
   ['MT03.04','Reduce plant air pressure and leaks','CD','Save energy by lowering header pressure and cutting leaks.',['FM05'],[
    {n:'Assess minimum required pressure',st:'X',h:[],m:180,d:['PNE','ENERGY'],
@@ -186,7 +186,7 @@ export const COVERAGE_B:Record<string,Coverage>={
     a:['Approved set point'],t:[],sp:[]}]],
   ['MT03.06','Restore compressed air quality for product use','CD','Restore air quality where air contacts product.',['FM02'],[
    {n:'Test and restore air quality at the header',st:'R',h:['PNE-RECEIVER'],m:90,d:['PNE','QUAL'],
-    s:['Test air at the header for oil, water and particles.','Drain and clean the receiver if contaminated and check the dryer.','Retest.'],
+    s:['Test air at the header for oil, water and particles.','Drain and clean the receiver if contaminated and check the dryer.','Retest after the correction and record the result against the requirement.'],
     a:['ISO 8573 class met'],t:['Air quality test kit'],sp:[]}]],
   ['MT03.07','Restore usable receiver capacity','CD','Restore buffer capacity reduced by condensate or sludge.',['FM02'],[
    {n:'Drain and clean the receiver',st:'I',h:['PNE-RECEIVER','CONF-ENTRY'],m:180,c:2,d:['PNE'],hold:[1],
@@ -200,11 +200,11 @@ export const COVERAGE_B:Record<string,Coverage>={
     a:['No leak or leaks repaired and rechecked'],t:['Calibrated leak detector'],sp:[]}],'1y'],
   ['MT03.03','Root cause of repeat refrigerant leaks','C','Remove the cause of repeat leaks.',['FM03'],[
    {n:'Analyse leak locations and causes',st:'X',h:[],m:120,d:['HVAC'],
-    s:['List leaks by location from the equipment log.','Identify vibration, corrosion or brazing causes.','Agree fixes.'],
+    s:['List leaks by location from the equipment log.','Identify vibration, corrosion or brazing causes.','Agree corrective actions with owners and dates and the check that will prove they worked.'],
     a:['Fixes agreed'],t:[],sp:[]}]],
   ['MT03.04','Improve refrigeration efficiency','CD','Reduce energy use of the circuit.',['FM04','FM01'],[
    {n:'Assess efficiency improvements',st:'X',h:[],m:180,d:['HVAC','ENERGY'],
-    s:['Measure COP from power and capacity data.','Assess floating head pressure, condenser cleaning and controls.','Approve changes.'],
+    s:['Measure COP from power and capacity data.','Assess floating head pressure, condenser cleaning and controls.','Raise the changes through management of change with the expected benefit and get engineering approval.'],
     a:['Approved changes'],t:[],sp:[]}]],
   ['MT03.05','Rectify refrigerant safety deficiencies','D','Restore leak detection, relief discharge and signage.',['FM03','FM05'],[
    {n:'Repair leak detection and relief discharge',st:'R',h:['REFRIG','ELE-LIVE'],m:120,d:['HVAC'],

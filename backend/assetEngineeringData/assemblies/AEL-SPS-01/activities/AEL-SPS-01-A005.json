@@ -62,7 +62,7 @@
     {
      "step": 2,
      "title": "",
-     "instruction": "List damaged items.",
+     "instruction": "List damaged stored items with the damage type and location.",
      "phase": "EXECUTE",
      "minutes": 27,
      "crew": 1,
@@ -75,7 +75,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Identify causes.",
+     "instruction": "Identify causes: humidity, handling, vibration or packaging.",
      "phase": "EXECUTE",
      "minutes": 27,
      "crew": 1,
@@ -88,7 +88,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Agree fixes.",
+     "instruction": "Agree corrective actions with owners and dates and the check that will prove they worked.",
      "phase": "EXECUTE",
      "minutes": 26,
      "crew": 1,

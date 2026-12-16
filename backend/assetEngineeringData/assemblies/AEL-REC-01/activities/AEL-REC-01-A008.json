@@ -102,7 +102,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Retest.",
+     "instruction": "Retest after the correction and record the result against the requirement.",
      "phase": "EXECUTE",
      "minutes": 26,
      "crew": 1,

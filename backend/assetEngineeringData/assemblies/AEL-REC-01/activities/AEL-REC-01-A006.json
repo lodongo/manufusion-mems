@@ -73,7 +73,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Identify the cause.",
+     "instruction": "Identify the cause from dryer, drain and temperature evidence.",
      "phase": "EXECUTE",
      "minutes": 37,
      "crew": 1,
@@ -86,7 +86,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Agree the fix.",
+     "instruction": "Agree the corrective action, its owner and the check that will prove it worked.",
      "phase": "EXECUTE",
      "minutes": 36,
      "crew": 1,

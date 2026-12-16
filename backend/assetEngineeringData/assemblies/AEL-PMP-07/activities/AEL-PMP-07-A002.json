@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK_AND_DO",
- "objective": "Restore pressure.",
+ "objective": "Restore discharge pressure lost through worn suction or discharge valves.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
@@ -98,7 +98,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Release pressure.",
+     "instruction": "Release discharge pressure and prove zero on the gauge.",
      "phase": "EXECUTE",
      "minutes": 60,
      "crew": 1,

@@ -8,7 +8,7 @@
  "activityTypeCode": "AT05",
  "activityTypeName": "Engineering Improvement",
  "nature": "CHECK_AND_DO",
- "objective": "Fix sizing.",
+ "objective": "Remove cavitation damage by correcting valve sizing, trim type or the pressure drop it takes.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

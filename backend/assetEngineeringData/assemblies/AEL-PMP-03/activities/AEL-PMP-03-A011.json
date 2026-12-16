@@ -96,7 +96,7 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Fit shaft guard.",
+     "instruction": "Fit the drive shaft guard to ISO 13857 distances.",
      "phase": "EXECUTE",
      "minutes": 15,
      "crew": 1,

@@ -8,7 +8,7 @@
  "activityTypeCode": "AT10",
  "activityTypeName": "Preservation and Return to Service",
  "nature": "DO",
- "objective": "Keep spares fit.",
+ "objective": "Keep spare safety devices fit, in date and of the approved safety category.",
  "trigger": "",
  "frequencyCode": "FRQ-008",
  "frequencyLabel": "Annual",

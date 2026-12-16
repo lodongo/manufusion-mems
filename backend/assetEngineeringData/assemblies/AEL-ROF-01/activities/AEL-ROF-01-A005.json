@@ -86,7 +86,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Agree repairs.",
+     "instruction": "Agree the repairs, their priority and the dry-weather window to do them.",
      "phase": "EXECUTE",
      "minutes": 36,
      "crew": 1,

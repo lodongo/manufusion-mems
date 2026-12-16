@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Restore signals.",
+ "objective": "Restore the field signals lost when an I/O module fails, without losing the controller program.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

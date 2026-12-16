@@ -60,7 +60,7 @@
     {
      "step": 2,
      "title": "",
-     "instruction": "Inspect the damage.",
+     "instruction": "Inspect the damage and compare it with the acceptance limits.",
      "phase": "EXECUTE",
      "minutes": 27,
      "crew": 1,
@@ -92,7 +92,7 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Update the record.",
+     "instruction": "Update the preservation record and the stock status.",
      "phase": "EXECUTE",
      "minutes": 26,
      "crew": 1,

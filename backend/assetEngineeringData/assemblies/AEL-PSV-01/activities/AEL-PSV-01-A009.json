@@ -8,7 +8,7 @@
  "activityTypeCode": "AT09",
  "activityTypeName": "Overhaul and Refurbishment",
  "nature": "DO",
- "objective": "Renew internals.",
+ "objective": "Renew the relief valve internals before seat damage or spring set affects the set pressure.",
  "trigger": "",
  "frequencyCode": "FRQ-010",
  "frequencyLabel": "Every 3 years",

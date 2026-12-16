@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK",
- "objective": "Plan replacement.",
+ "objective": "Plan rope replacement from wear, broken wire and diameter trends.",
  "trigger": "",
  "frequencyCode": "FRQ-007",
  "frequencyLabel": "Semiannual",

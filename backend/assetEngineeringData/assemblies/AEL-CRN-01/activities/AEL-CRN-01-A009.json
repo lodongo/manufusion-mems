@@ -8,7 +8,7 @@
  "activityTypeCode": "AT09",
  "activityTypeName": "Overhaul and Refurbishment",
  "nature": "DO",
- "objective": "Renew wear parts.",
+ "objective": "Renew hoist, travel and brake wear parts before they fail in service.",
  "trigger": "",
  "frequencyCode": "FRQ-011",
  "frequencyLabel": "Every 5 years",
