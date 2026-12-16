@@ -1,0 +1,684 @@
+{
+ "code": "AEL-PRS-01-A007",
+ "name": "Planned clutch-brake or hydraulic valve overhaul",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
+ "activityTypeCode": "AT09",
+ "activityTypeName": "Overhaul and Refurbishment",
+ "nature": "DO",
+ "objective": "Renew stopping components before performance drops.",
+ "trigger": "",
+ "frequencyCode": "FRQ-010",
+ "frequencyLabel": "Every 3 years",
+ "addressesFailureModes": [
+  "AEL-PRS-01-FM01",
+  "AEL-PRS-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_03_003",
+  "SAF_03_03_001",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_02_005",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_05_001"
+ ],
+ "energySourceLabels": [
+  "Elevated machine component",
+  "Suspended load",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Spring",
+  "AC mains",
+  "Motor control centre",
+  "Compressed air header"
+ ],
+ "durationMinutes": 480,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-PRS-01-A007-T01",
+   "sequence": 1,
+   "name": "Overhaul clutch-brake or safety valve",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_03_003",
+    "SAF_03_03_001",
+    "SAF_03_04_002",
+    "SAF_03_04_004",
+    "SAF_03_02_005",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_05_001"
+   ],
+   "energySourceLabels": [
+    "Elevated machine component",
+    "Suspended load",
+    "Hydraulic power pack",
+    "Hydraulic cylinder",
+    "Spring",
+    "AC mains",
+    "Motor control centre",
+    "Compressed air header"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the press identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Hydraulic power pack; Hydraulic cylinder; Compressed air header. Release or restrain stored energy: Elevated machine component; Suspended load; Spring. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 2,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_106",
+      "SAF_01_09_106",
+      "SAF_01_01_104",
+      "SAF_01_06_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Support the slide on safety blocks.",
+     "phase": "EXECUTE",
+     "minutes": 150,
+     "crew": 2,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_106",
+      "SAF_01_09_106",
+      "SAF_01_01_104",
+      "SAF_01_06_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Replace friction plates and springs, or the safety valve block.",
+     "phase": "EXECUTE",
+     "minutes": 150,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_106",
+      "SAF_01_09_106",
+      "SAF_01_01_104",
+      "SAF_01_06_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Measure stopping time after rebuild.",
+     "phase": "EXECUTE",
+     "minutes": 150,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_106",
+      "SAF_01_09_106",
+      "SAF_01_01_104",
+      "SAF_01_06_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Stopping time within limit"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Hydraulic or mechanical press"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_001",
+    "SAF_09_04_001",
+    "SAF_09_01_003",
+    "SAF_09_03_002",
+    "SAF_09_01_005",
+    "SAF_09_03_001"
+   ],
+   "durationMinutes": 480,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 2,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-PRS-01-A007-T01-R01",
+     "hazardCode": "SAF_01_06_106",
+     "hazardLabel": "Unrestrained raised machine part",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_03_003",
+     "energySourceLabel": "Elevated machine component",
+     "exposure": "Working below or beside a raised or unsupported part of the press during ‘Overhaul clutch-brake or safety valve’; release of a jack, hoist or fastening lets it fall.",
+     "consequence": "Crushed by a falling raised component",
+     "injuryCodes": [
+      "INJ-GRV-01",
+      "INJ-GRV-05"
+     ],
+     "injuryLabels": [
+      "Crush injury or traumatic amputation",
+      "Fatal compression or struck-by injury"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-GRV-HC01-01",
+       "controlLabel": "Lower load or raised component to a stable resting state before exposure",
+       "hierarchyCode": "HC01",
+       "instruction": "Lower the raised part to its rest position or onto the floor before working on it where the job allows.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-GRV-HC03-01",
+       "controlLabel": "Rated positive mechanical supports and locking pins",
+       "hierarchyCode": "HC03",
+       "instruction": "Fit rated mechanical supports or locking pins under any raised part; a jack or hoist alone is not a support.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-GRV-HC04-03",
+       "controlLabel": "Prohibit work beneath unsupported loads",
+       "hierarchyCode": "HC04",
+       "instruction": "Never place any part of the body under a load that is held only by a hoist, jack or hydraulics.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PRS-01-A007-T01-R02",
+     "hazardCode": "SAF_01_09_106",
+     "hazardLabel": "Trapped hydraulic pressure",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_04_002",
+     "energySourceLabel": "Hydraulic power pack",
+     "exposure": "Hydraulic circuit of the press opened during ‘Overhaul clutch-brake or safety valve’; trapped pressure between valves, accumulators or a loaded cylinder releases oil or motion.",
+     "consequence": "High-pressure oil injection, burns or crushing by cylinder movement",
+     "injuryCodes": [
+      "INJ-HYD-01",
+      "INJ-HYD-04",
+      "INJ-HYD-05"
+     ],
+     "injuryLabels": [
+      "High-pressure injection with deep tissue necrosis",
+      "Crush injury from cylinder motion",
+      "Burn from hot hydraulic oil"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HYD-HC03-03",
+       "controlLabel": "Lockable isolation and pressure release provisions",
+       "hierarchyCode": "HC03",
+       "instruction": "Stop the power unit, lock its motor and lower or mechanically support every load held by cylinders of the press.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HYD-HC03-05",
+       "controlLabel": "Accumulator isolation and pressure indication",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate and discharge accumulators through the designed bleed valve; confirm zero on the accumulator gauge.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HYD-HC04-01",
+       "controlLabel": "Approved depressurization and verification by competent staff",
+       "hierarchyCode": "HC04",
+       "instruction": "Relieve trapped pressure at each circuit section and confirm zero on gauges before opening a fitting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-HYD-HC04-02",
+       "controlLabel": "Never use hands to locate pressure leaks",
+       "hierarchyCode": "HC04",
+       "instruction": "Never feel for leaks with hands; use card or paper to find a leak.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-HYD-HC04-05",
+       "controlLabel": "Treat suspected injection injury as emergency",
+       "hierarchyCode": "HC04",
+       "instruction": "Any suspected injection wound is a medical emergency: send for surgical care immediately.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PRS-01-A007-T01-R03",
+     "hazardCode": "SAF_01_01_104",
+     "hazardLabel": "Stored spring release",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_005",
+     "energySourceLabel": "Spring",
+     "exposure": "Releasing spring, belt or brake tension in the press during ‘Overhaul clutch-brake or safety valve’; uncontrolled release propels parts along the line of action.",
+     "consequence": "Struck by released spring, tensioner or component",
+     "injuryCodes": [
+      "INJ-SPR-01",
+      "INJ-SPR-03",
+      "INJ-SPR-04"
+     ],
+     "injuryLabels": [
+      "Blunt impact injury",
+      "Eye globe injury",
+      "Fracture or tendon rupture"
+     ],
+     "impactCode": "SAF_02_01_007",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-SPR-HC03-03",
+       "controlLabel": "Engineered tension release mechanism",
+       "hierarchyCode": "HC03",
+       "instruction": "Release spring or tensioner energy with the designed adjusting screw or release tool, never by removing a retaining fastener under load.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-SPR-HC04-05",
+       "controlLabel": "Verify restraint before disassembly",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify the tension is fully released and the parts are restrained before dismantling.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-SPR-HC04-04",
+       "controlLabel": "Keep personnel outside line of fire",
+       "hierarchyCode": "HC04",
+       "instruction": "Keep body and head out of the line of action of the spring or tensioner during release.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-SPR-HC05-01",
+       "controlLabel": "Impact-rated face and eye protection",
+       "hierarchyCode": "HC05",
+       "instruction": "Impact-rated face and eye protection during release.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PRS-01-A007-T01-R04",
+     "hazardCode": "SAF_01_06_101",
+     "hazardLabel": "Dropped lifted equipment",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_03_003",
+     "energySourceLabel": "Elevated machine component",
+     "exposure": "Lifting press components with a hoist, crane or chain block during ‘Overhaul clutch-brake or safety valve’; failure of a lifting point, sling or hoist drops the load.",
+     "consequence": "Struck or crushed by a dropped load",
+     "injuryCodes": [
+      "INJ-LIFT-01",
+      "INJ-LIFT-02"
+     ],
+     "injuryLabels": [
+      "Crush fracture",
+      "Hand injury during rigging"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-LIFT-HC03-01",
+       "controlLabel": "Rated lifting equipment and certified lifting points",
+       "hierarchyCode": "HC03",
+       "instruction": "Use the designed lifting eyes or certified lifting points of the press; never lift by shafts, pipes or cable glands.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-LIFT-HC04-03",
+       "controlLabel": "Verify load mass and centre of gravity",
+       "hierarchyCode": "HC04",
+       "instruction": "Confirm the part mass and centre of gravity from the drawing or nameplate and select slings and shackles with tagged safe working load.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-LIFT-HC04-02",
+       "controlLabel": "Inspect lifting accessories and equipment",
+       "hierarchyCode": "HC04",
+       "instruction": "Inspect the hoist, slings and shackles before the lift; remove damaged or untagged accessories.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-LIFT-HC04-04",
+       "controlLabel": "Control communications and exclusion zone",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the lift area and keep everyone clear of the load path; one person gives signals.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-LIFT-HC05-01",
+       "controlLabel": "Safety helmet for overhead exposure",
+       "hierarchyCode": "HC05",
+       "instruction": "Safety helmet for everyone in the lift area.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-PRS-01-A007"
+  }
+ ]
+}

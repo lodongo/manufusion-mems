@@ -2,118 +2,283 @@
  "code": "AEL-INJ-01",
  "name": "Injection moulding machine unit",
  "family": "Plastics machinery",
- "status": "PLANNED",
- "description": "Clamping unit, injection unit with screw and barrel heaters, hydraulic or electric drives.",
- "function": "Produce moulded parts at the specified cycle and quality.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Machine with clamp unit and toggle, injection screw and barrel with heater bands, hydraulic or servo drives, mould temperature control and interlocked safety gates.",
+ "function": "Produce mouldings to specification at the set cycle time with the operator protected from the mould area.",
+ "performanceStandard": "Cycle time and shot weight within process window; barrel zones at set temperature; clamp force verified; safety gate interlocks dual-channel healthy.",
+ "operatingContext": "Hot barrel and nozzle, high clamp forces and high-pressure hydraulics; mould changes involve heavy lifts.",
  "sectors": [
   "SEC-PLS",
   "SEC-AUT",
-  "SEC-MFG"
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Toggle injection machines",
+  "Hydraulic injection machines",
+  "All-electric injection machines"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-024",
+  "DIS-003",
+  "DIS-004"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_04_101",
+  "SAF_03_08_004",
+  "SAF_03_08_104",
+  "SAF_03_08_102",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Gas-charged hydraulic accumulator",
+  "Hot surface",
+  "Electric heating element",
+  "Hot water circuit",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-INJ-01-C01",
    "name": "Clamp unit and toggle",
-   "function": ""
+   "function": "Closes and holds the mould"
   },
   {
    "code": "AEL-INJ-01-C02",
    "name": "Injection screw and barrel",
-   "function": ""
+   "function": "Plasticizes and injects"
   },
   {
    "code": "AEL-INJ-01-C03",
    "name": "Barrel heaters",
-   "function": ""
+   "function": "Heat the barrel"
   },
   {
    "code": "AEL-INJ-01-C04",
    "name": "Hydraulic or servo drives",
-   "function": ""
+   "function": "Power movements"
   },
   {
    "code": "AEL-INJ-01-C05",
    "name": "Mould temperature control",
-   "function": ""
+   "function": "Controls mould temperature"
   },
   {
    "code": "AEL-INJ-01-C06",
    "name": "Safety gates",
-   "function": ""
+   "function": "Protect the mould area"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-INJ-01-FM01",
+   "component": "Injection screw and barrel",
+   "function": "",
+   "failureMode": "Screw and barrel wear",
+   "failureMasterCode": "FM-I-D427A90ECD38",
+   "failureMasterLabel": "Process unit fails to produce required output",
+   "mechanism": "Abrasive fillers wear flights and the check ring",
+   "causes": [
+    "Glass-filled materials",
+    "Misalignment"
+   ],
+   "localEffect": "Shot size variation",
+   "endEffect": "Rejects",
+   "detectionMethods": [
+    "Check ring test",
+    "Screw measurement"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-INJ-01-A005",
+    "AEL-INJ-01-A006",
+    "AEL-INJ-01-A007",
+    "AEL-INJ-01-A010",
+    "AEL-INJ-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-INJ-01-FM02",
+   "component": "Barrel heaters",
+   "function": "",
+   "failureMode": "Heater band failure",
+   "failureMasterCode": "FM-I-485FC1573506",
+   "failureMasterLabel": "Heater fails to deliver required heat",
+   "mechanism": "Element burn-out or loose clamp",
+   "causes": [
+    "Loose clamps",
+    "Thermocouple fault"
+   ],
+   "localEffect": "Zone below temperature",
+   "endEffect": "Cold slug and rejects",
+   "detectionMethods": [
+    "Zone current monitoring"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-INJ-01-A001",
+    "AEL-INJ-01-A002",
+    "AEL-INJ-01-A005",
+    "AEL-INJ-01-A010",
+    "AEL-INJ-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-INJ-01-FM03",
+   "component": "Safety gates",
+   "function": "",
+   "failureMode": "Gate interlock fails",
+   "failureMasterCode": "FM-I-3CC439316566",
+   "failureMasterLabel": "Interlock fails to recognize safe condition",
+   "mechanism": "Switch damage or bypass",
+   "causes": [
+    "Damage",
+    "Bypass"
+   ],
+   "localEffect": "Clamp moves with gate open",
+   "endEffect": "Crush injury",
+   "detectionMethods": [
+    "Interlock test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-INJ-01-A001",
+    "AEL-INJ-01-A004",
+    "AEL-INJ-01-A008",
+    "AEL-INJ-01-A009",
+    "AEL-INJ-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-INJ-01-FM04",
+   "component": "Clamp unit and toggle",
+   "function": "",
+   "failureMode": "Toggle pin wear",
+   "failureMasterCode": "FM-I-1676049AD416",
+   "failureMasterLabel": "Bearing fails to maintain clearance",
+   "mechanism": "Wear from lubrication failure",
+   "causes": [
+    "Lubrication failure"
+   ],
+   "localEffect": "Clamp force loss",
+   "endEffect": "Flash and mould damage",
+   "detectionMethods": [
+    "Clamp force check"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-INJ-01-A003",
+    "AEL-INJ-01-A013",
+    "AEL-INJ-01-A014",
+    "AEL-INJ-01-A015"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The injection moulding machine does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the injection moulding machine itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The injection moulding machine is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the injection moulding machine because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 71,
+  "risks": 20,
+  "mitigations": 75,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 21,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT08": 1,
+   "AT15": 1,
+   "AT07": 1,
+   "AT09": 2,
+   "AT06": 2,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 7
+  }
  },
  "references": [],
  "executionAuthorized": false,
