@@ -1,0 +1,596 @@
+{
+ "code": "AEL-RET-01-A006",
+ "name": "Statutory pressure vessel examination of the retort",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.05",
+ "subcategoryName": "Statutory & Regulatory Maintenance",
+ "activityTypeCode": "AT14",
+ "activityTypeName": "Statutory Examination and Compliance",
+ "nature": "CHECK",
+ "objective": "Meet pressure system regulations.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
+ "addressesFailureModes": [
+  "AEL-RET-01-FM01",
+  "AEL-RET-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_105",
+  "SAF_03_06_101",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_05_001",
+  "SAF_03_06_102"
+ ],
+ "energySourceLabels": [
+  "Pressurized filtration housing",
+  "Pressurized process liquid",
+  "AC mains",
+  "Motor control centre",
+  "Compressed air header",
+  "Water main"
+ ],
+ "durationMinutes": 960,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_03_001",
+  "SAF_08_01_005",
+  "SAF_08_04_002"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-RET-01-A006-T01",
+   "sequence": 1,
+   "name": "Present the retort for examination",
+   "nature": "CHECK",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_06_105",
+    "SAF_03_06_101",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_05_001",
+    "SAF_03_06_102"
+   ],
+   "energySourceLabels": [
+    "Pressurized filtration housing",
+    "Pressurized process liquid",
+    "AC mains",
+    "Motor control centre",
+    "Compressed air header",
+    "Water main"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the retort identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Compressed air header; Pressurized filtration housing; Pressurized process liquid; Water main. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 2,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_005",
+      "SAF_01_09_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Isolate, depressurize and cool.",
+     "phase": "EXECUTE",
+     "minutes": 465,
+     "crew": 2,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_14_001",
+      "SAF_01_09_005",
+      "SAF_01_09_010"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Present for examination and test the safety valve.",
+     "phase": "EXECUTE",
+     "minutes": 465,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_14_001",
+      "SAF_01_09_005",
+      "SAF_01_09_010"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Report issued"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Retort and autoclave"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_04_004",
+    "SAF_09_01_005",
+    "SAF_09_03_003",
+    "SAF_09_03_002"
+   ],
+   "durationMinutes": 960,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 2,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC10",
+     "AC15",
+     "AC04"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_03_001",
+     "SAF_08_01_005",
+     "SAF_08_04_002"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-RET-01-A006-T01-R01",
+     "hazardCode": "SAF_01_14_001",
+     "hazardLabel": "Oxygen deficient atmosphere",
+     "hazardCategory": "Confined spaces",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Entry into the retort vessel, casing or pit during ‘Present the retort for examination’; oxygen-deficient, toxic or flammable atmosphere and difficult rescue.",
+     "consequence": "Asphyxiation, poisoning or entrapment inside the confined space",
+     "injuryCodes": [
+      "INJ-ASPH-01",
+      "INJ-ASPH-02"
+     ],
+     "injuryLabels": [
+      "Hypoxic collapse",
+      "Loss of consciousness"
+     ],
+     "impactCode": "SAF_02_01_013",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ASPH-HC01-01",
+       "controlLabel": "Avoid entry by remote inspection or cleaning",
+       "hierarchyCode": "HC01",
+       "instruction": "Inspect with a camera or from the manway without entry wherever that achieves the purpose.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ASPH-HC03-03",
+       "controlLabel": "Positive isolation from gas and process inflow",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate the retort from all inflows by blanking or disconnecting lines, not by valves alone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ASPH-HC03-01",
+       "controlLabel": "Fixed ventilation designed for actual atmosphere",
+       "hierarchyCode": "HC03",
+       "instruction": "Ventilate with forced air for the planned purge time before and during entry.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ASPH-HC04-01",
+       "controlLabel": "Competent confined-space classification and permit",
+       "hierarchyCode": "HC04",
+       "instruction": "Confined space entry permit issued by the competent authorizer.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ASPH-HC04-02",
+       "controlLabel": "Pre-entry and ongoing atmosphere testing as required",
+       "hierarchyCode": "HC04",
+       "instruction": "Test oxygen, flammable gas and toxic gas before entry and continuously during the work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 6,
+       "controlCode": "CTL-ASPH-HC04-03",
+       "controlLabel": "Attendant, communication and rescue plan",
+       "hierarchyCode": "HC04",
+       "instruction": "Trained attendant outside the entry, communication with the entrant and a rehearsed rescue plan with retrieval equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RET-01-A006-T01-R02",
+     "hazardCode": "SAF_01_09_005",
+     "hazardLabel": "Steam release",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_105",
+     "energySourceLabel": "Pressurized filtration housing",
+     "exposure": "Steam and condensate in the retort lines during ‘Present the retort for examination’; a passing isolation valve or trapped condensate flashes to steam on opening.",
+     "consequence": "Severe scalds from steam or flashing condensate",
+     "injuryCodes": [
+      "INJ-STM-01",
+      "INJ-STM-02"
+     ],
+     "injuryLabels": [
+      "Severe scalding and deep dermal burns",
+      "Airway burns from steam inhalation"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-STM-HC03-02",
+       "controlLabel": "Lockable isolation with safe vent and drain provisions",
+       "hierarchyCode": "HC03",
+       "instruction": "Close and lock both upstream and downstream isolation valves of the retort and open the drain and vent between them.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-STM-HC04-01",
+       "controlLabel": "Verify isolation, pressure, temperature and residual condensate before opening",
+       "hierarchyCode": "HC04",
+       "instruction": "Confirm zero pressure, cool surface temperature and no condensate in the section before loosening any joint.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-STM-HC04-04",
+       "controlLabel": "Control steam admission and thermal cycling under approved procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Readmit steam slowly through the warming valve, draining condensate, to avoid water hammer.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-STM-HC05-02",
+       "controlLabel": "Face shield over eye protection",
+       "hierarchyCode": "HC05",
+       "instruction": "Face shield over safety glasses and heat-resistant gloves while breaking joints.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RET-01-A006-T01-R03",
+     "hazardCode": "SAF_01_09_010",
+     "hazardLabel": "Pressurized pipe opening",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_101",
+     "energySourceLabel": "Pressurized process liquid",
+     "exposure": "Opening the retort pressure boundary (flanges, covers, plugs) during ‘Present the retort for examination’; trapped pressure or a passing valve releases fluid and parts.",
+     "consequence": "Struck by released parts or fluid jet, injection or splash",
+     "injuryCodes": [
+      "INJ-PRS-01",
+      "INJ-PRS-02",
+      "INJ-PRS-04"
+     ],
+     "injuryLabels": [
+      "Blunt or penetrating injury from fragments",
+      "High-pressure injection injury",
+      "Eye injury"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PRS-HC03-02",
+       "controlLabel": "Lockable isolation and monitored pressure indication",
+       "hierarchyCode": "HC03",
+       "instruction": "Close and lock the suction, discharge and bypass valves of the retort; fit blanks or double block and bleed where the isolation must be positive.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PRS-HC03-03",
+       "controlLabel": "Engineered drain or vent to safe location",
+       "hierarchyCode": "HC03",
+       "instruction": "Drain and vent through the designed drain and vent points to a safe location before any fastener is loosened.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PRS-HC04-02",
+       "controlLabel": "Verify isolation and residual pressure",
+       "hierarchyCode": "HC04",
+       "instruction": "Confirm zero pressure on a gauge, then crack the joint furthest from the body first and keep the face clear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PRS-HC05-01",
+       "controlLabel": "Impact eye and face protection",
+       "hierarchyCode": "HC05",
+       "instruction": "Face shield over safety glasses while breaking the joint.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-PRS-HC05-02",
+       "controlLabel": "Medium-compatible protective clothing and gloves",
+       "hierarchyCode": "HC05",
+       "instruction": "Gloves and clothing compatible with the process fluid.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-RET-01-A006"
+  }
+ ]
+}

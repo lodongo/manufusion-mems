@@ -2,113 +2,272 @@
  "code": "AEL-RET-01",
  "name": "Retort and autoclave",
  "family": "Thermal processing",
- "status": "PLANNED",
- "description": "Pressure vessel with door, steam or water spray, controls and validated cycle.",
- "function": "Sterilize product or loads to a validated lethality.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Pressure vessel with quick-opening door and interlock, steam or water spray system, temperature probes and a validated cycle controller.",
+ "function": "Sterilize product to a validated lethality without damaging packs.",
+ "performanceStandard": "Cycle reaches and holds temperature in all zones; door interlock prevents opening under pressure; temperature records complete.",
+ "operatingContext": "A pressure vessel with quick-opening door; failed cycles cause unsafe food; the cycle is validated and changes need revalidation.",
  "sectors": [
   "SEC-FNB",
   "SEC-PHA",
   "SEC-HLT"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "Food retorts",
+  "Pharmaceutical autoclaves"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-005",
+  "DIS-042",
+  "DIS-041"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_105",
+  "SAF_03_06_101",
+  "SAF_03_08_004",
+  "SAF_03_06_102",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_05_001",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "Pressurized filtration housing",
+  "Pressurized process liquid",
+  "Hot surface",
+  "Water main",
+  "AC mains",
+  "Motor control centre",
+  "Compressed air header",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-RET-01-C01",
    "name": "Pressure vessel and door",
-   "function": ""
+   "function": "Contains the cycle"
   },
   {
    "code": "AEL-RET-01-C02",
    "name": "Door interlock",
-   "function": ""
+   "function": "Prevents opening under pressure"
   },
   {
    "code": "AEL-RET-01-C03",
    "name": "Steam and water system",
-   "function": ""
+   "function": "Heats and cools"
   },
   {
    "code": "AEL-RET-01-C04",
    "name": "Temperature probes",
-   "function": ""
+   "function": "Measure the cycle"
   },
   {
    "code": "AEL-RET-01-C05",
    "name": "Cycle controller",
-   "function": ""
+   "function": "Runs and records"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-RET-01-FM01",
+   "component": "Door interlock",
+   "function": "",
+   "failureMode": "Interlock fails",
+   "failureMasterCode": "FM-I-3CC439316566",
+   "failureMasterLabel": "Interlock fails to recognize safe condition",
+   "mechanism": "Switch or pressure sensor failure",
+   "causes": [
+    "Wear",
+    "Damage"
+   ],
+   "localEffect": "Door unlocks under pressure on test",
+   "endEffect": "Fatal injury",
+   "detectionMethods": [
+    "Interlock proof test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 100,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-RET-01-A006",
+    "AEL-RET-01-A007",
+    "AEL-RET-01-A008",
+    "AEL-RET-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-RET-01-FM02",
+   "component": "Steam and water system",
+   "function": "",
+   "failureMode": "Cycle fails to reach temperature",
+   "failureMasterCode": "FM-I-CF62F09DB858",
+   "failureMasterLabel": "Sterilization system fails to achieve required cycle conditions",
+   "mechanism": "Steam supply or venting fault",
+   "causes": [
+    "Low steam pressure",
+    "Vent valve fault"
+   ],
+   "localEffect": "Cycle deviation alarm",
+   "endEffect": "Under-processed product",
+   "detectionMethods": [
+    "Cycle records"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-RET-01-A001",
+    "AEL-RET-01-A003",
+    "AEL-RET-01-A004",
+    "AEL-RET-01-A005",
+    "AEL-RET-01-A010",
+    "AEL-RET-01-A011",
+    "AEL-RET-01-A013",
+    "AEL-RET-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-RET-01-FM03",
+   "component": "Temperature probes",
+   "function": "",
+   "failureMode": "Probe drift",
+   "failureMasterCode": "FM-I-35040238C802",
+   "failureMasterLabel": "Temperature sensing fails to represent process",
+   "mechanism": "Sensor ageing",
+   "causes": [
+    "Age"
+   ],
+   "localEffect": "Calibration error",
+   "endEffect": "Wrong cycle",
+   "detectionMethods": [
+    "Calibration"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-RET-01-A009",
+    "AEL-RET-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-RET-01-FM04",
+   "component": "Pressure vessel and door",
+   "function": "",
+   "failureMode": "Door seal leak",
+   "failureMasterCode": "FM-I-41A347CAF2DF",
+   "failureMasterLabel": "Static seal fails to contain liquid",
+   "mechanism": "Seal wear",
+   "causes": [
+    "Wear",
+    "Damage"
+   ],
+   "localEffect": "Steam leak at door",
+   "endEffect": "Cycle failure",
+   "detectionMethods": [
+    "Visual"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 2,
+   "rpn": 48,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-RET-01-A002",
+    "AEL-RET-01-A003",
+    "AEL-RET-01-A004",
+    "AEL-RET-01-A006",
+    "AEL-RET-01-A007",
+    "AEL-RET-01-A015"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The retort does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the retort beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The retort is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the retort because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 3,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 70,
+  "risks": 25,
+  "mitigations": 102,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT12": 1,
+   "AT07": 1,
+   "AT15": 1,
+   "AT14": 1,
+   "AT09": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 12,
+   "AC01": 3
+  }
  },
  "references": [],
  "executionAuthorized": false,

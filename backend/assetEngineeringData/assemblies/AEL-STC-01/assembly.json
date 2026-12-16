@@ -2,112 +2,263 @@
  "code": "AEL-STC-01",
  "name": "Steriliser (healthcare)",
  "family": "Medical equipment",
- "status": "PLANNED",
- "description": "Steam steriliser chamber with door seal, vacuum pump and controller.",
- "function": "Sterilize instruments and loads to validated conditions.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Steam steriliser chamber and jacket with door and seal, vacuum pump, steam generator, and controller and recorder.",
+ "function": "Sterilize instruments and loads to validated conditions with records for each cycle.",
+ "performanceStandard": "Bowie-Dick test passes daily; vacuum leak rate within limit; cycle records complete; door interlock working.",
+ "operatingContext": "Failed sterilization harms patients; the chamber is a pressure vessel; records are part of patient safety.",
  "sectors": [
   "SEC-HLT",
   "SEC-PHA"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "Hospital steam sterilisers",
+  "Benchtop sterilisers"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-005",
+  "DIS-041"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_105",
+  "SAF_03_06_101",
+  "SAF_03_08_004",
+  "SAF_03_01_001",
+  "SAF_03_01_106"
+ ],
+ "energySourceLabels": [
+  "Pressurized filtration housing",
+  "Pressurized process liquid",
+  "Hot surface",
+  "AC mains",
+  "Motor control centre"
+ ],
  "components": [
   {
    "code": "AEL-STC-01-C01",
    "name": "Chamber and jacket",
-   "function": ""
+   "function": "Contain the cycle"
   },
   {
    "code": "AEL-STC-01-C02",
    "name": "Door and seal",
-   "function": ""
+   "function": "Seal the chamber"
   },
   {
    "code": "AEL-STC-01-C03",
    "name": "Vacuum pump",
-   "function": ""
+   "function": "Removes air"
   },
   {
    "code": "AEL-STC-01-C04",
    "name": "Steam generator",
-   "function": ""
+   "function": "Supplies steam"
   },
   {
    "code": "AEL-STC-01-C05",
    "name": "Controller and recorder",
-   "function": ""
+   "function": "Runs and records"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-STC-01-FM01",
+   "component": "Vacuum pump",
+   "function": "",
+   "failureMode": "Air removal fails",
+   "failureMasterCode": "FM-I-76D2EC99ED01",
+   "failureMasterLabel": "Vacuum source fails to generate vacuum",
+   "mechanism": "Pump wear or seal water fault",
+   "causes": [
+    "Wear",
+    "Low seal water"
+   ],
+   "localEffect": "Bowie-Dick test fail",
+   "endEffect": "Non-sterile loads",
+   "detectionMethods": [
+    "Bowie-Dick test",
+    "Leak test"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-STC-01-A001",
+    "AEL-STC-01-A003",
+    "AEL-STC-01-A004",
+    "AEL-STC-01-A007",
+    "AEL-STC-01-A010",
+    "AEL-STC-01-A013",
+    "AEL-STC-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-STC-01-FM02",
+   "component": "Door and seal",
+   "function": "",
+   "failureMode": "Chamber leak",
+   "failureMasterCode": "FM-I-4B46D6640C11",
+   "failureMasterLabel": "Vacuum boundary fails to maintain tightness",
+   "mechanism": "Door seal wear",
+   "causes": [
+    "Wear"
+   ],
+   "localEffect": "Leak test fail",
+   "endEffect": "Non-sterile loads",
+   "detectionMethods": [
+    "Vacuum leak test"
+   ],
+   "severity": 9,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-STC-01-A001",
+    "AEL-STC-01-A002",
+    "AEL-STC-01-A005",
+    "AEL-STC-01-A008",
+    "AEL-STC-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-STC-01-FM03",
+   "component": "Controller and recorder",
+   "function": "",
+   "failureMode": "Cycle records lost or wrong",
+   "failureMasterCode": "FM-I-75AD49EC89E3",
+   "failureMasterLabel": "Monitoring system fails to record required evidence",
+   "mechanism": "Recorder or sensor failure",
+   "causes": [
+    "Sensor drift"
+   ],
+   "localEffect": "Missing records",
+   "endEffect": "Loads cannot be released",
+   "detectionMethods": [
+    "Record review"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-STC-01-A006",
+    "AEL-STC-01-A009",
+    "AEL-STC-01-A011",
+    "AEL-STC-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-STC-01-FM04",
+   "component": "Steam generator",
+   "function": "",
+   "failureMode": "Steam quality poor",
+   "failureMasterCode": "FM-I-D62C5626D328",
+   "failureMasterLabel": "Heat supply fails to reach process",
+   "mechanism": "Scale or wet steam",
+   "causes": [
+    "Water quality"
+   ],
+   "localEffect": "Wet loads",
+   "endEffect": "Non-sterile loads",
+   "detectionMethods": [
+    "Steam quality test"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-STC-01-A003",
+    "AEL-STC-01-A006",
+    "AEL-STC-01-A010",
+    "AEL-STC-01-A011",
+    "AEL-STC-01-A014",
+    "AEL-STC-01-A015"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The steriliser does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the steriliser beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The steriliser is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the steriliser because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 71,
+  "risks": 20,
+  "mitigations": 77,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 6,
+   "AT12": 1,
+   "AT07": 2,
+   "AT15": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT01": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 11,
+   "AC01": 4
+  }
  },
  "references": [],
  "executionAuthorized": false,
