@@ -2,125 +2,297 @@
  "code": "AEL-BUE-01",
  "name": "Bucket elevator",
  "family": "Conveyors",
- "status": "PLANNED",
- "description": "Buckets on a belt or chain running in a casing between head and boot pulleys.",
- "function": "Lift bulk solids vertically.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Vertical belt or chain carrying buckets between a head pulley with drive and backstop and a boot pulley with take-up, enclosed in a casing, with speed and belt alignment sensors.",
+ "function": "Lift bulk material at the design rate without roll-back, spillage or ignition sources in dusty atmospheres.",
+ "performanceStandard": "Design throughput; belt or chain tracking central; speed switch and alignment switches healthy; backstop holds; buckets and bolts intact.",
+ "operatingContext": "Combustible dusts make belt slip and hot bearings ignition sources; boot chokes are common; roll-back on stop if the backstop fails.",
  "sectors": [
-  "SEC-AGR",
-  "SEC-CEM",
   "SEC-MIN",
+  "SEC-CEM",
+  "SEC-AGR",
   "SEC-FNB",
-  "SEC-CHE"
+  "SEC-CHE",
+  "SEC-PWR",
+  "SEC-WST",
+  "SEC-PPR",
+  "SEC-MET"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Grain elevators",
+  "Cement and clinker elevators",
+  "Fertilizer elevators"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-003"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_006",
+  "SAF_03_02_104",
+  "SAF_03_03_005",
+  "SAF_03_03_001",
+  "SAF_03_03_003"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Tensioned belt",
+  "Chain drive",
+  "Inclined conveyor",
+  "Suspended load",
+  "Elevated machine component"
+ ],
  "components": [
   {
    "code": "AEL-BUE-01-C01",
    "name": "Belt or chain",
-   "function": ""
+   "function": "Carries the buckets"
   },
   {
    "code": "AEL-BUE-01-C02",
    "name": "Buckets",
-   "function": ""
+   "function": "Hold the material"
   },
   {
    "code": "AEL-BUE-01-C03",
    "name": "Head pulley and drive",
-   "function": ""
+   "function": "Drives the belt"
   },
   {
    "code": "AEL-BUE-01-C04",
    "name": "Boot pulley and take-up",
-   "function": ""
+   "function": "Tensions and returns the belt"
   },
   {
    "code": "AEL-BUE-01-C05",
    "name": "Casing",
-   "function": ""
+   "function": "Encloses and contains dust"
   },
   {
    "code": "AEL-BUE-01-C06",
    "name": "Backstop",
-   "function": ""
+   "function": "Prevents roll-back"
   },
   {
    "code": "AEL-BUE-01-C07",
    "name": "Speed and misalignment sensors",
-   "function": ""
+   "function": "Detect slip and tracking faults"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-BUE-01-FM01",
+   "component": "Belt or chain",
+   "function": "",
+   "failureMode": "Belt slip or misalignment",
+   "failureMasterCode": "FM-I-E53E06106F05",
+   "failureMasterLabel": "Belt fails to maintain tracking",
+   "mechanism": "Take-up loss, lagging wear or boot choke cause slip and rubbing on the casing",
+   "causes": [
+    "Boot choke",
+    "Worn lagging",
+    "Low tension"
+   ],
+   "localEffect": "Hot spots, speed loss",
+   "endEffect": "Dust explosion ignition source; belt damage",
+   "detectionMethods": [
+    "Speed switch",
+    "Alignment sensors",
+    "Bearing temperature"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BUE-01-A001",
+    "AEL-BUE-01-A004",
+    "AEL-BUE-01-A005",
+    "AEL-BUE-01-A006",
+    "AEL-BUE-01-A007",
+    "AEL-BUE-01-A008",
+    "AEL-BUE-01-A009",
+    "AEL-BUE-01-A010",
+    "AEL-BUE-01-A011",
+    "AEL-BUE-01-A012",
+    "AEL-BUE-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-BUE-01-FM02",
+   "component": "Buckets",
+   "function": "",
+   "failureMode": "Buckets torn off or bolts loose",
+   "failureMasterCode": "FM-I-00E5C5E481B7",
+   "failureMasterLabel": "Fastener fails to retain clamping force",
+   "mechanism": "Impact loading and bolt loosening",
+   "causes": [
+    "Overfeeding",
+    "Wrong bolts"
+   ],
+   "localEffect": "Banging in the casing",
+   "endEffect": "Belt damage and spillage",
+   "detectionMethods": [
+    "Inspection through doors"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BUE-01-A002",
+    "AEL-BUE-01-A003",
+    "AEL-BUE-01-A007",
+    "AEL-BUE-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-BUE-01-FM03",
+   "component": "Backstop",
+   "function": "",
+   "failureMode": "Backstop fails to hold",
+   "failureMasterCode": "FM-I-4EAE66D22C3B",
+   "failureMasterLabel": "Holding device fails to retain position",
+   "mechanism": "Backstop wear or wrong installation",
+   "causes": [
+    "Wear",
+    "Lubrication"
+   ],
+   "localEffect": "Roll-back on stop",
+   "endEffect": "Boot choke and injury",
+   "detectionMethods": [
+    "Backstop test"
+   ],
+   "severity": 8,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BUE-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-BUE-01-FM04",
+   "component": "Head pulley and drive",
+   "function": "",
+   "failureMode": "Head bearing overheating",
+   "failureMasterCode": "FM-I-1EA1063C5697",
+   "failureMasterLabel": "Bearing fails to support smooth rotation",
+   "mechanism": "Lubrication failure or misalignment",
+   "causes": [
+    "Missed lubrication"
+   ],
+   "localEffect": "Hot bearing",
+   "endEffect": "Ignition source and failure",
+   "detectionMethods": [
+    "Bearing temperature sensor"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 81,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BUE-01-A003",
+    "AEL-BUE-01-A004",
+    "AEL-BUE-01-A005",
+    "AEL-BUE-01-A008",
+    "AEL-BUE-01-A011",
+    "AEL-BUE-01-A014"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The bucket elevator does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the bucket elevator itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The bucket elevator is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the bucket elevator because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The bucket elevator has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
   },
   "components": 7,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 72,
+  "risks": 26,
+  "mitigations": 104,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 21,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT08": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT06": 1,
+   "AT01": 2,
+   "AT05": 1,
+   "AT13": 1,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 5,
+   "AC01": 7,
+   "AC20": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,
