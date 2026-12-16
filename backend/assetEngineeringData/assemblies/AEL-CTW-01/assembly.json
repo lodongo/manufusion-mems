@@ -2,121 +2,276 @@
  "code": "AEL-CTW-01",
  "name": "Evaporative cooling tower",
  "family": "HVAC",
- "status": "PLANNED",
- "description": "Fill, basin, fan and drive, drift eliminators and water treatment.",
- "function": "Reject heat from the cooling water circuit to atmosphere.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Cooling tower with fan and gear drive, fill, drift eliminators, basin and strainer, water distribution and water treatment.",
+ "function": "Cool water to the design temperature while controlling Legionella and drift.",
+ "performanceStandard": "Approach at design; fan vibration low; fill clean; water treatment within limits; Legionella results within action levels.",
+ "operatingContext": "A legally controlled Legionella risk; fan drive failures and fill fouling reduce performance.",
  "sectors": [
   "SEC-PWR",
   "SEC-CHE",
-  "SEC-BLD",
+  "SEC-OIL",
   "SEC-FNB",
-  "SEC-PLS",
-  "SEC-MFG"
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-BLD",
+  "SEC-HLT"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Process cooling towers",
+  "HVAC condenser water towers"
+ ],
  "disciplineCodes": [
+  "DIS-022",
+  "DIS-057",
   "DIS-002"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_118",
+  "SAF_03_02_001",
+  "SAF_03_02_103",
+  "SAF_03_06_102",
+  "SAF_03_07_126",
+  "SAF_03_03_002"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Fan impeller",
+  "Rotating shaft",
+  "Gear train",
+  "Water main",
+  "Mixed incompatible chemical inventory",
+  "Raised platform"
+ ],
  "components": [
   {
    "code": "AEL-CTW-01-C01",
    "name": "Fan and gear drive",
-   "function": ""
+   "function": "Moves air"
   },
   {
    "code": "AEL-CTW-01-C02",
    "name": "Fill",
-   "function": ""
+   "function": "Increases contact area"
   },
   {
    "code": "AEL-CTW-01-C03",
    "name": "Drift eliminators",
-   "function": ""
+   "function": "Limit drift"
   },
   {
    "code": "AEL-CTW-01-C04",
    "name": "Basin and strainer",
-   "function": ""
+   "function": "Collect water"
   },
   {
    "code": "AEL-CTW-01-C05",
    "name": "Water distribution",
-   "function": ""
+   "function": "Spreads water"
   },
   {
    "code": "AEL-CTW-01-C06",
    "name": "Water treatment",
-   "function": ""
+   "function": "Controls scale, corrosion and bacteria"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-CTW-01-FM01",
+   "component": "Water treatment",
+   "function": "",
+   "failureMode": "Microbial growth",
+   "failureMasterCode": "FM-I-9CDAE5CE74AA",
+   "failureMasterLabel": "Treatment system fails to remove contaminants",
+   "mechanism": "Biocide dosing failure or dead legs",
+   "causes": [
+    "Dosing failure",
+    "Stagnation"
+   ],
+   "localEffect": "High bacteria counts",
+   "endEffect": "Legionella outbreak",
+   "detectionMethods": [
+    "Dip slides",
+    "Legionella samples"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CTW-01-A003",
+    "AEL-CTW-01-A004",
+    "AEL-CTW-01-A005",
+    "AEL-CTW-01-A007",
+    "AEL-CTW-01-A011",
+    "AEL-CTW-01-A012",
+    "AEL-CTW-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-CTW-01-FM02",
+   "component": "Fill",
+   "function": "",
+   "failureMode": "Fill fouled or collapsed",
+   "failureMasterCode": "FM-I-41ABB8C69106",
+   "failureMasterLabel": "Heat transfer surface fails to transfer heat",
+   "mechanism": "Scale and biofilm on fill",
+   "causes": [
+    "Poor treatment"
+   ],
+   "localEffect": "High approach",
+   "endEffect": "Capacity loss",
+   "detectionMethods": [
+    "Approach"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CTW-01-A002",
+    "AEL-CTW-01-A003",
+    "AEL-CTW-01-A006",
+    "AEL-CTW-01-A008",
+    "AEL-CTW-01-A015",
+    "AEL-CTW-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-CTW-01-FM03",
+   "component": "Fan and gear drive",
+   "function": "",
+   "failureMode": "Gearbox or fan failure",
+   "failureMasterCode": "FM-I-227D1A49F32B",
+   "failureMasterLabel": "Fan fails to deliver required airflow",
+   "mechanism": "Oil loss, bearing wear or blade damage",
+   "causes": [
+    "Oil leaks",
+    "Imbalance"
+   ],
+   "localEffect": "Vibration",
+   "endEffect": "Fan failure",
+   "detectionMethods": [
+    "Vibration switch"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 63,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CTW-01-A001",
+    "AEL-CTW-01-A009",
+    "AEL-CTW-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-CTW-01-FM04",
+   "component": "Drift eliminators",
+   "function": "",
+   "failureMode": "Eliminators damaged",
+   "failureMasterCode": "FM-I-D9951FCAD589",
+   "failureMasterLabel": "Filter fails to retain particles",
+   "mechanism": "Damage or displacement",
+   "causes": [
+    "Ageing",
+    "Maintenance damage"
+   ],
+   "localEffect": "Drift visible",
+   "endEffect": "Aerosol release",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CTW-01-A007",
+    "AEL-CTW-01-A008",
+    "AEL-CTW-01-A010"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The cooling tower does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The cooling tower is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the cooling tower because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 72,
+  "risks": 25,
+  "mitigations": 124,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 21,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT12": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT14": 1,
+   "AT05": 3,
+   "AT06": 1,
+   "AT04": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 4,
+   "AC20": 6,
+   "AC01": 6
+  }
  },
  "references": [],
  "executionAuthorized": false,

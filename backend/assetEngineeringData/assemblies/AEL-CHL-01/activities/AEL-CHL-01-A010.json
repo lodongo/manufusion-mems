@@ -1,0 +1,496 @@
+{
+ "code": "AEL-CHL-01-A010",
+ "name": "Repair a refrigerant leak",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Stop a refrigerant leak.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-CHL-01-FM03"
+ ],
+ "disciplineCodes": [
+  "DIS-022"
+ ],
+ "energySourceCodes": [
+  "SAF_03_08_008",
+  "SAF_03_06_112",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_06_102",
+  "SAF_03_02_119"
+ ],
+ "energySourceLabels": [
+  "Refrigeration system",
+  "Refrigerant circuit pressure",
+  "AC mains",
+  "Motor control centre",
+  "Water main",
+  "Compressor rotor"
+ ],
+ "durationMinutes": 240,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_01_005",
+  "SAF_08_02_001"
+ ],
+ "maxInitialScore": 48,
+ "maxResidualScore": 4,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-CHL-01-A010-T01",
+   "sequence": 1,
+   "name": "Find and repair the leak",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-022"
+   ],
+   "energySourceCodes": [
+    "SAF_03_08_008",
+    "SAF_03_06_112",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_06_102",
+    "SAF_03_02_119"
+   ],
+   "energySourceLabels": [
+    "Refrigeration system",
+    "Refrigerant circuit pressure",
+    "AC mains",
+    "Motor control centre",
+    "Water main",
+    "Compressor rotor"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the chiller identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Water main; Refrigeration system; Refrigerant circuit pressure; Compressor rotor. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_125"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Recover refrigerant from the affected section.",
+     "phase": "EXECUTE",
+     "minutes": 70,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_125",
+      "SAF_01_07_005"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Repair the joint by brazing under hot work permit.",
+     "phase": "EXECUTE",
+     "minutes": 70,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_125",
+      "SAF_01_07_005"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Pressure test, evacuate and recharge.",
+     "phase": "EXECUTE",
+     "minutes": 70,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_125",
+      "SAF_01_07_005"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "No leak"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Water chiller (vapour compression)"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_005",
+    "SAF_09_03_002",
+    "SAF_09_01_006",
+    "SAF_09_03_008",
+    "SAF_09_03_003"
+   ],
+   "durationMinutes": 240,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC15",
+     "AC09"
+    ],
+    "additionalPermits": [
+     "SAF_08_02_001"
+    ],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_005",
+     "SAF_08_02_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-CHL-01-A010-T01-R01",
+     "hazardCode": "SAF_01_09_125",
+     "hazardLabel": "Refrigerant pressure release",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_08_008",
+     "energySourceLabel": "Refrigeration system",
+     "exposure": "Refrigerant under pressure in the chiller circuit during ‘Find and repair the leak’; connecting gauges, recovering or opening releases liquid or gas.",
+     "consequence": "Cold burns, eye injury and asphyxiation in enclosed plant rooms",
+     "injuryCodes": [
+      "INJ-COLD-01",
+      "INJ-COLD-02",
+      "INJ-COLD-04"
+     ],
+     "injuryLabels": [
+      "Frostbite and deep cold burns",
+      "Corneal cold injury",
+      "Asphyxia from displaced oxygen"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-NH3-HC03-02",
+       "controlLabel": "Fixed detection and emergency ventilation",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm plant room ventilation and the refrigerant leak detector are working before opening the chiller circuit.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-NH3-HC04-03",
+       "controlLabel": "Approved refrigerant recovery and isolation",
+       "hierarchyCode": "HC04",
+       "instruction": "Recover refrigerant with a certified recovery unit into a rated cylinder and isolate the section; never vent.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-COLD-HC04-01",
+       "controlLabel": "Competent cryogen handling and emergency plan",
+       "hierarchyCode": "HC04",
+       "instruction": "Only certified refrigeration technicians connect gauges, recover and recharge.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-COLD-HC05-01",
+       "controlLabel": "Cryogenic gloves selected for splash not immersion",
+       "hierarchyCode": "HC05",
+       "instruction": "Cryogenic-rated gloves and a face shield when connecting hoses.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CHL-01-A010-T01-R02",
+     "hazardCode": "SAF_01_07_005",
+     "hazardLabel": "Hot work ignition",
+     "hazardCategory": "Fire and explosion",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Welding, cutting or grinding on the chiller during ‘Find and repair the leak’; sparks and hot slag reach combustible material, oil residues or a flammable atmosphere, and fume is generated.",
+     "consequence": "Fire, burns and welding fume exposure",
+     "injuryCodes": [
+      "INJ-FIRE-01",
+      "INJ-FIRE-02"
+     ],
+     "injuryLabels": [
+      "Partial- or full-thickness burns",
+      "Smoke inhalation and carbon monoxide poisoning"
+     ],
+     "impactCode": "SAF_02_03_006",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 48,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-FIRE-HC02-03",
+       "controlLabel": "Substitute cold work for hot work where feasible",
+       "hierarchyCode": "HC02",
+       "instruction": "Use bolted, clamped or cold-work repair methods where the design allows instead of hot work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 24,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-WEL-HC03-02",
+       "controlLabel": "Welding screens and spark containment",
+       "hierarchyCode": "HC03",
+       "instruction": "Fit welding screens and fire blankets; remove or cover combustibles within 11 m of the chiller.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-WEL-HC03-01",
+       "controlLabel": "Local fume extraction",
+       "hierarchyCode": "HC03",
+       "instruction": "Use local fume extraction at the arc or cut.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FIRE-HC04-02",
+       "controlLabel": "Hot work permit and fire watch where required",
+       "hierarchyCode": "HC04",
+       "instruction": "Hot work permit with a gas test where flammables may be present, and a fire watch during the work and for 60 minutes after.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-WEL-HC05-02",
+       "controlLabel": "Heat-resistant welding gloves and clothing",
+       "hierarchyCode": "HC05",
+       "instruction": "Welding helmet with the right filter shade, leather gloves and flame-resistant clothing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 2,
+      "E": 1,
+      "A": 2,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 48,
+   "maxResidualScore": 4,
+   "activityCode": "AEL-CHL-01-A010"
+  }
+ ]
+}

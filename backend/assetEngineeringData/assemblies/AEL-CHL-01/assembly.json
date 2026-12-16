@@ -2,122 +2,281 @@
  "code": "AEL-CHL-01",
  "name": "Water chiller (vapour compression)",
  "family": "HVAC",
- "status": "PLANNED",
- "description": "Compressor, evaporator, condenser, expansion device and controls.",
- "function": "Produce chilled water at the design temperature and capacity.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Chiller with compressor, evaporator, condenser (air or water cooled), expansion valve, refrigerant charge and controls with safety cut-outs.",
+ "function": "Deliver chilled water at the set temperature and design capacity.",
+ "performanceStandard": "Leaving water temperature at set point; approach temperatures normal; no refrigerant leaks; safety cut-outs set.",
+ "operatingContext": "Condenser fouling and refrigerant loss reduce capacity; freezing of the evaporator on low flow is a major failure.",
  "sectors": [
-  "SEC-BLD",
-  "SEC-HLT",
   "SEC-FNB",
   "SEC-PHA",
-  "SEC-TEL",
+  "SEC-CHE",
   "SEC-PLS",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
   "SEC-MFG"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "Process chillers",
+  "Comfort cooling chillers"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-022",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_119",
+  "SAF_03_02_001",
+  "SAF_03_08_008",
+  "SAF_03_06_112",
+  "SAF_03_06_102",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Compressor rotor",
+  "Rotating shaft",
+  "Refrigeration system",
+  "Refrigerant circuit pressure",
+  "Water main",
+  "Hot surface",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-CHL-01-C01",
    "name": "Compressor",
-   "function": ""
+   "function": "Compresses refrigerant"
   },
   {
    "code": "AEL-CHL-01-C02",
    "name": "Evaporator",
-   "function": ""
+   "function": "Chills the water"
   },
   {
    "code": "AEL-CHL-01-C03",
    "name": "Condenser",
-   "function": ""
+   "function": "Rejects heat"
   },
   {
    "code": "AEL-CHL-01-C04",
    "name": "Expansion valve",
-   "function": ""
+   "function": "Meters refrigerant"
   },
   {
    "code": "AEL-CHL-01-C05",
    "name": "Refrigerant charge",
-   "function": ""
+   "function": "Working fluid"
   },
   {
    "code": "AEL-CHL-01-C06",
    "name": "Controls and safeties",
-   "function": ""
+   "function": "Control and protect"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-CHL-01-FM01",
+   "component": "Condenser",
+   "function": "",
+   "failureMode": "Condenser fouled",
+   "failureMasterCode": "FM-I-891785A52D1E",
+   "failureMasterLabel": "Heat exchanger fails to transfer required heat",
+   "mechanism": "Scale or dirt on the condenser",
+   "causes": [
+    "Poor water treatment",
+    "Airborne dust"
+   ],
+   "localEffect": "High head pressure",
+   "endEffect": "Capacity loss and trips",
+   "detectionMethods": [
+    "Approach temperature"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CHL-01-A002",
+    "AEL-CHL-01-A003",
+    "AEL-CHL-01-A004",
+    "AEL-CHL-01-A006",
+    "AEL-CHL-01-A011",
+    "AEL-CHL-01-A012",
+    "AEL-CHL-01-A014",
+    "AEL-CHL-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-CHL-01-FM02",
+   "component": "Evaporator",
+   "function": "",
+   "failureMode": "Evaporator freeze damage",
+   "failureMasterCode": "FM-I-536583CCBD91",
+   "failureMasterLabel": "Heat exchange barrier fails to separate fluids",
+   "mechanism": "Low water flow with low refrigerant pressure freezes tubes",
+   "causes": [
+    "Flow switch failure",
+    "Strainer blocked"
+   ],
+   "localEffect": "Low leaving temperature trip",
+   "endEffect": "Tube rupture and refrigerant contamination",
+   "detectionMethods": [
+    "Flow switch test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CHL-01-A001",
+    "AEL-CHL-01-A009",
+    "AEL-CHL-01-A011",
+    "AEL-CHL-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-CHL-01-FM03",
+   "component": "Refrigerant charge",
+   "function": "",
+   "failureMode": "Refrigerant leak",
+   "failureMasterCode": "FM-I-A430665F9385",
+   "failureMasterLabel": "Gas seal fails to contain gas",
+   "mechanism": "Joint and seal leaks",
+   "causes": [
+    "Vibration",
+    "Corrosion"
+   ],
+   "localEffect": "Low suction pressure",
+   "endEffect": "Capacity loss and emissions",
+   "detectionMethods": [
+    "Leak check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CHL-01-A002",
+    "AEL-CHL-01-A003",
+    "AEL-CHL-01-A004",
+    "AEL-CHL-01-A007",
+    "AEL-CHL-01-A010",
+    "AEL-CHL-01-A013",
+    "AEL-CHL-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-CHL-01-FM04",
+   "component": "Compressor",
+   "function": "",
+   "failureMode": "Compressor failure",
+   "failureMasterCode": "FM-I-78F11C8EF362",
+   "failureMasterLabel": "Compressor fails to develop required pressure ratio",
+   "mechanism": "Liquid slugging or oil loss",
+   "causes": [
+    "Oil return failure"
+   ],
+   "localEffect": "Trip and noise",
+   "endEffect": "Loss of cooling",
+   "detectionMethods": [
+    "Oil level",
+    "Vibration"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CHL-01-A001",
+    "AEL-CHL-01-A005",
+    "AEL-CHL-01-A008"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The chiller does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The chiller is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the chiller because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 74,
+  "risks": 26,
+  "mitigations": 112,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT12": 2,
+   "AT07": 1,
+   "AT03": 1,
+   "AT14": 1,
+   "AT09": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC05": 3,
+   "AC03": 9,
+   "AC01": 4
+  }
  },
  "references": [],
  "executionAuthorized": false,
