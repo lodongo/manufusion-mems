@@ -2,117 +2,278 @@
  "code": "AEL-BRN-01",
  "name": "Burner and combustion management",
  "family": "Steam and heating",
- "status": "PLANNED",
- "description": "Gas or oil burner with fuel train, combustion air fan, flame safeguard and air-fuel ratio control.",
- "function": "Establish and maintain safe, efficient combustion on demand.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Burner with fuel train and safety shut-off valves, burner head, combustion air fan, flame scanner and burner management system and air-fuel ratio control.",
+ "function": "Light and sustain a stable, efficient flame and shut off fuel safely on any unsafe condition.",
+ "performanceStandard": "Combustion O2 and CO within limits; safety shut-off valves tight; flame failure response within time; purge complete before ignition.",
+ "operatingContext": "Fuel accumulation and delayed ignition cause explosions; the BMS is a safety function that must never be bypassed.",
  "sectors": [
   "SEC-FNB",
   "SEC-CHE",
-  "SEC-PPR",
+  "SEC-OIL",
   "SEC-PWR",
+  "SEC-MET",
+  "SEC-CEM",
+  "SEC-PPR",
   "SEC-TXT",
-  "SEC-HLT",
-  "SEC-BLD"
+  "SEC-HLT"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Boiler burners",
+  "Process heater burners",
+  "Dryer burners"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-003",
+  "DIS-004"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_118",
+  "SAF_03_02_001",
+  "SAF_03_07_001",
+  "SAF_03_08_004",
+  "SAF_03_08_117"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Fan impeller",
+  "Rotating shaft",
+  "Flammable liquid",
+  "Hot surface",
+  "Hot exhaust duct"
+ ],
  "components": [
   {
    "code": "AEL-BRN-01-C01",
    "name": "Fuel train and safety shut-off valves",
-   "function": ""
+   "function": "Supply and shut off fuel"
   },
   {
    "code": "AEL-BRN-01-C02",
    "name": "Burner head",
-   "function": ""
+   "function": "Mixes and stabilizes"
   },
   {
    "code": "AEL-BRN-01-C03",
    "name": "Combustion air fan",
-   "function": ""
+   "function": "Supplies air"
   },
   {
    "code": "AEL-BRN-01-C04",
-   "name": "Flame scanner and burner management system",
-   "function": ""
+   "name": "Flame scanner and BMS",
+   "function": "Supervise the flame"
   },
   {
    "code": "AEL-BRN-01-C05",
    "name": "Air-fuel ratio control",
-   "function": ""
+   "function": "Controls combustion"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-BRN-01-FM01",
+   "component": "Fuel train and safety shut-off valves",
+   "function": "",
+   "failureMode": "Valve leaks when closed",
+   "failureMasterCode": "FM-I-DE610524A199",
+   "failureMasterLabel": "Valve fails to isolate gas",
+   "mechanism": "Seat damage or debris",
+   "causes": [
+    "Debris",
+    "Wear"
+   ],
+   "localEffect": "Leakage on tightness test",
+   "endEffect": "Explosion on light-up",
+   "detectionMethods": [
+    "Valve proving test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BRN-01-A006",
+    "AEL-BRN-01-A007",
+    "AEL-BRN-01-A008",
+    "AEL-BRN-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-BRN-01-FM02",
+   "component": "Flame scanner and BMS",
+   "function": "",
+   "failureMode": "Flame scanner fails to detect loss",
+   "failureMasterCode": "FM-I-44DBFAE44998",
+   "failureMasterLabel": "Flame monitoring fails to detect flame",
+   "mechanism": "Scanner failure or sighting tube blocked",
+   "causes": [
+    "Dirty lens",
+    "Sensor ageing"
+   ],
+   "localEffect": "No trip on flame loss",
+   "endEffect": "Fuel accumulation and explosion",
+   "detectionMethods": [
+    "Flame failure test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BRN-01-A001",
+    "AEL-BRN-01-A003",
+    "AEL-BRN-01-A006",
+    "AEL-BRN-01-A008",
+    "AEL-BRN-01-A009",
+    "AEL-BRN-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-BRN-01-FM03",
+   "component": "Air-fuel ratio control",
+   "function": "",
+   "failureMode": "Combustion out of ratio",
+   "failureMasterCode": "FM-I-334F62EC6600",
+   "failureMasterLabel": "Air-fuel control fails to regulate mixture",
+   "mechanism": "Linkage slip or sensor drift",
+   "causes": [
+    "Loose linkage",
+    "O2 sensor drift"
+   ],
+   "localEffect": "High CO or O2",
+   "endEffect": "Efficiency loss and soot",
+   "detectionMethods": [
+    "Flue gas analysis"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BRN-01-A003",
+    "AEL-BRN-01-A004",
+    "AEL-BRN-01-A005",
+    "AEL-BRN-01-A011",
+    "AEL-BRN-01-A013",
+    "AEL-BRN-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-BRN-01-FM04",
+   "component": "Combustion air fan",
+   "function": "",
+   "failureMode": "Air flow lost",
+   "failureMasterCode": "FM-I-227D1A49F32B",
+   "failureMasterLabel": "Fan fails to deliver required airflow",
+   "mechanism": "Fan failure or damper fault",
+   "causes": [
+    "Motor or bearing failure"
+   ],
+   "localEffect": "Air proving trip",
+   "endEffect": "Shutdown",
+   "detectionMethods": [
+    "Air pressure switch"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 2,
+   "rpn": 36,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BRN-01-A001",
+    "AEL-BRN-01-A002",
+    "AEL-BRN-01-A010"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The burner does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the burner beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The burner is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the burner because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The burner has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 66,
+  "risks": 21,
+  "mitigations": 75,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT12": 1,
+   "AT07": 2,
+   "AT04": 2,
+   "AT09": 2,
+   "AT06": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 11,
+   "AC01": 3
+  }
  },
  "references": [],
  "executionAuthorized": false,
