@@ -2,113 +2,287 @@
  "code": "AEL-WRP-01",
  "name": "Shrink wrapper and stretch wrapper",
  "family": "Packaging machinery",
- "status": "PLANNED",
- "description": "Film wrapping with shrink tunnel heaters or turntable stretch carriage.",
- "function": "Wrap packs or pallets securely.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Wrapper with film carriage or reel, cutting and sealing jaws, shrink tunnel heaters (shrink type), a turntable or rotating ring (stretch type) and infeed and outfeed conveyors.",
+ "function": "Wrap packs or pallets with film at the set tension, seal quality and line rate.",
+ "performanceStandard": "Film tension and overlap to specification; seals intact; tunnel temperature at set point; no film breaks over a shift.",
+ "operatingContext": "Hot sealing jaws and tunnels, rotating rings and turntables are the main hazards; film breaks and seal faults are the dominant stoppages.",
  "sectors": [
   "SEC-FNB",
+  "SEC-PHA",
+  "SEC-CHE",
+  "SEC-PLS",
   "SEC-LOG",
-  "SEC-PLS"
+  "SEC-AGR",
+  "SEC-PPR"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Shrink wrappers with tunnel",
+  "Pallet stretch wrappers"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-004"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_010",
+  "SAF_03_02_003",
+  "SAF_03_05_001",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Moving machine element",
+  "Conveyor",
+  "Compressed air header",
+  "Hot surface",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-WRP-01-C01",
    "name": "Film carriage",
-   "function": ""
+   "function": "Delivers film at tension"
   },
   {
    "code": "AEL-WRP-01-C02",
    "name": "Cutting and sealing",
-   "function": ""
+   "function": "Cuts and seals film"
   },
   {
    "code": "AEL-WRP-01-C03",
    "name": "Shrink tunnel heaters",
-   "function": ""
+   "function": "Shrink the film"
   },
   {
    "code": "AEL-WRP-01-C04",
    "name": "Turntable or ring",
-   "function": ""
+   "function": "Rotates pack or film"
   },
   {
    "code": "AEL-WRP-01-C05",
    "name": "Conveyors",
-   "function": ""
+   "function": "Move packs and pallets"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-WRP-01-FM01",
+   "component": "Film carriage",
+   "function": "",
+   "failureMode": "Film breaks or wrong tension",
+   "failureMasterCode": "FM-I-BCA7B6322AC1",
+   "failureMasterLabel": "Applicator fails to apply closure correctly",
+   "mechanism": "Pre-stretch roller wear or tension control drift",
+   "causes": [
+    "Roller coating wear",
+    "Wrong settings"
+   ],
+   "localEffect": "Film breaks, loose wrap",
+   "endEffect": "Unstable loads and stoppages",
+   "detectionMethods": [
+    "Tension check",
+    "Break count"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-WRP-01-A001",
+    "AEL-WRP-01-A003",
+    "AEL-WRP-01-A004",
+    "AEL-WRP-01-A006",
+    "AEL-WRP-01-A007",
+    "AEL-WRP-01-A008",
+    "AEL-WRP-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-WRP-01-FM02",
+   "component": "Cutting and sealing",
+   "function": "",
+   "failureMode": "Seal weak or film not cut",
+   "failureMasterCode": "FM-I-0961766E7D22",
+   "failureMasterLabel": "Sealing system fails to maintain process conditions",
+   "mechanism": "Jaw temperature low or PTFE cover worn",
+   "causes": [
+    "Heater failure",
+    "Worn covers"
+   ],
+   "localEffect": "Open seals",
+   "endEffect": "Rejects and loose packs",
+   "detectionMethods": [
+    "Seal check"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-WRP-01-A002",
+    "AEL-WRP-01-A003",
+    "AEL-WRP-01-A004",
+    "AEL-WRP-01-A008",
+    "AEL-WRP-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-WRP-01-FM03",
+   "component": "Shrink tunnel heaters",
+   "function": "",
+   "failureMode": "Tunnel temperature low",
+   "failureMasterCode": "FM-I-485FC1573506",
+   "failureMasterLabel": "Heater fails to deliver required heat",
+   "mechanism": "Element or fan failure",
+   "causes": [
+    "Element failure",
+    "Fan failure"
+   ],
+   "localEffect": "Poor shrink",
+   "endEffect": "Rejects",
+   "detectionMethods": [
+    "Temperature indication"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-WRP-01-A005",
+    "AEL-WRP-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-WRP-01-FM04",
+   "component": "Turntable or ring",
+   "function": "",
+   "failureMode": "Turntable or ring drive failure",
+   "failureMasterCode": "FM-I-A46C15494135",
+   "failureMasterLabel": "Drive fails to transmit required torque",
+   "mechanism": "Chain, belt or bearing failure",
+   "causes": [
+    "Wear"
+   ],
+   "localEffect": "Rotation stops",
+   "endEffect": "Line stop",
+   "detectionMethods": [
+    "Noise",
+    "Inspection"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-WRP-01-A001",
+    "AEL-WRP-01-A003",
+    "AEL-WRP-01-A005",
+    "AEL-WRP-01-A006",
+    "AEL-WRP-01-A010",
+    "AEL-WRP-01-A012"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The wrapper does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the wrapper beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the wrapper itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The wrapper has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The wrapper is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the wrapper because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The wrapper is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 12,
+   "notApplicable": 7,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 12,
+  "tasks": 12,
+  "steps": 58,
+  "risks": 19,
+  "mitigations": 65,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
+   "MT02.06": 1,
    "MT02.07": 0,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
    "MT03.08": 0
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT12": 1,
+   "AT07": 2,
+   "AT05": 2,
+   "AT04": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 7,
+   "AC01": 5
+  }
  },
  "references": [],
  "executionAuthorized": false,

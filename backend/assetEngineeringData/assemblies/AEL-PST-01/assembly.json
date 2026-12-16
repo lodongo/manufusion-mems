@@ -2,111 +2,278 @@
  "code": "AEL-PST-01",
  "name": "Pasteurizer and HTST unit",
  "family": "Thermal processing",
- "status": "PLANNED",
- "description": "Plate heat exchanger sections, holding tube, flow diversion valve and controls.",
- "function": "Heat product to the validated time and temperature.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Plate pasteurizer with regeneration, heating and cooling sections, holding tube, flow diversion valve, booster and timing pumps and a recorder-controller.",
+ "function": "Heat every particle of product to the legal time and temperature and prevent raw product contaminating pasteurized product.",
+ "performanceStandard": "Pasteurization temperature and holding time met; flow diversion valve diverts below set point; regeneration pressure differential in the safe direction; recorder calibrated.",
+ "operatingContext": "A critical control point under food law: hidden failures of the diversion valve, recorder or pressure differential can release unsafe product.",
  "sectors": [
-  "SEC-FNB"
+  "SEC-FNB",
+  "SEC-PHA"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Milk HTST pasteurizers",
+  "Juice pasteurizers",
+  "Beer flash pasteurizers"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-011",
+  "DIS-042",
+  "DIS-005",
+  "DIS-041"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_06_101",
+  "SAF_03_08_114",
+  "SAF_03_08_115",
+  "SAF_03_08_102",
+  "SAF_03_06_002",
+  "SAF_03_07_103",
+  "SAF_03_05_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Pressurized process liquid",
+  "Hot liquid product",
+  "Hot CIP solution",
+  "Hot water circuit",
+  "Steam line",
+  "CIP chemical circuit",
+  "Compressed air header"
+ ],
  "components": [
   {
    "code": "AEL-PST-01-C01",
    "name": "Regeneration, heating and cooling sections",
-   "function": ""
+   "function": "Heat and cool product"
   },
   {
    "code": "AEL-PST-01-C02",
    "name": "Holding tube",
-   "function": ""
+   "function": "Holds product at temperature"
   },
   {
    "code": "AEL-PST-01-C03",
    "name": "Flow diversion valve",
-   "function": ""
+   "function": "Diverts under-processed product"
   },
   {
    "code": "AEL-PST-01-C04",
    "name": "Booster and timing pumps",
-   "function": ""
+   "function": "Control pressures and flow"
   },
   {
    "code": "AEL-PST-01-C05",
    "name": "Recorder controller",
-   "function": ""
+   "function": "Controls and records"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-PST-01-FM01",
+   "component": "Flow diversion valve",
+   "function": "",
+   "failureMode": "Valve fails to divert",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Seal wear, actuator or control fault",
+   "causes": [
+    "Seal wear",
+    "Air failure",
+    "Control fault"
+   ],
+   "localEffect": "Under-temperature product forward",
+   "endEffect": "Unsafe product released",
+   "detectionMethods": [
+    "Diversion test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PST-01-A001",
+    "AEL-PST-01-A004",
+    "AEL-PST-01-A006",
+    "AEL-PST-01-A007",
+    "AEL-PST-01-A008",
+    "AEL-PST-01-A010",
+    "AEL-PST-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-PST-01-FM02",
+   "component": "Regeneration, heating and cooling sections",
+   "function": "",
+   "failureMode": "Raw product leaks into pasteurized side",
+   "failureMasterCode": "FM-I-536583CCBD91",
+   "failureMasterLabel": "Heat exchange barrier fails to separate fluids",
+   "mechanism": "Plate pinholes with wrong pressure differential",
+   "causes": [
+    "Plate corrosion",
+    "Booster pump failure"
+   ],
+   "localEffect": "No visible symptom",
+   "endEffect": "Contaminated product",
+   "detectionMethods": [
+    "Pressure differential",
+    "Plate test"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 7,
+   "rpn": 210,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PST-01-A003",
+    "AEL-PST-01-A005",
+    "AEL-PST-01-A007",
+    "AEL-PST-01-A011",
+    "AEL-PST-01-A012",
+    "AEL-PST-01-A013",
+    "AEL-PST-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-PST-01-FM03",
+   "component": "Recorder controller",
+   "function": "",
+   "failureMode": "Temperature recorder inaccurate",
+   "failureMasterCode": "FM-I-75AD49EC89E3",
+   "failureMasterLabel": "Monitoring system fails to record required evidence",
+   "mechanism": "Sensor drift",
+   "causes": [
+    "No calibration"
+   ],
+   "localEffect": "Wrong record",
+   "endEffect": "Unsafe product and legal non-compliance",
+   "detectionMethods": [
+    "Calibration check"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PST-01-A001",
+    "AEL-PST-01-A004",
+    "AEL-PST-01-A006",
+    "AEL-PST-01-A009",
+    "AEL-PST-01-A010",
+    "AEL-PST-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-PST-01-FM04",
+   "component": "Booster and timing pumps",
+   "function": "",
+   "failureMode": "Timing pump overspeed",
+   "failureMasterCode": "FM-I-0BF6590F54EA",
+   "failureMasterLabel": "Flow controller fails to regulate output",
+   "mechanism": "Speed control drift reduces holding time",
+   "causes": [
+    "Drive setting"
+   ],
+   "localEffect": "Holding time short",
+   "endEffect": "Under-pasteurization",
+   "detectionMethods": [
+    "Holding time test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PST-01-A002",
+    "AEL-PST-01-A006",
+    "AEL-PST-01-A014"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The pasteurizer does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the pasteurizer beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The pasteurizer is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the pasteurizer because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 4,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 71,
+  "risks": 28,
+  "mitigations": 101,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT07": 2,
+   "AT03": 1,
+   "AT15": 2,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC01": 10,
+   "AC03": 5
+  }
  },
  "references": [],
  "executionAuthorized": false,

@@ -2,114 +2,279 @@
  "code": "AEL-PAL-01",
  "name": "Palletizer and depalletizer",
  "family": "Packaging machinery",
- "status": "PLANNED",
- "description": "Layer or robotic palletizer with layer forming, hoist and pallet handling.",
- "function": "Build or break down pallet loads without damage.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Palletizer with layer forming, a hoist and carriage, pallet dispenser, safety fencing and drives.",
+ "function": "Build stable pallets in the specified pattern at line rate with people kept out of the hoist area.",
+ "performanceStandard": "Correct pattern; layers square; hoist positions repeatable; safety fence, light curtains and hoist fall protection working.",
+ "operatingContext": "Suspended layers and the hoist carriage are the major hazards; chains, belts and brakes hold the carriage.",
  "sectors": [
   "SEC-FNB",
-  "SEC-LOG",
+  "SEC-PHA",
+  "SEC-CHE",
   "SEC-PLS",
-  "SEC-CHE"
+  "SEC-LOG",
+  "SEC-AGR",
+  "SEC-PPR"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Layer palletizers",
+  "Robotic palletizers",
+  "Depalletizers"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-004",
+  "DIS-038"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_104",
+  "SAF_03_02_003",
+  "SAF_03_05_001",
+  "SAF_03_02_005",
+  "SAF_03_03_001",
+  "SAF_03_03_003"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Chain drive",
+  "Conveyor",
+  "Compressed air header",
+  "Spring",
+  "Suspended load",
+  "Elevated machine component"
+ ],
  "components": [
   {
    "code": "AEL-PAL-01-C01",
    "name": "Layer forming",
-   "function": ""
+   "function": "Forms each layer"
   },
   {
    "code": "AEL-PAL-01-C02",
    "name": "Hoist and carriage",
-   "function": ""
+   "function": "Raises and lowers layers"
   },
   {
    "code": "AEL-PAL-01-C03",
    "name": "Pallet dispenser",
-   "function": ""
+   "function": "Supplies empty pallets"
   },
   {
    "code": "AEL-PAL-01-C04",
    "name": "Safety fencing",
-   "function": ""
+   "function": "Keeps people out"
   },
   {
    "code": "AEL-PAL-01-C05",
    "name": "Drives",
-   "function": ""
+   "function": "Power the motions"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-PAL-01-FM01",
+   "component": "Hoist and carriage",
+   "function": "",
+   "failureMode": "Carriage drops or drifts",
+   "failureMasterCode": "FM-I-9E075EBE9DC4",
+   "failureMasterLabel": "Brake fails to retain suspended load",
+   "mechanism": "Brake wear or chain failure",
+   "causes": [
+    "Brake wear",
+    "Chain wear"
+   ],
+   "localEffect": "Carriage creep",
+   "endEffect": "Crush injury",
+   "detectionMethods": [
+    "Brake test",
+    "Chain check"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PAL-01-A002",
+    "AEL-PAL-01-A003",
+    "AEL-PAL-01-A005",
+    "AEL-PAL-01-A006",
+    "AEL-PAL-01-A007",
+    "AEL-PAL-01-A008",
+    "AEL-PAL-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-PAL-01-FM02",
+   "component": "Layer forming",
+   "function": "",
+   "failureMode": "Layer misformed",
+   "failureMasterCode": "FM-I-12C21C0DBD32",
+   "failureMasterLabel": "Forming system fails to maintain geometry",
+   "mechanism": "Pusher or squaring device misadjusted",
+   "causes": [
+    "Wear",
+    "Settings"
+   ],
+   "localEffect": "Unstable pallets",
+   "endEffect": "Load collapse",
+   "detectionMethods": [
+    "Pallet inspection"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PAL-01-A001",
+    "AEL-PAL-01-A004",
+    "AEL-PAL-01-A009",
+    "AEL-PAL-01-A010",
+    "AEL-PAL-01-A011",
+    "AEL-PAL-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-PAL-01-FM03",
+   "component": "Safety fencing",
+   "function": "",
+   "failureMode": "Fence interlock fails",
+   "failureMasterCode": "FM-I-3CC439316566",
+   "failureMasterLabel": "Interlock fails to recognize safe condition",
+   "mechanism": "Damage or bypass",
+   "causes": [
+    "Damage",
+    "Bypass"
+   ],
+   "localEffect": "Motion with door open",
+   "endEffect": "Injury",
+   "detectionMethods": [
+    "Interlock test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PAL-01-A004",
+    "AEL-PAL-01-A008",
+    "AEL-PAL-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-PAL-01-FM04",
+   "component": "Pallet dispenser",
+   "function": "",
+   "failureMode": "Pallet not dispensed",
+   "failureMasterCode": "FM-I-F460CACDC92F",
+   "failureMasterLabel": "Feed system fails to supply required material",
+   "mechanism": "Damaged pallets or forks misadjusted",
+   "causes": [
+    "Bad pallets"
+   ],
+   "localEffect": "Line stop",
+   "endEffect": "Downtime",
+   "detectionMethods": [
+    "Fault log"
+   ],
+   "severity": 4,
+   "occurrence": 6,
+   "detection": 2,
+   "rpn": 48,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PAL-01-A001"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The palletizer does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the palletizer beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The palletizer is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the palletizer because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The palletizer has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 69,
+  "risks": 19,
+  "mitigations": 71,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 24,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT07": 3,
+   "AT14": 1,
+   "AT09": 2,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 10,
+   "AC01": 4
+  }
  },
  "references": [],
  "executionAuthorized": false,

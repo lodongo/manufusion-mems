@@ -8,7 +8,7 @@
  "activityTypeCode": "AT13",
  "activityTypeName": "Specialized Maintenance",
  "nature": "CHECK_AND_DO",
- "objective": "Restore positioning accuracy by remeasuring and compensating axis backlash.",
+ "objective": "Restore robot path accuracy and speed by re-mastering axes and recalibrating the tool centre point.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
