@@ -10,8 +10,8 @@
  "nature": "DO",
  "objective": "Exchange major components before failure.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-EXC-01-FM01",
   "AEL-EXC-01-FM03"

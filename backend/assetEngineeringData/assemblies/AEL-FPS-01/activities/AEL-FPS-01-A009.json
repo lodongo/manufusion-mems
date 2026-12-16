@@ -10,8 +10,8 @@
  "nature": "CHECK",
  "objective": "Exercise standby pumps and prove readiness.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-003",
+ "frequencyLabel": "Weekly",
  "addressesFailureModes": [
   "AEL-FPS-01-FM01",
   "AEL-FPS-01-FM04"

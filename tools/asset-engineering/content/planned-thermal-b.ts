@@ -35,7 +35,7 @@ export const SPIRAL_FREEZER:Asm={code:'AEL-FRZ-01',name:'Spiral freezer and blas
   ['MT02.04','Forecast belt replacement','C','Plan belt renewal from elongation trend.',['FM01'],[
    t('Trend belt elongation','X',[],30,['Plot elongation against running hours.','Plan the belt replacement before the limit.'],['Planned'])],'6m'],
   ['MT02.06','Planned spiral belt replacement','D','Replace the belt before failure.',['FM01'],[
-   t('Replace the spiral belt','I',['ROT-ISO','SPR-TAKEUP','ERG-HEAVY'],1440,['Isolate and warm the spiral.','Remove and fit the new belt.','Tension, track and test.'],['Running correctly'],{c:4,hold:[1]})],'7y'],
+   t('Replace the spiral belt','I',['ROT-ISO','SPR-TAKEUP','ERG-HEAVY'],1440,['Isolate and warm the spiral.','Remove and fit the new belt.','Tension, track and test.'],['Running correctly'],{c:4,hold:[1]})],'5y'],
   ['MT03.01','Repair enclosure door seals','D','Stop warm air ingress.',['FM04'],[
    t('Replace door seals and heaters','I',['ELE-ISO','SLIP'],90,['Isolate the door heater.','Replace seals and frame heater.'],['Seal tight'],{hold:[1]})]],
   ['MT03.02','Temporary manual defrost','D','Recover capacity until the defrost is repaired.',['FM02'],[
@@ -127,7 +127,7 @@ export const BLOW_MOULDER:Asm={code:'AEL-BLM-01',name:'Stretch blow moulder',sho
   ['MT02.02','Operator bottle and machine check','C','Spot quality and machine problems.',['FM01','FM03'],[
    t('Check bottles and alarms','N',[],10,['Check bottle samples by station.','Check lamp and reject alarms.'],['Reported'])],'shift'],
   ['MT02.03','HP air consumption and station reject monitoring','C','Detect valve and station wear.',['FM02','FM03'],[
-   t('Review air use and station rejects','X',[],30,['Compare HP air use per bottle with the baseline.','Rank stations by reject rate.'],['Reviewed'])],'1w'],
+   t('Review air use and station rejects','X',[],30,['Compare HP air use per bottle with the baseline.','Rank stations by reject rate.'],['Reviewed'])],'weekly'],
   ['MT02.04','Forecast valve and seal renewal','C','Plan renewal from cycle counts.',['FM02'],[
    t('Forecast from cycle counters','X',[],30,['Compare valve cycles with maker life.','Plan valve renewal before the maker cycle life.'],['Planned'])],'3m'],
   ['MT02.06','Planned station overhaul','D','Overhaul stations before failure.',['FM03'],[
@@ -175,7 +175,7 @@ export const STERILISER:Asm={code:'AEL-STC-01',name:'Steriliser (healthcare)',sh
   ['MT02.02','Daily Bowie-Dick and user check','C','Confirm air removal each day.',['FM01'],[
    t('Run the Bowie-Dick test','N',['HOT-SURFACE'],30,['Run the Bowie-Dick test cycle.','Read and file the indicator.'],['Pass'])],'daily'],
   ['MT02.03','Weekly vacuum leak test','C','Detect chamber leaks.',['FM02'],[
-   t('Run the automatic leak test','N',[],30,['Run the leak test cycle.','Record the leak rate.'],['Within limit'])],'1w'],
+   t('Run the automatic leak test','N',[],30,['Run the leak test cycle.','Record the leak rate.'],['Within limit'])],'weekly'],
   ['MT02.05','Annual validation and pressure examination','C','Meet validation and pressure rules.',['FM03','FM04'],[
    t('Revalidate and examine','I',['STM-OPEN','PRS-OPEN'],960,['Run thermometric validation with calibrated sensors.','Present for pressure examination and test the safety valve.'],['Validated'],{c:2,hold:[1]})],'1y'],
   ['MT02.06','Planned vacuum pump renewal','D','Replace the vacuum pump before failure.',['FM01'],[

@@ -10,8 +10,8 @@
  "nature": "DO",
  "objective": "Keep the vehicle reliable and safe.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-006",
+ "frequencyLabel": "Quarterly",
  "addressesFailureModes": [
   "AEL-VEH-01-FM01",
   "AEL-VEH-01-FM03",

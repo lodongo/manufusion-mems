@@ -76,7 +76,7 @@ export const STRUCTURE:Asm={code:'AEL-STR-01',name:'Structural steel, platforms 
   ['MT02.04','Forecast corrosion and recoating','C','Plan recoating from inspection trends.',['FM01'],[
    t('Rank areas by coating condition','X',[],60,['Grade coating condition by area.','Plan recoating before section loss.'],['Plan issued'])],'1y'],
   ['MT02.06','Planned recoating of structures','D','Recoat before section loss.',['FM01'],[
-   t('Blast and recoat the structure','N',['FALL','CHEM-SOLVENT','DUST-FILTER'],2880,['Erect scaffold and containment.','Blast and recoat to the specification.','Inspect coating thickness.'],['Accepted'],{c:4})],'15y'],
+   t('Blast and recoat the structure','N',['FALL','CHEM-SOLVENT','DUST-FILTER'],2880,['Erect scaffold and containment.','Blast and recoat to the specification.','Inspect coating thickness.'],['Accepted'],{c:4})],'cond'],
   ['MT03.01','Replace a damaged handrail','D','Restore fall protection.',['FM03'],[
    t('Replace the handrail','N',['FALL','FIRE-HOTWORK'],120,['Barrier the open edge before removing the rail.','Replace the handrail and toe board.'],['Secure'],{c:2})]],
   ['MT03.02','Temporary edge protection','D','Protect an edge until the handrail is replaced.',['FM03'],[
@@ -114,7 +114,7 @@ export const ROAD_VEHICLE:Asm={code:'AEL-VEH-01',name:'Light and heavy road vehi
   ['MT01.02','Repair brakes','D','Restore brake performance.',['FM01'],[
    t('Replace linings and repair leaks','I',['GRV-RAISED','PRS-OPEN','LIFT'],180,['Park on level ground, chock wheels and support on stands.','Replace linings and repair leaks.','Brake test on the roller tester or road.'],['Within limits'],{hold:[1]})]],
   ['MT02.01','Vehicle scheduled service','D','Keep the vehicle reliable and safe.',['FM01','FM03','FM04'],[
-   t('Service engine, brakes, steering and lights','I',['GRV-RAISED','CHEM-OIL','HOT-SURFACE'],240,['Change oil and filters.','Inspect brakes, steering, suspension and tyres.','Test lights and road test.'],['Service complete'],{hold:[1]})],'10000km'],
+   t('Service engine, brakes, steering and lights','I',['GRV-RAISED','CHEM-OIL','HOT-SURFACE'],240,['Change oil and filters.','Inspect brakes, steering, suspension and tyres.','Test lights and road test.'],['Service complete'],{hold:[1]})],'3m'],
   ['MT02.02','Driver daily walk-round check','C','Find defects before driving.',['FM02','FM01'],[
    t('Complete the walk-round checklist','N',[],10,['Check tyres, lights, mirrors, fluids and brakes.','Report defects before driving.'],['Checklist complete'])],'daily'],
   ['MT02.03','Oil analysis and telematics review','C','Detect engine wear and misuse.',['FM03'],[
@@ -124,7 +124,7 @@ export const ROAD_VEHICLE:Asm={code:'AEL-VEH-01',name:'Light and heavy road vehi
   ['MT02.05','Statutory vehicle inspection','C','Keep the vehicle legally roadworthy.',['FM01','FM02','FM04'],[
    t('Present for annual inspection','N',[],120,['Prepare and present the vehicle for inspection.','File the certificate.'],['Certificate issued'])],'1y'],
   ['MT02.06','Planned engine and transmission overhaul','D','Overhaul before failure.',['FM03'],[
-   t('Overhaul the engine','I',['LIFT','GRV-RAISED','CHEM-OIL'],2880,['Remove the engine with approved lifting gear.','Overhaul to the maker manual.','Run in the engine and road test the vehicle.'],['Tested'],{c:2,hold:[1]})],'500000km'],
+   t('Overhaul the engine','I',['LIFT','GRV-RAISED','CHEM-OIL'],2880,['Remove the engine with approved lifting gear.','Overhaul to the maker manual.','Run in the engine and road test the vehicle.'],['Tested'],{c:2,hold:[1]})],'cond'],
   ['MT02.07','Proof-test emergency equipment and warning systems','C','Reveal hidden failures of safety equipment.',['FM01'],[
    t('Check extinguisher, first aid kit and warning lamps','N',[],15,['Check the extinguisher, first aid kit and triangles.','Test dash warning lamps and the speed limiter.'],['All present and working'])],'1m'],
   ['MT03.01','Replace worn tyres','D','Restore safe grip by replacing worn tyres.',['FM02'],[
@@ -174,7 +174,7 @@ export const EXCAVATOR:Asm={code:'AEL-EXC-01',name:'Hydraulic excavator and load
   ['MT02.05','Statutory lifting and ROPS inspection','C','Meet inspection requirements.',['FM02'],[
    t('Thorough examination of lifting mode and ROPS','I',['GRV-RAISED'],120,['Present the machine for thorough examination where used for lifting.','Inspect ROPS and seat belts.'],['Report issued'],{hold:[1]})],'1y'],
   ['MT02.06','Planned component exchange','D','Exchange major components before failure.',['FM01','FM03'],[
-   t('Exchange pump or undercarriage','I',['LIFT-CRIT','HYD-OPEN','GRV-RAISED'],1440,['Block the machine and lower attachments.','Exchange the component.','Test the machine and record the component hours.'],['Tested'],{c:3,hold:[1]})],'10000h'],
+   t('Exchange pump or undercarriage','I',['LIFT-CRIT','HYD-OPEN','GRV-RAISED'],1440,['Block the machine and lower attachments.','Exchange the component.','Test the machine and record the component hours.'],['Tested'],{c:3,hold:[1]})],'cond'],
   ['MT02.07','Proof-test hose burst valves and alarms','C','Reveal hidden safety failures.',['FM01'],[
    t('Test load holding and alarms','R',['GRV-RAISED'],30,['Test boom drift with a load.','Test travel alarm and seat belt warning.'],['Within limits'])],'6m'],
   ['MT03.01','Replace worn pins and bushes','D','Remove play at pins.',['FM02'],[

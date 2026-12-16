@@ -33,9 +33,9 @@ export const STORAGE_TANK:Asm={code:'AEL-TNK-01',name:'Atmospheric storage tank'
   ['MT02.03','External inspection and thickness survey','C','Measure corrosion of shell and roof.',['FM01'],[
    t('Measure shell and roof thickness','N',['FALL'],240,['Measure thickness at set grid points.','Inspect coating, foundation and settlement.'],['Above minimum'],{c:2,t:['Ultrasonic thickness gauge']})],'1y'],
   ['MT02.05','Statutory internal tank inspection','C','Meet tank inspection requirements.',['FM01'],[
-   t('Empty, clean, enter and inspect','I',['CONF-ENTRY','CHEM-CORROSIVE','FALL'],2880,['Empty, isolate by blinding, gas free and issue the entry permit.','Inspect the floor by scanning and the shell by thickness gauging.','Repair and return to service.'],['Report issued'],{c:4,hold:[1]})],'10y'],
+   t('Empty, clean, enter and inspect','I',['CONF-ENTRY','CHEM-CORROSIVE','FALL'],2880,['Empty, isolate by blinding, gas free and issue the entry permit.','Inspect the floor by scanning and the shell by thickness gauging.','Repair and return to service.'],['Report issued'],{c:4,hold:[1]})],'cond'],
   ['MT02.06','Planned floor and coating renewal','D','Renew floor plates and internal coating before leakage.',['FM01'],[
-   t('Replace floor plates and recoat','I',['CONF-ENTRY','FIRE-HOTWORK','CHEM-SOLVENT'],4320,['Prepare under the entry and hot work permits.','Replace thin plates and test welds.','Blast and recoat the floor and lower shell.'],['Tested and coated'],{c:4,hold:[1]})],'20y'],
+   t('Replace floor plates and recoat','I',['CONF-ENTRY','FIRE-HOTWORK','CHEM-SOLVENT'],4320,['Prepare under the entry and hot work permits.','Replace thin plates and test welds.','Blast and recoat the floor and lower shell.'],['Tested and coated'],{c:4,hold:[1]})],'cond'],
   ['MT02.07','Proof-test overfill protection','C','Reveal hidden overfill alarm failure.',['FM03'],[
    t('Test the independent high-high level switch','R',['PROC-BYPASS','FALL'],60,['Test the switch by its test device or by raising the level under procedure.','Confirm the alarm and pump trip work.'],['Alarm and trip work'])],'6m'],
   ['MT03.01','Repair a bund crack','D','Restore bund integrity.',['FM04'],[
@@ -123,17 +123,17 @@ export const FIRE_PUMPS:Asm={code:'AEL-FPS-01',name:'Fire pump set',short:'fire 
   ['MT02.01','Diesel engine service','D','Keep the diesel ready to start.',['FM01','FM04'],[
    t('Change oil and filters; check fuel and cooling','I',['ROT-ISO','FIRE-FUEL','BAT-DC'],180,['Notify the impairment and isolate the controller.','Change oil, filters and check coolant and fuel level.','Test batteries and charger.'],['Service complete'],{hold:[1]})],'1y'],
   ['MT02.02','Weekly fire pump house check','C','Spot faults in the pump house.',['FM01','FM04'],[
-   t('Check panel lamps, fuel and pressures','N',[],15,['Check controller indications, fuel level and system pressure.','Look for water, fuel and oil leaks in the pump house.'],['Log complete'])],'1w'],
+   t('Check panel lamps, fuel and pressures','N',[],15,['Check controller indications, fuel level and system pressure.','Look for water, fuel and oil leaks in the pump house.'],['Log complete'])],'weekly'],
   ['MT02.03','Annual flow test','C','Prove pump performance against the curve.',['FM02'],[
    t('Run the flow test on the test header','R',['ROT-GUARDED','NOISE','PRS-TEST'],180,['Run each pump at churn, rated and 150 percent flow.','Record pressures, flow and speed against the curve.'],['On the curve'],{c:2})],'1y'],
   ['MT02.05','Statutory fire system inspection','C','Meet fire code and insurer requirements.',['FM01','FM02','FM03'],[
    t('Inspection by the fire authority or contractor','R',['ROT-GUARDED','NOISE'],240,['Present the pump set for inspection.','Correct deficiencies and file the certificate.'],['Certificate issued'],{c:2})],'1y'],
   ['MT02.06','Planned pump and engine overhaul','D','Overhaul before performance falls.',['FM02','FM01'],[
-   t('Overhaul pump and engine','I',['ROT-ISO','LIFT','PRS-OPEN'],1440,['Notify the impairment and provide alternative cover.','Overhaul the pump and engine top end.','Flow test before return.'],['On the curve'],{c:3,hold:[1]})],'10y'],
+   t('Overhaul pump and engine','I',['ROT-ISO','LIFT','PRS-OPEN'],1440,['Notify the impairment and provide alternative cover.','Overhaul the pump and engine top end.','Flow test before return.'],['On the curve'],{c:3,hold:[1]})],'cond'],
   ['MT02.07','Proof-test automatic start','C','Reveal hidden start failures.',['FM03','FM04'],[
    t('Drain pressure and confirm auto start','R',['ROT-GUARDED','NOISE'],60,['Open the test drain to drop pressure.','Confirm each pump starts at its set point.'],['Auto start works'])],'1m'],
   ['MT02.08','Weekly churn run of standby fire pumps','C','Exercise standby pumps and prove readiness.',['FM01','FM04'],[
-   t('Run the diesel and electric pumps','R',['ROT-GUARDED','NOISE','HOT-RUNNING'],45,['Run the diesel pump for 30 minutes and the electric pump for 10 minutes.','Record start time, pressures and temperatures.'],['Ran normally'])],'1w'],
+   t('Run the diesel and electric pumps','R',['ROT-GUARDED','NOISE','HOT-RUNNING'],45,['Run the diesel pump for 30 minutes and the electric pump for 10 minutes.','Record start time, pressures and temperatures.'],['Ran normally'])],'weekly'],
   ['MT03.01','Replace the starting batteries','D','Restore reliable starting.',['FM04'],[
    t('Replace batteries and test','I',['BAT-DC','BAT-ELECTROLYTE'],60,['Isolate the controller.','Replace both battery banks.','Test cranking from each battery bank in turn.'],['Starts normally'],{hold:[1]})]],
   ['MT03.02','Temporary portable pump during impairment','D','Provide temporary cover during an impairment.',['FM01'],[

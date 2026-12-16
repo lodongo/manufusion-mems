@@ -37,7 +37,7 @@ export const SOLAR_PV:Asm={code:'AEL-SPV-01',name:'Solar PV array and inverter',
   ['MT02.05','Statutory electrical inspection of the PV plant','C','Meet electrical inspection requirements.',['FM02'],[
    t('Inspect and test the installation','I',['ELE-ISO','BAT-DC','FALL'],480,['Test insulation resistance and earth continuity of each string.','Test AC protection and anti-islanding.','Issue the inspection and test report to the site.'],['Report issued'],{c:2,hold:[1]})],'3y'],
   ['MT02.06','Planned inverter renewal','D','Replace inverters at end of life.',['FM03'],[
-   t('Replace the inverter','I',['ELE-ISO','ELE-STORED','LIFT'],480,['Isolate AC and DC sides and wait the discharge time.','Replace the inverter and configure grid settings.','Commission and confirm export.'],['Exporting'],{c:2,hold:[1]})],'10y'],
+   t('Replace the inverter','I',['ELE-ISO','ELE-STORED','LIFT'],480,['Isolate AC and DC sides and wait the discharge time.','Replace the inverter and configure grid settings.','Commission and confirm export.'],['Exporting'],{c:2,hold:[1]})],'cond'],
   ['MT02.07','Proof-test anti-islanding and DC isolators','C','Reveal hidden protection failures.',['FM03'],[
    t('Test anti-islanding and isolators','R',['ELE-LIVE'],60,['Open the AC supply and confirm inverters stop within the required time.','Operate DC isolators and confirm they break current.'],['Both work'])],'1y'],
   ['MT03.01','Replace a damaged module','D','Restore a broken or hot-spot module.',['FM04'],[
@@ -121,7 +121,7 @@ export const ANALYSER:Asm={code:'AEL-ANL-01',name:'Process analyser',short:'anal
   ['MT02.02','Operator analyser check','C','Spot wrong readings and lost sample flow during the shift.',['FM02','FM03'],[
    t('Check reading and sample flow','R',[],5,['Compare the reading with lab results or the duplicate.','Check the sample flow is in the normal range.'],['Reported'])],'daily'],
   ['MT02.03','Reference comparison check','C','Detect drift between calibrations.',['FM01'],[
-   t('Compare with a reference measurement','R',['CHEM-CORROSIVE'],30,['Take a grab sample and measure with a reference instrument.','Record the difference.'],['Within tolerance'])],'1w'],
+   t('Compare with a reference measurement','R',['CHEM-CORROSIVE'],30,['Take a grab sample and measure with a reference instrument.','Record the difference.'],['Within tolerance'])],'weekly'],
   ['MT02.07','Proof-test analyser alarms and trips','C','Reveal hidden alarm failures.',['FM04'],[
    t('Test high and low alarms','R',['PROC-BYPASS'],45,['Simulate alarm values with standards or the transmitter.','Confirm the alarm and any trip action.'],['Alarms work'])],'6m'],
   ['MT03.01','Replace a sensor at end of life','D','Restore accuracy with a new sensor.',['FM01'],[

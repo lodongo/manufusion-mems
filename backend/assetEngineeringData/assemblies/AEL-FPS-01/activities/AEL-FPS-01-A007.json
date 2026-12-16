@@ -10,8 +10,8 @@
  "nature": "DO",
  "objective": "Overhaul before performance falls.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-FPS-01-FM02",
   "AEL-FPS-01-FM01"

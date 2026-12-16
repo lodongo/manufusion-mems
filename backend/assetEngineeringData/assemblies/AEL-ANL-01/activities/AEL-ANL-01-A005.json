@@ -10,8 +10,8 @@
  "nature": "CHECK",
  "objective": "Detect drift between calibrations.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-003",
+ "frequencyLabel": "Weekly",
  "addressesFailureModes": [
   "AEL-ANL-01-FM01"
  ],

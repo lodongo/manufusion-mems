@@ -10,8 +10,8 @@
  "nature": "DO",
  "objective": "Renew floor plates and internal coating before leakage.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-TNK-01-FM01"
  ],

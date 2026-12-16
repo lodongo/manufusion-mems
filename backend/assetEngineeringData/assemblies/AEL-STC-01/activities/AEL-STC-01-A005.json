@@ -10,8 +10,8 @@
  "nature": "CHECK",
  "objective": "Detect chamber leaks.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-003",
+ "frequencyLabel": "Weekly",
  "addressesFailureModes": [
   "AEL-STC-01-FM02"
  ],

@@ -10,8 +10,8 @@
  "nature": "DO",
  "objective": "Recoat before section loss.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-STR-01-FM01"
  ],

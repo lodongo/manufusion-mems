@@ -10,8 +10,8 @@
  "nature": "CHECK",
  "objective": "Spot faults between services.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-003",
+ "frequencyLabel": "Weekly",
  "addressesFailureModes": [
   "AEL-LFT-01-FM02"
  ],

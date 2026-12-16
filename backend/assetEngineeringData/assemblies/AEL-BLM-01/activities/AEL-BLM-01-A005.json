@@ -10,8 +10,8 @@
  "nature": "CHECK",
  "objective": "Detect valve and station wear.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-003",
+ "frequencyLabel": "Weekly",
  "addressesFailureModes": [
   "AEL-BLM-01-FM02",
   "AEL-BLM-01-FM03"

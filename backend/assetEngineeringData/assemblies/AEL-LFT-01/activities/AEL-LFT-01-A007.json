@@ -10,8 +10,8 @@
  "nature": "DO",
  "objective": "Replace ropes before their discard criteria.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-LFT-01-FM03"
  ],

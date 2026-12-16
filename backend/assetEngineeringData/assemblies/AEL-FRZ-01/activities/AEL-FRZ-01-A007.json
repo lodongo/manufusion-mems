@@ -10,8 +10,8 @@
  "nature": "DO",
  "objective": "Replace the belt before failure.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-011",
+ "frequencyLabel": "Every 5 years",
  "addressesFailureModes": [
   "AEL-FRZ-01-FM01"
  ],

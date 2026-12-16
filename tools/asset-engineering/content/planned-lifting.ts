@@ -122,13 +122,13 @@ export const PASSENGER_LIFT:Asm={code:'AEL-LFT-01',name:'Passenger and goods lif
   ['MT02.01','Lift monthly service','D','Keep the lift safe under the maintenance contract.',['FM01','FM02'],[
    t('Service doors, brake and controller','I',['FALL','ELE-ISO','GRV-RAISED'],120,['Take the lift out of service and use the shaft access procedure.','Clean and adjust doors and locks; check brake.','Test alarms and levelling.'],['Service complete'],{hold:[1]})],'1m'],
   ['MT02.02','Building staff lift check','C','Spot faults between services.',['FM02'],[
-   t('Check alarm and levelling','N',[],5,['Test the car alarm and phone.','Note levelling and door faults.'],['Reported'])],'1w'],
+   t('Check alarm and levelling','N',[],5,['Test the car alarm and phone.','Note levelling and door faults.'],['Reported'])],'weekly'],
   ['MT02.03','Rope and sheave inspection','C','Measure rope wear and sheave groove condition.',['FM03'],[
    t('Inspect ropes and sheave grooves','I',['FALL','ELE-ISO'],90,['Inspect ropes for broken wires and diameter loss.','Gauge sheave grooves.'],['Within limits'],{hold:[1]})],'6m'],
   ['MT02.05','Statutory lift examination','C','Meet lift regulations.',['FM01','FM03','FM04'],[
    t('Present for thorough examination','I',['FALL','ELE-ISO'],180,['Present the lift to the competent person.','Correct defects and file the report.'],['Report issued'],{hold:[1]})],'6m'],
   ['MT02.06','Planned rope renewal','D','Replace ropes before their discard criteria.',['FM03'],[
-   t('Replace suspension ropes','I',['FALL','LIFT-CRIT','ELE-ISO'],960,['Support the car and counterweight.','Replace ropes and equalize tension.','Test and re-examine.'],['Examined'],{c:3,hold:[1]})],'15y'],
+   t('Replace suspension ropes','I',['FALL','LIFT-CRIT','ELE-ISO'],960,['Support the car and counterweight.','Replace ropes and equalize tension.','Test and re-examine.'],['Examined'],{c:3,hold:[1]})],'cond'],
   ['MT02.07','Proof-test safety gear, governor and door locks','C','Reveal hidden safety failures.',['FM01','FM04'],[
    t('Test safety gear and door locks','I',['FALL','ELE-ISO'],120,['Trip the governor and test safety gear at reduced speed.','Test each landing door lock.'],['All work'],{c:2,hold:[1]})],'1y'],
   ['MT03.01','Replace a door lock contact','D','Restore door lock integrity.',['FM01'],[

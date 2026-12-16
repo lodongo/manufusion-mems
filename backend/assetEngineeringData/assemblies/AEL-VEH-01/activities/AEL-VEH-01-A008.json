@@ -10,8 +10,8 @@
  "nature": "DO",
  "objective": "Overhaul before failure.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-VEH-01-FM03"
  ],

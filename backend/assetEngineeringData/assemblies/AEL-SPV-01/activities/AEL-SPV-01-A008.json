@@ -10,8 +10,8 @@
  "nature": "DO",
  "objective": "Replace inverters at end of life.",
  "trigger": "",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-SPV-01-FM03"
  ],
