@@ -2,118 +2,287 @@
  "code": "AEL-OVN-01",
  "name": "Industrial oven",
  "family": "Thermal processing",
- "status": "PLANNED",
- "description": "Conveyor or batch oven with burners or heaters, circulation fans and exhaust.",
- "function": "Bake, cure or dry product at a controlled temperature profile.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Oven with gas burners or electric elements, circulation fans, conveyor band, insulated chamber, exhaust and temperature controls.",
+ "function": "Heat product evenly to the required temperature profile at line rate.",
+ "performanceStandard": "Zone temperatures and profile within specification; burner safety systems healthy; band tracking central; exhaust flow adequate.",
+ "operatingContext": "Gas explosion risk on light-up; hot surfaces; band and fan failures stop the line.",
  "sectors": [
   "SEC-FNB",
   "SEC-MFG",
-  "SEC-AUT"
+  "SEC-AUT",
+  "SEC-PHA",
+  "SEC-CHE"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Tunnel baking ovens",
+  "Curing ovens",
+  "Drying ovens"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-003",
+  "DIS-011"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_118",
+  "SAF_03_02_003",
+  "SAF_03_07_001",
+  "SAF_03_08_004",
+  "SAF_03_08_117",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Fan impeller",
+  "Conveyor",
+  "Flammable liquid",
+  "Hot surface",
+  "Hot exhaust duct",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-OVN-01-C01",
    "name": "Burners or heating elements",
-   "function": ""
+   "function": "Heat the oven"
   },
   {
    "code": "AEL-OVN-01-C02",
    "name": "Circulation fans",
-   "function": ""
+   "function": "Distribute heat"
   },
   {
    "code": "AEL-OVN-01-C03",
    "name": "Conveyor band",
-   "function": ""
+   "function": "Carries product"
   },
   {
    "code": "AEL-OVN-01-C04",
    "name": "Insulated chamber",
-   "function": ""
+   "function": "Contains heat"
   },
   {
    "code": "AEL-OVN-01-C05",
    "name": "Exhaust",
-   "function": ""
+   "function": "Removes fumes"
   },
   {
    "code": "AEL-OVN-01-C06",
    "name": "Temperature controls",
-   "function": ""
+   "function": "Control zones"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-OVN-01-FM01",
+   "component": "Burners or heating elements",
+   "function": "",
+   "failureMode": "Burner lockout or element failure",
+   "failureMasterCode": "FM-I-485FC1573506",
+   "failureMasterLabel": "Heater fails to deliver required heat",
+   "mechanism": "Flame failure, ignition or element burn-out",
+   "causes": [
+    "Dirty flame sensor",
+    "Gas pressure low"
+   ],
+   "localEffect": "Zone cold",
+   "endEffect": "Underbaked product",
+   "detectionMethods": [
+    "Burner status",
+    "Zone temperature"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-OVN-01-A001",
+    "AEL-OVN-01-A003",
+    "AEL-OVN-01-A004",
+    "AEL-OVN-01-A005",
+    "AEL-OVN-01-A006",
+    "AEL-OVN-01-A008",
+    "AEL-OVN-01-A010",
+    "AEL-OVN-01-A012",
+    "AEL-OVN-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-OVN-01-FM02",
+   "component": "Circulation fans",
+   "function": "",
+   "failureMode": "Fan bearing failure",
+   "failureMasterCode": "FM-I-227D1A49F32B",
+   "failureMasterLabel": "Fan fails to deliver required airflow",
+   "mechanism": "Bearing failure at high temperature",
+   "causes": [
+    "Lubrication breakdown"
+   ],
+   "localEffect": "Uneven temperature",
+   "endEffect": "Product defects and stop",
+   "detectionMethods": [
+    "Vibration",
+    "Temperature"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-OVN-01-A003",
+    "AEL-OVN-01-A005",
+    "AEL-OVN-01-A007",
+    "AEL-OVN-01-A009",
+    "AEL-OVN-01-A010",
+    "AEL-OVN-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-OVN-01-FM03",
+   "component": "Conveyor band",
+   "function": "",
+   "failureMode": "Band mistracking or breakage",
+   "failureMasterCode": "FM-I-E53E06106F05",
+   "failureMasterLabel": "Belt fails to maintain tracking",
+   "mechanism": "Tracking control fault or band fatigue",
+   "causes": [
+    "Uneven tension",
+    "Thermal distortion"
+   ],
+   "localEffect": "Band rubbing",
+   "endEffect": "Band damage and stop",
+   "detectionMethods": [
+    "Tracking sensors"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-OVN-01-A002",
+    "AEL-OVN-01-A003",
+    "AEL-OVN-01-A007",
+    "AEL-OVN-01-A014",
+    "AEL-OVN-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-OVN-01-FM04",
+   "component": "Exhaust",
+   "function": "",
+   "failureMode": "Exhaust flow lost",
+   "failureMasterCode": "FM-I-227D1A49F32B",
+   "failureMasterLabel": "Fan fails to deliver required airflow",
+   "mechanism": "Exhaust fan or damper failure",
+   "causes": [
+    "Fan failure"
+   ],
+   "localEffect": "Fumes build-up",
+   "endEffect": "Explosion risk on gas ovens",
+   "detectionMethods": [
+    "Airflow switch"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 3,
+   "rpn": 54,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-OVN-01-A001",
+    "AEL-OVN-01-A004",
+    "AEL-OVN-01-A006",
+    "AEL-OVN-01-A008",
+    "AEL-OVN-01-A011"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The oven does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the oven beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The oven is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the oven because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 70,
+  "risks": 24,
+  "mitigations": 82,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT01": 1,
+   "AT12": 1,
+   "AT07": 2,
+   "AT03": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 9,
+   "AC01": 6
+  }
  },
  "references": [],
  "executionAuthorized": false,

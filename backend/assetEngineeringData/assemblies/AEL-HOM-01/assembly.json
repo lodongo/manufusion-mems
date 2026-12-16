@@ -2,112 +2,277 @@
  "code": "AEL-HOM-01",
  "name": "Homogenizer",
  "family": "Process machinery",
- "status": "PLANNED",
- "description": "High-pressure plunger homogenizer with homogenizing valve.",
- "function": "Reduce particle size by high-pressure homogenization.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "High-pressure reciprocating pump (crankcase, plungers and seals, suction and discharge valves) feeding a homogenizing valve set by a hydraulic pressure system.",
+ "function": "Reduce particle or fat globule size to specification at the rated flow and pressure.",
+ "performanceStandard": "Homogenizing pressure and flow at the recipe; plunger seals leak within allowance; valve seat wear within limit; crankcase oil clean.",
+ "operatingContext": "Very high pressures; seal and valve wear drive maintenance; product-contact parts need hygienic handling.",
  "sectors": [
   "SEC-FNB",
-  "SEC-PHA"
+  "SEC-PHA",
+  "SEC-CHE"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Dairy homogenizers",
+  "Beverage emulsion homogenizers"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-042"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_06_101",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_08_114",
+  "SAF_03_07_103",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Pressurized process liquid",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Hot liquid product",
+  "CIP chemical circuit",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-HOM-01-C01",
    "name": "Crankcase",
-   "function": ""
+   "function": "Drives the plungers"
   },
   {
    "code": "AEL-HOM-01-C02",
    "name": "Plungers and seals",
-   "function": ""
+   "function": "Pressurize product"
   },
   {
    "code": "AEL-HOM-01-C03",
    "name": "Homogenizing valve",
-   "function": ""
+   "function": "Breaks up particles"
   },
   {
    "code": "AEL-HOM-01-C04",
    "name": "Valves and seats",
-   "function": ""
+   "function": "Direct flow"
   },
   {
    "code": "AEL-HOM-01-C05",
    "name": "Hydraulic pressure setting",
-   "function": ""
+   "function": "Sets homogenizing pressure"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-HOM-01-FM01",
+   "component": "Plungers and seals",
+   "function": "",
+   "failureMode": "Plunger seal leakage",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Seal wear from dry running or scored plungers",
+   "causes": [
+    "Dry running",
+    "Abrasive product"
+   ],
+   "localEffect": "Leakage at seal flush",
+   "endEffect": "Product loss and hygiene risk",
+   "detectionMethods": [
+    "Flush water check"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-HOM-01-A002",
+    "AEL-HOM-01-A003",
+    "AEL-HOM-01-A004",
+    "AEL-HOM-01-A009",
+    "AEL-HOM-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-HOM-01-FM02",
+   "component": "Homogenizing valve",
+   "function": "",
+   "failureMode": "Valve and seat wear",
+   "failureMasterCode": "FM-I-236DF57AD3CF",
+   "failureMasterLabel": "Process fails to maintain stable quality",
+   "mechanism": "Erosion of the homogenizing gap",
+   "causes": [
+    "High pressure",
+    "Abrasive particles"
+   ],
+   "localEffect": "Poor homogenization",
+   "endEffect": "Product defect",
+   "detectionMethods": [
+    "Particle size test"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-HOM-01-A005",
+    "AEL-HOM-01-A006",
+    "AEL-HOM-01-A008",
+    "AEL-HOM-01-A010",
+    "AEL-HOM-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-HOM-01-FM03",
+   "component": "Valves and seats",
+   "function": "",
+   "failureMode": "Pump valve wear",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Erosion and fatigue of valves",
+   "causes": [
+    "Cavitation",
+    "Wear"
+   ],
+   "localEffect": "Pressure pulsation",
+   "endEffect": "Flow loss",
+   "detectionMethods": [
+    "Pressure gauge pulsation"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-HOM-01-A001",
+    "AEL-HOM-01-A003",
+    "AEL-HOM-01-A004",
+    "AEL-HOM-01-A005",
+    "AEL-HOM-01-A007",
+    "AEL-HOM-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-HOM-01-FM04",
+   "component": "Crankcase",
+   "function": "",
+   "failureMode": "Crankcase bearing failure",
+   "failureMasterCode": "FM-I-1676049AD416",
+   "failureMasterLabel": "Bearing fails to maintain clearance",
+   "mechanism": "Oil contaminated by product or water",
+   "causes": [
+    "Seal leak into crankcase"
+   ],
+   "localEffect": "Knocking",
+   "endEffect": "Seizure",
+   "detectionMethods": [
+    "Oil check",
+    "Vibration"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-HOM-01-A001",
+    "AEL-HOM-01-A003",
+    "AEL-HOM-01-A006",
+    "AEL-HOM-01-A014"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The homogenizer does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the homogenizer beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the homogenizer itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The homogenizer is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the homogenizer because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 69,
+  "risks": 28,
+  "mitigations": 122,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 21,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT12": 1,
+   "AT07": 2,
+   "AT09": 2,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 5,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,
