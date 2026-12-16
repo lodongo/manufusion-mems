@@ -2,116 +2,278 @@
  "code": "AEL-FPS-01",
  "name": "Fire pump set",
  "family": "Fire protection",
- "status": "PLANNED",
- "description": "Electric and diesel fire pumps with jockey pump, controllers and test header.",
- "function": "Supply firewater at the design flow and pressure on demand.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Electric and diesel fire pumps with jockey pump, controllers, test header and flow meter.",
+ "function": "Start automatically and supply firewater at the design flow and pressure on demand.",
+ "performanceStandard": "Pumps start on pressure drop; deliver rated flow at rated pressure; diesel runs for the test period; batteries healthy.",
+ "operatingContext": "A standby system with hidden failures; impairment needs notifying the insurer and a fire watch.",
  "sectors": [
   "SEC-BLD",
   "SEC-CHE",
   "SEC-OIL",
   "SEC-LOG",
   "SEC-HLT",
-  "SEC-MFG"
+  "SEC-MFG",
+  "SEC-FNB"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Sprinkler pump sets",
+  "Hydrant pump sets"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-039",
+  "DIS-002",
+  "DIS-003"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_02_001",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_07_001",
+  "SAF_03_01_002",
+  "SAF_03_06_102",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "Rotating shaft",
+  "AC mains",
+  "Motor control centre",
+  "Flammable liquid",
+  "DC supply",
+  "Water main",
+  "Hot surface",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-FPS-01-C01",
    "name": "Electric fire pump",
-   "function": ""
+   "function": "Primary supply"
   },
   {
    "code": "AEL-FPS-01-C02",
    "name": "Diesel fire pump and engine",
-   "function": ""
+   "function": "Backup supply"
   },
   {
    "code": "AEL-FPS-01-C03",
    "name": "Jockey pump",
-   "function": ""
+   "function": "Keeps pressure"
   },
   {
    "code": "AEL-FPS-01-C04",
    "name": "Controllers",
-   "function": ""
+   "function": "Start pumps"
   },
   {
    "code": "AEL-FPS-01-C05",
    "name": "Test header and flow meter",
-   "function": ""
+   "function": "Prove performance"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-FPS-01-FM01",
+   "component": "Diesel fire pump and engine",
+   "function": "",
+   "failureMode": "Diesel fails to start",
+   "failureMasterCode": "FM-I-F46E389B76D5",
+   "failureMasterLabel": "Item fails to start on demand",
+   "mechanism": "Fuel, battery or starter fault",
+   "causes": [
+    "Low fuel",
+    "Weak batteries"
+   ],
+   "localEffect": "Fails weekly start",
+   "endEffect": "No firewater",
+   "detectionMethods": [
+    "Weekly run"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FPS-01-A001",
+    "AEL-FPS-01-A003",
+    "AEL-FPS-01-A004",
+    "AEL-FPS-01-A006",
+    "AEL-FPS-01-A007",
+    "AEL-FPS-01-A009",
+    "AEL-FPS-01-A011",
+    "AEL-FPS-01-A012",
+    "AEL-FPS-01-A013",
+    "AEL-FPS-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-FPS-01-FM02",
+   "component": "Electric fire pump",
+   "function": "",
+   "failureMode": "Pump fails to deliver rated flow",
+   "failureMasterCode": "FM-I-2F005D0CEB4B",
+   "failureMasterLabel": "Pump fails to deliver required flow",
+   "mechanism": "Impeller wear or suction blockage",
+   "causes": [
+    "Debris",
+    "Wear"
+   ],
+   "localEffect": "Low flow on test",
+   "endEffect": "Inadequate firewater",
+   "detectionMethods": [
+    "Annual flow test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FPS-01-A002",
+    "AEL-FPS-01-A005",
+    "AEL-FPS-01-A006",
+    "AEL-FPS-01-A007",
+    "AEL-FPS-01-A014",
+    "AEL-FPS-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-FPS-01-FM03",
+   "component": "Controllers",
+   "function": "",
+   "failureMode": "Controller fails to start the pump",
+   "failureMasterCode": "FM-I-1E37EE3AE2FE",
+   "failureMasterLabel": "Start authorization fails to enable valid start",
+   "mechanism": "Pressure switch fault",
+   "causes": [
+    "Setting drift",
+    "Fault"
+   ],
+   "localEffect": "No auto start on test",
+   "endEffect": "No firewater",
+   "detectionMethods": [
+    "Auto start test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 100,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FPS-01-A001",
+    "AEL-FPS-01-A006",
+    "AEL-FPS-01-A008",
+    "AEL-FPS-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-FPS-01-FM04",
+   "component": "Diesel fire pump and engine",
+   "function": "",
+   "failureMode": "Starting batteries weak",
+   "failureMasterCode": "FM-I-4D91D2151BE4",
+   "failureMasterLabel": "Starting supply fails to deliver required energy",
+   "mechanism": "Battery ageing or charger failure",
+   "causes": [
+    "Charger fault",
+    "Age"
+   ],
+   "localEffect": "Slow cranking",
+   "endEffect": "Fail to start",
+   "detectionMethods": [
+    "Battery check"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 81,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FPS-01-A003",
+    "AEL-FPS-01-A004",
+    "AEL-FPS-01-A008",
+    "AEL-FPS-01-A009",
+    "AEL-FPS-01-A010"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The fire pump set does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the fire pump set beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The fire pump set has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 4,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 76,
+  "risks": 30,
+  "mitigations": 114,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
-   "MT02.08": 0,
-   "MT03.01": 0,
-   "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
+   "MT02.08": 1,
+   "MT03.01": 1,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 6,
+   "AT12": 1,
+   "AT07": 1,
+   "AT15": 1,
+   "AT14": 1,
+   "AT09": 1,
+   "AT06": 1,
+   "AT10": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC01": 9,
+   "AC03": 5,
+   "AC06": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,

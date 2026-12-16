@@ -2,115 +2,267 @@
  "code": "AEL-PVS-01",
  "name": "Pressure vessel",
  "family": "Storage",
- "status": "PLANNED",
- "description": "Welded vessel with nozzles, supports, relief protection and instruments.",
+ "status": "AUTHORED",
+ "description": "Welded vessel with shell and heads, nozzles and flanges, relief device, supports and instruments.",
  "function": "Contain fluid at design pressure and temperature safely.",
- "performanceStandard": "",
- "operatingContext": "",
+ "performanceStandard": "Thickness above minimum; relief device set and in date; no leaks; examination current under the written scheme.",
+ "operatingContext": "Stored pressure energy can cause catastrophic failure; examinations are statutory.",
  "sectors": [
   "SEC-CHE",
   "SEC-OIL",
   "SEC-PWR",
   "SEC-FNB",
-  "SEC-PHA"
+  "SEC-PHA",
+  "SEC-MFG"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Process vessels",
+  "Separators",
+  "Buffer vessels",
+  "Heat exchanger shells"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-038"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "Hot surface",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-PVS-01-C01",
    "name": "Shell and heads",
-   "function": ""
+   "function": "Contain pressure"
   },
   {
    "code": "AEL-PVS-01-C02",
    "name": "Nozzles and flanges",
-   "function": ""
+   "function": "Connect piping"
   },
   {
    "code": "AEL-PVS-01-C03",
    "name": "Relief device",
-   "function": ""
+   "function": "Prevents overpressure"
   },
   {
    "code": "AEL-PVS-01-C04",
    "name": "Supports",
-   "function": ""
+   "function": "Carry loads"
   },
   {
    "code": "AEL-PVS-01-C05",
    "name": "Instruments",
-   "function": ""
+   "function": "Measure pressure and level"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-PVS-01-FM01",
+   "component": "Shell and heads",
+   "function": "",
+   "failureMode": "Wall thinning or cracking",
+   "failureMasterCode": "FM-I-A92449EDCE52",
+   "failureMasterLabel": "Pipe or vessel fails to retain liquid",
+   "mechanism": "Corrosion, erosion or fatigue",
+   "causes": [
+    "Corrosive service",
+    "Cycling"
+   ],
+   "localEffect": "Thinning or crack indications",
+   "endEffect": "Rupture",
+   "detectionMethods": [
+    "Thickness and crack inspection"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 100,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PVS-01-A001",
+    "AEL-PVS-01-A003",
+    "AEL-PVS-01-A005",
+    "AEL-PVS-01-A006",
+    "AEL-PVS-01-A011",
+    "AEL-PVS-01-A012",
+    "AEL-PVS-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-PVS-01-FM02",
+   "component": "Relief device",
+   "function": "",
+   "failureMode": "Relief valve fails to lift",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Seat sticking or wrong set pressure",
+   "causes": [
+    "Fouling",
+    "Overdue service"
+   ],
+   "localEffect": "Fails bench test",
+   "endEffect": "Overpressure",
+   "detectionMethods": [
+    "Bench test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 100,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PVS-01-A006",
+    "AEL-PVS-01-A007",
+    "AEL-PVS-01-A012",
+    "AEL-PVS-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-PVS-01-FM03",
+   "component": "Nozzles and flanges",
+   "function": "",
+   "failureMode": "Flange leak",
+   "failureMasterCode": "FM-I-A430665F9385",
+   "failureMasterLabel": "Gas seal fails to contain gas",
+   "mechanism": "Gasket relaxation",
+   "causes": [
+    "Thermal cycling",
+    "Poor bolting"
+   ],
+   "localEffect": "Leak",
+   "endEffect": "Release of contents",
+   "detectionMethods": [
+    "Leak checks"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PVS-01-A001",
+    "AEL-PVS-01-A002",
+    "AEL-PVS-01-A003",
+    "AEL-PVS-01-A004",
+    "AEL-PVS-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-PVS-01-FM04",
+   "component": "Instruments",
+   "function": "",
+   "failureMode": "Pressure gauge or transmitter fails",
+   "failureMasterCode": "FM-I-A11D6DC4AA06",
+   "failureMasterLabel": "Sensor fails to produce signal",
+   "mechanism": "Damage or blockage",
+   "causes": [
+    "Pulsation",
+    "Fouling"
+   ],
+   "localEffect": "Wrong reading",
+   "endEffect": "Undetected overpressure",
+   "detectionMethods": [
+    "Comparison check"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PVS-01-A004",
+    "AEL-PVS-01-A008",
+    "AEL-PVS-01-A009"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The pressure vessel does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the pressure vessel beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The pressure vessel is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The pressure vessel has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT03.07",
+   "subcategoryName": "Performance Restoration",
+   "reason": "The pressure vessel has a single function with no independent subsystems: loss of function is total, so partial breakdown restoration does not apply."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 67,
+  "risks": 19,
+  "mitigations": 91,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 21,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
-   "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.01": 1,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
    "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 7,
+   "AT07": 2,
+   "AT03": 1,
+   "AT14": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 10,
+   "AC01": 4
+  }
  },
  "references": [],
  "executionAuthorized": false,

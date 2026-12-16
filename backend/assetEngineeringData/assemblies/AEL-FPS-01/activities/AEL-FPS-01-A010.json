@@ -1,0 +1,469 @@
+{
+ "code": "AEL-FPS-01-A010",
+ "name": "Replace the starting batteries",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Restore reliable starting.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-FPS-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-039"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_002",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_07_001",
+  "SAF_03_06_102"
+ ],
+ "energySourceLabels": [
+  "DC supply",
+  "AC mains",
+  "Motor control centre",
+  "Flammable liquid",
+  "Water main"
+ ],
+ "durationMinutes": 60,
+ "governingClass": "AC06",
+ "taskClasses": [
+  "AC06"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_01_001"
+ ],
+ "maxInitialScore": 24,
+ "maxResidualScore": 6,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-FPS-01-A010-T01",
+   "sequence": 1,
+   "name": "Replace batteries and test",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-039"
+   ],
+   "energySourceCodes": [
+    "SAF_03_01_002",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_07_001",
+    "SAF_03_06_102"
+   ],
+   "energySourceLabels": [
+    "DC supply",
+    "AC mains",
+    "Motor control centre",
+    "Flammable liquid",
+    "Water main"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the fire pump set identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Flammable liquid; Water main; DC supply. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_013",
+      "SAF_01_08_122"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Isolate the controller.",
+     "phase": "EXECUTE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_013",
+      "SAF_01_08_122"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Replace both battery banks.",
+     "phase": "EXECUTE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_013",
+      "SAF_01_08_122"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Test cranking from each battery bank in turn.",
+     "phase": "TEST",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_013",
+      "SAF_01_08_122"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Starts normally"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Fire pump set"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_03_004",
+    "SAF_09_01_005",
+    "SAF_09_03_002",
+    "SAF_09_01_004"
+   ],
+   "durationMinutes": 60,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "yes",
+     "partial": "yes"
+    },
+    "verdict": {
+     "code": "AC06",
+     "label": "Partial LOTO",
+     "reason": "Partial LOTO candidate: isolate all energy not technically required and assess retained energy. Independent authorization required.",
+     "exception": true,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "yes"
+     },
+     {
+      "key": "partial",
+      "question": "Can unrelated hazardous energy be isolated while only technically necessary energy remains?",
+      "answer": "yes"
+     }
+    ],
+    "additionalClasses": [
+     "AC07"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-FPS-01-A010-T01-R01",
+     "hazardCode": "SAF_01_02_013",
+     "hazardLabel": "Battery short circuit",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_002",
+     "energySourceLabel": "DC supply",
+     "exposure": "Battery strings of the fire pump set cannot be isolated internally; a tool bridging terminals during ‘Replace batteries and test’ causes a high-current short circuit.",
+     "consequence": "Arc burns, molten metal and cell rupture from a battery short",
+     "injuryCodes": [
+      "INJ-BAT-01",
+      "INJ-BAT-04",
+      "INJ-BAT-05"
+     ],
+     "injuryLabels": [
+      "Electrical shock or arc burn",
+      "Thermal runaway burn",
+      "Blast injuries from cell rupture"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-BAT-HC03-03",
+       "controlLabel": "Insulated terminal covers and barriers",
+       "hierarchyCode": "HC03",
+       "instruction": "Keep terminal covers on all intercell connectors not being worked on.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-BAT-HC04-02",
+       "controlLabel": "Control conductive tools and jewellery",
+       "hierarchyCode": "HC04",
+       "instruction": "Use insulated tools only; remove rings, watches and metal jewellery.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-BAT-HC04-01",
+       "controlLabel": "Manufacturer-specific isolation and discharge verification",
+       "hierarchyCode": "HC04",
+       "instruction": "Open the battery circuit breaker or string fuses per the fire pump set manufacturer procedure before touching connectors.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-BAT-HC05-01",
+       "controlLabel": "Electrical or arc-rated PPE based on assessment",
+       "hierarchyCode": "HC05",
+       "instruction": "Insulating gloves and face shield when working on connectors.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-FPS-01-A010-T01-R02",
+     "hazardCode": "SAF_01_08_122",
+     "hazardLabel": "Battery acid contact",
+     "hazardCategory": "Chemicals",
+     "energySourceCode": "SAF_03_01_002",
+     "energySourceLabel": "DC supply",
+     "exposure": "Electrolyte and hydrogen from the fire pump set cells during ‘Replace batteries and test’.",
+     "consequence": "Acid burns to eyes and skin, hydrogen ignition",
+     "injuryCodes": [
+      "INJ-BAT-02",
+      "INJ-BAT-05"
+     ],
+     "injuryLabels": [
+      "Electrolyte chemical burn of eyes or skin",
+      "Blast injuries from cell rupture"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-BAT-HC03-05",
+       "controlLabel": "Ventilation or fire protection designed for chemistry",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm battery room ventilation is running before work and keep ignition sources out.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-BAT-HC03-06",
+       "controlLabel": "Spill containment where electrolyte present",
+       "hierarchyCode": "HC03",
+       "instruction": "Keep spill kit and neutralizer at the fire pump set; check eyewash is available.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-BAT-HC05-02",
+       "controlLabel": "Chemical-resistant gloves and splash protection for electrolyte handling",
+       "hierarchyCode": "HC05",
+       "instruction": "Acid-resistant gloves, apron and face shield for electrolyte checks.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 24,
+   "maxResidualScore": 6,
+   "activityCode": "AEL-FPS-01-A010"
+  }
+ ]
+}
