@@ -2,114 +2,277 @@
  "code": "AEL-ROB-01",
  "name": "Industrial robot cell",
  "family": "Robotics",
- "status": "PLANNED",
- "description": "Articulated robot with controller, end effector, safety fencing and interlocks.",
- "function": "Perform repeatable handling, welding or assembly motions safely.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Articulated robot arm with gear reducers, controller, end effector, cable dress pack and a safety-fenced cell with interlocked doors.",
+ "function": "Execute the programmed task at the cycle time and accuracy with people kept out of the robot envelope.",
+ "performanceStandard": "Repeatability within specification; reducer backlash and torque normal; safety fence and interlocks working; no collisions.",
+ "operatingContext": "Robots move fast and unexpectedly; teach mode and recovery from faults are the high-risk times; cables and reducers wear.",
  "sectors": [
   "SEC-AUT",
   "SEC-MFG",
   "SEC-FNB",
-  "SEC-LOG"
+  "SEC-LOG",
+  "SEC-PLS",
+  "SEC-PHA"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Welding cells",
+  "Palletizing robots",
+  "Pick-and-place cells"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-007",
+  "DIS-004",
+  "DIS-003"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_010",
+  "SAF_03_05_001",
+  "SAF_03_03_003"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Moving machine element",
+  "Compressed air header",
+  "Elevated machine component"
+ ],
  "components": [
   {
    "code": "AEL-ROB-01-C01",
    "name": "Robot arm and reducers",
-   "function": ""
+   "function": "Move the tool"
   },
   {
    "code": "AEL-ROB-01-C02",
    "name": "Controller",
-   "function": ""
+   "function": "Runs the program"
   },
   {
    "code": "AEL-ROB-01-C03",
    "name": "End effector",
-   "function": ""
+   "function": "Grips or processes"
   },
   {
    "code": "AEL-ROB-01-C04",
    "name": "Cables and dress pack",
-   "function": ""
+   "function": "Carry power and media"
   },
   {
    "code": "AEL-ROB-01-C05",
    "name": "Safety fence and interlocks",
-   "function": ""
+   "function": "Keep people out"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-ROB-01-FM01",
+   "component": "Robot arm and reducers",
+   "function": "",
+   "failureMode": "Reducer wear",
+   "failureMasterCode": "FM-I-740C3E55B5B8",
+   "failureMasterLabel": "Gear mesh fails to transmit motion smoothly",
+   "mechanism": "Wear and grease degradation",
+   "causes": [
+    "Grease not changed",
+    "Collisions"
+   ],
+   "localEffect": "Backlash and torque rise",
+   "endEffect": "Accuracy loss",
+   "detectionMethods": [
+    "Torque monitoring",
+    "Backlash check"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-ROB-01-A003",
+    "AEL-ROB-01-A005",
+    "AEL-ROB-01-A006",
+    "AEL-ROB-01-A009",
+    "AEL-ROB-01-A012",
+    "AEL-ROB-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-ROB-01-FM02",
+   "component": "Cables and dress pack",
+   "function": "",
+   "failureMode": "Cable break",
+   "failureMasterCode": "FM-I-2E60D8FD3589",
+   "failureMasterLabel": "Conductor fails to maintain continuity",
+   "mechanism": "Flex fatigue at axes",
+   "causes": [
+    "Poor dressing"
+   ],
+   "localEffect": "Encoder or motor faults",
+   "endEffect": "Stoppage",
+   "detectionMethods": [
+    "Visual inspection"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-ROB-01-A001",
+    "AEL-ROB-01-A002",
+    "AEL-ROB-01-A010",
+    "AEL-ROB-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-ROB-01-FM03",
+   "component": "Safety fence and interlocks",
+   "function": "",
+   "failureMode": "Interlock or scanner fails",
+   "failureMasterCode": "FM-I-7A56622CA17E",
+   "failureMasterLabel": "Safety device fails to detect demand",
+   "mechanism": "Damage or bypass",
+   "causes": [
+    "Damage",
+    "Bypass"
+   ],
+   "localEffect": "Robot moves with door open",
+   "endEffect": "Injury",
+   "detectionMethods": [
+    "Interlock test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-ROB-01-A004",
+    "AEL-ROB-01-A007",
+    "AEL-ROB-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-ROB-01-FM04",
+   "component": "End effector",
+   "function": "",
+   "failureMode": "Gripper failure",
+   "failureMasterCode": "FM-I-4EAE66D22C3B",
+   "failureMasterLabel": "Holding device fails to retain position",
+   "mechanism": "Wear of pads or pneumatic failure",
+   "causes": [
+    "Wear",
+    "Low air"
+   ],
+   "localEffect": "Dropped parts",
+   "endEffect": "Damage and stoppage",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-ROB-01-A001",
+    "AEL-ROB-01-A004",
+    "AEL-ROB-01-A008",
+    "AEL-ROB-01-A009"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The robot cell does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the robot cell beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the robot cell itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The robot cell is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the robot cell because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The robot cell has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 13,
+   "notApplicable": 6,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 13,
+  "tasks": 13,
+  "steps": 60,
+  "risks": 17,
+  "mitigations": 66,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT08": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT09": 2,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 4,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,
