@@ -2,118 +2,316 @@
  "code": "AEL-PMP-02",
  "name": "Rotary lobe pump",
  "family": "Pumps",
- "status": "PLANNED",
- "description": "Positive displacement pump with two synchronised lobed rotors, timing gears and mechanical seals for viscous or shear-sensitive product.",
- "function": "Transfer viscous or particulate product at a flow proportional to speed without damaging it.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Positive displacement pump with two timed rotors (lobes) in a casing, timing gears in an oil-filled gearbox, shafts in rolling bearings, mechanical seals per shaft, a removable front cover and an integral or external relief valve.",
+ "function": "Transfer viscous or shear-sensitive product at the set flow and discharge pressure without product damage, contamination or leakage.",
+ "performanceStandard": "Flow within ±5 % of duty at rated pressure; no lobe-to-lobe or lobe-to-casing contact; seals leak-free; gearbox oil clean and at level.",
+ "operatingContext": "Hygienic or abrasive duties; clearances are small, so timing-gear wear, bearing wear and dry running cause lobe contact quickly; a closed discharge without relief overpressures the pump.",
  "sectors": [
   "SEC-FNB",
   "SEC-PHA",
-  "SEC-CHE"
+  "SEC-CHE",
+  "SEC-WST",
+  "SEC-PPR"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Dairy and food transfer pumps",
+  "Sludge pumps",
+  "Viscous chemical transfer"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-042"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_06_101",
+  "SAF_03_08_114",
+  "SAF_03_07_103",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Pressurized process liquid",
+  "Hot liquid product",
+  "CIP chemical circuit",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-PMP-02-C01",
    "name": "Rotor case and lobes",
-   "function": ""
+   "function": "Displace product"
   },
   {
    "code": "AEL-PMP-02-C02",
    "name": "Timing gears",
-   "function": ""
+   "function": "Keep the lobes in phase without contact"
   },
   {
    "code": "AEL-PMP-02-C03",
    "name": "Shafts and bearings",
-   "function": ""
+   "function": "Carry the rotors"
   },
   {
    "code": "AEL-PMP-02-C04",
    "name": "Mechanical seals",
-   "function": ""
+   "function": "Seal each shaft"
   },
   {
    "code": "AEL-PMP-02-C05",
    "name": "Front cover",
-   "function": ""
+   "function": "Closes the pump chamber"
   },
   {
    "code": "AEL-PMP-02-C06",
    "name": "Relief valve",
-   "function": ""
+   "function": "Protects against overpressure"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-PMP-02-FM01",
+   "component": "Timing gears",
+   "function": "",
+   "failureMode": "Lobes lose timing and contact each other",
+   "failureMasterCode": "FM-I-740C3E55B5B8",
+   "failureMasterLabel": "Gear mesh fails to transmit motion smoothly",
+   "mechanism": "Timing gear backlash grows or a gear slips on its shaft so lobes clash",
+   "causes": [
+    "Gearbox oil degraded or low",
+    "Gear locking assembly loose",
+    "Overload"
+   ],
+   "localEffect": "Knocking, metal particles in product",
+   "endEffect": "Lobe and casing damage; product contamination",
+   "detectionMethods": [
+    "Lobe clearance check",
+    "Oil analysis",
+    "Noise"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-02-A001",
+    "AEL-PMP-02-A003",
+    "AEL-PMP-02-A004",
+    "AEL-PMP-02-A005",
+    "AEL-PMP-02-A006",
+    "AEL-PMP-02-A008",
+    "AEL-PMP-02-A011",
+    "AEL-PMP-02-A013",
+    "AEL-PMP-02-A014",
+    "AEL-PMP-02-A016"
+   ]
+  },
+  {
+   "code": "AEL-PMP-02-FM02",
+   "component": "Shafts and bearings",
+   "function": "",
+   "failureMode": "Bearing wear lets rotors touch the casing",
+   "failureMasterCode": "FM-I-ADBBBFC0645F",
+   "failureMasterLabel": "Bearing fails to constrain shaft position",
+   "mechanism": "Bearing wear from load and contaminated oil allows shaft deflection",
+   "causes": [
+    "Contaminated oil",
+    "Pressure above rating",
+    "End of life"
+   ],
+   "localEffect": "Rotor-to-casing marks",
+   "endEffect": "Contamination and pump failure",
+   "detectionMethods": [
+    "Clearance measurement",
+    "Vibration"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-02-A001",
+    "AEL-PMP-02-A004",
+    "AEL-PMP-02-A006",
+    "AEL-PMP-02-A008",
+    "AEL-PMP-02-A016"
+   ]
+  },
+  {
+   "code": "AEL-PMP-02-FM03",
+   "component": "Mechanical seals",
+   "function": "",
+   "failureMode": "Seal leaks product",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Seal face wear from dry running or abrasive product; elastomer attack by CIP chemicals",
+   "causes": [
+    "Dry running",
+    "Wrong elastomer",
+    "Flush failure"
+   ],
+   "localEffect": "Visible leakage at the seal",
+   "endEffect": "Product loss and hygiene risk",
+   "detectionMethods": [
+    "Visual check",
+    "Flush flow check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-02-A004",
+    "AEL-PMP-02-A005",
+    "AEL-PMP-02-A008",
+    "AEL-PMP-02-A010",
+    "AEL-PMP-02-A011",
+    "AEL-PMP-02-A012",
+    "AEL-PMP-02-A014"
+   ]
+  },
+  {
+   "code": "AEL-PMP-02-FM04",
+   "component": "Rotor case and lobes",
+   "function": "",
+   "failureMode": "Flow lost through internal slip",
+   "failureMasterCode": "FM-I-2F005D0CEB4B",
+   "failureMasterLabel": "Pump fails to deliver required flow",
+   "mechanism": "Lobe and casing wear increase clearances so product slips back",
+   "causes": [
+    "Abrasive product",
+    "Running beyond rated pressure"
+   ],
+   "localEffect": "Lower flow at same speed",
+   "endEffect": "Process rate loss",
+   "detectionMethods": [
+    "Flow versus speed check"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 100,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-02-A002",
+    "AEL-PMP-02-A003",
+    "AEL-PMP-02-A006",
+    "AEL-PMP-02-A007",
+    "AEL-PMP-02-A008",
+    "AEL-PMP-02-A015",
+    "AEL-PMP-02-A016"
+   ]
+  },
+  {
+   "code": "AEL-PMP-02-FM05",
+   "component": "Relief valve",
+   "function": "",
+   "failureMode": "Relief valve fails to open",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Valve seized by product or set too high",
+   "causes": [
+    "Product build-up",
+    "Wrong setting"
+   ],
+   "localEffect": "Overpressure on closed discharge",
+   "endEffect": "Casing, seal or line rupture",
+   "detectionMethods": [
+    "Relief test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 7,
+   "rpn": 126,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PMP-02-A009",
+    "AEL-PMP-02-A012"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the lobe pump itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the lobe pump because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The lobe pump is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 86,
+  "risks": 33,
+  "mitigations": 134,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 21,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
-   "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 2,
+   "AT04": 2,
+   "AT08": 1,
+   "AT07": 2,
+   "AT03": 1,
+   "AT09": 2,
+   "AT06": 2,
+   "AT05": 2,
+   "AT13": 1,
+   "AT01": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 6,
+   "AC20": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,

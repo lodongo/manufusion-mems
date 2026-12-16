@@ -2,130 +2,288 @@
  "code": "AEL-PMP-04",
  "name": "Air-operated double-diaphragm pump",
  "family": "Pumps",
- "status": "PLANNED",
- "description": "Pneumatically driven pump with two diaphragms, an air valve and ball or flap check valves.",
- "function": "Transfer liquids, slurries and chemicals without electrical drive, self-priming and able to run dry.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Air-driven pump with two diaphragms joined by a shaft, an air valve in the centre block, ball or flap check valves with seats and inlet and outlet manifolds.",
+ "function": "Transfer fluids including corrosive or solids-laden ones at the flow set by air supply, without leakage to the air side.",
+ "performanceStandard": "Steady stroke rate for the air setting; no product in the exhaust; no external leakage.",
+ "operatingContext": "Diaphragm rupture sends product out of the air exhaust; check valve wear causes loss of flow; icing of the air valve stalls the pump.",
  "sectors": [
-  "SEC-MFG",
+  "SEC-CHE",
   "SEC-FNB",
   "SEC-PHA",
-  "SEC-CHE",
-  "SEC-OIL",
-  "SEC-PWR",
-  "SEC-WTR",
   "SEC-MIN",
-  "SEC-CEM",
-  "SEC-MET",
-  "SEC-PPR",
-  "SEC-PLS",
-  "SEC-TXT",
-  "SEC-AUT",
-  "SEC-AGR",
-  "SEC-LOG",
-  "SEC-BLD",
-  "SEC-HLT",
-  "SEC-TEL",
-  "SEC-WST"
+  "SEC-OIL",
+  "SEC-WST",
+  "SEC-PLS"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Chemical transfer",
+  "Drum emptying",
+  "Sump pumping"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-025"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_05_001",
+  "SAF_03_05_113",
+  "SAF_03_06_101",
+  "SAF_03_07_126"
+ ],
+ "energySourceLabels": [
+  "Compressed air header",
+  "Trapped pneumatic pressure between valves",
+  "Pressurized process liquid",
+  "Mixed incompatible chemical inventory"
+ ],
  "components": [
   {
    "code": "AEL-PMP-04-C01",
    "name": "Air valve",
-   "function": ""
+   "function": "Switches air between chambers"
   },
   {
    "code": "AEL-PMP-04-C02",
    "name": "Diaphragms",
-   "function": ""
+   "function": "Separate air and product"
   },
   {
    "code": "AEL-PMP-04-C03",
    "name": "Check valves and seats",
-   "function": ""
+   "function": "Direct flow"
   },
   {
    "code": "AEL-PMP-04-C04",
    "name": "Manifolds",
-   "function": ""
+   "function": "Connect inlet and outlet"
   },
   {
    "code": "AEL-PMP-04-C05",
    "name": "Centre block",
-   "function": ""
+   "function": "Holds the shaft and air valve"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-PMP-04-FM01",
+   "component": "Diaphragms",
+   "function": "",
+   "failureMode": "Diaphragm rupture",
+   "failureMasterCode": "FM-I-118D2115EACF",
+   "failureMasterLabel": "Internal seal fails to isolate chambers",
+   "mechanism": "Flex fatigue or chemical attack ruptures the diaphragm",
+   "causes": [
+    "End of flex life",
+    "Wrong material",
+    "Overpressure"
+   ],
+   "localEffect": "Product in exhaust",
+   "endEffect": "Release of hazardous fluid",
+   "detectionMethods": [
+    "Exhaust leak detector",
+    "Visual check"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-04-A002",
+    "AEL-PMP-04-A003",
+    "AEL-PMP-04-A004",
+    "AEL-PMP-04-A005",
+    "AEL-PMP-04-A007",
+    "AEL-PMP-04-A008",
+    "AEL-PMP-04-A009"
+   ]
+  },
+  {
+   "code": "AEL-PMP-04-FM02",
+   "component": "Check valves and seats",
+   "function": "",
+   "failureMode": "Check valve wear or blockage",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Balls and seats wear or solids hold valves open",
+   "causes": [
+    "Abrasive solids",
+    "Debris"
+   ],
+   "localEffect": "Flow loss, erratic stroke",
+   "endEffect": "Transfer stops",
+   "detectionMethods": [
+    "Stroke rate versus flow"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 100,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-04-A001",
+    "AEL-PMP-04-A003",
+    "AEL-PMP-04-A005"
+   ]
+  },
+  {
+   "code": "AEL-PMP-04-FM03",
+   "component": "Air valve",
+   "function": "",
+   "failureMode": "Air valve stalls",
+   "failureMasterCode": "FM-I-463342D3B36B",
+   "failureMasterLabel": "Directional valve fails to switch reliably",
+   "mechanism": "Icing or contamination of the air valve",
+   "causes": [
+    "Wet air",
+    "Exhaust icing"
+   ],
+   "localEffect": "Pump stops mid-stroke",
+   "endEffect": "Transfer stops",
+   "detectionMethods": [
+    "Stroke observation"
+   ],
+   "severity": 5,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-04-A001",
+    "AEL-PMP-04-A008"
+   ]
+  },
+  {
+   "code": "AEL-PMP-04-FM04",
+   "component": "Manifolds",
+   "function": "",
+   "failureMode": "Manifold joint leaks",
+   "failureMasterCode": "FM-I-41A347CAF2DF",
+   "failureMasterLabel": "Static seal fails to contain liquid",
+   "mechanism": "Clamp or bolt loosening and seal degradation",
+   "causes": [
+    "Vibration",
+    "Chemical attack"
+   ],
+   "localEffect": "External leak",
+   "endEffect": "Spill",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-04-A004",
+    "AEL-PMP-04-A006"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The diaphragm pump does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the diaphragm pump beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the diaphragm pump itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "subcategoryName": "Preventive Overhaul",
+   "reason": "The diaphragm pump is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The diaphragm pump has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The diaphragm pump is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the diaphragm pump because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The diaphragm pump has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT03.07",
+   "subcategoryName": "Performance Restoration",
+   "reason": "Flow is set by the air supply; there is no capacity to restore beyond replacing wear parts under breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The diaphragm pump is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 9,
+   "notApplicable": 10,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 9,
+  "tasks": 9,
+  "steps": 46,
+  "risks": 14,
+  "mitigations": 63,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
    "MT02.06": 0,
    "MT02.07": 0,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
    "MT03.07": 0,
    "MT03.08": 0
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT07": 2,
+   "AT05": 2,
+   "AT04": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 7,
+   "AC01": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,

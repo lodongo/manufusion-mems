@@ -2,120 +2,286 @@
  "code": "AEL-PMP-06",
  "name": "Metering and dosing pump",
  "family": "Pumps",
- "status": "PLANNED",
- "description": "Diaphragm or plunger dosing pump with stroke adjustment, pulsation damper and injection valve.",
- "function": "Inject an exact flow of chemical into the process.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Diaphragm or plunger metering pump with stroke length and frequency control, suction and discharge check valves, pulsation damper, injection quill and calibration column.",
+ "function": "Dose the specified quantity of chemical accurately into the process.",
+ "performanceStandard": "Dosing rate within ±2 % of set point at the calibration column; check valves tight; no leakage.",
+ "operatingContext": "Gas locking and valve fouling cause under-dosing; overdosing can harm product or process; chemicals are often corrosive.",
  "sectors": [
   "SEC-WTR",
   "SEC-CHE",
   "SEC-FNB",
   "SEC-PHA",
-  "SEC-PWR"
+  "SEC-PWR",
+  "SEC-OIL",
+  "SEC-PPR"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Water treatment chemical dosing",
+  "Boiler chemical dosing",
+  "Process additive injection"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-011"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_010",
+  "SAF_03_07_101",
+  "SAF_03_07_102",
+  "SAF_03_06_101"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Moving machine element",
+  "Acid inventory",
+  "Caustic inventory",
+  "Pressurized process liquid"
+ ],
  "components": [
   {
    "code": "AEL-PMP-06-C01",
    "name": "Drive and stroke mechanism",
-   "function": ""
+   "function": "Sets stroke length and rate"
   },
   {
    "code": "AEL-PMP-06-C02",
    "name": "Diaphragm or plunger",
-   "function": ""
+   "function": "Displaces chemical"
   },
   {
    "code": "AEL-PMP-06-C03",
    "name": "Suction and discharge valves",
-   "function": ""
+   "function": "Check valves"
   },
   {
    "code": "AEL-PMP-06-C04",
    "name": "Pulsation damper",
-   "function": ""
+   "function": "Smooths flow"
   },
   {
    "code": "AEL-PMP-06-C05",
    "name": "Injection quill",
-   "function": ""
+   "function": "Introduces chemical"
   },
   {
    "code": "AEL-PMP-06-C06",
    "name": "Calibration column",
-   "function": ""
+   "function": "Verifies rate"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-PMP-06-FM01",
+   "component": "Suction and discharge valves",
+   "function": "",
+   "failureMode": "Valve fouled or gas locked",
+   "failureMasterCode": "FM-I-11DC091F03FE",
+   "failureMasterLabel": "Metering unit fails to dispense required quantity",
+   "mechanism": "Crystals or gas bubbles hold valves open",
+   "causes": [
+    "Crystallizing chemical",
+    "Off-gassing"
+   ],
+   "localEffect": "Low dosing",
+   "endEffect": "Process out of specification",
+   "detectionMethods": [
+    "Calibration column check"
+   ],
+   "severity": 7,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 105,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-06-A001",
+    "AEL-PMP-06-A002",
+    "AEL-PMP-06-A003",
+    "AEL-PMP-06-A004",
+    "AEL-PMP-06-A005",
+    "AEL-PMP-06-A008",
+    "AEL-PMP-06-A009"
+   ]
+  },
+  {
+   "code": "AEL-PMP-06-FM02",
+   "component": "Diaphragm or plunger",
+   "function": "",
+   "failureMode": "Diaphragm rupture",
+   "failureMasterCode": "FM-I-118D2115EACF",
+   "failureMasterLabel": "Internal seal fails to isolate chambers",
+   "mechanism": "Fatigue or chemical attack",
+   "causes": [
+    "Overpressure",
+    "Age"
+   ],
+   "localEffect": "Leak to drive",
+   "endEffect": "Dosing stops; chemical release",
+   "detectionMethods": [
+    "Leak detection"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-06-A003",
+    "AEL-PMP-06-A006",
+    "AEL-PMP-06-A010"
+   ]
+  },
+  {
+   "code": "AEL-PMP-06-FM03",
+   "component": "Injection quill",
+   "function": "",
+   "failureMode": "Quill blocked",
+   "failureMasterCode": "FM-I-11F6BA96F4C4",
+   "failureMasterLabel": "Flow path fails to pass fluid",
+   "mechanism": "Scale at the injection point",
+   "causes": [
+    "Hard water",
+    "Chemical reaction"
+   ],
+   "localEffect": "High discharge pressure",
+   "endEffect": "No dosing",
+   "detectionMethods": [
+    "Discharge pressure"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-06-A001",
+    "AEL-PMP-06-A007"
+   ]
+  },
+  {
+   "code": "AEL-PMP-06-FM04",
+   "component": "Drive and stroke mechanism",
+   "function": "",
+   "failureMode": "Stroke setting drift",
+   "failureMasterCode": "FM-I-0568391A9C9F",
+   "failureMasterLabel": "Delivery system fails to maintain required rate",
+   "mechanism": "Mechanism wear or control fault",
+   "causes": [
+    "Wear"
+   ],
+   "localEffect": "Wrong rate",
+   "endEffect": "Under or overdosing",
+   "detectionMethods": [
+    "Calibration"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-06-A002",
+    "AEL-PMP-06-A005",
+    "AEL-PMP-06-A008",
+    "AEL-PMP-06-A011",
+    "AEL-PMP-06-A012"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The dosing pump does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the dosing pump beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the dosing pump itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "subcategoryName": "Preventive Overhaul",
+   "reason": "The dosing pump is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The dosing pump is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the dosing pump because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The dosing pump is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 12,
+   "notApplicable": 7,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 12,
+  "tasks": 12,
+  "steps": 55,
+  "risks": 13,
+  "mitigations": 63,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 12,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
    "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
    "MT03.08": 0
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 3,
+   "AT12": 1,
+   "AT07": 1,
+   "AT15": 1,
+   "AT06": 1,
+   "AT05": 2,
+   "AT04": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 9,
+   "AC01": 3
+  }
  },
  "references": [],
  "executionAuthorized": false,

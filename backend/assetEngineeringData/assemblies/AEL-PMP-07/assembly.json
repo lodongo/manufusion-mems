@@ -2,113 +2,277 @@
  "code": "AEL-PMP-07",
  "name": "High-pressure plunger pump",
  "family": "Pumps",
- "status": "PLANNED",
- "description": "Reciprocating triplex plunger pump with crankcase, packings and valves for high-pressure duty.",
- "function": "Generate high-pressure liquid flow for injection, cleaning or homogenizing.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Reciprocating pump with a crankshaft and connecting rods in an oil-filled crankcase, ceramic or steel plungers with packings, suction and discharge valves and a safety relief valve.",
+ "function": "Deliver liquid at high pressure and steady flow.",
+ "performanceStandard": "Flow and pressure at duty; packings leak within allowance; crankcase oil clean; relief valve set.",
+ "operatingContext": "Very high pressure; injection injury risk; cavitation and packing wear are dominant failure drivers.",
  "sectors": [
   "SEC-OIL",
-  "SEC-MFG",
-  "SEC-FNB"
+  "SEC-CHE",
+  "SEC-FNB",
+  "SEC-MIN",
+  "SEC-WTR",
+  "SEC-MFG"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Jetting and cleaning units",
+  "Homogenizer feed",
+  "Injection pumps"
+ ],
  "disciplineCodes": [
   "DIS-002"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_06_101",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Pressurized process liquid",
+  "Hot surface",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-PMP-07-C01",
    "name": "Crankshaft and connecting rods",
-   "function": ""
+   "function": "Convert rotation to reciprocation"
   },
   {
    "code": "AEL-PMP-07-C02",
    "name": "Plungers and packings",
-   "function": ""
+   "function": "Displace liquid and seal"
   },
   {
    "code": "AEL-PMP-07-C03",
    "name": "Suction and discharge valves",
-   "function": ""
+   "function": "Direct flow"
   },
   {
    "code": "AEL-PMP-07-C04",
    "name": "Crankcase lubrication",
-   "function": ""
+   "function": "Lubricates the power end"
   },
   {
    "code": "AEL-PMP-07-C05",
    "name": "Safety relief valve",
-   "function": ""
+   "function": "Limits pressure"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-PMP-07-FM01",
+   "component": "Plungers and packings",
+   "function": "",
+   "failureMode": "Packing leakage",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Packing wear and plunger scoring",
+   "causes": [
+    "Abrasive liquid",
+    "Running dry"
+   ],
+   "localEffect": "Leak from packings",
+   "endEffect": "Pressure loss and spray",
+   "detectionMethods": [
+    "Leakage check"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-07-A003",
+    "AEL-PMP-07-A004",
+    "AEL-PMP-07-A008",
+    "AEL-PMP-07-A009",
+    "AEL-PMP-07-A012"
+   ]
+  },
+  {
+   "code": "AEL-PMP-07-FM02",
+   "component": "Suction and discharge valves",
+   "function": "",
+   "failureMode": "Valve wear",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Erosion and cavitation damage",
+   "causes": [
+    "Cavitation",
+    "Solids"
+   ],
+   "localEffect": "Pressure pulsation",
+   "endEffect": "Flow loss",
+   "detectionMethods": [
+    "Pressure trace"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-07-A001",
+    "AEL-PMP-07-A002",
+    "AEL-PMP-07-A005",
+    "AEL-PMP-07-A010",
+    "AEL-PMP-07-A012"
+   ]
+  },
+  {
+   "code": "AEL-PMP-07-FM03",
+   "component": "Crankshaft and connecting rods",
+   "function": "",
+   "failureMode": "Power end bearing failure",
+   "failureMasterCode": "FM-I-1676049AD416",
+   "failureMasterLabel": "Bearing fails to maintain clearance",
+   "mechanism": "Oil contamination by leaking liquid",
+   "causes": [
+    "Packing leak into crankcase",
+    "Low oil"
+   ],
+   "localEffect": "Knocking",
+   "endEffect": "Power end seizure",
+   "detectionMethods": [
+    "Oil check",
+    "Vibration"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-07-A001",
+    "AEL-PMP-07-A003",
+    "AEL-PMP-07-A004",
+    "AEL-PMP-07-A005",
+    "AEL-PMP-07-A006",
+    "AEL-PMP-07-A013"
+   ]
+  },
+  {
+   "code": "AEL-PMP-07-FM04",
+   "component": "Safety relief valve",
+   "function": "",
+   "failureMode": "Relief fails to open",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Seized or set high",
+   "causes": [
+    "Corrosion"
+   ],
+   "localEffect": "Overpressure",
+   "endEffect": "Rupture and injection injury",
+   "detectionMethods": [
+    "Relief test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PMP-07-A007",
+    "AEL-PMP-07-A011"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The plunger pump does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the plunger pump beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the plunger pump itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The plunger pump is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the plunger pump because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The plunger pump has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 13,
+   "notApplicable": 6,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 13,
+  "tasks": 13,
+  "steps": 62,
+  "risks": 24,
+  "mitigations": 96,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 3,
+   "AT07": 2,
+   "AT03": 1,
+   "AT09": 2,
+   "AT06": 1,
+   "AT05": 2,
+   "AT04": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 7,
+   "AC01": 4,
+   "AC20": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,
