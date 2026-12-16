@@ -1,17 +1,17 @@
 {
  "code": "AEL-RFG-01-A007",
  "name": "Refrigeration servicing",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.03",
- "subcategoryName": "Condition-Based Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.01",
+ "subcategoryName": "Total Breakdown",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Identify or act on measured condition deterioration through refrigeration servicing.",
- "trigger": "",
- "frequencyCode": "FRQ-012",
- "frequencyLabel": "On condition",
+ "objective": "Restore completely lost required function through refrigeration servicing.",
+ "trigger": "Restore completely lost required function: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-RFG-01-FM02",
   "AEL-RFG-01-FM03"
@@ -52,7 +52,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "e59a1ddb-196a-593f-99b6-a09214f2ac90"
+  "activityId": "4c045c33-f385-5371-9a0b-179e8b3ba62c"
  },
  "tasks": [
   {
@@ -61,7 +61,7 @@
    "name": "Coordinate authorized refrigerant filter-drier replacement",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Identify or act on measured condition deterioration. Coordinate authorized refrigerant filter-drier replacement.",
+   "objective": "Restore completely lost required function. Coordinate authorized refrigerant filter-drier replacement.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -85,7 +85,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of coordinate authorized refrigerant filter-drier replacement.",
+     "instruction": "Record affected function, stop time, failure evidence and immediate containment before work. Confirm asset/assembly identity and applicability of coordinate authorized refrigerant filter-drier replacement.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -193,7 +193,7 @@
     {
      "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
+     "instruction": "Record restored function, machine restart time, downtime and RCA threshold evaluation.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -265,7 +265,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
+     "Record affected function, stop time, failure evidence and immediate containment before work."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -829,8 +829,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "e59a1ddb-196a-593f-99b6-a09214f2ac90",
-    "taskId": "2def0bba-a9ee-584f-943c-cfc055875ab2",
+    "activityId": "4c045c33-f385-5371-9a0b-179e8b3ba62c",
+    "taskId": "5ef87f72-2beb-5fbf-8c80-486745071a99",
     "patternId": "6258a638-787b-5248-82d5-bb51b3864bca"
    }
   }

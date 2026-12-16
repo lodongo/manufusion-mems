@@ -98,7 +98,6 @@
    "recommendedActions": [
     "AEL-CAP-01-A003",
     "AEL-CAP-01-A004",
-    "AEL-CAP-01-A005",
     "AEL-CAP-01-A006",
     "AEL-CAP-01-A007",
     "AEL-CAP-01-A008",
@@ -118,7 +117,10 @@
     "AEL-CAP-01-A022",
     "AEL-CAP-01-A023",
     "AEL-CAP-01-A024",
-    "AEL-CAP-01-A025"
+    "AEL-CAP-01-A025",
+    "AEL-CAP-01-A026",
+    "AEL-CAP-01-A027",
+    "AEL-CAP-01-A028"
    ]
   },
   {
@@ -145,7 +147,8 @@
    "rpn": 105,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-CAP-01-A001"
+    "AEL-CAP-01-A001",
+    "AEL-CAP-01-A004"
    ]
   },
   {
@@ -171,7 +174,8 @@
    "rpn": 60,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-CAP-01-A002"
+    "AEL-CAP-01-A002",
+    "AEL-CAP-01-A005"
    ]
   },
   {
@@ -197,31 +201,54 @@
    "rpn": 126,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-CAP-01-A009",
-    "AEL-CAP-01-A013",
-    "AEL-CAP-01-A021",
-    "AEL-CAP-01-A024"
+    "AEL-CAP-01-A012",
+    "AEL-CAP-01-A016",
+    "AEL-CAP-01-A024",
+    "AEL-CAP-01-A027"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The capper has no hidden protective function of its own: missing, high or cocked caps are detected and rejected by the inspection and reject system, which is proof-tested under AEL-MDT-01."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The capper is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the capper because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 4,
   "highCriticality": 0,
-  "activities": 25,
-  "tasks": 25,
-  "steps": 174,
-  "risks": 103,
-  "mitigations": 335,
+  "activities": 28,
+  "tasks": 28,
+  "steps": 192,
+  "risks": 107,
+  "mitigations": 351,
   "measurements": 32,
-  "criticalSteps": 129,
+  "criticalSteps": 133,
   "importedTasks": 23,
   "activitiesBySubcategory": {
    "MT01.01": 1,
    "MT01.02": 2,
    "MT01.03": 2,
    "MT02.01": 3,
-   "MT02.02": 0,
+   "MT02.02": 1,
    "MT02.03": 2,
    "MT02.04": 1,
    "MT02.05": 1,
@@ -231,22 +258,24 @@
    "MT03.01": 3,
    "MT03.02": 0,
    "MT03.03": 2,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 3,
    "MT03.07": 3,
    "MT03.08": 1
   },
   "activitiesByType": {
    "AT11": 2,
+   "AT07": 10,
+   "AT05": 1,
+   "AT06": 1,
    "AT13": 10,
-   "AT07": 9,
    "AT15": 4
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC03": 12,
-   "AC01": 13
+   "AC03": 13,
+   "AC01": 15
   }
  },
  "references": [],

@@ -1,17 +1,17 @@
 {
  "code": "AEL-RO-01-A009",
  "name": "Water treatment condition monitoring",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.04",
- "subcategoryName": "Predictive Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.02",
+ "subcategoryName": "Partial Breakdown",
  "activityTypeCode": "AT03",
  "activityTypeName": "Condition Monitoring and Prognostics",
  "nature": "CHECK",
- "objective": "Forecast or execute approved intervention before predicted failure through water treatment condition monitoring.",
- "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "objective": "Restore lost subsystem or degraded required function through water treatment condition monitoring.",
+ "trigger": "Restore lost subsystem or degraded required function: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-RO-01-FM01",
   "AEL-RO-01-FM04"
@@ -41,7 +41,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "c21ea72a-492b-5ff4-8bdb-51ec43fce1a3"
+  "activityId": "a4dfc44a-f369-53da-b2e4-81933c840972"
  },
  "tasks": [
   {
@@ -50,7 +50,7 @@
    "name": "Check reverse osmosis differential pressure and normalized permeate quality",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Forecast or execute approved intervention before predicted failure. Check reverse osmosis differential pressure and normalized permeate quality.",
+   "objective": "Restore lost subsystem or degraded required function. Check reverse osmosis differential pressure and normalized permeate quality.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -68,7 +68,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of check reverse osmosis differential pressure and normalized permeate quality.",
+     "instruction": "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs. Confirm asset/assembly identity and applicability of check reverse osmosis differential pressure and normalized permeate quality.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -151,7 +151,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
+     "instruction": "Record subsystem recovery, remaining restrictions and actual functional loss duration.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -238,7 +238,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
+     "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -257,7 +257,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -680,8 +680,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "c21ea72a-492b-5ff4-8bdb-51ec43fce1a3",
-    "taskId": "e6002e14-2f55-50c4-9b92-2586946aa0e7",
+    "activityId": "a4dfc44a-f369-53da-b2e4-81933c840972",
+    "taskId": "d4f5698d-197b-5448-abf8-ce755a9d020c",
     "patternId": "dedb20b6-be4a-59b4-89d4-67407df681c5"
    }
   }

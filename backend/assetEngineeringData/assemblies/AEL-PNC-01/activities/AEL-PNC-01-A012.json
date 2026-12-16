@@ -3,15 +3,15 @@
  "name": "Pneumatic inspection",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.02",
- "subcategoryName": "Autonomous Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Enable authorized operator care without intrusive maintenance through pneumatic inspection.",
+ "objective": "Prevent deterioration at approved planned interval through pneumatic inspection.",
  "trigger": "",
- "frequencyCode": "FRQ-002",
- "frequencyLabel": "Daily",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-PNC-01-FM01",
   "AEL-PNC-01-FM05"
@@ -43,7 +43,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "5529855c-9ea1-509f-96e0-82357a1b1f01"
+  "activityId": "da8799ed-9b8d-5064-be93-c1b4b52f38c7"
  },
  "tasks": [
   {
@@ -52,7 +52,7 @@
    "name": "Inspect pneumatic air preparation unit and leakage",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Enable authorized operator care without intrusive maintenance. Inspect pneumatic air preparation unit and leakage.",
+   "objective": "Prevent deterioration at approved planned interval. Inspect pneumatic air preparation unit and leakage.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -72,7 +72,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope. Confirm asset/assembly identity and applicability of inspect pneumatic air preparation unit and leakage.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of inspect pneumatic air preparation unit and leakage.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -158,7 +158,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Confirm operator care complete, guards remain intact, abnormalities tagged and specialist defects referred.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -228,7 +228,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -286,8 +286,7 @@
    "decision": {
     "revision": 1,
     "answers": {
-     "routine": "yes",
-     "stop": "no",
+     "routine": "no",
      "body": "no",
      "door": "no",
      "moving": "no",
@@ -306,11 +305,6 @@
      {
       "key": "routine",
       "question": "Is this a normal, routine, repetitive task integral to production?",
-      "answer": "yes"
-     },
-     {
-      "key": "stop",
-      "question": "Does the equipment need to stop to perform the task?",
       "answer": "no"
      },
      {
@@ -628,8 +622,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "5529855c-9ea1-509f-96e0-82357a1b1f01",
-    "taskId": "5bfba87e-6e7e-5d77-872a-d25229d7af3d",
+    "activityId": "da8799ed-9b8d-5064-be93-c1b4b52f38c7",
+    "taskId": "747a0745-5329-519c-b91b-a3c19b6c8ee1",
     "patternId": "f0d5eb32-dbea-5819-a385-1ecb13574d8c"
    }
   }

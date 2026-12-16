@@ -1,321 +1,181 @@
 {
  "code": "AEL-REC-01-A008",
- "name": "Pressure system servicing",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.06",
- "subcategoryName": "Preventive Overhaul",
- "activityTypeCode": "AT12",
- "activityTypeName": "Servicing and Cleaning",
- "nature": "DO",
- "objective": "Complete planned overhaul before expected failure through pressure system servicing.",
+ "name": "Restore compressed air quality for product use",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.06",
+ "subcategoryName": "Quality Rectification",
+ "activityTypeCode": "AT13",
+ "activityTypeName": "Specialized Maintenance",
+ "nature": "CHECK_AND_DO",
+ "objective": "Restore air quality where air contacts product.",
  "trigger": "",
- "frequencyCode": "FRQ-009",
- "frequencyLabel": "Every 2 years",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-REC-01-FM01",
   "AEL-REC-01-FM02"
  ],
  "disciplineCodes": [
-  "DIS-018"
+  "DIS-025",
+  "DIS-041"
  ],
  "energySourceCodes": [
-  "SAF_03_06_004",
-  "SAF_03_05_001",
-  "SAF_03_01_002",
   "SAF_03_05_002"
  ],
  "energySourceLabels": [
-  "Pressure vessel",
-  "Compressed air header",
-  "DC supply",
   "Air receiver"
  ],
- "durationMinutes": 62,
+ "durationMinutes": 90,
  "governingClass": "AC03",
  "taskClasses": [
   "AC03"
  ],
  "permits": [
   "SAF_08_01_003",
-  "SAF_08_04_002"
+  "SAF_08_01_005"
  ],
- "maxInitialScore": 45,
- "maxResidualScore": 10,
+ "maxInitialScore": 20,
+ "maxResidualScore": 8,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "42154a6d-3429-506b-9c34-1a5d5e2452db"
- },
  "tasks": [
   {
    "code": "AEL-REC-01-A008-T01",
    "sequence": 1,
-   "name": "Service isolated air receiver drain assembly",
-   "nature": "DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Complete planned overhaul before expected failure. Service isolated air receiver drain assembly.",
+   "name": "Test and restore air quality at the header",
+   "nature": "CHECK_AND_DO",
+   "machineState": "RUNNING",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-018"
+    "DIS-025",
+    "DIS-041"
    ],
    "energySourceCodes": [
-    "SAF_03_06_004",
-    "SAF_03_05_001",
-    "SAF_03_01_002",
     "SAF_03_05_002"
    ],
    "energySourceLabels": [
-    "Pressure vessel",
-    "Compressed air header",
-    "DC supply",
     "Air receiver"
    ],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of service isolated air receiver drain assembly.",
+     "title": "",
+     "instruction": "Confirm the air receiver identity and that every guard and cover is fitted before approaching the running equipment.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: DC supply; Compressed air header; Pressure vessel; Air receiver. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
+     "title": "",
+     "instruction": "Test air at the header for oil, water and particles.",
+     "phase": "TEST",
+     "minutes": 27,
      "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_01_010"
+      "SAF_01_09_101"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Isolate receiver and verify depressurization through approved procedure",
+     "instruction": "Drain and clean the receiver if contaminated and check the dryer.",
      "phase": "EXECUTE",
-     "minutes": 10,
+     "minutes": 27,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Safe pressure condition established",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_09_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Remove approved serviceable drain assembly and inspect fouling or corrosion",
+     "instruction": "Retest.",
      "phase": "EXECUTE",
-     "minutes": 10,
+     "minutes": 26,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Drain condition documented",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_04_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_09_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Renew approved drain components and verify correct assembly",
-     "phase": "EXECUTE",
-     "minutes": 10,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Drain assembly restored",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_04_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "",
-     "instruction": "Complete authorized leak and drain function check Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
-     "phase": "TEST",
-     "minutes": 8,
-     "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Drain function verified",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_04_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Compressed-air receiver drain. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_04_001",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 8,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Drain test documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Drain operable, leak-free and statutory examination scope unaffected"
+    "ISO 8573 class met"
    ],
-   "expectedEndState": "Drain operable, leak-free and statutory examination scope unaffected",
-   "measurements": [
-    {
-     "code": "AEL-REC-01-A008-T01-M01",
-     "name": "Drain test",
-     "unit": "",
-     "dataType": "LIST",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Compressed-air receiver drain test/inspection procedure for drain test; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Compressed-air receiver drain OEM/design/quality/legal acceptance specification for drain test"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Approved drain kit",
-    "Containment",
-    "Rated tools"
+    "Air quality test kit"
    ],
    "spares": [],
-   "competencies": [
-    "Competent utilities personnel for Compressed-air receiver drain",
-    "Approved service isolated air receiver drain assembly method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Compressed-air receiver drain"
+     "Compressed-air receiver and distribution"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
-    "SAF_09_01_005",
-    "SAF_09_03_002",
-    "SAF_09_01_003",
-    "SAF_09_04_001",
-    "SAF_09_04_003"
+    "SAF_09_02_002",
+    "SAF_09_01_003"
    ],
-   "durationMinutes": 62,
+   "durationMinutes": 90,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "targetSubcategory": "MT03.06",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "receiver",
-     "title": "OSHA 29 CFR 1910.169 — Air receivers",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.169",
-     "application": "US technical reference for air receiver drain/protective arrangements, not Kenyan law; competent local legal review required."
-    },
-    {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Compressed-air receiver drain manufacturer/model maintenance or approved engineering procedure: Service isolated air receiver drain assembly",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -328,9 +188,9 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "yes",
-     "door": "yes",
-     "moving": "yes",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
      "otherExposure": "yes",
      "inching": "no",
      "loss": "no",
@@ -352,17 +212,17 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "otherExposure",
@@ -386,348 +246,95 @@
      }
     ],
     "additionalClasses": [
-     "AC04"
+     "AC15"
     ],
     "additionalPermits": [],
     "permits": [
      "SAF_08_01_003",
-     "SAF_08_04_002"
+     "SAF_08_01_005"
     ]
    },
    "risks": [
     {
      "code": "AEL-REC-01-A008-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Service isolated air receiver drain assembly’ on the compressed-air receiver drain, at step 1 confirm maintenance objective and scope; 3 isolate receiver and verify depressurization through approved…; 4 remove approved serviceable drain assembly and inspect fouling or…; 5 renew approved drain components and verify correct assembly; 6 complete authorized leak and drain function check complete all…; 8 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
+     "hazardCode": "SAF_01_09_101",
+     "hazardLabel": "Sudden compressed gas discharge",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_05_002",
+     "energySourceLabel": "Air receiver",
+     "exposure": "Air receiver and distribution header of the air receiver at full pressure during ‘Test and restore air quality at the header’.",
+     "consequence": "Sudden discharge of stored compressed air and struck-by parts",
      "injuryCodes": [
-      "INJ-HUM-01"
+      "INJ-PNE-01",
+      "INJ-PNE-03"
      ],
      "injuryLabels": [
-      "Task-specific crush or impact injury"
+      "Eye injury from particles or air jet",
+      "Tympanic membrane damage"
      ],
-     "impactCode": "SAF_02_04_001",
+     "impactCode": "SAF_02_01_009",
      "initial": {
       "P": 2,
-      "S": 4,
+      "S": 5,
       "E": 2,
       "A": 1,
-      "score": 16,
+      "score": 20,
       "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
+       "controlCode": "CTL-PNE-HC03-05",
+       "controlLabel": "Pressure regulation and relief protection",
        "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Confirm the receiver safety valve is fitted, sealed and in date before pressurizing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-PNE-HC03-01",
+       "controlLabel": "Lockable supply isolation and controlled exhaust",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate and lock the receiver inlet and outlet and vent it to zero through the drain before any opening.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-REC-01-A008-T01-R02",
-     "hazardCode": "SAF_01_09_010",
-     "hazardLabel": "Pressurized pipe opening",
-     "hazardCategory": "Pressure",
-     "energySourceCode": "SAF_03_06_004",
-     "energySourceLabel": "Pressure vessel",
-     "exposure": "Pressurized pipe opening during ‘Service isolated air receiver drain assembly’ on the compressed-air receiver drain, at step 2 establish verified safe intervention state; 3 isolate receiver and verify depressurization through approved…; 4 remove approved serviceable drain assembly and inspect fouling or…; 5 renew approved drain components and verify correct assembly; 6 complete authorized leak and drain function check complete all…; 7 restore protection and document release or safe hold.",
-     "consequence": "Fluid jet, pressure release or fragmentation injury",
-     "injuryCodes": [
-      "INJ-PRS-01"
-     ],
-     "injuryLabels": [
-      "Blunt or penetrating injury from fragments"
-     ],
-     "impactCode": "SAF_02_01_009",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 30,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PRS-HC03-02",
-       "controlLabel": "Lockable isolation and monitored pressure indication",
-       "hierarchyCode": "HC03",
-       "instruction": "Where circuit opening is required, isolate all pressure sources and monitor residual pressure.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PRS-HC04-02",
-       "controlLabel": "Verify isolation and residual pressure",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify residual pressure is safe before loosening any pressure boundary; no opening for external checks.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-REC-01-A008-T01-R03",
-     "hazardCode": "SAF_01_09_001",
-     "hazardLabel": "Compressed air release",
-     "hazardCategory": "Pressure",
-     "energySourceCode": "SAF_03_05_001",
-     "energySourceLabel": "Compressed air header",
-     "exposure": "Compressed air release during ‘Service isolated air receiver drain assembly’ on the compressed-air receiver drain, at step 2 establish verified safe intervention state; 3 isolate receiver and verify depressurization through approved…; 4 remove approved serviceable drain assembly and inspect fouling or…; 5 renew approved drain components and verify correct assembly; 6 complete authorized leak and drain function check complete all…; 7 restore protection and document release or safe hold.",
-     "consequence": "Air injection, eye injury or uncontrolled motion",
-     "injuryCodes": [
-      "INJ-PNE-01"
-     ],
-     "injuryLabels": [
-      "Eye injury from particles or air jet"
-     ],
-     "impactCode": "SAF_02_01_009",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 24,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PNE-HC03-01",
-       "controlLabel": "Lockable supply isolation and controlled exhaust",
-       "hierarchyCode": "HC03",
-       "instruction": "For intervention, isolate air supply and use approved controlled exhaust; keep circuits closed for external checks.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-PNE-HC05-03",
+       "controlLabel": "Hearing protection selected from measured noise",
+       "hierarchyCode": "HC05",
+       "instruction": "Hearing protection when venting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 8,
        "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PNE-HC04-01",
-       "controlLabel": "Verify depressurized state and prevent reaccumulation",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify depressurized state and prevent pressure reaccumulation before opening or actuator access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
       "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-REC-01-A008-T01-R04",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_002",
-     "energySourceLabel": "DC supply",
-     "exposure": "Unexpected machine startup during ‘Service isolated air receiver drain assembly’ on the compressed-air receiver drain, at step 2 establish verified safe intervention state; 3 isolate receiver and verify depressurization through approved…; 4 remove approved serviceable drain assembly and inspect fouling or…; 5 renew approved drain components and verify correct assembly; 6 complete authorized leak and drain function check complete all…; 7 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 3,
-      "A": 1,
-      "score": 45,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
-       "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
       "E": 2,
       "A": 1,
-      "score": 10,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-REC-01-A008-T01-R05",
-     "hazardCode": "SAF_01_04_001",
-     "hazardLabel": "Oil spill",
-     "hazardCategory": "Slips and trips",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Oil spill during ‘Service isolated air receiver drain assembly’ on the compressed-air receiver drain, at step 4 remove approved serviceable drain assembly and inspect fouling or…; 5 renew approved drain components and verify correct assembly; 6 complete authorized leak and drain function check complete all…; 7 restore protection and document release or safe hold.",
-     "consequence": "Slip/fall injury",
-     "injuryCodes": [
-      "INJ-SLIP-01"
-     ],
-     "injuryLabels": [
-      "Ankle sprain"
-     ],
-     "impactCode": "SAF_02_01_007",
-     "initial": {
-      "P": 3,
-      "S": 3,
-      "E": 2,
-      "A": 1,
-      "score": 18,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-SLIP-HC03-01",
-       "controlLabel": "Drainage and containment",
-       "hierarchyCode": "HC03",
-       "instruction": "Provide compatible drip containment where lubricant or fluid can be released.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-SLIP-HC04-01",
-       "controlLabel": "Prompt spill response and housekeeping inspection",
-       "hierarchyCode": "HC04",
-       "instruction": "Clean spills promptly and verify walking surfaces before leaving.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 3,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 1,
-      "score": 3,
+      "score": 8,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 45,
-   "maxResidualScore": 10,
-   "activityCode": "AEL-REC-01-A008",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "42154a6d-3429-506b-9c34-1a5d5e2452db",
-    "taskId": "2c817baf-0557-5d12-879e-4ace04a6347a",
-    "patternId": "acafcaf1-c5bb-59cd-a616-e9cfc87c6abc"
-   }
+   "maxInitialScore": 20,
+   "maxResidualScore": 8,
+   "activityCode": "AEL-REC-01-A008"
   }
  ]
 }

@@ -109,12 +109,14 @@
    "rpn": 105,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-FIL-01-A004",
+    "AEL-FIL-01-A003",
     "AEL-FIL-01-A006",
-    "AEL-FIL-01-A009",
-    "AEL-FIL-01-A010",
-    "AEL-FIL-01-A012",
-    "AEL-FIL-01-A015"
+    "AEL-FIL-01-A011",
+    "AEL-FIL-01-A013",
+    "AEL-FIL-01-A016",
+    "AEL-FIL-01-A017",
+    "AEL-FIL-01-A019",
+    "AEL-FIL-01-A022"
    ]
   },
   {
@@ -141,20 +143,22 @@
    "rpn": 135,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-FIL-01-A002",
     "AEL-FIL-01-A003",
-    "AEL-FIL-01-A004",
     "AEL-FIL-01-A005",
-    "AEL-FIL-01-A006",
-    "AEL-FIL-01-A007",
-    "AEL-FIL-01-A008",
     "AEL-FIL-01-A009",
     "AEL-FIL-01-A010",
     "AEL-FIL-01-A011",
     "AEL-FIL-01-A012",
     "AEL-FIL-01-A013",
     "AEL-FIL-01-A014",
-    "AEL-FIL-01-A015"
+    "AEL-FIL-01-A015",
+    "AEL-FIL-01-A016",
+    "AEL-FIL-01-A017",
+    "AEL-FIL-01-A018",
+    "AEL-FIL-01-A019",
+    "AEL-FIL-01-A020",
+    "AEL-FIL-01-A021",
+    "AEL-FIL-01-A022"
    ]
   },
   {
@@ -181,7 +185,10 @@
    "rpn": 90,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-FIL-01-A001"
+    "AEL-FIL-01-A001",
+    "AEL-FIL-01-A002",
+    "AEL-FIL-01-A007",
+    "AEL-FIL-01-A008"
    ]
   },
   {
@@ -207,57 +214,82 @@
    "rpn": 72,
    "criticality": "Low",
    "recommendedActions": [
+    "AEL-FIL-01-A002",
     "AEL-FIL-01-A004",
-    "AEL-FIL-01-A006",
-    "AEL-FIL-01-A009",
-    "AEL-FIL-01-A010",
-    "AEL-FIL-01-A012",
-    "AEL-FIL-01-A015"
+    "AEL-FIL-01-A005",
+    "AEL-FIL-01-A011",
+    "AEL-FIL-01-A013",
+    "AEL-FIL-01-A016",
+    "AEL-FIL-01-A017",
+    "AEL-FIL-01-A019",
+    "AEL-FIL-01-A022"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "Legal metrology rules apply to the filled quantity, which is verified by the checkweigher or fill inspection under AEL-MDT-01 and the weighing system; the filler itself has no statutory examination."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the filler because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 17,
+   "notApplicable": 2,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 4,
   "highCriticality": 1,
-  "activities": 15,
-  "tasks": 15,
-  "steps": 104,
-  "risks": 63,
-  "mitigations": 198,
+  "activities": 22,
+  "tasks": 22,
+  "steps": 143,
+  "risks": 73,
+  "mitigations": 242,
   "measurements": 28,
-  "criticalSteps": 85,
+  "criticalSteps": 91,
   "importedTasks": 14,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
+   "MT01.01": 1,
    "MT01.02": 1,
    "MT01.03": 1,
    "MT02.01": 2,
-   "MT02.02": 0,
+   "MT02.02": 1,
    "MT02.03": 2,
    "MT02.04": 1,
    "MT02.05": 0,
    "MT02.06": 1,
-   "MT02.07": 0,
-   "MT02.08": 0,
+   "MT02.07": 1,
+   "MT02.08": 1,
    "MT03.01": 3,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 2,
    "MT03.07": 1,
    "MT03.08": 1
   },
   "activitiesByType": {
-   "AT11": 1,
-   "AT07": 8,
+   "AT11": 3,
+   "AT07": 9,
+   "AT06": 1,
+   "AT10": 1,
+   "AT04": 1,
+   "AT05": 1,
    "AT13": 6
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC03": 7,
-   "AC01": 8
+   "AC03": 11,
+   "AC01": 11
   }
  },
  "references": [],

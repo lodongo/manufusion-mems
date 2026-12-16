@@ -1,17 +1,17 @@
 {
  "code": "AEL-SPS-01-A004",
- "name": "Preservation inspection and servicing",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.08",
- "subcategoryName": "Preservation Maintenance",
+ "name": "Rectify a damaged stored spare",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
  "activityTypeCode": "AT10",
  "activityTypeName": "Preservation and Return to Service",
- "nature": "CHECK_AND_DO",
- "objective": "Maintain or restore fitness of stored or idle equipment through preservation inspection and servicing.",
+ "nature": "DO",
+ "objective": "Restore a spare found damaged in storage.",
  "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-SPS-01-FM01",
   "AEL-SPS-01-FM04"
@@ -21,28 +21,23 @@
  ],
  "energySourceCodes": [],
  "energySourceLabels": [],
- "durationMinutes": 36,
+ "durationMinutes": 90,
  "governingClass": "AC01",
  "taskClasses": [
   "AC01"
  ],
  "permits": [],
- "maxInitialScore": 8,
- "maxResidualScore": 4,
+ "maxInitialScore": 27,
+ "maxResidualScore": 6,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "39f02de5-51d5-5a98-8e27-2fa6cd3ca221"
- },
  "tasks": [
   {
    "code": "AEL-SPS-01-A004-T01",
    "sequence": 1,
-   "name": "Inspect and replace approved moisture indicator and desiccant in stored enclosure packaging",
-   "nature": "CHECK_AND_DO",
-   "machineState": "OFFLINE_STANDBY",
-   "objective": "Maintain or restore fitness of stored or idle equipment. Inspect and replace approved moisture indicator and desiccant in stored enclosure packaging.",
+   "name": "Clean, re-preserve or quarantine a damaged spare",
+   "nature": "DO",
+   "machineState": "REMOVED_TO_WORKSHOP",
+   "objective": "",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -51,184 +46,102 @@
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm storage state, OEM preservation plan, environmental condition, next inspection and depreservation restrictions. Confirm asset/assembly identity and applicability of inspect and replace approved moisture indicator and desiccant in stored enclosure packaging.",
-     "phase": "PREPARE",
-     "minutes": 5,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 2,
-     "title": "Verify evidence and access authorization",
-     "instruction": "Confirm offline/disconnected or read-only task boundary, asset identity and approved reference records for Moisture-sensitive stored equipment packaging. No unauthorized equipment operation or operational command.",
-     "phase": "PREPARE",
-     "minutes": 3,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Correct evidence and authorized access verified.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 3,
      "title": "",
-     "instruction": "Review approved packaging method, indicator limits and desiccant specification",
+     "instruction": "Identify the removed part by tag or serial number and set it on a stable bench or stand.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Preservation criteria confirmed",
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Inspect the damage.",
+     "phase": "EXECUTE",
+     "minutes": 27,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
+      "SAF_01_08_003",
+      "SAF_01_13_001"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Clean and re-preserve if within limits; otherwise quarantine.",
+     "phase": "EXECUTE",
+     "minutes": 27,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_08_003",
       "SAF_01_13_001"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Read indicator and inspect protective packaging integrity",
+     "instruction": "Update the record.",
      "phase": "EXECUTE",
-     "minutes": 6,
+     "minutes": 26,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "As-found condition recorded",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
+      "SAF_01_08_003",
       "SAF_01_13_001"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Replace exhausted approved desiccant or indicator and reseal packaging using approved method",
-     "phase": "EXECUTE",
-     "minutes": 8,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Protection renewed",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_13_001"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "",
-     "instruction": "Record humidity status and next review date",
-     "phase": "PREPARE",
-     "minutes": 4,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Preservation record complete",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_13_001"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record preservation materials, date, storage condition and next review; retain return-to-service restrictions until formally released.",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Humidity indicator documented against approved equipment-specific acceptance criteria",
-    "Next review documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Packaging moisture protection restored or equipment quarantined for review"
+    "Spare re-preserved or quarantined"
    ],
-   "expectedEndState": "Packaging moisture protection restored or equipment quarantined for review",
-   "measurements": [
-    {
-     "code": "AEL-SPS-01-A004-T01-M01",
-     "name": "Humidity indicator",
-     "unit": "",
-     "dataType": "LIST",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Moisture-sensitive stored equipment packaging test/inspection procedure for humidity indicator; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Moisture-sensitive stored equipment packaging OEM/design/quality/legal acceptance specification for humidity indicator"
-     }
-    },
-    {
-     "code": "AEL-SPS-01-A004-T01-M02",
-     "name": "Next review",
-     "unit": "",
-     "dataType": "DATE",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Moisture-sensitive stored equipment packaging test/inspection procedure for next review; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Moisture-sensitive stored equipment packaging OEM/design/quality/legal acceptance specification for next review"
-     }
-    }
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [
+    "Preservative"
    ],
-   "tools": [
-    "Approved desiccant",
-    "Humidity indicator",
-    "Packaging materials"
-   ],
-   "spares": [],
-   "competencies": [
-    "Competent mechanical personnel for Moisture-sensitive stored equipment packaging",
-    "Approved inspect and replace approved moisture indicator and desiccant in stored enclosure packaging method",
-    "Site-specific safe work and stop-work authorization"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Moisture-sensitive stored equipment packaging"
+     "Stored spares and equipment preservation"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Confirm storage state, OEM preservation plan, environmental condition, next inspection and depreservation restrictions."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
+    "SAF_09_03_002",
+    "SAF_09_01_003",
     "SAF_09_04_001"
    ],
-   "durationMinutes": 36,
+   "durationMinutes": 90,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -236,32 +149,25 @@
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Moisture-sensitive stored equipment packaging manufacturer/model maintenance or approved engineering procedure: Inspect and replace approved moisture indicator and desiccant in stored enclosure packaging",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -332,73 +238,75 @@
    "risks": [
     {
      "code": "AEL-SPS-01-A004-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
+     "hazardCode": "SAF_01_08_003",
+     "hazardLabel": "Solvent skin exposure",
+     "hazardCategory": "Chemicals",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Inspect and replace approved moisture indicator and desiccant in stored enclosure packaging’ on the moisture-sensitive stored equipment packaging, at step 1 confirm maintenance objective and scope; 2 verify evidence and access authorization; 3 review approved packaging method, indicator limits and desiccant…; 4 read indicator and inspect protective packaging integrity; 5 replace exhausted approved desiccant or indicator and reseal packaging…; 6 record humidity status and next review date; 7 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
+     "exposure": "Degreasing solvent or cleaner used on stored spares parts during ‘Clean, re-preserve or quarantine a damaged spare’.",
+     "consequence": "Skin irritation and vapour inhalation from solvent",
      "injuryCodes": [
-      "INJ-HUM-01"
+      "INJ-TOX-01",
+      "INJ-TOX-02"
      ],
      "injuryLabels": [
-      "Task-specific crush or impact injury"
+      "Acute poisoning",
+      "Chemical pneumonitis or pulmonary oedema"
      ],
-     "impactCode": "SAF_02_04_001",
+     "impactCode": "SAF_02_01_014",
      "initial": {
       "P": 2,
-      "S": 4,
-      "E": 1,
+      "S": 3,
+      "E": 3,
       "A": 1,
-      "score": 8,
+      "score": 18,
       "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-TOX-HC02-01",
+       "controlLabel": "Substitute lower toxicity material after exposure review",
+       "hierarchyCode": "HC02",
+       "instruction": "Use a water-based or low-volatility cleaner approved for the stored spares materials.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-TOX-HC03-02",
+       "controlLabel": "Source capture ventilation and safe discharge",
+       "hierarchyCode": "HC03",
+       "instruction": "Clean parts in a ventilated parts washer or in open air, never in an enclosed pit.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-TOX-HC05-03",
+       "controlLabel": "Chemical eye and skin protection as assessed",
+       "hierarchyCode": "HC05",
+       "instruction": "Nitrile gloves and safety glasses.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 3,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 4,
-      "E": 1,
+      "S": 1,
+      "E": 3,
       "A": 1,
-      "score": 4,
+      "score": 3,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -411,22 +319,24 @@
      "hazardCategory": "Ergonomics",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Heavy manual lifting during ‘Inspect and replace approved moisture indicator and desiccant in stored enclosure packaging’ on the moisture-sensitive stored equipment packaging, at step 3 review approved packaging method, indicator limits and desiccant…; 4 read indicator and inspect protective packaging integrity; 5 replace exhausted approved desiccant or indicator and reseal packaging…; 6 record humidity status and next review date.",
-     "consequence": "Musculoskeletal injury",
+     "exposure": "Lifting and carrying stored spares components, tools and spares during ‘Clean, re-preserve or quarantine a damaged spare’; awkward reach into the frame increases the load on the back.",
+     "consequence": "Back and shoulder strain from manual handling",
      "injuryCodes": [
-      "INJ-ERG-01"
+      "INJ-ERG-01",
+      "INJ-ERG-02"
      ],
      "injuryLabels": [
-      "Lumbar strain"
+      "Lumbar strain",
+      "Disc or nerve injury"
      ],
      "impactCode": "SAF_02_01_017",
      "initial": {
-      "P": 2,
+      "P": 3,
       "S": 3,
-      "E": 1,
+      "E": 3,
       "A": 1,
-      "score": 6,
-      "band": "Low",
+      "score": 27,
+      "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
@@ -435,48 +345,53 @@
        "controlCode": "CTL-ERG-HC03-01",
        "controlLabel": "Lift assist and mechanical handling",
        "hierarchyCode": "HC03",
-       "instruction": "Use suitable mechanical handling assistance for loads exceeding assessed manual-handling capability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
+       "instruction": "Use a trolley, pallet truck, chain block or lifting table for any stored spares part above 20 kg or awkward in shape.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 3,
+       "scoreAfterClosure": 9,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
+       "controlCode": "CTL-ERG-HC03-02",
+       "controlLabel": "Height-adjustable workstations",
+       "hierarchyCode": "HC03",
+       "instruction": "Bring the part to waist height on a stand before dismantling it further.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
        "controlCode": "CTL-ERG-HC04-01",
        "controlLabel": "Task ergonomic assessment",
        "hierarchyCode": "HC04",
-       "instruction": "Assess load, reach, posture and staffing before handling.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
+       "instruction": "Plan the lift: check the mass on the drawing or nameplate, use two persons where the part cannot be handled close to the body.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 3,
+       "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
       "S": 3,
-      "E": 1,
+      "E": 2,
       "A": 1,
-      "score": 3,
+      "score": 6,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 8,
-   "maxResidualScore": 4,
-   "activityCode": "AEL-SPS-01-A004",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "39f02de5-51d5-5a98-8e27-2fa6cd3ca221",
-    "taskId": "cd4825dd-0ad2-5d7b-bd31-235941bac393",
-    "patternId": "cbbf366d-7c50-59b0-a514-10988cea8052"
-   }
+   "maxInitialScore": 27,
+   "maxResidualScore": 6,
+   "activityCode": "AEL-SPS-01-A004"
   }
  ]
 }

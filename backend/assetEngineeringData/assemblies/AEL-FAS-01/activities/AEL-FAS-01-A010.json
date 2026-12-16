@@ -1,17 +1,17 @@
 {
  "code": "AEL-FAS-01-A010",
  "name": "Fire protection repair",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.05",
+ "subcategoryName": "Statutory & Regulatory Maintenance",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through fire protection repair.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Satisfy an applicable statutory or adopted mandatory inspection/service requirement through fire protection repair.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
  "addressesFailureModes": [
   "AEL-FAS-01-FM01"
  ],
@@ -43,7 +43,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "ad5e62c2-0977-5bdf-9f96-e2ab8d949110"
+  "activityId": "2adb5880-db78-575a-bf14-e3470e72c34a"
  },
  "tasks": [
   {
@@ -52,7 +52,7 @@
    "name": "Replace defective approved fire detector",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Replace defective approved fire detector.",
+   "objective": "Satisfy an applicable statutory or adopted mandatory inspection/service requirement. Replace defective approved fire detector.",
    "disciplineCodes": [
     "DIS-003"
    ],
@@ -70,7 +70,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of replace defective approved fire detector.",
+     "instruction": "Verify jurisdiction, applicable legal or adopted standard requirement, equipment ID, due date and competent examiner or qualified service authorization. Confirm asset/assembly identity and applicability of replace defective approved fire detector.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -79,7 +79,8 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_18_010"
      ]
     },
     {
@@ -173,7 +174,7 @@
     {
      "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Link examiner/service report, deficiencies and due date; formal certificate and statutory acceptance only by authorized authority.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -182,7 +183,8 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_18_010"
      ]
     }
    ],
@@ -220,7 +222,8 @@
     "Competent electrical personnel for Fire alarm detector",
     "Approved replace defective approved fire detector method",
     "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
+    "Equipment-specific hazardous energy isolation",
+    "Competent statutory examiner or authorized service specialist as applicable"
    ],
    "applicability": {
     "equipmentClasses": [
@@ -228,7 +231,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Verify jurisdiction, applicable legal or adopted standard requirement, equipment ID, due date and competent examiner or qualified service authorization."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -436,6 +439,92 @@
     },
     {
      "code": "AEL-FAS-01-A010-T01-R02",
+     "hazardCode": "SAF_01_18_010",
+     "hazardLabel": "Process control failure",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Process control failure during ‘Replace defective approved fire detector’ on the fire alarm detector, at step 1 confirm maintenance objective and scope; 2 establish verified safe intervention state; 3 coordinate impairment authorization and verify device type, address…; 4 fit approved detector using oem method and record…; 5 perform authorized functional test and restore monitored coverage…; 6 restore protection and document release or safe hold; 7 complete category-specific maintenance feedback.",
+     "consequence": "Uncontrolled process or protective function loss",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 32,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-06",
+       "controlLabel": "Utilities redundancy where justified",
+       "hierarchyCode": "HC03",
+       "instruction": "Start the standby unit or connect temporary supply before the fire alarm detector is isolated.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-01",
+       "controlLabel": "Process hazard analysis and management of change",
+       "hierarchyCode": "HC04",
+       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-FAS-01-A010-T01-R03",
      "hazardCode": "SAF_01_02_001",
      "hazardLabel": "Exposed live conductor",
      "hazardCategory": "Electrical",
@@ -515,92 +604,6 @@
       "E": 1,
       "A": 1,
       "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-FAS-01-A010-T01-R03",
-     "hazardCode": "SAF_01_18_010",
-     "hazardLabel": "Process control failure",
-     "hazardCategory": "Process safety",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Process control failure during ‘Replace defective approved fire detector’ on the fire alarm detector, at step 2 establish verified safe intervention state; 3 coordinate impairment authorization and verify device type, address…; 4 fit approved detector using oem method and record…; 5 perform authorized functional test and restore monitored coverage…; 6 restore protection and document release or safe hold.",
-     "consequence": "Uncontrolled process or protective function loss",
-     "injuryCodes": [
-      "INJ-PROC-01"
-     ],
-     "injuryLabels": [
-      "Chemical or thermal burns depending on medium"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 32,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PROC-HC03-06",
-       "controlLabel": "Utilities redundancy where justified",
-       "hierarchyCode": "HC03",
-       "instruction": "Start the standby unit or connect temporary supply before the fire alarm detector is isolated.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 16,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PROC-HC04-01",
-       "controlLabel": "Process hazard analysis and management of change",
-       "hierarchyCode": "HC04",
-       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-PROC-HC04-02",
-       "controlLabel": "Proof test and maintain safeguards",
-       "hierarchyCode": "HC04",
-       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-PROC-HC04-03",
-       "controlLabel": "Control restart, bypass and simultaneous work",
-       "hierarchyCode": "HC04",
-       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 2,
-      "score": 8,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -687,8 +690,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "ad5e62c2-0977-5bdf-9f96-e2ab8d949110",
-    "taskId": "7de61abf-509c-5e81-99f3-878445f8077b",
+    "activityId": "2adb5880-db78-575a-bf14-e3470e72c34a",
+    "taskId": "4ea2f05c-e652-5a66-a5a6-7820cf1707f1",
     "patternId": "09474838-bb36-5f0f-97a4-1b7b1c4bd094"
    }
   }

@@ -1,84 +1,68 @@
 {
  "code": "AEL-MDT-01-A012",
- "name": "Quality equipment repair",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.06",
- "subcategoryName": "Quality Rectification",
- "activityTypeCode": "AT11",
- "activityTypeName": "Repair and Replacement",
- "nature": "CHECK_AND_DO",
- "objective": "Restore equipment-related product quality or hygienic performance through quality equipment repair.",
- "trigger": "Restore equipment-related product quality or hygienic performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "name": "Quality equipment verification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.07",
+ "subcategoryName": "Failure-Finding Maintenance",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Reveal hidden failure of a protective or standby function through approved proof testing through quality equipment verification.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
  "addressesFailureModes": [
-  "AEL-MDT-01-FM02",
-  "AEL-MDT-01-FM03"
+  "AEL-MDT-01-FM01",
+  "AEL-MDT-01-FM02"
  ],
  "disciplineCodes": [
-  "DIS-004"
+  "DIS-041"
  ],
  "energySourceCodes": [
-  "SAF_03_05_001",
-  "SAF_03_05_003",
-  "SAF_03_02_010",
-  "SAF_03_01_001",
-  "SAF_03_01_106"
+  "SAF_03_02_010"
  ],
  "energySourceLabels": [
-  "Compressed air header",
-  "Pneumatic cylinder",
-  "Moving machine element",
-  "AC mains",
-  "Motor control centre"
+  "Moving machine element"
  ],
- "durationMinutes": 72,
- "governingClass": "AC03",
+ "durationMinutes": 53,
+ "governingClass": "AC06",
  "taskClasses": [
-  "AC03"
+  "AC06"
  ],
  "permits": [
   "SAF_08_01_003"
  ],
- "maxInitialScore": 48,
+ "maxInitialScore": 60,
  "maxResidualScore": 10,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "e902272b-d0e5-519b-8790-c125c9d2e40e"
+  "activityId": "a4fbebf1-d886-5aa3-8522-bc819a01a3d0"
  },
  "tasks": [
   {
    "code": "AEL-MDT-01-A012-T01",
    "sequence": 1,
-   "name": "Replace approved reject actuator and validate reject confirmation",
-   "nature": "CHECK_AND_DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore equipment-related product quality or hygienic performance. Replace approved reject actuator and validate reject confirmation.",
+   "name": "Check inspection camera and reject performance using approved challenge set",
+   "nature": "CHECK",
+   "machineState": "CONTROLLED_TEST",
+   "objective": "Reveal hidden failure of a protective or standby function through approved proof testing. Check inspection camera and reject performance using approved challenge set.",
    "disciplineCodes": [
-    "DIS-004"
+    "DIS-041"
    ],
    "energySourceCodes": [
-    "SAF_03_05_001",
-    "SAF_03_05_003",
-    "SAF_03_02_010",
-    "SAF_03_01_001",
-    "SAF_03_01_106"
+    "SAF_03_02_010"
    ],
    "energySourceLabels": [
-    "Compressed air header",
-    "Pneumatic cylinder",
-    "Moving machine element",
-    "AC mains",
-    "Motor control centre"
+    "Moving machine element"
    ],
    "steps": [
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope. Confirm asset/assembly identity and applicability of replace approved reject actuator and validate reject confirmation.",
+     "instruction": "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements. Confirm asset/assembly identity and applicability of check inspection camera and reject performance using approved challenge set.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -88,131 +72,108 @@
      "record": "",
      "hazardCodes": [
       "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_18_010"
      ]
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre; Compressed air header; Pneumatic cylinder. Release or restrain stored energy: Moving machine element. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
-     "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_01_006",
-      "SAF_01_18_010",
-      "SAF_01_21_002",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 3,
-     "title": "",
-     "instruction": "Verify reject device specification, process isolation and product hold requirement",
+     "title": "Authorize controlled test or specialist intervention",
+     "instruction": "Confirm approved test/commissioning procedure for Packaging inspection and rejection system, competent persons, test limits, protection and emergency stop criteria, isolation for any physical changes and restoration plan. No unauthorized live intervention or bypass.",
      "phase": "PREPARE",
      "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Scope and quality boundary established",
+     "expectedResult": "Authorized safe test boundary and approved method confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
+      "SAF_01_01_001",
       "SAF_01_01_006",
       "SAF_01_18_010",
       "SAF_01_21_002",
-      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Confirm approved challenge samples, reject disposition and segregated test conditions",
+     "phase": "PREPARE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Challenge scope authorized",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_18_010",
+      "SAF_01_21_002",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Fit approved actuator and inspect tubing and confirmation sensor under isolation",
-     "phase": "EXECUTE",
-     "minutes": 15,
+     "instruction": "Present approved samples through normal safeguarded process and record detection/rejection response",
+     "phase": "TEST",
+     "minutes": 12,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Actuator installed correctly",
+     "expectedResult": "Challenge result captured",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
+      "SAF_01_01_001",
       "SAF_01_01_006",
       "SAF_01_18_010",
       "SAF_01_21_002",
-      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Conduct authorized safeguarded challenge tests and verify sample disposition Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
-     "phase": "TEST",
-     "minutes": 15,
+     "instruction": "Account for samples, verify traceability and hold product if criteria fail",
+     "phase": "PREPARE",
+     "minutes": 8,
      "crew": 1,
-     "holdPoint": true,
+     "holdPoint": false,
      "critical": true,
-     "expectedResult": "Reject performance recorded",
+     "expectedResult": "Quality disposition documented",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
+      "SAF_01_01_001",
       "SAF_01_01_006",
       "SAF_01_18_010",
       "SAF_01_21_002",
-      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
-     "title": "",
-     "instruction": "Obtain quality release or maintain hold",
-     "phase": "EXECUTE",
-     "minutes": 8,
+     "title": "Verify normal configuration and safe handover",
+     "instruction": "Confirm Packaging inspection and rejection system restored to approved normal state; record unresolved impairments, failed results and responsible authority release or safe hold.",
+     "phase": "CLOSE",
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Release decision recorded",
+     "expectedResult": "Test configuration restored or impairment controlled.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
+      "SAF_01_01_001",
       "SAF_01_01_006",
       "SAF_01_18_010",
       "SAF_01_21_002",
-      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 7,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Packaging reject actuator. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_01_006",
-      "SAF_01_18_010",
-      "SAF_01_21_002",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record quality verification evidence, sanitation/line clearance where required and responsible quality disposition.",
+     "instruction": "Record proof-test readiness or actual result, normal protection restoration and impairment disposition; create corrective request for detected faults.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -222,70 +183,69 @@
      "record": "",
      "hazardCodes": [
       "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_18_010"
      ]
     }
    ],
    "acceptanceCriteria": [
+    "Detection rate documented against approved equipment-specific acceptance criteria",
     "Reject response documented against approved equipment-specific acceptance criteria",
-    "Challenge result documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Reject mechanism and confirmation restored and validated by quality authority"
+    "Inspection system performance verified and challenge samples accounted for"
    ],
-   "expectedEndState": "Reject mechanism and confirmation restored and validated by quality authority",
+   "expectedEndState": "Inspection system performance verified and challenge samples accounted for",
    "measurements": [
     {
      "code": "AEL-MDT-01-A012-T01-M01",
-     "name": "Reject response",
-     "unit": "ms",
+     "name": "Detection rate",
+     "unit": "%",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Packaging reject actuator test/inspection procedure for reject response; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Packaging inspection and rejection system test/inspection procedure for detection rate; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Packaging reject actuator OEM/design/quality/legal acceptance specification for reject response"
+      "source": "Installed Packaging inspection and rejection system OEM/design/quality/legal acceptance specification for detection rate"
      }
     },
     {
      "code": "AEL-MDT-01-A012-T01-M02",
-     "name": "Challenge result",
+     "name": "Reject response",
      "unit": "",
      "dataType": "LIST",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Packaging reject actuator test/inspection procedure for challenge result; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Packaging inspection and rejection system test/inspection procedure for reject response; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Packaging reject actuator OEM/design/quality/legal acceptance specification for challenge result"
+      "source": "Installed Packaging inspection and rejection system OEM/design/quality/legal acceptance specification for reject response"
      }
     }
    ],
    "tools": [
-    "Approved actuator",
-    "Challenge samples",
-    "Test plan"
+    "Approved challenge samples",
+    "Test record",
+    "Quality procedure"
    ],
    "spares": [],
    "competencies": [
-    "Competent automation personnel for Packaging reject actuator",
-    "Approved replace approved reject actuator and validate reject confirmation method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
+    "Competent quality personnel for Packaging inspection and rejection system",
+    "Approved check inspection camera and reject performance using approved challenge set method",
+    "Site-specific safe work and stop-work authorization"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Packaging reject actuator"
+     "Packaging inspection and rejection system"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope."
+     "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -298,14 +258,14 @@
     "SAF_09_04_001",
     "SAF_09_03_001"
    ],
-   "durationMinutes": 72,
+   "durationMinutes": 53,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.06",
+     "targetSubcategory": "MT03.05",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -326,14 +286,8 @@
    ],
    "references": [
     {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
      "key": "equipment_specific_required",
-     "title": "Installed Packaging reject actuator manufacturer/model maintenance or approved engineering procedure: Replace approved reject actuator and validate reject confirmation",
+     "title": "Installed Packaging inspection and rejection system manufacturer/model maintenance or approved engineering procedure: Check inspection camera and reject performance using approved challenge set",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -350,19 +304,20 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "yes",
-     "door": "yes",
+     "body": "no",
+     "door": "no",
      "moving": "yes",
-     "otherExposure": "yes",
+     "otherExposure": "no",
      "inching": "no",
      "loss": "no",
-     "infeasible": "no"
+     "infeasible": "yes",
+     "partial": "yes"
     },
     "verdict": {
-     "code": "AC03",
-     "label": "Full LOTO",
-     "reason": "Hazardous energy exposure: full LOTO is the default.",
-     "exception": false,
+     "code": "AC06",
+     "label": "Partial LOTO",
+     "reason": "Partial LOTO candidate: isolate all energy not technically required and assess retained energy. Independent authorization required.",
+     "exception": true,
      "complete": true
     },
     "path": [
@@ -374,12 +329,12 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "moving",
@@ -389,7 +344,7 @@
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "inching",
@@ -404,7 +359,12 @@
      {
       "key": "infeasible",
       "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
-      "answer": "no"
+      "answer": "yes"
+     },
+     {
+      "key": "partial",
+      "question": "Can unrelated hazardous energy be isolated while only technically necessary energy remains?",
+      "answer": "yes"
      }
     ],
     "additionalClasses": [],
@@ -421,7 +381,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Replace approved reject actuator and validate reject confirmation’ on the packaging reject actuator, at step 1 confirm maintenance objective and scope; 3 verify reject device specification, process isolation and product hold…; 4 fit approved actuator and inspect tubing and confirmation sensor under…; 5 conduct authorized safeguarded challenge tests and verify sample…; 6 obtain quality release or maintain hold; 8 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Check inspection camera and reject performance using approved challenge set’ on the packaging inspection and rejection system, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 confirm approved challenge samples, reject disposition and segregated…; 4 present approved samples through normal safeguarded process and record…; 5 account for samples, verify traceability and hold product if criteria…; 6 verify normal configuration and safe handover; 7 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -490,122 +450,48 @@
     },
     {
      "code": "AEL-MDT-01-A012-T01-R02",
-     "hazardCode": "SAF_01_21_002",
-     "hazardLabel": "Food product contamination",
-     "hazardCategory": "Specialist operations",
+     "hazardCode": "SAF_01_18_010",
+     "hazardLabel": "Process control failure",
+     "hazardCategory": "Process safety",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Replace approved reject actuator and validate reject confirmation’ on the packaging reject actuator, at step 1 confirm maintenance objective and scope; 2 establish verified safe intervention state; 3 verify reject device specification, process isolation and product hold…; 4 fit approved actuator and inspect tubing and confirmation sensor under…; 5 conduct authorized safeguarded challenge tests and verify sample…; 6 obtain quality release or maintain hold; 7 restore protection and document release or safe hold; 8 complete category-specific maintenance feedback",
-     "consequence": "Product contamination and consumer illness",
+     "exposure": "Process control failure during ‘Check inspection camera and reject performance using approved challenge set’ on the packaging inspection and rejection system, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 confirm approved challenge samples, reject disposition and segregated…; 4 present approved samples through normal safeguarded process and record…; 5 account for samples, verify traceability and hold product if criteria…; 6 verify normal configuration and safe handover; 7 complete category-specific maintenance feedback.",
+     "consequence": "Uncontrolled process or protective function loss",
      "injuryCodes": [
-      "INJ-FOOD-01"
+      "INJ-PROC-01"
      ],
      "injuryLabels": [
-      "Foodborne illness in exposed consumers"
+      "Chemical or thermal burns depending on medium"
      ],
-     "impactCode": "SAF_02_04_004",
+     "impactCode": "SAF_02_04_001",
      "initial": {
-      "P": 3,
+      "P": 2,
       "S": 4,
       "E": 2,
       "A": 2,
-      "score": 48,
+      "score": 32,
       "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-FOOD-HC02-03",
-       "controlLabel": "Use hygienic compatible materials",
-       "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the packaging reject actuator; no glass or brittle plastic in the zone.",
+       "controlCode": "CTL-PROC-HC03-06",
+       "controlLabel": "Utilities redundancy where justified",
+       "hierarchyCode": "HC03",
+       "instruction": "Start the standby unit or connect temporary supply before the packaging inspection and rejection system is isolated.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 24,
-       "bandAfterClosure": "Moderate"
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
+       "controlCode": "CTL-PROC-HC04-01",
+       "controlLabel": "Process hazard analysis and management of change",
        "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-FOOD-HC04-02",
-       "controlLabel": "Verify sanitation and line clearance",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-FOOD-HC04-03",
-       "controlLabel": "Traceability and hold/release procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 2,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-MDT-01-A012-T01-R03",
-     "hazardCode": "SAF_01_09_001",
-     "hazardLabel": "Compressed air release",
-     "hazardCategory": "Pressure",
-     "energySourceCode": "SAF_03_05_001",
-     "energySourceLabel": "Compressed air header",
-     "exposure": "Compressed air release during ‘Replace approved reject actuator and validate reject confirmation’ on the packaging reject actuator, at step 2 establish verified safe intervention state; 3 verify reject device specification, process isolation and product hold…; 4 fit approved actuator and inspect tubing and confirmation sensor under…; 5 conduct authorized safeguarded challenge tests and verify sample…; 6 obtain quality release or maintain hold; 7 restore protection and document release or safe hold.",
-     "consequence": "Air injection, eye injury or uncontrolled motion",
-     "injuryCodes": [
-      "INJ-PNE-01"
-     ],
-     "injuryLabels": [
-      "Eye injury from particles or air jet"
-     ],
-     "impactCode": "SAF_02_01_009",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 24,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PNE-HC03-01",
-       "controlLabel": "Lockable supply isolation and controlled exhaust",
-       "hierarchyCode": "HC03",
-       "instruction": "For intervention, isolate air supply and use approved controlled exhaust; keep circuits closed for external checks.",
+       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -613,15 +499,27 @@
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 2,
-       "controlCode": "CTL-PNE-HC04-01",
-       "controlLabel": "Verify depressurized state and prevent reaccumulation",
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
        "hierarchyCode": "HC04",
-       "instruction": "Verify depressurized state and prevent pressure reaccumulation before opening or actuator access.",
+       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
        "bandAfterClosure": "Low"
       }
      ],
@@ -629,8 +527,70 @@
       "P": 1,
       "S": 4,
       "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-MDT-01-A012-T01-R03",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_010",
+     "energySourceLabel": "Moving machine element",
+     "exposure": "Exposed rotating shaft during ‘Check inspection camera and reject performance using approved challenge set’ on the packaging inspection and rejection system, at step 2 authorize controlled test or specialist intervention; 3 confirm approved challenge samples, reject disposition and segregated…; 4 present approved samples through normal safeguarded process and record…; 5 account for samples, verify traceability and hold product if criteria…; 6 verify normal configuration and safe handover.",
+     "consequence": "Entanglement if guarding is breached",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 4,
+      "S": 5,
+      "E": 3,
       "A": 1,
-      "score": 4,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -643,7 +603,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_010",
      "energySourceLabel": "Moving machine element",
-     "exposure": "Crushing between machine parts during ‘Replace approved reject actuator and validate reject confirmation’ on the packaging reject actuator, at step 2 establish verified safe intervention state; 3 verify reject device specification, process isolation and product hold…; 4 fit approved actuator and inspect tubing and confirmation sensor under…; 5 conduct authorized safeguarded challenge tests and verify sample…; 6 obtain quality release or maintain hold; 7 restore protection and document release or safe hold.",
+     "exposure": "Crushing between machine parts during ‘Check inspection camera and reject performance using approved challenge set’ on the packaging inspection and rejection system, at step 2 authorize controlled test or specialist intervention; 3 confirm approved challenge samples, reject disposition and segregated…; 4 present approved samples through normal safeguarded process and record…; 5 account for samples, verify traceability and hold product if criteria…; 6 verify normal configuration and safe handover.",
      "consequence": "Crush injury or amputation",
      "injuryCodes": [
       "INJ-CRU-01"
@@ -724,162 +684,100 @@
     },
     {
      "code": "AEL-MDT-01-A012-T01-R05",
-     "hazardCode": "SAF_01_18_010",
-     "hazardLabel": "Process control failure",
-     "hazardCategory": "Process safety",
+     "hazardCode": "SAF_01_21_002",
+     "hazardLabel": "Food product contamination",
+     "hazardCategory": "Specialist operations",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Process control failure during ‘Replace approved reject actuator and validate reject confirmation’ on the packaging reject actuator, at step 2 establish verified safe intervention state; 3 verify reject device specification, process isolation and product hold…; 4 fit approved actuator and inspect tubing and confirmation sensor under…; 5 conduct authorized safeguarded challenge tests and verify sample…; 6 obtain quality release or maintain hold; 7 restore protection and document release or safe hold.",
-     "consequence": "Uncontrolled process or protective function loss",
+     "exposure": "Food product contamination during ‘Check inspection camera and reject performance using approved challenge set’ on the packaging inspection and rejection system, at step 2 authorize controlled test or specialist intervention; 3 confirm approved challenge samples, reject disposition and segregated…; 4 present approved samples through normal safeguarded process and record…; 5 account for samples, verify traceability and hold product if criteria…; 6 verify normal configuration and safe handover.",
+     "consequence": "Product contamination and consumer illness",
      "injuryCodes": [
-      "INJ-PROC-01"
+      "INJ-FOOD-01"
      ],
      "injuryLabels": [
-      "Chemical or thermal burns depending on medium"
+      "Foodborne illness in exposed consumers"
      ],
-     "impactCode": "SAF_02_04_001",
+     "impactCode": "SAF_02_04_004",
      "initial": {
-      "P": 2,
+      "P": 3,
       "S": 4,
       "E": 2,
       "A": 2,
-      "score": 32,
+      "score": 48,
       "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-PROC-HC03-06",
-       "controlLabel": "Utilities redundancy where justified",
-       "hierarchyCode": "HC03",
-       "instruction": "Start the standby unit or connect temporary supply before the packaging reject actuator is isolated.",
+       "controlCode": "CTL-FOOD-HC02-03",
+       "controlLabel": "Use hygienic compatible materials",
+       "hierarchyCode": "HC02",
+       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the packaging inspection and rejection system; no glass or brittle plastic in the zone.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 16,
-       "bandAfterClosure": "Low"
+       "scoreAfterClosure": 24,
+       "bandAfterClosure": "Moderate"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-PROC-HC04-01",
-       "controlLabel": "Process hazard analysis and management of change",
+       "controlCode": "CTL-FOOD-HC04-01",
+       "controlLabel": "Food safety hazard analysis and allergen control",
        "hierarchyCode": "HC04",
-       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
+       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
+       "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-PROC-HC04-02",
-       "controlLabel": "Proof test and maintain safeguards",
+       "controlCode": "CTL-FOOD-HC04-02",
+       "controlLabel": "Verify sanitation and line clearance",
        "hierarchyCode": "HC04",
-       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
+       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
+       "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 4,
-       "controlCode": "CTL-PROC-HC04-03",
-       "controlLabel": "Control restart, bypass and simultaneous work",
+       "controlCode": "CTL-FOOD-HC04-03",
+       "controlLabel": "Traceability and hold/release procedure",
        "hierarchyCode": "HC04",
-       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
+       "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 4,
+      "S": 3,
       "E": 1,
       "A": 2,
-      "score": 8,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-MDT-01-A012-T01-R06",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Replace approved reject actuator and validate reject confirmation’ on the packaging reject actuator, at step 2 establish verified safe intervention state; 3 verify reject device specification, process isolation and product hold…; 4 fit approved actuator and inspect tubing and confirmation sensor under…; 5 conduct authorized safeguarded challenge tests and verify sample…; 6 obtain quality release or maintain hold; 7 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 3,
-      "A": 1,
-      "score": 45,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
-       "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 10,
+      "score": 6,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 48,
+   "maxInitialScore": 60,
    "maxResidualScore": 10,
    "activityCode": "AEL-MDT-01-A012",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "e902272b-d0e5-519b-8790-c125c9d2e40e",
-    "taskId": "5714c941-8c54-54e9-bb4e-7fde5b436237",
-    "patternId": "20758c4b-3068-590f-a03c-841f7eacb64b"
+    "activityId": "a4fbebf1-d886-5aa3-8522-bc819a01a3d0",
+    "taskId": "70b84a1b-38fd-5dab-b0a3-a8e04eaba8c2",
+    "patternId": "ac5fbb9f-f217-50bc-82f5-2eae6840d33b"
    }
   }
  ]

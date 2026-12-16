@@ -1,19 +1,20 @@
 {
  "code": "AEL-PNC-01-A020",
- "name": "Pneumatic actuator replacement",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
- "activityTypeCode": "AT11",
- "activityTypeName": "Repair and Replacement",
- "nature": "CHECK_AND_DO",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through pneumatic actuator replacement.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "name": "Pneumatic inspection",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.04",
+ "subcategoryName": "Predictive Maintenance",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Forecast or execute approved intervention before predicted failure through pneumatic inspection.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
-  "AEL-PNC-01-FM01"
+  "AEL-PNC-01-FM01",
+  "AEL-PNC-01-FM05"
  ],
  "disciplineCodes": [
   "DIS-002"
@@ -22,42 +23,36 @@
   "SAF_03_05_001",
   "SAF_03_05_003",
   "SAF_03_05_113",
-  "SAF_03_02_010",
-  "SAF_03_01_001",
-  "SAF_03_01_106"
+  "SAF_03_02_010"
  ],
  "energySourceLabels": [
   "Compressed air header",
   "Pneumatic cylinder",
   "Trapped pneumatic pressure between valves",
-  "Moving machine element",
-  "AC mains",
-  "Motor control centre"
+  "Moving machine element"
  ],
- "durationMinutes": 74,
- "governingClass": "AC03",
+ "durationMinutes": 27,
+ "governingClass": "AC01",
  "taskClasses": [
-  "AC03"
+  "AC01"
  ],
- "permits": [
-  "SAF_08_01_003"
- ],
- "maxInitialScore": 60,
- "maxResidualScore": 10,
+ "permits": [],
+ "maxInitialScore": 20,
+ "maxResidualScore": 5,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "ed8bdcd1-5b0a-57c8-88b7-aba23626cc6d"
+  "activityId": "25356a25-8542-55c8-84c7-5347c7fb1ff9"
  },
  "tasks": [
   {
    "code": "AEL-PNC-01-A020-T01",
    "sequence": 1,
-   "name": "Replace pneumatic cylinder and verify stroke",
-   "nature": "CHECK_AND_DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Replace pneumatic cylinder and verify stroke.",
+   "name": "Inspect pneumatic air preparation unit and leakage",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "Forecast or execute approved intervention before predicted failure. Inspect pneumatic air preparation unit and leakage.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -65,23 +60,19 @@
     "SAF_03_05_001",
     "SAF_03_05_003",
     "SAF_03_05_113",
-    "SAF_03_02_010",
-    "SAF_03_01_001",
-    "SAF_03_01_106"
+    "SAF_03_02_010"
    ],
    "energySourceLabels": [
     "Compressed air header",
     "Pneumatic cylinder",
     "Trapped pneumatic pressure between valves",
-    "Moving machine element",
-    "AC mains",
-    "Motor control centre"
+    "Moving machine element"
    ],
    "steps": [
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of replace pneumatic cylinder and verify stroke.",
+     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of inspect pneumatic air preparation unit and leakage.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -95,118 +86,79 @@
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre; Compressed air header; Pneumatic cylinder; Trapped pneumatic pressure between valves. Release or restrain stored energy: Moving machine element. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
+     "title": "Confirm safe external observation boundary",
+     "instruction": "Observe FRL air preparation unit only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
+     "phase": "PREPARE",
+     "minutes": 4,
      "crew": 1,
-     "holdPoint": true,
+     "holdPoint": false,
      "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
      "record": "",
      "hazardCodes": [
       "SAF_01_09_001",
-      "SAF_01_01_006",
-      "SAF_01_06_003",
-      "SAF_01_01_010"
+      "SAF_01_01_001",
+      "SAF_01_11_001"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Secure linked mechanism, isolate air and document stroke and mounting arrangement",
+     "instruction": "Read installed regulator pressure and inspect bowl and drain externally",
      "phase": "EXECUTE",
-     "minutes": 10,
+     "minutes": 4,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Motion controlled and configuration recorded",
+     "expectedResult": "Pressure and bowl condition recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_09_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010",
+      "SAF_01_01_001",
+      "SAF_01_11_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Disconnect and remove cylinder with rated support",
+     "instruction": "Use approved noncontact leak survey at accessible connections",
      "phase": "EXECUTE",
-     "minutes": 15,
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Mounting surfaces available",
+     "expectedResult": "Leak locations recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_09_001",
-      "SAF_01_01_006",
-      "SAF_01_06_003",
-      "SAF_01_01_010",
+      "SAF_01_01_001",
+      "SAF_01_11_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Fit approved cylinder and connect tubing, verify stroke geometry and attachment",
+     "instruction": "Check filter indicator and compare to approved service criterion",
      "phase": "EXECUTE",
-     "minutes": 15,
+     "minutes": 4,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Cylinder installed to specification",
+     "expectedResult": "Filter status established",
      "record": "",
      "hazardCodes": [
       "SAF_01_09_001",
-      "SAF_01_01_006",
-      "SAF_01_06_003",
-      "SAF_01_01_010",
+      "SAF_01_01_001",
+      "SAF_01_11_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
-     "title": "",
-     "instruction": "Use authorized guarded test procedure to confirm end positions and response Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
-     "phase": "TEST",
-     "minutes": 10,
-     "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Function verified",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Pneumatic cylinder. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_01_006",
-      "SAF_01_06_003",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -220,66 +172,63 @@
     }
    ],
    "acceptanceCriteria": [
-    "Stroke documented against approved equipment-specific acceptance criteria",
-    "Cycle time documented against approved equipment-specific acceptance criteria",
+    "Regulated pressure documented against approved equipment-specific acceptance criteria",
+    "Leak rate documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Cylinder installed and controlled stroke meets acceptance criteria"
+    "Pneumatic supply condition and leak findings documented"
    ],
-   "expectedEndState": "Cylinder installed and controlled stroke meets acceptance criteria",
+   "expectedEndState": "Pneumatic supply condition and leak findings documented",
    "measurements": [
     {
      "code": "AEL-PNC-01-A020-T01-M01",
-     "name": "Stroke",
-     "unit": "mm",
+     "name": "Regulated pressure",
+     "unit": "kPa",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Pneumatic cylinder test/inspection procedure for stroke; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved FRL air preparation unit test/inspection procedure for regulated pressure; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Pneumatic cylinder OEM/design/quality/legal acceptance specification for stroke"
+      "source": "Installed FRL air preparation unit OEM/design/quality/legal acceptance specification for regulated pressure"
      }
     },
     {
      "code": "AEL-PNC-01-A020-T01-M02",
-     "name": "Cycle time",
-     "unit": "s",
+     "name": "Leak rate",
+     "unit": "L/min",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Pneumatic cylinder test/inspection procedure for cycle time; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved FRL air preparation unit test/inspection procedure for leak rate; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Pneumatic cylinder OEM/design/quality/legal acceptance specification for cycle time"
+      "source": "Installed FRL air preparation unit OEM/design/quality/legal acceptance specification for leak rate"
      }
     }
    ],
    "tools": [
-    "OEM cylinder",
-    "Rated supports",
-    "Fittings",
-    "Fastener tools"
+    "Ultrasonic leak detector",
+    "Installed gauge"
    ],
    "spares": [],
    "competencies": [
-    "Competent mechanical personnel for Pneumatic cylinder",
-    "Approved replace pneumatic cylinder and verify stroke method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
+    "Competent mechanical personnel for FRL air preparation unit",
+    "Approved inspect pneumatic air preparation unit and leakage method",
+    "Site-specific safe work and stop-work authorization"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Pneumatic cylinder"
+     "FRL air preparation unit"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -290,16 +239,15 @@
    "ppeCodes": [
     "SAF_09_01_003",
     "SAF_09_04_001",
-    "SAF_09_03_001",
-    "SAF_09_01_001"
+    "SAF_09_02_002"
    ],
-   "durationMinutes": 74,
+   "durationMinutes": 27,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -321,14 +269,8 @@
    ],
    "references": [
     {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
      "key": "equipment_specific_required",
-     "title": "Installed Pneumatic cylinder manufacturer/model maintenance or approved engineering procedure: Replace pneumatic cylinder and verify stroke",
+     "title": "Installed FRL air preparation unit manufacturer/model maintenance or approved engineering procedure: Inspect pneumatic air preparation unit and leakage",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -345,18 +287,17 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "yes",
-     "door": "yes",
-     "moving": "yes",
-     "otherExposure": "yes",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
      "inching": "no",
-     "loss": "no",
-     "infeasible": "no"
+     "nonEnergy": "no"
     },
     "verdict": {
-     "code": "AC03",
-     "label": "Full LOTO",
-     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
      "exception": false,
      "complete": true
     },
@@ -369,22 +310,22 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "inching",
@@ -392,21 +333,14 @@
       "answer": "no"
      },
      {
-      "key": "loss",
-      "question": "Would full isolation cause substantial production or process-state loss?",
-      "answer": "no"
-     },
-     {
-      "key": "infeasible",
-      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
       "answer": "no"
      }
     ],
     "additionalClasses": [],
     "additionalPermits": [],
-    "permits": [
-     "SAF_08_01_003"
-    ]
+    "permits": []
    },
    "risks": [
     {
@@ -416,7 +350,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Replace pneumatic cylinder and verify stroke’ on the pneumatic cylinder, at step 1 confirm maintenance objective and scope; 3 secure linked mechanism, isolate air and document stroke and mounting…; 4 disconnect and remove cylinder with rated support; 5 fit approved cylinder and connect tubing, verify stroke geometry and…; 6 use authorized guarded test procedure to confirm end positions and…; 8 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Inspect pneumatic air preparation unit and leakage’ on the frl air preparation unit, at step 1 confirm maintenance objective and scope; 3 read installed regulator pressure and inspect bowl and drain…; 4 use approved noncontact leak survey at accessible connections; 5 check filter indicator and compare to approved service criterion; 6 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -490,7 +424,7 @@
      "hazardCategory": "Pressure",
      "energySourceCode": "SAF_03_05_001",
      "energySourceLabel": "Compressed air header",
-     "exposure": "Compressed air release during ‘Replace pneumatic cylinder and verify stroke’ on the pneumatic cylinder, at step 2 establish verified safe intervention state; 3 secure linked mechanism, isolate air and document stroke and mounting…; 4 disconnect and remove cylinder with rated support; 5 fit approved cylinder and connect tubing, verify stroke geometry and…; 6 use authorized guarded test procedure to confirm end positions and…; 7 restore protection and document release or safe hold.",
+     "exposure": "Compressed air release during ‘Inspect pneumatic air preparation unit and leakage’ on the frl air preparation unit, at step 2 confirm safe external observation boundary; 3 read installed regulator pressure and inspect bowl and drain…; 4 use approved noncontact leak survey at accessible connections; 5 check filter indicator and compare to approved service criterion.",
      "consequence": "Air injection, eye injury or uncontrolled motion",
      "injuryCodes": [
       "INJ-PNE-01"
@@ -500,12 +434,12 @@
      ],
      "impactCode": "SAF_02_01_009",
      "initial": {
-      "P": 3,
+      "P": 2,
       "S": 4,
       "E": 2,
       "A": 1,
-      "score": 24,
-      "band": "Moderate",
+      "score": 16,
+      "band": "Low",
       "tolerable": true
      },
      "mitigations": [
@@ -514,8 +448,8 @@
        "controlCode": "CTL-PNE-HC03-01",
        "controlLabel": "Lockable supply isolation and controlled exhaust",
        "hierarchyCode": "HC03",
-       "instruction": "For intervention, isolate air supply and use approved controlled exhaust; keep circuits closed for external checks.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Close and lock the frl air preparation unit air supply valve and open the lockable dump valve to exhaust downstream air.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 8,
@@ -523,10 +457,10 @@
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-PNE-HC04-01",
-       "controlLabel": "Verify depressurized state and prevent reaccumulation",
+       "controlCode": "CTL-PNE-HC04-03",
+       "controlLabel": "Inspect hoses and fittings",
        "hierarchyCode": "HC04",
-       "instruction": "Verify depressurized state and prevent pressure reaccumulation before opening or actuator access.",
+       "instruction": "Inspect accessible hoses and fittings from protected position without opening or contacting pressurized components.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -547,173 +481,13 @@
     },
     {
      "code": "AEL-PNC-01-A020-T01-R03",
-     "hazardCode": "SAF_01_01_006",
-     "hazardLabel": "Crushing between machine parts",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_010",
      "energySourceLabel": "Moving machine element",
-     "exposure": "Crushing between machine parts during ‘Replace pneumatic cylinder and verify stroke’ on the pneumatic cylinder, at step 2 establish verified safe intervention state; 3 secure linked mechanism, isolate air and document stroke and mounting…; 4 disconnect and remove cylinder with rated support; 5 fit approved cylinder and connect tubing, verify stroke geometry and…; 6 use authorized guarded test procedure to confirm end positions and…; 7 restore protection and document release or safe hold.",
-     "consequence": "Crush injury or amputation",
-     "injuryCodes": [
-      "INJ-CRU-01"
-     ],
-     "injuryLabels": [
-      "Finger crush fracture"
-     ],
-     "impactCode": "SAF_02_01_005",
-     "initial": {
-      "P": 3,
-      "S": 3,
-      "E": 3,
-      "A": 1,
-      "score": 27,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-CRU-HC03-03",
-       "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
-       "hierarchyCode": "HC03",
-       "instruction": "Where raised or spring-loaded mechanisms exist, fit approved rated blocking/restraints before exposure.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 9,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-CRU-HC03-01",
-       "controlLabel": "Fixed or interlocked guards",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain required fixed/interlocked guards and safe separation.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 9,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-CRU-HC04-01",
-       "controlLabel": "Isolation and stored energy verification before entry",
-       "hierarchyCode": "HC04",
-       "instruction": "Control all movement and verify isolation/stored energy before entry or physical contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-CRU-HC04-03",
-       "controlLabel": "Mark exclusion zones and prohibit bypass",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain safe hand placement and exclusion zone; never bypass protective functions.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 2,
-      "A": 1,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-PNC-01-A020-T01-R04",
-     "hazardCode": "SAF_01_06_003",
-     "hazardLabel": "Swinging suspended load",
-     "hazardCategory": "Lifting",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Swinging suspended load during ‘Replace pneumatic cylinder and verify stroke’ on the pneumatic cylinder, at step 2 establish verified safe intervention state; 4 disconnect and remove cylinder with rated support; 5 fit approved cylinder and connect tubing, verify stroke geometry and…; 7 restore protection and document release or safe hold.",
-     "consequence": "Crush injury or fatal impact",
-     "injuryCodes": [
-      "INJ-GRV-01"
-     ],
-     "injuryLabels": [
-      "Crush injury or traumatic amputation"
-     ],
-     "impactCode": "SAF_02_01_005",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 2,
-      "A": 2,
-      "score": 60,
-      "band": "High",
-      "tolerable": false
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-GRV-HC03-03",
-       "controlLabel": "Engineered lifting points and rated attachments",
-       "hierarchyCode": "HC03",
-       "instruction": "Use rated approved lifting points and attachments when handling heavy parts.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 20,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-GRV-HC04-01",
-       "controlLabel": "Competent lifting plan and inspection",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify competent lift plan, load mass, capacity and lifting accessory condition before any lift.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-GRV-HC04-03",
-       "controlLabel": "Prohibit work beneath unsupported loads",
-       "hierarchyCode": "HC04",
-       "instruction": "No work beneath unsupported loads.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 2,
-      "score": 10,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-PNC-01-A020-T01-R05",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Replace pneumatic cylinder and verify stroke’ on the pneumatic cylinder, at step 2 establish verified safe intervention state; 3 secure linked mechanism, isolate air and document stroke and mounting…; 4 disconnect and remove cylinder with rated support; 5 fit approved cylinder and connect tubing, verify stroke geometry and…; 6 use authorized guarded test procedure to confirm end positions and…; 7 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
+     "exposure": "Exposed rotating shaft during ‘Inspect pneumatic air preparation unit and leakage’ on the frl air preparation unit, at step 2 confirm safe external observation boundary; 3 read installed regulator pressure and inspect bowl and drain…; 4 use approved noncontact leak survey at accessible connections; 5 check filter indicator and compare to approved service criterion.",
+     "consequence": "Entanglement if guarding is breached",
      "injuryCodes": [
       "INJ-ROT-01"
      ],
@@ -722,61 +496,135 @@
      ],
      "impactCode": "SAF_02_01_004",
      "initial": {
-      "P": 3,
+      "P": 2,
       "S": 5,
-      "E": 3,
+      "E": 2,
       "A": 1,
-      "score": 45,
-      "band": "Moderate",
+      "score": 20,
+      "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
        "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
-       "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
       "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PNC-01-A020-T01-R04",
+     "hazardCode": "SAF_01_11_001",
+     "hazardLabel": "Excessive continuous noise",
+     "hazardCategory": "Physical agents",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Excessive continuous noise during ‘Inspect pneumatic air preparation unit and leakage’ on the frl air preparation unit, at step 2 confirm safe external observation boundary; 3 read installed regulator pressure and inspect bowl and drain…; 4 use approved noncontact leak survey at accessible connections; 5 check filter indicator and compare to approved service criterion.",
+     "consequence": "Noise-induced hearing loss",
+     "injuryCodes": [
+      "INJ-NOISE-01"
+     ],
+     "injuryLabels": [
+      "Noise-induced sensorineural hearing loss"
+     ],
+     "impactCode": "SAF_02_01_010",
+     "initial": {
+      "P": 3,
+      "S": 2,
+      "E": 3,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-NOISE-HC03-01",
+       "controlLabel": "Acoustic enclosure and isolation",
+       "hierarchyCode": "HC03",
+       "instruction": "Keep acoustic enclosures and silencers of the frl air preparation unit fitted and closed.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-NOISE-HC04-01",
+       "controlLabel": "Noise survey and personal dosimetry",
+       "hierarchyCode": "HC04",
+       "instruction": "Use approved noise survey/exposure information for the designated work location.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-NOISE-HC05-01",
+       "controlLabel": "Hearing protectors selected for measured exposure and communication needs",
+       "hierarchyCode": "HC05",
+       "instruction": "Use hearing protection selected for assessed noise exposure where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 1,
       "E": 2,
       "A": 1,
-      "score": 10,
+      "score": 2,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 60,
-   "maxResidualScore": 10,
+   "maxInitialScore": 20,
+   "maxResidualScore": 5,
    "activityCode": "AEL-PNC-01-A020",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "ed8bdcd1-5b0a-57c8-88b7-aba23626cc6d",
-    "taskId": "9f4e713f-ee8c-50d7-acc4-5002de168155",
-    "patternId": "91c83d1d-f1bf-5901-b6dd-6cc031b5064a"
+    "activityId": "25356a25-8542-55c8-84c7-5347c7fb1ff9",
+    "taskId": "fbd6dc42-6514-59bb-8ec1-5d6e09504f71",
+    "patternId": "f0d5eb32-dbea-5819-a385-1ecb13574d8c"
    }
   }
  ]

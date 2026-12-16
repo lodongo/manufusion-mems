@@ -3,13 +3,13 @@
  "name": "Chain replacement",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.02",
- "subcategoryName": "Permanent Rectification",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Implement durable permanent repair and remove temporary restriction only after approval through chain replacement.",
- "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through chain replacement.",
+ "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "50c79440-b7e1-5840-9788-6a47768ddf0f"
+  "activityId": "5078eed2-1698-5f05-b969-bf9820a4fea3"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Renew worn or failed roller drive chain",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Renew worn or failed roller drive chain.",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Renew worn or failed roller drive chain.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -77,7 +77,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of renew worn or failed roller drive chain.",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of renew worn or failed roller drive chain.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -206,7 +206,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -279,7 +279,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -868,8 +868,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "50c79440-b7e1-5840-9788-6a47768ddf0f",
-    "taskId": "41369e54-4528-5d40-8b98-5a73c2a4a618",
+    "activityId": "5078eed2-1698-5f05-b969-bf9820a4fea3",
+    "taskId": "d8b1648d-9739-570d-bbae-4c789eeb5a6e",
     "patternId": "aff6e07d-cc03-5ede-a504-f253fb96dcff"
    }
   }

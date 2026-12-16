@@ -1,266 +1,232 @@
 {
  "code": "AEL-FIL-01-A008",
- "name": "Quality verification",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.04",
- "subcategoryName": "Predictive Maintenance",
- "activityTypeCode": "AT07",
- "activityTypeName": "Inspection and Verification",
- "nature": "CHECK",
- "objective": "Forecast or execute approved intervention before predicted failure through quality verification.",
+ "name": "Rectify filler guard and glass breakage defects",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.05",
+ "subcategoryName": "Safety Rectification",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Restore guarding and glass containment around the carousel.",
  "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-FIL-01-FM02"
+  "AEL-FIL-01-FM03"
  ],
  "disciplineCodes": [
-  "DIS-041"
+  "DIS-002"
  ],
  "energySourceCodes": [
   "SAF_03_02_001",
-  "SAF_03_02_010"
+  "SAF_03_02_010",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_05_001",
+  "SAF_03_05_005",
+  "SAF_03_06_107",
+  "SAF_03_06_108"
  ],
  "energySourceLabels": [
   "Rotating shaft",
-  "Moving machine element"
+  "Moving machine element",
+  "AC mains",
+  "Motor control centre",
+  "Compressed air header",
+  "Air operated valve",
+  "Bottling filler bowl",
+  "Carbonated product vessel"
  ],
- "durationMinutes": 40,
- "governingClass": "AC01",
+ "durationMinutes": 120,
+ "governingClass": "AC03",
  "taskClasses": [
-  "AC01"
+  "AC03"
  ],
- "permits": [],
- "maxInitialScore": 48,
- "maxResidualScore": 6,
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "2e6e089e-32ea-53fc-9380-7c9dd70c5371"
- },
  "tasks": [
   {
    "code": "AEL-FIL-01-A008-T01",
    "sequence": 1,
-   "name": "Verify filler head volume distribution using approved sample plan",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Forecast or execute approved intervention before predicted failure. Verify filler head volume distribution using approved sample plan.",
+   "name": "Repair carousel guards and glass containment",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-041"
+    "DIS-002"
    ],
    "energySourceCodes": [
     "SAF_03_02_001",
-    "SAF_03_02_010"
+    "SAF_03_02_010",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_05_001",
+    "SAF_03_05_005",
+    "SAF_03_06_107",
+    "SAF_03_06_108"
    ],
    "energySourceLabels": [
     "Rotating shaft",
-    "Moving machine element"
+    "Moving machine element",
+    "AC mains",
+    "Motor control centre",
+    "Compressed air header",
+    "Air operated valve",
+    "Bottling filler bowl",
+    "Carbonated product vessel"
    ],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of verify filler head volume distribution using approved sample plan.",
+     "title": "",
+     "instruction": "Confirm the filler identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Beverage filler only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Compressed air header; Air operated valve; Bottling filler bowl; Carbonated product vessel. Release or restrain stored energy: Rotating shaft; Moving machine element. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002"
+      "SAF_01_01_101"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm approved fill specification, format, measurement method and sampling plan",
+     "instruction": "Survey guards, doors and interlocks around the carousel and infeed.",
      "phase": "EXECUTE",
-     "minutes": 6,
+     "minutes": 30,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Sample context established",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_01_007",
+      "SAF_01_21_002"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Measure collected containers in designated safe sample area and retain head traceability where available",
+     "instruction": "Replace cracked polycarbonate guards and faulty interlocks.",
      "phase": "EXECUTE",
-     "minutes": 12,
+     "minutes": 30,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Volume readings captured",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_01_007",
+      "SAF_01_21_002"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Compare head distribution and outliers against approved limits and initiate quality disposition",
-     "phase": "EXECUTE",
-     "minutes": 8,
+     "instruction": "Test each interlock stops the carousel.",
+     "phase": "TEST",
+     "minutes": 30,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Quality deviations identified",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_01_007",
+      "SAF_01_21_002"
      ]
     },
     {
      "step": 6,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
      "phase": "CLOSE",
-     "minutes": 5,
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "critical": true,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Fill volume documented against approved equipment-specific acceptance criteria",
-    "Out-of-spec samples documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Filler head variation assessed and affected product disposition recorded"
+    "All guards intact",
+    "Interlocks stop the machine"
    ],
-   "expectedEndState": "Filler head variation assessed and affected product disposition recorded",
-   "measurements": [
-    {
-     "code": "AEL-FIL-01-A008-T01-M01",
-     "name": "Fill volume",
-     "unit": "mL",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Beverage filler test/inspection procedure for fill volume; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Beverage filler OEM/design/quality/legal acceptance specification for fill volume"
-     }
-    },
-    {
-     "code": "AEL-FIL-01-A008-T01-M02",
-     "name": "Out-of-spec samples",
-     "unit": "count",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Beverage filler test/inspection procedure for out-of-spec samples; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Beverage filler OEM/design/quality/legal acceptance specification for out-of-spec samples"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Calibrated volume or mass instrument",
-    "Approved sampling plan"
+    "Hand tools"
    ],
-   "spares": [],
-   "competencies": [
-    "Competent quality personnel for Beverage filler",
-    "Approved verify filler head volume distribution using approved sample plan method",
-    "Site-specific safe work and stop-work authorization"
+   "spares": [
+    "Guard panels",
+    "Interlock switches"
    ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Beverage filler"
+     "Rotary filler (bowl and filling valves)"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
     "SAF_09_01_003",
-    "SAF_09_04_001"
+    "SAF_09_04_001",
+    "SAF_09_03_001"
    ],
-   "durationMinutes": 40,
+   "durationMinutes": 120,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.05",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Beverage filler manufacturer/model maintenance or approved engineering procedure: Verify filler head volume distribution using approved sample plan",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -273,17 +239,18 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "no",
-     "door": "no",
-     "moving": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
      "otherExposure": "no",
      "inching": "no",
-     "nonEnergy": "no"
+     "loss": "no",
+     "infeasible": "no"
     },
     "verdict": {
-     "code": "AC01",
-     "label": "No Risk",
-     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
      "exception": false,
      "complete": true
     },
@@ -296,17 +263,17 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "otherExposure",
@@ -319,85 +286,108 @@
       "answer": "no"
      },
      {
-      "key": "nonEnergy",
-      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
       "answer": "no"
      }
     ],
     "additionalClasses": [],
     "additionalPermits": [],
-    "permits": []
+    "permits": [
+     "SAF_08_01_003"
+    ]
    },
    "risks": [
     {
      "code": "AEL-FIL-01-A008-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Verify filler head volume distribution using approved sample plan’ on the beverage filler, at step 1 confirm maintenance objective and scope; 3 confirm approved fill specification, format, measurement method and…; 4 measure collected containers in designated safe sample area and retain…; 5 compare head distribution and outliers against approved limits and…; 6 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
+     "hazardCode": "SAF_01_01_101",
+     "hazardLabel": "Unexpected restart after power restoration",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Hands and arms inside the filler drive envelope during ‘Repair carousel guards and glass containment’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+     "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
      "injuryCodes": [
-      "INJ-HUM-01"
+      "INJ-ROT-02",
+      "INJ-ROT-03",
+      "INJ-ROT-05"
      ],
      "injuryLabels": [
-      "Task-specific crush or impact injury"
+      "Finger, hand or limb amputation",
+      "Crush fracture of hand or forearm",
+      "Fatal entanglement or thoracic compression"
      ],
-     "impactCode": "SAF_02_04_001",
+     "impactCode": "SAF_02_01_004",
      "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
+      "P": 4,
+      "S": 5,
+      "E": 3,
       "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
+      "score": 60,
+      "band": "High",
+      "tolerable": false
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
        "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Lock the filler isolator off with a personal lock and restrain residual motion of shaft, coupling and driven load before any body part enters the drive envelope.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
        "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Prove standstill: attempt a start from every local, remote and automatic start source, then confirm zero speed at the shaft before exposure.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
        "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Check for second drive sources: reverse flow through the machine, gravity on the driven load, coupled or standby machines and automatic restart after power return.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ROT-HC05-04",
+       "controlLabel": "Do not wear gloves where they create an entanglement risk",
+       "hierarchyCode": "HC05",
+       "instruction": "Do not wear gloves that can be caught during hand turning or functional checks; wear close-fitting workwear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 4,
-      "E": 1,
+      "S": 5,
+      "E": 2,
       "A": 1,
-      "score": 4,
+      "score": 10,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -405,61 +395,75 @@
     },
     {
      "code": "AEL-FIL-01-A008-T01-R02",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
+     "hazardCode": "SAF_01_01_007",
+     "hazardLabel": "Shearing point",
      "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_001",
-     "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Verify filler head volume distribution using approved sample plan’ on the beverage filler, at step 2 confirm safe external observation boundary; 3 confirm approved fill specification, format, measurement method and…; 4 measure collected containers in designated safe sample area and retain…; 5 compare head distribution and outliers against approved limits and….",
-     "consequence": "Entanglement if guarding is breached",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Sharp edges of worn filler parts, broken components, sheet covers and cut ties during ‘Repair carousel guards and glass containment’.",
+     "consequence": "Hand lacerations from sharp edges",
      "injuryCodes": [
-      "INJ-ROT-01"
+      "INJ-CUT-01",
+      "INJ-CUT-02"
      ],
      "injuryLabels": [
-      "Scalp avulsion or degloving"
+      "Finger laceration",
+      "Tendon or digital nerve transection"
      ],
-     "impactCode": "SAF_02_01_004",
+     "impactCode": "SAF_02_01_008",
      "initial": {
-      "P": 2,
-      "S": 5,
-      "E": 2,
+      "P": 3,
+      "S": 2,
+      "E": 3,
       "A": 1,
-      "score": 20,
+      "score": 18,
       "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-CUT-HC01-03",
+       "controlLabel": "Remove broken sharp fragments from work area",
+       "hierarchyCode": "HC01",
+       "instruction": "Remove broken fragments and burrs from the work area before handling.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 2,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-02",
-       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "controlCode": "CTL-CUT-HC04-03",
+       "controlLabel": "Use approved handling and disposal method",
        "hierarchyCode": "HC04",
-       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Handle worn blades, vanes and sheet parts with the approved method and place them in a sharps or scrap container.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 5,
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-CUT-HC05-01",
+       "controlLabel": "Cut-rated gloves for stationary handling only",
+       "hierarchyCode": "HC05",
+       "instruction": "Cut-rated gloves for stationary handling; never with powered rotating tools.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 1,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 5,
+      "S": 1,
       "E": 1,
       "A": 1,
-      "score": 5,
+      "score": 1,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -472,8 +476,8 @@
      "hazardCategory": "Specialist operations",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Verify filler head volume distribution using approved sample plan’ on the beverage filler, at step 2 confirm safe external observation boundary; 3 confirm approved fill specification, format, measurement method and…; 4 measure collected containers in designated safe sample area and retain…; 5 compare head distribution and outliers against approved limits and….",
-     "consequence": "Product contamination and consumer illness",
+     "exposure": "Product-contact surfaces, product or packaging of the filler exposed during ‘Repair carousel guards and glass containment’; tools, parts, lubricants, debris or people can contaminate them.",
+     "consequence": "Foreign material, chemical or microbial contamination of food or packaging reaching the consumer",
      "injuryCodes": [
       "INJ-FOOD-01"
      ],
@@ -496,7 +500,7 @@
        "controlCode": "CTL-FOOD-HC02-03",
        "controlLabel": "Use hygienic compatible materials",
        "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the beverage filler; no glass or brittle plastic in the zone.",
+       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the filler; no glass or brittle plastic in the zone.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
@@ -505,35 +509,47 @@
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
-       "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FOOD-HC03-01",
+       "controlLabel": "Hygienic equipment design and segregated flows",
+       "hierarchyCode": "HC03",
+       "instruction": "Remove or cover product and packaging, segregate the work zone and keep product-contact surfaces protected while ‘Repair carousel guards and glass containment’ is done.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 6,
+       "scoreAfterClosure": 12,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
+       "controlCode": "CTL-FOOD-HC03-02",
+       "controlLabel": "Validated cleaning and sanitation system",
+       "hierarchyCode": "HC03",
+       "instruction": "Run the validated clean or CIP of the filler after the work and before product contact; record the cycle.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
        "controlCode": "CTL-FOOD-HC04-02",
        "controlLabel": "Verify sanitation and line clearance",
        "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Account for every tool, part and fastener; complete hygiene release and line clearance before restart.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 4,
+       "sequence": 5,
        "controlCode": "CTL-FOOD-HC04-03",
        "controlLabel": "Traceability and hold/release procedure",
        "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Hold product made since the last good check until quality releases it if a part, fastener or fragment is missing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 6,
@@ -552,16 +568,9 @@
      }
     }
    ],
-   "maxInitialScore": 48,
-   "maxResidualScore": 6,
-   "activityCode": "AEL-FIL-01-A008",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "2e6e089e-32ea-53fc-9380-7c9dd70c5371",
-    "taskId": "dbdc35c1-d8e4-5752-b334-147bb2893350",
-    "patternId": "73ffc51b-a250-5a22-b43d-89034fdbe2fa"
-   }
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-FIL-01-A008"
   }
  ]
 }

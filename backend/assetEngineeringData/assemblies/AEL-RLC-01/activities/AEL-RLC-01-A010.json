@@ -1,20 +1,19 @@
 {
  "code": "AEL-RLC-01-A010",
- "name": "Conveyor inspection",
+ "name": "Conveyor component replacement — Check & Do",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.06",
- "subcategoryName": "Preventive Overhaul",
- "activityTypeCode": "AT07",
- "activityTypeName": "Inspection and Verification",
- "nature": "CHECK",
- "objective": "Complete planned overhaul before expected failure through conveyor inspection.",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "CHECK_AND_DO",
+ "objective": "Identify or act on measured condition deterioration through conveyor component replacement.",
  "trigger": "",
- "frequencyCode": "FRQ-009",
- "frequencyLabel": "Every 2 years",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
-  "AEL-RLC-01-FM03",
-  "AEL-RLC-01-FM04"
+  "AEL-RLC-01-FM03"
  ],
  "disciplineCodes": [
   "DIS-002"
@@ -31,7 +30,7 @@
   "Motor control centre",
   "Compressed air header"
  ],
- "durationMinutes": 40,
+ "durationMinutes": 56,
  "governingClass": "AC03",
  "taskClasses": [
   "AC03"
@@ -45,16 +44,16 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "e177f77c-b456-5f3f-8c58-49065579d028"
+  "activityId": "a15c092b-4f77-51df-9bf7-76fca26c5d8f"
  },
  "tasks": [
   {
    "code": "AEL-RLC-01-A010-T01",
    "sequence": 1,
-   "name": "Inspect accessible conveyor roller and guide wear",
-   "nature": "CHECK",
+   "name": "Replace damaged guide roller and set clearance",
+   "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Complete planned overhaul before expected failure. Inspect accessible conveyor roller and guide wear.",
+   "objective": "Identify or act on measured condition deterioration. Replace damaged guide roller and set clearance.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -74,7 +73,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of inspect accessible conveyor roller and guide wear.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of replace damaged guide roller and set clearance.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -106,13 +105,13 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Inspect roller surfaces, bearing play and guide contact marks",
-     "phase": "EXECUTE",
+     "instruction": "Record guide position and part identification",
+     "phase": "PREPARE",
      "minutes": 6,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Defects recorded",
+     "expectedResult": "Baseline captured",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
@@ -124,13 +123,13 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Measure specified guide clearance and roller axial play",
+     "instruction": "Remove damaged roller and inspect shaft or bracket",
      "phase": "EXECUTE",
-     "minutes": 5,
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Measurements captured",
+     "expectedResult": "Mounting integrity known",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
@@ -142,13 +141,13 @@
     {
      "step": 5,
      "title": "",
-     "instruction": "Compare wear and free movement to equipment limits",
+     "instruction": "Install approved roller and set guide clearance",
      "phase": "EXECUTE",
-     "minutes": 5,
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Replacement or adjustment need identified",
+     "expectedResult": "Roller and clearance verified",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
@@ -159,8 +158,26 @@
     },
     {
      "step": 6,
+     "title": "",
+     "instruction": "Observe authorized product transfer and record result",
+     "phase": "PREPARE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Transfer condition verified",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 7,
      "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Roller conveyor and guide rails. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Conveyor guide roller. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
      "phase": "CLOSE",
      "minutes": 6,
      "crew": 1,
@@ -175,9 +192,9 @@
      ]
     },
     {
-     "step": 7,
+     "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -192,11 +209,10 @@
    ],
    "acceptanceCriteria": [
     "Guide clearance documented against approved equipment-specific acceptance criteria",
-    "Roller axial play documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Roller and guide integrity classified"
+    "Guide roller installed and product transfer meets approved criteria"
    ],
-   "expectedEndState": "Roller and guide integrity classified",
+   "expectedEndState": "Guide roller installed and product transfer meets approved criteria",
    "measurements": [
     {
      "code": "AEL-RLC-01-A010-T01-M01",
@@ -205,51 +221,35 @@
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Roller conveyor and guide rails test/inspection procedure for guide clearance; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Conveyor guide roller test/inspection procedure for guide clearance; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Roller conveyor and guide rails OEM/design/quality/legal acceptance specification for guide clearance"
-     }
-    },
-    {
-     "code": "AEL-RLC-01-A010-T01-M02",
-     "name": "Roller axial play",
-     "unit": "mm",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Roller conveyor and guide rails test/inspection procedure for roller axial play; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Roller conveyor and guide rails OEM/design/quality/legal acceptance specification for roller axial play"
+      "source": "Installed Conveyor guide roller OEM/design/quality/legal acceptance specification for guide clearance"
      }
     }
    ],
    "tools": [
+    "Replacement roller",
     "Caliper",
-    "Dial indicator",
-    "Torch"
+    "Fastener tools"
    ],
    "spares": [],
    "competencies": [
-    "Competent mechanical personnel for Roller conveyor and guide rails",
-    "Approved inspect accessible conveyor roller and guide wear method",
+    "Competent mechanical personnel for Conveyor guide roller",
+    "Approved replace damaged guide roller and set clearance method",
     "Site-specific safe work and stop-work authorization",
     "Equipment-specific hazardous energy isolation"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Roller conveyor and guide rails"
+     "Conveyor guide roller"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -262,7 +262,7 @@
     "SAF_09_04_001",
     "SAF_09_03_001"
    ],
-   "durationMinutes": 40,
+   "durationMinutes": 56,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -297,7 +297,7 @@
     },
     {
      "key": "equipment_specific_required",
-     "title": "Installed Roller conveyor and guide rails manufacturer/model maintenance or approved engineering procedure: Inspect accessible conveyor roller and guide wear",
+     "title": "Installed Conveyor guide roller manufacturer/model maintenance or approved engineering procedure: Replace damaged guide roller and set clearance",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -385,7 +385,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Inspect accessible conveyor roller and guide wear’ on the roller conveyor and guide rails, at step 1 confirm maintenance objective and scope; 3 inspect roller surfaces, bearing play and guide contact marks; 4 measure specified guide clearance and roller axial play; 5 compare wear and free movement to equipment limits; 7 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Replace damaged guide roller and set clearance’ on the conveyor guide roller, at step 1 confirm maintenance objective and scope; 3 record guide position and part identification; 4 remove damaged roller and inspect shaft or bracket; 5 install approved roller and set guide clearance; 6 observe authorized product transfer and record result; 8 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -459,7 +459,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Inspect accessible conveyor roller and guide wear’ on the roller conveyor and guide rails, at step 2 establish verified safe intervention state; 3 inspect roller surfaces, bearing play and guide contact marks; 4 measure specified guide clearance and roller axial play; 5 compare wear and free movement to equipment limits; 6 restore protection and document release or safe hold.",
+     "exposure": "Exposed rotating shaft during ‘Replace damaged guide roller and set clearance’ on the conveyor guide roller, at step 2 establish verified safe intervention state; 3 record guide position and part identification; 4 remove damaged roller and inspect shaft or bracket; 5 install approved roller and set guide clearance; 6 observe authorized product transfer and record result; 7 restore protection and document release or safe hold.",
      "consequence": "Entanglement, crushing or amputation",
      "injuryCodes": [
       "INJ-ROT-01"
@@ -533,7 +533,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Crushing between machine parts during ‘Inspect accessible conveyor roller and guide wear’ on the roller conveyor and guide rails, at step 2 establish verified safe intervention state; 3 inspect roller surfaces, bearing play and guide contact marks; 4 measure specified guide clearance and roller axial play; 5 compare wear and free movement to equipment limits; 6 restore protection and document release or safe hold.",
+     "exposure": "Crushing between machine parts during ‘Replace damaged guide roller and set clearance’ on the conveyor guide roller, at step 2 establish verified safe intervention state; 3 record guide position and part identification; 4 remove damaged roller and inspect shaft or bracket; 5 install approved roller and set guide clearance; 6 observe authorized product transfer and record result; 7 restore protection and document release or safe hold.",
      "consequence": "Crush injury or amputation",
      "injuryCodes": [
       "INJ-CRU-01"
@@ -607,7 +607,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_01_001",
      "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Inspect accessible conveyor roller and guide wear’ on the roller conveyor and guide rails, at step 2 establish verified safe intervention state; 3 inspect roller surfaces, bearing play and guide contact marks; 4 measure specified guide clearance and roller axial play; 5 compare wear and free movement to equipment limits; 6 restore protection and document release or safe hold.",
+     "exposure": "Unexpected machine startup during ‘Replace damaged guide roller and set clearance’ on the conveyor guide roller, at step 2 establish verified safe intervention state; 3 record guide position and part identification; 4 remove damaged roller and inspect shaft or bracket; 5 install approved roller and set guide clearance; 6 observe authorized product transfer and record result; 7 restore protection and document release or safe hold.",
      "consequence": "Unexpected hazardous motion causing crushing or entanglement",
      "injuryCodes": [
       "INJ-ROT-01"
@@ -669,9 +669,9 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "e177f77c-b456-5f3f-8c58-49065579d028",
-    "taskId": "f29eb34a-408d-58b1-a5b8-4b4c31a05dc0",
-    "patternId": "b33f454c-68cf-57cd-81c9-b8bab1ffd859"
+    "activityId": "a15c092b-4f77-51df-9bf7-76fca26c5d8f",
+    "taskId": "de454d08-bb6a-5822-99bf-586c1092911e",
+    "patternId": "18f112c1-602f-554d-93f3-89c6dcaa18a4"
    }
   }
  ]

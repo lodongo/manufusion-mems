@@ -1,17 +1,17 @@
 {
  "code": "AEL-CAP-01-A015",
  "name": "Packaging condition inspection",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.04",
+ "subcategoryName": "Predictive Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through packaging condition inspection.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Forecast or execute approved intervention before predicted failure through packaging condition inspection.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-CAP-01-FM01"
  ],
@@ -38,7 +38,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "d4082c1a-5ceb-5496-a2fc-2ddc14825cf3"
+  "activityId": "454118ed-948b-57d2-bb3c-c9f23910d898"
  },
  "tasks": [
   {
@@ -47,7 +47,7 @@
    "name": "Verify capper application torque trend and head-level variation",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Verify capper application torque trend and head-level variation.",
+   "objective": "Forecast or execute approved intervention before predicted failure. Verify capper application torque trend and head-level variation.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -63,7 +63,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of verify capper application torque trend and head-level variation.",
+     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of verify capper application torque trend and head-level variation.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -145,7 +145,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -215,7 +215,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -233,7 +233,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -558,8 +558,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "d4082c1a-5ceb-5496-a2fc-2ddc14825cf3",
-    "taskId": "edcf8f8a-7275-54c7-93f9-77418c518241",
+    "activityId": "454118ed-948b-57d2-bb3c-c9f23910d898",
+    "taskId": "8436d81b-075c-5c9f-ba03-69720da55f4e",
     "patternId": "6bfc8df8-0158-5428-a8b0-f8b38291d5c4"
    }
   }

@@ -110,13 +110,15 @@
    "rpn": 112,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-RFG-01-A003",
     "AEL-RFG-01-A004",
-    "AEL-RFG-01-A005",
     "AEL-RFG-01-A006",
     "AEL-RFG-01-A008",
+    "AEL-RFG-01-A009",
     "AEL-RFG-01-A010",
-    "AEL-RFG-01-A013"
+    "AEL-RFG-01-A011",
+    "AEL-RFG-01-A013",
+    "AEL-RFG-01-A015",
+    "AEL-RFG-01-A018"
    ]
   },
   {
@@ -143,13 +145,13 @@
    "rpn": 112,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-RFG-01-A002",
     "AEL-RFG-01-A007",
-    "AEL-RFG-01-A009",
-    "AEL-RFG-01-A011",
     "AEL-RFG-01-A012",
     "AEL-RFG-01-A014",
-    "AEL-RFG-01-A015"
+    "AEL-RFG-01-A016",
+    "AEL-RFG-01-A017",
+    "AEL-RFG-01-A019",
+    "AEL-RFG-01-A020"
    ]
   },
   {
@@ -179,12 +181,15 @@
    "criticality": "Medium",
    "recommendedActions": [
     "AEL-RFG-01-A002",
+    "AEL-RFG-01-A003",
+    "AEL-RFG-01-A005",
     "AEL-RFG-01-A007",
-    "AEL-RFG-01-A009",
-    "AEL-RFG-01-A011",
     "AEL-RFG-01-A012",
     "AEL-RFG-01-A014",
-    "AEL-RFG-01-A015"
+    "AEL-RFG-01-A016",
+    "AEL-RFG-01-A017",
+    "AEL-RFG-01-A019",
+    "AEL-RFG-01-A020"
    ]
   },
   {
@@ -211,13 +216,15 @@
    "rpn": 90,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-RFG-01-A003",
     "AEL-RFG-01-A004",
-    "AEL-RFG-01-A005",
     "AEL-RFG-01-A006",
     "AEL-RFG-01-A008",
+    "AEL-RFG-01-A009",
     "AEL-RFG-01-A010",
-    "AEL-RFG-01-A013"
+    "AEL-RFG-01-A011",
+    "AEL-RFG-01-A013",
+    "AEL-RFG-01-A015",
+    "AEL-RFG-01-A018"
    ]
   },
   {
@@ -243,19 +250,38 @@
    "rpn": 126,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-RFG-01-A001"
+    "AEL-RFG-01-A001",
+    "AEL-RFG-01-A005"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The refrigeration circuit has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The refrigeration circuit is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 17,
+   "notApplicable": 2,
+   "missing": [],
+   "complete": true
+  },
   "components": 7,
   "failureModes": 5,
   "highCriticality": 1,
-  "activities": 15,
-  "tasks": 15,
-  "steps": 97,
-  "risks": 93,
-  "mitigations": 234,
+  "activities": 20,
+  "tasks": 20,
+  "steps": 122,
+  "risks": 98,
+  "mitigations": 255,
   "measurements": 35,
   "criticalSteps": 77,
   "importedTasks": 14,
@@ -267,29 +293,34 @@
    "MT02.02": 0,
    "MT02.03": 2,
    "MT02.04": 1,
-   "MT02.05": 0,
+   "MT02.05": 1,
    "MT02.06": 1,
    "MT02.07": 1,
    "MT02.08": 0,
    "MT03.01": 2,
    "MT03.02": 1,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
    "MT03.07": 2,
    "MT03.08": 1
   },
   "activitiesByType": {
    "AT15": 1,
+   "AT14": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT11": 1,
+   "AT13": 1,
    "AT12": 7,
    "AT03": 7
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC05": 1,
-   "AC03": 7,
-   "AC01": 7
+   "AC05": 2,
+   "AC03": 9,
+   "AC01": 9
   }
  },
  "references": [],

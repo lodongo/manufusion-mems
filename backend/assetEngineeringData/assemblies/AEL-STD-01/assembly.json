@@ -97,7 +97,6 @@
    "criticality": "Medium",
    "recommendedActions": [
     "AEL-STD-01-A003",
-    "AEL-STD-01-A004",
     "AEL-STD-01-A005",
     "AEL-STD-01-A006",
     "AEL-STD-01-A007",
@@ -113,7 +112,10 @@
     "AEL-STD-01-A017",
     "AEL-STD-01-A018",
     "AEL-STD-01-A019",
-    "AEL-STD-01-A020"
+    "AEL-STD-01-A020",
+    "AEL-STD-01-A021",
+    "AEL-STD-01-A022",
+    "AEL-STD-01-A023"
    ]
   },
   {
@@ -140,8 +142,6 @@
    "criticality": "Medium",
    "recommendedActions": [
     "AEL-STD-01-A003",
-    "AEL-STD-01-A004",
-    "AEL-STD-01-A005",
     "AEL-STD-01-A006",
     "AEL-STD-01-A007",
     "AEL-STD-01-A008",
@@ -156,7 +156,10 @@
     "AEL-STD-01-A017",
     "AEL-STD-01-A018",
     "AEL-STD-01-A019",
-    "AEL-STD-01-A020"
+    "AEL-STD-01-A020",
+    "AEL-STD-01-A021",
+    "AEL-STD-01-A022",
+    "AEL-STD-01-A023"
    ]
   },
   {
@@ -182,7 +185,8 @@
    "rpn": 125,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-STD-01-A001"
+    "AEL-STD-01-A001",
+    "AEL-STD-01-A005"
    ]
   },
   {
@@ -208,19 +212,43 @@
    "rpn": 84,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-STD-01-A002"
+    "AEL-STD-01-A002",
+    "AEL-STD-01-A004"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The steam trap station has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The steam trap station has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The steam trap station is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 4,
   "highCriticality": 0,
-  "activities": 20,
-  "tasks": 20,
-  "steps": 140,
-  "risks": 78,
-  "mitigations": 201,
+  "activities": 23,
+  "tasks": 23,
+  "steps": 155,
+  "risks": 81,
+  "mitigations": 211,
   "measurements": 36,
   "criticalSteps": 113,
   "importedTasks": 18,
@@ -239,21 +267,23 @@
    "MT03.01": 3,
    "MT03.02": 1,
    "MT03.03": 1,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
    "MT03.07": 2,
    "MT03.08": 1
   },
   "activitiesByType": {
    "AT12": 1,
-   "AT11": 11,
+   "AT11": 12,
+   "AT02": 1,
+   "AT13": 1,
    "AT07": 8
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC03": 12,
-   "AC01": 8
+   "AC03": 14,
+   "AC01": 9
   }
  },
  "references": [],

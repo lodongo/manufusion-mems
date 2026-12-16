@@ -17,7 +17,7 @@ export const ISOLATE_ROLES=['ELEC','MCC','VFD','HV','HYD','PNE','STEAM','FUEL_GA
 export const STORED_ROLES=['ROTATION','IMPELLER','FAN','GEAR','BELT','CHAIN','CONVEYOR','SPRING','TENSION','TAKEUP','GRAVITY','CAPACITOR','ACCUM','HOT','HOT_WATER','VACUUM'];
 export const FALLBACK:Record<string,string[]>={MCC:['ELEC'],VFD:['ELEC'],CAPACITOR:['VFD','ELEC'],HV:['ELEC'],TRANSFORMER:['HV','ELEC'],UPS:['BATTERY','ELEC'],GENERATOR:['ELEC'],
  IMPELLER:['ROTATION'],FAN:['ROTATION'],GEAR:['ROTATION'],BELT:['ROTATION'],CHAIN:['ROTATION'],CONVEYOR:['ROTATION'],COMPRESSOR:['ROTATION'],TAKEUP:['TENSION','GRAVITY'],TENSION:['SPRING'],
- HOT_WATER:['HOT'],CONDENSATE:['STEAM'],BOILER:['STEAM','PRESSURE'],PROCESS:['PRESSURE'],WATER:['PRESSURE'],AIR_RECEIVER:['PNE'],ACCUM:['HYD'],FUEL_OIL:['FUEL_GAS'],SPRING:['TENSION','TAKEUP'],HOT:['HOT_WATER','STEAM'],GRAVITY:['TAKEUP']};
+ HOT_WATER:['HOT'],CONDENSATE:['STEAM'],BOILER:['STEAM','PRESSURE'],PROCESS:['PRESSURE'],WATER:['PRESSURE'],AIR_RECEIVER:['PNE'],ACCUM:['HYD'],FUEL_OIL:['FUEL_GAS'],FUEL_GAS:['FUEL_OIL'],PRESSURE:['PROCESS','WATER','STEAM','HYD','PNE','AIR_RECEIVER'],SPRING:['TENSION','TAKEUP'],HOT:['HOT_WATER','STEAM'],GRAVITY:['TAKEUP']};
 
 /** Energy codes the assembly lists for a role, following the fallback chain. `required` records an authoring error when none is found. */
 export function energyCodes(a:Asm,roles:string|string[]|undefined,where:string,required=true):string[]{
@@ -91,3 +91,23 @@ export function apportion(total:number,kinds:Array<'identity'|'isolate'|'restore
  return out.map(x=>Math.max(1,x));
 }
 export const fill=(t:string,short:string,task:string)=>t.replaceAll('{asm}',short).replaceAll('{task}','‘'+task+'’');
+
+/**
+ * Standard engineering reasons why a maintenance subcategory does not apply to an assembly. Each states the fact that
+ * makes it inapplicable and where the need is covered instead, so the coverage review can challenge it.
+ */
+export const NA_REASONS:Record<string,string>={
+ NOSTAT:'No statutory or adopted mandatory inspection regime applies to the {asm} itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies.',
+ NOHIDDEN:'The {asm} has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies.',
+ NOIDLE:'The {asm} is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01).',
+ NOPRODUCT:'The {asm} has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work.',
+ NOOVERHAUL:'The {asm} is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities.',
+ NOOPERATOR:'The {asm} has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation.',
+ NOPREDICT:'No credible predictive model or trendable precursor exists for the {asm} beyond the condition checks already planned; failures are random or evident.',
+ NOINTERMIT:'The {asm} does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns.',
+ NOTEMP:'Temporary repairs are not permitted on the {asm} because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise.',
+ NOPARTIAL:'The {asm} has a single function with no independent subsystems: loss of function is total, so partial breakdown restoration does not apply.',
+};
+export function naReasons(a:Asm){
+ return Object.entries(a.na||{}).map(([subcategoryCode,r])=>({subcategoryCode,reason:(NA_REASONS[r]||r).replaceAll('{asm}',a.short)}));
+}

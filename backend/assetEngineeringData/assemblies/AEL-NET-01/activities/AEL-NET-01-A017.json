@@ -1,59 +1,72 @@
 {
  "code": "AEL-NET-01-A017",
- "name": "Industrial network diagnostics",
+ "name": "Reliability upgrade",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.03",
- "subcategoryName": "Root Cause Elimination",
- "activityTypeCode": "AT04",
- "activityTypeName": "Diagnosis and Engineering Analysis",
- "nature": "CHECK",
- "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure through industrial network diagnostics.",
- "trigger": "Eliminate or investigate validated underlying cause of recurring defect or failure: raised from a work request, a defect or a linked follow-up.",
+ "subcategoryCode": "MT03.02",
+ "subcategoryName": "Permanent Rectification",
+ "activityTypeCode": "AT05",
+ "activityTypeName": "Engineering Improvement",
+ "nature": "CHECK_AND_DO",
+ "objective": "Implement durable permanent repair and remove temporary restriction only after approval through reliability upgrade.",
+ "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-NET-01-FM01",
-  "AEL-NET-01-FM03",
   "AEL-NET-01-FM02"
  ],
  "disciplineCodes": [
   "DIS-004"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
- "durationMinutes": 33,
- "governingClass": "AC01",
- "taskClasses": [
-  "AC01"
+ "energySourceCodes": [
+  "SAF_03_01_002",
+  "SAF_03_01_107"
  ],
- "permits": [],
- "maxInitialScore": 16,
- "maxResidualScore": 8,
+ "energySourceLabels": [
+  "DC supply",
+  "Distribution panel"
+ ],
+ "durationMinutes": 95,
+ "governingClass": "AC06",
+ "taskClasses": [
+  "AC06"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_01_001"
+ ],
+ "maxInitialScore": 40,
+ "maxResidualScore": 10,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "d74ad459-34e2-552c-8a2a-19cfd0d6b270"
+  "activityId": "97793df3-3fcd-561b-ac79-0c72d49837cf"
  },
  "tasks": [
   {
    "code": "AEL-NET-01-A017-T01",
    "sequence": 1,
-   "name": "Analyze industrial Ethernet switch port and communication errors",
-   "nature": "CHECK",
-   "machineState": "NO_INTERVENTION",
-   "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure. Analyze industrial Ethernet switch port and communication errors.",
+   "name": "Implement approved industrial network redundancy retrofit",
+   "nature": "CHECK_AND_DO",
+   "machineState": "CONTROLLED_TEST",
+   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Implement approved industrial network redundancy retrofit.",
    "disciplineCodes": [
     "DIS-004"
    ],
-   "energySourceCodes": [],
-   "energySourceLabels": [],
+   "energySourceCodes": [
+    "SAF_03_01_002",
+    "SAF_03_01_107"
+   ],
+   "energySourceLabels": [
+    "DC supply",
+    "Distribution panel"
+   ],
    "steps": [
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope. Confirm asset/assembly identity and applicability of analyze industrial ethernet switch port and communication errors.",
+     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of implement approved industrial network redundancy retrofit.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -67,72 +80,114 @@
     },
     {
      "step": 2,
-     "title": "Verify evidence and access authorization",
-     "instruction": "Confirm offline/disconnected or read-only task boundary, asset identity and approved reference records for Industrial Ethernet network. No unauthorized equipment operation or operational command.",
+     "title": "Authorize controlled test or specialist intervention",
+     "instruction": "Confirm approved test/commissioning procedure for Industrial Ethernet redundant link, competent persons, test limits, protection and emergency stop criteria, isolation for any physical changes and restoration plan. No unauthorized live intervention or bypass.",
      "phase": "PREPARE",
-     "minutes": 3,
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Correct evidence and authorized access verified.",
+     "expectedResult": "Authorized safe test boundary and approved method confirmed.",
      "record": "",
      "hazardCodes": [
+      "SAF_01_02_001",
       "SAF_01_19_101",
-      "SAF_01_18_010"
+      "SAF_01_18_010",
+      "SAF_01_02_007"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Collect topology, device identity and port statistics read-only",
-     "phase": "EXECUTE",
-     "minutes": 6,
+     "instruction": "Review approved topology, failure analysis and validation plan including safety communications",
+     "phase": "PREPARE",
+     "minutes": 15,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Network baseline captured",
+     "expectedResult": "Change scope and rollback approved",
      "record": "",
      "hazardCodes": [
+      "SAF_01_02_001",
       "SAF_01_19_101",
-      "SAF_01_18_010"
+      "SAF_01_18_010",
+      "SAF_01_02_007"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Review link flaps, CRC errors, loss and timestamps against affected machine events",
-     "phase": "PREPARE",
-     "minutes": 8,
+     "instruction": "Install specified redundant link and approved configurations in controlled safe state",
+     "phase": "EXECUTE",
+     "minutes": 25,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Suspect link identified",
+     "expectedResult": "As-built topology recorded",
      "record": "",
      "hazardCodes": [
+      "SAF_01_02_001",
       "SAF_01_19_101",
-      "SAF_01_18_010"
+      "SAF_01_18_010",
+      "SAF_01_02_007"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Document approved test or replacement scope; do not change running configuration",
-     "phase": "EXECUTE",
-     "minutes": 6,
+     "instruction": "Conduct authorized failover and recovery tests without unsafe process exposure",
+     "phase": "TEST",
+     "minutes": 20,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Recovery metrics captured",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101",
+      "SAF_01_18_010",
+      "SAF_01_02_007"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Verify normal configuration and close change record",
+     "phase": "PREPARE",
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Evidence and action recorded",
+     "expectedResult": "Configuration and documentation approved",
      "record": "",
      "hazardCodes": [
+      "SAF_01_02_001",
+      "SAF_01_19_101",
+      "SAF_01_18_010",
+      "SAF_01_02_007"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Verify normal configuration and safe handover",
+     "instruction": "Confirm Industrial Ethernet redundant link restored to approved normal state; record unresolved impairments, failed results and responsible authority release or safe hold.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Test configuration restored or impairment controlled.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_001",
       "SAF_01_19_101",
       "SAF_01_18_010"
      ]
     },
     {
-     "step": 6,
+     "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record cause verification or action effectiveness evidence, remaining uncertainty and recurrence review date.",
+     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -146,63 +201,64 @@
     }
    ],
    "acceptanceCriteria": [
-    "CRC errors documented against approved equipment-specific acceptance criteria",
-    "Link interruptions documented against approved equipment-specific acceptance criteria",
+    "Failover time documented against approved equipment-specific acceptance criteria",
+    "Packet loss documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Network fault evidence classified without process changes"
+    "Redundant network meets approved recovery criteria and safety validation"
    ],
-   "expectedEndState": "Network fault evidence classified without process changes",
+   "expectedEndState": "Redundant network meets approved recovery criteria and safety validation",
    "measurements": [
     {
      "code": "AEL-NET-01-A017-T01-M01",
-     "name": "CRC errors",
-     "unit": "count",
+     "name": "Failover time",
+     "unit": "ms",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Industrial Ethernet network test/inspection procedure for crc errors; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Industrial Ethernet redundant link test/inspection procedure for failover time; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Industrial Ethernet network OEM/design/quality/legal acceptance specification for crc errors"
+      "source": "Installed Industrial Ethernet redundant link OEM/design/quality/legal acceptance specification for failover time"
      }
     },
     {
      "code": "AEL-NET-01-A017-T01-M02",
-     "name": "Link interruptions",
-     "unit": "count",
+     "name": "Packet loss",
+     "unit": "%",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Industrial Ethernet network test/inspection procedure for link interruptions; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Industrial Ethernet redundant link test/inspection procedure for packet loss; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Industrial Ethernet network OEM/design/quality/legal acceptance specification for link interruptions"
+      "source": "Installed Industrial Ethernet redundant link OEM/design/quality/legal acceptance specification for packet loss"
      }
     }
    ],
    "tools": [
-    "Authorized network diagnostics",
-    "Topology drawing"
+    "Approved switches and cabling",
+    "Network test tool",
+    "Change plan"
    ],
    "spares": [],
    "competencies": [
-    "Competent automation personnel for Industrial Ethernet network",
-    "Approved analyze industrial ethernet switch port and communication errors method",
+    "Competent automation personnel for Industrial Ethernet redundant link",
+    "Approved implement approved industrial network redundancy retrofit method",
     "Site-specific safe work and stop-work authorization"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Industrial Ethernet network"
+     "Industrial Ethernet redundant link"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope."
+     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -210,15 +266,19 @@
      "Uncontrolled hazardous energy or unresolved critical protection defect"
     ]
    },
-   "ppeCodes": [],
-   "durationMinutes": 33,
+   "ppeCodes": [
+    "SAF_09_03_004",
+    "SAF_09_01_003",
+    "SAF_09_03_005"
+   ],
+   "durationMinutes": 95,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.03",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -240,7 +300,7 @@
    "references": [
     {
      "key": "equipment_specific_required",
-     "title": "Installed Industrial Ethernet network manufacturer/model maintenance or approved engineering procedure: Analyze industrial Ethernet switch port and communication errors",
+     "title": "Installed Industrial Ethernet redundant link manufacturer/model maintenance or approved engineering procedure: Implement approved industrial network redundancy retrofit",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -260,15 +320,17 @@
      "body": "no",
      "door": "no",
      "moving": "no",
-     "otherExposure": "no",
+     "otherExposure": "yes",
      "inching": "no",
-     "nonEnergy": "no"
+     "loss": "no",
+     "infeasible": "yes",
+     "partial": "yes"
     },
     "verdict": {
-     "code": "AC01",
-     "label": "No Risk",
-     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
-     "exception": false,
+     "code": "AC06",
+     "label": "Partial LOTO",
+     "reason": "Partial LOTO candidate: isolate all energy not technically required and assess retained energy. Independent authorization required.",
+     "exception": true,
      "complete": true
     },
     "path": [
@@ -295,7 +357,7 @@
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "inching",
@@ -303,14 +365,29 @@
       "answer": "no"
      },
      {
-      "key": "nonEnergy",
-      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
       "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "yes"
+     },
+     {
+      "key": "partial",
+      "question": "Can unrelated hazardous energy be isolated while only technically necessary energy remains?",
+      "answer": "yes"
      }
     ],
-    "additionalClasses": [],
+    "additionalClasses": [
+     "AC07"
+    ],
     "additionalPermits": [],
-    "permits": []
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_001"
+    ]
    },
    "risks": [
     {
@@ -320,7 +397,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Analyze industrial Ethernet switch port and communication errors’ on the industrial ethernet network, at step 1 confirm maintenance objective and scope; 2 verify evidence and access authorization; 3 collect topology, device identity and port statistics read-only; 4 review link flaps, crc errors, loss and timestamps against affected…; 5 document approved test or replacement scope; 6 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Implement approved industrial network redundancy retrofit’ on the industrial ethernet redundant link, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 review approved topology, failure analysis and validation plan…; 4 install specified redundant link and approved configurations in…; 5 conduct authorized failover and recovery tests without unsafe process…; 6 verify normal configuration and close change record; 7 verify normal configuration and safe handover; 8 complete category-specific mainte",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -332,9 +409,9 @@
      "initial": {
       "P": 2,
       "S": 4,
-      "E": 1,
+      "E": 2,
       "A": 1,
-      "score": 8,
+      "score": 16,
       "band": "Low",
       "tolerable": true
      },
@@ -348,7 +425,7 @@
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 8,
        "bandAfterClosure": "Low"
       },
       {
@@ -389,12 +466,86 @@
     },
     {
      "code": "AEL-NET-01-A017-T01-R02",
+     "hazardCode": "SAF_01_02_001",
+     "hazardLabel": "Exposed live conductor",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_002",
+     "energySourceLabel": "DC supply",
+     "exposure": "Exposed live conductor during ‘Implement approved industrial network redundancy retrofit’ on the industrial ethernet redundant link, at step 2 authorize controlled test or specialist intervention; 3 review approved topology, failure analysis and validation plan…; 4 install specified redundant link and approved configurations in…; 6 verify normal configuration and close change record; 7 verify normal configuration and safe handover.",
+     "consequence": "Electrical shock, burns or fatal electrocution",
+     "injuryCodes": [
+      "INJ-ELE-01"
+     ],
+     "injuryLabels": [
+      "Electric shock with tetanic contraction"
+     ],
+     "impactCode": "SAF_02_01_012",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ELE-HC03-04",
+       "controlLabel": "Lockable disconnects for every credible supply and backfeed",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate all credible electrical supplies and backfeeds using approved lockable disconnects.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ELE-HC04-01",
+       "controlLabel": "Qualified electrical persons only",
+       "hierarchyCode": "HC04",
+       "instruction": "Restrict electrical intervention and verification to competent authorized electrical persons.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ELE-HC04-02",
+       "controlLabel": "Identify all sources and verify absence of voltage using approved method",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify absence of voltage by approved method before contact; do not perform unauthorized energized work.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-NET-01-A017-T01-R03",
      "hazardCode": "SAF_01_18_010",
      "hazardLabel": "Process control failure",
      "hazardCategory": "Process safety",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Process control failure during ‘Analyze industrial Ethernet switch port and communication errors’ on the industrial ethernet network, at step 2 verify evidence and access authorization; 3 collect topology, device identity and port statistics read-only; 4 review link flaps, crc errors, loss and timestamps against affected…; 5 document approved test or replacement scope.",
+     "exposure": "Process control failure during ‘Implement approved industrial network redundancy retrofit’ on the industrial ethernet redundant link, at step 2 authorize controlled test or specialist intervention; 3 review approved topology, failure analysis and validation plan…; 4 install specified redundant link and approved configurations in…; 5 conduct authorized failover and recovery tests without unsafe process…; 6 verify normal configuration and close change record; 7 verify normal configuration and safe handover.",
      "consequence": "Uncontrolled process or protective function loss",
      "injuryCodes": [
       "INJ-PROC-01"
@@ -406,10 +557,10 @@
      "initial": {
       "P": 2,
       "S": 4,
-      "E": 1,
+      "E": 2,
       "A": 2,
-      "score": 16,
-      "band": "Low",
+      "score": 32,
+      "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
@@ -418,11 +569,11 @@
        "controlCode": "CTL-PROC-HC03-06",
        "controlLabel": "Utilities redundancy where justified",
        "hierarchyCode": "HC03",
-       "instruction": "Start the standby unit or connect temporary supply before the industrial ethernet network is isolated.",
+       "instruction": "Start the standby unit or connect temporary supply before the industrial ethernet redundant link is isolated.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
+       "scoreAfterClosure": 16,
        "bandAfterClosure": "Low"
       },
       {
@@ -472,17 +623,91 @@
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
+    },
+    {
+     "code": "AEL-NET-01-A017-T01-R04",
+     "hazardCode": "SAF_01_02_007",
+     "hazardLabel": "Arc flash",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_002",
+     "energySourceLabel": "DC supply",
+     "exposure": "Arc flash during ‘Implement approved industrial network redundancy retrofit’ on the industrial ethernet redundant link, at step 2 authorize controlled test or specialist intervention; 3 review approved topology, failure analysis and validation plan…; 4 install specified redundant link and approved configurations in…; 5 conduct authorized failover and recovery tests without unsafe process…; 6 verify normal configuration and close change record.",
+     "consequence": "Severe electrical burns or blast injury during switching or verification",
+     "injuryCodes": [
+      "INJ-ARC-01"
+     ],
+     "injuryLabels": [
+      "Deep partial- or full-thickness burns"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ARC-HC03-03",
+       "controlLabel": "Remote switching and racking provisions",
+       "hierarchyCode": "HC03",
+       "instruction": "Use remote racking or remote switching where provided; stand to the side of the cubicle door during operation.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ARC-HC04-01",
+       "controlLabel": "Competent arc flash and shock assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Qualified electrical personnel assess arc flash and shock exposure for switching and verification; use approved boundaries and PPE where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ARC-HC04-04",
+       "controlLabel": "Establish assessed boundaries and authorized switching procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Follow authorized switching and assessed approach boundaries; no unauthorized energized work.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
     }
    ],
-   "maxInitialScore": 16,
-   "maxResidualScore": 8,
+   "maxInitialScore": 40,
+   "maxResidualScore": 10,
    "activityCode": "AEL-NET-01-A017",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "d74ad459-34e2-552c-8a2a-19cfd0d6b270",
-    "taskId": "e07ac272-4ca3-5f42-bf82-dfdc21a71130",
-    "patternId": "1ee0b9ff-b490-5e3d-859f-37b1a593b3ba"
+    "activityId": "97793df3-3fcd-561b-ac79-0c72d49837cf",
+    "taskId": "cdb03b26-ae0e-597e-8432-a9b655a5833f",
+    "patternId": "1f7f2acb-552e-5971-a235-a295da7108a0"
    }
   }
  ]

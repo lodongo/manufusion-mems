@@ -1,17 +1,17 @@
 {
  "code": "AEL-PIP-01-A013",
  "name": "Valve servicing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.04",
+ "subcategoryName": "Predictive Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through valve servicing.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Forecast or execute approved intervention before predicted failure through valve servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-PIP-01-FM01"
  ],
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "036aaaf2-94a3-53ca-959f-43937f9f76bd"
+  "activityId": "4f4e6213-f330-55a1-aa8c-81bdcd7b7f4e"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Renew process valve seat and seal kit",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Renew process valve seat and seal kit.",
+   "objective": "Forecast or execute approved intervention before predicted failure. Renew process valve seat and seal kit.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -75,7 +75,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of renew process valve seat and seal kit.",
+     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of renew process valve seat and seal kit.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -203,7 +203,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -275,7 +275,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -298,7 +298,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -852,8 +852,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "036aaaf2-94a3-53ca-959f-43937f9f76bd",
-    "taskId": "b66043d5-49fa-5031-bbb1-b8f8f64b2ab3",
+    "activityId": "4f4e6213-f330-55a1-aa8c-81bdcd7b7f4e",
+    "taskId": "0710cddd-e9f8-5ff5-9be5-c5708ca82ad3",
     "patternId": "777631a6-8b56-53ed-85b8-f427e5c397fa"
    }
   }

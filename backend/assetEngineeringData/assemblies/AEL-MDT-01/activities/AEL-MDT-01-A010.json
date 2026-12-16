@@ -1,17 +1,17 @@
 {
  "code": "AEL-MDT-01-A010",
  "name": "Quality equipment verification",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through quality equipment verification.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Identify or act on measured condition deterioration through quality equipment verification.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-MDT-01-FM01",
   "AEL-MDT-01-FM02"
@@ -39,7 +39,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "b83cd501-2d0e-5a38-8274-ba25f599d95d"
+  "activityId": "b62ff403-0aac-51a9-881f-44f0399a7601"
  },
  "tasks": [
   {
@@ -48,7 +48,7 @@
    "name": "Check inspection camera and reject performance using approved challenge set",
    "nature": "CHECK",
    "machineState": "CONTROLLED_TEST",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Check inspection camera and reject performance using approved challenge set.",
+   "objective": "Identify or act on measured condition deterioration. Check inspection camera and reject performance using approved challenge set.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -62,7 +62,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of check inspection camera and reject performance using approved challenge set.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of check inspection camera and reject performance using approved challenge set.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -172,7 +172,7 @@
     {
      "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -243,7 +243,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -773,8 +773,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "b83cd501-2d0e-5a38-8274-ba25f599d95d",
-    "taskId": "777546ca-209c-508a-a518-31a6a66c84a7",
+    "activityId": "b62ff403-0aac-51a9-881f-44f0399a7601",
+    "taskId": "f3dfa442-2b52-5c13-8624-4c10eeec37f3",
     "patternId": "ac5fbb9f-f217-50bc-82f5-2eae6840d33b"
    }
   }

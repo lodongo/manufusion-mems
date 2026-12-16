@@ -1,17 +1,17 @@
 {
  "code": "AEL-RLC-01-A007",
  "name": "Conveyor component replacement — Check & Do",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.03",
- "subcategoryName": "Condition-Based Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.02",
+ "subcategoryName": "Partial Breakdown",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK_AND_DO",
- "objective": "Identify or act on measured condition deterioration through conveyor component replacement.",
- "trigger": "",
- "frequencyCode": "FRQ-012",
- "frequencyLabel": "On condition",
+ "objective": "Restore lost subsystem or degraded required function through conveyor component replacement.",
+ "trigger": "Restore lost subsystem or degraded required function: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-RLC-01-FM03"
  ],
@@ -44,7 +44,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "a15c092b-4f77-51df-9bf7-76fca26c5d8f"
+  "activityId": "be8295fc-7893-5b18-83a7-26d0875f85eb"
  },
  "tasks": [
   {
@@ -53,7 +53,7 @@
    "name": "Replace damaged guide roller and set clearance",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Identify or act on measured condition deterioration. Replace damaged guide roller and set clearance.",
+   "objective": "Restore lost subsystem or degraded required function. Replace damaged guide roller and set clearance.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -73,7 +73,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of replace damaged guide roller and set clearance.",
+     "instruction": "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs. Confirm asset/assembly identity and applicability of replace damaged guide roller and set clearance.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -194,7 +194,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
+     "instruction": "Record subsystem recovery, remaining restrictions and actual functional loss duration.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -249,7 +249,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
+     "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -669,8 +669,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "a15c092b-4f77-51df-9bf7-76fca26c5d8f",
-    "taskId": "de454d08-bb6a-5822-99bf-586c1092911e",
+    "activityId": "be8295fc-7893-5b18-83a7-26d0875f85eb",
+    "taskId": "aa59b276-9d64-5990-a064-335d48120ce7",
     "patternId": "18f112c1-602f-554d-93f3-89c6dcaa18a4"
    }
   }

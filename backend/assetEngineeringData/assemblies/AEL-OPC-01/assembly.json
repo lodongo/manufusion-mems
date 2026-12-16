@@ -100,15 +100,16 @@
    "recommendedActions": [
     "AEL-OPC-01-A001",
     "AEL-OPC-01-A004",
-    "AEL-OPC-01-A005",
-    "AEL-OPC-01-A006",
+    "AEL-OPC-01-A007",
+    "AEL-OPC-01-A008",
     "AEL-OPC-01-A009",
-    "AEL-OPC-01-A010",
-    "AEL-OPC-01-A011",
+    "AEL-OPC-01-A012",
     "AEL-OPC-01-A013",
     "AEL-OPC-01-A014",
-    "AEL-OPC-01-A015",
-    "AEL-OPC-01-A017"
+    "AEL-OPC-01-A016",
+    "AEL-OPC-01-A017",
+    "AEL-OPC-01-A018",
+    "AEL-OPC-01-A020"
    ]
   },
   {
@@ -135,16 +136,17 @@
    "criticality": "Medium",
    "recommendedActions": [
     "AEL-OPC-01-A002",
-    "AEL-OPC-01-A004",
     "AEL-OPC-01-A005",
     "AEL-OPC-01-A007",
-    "AEL-OPC-01-A009",
+    "AEL-OPC-01-A008",
     "AEL-OPC-01-A010",
-    "AEL-OPC-01-A011",
     "AEL-OPC-01-A012",
     "AEL-OPC-01-A013",
     "AEL-OPC-01-A014",
-    "AEL-OPC-01-A017"
+    "AEL-OPC-01-A015",
+    "AEL-OPC-01-A016",
+    "AEL-OPC-01-A017",
+    "AEL-OPC-01-A020"
    ]
   },
   {
@@ -170,8 +172,9 @@
    "rpn": 84,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-OPC-01-A003",
-    "AEL-OPC-01-A008"
+    "AEL-OPC-01-A002",
+    "AEL-OPC-01-A006",
+    "AEL-OPC-01-A011"
    ]
   },
   {
@@ -197,19 +200,79 @@
    "rpn": 50,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-OPC-01-A016"
+    "AEL-OPC-01-A001",
+    "AEL-OPC-01-A003",
+    "AEL-OPC-01-A019"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.01",
+   "subcategoryName": "Total Breakdown",
+   "reason": "The machine exterior has no function that can fail totally; failures of the machine itself are restored under its own assemblies."
+  },
+  {
+   "subcategoryCode": "MT01.02",
+   "subcategoryName": "Partial Breakdown",
+   "reason": "The machine exterior has a single function with no independent subsystems: loss of function is total, so partial breakdown restoration does not apply."
+  },
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The machine exterior does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the machine exterior beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the machine exterior itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "subcategoryName": "Preventive Overhaul",
+   "reason": "The machine exterior is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The machine exterior has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the machine exterior because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.07",
+   "subcategoryName": "Performance Restoration",
+   "reason": "The machine exterior has no capacity or efficiency of its own to restore."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The machine exterior is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 9,
+   "notApplicable": 10,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
   "failureModes": 4,
   "highCriticality": 0,
-  "activities": 17,
-  "tasks": 19,
-  "steps": 131,
-  "risks": 78,
-  "mitigations": 201,
+  "activities": 20,
+  "tasks": 22,
+  "steps": 146,
+  "risks": 80,
+  "mitigations": 207,
   "measurements": 21,
   "criticalSteps": 91,
   "importedTasks": 19,
@@ -227,21 +290,24 @@
    "MT02.08": 1,
    "MT03.01": 2,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 3,
    "MT03.07": 0,
    "MT03.08": 0
   },
   "activitiesByType": {
+   "AT04": 1,
+   "AT05": 1,
+   "AT11": 1,
    "AT07": 7,
    "AT12": 10
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC03": 15,
-   "AC01": 4
+   "AC01": 7,
+   "AC03": 15
   }
  },
  "references": [],

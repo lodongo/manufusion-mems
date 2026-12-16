@@ -96,10 +96,7 @@
    "criticality": "Medium",
    "recommendedActions": [
     "AEL-HEX-01-A002",
-    "AEL-HEX-01-A003",
-    "AEL-HEX-01-A004",
     "AEL-HEX-01-A005",
-    "AEL-HEX-01-A006",
     "AEL-HEX-01-A007",
     "AEL-HEX-01-A008",
     "AEL-HEX-01-A009",
@@ -108,7 +105,12 @@
     "AEL-HEX-01-A012",
     "AEL-HEX-01-A013",
     "AEL-HEX-01-A014",
-    "AEL-HEX-01-A015"
+    "AEL-HEX-01-A015",
+    "AEL-HEX-01-A016",
+    "AEL-HEX-01-A017",
+    "AEL-HEX-01-A018",
+    "AEL-HEX-01-A019",
+    "AEL-HEX-01-A020"
    ]
   },
   {
@@ -134,13 +136,15 @@
    "rpn": 189,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-HEX-01-A005",
-    "AEL-HEX-01-A007",
-    "AEL-HEX-01-A009",
-    "AEL-HEX-01-A011",
+    "AEL-HEX-01-A003",
+    "AEL-HEX-01-A004",
+    "AEL-HEX-01-A010",
     "AEL-HEX-01-A012",
     "AEL-HEX-01-A014",
-    "AEL-HEX-01-A015"
+    "AEL-HEX-01-A016",
+    "AEL-HEX-01-A017",
+    "AEL-HEX-01-A019",
+    "AEL-HEX-01-A020"
    ]
   },
   {
@@ -167,7 +171,10 @@
    "rpn": 90,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-HEX-01-A001"
+    "AEL-HEX-01-A001",
+    "AEL-HEX-01-A002",
+    "AEL-HEX-01-A004",
+    "AEL-HEX-01-A006"
    ]
   },
   {
@@ -193,58 +200,88 @@
    "rpn": 72,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-HEX-01-A005",
-    "AEL-HEX-01-A007",
-    "AEL-HEX-01-A009",
-    "AEL-HEX-01-A011",
+    "AEL-HEX-01-A003",
+    "AEL-HEX-01-A010",
     "AEL-HEX-01-A012",
     "AEL-HEX-01-A014",
-    "AEL-HEX-01-A015"
+    "AEL-HEX-01-A016",
+    "AEL-HEX-01-A017",
+    "AEL-HEX-01-A019",
+    "AEL-HEX-01-A020"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The plate heat exchanger has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The plate heat exchanger is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The plate heat exchanger has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the plate heat exchanger because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
   "failureModes": 4,
   "highCriticality": 1,
-  "activities": 15,
-  "tasks": 15,
-  "steps": 109,
-  "risks": 62,
-  "mitigations": 177,
+  "activities": 20,
+  "tasks": 20,
+  "steps": 138,
+  "risks": 71,
+  "mitigations": 212,
   "measurements": 28,
-  "criticalSteps": 88,
+  "criticalSteps": 98,
   "importedTasks": 14,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
+   "MT01.01": 1,
    "MT01.02": 1,
    "MT01.03": 1,
    "MT02.01": 2,
    "MT02.02": 0,
    "MT02.03": 2,
    "MT02.04": 1,
-   "MT02.05": 0,
+   "MT02.05": 1,
    "MT02.06": 1,
    "MT02.07": 0,
    "MT02.08": 0,
    "MT03.01": 3,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 1,
    "MT03.07": 2,
    "MT03.08": 1
   },
   "activitiesByType": {
-   "AT11": 1,
+   "AT11": 5,
+   "AT04": 1,
    "AT07": 7,
    "AT12": 7
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC03": 8,
-   "AC01": 7
+   "AC03": 11,
+   "AC01": 9
   }
  },
  "references": [],

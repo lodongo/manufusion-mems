@@ -102,8 +102,13 @@
     "AEL-SPS-01-A004",
     "AEL-SPS-01-A005",
     "AEL-SPS-01-A006",
-    "AEL-SPS-01-A007",
-    "AEL-SPS-01-A008"
+    "AEL-SPS-01-A008",
+    "AEL-SPS-01-A009",
+    "AEL-SPS-01-A010",
+    "AEL-SPS-01-A011",
+    "AEL-SPS-01-A012",
+    "AEL-SPS-01-A013",
+    "AEL-SPS-01-A014"
    ]
   },
   {
@@ -129,7 +134,10 @@
    "rpn": 140,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-SPS-01-A001"
+    "AEL-SPS-01-A001",
+    "AEL-SPS-01-A005",
+    "AEL-SPS-01-A006",
+    "AEL-SPS-01-A007"
    ]
   },
   {
@@ -155,8 +163,8 @@
    "rpn": 120,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-SPS-01-A003",
-    "AEL-SPS-01-A007"
+    "AEL-SPS-01-A009",
+    "AEL-SPS-01-A013"
    ]
   },
   {
@@ -182,19 +190,86 @@
    "rpn": 96,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-SPS-01-A004"
+    "AEL-SPS-01-A002",
+    "AEL-SPS-01-A003",
+    "AEL-SPS-01-A004",
+    "AEL-SPS-01-A006",
+    "AEL-SPS-01-A010"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.01",
+   "subcategoryName": "Total Breakdown",
+   "reason": "Stored spares do not operate, so they cannot break down; damage found in storage is handled under preservation and defect elimination."
+  },
+  {
+   "subcategoryCode": "MT01.02",
+   "subcategoryName": "Partial Breakdown",
+   "reason": "The stored spares has a single function with no independent subsystems: loss of function is total, so partial breakdown restoration does not apply."
+  },
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The stored spares does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the stored spares beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the stored spares itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "subcategoryName": "Preventive Overhaul",
+   "reason": "The stored spares is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The stored spares has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the stored spares because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The stored spares has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT03.07",
+   "subcategoryName": "Performance Restoration",
+   "reason": "Stored spares have no capacity or efficiency to restore."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The stored spares is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 8,
+   "notApplicable": 11,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
   "failureModes": 4,
   "highCriticality": 0,
-  "activities": 8,
-  "tasks": 9,
-  "steps": 55,
-  "risks": 19,
-  "mitigations": 50,
+  "activities": 14,
+  "tasks": 15,
+  "steps": 83,
+  "risks": 23,
+  "mitigations": 64,
   "measurements": 16,
   "criticalSteps": 16,
   "importedTasks": 8,
@@ -202,30 +277,33 @@
    "MT01.01": 0,
    "MT01.02": 0,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
    "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
    "MT02.06": 0,
    "MT02.07": 0,
    "MT02.08": 5,
-   "MT03.01": 2,
+   "MT03.01": 3,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
    "MT03.07": 0,
    "MT03.08": 0
   },
   "activitiesByType": {
-   "AT10": 5,
+   "AT10": 9,
+   "AT04": 1,
+   "AT05": 1,
    "AT07": 3
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC01": 9
+   "AC01": 14,
+   "AC20": 1
   }
  },
  "references": [],

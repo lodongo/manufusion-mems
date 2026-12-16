@@ -1,17 +1,17 @@
 {
  "code": "AEL-CRS-01-A014",
- "name": "Bulk handling overhaul",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.08",
- "subcategoryName": "Corrective Overhaul",
- "activityTypeCode": "AT09",
- "activityTypeName": "Overhaul and Refurbishment",
- "nature": "CHECK_AND_DO",
- "objective": "Rehabilitate degraded equipment through approved corrective overhaul through bulk handling overhaul.",
- "trigger": "Rehabilitate degraded equipment through approved corrective overhaul: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "name": "Bulk handling condition inspection",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Identify or act on measured condition deterioration through bulk handling condition inspection.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-CRS-01-FM01"
  ],
@@ -20,80 +20,50 @@
  ],
  "energySourceCodes": [
   "SAF_03_02_001",
-  "SAF_03_02_114",
-  "SAF_03_03_001",
-  "SAF_03_03_113",
-  "SAF_03_03_115",
-  "SAF_03_01_001",
-  "SAF_03_01_106",
-  "SAF_03_04_002",
-  "SAF_03_04_004"
+  "SAF_03_02_114"
  ],
  "energySourceLabels": [
   "Rotating shaft",
-  "Crusher rotor",
-  "Suspended load",
-  "Gravity-fed material column",
-  "Rock or loose overhead material",
-  "AC mains",
-  "Motor control centre",
-  "Hydraulic power pack",
-  "Hydraulic cylinder"
+  "Crusher rotor"
  ],
- "durationMinutes": 164,
- "governingClass": "AC03",
+ "durationMinutes": 36,
+ "governingClass": "AC01",
  "taskClasses": [
-  "AC03"
+  "AC01"
  ],
- "permits": [
-  "SAF_08_01_003"
- ],
- "maxInitialScore": 60,
- "maxResidualScore": 10,
+ "permits": [],
+ "maxInitialScore": 20,
+ "maxResidualScore": 5,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "47b315eb-a3c7-5f63-9e27-51acc7a15f97"
+  "activityId": "c79a4afa-ec81-5fc9-8357-81c620c679e2"
  },
  "tasks": [
   {
    "code": "AEL-CRS-01-A014-T01",
    "sequence": 1,
-   "name": "Coordinate approved crusher liner renewal",
-   "nature": "CHECK_AND_DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Rehabilitate degraded equipment through approved corrective overhaul. Coordinate approved crusher liner renewal.",
+   "name": "Inspect guarded crusher feed and discharge condition",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "Identify or act on measured condition deterioration. Inspect guarded crusher feed and discharge condition.",
    "disciplineCodes": [
     "DIS-002"
    ],
    "energySourceCodes": [
     "SAF_03_02_001",
-    "SAF_03_02_114",
-    "SAF_03_03_001",
-    "SAF_03_03_113",
-    "SAF_03_03_115",
-    "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_04_002",
-    "SAF_03_04_004"
+    "SAF_03_02_114"
    ],
    "energySourceLabels": [
     "Rotating shaft",
-    "Crusher rotor",
-    "Suspended load",
-    "Gravity-fed material column",
-    "Rock or loose overhead material",
-    "AC mains",
-    "Motor control centre",
-    "Hydraulic power pack",
-    "Hydraulic cylinder"
+    "Crusher rotor"
    ],
    "steps": [
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm degradation evidence, overhaul scope, component inspection plan, engineering disposition and approved acceptance tests. Confirm asset/assembly identity and applicability of coordinate approved crusher liner renewal.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of inspect guarded crusher feed and discharge condition.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -107,121 +77,82 @@
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre; Hydraulic power pack; Hydraulic cylinder. Release or restrain stored energy: Rotating shaft; Crusher rotor; Suspended load; Gravity-fed material column; Rock or loose overhead material. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
+     "title": "Confirm safe external observation boundary",
+     "instruction": "Observe Mining or aggregate crusher only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
+     "phase": "PREPARE",
+     "minutes": 4,
      "crew": 1,
-     "holdPoint": true,
+     "holdPoint": false,
      "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_06_003",
       "SAF_01_01_001",
-      "SAF_01_01_010"
+      "SAF_01_01_006",
+      "SAF_01_11_001"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Verify isolation, stored material controls, engineered lifting plan and liner specification",
+     "instruction": "Confirm approved external survey points and crusher operating state",
      "phase": "PREPARE",
-     "minutes": 20,
+     "minutes": 6,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Safe intervention scope authorized",
+     "expectedResult": "Survey boundaries recorded",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
       "SAF_01_01_001",
-      "SAF_01_01_010",
+      "SAF_01_01_006",
+      "SAF_01_08_111",
+      "SAF_01_11_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Remove worn liners using approved lifting and disassembly procedure; inspect support surfaces",
+     "instruction": "Observe feed/discharge pattern, external vibration and dust extraction status from protected position",
      "phase": "EXECUTE",
-     "minutes": 45,
+     "minutes": 8,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Liner and seat condition recorded",
+     "expectedResult": "Condition evidence recorded",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_06_003",
       "SAF_01_01_001",
+      "SAF_01_01_006",
       "SAF_01_08_111",
-      "SAF_01_01_010",
+      "SAF_01_11_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Fit approved liners and fasteners with documented OEM tightening and clearance requirements",
+     "instruction": "Compare to approved duty and refer jam or structural damage for isolated intervention",
      "phase": "EXECUTE",
-     "minutes": 45,
+     "minutes": 8,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Liners installed to specification",
+     "expectedResult": "Defect report generated",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_06_003",
       "SAF_01_01_001",
+      "SAF_01_01_006",
       "SAF_01_08_111",
-      "SAF_01_01_010",
+      "SAF_01_11_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
-     "title": "",
-     "instruction": "Complete required mechanical inspection and controlled commissioning plan Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
-     "phase": "TEST",
-     "minutes": 30,
-     "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Release evidence documented",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_01_001",
-      "SAF_01_08_111",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Mining or aggregate crusher liners. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_06_003",
-      "SAF_01_01_001",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Document renewed components, as-left measurements, functional acceptance and remaining rehabilitation scope.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -235,65 +166,63 @@
     }
    ],
    "acceptanceCriteria": [
-    "Liner clearance documented against approved equipment-specific acceptance criteria",
-    "Fastener torque documented against approved equipment-specific acceptance criteria",
+    "Throughput documented against approved equipment-specific acceptance criteria",
+    "Vibration documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Crusher liners renewed and approved clearances verified"
+    "Crusher condition assessed without access to crushing chamber"
    ],
-   "expectedEndState": "Crusher liners renewed and approved clearances verified",
+   "expectedEndState": "Crusher condition assessed without access to crushing chamber",
    "measurements": [
     {
      "code": "AEL-CRS-01-A014-T01-M01",
-     "name": "Liner clearance",
-     "unit": "mm",
+     "name": "Throughput",
+     "unit": "t/h",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Mining or aggregate crusher liners test/inspection procedure for liner clearance; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Mining or aggregate crusher test/inspection procedure for throughput; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Mining or aggregate crusher liners OEM/design/quality/legal acceptance specification for liner clearance"
+      "source": "Installed Mining or aggregate crusher OEM/design/quality/legal acceptance specification for throughput"
      }
     },
     {
      "code": "AEL-CRS-01-A014-T01-M02",
-     "name": "Fastener torque",
-     "unit": "N·m",
+     "name": "Vibration",
+     "unit": "mm/s",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Mining or aggregate crusher liners test/inspection procedure for fastener torque; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Mining or aggregate crusher test/inspection procedure for vibration; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Mining or aggregate crusher liners OEM/design/quality/legal acceptance specification for fastener torque"
+      "source": "Installed Mining or aggregate crusher OEM/design/quality/legal acceptance specification for vibration"
      }
     }
    ],
    "tools": [
-    "Approved liners",
-    "Rated lifting equipment",
-    "OEM procedure"
+    "Installed instruments",
+    "Approved survey route"
    ],
    "spares": [],
    "competencies": [
-    "Competent mechanical personnel for Mining or aggregate crusher liners",
-    "Approved coordinate approved crusher liner renewal method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
+    "Competent mechanical personnel for Mining or aggregate crusher",
+    "Approved inspect guarded crusher feed and discharge condition method",
+    "Site-specific safe work and stop-work authorization"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Mining or aggregate crusher liners"
+     "Mining or aggregate crusher"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm degradation evidence, overhaul scope, component inspection plan, engineering disposition and approved acceptance tests."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -302,13 +231,13 @@
     ]
    },
    "ppeCodes": [
+    "SAF_09_01_003",
     "SAF_09_04_001",
     "SAF_09_03_001",
-    "SAF_09_01_001",
-    "SAF_09_01_003",
+    "SAF_09_02_002",
     "SAF_09_02_003"
    ],
-   "durationMinutes": 164,
+   "durationMinutes": 36,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -336,14 +265,8 @@
    ],
    "references": [
     {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
      "key": "equipment_specific_required",
-     "title": "Installed Mining or aggregate crusher liners manufacturer/model maintenance or approved engineering procedure: Coordinate approved crusher liner renewal",
+     "title": "Installed Mining or aggregate crusher manufacturer/model maintenance or approved engineering procedure: Inspect guarded crusher feed and discharge condition",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -360,18 +283,17 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "yes",
-     "door": "yes",
-     "moving": "yes",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
      "otherExposure": "no",
      "inching": "no",
-     "loss": "no",
-     "infeasible": "no"
+     "nonEnergy": "no"
     },
     "verdict": {
-     "code": "AC03",
-     "label": "Full LOTO",
-     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
      "exception": false,
      "complete": true
     },
@@ -384,17 +306,17 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "otherExposure",
@@ -407,21 +329,14 @@
       "answer": "no"
      },
      {
-      "key": "loss",
-      "question": "Would full isolation cause substantial production or process-state loss?",
-      "answer": "no"
-     },
-     {
-      "key": "infeasible",
-      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
       "answer": "no"
      }
     ],
     "additionalClasses": [],
     "additionalPermits": [],
-    "permits": [
-     "SAF_08_01_003"
-    ]
+    "permits": []
    },
    "risks": [
     {
@@ -431,7 +346,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Coordinate approved crusher liner renewal’ on the mining or aggregate crusher liners, at step 1 confirm maintenance objective and scope; 3 verify isolation, stored material controls, engineered lifting plan…; 4 remove worn liners using approved lifting and disassembly procedure; 5 fit approved liners and fasteners with documented oem tightening and…; 6 complete required mechanical inspection and controlled commissioning…; 8 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Inspect guarded crusher feed and discharge condition’ on the mining or aggregate crusher, at step 1 confirm maintenance objective and scope; 3 confirm approved external survey points and crusher operating state; 4 observe feed/discharge pattern, external vibration and dust extraction…; 5 compare to approved duty and refer jam or structural damage for…; 6 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -500,12 +415,74 @@
     },
     {
      "code": "AEL-CRS-01-A014-T01-R02",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Exposed rotating shaft during ‘Inspect guarded crusher feed and discharge condition’ on the mining or aggregate crusher, at step 2 confirm safe external observation boundary; 3 confirm approved external survey points and crusher operating state; 4 observe feed/discharge pattern, external vibration and dust extraction…; 5 compare to approved duty and refer jam or structural damage for….",
+     "consequence": "Entanglement if guarding is breached",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 20,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CRS-01-A014-T01-R03",
      "hazardCode": "SAF_01_01_006",
      "hazardLabel": "Crushing between machine parts",
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Crushing between machine parts during ‘Coordinate approved crusher liner renewal’ on the mining or aggregate crusher liners, at step 2 establish verified safe intervention state; 3 verify isolation, stored material controls, engineered lifting plan…; 4 remove worn liners using approved lifting and disassembly procedure; 5 fit approved liners and fasteners with documented oem tightening and…; 6 complete required mechanical inspection and controlled commissioning…; 7 restore protection and document release or safe hold.",
+     "exposure": "Crushing between machine parts during ‘Inspect guarded crusher feed and discharge condition’ on the mining or aggregate crusher, at step 2 confirm safe external observation boundary; 3 confirm approved external survey points and crusher operating state; 4 observe feed/discharge pattern, external vibration and dust extraction…; 5 compare to approved duty and refer jam or structural damage for….",
      "consequence": "Crush injury or amputation",
      "injuryCodes": [
       "INJ-CRU-01"
@@ -515,29 +492,17 @@
      ],
      "impactCode": "SAF_02_01_005",
      "initial": {
-      "P": 3,
+      "P": 2,
       "S": 3,
-      "E": 3,
+      "E": 2,
       "A": 1,
-      "score": 27,
-      "band": "Moderate",
+      "score": 12,
+      "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-CRU-HC03-03",
-       "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
-       "hierarchyCode": "HC03",
-       "instruction": "Where raised or spring-loaded mechanisms exist, fit approved rated blocking/restraints before exposure.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 9,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
        "controlCode": "CTL-CRU-HC03-01",
        "controlLabel": "Fixed or interlocked guards",
        "hierarchyCode": "HC03",
@@ -545,114 +510,28 @@
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 9,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-CRU-HC04-01",
-       "controlLabel": "Isolation and stored energy verification before entry",
-       "hierarchyCode": "HC04",
-       "instruction": "Control all movement and verify isolation/stored energy before entry or physical contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
        "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 4,
+       "sequence": 2,
        "controlCode": "CTL-CRU-HC04-03",
        "controlLabel": "Mark exclusion zones and prohibit bypass",
        "hierarchyCode": "HC04",
-       "instruction": "Maintain safe hand placement and exclusion zone; never bypass protective functions.",
+       "instruction": "Keep personnel outside crush zone and prohibit bypass.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 6,
+       "scoreAfterClosure": 3,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
       "S": 3,
-      "E": 2,
-      "A": 1,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-CRS-01-A014-T01-R03",
-     "hazardCode": "SAF_01_06_003",
-     "hazardLabel": "Swinging suspended load",
-     "hazardCategory": "Lifting",
-     "energySourceCode": "SAF_03_03_001",
-     "energySourceLabel": "Suspended load",
-     "exposure": "Swinging suspended load during ‘Coordinate approved crusher liner renewal’ on the mining or aggregate crusher liners, at step 2 establish verified safe intervention state; 4 remove worn liners using approved lifting and disassembly procedure; 5 fit approved liners and fasteners with documented oem tightening and…; 7 restore protection and document release or safe hold.",
-     "consequence": "Crush injury or fatal impact",
-     "injuryCodes": [
-      "INJ-GRV-01"
-     ],
-     "injuryLabels": [
-      "Crush injury or traumatic amputation"
-     ],
-     "impactCode": "SAF_02_01_005",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 2,
-      "A": 2,
-      "score": 60,
-      "band": "High",
-      "tolerable": false
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-GRV-HC03-03",
-       "controlLabel": "Engineered lifting points and rated attachments",
-       "hierarchyCode": "HC03",
-       "instruction": "Use rated approved lifting points and attachments when handling heavy parts.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 20,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-GRV-HC04-01",
-       "controlLabel": "Competent lifting plan and inspection",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify competent lift plan, load mass, capacity and lifting accessory condition before any lift.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-GRV-HC04-03",
-       "controlLabel": "Prohibit work beneath unsupported loads",
-       "hierarchyCode": "HC04",
-       "instruction": "No work beneath unsupported loads.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
       "E": 1,
-      "A": 2,
-      "score": 10,
+      "A": 1,
+      "score": 3,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -660,85 +539,73 @@
     },
     {
      "code": "AEL-CRS-01-A014-T01-R04",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_001",
-     "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Coordinate approved crusher liner renewal’ on the mining or aggregate crusher liners, at step 2 establish verified safe intervention state; 3 verify isolation, stored material controls, engineered lifting plan…; 4 remove worn liners using approved lifting and disassembly procedure; 5 fit approved liners and fasteners with documented oem tightening and…; 6 complete required mechanical inspection and controlled commissioning…; 7 restore protection and document release or safe hold.",
-     "consequence": "Entanglement, crushing or amputation; Entanglement if guarding is breached",
+     "hazardCode": "SAF_01_11_001",
+     "hazardLabel": "Excessive continuous noise",
+     "hazardCategory": "Physical agents",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Excessive continuous noise during ‘Inspect guarded crusher feed and discharge condition’ on the mining or aggregate crusher, at step 2 confirm safe external observation boundary; 3 confirm approved external survey points and crusher operating state; 4 observe feed/discharge pattern, external vibration and dust extraction…; 5 compare to approved duty and refer jam or structural damage for….",
+     "consequence": "Noise-induced hearing loss",
      "injuryCodes": [
-      "INJ-ROT-01"
+      "INJ-NOISE-01"
      ],
      "injuryLabels": [
-      "Scalp avulsion or degloving"
+      "Noise-induced sensorineural hearing loss"
      ],
-     "impactCode": "SAF_02_01_004",
+     "impactCode": "SAF_02_01_010",
      "initial": {
-      "P": 4,
-      "S": 5,
+      "P": 3,
+      "S": 2,
       "E": 3,
       "A": 1,
-      "score": 60,
-      "band": "High",
-      "tolerable": false
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "controlCode": "CTL-NOISE-HC03-01",
+       "controlLabel": "Acoustic enclosure and isolation",
        "hierarchyCode": "HC03",
-       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Keep acoustic enclosures and silencers of the mining or aggregate crusher fitted and closed.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 30,
-       "bandAfterClosure": "Moderate"
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Restore required fixed guarding before authorized energization.",
+       "controlCode": "CTL-NOISE-HC04-01",
+       "controlLabel": "Noise survey and personal dosimetry",
+       "hierarchyCode": "HC04",
+       "instruction": "Use approved noise survey/exposure information for the designated work location.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
+       "critical": false,
        "status": "PROPOSED",
-       "scoreAfterClosure": 15,
+       "scoreAfterClosure": 4,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-ROT-HC04-01",
-       "controlLabel": "Equipment-specific isolation and verified standstill",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
+       "controlCode": "CTL-NOISE-HC05-01",
+       "controlLabel": "Hearing protectors selected for measured exposure and communication needs",
+       "hierarchyCode": "HC05",
+       "instruction": "Use hearing protection selected for assessed noise exposure where required.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
+       "critical": false,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-ROT-HC04-02",
-       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
-       "hierarchyCode": "HC04",
-       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 2,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 5,
+      "S": 1,
       "E": 2,
       "A": 1,
-      "score": 10,
+      "score": 2,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -746,74 +613,12 @@
     },
     {
      "code": "AEL-CRS-01-A014-T01-R05",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Coordinate approved crusher liner renewal’ on the mining or aggregate crusher liners, at step 2 establish verified safe intervention state; 3 verify isolation, stored material controls, engineered lifting plan…; 4 remove worn liners using approved lifting and disassembly procedure; 5 fit approved liners and fasteners with documented oem tightening and…; 6 complete required mechanical inspection and controlled commissioning…; 7 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 3,
-      "A": 1,
-      "score": 45,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
-       "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 10,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-CRS-01-A014-T01-R06",
      "hazardCode": "SAF_01_08_111",
      "hazardLabel": "Silica dust inhalation",
      "hazardCategory": "Chemicals",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Silica dust inhalation during ‘Coordinate approved crusher liner renewal’ on the mining or aggregate crusher liners, at step 4 remove worn liners using approved lifting and disassembly procedure; 5 fit approved liners and fasteners with documented oem tightening and…; 6 complete required mechanical inspection and controlled commissioning….",
+     "exposure": "Silica dust inhalation during ‘Inspect guarded crusher feed and discharge condition’ on the mining or aggregate crusher, at step 3 confirm approved external survey points and crusher operating state; 4 observe feed/discharge pattern, external vibration and dust extraction…; 5 compare to approved duty and refer jam or structural damage for….",
      "consequence": "Respiratory harm or silicosis when crystalline silica present",
      "injuryCodes": [
       "INJ-DUST-01"
@@ -881,15 +686,15 @@
      }
     }
    ],
-   "maxInitialScore": 60,
-   "maxResidualScore": 10,
+   "maxInitialScore": 20,
+   "maxResidualScore": 5,
    "activityCode": "AEL-CRS-01-A014",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "47b315eb-a3c7-5f63-9e27-51acc7a15f97",
-    "taskId": "037c08db-f8af-5b24-9795-2d8a9d367bee",
-    "patternId": "0a481ef9-50c7-5ba6-91fb-b0ce90dbd4bc"
+    "activityId": "c79a4afa-ec81-5fc9-8357-81c620c679e2",
+    "taskId": "5fb3d6eb-2e28-5156-ac5f-dddd130d1116",
+    "patternId": "c99ddcfd-5541-576d-86c8-92f0d2f7f54c"
    }
   }
  ]

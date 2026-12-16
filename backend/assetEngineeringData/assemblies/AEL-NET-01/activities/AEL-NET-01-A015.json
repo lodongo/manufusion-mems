@@ -3,13 +3,13 @@
  "name": "Network equipment replacement",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.02",
- "subcategoryName": "Permanent Rectification",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
  "activityTypeCode": "AT02",
  "activityTypeName": "Automation and Digital Systems",
  "nature": "DO",
- "objective": "Implement durable permanent repair and remove temporary restriction only after approval through network equipment replacement.",
- "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through network equipment replacement.",
+ "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -43,7 +43,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "0ce87db8-ea9d-568c-8f28-b0e12442f7cf"
+  "activityId": "249263e9-dd42-5dde-9455-a3b83a0ecf14"
  },
  "tasks": [
   {
@@ -52,7 +52,7 @@
    "name": "Replace failed managed industrial Ethernet switch",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Replace failed managed industrial Ethernet switch.",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Replace failed managed industrial Ethernet switch.",
    "disciplineCodes": [
     "DIS-004"
    ],
@@ -68,7 +68,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of replace failed managed industrial ethernet switch.",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of replace failed managed industrial ethernet switch.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -189,7 +189,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -261,7 +261,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -708,8 +708,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "0ce87db8-ea9d-568c-8f28-b0e12442f7cf",
-    "taskId": "bd3196e8-e8e9-5cd0-996a-99cd616f9316",
+    "activityId": "249263e9-dd42-5dde-9455-a3b83a0ecf14",
+    "taskId": "f506226c-098e-569a-b0aa-074f1f06f7fa",
     "patternId": "252a4863-1593-54e6-ad83-42bab9295f30"
    }
   }

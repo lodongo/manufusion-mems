@@ -3,13 +3,13 @@
  "name": "Pneumatic actuator replacement",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.02",
- "subcategoryName": "Permanent Rectification",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK_AND_DO",
- "objective": "Implement durable permanent repair and remove temporary restriction only after approval through pneumatic actuator replacement.",
- "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through pneumatic actuator replacement.",
+ "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -48,7 +48,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "00d43a7b-07b1-56cc-b8c0-26b100205dc6"
+  "activityId": "ed8bdcd1-5b0a-57c8-88b7-aba23626cc6d"
  },
  "tasks": [
   {
@@ -57,7 +57,7 @@
    "name": "Replace pneumatic cylinder and verify stroke",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Replace pneumatic cylinder and verify stroke.",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Replace pneumatic cylinder and verify stroke.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -81,7 +81,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of replace pneumatic cylinder and verify stroke.",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of replace pneumatic cylinder and verify stroke.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -206,7 +206,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -279,7 +279,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -774,8 +774,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "00d43a7b-07b1-56cc-b8c0-26b100205dc6",
-    "taskId": "df0dea47-61f5-580c-8f93-cc124274ae6d",
+    "activityId": "ed8bdcd1-5b0a-57c8-88b7-aba23626cc6d",
+    "taskId": "9f4e713f-ee8c-50d7-acc4-5002de168155",
     "patternId": "91c83d1d-f1bf-5901-b6dd-6cc031b5064a"
    }
   }

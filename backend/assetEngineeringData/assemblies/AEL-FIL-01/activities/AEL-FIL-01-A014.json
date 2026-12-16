@@ -1,17 +1,17 @@
 {
  "code": "AEL-FIL-01-A014",
  "name": "Quality verification",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Restore specified capacity, efficiency or functional performance through quality verification.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Identify or act on measured condition deterioration through quality verification.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-FIL-01-FM02"
  ],
@@ -38,7 +38,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "d4d709c2-3a6c-5f65-a7fd-da3d45370a5f"
+  "activityId": "3eb9191f-6772-5868-a194-0c423441f45f"
  },
  "tasks": [
   {
@@ -47,7 +47,7 @@
    "name": "Verify filler head volume distribution using approved sample plan",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Restore specified capacity, efficiency or functional performance. Verify filler head volume distribution using approved sample plan.",
+   "objective": "Identify or act on measured condition deterioration. Verify filler head volume distribution using approved sample plan.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -63,7 +63,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of verify filler head volume distribution using approved sample plan.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of verify filler head volume distribution using approved sample plan.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -145,7 +145,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -215,7 +215,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -234,7 +234,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -558,8 +558,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "d4d709c2-3a6c-5f65-a7fd-da3d45370a5f",
-    "taskId": "2e365ae2-0f9e-5c9b-a683-7fd856669c5c",
+    "activityId": "3eb9191f-6772-5868-a194-0c423441f45f",
+    "taskId": "1a023639-538c-5672-b321-62a2ba41318a",
     "patternId": "73ffc51b-a250-5a22-b43d-89034fdbe2fa"
    }
   }

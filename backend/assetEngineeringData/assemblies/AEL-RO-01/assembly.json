@@ -103,11 +103,9 @@
    "criticality": "Medium",
    "recommendedActions": [
     "AEL-RO-01-A003",
-    "AEL-RO-01-A004",
     "AEL-RO-01-A005",
     "AEL-RO-01-A006",
     "AEL-RO-01-A007",
-    "AEL-RO-01-A008",
     "AEL-RO-01-A009",
     "AEL-RO-01-A010",
     "AEL-RO-01-A011",
@@ -117,7 +115,13 @@
     "AEL-RO-01-A015",
     "AEL-RO-01-A016",
     "AEL-RO-01-A017",
-    "AEL-RO-01-A018"
+    "AEL-RO-01-A018",
+    "AEL-RO-01-A019",
+    "AEL-RO-01-A020",
+    "AEL-RO-01-A021",
+    "AEL-RO-01-A022",
+    "AEL-RO-01-A023",
+    "AEL-RO-01-A024"
    ]
   },
   {
@@ -144,13 +148,14 @@
    "rpn": 84,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-RO-01-A008",
-    "AEL-RO-01-A010",
-    "AEL-RO-01-A011",
-    "AEL-RO-01-A013",
+    "AEL-RO-01-A005",
     "AEL-RO-01-A014",
     "AEL-RO-01-A016",
-    "AEL-RO-01-A018"
+    "AEL-RO-01-A017",
+    "AEL-RO-01-A019",
+    "AEL-RO-01-A020",
+    "AEL-RO-01-A022",
+    "AEL-RO-01-A024"
    ]
   },
   {
@@ -176,7 +181,9 @@
    "rpn": 72,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-RO-01-A001"
+    "AEL-RO-01-A001",
+    "AEL-RO-01-A004",
+    "AEL-RO-01-A008"
    ]
   },
   {
@@ -202,14 +209,15 @@
    "criticality": "Low",
    "recommendedActions": [
     "AEL-RO-01-A003",
-    "AEL-RO-01-A004",
-    "AEL-RO-01-A005",
-    "AEL-RO-01-A006",
-    "AEL-RO-01-A007",
     "AEL-RO-01-A009",
+    "AEL-RO-01-A010",
+    "AEL-RO-01-A011",
     "AEL-RO-01-A012",
+    "AEL-RO-01-A013",
     "AEL-RO-01-A015",
-    "AEL-RO-01-A017"
+    "AEL-RO-01-A018",
+    "AEL-RO-01-A021",
+    "AEL-RO-01-A023"
    ]
   },
   {
@@ -236,24 +244,39 @@
    "rpn": 112,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-RO-01-A002"
+    "AEL-RO-01-A002",
+    "AEL-RO-01-A003",
+    "AEL-RO-01-A007"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the RO train itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 18,
+   "notApplicable": 1,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 5,
   "highCriticality": 1,
-  "activities": 18,
-  "tasks": 18,
-  "steps": 120,
-  "risks": 73,
-  "mitigations": 254,
+  "activities": 24,
+  "tasks": 24,
+  "steps": 151,
+  "risks": 80,
+  "mitigations": 285,
   "measurements": 41,
-  "criticalSteps": 94,
+  "criticalSteps": 97,
   "importedTasks": 16,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
+   "MT01.01": 1,
    "MT01.02": 1,
    "MT01.03": 1,
    "MT02.01": 2,
@@ -262,26 +285,31 @@
    "MT02.04": 2,
    "MT02.05": 0,
    "MT02.06": 1,
-   "MT02.07": 0,
-   "MT02.08": 0,
+   "MT02.07": 1,
+   "MT02.08": 1,
    "MT03.01": 2,
    "MT03.02": 1,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 2,
    "MT03.07": 1,
    "MT03.08": 1
   },
   "activitiesByType": {
    "AT07": 2,
+   "AT11": 2,
+   "AT06": 1,
+   "AT10": 1,
+   "AT04": 1,
+   "AT05": 1,
    "AT03": 9,
    "AT12": 7
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC03": 9,
-   "AC01": 9
+   "AC03": 14,
+   "AC01": 10
   }
  },
  "references": [],

@@ -1,26 +1,27 @@
 {
  "code": "AEL-FAS-01-A012",
- "name": "Fire protection inspection",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.05",
- "subcategoryName": "Safety Rectification",
- "activityTypeCode": "AT07",
- "activityTypeName": "Inspection and Verification",
- "nature": "CHECK",
- "objective": "Rectify identified occupational or machine safety deficiency through fire protection inspection.",
- "trigger": "Rectify identified occupational or machine safety deficiency: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "name": "Fire protection proof testing",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.07",
+ "subcategoryName": "Failure-Finding Maintenance",
+ "activityTypeCode": "AT06",
+ "activityTypeName": "Functional Safety / Proof Testing",
+ "nature": "CHECK_AND_DO",
+ "objective": "Reveal hidden failure of a protective or standby function through approved proof testing through fire protection proof testing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
  "addressesFailureModes": [
-  "AEL-FAS-01-FM04"
+  "AEL-FAS-01-FM01",
+  "AEL-FAS-01-FM02"
  ],
  "disciplineCodes": [
   "DIS-038"
  ],
  "energySourceCodes": [],
  "energySourceLabels": [],
- "durationMinutes": 32,
+ "durationMinutes": 60,
  "governingClass": "AC01",
  "taskClasses": [
   "AC01"
@@ -32,16 +33,16 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "14572ca4-a717-5d73-bffe-c38deabda0f3"
+  "activityId": "26b70069-b680-5292-a9a1-c2b0f1e36118"
  },
  "tasks": [
   {
    "code": "AEL-FAS-01-A012-T01",
    "sequence": 1,
-   "name": "Check fire alarm panel status and inspection records",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Rectify identified occupational or machine safety deficiency. Check fire alarm panel status and inspection records.",
+   "name": "Conduct authorized fire detection device functional test",
+   "nature": "CHECK_AND_DO",
+   "machineState": "CONTROLLED_TEST",
+   "objective": "Reveal hidden failure of a protective or standby function through approved proof testing. Conduct authorized fire detection device functional test.",
    "disciplineCodes": [
     "DIS-038"
    ],
@@ -51,7 +52,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link safety defect, applicable protection requirement, impairment status and competent safety authorization. Confirm asset/assembly identity and applicability of check fire alarm panel status and inspection records.",
+     "instruction": "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements. Confirm asset/assembly identity and applicability of conduct authorized fire detection device functional test.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -66,29 +67,30 @@
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Fire alarm panel only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
+     "title": "Authorize controlled test or specialist intervention",
+     "instruction": "Confirm approved test/commissioning procedure for Fire detection device, competent persons, test limits, protection and emergency stop criteria, isolation for any physical changes and restoration plan. No unauthorized live intervention or bypass.",
      "phase": "PREPARE",
-     "minutes": 4,
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "expectedResult": "Authorized safe test boundary and approved method confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_18_010"
+      "SAF_01_18_010",
+      "SAF_01_19_101"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Read panel indications and identify faults or disabled zones without changing system state",
-     "phase": "PREPARE",
-     "minutes": 5,
+     "instruction": "Coordinate test with responsible fire safety personnel, monitoring center and impairment plan",
+     "phase": "EXECUTE",
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Status and impairment recorded",
+     "expectedResult": "Test and notification authorized",
      "record": "",
      "hazardCodes": [
       "SAF_01_18_010",
@@ -98,13 +100,13 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Review approved inspection and test records and unresolved actions",
-     "phase": "PREPARE",
-     "minutes": 8,
+     "instruction": "Use approved device-specific test equipment and verify panel response under controlled test protocol",
+     "phase": "TEST",
+     "minutes": 15,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Due and overdue items identified",
+     "expectedResult": "Response evidence captured",
      "record": "",
      "hazardCodes": [
       "SAF_01_18_010",
@@ -114,13 +116,13 @@
     {
      "step": 5,
      "title": "",
-     "instruction": "Notify responsible fire safety authority of impairments",
-     "phase": "EXECUTE",
-     "minutes": 5,
+     "instruction": "Restore normal service, verify all affected zones enabled and close impairment record",
+     "phase": "PREPARE",
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Escalation documented",
+     "expectedResult": "Protection status verified",
      "record": "",
      "hazardCodes": [
       "SAF_01_18_010",
@@ -129,8 +131,24 @@
     },
     {
      "step": 6,
+     "title": "Verify normal configuration and safe handover",
+     "instruction": "Confirm Fire detection device restored to approved normal state; record unresolved impairments, failed results and responsible authority release or safe hold.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Test configuration restored or impairment controlled.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_18_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Verify required safety function or control, retain evidence and prohibit release while required protection is impaired.",
+     "instruction": "Record proof-test readiness or actual result, normal protection restoration and impairment disposition; create corrective request for detected faults.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -145,63 +163,63 @@
     }
    ],
    "acceptanceCriteria": [
-    "Impaired zones documented against approved equipment-specific acceptance criteria",
-    "Inspection due documented against approved equipment-specific acceptance criteria",
+    "Alarm response documented against approved equipment-specific acceptance criteria",
+    "Restoration documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Fire protection status documented and impairments controlled"
+    "Detector response verified and protection fully restored or impairment escalated"
    ],
-   "expectedEndState": "Fire protection status documented and impairments controlled",
+   "expectedEndState": "Detector response verified and protection fully restored or impairment escalated",
    "measurements": [
     {
      "code": "AEL-FAS-01-A012-T01-M01",
-     "name": "Impaired zones",
-     "unit": "count",
-     "dataType": "DECIMAL",
+     "name": "Alarm response",
+     "unit": "",
+     "dataType": "LIST",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Fire alarm panel test/inspection procedure for impaired zones; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Fire detection device test/inspection procedure for alarm response; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Fire alarm panel OEM/design/quality/legal acceptance specification for impaired zones"
+      "source": "Installed Fire detection device OEM/design/quality/legal acceptance specification for alarm response"
      }
     },
     {
      "code": "AEL-FAS-01-A012-T01-M02",
-     "name": "Inspection due",
+     "name": "Restoration",
      "unit": "",
-     "dataType": "DATE",
+     "dataType": "LIST",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Fire alarm panel test/inspection procedure for inspection due; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Fire detection device test/inspection procedure for restoration; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Fire alarm panel OEM/design/quality/legal acceptance specification for inspection due"
+      "source": "Installed Fire detection device OEM/design/quality/legal acceptance specification for restoration"
      }
     }
    ],
    "tools": [
-    "Panel read-only access",
-    "Fire system register"
+    "Approved detector test kit",
+    "Fire system test plan"
    ],
    "spares": [],
    "competencies": [
-    "Competent safety personnel for Fire alarm panel",
-    "Approved check fire alarm panel status and inspection records method",
+    "Competent safety personnel for Fire detection device",
+    "Approved conduct authorized fire detection device functional test method",
     "Site-specific safe work and stop-work authorization"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Fire alarm panel"
+     "Fire detection device"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link safety defect, applicable protection requirement, impairment status and competent safety authorization."
+     "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -210,7 +228,7 @@
     ]
    },
    "ppeCodes": [],
-   "durationMinutes": 32,
+   "durationMinutes": 60,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -239,7 +257,7 @@
    "references": [
     {
      "key": "equipment_specific_required",
-     "title": "Installed Fire alarm panel manufacturer/model maintenance or approved engineering procedure: Check fire alarm panel status and inspection records",
+     "title": "Installed Fire detection device manufacturer/model maintenance or approved engineering procedure: Conduct authorized fire detection device functional test",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -319,7 +337,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Check fire alarm panel status and inspection records’ on the fire alarm panel, at step 1 confirm maintenance objective and scope; 3 read panel indications and identify faults or disabled zones without…; 4 review approved inspection and test records and unresolved actions; 5 notify responsible fire safety authority of impairments; 6 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Conduct authorized fire detection device functional test’ on the fire detection device, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 coordinate test with responsible fire safety personnel, monitoring…; 4 use approved device-specific test equipment and verify panel response…; 5 restore normal service, verify all affected zones enabled and close…; 6 verify normal configuration and safe handover; 7 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -393,7 +411,7 @@
      "hazardCategory": "Process safety",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Process control failure during ‘Check fire alarm panel status and inspection records’ on the fire alarm panel, at step 1 confirm maintenance objective and scope; 2 confirm safe external observation boundary; 3 read panel indications and identify faults or disabled zones without…; 4 review approved inspection and test records and unresolved actions; 5 notify responsible fire safety authority of impairments; 6 complete category-specific maintenance feedback.",
+     "exposure": "Process control failure during ‘Conduct authorized fire detection device functional test’ on the fire detection device, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 coordinate test with responsible fire safety personnel, monitoring…; 4 use approved device-specific test equipment and verify panel response…; 5 restore normal service, verify all affected zones enabled and close…; 6 verify normal configuration and safe handover; 7 complete category-specific maintenance feedback.",
      "consequence": "Uncontrolled process or protective function loss",
      "injuryCodes": [
       "INJ-PROC-01"
@@ -417,7 +435,7 @@
        "controlCode": "CTL-PROC-HC03-06",
        "controlLabel": "Utilities redundancy where justified",
        "hierarchyCode": "HC03",
-       "instruction": "Start the standby unit or connect temporary supply before the fire alarm panel is isolated.",
+       "instruction": "Start the standby unit or connect temporary supply before the fire detection device is isolated.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
@@ -479,9 +497,9 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "14572ca4-a717-5d73-bffe-c38deabda0f3",
-    "taskId": "2e1ad9b5-73a9-5780-babd-31a11e2c021e",
-    "patternId": "f89a58cb-8c1b-5a62-a238-6dbc157fc9a4"
+    "activityId": "26b70069-b680-5292-a9a1-c2b0f1e36118",
+    "taskId": "63c15617-93ba-558f-ae70-de6be65f48f6",
+    "patternId": "2ef4e107-c3a7-53db-b8cd-771868133329"
    }
   }
  ]

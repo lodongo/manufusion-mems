@@ -110,9 +110,6 @@
    "rpn": 180,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-PIP-01-A002",
-    "AEL-PIP-01-A003",
-    "AEL-PIP-01-A004",
     "AEL-PIP-01-A005",
     "AEL-PIP-01-A006",
     "AEL-PIP-01-A007",
@@ -132,7 +129,11 @@
     "AEL-PIP-01-A021",
     "AEL-PIP-01-A022",
     "AEL-PIP-01-A023",
-    "AEL-PIP-01-A024"
+    "AEL-PIP-01-A024",
+    "AEL-PIP-01-A025",
+    "AEL-PIP-01-A026",
+    "AEL-PIP-01-A027",
+    "AEL-PIP-01-A028"
    ]
   },
   {
@@ -158,13 +159,15 @@
    "rpn": 90,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-PIP-01-A005",
-    "AEL-PIP-01-A007",
-    "AEL-PIP-01-A010",
-    "AEL-PIP-01-A012",
+    "AEL-PIP-01-A002",
+    "AEL-PIP-01-A004",
+    "AEL-PIP-01-A009",
+    "AEL-PIP-01-A011",
     "AEL-PIP-01-A014",
-    "AEL-PIP-01-A019",
-    "AEL-PIP-01-A022"
+    "AEL-PIP-01-A016",
+    "AEL-PIP-01-A018",
+    "AEL-PIP-01-A023",
+    "AEL-PIP-01-A026"
    ]
   },
   {
@@ -191,13 +194,15 @@
    "rpn": 160,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-PIP-01-A005",
-    "AEL-PIP-01-A007",
-    "AEL-PIP-01-A010",
-    "AEL-PIP-01-A012",
+    "AEL-PIP-01-A002",
+    "AEL-PIP-01-A004",
+    "AEL-PIP-01-A009",
+    "AEL-PIP-01-A011",
     "AEL-PIP-01-A014",
-    "AEL-PIP-01-A019",
-    "AEL-PIP-01-A022"
+    "AEL-PIP-01-A016",
+    "AEL-PIP-01-A018",
+    "AEL-PIP-01-A023",
+    "AEL-PIP-01-A026"
    ]
   },
   {
@@ -224,7 +229,8 @@
    "rpn": 105,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-PIP-01-A001"
+    "AEL-PIP-01-A001",
+    "AEL-PIP-01-A003"
    ]
   },
   {
@@ -250,57 +256,78 @@
    "rpn": 144,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-PIP-01-A015",
-    "AEL-PIP-01-A017",
-    "AEL-PIP-01-A018",
-    "AEL-PIP-01-A020",
-    "AEL-PIP-01-A023"
+    "AEL-PIP-01-A003",
+    "AEL-PIP-01-A019",
+    "AEL-PIP-01-A021",
+    "AEL-PIP-01-A022",
+    "AEL-PIP-01-A024",
+    "AEL-PIP-01-A027"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The process piping is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The process piping has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 17,
+   "notApplicable": 2,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 5,
   "highCriticality": 1,
-  "activities": 24,
-  "tasks": 24,
-  "steps": 190,
-  "risks": 125,
-  "mitigations": 382,
+  "activities": 28,
+  "tasks": 28,
+  "steps": 210,
+  "risks": 131,
+  "mitigations": 404,
   "measurements": 46,
-  "criticalSteps": 161,
+  "criticalSteps": 164,
   "importedTasks": 23,
   "activitiesBySubcategory": {
    "MT01.01": 1,
    "MT01.02": 1,
    "MT01.03": 1,
    "MT02.01": 3,
-   "MT02.02": 0,
+   "MT02.02": 1,
    "MT02.03": 2,
    "MT02.04": 1,
-   "MT02.05": 0,
+   "MT02.05": 1,
    "MT02.06": 2,
    "MT02.07": 0,
    "MT02.08": 0,
    "MT03.01": 2,
    "MT03.02": 3,
    "MT03.03": 1,
-   "MT03.04": 0,
+   "MT03.04": 1,
    "MT03.05": 1,
    "MT03.06": 3,
-   "MT03.07": 0,
+   "MT03.07": 1,
    "MT03.08": 3
   },
   "activitiesByType": {
-   "AT07": 1,
+   "AT07": 3,
+   "AT05": 1,
+   "AT13": 8,
    "AT12": 11,
-   "AT13": 7,
    "AT11": 5
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC20": 1,
-   "AC03": 23
+   "AC20": 2,
+   "AC01": 2,
+   "AC03": 24
   }
  },
  "references": [],

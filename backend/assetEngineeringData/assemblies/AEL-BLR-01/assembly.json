@@ -369,7 +369,14 @@
    ]
   }
  ],
+ "subcategoryExclusions": [],
  "statistics": {
+  "coverage": {
+   "covered": 19,
+   "notApplicable": 0,
+   "missing": [],
+   "complete": true
+  },
   "components": 10,
   "failureModes": 8,
   "highCriticality": 2,

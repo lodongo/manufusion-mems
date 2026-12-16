@@ -1,19 +1,19 @@
 {
  "code": "AEL-RLC-01-A005",
- "name": "Conveyor component replacement — Check & Do",
- "categoryCode": "MT01",
- "categoryName": "Breakdown Maintenance",
- "subcategoryCode": "MT01.03",
- "subcategoryName": "Intermittent Breakdown",
+ "name": "Guard roller conveyor nips and transfers",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.05",
+ "subcategoryName": "Safety Rectification",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
- "nature": "CHECK_AND_DO",
- "objective": "Identify or eliminate intermittent functional failure through conveyor component replacement.",
- "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "nature": "DO",
+ "objective": "Remove trapping points at drive chains, transfers and roller ends.",
+ "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-RLC-01-FM03"
+  "AEL-RLC-01-FM04"
  ],
  "disciplineCodes": [
   "DIS-002"
@@ -30,7 +30,7 @@
   "Motor control centre",
   "Compressed air header"
  ],
- "durationMinutes": 56,
+ "durationMinutes": 120,
  "governingClass": "AC03",
  "taskClasses": [
   "AC03"
@@ -41,19 +41,14 @@
  "maxInitialScore": 60,
  "maxResidualScore": 10,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "f97f230f-ac31-5271-a0fd-cfacb9ac8732"
- },
  "tasks": [
   {
    "code": "AEL-RLC-01-A005-T01",
    "sequence": 1,
-   "name": "Replace damaged guide roller and set clearance",
-   "nature": "CHECK_AND_DO",
+   "name": "Fit nip guards and transfer guards",
+   "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Identify or eliminate intermittent functional failure. Replace damaged guide roller and set clearance.",
+   "objective": "",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -72,236 +67,145 @@
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of replace damaged guide roller and set clearance.",
+     "title": "",
+     "instruction": "Confirm the roller conveyor identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre; Compressed air header. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Compressed air header. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
      "phase": "ISOLATE",
-     "minutes": 8,
+     "minutes": 15,
      "crew": 1,
      "holdPoint": true,
      "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010"
+      "SAF_01_01_101"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Record guide position and part identification",
-     "phase": "PREPARE",
-     "minutes": 6,
+     "instruction": "Survey drive chains, sprockets and transfer nips within reach.",
+     "phase": "EXECUTE",
+     "minutes": 30,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Baseline captured",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_01_006"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Remove damaged roller and inspect shaft or bracket",
+     "instruction": "Fit guards to ISO 13857 distances.",
      "phase": "EXECUTE",
-     "minutes": 10,
+     "minutes": 30,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Mounting integrity known",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_01_006"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Install approved roller and set guide clearance",
+     "instruction": "Check product still transfers smoothly.",
      "phase": "EXECUTE",
-     "minutes": 10,
+     "minutes": 30,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Roller and clearance verified",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_01_006"
      ]
     },
     {
      "step": 6,
      "title": "",
-     "instruction": "Observe authorized product transfer and record result",
-     "phase": "PREPARE",
-     "minutes": 6,
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Transfer condition verified",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Conveyor guide roller. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 8,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
-     "phase": "CLOSE",
-     "minutes": 5,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Guide clearance documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Guide roller installed and product transfer meets approved criteria"
+    "No reachable nip"
    ],
-   "expectedEndState": "Guide roller installed and product transfer meets approved criteria",
-   "measurements": [
-    {
-     "code": "AEL-RLC-01-A005-T01-M01",
-     "name": "Guide clearance",
-     "unit": "mm",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Conveyor guide roller test/inspection procedure for guide clearance; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Conveyor guide roller OEM/design/quality/legal acceptance specification for guide clearance"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Replacement roller",
-    "Caliper",
-    "Fastener tools"
+    "Guard reach gauge"
    ],
-   "spares": [],
-   "competencies": [
-    "Competent mechanical personnel for Conveyor guide roller",
-    "Approved replace damaged guide roller and set clearance method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
+   "spares": [
+    "Guards"
    ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Conveyor guide roller"
+     "Powered roller conveyor and guide rails"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
     "SAF_09_01_003",
     "SAF_09_04_001",
     "SAF_09_03_001"
    ],
-   "durationMinutes": 56,
+   "durationMinutes": 120,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "targetSubcategory": "MT03.05",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Conveyor guide roller manufacturer/model maintenance or approved engineering procedure: Replace damaged guide roller and set clearance",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -380,92 +284,22 @@
    "risks": [
     {
      "code": "AEL-RLC-01-A005-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Replace damaged guide roller and set clearance’ on the conveyor guide roller, at step 1 confirm maintenance objective and scope; 3 record guide position and part identification; 4 remove damaged roller and inspect shaft or bracket; 5 install approved roller and set guide clearance; 6 observe authorized product transfer and record result; 8 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
-     "injuryCodes": [
-      "INJ-HUM-01"
-     ],
-     "injuryLabels": [
-      "Task-specific crush or impact injury"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RLC-01-A005-T01-R02",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
+     "hazardCode": "SAF_01_01_101",
+     "hazardLabel": "Unexpected restart after power restoration",
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Replace damaged guide roller and set clearance’ on the conveyor guide roller, at step 2 establish verified safe intervention state; 3 record guide position and part identification; 4 remove damaged roller and inspect shaft or bracket; 5 install approved roller and set guide clearance; 6 observe authorized product transfer and record result; 7 restore protection and document release or safe hold.",
-     "consequence": "Entanglement, crushing or amputation",
+     "exposure": "Hands and arms inside the roller conveyor drive envelope during ‘Fit nip guards and transfer guards’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+     "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
      "injuryCodes": [
-      "INJ-ROT-01"
+      "INJ-ROT-02",
+      "INJ-ROT-03",
+      "INJ-ROT-05"
      ],
      "injuryLabels": [
-      "Scalp avulsion or degloving"
+      "Finger, hand or limb amputation",
+      "Crush fracture of hand or forearm",
+      "Fatal entanglement or thoracic compression"
      ],
      "impactCode": "SAF_02_01_004",
      "initial": {
@@ -483,8 +317,8 @@
        "controlCode": "CTL-ROT-HC03-06",
        "controlLabel": "Lockable energy isolation and restraint of residual motion",
        "hierarchyCode": "HC03",
-       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Lock the roller conveyor isolator off with a personal lock and restrain residual motion of shaft, coupling and driven load before any body part enters the drive envelope.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 30,
@@ -492,23 +326,35 @@
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Restore required fixed guarding before authorized energization.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "hierarchyCode": "HC04",
+       "instruction": "Prove standstill: attempt a start from every local, remote and automatic start source, then confirm zero speed at the shaft before exposure.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 15,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-ROT-HC04-01",
-       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
        "hierarchyCode": "HC04",
-       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Check for second drive sources: reverse flow through the machine, gravity on the driven load, coupled or standby machines and automatic restart after power return.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ROT-HC05-04",
+       "controlLabel": "Do not wear gloves where they create an entanglement risk",
+       "hierarchyCode": "HC05",
+       "instruction": "Do not wear gloves that can be caught during hand turning or functional checks; wear close-fitting workwear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 10,
@@ -527,19 +373,21 @@
      }
     },
     {
-     "code": "AEL-RLC-01-A005-T01-R03",
+     "code": "AEL-RLC-01-A005-T01-R02",
      "hazardCode": "SAF_01_01_006",
      "hazardLabel": "Crushing between machine parts",
      "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_001",
-     "energySourceLabel": "Rotating shaft",
-     "exposure": "Crushing between machine parts during ‘Replace damaged guide roller and set clearance’ on the conveyor guide roller, at step 2 establish verified safe intervention state; 3 record guide position and part identification; 4 remove damaged roller and inspect shaft or bracket; 5 install approved roller and set guide clearance; 6 observe authorized product transfer and record result; 7 restore protection and document release or safe hold.",
-     "consequence": "Crush injury or amputation",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Fingers and hands between heavy parts of the roller conveyor during ‘Fit nip guards and transfer guards’; parts can slip, roll or close when fasteners are released.",
+     "consequence": "Crushed fingers or hands between components",
      "injuryCodes": [
-      "INJ-CRU-01"
+      "INJ-CRU-01",
+      "INJ-CRU-02"
      ],
      "injuryLabels": [
-      "Finger crush fracture"
+      "Finger crush fracture",
+      "Hand or limb amputation"
      ],
      "impactCode": "SAF_02_01_005",
      "initial": {
@@ -557,8 +405,8 @@
        "controlCode": "CTL-CRU-HC03-03",
        "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
        "hierarchyCode": "HC03",
-       "instruction": "Where raised or spring-loaded mechanisms exist, fit approved rated blocking/restraints before exposure.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Support and block heavy parts of the roller conveyor with stands, wedges or jacking screws before fasteners are released.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 9,
@@ -566,23 +414,35 @@
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-CRU-HC04-01",
-       "controlLabel": "Isolation and stored energy verification before entry",
+       "controlCode": "CTL-CRU-HC03-06",
+       "controlLabel": "Physical stops and guarded access to pinch points",
+       "hierarchyCode": "HC03",
+       "instruction": "Use guide studs, dowels and lifting eyes so parts are positioned without hands between mating faces.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-CRU-HC04-04",
+       "controlLabel": "Inspect fixtures and restraint condition",
        "hierarchyCode": "HC04",
-       "instruction": "Control all movement and verify isolation/stored energy before entry or physical contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Inspect stands, blocks and lifting points before use; keep hands on the outside of the part when it moves.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 3,
-       "controlCode": "CTL-CRU-HC04-03",
-       "controlLabel": "Mark exclusion zones and prohibit bypass",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain safe hand placement and exclusion zone; never bypass protective functions.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "sequence": 4,
+       "controlCode": "CTL-CRU-HC05-01",
+       "controlLabel": "Safety footwear for dropped parts",
+       "hierarchyCode": "HC05",
+       "instruction": "Safety footwear for dropped parts.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 6,
@@ -599,80 +459,11 @@
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
-    },
-    {
-     "code": "AEL-RLC-01-A005-T01-R04",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Replace damaged guide roller and set clearance’ on the conveyor guide roller, at step 2 establish verified safe intervention state; 3 record guide position and part identification; 4 remove damaged roller and inspect shaft or bracket; 5 install approved roller and set guide clearance; 6 observe authorized product transfer and record result; 7 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 3,
-      "A": 1,
-      "score": 45,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
-       "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 10,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
     }
    ],
    "maxInitialScore": 60,
    "maxResidualScore": 10,
-   "activityCode": "AEL-RLC-01-A005",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "f97f230f-ac31-5271-a0fd-cfacb9ac8732",
-    "taskId": "5303d6b0-a8ec-554e-90bd-75eb931dacfc",
-    "patternId": "18f112c1-602f-554d-93f3-89c6dcaa18a4"
-   }
+   "activityCode": "AEL-RLC-01-A005"
   }
  ]
 }

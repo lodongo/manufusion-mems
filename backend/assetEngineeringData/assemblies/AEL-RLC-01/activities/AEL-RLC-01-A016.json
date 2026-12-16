@@ -1,15 +1,15 @@
 {
  "code": "AEL-RLC-01-A016",
- "name": "Conveyor component replacement",
+ "name": "Conveyor component replacement — Check & Do",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "subcategoryCode": "MT03.02",
+ "subcategoryName": "Permanent Rectification",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK_AND_DO",
- "objective": "Restore specified capacity, efficiency or functional performance through conveyor component replacement.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Implement durable permanent repair and remove temporary restriction only after approval through conveyor component replacement.",
+ "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -44,7 +44,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "6d96fd5f-7dfc-576c-87b0-3048bd973069"
+  "activityId": "81d3a2f0-5761-56cb-84a9-d811db154717"
  },
  "tasks": [
   {
@@ -53,7 +53,7 @@
    "name": "Replace damaged guide roller and set clearance",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore specified capacity, efficiency or functional performance. Replace damaged guide roller and set clearance.",
+   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Replace damaged guide roller and set clearance.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -73,7 +73,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of replace damaged guide roller and set clearance.",
+     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of replace damaged guide roller and set clearance.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -194,7 +194,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -249,7 +249,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -269,7 +269,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -669,8 +669,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "6d96fd5f-7dfc-576c-87b0-3048bd973069",
-    "taskId": "ed2ef3bb-b66e-5fc4-90a1-cdd000ebd817",
+    "activityId": "81d3a2f0-5761-56cb-84a9-d811db154717",
+    "taskId": "ec34de2b-e05e-5eec-bbaf-173d61b02b00",
     "patternId": "18f112c1-602f-554d-93f3-89c6dcaa18a4"
    }
   }

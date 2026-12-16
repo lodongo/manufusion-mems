@@ -3,13 +3,13 @@
  "name": "Steam trap replacement",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.08",
- "subcategoryName": "Corrective Overhaul",
+ "subcategoryCode": "MT03.03",
+ "subcategoryName": "Root Cause Elimination",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Rehabilitate degraded equipment through approved corrective overhaul through steam trap replacement.",
- "trigger": "Rehabilitate degraded equipment through approved corrective overhaul: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure through steam trap replacement.",
+ "trigger": "Eliminate or investigate validated underlying cause of recurring defect or failure: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "11fe95a4-c20b-5def-9d36-c3dd8393b2c3"
+  "activityId": "497c9db7-e7d2-5e12-81d1-1fefb73a0b42"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Replace failed steam trap with approved type",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Rehabilitate degraded equipment through approved corrective overhaul. Replace failed steam trap with approved type.",
+   "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure. Replace failed steam trap with approved type.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -75,7 +75,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm degradation evidence, overhaul scope, component inspection plan, engineering disposition and approved acceptance tests. Confirm asset/assembly identity and applicability of replace failed steam trap with approved type.",
+     "instruction": "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope. Confirm asset/assembly identity and applicability of replace failed steam trap with approved type.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -192,7 +192,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Document renewed components, as-left measurements, functional acceptance and remaining rehabilitation scope.",
+     "instruction": "Record cause verification or action effectiveness evidence, remaining uncertainty and recurrence review date.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -265,7 +265,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm degradation evidence, overhaul scope, component inspection plan, engineering disposition and approved acceptance tests."
+     "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -288,7 +288,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
+     "targetSubcategory": "MT03.03",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -679,8 +679,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "11fe95a4-c20b-5def-9d36-c3dd8393b2c3",
-    "taskId": "09f06125-83df-5882-b8b4-d375097d79ad",
+    "activityId": "497c9db7-e7d2-5e12-81d1-1fefb73a0b42",
+    "taskId": "3a58412e-e3bb-51a7-8797-eb45b7916716",
     "patternId": "9ac271f0-d68d-5031-a3ca-2cd71e776a6f"
    }
   }

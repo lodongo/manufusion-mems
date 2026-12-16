@@ -1,65 +1,83 @@
 {
  "code": "AEL-RMT-01-A010",
- "name": "Permanent rectification verification",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
- "activityTypeCode": "AT11",
- "activityTypeName": "Repair and Replacement",
- "nature": "CHECK",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through permanent rectification verification.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "name": "Shaft alignment",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
+ "activityTypeCode": "AT01",
+ "activityTypeName": "Adjustment, Alignment and Balancing",
+ "nature": "CHECK_AND_DO",
+ "objective": "Complete planned overhaul before expected failure through shaft alignment.",
+ "trigger": "",
+ "frequencyCode": "FRQ-009",
+ "frequencyLabel": "Every 2 years",
  "addressesFailureModes": [
-  "AEL-RMT-01-FM05"
+  "AEL-RMT-01-FM01"
  ],
  "disciplineCodes": [
   "DIS-002"
  ],
  "energySourceCodes": [
-  "SAF_03_02_001"
+  "SAF_03_02_001",
+  "SAF_03_03_001",
+  "SAF_03_03_003",
+  "SAF_03_01_001",
+  "SAF_03_01_106"
  ],
  "energySourceLabels": [
-  "Rotating shaft"
+  "Rotating shaft",
+  "Suspended load",
+  "Elevated machine component",
+  "AC mains",
+  "Motor control centre"
  ],
- "durationMinutes": 38,
- "governingClass": "AC01",
+ "durationMinutes": 59,
+ "governingClass": "AC03",
  "taskClasses": [
-  "AC01"
+  "AC03"
  ],
- "permits": [],
- "maxInitialScore": 20,
- "maxResidualScore": 5,
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "fc848cff-587b-5922-9652-add47c85531d"
+  "activityId": "ce806522-fa5c-59a9-88c2-3e4f381d6902"
  },
  "tasks": [
   {
    "code": "AEL-RMT-01-A010-T01",
    "sequence": 1,
-   "name": "Review temporary repair condition and approved permanent replacement scope",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Review temporary repair condition and approved permanent replacement scope.",
+   "name": "Align motor and driven equipment coupling",
+   "nature": "CHECK_AND_DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "Complete planned overhaul before expected failure. Align motor and driven equipment coupling.",
    "disciplineCodes": [
     "DIS-002"
    ],
    "energySourceCodes": [
-    "SAF_03_02_001"
+    "SAF_03_02_001",
+    "SAF_03_03_001",
+    "SAF_03_03_003",
+    "SAF_03_01_001",
+    "SAF_03_01_106"
    ],
    "energySourceLabels": [
-    "Rotating shaft"
+    "Rotating shaft",
+    "Suspended load",
+    "Elevated machine component",
+    "AC mains",
+    "Motor control centre"
    ],
    "steps": [
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of review temporary repair condition and approved permanent replacement scope.",
+     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of align motor and driven equipment coupling.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -73,71 +91,98 @@
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Temporarily repaired mechanical assembly only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "title": "Establish verified safe intervention state",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre. Release or restrain stored energy: Rotating shaft; Suspended load; Elevated machine component. Then attempt a start from every start point, prove absence of voltage at the point of work. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "phase": "ISOLATE",
+     "minutes": 8,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001"
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_06_003",
+      "SAF_01_01_010"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Review temporary repair authorization, expiry, operating restrictions and original defect evidence",
-     "phase": "PREPARE",
-     "minutes": 8,
+     "instruction": "Inspect base, soft foot, coupling spacing and current offset",
+     "phase": "EXECUTE",
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Temporary repair obligations identified",
+     "critical": true,
+     "expectedResult": "Initial readings recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Observe accessible assembly condition from approved safe position and review defect history",
-     "phase": "PREPARE",
-     "minutes": 8,
+     "instruction": "Correct soft foot and adjust machine position using approved shims and movement tools",
+     "phase": "EXECUTE",
+     "minutes": 15,
      "crew": 1,
      "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Current condition documented",
+     "critical": true,
+     "expectedResult": "Soft foot and alignment corrected",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Compare permanent repair design and parts scope to approved specification and raise discrepancies",
+     "instruction": "Recheck after specified fastener tightening and thermal compensation settings",
      "phase": "EXECUTE",
-     "minutes": 8,
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Permanent work scope verified or referred",
+     "critical": true,
+     "expectedResult": "Final alignment documented",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
+     "title": "Restore protection and document release or safe hold",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Coupled rotating machine. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "phase": "CLOSE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_001",
+      "SAF_01_01_006",
+      "SAF_01_06_003",
+      "SAF_01_01_010"
+     ]
+    },
+    {
+     "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -151,63 +196,83 @@
     }
    ],
    "acceptanceCriteria": [
-    "Temporary repair expiry documented against approved equipment-specific acceptance criteria",
-    "Outstanding defects documented against approved equipment-specific acceptance criteria",
+    "Horizontal offset documented against approved equipment-specific acceptance criteria",
+    "Vertical offset documented against approved equipment-specific acceptance criteria",
+    "Angular offset documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Permanent rectification scope verified; temporary repair not granted automatic extension"
+    "Shaft alignment meets approved coupling and machine tolerance"
    ],
-   "expectedEndState": "Permanent rectification scope verified; temporary repair not granted automatic extension",
+   "expectedEndState": "Shaft alignment meets approved coupling and machine tolerance",
    "measurements": [
     {
      "code": "AEL-RMT-01-A010-T01-M01",
-     "name": "Temporary repair expiry",
-     "unit": "",
-     "dataType": "DATE",
+     "name": "Horizontal offset",
+     "unit": "mm",
+     "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Temporarily repaired mechanical assembly test/inspection procedure for temporary repair expiry; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Coupled rotating machine test/inspection procedure for horizontal offset; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Temporarily repaired mechanical assembly OEM/design/quality/legal acceptance specification for temporary repair expiry"
+      "source": "Installed Coupled rotating machine OEM/design/quality/legal acceptance specification for horizontal offset"
      }
     },
     {
      "code": "AEL-RMT-01-A010-T01-M02",
-     "name": "Outstanding defects",
-     "unit": "count",
+     "name": "Vertical offset",
+     "unit": "mm",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Temporarily repaired mechanical assembly test/inspection procedure for outstanding defects; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Coupled rotating machine test/inspection procedure for vertical offset; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Temporarily repaired mechanical assembly OEM/design/quality/legal acceptance specification for outstanding defects"
+      "source": "Installed Coupled rotating machine OEM/design/quality/legal acceptance specification for vertical offset"
+     }
+    },
+    {
+     "code": "AEL-RMT-01-A010-T01-M03",
+     "name": "Angular offset",
+     "unit": "mm per 100 mm",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Coupled rotating machine test/inspection procedure for angular offset; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Coupled rotating machine OEM/design/quality/legal acceptance specification for angular offset"
      }
     }
    ],
    "tools": [
-    "Temporary repair register",
-    "Approved engineering drawing"
+    "Laser alignment kit",
+    "Shims",
+    "Torque wrench",
+    "Rated moving tool"
    ],
    "spares": [],
    "competencies": [
-    "Competent mechanical personnel for Temporarily repaired mechanical assembly",
-    "Approved review temporary repair condition and approved permanent replacement scope method",
-    "Site-specific safe work and stop-work authorization"
+    "Competent mechanical personnel for Coupled rotating machine",
+    "Approved align motor and driven equipment coupling method",
+    "Site-specific safe work and stop-work authorization",
+    "Equipment-specific hazardous energy isolation"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Temporarily repaired mechanical assembly"
+     "Coupled rotating machine"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -217,9 +282,11 @@
    },
    "ppeCodes": [
     "SAF_09_01_003",
-    "SAF_09_04_001"
+    "SAF_09_04_001",
+    "SAF_09_03_001",
+    "SAF_09_01_001"
    ],
-   "durationMinutes": 38,
+   "durationMinutes": 59,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -247,8 +314,20 @@
    ],
    "references": [
     {
+     "key": "pump",
+     "title": "KSB Centrifugal Pump Lexicon — Maintenance",
+     "url": "https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/maintenance-1116120",
+     "application": "Pump bearing, shaft seal, coupling alignment and maintenance scope; installed operating manual controls details."
+    },
+    {
+     "key": "loto",
+     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
+     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
+    },
+    {
      "key": "equipment_specific_required",
-     "title": "Installed Temporarily repaired mechanical assembly manufacturer/model maintenance or approved engineering procedure: Review temporary repair condition and approved permanent replacement scope",
+     "title": "Installed Coupled rotating machine manufacturer/model maintenance or approved engineering procedure: Align motor and driven equipment coupling",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -265,17 +344,18 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "no",
-     "door": "no",
-     "moving": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
      "otherExposure": "no",
      "inching": "no",
-     "nonEnergy": "no"
+     "loss": "no",
+     "infeasible": "no"
     },
     "verdict": {
-     "code": "AC01",
-     "label": "No Risk",
-     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
      "exception": false,
      "complete": true
     },
@@ -288,17 +368,17 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "otherExposure",
@@ -311,14 +391,21 @@
       "answer": "no"
      },
      {
-      "key": "nonEnergy",
-      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
       "answer": "no"
      }
     ],
     "additionalClasses": [],
     "additionalPermits": [],
-    "permits": []
+    "permits": [
+     "SAF_08_01_003"
+    ]
    },
    "risks": [
     {
@@ -328,7 +415,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Review temporary repair condition and approved permanent replacement scope’ on the temporarily repaired mechanical assembly, at step 1 confirm maintenance objective and scope; 3 review temporary repair authorization, expiry, operating restrictions…; 4 observe accessible assembly condition from approved safe position and…; 5 compare permanent repair design and parts scope to approved…; 6 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Align motor and driven equipment coupling’ on the coupled rotating machine, at step 1 confirm maintenance objective and scope; 3 inspect base, soft foot, coupling spacing and current offset; 4 correct soft foot and adjust machine position using approved shims and…; 5 recheck after specified fastener tightening and thermal compensation…; 7 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -402,8 +489,8 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Review temporary repair condition and approved permanent replacement scope’ on the temporarily repaired mechanical assembly, at step 2 confirm safe external observation boundary; 3 review temporary repair authorization, expiry, operating restrictions…; 4 observe accessible assembly condition from approved safe position and…; 5 compare permanent repair design and parts scope to approved….",
-     "consequence": "Entanglement if guarding is breached",
+     "exposure": "Exposed rotating shaft during ‘Align motor and driven equipment coupling’ on the coupled rotating machine, at step 2 establish verified safe intervention state; 3 inspect base, soft foot, coupling spacing and current offset; 4 correct soft foot and adjust machine position using approved shims and…; 5 recheck after specified fastener tightening and thermal compensation…; 6 restore protection and document release or safe hold.",
+     "consequence": "Entanglement, crushing or amputation",
      "injuryCodes": [
       "INJ-ROT-01"
      ],
@@ -412,21 +499,181 @@
      ],
      "impactCode": "SAF_02_01_004",
      "initial": {
-      "P": 2,
+      "P": 4,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Restore required fixed guarding before authorized energization.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 15,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
       "S": 5,
       "E": 2,
       "A": 1,
-      "score": 20,
+      "score": 10,
       "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RMT-01-A010-T01-R03",
+     "hazardCode": "SAF_01_01_006",
+     "hazardLabel": "Crushing between machine parts",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Crushing between machine parts during ‘Align motor and driven equipment coupling’ on the coupled rotating machine, at step 2 establish verified safe intervention state; 3 inspect base, soft foot, coupling spacing and current offset; 4 correct soft foot and adjust machine position using approved shims and…; 5 recheck after specified fastener tightening and thermal compensation…; 6 restore protection and document release or safe hold.",
+     "consequence": "Crush injury or amputation",
+     "injuryCodes": [
+      "INJ-CRU-01"
+     ],
+     "injuryLabels": [
+      "Finger crush fracture"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "controlCode": "CTL-CRU-HC03-03",
+       "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
        "hierarchyCode": "HC03",
-       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "instruction": "Where raised or spring-loaded mechanisms exist, fit approved rated blocking/restraints before exposure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-CRU-HC04-01",
+       "controlLabel": "Isolation and stored energy verification before entry",
+       "hierarchyCode": "HC04",
+       "instruction": "Control all movement and verify isolation/stored energy before entry or physical contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-CRU-HC04-03",
+       "controlLabel": "Mark exclusion zones and prohibit bypass",
+       "hierarchyCode": "HC04",
+       "instruction": "Maintain safe hand placement and exclusion zone; never bypass protective functions.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RMT-01-A010-T01-R04",
+     "hazardCode": "SAF_01_06_003",
+     "hazardLabel": "Swinging suspended load",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_03_001",
+     "energySourceLabel": "Suspended load",
+     "exposure": "Swinging suspended load during ‘Align motor and driven equipment coupling’ on the coupled rotating machine, at step 2 establish verified safe intervention state; 6 restore protection and document release or safe hold.",
+     "consequence": "Crush injury or fatal impact",
+     "injuryCodes": [
+      "INJ-GRV-01"
+     ],
+     "injuryLabels": [
+      "Crush injury or traumatic amputation"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-GRV-HC03-03",
+       "controlLabel": "Engineered lifting points and rated attachments",
+       "hierarchyCode": "HC03",
+       "instruction": "Use rated approved lifting points and attachments when handling heavy parts.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-GRV-HC04-01",
+       "controlLabel": "Competent lifting plan and inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify competent lift plan, load mass, capacity and lifting accessory condition before any lift.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -434,15 +681,15 @@
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-02",
-       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "sequence": 3,
+       "controlCode": "CTL-GRV-HC04-03",
+       "controlLabel": "Prohibit work beneath unsupported loads",
        "hierarchyCode": "HC04",
-       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "instruction": "No work beneath unsupported loads.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 5,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       }
      ],
@@ -450,23 +697,85 @@
       "P": 1,
       "S": 5,
       "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-RMT-01-A010-T01-R05",
+     "hazardCode": "SAF_01_01_010",
+     "hazardLabel": "Unexpected machine startup",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_01_001",
+     "energySourceLabel": "AC mains",
+     "exposure": "Unexpected machine startup during ‘Align motor and driven equipment coupling’ on the coupled rotating machine, at step 2 establish verified safe intervention state; 3 inspect base, soft foot, coupling spacing and current offset; 4 correct soft foot and adjust machine position using approved shims and…; 5 recheck after specified fastener tightening and thermal compensation…; 6 restore protection and document release or safe hold.",
+     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 3,
       "A": 1,
-      "score": 5,
+      "score": 45,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 15,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
+       "hierarchyCode": "HC04",
+       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 20,
-   "maxResidualScore": 5,
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
    "activityCode": "AEL-RMT-01-A010",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "fc848cff-587b-5922-9652-add47c85531d",
-    "taskId": "0d86cb8b-7855-5efd-964b-4233db97283f",
-    "patternId": "9dab5b8f-837b-5e72-a55a-69bb32156dc9"
+    "activityId": "ce806522-fa5c-59a9-88c2-3e4f381d6902",
+    "taskId": "1637b534-652e-5ef6-8664-18afc3ccc834",
+    "patternId": "77e50b3c-12b7-53e2-b4ca-6d4ee5fe5d32"
    }
   }
  ]

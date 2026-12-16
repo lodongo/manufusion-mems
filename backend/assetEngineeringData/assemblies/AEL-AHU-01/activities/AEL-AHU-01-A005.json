@@ -1,283 +1,207 @@
 {
  "code": "AEL-AHU-01-A005",
- "name": "Autonomous cleaning and inspection",
+ "name": "Proof-test fire damper and smoke shutdown of the air handling unit",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.01",
- "subcategoryName": "Routine Preventive Maintenance",
- "activityTypeCode": "AT12",
- "activityTypeName": "Servicing and Cleaning",
- "nature": "CHECK_AND_DO",
- "objective": "Prevent deterioration at approved planned interval through autonomous cleaning and inspection.",
+ "subcategoryCode": "MT02.07",
+ "subcategoryName": "Failure-Finding Maintenance",
+ "activityTypeCode": "AT06",
+ "activityTypeName": "Functional Safety / Proof Testing",
+ "nature": "CHECK",
+ "objective": "Reveal hidden failure of the fire-alarm shutdown and fire dampers that must close the unit down in a fire.",
  "trigger": "",
- "frequencyCode": "FRQ-006",
- "frequencyLabel": "Quarterly",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
  "addressesFailureModes": [
-  "AEL-AHU-01-FM02"
+  "AEL-AHU-01-FM04"
  ],
  "disciplineCodes": [
-  "DIS-001"
+  "DIS-022",
+  "DIS-039"
  ],
  "energySourceCodes": [
-  "SAF_03_02_001",
-  "SAF_03_01_001",
-  "SAF_03_01_106",
-  "SAF_03_08_102"
+  "SAF_03_02_001"
  ],
  "energySourceLabels": [
-  "Rotating shaft",
-  "AC mains",
-  "Motor control centre",
-  "Hot water circuit"
+  "Rotating shaft"
  ],
- "durationMinutes": 38,
- "governingClass": "AC03",
+ "durationMinutes": 90,
+ "governingClass": "AC20",
  "taskClasses": [
-  "AC03"
+  "AC20"
  ],
  "permits": [
-  "SAF_08_01_003"
+  "SAF_08_03_002"
  ],
- "maxInitialScore": 60,
- "maxResidualScore": 10,
+ "maxInitialScore": 30,
+ "maxResidualScore": 5,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "3aa397d7-6e9a-52ab-be27-96ff9819a047"
- },
  "tasks": [
   {
    "code": "AEL-AHU-01-A005-T01",
    "sequence": 1,
-   "name": "Clean removable external ventilation grille under approved isolation",
-   "nature": "CHECK_AND_DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Prevent deterioration at approved planned interval. Clean removable external ventilation grille under approved isolation.",
+   "name": "Test fan shutdown on fire signal and fire damper closure",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-001"
+    "DIS-022",
+    "DIS-039"
    ],
    "energySourceCodes": [
-    "SAF_03_02_001",
-    "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_08_102"
+    "SAF_03_02_001"
    ],
    "energySourceLabels": [
-    "Rotating shaft",
-    "AC mains",
-    "Motor control centre",
-    "Hot water circuit"
+    "Rotating shaft"
    ],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of clean removable external ventilation grille under approved isolation.",
+     "title": "",
+     "instruction": "Confirm the air handling unit identity and that every guard and cover is fitted before approaching the running equipment.",
      "phase": "PREPARE",
      "minutes": 5,
-     "crew": 1,
+     "crew": 2,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre; Hot water circuit. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
-     "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "title": "",
+     "instruction": "Agree the test with the fire alarm contractor and building users.",
+     "phase": "EXECUTE",
+     "minutes": 20,
+     "crew": 2,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
-      "SAF_01_01_010"
+      "SAF_01_03_006"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm external grille is operator-serviceable and not a protective machine guard",
-     "phase": "PREPARE",
-     "minutes": 4,
-     "crew": 1,
+     "instruction": "Initiate the fire alarm interface for the zone and confirm the supply and extract fans stop within the specified time.",
+     "phase": "EXECUTE",
+     "minutes": 20,
+     "crew": 2,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Approved scope verified",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_03_006"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Remove loose dust by compatible method without opening electrical enclosure",
+     "instruction": "Confirm each motorized fire damper closes fully and the end switch reports closed; drop-test fusible-link dampers through the access door.",
      "phase": "EXECUTE",
-     "minutes": 6,
-     "crew": 1,
+     "minutes": 20,
+     "crew": 2,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Grille clean",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_03_006"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Inspect grille damage and verify unobstructed external airflow path",
-     "phase": "PREPARE",
-     "minutes": 4,
-     "crew": 1,
+     "instruction": "Reset dampers and the interface and confirm normal running.",
+     "phase": "EXECUTE",
+     "minutes": 20,
+     "crew": 2,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Findings recorded",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_03_006"
      ]
     },
     {
      "step": 6,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Non-electrical external ventilation grille. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
+     "title": "",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
      "phase": "CLOSE",
      "minutes": 5,
-     "crew": 1,
+     "crew": 2,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Grille condition documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Grille clean and secure; faults reported"
+    "Fans stop on the fire signal",
+    "Every damper closes fully and reports closed"
    ],
-   "expectedEndState": "Grille clean and secure; faults reported",
-   "measurements": [
-    {
-     "code": "AEL-AHU-01-A005-T01-M01",
-     "name": "Grille condition",
-     "unit": "",
-     "dataType": "LIST",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Non-electrical external ventilation grille test/inspection procedure for grille condition; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Non-electrical external ventilation grille OEM/design/quality/legal acceptance specification for grille condition"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Soft brush",
-    "Approved vacuum",
-    "Wipes"
+    "Stopwatch",
+    "Torch",
+    "Damper access keys"
    ],
-   "spares": [],
-   "competencies": [
-    "Competent operations personnel for Non-electrical external ventilation grille",
-    "Approved clean removable external ventilation grille under approved isolation method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
+   "spares": [
+    "Fusible links"
    ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Non-electrical external ventilation grille"
+     "Air handling unit and filter banks"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
     "SAF_09_01_003",
-    "SAF_09_04_001"
+    "SAF_09_04_001",
+    "SAF_09_01_001",
+    "SAF_09_04_004",
+    "SAF_09_04_005"
    ],
-   "durationMinutes": 38,
+   "durationMinutes": 90,
    "durationBasis": "SUM_OF_STEP_MINUTES",
-   "crew": 1,
+   "crew": 2,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "targetSubcategory": "MT03.05",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Non-electrical external ventilation grille manufacturer/model maintenance or approved engineering procedure: Clean removable external ventilation grille under approved isolation",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -290,18 +214,17 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "yes",
-     "door": "yes",
-     "moving": "yes",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
      "otherExposure": "no",
      "inching": "no",
-     "loss": "no",
-     "infeasible": "no"
+     "nonEnergy": "yes"
     },
     "verdict": {
-     "code": "AC03",
-     "label": "Full LOTO",
-     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "code": "AC20",
+     "label": "Other Hazardous / Nonroutine Work",
+     "reason": "Other hazards or permit-triggering conditions are present. Assess all applicable additional classes.",
      "exception": false,
      "complete": true
     },
@@ -314,17 +237,17 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "otherExposure",
@@ -337,92 +260,103 @@
       "answer": "no"
      },
      {
-      "key": "loss",
-      "question": "Would full isolation cause substantial production or process-state loss?",
-      "answer": "no"
-     },
-     {
-      "key": "infeasible",
-      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
-      "answer": "no"
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "yes"
      }
     ],
-    "additionalClasses": [],
+    "additionalClasses": [
+     "AC11"
+    ],
     "additionalPermits": [],
     "permits": [
-     "SAF_08_01_003"
+     "SAF_08_03_002"
     ]
    },
    "risks": [
     {
      "code": "AEL-AHU-01-A005-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Clean removable external ventilation grille under approved isolation’ on the non-electrical external ventilation grille, at step 1 confirm maintenance objective and scope; 3 confirm external grille is operator-serviceable and not a protective…; 4 remove loose dust by compatible method without opening electrical…; 5 inspect grille damage and verify unobstructed external airflow path; 7 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Person standing at the running air handling unit during ‘Test fan shutdown on fire signal and fire damper closure’; guards are closed but a missing or loose guard, or reaching past it, would bring hands or clothing to the rotating shaft or coupling.",
+     "consequence": "Entanglement of clothing, hair or fingers on rotating parts",
      "injuryCodes": [
-      "INJ-HUM-01"
+      "INJ-ROT-01",
+      "INJ-ROT-02"
      ],
      "injuryLabels": [
-      "Task-specific crush or impact injury"
+      "Scalp avulsion or degloving",
+      "Finger, hand or limb amputation"
      ],
-     "impactCode": "SAF_02_04_001",
+     "impactCode": "SAF_02_01_004",
      "initial": {
       "P": 2,
-      "S": 4,
+      "S": 5,
       "E": 2,
       "A": 1,
-      "score": 16,
+      "score": 20,
       "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
        "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Keep fixed guards over shaft, coupling and fan cowl fitted; take readings only at points reachable without passing a hand inside a guard.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
+       "controlCode": "CTL-ROT-HC04-03",
+       "controlLabel": "Inspect guards and interlocks with recorded functional checks",
        "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Before approaching, check that every guard is present, undamaged and secured with its fasteners.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 5,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
        "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "No loose clothing, lanyards, jewellery or long loose hair near the running air handling unit; secure probe cables away from rotating parts.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ROT-HC05-01",
+       "controlLabel": "Close-fitting workwear where appropriate",
+       "hierarchyCode": "HC05",
+       "instruction": "Close-fitting workwear with fastened cuffs.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 4,
+      "S": 5,
       "E": 1,
       "A": 1,
-      "score": 4,
+      "score": 5,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -430,151 +364,108 @@
     },
     {
      "code": "AEL-AHU-01-A005-T01-R02",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_001",
-     "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Clean removable external ventilation grille under approved isolation’ on the non-electrical external ventilation grille, at step 2 establish verified safe intervention state; 3 confirm external grille is operator-serviceable and not a protective…; 4 remove loose dust by compatible method without opening electrical…; 5 inspect grille damage and verify unobstructed external airflow path; 6 restore protection and document release or safe hold.",
-     "consequence": "Entanglement, crushing or amputation",
+     "hazardCode": "SAF_01_03_006",
+     "hazardLabel": "Unsecured elevated platform",
+     "hazardCategory": "Work at height",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Working at height on the air handling unit during ‘Test fan shutdown on fire signal and fire damper closure’ from a ladder, platform or structure.",
+     "consequence": "Fall from height",
      "injuryCodes": [
-      "INJ-ROT-01"
+      "INJ-FALL-01",
+      "INJ-FALL-02"
      ],
      "injuryLabels": [
-      "Scalp avulsion or degloving"
+      "Traumatic brain injury",
+      "Spinal fracture or spinal cord injury"
      ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 4,
-      "S": 5,
-      "E": 3,
-      "A": 1,
-      "score": 60,
-      "band": "High",
-      "tolerable": false
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 30,
-       "bandAfterClosure": "Moderate"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Restore required fixed guarding before authorized energization.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-ROT-HC04-01",
-       "controlLabel": "Equipment-specific isolation and verified standstill",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 10,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-AHU-01-A005-T01-R03",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Clean removable external ventilation grille under approved isolation’ on the non-electrical external ventilation grille, at step 2 establish verified safe intervention state; 3 confirm external grille is operator-serviceable and not a protective…; 4 remove loose dust by compatible method without opening electrical…; 5 inspect grille damage and verify unobstructed external airflow path; 6 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
+     "impactCode": "SAF_02_01_006",
      "initial": {
       "P": 3,
       "S": 5,
-      "E": 3,
+      "E": 2,
       "A": 1,
-      "score": 45,
+      "score": 30,
       "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FALL-HC02-01",
+       "controlLabel": "Replace ladder with suitable fixed access or work platform",
+       "hierarchyCode": "HC02",
+       "instruction": "Use the fixed platform or a mobile elevating work platform instead of a ladder for work on the air handling unit.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 15,
+       "scoreAfterClosure": 16,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
-       "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FALL-HC03-01",
+       "controlLabel": "Rated guardrails and covers",
+       "hierarchyCode": "HC03",
+       "instruction": "Guardrails and toe boards on all open sides of the work platform.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-FALL-HC04-01",
+       "controlLabel": "Competent work-at-height plan and inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Work-at-height permit and pre-use inspection of the access equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FALL-HC04-03",
+       "controlLabel": "Control exclusion area below",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the area below for dropped tools and parts.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-FALL-HC05-01",
+       "controlLabel": "Certified fall restraint or arrest system selected for geometry and clearance",
+       "hierarchyCode": "HC05",
+       "instruction": "Harness with restraint lanyard where edge protection is incomplete.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 5,
-      "E": 2,
+      "S": 3,
+      "E": 1,
       "A": 1,
-      "score": 10,
+      "score": 3,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 60,
-   "maxResidualScore": 10,
-   "activityCode": "AEL-AHU-01-A005",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "3aa397d7-6e9a-52ab-be27-96ff9819a047",
-    "taskId": "ff3092fc-5105-5756-a83d-e902e2bdbc71",
-    "patternId": "66c95750-33a3-5ff8-81ff-c5e16508badc"
-   }
+   "maxInitialScore": 30,
+   "maxResidualScore": 5,
+   "activityCode": "AEL-AHU-01-A005"
   }
  ]
 }

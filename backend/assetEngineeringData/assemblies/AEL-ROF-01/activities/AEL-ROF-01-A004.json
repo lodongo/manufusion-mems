@@ -1,34 +1,26 @@
 {
  "code": "AEL-ROF-01-A004",
- "name": "Civil inspection",
+ "name": "Planned roof coating or over-sheeting",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.03",
- "subcategoryName": "Condition-Based Maintenance",
- "activityTypeCode": "AT07",
- "activityTypeName": "Inspection and Verification",
- "nature": "CHECK",
- "objective": "Identify or act on measured condition deterioration through civil inspection.",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
+ "activityTypeCode": "AT09",
+ "activityTypeName": "Overhaul and Refurbishment",
+ "nature": "DO",
+ "objective": "Renew the roof surface before widespread leaks.",
  "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "frequencyCode": "FRQ-011",
+ "frequencyLabel": "Every 5 years",
  "addressesFailureModes": [
-  "AEL-ROF-01-FM01",
-  "AEL-ROF-01-FM02",
-  "AEL-ROF-01-FM03"
+  "AEL-ROF-01-FM02"
  ],
  "disciplineCodes": [
-  "DIS-008"
+  "DIS-002"
  ],
- "energySourceCodes": [
-  "SAF_03_03_002",
-  "SAF_03_03_004"
- ],
- "energySourceLabels": [
-  "Raised platform",
-  "Unsecured stacked material"
- ],
- "durationMinutes": 44,
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 2880,
  "governingClass": "AC20",
  "taskClasses": [
   "AC20"
@@ -36,219 +28,151 @@
  "permits": [
   "SAF_08_03_002"
  ],
- "maxInitialScore": 40,
- "maxResidualScore": 10,
+ "maxInitialScore": 30,
+ "maxResidualScore": 3,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "d31855ad-a019-5147-9f16-89d7aa99937d"
- },
  "tasks": [
   {
    "code": "AEL-ROF-01-A004-T01",
    "sequence": 1,
-   "name": "Survey roof drainage and external roof condition from approved safe access",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Identify or act on measured condition deterioration. Survey roof drainage and external roof condition from approved safe access.",
+   "name": "Coat or over-sheet the roof",
+   "nature": "DO",
+   "machineState": "STOPPED_NOT_ISOLATED",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-008"
+    "DIS-002"
    ],
-   "energySourceCodes": [
-    "SAF_03_03_002",
-    "SAF_03_03_004"
-   ],
-   "energySourceLabels": [
-    "Raised platform",
-    "Unsecured stacked material"
-   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of survey roof drainage and external roof condition from approved safe access.",
+     "title": "",
+     "instruction": "Confirm the work area on the roof, set up the access equipment, edge protection and the exclusion zone below, and protect product and equipment underneath before starting.",
      "phase": "PREPARE",
      "minutes": 5,
-     "crew": 1,
+     "crew": 4,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Industrial building roof and gutters only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
-     "crew": 1,
+     "title": "",
+     "instruction": "Survey and agree the scope.",
+     "phase": "EXECUTE",
+     "minutes": 957,
+     "crew": 4,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_03_001"
+      "SAF_01_03_006",
+      "SAF_01_08_003"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm approved access route, weather and roof fragility assessment; do not enter unprotected roof",
-     "phase": "PREPARE",
-     "minutes": 10,
-     "crew": 1,
+     "instruction": "Install edge protection and fragile roof light covers.",
+     "phase": "EXECUTE",
+     "minutes": 957,
+     "crew": 4,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Survey boundary established",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_03_001",
-      "SAF_01_15_004",
-      "SAF_01_19_101"
+      "SAF_01_03_006",
+      "SAF_01_08_003"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Use approved remote or protected observation to identify drainage blockage and visible damage",
+     "instruction": "Apply the coating or over-sheeting to the specification.",
      "phase": "EXECUTE",
-     "minutes": 12,
-     "crew": 1,
+     "minutes": 956,
+     "crew": 4,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Defects and locations recorded",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_03_001",
-      "SAF_01_15_004",
-      "SAF_01_19_101"
+      "SAF_01_03_006",
+      "SAF_01_08_003"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Refer unsafe access, suspected fragile roof or structural concerns to competent team",
-     "phase": "EXECUTE",
-     "minutes": 8,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Actions and restrictions documented",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_03_001",
-      "SAF_01_15_004",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
      "phase": "CLOSE",
      "minutes": 5,
-     "crew": 1,
+     "crew": 4,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Blocked drains documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Roof drainage condition recorded without unauthorized access"
+    "Surface renewed"
    ],
-   "expectedEndState": "Roof drainage condition recorded without unauthorized access",
-   "measurements": [
-    {
-     "code": "AEL-ROF-01-A004-T01-M01",
-     "name": "Blocked drains",
-     "unit": "count",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Industrial building roof and gutters test/inspection procedure for blocked drains; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Industrial building roof and gutters OEM/design/quality/legal acceptance specification for blocked drains"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Approved remote survey equipment",
-    "Roof access plan"
+    "Edge protection"
    ],
-   "spares": [],
-   "competencies": [
-    "Competent civil personnel for Industrial building roof and gutters",
-    "Approved survey roof drainage and external roof condition from approved safe access method",
-    "Site-specific safe work and stop-work authorization"
+   "spares": [
+    "Coating"
    ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Industrial building roof and gutters"
+     "Roof, gutters and building envelope"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
     "SAF_09_01_001",
     "SAF_09_04_004",
     "SAF_09_04_005",
-    "SAF_09_04_001"
+    "SAF_09_03_002",
+    "SAF_09_01_003"
    ],
-   "durationMinutes": 44,
+   "durationMinutes": 2880,
    "durationBasis": "SUM_OF_STEP_MINUTES",
-   "crew": 1,
+   "crew": 4,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Industrial building roof and gutters manufacturer/model maintenance or approved engineering procedure: Survey roof drainage and external roof condition from approved safe access",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -323,92 +247,20 @@
    "risks": [
     {
      "code": "AEL-ROF-01-A004-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Survey roof drainage and external roof condition from approved safe access’ on the industrial building roof and gutters, at step 1 confirm maintenance objective and scope; 3 confirm approved access route, weather and roof fragility assessment; 4 use approved remote or protected observation to identify drainage…; 5 refer unsafe access, suspected fragile roof or structural concerns to…; 6 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
-     "injuryCodes": [
-      "INJ-HUM-01"
-     ],
-     "injuryLabels": [
-      "Task-specific crush or impact injury"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-ROF-01-A004-T01-R02",
-     "hazardCode": "SAF_01_03_001",
-     "hazardLabel": "Unprotected roof edge",
+     "hazardCode": "SAF_01_03_006",
+     "hazardLabel": "Unsecured elevated platform",
      "hazardCategory": "Work at height",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Unprotected roof edge during ‘Survey roof drainage and external roof condition from approved safe access’ on the industrial building roof and gutters, at step 2 confirm safe external observation boundary; 3 confirm approved access route, weather and roof fragility assessment; 4 use approved remote or protected observation to identify drainage…; 5 refer unsafe access, suspected fragile roof or structural concerns to….",
-     "consequence": "Serious injury or fatal fall",
+     "exposure": "Working at height on the roof during ‘Coat or over-sheet the roof’ from a ladder, platform or structure.",
+     "consequence": "Fall from height",
      "injuryCodes": [
-      "INJ-FALL-01"
+      "INJ-FALL-01",
+      "INJ-FALL-02"
      ],
      "injuryLabels": [
-      "Traumatic brain injury"
+      "Traumatic brain injury",
+      "Spinal fracture or spinal cord injury"
      ],
      "impactCode": "SAF_02_01_006",
      "initial": {
@@ -423,125 +275,156 @@
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-FALL-HC03-01",
-       "controlLabel": "Rated guardrails and covers",
-       "hierarchyCode": "HC03",
-       "instruction": "Use approved protected work area with rated edge protection; avoid unprotected roof access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FALL-HC02-01",
+       "controlLabel": "Replace ladder with suitable fixed access or work platform",
+       "hierarchyCode": "HC02",
+       "instruction": "Use the fixed platform or a mobile elevating work platform instead of a ladder for work on the roof.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 16,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-FALL-HC04-01",
-       "controlLabel": "Competent work-at-height plan and inspection",
-       "hierarchyCode": "HC04",
-       "instruction": "Confirm competent work-at-height plan and inspected access equipment.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FALL-HC03-01",
+       "controlLabel": "Rated guardrails and covers",
+       "hierarchyCode": "HC03",
+       "instruction": "Guardrails and toe boards on all open sides of the work platform.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 5,
+       "scoreAfterClosure": 8,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-FALL-HC04-04",
-       "controlLabel": "Rescue plan and equipment-specific competence",
+       "controlCode": "CTL-FALL-HC04-01",
+       "controlLabel": "Competent work-at-height plan and inspection",
        "hierarchyCode": "HC04",
-       "instruction": "Confirm rescue arrangements where fall protection requires rescue provision.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Work-at-height permit and pre-use inspection of the access equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 5,
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FALL-HC04-03",
+       "controlLabel": "Control exclusion area below",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the area below for dropped tools and parts.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-FALL-HC05-01",
+       "controlLabel": "Certified fall restraint or arrest system selected for geometry and clearance",
+       "hierarchyCode": "HC05",
+       "instruction": "Harness with restraint lanyard where edge protection is incomplete.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 5,
+      "S": 3,
       "E": 1,
       "A": 1,
-      "score": 5,
+      "score": 3,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     },
     {
-     "code": "AEL-ROF-01-A004-T01-R03",
-     "hazardCode": "SAF_01_15_004",
-     "hazardLabel": "Structural collapse",
-     "hazardCategory": "Construction",
-     "energySourceCode": "SAF_03_03_002",
-     "energySourceLabel": "Raised platform",
-     "exposure": "Structural collapse during ‘Survey roof drainage and external roof condition from approved safe access’ on the industrial building roof and gutters, at step 3 confirm approved access route, weather and roof fragility assessment; 4 use approved remote or protected observation to identify drainage…; 5 refer unsafe access, suspected fragile roof or structural concerns to….",
-     "consequence": "Crushing, structural collapse or fatal injury",
+     "code": "AEL-ROF-01-A004-T01-R02",
+     "hazardCode": "SAF_01_08_003",
+     "hazardLabel": "Solvent skin exposure",
+     "hazardCategory": "Chemicals",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Degreasing solvent or cleaner used on roof parts during ‘Coat or over-sheet the roof’.",
+     "consequence": "Skin irritation and vapour inhalation from solvent",
      "injuryCodes": [
-      "INJ-STRUCT-01"
+      "INJ-TOX-01",
+      "INJ-TOX-02"
      ],
      "injuryLabels": [
-      "Crush asphyxia"
+      "Acute poisoning",
+      "Chemical pneumonitis or pulmonary oedema"
      ],
-     "impactCode": "SAF_02_01_005",
+     "impactCode": "SAF_02_01_014",
      "initial": {
       "P": 2,
-      "S": 5,
-      "E": 2,
-      "A": 2,
-      "score": 40,
-      "band": "Moderate",
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-STRUCT-HC03-02",
-       "controlLabel": "Structural bracing and temporary works protection",
-       "hierarchyCode": "HC03",
-       "instruction": "Use engineered temporary support only where required by competent structural assessment.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-TOX-HC02-01",
+       "controlLabel": "Substitute lower toxicity material after exposure review",
+       "hierarchyCode": "HC02",
+       "instruction": "Use a water-based or low-volatility cleaner approved for the roof materials.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 20,
+       "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-STRUCT-HC04-01",
-       "controlLabel": "Competent geotechnical or structural assessment",
-       "hierarchyCode": "HC04",
-       "instruction": "Obtain competent structural review for suspected instability, before altering load-bearing parts.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-TOX-HC03-02",
+       "controlLabel": "Source capture ventilation and safe discharge",
+       "hierarchyCode": "HC03",
+       "instruction": "Clean parts in a ventilated parts washer or in open air, never in an enclosed pit.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-TOX-HC05-03",
+       "controlLabel": "Chemical eye and skin protection as assessed",
+       "hierarchyCode": "HC05",
+       "instruction": "Nitrile gloves and safety glasses.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 2,
-      "score": 10,
+      "S": 1,
+      "E": 3,
+      "A": 1,
+      "score": 3,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 40,
-   "maxResidualScore": 10,
-   "activityCode": "AEL-ROF-01-A004",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "d31855ad-a019-5147-9f16-89d7aa99937d",
-    "taskId": "eaa36653-fa1a-5fc2-838e-fa21b93e122e",
-    "patternId": "dba31b8f-90ea-52d4-b650-350ca8775643"
-   }
+   "maxInitialScore": 30,
+   "maxResidualScore": 3,
+   "activityCode": "AEL-ROF-01-A004"
   }
  ]
 }

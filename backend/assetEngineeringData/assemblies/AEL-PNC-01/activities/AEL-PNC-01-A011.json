@@ -3,15 +3,15 @@
  "name": "Autonomous servicing",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.02",
- "subcategoryName": "Autonomous Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "CHECK_AND_DO",
- "objective": "Enable authorized operator care without intrusive maintenance through autonomous servicing.",
+ "objective": "Prevent deterioration at approved planned interval through autonomous servicing.",
  "trigger": "",
- "frequencyCode": "FRQ-002",
- "frequencyLabel": "Daily",
+ "frequencyCode": "FRQ-006",
+ "frequencyLabel": "Quarterly",
  "addressesFailureModes": [
   "AEL-PNC-01-FM02"
  ],
@@ -48,7 +48,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "babe8fa8-2561-5a22-99e8-350b2e0709d3"
+  "activityId": "8cc5c441-6cd5-5d73-aee0-a0b94e08649f"
  },
  "tasks": [
   {
@@ -57,7 +57,7 @@
    "name": "Inspect and clean external compressed-air FRL viewing surface",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Enable authorized operator care without intrusive maintenance. Inspect and clean external compressed-air FRL viewing surface.",
+   "objective": "Prevent deterioration at approved planned interval. Inspect and clean external compressed-air FRL viewing surface.",
    "disciplineCodes": [
     "DIS-001"
    ],
@@ -81,7 +81,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope. Confirm asset/assembly identity and applicability of inspect and clean external compressed-air frl viewing surface.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of inspect and clean external compressed-air frl viewing surface.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -184,7 +184,7 @@
     {
      "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Confirm operator care complete, guards remain intact, abnormalities tagged and specialist defects referred.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -238,7 +238,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -302,8 +302,7 @@
    "decision": {
     "revision": 1,
     "answers": {
-     "routine": "yes",
-     "stop": "yes",
+     "routine": "no",
      "body": "yes",
      "door": "yes",
      "moving": "yes",
@@ -323,12 +322,7 @@
      {
       "key": "routine",
       "question": "Is this a normal, routine, repetitive task integral to production?",
-      "answer": "yes"
-     },
-     {
-      "key": "stop",
-      "question": "Does the equipment need to stop to perform the task?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "body",
@@ -652,8 +646,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "babe8fa8-2561-5a22-99e8-350b2e0709d3",
-    "taskId": "ece2e99e-49f3-50ed-8243-72b7c3bc3928",
+    "activityId": "8cc5c441-6cd5-5d73-aee0-a0b94e08649f",
+    "taskId": "7642ffd6-b428-5fb4-950f-934327a5ff47",
     "patternId": "f0700747-c965-54bf-8505-390bdb211b6b"
    }
   }

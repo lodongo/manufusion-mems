@@ -1,17 +1,17 @@
 {
  "code": "AEL-HEX-01-A013",
  "name": "Heat exchanger inspection",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.04",
+ "subcategoryName": "Predictive Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Restore specified capacity, efficiency or functional performance through heat exchanger inspection.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Forecast or execute approved intervention before predicted failure through heat exchanger inspection.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-HEX-01-FM01"
  ],
@@ -40,7 +40,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "e93a5f63-410a-5a9d-b476-d4101096cf38"
+  "activityId": "8025a409-ce6f-5a2f-be0a-4dba18f2ac84"
  },
  "tasks": [
   {
@@ -49,7 +49,7 @@
    "name": "Trend exchanger approach temperature and pressure drop",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Restore specified capacity, efficiency or functional performance. Trend exchanger approach temperature and pressure drop.",
+   "objective": "Forecast or execute approved intervention before predicted failure. Trend exchanger approach temperature and pressure drop.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -67,7 +67,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of trend exchanger approach temperature and pressure drop.",
+     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of trend exchanger approach temperature and pressure drop.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -149,7 +149,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -219,7 +219,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -238,8 +238,8 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -545,8 +545,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "e93a5f63-410a-5a9d-b476-d4101096cf38",
-    "taskId": "bf6019d8-537b-5ce1-903b-2b21b1214a70",
+    "activityId": "8025a409-ce6f-5a2f-be0a-4dba18f2ac84",
+    "taskId": "0b50f9ac-9811-522d-a914-4f3c934f5684",
     "patternId": "38d1f1eb-69c2-5561-9ed1-6065ea1ec1e1"
    }
   }

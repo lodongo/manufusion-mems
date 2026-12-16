@@ -3,12 +3,12 @@
  "name": "Steam trap condition check",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.04",
- "subcategoryName": "Predictive Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Forecast or execute approved intervention before predicted failure through steam trap condition check.",
+ "objective": "Prevent deterioration at approved planned interval through steam trap condition check.",
  "trigger": "",
  "frequencyCode": "FRQ-005",
  "frequencyLabel": "Monthly",
@@ -39,7 +39,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "1a2e4c7e-43a3-5947-ab20-53d03be3472f"
+  "activityId": "4dc31aa9-b8ae-511d-bf83-db8ca88ce3de"
  },
  "tasks": [
   {
@@ -48,7 +48,7 @@
    "name": "Survey steam trap external operating condition",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Forecast or execute approved intervention before predicted failure. Survey steam trap external operating condition.",
+   "objective": "Prevent deterioration at approved planned interval. Survey steam trap external operating condition.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -64,7 +64,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of survey steam trap external operating condition.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of survey steam trap external operating condition.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -150,7 +150,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -221,7 +221,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -241,7 +241,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -622,8 +622,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "1a2e4c7e-43a3-5947-ab20-53d03be3472f",
-    "taskId": "519152be-ff1d-5ec2-8624-2ba3f0ac0f04",
+    "activityId": "4dc31aa9-b8ae-511d-bf83-db8ca88ce3de",
+    "taskId": "917b69de-a6ed-5d1c-be5c-2cea2fae5b30",
     "patternId": "9a0fed18-56b1-5439-b725-8f7aef5a0af1"
    }
   }

@@ -1,15 +1,15 @@
 {
  "code": "AEL-STD-01-A006",
- "name": "Steam trap condition check",
+ "name": "Steam trap replacement",
  "categoryCode": "MT01",
  "categoryName": "Breakdown Maintenance",
- "subcategoryCode": "MT01.03",
- "subcategoryName": "Intermittent Breakdown",
- "activityTypeCode": "AT07",
- "activityTypeName": "Inspection and Verification",
- "nature": "CHECK",
- "objective": "Identify or eliminate intermittent functional failure through steam trap condition check.",
- "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "subcategoryCode": "MT01.01",
+ "subcategoryName": "Total Breakdown",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Restore completely lost required function through steam trap replacement.",
+ "trigger": "Restore completely lost required function: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -21,50 +21,61 @@
  ],
  "energySourceCodes": [
   "SAF_03_08_004",
-  "SAF_03_06_002"
+  "SAF_03_06_002",
+  "SAF_03_06_003",
+  "SAF_03_08_116"
  ],
  "energySourceLabels": [
   "Hot surface",
-  "Steam line"
+  "Steam line",
+  "Condensate line",
+  "Hot condensate"
  ],
- "durationMinutes": 32,
- "governingClass": "AC01",
+ "durationMinutes": 76,
+ "governingClass": "AC03",
  "taskClasses": [
-  "AC01"
+  "AC03"
  ],
- "permits": [],
- "maxInitialScore": 20,
- "maxResidualScore": 5,
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_04_002"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "0bea8e94-273d-5ae3-9faf-51ea9acdd139"
+  "activityId": "9876738d-1a5a-523c-a04a-0fda62ca9424"
  },
  "tasks": [
   {
    "code": "AEL-STD-01-A006-T01",
    "sequence": 1,
-   "name": "Survey steam trap external operating condition",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Identify or eliminate intermittent functional failure. Survey steam trap external operating condition.",
+   "name": "Replace failed steam trap with approved type",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "Restore completely lost required function. Replace failed steam trap with approved type.",
    "disciplineCodes": [
     "DIS-018"
    ],
    "energySourceCodes": [
     "SAF_03_08_004",
-    "SAF_03_06_002"
+    "SAF_03_06_002",
+    "SAF_03_06_003",
+    "SAF_03_08_116"
    ],
    "energySourceLabels": [
     "Hot surface",
-    "Steam line"
+    "Steam line",
+    "Condensate line",
+    "Hot condensate"
    ],
    "steps": [
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of survey steam trap external operating condition.",
+     "instruction": "Record affected function, stop time, failure evidence and immediate containment before work. Confirm asset/assembly identity and applicability of replace failed steam trap with approved type.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -78,79 +89,110 @@
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Steam trap station only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "title": "Establish verified safe intervention state",
+     "instruction": "Isolate and lock out: Steam line; Condensate line; Hot condensate. Release or restrain stored energy: Hot surface. Then attempt a start from every start point, confirm zero pressure on the gauges, confirm a safe surface temperature. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "phase": "ISOLATE",
+     "minutes": 8,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
      "record": "",
      "hazardCodes": [
       "SAF_01_10_001",
       "SAF_01_09_010",
-      "SAF_01_11_001"
+      "SAF_01_06_003"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Identify trap type, operating pressure and accessible observation location",
+     "instruction": "Verify upstream/downstream isolation, depressurization, cooling and compatible trap rating",
      "phase": "PREPARE",
-     "minutes": 5,
+     "minutes": 12,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Trap context recorded",
+     "expectedResult": "Line opening safe",
      "record": "",
      "hazardCodes": [
-      "SAF_01_10_001",
       "SAF_01_09_010",
-      "SAF_01_11_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Capture approved noncontact temperature and acoustic readings",
+     "instruction": "Remove failed trap and inspect strainer and orientation",
      "phase": "EXECUTE",
-     "minutes": 8,
+     "minutes": 15,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Data collected without line opening",
+     "expectedResult": "Failure evidence captured",
      "record": "",
      "hazardCodes": [
       "SAF_01_10_001",
       "SAF_01_09_010",
-      "SAF_01_11_001",
+      "SAF_01_06_003",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Compare readings and discharge pattern to trap-specific evaluation method",
+     "instruction": "Install approved trap and seals per piping procedure",
      "phase": "EXECUTE",
-     "minutes": 5,
+     "minutes": 15,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Suspected blow-through or blockage classified",
+     "expectedResult": "Flow direction and connection verified",
      "record": "",
      "hazardCodes": [
       "SAF_01_10_001",
       "SAF_01_09_010",
-      "SAF_01_11_001",
+      "SAF_01_06_003",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
+     "title": "",
+     "instruction": "Complete authorized leak and operational verification Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
+     "phase": "TEST",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Trap function recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_10_001",
+      "SAF_01_09_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Restore protection and document release or safe hold",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Steam trap station. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "phase": "CLOSE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_06_003"
+     ]
+    },
+    {
+     "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
+     "instruction": "Record restored function, machine restart time, downtime and RCA threshold evaluation.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -164,56 +206,58 @@
     }
    ],
    "acceptanceCriteria": [
-    "Upstream temperature documented against approved equipment-specific acceptance criteria",
-    "Downstream temperature documented against approved equipment-specific acceptance criteria",
+    "Operating pressure documented against approved equipment-specific acceptance criteria",
+    "Leak test documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Steam trap survey result recorded with test uncertainty"
+    "Trap renewed and function verified under approved conditions"
    ],
-   "expectedEndState": "Steam trap survey result recorded with test uncertainty",
+   "expectedEndState": "Trap renewed and function verified under approved conditions",
    "measurements": [
     {
      "code": "AEL-STD-01-A006-T01-M01",
-     "name": "Upstream temperature",
-     "unit": "°C",
+     "name": "Operating pressure",
+     "unit": "kPa",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Steam trap station test/inspection procedure for upstream temperature; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Steam trap station test/inspection procedure for operating pressure; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Steam trap station OEM/design/quality/legal acceptance specification for upstream temperature"
+      "source": "Installed Steam trap station OEM/design/quality/legal acceptance specification for operating pressure"
      }
     },
     {
      "code": "AEL-STD-01-A006-T01-M02",
-     "name": "Downstream temperature",
-     "unit": "°C",
-     "dataType": "DECIMAL",
+     "name": "Leak test",
+     "unit": "",
+     "dataType": "LIST",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Steam trap station test/inspection procedure for downstream temperature; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Steam trap station test/inspection procedure for leak test; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Steam trap station OEM/design/quality/legal acceptance specification for downstream temperature"
+      "source": "Installed Steam trap station OEM/design/quality/legal acceptance specification for leak test"
      }
     }
    ],
    "tools": [
-    "Ultrasonic detector",
-    "IR thermometer",
-    "Trap type data"
+    "Approved steam trap",
+    "Gaskets",
+    "Rated tools",
+    "Containment"
    ],
    "spares": [],
    "competencies": [
     "Competent utilities personnel for Steam trap station",
-    "Approved survey steam trap external operating condition method",
-    "Site-specific safe work and stop-work authorization"
+    "Approved replace failed steam trap with approved type method",
+    "Site-specific safe work and stop-work authorization",
+    "Equipment-specific hazardous energy isolation"
    ],
    "applicability": {
     "equipmentClasses": [
@@ -221,7 +265,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
+     "Record affected function, stop time, failure evidence and immediate containment before work."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -233,9 +277,11 @@
     "SAF_09_03_003",
     "SAF_09_01_005",
     "SAF_09_03_002",
-    "SAF_09_02_002"
+    "SAF_09_01_001",
+    "SAF_09_04_001",
+    "SAF_09_03_001"
    ],
-   "durationMinutes": 32,
+   "durationMinutes": 76,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -263,14 +309,14 @@
    ],
    "references": [
     {
-     "key": "condition",
-     "title": "ISO 17359:2018 — Condition monitoring and diagnostics of machines — General guidelines",
-     "url": "https://www.iso.org/standard/71194.html",
-     "application": "Condition monitoring programme design and comparable data; not a universal numerical alarm threshold."
+     "key": "loto",
+     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
+     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
     },
     {
      "key": "equipment_specific_required",
-     "title": "Installed Steam trap station manufacturer/model maintenance or approved engineering procedure: Survey steam trap external operating condition",
+     "title": "Installed Steam trap station manufacturer/model maintenance or approved engineering procedure: Replace failed steam trap with approved type",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -290,14 +336,15 @@
      "body": "no",
      "door": "no",
      "moving": "no",
-     "otherExposure": "no",
+     "otherExposure": "yes",
      "inching": "no",
-     "nonEnergy": "no"
+     "loss": "no",
+     "infeasible": "no"
     },
     "verdict": {
-     "code": "AC01",
-     "label": "No Risk",
-     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
      "exception": false,
      "complete": true
     },
@@ -325,7 +372,7 @@
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "inching",
@@ -333,14 +380,24 @@
       "answer": "no"
      },
      {
-      "key": "nonEnergy",
-      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
       "answer": "no"
      }
     ],
-    "additionalClasses": [],
+    "additionalClasses": [
+     "AC04"
+    ],
     "additionalPermits": [],
-    "permits": []
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_04_002"
+    ]
    },
    "risks": [
     {
@@ -350,7 +407,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Survey steam trap external operating condition’ on the steam trap station, at step 1 confirm maintenance objective and scope; 3 identify trap type, operating pressure and accessible observation…; 4 capture approved noncontact temperature and acoustic readings; 5 compare readings and discharge pattern to trap-specific evaluation…; 6 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Replace failed steam trap with approved type’ on the steam trap station, at step 1 confirm maintenance objective and scope; 3 verify upstream/downstream isolation, depressurization, cooling and…; 4 remove failed trap and inspect strainer and orientation; 5 install approved trap and seals per piping procedure; 6 complete authorized leak and operational verification complete all…; 8 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -424,7 +481,7 @@
      "hazardCategory": "Thermal",
      "energySourceCode": "SAF_03_08_004",
      "energySourceLabel": "Hot surface",
-     "exposure": "Hot surface contact during ‘Survey steam trap external operating condition’ on the steam trap station, at step 2 confirm safe external observation boundary; 3 identify trap type, operating pressure and accessible observation…; 4 capture approved noncontact temperature and acoustic readings; 5 compare readings and discharge pattern to trap-specific evaluation….",
+     "exposure": "Hot surface contact during ‘Replace failed steam trap with approved type’ on the steam trap station, at step 2 establish verified safe intervention state; 4 remove failed trap and inspect strainer and orientation; 5 install approved trap and seals per piping procedure; 6 complete authorized leak and operational verification complete all….",
      "consequence": "Contact burns or scalding",
      "injuryCodes": [
       "INJ-HOT-01"
@@ -434,11 +491,11 @@
      ],
      "impactCode": "SAF_02_01_011",
      "initial": {
-      "P": 2,
-      "S": 2,
-      "E": 3,
+      "P": 3,
+      "S": 3,
+      "E": 2,
       "A": 1,
-      "score": 12,
+      "score": 18,
       "band": "Low",
       "tolerable": true
      },
@@ -448,7 +505,7 @@
        "controlCode": "CTL-HOT-HC03-01",
        "controlLabel": "Thermal insulation and guarded hot surfaces",
        "hierarchyCode": "HC03",
-       "instruction": "Maintain thermal insulation and barriers; use noncontact observation from approved position.",
+       "instruction": "Maintain thermal insulation and barriers during external observation.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -460,20 +517,20 @@
        "controlCode": "CTL-HOT-HC04-01",
        "controlLabel": "Verify safe temperature before maintenance",
        "hierarchyCode": "HC04",
-       "instruction": "Do not touch potentially hot equipment; check approved temperature limits.",
+       "instruction": "Verify approved safe temperature before contact, draining or component removal.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 3,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 2,
-      "E": 2,
+      "S": 3,
+      "E": 1,
       "A": 1,
-      "score": 4,
+      "score": 3,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -486,7 +543,7 @@
      "hazardCategory": "Pressure",
      "energySourceCode": "SAF_03_06_002",
      "energySourceLabel": "Steam line",
-     "exposure": "Pressurized pipe opening during ‘Survey steam trap external operating condition’ on the steam trap station, at step 2 confirm safe external observation boundary; 3 identify trap type, operating pressure and accessible observation…; 4 capture approved noncontact temperature and acoustic readings; 5 compare readings and discharge pattern to trap-specific evaluation….",
+     "exposure": "Pressurized pipe opening during ‘Replace failed steam trap with approved type’ on the steam trap station, at step 2 establish verified safe intervention state; 3 verify upstream/downstream isolation, depressurization, cooling and…; 4 remove failed trap and inspect strainer and orientation; 5 install approved trap and seals per piping procedure; 6 complete authorized leak and operational verification complete all…; 7 restore protection and document release or safe hold.",
      "consequence": "Fluid jet, pressure release or fragmentation injury",
      "injuryCodes": [
       "INJ-PRS-01"
@@ -496,12 +553,12 @@
      ],
      "impactCode": "SAF_02_01_009",
      "initial": {
-      "P": 2,
+      "P": 3,
       "S": 5,
       "E": 2,
       "A": 1,
-      "score": 20,
-      "band": "Low",
+      "score": 30,
+      "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
@@ -510,8 +567,8 @@
        "controlCode": "CTL-PRS-HC03-02",
        "controlLabel": "Lockable isolation and monitored pressure indication",
        "hierarchyCode": "HC03",
-       "instruction": "Close and lock the suction, discharge and bypass valves of the steam trap station; fit blanks or double block and bleed where the isolation must be positive.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "instruction": "Where circuit opening is required, isolate all pressure sources and monitor residual pressure.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 10,
@@ -522,7 +579,7 @@
        "controlCode": "CTL-PRS-HC04-02",
        "controlLabel": "Verify isolation and residual pressure",
        "hierarchyCode": "HC04",
-       "instruction": "Do not open pressurized boundary during external observation; use existing approved indicators.",
+       "instruction": "Verify residual pressure is safe before loosening any pressure boundary; no opening for external checks.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -543,88 +600,88 @@
     },
     {
      "code": "AEL-STD-01-A006-T01-R04",
-     "hazardCode": "SAF_01_11_001",
-     "hazardLabel": "Excessive continuous noise",
-     "hazardCategory": "Physical agents",
+     "hazardCode": "SAF_01_06_003",
+     "hazardLabel": "Swinging suspended load",
+     "hazardCategory": "Lifting",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Excessive continuous noise during ‘Survey steam trap external operating condition’ on the steam trap station, at step 2 confirm safe external observation boundary; 3 identify trap type, operating pressure and accessible observation…; 4 capture approved noncontact temperature and acoustic readings; 5 compare readings and discharge pattern to trap-specific evaluation….",
-     "consequence": "Noise-induced hearing loss",
+     "exposure": "Swinging suspended load during ‘Replace failed steam trap with approved type’ on the steam trap station, at step 2 establish verified safe intervention state; 4 remove failed trap and inspect strainer and orientation; 5 install approved trap and seals per piping procedure; 7 restore protection and document release or safe hold.",
+     "consequence": "Crush injury or fatal impact",
      "injuryCodes": [
-      "INJ-NOISE-01"
+      "INJ-GRV-01"
      ],
      "injuryLabels": [
-      "Noise-induced sensorineural hearing loss"
+      "Crush injury or traumatic amputation"
      ],
-     "impactCode": "SAF_02_01_010",
+     "impactCode": "SAF_02_01_005",
      "initial": {
       "P": 3,
-      "S": 2,
-      "E": 3,
-      "A": 1,
-      "score": 18,
-      "band": "Low",
-      "tolerable": true
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-NOISE-HC03-01",
-       "controlLabel": "Acoustic enclosure and isolation",
+       "controlCode": "CTL-GRV-HC03-03",
+       "controlLabel": "Engineered lifting points and rated attachments",
        "hierarchyCode": "HC03",
-       "instruction": "Keep acoustic enclosures and silencers of the steam trap station fitted and closed.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "instruction": "Use rated approved lifting points and attachments when handling heavy parts.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 6,
+       "scoreAfterClosure": 20,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-NOISE-HC04-01",
-       "controlLabel": "Noise survey and personal dosimetry",
+       "controlCode": "CTL-GRV-HC04-01",
+       "controlLabel": "Competent lifting plan and inspection",
        "hierarchyCode": "HC04",
-       "instruction": "Use approved noise survey/exposure information for the designated work location.",
+       "instruction": "Verify competent lift plan, load mass, capacity and lifting accessory condition before any lift.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
+       "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-NOISE-HC05-01",
-       "controlLabel": "Hearing protectors selected for measured exposure and communication needs",
-       "hierarchyCode": "HC05",
-       "instruction": "Use hearing protection selected for assessed noise exposure where required.",
+       "controlCode": "CTL-GRV-HC04-03",
+       "controlLabel": "Prohibit work beneath unsupported loads",
+       "hierarchyCode": "HC04",
+       "instruction": "No work beneath unsupported loads.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
+       "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 2,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 1,
-      "E": 2,
-      "A": 1,
-      "score": 2,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 20,
-   "maxResidualScore": 5,
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
    "activityCode": "AEL-STD-01-A006",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "0bea8e94-273d-5ae3-9faf-51ea9acdd139",
-    "taskId": "bfe557b1-c59c-5f2a-8eeb-b86f4ff2a6a0",
-    "patternId": "9a0fed18-56b1-5439-b725-8f7aef5a0af1"
+    "activityId": "9876738d-1a5a-523c-a04a-0fda62ca9424",
+    "taskId": "568d70a9-8cbd-5220-a09b-48901a74d89d",
+    "patternId": "9ac271f0-d68d-5031-a3ca-2cd71e776a6f"
    }
   }
  ]

@@ -1,81 +1,66 @@
 {
  "code": "AEL-AHU-01-A013",
- "name": "Filter replacement",
+ "name": "Filtration inspection",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.04",
- "subcategoryName": "Predictive Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
- "nature": "DO",
- "objective": "Forecast or execute approved intervention before predicted failure through filter replacement.",
+ "nature": "CHECK",
+ "objective": "Prevent deterioration at approved planned interval through filtration inspection.",
  "trigger": "",
- "frequencyCode": "FRQ-012",
- "frequencyLabel": "On condition",
+ "frequencyCode": "FRQ-006",
+ "frequencyLabel": "Quarterly",
  "addressesFailureModes": [
   "AEL-AHU-01-FM01",
-  "AEL-AHU-01-FM02",
   "AEL-AHU-01-FM05"
  ],
  "disciplineCodes": [
   "DIS-018"
  ],
  "energySourceCodes": [
-  "SAF_03_02_001",
-  "SAF_03_01_001",
-  "SAF_03_01_106",
-  "SAF_03_08_102"
+  "SAF_03_02_001"
  ],
  "energySourceLabels": [
-  "Rotating shaft",
-  "AC mains",
-  "Motor control centre",
-  "Hot water circuit"
+  "Rotating shaft"
  ],
- "durationMinutes": 62,
- "governingClass": "AC03",
+ "durationMinutes": 27,
+ "governingClass": "AC01",
  "taskClasses": [
-  "AC03"
+  "AC01"
  ],
- "permits": [
-  "SAF_08_01_003"
- ],
- "maxInitialScore": 60,
- "maxResidualScore": 10,
+ "permits": [],
+ "maxInitialScore": 27,
+ "maxResidualScore": 6,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "14d02ff8-4abf-5cc9-9530-3aaa82532eb2"
+  "activityId": "ec332a19-ab28-531d-b815-927d256d1f7a"
  },
  "tasks": [
   {
    "code": "AEL-AHU-01-A013-T01",
    "sequence": 1,
-   "name": "Renew dry HVAC filter element bank",
-   "nature": "DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Forecast or execute approved intervention before predicted failure. Renew dry HVAC filter element bank.",
+   "name": "Check HVAC or process air filter restriction",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "Prevent deterioration at approved planned interval. Check HVAC or process air filter restriction.",
    "disciplineCodes": [
     "DIS-018"
    ],
    "energySourceCodes": [
-    "SAF_03_02_001",
-    "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_08_102"
+    "SAF_03_02_001"
    ],
    "energySourceLabels": [
-    "Rotating shaft",
-    "AC mains",
-    "Motor control centre",
-    "Hot water circuit"
+    "Rotating shaft"
    ],
    "steps": [
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of renew dry hvac filter element bank.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of check hvac or process air filter restriction.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -89,110 +74,74 @@
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre; Hot water circuit. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
+     "title": "Confirm safe external observation boundary",
+     "instruction": "Observe Air handling filter bank only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
+     "phase": "PREPARE",
+     "minutes": 4,
      "crew": 1,
-     "holdPoint": true,
+     "holdPoint": false,
      "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_010"
+      "SAF_01_01_001"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm fan isolation, filter class and contamination handling requirements",
+     "instruction": "Identify filter stage and current fan operating point",
      "phase": "PREPARE",
-     "minutes": 8,
+     "minutes": 4,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Safe access and correct filters confirmed",
+     "critical": false,
+     "expectedResult": "Context recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
-      "SAF_01_01_010",
+      "SAF_01_13_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Remove loaded filters without dispersing retained dust; contain waste",
+     "instruction": "Read differential-pressure indicator and compare to approved clean and terminal limits",
      "phase": "EXECUTE",
-     "minutes": 12,
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Dirty filters contained",
+     "critical": false,
+     "expectedResult": "Restriction classified",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
       "SAF_01_13_001",
-      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Clean approved housing surfaces and seat new filters with intact perimeter seals",
+     "instruction": "Observe accessible housing seal and bypass indicators without opening running equipment",
      "phase": "EXECUTE",
-     "minutes": 12,
+     "minutes": 4,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "No visible bypass path",
+     "critical": false,
+     "expectedResult": "Integrity findings recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
       "SAF_01_13_001",
-      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
-     "title": "",
-     "instruction": "Record authorized airflow and differential-pressure baseline",
-     "phase": "PREPARE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "New filter baseline saved",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Dry HVAC filter bank. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -208,9 +157,9 @@
    "acceptanceCriteria": [
     "Filter differential documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Correct filter grade installed without bypass; used filters disposed appropriately"
+    "Filter condition established and replacement requirement identified"
    ],
-   "expectedEndState": "Correct filter grade installed without bypass; used filters disposed appropriately",
+   "expectedEndState": "Filter condition established and replacement requirement identified",
    "measurements": [
     {
      "code": "AEL-AHU-01-A013-T01-M01",
@@ -219,36 +168,33 @@
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Dry HVAC filter bank test/inspection procedure for filter differential; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Air handling filter bank test/inspection procedure for filter differential; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Dry HVAC filter bank OEM/design/quality/legal acceptance specification for filter differential"
+      "source": "Installed Air handling filter bank OEM/design/quality/legal acceptance specification for filter differential"
      }
     }
    ],
    "tools": [
-    "Approved filters",
-    "Waste bags",
-    "Compatible vacuum",
-    "Pressure gauge"
+    "Installed pressure gauge",
+    "Filter schedule"
    ],
    "spares": [],
    "competencies": [
-    "Competent utilities personnel for Dry HVAC filter bank",
-    "Approved renew dry hvac filter element bank method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
+    "Competent utilities personnel for Air handling filter bank",
+    "Approved check hvac or process air filter restriction method",
+    "Site-specific safe work and stop-work authorization"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Dry HVAC filter bank"
+     "Air handling filter bank"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -260,13 +206,13 @@
     "SAF_09_01_003",
     "SAF_09_04_001"
    ],
-   "durationMinutes": 62,
+   "durationMinutes": 27,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -288,14 +234,8 @@
    ],
    "references": [
     {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
      "key": "equipment_specific_required",
-     "title": "Installed Dry HVAC filter bank manufacturer/model maintenance or approved engineering procedure: Renew dry HVAC filter element bank",
+     "title": "Installed Air handling filter bank manufacturer/model maintenance or approved engineering procedure: Check HVAC or process air filter restriction",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -312,18 +252,17 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "yes",
-     "door": "yes",
-     "moving": "yes",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
      "otherExposure": "no",
      "inching": "no",
-     "loss": "no",
-     "infeasible": "no"
+     "nonEnergy": "no"
     },
     "verdict": {
-     "code": "AC03",
-     "label": "Full LOTO",
-     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
      "exception": false,
      "complete": true
     },
@@ -336,17 +275,17 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "otherExposure",
@@ -359,21 +298,14 @@
       "answer": "no"
      },
      {
-      "key": "loss",
-      "question": "Would full isolation cause substantial production or process-state loss?",
-      "answer": "no"
-     },
-     {
-      "key": "infeasible",
-      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
       "answer": "no"
      }
     ],
     "additionalClasses": [],
     "additionalPermits": [],
-    "permits": [
-     "SAF_08_01_003"
-    ]
+    "permits": []
    },
    "risks": [
     {
@@ -383,7 +315,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Renew dry HVAC filter element bank’ on the dry hvac filter bank, at step 1 confirm maintenance objective and scope; 3 confirm fan isolation, filter class and contamination handling…; 4 remove loaded filters without dispersing retained dust; 5 clean approved housing surfaces and seat new filters with intact…; 6 record authorized airflow and differential-pressure baseline; 8 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Check HVAC or process air filter restriction’ on the air handling filter bank, at step 1 confirm maintenance objective and scope; 3 identify filter stage and current fan operating point; 4 read differential-pressure indicator and compare to approved clean and…; 5 observe accessible housing seal and bypass indicators without opening…; 6 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -457,8 +389,8 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Renew dry HVAC filter element bank’ on the dry hvac filter bank, at step 2 establish verified safe intervention state; 3 confirm fan isolation, filter class and contamination handling…; 4 remove loaded filters without dispersing retained dust; 5 clean approved housing surfaces and seat new filters with intact…; 6 record authorized airflow and differential-pressure baseline; 7 restore protection and document release or safe hold.",
-     "consequence": "Entanglement, crushing or amputation",
+     "exposure": "Exposed rotating shaft during ‘Check HVAC or process air filter restriction’ on the air handling filter bank, at step 2 confirm safe external observation boundary; 3 identify filter stage and current fan operating point; 4 read differential-pressure indicator and compare to approved clean and…; 5 observe accessible housing seal and bypass indicators without opening….",
+     "consequence": "Entanglement if guarding is breached",
      "injuryCodes": [
       "INJ-ROT-01"
      ],
@@ -467,58 +399,46 @@
      ],
      "impactCode": "SAF_02_01_004",
      "initial": {
-      "P": 4,
+      "P": 2,
       "S": 5,
-      "E": 3,
+      "E": 2,
       "A": 1,
-      "score": 60,
-      "band": "High",
-      "tolerable": false
+      "score": 20,
+      "band": "Low",
+      "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 30,
-       "bandAfterClosure": "Moderate"
-      },
-      {
-       "sequence": 2,
        "controlCode": "CTL-ROT-HC03-01",
        "controlLabel": "Fixed guards over shafts, couplings and transmission",
        "hierarchyCode": "HC03",
-       "instruction": "Restore required fixed guarding before authorized energization.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-ROT-HC04-01",
-       "controlLabel": "Equipment-specific isolation and verified standstill",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
       "S": 5,
-      "E": 2,
+      "E": 1,
       "A": 1,
-      "score": 10,
+      "score": 5,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -526,74 +446,12 @@
     },
     {
      "code": "AEL-AHU-01-A013-T01-R03",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Renew dry HVAC filter element bank’ on the dry hvac filter bank, at step 2 establish verified safe intervention state; 3 confirm fan isolation, filter class and contamination handling…; 4 remove loaded filters without dispersing retained dust; 5 clean approved housing surfaces and seat new filters with intact…; 6 record authorized airflow and differential-pressure baseline; 7 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 3,
-      "A": 1,
-      "score": 45,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
-       "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 10,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-AHU-01-A013-T01-R04",
      "hazardCode": "SAF_01_13_001",
      "hazardLabel": "Heavy manual lifting",
      "hazardCategory": "Ergonomics",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Heavy manual lifting during ‘Renew dry HVAC filter element bank’ on the dry hvac filter bank, at step 4 remove loaded filters without dispersing retained dust; 5 clean approved housing surfaces and seat new filters with intact….",
+     "exposure": "Heavy manual lifting during ‘Check HVAC or process air filter restriction’ on the air handling filter bank, at step 3 identify filter stage and current fan operating point; 4 read differential-pressure indicator and compare to approved clean and…; 5 observe accessible housing seal and bypass indicators without opening….",
      "consequence": "Musculoskeletal injury",
      "injuryCodes": [
       "INJ-ERG-01"
@@ -649,15 +507,15 @@
      }
     }
    ],
-   "maxInitialScore": 60,
-   "maxResidualScore": 10,
+   "maxInitialScore": 27,
+   "maxResidualScore": 6,
    "activityCode": "AEL-AHU-01-A013",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "14d02ff8-4abf-5cc9-9530-3aaa82532eb2",
-    "taskId": "238c7df0-73c6-5d92-a669-299f0966484e",
-    "patternId": "f8588f80-c398-5c05-85b9-54042ea38f10"
+    "activityId": "ec332a19-ab28-531d-b815-927d256d1f7a",
+    "taskId": "9323d1aa-d6df-5cda-89e1-b2d714518e82",
+    "patternId": "e801c22c-edf7-5cc9-969e-1e6581fd6f02"
    }
   }
  ]

@@ -108,17 +108,19 @@
    "rpn": 147,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-CRS-01-A004",
     "AEL-CRS-01-A005",
-    "AEL-CRS-01-A006",
-    "AEL-CRS-01-A007",
-    "AEL-CRS-01-A008",
     "AEL-CRS-01-A009",
     "AEL-CRS-01-A010",
     "AEL-CRS-01-A011",
     "AEL-CRS-01-A012",
     "AEL-CRS-01-A013",
-    "AEL-CRS-01-A014"
+    "AEL-CRS-01-A014",
+    "AEL-CRS-01-A015",
+    "AEL-CRS-01-A016",
+    "AEL-CRS-01-A017",
+    "AEL-CRS-01-A018",
+    "AEL-CRS-01-A019",
+    "AEL-CRS-01-A020"
    ]
   },
   {
@@ -145,7 +147,8 @@
    "rpn": 128,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-CRS-01-A001"
+    "AEL-CRS-01-A001",
+    "AEL-CRS-01-A006"
    ]
   },
   {
@@ -172,7 +175,9 @@
    "rpn": 120,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-CRS-01-A002"
+    "AEL-CRS-01-A002",
+    "AEL-CRS-01-A006",
+    "AEL-CRS-01-A007"
    ]
   },
   {
@@ -199,7 +204,8 @@
    "rpn": 105,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-CRS-01-A001"
+    "AEL-CRS-01-A001",
+    "AEL-CRS-01-A004"
    ]
   },
   {
@@ -225,54 +231,78 @@
    "rpn": 60,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-CRS-01-A003"
+    "AEL-CRS-01-A003",
+    "AEL-CRS-01-A004",
+    "AEL-CRS-01-A008"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the crusher itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The crusher is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 17,
+   "notApplicable": 2,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 5,
   "highCriticality": 0,
-  "activities": 14,
-  "tasks": 14,
-  "steps": 97,
-  "risks": 71,
-  "mitigations": 213,
+  "activities": 20,
+  "tasks": 20,
+  "steps": 134,
+  "risks": 84,
+  "mitigations": 265,
   "measurements": 22,
-  "criticalSteps": 73,
+  "criticalSteps": 83,
   "importedTasks": 11,
   "activitiesBySubcategory": {
    "MT01.01": 1,
    "MT01.02": 2,
    "MT01.03": 1,
    "MT02.01": 1,
-   "MT02.02": 0,
+   "MT02.02": 1,
    "MT02.03": 2,
-   "MT02.04": 0,
+   "MT02.04": 1,
    "MT02.05": 0,
    "MT02.06": 1,
    "MT02.07": 1,
    "MT02.08": 0,
    "MT03.01": 2,
    "MT03.02": 1,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
    "MT03.07": 1,
    "MT03.08": 1
   },
   "activitiesByType": {
-   "AT03": 1,
+   "AT03": 2,
    "AT06": 1,
-   "AT11": 1,
-   "AT09": 5,
-   "AT07": 6
+   "AT11": 2,
+   "AT07": 7,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1,
+   "AT09": 5
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC01": 7,
-   "AC03": 7
+   "AC01": 9,
+   "AC03": 10,
+   "AC20": 1
   }
  },
  "references": [],

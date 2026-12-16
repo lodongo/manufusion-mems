@@ -121,7 +121,6 @@
    "rpn": 168,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-CHN-01-A004",
     "AEL-CHN-01-A005",
     "AEL-CHN-01-A006",
     "AEL-CHN-01-A007",
@@ -150,7 +149,8 @@
     "AEL-CHN-01-A030",
     "AEL-CHN-01-A031",
     "AEL-CHN-01-A032",
-    "AEL-CHN-01-A033"
+    "AEL-CHN-01-A033",
+    "AEL-CHN-01-A034"
    ]
   },
   {
@@ -208,10 +208,11 @@
    "rpn": 168,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-CHN-01-A006",
-    "AEL-CHN-01-A011",
-    "AEL-CHN-01-A026",
-    "AEL-CHN-01-A028"
+    "AEL-CHN-01-A004",
+    "AEL-CHN-01-A007",
+    "AEL-CHN-01-A012",
+    "AEL-CHN-01-A027",
+    "AEL-CHN-01-A029"
    ]
   },
   {
@@ -300,17 +301,50 @@
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The chain drive has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the chain drive itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The chain drive has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The chain drive is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The chain drive has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
+  },
   "components": 7,
   "failureModes": 6,
   "highCriticality": 0,
-  "activities": 33,
-  "tasks": 33,
-  "steps": 248,
-  "risks": 152,
-  "mitigations": 432,
+  "activities": 34,
+  "tasks": 34,
+  "steps": 254,
+  "risks": 154,
+  "mitigations": 439,
   "measurements": 60,
-  "criticalSteps": 192,
+  "criticalSteps": 195,
   "importedTasks": 30,
   "activitiesBySubcategory": {
    "MT01.01": 3,
@@ -328,7 +362,7 @@
    "MT03.02": 1,
    "MT03.03": 2,
    "MT03.04": 2,
-   "MT03.05": 0,
+   "MT03.05": 1,
    "MT03.06": 0,
    "MT03.07": 2,
    "MT03.08": 3
@@ -336,13 +370,13 @@
   "activitiesByType": {
    "AT01": 2,
    "AT08": 7,
+   "AT11": 13,
    "AT07": 8,
-   "AT11": 12,
    "AT04": 4
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC03": 29,
+   "AC03": 30,
    "AC01": 4
   }
  },

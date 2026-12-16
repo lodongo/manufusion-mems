@@ -1,17 +1,17 @@
 {
  "code": "AEL-RO-01-A012",
  "name": "Water treatment condition monitoring",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.02",
+ "subcategoryName": "Autonomous Maintenance",
  "activityTypeCode": "AT03",
  "activityTypeName": "Condition Monitoring and Prognostics",
  "nature": "CHECK",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through water treatment condition monitoring.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Enable authorized operator care without intrusive maintenance through water treatment condition monitoring.",
+ "trigger": "",
+ "frequencyCode": "FRQ-002",
+ "frequencyLabel": "Daily",
  "addressesFailureModes": [
   "AEL-RO-01-FM01",
   "AEL-RO-01-FM04"
@@ -41,7 +41,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "72fc9764-d7e3-51d4-95d9-9443766c849f"
+  "activityId": "53b86ee2-a232-5254-8628-e79cb49b02cd"
  },
  "tasks": [
   {
@@ -50,7 +50,7 @@
    "name": "Check reverse osmosis differential pressure and normalized permeate quality",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Check reverse osmosis differential pressure and normalized permeate quality.",
+   "objective": "Enable authorized operator care without intrusive maintenance. Check reverse osmosis differential pressure and normalized permeate quality.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -68,7 +68,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of check reverse osmosis differential pressure and normalized permeate quality.",
+     "instruction": "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope. Confirm asset/assembly identity and applicability of check reverse osmosis differential pressure and normalized permeate quality.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -151,7 +151,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Confirm operator care complete, guards remain intact, abnormalities tagged and specialist defects referred.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -238,7 +238,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -296,7 +296,8 @@
    "decision": {
     "revision": 1,
     "answers": {
-     "routine": "no",
+     "routine": "yes",
+     "stop": "no",
      "body": "no",
      "door": "no",
      "moving": "no",
@@ -315,6 +316,11 @@
      {
       "key": "routine",
       "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "yes"
+     },
+     {
+      "key": "stop",
+      "question": "Does the equipment need to stop to perform the task?",
       "answer": "no"
      },
      {
@@ -680,8 +686,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "72fc9764-d7e3-51d4-95d9-9443766c849f",
-    "taskId": "8f4a0068-530c-51c6-b43d-104db6d03861",
+    "activityId": "53b86ee2-a232-5254-8628-e79cb49b02cd",
+    "taskId": "1475ab10-da64-5d36-86a1-819a89e779b4",
     "patternId": "dedb20b6-be4a-59b4-89d4-67407df681c5"
    }
   }

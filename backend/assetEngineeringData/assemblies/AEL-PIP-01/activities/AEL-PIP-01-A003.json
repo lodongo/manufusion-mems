@@ -1,298 +1,160 @@
 {
  "code": "AEL-PIP-01-A003",
- "name": "Valve servicing",
- "categoryCode": "MT01",
- "categoryName": "Breakdown Maintenance",
- "subcategoryCode": "MT01.02",
- "subcategoryName": "Partial Breakdown",
- "activityTypeCode": "AT12",
- "activityTypeName": "Servicing and Cleaning",
- "nature": "DO",
- "objective": "Restore lost subsystem or degraded required function through valve servicing.",
- "trigger": "Restore lost subsystem or degraded required function: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "name": "Pressure system examination of process piping (where in scope)",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.05",
+ "subcategoryName": "Statutory & Regulatory Maintenance",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Examine piping under the written scheme where it falls within the pressure system regulations.",
+ "trigger": "",
+ "frequencyCode": "FRQ-009",
+ "frequencyLabel": "Every 2 years",
  "addressesFailureModes": [
-  "AEL-PIP-01-FM01"
+  "AEL-PIP-01-FM05",
+  "AEL-PIP-01-FM04"
  ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-063"
  ],
  "energySourceCodes": [
-  "SAF_03_06_101",
-  "SAF_03_07_126",
-  "SAF_03_03_001",
-  "SAF_03_06_102"
+  "SAF_03_08_114"
  ],
  "energySourceLabels": [
-  "Pressurized process liquid",
-  "Mixed incompatible chemical inventory",
-  "Suspended load",
-  "Water main"
+  "Hot liquid product"
  ],
- "durationMinutes": 88,
- "governingClass": "AC03",
+ "durationMinutes": 240,
+ "governingClass": "AC20",
  "taskClasses": [
-  "AC03"
+  "AC20"
  ],
  "permits": [
-  "SAF_08_01_003",
-  "SAF_08_04_002",
-  "SAF_08_04_007"
+  "SAF_08_03_002"
  ],
- "maxInitialScore": 60,
- "maxResidualScore": 10,
+ "maxInitialScore": 30,
+ "maxResidualScore": 4,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "147ee077-c351-5cb7-92d1-690b3c865f70"
- },
  "tasks": [
   {
    "code": "AEL-PIP-01-A003-T01",
    "sequence": 1,
-   "name": "Renew process valve seat and seal kit",
-   "nature": "DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore lost subsystem or degraded required function. Renew process valve seat and seal kit.",
+   "name": "Examination under the written scheme",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-002"
+    "DIS-002",
+    "DIS-063"
    ],
    "energySourceCodes": [
-    "SAF_03_06_101",
-    "SAF_03_07_126",
-    "SAF_03_03_001",
-    "SAF_03_06_102"
+    "SAF_03_08_114"
    ],
    "energySourceLabels": [
-    "Pressurized process liquid",
-    "Mixed incompatible chemical inventory",
-    "Suspended load",
-    "Water main"
+    "Hot liquid product"
    ],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs. Confirm asset/assembly identity and applicability of renew process valve seat and seal kit.",
+     "title": "",
+     "instruction": "Confirm the process piping identity and that every guard and cover is fitted before approaching the running equipment.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: Pressurized process liquid; Water main. Release or restrain stored energy: Suspended load. Then attempt a start from every start point, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
+     "title": "",
+     "instruction": "Give the competent person access and drawings.",
+     "phase": "EXECUTE",
+     "minutes": 77,
      "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_08_001",
-      "SAF_01_06_003",
-      "SAF_01_01_010"
+      "SAF_01_03_006",
+      "SAF_01_10_001"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Verify medium, compatible seal kit, actuator isolation and line opening authorization",
+     "instruction": "Carry out the thickness measurements and inspections the scheme requires.",
      "phase": "EXECUTE",
-     "minutes": 12,
+     "minutes": 77,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Valve safe to open",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_08_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_03_006",
+      "SAF_01_10_001"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Disassemble valve per approved OEM sequence and inspect seat and stem",
+     "instruction": "Record the report and plan repairs.",
      "phase": "EXECUTE",
-     "minutes": 20,
+     "minutes": 76,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Defects documented",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_06_003",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_03_006",
+      "SAF_01_10_001"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Fit specified seals and reassemble to approved torque and orientation",
-     "phase": "EXECUTE",
-     "minutes": 20,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Seal kit installed",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_08_001",
-      "SAF_01_06_003",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "",
-     "instruction": "Perform authorized leak and position verification Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
-     "phase": "TEST",
-     "minutes": 12,
-     "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Valve acceptance evidence complete",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Isolatable process valve. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_09_001",
-      "SAF_01_06_003",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 8,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record subsystem recovery, remaining restrictions and actual functional loss duration.",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Seat leakage documented against approved equipment-specific acceptance criteria",
-    "Travel time documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Valve seat renewed and approved leak/response checks passed or held"
+    "Report issued"
    ],
-   "expectedEndState": "Valve seat renewed and approved leak/response checks passed or held",
-   "measurements": [
-    {
-     "code": "AEL-PIP-01-A003-T01-M01",
-     "name": "Seat leakage",
-     "unit": "mL/min",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Isolatable process valve test/inspection procedure for seat leakage; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Isolatable process valve OEM/design/quality/legal acceptance specification for seat leakage"
-     }
-    },
-    {
-     "code": "AEL-PIP-01-A003-T01-M02",
-     "name": "Travel time",
-     "unit": "s",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Isolatable process valve test/inspection procedure for travel time; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Isolatable process valve OEM/design/quality/legal acceptance specification for travel time"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "OEM seal kit",
-    "Compatible tools",
-    "Containment"
+    "Ultrasonic thickness gauge"
    ],
    "spares": [],
-   "competencies": [
-    "Competent mechanical personnel for Isolatable process valve",
-    "Approved renew process valve seat and seal kit method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Isolatable process valve"
+     "Process piping, isolation valves and hygienic joints"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
-    "SAF_09_01_005",
-    "SAF_09_03_002",
-    "SAF_09_01_003",
-    "SAF_09_01_004",
     "SAF_09_01_001",
-    "SAF_09_04_001",
-    "SAF_09_03_001"
+    "SAF_09_04_004",
+    "SAF_09_04_005",
+    "SAF_09_03_003"
    ],
-   "durationMinutes": 88,
+   "durationMinutes": 240,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -300,38 +162,25 @@
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Isolatable process valve manufacturer/model maintenance or approved engineering procedure: Renew process valve seat and seal kit",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -344,18 +193,17 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "yes",
-     "door": "yes",
-     "moving": "yes",
-     "otherExposure": "yes",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
      "inching": "no",
-     "loss": "no",
-     "infeasible": "no"
+     "nonEnergy": "yes"
     },
     "verdict": {
-     "code": "AC03",
-     "label": "Full LOTO",
-     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "code": "AC20",
+     "label": "Other Hazardous / Nonroutine Work",
+     "reason": "Other hazards or permit-triggering conditions are present. Assess all applicable additional classes.",
      "exception": false,
      "complete": true
     },
@@ -368,22 +216,22 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "inching",
@@ -391,118 +239,38 @@
       "answer": "no"
      },
      {
-      "key": "loss",
-      "question": "Would full isolation cause substantial production or process-state loss?",
-      "answer": "no"
-     },
-     {
-      "key": "infeasible",
-      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
-      "answer": "no"
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "yes"
      }
     ],
     "additionalClasses": [
-     "AC04",
-     "AC16"
+     "AC11"
     ],
     "additionalPermits": [],
     "permits": [
-     "SAF_08_01_003",
-     "SAF_08_04_002",
-     "SAF_08_04_007"
+     "SAF_08_03_002"
     ]
    },
    "risks": [
     {
      "code": "AEL-PIP-01-A003-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
+     "hazardCode": "SAF_01_03_006",
+     "hazardLabel": "Unsecured elevated platform",
+     "hazardCategory": "Work at height",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 1 confirm maintenance objective and scope; 3 verify medium, compatible seal kit, actuator isolation and line…; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 6 perform authorized leak and position verification complete all…; 8 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
+     "exposure": "Working at height on the process piping during ‘Examination under the written scheme’ from a ladder, platform or structure.",
+     "consequence": "Fall from height",
      "injuryCodes": [
-      "INJ-HUM-01"
+      "INJ-FALL-01",
+      "INJ-FALL-02"
      ],
      "injuryLabels": [
-      "Task-specific crush or impact injury"
+      "Traumatic brain injury",
+      "Spinal fracture or spinal cord injury"
      ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-PIP-01-A003-T01-R02",
-     "hazardCode": "SAF_01_09_010",
-     "hazardLabel": "Pressurized pipe opening",
-     "hazardCategory": "Pressure",
-     "energySourceCode": "SAF_03_06_101",
-     "energySourceLabel": "Pressurized process liquid",
-     "exposure": "Pressurized pipe opening during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 3 verify medium, compatible seal kit, actuator isolation and line…; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 6 perform authorized leak and position verification complete all…; 7 restore protection and document release or safe hold.",
-     "consequence": "Fluid jet, pressure release or fragmentation injury",
-     "injuryCodes": [
-      "INJ-PRS-01"
-     ],
-     "injuryLabels": [
-      "Blunt or penetrating injury from fragments"
-     ],
-     "impactCode": "SAF_02_01_009",
+     "impactCode": "SAF_02_01_006",
      "initial": {
       "P": 3,
       "S": 5,
@@ -515,134 +283,22 @@
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-PRS-HC03-02",
-       "controlLabel": "Lockable isolation and monitored pressure indication",
-       "hierarchyCode": "HC03",
-       "instruction": "Where circuit opening is required, isolate all pressure sources and monitor residual pressure.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FALL-HC02-01",
+       "controlLabel": "Replace ladder with suitable fixed access or work platform",
+       "hierarchyCode": "HC02",
+       "instruction": "Use the fixed platform or a mobile elevating work platform instead of a ladder for work on the process piping.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 16,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-PRS-HC04-02",
-       "controlLabel": "Verify isolation and residual pressure",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify residual pressure is safe before loosening any pressure boundary; no opening for external checks.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-PIP-01-A003-T01-R03",
-     "hazardCode": "SAF_01_09_001",
-     "hazardLabel": "Compressed air release",
-     "hazardCategory": "Pressure",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Compressed air release during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 3 verify medium, compatible seal kit, actuator isolation and line…; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 6 perform authorized leak and position verification complete all…; 7 restore protection and document release or safe hold.",
-     "consequence": "Air injection, eye injury or uncontrolled motion",
-     "injuryCodes": [
-      "INJ-PNE-01"
-     ],
-     "injuryLabels": [
-      "Eye injury from particles or air jet"
-     ],
-     "impactCode": "SAF_02_01_009",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 24,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PNE-HC03-01",
-       "controlLabel": "Lockable supply isolation and controlled exhaust",
+       "controlCode": "CTL-FALL-HC03-01",
+       "controlLabel": "Rated guardrails and covers",
        "hierarchyCode": "HC03",
-       "instruction": "For intervention, isolate air supply and use approved controlled exhaust; keep circuits closed for external checks.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PNE-HC04-01",
-       "controlLabel": "Verify depressurized state and prevent reaccumulation",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify depressurized state and prevent pressure reaccumulation before opening or actuator access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-PIP-01-A003-T01-R04",
-     "hazardCode": "SAF_01_08_001",
-     "hazardLabel": "Corrosive chemical splash",
-     "hazardCategory": "Chemicals",
-     "energySourceCode": "SAF_03_07_126",
-     "energySourceLabel": "Mixed incompatible chemical inventory",
-     "exposure": "Corrosive chemical splash during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 3 verify medium, compatible seal kit, actuator isolation and line…; 5 fit specified seals and reassemble to approved torque and orientation.",
-     "consequence": "Chemical skin or eye burn",
-     "injuryCodes": [
-      "INJ-ACID-01"
-     ],
-     "injuryLabels": [
-      "Chemical skin burns"
-     ],
-     "impactCode": "SAF_02_01_011",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 24,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ACID-HC03-01",
-       "controlLabel": "Closed chemical transfer and dosing",
-       "hierarchyCode": "HC03",
-       "instruction": "Transfer chemical through the closed dosing pump or drum pump, not by pouring.",
+       "instruction": "Guardrails and toe boards on all open sides of the work platform.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
@@ -650,24 +306,12 @@
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 2,
-       "controlCode": "CTL-ACID-HC04-01",
-       "controlLabel": "SDS-based assessment and chemical compatibility review",
-       "hierarchyCode": "HC04",
-       "instruction": "Review actual substance SDS and material compatibility; apply only where corrosive substance exposure exists.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
        "sequence": 3,
-       "controlCode": "CTL-ACID-HC04-02",
-       "controlLabel": "Approved CIP and line-opening isolation",
+       "controlCode": "CTL-FALL-HC04-01",
+       "controlLabel": "Competent work-at-height plan and inspection",
        "hierarchyCode": "HC04",
-       "instruction": "For chemical line opening, verify approved chemical isolation, draining and safe condition.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Work-at-height permit and pre-use inspection of the access equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 4,
@@ -675,24 +319,24 @@
       },
       {
        "sequence": 4,
-       "controlCode": "CTL-ACID-HC05-01",
-       "controlLabel": "Chemical-resistant gloves selected by permeation data",
-       "hierarchyCode": "HC05",
-       "instruction": "Select chemical-resistant gloves for actual substance using permeation data.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
+       "controlCode": "CTL-FALL-HC04-03",
+       "controlLabel": "Control exclusion area below",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the area below for dropped tools and parts.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 3,
+       "scoreAfterClosure": 4,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 5,
-       "controlCode": "CTL-ACID-HC05-02",
-       "controlLabel": "Splash goggles and face shield",
+       "controlCode": "CTL-FALL-HC05-01",
+       "controlLabel": "Certified fall restraint or arrest system selected for geometry and clearance",
        "hierarchyCode": "HC05",
-       "instruction": "Use suitable splash eye/face protection for residual exposure.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
+       "instruction": "Harness with restraint lanyard where edge protection is incomplete.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 3,
        "bandAfterClosure": "Low"
@@ -710,152 +354,71 @@
      }
     },
     {
-     "code": "AEL-PIP-01-A003-T01-R05",
-     "hazardCode": "SAF_01_06_003",
-     "hazardLabel": "Swinging suspended load",
-     "hazardCategory": "Lifting",
-     "energySourceCode": "SAF_03_03_001",
-     "energySourceLabel": "Suspended load",
-     "exposure": "Swinging suspended load during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 7 restore protection and document release or safe hold.",
-     "consequence": "Crush injury or fatal impact",
+     "code": "AEL-PIP-01-A003-T01-R02",
+     "hazardCode": "SAF_01_10_001",
+     "hazardLabel": "Hot surface contact",
+     "hazardCategory": "Thermal",
+     "energySourceCode": "SAF_03_08_114",
+     "energySourceLabel": "Hot liquid product",
+     "exposure": "Hot surfaces of the running process piping within reach during ‘Examination under the written scheme’.",
+     "consequence": "Contact burns during inspection",
      "injuryCodes": [
-      "INJ-GRV-01"
+      "INJ-HOT-01"
      ],
      "injuryLabels": [
-      "Crush injury or traumatic amputation"
+      "Contact burn"
      ],
-     "impactCode": "SAF_02_01_005",
+     "impactCode": "SAF_02_01_011",
      "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 2,
-      "A": 2,
-      "score": 60,
-      "band": "High",
-      "tolerable": false
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-GRV-HC03-03",
-       "controlLabel": "Engineered lifting points and rated attachments",
-       "hierarchyCode": "HC03",
-       "instruction": "Use rated approved lifting points and attachments when handling heavy parts.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 20,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-GRV-HC04-01",
-       "controlLabel": "Competent lifting plan and inspection",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify competent lift plan, load mass, capacity and lifting accessory condition before any lift.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-GRV-HC04-03",
-       "controlLabel": "Prohibit work beneath unsupported loads",
-       "hierarchyCode": "HC04",
-       "instruction": "No work beneath unsupported loads.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 2,
-      "score": 10,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-PIP-01-A003-T01-R06",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Unexpected machine startup during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 3 verify medium, compatible seal kit, actuator isolation and line…; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 6 perform authorized leak and position verification complete all…; 7 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 3,
-      "S": 5,
+      "P": 2,
+      "S": 2,
       "E": 3,
       "A": 1,
-      "score": 45,
-      "band": "Moderate",
+      "score": 12,
+      "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "controlCode": "CTL-HOT-HC03-01",
+       "controlLabel": "Thermal insulation and guarded hot surfaces",
        "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Keep insulation and heat shields fitted; use non-contact thermometers and long probes.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 15,
+       "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
+       "controlCode": "CTL-HOT-HC04-02",
+       "controlLabel": "Label hot surfaces and residual heat",
        "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Hot surfaces marked; do not lean on or brace against the casing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 4,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 5,
+      "S": 2,
       "E": 2,
       "A": 1,
-      "score": 10,
+      "score": 4,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 60,
-   "maxResidualScore": 10,
-   "activityCode": "AEL-PIP-01-A003",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "147ee077-c351-5cb7-92d1-690b3c865f70",
-    "taskId": "6d881264-e606-5ed0-a769-92c91dcf7dc6",
-    "patternId": "777631a6-8b56-53ed-85b8-f427e5c397fa"
-   }
+   "maxInitialScore": 30,
+   "maxResidualScore": 4,
+   "activityCode": "AEL-PIP-01-A003"
   }
  ]
 }

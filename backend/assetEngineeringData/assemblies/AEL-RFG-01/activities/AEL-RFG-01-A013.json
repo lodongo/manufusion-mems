@@ -1,17 +1,17 @@
 {
  "code": "AEL-RFG-01-A013",
  "name": "Refrigeration condition monitoring",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.04",
+ "subcategoryName": "Predictive Maintenance",
  "activityTypeCode": "AT03",
  "activityTypeName": "Condition Monitoring and Prognostics",
  "nature": "CHECK",
- "objective": "Restore specified capacity, efficiency or functional performance through refrigeration condition monitoring.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Forecast or execute approved intervention before predicted failure through refrigeration condition monitoring.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-RFG-01-FM01",
   "AEL-RFG-01-FM04"
@@ -43,7 +43,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "4e24b491-4faa-5a9b-a3f1-25f086da531a"
+  "activityId": "43f7692f-0845-5f71-ab69-9918d8e60a41"
  },
  "tasks": [
   {
@@ -52,7 +52,7 @@
    "name": "Review refrigeration compressor suction and discharge trends",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Restore specified capacity, efficiency or functional performance. Review refrigeration compressor suction and discharge trends.",
+   "objective": "Forecast or execute approved intervention before predicted failure. Review refrigeration compressor suction and discharge trends.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -72,7 +72,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of review refrigeration compressor suction and discharge trends.",
+     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of review refrigeration compressor suction and discharge trends.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -168,7 +168,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -255,7 +255,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -277,8 +277,8 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -838,8 +838,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "4e24b491-4faa-5a9b-a3f1-25f086da531a",
-    "taskId": "04dccda7-8b5d-5a1f-bf34-a61977d441c7",
+    "activityId": "43f7692f-0845-5f71-ab69-9918d8e60a41",
+    "taskId": "444a3be9-a2fb-5893-a36e-798ab0b7ff53",
     "patternId": "b6212b9b-ca11-5a5c-aaab-152caacda409"
    }
   }

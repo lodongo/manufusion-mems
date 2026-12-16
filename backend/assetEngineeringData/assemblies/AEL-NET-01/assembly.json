@@ -100,15 +100,15 @@
    "rpn": 140,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-NET-01-A001",
-    "AEL-NET-01-A003",
-    "AEL-NET-01-A005",
-    "AEL-NET-01-A007",
+    "AEL-NET-01-A002",
+    "AEL-NET-01-A004",
+    "AEL-NET-01-A006",
     "AEL-NET-01-A008",
-    "AEL-NET-01-A010",
-    "AEL-NET-01-A013",
-    "AEL-NET-01-A017",
-    "AEL-NET-01-A021"
+    "AEL-NET-01-A009",
+    "AEL-NET-01-A011",
+    "AEL-NET-01-A014",
+    "AEL-NET-01-A018",
+    "AEL-NET-01-A022"
    ]
   },
   {
@@ -157,7 +157,8 @@
     "AEL-NET-01-A020",
     "AEL-NET-01-A021",
     "AEL-NET-01-A022",
-    "AEL-NET-01-A023"
+    "AEL-NET-01-A023",
+    "AEL-NET-01-A024"
    ]
   },
   {
@@ -183,7 +184,6 @@
    "rpn": 72,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-NET-01-A001",
     "AEL-NET-01-A002",
     "AEL-NET-01-A003",
     "AEL-NET-01-A004",
@@ -198,10 +198,11 @@
     "AEL-NET-01-A013",
     "AEL-NET-01-A014",
     "AEL-NET-01-A015",
-    "AEL-NET-01-A017",
-    "AEL-NET-01-A019",
-    "AEL-NET-01-A021",
-    "AEL-NET-01-A023"
+    "AEL-NET-01-A016",
+    "AEL-NET-01-A018",
+    "AEL-NET-01-A020",
+    "AEL-NET-01-A022",
+    "AEL-NET-01-A024"
    ]
   },
   {
@@ -227,28 +228,61 @@
    "rpn": 105,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-NET-01-A002",
-    "AEL-NET-01-A004",
-    "AEL-NET-01-A006",
-    "AEL-NET-01-A009",
-    "AEL-NET-01-A011",
+    "AEL-NET-01-A003",
+    "AEL-NET-01-A005",
+    "AEL-NET-01-A007",
+    "AEL-NET-01-A010",
     "AEL-NET-01-A012",
-    "AEL-NET-01-A014",
+    "AEL-NET-01-A013",
     "AEL-NET-01-A015",
-    "AEL-NET-01-A019",
-    "AEL-NET-01-A023"
+    "AEL-NET-01-A016",
+    "AEL-NET-01-A020",
+    "AEL-NET-01-A024"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The control network has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the control network itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The control network is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.05",
+   "subcategoryName": "Safety Rectification",
+   "reason": "The control network carries no safety function by itself; safety communication is designed and tested under the safeguarding assembly (AEL-SFG-01)."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The control network has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
   "failureModes": 4,
   "highCriticality": 0,
-  "activities": 23,
-  "tasks": 23,
-  "steps": 166,
-  "risks": 74,
-  "mitigations": 245,
+  "activities": 24,
+  "tasks": 24,
+  "steps": 171,
+  "risks": 75,
+  "mitigations": 247,
   "measurements": 46,
   "criticalSteps": 143,
   "importedTasks": 23,
@@ -262,7 +296,7 @@
    "MT02.04": 2,
    "MT02.05": 0,
    "MT02.06": 1,
-   "MT02.07": 0,
+   "MT02.07": 1,
    "MT02.08": 0,
    "MT03.01": 2,
    "MT03.02": 2,
@@ -274,13 +308,13 @@
    "MT03.08": 1
   },
   "activitiesByType": {
+   "AT02": 11,
    "AT04": 9,
-   "AT02": 10,
    "AT05": 4
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC01": 9,
+   "AC01": 10,
    "AC03": 10,
    "AC06": 4
   }

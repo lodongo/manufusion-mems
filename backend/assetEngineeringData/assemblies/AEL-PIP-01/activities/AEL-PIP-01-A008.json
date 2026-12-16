@@ -1,17 +1,17 @@
 {
  "code": "AEL-PIP-01-A008",
  "name": "Valve servicing",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.03",
- "subcategoryName": "Condition-Based Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.03",
+ "subcategoryName": "Intermittent Breakdown",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Identify or act on measured condition deterioration through valve servicing.",
- "trigger": "",
- "frequencyCode": "FRQ-012",
- "frequencyLabel": "On condition",
+ "objective": "Identify or eliminate intermittent functional failure through valve servicing.",
+ "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-PIP-01-FM01"
  ],
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "bddd562e-4e70-5004-98c0-aaf33c097fea"
+  "activityId": "c887c9b3-8f9a-555b-bb14-42c3751c9bdd"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Renew process valve seat and seal kit",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Identify or act on measured condition deterioration. Renew process valve seat and seal kit.",
+   "objective": "Identify or eliminate intermittent functional failure. Renew process valve seat and seal kit.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -75,7 +75,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of renew process valve seat and seal kit.",
+     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of renew process valve seat and seal kit.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -203,7 +203,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
+     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -275,7 +275,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
+     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -852,8 +852,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "bddd562e-4e70-5004-98c0-aaf33c097fea",
-    "taskId": "b9d368a1-b3fb-5460-8182-893725f71d40",
+    "activityId": "c887c9b3-8f9a-555b-bb14-42c3751c9bdd",
+    "taskId": "e686ff32-3065-5efd-a5b0-0455f803175e",
     "patternId": "777631a6-8b56-53ed-85b8-f427e5c397fa"
    }
   }

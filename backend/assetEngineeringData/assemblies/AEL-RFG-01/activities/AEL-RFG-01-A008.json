@@ -1,17 +1,17 @@
 {
  "code": "AEL-RFG-01-A008",
  "name": "Refrigeration condition monitoring",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.04",
- "subcategoryName": "Predictive Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.02",
+ "subcategoryName": "Partial Breakdown",
  "activityTypeCode": "AT03",
  "activityTypeName": "Condition Monitoring and Prognostics",
  "nature": "CHECK",
- "objective": "Forecast or execute approved intervention before predicted failure through refrigeration condition monitoring.",
- "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "objective": "Restore lost subsystem or degraded required function through refrigeration condition monitoring.",
+ "trigger": "Restore lost subsystem or degraded required function: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-RFG-01-FM01",
   "AEL-RFG-01-FM04"
@@ -43,7 +43,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "43f7692f-0845-5f71-ab69-9918d8e60a41"
+  "activityId": "a12b5dd4-3789-507f-a877-53a092966278"
  },
  "tasks": [
   {
@@ -52,7 +52,7 @@
    "name": "Review refrigeration compressor suction and discharge trends",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Forecast or execute approved intervention before predicted failure. Review refrigeration compressor suction and discharge trends.",
+   "objective": "Restore lost subsystem or degraded required function. Review refrigeration compressor suction and discharge trends.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -72,7 +72,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of review refrigeration compressor suction and discharge trends.",
+     "instruction": "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs. Confirm asset/assembly identity and applicability of review refrigeration compressor suction and discharge trends.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -168,7 +168,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
+     "instruction": "Record subsystem recovery, remaining restrictions and actual functional loss duration.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -255,7 +255,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
+     "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -277,7 +277,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -838,8 +838,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "43f7692f-0845-5f71-ab69-9918d8e60a41",
-    "taskId": "444a3be9-a2fb-5893-a36e-798ab0b7ff53",
+    "activityId": "a12b5dd4-3789-507f-a877-53a092966278",
+    "taskId": "43e01ce3-feb4-57a8-8d7e-8a9195856d56",
     "patternId": "b6212b9b-ca11-5a5c-aaab-152caacda409"
    }
   }

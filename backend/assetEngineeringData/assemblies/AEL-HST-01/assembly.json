@@ -68,7 +68,34 @@
   }
  ],
  "failureModes": [],
+ "subcategoryExclusions": [],
  "statistics": {
+  "coverage": {
+   "covered": 0,
+   "notApplicable": 0,
+   "missing": [
+    "MT01.01",
+    "MT01.02",
+    "MT01.03",
+    "MT02.01",
+    "MT02.02",
+    "MT02.03",
+    "MT02.04",
+    "MT02.05",
+    "MT02.06",
+    "MT02.07",
+    "MT02.08",
+    "MT03.01",
+    "MT03.02",
+    "MT03.03",
+    "MT03.04",
+    "MT03.05",
+    "MT03.06",
+    "MT03.07",
+    "MT03.08"
+   ],
+   "complete": false
+  },
   "components": 6,
   "failureModes": 0,
   "highCriticality": 0,

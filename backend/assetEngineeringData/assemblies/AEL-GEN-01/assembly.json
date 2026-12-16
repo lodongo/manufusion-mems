@@ -127,14 +127,20 @@
    "rpn": 144,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-GEN-01-A003",
-    "AEL-GEN-01-A004",
+    "AEL-GEN-01-A002",
     "AEL-GEN-01-A005",
+    "AEL-GEN-01-A007",
     "AEL-GEN-01-A008",
-    "AEL-GEN-01-A009",
+    "AEL-GEN-01-A010",
     "AEL-GEN-01-A011",
-    "AEL-GEN-01-A012",
-    "AEL-GEN-01-A013"
+    "AEL-GEN-01-A014",
+    "AEL-GEN-01-A015",
+    "AEL-GEN-01-A016",
+    "AEL-GEN-01-A019",
+    "AEL-GEN-01-A020",
+    "AEL-GEN-01-A022",
+    "AEL-GEN-01-A023",
+    "AEL-GEN-01-A024"
    ]
   },
   {
@@ -163,10 +169,18 @@
    "criticality": "Medium",
    "recommendedActions": [
     "AEL-GEN-01-A002",
+    "AEL-GEN-01-A003",
+    "AEL-GEN-01-A004",
+    "AEL-GEN-01-A005",
     "AEL-GEN-01-A006",
-    "AEL-GEN-01-A007",
+    "AEL-GEN-01-A008",
     "AEL-GEN-01-A010",
-    "AEL-GEN-01-A014"
+    "AEL-GEN-01-A011",
+    "AEL-GEN-01-A013",
+    "AEL-GEN-01-A017",
+    "AEL-GEN-01-A018",
+    "AEL-GEN-01-A021",
+    "AEL-GEN-01-A025"
    ]
   },
   {
@@ -192,11 +206,12 @@
    "rpn": 72,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-GEN-01-A002",
-    "AEL-GEN-01-A006",
-    "AEL-GEN-01-A007",
-    "AEL-GEN-01-A010",
-    "AEL-GEN-01-A014"
+    "AEL-GEN-01-A009",
+    "AEL-GEN-01-A013",
+    "AEL-GEN-01-A017",
+    "AEL-GEN-01-A018",
+    "AEL-GEN-01-A021",
+    "AEL-GEN-01-A025"
    ]
   },
   {
@@ -222,7 +237,9 @@
    "rpn": 108,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-GEN-01-A001"
+    "AEL-GEN-01-A001",
+    "AEL-GEN-01-A002",
+    "AEL-GEN-01-A011"
    ]
   },
   {
@@ -250,59 +267,82 @@
    "rpn": 84,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-GEN-01-A002",
+    "AEL-GEN-01-A003",
+    "AEL-GEN-01-A004",
     "AEL-GEN-01-A006",
-    "AEL-GEN-01-A007",
-    "AEL-GEN-01-A010",
-    "AEL-GEN-01-A014"
+    "AEL-GEN-01-A009",
+    "AEL-GEN-01-A012",
+    "AEL-GEN-01-A013",
+    "AEL-GEN-01-A017",
+    "AEL-GEN-01-A018",
+    "AEL-GEN-01-A021",
+    "AEL-GEN-01-A025"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The generator set has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 18,
+   "notApplicable": 1,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 5,
   "highCriticality": 3,
-  "activities": 14,
-  "tasks": 14,
-  "steps": 99,
-  "risks": 84,
-  "mitigations": 228,
+  "activities": 25,
+  "tasks": 25,
+  "steps": 158,
+  "risks": 107,
+  "mitigations": 306,
   "measurements": 25,
-  "criticalSteps": 79,
+  "criticalSteps": 88,
   "importedTasks": 13,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
-   "MT01.03": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
+   "MT01.03": 1,
    "MT02.01": 2,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 2,
    "MT02.06": 1,
    "MT02.07": 4,
-   "MT02.08": 0,
+   "MT02.08": 1,
    "MT03.01": 3,
-   "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
    "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
+   "MT03.07": 1,
    "MT03.08": 1
   },
   "activitiesByType": {
    "AT15": 1,
+   "AT11": 4,
+   "AT04": 3,
+   "AT07": 5,
+   "AT10": 1,
+   "AT05": 1,
+   "AT13": 1,
    "AT12": 5,
-   "AT07": 4,
    "AT06": 4
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC05": 1,
-   "AC03": 5,
-   "AC01": 4,
-   "AC06": 4
+   "AC05": 3,
+   "AC06": 6,
+   "AC03": 10,
+   "AC01": 6
   }
  },
  "references": [],

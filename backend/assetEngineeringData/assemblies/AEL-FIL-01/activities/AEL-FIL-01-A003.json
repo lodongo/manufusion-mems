@@ -1,32 +1,28 @@
 {
  "code": "AEL-FIL-01-A003",
- "name": "Quality verification",
- "categoryCode": "MT01",
- "categoryName": "Breakdown Maintenance",
- "subcategoryCode": "MT01.03",
- "subcategoryName": "Intermittent Breakdown",
+ "name": "Operator filler start-up checks",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.02",
+ "subcategoryName": "Autonomous Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Identify or eliminate intermittent functional failure through quality verification.",
- "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Confirm fill level, nozzle cleanliness and change parts at start-up.",
+ "trigger": "",
+ "frequencyCode": "FRQ-001",
+ "frequencyLabel": "Every shift",
  "addressesFailureModes": [
+  "AEL-FIL-01-FM01",
   "AEL-FIL-01-FM02"
  ],
  "disciplineCodes": [
+  "DIS-001",
   "DIS-041"
  ],
- "energySourceCodes": [
-  "SAF_03_02_001",
-  "SAF_03_02_010"
- ],
- "energySourceLabels": [
-  "Rotating shaft",
-  "Moving machine element"
- ],
- "durationMinutes": 40,
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 20,
  "governingClass": "AC01",
  "taskClasses": [
   "AC01"
@@ -35,199 +31,114 @@
  "maxInitialScore": 48,
  "maxResidualScore": 6,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "3e6a6615-3802-556c-954d-b33bea8aea79"
- },
  "tasks": [
   {
    "code": "AEL-FIL-01-A003-T01",
    "sequence": 1,
-   "name": "Verify filler head volume distribution using approved sample plan",
+   "name": "Check fill level and nozzles at start-up",
    "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Identify or eliminate intermittent functional failure. Verify filler head volume distribution using approved sample plan.",
+   "machineState": "STOPPED_NOT_ISOLATED",
+   "objective": "",
    "disciplineCodes": [
+    "DIS-001",
     "DIS-041"
    ],
-   "energySourceCodes": [
-    "SAF_03_02_001",
-    "SAF_03_02_010"
-   ],
-   "energySourceLabels": [
-    "Rotating shaft",
-    "Moving machine element"
-   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of verify filler head volume distribution using approved sample plan.",
+     "title": "",
+     "instruction": "Stop the filler with its normal control and confirm it is stopped; do not open guards or reach into moving parts.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Beverage filler only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
+     "title": "",
+     "instruction": "Check the change parts fitted match the product format.",
+     "phase": "EXECUTE",
      "minutes": 4,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
       "SAF_01_21_002"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm approved fill specification, format, measurement method and sampling plan",
+     "instruction": "Inspect nozzles for residue after CIP.",
      "phase": "EXECUTE",
-     "minutes": 6,
+     "minutes": 3,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Sample context established",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
+      "SAF_01_21_002"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Measure collected containers in designated safe sample area and retain head traceability where available",
+     "instruction": "Check the fill level of the first containers from every valve.",
      "phase": "EXECUTE",
-     "minutes": 12,
+     "minutes": 3,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Volume readings captured",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
+      "SAF_01_21_002"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Compare head distribution and outliers against approved limits and initiate quality disposition",
-     "phase": "EXECUTE",
-     "minutes": 8,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Quality deviations identified",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Fill volume documented against approved equipment-specific acceptance criteria",
-    "Out-of-spec samples documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Filler head variation assessed and affected product disposition recorded"
+    "Change parts correct",
+    "Nozzles clean",
+    "Fill level in tolerance"
    ],
-   "expectedEndState": "Filler head variation assessed and affected product disposition recorded",
-   "measurements": [
-    {
-     "code": "AEL-FIL-01-A003-T01-M01",
-     "name": "Fill volume",
-     "unit": "mL",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Beverage filler test/inspection procedure for fill volume; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Beverage filler OEM/design/quality/legal acceptance specification for fill volume"
-     }
-    },
-    {
-     "code": "AEL-FIL-01-A003-T01-M02",
-     "name": "Out-of-spec samples",
-     "unit": "count",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Beverage filler test/inspection procedure for out-of-spec samples; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Beverage filler OEM/design/quality/legal acceptance specification for out-of-spec samples"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Calibrated volume or mass instrument",
-    "Approved sampling plan"
+    "Fill level gauge"
    ],
    "spares": [],
-   "competencies": [
-    "Competent quality personnel for Beverage filler",
-    "Approved verify filler head volume distribution using approved sample plan method",
-    "Site-specific safe work and stop-work authorization"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Beverage filler"
+     "Rotary filler (bowl and filling valves)"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
-   "ppeCodes": [
-    "SAF_09_01_003",
-    "SAF_09_04_001"
-   ],
-   "durationMinutes": 40,
+   "ppeCodes": [],
+   "durationMinutes": 20,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -235,32 +146,25 @@
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Beverage filler manufacturer/model maintenance or approved engineering procedure: Verify filler head volume distribution using approved sample plan",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -272,7 +176,8 @@
    "decision": {
     "revision": 1,
     "answers": {
-     "routine": "no",
+     "routine": "yes",
+     "stop": "yes",
      "body": "no",
      "door": "no",
      "moving": "no",
@@ -291,7 +196,12 @@
      {
       "key": "routine",
       "question": "Is this a normal, routine, repetitive task integral to production?",
-      "answer": "no"
+      "answer": "yes"
+     },
+     {
+      "key": "stop",
+      "question": "Does the equipment need to stop to perform the task?",
+      "answer": "yes"
      },
      {
       "key": "body",
@@ -331,149 +241,13 @@
    "risks": [
     {
      "code": "AEL-FIL-01-A003-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Verify filler head volume distribution using approved sample plan’ on the beverage filler, at step 1 confirm maintenance objective and scope; 3 confirm approved fill specification, format, measurement method and…; 4 measure collected containers in designated safe sample area and retain…; 5 compare head distribution and outliers against approved limits and…; 6 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
-     "injuryCodes": [
-      "INJ-HUM-01"
-     ],
-     "injuryLabels": [
-      "Task-specific crush or impact injury"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-FIL-01-A003-T01-R02",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_001",
-     "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Verify filler head volume distribution using approved sample plan’ on the beverage filler, at step 2 confirm safe external observation boundary; 3 confirm approved fill specification, format, measurement method and…; 4 measure collected containers in designated safe sample area and retain…; 5 compare head distribution and outliers against approved limits and….",
-     "consequence": "Entanglement if guarding is breached",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 2,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 20,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-02",
-       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
-       "hierarchyCode": "HC04",
-       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-FIL-01-A003-T01-R03",
      "hazardCode": "SAF_01_21_002",
      "hazardLabel": "Food product contamination",
      "hazardCategory": "Specialist operations",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Verify filler head volume distribution using approved sample plan’ on the beverage filler, at step 2 confirm safe external observation boundary; 3 confirm approved fill specification, format, measurement method and…; 4 measure collected containers in designated safe sample area and retain…; 5 compare head distribution and outliers against approved limits and….",
-     "consequence": "Product contamination and consumer illness",
+     "exposure": "Product-contact surfaces, product or packaging of the filler exposed during ‘Check fill level and nozzles at start-up’; tools, parts, lubricants, debris or people can contaminate them.",
+     "consequence": "Foreign material, chemical or microbial contamination of food or packaging reaching the consumer",
      "injuryCodes": [
       "INJ-FOOD-01"
      ],
@@ -496,7 +270,7 @@
        "controlCode": "CTL-FOOD-HC02-03",
        "controlLabel": "Use hygienic compatible materials",
        "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the beverage filler; no glass or brittle plastic in the zone.",
+       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the filler; no glass or brittle plastic in the zone.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
@@ -505,35 +279,47 @@
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
-       "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FOOD-HC03-01",
+       "controlLabel": "Hygienic equipment design and segregated flows",
+       "hierarchyCode": "HC03",
+       "instruction": "Remove or cover product and packaging, segregate the work zone and keep product-contact surfaces protected while ‘Check fill level and nozzles at start-up’ is done.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 6,
+       "scoreAfterClosure": 12,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
+       "controlCode": "CTL-FOOD-HC03-02",
+       "controlLabel": "Validated cleaning and sanitation system",
+       "hierarchyCode": "HC03",
+       "instruction": "Run the validated clean or CIP of the filler after the work and before product contact; record the cycle.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
        "controlCode": "CTL-FOOD-HC04-02",
        "controlLabel": "Verify sanitation and line clearance",
        "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Account for every tool, part and fastener; complete hygiene release and line clearance before restart.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 4,
+       "sequence": 5,
        "controlCode": "CTL-FOOD-HC04-03",
        "controlLabel": "Traceability and hold/release procedure",
        "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Hold product made since the last good check until quality releases it if a part, fastener or fragment is missing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 6,
@@ -554,14 +340,7 @@
    ],
    "maxInitialScore": 48,
    "maxResidualScore": 6,
-   "activityCode": "AEL-FIL-01-A003",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "3e6a6615-3802-556c-954d-b33bea8aea79",
-    "taskId": "cec306da-4aa5-564e-937d-88cb86e48868",
-    "patternId": "73ffc51b-a250-5a22-b43d-89034fdbe2fa"
-   }
+   "activityCode": "AEL-FIL-01-A003"
   }
  ]
 }
