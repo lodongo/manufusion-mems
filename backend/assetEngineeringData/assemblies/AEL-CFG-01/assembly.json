@@ -2,120 +2,281 @@
  "code": "AEL-CFG-01",
  "name": "Industrial centrifuge or separator",
  "family": "Process machinery",
- "status": "PLANNED",
- "description": "High-speed bowl or decanter with drive, bearings and discharge system.",
- "function": "Separate solids and liquids by centrifugal force.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "High-speed bowl (with a scroll in decanters) driven through a gearbox or belt, on bearings, with a solids discharge system and vibration monitoring.",
+ "function": "Separate solids from liquid or liquids from each other to the required clarity and dryness.",
+ "performanceStandard": "Separation efficiency and cake dryness at target; vibration below alarm; bowl and scroll wear within limits; discharge system working.",
+ "operatingContext": "Very high stored kinetic energy; imbalance from uneven build-up or wear can destroy the machine; run-down takes a long time.",
  "sectors": [
   "SEC-FNB",
-  "SEC-CHE",
   "SEC-PHA",
+  "SEC-CHE",
   "SEC-WTR",
-  "SEC-OIL"
+  "SEC-WST",
+  "SEC-OIL",
+  "SEC-MIN"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Disc stack separators",
+  "Decanter centrifuges",
+  "Basket centrifuges"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-031"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_01_010",
+  "SAF_03_06_101",
+  "SAF_03_07_103",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Variable speed drive",
+  "Pressurized process liquid",
+  "CIP chemical circuit",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-CFG-01-C01",
    "name": "Bowl",
-   "function": ""
+   "function": "Rotating separation chamber"
   },
   {
    "code": "AEL-CFG-01-C02",
    "name": "Scroll (decanter)",
-   "function": ""
+   "function": "Conveys solids"
   },
   {
    "code": "AEL-CFG-01-C03",
    "name": "Drive and gearbox",
-   "function": ""
+   "function": "Drive the bowl and scroll"
   },
   {
    "code": "AEL-CFG-01-C04",
    "name": "Bearings",
-   "function": ""
+   "function": "Support the rotor"
   },
   {
    "code": "AEL-CFG-01-C05",
    "name": "Discharge system",
-   "function": ""
+   "function": "Ejects solids"
   },
   {
    "code": "AEL-CFG-01-C06",
    "name": "Vibration monitoring",
-   "function": ""
+   "function": "Protects against imbalance"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-CFG-01-FM01",
+   "component": "Bowl",
+   "function": "",
+   "failureMode": "Imbalance from build-up or wear",
+   "failureMasterCode": "FM-I-603ECB5F1444",
+   "failureMasterLabel": "Rotor fails to maintain balance",
+   "mechanism": "Uneven solids build-up or erosion",
+   "causes": [
+    "Poor cleaning",
+    "Abrasive solids"
+   ],
+   "localEffect": "Vibration rise",
+   "endEffect": "Catastrophic failure",
+   "detectionMethods": [
+    "Vibration"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CFG-01-A001",
+    "AEL-CFG-01-A003",
+    "AEL-CFG-01-A004",
+    "AEL-CFG-01-A005",
+    "AEL-CFG-01-A007",
+    "AEL-CFG-01-A008",
+    "AEL-CFG-01-A009",
+    "AEL-CFG-01-A010",
+    "AEL-CFG-01-A012",
+    "AEL-CFG-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-CFG-01-FM02",
+   "component": "Scroll (decanter)",
+   "function": "",
+   "failureMode": "Scroll flight wear",
+   "failureMasterCode": "FM-I-F7A108CF575B",
+   "failureMasterLabel": "Conveyor fails to transport material",
+   "mechanism": "Abrasive wear of tiles or hard-facing",
+   "causes": [
+    "Abrasive solids"
+   ],
+   "localEffect": "Wet cake",
+   "endEffect": "Separation loss",
+   "detectionMethods": [
+    "Inspection",
+    "Cake dryness"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CFG-01-A004",
+    "AEL-CFG-01-A006",
+    "AEL-CFG-01-A007",
+    "AEL-CFG-01-A011",
+    "AEL-CFG-01-A013",
+    "AEL-CFG-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-CFG-01-FM03",
+   "component": "Bearings",
+   "function": "",
+   "failureMode": "Main bearing failure",
+   "failureMasterCode": "FM-I-6A45F718202F",
+   "failureMasterLabel": "Bearing fails to sustain cyclic rolling load",
+   "mechanism": "Lubrication or contamination",
+   "causes": [
+    "Missed lubrication"
+   ],
+   "localEffect": "Temperature and vibration",
+   "endEffect": "Seizure",
+   "detectionMethods": [
+    "Vibration",
+    "Temperature"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CFG-01-A003",
+    "AEL-CFG-01-A005",
+    "AEL-CFG-01-A007",
+    "AEL-CFG-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-CFG-01-FM04",
+   "component": "Discharge system",
+   "function": "",
+   "failureMode": "Discharge fails",
+   "failureMasterCode": "FM-I-5B047C9B3BE7",
+   "failureMasterLabel": "Transfer system fails to remove material",
+   "mechanism": "Blocked ports or hydraulic fault",
+   "causes": [
+    "Product build-up"
+   ],
+   "localEffect": "Bowl fills",
+   "endEffect": "Imbalance",
+   "detectionMethods": [
+    "Discharge monitoring"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CFG-01-A001",
+    "AEL-CFG-01-A002",
+    "AEL-CFG-01-A014"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The centrifuge does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the centrifuge itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The centrifuge is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the centrifuge because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 68,
+  "risks": 17,
+  "mitigations": 66,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT03": 3,
+   "AT11": 1,
+   "AT08": 1,
+   "AT07": 1,
+   "AT09": 3,
+   "AT06": 2,
+   "AT01": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 5,
+   "AC01": 8,
+   "AC20": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,

@@ -2,120 +2,288 @@
  "code": "AEL-AGT-01",
  "name": "Agitator and mixer drive",
  "family": "Process machinery",
- "status": "PLANNED",
- "description": "Top-entry agitator with gearbox, shaft, impellers and seal on a vessel.",
- "function": "Mix and suspend the vessel contents to the required homogeneity.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Top-mounted gear motor driving a shaft with coupling, impellers, a mechanical seal or stuffing box and, on long shafts, a steady bearing, on a vessel mounting.",
+ "function": "Mix the vessel contents to the required uniformity, suspension or heat transfer.",
+ "performanceStandard": "Shaft run-out within limit; seal leak-free; motor power within the normal band; no vibration rise.",
+ "operatingContext": "Seals see vessel pressure and product; shaft deflection from unbalanced impellers wears seals; vessel entry is a confined space.",
  "sectors": [
   "SEC-CHE",
   "SEC-FNB",
   "SEC-PHA",
   "SEC-WTR",
-  "SEC-MIN"
+  "SEC-MIN",
+  "SEC-PPR",
+  "SEC-OIL"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Reactor agitators",
+  "Mixing tanks",
+  "Flocculation mixers"
+ ],
  "disciplineCodes": [
   "DIS-002"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_103",
+  "SAF_03_06_101",
+  "SAF_03_07_126",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Gear train",
+  "Pressurized process liquid",
+  "Mixed incompatible chemical inventory",
+  "Hot surface",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-AGT-01-C01",
    "name": "Gear motor",
-   "function": ""
+   "function": "Drives the shaft"
   },
   {
    "code": "AEL-AGT-01-C02",
    "name": "Shaft and coupling",
-   "function": ""
+   "function": "Transmit torque"
   },
   {
    "code": "AEL-AGT-01-C03",
    "name": "Impellers",
-   "function": ""
+   "function": "Mix the contents"
   },
   {
    "code": "AEL-AGT-01-C04",
    "name": "Mechanical seal or stuffing box",
-   "function": ""
+   "function": "Seals the vessel"
   },
   {
    "code": "AEL-AGT-01-C05",
    "name": "Steady bearing",
-   "function": ""
+   "function": "Supports long shafts"
   },
   {
    "code": "AEL-AGT-01-C06",
    "name": "Mounting",
-   "function": ""
+   "function": "Fixes the drive to the vessel"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-AGT-01-FM01",
+   "component": "Mechanical seal or stuffing box",
+   "function": "",
+   "failureMode": "Seal leakage",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Face wear from shaft run-out and dry running",
+   "causes": [
+    "Shaft deflection",
+    "Barrier fluid loss"
+   ],
+   "localEffect": "Leakage or barrier fluid loss",
+   "endEffect": "Release of vessel contents",
+   "detectionMethods": [
+    "Barrier pot level",
+    "Visual"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-AGT-01-A002",
+    "AEL-AGT-01-A003",
+    "AEL-AGT-01-A004",
+    "AEL-AGT-01-A006",
+    "AEL-AGT-01-A007",
+    "AEL-AGT-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-AGT-01-FM02",
+   "component": "Shaft and coupling",
+   "function": "",
+   "failureMode": "Shaft run-out excessive",
+   "failureMasterCode": "FM-I-0004E655C802",
+   "failureMasterLabel": "Shaft fails to maintain concentricity",
+   "mechanism": "Bent shaft or worn gearbox bearings",
+   "causes": [
+    "Impeller imbalance",
+    "Hydraulic loads"
+   ],
+   "localEffect": "Vibration",
+   "endEffect": "Seal and gearbox failure",
+   "detectionMethods": [
+    "Run-out measurement",
+    "Vibration"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-AGT-01-A001",
+    "AEL-AGT-01-A005",
+    "AEL-AGT-01-A009",
+    "AEL-AGT-01-A011",
+    "AEL-AGT-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-AGT-01-FM03",
+   "component": "Gear motor",
+   "function": "",
+   "failureMode": "Gearbox bearing failure",
+   "failureMasterCode": "FM-I-6A45F718202F",
+   "failureMasterLabel": "Bearing fails to sustain cyclic rolling load",
+   "mechanism": "Overhung load and lubrication",
+   "causes": [
+    "Oil degradation"
+   ],
+   "localEffect": "Noise and heat",
+   "endEffect": "Agitator stop",
+   "detectionMethods": [
+    "Vibration",
+    "Oil analysis"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 63,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-AGT-01-A001",
+    "AEL-AGT-01-A003",
+    "AEL-AGT-01-A004",
+    "AEL-AGT-01-A005",
+    "AEL-AGT-01-A006",
+    "AEL-AGT-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-AGT-01-FM04",
+   "component": "Impellers",
+   "function": "",
+   "failureMode": "Impeller loose or eroded",
+   "failureMasterCode": "FM-I-3F102D962C79",
+   "failureMasterLabel": "Mixing system fails to achieve uniformity",
+   "mechanism": "Erosion or loosening of hub bolts",
+   "causes": [
+    "Abrasive slurry",
+    "Corrosion"
+   ],
+   "localEffect": "Power change",
+   "endEffect": "Poor mixing and imbalance",
+   "detectionMethods": [
+    "Power trend",
+    "Inspection"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-AGT-01-A008",
+    "AEL-AGT-01-A010",
+    "AEL-AGT-01-A012",
+    "AEL-AGT-01-A013"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The agitator does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the agitator beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the agitator itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The agitator is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the agitator because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 66,
+  "risks": 22,
+  "mitigations": 99,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 24,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT07": 2,
+   "AT03": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 4,
+   "AC20": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,

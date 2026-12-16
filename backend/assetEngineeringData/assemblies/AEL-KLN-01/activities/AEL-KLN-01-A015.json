@@ -1,0 +1,614 @@
+{
+ "code": "AEL-KLN-01-A015",
+ "name": "Shell section replacement",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.08",
+ "subcategoryName": "Corrective Overhaul",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Restore a deformed shell.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-KLN-01-FM01"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_03_001",
+  "SAF_03_03_003",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_07_001"
+ ],
+ "energySourceLabels": [
+  "Suspended load",
+  "Elevated machine component",
+  "AC mains",
+  "Motor control centre",
+  "Flammable liquid"
+ ],
+ "durationMinutes": 10080,
+ "governingClass": "AC20",
+ "taskClasses": [
+  "AC20"
+ ],
+ "permits": [
+  "SAF_08_04_001",
+  "SAF_08_03_001",
+  "SAF_08_02_001"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-KLN-01-A015-T01",
+   "sequence": 1,
+   "name": "Replace a deformed shell section",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_03_001",
+    "SAF_03_03_003",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_07_001"
+   ],
+   "energySourceLabels": [
+    "Suspended load",
+    "Elevated machine component",
+    "AC mains",
+    "Motor control centre",
+    "Flammable liquid"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the kiln identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 12,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Flammable liquid. Release or restrain stored energy: Suspended load; Elevated machine component. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 12,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Cut out and replace the section with the shell contractor.",
+     "phase": "EXECUTE",
+     "minutes": 3350,
+     "crew": 12,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_101",
+      "SAF_01_07_005",
+      "SAF_01_14_001"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Weld and inspect to the approved procedure.",
+     "phase": "EXECUTE",
+     "minutes": 3350,
+     "crew": 12,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_101",
+      "SAF_01_07_005",
+      "SAF_01_14_001"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Reline the replaced section and dry out to the refractory curve.",
+     "phase": "EXECUTE",
+     "minutes": 3350,
+     "crew": 12,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_101",
+      "SAF_01_07_005",
+      "SAF_01_14_001"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 12,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Section replaced"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Rotary kiln"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_001",
+    "SAF_09_04_001",
+    "SAF_09_03_007",
+    "SAF_09_01_006",
+    "SAF_09_03_008",
+    "SAF_09_03_003",
+    "SAF_09_04_004"
+   ],
+   "durationMinutes": 10080,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 12,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "yes"
+    },
+    "verdict": {
+     "code": "AC20",
+     "label": "Other Hazardous / Nonroutine Work",
+     "reason": "Other hazards or permit-triggering conditions are present. Assess all applicable additional classes.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "yes"
+     }
+    ],
+    "additionalClasses": [
+     "AC14",
+     "AC09",
+     "AC10"
+    ],
+    "additionalPermits": [
+     "SAF_08_02_001"
+    ],
+    "permits": [
+     "SAF_08_04_001",
+     "SAF_08_03_001",
+     "SAF_08_02_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-KLN-01-A015-T01-R01",
+     "hazardCode": "SAF_01_06_101",
+     "hazardLabel": "Dropped lifted equipment",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_03_001",
+     "energySourceLabel": "Suspended load",
+     "exposure": "Heavy or tandem lift of the kiln during ‘Replace a deformed shell section’, near other plant or over occupied areas.",
+     "consequence": "Dropped or swinging heavy load causing fatal injury or plant damage",
+     "injuryCodes": [
+      "INJ-LIFT-01",
+      "INJ-LIFT-02"
+     ],
+     "injuryLabels": [
+      "Crush fracture",
+      "Hand injury during rigging"
+     ],
+     "impactCode": "SAF_02_01_001",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-LIFT-HC01-02",
+       "controlLabel": "Eliminate personnel beneath load path",
+       "hierarchyCode": "HC01",
+       "instruction": "Route the lift so no person is ever below or between the load and fixed plant.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-LIFT-HC03-01",
+       "controlLabel": "Rated lifting equipment and certified lifting points",
+       "hierarchyCode": "HC03",
+       "instruction": "Use rated lifting equipment and certified lifting points sized for the full kiln mass with dynamic allowance.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-LIFT-HC04-01",
+       "controlLabel": "Competent lift planning and supervision",
+       "hierarchyCode": "HC04",
+       "instruction": "Prepare a written lift plan reviewed by a competent appointed person; check ground or floor bearing and crane radius.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-LIFT-HC04-04",
+       "controlLabel": "Control communications and exclusion zone",
+       "hierarchyCode": "HC04",
+       "instruction": "Exclusion zone, tag lines and a single signaller in radio contact.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-LIFT-HC05-04",
+       "controlLabel": "High visibility clothing near mobile cranes",
+       "hierarchyCode": "HC05",
+       "instruction": "High-visibility clothing and helmets for the lifting crew.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-KLN-01-A015-T01-R02",
+     "hazardCode": "SAF_01_07_005",
+     "hazardLabel": "Hot work ignition",
+     "hazardCategory": "Fire and explosion",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Welding, cutting or grinding on the kiln during ‘Replace a deformed shell section’; sparks and hot slag reach combustible material, oil residues or a flammable atmosphere, and fume is generated.",
+     "consequence": "Fire, burns and welding fume exposure",
+     "injuryCodes": [
+      "INJ-FIRE-01",
+      "INJ-FIRE-02"
+     ],
+     "injuryLabels": [
+      "Partial- or full-thickness burns",
+      "Smoke inhalation and carbon monoxide poisoning"
+     ],
+     "impactCode": "SAF_02_03_006",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 48,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-FIRE-HC02-03",
+       "controlLabel": "Substitute cold work for hot work where feasible",
+       "hierarchyCode": "HC02",
+       "instruction": "Use bolted, clamped or cold-work repair methods where the design allows instead of hot work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 24,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-WEL-HC03-02",
+       "controlLabel": "Welding screens and spark containment",
+       "hierarchyCode": "HC03",
+       "instruction": "Fit welding screens and fire blankets; remove or cover combustibles within 11 m of the kiln.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-WEL-HC03-01",
+       "controlLabel": "Local fume extraction",
+       "hierarchyCode": "HC03",
+       "instruction": "Use local fume extraction at the arc or cut.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FIRE-HC04-02",
+       "controlLabel": "Hot work permit and fire watch where required",
+       "hierarchyCode": "HC04",
+       "instruction": "Hot work permit with a gas test where flammables may be present, and a fire watch during the work and for 60 minutes after.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-WEL-HC05-02",
+       "controlLabel": "Heat-resistant welding gloves and clothing",
+       "hierarchyCode": "HC05",
+       "instruction": "Welding helmet with the right filter shade, leather gloves and flame-resistant clothing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 2,
+      "E": 1,
+      "A": 2,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-KLN-01-A015-T01-R03",
+     "hazardCode": "SAF_01_14_001",
+     "hazardLabel": "Oxygen deficient atmosphere",
+     "hazardCategory": "Confined spaces",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Entry into the kiln vessel, casing or pit during ‘Replace a deformed shell section’; oxygen-deficient, toxic or flammable atmosphere and difficult rescue.",
+     "consequence": "Asphyxiation, poisoning or entrapment inside the confined space",
+     "injuryCodes": [
+      "INJ-ASPH-01",
+      "INJ-ASPH-02"
+     ],
+     "injuryLabels": [
+      "Hypoxic collapse",
+      "Loss of consciousness"
+     ],
+     "impactCode": "SAF_02_01_013",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ASPH-HC01-01",
+       "controlLabel": "Avoid entry by remote inspection or cleaning",
+       "hierarchyCode": "HC01",
+       "instruction": "Inspect with a camera or from the manway without entry wherever that achieves the purpose.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ASPH-HC03-03",
+       "controlLabel": "Positive isolation from gas and process inflow",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate the kiln from all inflows by blanking or disconnecting lines, not by valves alone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ASPH-HC03-01",
+       "controlLabel": "Fixed ventilation designed for actual atmosphere",
+       "hierarchyCode": "HC03",
+       "instruction": "Ventilate with forced air for the planned purge time before and during entry.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ASPH-HC04-01",
+       "controlLabel": "Competent confined-space classification and permit",
+       "hierarchyCode": "HC04",
+       "instruction": "Confined space entry permit issued by the competent authorizer.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ASPH-HC04-02",
+       "controlLabel": "Pre-entry and ongoing atmosphere testing as required",
+       "hierarchyCode": "HC04",
+       "instruction": "Test oxygen, flammable gas and toxic gas before entry and continuously during the work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 6,
+       "controlCode": "CTL-ASPH-HC04-03",
+       "controlLabel": "Attendant, communication and rescue plan",
+       "hierarchyCode": "HC04",
+       "instruction": "Trained attendant outside the entry, communication with the entrant and a rehearsed rescue plan with retrieval equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-KLN-01-A015"
+  }
+ ]
+}

@@ -2,117 +2,312 @@
  "code": "AEL-MIL-01",
  "name": "Tumbling mill (ball or SAG)",
  "family": "Bulk processing",
- "status": "PLANNED",
- "description": "Rotating shell with liners and grinding media, girth gear and pinion or gearless drive, trunnion bearings.",
- "function": "Grind ore or clinker to a target particle size.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Rotating shell with liners, girth gear and pinion drive, trunnion or shell bearings with high-pressure and low-pressure lubrication, feed chute and discharge trommel and an inching drive.",
+ "function": "Grind feed to the required product size at the design throughput and power draw.",
+ "performanceStandard": "Power draw and throughput at target; liner thickness above minimum; girth gear contact pattern even; bearing temperatures and lube pressures normal.",
+ "operatingContext": "Critical bottleneck equipment; frozen charge, liner bolt leaks and girth gear damage cause long stops; liner changes are major lifts with relining machines.",
  "sectors": [
   "SEC-MIN",
-  "SEC-CEM"
+  "SEC-CEM",
+  "SEC-PWR",
+  "SEC-CHE"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Ball mills",
+  "SAG mills",
+  "Cement finish mills"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-030",
+  "DIS-031"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_103",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_08_004",
+  "SAF_03_03_001",
+  "SAF_03_03_003",
+  "SAF_03_03_113"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Gear train",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Hot surface",
+  "Suspended load",
+  "Elevated machine component",
+  "Gravity-fed material column"
+ ],
  "components": [
   {
    "code": "AEL-MIL-01-C01",
    "name": "Shell and liners",
-   "function": ""
+   "function": "Contain and lift the charge"
   },
   {
    "code": "AEL-MIL-01-C02",
    "name": "Girth gear and pinion",
-   "function": ""
+   "function": "Drive the shell"
   },
   {
    "code": "AEL-MIL-01-C03",
    "name": "Trunnion bearings",
-   "function": ""
+   "function": "Support the mill"
   },
   {
    "code": "AEL-MIL-01-C04",
    "name": "Feed and discharge trommel",
-   "function": ""
+   "function": "Admit feed and screen discharge"
   },
   {
    "code": "AEL-MIL-01-C05",
    "name": "Lubrication systems",
-   "function": ""
+   "function": "Hydrostatic and gear lubrication"
   },
   {
    "code": "AEL-MIL-01-C06",
    "name": "Inching drive",
-   "function": ""
+   "function": "Positions the mill for maintenance"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-MIL-01-FM01",
+   "component": "Shell and liners",
+   "function": "",
+   "failureMode": "Liners worn or broken",
+   "failureMasterCode": "FM-I-55D1782FA1B4",
+   "failureMasterLabel": "Crushing surfaces fail to maintain geometry",
+   "mechanism": "Abrasion and impact wear of liners and lifters",
+   "causes": [
+    "Hard ore",
+    "Ball charge impact"
+   ],
+   "localEffect": "Power draw change",
+   "endEffect": "Shell damage and throughput loss",
+   "detectionMethods": [
+    "Liner thickness",
+    "Power trend"
+   ],
+   "severity": 7,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 126,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-MIL-01-A006",
+    "AEL-MIL-01-A007",
+    "AEL-MIL-01-A011",
+    "AEL-MIL-01-A013",
+    "AEL-MIL-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-MIL-01-FM02",
+   "component": "Girth gear and pinion",
+   "function": "",
+   "failureMode": "Gear tooth pitting or misalignment",
+   "failureMasterCode": "FM-I-87B9A8449720",
+   "failureMasterLabel": "Gear tooth surface fails to transmit load",
+   "mechanism": "Misalignment and lubrication breakdown cause pitting and scuffing",
+   "causes": [
+    "Thermal growth",
+    "Lubricant failure",
+    "Foundation movement"
+   ],
+   "localEffect": "Vibration and contact pattern change",
+   "endEffect": "Gear failure and long outage",
+   "detectionMethods": [
+    "Thermography",
+    "Vibration",
+    "Contact pattern"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MIL-01-A001",
+    "AEL-MIL-01-A003",
+    "AEL-MIL-01-A005",
+    "AEL-MIL-01-A010",
+    "AEL-MIL-01-A012",
+    "AEL-MIL-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-MIL-01-FM03",
+   "component": "Trunnion bearings",
+   "function": "",
+   "failureMode": "Bearing wipes from oil film loss",
+   "failureMasterCode": "FM-I-B2729E89AD1F",
+   "failureMasterLabel": "Bearing fails to maintain lubrication film",
+   "mechanism": "Hydrostatic oil pressure loss or contamination",
+   "causes": [
+    "HP pump failure",
+    "Contaminated oil"
+   ],
+   "localEffect": "Temperature rise",
+   "endEffect": "Bearing damage",
+   "detectionMethods": [
+    "Bearing temperature",
+    "Lube pressure"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 3,
+   "rpn": 54,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-MIL-01-A001",
+    "AEL-MIL-01-A004",
+    "AEL-MIL-01-A005",
+    "AEL-MIL-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-MIL-01-FM04",
+   "component": "Shell and liners",
+   "function": "",
+   "failureMode": "Liner bolt leak or breakage",
+   "failureMasterCode": "FM-I-00E5C5E481B7",
+   "failureMasterLabel": "Fastener fails to retain clamping force",
+   "mechanism": "Bolt loosening and seal failure",
+   "causes": [
+    "Impact",
+    "Wrong torque"
+   ],
+   "localEffect": "Slurry leak at bolt",
+   "endEffect": "Shell erosion",
+   "detectionMethods": [
+    "Visual leak check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-MIL-01-A002",
+    "AEL-MIL-01-A004",
+    "AEL-MIL-01-A007"
+   ]
+  },
+  {
+   "code": "AEL-MIL-01-FM05",
+   "component": "Feed and discharge trommel",
+   "function": "",
+   "failureMode": "Trommel panel torn",
+   "failureMasterCode": "FM-I-4371B7A6FB64",
+   "failureMasterLabel": "Screen fails to maintain aperture integrity",
+   "mechanism": "Wear and impact",
+   "causes": [
+    "Pebbles",
+    "Wear"
+   ],
+   "localEffect": "Pebbles to downstream",
+   "endEffect": "Pump and cyclone damage",
+   "detectionMethods": [
+    "Inspection"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-MIL-01-A009",
+    "AEL-MIL-01-A014"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The mill does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the mill itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The mill is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the mill because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 5,
+  "highCriticality": 2,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 73,
+  "risks": 26,
+  "mitigations": 98,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 21,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT08": 1,
+   "AT07": 1,
+   "AT03": 2,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2,
+   "AT01": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC01": 8,
+   "AC03": 7
+  }
  },
  "references": [],
  "executionAuthorized": false,

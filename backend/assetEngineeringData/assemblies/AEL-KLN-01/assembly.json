@@ -2,118 +2,287 @@
  "code": "AEL-KLN-01",
  "name": "Rotary kiln",
  "family": "Thermal processing",
- "status": "PLANNED",
- "description": "Inclined refractory-lined rotating shell on tyres and support rollers with girth gear drive and burner.",
- "function": "Heat solids to process temperature with controlled residence time.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Inclined rotating shell lined with refractory, carried on tyres and support rollers, driven by a girth gear, with inlet and outlet seals, burner and shell scanner.",
+ "function": "Process material at the required temperature profile and throughput with the shell protected by refractory.",
+ "performanceStandard": "Shell temperatures within the scanner limits; tyre migration and roller alignment within limits; seal leakage low; drive load stable.",
+ "operatingContext": "Hot spots from refractory failure deform the shell; roller misalignment overloads bearings; outages are long and costly.",
  "sectors": [
   "SEC-CEM",
+  "SEC-MIN",
+  "SEC-CHE",
   "SEC-MET",
-  "SEC-CHE"
+  "SEC-WST"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Cement kilns",
+  "Lime kilns",
+  "Calciners"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-011",
+  "DIS-031"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_103",
+  "SAF_03_08_004",
+  "SAF_03_08_117",
+  "SAF_03_07_001",
+  "SAF_03_03_001",
+  "SAF_03_03_003"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Gear train",
+  "Hot surface",
+  "Hot exhaust duct",
+  "Flammable liquid",
+  "Suspended load",
+  "Elevated machine component"
+ ],
  "components": [
   {
    "code": "AEL-KLN-01-C01",
    "name": "Shell and refractory",
-   "function": ""
+   "function": "Contain the process and protect the shell"
   },
   {
    "code": "AEL-KLN-01-C02",
    "name": "Tyres and support rollers",
-   "function": ""
+   "function": "Carry the shell"
   },
   {
    "code": "AEL-KLN-01-C03",
    "name": "Girth gear and drive",
-   "function": ""
+   "function": "Rotate the kiln"
   },
   {
    "code": "AEL-KLN-01-C04",
    "name": "Inlet and outlet seals",
-   "function": ""
+   "function": "Limit air ingress"
   },
   {
    "code": "AEL-KLN-01-C05",
    "name": "Burner",
-   "function": ""
+   "function": "Heats the kiln"
   },
   {
    "code": "AEL-KLN-01-C06",
    "name": "Shell scanner",
-   "function": ""
+   "function": "Monitors shell temperature"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-KLN-01-FM01",
+   "component": "Shell and refractory",
+   "function": "",
+   "failureMode": "Refractory loss causing hot spot",
+   "failureMasterCode": "FM-I-1CF8DA1FB60D",
+   "failureMasterLabel": "Insulation fails to limit heat loss",
+   "mechanism": "Refractory spalling or erosion exposes the shell",
+   "causes": [
+    "Thermal shock",
+    "Chemical attack",
+    "Coating loss"
+   ],
+   "localEffect": "Hot spot on scanner",
+   "endEffect": "Shell deformation and outage",
+   "detectionMethods": [
+    "Shell scanner"
+   ],
+   "severity": 9,
+   "occurrence": 4,
+   "detection": 2,
+   "rpn": 72,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-KLN-01-A002",
+    "AEL-KLN-01-A004",
+    "AEL-KLN-01-A006",
+    "AEL-KLN-01-A007",
+    "AEL-KLN-01-A010",
+    "AEL-KLN-01-A011",
+    "AEL-KLN-01-A012",
+    "AEL-KLN-01-A014",
+    "AEL-KLN-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-KLN-01-FM02",
+   "component": "Tyres and support rollers",
+   "function": "",
+   "failureMode": "Roller misalignment and skew",
+   "failureMasterCode": "FM-I-ADBBBFC0645F",
+   "failureMasterLabel": "Bearing fails to constrain shaft position",
+   "mechanism": "Roller skew to control axial thrust drifts",
+   "causes": [
+    "Wrong adjustment",
+    "Wear"
+   ],
+   "localEffect": "Bearing heat, thrust",
+   "endEffect": "Roller bearing failure",
+   "detectionMethods": [
+    "Bearing temperature",
+    "Roller survey"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-KLN-01-A001",
+    "AEL-KLN-01-A003",
+    "AEL-KLN-01-A005",
+    "AEL-KLN-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-KLN-01-FM03",
+   "component": "Girth gear and drive",
+   "function": "",
+   "failureMode": "Gear wear and misalignment",
+   "failureMasterCode": "FM-I-87B9A8449720",
+   "failureMasterLabel": "Gear tooth surface fails to transmit load",
+   "mechanism": "Shell ovality and thermal growth misalign the gear",
+   "causes": [
+    "Shell ovality",
+    "Lubrication failure"
+   ],
+   "localEffect": "Vibration",
+   "endEffect": "Drive failure",
+   "detectionMethods": [
+    "Vibration",
+    "Thermography"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-KLN-01-A001",
+    "AEL-KLN-01-A005",
+    "AEL-KLN-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-KLN-01-FM04",
+   "component": "Inlet and outlet seals",
+   "function": "",
+   "failureMode": "Seal leakage",
+   "failureMasterCode": "FM-I-F51D3FFCA525",
+   "failureMasterLabel": "Seal interface fails to maintain fit",
+   "mechanism": "Wear of seal segments",
+   "causes": [
+    "Wear",
+    "Shell ovality"
+   ],
+   "localEffect": "False air",
+   "endEffect": "Fuel cost and process upset",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-KLN-01-A004",
+    "AEL-KLN-01-A007",
+    "AEL-KLN-01-A011",
+    "AEL-KLN-01-A013",
+    "AEL-KLN-01-A014"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The kiln does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the kiln itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The kiln is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the kiln because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 67,
+  "risks": 27,
+  "mitigations": 97,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 9,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 3,
+   "AT08": 1,
+   "AT07": 2,
+   "AT01": 2,
+   "AT03": 1,
+   "AT09": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC01": 9,
+   "AC03": 3,
+   "AC20": 3
+  }
  },
  "references": [],
  "executionAuthorized": false,
