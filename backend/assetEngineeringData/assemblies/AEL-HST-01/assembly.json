@@ -2,11 +2,11 @@
  "code": "AEL-HST-01",
  "name": "Electric chain hoist",
  "family": "Lifting equipment",
- "status": "PLANNED",
- "description": "Electric chain hoist with hook, limit switches, brake and pendant on a monorail or crane.",
- "function": "Lift and lower loads within rated capacity.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Electric chain hoist with motor and brake, load chain and sprocket, hook and latch, upper and lower limit switches, pendant control and trolley.",
+ "function": "Lift, hold and lower loads up to the rated capacity under control.",
+ "performanceStandard": "Brake holds rated load; chain wear within limit; hook not deformed; limits and emergency stop working; thorough examination current.",
+ "operatingContext": "Dropped loads kill; hoists are lifting equipment with statutory thorough examination; operators must be trained.",
  "sectors": [
   "SEC-MFG",
   "SEC-FNB",
@@ -29,108 +29,269 @@
   "SEC-TEL",
   "SEC-WST"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "Monorail hoists",
+  "Workshop hoists",
+  "Crane hoists"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-064",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-HST-01-C01",
    "name": "Motor and brake",
-   "function": ""
+   "function": "Lift and hold"
   },
   {
    "code": "AEL-HST-01-C02",
    "name": "Load chain and sprocket",
-   "function": ""
+   "function": "Carry the load"
   },
   {
    "code": "AEL-HST-01-C03",
    "name": "Hook and latch",
-   "function": ""
+   "function": "Attach the load"
   },
   {
    "code": "AEL-HST-01-C04",
    "name": "Limit switches",
-   "function": ""
+   "function": "Stop at travel ends"
   },
   {
    "code": "AEL-HST-01-C05",
    "name": "Pendant control",
-   "function": ""
+   "function": "Control movement"
   },
   {
    "code": "AEL-HST-01-C06",
    "name": "Trolley",
-   "function": ""
+   "function": "Travels the beam"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-HST-01-FM01",
+   "component": "Motor and brake",
+   "function": "",
+   "failureMode": "Brake slips under load",
+   "failureMasterCode": "FM-I-9E075EBE9DC4",
+   "failureMasterLabel": "Brake fails to retain suspended load",
+   "mechanism": "Lining wear or wrong air gap",
+   "causes": [
+    "Wear",
+    "No adjustment"
+   ],
+   "localEffect": "Load creeps down",
+   "endEffect": "Dropped load",
+   "detectionMethods": [
+    "Brake test"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-HST-01-A001",
+    "AEL-HST-01-A002",
+    "AEL-HST-01-A003",
+    "AEL-HST-01-A006",
+    "AEL-HST-01-A007",
+    "AEL-HST-01-A011",
+    "AEL-HST-01-A013",
+    "AEL-HST-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-HST-01-FM02",
+   "component": "Load chain and sprocket",
+   "function": "",
+   "failureMode": "Chain wear or damage",
+   "failureMasterCode": "FM-I-5CEA71902F07",
+   "failureMasterLabel": "Chain fails to maintain pitch",
+   "mechanism": "Wear and lack of lubrication",
+   "causes": [
+    "No lubrication",
+    "Overload"
+   ],
+   "localEffect": "Chain elongation, jumping",
+   "endEffect": "Chain failure and dropped load",
+   "detectionMethods": [
+    "Chain gauge"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-HST-01-A003",
+    "AEL-HST-01-A005",
+    "AEL-HST-01-A006",
+    "AEL-HST-01-A007",
+    "AEL-HST-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-HST-01-FM03",
+   "component": "Limit switches",
+   "function": "",
+   "failureMode": "Upper limit fails",
+   "failureMasterCode": "FM-I-7A56622CA17E",
+   "failureMasterLabel": "Safety device fails to detect demand",
+   "mechanism": "Switch damage or wiring fault",
+   "causes": [
+    "Impact",
+    "Wear"
+   ],
+   "localEffect": "Hook runs into body on test",
+   "endEffect": "Two-blocking and chain break",
+   "detectionMethods": [
+    "Limit test"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-HST-01-A001",
+    "AEL-HST-01-A004",
+    "AEL-HST-01-A006",
+    "AEL-HST-01-A008",
+    "AEL-HST-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-HST-01-FM04",
+   "component": "Hook and latch",
+   "function": "",
+   "failureMode": "Hook deformation or latch missing",
+   "failureMasterCode": "FM-I-A3C53A297F7F",
+   "failureMasterLabel": "Item fails to maintain required performance",
+   "mechanism": "Overload or side loading",
+   "causes": [
+    "Misuse"
+   ],
+   "localEffect": "Throat opening increased",
+   "endEffect": "Load slips off",
+   "detectionMethods": [
+    "Hook gauge"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 81,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-HST-01-A004",
+    "AEL-HST-01-A005",
+    "AEL-HST-01-A006",
+    "AEL-HST-01-A009",
+    "AEL-HST-01-A010",
+    "AEL-HST-01-A012"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The chain hoist does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the chain hoist beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The chain hoist is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the chain hoist because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The chain hoist has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
   },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 4,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 72,
+  "risks": 23,
+  "mitigations": 113,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 33,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT01": 1,
+   "AT12": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT14": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 6,
+   "AC01": 3,
+   "AC20": 5
+  }
  },
  "references": [],
  "executionAuthorized": false,

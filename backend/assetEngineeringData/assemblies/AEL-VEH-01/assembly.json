@@ -2,126 +2,288 @@
  "code": "AEL-VEH-01",
  "name": "Light and heavy road vehicle",
  "family": "Fleet",
- "status": "PLANNED",
- "description": "Engine, transmission, brakes, steering, suspension, tyres and body.",
+ "status": "AUTHORED",
+ "description": "Engine, transmission, brakes, steering and suspension, tyres, lights and electrics, and body.",
  "function": "Transport goods and people safely and legally.",
- "performanceStandard": "",
- "operatingContext": "",
+ "performanceStandard": "Roadworthy; brakes, steering, tyres and lights within legal limits; services on schedule; inspection certificate current.",
+ "operatingContext": "Road crashes are a leading cause of work fatalities; drivers must be licensed and vehicles inspected.",
  "sectors": [
-  "SEC-TRN",
   "SEC-LOG",
   "SEC-AGR",
-  "SEC-CON",
   "SEC-MIN",
-  "SEC-WST"
+  "SEC-WST",
+  "SEC-FNB",
+  "SEC-OIL"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Delivery trucks",
+  "Pick-ups",
+  "Buses",
+  "Tankers"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-003"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_07_001",
+  "SAF_03_02_001",
+  "SAF_03_08_004",
+  "SAF_03_01_002",
+  "SAF_03_03_001",
+  "SAF_03_06_101",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_01_001",
+  "SAF_03_01_106"
+ ],
+ "energySourceLabels": [
+  "Flammable liquid",
+  "Rotating shaft",
+  "Hot surface",
+  "DC supply",
+  "Suspended load",
+  "Pressurized process liquid",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "AC mains",
+  "Motor control centre"
+ ],
  "components": [
   {
    "code": "AEL-VEH-01-C01",
    "name": "Engine",
-   "function": ""
+   "function": "Provides power"
   },
   {
    "code": "AEL-VEH-01-C02",
    "name": "Transmission",
-   "function": ""
+   "function": "Transmits torque"
   },
   {
    "code": "AEL-VEH-01-C03",
    "name": "Brakes",
-   "function": ""
+   "function": "Stop the vehicle"
   },
   {
    "code": "AEL-VEH-01-C04",
    "name": "Steering and suspension",
-   "function": ""
+   "function": "Control direction"
   },
   {
    "code": "AEL-VEH-01-C05",
    "name": "Tyres",
-   "function": ""
+   "function": "Grip the road"
   },
   {
    "code": "AEL-VEH-01-C06",
    "name": "Lights and electrics",
-   "function": ""
+   "function": "Signal and illuminate"
   },
   {
    "code": "AEL-VEH-01-C07",
    "name": "Body",
-   "function": ""
+   "function": "Carries load"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-VEH-01-FM01",
+   "component": "Brakes",
+   "function": "",
+   "failureMode": "Brake performance low",
+   "failureMasterCode": "FM-I-A4190FE0CA3B",
+   "failureMasterLabel": "Brake system fails to develop required braking force",
+   "mechanism": "Lining wear or air or fluid leak",
+   "causes": [
+    "Wear",
+    "Leaks"
+   ],
+   "localEffect": "Poor brake test",
+   "endEffect": "Crash",
+   "detectionMethods": [
+    "Brake test"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-VEH-01-A002",
+    "AEL-VEH-01-A003",
+    "AEL-VEH-01-A004",
+    "AEL-VEH-01-A006",
+    "AEL-VEH-01-A007",
+    "AEL-VEH-01-A009",
+    "AEL-VEH-01-A012",
+    "AEL-VEH-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-VEH-01-FM02",
+   "component": "Tyres",
+   "function": "",
+   "failureMode": "Tyre wear or failure",
+   "failureMasterCode": "FM-I-A3C53A297F7F",
+   "failureMasterLabel": "Item fails to maintain required performance",
+   "mechanism": "Wear, under-inflation or damage",
+   "causes": [
+    "Under-inflation",
+    "Overload"
+   ],
+   "localEffect": "Low tread, blowout",
+   "endEffect": "Crash",
+   "detectionMethods": [
+    "Tread and pressure check"
+   ],
+   "severity": 9,
+   "occurrence": 4,
+   "detection": 2,
+   "rpn": 72,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-VEH-01-A004",
+    "AEL-VEH-01-A006",
+    "AEL-VEH-01-A007",
+    "AEL-VEH-01-A010",
+    "AEL-VEH-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-VEH-01-FM03",
+   "component": "Engine",
+   "function": "",
+   "failureMode": "Engine overheats or fails",
+   "failureMasterCode": "FM-I-E35845200BA2",
+   "failureMasterLabel": "Engine fails to sustain combustion",
+   "mechanism": "Cooling or lubrication failure",
+   "causes": [
+    "Coolant leak",
+    "Low oil"
+   ],
+   "localEffect": "Warning light",
+   "endEffect": "Breakdown",
+   "detectionMethods": [
+    "Oil analysis",
+    "Dash warnings"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 2,
+   "rpn": 36,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-VEH-01-A001",
+    "AEL-VEH-01-A003",
+    "AEL-VEH-01-A005",
+    "AEL-VEH-01-A008",
+    "AEL-VEH-01-A012",
+    "AEL-VEH-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-VEH-01-FM04",
+   "component": "Steering and suspension",
+   "function": "",
+   "failureMode": "Steering play",
+   "failureMasterCode": "FM-I-2230E51178DD",
+   "failureMasterLabel": "Steering system fails to maintain directional control",
+   "mechanism": "Joint wear",
+   "causes": [
+    "Wear"
+   ],
+   "localEffect": "Play on check",
+   "endEffect": "Loss of control",
+   "detectionMethods": [
+    "Steering check"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 3,
+   "rpn": 60,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-VEH-01-A003",
+    "AEL-VEH-01-A007",
+    "AEL-VEH-01-A014",
+    "AEL-VEH-01-A016"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The vehicle does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The vehicle is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The vehicle has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
   },
   "components": 7,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 3,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 75,
+  "risks": 20,
+  "mitigations": 71,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
-   "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.01": 1,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 7,
+   "AT12": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT14": 1,
+   "AT09": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 9,
+   "AC01": 7
+  }
  },
  "references": [],
  "executionAuthorized": false,

@@ -2,11 +2,11 @@
  "code": "AEL-STR-01",
  "name": "Structural steel, platforms and access",
  "family": "Structures",
- "status": "PLANNED",
- "description": "Steel frames, platforms, stairs, handrails and ladders.",
- "function": "Support plant and provide safe access.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Steel columns and beams, platforms and grating, stairs and ladders, handrails, and connections and anchors.",
+ "function": "Support plant safely and provide safe access to the rated loads.",
+ "performanceStandard": "No section loss beyond limit; connections tight; handrails and grating secure; load ratings marked.",
+ "operatingContext": "Corrosion and impact weaken structures over years; falls through damaged grating and handrails are serious.",
  "sectors": [
   "SEC-MFG",
   "SEC-FNB",
@@ -29,103 +29,255 @@
   "SEC-TEL",
   "SEC-WST"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "Plant structures",
+  "Platforms and walkways",
+  "Stairs and ladders",
+  "Pipe racks"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-038"
+ ],
+ "energySourceCodes": [
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-STR-01-C01",
    "name": "Columns and beams",
-   "function": ""
+   "function": "Carry loads"
   },
   {
    "code": "AEL-STR-01-C02",
    "name": "Platforms and grating",
-   "function": ""
+   "function": "Provide walking surfaces"
   },
   {
    "code": "AEL-STR-01-C03",
    "name": "Stairs and ladders",
-   "function": ""
+   "function": "Provide access"
   },
   {
    "code": "AEL-STR-01-C04",
    "name": "Handrails",
-   "function": ""
+   "function": "Prevent falls"
   },
   {
    "code": "AEL-STR-01-C05",
    "name": "Connections and anchors",
-   "function": ""
+   "function": "Join members"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-STR-01-FM01",
+   "component": "Columns and beams",
+   "function": "",
+   "failureMode": "Corrosion section loss",
+   "failureMasterCode": "FM-I-403DC7144F85",
+   "failureMasterLabel": "Support fails to maintain stiffness",
+   "mechanism": "Coating breakdown and corrosion",
+   "causes": [
+    "Wet or chemical atmosphere"
+   ],
+   "localEffect": "Rust and thinning",
+   "endEffect": "Structural failure",
+   "detectionMethods": [
+    "Structural inspection"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-STR-01-A001",
+    "AEL-STR-01-A003",
+    "AEL-STR-01-A004",
+    "AEL-STR-01-A005",
+    "AEL-STR-01-A006",
+    "AEL-STR-01-A009",
+    "AEL-STR-01-A012",
+    "AEL-STR-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-STR-01-FM02",
+   "component": "Platforms and grating",
+   "function": "",
+   "failureMode": "Grating loose or corroded",
+   "failureMasterCode": "FM-I-00E5C5E481B7",
+   "failureMasterLabel": "Fastener fails to retain clamping force",
+   "mechanism": "Clip loss and corrosion",
+   "causes": [
+    "Corrosion",
+    "Removal for access"
+   ],
+   "localEffect": "Loose panels",
+   "endEffect": "Fall through floor",
+   "detectionMethods": [
+    "Inspection"
+   ],
+   "severity": 9,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-STR-01-A002",
+    "AEL-STR-01-A004",
+    "AEL-STR-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-STR-01-FM03",
+   "component": "Handrails",
+   "function": "",
+   "failureMode": "Handrail damaged or missing",
+   "failureMasterCode": "FM-I-B2725802E90A",
+   "failureMasterLabel": "Guard fails to prevent access to hazard",
+   "mechanism": "Impact or removal",
+   "causes": [
+    "Impact",
+    "Removal"
+   ],
+   "localEffect": "Missing rails",
+   "endEffect": "Fall from height",
+   "detectionMethods": [
+    "Inspection"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-STR-01-A004",
+    "AEL-STR-01-A007",
+    "AEL-STR-01-A008",
+    "AEL-STR-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-STR-01-FM04",
+   "component": "Connections and anchors",
+   "function": "",
+   "failureMode": "Loose bolts or cracked welds",
+   "failureMasterCode": "FM-I-00E5C5E481B7",
+   "failureMasterLabel": "Fastener fails to retain clamping force",
+   "mechanism": "Vibration and fatigue",
+   "causes": [
+    "Vibration"
+   ],
+   "localEffect": "Movement at joints",
+   "endEffect": "Member failure",
+   "detectionMethods": [
+    "Inspection"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-STR-01-A001",
+    "AEL-STR-01-A004",
+    "AEL-STR-01-A009",
+    "AEL-STR-01-A010",
+    "AEL-STR-01-A013"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The structure does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The structure has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the structure itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The structure has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The structure is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The structure has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 13,
+   "notApplicable": 6,
+   "missing": [],
+   "complete": true
   },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 3,
+  "activities": 13,
+  "tasks": 13,
+  "steps": 55,
+  "risks": 20,
+  "mitigations": 90,
   "measurements": 0,
   "criticalSteps": 0,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
+   "MT02.01": 1,
    "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
+   "MT02.06": 1,
    "MT02.07": 0,
    "MT02.08": 0,
-   "MT03.01": 0,
-   "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.01": 1,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 6,
+   "AT07": 2,
+   "AT03": 1,
+   "AT09": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 1,
+   "AC20": 9,
+   "AC01": 3
+  }
  },
  "references": [],
  "executionAuthorized": false,

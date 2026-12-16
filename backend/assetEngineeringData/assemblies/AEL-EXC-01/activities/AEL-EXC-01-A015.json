@@ -1,0 +1,370 @@
+{
+ "code": "AEL-EXC-01-A015",
+ "name": "Restore cycle times",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.07",
+ "subcategoryName": "Performance Restoration",
+ "activityTypeCode": "AT13",
+ "activityTypeName": "Specialized Maintenance",
+ "nature": "CHECK_AND_DO",
+ "objective": "Return cycle times to specification.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-EXC-01-FM01"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_07_001",
+  "SAF_03_01_002"
+ ],
+ "energySourceLabels": [
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Flammable liquid",
+  "DC supply"
+ ],
+ "durationMinutes": 120,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 30,
+ "maxResidualScore": 5,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-EXC-01-A015-T01",
+   "sequence": 1,
+   "name": "Test and adjust hydraulics",
+   "nature": "CHECK_AND_DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_04_002",
+    "SAF_03_04_004",
+    "SAF_03_07_001",
+    "SAF_03_01_002"
+   ],
+   "energySourceLabels": [
+    "Hydraulic power pack",
+    "Hydraulic cylinder",
+    "Flammable liquid",
+    "DC supply"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the excavator identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: Hydraulic power pack; Hydraulic cylinder; Flammable liquid; DC supply. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_106"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Test pump pressures.",
+     "phase": "TEST",
+     "minutes": 45,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_106"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Adjust relief settings.",
+     "phase": "EXECUTE",
+     "minutes": 45,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_106"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Specification met"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Hydraulic excavator and loader"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_03_002"
+   ],
+   "durationMinutes": 120,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.07",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-EXC-01-A015-T01-R01",
+     "hazardCode": "SAF_01_09_106",
+     "hazardLabel": "Trapped hydraulic pressure",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_04_002",
+     "energySourceLabel": "Hydraulic power pack",
+     "exposure": "Hydraulic circuit of the excavator opened during ‘Test and adjust hydraulics’; trapped pressure between valves, accumulators or a loaded cylinder releases oil or motion.",
+     "consequence": "High-pressure oil injection, burns or crushing by cylinder movement",
+     "injuryCodes": [
+      "INJ-HYD-01",
+      "INJ-HYD-04",
+      "INJ-HYD-05"
+     ],
+     "injuryLabels": [
+      "High-pressure injection with deep tissue necrosis",
+      "Crush injury from cylinder motion",
+      "Burn from hot hydraulic oil"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HYD-HC03-03",
+       "controlLabel": "Lockable isolation and pressure release provisions",
+       "hierarchyCode": "HC03",
+       "instruction": "Stop the power unit, lock its motor and lower or mechanically support every load held by cylinders of the excavator.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HYD-HC03-05",
+       "controlLabel": "Accumulator isolation and pressure indication",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate and discharge accumulators through the designed bleed valve; confirm zero on the accumulator gauge.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HYD-HC04-01",
+       "controlLabel": "Approved depressurization and verification by competent staff",
+       "hierarchyCode": "HC04",
+       "instruction": "Relieve trapped pressure at each circuit section and confirm zero on gauges before opening a fitting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-HYD-HC04-02",
+       "controlLabel": "Never use hands to locate pressure leaks",
+       "hierarchyCode": "HC04",
+       "instruction": "Never feel for leaks with hands; use card or paper to find a leak.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-HYD-HC04-05",
+       "controlLabel": "Treat suspected injection injury as emergency",
+       "hierarchyCode": "HC04",
+       "instruction": "Any suspected injection wound is a medical emergency: send for surgical care immediately.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 30,
+   "maxResidualScore": 5,
+   "activityCode": "AEL-EXC-01-A015"
+  }
+ ]
+}

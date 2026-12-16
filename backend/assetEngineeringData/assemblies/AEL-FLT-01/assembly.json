@@ -2,11 +2,11 @@
  "code": "AEL-FLT-01",
  "name": "Counterbalanced forklift truck",
  "family": "Mobile equipment",
- "status": "PLANNED",
- "description": "Electric or engine forklift with mast, forks, hydraulics, brakes and steering.",
- "function": "Lift, carry and stack loads safely.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Electric or engine forklift with mast and chains, forks and carriage, hydraulic system, brakes and steering, traction battery or engine, tyres and safety devices.",
+ "function": "Lift, carry and stack loads safely within the capacity plate.",
+ "performanceStandard": "Brakes and steering effective; mast chains within wear; no hydraulic leaks; seat belt, horn and lights working; thorough examination current.",
+ "operatingContext": "Forklift-pedestrian collisions and tip-overs are major causes of injury; operators must be licensed.",
  "sectors": [
   "SEC-LOG",
   "SEC-MFG",
@@ -14,113 +14,275 @@
   "SEC-AGR",
   "SEC-AUT"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "Electric forklifts",
+  "Diesel and LPG forklifts"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-024",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_002",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_03_001",
+  "SAF_03_02_001",
+  "SAF_03_07_001",
+  "SAF_03_08_004",
+  "SAF_03_01_001",
+  "SAF_03_01_106"
+ ],
+ "energySourceLabels": [
+  "DC supply",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Suspended load",
+  "Rotating shaft",
+  "Flammable liquid",
+  "Hot surface",
+  "AC mains",
+  "Motor control centre"
+ ],
  "components": [
   {
    "code": "AEL-FLT-01-C01",
    "name": "Mast and chains",
-   "function": ""
+   "function": "Lift the carriage"
   },
   {
    "code": "AEL-FLT-01-C02",
    "name": "Forks and carriage",
-   "function": ""
+   "function": "Carry the load"
   },
   {
    "code": "AEL-FLT-01-C03",
    "name": "Hydraulic system",
-   "function": ""
+   "function": "Powers lift and tilt"
   },
   {
    "code": "AEL-FLT-01-C04",
    "name": "Brakes and steering",
-   "function": ""
+   "function": "Control movement"
   },
   {
    "code": "AEL-FLT-01-C05",
    "name": "Traction battery or engine",
-   "function": ""
+   "function": "Provide power"
   },
   {
    "code": "AEL-FLT-01-C06",
    "name": "Tyres",
-   "function": ""
+   "function": "Contact the floor"
   },
   {
    "code": "AEL-FLT-01-C07",
    "name": "Safety devices",
-   "function": ""
+   "function": "Protect people"
   }
  ],
- "failureModes": [],
- "subcategoryExclusions": [],
+ "failureModes": [
+  {
+   "code": "AEL-FLT-01-FM01",
+   "component": "Brakes and steering",
+   "function": "",
+   "failureMode": "Brakes weak",
+   "failureMasterCode": "FM-I-A4190FE0CA3B",
+   "failureMasterLabel": "Brake system fails to develop required braking force",
+   "mechanism": "Lining wear or fluid leak",
+   "causes": [
+    "Wear",
+    "Leak"
+   ],
+   "localEffect": "Long stopping distance",
+   "endEffect": "Collision",
+   "detectionMethods": [
+    "Brake test"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 81,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FLT-01-A001",
+    "AEL-FLT-01-A003",
+    "AEL-FLT-01-A004",
+    "AEL-FLT-01-A007",
+    "AEL-FLT-01-A009",
+    "AEL-FLT-01-A010",
+    "AEL-FLT-01-A011",
+    "AEL-FLT-01-A012",
+    "AEL-FLT-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-FLT-01-FM02",
+   "component": "Mast and chains",
+   "function": "",
+   "failureMode": "Mast chain wear",
+   "failureMasterCode": "FM-I-5CEA71902F07",
+   "failureMasterLabel": "Chain fails to maintain pitch",
+   "mechanism": "Wear and lack of lubrication",
+   "causes": [
+    "No lubrication"
+   ],
+   "localEffect": "Chain elongation",
+   "endEffect": "Load drop",
+   "detectionMethods": [
+    "Chain gauge"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 81,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-FLT-01-A003",
+    "AEL-FLT-01-A005",
+    "AEL-FLT-01-A007",
+    "AEL-FLT-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-FLT-01-FM03",
+   "component": "Hydraulic system",
+   "function": "",
+   "failureMode": "Hydraulic leak",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Hose or seal failure",
+   "causes": [
+    "Wear",
+    "Damage"
+   ],
+   "localEffect": "Oil leak, mast drift",
+   "endEffect": "Load drop and slip hazard",
+   "detectionMethods": [
+    "Drift test"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 2,
+   "rpn": 56,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-FLT-01-A001",
+    "AEL-FLT-01-A002",
+    "AEL-FLT-01-A003",
+    "AEL-FLT-01-A004",
+    "AEL-FLT-01-A011",
+    "AEL-FLT-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-FLT-01-FM04",
+   "component": "Traction battery or engine",
+   "function": "",
+   "failureMode": "Battery capacity low",
+   "failureMasterCode": "FM-I-CFBF46C0F7F4",
+   "failureMasterLabel": "Traction battery fails to retain usable capacity",
+   "mechanism": "Ageing and poor charging",
+   "causes": [
+    "Watering neglect",
+    "Deep discharge"
+   ],
+   "localEffect": "Short shift life",
+   "endEffect": "Downtime",
+   "detectionMethods": [
+    "Battery test"
+   ],
+   "severity": 4,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-FLT-01-A006",
+    "AEL-FLT-01-A014",
+    "AEL-FLT-01-A015"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The forklift does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The forklift is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the forklift because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The forklift has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
   "coverage": {
-   "covered": 0,
-   "notApplicable": 0,
-   "missing": [
-    "MT01.01",
-    "MT01.02",
-    "MT01.03",
-    "MT02.01",
-    "MT02.02",
-    "MT02.03",
-    "MT02.04",
-    "MT02.05",
-    "MT02.06",
-    "MT02.07",
-    "MT02.08",
-    "MT03.01",
-    "MT03.02",
-    "MT03.03",
-    "MT03.04",
-    "MT03.05",
-    "MT03.06",
-    "MT03.07",
-    "MT03.08"
-   ],
-   "complete": false
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
   },
   "components": 7,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 75,
+  "risks": 22,
+  "mitigations": 87,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 30,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 6,
+   "AT12": 1,
+   "AT07": 2,
+   "AT14": 1,
+   "AT09": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC06": 5,
+   "AC03": 5,
+   "AC01": 5
+  }
  },
  "references": [],
  "executionAuthorized": false,
