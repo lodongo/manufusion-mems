@@ -1,0 +1,348 @@
+{
+ "code": "AEL-EXC-01-A007",
+ "name": "Statutory lifting and ROPS inspection",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.05",
+ "subcategoryName": "Statutory & Regulatory Maintenance",
+ "activityTypeCode": "AT14",
+ "activityTypeName": "Statutory Examination and Compliance",
+ "nature": "CHECK",
+ "objective": "Meet inspection requirements.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
+ "addressesFailureModes": [
+  "AEL-EXC-01-FM02"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_03_001",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_07_001",
+  "SAF_03_01_002"
+ ],
+ "energySourceLabels": [
+  "Suspended load",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Flammable liquid",
+  "DC supply"
+ ],
+ "durationMinutes": 120,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 30,
+ "maxResidualScore": 5,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-EXC-01-A007-T01",
+   "sequence": 1,
+   "name": "Thorough examination of lifting mode and ROPS",
+   "nature": "CHECK",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_03_001",
+    "SAF_03_04_002",
+    "SAF_03_04_004",
+    "SAF_03_07_001",
+    "SAF_03_01_002"
+   ],
+   "energySourceLabels": [
+    "Suspended load",
+    "Hydraulic power pack",
+    "Hydraulic cylinder",
+    "Flammable liquid",
+    "DC supply"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the excavator identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: Hydraulic power pack; Hydraulic cylinder; Flammable liquid; DC supply. Release or restrain stored energy: Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_106"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Present the machine for thorough examination where used for lifting.",
+     "phase": "EXECUTE",
+     "minutes": 45,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_106"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Inspect ROPS and seat belts.",
+     "phase": "EXECUTE",
+     "minutes": 45,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_06_106"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Report issued"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Hydraulic excavator and loader"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_001",
+    "SAF_09_04_001"
+   ],
+   "durationMinutes": 120,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "no",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-EXC-01-A007-T01-R01",
+     "hazardCode": "SAF_01_06_106",
+     "hazardLabel": "Unrestrained raised machine part",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_03_001",
+     "energySourceLabel": "Suspended load",
+     "exposure": "Working below or beside a raised or unsupported part of the excavator during ‘Thorough examination of lifting mode and ROPS’; release of a jack, hoist or fastening lets it fall.",
+     "consequence": "Crushed by a falling raised component",
+     "injuryCodes": [
+      "INJ-GRV-01",
+      "INJ-GRV-05"
+     ],
+     "injuryLabels": [
+      "Crush injury or traumatic amputation",
+      "Fatal compression or struck-by injury"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-GRV-HC01-01",
+       "controlLabel": "Lower load or raised component to a stable resting state before exposure",
+       "hierarchyCode": "HC01",
+       "instruction": "Lower the raised part to its rest position or onto the floor before working on it where the job allows.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-GRV-HC03-01",
+       "controlLabel": "Rated positive mechanical supports and locking pins",
+       "hierarchyCode": "HC03",
+       "instruction": "Fit rated mechanical supports or locking pins under any raised part; a jack or hoist alone is not a support.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-GRV-HC04-03",
+       "controlLabel": "Prohibit work beneath unsupported loads",
+       "hierarchyCode": "HC04",
+       "instruction": "Never place any part of the body under a load that is held only by a hoist, jack or hydraulics.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 30,
+   "maxResidualScore": 5,
+   "activityCode": "AEL-EXC-01-A007"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "code": "AEL-OPC-01-A005",
- "name": "Equipment cleaning",
+ "name": "Autonomous cleaning",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
  "subcategoryCode": "MT02.01",
@@ -8,28 +8,27 @@
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Prevent deterioration at approved planned interval through equipment cleaning.",
+ "objective": "Prevent deterioration at approved planned interval through autonomous cleaning.",
  "trigger": "",
  "frequencyCode": "FRQ-006",
  "frequencyLabel": "Quarterly",
  "addressesFailureModes": [
-  "AEL-OPC-01-FM02",
-  "AEL-OPC-01-FM01"
+  "AEL-OPC-01-FM02"
  ],
  "disciplineCodes": [
   "DIS-001"
  ],
  "energySourceCodes": [
-  "SAF_03_02_010",
   "SAF_03_01_001",
-  "SAF_03_01_106"
+  "SAF_03_01_106",
+  "SAF_03_02_010"
  ],
  "energySourceLabels": [
-  "Moving machine element",
   "AC mains",
-  "Motor control centre"
+  "Motor control centre",
+  "Moving machine element"
  ],
- "durationMinutes": 40,
+ "durationMinutes": 71,
  "governingClass": "AC03",
  "taskClasses": [
   "AC03"
@@ -43,26 +42,24 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "5b41e9c2-64cf-573e-a678-312d512c20e2"
+  "activityId": "1489ca82-f4f1-5ada-b99d-0004311d9fd7"
  },
  "tasks": [
   {
    "code": "AEL-OPC-01-A005-T01",
    "sequence": 1,
-   "name": "Clean accessible external machine surfaces and inspection windows",
+   "name": "Clean approved external inspection labels and gauge covers",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Prevent deterioration at approved planned interval. Clean accessible external machine surfaces and inspection windows.",
+   "objective": "Prevent deterioration at approved planned interval. Clean approved external inspection labels and gauge covers.",
    "disciplineCodes": [
     "DIS-001"
    ],
    "energySourceCodes": [
-    "SAF_03_02_010",
     "SAF_03_01_001",
     "SAF_03_01_106"
    ],
    "energySourceLabels": [
-    "Moving machine element",
     "AC mains",
     "Motor control centre"
    ],
@@ -70,7 +67,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of clean accessible external machine surfaces and inspection windows.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of clean approved external inspection labels and gauge covers.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -85,7 +82,7 @@
     {
      "step": 2,
      "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre. Release or restrain stored energy: Moving machine element. Then attempt a start from every start point, prove absence of voltage at the point of work. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre. Then attempt a start from every start point, prove absence of voltage at the point of work. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
      "phase": "ISOLATE",
      "minutes": 8,
      "crew": 1,
@@ -94,66 +91,61 @@
      "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_01_010"
+      "SAF_01_19_101"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm approved cleaning products and safe accessible exterior boundaries",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "instruction": "Confirm cleaning points and approved materials do not require guard or enclosure opening",
+     "phase": "EXECUTE",
+     "minutes": 3,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Safe cleaning scope established",
+     "critical": false,
+     "expectedResult": "Operator scope verified",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_01_010",
+      "SAF_01_13_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Remove dust and deposits from exterior without opening guards or directing liquid at electrical enclosures",
+     "instruction": "Wipe windows and labels without damaging markings or moving settings",
      "phase": "EXECUTE",
-     "minutes": 8,
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Exterior cleaned",
+     "critical": false,
+     "expectedResult": "Readable indicators and labels",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_01_010",
+      "SAF_01_13_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Clean viewing window and remove contaminated wipes and floor spills",
+     "instruction": "Report cracked windows, missing identification and unreadable labels",
      "phase": "EXECUTE",
-     "minutes": 4,
+     "minutes": 3,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Visibility and housekeeping restored",
+     "critical": false,
+     "expectedResult": "Defects tagged",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_04_001",
-      "SAF_01_01_010",
+      "SAF_01_13_001",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
      "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Guarded machine exterior. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for External non-electrical inspection labels and gauge windows. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
      "phase": "CLOSE",
      "minutes": 6,
      "crew": 1,
@@ -162,9 +154,7 @@
      "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_04_001",
-      "SAF_01_01_010"
+      "SAF_01_19_101"
      ]
     },
     {
@@ -184,44 +174,43 @@
     }
    ],
    "acceptanceCriteria": [
-    "Cleanliness documented against approved equipment-specific acceptance criteria",
+    "Label legibility documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Exterior visibly clean, guards intact, no contamination introduced"
+    "External indicators legible and defects referred"
    ],
-   "expectedEndState": "Exterior visibly clean, guards intact, no contamination introduced",
+   "expectedEndState": "External indicators legible and defects referred",
    "measurements": [
     {
      "code": "AEL-OPC-01-A005-T01-M01",
-     "name": "Cleanliness",
+     "name": "Label legibility",
      "unit": "",
      "dataType": "LIST",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Guarded machine exterior test/inspection procedure for cleanliness; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved External non-electrical inspection labels and gauge windows test/inspection procedure for label legibility; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Guarded machine exterior OEM/design/quality/legal acceptance specification for cleanliness"
+      "source": "Installed External non-electrical inspection labels and gauge windows OEM/design/quality/legal acceptance specification for label legibility"
      }
     }
    ],
    "tools": [
-    "Approved wipes",
-    "Compatible cleaner",
-    "Waste container"
+    "Compatible wipes",
+    "Approved cleaning material"
    ],
    "spares": [],
    "competencies": [
-    "Competent operations personnel for Guarded machine exterior",
-    "Approved clean accessible external machine surfaces and inspection windows method",
+    "Competent operations personnel for External non-electrical inspection labels and gauge windows",
+    "Approved clean approved external inspection labels and gauge covers method",
     "Site-specific safe work and stop-work authorization",
     "Equipment-specific hazardous energy isolation"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Guarded machine exterior"
+     "External non-electrical inspection labels and gauge windows"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
@@ -234,13 +223,9 @@
     ]
    },
    "ppeCodes": [
-    "SAF_09_04_001",
-    "SAF_09_03_001",
-    "SAF_09_01_003",
-    "SAF_09_04_003",
-    "SAF_09_03_002"
+    "SAF_09_04_001"
    ],
-   "durationMinutes": 40,
+   "durationMinutes": 35,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -275,7 +260,7 @@
     },
     {
      "key": "equipment_specific_required",
-     "title": "Installed Guarded machine exterior manufacturer/model maintenance or approved engineering procedure: Clean accessible external machine surfaces and inspection windows",
+     "title": "Installed External non-electrical inspection labels and gauge windows manufacturer/model maintenance or approved engineering procedure: Clean approved external inspection labels and gauge covers",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -363,7 +348,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Clean accessible external machine surfaces and inspection windows’ on the guarded machine exterior, at step 1 confirm maintenance objective and scope; 3 confirm approved cleaning products and safe accessible exterior…; 4 remove dust and deposits from exterior without opening guards or…; 5 clean viewing window and remove contaminated wipes and floor spills; 7 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Clean approved external inspection labels and gauge covers’ on the external non-electrical inspection labels and gauge windows, at step 1 confirm maintenance objective and scope; 2 establish verified safe intervention state; 3 confirm cleaning points and approved materials do not require guard or…; 4 wipe windows and labels without damaging markings or moving settings; 5 report cracked windows, missing identification and unreadable labels; 6 restore protection and document release or safe hold; 7 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -432,12 +417,472 @@
     },
     {
      "code": "AEL-OPC-01-A005-T01-R02",
+     "hazardCode": "SAF_01_13_001",
+     "hazardLabel": "Heavy manual lifting",
+     "hazardCategory": "Ergonomics",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Heavy manual lifting during ‘Clean approved external inspection labels and gauge covers’ on the external non-electrical inspection labels and gauge windows, at step 3 confirm cleaning points and approved materials do not require guard or…; 4 wipe windows and labels without damaging markings or moving settings; 5 report cracked windows, missing identification and unreadable labels.",
+     "consequence": "Musculoskeletal injury",
+     "injuryCodes": [
+      "INJ-ERG-01"
+     ],
+     "injuryLabels": [
+      "Lumbar strain"
+     ],
+     "impactCode": "SAF_02_01_017",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ERG-HC03-01",
+       "controlLabel": "Lift assist and mechanical handling",
+       "hierarchyCode": "HC03",
+       "instruction": "Use suitable mechanical handling assistance for loads exceeding assessed manual-handling capability.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ERG-HC04-01",
+       "controlLabel": "Task ergonomic assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Assess load, reach, posture and staffing before handling.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 27,
+   "maxResidualScore": 6,
+   "activityCode": "AEL-OPC-01-A005",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "1489ca82-f4f1-5ada-b99d-0004311d9fd7",
+    "taskId": "7ed53617-0c91-5c83-b199-a2c96209329b",
+    "patternId": "12391e1c-4a1d-5556-978c-fc14b013a540"
+   }
+  },
+  {
+   "code": "AEL-OPC-01-A005-T02",
+   "sequence": 2,
+   "name": "Remove debris from approved external collection tray",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "Prevent deterioration at approved planned interval. Remove debris from approved external collection tray.",
+   "disciplineCodes": [
+    "DIS-001"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_010",
+    "SAF_03_01_001",
+    "SAF_03_01_106"
+   ],
+   "energySourceLabels": [
+    "Moving machine element",
+    "AC mains",
+    "Motor control centre"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of remove debris from approved external collection tray.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Establish verified safe intervention state",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre. Release or restrain stored energy: Moving machine element. Then attempt a start from every start point, prove absence of voltage at the point of work. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "phase": "ISOLATE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_006",
+      "SAF_01_01_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Confirm tray is externally removable within approved operator safe-state procedure and not part of a machine guard",
+     "phase": "PREPARE",
+     "minutes": 3,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Safe scope verified",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_006",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Remove tray with approved handling aid if necessary; segregate contents and clean with approved material",
+     "phase": "EXECUTE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Tray and contents handled safely",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_04_001",
+      "SAF_01_13_001",
+      "SAF_01_01_006",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Reinstall tray, account for materials and remove floor contamination",
+     "phase": "EXECUTE",
+     "minutes": 4,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Tray correctly fitted and floor clean",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_13_001",
+      "SAF_01_01_006",
+      "SAF_01_01_010",
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Restore protection and document release or safe hold",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Operator-serviceable external drip or debris tray. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "phase": "CLOSE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_04_001",
+      "SAF_01_01_006",
+      "SAF_01_01_010"
+     ]
+    },
+    {
+     "step": 7,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Tray cleanliness documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Approved tray cleaned and restored without intrusive access"
+   ],
+   "expectedEndState": "Approved tray cleaned and restored without intrusive access",
+   "measurements": [
+    {
+     "code": "AEL-OPC-01-A005-T02-M01",
+     "name": "Tray cleanliness",
+     "unit": "",
+     "dataType": "LIST",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Operator-serviceable external drip or debris tray test/inspection procedure for tray cleanliness; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Operator-serviceable external drip or debris tray OEM/design/quality/legal acceptance specification for tray cleanliness"
+     }
+    }
+   ],
+   "tools": [
+    "Approved cleaning material",
+    "Waste container",
+    "Operator checklist"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent operations personnel for Operator-serviceable external drip or debris tray",
+    "Approved remove debris from approved external collection tray method",
+    "Site-specific safe work and stop-work authorization",
+    "Equipment-specific hazardous energy isolation"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Operator-serviceable external drip or debris tray"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [
+    "SAF_09_04_001",
+    "SAF_09_03_001",
+    "SAF_09_01_003",
+    "SAF_09_04_003",
+    "SAF_09_03_002"
+   ],
+   "durationMinutes": 36,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "loto",
+     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
+     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
+    },
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Operator-serviceable external drip or debris tray manufacturer/model maintenance or approved engineering procedure: Remove debris from approved external collection tray",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "no",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-OPC-01-A005-T02-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Remove debris from approved external collection tray’ on the operator-serviceable external drip or debris tray, at step 1 confirm maintenance objective and scope; 3 confirm tray is externally removable within approved operator…; 4 remove tray with approved handling aid if necessary; 5 reinstall tray, account for materials and remove floor contamination; 7 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-OPC-01-A005-T02-R02",
      "hazardCode": "SAF_01_01_006",
      "hazardLabel": "Crushing between machine parts",
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_010",
      "energySourceLabel": "Moving machine element",
-     "exposure": "Crushing between machine parts during ‘Clean accessible external machine surfaces and inspection windows’ on the guarded machine exterior, at step 2 establish verified safe intervention state; 3 confirm approved cleaning products and safe accessible exterior…; 4 remove dust and deposits from exterior without opening guards or…; 5 clean viewing window and remove contaminated wipes and floor spills; 6 restore protection and document release or safe hold.",
+     "exposure": "Crushing between machine parts during ‘Remove debris from approved external collection tray’ on the operator-serviceable external drip or debris tray, at step 2 establish verified safe intervention state; 3 confirm tray is externally removable within approved operator…; 4 remove tray with approved handling aid if necessary; 5 reinstall tray, account for materials and remove floor contamination; 6 restore protection and document release or safe hold.",
      "consequence": "Crush injury or amputation",
      "injuryCodes": [
       "INJ-CRU-01"
@@ -505,13 +950,13 @@
      }
     },
     {
-     "code": "AEL-OPC-01-A005-T01-R03",
+     "code": "AEL-OPC-01-A005-T02-R03",
      "hazardCode": "SAF_01_01_010",
      "hazardLabel": "Unexpected machine startup",
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_01_001",
      "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Clean accessible external machine surfaces and inspection windows’ on the guarded machine exterior, at step 2 establish verified safe intervention state; 3 confirm approved cleaning products and safe accessible exterior…; 4 remove dust and deposits from exterior without opening guards or…; 5 clean viewing window and remove contaminated wipes and floor spills; 6 restore protection and document release or safe hold.",
+     "exposure": "Unexpected machine startup during ‘Remove debris from approved external collection tray’ on the operator-serviceable external drip or debris tray, at step 2 establish verified safe intervention state; 3 confirm tray is externally removable within approved operator…; 4 remove tray with approved handling aid if necessary; 5 reinstall tray, account for materials and remove floor contamination; 6 restore protection and document release or safe hold.",
      "consequence": "Unexpected hazardous motion causing crushing or entanglement",
      "injuryCodes": [
       "INJ-ROT-01"
@@ -567,13 +1012,13 @@
      }
     },
     {
-     "code": "AEL-OPC-01-A005-T01-R04",
+     "code": "AEL-OPC-01-A005-T02-R04",
      "hazardCode": "SAF_01_04_001",
      "hazardLabel": "Oil spill",
      "hazardCategory": "Slips and trips",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Oil spill during ‘Clean accessible external machine surfaces and inspection windows’ on the guarded machine exterior, at step 5 clean viewing window and remove contaminated wipes and floor spills; 6 restore protection and document release or safe hold.",
+     "exposure": "Oil spill during ‘Remove debris from approved external collection tray’ on the operator-serviceable external drip or debris tray, at step 4 remove tray with approved handling aid if necessary; 6 restore protection and document release or safe hold.",
      "consequence": "Slip/fall injury",
      "injuryCodes": [
       "INJ-SLIP-01"
@@ -627,6 +1072,68 @@
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
+    },
+    {
+     "code": "AEL-OPC-01-A005-T02-R05",
+     "hazardCode": "SAF_01_13_001",
+     "hazardLabel": "Heavy manual lifting",
+     "hazardCategory": "Ergonomics",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Heavy manual lifting during ‘Remove debris from approved external collection tray’ on the operator-serviceable external drip or debris tray, at step 4 remove tray with approved handling aid if necessary; 5 reinstall tray, account for materials and remove floor contamination.",
+     "consequence": "Musculoskeletal injury",
+     "injuryCodes": [
+      "INJ-ERG-01"
+     ],
+     "injuryLabels": [
+      "Lumbar strain"
+     ],
+     "impactCode": "SAF_02_01_017",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 3,
+      "A": 1,
+      "score": 27,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ERG-HC03-01",
+       "controlLabel": "Lift assist and mechanical handling",
+       "hierarchyCode": "HC03",
+       "instruction": "Use suitable mechanical handling assistance for loads exceeding assessed manual-handling capability.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 9,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ERG-HC04-01",
+       "controlLabel": "Task ergonomic assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Assess load, reach, posture and staffing before handling.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": false,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
     }
    ],
    "maxInitialScore": 45,
@@ -635,9 +1142,9 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "5b41e9c2-64cf-573e-a678-312d512c20e2",
-    "taskId": "37fb5d54-c532-5448-b1b3-34c11da17fd7",
-    "patternId": "c589c9c8-d105-5d7f-9fbd-ecbcd152011d"
+    "activityId": "1489ca82-f4f1-5ada-b99d-0004311d9fd7",
+    "taskId": "ae5c02f9-71a1-5ff6-8a50-a44176e27ee9",
+    "patternId": "9238638c-0363-56a0-83e0-dff4e200a8cc"
    }
   }
  ]

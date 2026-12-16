@@ -1,17 +1,17 @@
 {
  "code": "AEL-RFG-01-A014",
  "name": "Refrigeration servicing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Restore specified capacity, efficiency or functional performance through refrigeration servicing.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Complete planned overhaul before expected failure through refrigeration servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-009",
+ "frequencyLabel": "Every 2 years",
  "addressesFailureModes": [
   "AEL-RFG-01-FM02",
   "AEL-RFG-01-FM03"
@@ -52,7 +52,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "af7f984d-77de-5cef-9dee-d95bd8d26449"
+  "activityId": "1d6d8175-c9e0-5d63-8fea-8a874925ee17"
  },
  "tasks": [
   {
@@ -61,7 +61,7 @@
    "name": "Coordinate authorized refrigerant filter-drier replacement",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore specified capacity, efficiency or functional performance. Coordinate authorized refrigerant filter-drier replacement.",
+   "objective": "Complete planned overhaul before expected failure. Coordinate authorized refrigerant filter-drier replacement.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -85,7 +85,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of coordinate authorized refrigerant filter-drier replacement.",
+     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of coordinate authorized refrigerant filter-drier replacement.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -193,7 +193,7 @@
     {
      "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -265,7 +265,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -286,7 +286,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -829,8 +829,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "af7f984d-77de-5cef-9dee-d95bd8d26449",
-    "taskId": "c41e8784-90e5-5f47-a85b-664cdf5172da",
+    "activityId": "1d6d8175-c9e0-5d63-8fea-8a874925ee17",
+    "taskId": "a5125eb8-020d-597d-86f2-b1d5d5217531",
     "patternId": "6258a638-787b-5248-82d5-bb51b3864bca"
    }
   }

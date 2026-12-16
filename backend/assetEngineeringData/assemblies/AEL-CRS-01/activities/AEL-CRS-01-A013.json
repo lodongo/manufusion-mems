@@ -1,17 +1,17 @@
 {
  "code": "AEL-CRS-01-A013",
  "name": "Bulk handling condition inspection",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Restore specified capacity, efficiency or functional performance through bulk handling condition inspection.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Prevent deterioration at approved planned interval through bulk handling condition inspection.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-CRS-01-FM01"
  ],
@@ -38,7 +38,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "dc9a9a48-a02d-535a-99e1-bbc8dc7f52b2"
+  "activityId": "7c995365-486e-5552-a31f-631bbbd552c7"
  },
  "tasks": [
   {
@@ -47,7 +47,7 @@
    "name": "Inspect guarded crusher feed and discharge condition",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Restore specified capacity, efficiency or functional performance. Inspect guarded crusher feed and discharge condition.",
+   "objective": "Prevent deterioration at approved planned interval. Inspect guarded crusher feed and discharge condition.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -63,7 +63,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of inspect guarded crusher feed and discharge condition.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of inspect guarded crusher feed and discharge condition.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -152,7 +152,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -222,7 +222,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -244,7 +244,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -692,8 +692,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "dc9a9a48-a02d-535a-99e1-bbc8dc7f52b2",
-    "taskId": "56f45473-5e34-50ec-8a9e-2bb93fec975e",
+    "activityId": "7c995365-486e-5552-a31f-631bbbd552c7",
+    "taskId": "e8d911db-c43b-5522-aae2-71c5dfed347d",
     "patternId": "c99ddcfd-5541-576d-86c8-92f0d2f7f54c"
    }
   }

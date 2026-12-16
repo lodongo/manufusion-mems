@@ -2,91 +2,276 @@
  "code": "AEL-NH3-01",
  "name": "Ammonia refrigeration plant",
  "family": "Refrigeration",
- "status": "PLANNED",
- "description": "Screw compressors, condensers, receivers, evaporators and valve stations with ammonia charge.",
- "function": "Provide refrigeration capacity safely for cold stores and process cooling.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Ammonia plant with screw compressors, evaporative condensers, high-pressure receiver, valve stations, evaporators and leak detection.",
+ "function": "Provide refrigeration at the design temperatures while containing ammonia.",
+ "performanceStandard": "Suction and discharge pressures normal; no ammonia leaks; leak detection and ventilation working; relief valves in date.",
+ "operatingContext": "Ammonia is toxic and flammable in some concentrations; line opening requires pump-down, isolation and draining by trained people under permit.",
  "sectors": [
   "SEC-FNB",
   "SEC-LOG",
-  "SEC-CHE"
+  "SEC-CHE",
+  "SEC-PHA"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Cold store plants",
+  "Food process refrigeration"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-022",
+  "DIS-002",
+  "DIS-038"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_119",
+  "SAF_03_02_001",
+  "SAF_03_08_008",
+  "SAF_03_06_112",
+  "SAF_03_08_004",
+  "SAF_03_06_102",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Compressor rotor",
+  "Rotating shaft",
+  "Refrigeration system",
+  "Refrigerant circuit pressure",
+  "Hot surface",
+  "Water main",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-NH3-01-C01",
    "name": "Screw compressors",
-   "function": ""
+   "function": "Compress ammonia"
   },
   {
    "code": "AEL-NH3-01-C02",
    "name": "Evaporative condensers",
-   "function": ""
+   "function": "Reject heat"
   },
   {
    "code": "AEL-NH3-01-C03",
    "name": "High-pressure receiver",
-   "function": ""
+   "function": "Stores liquid ammonia"
   },
   {
    "code": "AEL-NH3-01-C04",
    "name": "Valve stations",
-   "function": ""
+   "function": "Control flow"
   },
   {
    "code": "AEL-NH3-01-C05",
    "name": "Evaporators",
-   "function": ""
+   "function": "Cool product spaces"
   },
   {
    "code": "AEL-NH3-01-C06",
    "name": "Leak detection",
-   "function": ""
+   "function": "Detects releases"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-NH3-01-FM01",
+   "component": "Valve stations",
+   "function": "",
+   "failureMode": "Ammonia leak at valves",
+   "failureMasterCode": "FM-I-A430665F9385",
+   "failureMasterLabel": "Gas seal fails to contain gas",
+   "mechanism": "Stem packing and flange leaks",
+   "causes": [
+    "Packing wear",
+    "Vibration"
+   ],
+   "localEffect": "Ammonia smell, detector alarm",
+   "endEffect": "Toxic release",
+   "detectionMethods": [
+    "Leak detection",
+    "Sniff test"
+   ],
+   "severity": 10,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-NH3-01-A002",
+    "AEL-NH3-01-A003",
+    "AEL-NH3-01-A004",
+    "AEL-NH3-01-A007",
+    "AEL-NH3-01-A010",
+    "AEL-NH3-01-A011",
+    "AEL-NH3-01-A012",
+    "AEL-NH3-01-A016"
+   ]
+  },
+  {
+   "code": "AEL-NH3-01-FM02",
+   "component": "Screw compressors",
+   "function": "",
+   "failureMode": "Compressor bearing or rotor wear",
+   "failureMasterCode": "FM-I-78F11C8EF362",
+   "failureMasterLabel": "Compressor fails to develop required pressure ratio",
+   "mechanism": "Oil contamination and liquid carry-over",
+   "causes": [
+    "Oil degradation",
+    "Liquid slugging"
+   ],
+   "localEffect": "Vibration and capacity loss",
+   "endEffect": "Compressor failure",
+   "detectionMethods": [
+    "Vibration",
+    "Oil analysis"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-NH3-01-A001",
+    "AEL-NH3-01-A004",
+    "AEL-NH3-01-A005",
+    "AEL-NH3-01-A006",
+    "AEL-NH3-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-NH3-01-FM03",
+   "component": "Evaporative condensers",
+   "function": "",
+   "failureMode": "Condenser fouling",
+   "failureMasterCode": "FM-I-41ABB8C69106",
+   "failureMasterLabel": "Heat transfer surface fails to transfer heat",
+   "mechanism": "Scale and biological fouling",
+   "causes": [
+    "Poor water treatment"
+   ],
+   "localEffect": "High head pressure",
+   "endEffect": "Capacity loss and trips",
+   "detectionMethods": [
+    "Head pressure"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-NH3-01-A003",
+    "AEL-NH3-01-A014",
+    "AEL-NH3-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-NH3-01-FM04",
+   "component": "Leak detection",
+   "function": "",
+   "failureMode": "Detector fails",
+   "failureMasterCode": "FM-I-D815AC1FC428",
+   "failureMasterLabel": "Detector fails to detect hazard",
+   "mechanism": "Sensor end of life or contamination",
+   "causes": [
+    "Age",
+    "Not tested"
+   ],
+   "localEffect": "No alarm on leak",
+   "endEffect": "Delayed response to release",
+   "detectionMethods": [
+    "Bump test"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 150,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-NH3-01-A009",
+    "AEL-NH3-01-A012",
+    "AEL-NH3-01-A013"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The ammonia plant does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The ammonia plant is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the ammonia plant because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 16,
+  "tasks": 16,
+  "steps": 75,
+  "risks": 28,
+  "mitigations": 116,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT12": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT09": 2,
+   "AT14": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT10": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 13,
+   "AC01": 3
+  }
  },
  "references": [],
  "executionAuthorized": false,

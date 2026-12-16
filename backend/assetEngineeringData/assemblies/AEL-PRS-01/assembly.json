@@ -2,86 +2,285 @@
  "code": "AEL-PRS-01",
  "name": "Hydraulic or mechanical press",
  "family": "Forming machinery",
- "status": "PLANNED",
- "description": "Press frame, slide, die cushion, clutch-brake or hydraulic system and safety controls.",
- "function": "Form, cut or assemble parts with controlled force and stroke.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Press with frame and slide (ram), a clutch and brake (mechanical) or main hydraulic cylinder and valves (hydraulic), a die cushion, safety light curtains, two-hand controls and the press lubrication system.",
+ "function": "Form parts to drawing at the rated tonnage and stroke rate while protecting the operator at the point of operation.",
+ "performanceStandard": "Stopping time within the safety distance calculation; clutch and brake or hydraulic safety valve monitoring healthy; slide parallelism and tonnage within limits.",
+ "operatingContext": "Among the highest-risk machines: the point of operation must be protected by light curtains or interlocked guards whose stopping performance is verified; slide drop under gravity is a major hazard.",
  "sectors": [
   "SEC-MFG",
   "SEC-AUT",
-  "SEC-MET"
+  "SEC-MET",
+  "SEC-PLS",
+  "SEC-PPR",
+  "SEC-TXT"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Stamping presses",
+  "Hydraulic forming presses",
+  "Baling presses"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-024",
+  "DIS-004",
+  "DIS-038"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_04_101",
+  "SAF_03_05_001",
+  "SAF_03_03_003",
+  "SAF_03_03_001",
+  "SAF_03_02_005"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Gas-charged hydraulic accumulator",
+  "Compressed air header",
+  "Elevated machine component",
+  "Suspended load",
+  "Spring"
+ ],
  "components": [
   {
    "code": "AEL-PRS-01-C01",
    "name": "Frame and slide",
-   "function": ""
+   "function": "Carries the die and applies force"
   },
   {
    "code": "AEL-PRS-01-C02",
    "name": "Clutch and brake or hydraulic cylinder",
-   "function": ""
+   "function": "Drive and stop the slide"
   },
   {
    "code": "AEL-PRS-01-C03",
    "name": "Die cushion",
-   "function": ""
+   "function": "Provides blank holding force"
   },
   {
    "code": "AEL-PRS-01-C04",
    "name": "Safety light curtains and controls",
-   "function": ""
+   "function": "Protect the point of operation"
   },
   {
    "code": "AEL-PRS-01-C05",
    "name": "Lubrication",
-   "function": ""
+   "function": "Lubricates gibs and drive"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-PRS-01-FM01",
+   "component": "Clutch and brake or hydraulic cylinder",
+   "function": "",
+   "failureMode": "Stopping time exceeds the safety distance",
+   "failureMasterCode": "FM-I-3F0FA26DED26",
+   "failureMasterLabel": "Safety function fails to stop hazardous motion",
+   "mechanism": "Brake lining wear or hydraulic valve degradation lengthens stopping time",
+   "causes": [
+    "Brake wear",
+    "Valve contamination",
+    "Air or oil leakage"
+   ],
+   "localEffect": "Longer stopping time on test",
+   "endEffect": "Hand injury at the point of operation",
+   "detectionMethods": [
+    "Stopping time measurement"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PRS-01-A001",
+    "AEL-PRS-01-A005",
+    "AEL-PRS-01-A006",
+    "AEL-PRS-01-A007",
+    "AEL-PRS-01-A008",
+    "AEL-PRS-01-A010",
+    "AEL-PRS-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-PRS-01-FM02",
+   "component": "Safety light curtains and controls",
+   "function": "",
+   "failureMode": "Light curtain or two-hand control fails to stop",
+   "failureMasterCode": "FM-I-7A56622CA17E",
+   "failureMasterLabel": "Safety device fails to detect demand",
+   "mechanism": "Misalignment, muting fault or bypass",
+   "causes": [
+    "Damage",
+    "Bypass",
+    "Wrong muting"
+   ],
+   "localEffect": "No stop on interruption",
+   "endEffect": "Amputation",
+   "detectionMethods": [
+    "Functional test with test rod"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PRS-01-A001",
+    "AEL-PRS-01-A004",
+    "AEL-PRS-01-A006",
+    "AEL-PRS-01-A009",
+    "AEL-PRS-01-A010",
+    "AEL-PRS-01-A011",
+    "AEL-PRS-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-PRS-01-FM03",
+   "component": "Frame and slide",
+   "function": "",
+   "failureMode": "Slide gibs worn",
+   "failureMasterCode": "FM-I-3A415B5F286D",
+   "failureMasterLabel": "Guide fails to maintain dimensional fit",
+   "mechanism": "Gib wear from lubrication failure and off-centre loads",
+   "causes": [
+    "Lubrication failure",
+    "Off-centre loading"
+   ],
+   "localEffect": "Part quality loss",
+   "endEffect": "Die damage",
+   "detectionMethods": [
+    "Gib clearance",
+    "Parallelism"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PRS-01-A003",
+    "AEL-PRS-01-A013",
+    "AEL-PRS-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-PRS-01-FM04",
+   "component": "Clutch and brake or hydraulic cylinder",
+   "function": "",
+   "failureMode": "Slide drifts down when stopped",
+   "failureMasterCode": "FM-I-4EAE66D22C3B",
+   "failureMasterLabel": "Holding device fails to retain position",
+   "mechanism": "Cylinder or valve leakage on hydraulic presses; brake slip on mechanical",
+   "causes": [
+    "Seal wear",
+    "Valve leakage"
+   ],
+   "localEffect": "Slide creeps down",
+   "endEffect": "Crush injury during die change",
+   "detectionMethods": [
+    "Drift test"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PRS-01-A002",
+    "AEL-PRS-01-A007",
+    "AEL-PRS-01-A014"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The press does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the press beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The press is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the press because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 3,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 75,
+  "risks": 25,
+  "mitigations": 97,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 27,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 3,
+   "AT08": 1,
+   "AT07": 1,
+   "AT15": 1,
+   "AT14": 1,
+   "AT09": 2,
+   "AT06": 2,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 10,
+   "AC01": 4,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,

@@ -26,7 +26,7 @@ export const PLC:Asm={
    {n:'Diagnose CPU stop and restore from backup',k:'CD',st:'N',h:['HUM-CONFIG','PROC-BYPASS'],m:90,c:1,d:['AUTO'],s:['Read the CPU diagnostic buffer before any action.','Confirm the machine is in a safe state; restart only under the restart procedure.','If the program is corrupted, download the controlled backup matching the record; never a laptop copy.'],a:['Program version matches backup','Machine restarted safely']},
    {n:'Replace the failed CPU or power supply',st:'I',h:['ELE-ISO','HUM-CONFIG'],m:90,c:1,d:['AUTO','ELEC'],sp:['CPU of the same order code and firmware','Power supply'],s:['Isolate the panel supply and confirm 24 V is absent where modules are not hot-swappable.','Replace the module, load firmware and program from the controlled backup.','Test I/O and communications.'],a:['I/O and communications healthy']},
   ]],
-  ['MT01.02','Replace a failed I/O module','D','Restore signals.',['FM03'],[
+  ['MT01.02','Replace a failed I/O module','D','Restore the field signals lost when an I/O module fails, without losing the controller program.',['FM03'],[
    {n:'Replace module and check loops',st:'I',h:['ELE-ISO','PROC-BYPASS'],m:60,c:1,d:['AUTO'],s:['Find the cause of channel damage in the field wiring first.','Replace the module and loop-check the affected signals.'],a:['Loops checked']},
   ]],
   ['MT01.03','Investigate intermittent communication loss','C','Find intermittent network faults.',['FM04'],[
@@ -53,7 +53,7 @@ export const PLC:Asm={
   ['MT02.07','Test controller redundancy and watchdog','C','Reveal hidden failures of redundancy.',['FM02','FM04'],[
    {n:'Switchover test',k:'C',st:'R',h:['PROC-BYPASS'],m:60,c:2,d:['AUTO'],s:['With operations agreement, switch the redundant CPU or power supply and confirm seamless operation.'],a:['Switchover successful']},
   ],'1y'],
-  ['MT02.08','Preserve spare modules','D','Keep spares ready.',['FM05'],[
+  ['MT02.08','Preserve spare modules','D','Keep spare controller and I/O modules ready to use with the correct firmware.',['FM05'],[
    {n:'Check spare modules',k:'D',st:'O',h:[],m:30,c:1,d:['AUTO'],s:['Store in ESD packaging; power up spares periodically where capacitors need forming.'],a:['Recorded']},
   ],'1y'],
   ['MT03.01','Correct a field wiring fault','D','Remove a wiring defect.',['FM03'],[
@@ -62,7 +62,7 @@ export const PLC:Asm={
   ['MT03.02','Remove forced I/O and temporary logic','D','Remove temporary changes.',['FM01'],[
    {n:'Remove forces and temporary code',st:'R',h:['HUM-CONFIG','PROC-BYPASS'],m:60,c:1,d:['AUTO'],s:['Remove forces and temporary code under change control and test.'],a:['No forces active']},
   ]],
-  ['MT03.03','Eliminate recurring controller faults','CD','Fix root causes.',['FM02','FM04'],[
+  ['MT03.03','Eliminate recurring controller faults','CD','Remove the root cause of recurring controller faults, watchdog trips or communication losses.',['FM02','FM04'],[
    {n:'Improve earthing and EMC',st:'I',h:['ELE-ISO'],m:240,c:1,d:['ELEC'],s:['Correct earthing, segregation of cables and surge protection.'],a:['Faults stop']},
   ]],
   ['MT03.04','Add redundancy or remote diagnostics','D','Improve availability.',['FM02'],[
@@ -114,7 +114,7 @@ export const TRANSMITTER:Asm={
   ['MT02.01','Calibrate the transmitter','CD','Keep the measurement within tolerance.',['FM01'],[
    {n:'Five-point calibration check',k:'CD',st:'I',h:['PRS-OPEN','PROC-BYPASS'],m:60,c:1,d:['CAL'],t:['Traceable calibrator'],s:['Isolate and connect the calibrator at the manifold.','Apply 0/25/50/75/100 % and record as-found errors.','Adjust if outside tolerance and record as-left.'],a:['As-found and as-left recorded','Within tolerance']},
   ],'1y'],
-  ['MT02.02','Operator comparison with local gauge','C','Spot drift.',['FM01'],[
+  ['MT02.02','Operator comparison with local gauge','C','Spot transmitter drift by comparing its reading with the local gauge each shift.',['FM01'],[
    {n:'Compare reading with local indication',k:'C',st:'R',h:[],m:2,c:1,d:['OPS'],s:['Compare the HMI value with the local gauge and report deviations.'],a:['Reported']},
   ],'weekly'],
   ['MT02.03','Transmitter diagnostics review','C','Use device diagnostics to detect problems.',['FM02','FM03'],[
@@ -138,7 +138,7 @@ export const TRANSMITTER:Asm={
   ['MT03.01','Repair a wet junction box','D','Remove a wiring defect.',['FM04'],[
    {n:'Dry and reseal junction box',st:'I',h:['ELE-ISO','PROC-BYPASS'],m:60,c:1,d:['INST'],s:['Dry, replace terminals and gland seals.'],a:['Sealed']},
   ]],
-  ['MT03.02','Replace temporary signal wiring','D','Make permanent.',['FM04'],[
+  ['MT03.02','Replace temporary signal wiring','D','Replace temporary signal wiring with permanent, supported and labelled cable.',['FM04'],[
    {n:'Install permanent cable',st:'I',h:['ELE-ISO','PROC-BYPASS'],m:240,c:1,d:['INST'],s:['Install cable to standard and loop-check.'],a:['Loop checked']},
   ]],
   ['MT03.03','Eliminate repeated impulse line blockage','CD','Fix the installation.',['FM02'],[
@@ -200,7 +200,7 @@ export const SAFEGUARDING:Asm={
   ['MT02.03','Stopping time measurement','C','Detect brake and stop degradation.',['FM02','FM03'],[
    {n:'Measure stopping time',k:'C',st:'R',h:['ROT-GUARDED'],m:60,c:1,d:['SAFE'],t:['Stop-time meter'],s:['Measure stop time at the light curtain and compare with the safety distance calculation.'],a:['Within calculated time']},
   ],'1y'],
-  ['MT02.04','Trend safety device faults','C','Plan replacements.',['FM01'],[
+  ['MT02.04','Trend safety device faults','C','Plan safety device replacement from the trend of faults and nuisance trips.',['FM01'],[
    {n:'Analyse fault history',k:'C',st:'R',h:[],m:30,c:1,d:['REL'],s:['Trend device faults and plan replacement.'],a:['Recorded']},
   ],'1y'],
   ['MT02.05','Statutory machinery safety inspection','C','Meet regulatory inspection of safeguarding.',['FM01','FM02','FM05'],[
@@ -212,10 +212,10 @@ export const SAFEGUARDING:Asm={
   ['MT02.07','Proof test of safety functions','C','Reveal hidden dangerous failures.',['FM03','FM04'],[
    {n:'Proof test each safety function',k:'C',st:'R',h:['PROC-BYPASS','ROT-GUARDED'],m:120,c:2,d:['SAFE'],s:['Demand each safety function and confirm stop and feedback monitoring.'],a:['All pass']},
   ],'1y'],
-  ['MT02.08','Preserve safety spares','D','Keep spares fit.',['FM03'],[
+  ['MT02.08','Preserve safety spares','D','Keep spare safety devices fit, in date and of the approved safety category.',['FM03'],[
    {n:'Check spares',k:'D',st:'O',h:[],m:15,c:1,d:['SAFE'],s:['Store safety spares with records.'],a:['Recorded']},
   ],'1y'],
-  ['MT03.01','Refit a missing guard','D','Close guard defect.',['FM05'],[
+  ['MT03.01','Refit a missing guard','D','Close a missing or removed guard defect so the hazard cannot be reached.',['FM05'],[
    {n:'Refit guard',st:'I',h:['ROT-ISO','CUT-EDGES'],m:60,c:1,d:['MECH'],s:['Refit guard with tool-only fixings.'],a:['Fitted']},
   ]],
   ['MT03.02','Remove an interlock bypass','D','Remove a defeat device.',['FM01'],[
@@ -274,7 +274,7 @@ export const HPU:Asm={
   ['MT01.03','Investigate erratic actuator motion','C','Find intermittent valve sticking.',['FM01'],[
    {n:'Check oil cleanliness and valve signals',k:'C',st:'R',h:['HYD-OPEN'],m:60,c:1,d:['HYD'],s:['Sample oil; check solenoid signals and spool movement.'],a:['Cause found']},
   ]],
-  ['MT02.01','Change filters and check oil level','D','Keep oil clean.',['FM01'],[
+  ['MT02.01','Change filters and check oil level','D','Keep hydraulic oil clean and at level so pumps, valves and seals are protected.',['FM01'],[
    {n:'Replace filter elements',st:'I',h:['HYD-OPEN','CHEM-OIL'],m:45,c:1,d:['HYD'],s:['Depressurize, replace elements, top up through a filter cart.'],a:['Indicators reset']},
   ],'1000h'],
   ['MT02.02','Operator hydraulic check','C','Spot leaks and abnormal temperature.',['FM02','FM07'],[
@@ -298,7 +298,7 @@ export const HPU:Asm={
   ['MT02.08','Preserve idle hydraulics','D','Prevent corrosion and seal drying.',['FM01'],[
    {n:'Cycle system',k:'D',st:'O',h:['HYD-OPEN'],m:30,c:1,d:['HYD'],s:['Run and cycle actuators monthly; keep breather sealed.'],a:['Recorded']},
   ],'1m'],
-  ['MT03.01','Repair a leaking fitting','D','Stop a leak.',['FM02'],[
+  ['MT03.01','Repair a leaking fitting','D','Stop a hydraulic leak at a fitting before it causes injection, fire or loss of control.',['FM02'],[
    {n:'Remake fitting',st:'I',h:['HYD-OPEN'],m:45,c:1,d:['HYD'],s:['Depressurize, replace seals or fitting.'],a:['No leak']},
   ]],
   ['MT03.02','Replace a temporary hose repair','D','Remove temporary clamps.',['FM02'],[
@@ -362,22 +362,22 @@ export const CRANE:Asm={
   ['MT02.02','Operator pre-use check','C','Check before each shift.',['FM03','FM04','FM06'],[
    {n:'Pre-use check',k:'C',st:'R',h:['GRV-RAISED'],m:10,c:1,d:['OPS'],s:['Check hook and latch, rope, upper limit, brakes and emergency stop without load.'],a:['Checklist signed']},
   ],'shift'],
-  ['MT02.03','Rope and hook condition inspection','C','Find deterioration.',['FM01','FM04'],[
+  ['MT02.03','Rope and hook condition inspection','C','Find rope, hook and sheave deterioration before it reaches the discard criteria.',['FM01','FM04'],[
    {n:'Inspect rope and hook',k:'C',st:'I',h:['ELE-ISO','FALL'],m:120,c:1,d:['LIFT'],s:['Count broken wires per lay length, measure diameter; measure hook throat.'],a:['Within discard criteria']},
   ],'1m'],
-  ['MT02.04','Forecast rope replacement','C','Plan replacement.',['FM01'],[
+  ['MT02.04','Forecast rope replacement','C','Plan rope replacement from wear, broken wire and diameter trends.',['FM01'],[
    {n:'Trend rope diameter and broken wires',k:'C',st:'R',h:[],m:20,c:1,d:['REL'],s:['Trend and forecast discard.'],a:['Forecast']},
   ],'6m'],
   ['MT02.05','Statutory thorough examination and load test','C','Meet lifting equipment regulations.',['FM01','FM02','FM03','FM04'],[
    {n:'Support the thorough examination',st:'I',h:['ELE-ISO','FALL','LIFT-CRIT'],m:480,c:3,d:['LIFT'],s:['Prepare the crane and test weights for the competent person; perform load test as required.'],a:['Report of thorough examination']},
   ],'1y'],
-  ['MT02.06','Crane overhaul','D','Renew wear parts.',['FM05','FM02'],[
+  ['MT02.06','Crane overhaul','D','Renew hoist, travel and brake wear parts before they fail in service.',['FM05','FM02'],[
    {n:'Overhaul hoist and travel',st:'I',h:['ELE-ISO','FALL','LIFT-CRIT'],m:1440,c:3,d:['MECH'],s:['Overhaul gearboxes, brakes, wheels and controls.'],a:['Tested']},
   ],'5y'],
   ['MT02.07','Test limits and overload','C','Reveal hidden failures.',['FM03'],[
    {n:'Test limits and overload device',k:'C',st:'R',h:['GRV-RAISED','PROC-BYPASS'],m:60,c:2,d:['LIFT'],s:['Test upper limit at slow speed; test overload with calibrated weight.'],a:['Both trip']},
   ],'3m'],
-  ['MT02.08','Preserve idle crane','D','Prevent corrosion.',['FM01'],[
+  ['MT02.08','Preserve idle crane','D','Prevent corrosion and seizure of an idle crane and keep it fit for return to service.',['FM01'],[
    {n:'Park and protect',k:'D',st:'O',h:[],m:30,c:1,d:['MECH'],s:['Park at the designated position, lubricate rope.'],a:['Recorded']},
   ],'1m'],
   ['MT03.01','Replace hook latch','D','Rectify a missing latch.',['FM04'],[
@@ -386,7 +386,7 @@ export const CRANE:Asm={
   ['MT03.02','Remove a temporary limit repair','D','Restore proper limit.',['FM03'],[
    {n:'Install proper limit switch',st:'I',h:['ELE-ISO','FALL'],m:120,c:1,d:['ELEC'],s:['Install a rotary or geared limit per manufacturer.'],a:['Tested']},
   ]],
-  ['MT03.03','Eliminate rope crushing','CD','Fix spooling.',['FM01'],[
+  ['MT03.03','Eliminate rope crushing','CD','Stop rope crushing by correcting drum spooling, fleet angle and rope guide.',['FM01'],[
    {n:'Correct fleet angle and rope guide',st:'I',h:['ELE-ISO','FALL'],m:480,c:2,d:['MECH'],s:['Correct rope guide and fleet angle.'],a:['Spooling correct']},
   ]],
   ['MT03.04','Add anti-collision and load monitoring','D','Improve safety and reliability.',['FM06'],[
@@ -395,10 +395,10 @@ export const CRANE:Asm={
   ['MT03.05','Rectify runway safety defects','D','Fix stops and access.',['FM05'],[
    {n:'Repair end stops and access',st:'I',h:['ELE-ISO','FALL','FIRE-HOTWORK'],m:480,c:2,d:['MECH'],s:['Repair end stops, buffers and access platforms.'],a:['Fixed']},
   ]],
-  ['MT03.06','Correct positioning affecting product','D','Improve control.',['FM06'],[
+  ['MT03.06','Correct positioning affecting product','D','Correct crane positioning faults that damage product or misplace loads.',['FM06'],[
    {n:'Fit VFD control',st:'I',h:['ELE-ISO','FALL'],m:480,c:2,d:['ELEC'],s:['Install VFDs for smooth control.'],a:['Commissioned']},
   ]],
-  ['MT03.07','Restore travel performance','D','Fix crabbing.',['FM05'],[
+  ['MT03.07','Restore travel performance','D','Restore straight long travel by correcting wheel alignment and rail defects that cause crabbing.',['FM05'],[
    {n:'Align rails and wheels',st:'I',h:['ELE-ISO','FALL'],m:960,c:3,d:['MECH'],s:['Survey and align rails; replace wheels.'],a:['Within tolerance']},
   ]],
   ['MT03.08','Rebuild hoist after damage','D','Rectify major damage.',['FM01','FM02'],[

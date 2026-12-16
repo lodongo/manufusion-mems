@@ -2,92 +2,316 @@
  "code": "AEL-CMP-03",
  "name": "Centrifugal compressor",
  "family": "Compressors",
- "status": "PLANNED",
- "description": "Multistage centrifugal compressor with impellers, diffusers, intercoolers, gearbox and lube oil system.",
- "function": "Deliver large flows of compressed air or gas at stable pressure.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Integrally geared multi-stage centrifugal compressor with impellers and diffusers, intercoolers, inlet guide vanes, lube oil system and anti-surge control.",
+ "function": "Deliver oil-free compressed air or gas at rated pressure and flow without surge.",
+ "performanceStandard": "Flow and pressure on design; vibration and bearing temperatures within limits; no surge events; intercooler approach normal.",
+ "operatingContext": "High-speed rotors; surge damages impellers and bearings; lube oil cleanliness critical; cooler fouling reduces capacity.",
  "sectors": [
+  "SEC-MFG",
   "SEC-OIL",
   "SEC-CHE",
   "SEC-PWR",
-  "SEC-MFG"
+  "SEC-MET",
+  "SEC-PPR"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Plant air centrifugal compressors",
+  "Process gas compressors"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-031",
+  "DIS-004"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_103",
+  "SAF_03_05_001",
+  "SAF_03_08_004",
+  "SAF_03_07_126",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Gear train",
+  "Compressed air header",
+  "Hot surface",
+  "Mixed incompatible chemical inventory",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-CMP-03-C01",
    "name": "Impellers and diffusers",
-   "function": ""
+   "function": "Compress the gas"
   },
   {
    "code": "AEL-CMP-03-C02",
    "name": "Integral gearbox",
-   "function": ""
+   "function": "Drives pinion shafts"
   },
   {
    "code": "AEL-CMP-03-C03",
    "name": "Intercoolers",
-   "function": ""
+   "function": "Cool between stages"
   },
   {
    "code": "AEL-CMP-03-C04",
    "name": "Inlet guide vanes",
-   "function": ""
+   "function": "Control flow"
   },
   {
    "code": "AEL-CMP-03-C05",
    "name": "Lube oil system",
-   "function": ""
+   "function": "Lubricates bearings and gears"
   },
   {
    "code": "AEL-CMP-03-C06",
    "name": "Anti-surge control",
-   "function": ""
+   "function": "Keeps the machine out of surge"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-CMP-03-FM01",
+   "component": "Anti-surge control",
+   "function": "",
+   "failureMode": "Compressor enters surge",
+   "failureMasterCode": "FM-I-05AC9F3CE3A3",
+   "failureMasterLabel": "Controller fails to regulate process",
+   "mechanism": "Blow-off valve or controller fails to keep flow above the surge line",
+   "causes": [
+    "Valve sticking",
+    "Wrong surge line",
+    "Instrument fault"
+   ],
+   "localEffect": "Noise, flow reversal",
+   "endEffect": "Impeller and bearing damage",
+   "detectionMethods": [
+    "Surge event log"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CMP-03-A001",
+    "AEL-CMP-03-A008",
+    "AEL-CMP-03-A010",
+    "AEL-CMP-03-A012"
+   ]
+  },
+  {
+   "code": "AEL-CMP-03-FM02",
+   "component": "Integral gearbox",
+   "function": "",
+   "failureMode": "Pinion bearing wear",
+   "failureMasterCode": "FM-I-1676049AD416",
+   "failureMasterLabel": "Bearing fails to maintain clearance",
+   "mechanism": "Oil contamination or surge loads",
+   "causes": [
+    "Dirty oil",
+    "Surge"
+   ],
+   "localEffect": "Vibration rise",
+   "endEffect": "Bearing failure and rotor rub",
+   "detectionMethods": [
+    "Vibration",
+    "Bearing temperature"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CMP-03-A001",
+    "AEL-CMP-03-A004",
+    "AEL-CMP-03-A005",
+    "AEL-CMP-03-A007",
+    "AEL-CMP-03-A014"
+   ]
+  },
+  {
+   "code": "AEL-CMP-03-FM03",
+   "component": "Intercoolers",
+   "function": "",
+   "failureMode": "Cooler fouling",
+   "failureMasterCode": "FM-I-41ABB8C69106",
+   "failureMasterLabel": "Heat transfer surface fails to transfer heat",
+   "mechanism": "Water-side scale or air-side fouling",
+   "causes": [
+    "Poor water treatment",
+    "Dirty intake"
+   ],
+   "localEffect": "High stage inlet temperature",
+   "endEffect": "Capacity loss",
+   "detectionMethods": [
+    "Approach temperature"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CMP-03-A002",
+    "AEL-CMP-03-A004",
+    "AEL-CMP-03-A006",
+    "AEL-CMP-03-A013"
+   ]
+  },
+  {
+   "code": "AEL-CMP-03-FM04",
+   "component": "Lube oil system",
+   "function": "",
+   "failureMode": "Oil degraded or pump failure",
+   "failureMasterCode": "FM-I-D7D6896DB24C",
+   "failureMasterLabel": "Lubrication pump fails to deliver lubricant",
+   "mechanism": "Pump wear, filter blocking or oil oxidation",
+   "causes": [
+    "Long oil life",
+    "Filter not changed"
+   ],
+   "localEffect": "Low oil pressure",
+   "endEffect": "Trip or bearing damage",
+   "detectionMethods": [
+    "Oil pressure",
+    "Oil analysis"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CMP-03-A001",
+    "AEL-CMP-03-A003",
+    "AEL-CMP-03-A005",
+    "AEL-CMP-03-A008",
+    "AEL-CMP-03-A009"
+   ]
+  },
+  {
+   "code": "AEL-CMP-03-FM05",
+   "component": "Impellers and diffusers",
+   "function": "",
+   "failureMode": "Impeller fouling or erosion",
+   "failureMasterCode": "FM-I-293BA74275E2",
+   "failureMasterLabel": "Item fails to maintain required efficiency",
+   "mechanism": "Deposits from intake contamination",
+   "causes": [
+    "Poor inlet filtration"
+   ],
+   "localEffect": "Efficiency loss",
+   "endEffect": "Vibration from unbalance",
+   "detectionMethods": [
+    "Performance trend",
+    "Vibration"
+   ],
+   "severity": 6,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CMP-03-A002",
+    "AEL-CMP-03-A003",
+    "AEL-CMP-03-A006",
+    "AEL-CMP-03-A007",
+    "AEL-CMP-03-A011",
+    "AEL-CMP-03-A014"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The centrifugal compressor does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the centrifugal compressor itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The centrifugal compressor is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the centrifugal compressor because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The centrifugal compressor has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 68,
+  "risks": 24,
+  "mitigations": 82,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 12,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 3,
+   "AT12": 2,
+   "AT07": 2,
+   "AT03": 2,
+   "AT06": 1,
+   "AT05": 2,
+   "AT04": 1,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC01": 9,
+   "AC03": 4,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,

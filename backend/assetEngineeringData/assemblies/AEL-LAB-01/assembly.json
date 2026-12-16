@@ -100,9 +100,6 @@
    "rpn": 90,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-LAB-01-A002",
-    "AEL-LAB-01-A003",
-    "AEL-LAB-01-A004",
     "AEL-LAB-01-A005",
     "AEL-LAB-01-A006",
     "AEL-LAB-01-A007",
@@ -116,7 +113,11 @@
     "AEL-LAB-01-A015",
     "AEL-LAB-01-A016",
     "AEL-LAB-01-A017",
-    "AEL-LAB-01-A018"
+    "AEL-LAB-01-A018",
+    "AEL-LAB-01-A019",
+    "AEL-LAB-01-A020",
+    "AEL-LAB-01-A021",
+    "AEL-LAB-01-A022"
    ]
   },
   {
@@ -142,7 +143,8 @@
    "rpn": 75,
    "criticality": "Low",
    "recommendedActions": [
-    "AEL-LAB-01-A001"
+    "AEL-LAB-01-A001",
+    "AEL-LAB-01-A002"
    ]
   },
   {
@@ -169,14 +171,17 @@
    "rpn": 108,
    "criticality": "High",
    "recommendedActions": [
+    "AEL-LAB-01-A002",
     "AEL-LAB-01-A003",
-    "AEL-LAB-01-A005",
+    "AEL-LAB-01-A004",
     "AEL-LAB-01-A007",
-    "AEL-LAB-01-A008",
     "AEL-LAB-01-A009",
+    "AEL-LAB-01-A011",
     "AEL-LAB-01-A012",
-    "AEL-LAB-01-A014",
-    "AEL-LAB-01-A016"
+    "AEL-LAB-01-A013",
+    "AEL-LAB-01-A016",
+    "AEL-LAB-01-A018",
+    "AEL-LAB-01-A020"
    ]
   },
   {
@@ -206,17 +211,45 @@
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the labeller beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the labeller itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The labeller is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the labeller because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 4,
   "highCriticality": 1,
-  "activities": 18,
-  "tasks": 18,
-  "steps": 126,
-  "risks": 79,
-  "mitigations": 256,
+  "activities": 22,
+  "tasks": 22,
+  "steps": 147,
+  "risks": 82,
+  "mitigations": 267,
   "measurements": 25,
-  "criticalSteps": 103,
+  "criticalSteps": 106,
   "importedTasks": 17,
   "activitiesBySubcategory": {
    "MT01.01": 1,
@@ -228,25 +261,28 @@
    "MT02.04": 0,
    "MT02.05": 0,
    "MT02.06": 1,
-   "MT02.07": 0,
+   "MT02.07": 1,
    "MT02.08": 0,
    "MT03.01": 2,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 2,
    "MT03.07": 2,
    "MT03.08": 1
   },
   "activitiesByType": {
    "AT07": 9,
-   "AT11": 9
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT11": 10
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC01": 9,
-   "AC03": 9
+   "AC01": 12,
+   "AC03": 10
   }
  },
  "references": [],

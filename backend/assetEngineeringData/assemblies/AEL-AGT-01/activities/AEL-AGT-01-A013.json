@@ -1,0 +1,461 @@
+{
+ "code": "AEL-AGT-01-A013",
+ "name": "Restore agitator power draw",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.07",
+ "subcategoryName": "Performance Restoration",
+ "activityTypeCode": "AT13",
+ "activityTypeName": "Specialized Maintenance",
+ "nature": "CHECK_AND_DO",
+ "objective": "Restore mixing performance.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-AGT-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_02_001",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_06_101"
+ ],
+ "energySourceLabels": [
+  "Rotating shaft",
+  "AC mains",
+  "Motor control centre",
+  "Pressurized process liquid"
+ ],
+ "durationMinutes": 240,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_03_001"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-AGT-01-A013-T01",
+   "sequence": 1,
+   "name": "Correct impeller wear",
+   "nature": "CHECK_AND_DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_001",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_06_101"
+   ],
+   "energySourceLabels": [
+    "Rotating shaft",
+    "AC mains",
+    "Motor control centre",
+    "Pressurized process liquid"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the agitator identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 3,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 3,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Inspect and replace worn impeller blades.",
+     "phase": "EXECUTE",
+     "minutes": 210,
+     "crew": 3,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_101",
+      "SAF_01_14_001"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 3,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Power draw normal"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Agitator and mixer drive"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_04_004"
+   ],
+   "durationMinutes": 240,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 3,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.07",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "no",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC10"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_03_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-AGT-01-A013-T01-R01",
+     "hazardCode": "SAF_01_01_101",
+     "hazardLabel": "Unexpected restart after power restoration",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Hands and arms inside the agitator drive envelope during ‘Correct impeller wear’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+     "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
+     "injuryCodes": [
+      "INJ-ROT-02",
+      "INJ-ROT-03",
+      "INJ-ROT-05"
+     ],
+     "injuryLabels": [
+      "Finger, hand or limb amputation",
+      "Crush fracture of hand or forearm",
+      "Fatal entanglement or thoracic compression"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 4,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Lock the agitator isolator off with a personal lock and restrain residual motion of shaft, coupling and driven load before any body part enters the drive envelope.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "hierarchyCode": "HC04",
+       "instruction": "Prove standstill: attempt a start from every local, remote and automatic start source, then confirm zero speed at the shaft before exposure.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
+       "hierarchyCode": "HC04",
+       "instruction": "Check for second drive sources: reverse flow through the machine, gravity on the driven load, coupled or standby machines and automatic restart after power return.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ROT-HC05-04",
+       "controlLabel": "Do not wear gloves where they create an entanglement risk",
+       "hierarchyCode": "HC05",
+       "instruction": "Do not wear gloves that can be caught during hand turning or functional checks; wear close-fitting workwear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-AGT-01-A013-T01-R02",
+     "hazardCode": "SAF_01_14_001",
+     "hazardLabel": "Oxygen deficient atmosphere",
+     "hazardCategory": "Confined spaces",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Entry into the agitator vessel, casing or pit during ‘Correct impeller wear’; oxygen-deficient, toxic or flammable atmosphere and difficult rescue.",
+     "consequence": "Asphyxiation, poisoning or entrapment inside the confined space",
+     "injuryCodes": [
+      "INJ-ASPH-01",
+      "INJ-ASPH-02"
+     ],
+     "injuryLabels": [
+      "Hypoxic collapse",
+      "Loss of consciousness"
+     ],
+     "impactCode": "SAF_02_01_013",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ASPH-HC01-01",
+       "controlLabel": "Avoid entry by remote inspection or cleaning",
+       "hierarchyCode": "HC01",
+       "instruction": "Inspect with a camera or from the manway without entry wherever that achieves the purpose.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ASPH-HC03-03",
+       "controlLabel": "Positive isolation from gas and process inflow",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate the agitator from all inflows by blanking or disconnecting lines, not by valves alone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ASPH-HC03-01",
+       "controlLabel": "Fixed ventilation designed for actual atmosphere",
+       "hierarchyCode": "HC03",
+       "instruction": "Ventilate with forced air for the planned purge time before and during entry.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ASPH-HC04-01",
+       "controlLabel": "Competent confined-space classification and permit",
+       "hierarchyCode": "HC04",
+       "instruction": "Confined space entry permit issued by the competent authorizer.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ASPH-HC04-02",
+       "controlLabel": "Pre-entry and ongoing atmosphere testing as required",
+       "hierarchyCode": "HC04",
+       "instruction": "Test oxygen, flammable gas and toxic gas before entry and continuously during the work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 6,
+       "controlCode": "CTL-ASPH-HC04-03",
+       "controlLabel": "Attendant, communication and rescue plan",
+       "hierarchyCode": "HC04",
+       "instruction": "Trained attendant outside the entry, communication with the entrant and a rehearsed rescue plan with retrieval equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-AGT-01-A013"
+  }
+ ]
+}

@@ -1,17 +1,17 @@
 {
  "code": "AEL-HEX-01-A014",
  "name": "Heat exchanger servicing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "CHECK_AND_DO",
- "objective": "Restore specified capacity, efficiency or functional performance through heat exchanger servicing.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Complete planned overhaul before expected failure through heat exchanger servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-009",
+ "frequencyLabel": "Every 2 years",
  "addressesFailureModes": [
   "AEL-HEX-01-FM01",
   "AEL-HEX-01-FM02",
@@ -54,7 +54,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "e7d9667e-3e93-51d9-bdd0-1bf81e122e44"
+  "activityId": "1007a181-7600-582d-90e4-3f778de34291"
  },
  "tasks": [
   {
@@ -63,7 +63,7 @@
    "name": "Clean and reseal gasketed plate heat exchanger",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore specified capacity, efficiency or functional performance. Clean and reseal gasketed plate heat exchanger.",
+   "objective": "Complete planned overhaul before expected failure. Clean and reseal gasketed plate heat exchanger.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -89,7 +89,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of clean and reseal gasketed plate heat exchanger.",
+     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of clean and reseal gasketed plate heat exchanger.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -210,7 +210,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -282,7 +282,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -306,7 +306,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -797,8 +797,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "e7d9667e-3e93-51d9-bdd0-1bf81e122e44",
-    "taskId": "908f0628-82ad-593f-8136-9a7500b281af",
+    "activityId": "1007a181-7600-582d-90e4-3f778de34291",
+    "taskId": "1500fc0a-2200-5be8-8083-205d073841aa",
     "patternId": "92355e07-3540-54df-970c-9eddf16d1de5"
    }
   }

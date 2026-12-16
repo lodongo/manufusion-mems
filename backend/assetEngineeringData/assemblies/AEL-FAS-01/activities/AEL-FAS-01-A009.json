@@ -1,17 +1,17 @@
 {
  "code": "AEL-FAS-01-A009",
  "name": "Fire protection proof testing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.05",
+ "subcategoryName": "Statutory & Regulatory Maintenance",
  "activityTypeCode": "AT06",
  "activityTypeName": "Functional Safety / Proof Testing",
  "nature": "CHECK_AND_DO",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through fire protection proof testing.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Satisfy an applicable statutory or adopted mandatory inspection/service requirement through fire protection proof testing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
  "addressesFailureModes": [
   "AEL-FAS-01-FM01",
   "AEL-FAS-01-FM02"
@@ -33,7 +33,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "ed8ad15d-80ff-5fe6-9004-34bcee22f569"
+  "activityId": "87491f75-444d-54c1-9435-991f4c01b31b"
  },
  "tasks": [
   {
@@ -42,7 +42,7 @@
    "name": "Conduct authorized fire detection device functional test",
    "nature": "CHECK_AND_DO",
    "machineState": "CONTROLLED_TEST",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Conduct authorized fire detection device functional test.",
+   "objective": "Satisfy an applicable statutory or adopted mandatory inspection/service requirement. Conduct authorized fire detection device functional test.",
    "disciplineCodes": [
     "DIS-038"
    ],
@@ -52,7 +52,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of conduct authorized fire detection device functional test.",
+     "instruction": "Verify jurisdiction, applicable legal or adopted standard requirement, equipment ID, due date and competent examiner or qualified service authorization. Confirm asset/assembly identity and applicability of conduct authorized fire detection device functional test.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -61,7 +61,8 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_18_010"
      ]
     },
     {
@@ -147,7 +148,7 @@
     {
      "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Link examiner/service report, deficiencies and due date; formal certificate and statutory acceptance only by authorized authority.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -156,7 +157,8 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_18_010"
      ]
     }
    ],
@@ -209,7 +211,8 @@
    "competencies": [
     "Competent safety personnel for Fire detection device",
     "Approved conduct authorized fire detection device functional test method",
-    "Site-specific safe work and stop-work authorization"
+    "Site-specific safe work and stop-work authorization",
+    "Competent statutory examiner or authorized service specialist as applicable"
    ],
    "applicability": {
     "equipmentClasses": [
@@ -217,7 +220,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Verify jurisdiction, applicable legal or adopted standard requirement, equipment ID, due date and competent examiner or qualified service authorization."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -409,7 +412,7 @@
      "hazardCategory": "Process safety",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Process control failure during ‘Conduct authorized fire detection device functional test’ on the fire detection device, at step 2 authorize controlled test or specialist intervention; 3 coordinate test with responsible fire safety personnel, monitoring…; 4 use approved device-specific test equipment and verify panel response…; 5 restore normal service, verify all affected zones enabled and close…; 6 verify normal configuration and safe handover.",
+     "exposure": "Process control failure during ‘Conduct authorized fire detection device functional test’ on the fire detection device, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 coordinate test with responsible fire safety personnel, monitoring…; 4 use approved device-specific test equipment and verify panel response…; 5 restore normal service, verify all affected zones enabled and close…; 6 verify normal configuration and safe handover; 7 complete category-specific maintenance feedback.",
      "consequence": "Uncontrolled process or protective function loss",
      "injuryCodes": [
       "INJ-PROC-01"
@@ -495,8 +498,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "ed8ad15d-80ff-5fe6-9004-34bcee22f569",
-    "taskId": "6c6b989b-4125-5ab1-8669-21a2955ad801",
+    "activityId": "87491f75-444d-54c1-9435-991f4c01b31b",
+    "taskId": "3b0c31e7-3dbd-5725-9f53-7b3a05ac1f7b",
     "patternId": "2ef4e107-c3a7-53db-b8cd-771868133329"
    }
   }

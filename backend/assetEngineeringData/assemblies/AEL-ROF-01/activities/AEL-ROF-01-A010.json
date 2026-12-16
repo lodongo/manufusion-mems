@@ -1,17 +1,17 @@
 {
  "code": "AEL-ROF-01-A010",
  "name": "Civil servicing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.05",
- "subcategoryName": "Safety Rectification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Rectify identified occupational or machine safety deficiency through civil servicing.",
- "trigger": "Rectify identified occupational or machine safety deficiency: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Prevent deterioration at approved planned interval through civil servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-006",
+ "frequencyLabel": "Quarterly",
  "addressesFailureModes": [
   "AEL-ROF-01-FM02"
  ],
@@ -40,7 +40,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "eb57f44d-6e71-5f87-aea8-9f2ce3bdf698"
+  "activityId": "e470fc5a-44e5-58da-a3ec-96060fd4ae5b"
  },
  "tasks": [
   {
@@ -49,7 +49,7 @@
    "name": "Clear accessible protected roof drainage outlet",
    "nature": "DO",
    "machineState": "STOPPED_NOT_ISOLATED",
-   "objective": "Rectify identified occupational or machine safety deficiency. Clear accessible protected roof drainage outlet.",
+   "objective": "Prevent deterioration at approved planned interval. Clear accessible protected roof drainage outlet.",
    "disciplineCodes": [
     "DIS-008"
    ],
@@ -65,7 +65,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link safety defect, applicable protection requirement, impairment status and competent safety authorization. Confirm asset/assembly identity and applicability of clear accessible protected roof drainage outlet.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of clear accessible protected roof drainage outlet.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -74,8 +74,7 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_18_010"
+      "SAF_01_19_101"
      ]
     },
     {
@@ -164,7 +163,7 @@
     {
      "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Verify required safety function or control, retain evidence and prohibit release while required protection is impaired.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -173,8 +172,7 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_18_010"
+      "SAF_01_19_101"
      ]
     }
    ],
@@ -220,7 +218,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link safety defect, applicable protection requirement, impairment status and competent safety authorization."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -241,7 +239,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.05",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -422,92 +420,6 @@
     },
     {
      "code": "AEL-ROF-01-A010-T01-R02",
-     "hazardCode": "SAF_01_18_010",
-     "hazardLabel": "Process control failure",
-     "hazardCategory": "Process safety",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Process control failure during ‘Clear accessible protected roof drainage outlet’ on the roof drainage outlet accessible from approved platform, at step 1 confirm maintenance objective and scope; 7 complete category-specific maintenance feedback.",
-     "consequence": "Uncontrolled process or protective function loss",
-     "injuryCodes": [
-      "INJ-PROC-01"
-     ],
-     "injuryLabels": [
-      "Chemical or thermal burns depending on medium"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 32,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PROC-HC03-06",
-       "controlLabel": "Utilities redundancy where justified",
-       "hierarchyCode": "HC03",
-       "instruction": "Start the standby unit or connect temporary supply before the roof drainage outlet accessible from approved platform is isolated.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 16,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PROC-HC04-01",
-       "controlLabel": "Process hazard analysis and management of change",
-       "hierarchyCode": "HC04",
-       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-PROC-HC04-02",
-       "controlLabel": "Proof test and maintain safeguards",
-       "hierarchyCode": "HC04",
-       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-PROC-HC04-03",
-       "controlLabel": "Control restart, bypass and simultaneous work",
-       "hierarchyCode": "HC04",
-       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 2,
-      "score": 8,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-ROF-01-A010-T01-R03",
      "hazardCode": "SAF_01_03_001",
      "hazardLabel": "Unprotected roof edge",
      "hazardCategory": "Work at height",
@@ -581,7 +493,7 @@
      }
     },
     {
-     "code": "AEL-ROF-01-A010-T01-R04",
+     "code": "AEL-ROF-01-A010-T01-R03",
      "hazardCode": "SAF_01_15_004",
      "hazardLabel": "Structural collapse",
      "hazardCategory": "Construction",
@@ -643,7 +555,7 @@
      }
     },
     {
-     "code": "AEL-ROF-01-A010-T01-R05",
+     "code": "AEL-ROF-01-A010-T01-R04",
      "hazardCode": "SAF_01_13_001",
      "hazardLabel": "Heavy manual lifting",
      "hazardCategory": "Ergonomics",
@@ -711,8 +623,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "eb57f44d-6e71-5f87-aea8-9f2ce3bdf698",
-    "taskId": "7b0c781c-710c-5053-958f-05205e49d3bd",
+    "activityId": "e470fc5a-44e5-58da-a3ec-96060fd4ae5b",
+    "taskId": "44812028-beff-5b5a-93fd-3897bb770d82",
     "patternId": "0cb7e0d5-adb1-5418-a049-3acb30bdaa6c"
    }
   }

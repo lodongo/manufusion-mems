@@ -1,17 +1,17 @@
 {
  "code": "AEL-UPS-01-A009",
  "name": "UPS condition inspection",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.03",
- "subcategoryName": "Condition-Based Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.03",
+ "subcategoryName": "Intermittent Breakdown",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Identify or act on measured condition deterioration through ups condition inspection.",
- "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "objective": "Identify or eliminate intermittent functional failure through ups condition inspection.",
+ "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-UPS-01-FM01",
   "AEL-UPS-01-FM03",
@@ -44,7 +44,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "e41b7c1d-8483-535b-b924-f92fecf6ca19"
+  "activityId": "f7be3620-7978-5f32-a646-c1f7c0951c50"
  },
  "tasks": [
   {
@@ -53,7 +53,7 @@
    "name": "Review UPS battery and alarm status",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Identify or act on measured condition deterioration. Review UPS battery and alarm status.",
+   "objective": "Identify or eliminate intermittent functional failure. Review UPS battery and alarm status.",
    "disciplineCodes": [
     "DIS-003"
    ],
@@ -73,7 +73,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of review ups battery and alarm status.",
+     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of review ups battery and alarm status.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -159,7 +159,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
+     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -246,7 +246,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
+     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -628,8 +628,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "e41b7c1d-8483-535b-b924-f92fecf6ca19",
-    "taskId": "09a0cceb-a23a-5e11-be21-f0f53b0fc73c",
+    "activityId": "f7be3620-7978-5f32-a646-c1f7c0951c50",
+    "taskId": "4a9c4ac2-f2a3-5a0b-a865-8ade36f7fa69",
     "patternId": "d672dfff-8321-5c1f-8886-3c6ad664abde"
    }
   }

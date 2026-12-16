@@ -2,93 +2,290 @@
  "code": "AEL-PMP-03",
  "name": "Progressive cavity pump",
  "family": "Pumps",
- "status": "PLANNED",
- "description": "Single helical rotor turning in a double-helix elastomer stator with a coupling rod or flexible shaft.",
- "function": "Deliver a smooth, low-pulsation flow of sludge, slurry or viscous fluids.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Single-screw rotor turning inside an elastomer stator, driven through a coupling rod with universal or pin joints from a bearing housing, with a suction housing and a shaft seal or packing.",
+ "function": "Deliver viscous, solids-laden or shear-sensitive fluid at a steady flow proportional to speed.",
+ "performanceStandard": "Flow at duty speed within ±5 %; stator temperature normal; no leakage at the shaft seal; joints free of play.",
+ "operatingContext": "Dry running destroys the stator within minutes; abrasives wear rotor and stator; joint seals fail and let solids into the pins.",
  "sectors": [
   "SEC-WTR",
+  "SEC-WST",
   "SEC-FNB",
-  "SEC-MIN",
   "SEC-CHE",
-  "SEC-OIL"
+  "SEC-OIL",
+  "SEC-MIN",
+  "SEC-PPR"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Sludge pumps",
+  "Polymer dosing",
+  "Food paste pumps"
+ ],
  "disciplineCodes": [
   "DIS-002"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_06_101",
+  "SAF_03_07_126",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Pressurized process liquid",
+  "Mixed incompatible chemical inventory",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-PMP-03-C01",
    "name": "Rotor",
-   "function": ""
+   "function": "Helical rotor that forms cavities"
   },
   {
    "code": "AEL-PMP-03-C02",
    "name": "Stator",
-   "function": ""
+   "function": "Elastomer lined tube"
   },
   {
    "code": "AEL-PMP-03-C03",
    "name": "Coupling rod and joints",
-   "function": ""
+   "function": "Transmit torque with eccentric motion"
   },
   {
    "code": "AEL-PMP-03-C04",
    "name": "Suction housing",
-   "function": ""
+   "function": "Admits product"
   },
   {
    "code": "AEL-PMP-03-C05",
    "name": "Shaft seal",
-   "function": ""
+   "function": "Seals the drive shaft"
   },
   {
    "code": "AEL-PMP-03-C06",
    "name": "Bearing housing",
-   "function": ""
+   "function": "Carries the drive shaft"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-PMP-03-FM01",
+   "component": "Stator",
+   "function": "",
+   "failureMode": "Stator burnt or worn",
+   "failureMasterCode": "FM-I-2F005D0CEB4B",
+   "failureMasterLabel": "Pump fails to deliver required flow",
+   "mechanism": "Dry running burns the elastomer; abrasives and swelling wear it",
+   "causes": [
+    "Dry running",
+    "Abrasive solids",
+    "Chemical swelling"
+   ],
+   "localEffect": "Flow loss, pulsation",
+   "endEffect": "Process stoppage",
+   "detectionMethods": [
+    "Flow versus speed",
+    "Stator temperature",
+    "Power draw"
+   ],
+   "severity": 7,
+   "occurrence": 6,
+   "detection": 4,
+   "rpn": 168,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-03-A001",
+    "AEL-PMP-03-A002",
+    "AEL-PMP-03-A004",
+    "AEL-PMP-03-A005",
+    "AEL-PMP-03-A006",
+    "AEL-PMP-03-A007",
+    "AEL-PMP-03-A009",
+    "AEL-PMP-03-A010",
+    "AEL-PMP-03-A012",
+    "AEL-PMP-03-A013"
+   ]
+  },
+  {
+   "code": "AEL-PMP-03-FM02",
+   "component": "Coupling rod and joints",
+   "function": "",
+   "failureMode": "Joint pin wear or seal failure",
+   "failureMasterCode": "FM-I-26BB8B3BEF1D",
+   "failureMasterLabel": "Coupling fails to transmit torque",
+   "mechanism": "Joint sleeve split lets solids in and wears pins",
+   "causes": [
+    "Sleeve damage",
+    "Overload"
+   ],
+   "localEffect": "Knocking at the joint",
+   "endEffect": "Coupling rod breakage",
+   "detectionMethods": [
+    "Joint play check"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 140,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-03-A001",
+    "AEL-PMP-03-A003",
+    "AEL-PMP-03-A006",
+    "AEL-PMP-03-A008",
+    "AEL-PMP-03-A011",
+    "AEL-PMP-03-A013"
+   ]
+  },
+  {
+   "code": "AEL-PMP-03-FM03",
+   "component": "Rotor",
+   "function": "",
+   "failureMode": "Rotor coating worn",
+   "failureMasterCode": "FM-I-4D87273B8114",
+   "failureMasterLabel": "Contact surface fails to maintain profile",
+   "mechanism": "Abrasive wear removes chrome or coating",
+   "causes": [
+    "Abrasive product"
+   ],
+   "localEffect": "Leak-back through cavities",
+   "endEffect": "Flow loss",
+   "detectionMethods": [
+    "Rotor inspection"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 5,
+   "rpn": 150,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-03-A002",
+    "AEL-PMP-03-A005",
+    "AEL-PMP-03-A006",
+    "AEL-PMP-03-A013"
+   ]
+  },
+  {
+   "code": "AEL-PMP-03-FM04",
+   "component": "Shaft seal",
+   "function": "",
+   "failureMode": "Seal or packing leaks",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Face wear or packing not adjusted",
+   "causes": [
+    "Dry running",
+    "Solids at faces"
+   ],
+   "localEffect": "Leakage",
+   "endEffect": "Spill and product loss",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PMP-03-A003",
+    "AEL-PMP-03-A004",
+    "AEL-PMP-03-A013"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the progressive cavity pump itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The progressive cavity pump is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the progressive cavity pump because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The progressive cavity pump has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The progressive cavity pump does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the progressive cavity pump beyond the condition checks already planned; failures are random or evident."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 13,
+   "notApplicable": 6,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 13,
+  "tasks": 13,
+  "steps": 68,
+  "risks": 22,
+  "mitigations": 92,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 3,
+   "AT07": 3,
+   "AT03": 1,
+   "AT06": 1,
+   "AT05": 2,
+   "AT04": 1,
+   "AT01": 1,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 6,
+   "AC01": 6,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,

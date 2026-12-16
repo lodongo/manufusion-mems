@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Close guard defect.",
+ "objective": "Close a missing or removed guard defect so the hazard cannot be reached.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

@@ -3,13 +3,13 @@
  "name": "Packaging condition inspection",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Restore specified capacity, efficiency or functional performance through packaging condition inspection.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through packaging condition inspection.",
+ "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -39,7 +39,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "532d6b61-821c-5e51-bc45-0181a41aec86"
+  "activityId": "d4082c1a-5ceb-5496-a2fc-2ddc14825cf3"
  },
  "tasks": [
   {
@@ -48,7 +48,7 @@
    "name": "Check label placement and registration error trend",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Restore specified capacity, efficiency or functional performance. Check label placement and registration error trend.",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Check label placement and registration error trend.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -64,7 +64,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of check label placement and registration error trend.",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of check label placement and registration error trend.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -146,7 +146,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -217,7 +217,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -236,7 +236,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -560,8 +560,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "532d6b61-821c-5e51-bc45-0181a41aec86",
-    "taskId": "e0d2b9fd-4c23-579c-8fd7-fd28a33ccc3e",
+    "activityId": "d4082c1a-5ceb-5496-a2fc-2ddc14825cf3",
+    "taskId": "a011166d-6bfb-5d24-8d50-80d0426841f1",
     "patternId": "fa38a6a0-c29a-5efe-b669-072093b53c91"
    }
   }

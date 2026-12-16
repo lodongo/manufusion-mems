@@ -3,13 +3,13 @@
  "name": "Steam trap replacement",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "subcategoryCode": "MT03.02",
+ "subcategoryName": "Permanent Rectification",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Restore specified capacity, efficiency or functional performance through steam trap replacement.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Implement durable permanent repair and remove temporary restriction only after approval through steam trap replacement.",
+ "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "ffed39dc-bd56-5c42-bfd7-7de7ab4609d5"
+  "activityId": "76a06a49-7ed8-50a3-a2e0-a2a7d2e495cb"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Replace failed steam trap with approved type",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore specified capacity, efficiency or functional performance. Replace failed steam trap with approved type.",
+   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Replace failed steam trap with approved type.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -75,7 +75,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of replace failed steam trap with approved type.",
+     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of replace failed steam trap with approved type.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -192,7 +192,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -265,7 +265,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -288,7 +288,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -679,8 +679,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "ffed39dc-bd56-5c42-bfd7-7de7ab4609d5",
-    "taskId": "2b25bdd7-49d5-5214-8f0b-3e0b87f299db",
+    "activityId": "76a06a49-7ed8-50a3-a2e0-a2a7d2e495cb",
+    "taskId": "dad81c1b-9755-52e2-9846-c7b91acc9e6b",
     "patternId": "9ac271f0-d68d-5031-a3ca-2cd71e776a6f"
    }
   }

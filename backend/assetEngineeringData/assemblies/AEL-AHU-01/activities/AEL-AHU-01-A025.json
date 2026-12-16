@@ -1,0 +1,404 @@
+{
+ "code": "AEL-AHU-01-A025",
+ "name": "Predictive condition analysis",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.03",
+ "subcategoryName": "Root Cause Elimination",
+ "activityTypeCode": "AT03",
+ "activityTypeName": "Condition Monitoring and Prognostics",
+ "nature": "CHECK",
+ "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure through predictive condition analysis.",
+ "trigger": "Eliminate or investigate validated underlying cause of recurring defect or failure: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-AHU-01-FM01",
+  "AEL-AHU-01-FM05"
+ ],
+ "disciplineCodes": [
+  "DIS-015"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 35,
+ "governingClass": "AC01",
+ "taskClasses": [
+  "AC01"
+ ],
+ "permits": [],
+ "maxInitialScore": 8,
+ "maxResidualScore": 4,
+ "status": "AUTHORED",
+ "source": {
+  "catalogue": "MEMS Universal Maintenance Program",
+  "version": "2026.12.10-draft.1",
+  "activityId": "fd43106a-d502-5625-976a-f3d1f67150a5"
+ },
+ "tasks": [
+  {
+   "code": "AEL-AHU-01-A025-T01",
+   "sequence": 1,
+   "name": "Forecast filter service date from pressure-drop trend",
+   "nature": "CHECK",
+   "machineState": "NO_INTERVENTION",
+   "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure. Forecast filter service date from pressure-drop trend.",
+   "disciplineCodes": [
+    "DIS-015"
+   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
+   "steps": [
+    {
+     "step": 1,
+     "title": "Confirm maintenance objective and scope",
+     "instruction": "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope. Confirm asset/assembly identity and applicability of forecast filter service date from pressure-drop trend.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 2,
+     "title": "Verify evidence and access authorization",
+     "instruction": "Confirm offline/disconnected or read-only task boundary, asset identity and approved reference records for Filter differential-pressure history. No unauthorized equipment operation or operational command.",
+     "phase": "PREPARE",
+     "minutes": 3,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "Correct evidence and authorized access verified.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Select comparable readings at equivalent flow and filter configuration",
+     "phase": "EXECUTE",
+     "minutes": 6,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Comparable dataset established",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Plot pressure-drop growth and identify changes in rate or instrumentation",
+     "phase": "PREPARE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Trend and anomalies documented",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Estimate intervention window against approved terminal limit with uncertainty",
+     "phase": "EXECUTE",
+     "minutes": 8,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Planning recommendation recorded",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "Complete category-specific maintenance feedback",
+     "instruction": "Record cause verification or action effectiveness evidence, remaining uncertainty and recurrence review date.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_19_101"
+     ]
+    }
+   ],
+   "acceptanceCriteria": [
+    "Differential pressure documented against approved equipment-specific acceptance criteria",
+    "Forecast days documented against approved equipment-specific acceptance criteria",
+    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
+    "Forecast with confidence and data limitations; no automatic release decision"
+   ],
+   "expectedEndState": "Forecast with confidence and data limitations; no automatic release decision",
+   "measurements": [
+    {
+     "code": "AEL-AHU-01-A025-T01-M01",
+     "name": "Differential pressure",
+     "unit": "Pa",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Filter differential-pressure history test/inspection procedure for differential pressure; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Filter differential-pressure history OEM/design/quality/legal acceptance specification for differential pressure"
+     }
+    },
+    {
+     "code": "AEL-AHU-01-A025-T01-M02",
+     "name": "Forecast days",
+     "unit": "day",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Filter differential-pressure history test/inspection procedure for forecast days; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Filter differential-pressure history OEM/design/quality/legal acceptance specification for forecast days"
+     }
+    }
+   ],
+   "tools": [
+    "Trend export",
+    "Approved filter limit"
+   ],
+   "spares": [],
+   "competencies": [
+    "Competent reliability personnel for Filter differential-pressure history",
+    "Approved forecast filter service date from pressure-drop trend method",
+    "Site-specific safe work and stop-work authorization"
+   ],
+   "applicability": {
+    "equipmentClasses": [
+     "Filter differential-pressure history"
+    ],
+    "conditions": [
+     "Approved installed equipment procedure and verified applicability",
+     "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope."
+    ],
+    "exclusions": [
+     "Unapproved equipment variant or unsuitable access",
+     "Any energized or intrusive work outside approved scope",
+     "Uncontrolled hazardous energy or unresolved critical protection defect"
+    ]
+   },
+   "ppeCodes": [],
+   "durationMinutes": 35,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.03",
+     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [
+    {
+     "key": "condition",
+     "title": "ISO 17359:2018 — Condition monitoring and diagnostics of machines — General guidelines",
+     "url": "https://www.iso.org/standard/71194.html",
+     "application": "Condition monitoring programme design and comparable data; not a universal numerical alarm threshold."
+    },
+    {
+     "key": "equipment_specific_required",
+     "title": "Installed Filter differential-pressure history manufacturer/model maintenance or approved engineering procedure: Forecast filter service date from pressure-drop trend",
+     "url": "",
+     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
+    }
+   ],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "no"
+    },
+    "verdict": {
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [
+    {
+     "code": "AEL-AHU-01-A025-T01-R01",
+     "hazardCode": "SAF_01_19_101",
+     "hazardLabel": "Incorrect equipment identification",
+     "hazardCategory": "Human factors",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Incorrect equipment identification during ‘Forecast filter service date from pressure-drop trend’ on the filter differential-pressure history, at step 1 confirm maintenance objective and scope; 2 verify evidence and access authorization; 3 select comparable readings at equivalent flow and filter configuration; 4 plot pressure-drop growth and identify changes in rate or…; 5 estimate intervention window against approved terminal limit with…; 6 complete category-specific maintenance feedback.",
+     "consequence": "Task-specific harm from wrong equipment or action",
+     "injuryCodes": [
+      "INJ-HUM-01"
+     ],
+     "injuryLabels": [
+      "Task-specific crush or impact injury"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-HUM-HC03-03",
+       "controlLabel": "Clear indication of equipment state",
+       "hierarchyCode": "HC03",
+       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-HUM-HC04-01",
+       "controlLabel": "Competency authorization and clear procedures",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-HUM-HC04-02",
+       "controlLabel": "Independent verification for critical steps",
+       "hierarchyCode": "HC04",
+       "instruction": "Independently verify critical identity/configuration or release steps where required.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 8,
+   "maxResidualScore": 4,
+   "activityCode": "AEL-AHU-01-A025",
+   "source": {
+    "catalogue": "MEMS Universal Maintenance Program",
+    "version": "2026.12.10-draft.1",
+    "activityId": "fd43106a-d502-5625-976a-f3d1f67150a5",
+    "taskId": "a57debcf-a189-508f-97b3-a7d6c9244c88",
+    "patternId": "f6966771-c6d1-5d90-a46d-647150e4879d"
+   }
+  }
+ ]
+}

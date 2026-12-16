@@ -3,12 +3,12 @@
  "name": "Chain replacement",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.04",
- "subcategoryName": "Predictive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Forecast or execute approved intervention before predicted failure through chain replacement.",
+ "objective": "Identify or act on measured condition deterioration through chain replacement.",
  "trigger": "",
  "frequencyCode": "FRQ-012",
  "frequencyLabel": "On condition",
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "943e3c7b-711f-5d49-bc27-c1e785bc4753"
+  "activityId": "2fb53634-22e7-57ac-9e0e-57d1cf6d6a7d"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Renew worn or failed roller drive chain",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Forecast or execute approved intervention before predicted failure. Renew worn or failed roller drive chain.",
+   "objective": "Identify or act on measured condition deterioration. Renew worn or failed roller drive chain.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -77,7 +77,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of renew worn or failed roller drive chain.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of renew worn or failed roller drive chain.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -206,7 +206,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -279,7 +279,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -301,7 +301,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -868,8 +868,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "943e3c7b-711f-5d49-bc27-c1e785bc4753",
-    "taskId": "b0cee297-0a24-5aff-822d-1d52e4444d72",
+    "activityId": "2fb53634-22e7-57ac-9e0e-57d1cf6d6a7d",
+    "taskId": "c90cb292-2823-51b9-ae6c-b50baa6ac499",
     "patternId": "aff6e07d-cc03-5ede-a504-f253fb96dcff"
    }
   }

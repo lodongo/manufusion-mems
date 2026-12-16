@@ -105,14 +105,18 @@
    "rpn": 180,
    "criticality": "High",
    "recommendedActions": [
+    "AEL-FAS-01-A003",
     "AEL-FAS-01-A004",
     "AEL-FAS-01-A005",
-    "AEL-FAS-01-A007",
+    "AEL-FAS-01-A006",
     "AEL-FAS-01-A009",
     "AEL-FAS-01-A010",
-    "AEL-FAS-01-A011",
-    "AEL-FAS-01-A013",
-    "AEL-FAS-01-A014"
+    "AEL-FAS-01-A012",
+    "AEL-FAS-01-A014",
+    "AEL-FAS-01-A015",
+    "AEL-FAS-01-A016",
+    "AEL-FAS-01-A018",
+    "AEL-FAS-01-A019"
    ]
   },
   {
@@ -138,10 +142,11 @@
    "rpn": 80,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-FAS-01-A004",
-    "AEL-FAS-01-A007",
+    "AEL-FAS-01-A003",
     "AEL-FAS-01-A009",
-    "AEL-FAS-01-A013"
+    "AEL-FAS-01-A012",
+    "AEL-FAS-01-A014",
+    "AEL-FAS-01-A018"
    ]
   },
   {
@@ -167,7 +172,8 @@
    "rpn": 108,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-FAS-01-A001"
+    "AEL-FAS-01-A001",
+    "AEL-FAS-01-A002"
    ]
   },
   {
@@ -194,40 +200,89 @@
    "criticality": "High",
    "recommendedActions": [
     "AEL-FAS-01-A002",
-    "AEL-FAS-01-A003",
-    "AEL-FAS-01-A006",
+    "AEL-FAS-01-A007",
     "AEL-FAS-01-A008",
-    "AEL-FAS-01-A012"
+    "AEL-FAS-01-A011",
+    "AEL-FAS-01-A013",
+    "AEL-FAS-01-A017"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "Intermittent faults of the fire detection system are investigated under its partial breakdown activity, which covers loop and device faults."
+  },
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The fire detection system has no operator care point; the daily panel check is made by the responsible person under the fire safety log, covered by the statutory activities."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the fire alarm system beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The fire alarm system is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.04",
+   "subcategoryName": "Reliability Improvement",
+   "reason": "Changes to the fire detection system design are made only by the fire engineer under the local fire code and are outside maintenance improvement."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The fire alarm system has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT03.07",
+   "subcategoryName": "Performance Restoration",
+   "reason": "Detection performance is restored by device replacement under the partial breakdown activity; there is no separate capacity or efficiency to restore."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The fire alarm system is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 11,
+   "notApplicable": 8,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 4,
   "highCriticality": 4,
-  "activities": 14,
-  "tasks": 14,
-  "steps": 92,
-  "risks": 36,
-  "mitigations": 126,
+  "activities": 19,
+  "tasks": 19,
+  "steps": 119,
+  "risks": 41,
+  "mitigations": 152,
   "measurements": 22,
   "criticalSteps": 73,
   "importedTasks": 13,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
    "MT02.01": 1,
    "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 4,
-   "MT02.06": 0,
+   "MT02.06": 1,
    "MT02.07": 2,
    "MT02.08": 0,
    "MT03.01": 3,
    "MT03.02": 1,
-   "MT03.03": 0,
+   "MT03.03": 1,
    "MT03.04": 0,
    "MT03.05": 3,
    "MT03.06": 0,
@@ -236,14 +291,18 @@
   },
   "activitiesByType": {
    "AT15": 1,
+   "AT11": 7,
+   "AT03": 1,
+   "AT04": 1,
    "AT07": 5,
-   "AT06": 4,
-   "AT11": 4
+   "AT06": 4
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC06": 1,
-   "AC01": 9,
+   "AC06": 2,
+   "AC05": 1,
+   "AC01": 11,
+   "AC20": 1,
    "AC03": 4
   }
  },

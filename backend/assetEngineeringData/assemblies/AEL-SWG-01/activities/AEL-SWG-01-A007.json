@@ -1,0 +1,471 @@
+{
+ "code": "AEL-SWG-01-A007",
+ "name": "Planned switchgear overhaul",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
+ "activityTypeCode": "AT09",
+ "activityTypeName": "Overhaul and Refurbishment",
+ "nature": "DO",
+ "objective": "Clean and refurbish before insulation failure.",
+ "trigger": "",
+ "frequencyCode": "FRQ-011",
+ "frequencyLabel": "Every 5 years",
+ "addressesFailureModes": [
+  "AEL-SWG-01-FM02",
+  "AEL-SWG-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_003",
+  "SAF_03_01_002"
+ ],
+ "energySourceLabels": [
+  "High voltage network",
+  "DC supply"
+ ],
+ "durationMinutes": 960,
+ "governingClass": "AC05",
+ "taskClasses": [
+  "AC05"
+ ],
+ "permits": [
+  "SAF_08_01_006",
+  "SAF_08_01_002",
+  "SAF_08_01_001"
+ ],
+ "maxInitialScore": 40,
+ "maxResidualScore": 8,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-SWG-01-A007-T01",
+   "sequence": 1,
+   "name": "Outage clean, torque and insulation test",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-003"
+   ],
+   "energySourceCodes": [
+    "SAF_03_01_003",
+    "SAF_03_01_002"
+   ],
+   "energySourceLabels": [
+    "High voltage network",
+    "DC supply"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the MV switchgear identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 3,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: DC supply; High voltage network. Then attempt a start from every start point, prove absence of voltage at the point of work.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 3,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_008",
+      "SAF_01_02_007"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Isolate and earth the board.",
+     "phase": "EXECUTE",
+     "minutes": 310,
+     "crew": 3,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_008",
+      "SAF_01_02_007"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Clean insulation, torque busbar joints and test insulation resistance.",
+     "phase": "EXECUTE",
+     "minutes": 310,
+     "crew": 3,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_008",
+      "SAF_01_02_007"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Restore under the switching programme.",
+     "phase": "EXECUTE",
+     "minutes": 310,
+     "crew": 3,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_02_008",
+      "SAF_01_02_007"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 3,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Insulation within limits"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Medium-voltage switchgear (vacuum circuit breaker)"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_03_005",
+    "SAF_09_03_004"
+   ],
+   "durationMinutes": 960,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 3,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "yes",
+     "partial": "no"
+    },
+    "verdict": {
+     "code": "AC05",
+     "label": "Working on Live Equipment",
+     "reason": "Live work candidate: independently establish technical infeasibility or increased safety hazard and lawful authorization.",
+     "exception": true,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "yes"
+     },
+     {
+      "key": "partial",
+      "question": "Can unrelated hazardous energy be isolated while only technically necessary energy remains?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC08",
+     "AC07"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_006",
+     "SAF_08_01_002",
+     "SAF_08_01_001"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-SWG-01-A007-T01-R01",
+     "hazardCode": "SAF_01_02_008",
+     "hazardLabel": "Arc blast",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_003",
+     "energySourceLabel": "High voltage network",
+     "exposure": "High-voltage switching and earthing of the MV switchgear during ‘Outage clean, torque and insulation test’.",
+     "consequence": "Arc blast or electrocution during high-voltage switching",
+     "injuryCodes": [
+      "INJ-ARC-01",
+      "INJ-ARC-05"
+     ],
+     "injuryLabels": [
+      "Deep partial- or full-thickness burns",
+      "Fatal thermal or traumatic injury"
+     ],
+     "impactCode": "SAF_02_01_001",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ARC-HC03-03",
+       "controlLabel": "Remote switching and racking provisions",
+       "hierarchyCode": "HC03",
+       "instruction": "Operate the switch or breaker remotely or with the designed operating handle from outside the arc boundary.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ARC-HC04-04",
+       "controlLabel": "Establish assessed boundaries and authorized switching procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Follow a written switching programme issued and checked by the authorized high-voltage person; confirm each step on the mimic.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ELE-HC04-02",
+       "controlLabel": "Identify all sources and verify absence of voltage using approved method",
+       "hierarchyCode": "HC04",
+       "instruction": "Apply circuit main earths only after proving dead with the approved high-voltage indicator.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ARC-HC05-01",
+       "controlLabel": "Arc-rated clothing and hood selected by engineering assessment",
+       "hierarchyCode": "HC05",
+       "instruction": "Arc-rated clothing and face shield for the switching operation.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-SWG-01-A007-T01-R02",
+     "hazardCode": "SAF_01_02_007",
+     "hazardLabel": "Arc flash",
+     "hazardCategory": "Electrical",
+     "energySourceCode": "SAF_03_01_002",
+     "energySourceLabel": "DC supply",
+     "exposure": "Switching, racking or working with doors open on the energized MV switchgear during ‘Outage clean, torque and insulation test’; a fault or dropped tool initiates an arc flash.",
+     "consequence": "Arc flash burns, blast and hearing injury",
+     "injuryCodes": [
+      "INJ-ARC-01",
+      "INJ-ARC-02",
+      "INJ-ARC-05"
+     ],
+     "injuryLabels": [
+      "Deep partial- or full-thickness burns",
+      "Corneal or retinal injury",
+      "Fatal thermal or traumatic injury"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ARC-HC03-03",
+       "controlLabel": "Remote switching and racking provisions",
+       "hierarchyCode": "HC03",
+       "instruction": "Use remote racking or remote switching where provided; stand to the side of the cubicle door during operation.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ARC-HC04-01",
+       "controlLabel": "Competent arc flash and shock assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Use the arc flash assessment label for the MV switchgear to set boundaries and PPE; do not work where no assessment exists.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ARC-HC04-04",
+       "controlLabel": "Establish assessed boundaries and authorized switching procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Establish the approach boundary with barriers and follow the authorized switching procedure.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ARC-HC05-01",
+       "controlLabel": "Arc-rated clothing and hood selected by engineering assessment",
+       "hierarchyCode": "HC05",
+       "instruction": "Arc-rated clothing and hood selected from the incident energy on the label.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 40,
+   "maxResidualScore": 8,
+   "activityCode": "AEL-SWG-01-A007"
+  }
+ ]
+}

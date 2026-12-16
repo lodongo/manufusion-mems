@@ -59,7 +59,7 @@
     {
      "step": 2,
      "title": "",
-     "instruction": "Unload the scale.",
+     "instruction": "Unload the scale and stop its use until repaired.",
      "phase": "EXECUTE",
      "minutes": 2,
      "crew": 1,

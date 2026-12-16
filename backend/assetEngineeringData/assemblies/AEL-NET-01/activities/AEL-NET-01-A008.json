@@ -3,15 +3,15 @@
  "name": "Industrial network diagnostics",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.03",
- "subcategoryName": "Condition-Based Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT04",
  "activityTypeName": "Diagnosis and Engineering Analysis",
  "nature": "CHECK",
- "objective": "Identify or act on measured condition deterioration through industrial network diagnostics.",
+ "objective": "Prevent deterioration at approved planned interval through industrial network diagnostics.",
  "trigger": "",
- "frequencyCode": "FRQ-012",
- "frequencyLabel": "On condition",
+ "frequencyCode": "FRQ-006",
+ "frequencyLabel": "Quarterly",
  "addressesFailureModes": [
   "AEL-NET-01-FM01",
   "AEL-NET-01-FM03",
@@ -34,7 +34,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "9cdb3ab3-4506-56d8-a042-19891a2cfaa4"
+  "activityId": "be93b8a0-21de-5134-a17d-83752e8ceab3"
  },
  "tasks": [
   {
@@ -43,7 +43,7 @@
    "name": "Analyze industrial Ethernet switch port and communication errors",
    "nature": "CHECK",
    "machineState": "NO_INTERVENTION",
-   "objective": "Identify or act on measured condition deterioration. Analyze industrial Ethernet switch port and communication errors.",
+   "objective": "Prevent deterioration at approved planned interval. Analyze industrial Ethernet switch port and communication errors.",
    "disciplineCodes": [
     "DIS-004"
    ],
@@ -53,7 +53,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of analyze industrial ethernet switch port and communication errors.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of analyze industrial ethernet switch port and communication errors.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -132,7 +132,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -202,7 +202,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -480,8 +480,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "9cdb3ab3-4506-56d8-a042-19891a2cfaa4",
-    "taskId": "d0ae0e62-e742-5da4-9d26-33dd0c7b109d",
+    "activityId": "be93b8a0-21de-5134-a17d-83752e8ceab3",
+    "taskId": "0b8b6f63-3fc1-59bb-86a0-be0f5b009c16",
     "patternId": "1ee0b9ff-b490-5e3d-859f-37b1a593b3ba"
    }
   }

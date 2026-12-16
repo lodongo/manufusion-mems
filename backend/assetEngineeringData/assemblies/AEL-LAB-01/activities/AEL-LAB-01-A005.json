@@ -1,268 +1,218 @@
 {
  "code": "AEL-LAB-01-A005",
- "name": "Packaging condition inspection",
- "categoryCode": "MT01",
- "categoryName": "Breakdown Maintenance",
- "subcategoryCode": "MT01.03",
- "subcategoryName": "Intermittent Breakdown",
- "activityTypeCode": "AT07",
- "activityTypeName": "Inspection and Verification",
- "nature": "CHECK",
- "objective": "Identify or eliminate intermittent functional failure through packaging condition inspection.",
- "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "name": "Rectify labeller guard and hot-melt hazards",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.05",
+ "subcategoryName": "Safety Rectification",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Restore guarding of the applicator and protection from hot glue.",
+ "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-LAB-01-FM01",
-  "AEL-LAB-01-FM03"
+  "AEL-LAB-01-FM01"
  ],
  "disciplineCodes": [
-  "DIS-041"
+  "DIS-002"
  ],
  "energySourceCodes": [
   "SAF_03_02_001",
-  "SAF_03_02_109"
+  "SAF_03_02_109",
+  "SAF_03_08_004",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_05_001"
  ],
  "energySourceLabels": [
   "Rotating shaft",
-  "Roller nip"
+  "Roller nip",
+  "Hot surface",
+  "AC mains",
+  "Motor control centre",
+  "Compressed air header"
  ],
- "durationMinutes": 35,
- "governingClass": "AC01",
+ "durationMinutes": 90,
+ "governingClass": "AC03",
  "taskClasses": [
-  "AC01"
+  "AC03"
  ],
- "permits": [],
- "maxInitialScore": 48,
- "maxResidualScore": 6,
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "ebe54ab9-3a91-5221-b3bf-845983ef978c"
- },
  "tasks": [
   {
    "code": "AEL-LAB-01-A005-T01",
    "sequence": 1,
-   "name": "Check label placement and registration error trend",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Identify or eliminate intermittent functional failure. Check label placement and registration error trend.",
+   "name": "Repair labeller guards and glue system covers",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-041"
+    "DIS-002"
    ],
    "energySourceCodes": [
     "SAF_03_02_001",
-    "SAF_03_02_109"
+    "SAF_03_02_109",
+    "SAF_03_08_004",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_05_001"
    ],
    "energySourceLabels": [
     "Rotating shaft",
-    "Roller nip"
+    "Roller nip",
+    "Hot surface",
+    "AC mains",
+    "Motor control centre",
+    "Compressed air header"
    ],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of check label placement and registration error trend.",
+     "title": "",
+     "instruction": "Confirm the labeller identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Packaging labeler only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Compressed air header. Release or restrain stored energy: Rotating shaft; Roller nip; Hot surface. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
+     "phase": "ISOLATE",
+     "minutes": 15,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002"
+      "SAF_01_01_101",
+      "SAF_01_10_113"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm approved label and container format and sample locations",
-     "phase": "PREPARE",
-     "minutes": 5,
+     "instruction": "Survey guards and interlocks around the drum and applicator.",
+     "phase": "EXECUTE",
+     "minutes": 20,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Correct sample specification established",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_10_113"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Measure registration and placement on collected samples outside machine guarding",
+     "instruction": "Replace damaged guards and the hot-melt tank lid seal.",
      "phase": "EXECUTE",
-     "minutes": 10,
+     "minutes": 20,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Label error data captured",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_10_113"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Correlate with speed and approved sensor/position diagnostics",
-     "phase": "EXECUTE",
-     "minutes": 6,
+     "instruction": "Test each interlock stops the labeller when its guard is opened.",
+     "phase": "TEST",
+     "minutes": 20,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Defects classified",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_10_113"
      ]
     },
     {
      "step": 6,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
      "phase": "CLOSE",
-     "minutes": 5,
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "critical": true,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Label offset documented against approved equipment-specific acceptance criteria",
-    "Reject rate documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Label condition evidence and follow-up requirement recorded"
+    "Guards complete; interlocks stop the machine"
    ],
-   "expectedEndState": "Label condition evidence and follow-up requirement recorded",
-   "measurements": [
-    {
-     "code": "AEL-LAB-01-A005-T01-M01",
-     "name": "Label offset",
-     "unit": "mm",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Packaging labeler test/inspection procedure for label offset; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Packaging labeler OEM/design/quality/legal acceptance specification for label offset"
-     }
-    },
-    {
-     "code": "AEL-LAB-01-A005-T01-M02",
-     "name": "Reject rate",
-     "unit": "%",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Packaging labeler test/inspection procedure for reject rate; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Packaging labeler OEM/design/quality/legal acceptance specification for reject rate"
-     }
-    }
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [
+    "Guard panel"
    ],
-   "tools": [
-    "Approved sample template",
-    "Ruler",
-    "HMI read-only data"
-   ],
-   "spares": [],
-   "competencies": [
-    "Competent quality personnel for Packaging labeler",
-    "Approved check label placement and registration error trend method",
-    "Site-specific safe work and stop-work authorization"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Packaging labeler"
+     "Labeller"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
     "SAF_09_01_003",
-    "SAF_09_04_001"
+    "SAF_09_04_001",
+    "SAF_09_03_003"
    ],
-   "durationMinutes": 35,
+   "durationMinutes": 90,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "targetSubcategory": "MT03.05",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Packaging labeler manufacturer/model maintenance or approved engineering procedure: Check label placement and registration error trend",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -275,17 +225,18 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "no",
-     "door": "no",
-     "moving": "no",
-     "otherExposure": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "yes",
      "inching": "no",
-     "nonEnergy": "no"
+     "loss": "no",
+     "infeasible": "no"
     },
     "verdict": {
-     "code": "AC01",
-     "label": "No Risk",
-     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
      "exception": false,
      "complete": true
     },
@@ -298,22 +249,22 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "inching",
@@ -321,85 +272,108 @@
       "answer": "no"
      },
      {
-      "key": "nonEnergy",
-      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
       "answer": "no"
      }
     ],
     "additionalClasses": [],
     "additionalPermits": [],
-    "permits": []
+    "permits": [
+     "SAF_08_01_003"
+    ]
    },
    "risks": [
     {
      "code": "AEL-LAB-01-A005-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Check label placement and registration error trend’ on the packaging labeler, at step 1 confirm maintenance objective and scope; 3 confirm approved label and container format and sample locations; 4 measure registration and placement on collected samples outside…; 5 correlate with speed and approved sensor/position diagnostics; 6 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
+     "hazardCode": "SAF_01_01_101",
+     "hazardLabel": "Unexpected restart after power restoration",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Hands and arms inside the labeller drive envelope during ‘Repair labeller guards and glue system covers’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+     "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
      "injuryCodes": [
-      "INJ-HUM-01"
+      "INJ-ROT-02",
+      "INJ-ROT-03",
+      "INJ-ROT-05"
      ],
      "injuryLabels": [
-      "Task-specific crush or impact injury"
+      "Finger, hand or limb amputation",
+      "Crush fracture of hand or forearm",
+      "Fatal entanglement or thoracic compression"
      ],
-     "impactCode": "SAF_02_04_001",
+     "impactCode": "SAF_02_01_004",
      "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
+      "P": 4,
+      "S": 5,
+      "E": 3,
       "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
+      "score": 60,
+      "band": "High",
+      "tolerable": false
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
        "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Lock the labeller isolator off with a personal lock and restrain residual motion of shaft, coupling and driven load before any body part enters the drive envelope.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
        "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Prove standstill: attempt a start from every local, remote and automatic start source, then confirm zero speed at the shaft before exposure.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
        "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Check for second drive sources: reverse flow through the machine, gravity on the driven load, coupled or standby machines and automatic restart after power return.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ROT-HC05-04",
+       "controlLabel": "Do not wear gloves where they create an entanglement risk",
+       "hierarchyCode": "HC05",
+       "instruction": "Do not wear gloves that can be caught during hand turning or functional checks; wear close-fitting workwear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 4,
-      "E": 1,
+      "S": 5,
+      "E": 2,
       "A": 1,
-      "score": 4,
+      "score": 10,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -407,163 +381,84 @@
     },
     {
      "code": "AEL-LAB-01-A005-T01-R02",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_001",
-     "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Check label placement and registration error trend’ on the packaging labeler, at step 2 confirm safe external observation boundary; 3 confirm approved label and container format and sample locations; 4 measure registration and placement on collected samples outside…; 5 correlate with speed and approved sensor/position diagnostics.",
-     "consequence": "Entanglement if guarding is breached",
+     "hazardCode": "SAF_01_10_113",
+     "hazardLabel": "Inadequate cooling before maintenance",
+     "hazardCategory": "Thermal",
+     "energySourceCode": "SAF_03_08_004",
+     "energySourceLabel": "Hot surface",
+     "exposure": "Hot casings, bearings, pipework or fluid of the labeller after shutdown during ‘Repair labeller guards and glue system covers’.",
+     "consequence": "Contact burns or scalds from residual heat",
      "injuryCodes": [
-      "INJ-ROT-01"
+      "INJ-HOT-01",
+      "INJ-HOT-02"
      ],
      "injuryLabels": [
-      "Scalp avulsion or degloving"
+      "Contact burn",
+      "Scalding of face, hands or torso"
      ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 2,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 20,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-02",
-       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
-       "hierarchyCode": "HC04",
-       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-LAB-01-A005-T01-R03",
-     "hazardCode": "SAF_01_21_002",
-     "hazardLabel": "Food product contamination",
-     "hazardCategory": "Specialist operations",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Check label placement and registration error trend’ on the packaging labeler, at step 2 confirm safe external observation boundary; 3 confirm approved label and container format and sample locations; 4 measure registration and placement on collected samples outside…; 5 correlate with speed and approved sensor/position diagnostics.",
-     "consequence": "Product contamination and consumer illness",
-     "injuryCodes": [
-      "INJ-FOOD-01"
-     ],
-     "injuryLabels": [
-      "Foodborne illness in exposed consumers"
-     ],
-     "impactCode": "SAF_02_04_004",
+     "impactCode": "SAF_02_01_011",
      "initial": {
       "P": 3,
-      "S": 4,
+      "S": 3,
       "E": 2,
-      "A": 2,
-      "score": 48,
-      "band": "Moderate",
+      "A": 1,
+      "score": 18,
+      "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-FOOD-HC02-03",
-       "controlLabel": "Use hygienic compatible materials",
-       "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the packaging labeler; no glass or brittle plastic in the zone.",
+       "controlCode": "CTL-HOT-HC01-03",
+       "controlLabel": "Design maintenance only after verified cool-down",
+       "hierarchyCode": "HC01",
+       "instruction": "Allow the labeller to cool; plan the work after the cool-down time.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 24,
-       "bandAfterClosure": "Moderate"
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
+       "controlCode": "CTL-HOT-HC04-01",
+       "controlLabel": "Verify safe temperature before maintenance",
        "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Measure surface temperature with a contact or infrared thermometer before touching; below 50 °C for bare-hand work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 6,
+       "scoreAfterClosure": 3,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-FOOD-HC04-02",
-       "controlLabel": "Verify sanitation and line clearance",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-HOT-HC05-01",
+       "controlLabel": "Heat-rated gloves for assessed contact",
+       "hierarchyCode": "HC05",
+       "instruction": "Heat-resistant gloves for any handling above the bare-hand limit.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-FOOD-HC04-03",
-       "controlLabel": "Traceability and hold/release procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
+       "scoreAfterClosure": 2,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 3,
+      "S": 2,
       "E": 1,
-      "A": 2,
-      "score": 6,
+      "A": 1,
+      "score": 2,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 48,
-   "maxResidualScore": 6,
-   "activityCode": "AEL-LAB-01-A005",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "ebe54ab9-3a91-5221-b3bf-845983ef978c",
-    "taskId": "df152afb-f9d1-5ecd-bbad-b87c5367f603",
-    "patternId": "fa38a6a0-c29a-5efe-b669-072093b53c91"
-   }
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-LAB-01-A005"
   }
  ]
 }

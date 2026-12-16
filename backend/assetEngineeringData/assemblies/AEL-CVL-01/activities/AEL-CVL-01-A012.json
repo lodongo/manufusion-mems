@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Restore actuator.",
+ "objective": "Restore the actuator after diaphragm failure so the valve strokes fully and fails safe.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

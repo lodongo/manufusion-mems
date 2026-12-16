@@ -1,17 +1,17 @@
 {
  "code": "AEL-HEX-01-A012",
  "name": "Heat exchanger servicing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.06",
- "subcategoryName": "Quality Rectification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "CHECK_AND_DO",
- "objective": "Restore equipment-related product quality or hygienic performance through heat exchanger servicing.",
- "trigger": "Restore equipment-related product quality or hygienic performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Identify or act on measured condition deterioration through heat exchanger servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-HEX-01-FM01",
   "AEL-HEX-01-FM02",
@@ -54,7 +54,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "5b8188f5-7bf4-504d-b6fa-76febc9e3fd1"
+  "activityId": "07ae08a0-7132-5a27-9c82-2c22f5a95172"
  },
  "tasks": [
   {
@@ -63,7 +63,7 @@
    "name": "Clean and reseal gasketed plate heat exchanger",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore equipment-related product quality or hygienic performance. Clean and reseal gasketed plate heat exchanger.",
+   "objective": "Identify or act on measured condition deterioration. Clean and reseal gasketed plate heat exchanger.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -89,7 +89,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope. Confirm asset/assembly identity and applicability of clean and reseal gasketed plate heat exchanger.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of clean and reseal gasketed plate heat exchanger.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -98,8 +98,7 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     },
     {
@@ -211,7 +210,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record quality verification evidence, sanitation/line clearance where required and responsible quality disposition.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -220,8 +219,7 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     }
    ],
@@ -284,7 +282,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -308,7 +306,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.06",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -498,92 +496,6 @@
     },
     {
      "code": "AEL-HEX-01-A012-T01-R02",
-     "hazardCode": "SAF_01_21_002",
-     "hazardLabel": "Food product contamination",
-     "hazardCategory": "Specialist operations",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Clean and reseal gasketed plate heat exchanger’ on the gasketed plate exchanger, at step 1 confirm maintenance objective and scope; 8 complete category-specific maintenance feedback.",
-     "consequence": "Product contamination and consumer illness",
-     "injuryCodes": [
-      "INJ-FOOD-01"
-     ],
-     "injuryLabels": [
-      "Foodborne illness in exposed consumers"
-     ],
-     "impactCode": "SAF_02_04_004",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 48,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-FOOD-HC02-03",
-       "controlLabel": "Use hygienic compatible materials",
-       "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the gasketed plate exchanger; no glass or brittle plastic in the zone.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 24,
-       "bandAfterClosure": "Moderate"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
-       "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-FOOD-HC04-02",
-       "controlLabel": "Verify sanitation and line clearance",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-FOOD-HC04-03",
-       "controlLabel": "Traceability and hold/release procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 2,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-HEX-01-A012-T01-R03",
      "hazardCode": "SAF_01_09_010",
      "hazardLabel": "Pressurized pipe opening",
      "hazardCategory": "Pressure",
@@ -645,7 +557,7 @@
      }
     },
     {
-     "code": "AEL-HEX-01-A012-T01-R04",
+     "code": "AEL-HEX-01-A012-T01-R03",
      "hazardCode": "SAF_01_10_001",
      "hazardLabel": "Hot surface contact",
      "hazardCategory": "Thermal",
@@ -707,7 +619,7 @@
      }
     },
     {
-     "code": "AEL-HEX-01-A012-T01-R05",
+     "code": "AEL-HEX-01-A012-T01-R04",
      "hazardCode": "SAF_01_08_001",
      "hazardLabel": "Corrosive chemical splash",
      "hazardCategory": "Chemicals",
@@ -805,7 +717,7 @@
      }
     },
     {
-     "code": "AEL-HEX-01-A012-T01-R06",
+     "code": "AEL-HEX-01-A012-T01-R05",
      "hazardCode": "SAF_01_06_003",
      "hazardLabel": "Swinging suspended load",
      "hazardCategory": "Lifting",
@@ -885,8 +797,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "5b8188f5-7bf4-504d-b6fa-76febc9e3fd1",
-    "taskId": "5c4b25a2-6f08-5d21-9595-b2403683f3f2",
+    "activityId": "07ae08a0-7132-5a27-9c82-2c22f5a95172",
+    "taskId": "38f6e38c-9c34-5853-8857-b3920b631305",
     "patternId": "92355e07-3540-54df-970c-9eddf16d1de5"
    }
   }

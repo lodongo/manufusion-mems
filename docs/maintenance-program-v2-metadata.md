@@ -1,5 +1,7 @@
 # Universal Maintenance Program v2 — draft metadata
 
+> **Retired 2026-12-16.** The draft program modules and bundled release described here were removed. The Asset Engineering Library is the single reference for activities, tasks and task risk; see [asset-engineering-library.md](asset-engineering-library.md). The 19-subcategory classification remains.
+
 MEMS Admin → Modules → Maintenance Management → Metadata → Universal Maintenance Program v2. The bundled JSON is `backend/maintenanceProgramData/master.json`: normalized source with 3 categories, 19 subcategories, 84 authored task templates and 3 original detailed samples. Expansion gives 320 subcategory-specific task records and 1,979 chronological execution steps. The same task core may recur with different subcategory objective, preparation and feedback. Activity grouping is separate from task ID. No legacy type code is used in this draft.
 
 The browser imports the bundled JSON by subcategory with resumable integrity checks, then seals the draft version at `module_workspaces/MNT/metadata/maintenanceProgramV2`. Development startup attempts the same idempotent import if the initialized workspace exists. The Admin browser provides counts, category filters, activity/task search, task details and expanded JSON export. Task draft revisions are stored separately with optimistic concurrency, audit and immutable revision history; they do not replace the bundled release or authorize execution. Full external release import is a future enhancement.

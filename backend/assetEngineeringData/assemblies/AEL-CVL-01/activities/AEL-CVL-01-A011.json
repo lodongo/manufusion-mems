@@ -8,7 +8,7 @@
  "activityTypeCode": "AT10",
  "activityTypeName": "Preservation and Return to Service",
  "nature": "DO",
- "objective": "Protect spares.",
+ "objective": "Protect spare control valves and actuators from corrosion and elastomer ageing in storage.",
  "trigger": "",
  "frequencyCode": "FRQ-008",
  "frequencyLabel": "Annual",

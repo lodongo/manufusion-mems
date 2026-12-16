@@ -1,17 +1,17 @@
 {
  "code": "AEL-RFG-01-A010",
  "name": "Refrigeration condition monitoring",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT03",
  "activityTypeName": "Condition Monitoring and Prognostics",
  "nature": "CHECK",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through refrigeration condition monitoring.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Prevent deterioration at approved planned interval through refrigeration condition monitoring.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-RFG-01-FM01",
   "AEL-RFG-01-FM04"
@@ -43,7 +43,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "8a72f5c1-5294-502e-8e71-947cd3155ec6"
+  "activityId": "f5cb3f3a-0077-5e56-978a-6ba4ee695f37"
  },
  "tasks": [
   {
@@ -52,7 +52,7 @@
    "name": "Review refrigeration compressor suction and discharge trends",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Review refrigeration compressor suction and discharge trends.",
+   "objective": "Prevent deterioration at approved planned interval. Review refrigeration compressor suction and discharge trends.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -72,7 +72,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of review refrigeration compressor suction and discharge trends.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of review refrigeration compressor suction and discharge trends.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -168,7 +168,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -255,7 +255,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -838,8 +838,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "8a72f5c1-5294-502e-8e71-947cd3155ec6",
-    "taskId": "6e7c0258-87e6-5aae-89c4-7a61f38eb7b4",
+    "activityId": "f5cb3f3a-0077-5e56-978a-6ba4ee695f37",
+    "taskId": "ba429553-5cb4-5200-ba14-8c99811f0c74",
     "patternId": "b6212b9b-ca11-5a5c-aaab-152caacda409"
    }
   }

@@ -1,19 +1,20 @@
 {
  "code": "AEL-OPC-01-A008",
- "name": "Autonomous fluid check and replenishment",
+ "name": "Equipment cleaning",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.02",
- "subcategoryName": "Autonomous Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
- "nature": "CHECK_AND_DO",
- "objective": "Enable authorized operator care without intrusive maintenance through autonomous fluid check and replenishment.",
+ "nature": "DO",
+ "objective": "Prevent deterioration at approved planned interval through equipment cleaning.",
  "trigger": "",
- "frequencyCode": "FRQ-002",
- "frequencyLabel": "Daily",
+ "frequencyCode": "FRQ-006",
+ "frequencyLabel": "Quarterly",
  "addressesFailureModes": [
-  "AEL-OPC-01-FM03"
+  "AEL-OPC-01-FM02",
+  "AEL-OPC-01-FM01"
  ],
  "disciplineCodes": [
   "DIS-001"
@@ -42,16 +43,16 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "bdf39136-7d7e-5da1-9e88-46c77764c7b1"
+  "activityId": "5b41e9c2-64cf-573e-a678-312d512c20e2"
  },
  "tasks": [
   {
    "code": "AEL-OPC-01-A008-T01",
    "sequence": 1,
-   "name": "Inspect and top up approved accessible nonpressurized lubrication reservoir",
-   "nature": "CHECK_AND_DO",
+   "name": "Clean accessible external machine surfaces and inspection windows",
+   "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Enable authorized operator care without intrusive maintenance. Inspect and top up approved accessible nonpressurized lubrication reservoir.",
+   "objective": "Prevent deterioration at approved planned interval. Clean accessible external machine surfaces and inspection windows.",
    "disciplineCodes": [
     "DIS-001"
    ],
@@ -69,7 +70,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope. Confirm asset/assembly identity and applicability of inspect and top up approved accessible nonpressurized lubrication reservoir.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of clean accessible external machine surfaces and inspection windows.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -100,13 +101,13 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Verify approved fill point, fluid identity and minimum/maximum marks",
+     "instruction": "Confirm approved cleaning products and safe accessible exterior boundaries",
      "phase": "PREPARE",
      "minutes": 4,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Correct reservoir confirmed",
+     "expectedResult": "Safe cleaning scope established",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_006",
@@ -117,13 +118,13 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Inspect level and visible contamination without opening any pressurized system",
+     "instruction": "Remove dust and deposits from exterior without opening guards or directing liquid at electrical enclosures",
      "phase": "EXECUTE",
-     "minutes": 4,
+     "minutes": 8,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "As-found level recorded",
+     "expectedResult": "Exterior cleaned",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_006",
@@ -134,43 +135,25 @@
     {
      "step": 5,
      "title": "",
-     "instruction": "Top up using clean dedicated dispenser within approved range",
+     "instruction": "Clean viewing window and remove contaminated wipes and floor spills",
      "phase": "EXECUTE",
-     "minutes": 5,
+     "minutes": 4,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "As-left level recorded",
+     "expectedResult": "Visibility and housekeeping restored",
      "record": "",
      "hazardCodes": [
-      "SAF_01_04_001",
       "SAF_01_01_006",
+      "SAF_01_04_001",
       "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
-     "title": "",
-     "instruction": "Clean spills and report abnormal consumption",
-     "phase": "EXECUTE",
-     "minutes": 3,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Defects captured",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_04_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
      "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Operator-approved unpressurized lubrication reservoir. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Guarded machine exterior. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
      "phase": "CLOSE",
      "minutes": 6,
      "crew": 1,
@@ -179,15 +162,15 @@
      "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_04_001",
       "SAF_01_01_006",
+      "SAF_01_04_001",
       "SAF_01_01_010"
      ]
     },
     {
-     "step": 8,
+     "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Confirm operator care complete, guards remain intact, abnormalities tagged and specialist defects referred.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -201,65 +184,48 @@
     }
    ],
    "acceptanceCriteria": [
-    "Fluid level documented against approved equipment-specific acceptance criteria",
-    "Fluid added documented against approved equipment-specific acceptance criteria",
+    "Cleanliness documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Approved reservoir level within range and no uncontrolled contamination"
+    "Exterior visibly clean, guards intact, no contamination introduced"
    ],
-   "expectedEndState": "Approved reservoir level within range and no uncontrolled contamination",
+   "expectedEndState": "Exterior visibly clean, guards intact, no contamination introduced",
    "measurements": [
     {
      "code": "AEL-OPC-01-A008-T01-M01",
-     "name": "Fluid level",
-     "unit": "mm",
-     "dataType": "DECIMAL",
+     "name": "Cleanliness",
+     "unit": "",
+     "dataType": "LIST",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Operator-approved unpressurized lubrication reservoir test/inspection procedure for fluid level; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Guarded machine exterior test/inspection procedure for cleanliness; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Operator-approved unpressurized lubrication reservoir OEM/design/quality/legal acceptance specification for fluid level"
-     }
-    },
-    {
-     "code": "AEL-OPC-01-A008-T01-M02",
-     "name": "Fluid added",
-     "unit": "mL",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Operator-approved unpressurized lubrication reservoir test/inspection procedure for fluid added; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Operator-approved unpressurized lubrication reservoir OEM/design/quality/legal acceptance specification for fluid added"
+      "source": "Installed Guarded machine exterior OEM/design/quality/legal acceptance specification for cleanliness"
      }
     }
    ],
    "tools": [
-    "Dedicated dispenser",
-    "Approved lubricant",
-    "Wipes"
+    "Approved wipes",
+    "Compatible cleaner",
+    "Waste container"
    ],
    "spares": [],
    "competencies": [
-    "Competent operations personnel for Operator-approved unpressurized lubrication reservoir",
-    "Approved inspect and top up approved accessible nonpressurized lubrication reservoir method",
+    "Competent operations personnel for Guarded machine exterior",
+    "Approved clean accessible external machine surfaces and inspection windows method",
     "Site-specific safe work and stop-work authorization",
     "Equipment-specific hazardous energy isolation"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Operator-approved unpressurized lubrication reservoir"
+     "Guarded machine exterior"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -309,7 +275,7 @@
     },
     {
      "key": "equipment_specific_required",
-     "title": "Installed Operator-approved unpressurized lubrication reservoir manufacturer/model maintenance or approved engineering procedure: Inspect and top up approved accessible nonpressurized lubrication reservoir",
+     "title": "Installed Guarded machine exterior manufacturer/model maintenance or approved engineering procedure: Clean accessible external machine surfaces and inspection windows",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -325,8 +291,7 @@
    "decision": {
     "revision": 1,
     "answers": {
-     "routine": "yes",
-     "stop": "yes",
+     "routine": "no",
      "body": "yes",
      "door": "yes",
      "moving": "yes",
@@ -346,12 +311,7 @@
      {
       "key": "routine",
       "question": "Is this a normal, routine, repetitive task integral to production?",
-      "answer": "yes"
-     },
-     {
-      "key": "stop",
-      "question": "Does the equipment need to stop to perform the task?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "body",
@@ -403,7 +363,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Inspect and top up approved accessible nonpressurized lubrication reservoir’ on the operator-approved unpressurized lubrication reservoir, at step 1 confirm maintenance objective and scope; 3 verify approved fill point, fluid identity and minimum/maximum marks; 4 inspect level and visible contamination without opening any…; 5 top up using clean dedicated dispenser within approved range; 6 clean spills and report abnormal consumption; 8 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Clean accessible external machine surfaces and inspection windows’ on the guarded machine exterior, at step 1 confirm maintenance objective and scope; 3 confirm approved cleaning products and safe accessible exterior…; 4 remove dust and deposits from exterior without opening guards or…; 5 clean viewing window and remove contaminated wipes and floor spills; 7 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -477,7 +437,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_010",
      "energySourceLabel": "Moving machine element",
-     "exposure": "Crushing between machine parts during ‘Inspect and top up approved accessible nonpressurized lubrication reservoir’ on the operator-approved unpressurized lubrication reservoir, at step 2 establish verified safe intervention state; 3 verify approved fill point, fluid identity and minimum/maximum marks; 4 inspect level and visible contamination without opening any…; 5 top up using clean dedicated dispenser within approved range; 6 clean spills and report abnormal consumption; 7 restore protection and document release or safe hold.",
+     "exposure": "Crushing between machine parts during ‘Clean accessible external machine surfaces and inspection windows’ on the guarded machine exterior, at step 2 establish verified safe intervention state; 3 confirm approved cleaning products and safe accessible exterior…; 4 remove dust and deposits from exterior without opening guards or…; 5 clean viewing window and remove contaminated wipes and floor spills; 6 restore protection and document release or safe hold.",
      "consequence": "Crush injury or amputation",
      "injuryCodes": [
       "INJ-CRU-01"
@@ -551,7 +511,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_01_001",
      "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Inspect and top up approved accessible nonpressurized lubrication reservoir’ on the operator-approved unpressurized lubrication reservoir, at step 2 establish verified safe intervention state; 3 verify approved fill point, fluid identity and minimum/maximum marks; 4 inspect level and visible contamination without opening any…; 5 top up using clean dedicated dispenser within approved range; 6 clean spills and report abnormal consumption; 7 restore protection and document release or safe hold.",
+     "exposure": "Unexpected machine startup during ‘Clean accessible external machine surfaces and inspection windows’ on the guarded machine exterior, at step 2 establish verified safe intervention state; 3 confirm approved cleaning products and safe accessible exterior…; 4 remove dust and deposits from exterior without opening guards or…; 5 clean viewing window and remove contaminated wipes and floor spills; 6 restore protection and document release or safe hold.",
      "consequence": "Unexpected hazardous motion causing crushing or entanglement",
      "injuryCodes": [
       "INJ-ROT-01"
@@ -613,7 +573,7 @@
      "hazardCategory": "Slips and trips",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Oil spill during ‘Inspect and top up approved accessible nonpressurized lubrication reservoir’ on the operator-approved unpressurized lubrication reservoir, at step 5 top up using clean dedicated dispenser within approved range; 6 clean spills and report abnormal consumption; 7 restore protection and document release or safe hold.",
+     "exposure": "Oil spill during ‘Clean accessible external machine surfaces and inspection windows’ on the guarded machine exterior, at step 5 clean viewing window and remove contaminated wipes and floor spills; 6 restore protection and document release or safe hold.",
      "consequence": "Slip/fall injury",
      "injuryCodes": [
       "INJ-SLIP-01"
@@ -675,9 +635,9 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "bdf39136-7d7e-5da1-9e88-46c77764c7b1",
-    "taskId": "45127e7c-3a6d-52bd-90c7-b6d22a3d271f",
-    "patternId": "2c5f57c4-f53d-5595-8eea-1010cf49f42e"
+    "activityId": "5b41e9c2-64cf-573e-a678-312d512c20e2",
+    "taskId": "37fb5d54-c532-5448-b1b3-34c11da17fd7",
+    "patternId": "c589c9c8-d105-5d7f-9fbd-ecbcd152011d"
    }
   }
  ]

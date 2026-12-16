@@ -111,15 +111,18 @@
    "rpn": 150,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-REC-01-A003",
+    "AEL-REC-01-A002",
+    "AEL-REC-01-A004",
     "AEL-REC-01-A006",
-    "AEL-REC-01-A007",
-    "AEL-REC-01-A008",
-    "AEL-REC-01-A010",
     "AEL-REC-01-A011",
-    "AEL-REC-01-A012",
-    "AEL-REC-01-A013",
-    "AEL-REC-01-A014"
+    "AEL-REC-01-A014",
+    "AEL-REC-01-A015",
+    "AEL-REC-01-A016",
+    "AEL-REC-01-A018",
+    "AEL-REC-01-A019",
+    "AEL-REC-01-A020",
+    "AEL-REC-01-A021",
+    "AEL-REC-01-A022"
    ]
   },
   {
@@ -150,8 +153,12 @@
     "AEL-REC-01-A003",
     "AEL-REC-01-A006",
     "AEL-REC-01-A008",
-    "AEL-REC-01-A010",
-    "AEL-REC-01-A012"
+    "AEL-REC-01-A009",
+    "AEL-REC-01-A011",
+    "AEL-REC-01-A014",
+    "AEL-REC-01-A016",
+    "AEL-REC-01-A018",
+    "AEL-REC-01-A020"
    ]
   },
   {
@@ -179,10 +186,12 @@
    "rpn": 160,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-REC-01-A007",
-    "AEL-REC-01-A011",
-    "AEL-REC-01-A013",
-    "AEL-REC-01-A014"
+    "AEL-REC-01-A002",
+    "AEL-REC-01-A005",
+    "AEL-REC-01-A015",
+    "AEL-REC-01-A019",
+    "AEL-REC-01-A021",
+    "AEL-REC-01-A022"
    ]
   },
   {
@@ -208,10 +217,10 @@
    "rpn": 100,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-REC-01-A002",
-    "AEL-REC-01-A004",
-    "AEL-REC-01-A005",
-    "AEL-REC-01-A009"
+    "AEL-REC-01-A010",
+    "AEL-REC-01-A012",
+    "AEL-REC-01-A013",
+    "AEL-REC-01-A017"
    ]
   },
   {
@@ -238,53 +247,83 @@
    "rpn": 112,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-REC-01-A001"
+    "AEL-REC-01-A001",
+    "AEL-REC-01-A007"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The air receiver does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The air receiver is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the air receiver because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 16,
+   "notApplicable": 3,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 5,
   "highCriticality": 2,
-  "activities": 14,
-  "tasks": 14,
-  "steps": 97,
-  "risks": 47,
-  "mitigations": 119,
+  "activities": 22,
+  "tasks": 22,
+  "steps": 140,
+  "risks": 55,
+  "mitigations": 148,
   "measurements": 17,
-  "criticalSteps": 79,
+  "criticalSteps": 88,
   "importedTasks": 13,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
    "MT02.01": 2,
    "MT02.02": 1,
    "MT02.03": 2,
-   "MT02.04": 0,
+   "MT02.04": 1,
    "MT02.05": 2,
    "MT02.06": 1,
-   "MT02.07": 0,
+   "MT02.07": 1,
    "MT02.08": 0,
    "MT03.01": 3,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
    "MT03.05": 2,
-   "MT03.06": 0,
-   "MT03.07": 0,
+   "MT03.06": 1,
+   "MT03.07": 1,
    "MT03.08": 1
   },
   "activitiesByType": {
    "AT07": 5,
-   "AT12": 5,
+   "AT11": 1,
+   "AT12": 6,
+   "AT03": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2,
    "AT14": 4
   },
   "intolerableResidual": 0,
   "tasksByClass": {
    "AC20": 1,
-   "AC01": 4,
-   "AC03": 9
+   "AC03": 14,
+   "AC01": 7
   }
  },
  "references": [],

@@ -1,0 +1,326 @@
+{
+ "code": "AEL-DRY-01-A011",
+ "name": "Restore air quality class for product use",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.06",
+ "subcategoryName": "Quality Rectification",
+ "activityTypeCode": "AT13",
+ "activityTypeName": "Specialized Maintenance",
+ "nature": "CHECK_AND_DO",
+ "objective": "Restore air quality where air contacts product.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-DRY-01-FM01",
+  "AEL-DRY-01-FM02"
+ ],
+ "disciplineCodes": [
+  "DIS-025"
+ ],
+ "energySourceCodes": [
+  "SAF_03_05_001",
+  "SAF_03_05_113"
+ ],
+ "energySourceLabels": [
+  "Compressed air header",
+  "Trapped pneumatic pressure between valves"
+ ],
+ "durationMinutes": 120,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_01_005"
+ ],
+ "maxInitialScore": 20,
+ "maxResidualScore": 8,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-DRY-01-A011-T01",
+   "sequence": 1,
+   "name": "Test and restore air quality class",
+   "nature": "CHECK_AND_DO",
+   "machineState": "RUNNING",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-025"
+   ],
+   "energySourceCodes": [
+    "SAF_03_05_001",
+    "SAF_03_05_113"
+   ],
+   "energySourceLabels": [
+    "Compressed air header",
+    "Trapped pneumatic pressure between valves"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the air dryer identity and that every guard and cover is fitted before approaching the running equipment.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Test air to ISO 8573.",
+     "phase": "TEST",
+     "minutes": 55,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Inform quality of the cause, the affected product and the correction made.",
+     "phase": "EXECUTE",
+     "minutes": 55,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+     "phase": "CLOSE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Class met"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Compressed air dryer and filtration"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_02_002",
+    "SAF_09_01_003"
+   ],
+   "durationMinutes": 120,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.06",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC15"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_005"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-DRY-01-A011-T01-R01",
+     "hazardCode": "SAF_01_09_101",
+     "hazardLabel": "Sudden compressed gas discharge",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_05_001",
+     "energySourceLabel": "Compressed air header",
+     "exposure": "Air receiver and distribution header of the air dryer at full pressure during ‘Test and restore air quality class’.",
+     "consequence": "Sudden discharge of stored compressed air and struck-by parts",
+     "injuryCodes": [
+      "INJ-PNE-01",
+      "INJ-PNE-03"
+     ],
+     "injuryLabels": [
+      "Eye injury from particles or air jet",
+      "Tympanic membrane damage"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 20,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PNE-HC03-05",
+       "controlLabel": "Pressure regulation and relief protection",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm the receiver safety valve is fitted, sealed and in date before pressurizing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PNE-HC03-01",
+       "controlLabel": "Lockable supply isolation and controlled exhaust",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate and lock the receiver inlet and outlet and vent it to zero through the drain before any opening.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PNE-HC05-03",
+       "controlLabel": "Hearing protection selected from measured noise",
+       "hierarchyCode": "HC05",
+       "instruction": "Hearing protection when venting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 20,
+   "maxResidualScore": 8,
+   "activityCode": "AEL-DRY-01-A011"
+  }
+ ]
+}

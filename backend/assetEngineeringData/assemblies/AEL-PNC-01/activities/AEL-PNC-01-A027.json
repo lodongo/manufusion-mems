@@ -3,13 +3,13 @@
  "name": "Pneumatic actuator replacement",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.08",
- "subcategoryName": "Corrective Overhaul",
+ "subcategoryCode": "MT03.03",
+ "subcategoryName": "Root Cause Elimination",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK_AND_DO",
- "objective": "Rehabilitate degraded equipment through approved corrective overhaul through pneumatic actuator replacement.",
- "trigger": "Rehabilitate degraded equipment through approved corrective overhaul: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure through pneumatic actuator replacement.",
+ "trigger": "Eliminate or investigate validated underlying cause of recurring defect or failure: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -48,7 +48,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "8d4d5555-7535-5a55-9168-fc8fb38b5edf"
+  "activityId": "1dd8b58d-7e02-5fb8-b994-c48dd1583d54"
  },
  "tasks": [
   {
@@ -57,7 +57,7 @@
    "name": "Replace pneumatic cylinder and verify stroke",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Rehabilitate degraded equipment through approved corrective overhaul. Replace pneumatic cylinder and verify stroke.",
+   "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure. Replace pneumatic cylinder and verify stroke.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -81,7 +81,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm degradation evidence, overhaul scope, component inspection plan, engineering disposition and approved acceptance tests. Confirm asset/assembly identity and applicability of replace pneumatic cylinder and verify stroke.",
+     "instruction": "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope. Confirm asset/assembly identity and applicability of replace pneumatic cylinder and verify stroke.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -206,7 +206,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Document renewed components, as-left measurements, functional acceptance and remaining rehabilitation scope.",
+     "instruction": "Record cause verification or action effectiveness evidence, remaining uncertainty and recurrence review date.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -279,7 +279,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm degradation evidence, overhaul scope, component inspection plan, engineering disposition and approved acceptance tests."
+     "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -300,7 +300,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
+     "targetSubcategory": "MT03.03",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -774,8 +774,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "8d4d5555-7535-5a55-9168-fc8fb38b5edf",
-    "taskId": "09001691-b92e-5a2c-9535-f3047eb72f36",
+    "activityId": "1dd8b58d-7e02-5fb8-b994-c48dd1583d54",
+    "taskId": "42097ed1-0f7d-5dd3-b37c-d62289e75f50",
     "patternId": "91c83d1d-f1bf-5901-b6dd-6cc031b5064a"
    }
   }

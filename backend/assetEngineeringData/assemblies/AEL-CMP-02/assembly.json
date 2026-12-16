@@ -2,92 +2,320 @@
  "code": "AEL-CMP-02",
  "name": "Reciprocating air or gas compressor",
  "family": "Compressors",
- "status": "PLANNED",
- "description": "Piston compressor with crankcase, cylinders, valves, intercooler and unloaders.",
- "function": "Compress air or gas to the required pressure stage by stage.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Single or multi-stage reciprocating compressor: crankshaft in an oil-lubricated crankcase, pistons with rings, suction and discharge valves per cylinder, intercooler and aftercooler, capacity unloaders and stage safety valves.",
+ "function": "Compress air or gas to the required pressure and flow with discharge temperatures inside limits.",
+ "performanceStandard": "Delivered flow at rated pressure; stage pressures and discharge temperatures within the maker’s limits; safety valves set; oil pressure and level normal.",
+ "operatingContext": "Valve failures and ring wear are the dominant failure modes; high discharge temperature cokes valves; stored pressure remains in receivers and coolers after stop.",
  "sectors": [
   "SEC-MFG",
   "SEC-OIL",
   "SEC-CHE",
-  "SEC-PWR"
+  "SEC-FNB",
+  "SEC-PWR",
+  "SEC-MIN"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Workshop air compressors",
+  "Process gas compressors",
+  "High-pressure air for PET blowing"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-025"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_006",
+  "SAF_03_05_001",
+  "SAF_03_05_113",
+  "SAF_03_05_002",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Tensioned belt",
+  "Compressed air header",
+  "Trapped pneumatic pressure between valves",
+  "Air receiver",
+  "Hot surface",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-CMP-02-C01",
    "name": "Crankshaft and bearings",
-   "function": ""
+   "function": "Convert rotation to reciprocation"
   },
   {
    "code": "AEL-CMP-02-C02",
    "name": "Pistons and rings",
-   "function": ""
+   "function": "Compress and seal"
   },
   {
    "code": "AEL-CMP-02-C03",
    "name": "Suction and discharge valves",
-   "function": ""
+   "function": "Admit and release gas"
   },
   {
    "code": "AEL-CMP-02-C04",
    "name": "Intercooler",
-   "function": ""
+   "function": "Cools gas between stages"
   },
   {
    "code": "AEL-CMP-02-C05",
    "name": "Unloaders",
-   "function": ""
+   "function": "Control capacity"
   },
   {
    "code": "AEL-CMP-02-C06",
    "name": "Safety valves",
-   "function": ""
+   "function": "Limit stage pressures"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-CMP-02-FM01",
+   "component": "Suction and discharge valves",
+   "function": "",
+   "failureMode": "Valve plate breakage or carbon build-up",
+   "failureMasterCode": "FM-I-C3D91CC54786",
+   "failureMasterLabel": "Valve fails to isolate flow",
+   "mechanism": "Fatigue of valve plates and springs; carbon from oil at high temperature holds valves open",
+   "causes": [
+    "High discharge temperature",
+    "Excess oil carry-over",
+    "Liquid in suction"
+   ],
+   "localEffect": "Hot cylinder, abnormal stage pressure",
+   "endEffect": "Capacity loss and overheating",
+   "detectionMethods": [
+    "Valve cover temperature",
+    "Stage pressure",
+    "Valve inspection"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 4,
+   "rpn": 144,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CMP-02-A001",
+    "AEL-CMP-02-A002",
+    "AEL-CMP-02-A003",
+    "AEL-CMP-02-A004",
+    "AEL-CMP-02-A005",
+    "AEL-CMP-02-A006",
+    "AEL-CMP-02-A011",
+    "AEL-CMP-02-A014"
+   ]
+  },
+  {
+   "code": "AEL-CMP-02-FM02",
+   "component": "Pistons and rings",
+   "function": "",
+   "failureMode": "Ring wear causing blow-by",
+   "failureMasterCode": "FM-I-78F11C8EF362",
+   "failureMasterLabel": "Compressor fails to develop required pressure ratio",
+   "mechanism": "Ring and liner wear from abrasive dust and poor lubrication",
+   "causes": [
+    "Dirty intake filter",
+    "Oil starvation"
+   ],
+   "localEffect": "Low capacity, oil carry-over",
+   "endEffect": "Delivery loss",
+   "detectionMethods": [
+    "Capacity test",
+    "Crankcase breather flow"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 5,
+   "rpn": 150,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CMP-02-A003",
+    "AEL-CMP-02-A008",
+    "AEL-CMP-02-A010",
+    "AEL-CMP-02-A014",
+    "AEL-CMP-02-A015"
+   ]
+  },
+  {
+   "code": "AEL-CMP-02-FM03",
+   "component": "Crankshaft and bearings",
+   "function": "",
+   "failureMode": "Bearing failure",
+   "failureMasterCode": "FM-I-1676049AD416",
+   "failureMasterLabel": "Bearing fails to maintain clearance",
+   "mechanism": "Oil contamination or low oil pressure",
+   "causes": [
+    "Low oil",
+    "Wrong oil",
+    "Overload"
+   ],
+   "localEffect": "Knocking, low oil pressure",
+   "endEffect": "Crank and rod damage",
+   "detectionMethods": [
+    "Oil pressure",
+    "Oil analysis",
+    "Vibration"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CMP-02-A001",
+    "AEL-CMP-02-A003",
+    "AEL-CMP-02-A004",
+    "AEL-CMP-02-A005",
+    "AEL-CMP-02-A008",
+    "AEL-CMP-02-A015"
+   ]
+  },
+  {
+   "code": "AEL-CMP-02-FM04",
+   "component": "Intercooler",
+   "function": "",
+   "failureMode": "Intercooler fouled or leaking",
+   "failureMasterCode": "FM-I-18178C37853F",
+   "failureMasterLabel": "Cooler fails to remove heat",
+   "mechanism": "Fouling on the cooling side or tube leaks",
+   "causes": [
+    "Dirty fins",
+    "Hard water"
+   ],
+   "localEffect": "High interstage temperature",
+   "endEffect": "Valve coking and overheating",
+   "detectionMethods": [
+    "Interstage temperature"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CMP-02-A004",
+    "AEL-CMP-02-A007",
+    "AEL-CMP-02-A012",
+    "AEL-CMP-02-A013"
+   ]
+  },
+  {
+   "code": "AEL-CMP-02-FM05",
+   "component": "Safety valves",
+   "function": "",
+   "failureMode": "Stage safety valve fails to lift",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Seized or set high",
+   "causes": [
+    "Corrosion",
+    "Never tested"
+   ],
+   "localEffect": "No overpressure protection",
+   "endEffect": "Cooler or receiver rupture",
+   "detectionMethods": [
+    "Lift test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-CMP-02-A007",
+    "AEL-CMP-02-A009"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The reciprocating compressor does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The reciprocating compressor is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the reciprocating compressor because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "Where the air contacts product, air quality is restored at the dryer and point-of-use filters (AEL-DRY-01, AEL-PNC-01), not at the compressor."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 5,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 80,
+  "risks": 31,
+  "mitigations": 104,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 21,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 3,
+   "AT12": 1,
+   "AT07": 1,
+   "AT03": 2,
+   "AT14": 1,
+   "AT09": 2,
+   "AT06": 1,
+   "AT05": 2,
+   "AT04": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 6,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,

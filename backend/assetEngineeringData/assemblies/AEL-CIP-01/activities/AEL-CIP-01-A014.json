@@ -1,17 +1,17 @@
 {
  "code": "AEL-CIP-01-A014",
  "name": "Hygienic system verification",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.03",
- "subcategoryName": "Root Cause Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.07",
+ "subcategoryName": "Failure-Finding Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure through hygienic system verification.",
- "trigger": "Eliminate or investigate validated underlying cause of recurring defect or failure: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Reveal hidden failure of a protective or standby function through approved proof testing through hygienic system verification.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
  "addressesFailureModes": [
   "AEL-CIP-01-FM05"
  ],
@@ -27,12 +27,12 @@
  ],
  "permits": [],
  "maxInitialScore": 16,
- "maxResidualScore": 6,
+ "maxResidualScore": 8,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "8d53f928-8e76-51df-9bc9-9b05ac64fdfd"
+  "activityId": "63a8be53-1569-52dd-aedf-f433643347ae"
  },
  "tasks": [
   {
@@ -41,7 +41,7 @@
    "name": "Review CIP cycle temperature, conductivity and flow records",
    "nature": "CHECK",
    "machineState": "NO_INTERVENTION",
-   "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure. Review CIP cycle temperature, conductivity and flow records.",
+   "objective": "Reveal hidden failure of a protective or standby function through approved proof testing. Review CIP cycle temperature, conductivity and flow records.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -51,7 +51,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope. Confirm asset/assembly identity and applicability of review cip cycle temperature, conductivity and flow records.",
+     "instruction": "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements. Confirm asset/assembly identity and applicability of review cip cycle temperature, conductivity and flow records.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -60,7 +60,8 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_18_010"
      ]
     },
     {
@@ -129,7 +130,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record cause verification or action effectiveness evidence, remaining uncertainty and recurrence review date.",
+     "instruction": "Record proof-test readiness or actual result, normal protection restoration and impairment disposition; create corrective request for detected faults.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -138,7 +139,8 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_18_010"
      ]
     }
    ],
@@ -216,7 +218,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope."
+     "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -232,7 +234,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.03",
+     "targetSubcategory": "MT03.05",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -403,6 +405,92 @@
     },
     {
      "code": "AEL-CIP-01-A014-T01-R02",
+     "hazardCode": "SAF_01_18_010",
+     "hazardLabel": "Process control failure",
+     "hazardCategory": "Process safety",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Process control failure during ‘Review CIP cycle temperature, conductivity and flow records’ on the clean-in-place system, at step 1 confirm maintenance objective and scope; 6 complete category-specific maintenance feedback.",
+     "consequence": "Uncontrolled process or protective function loss",
+     "injuryCodes": [
+      "INJ-PROC-01"
+     ],
+     "injuryLabels": [
+      "Chemical or thermal burns depending on medium"
+     ],
+     "impactCode": "SAF_02_04_001",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PROC-HC03-06",
+       "controlLabel": "Utilities redundancy where justified",
+       "hierarchyCode": "HC03",
+       "instruction": "Start the standby unit or connect temporary supply before the clean-in-place system is isolated.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PROC-HC04-01",
+       "controlLabel": "Process hazard analysis and management of change",
+       "hierarchyCode": "HC04",
+       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PROC-HC04-02",
+       "controlLabel": "Proof test and maintain safeguards",
+       "hierarchyCode": "HC04",
+       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PROC-HC04-03",
+       "controlLabel": "Control restart, bypass and simultaneous work",
+       "hierarchyCode": "HC04",
+       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CIP-01-A014-T01-R03",
      "hazardCode": "SAF_01_21_002",
      "hazardLabel": "Food product contamination",
      "hazardCategory": "Specialist operations",
@@ -489,13 +577,13 @@
     }
    ],
    "maxInitialScore": 16,
-   "maxResidualScore": 6,
+   "maxResidualScore": 8,
    "activityCode": "AEL-CIP-01-A014",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "8d53f928-8e76-51df-9bc9-9b05ac64fdfd",
-    "taskId": "e7fc8aa4-104b-597a-b055-322139153a85",
+    "activityId": "63a8be53-1569-52dd-aedf-f433643347ae",
+    "taskId": "14682854-6578-5f71-b5b7-8151867d327d",
     "patternId": "8bed4069-62d7-5f9c-8e28-449f1ab8ed41"
    }
   }

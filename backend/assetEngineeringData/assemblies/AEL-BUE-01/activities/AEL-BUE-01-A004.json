@@ -1,0 +1,383 @@
+{
+ "code": "AEL-BUE-01-A004",
+ "name": "Operator check of the elevator",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.02",
+ "subcategoryName": "Autonomous Maintenance",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Spot dust leaks, noise and alarms.",
+ "trigger": "",
+ "frequencyCode": "FRQ-001",
+ "frequencyLabel": "Every shift",
+ "addressesFailureModes": [
+  "AEL-BUE-01-FM01",
+  "AEL-BUE-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 5,
+ "governingClass": "AC01",
+ "taskClasses": [
+  "AC01"
+ ],
+ "permits": [],
+ "maxInitialScore": 18,
+ "maxResidualScore": 2,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-BUE-01-A004-T01",
+   "sequence": 1,
+   "name": "Check alarms, dust and noise",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the bucket elevator identity and that every guard and cover is fitted before approaching the running equipment.",
+     "phase": "PREPARE",
+     "minutes": 1,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Check the speed and alignment indication at the panel.",
+     "phase": "EXECUTE",
+     "minutes": 2,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_11_001",
+      "SAF_01_08_121"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Look for dust leaks and listen for banging buckets.",
+     "phase": "EXECUTE",
+     "minutes": 1,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_11_001",
+      "SAF_01_08_121"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
+     "phase": "CLOSE",
+     "minutes": 1,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Abnormalities reported"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Bucket elevator"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_02_002",
+    "SAF_09_02_003",
+    "SAF_09_01_003"
+   ],
+   "durationMinutes": 5,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "yes",
+     "stop": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "no",
+     "inching": "no",
+     "nonEnergy": "no"
+    },
+    "verdict": {
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "yes"
+     },
+     {
+      "key": "stop",
+      "question": "Does the equipment need to stop to perform the task?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [],
+    "additionalPermits": [],
+    "permits": []
+   },
+   "risks": [
+    {
+     "code": "AEL-BUE-01-A004-T01-R01",
+     "hazardCode": "SAF_01_11_001",
+     "hazardLabel": "Excessive continuous noise",
+     "hazardCategory": "Physical agents",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "High noise at the running bucket elevator during ‘Check alarms, dust and noise’.",
+     "consequence": "Temporary threshold shift and long-term hearing loss",
+     "injuryCodes": [
+      "INJ-NOISE-01"
+     ],
+     "injuryLabels": [
+      "Noise-induced sensorineural hearing loss"
+     ],
+     "impactCode": "SAF_02_01_010",
+     "initial": {
+      "P": 3,
+      "S": 2,
+      "E": 3,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-NOISE-HC03-01",
+       "controlLabel": "Acoustic enclosure and isolation",
+       "hierarchyCode": "HC03",
+       "instruction": "Keep acoustic enclosures and silencers of the bucket elevator fitted and closed.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-NOISE-HC04-03",
+       "controlLabel": "Limit exposure time based on assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Limit time in the high-noise zone to the time needed for the task.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-NOISE-HC05-01",
+       "controlLabel": "Hearing protectors selected for measured exposure and communication needs",
+       "hierarchyCode": "HC05",
+       "instruction": "Hearing protection selected for the measured noise level.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 1,
+      "E": 2,
+      "A": 1,
+      "score": 2,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-BUE-01-A004-T01-R02",
+     "hazardCode": "SAF_01_08_121",
+     "hazardLabel": "Disinfectant aerosol exposure",
+     "hazardCategory": "Chemicals",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Dust, fibres and microbial growth released from bucket elevator filters, coils and drain pans during ‘Check alarms, dust and noise’.",
+     "consequence": "Respiratory irritation, allergy or infection from dust and bioaerosol",
+     "injuryCodes": [
+      "INJ-DUST-01",
+      "INJ-DUST-04"
+     ],
+     "injuryLabels": [
+      "Occupational asthma",
+      "Eye irritation or corneal abrasion"
+     ],
+     "impactCode": "SAF_02_01_016",
+     "initial": {
+      "P": 3,
+      "S": 3,
+      "E": 2,
+      "A": 1,
+      "score": 18,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-DUST-HC01-03",
+       "controlLabel": "Eliminate dry sweeping and compressed-air blowdown",
+       "hierarchyCode": "HC01",
+       "instruction": "Do not blow out filters or coils with compressed air; bag used filters in place.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-DUST-HC03-01",
+       "controlLabel": "Local exhaust and enclosed dust capture",
+       "hierarchyCode": "HC03",
+       "instruction": "Use an H-class vacuum to collect debris from the bucket elevator plenum.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-DUST-HC05-01",
+       "controlLabel": "Respirator selected for measured particulate exposure with fit testing",
+       "hierarchyCode": "HC05",
+       "instruction": "Fit-tested FFP2/FFP3 respirator and eye protection during filter and coil work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 2,
+      "E": 1,
+      "A": 1,
+      "score": 2,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 18,
+   "maxResidualScore": 2,
+   "activityCode": "AEL-BUE-01-A004"
+  }
+ ]
+}

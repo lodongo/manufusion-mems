@@ -101,11 +101,14 @@
    "rpn": 168,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-ROF-01-A002",
-    "AEL-ROF-01-A004",
+    "AEL-ROF-01-A003",
+    "AEL-ROF-01-A005",
     "AEL-ROF-01-A006",
-    "AEL-ROF-01-A007",
-    "AEL-ROF-01-A009"
+    "AEL-ROF-01-A009",
+    "AEL-ROF-01-A011",
+    "AEL-ROF-01-A013",
+    "AEL-ROF-01-A014",
+    "AEL-ROF-01-A016"
    ]
   },
   {
@@ -137,11 +140,17 @@
     "AEL-ROF-01-A003",
     "AEL-ROF-01-A004",
     "AEL-ROF-01-A005",
-    "AEL-ROF-01-A006",
     "AEL-ROF-01-A007",
     "AEL-ROF-01-A008",
     "AEL-ROF-01-A009",
-    "AEL-ROF-01-A010"
+    "AEL-ROF-01-A010",
+    "AEL-ROF-01-A011",
+    "AEL-ROF-01-A012",
+    "AEL-ROF-01-A013",
+    "AEL-ROF-01-A014",
+    "AEL-ROF-01-A015",
+    "AEL-ROF-01-A016",
+    "AEL-ROF-01-A017"
    ]
   },
   {
@@ -168,10 +177,12 @@
    "criticality": "Medium",
    "recommendedActions": [
     "AEL-ROF-01-A002",
-    "AEL-ROF-01-A004",
-    "AEL-ROF-01-A006",
-    "AEL-ROF-01-A007",
-    "AEL-ROF-01-A009"
+    "AEL-ROF-01-A008",
+    "AEL-ROF-01-A009",
+    "AEL-ROF-01-A011",
+    "AEL-ROF-01-A013",
+    "AEL-ROF-01-A014",
+    "AEL-ROF-01-A016"
    ]
   },
   {
@@ -197,50 +208,100 @@
    "rpn": 80,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-ROF-01-A001"
+    "AEL-ROF-01-A001",
+    "AEL-ROF-01-A006"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The roof does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The roof has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the roof beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The roof has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "A building roof is never idle or laid up; it is exposed in service at all times."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary roof repairs are recorded and made permanent under defect elimination at the next dry-weather window."
+  },
+  {
+   "subcategoryCode": "MT03.07",
+   "subcategoryName": "Performance Restoration",
+   "reason": "A roof has no capacity or efficiency to restore beyond weather-tightness and drainage, which defect elimination restores."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 12,
+   "notApplicable": 7,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 4,
   "highCriticality": 1,
-  "activities": 10,
-  "tasks": 10,
-  "steps": 63,
-  "risks": 35,
-  "mitigations": 97,
+  "activities": 17,
+  "tasks": 17,
+  "steps": 98,
+  "risks": 44,
+  "mitigations": 138,
   "measurements": 9,
   "criticalSteps": 49,
   "importedTasks": 9,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
    "MT02.01": 2,
    "MT02.02": 0,
    "MT02.03": 2,
    "MT02.04": 0,
    "MT02.05": 2,
-   "MT02.06": 0,
+   "MT02.06": 1,
    "MT02.07": 0,
    "MT02.08": 0,
    "MT03.01": 2,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
    "MT03.05": 2,
-   "MT03.06": 0,
+   "MT03.06": 1,
    "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.08": 1
   },
   "activitiesByType": {
    "AT07": 6,
+   "AT11": 2,
+   "AT09": 2,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1,
    "AT12": 4
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC20": 10
+   "AC20": 15,
+   "AC01": 2
   }
  },
  "references": [],

@@ -1,72 +1,70 @@
 {
  "code": "AEL-UPS-01-A013",
- "name": "Preservation battery management",
+ "name": "UPS condition inspection",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.07",
- "subcategoryName": "Failure-Finding Maintenance",
- "activityTypeCode": "AT10",
- "activityTypeName": "Preservation and Return to Service",
- "nature": "CHECK_AND_DO",
- "objective": "Reveal hidden failure of a protective or standby function through approved proof testing through preservation battery management.",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Identify or act on measured condition deterioration through ups condition inspection.",
  "trigger": "",
- "frequencyCode": "FRQ-008",
- "frequencyLabel": "Annual",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
-  "AEL-UPS-01-FM05",
-  "AEL-UPS-01-FM02"
+  "AEL-UPS-01-FM01",
+  "AEL-UPS-01-FM03",
+  "AEL-UPS-01-FM05"
  ],
  "disciplineCodes": [
   "DIS-003"
  ],
  "energySourceCodes": [
-  "SAF_03_01_006",
+  "SAF_03_01_007",
   "SAF_03_01_001",
   "SAF_03_01_106",
   "SAF_03_08_004"
  ],
  "energySourceLabels": [
-  "Battery bank",
+  "Capacitor",
   "AC mains",
   "Motor control centre",
   "Hot surface"
  ],
- "durationMinutes": 60,
- "governingClass": "AC06",
+ "durationMinutes": 29,
+ "governingClass": "AC01",
  "taskClasses": [
-  "AC06"
+  "AC01"
  ],
- "permits": [
-  "SAF_08_01_003",
-  "SAF_08_01_001"
- ],
- "maxInitialScore": 40,
- "maxResidualScore": 10,
+ "permits": [],
+ "maxInitialScore": 20,
+ "maxResidualScore": 5,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "6157b610-1a46-5720-9dac-fdbc7174ead5"
+  "activityId": "e41b7c1d-8483-535b-b924-f92fecf6ca19"
  },
  "tasks": [
   {
    "code": "AEL-UPS-01-A013-T01",
    "sequence": 1,
-   "name": "Inspect and maintain stored battery charge using approved storage procedure",
-   "nature": "CHECK_AND_DO",
-   "machineState": "CONTROLLED_TEST",
-   "objective": "Reveal hidden failure of a protective or standby function through approved proof testing. Inspect and maintain stored battery charge using approved storage procedure.",
+   "name": "Review UPS battery and alarm status",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "Identify or act on measured condition deterioration. Review UPS battery and alarm status.",
    "disciplineCodes": [
     "DIS-003"
    ],
    "energySourceCodes": [
-    "SAF_03_01_006",
+    "SAF_03_01_007",
     "SAF_03_01_001",
     "SAF_03_01_106",
     "SAF_03_08_004"
    ],
    "energySourceLabels": [
-    "Battery bank",
+    "Capacitor",
     "AC mains",
     "Motor control centre",
     "Hot surface"
@@ -75,7 +73,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements. Confirm asset/assembly identity and applicability of inspect and maintain stored battery charge using approved storage procedure.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of review ups battery and alarm status.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -84,125 +82,84 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_18_010"
+      "SAF_01_19_101"
      ]
     },
     {
      "step": 2,
-     "title": "Authorize controlled test or specialist intervention",
-     "instruction": "Confirm approved test/commissioning procedure for Stored battery module, competent persons, test limits, protection and emergency stop criteria, isolation for any physical changes and restoration plan. No unauthorized live intervention or bypass.",
+     "title": "Confirm safe external observation boundary",
+     "instruction": "Observe Uninterruptible power supply only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
      "phase": "PREPARE",
-     "minutes": 10,
+     "minutes": 4,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Authorized safe test boundary and approved method confirmed.",
+     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_02_013",
+      "SAF_01_02_012",
       "SAF_01_02_001",
-      "SAF_01_10_001",
-      "SAF_01_02_007",
-      "SAF_01_19_101"
+      "SAF_01_10_001"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Identify chemistry, storage charge requirement and approved charger compatibility",
-     "phase": "PREPARE",
-     "minutes": 8,
+     "instruction": "Read front-panel battery, load and alarm status without accessing live internals",
+     "phase": "EXECUTE",
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Approved charge plan established",
+     "expectedResult": "UPS status recorded",
      "record": "",
      "hazardCodes": [
-      "SAF_01_02_013",
+      "SAF_01_02_012",
       "SAF_01_02_001",
       "SAF_01_10_001",
-      "SAF_01_02_007",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Inspect terminal protection and case condition and record charge state",
+     "instruction": "Review self-test history and battery age against approved maintenance criteria",
      "phase": "PREPARE",
-     "minutes": 10,
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Condition recorded",
+     "expectedResult": "Battery condition classified",
      "record": "",
      "hazardCodes": [
-      "SAF_01_02_013",
+      "SAF_01_02_012",
       "SAF_01_02_001",
       "SAF_01_10_001",
-      "SAF_01_02_007",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Perform manufacturer-approved storage charge process under controlled monitoring if required",
+     "instruction": "Check external ventilation and case temperature from safe point",
      "phase": "EXECUTE",
-     "minutes": 12,
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Charge result and exceptions recorded",
+     "expectedResult": "Environmental condition captured",
      "record": "",
      "hazardCodes": [
-      "SAF_01_02_013",
+      "SAF_01_02_012",
       "SAF_01_02_001",
       "SAF_01_10_001",
-      "SAF_01_02_007",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
-     "title": "",
-     "instruction": "Restore terminal protection and label next review",
-     "phase": "PREPARE",
-     "minutes": 5,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Storage record complete",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_02_013",
-      "SAF_01_02_001",
-      "SAF_01_10_001",
-      "SAF_01_02_007",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Verify normal configuration and safe handover",
-     "instruction": "Confirm Stored battery module restored to approved normal state; record unresolved impairments, failed results and responsible authority release or safe hold.",
-     "phase": "CLOSE",
-     "minutes": 5,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Test configuration restored or impairment controlled.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_02_001",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record proof-test readiness or actual result, normal protection restoration and impairment disposition; create corrective request for detected faults.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -211,70 +168,85 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_18_010"
+      "SAF_01_19_101"
      ]
     }
    ],
    "acceptanceCriteria": [
-    "State of charge documented against approved equipment-specific acceptance criteria",
-    "Battery voltage documented against approved equipment-specific acceptance criteria",
+    "Battery state of charge documented against approved equipment-specific acceptance criteria",
+    "UPS load documented against approved equipment-specific acceptance criteria",
+    "Temperature documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Battery stored in approved condition or quarantined for specialist review"
+    "UPS condition known; no live internal work undertaken"
    ],
-   "expectedEndState": "Battery stored in approved condition or quarantined for specialist review",
+   "expectedEndState": "UPS condition known; no live internal work undertaken",
    "measurements": [
     {
      "code": "AEL-UPS-01-A013-T01-M01",
-     "name": "State of charge",
+     "name": "Battery state of charge",
      "unit": "%",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Stored battery module test/inspection procedure for state of charge; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Uninterruptible power supply test/inspection procedure for battery state of charge; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Stored battery module OEM/design/quality/legal acceptance specification for state of charge"
+      "source": "Installed Uninterruptible power supply OEM/design/quality/legal acceptance specification for battery state of charge"
      }
     },
     {
      "code": "AEL-UPS-01-A013-T01-M02",
-     "name": "Battery voltage",
-     "unit": "V",
+     "name": "UPS load",
+     "unit": "%",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Stored battery module test/inspection procedure for battery voltage; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Uninterruptible power supply test/inspection procedure for ups load; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Stored battery module OEM/design/quality/legal acceptance specification for battery voltage"
+      "source": "Installed Uninterruptible power supply OEM/design/quality/legal acceptance specification for ups load"
+     }
+    },
+    {
+     "code": "AEL-UPS-01-A013-T01-M03",
+     "name": "Temperature",
+     "unit": "°C",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Uninterruptible power supply test/inspection procedure for temperature; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Uninterruptible power supply OEM/design/quality/legal acceptance specification for temperature"
      }
     }
    ],
    "tools": [
-    "Approved charger",
-    "Battery monitoring tool",
-    "Terminal covers"
+    "UPS display",
+    "Approved monitoring interface"
    ],
    "spares": [],
    "competencies": [
-    "Competent electrical personnel for Stored battery module",
-    "Approved inspect and maintain stored battery charge using approved storage procedure method",
+    "Competent electrical personnel for Uninterruptible power supply",
+    "Approved review ups battery and alarm status method",
     "Site-specific safe work and stop-work authorization"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Stored battery module"
+     "Uninterruptible power supply"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Verify approved proof-test plan, hidden function, protected process state, impairments and independent restoration requirements."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -284,19 +256,17 @@
    },
    "ppeCodes": [
     "SAF_09_03_004",
-    "SAF_09_01_005",
     "SAF_09_01_003",
-    "SAF_09_03_003",
-    "SAF_09_03_005"
+    "SAF_09_03_003"
    ],
-   "durationMinutes": 60,
+   "durationMinutes": 29,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.05",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -318,7 +288,7 @@
    "references": [
     {
      "key": "equipment_specific_required",
-     "title": "Installed Stored battery module manufacturer/model maintenance or approved engineering procedure: Inspect and maintain stored battery charge using approved storage procedure",
+     "title": "Installed Uninterruptible power supply manufacturer/model maintenance or approved engineering procedure: Review UPS battery and alarm status",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -338,17 +308,15 @@
      "body": "no",
      "door": "no",
      "moving": "no",
-     "otherExposure": "yes",
+     "otherExposure": "no",
      "inching": "no",
-     "loss": "no",
-     "infeasible": "yes",
-     "partial": "yes"
+     "nonEnergy": "no"
     },
     "verdict": {
-     "code": "AC06",
-     "label": "Partial LOTO",
-     "reason": "Partial LOTO candidate: isolate all energy not technically required and assess retained energy. Independent authorization required.",
-     "exception": true,
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "exception": false,
      "complete": true
     },
     "path": [
@@ -375,7 +343,7 @@
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "inching",
@@ -383,29 +351,14 @@
       "answer": "no"
      },
      {
-      "key": "loss",
-      "question": "Would full isolation cause substantial production or process-state loss?",
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
       "answer": "no"
-     },
-     {
-      "key": "infeasible",
-      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
-      "answer": "yes"
-     },
-     {
-      "key": "partial",
-      "question": "Can unrelated hazardous energy be isolated while only technically necessary energy remains?",
-      "answer": "yes"
      }
     ],
-    "additionalClasses": [
-     "AC07"
-    ],
+    "additionalClasses": [],
     "additionalPermits": [],
-    "permits": [
-     "SAF_08_01_003",
-     "SAF_08_01_001"
-    ]
+    "permits": []
    },
    "risks": [
     {
@@ -415,7 +368,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Inspect and maintain stored battery charge using approved storage procedure’ on the stored battery module, at step 1 confirm maintenance objective and scope; 2 authorize controlled test or specialist intervention; 3 identify chemistry, storage charge requirement and approved charger…; 4 inspect terminal protection and case condition and record charge state; 5 perform manufacturer-approved storage charge process under controlled…; 6 restore terminal protection and label next review; 7 verify normal configuration and safe handover; 8 complete category-s",
+     "exposure": "Incorrect equipment identification during ‘Review UPS battery and alarm status’ on the uninterruptible power supply, at step 1 confirm maintenance objective and scope; 3 read front-panel battery, load and alarm status without accessing live…; 4 review self-test history and battery age against approved maintenance…; 5 check external ventilation and case temperature from safe point; 6 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -484,122 +437,36 @@
     },
     {
      "code": "AEL-UPS-01-A013-T01-R02",
-     "hazardCode": "SAF_01_18_010",
-     "hazardLabel": "Process control failure",
-     "hazardCategory": "Process safety",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Process control failure during ‘Inspect and maintain stored battery charge using approved storage procedure’ on the stored battery module, at step 1 confirm maintenance objective and scope; 8 complete category-specific maintenance feedback.",
-     "consequence": "Uncontrolled process or protective function loss",
-     "injuryCodes": [
-      "INJ-PROC-01"
-     ],
-     "injuryLabels": [
-      "Chemical or thermal burns depending on medium"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 32,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PROC-HC03-06",
-       "controlLabel": "Utilities redundancy where justified",
-       "hierarchyCode": "HC03",
-       "instruction": "Start the standby unit or connect temporary supply before the stored battery module is isolated.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 16,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PROC-HC04-01",
-       "controlLabel": "Process hazard analysis and management of change",
-       "hierarchyCode": "HC04",
-       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-PROC-HC04-02",
-       "controlLabel": "Proof test and maintain safeguards",
-       "hierarchyCode": "HC04",
-       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-PROC-HC04-03",
-       "controlLabel": "Control restart, bypass and simultaneous work",
-       "hierarchyCode": "HC04",
-       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 2,
-      "score": 8,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-UPS-01-A013-T01-R03",
-     "hazardCode": "SAF_01_02_013",
-     "hazardLabel": "Battery short circuit",
+     "hazardCode": "SAF_01_02_012",
+     "hazardLabel": "Stored capacitor charge",
      "hazardCategory": "Electrical",
-     "energySourceCode": "SAF_03_01_006",
-     "energySourceLabel": "Battery bank",
-     "exposure": "Battery short circuit during ‘Inspect and maintain stored battery charge using approved storage procedure’ on the stored battery module, at step 2 authorize controlled test or specialist intervention; 3 identify chemistry, storage charge requirement and approved charger…; 4 inspect terminal protection and case condition and record charge state; 5 perform manufacturer-approved storage charge process under controlled…; 6 restore terminal protection and label next review.",
-     "consequence": "Short circuit, electrical shock or arc burn",
+     "energySourceCode": "SAF_03_01_007",
+     "energySourceLabel": "Capacitor",
+     "exposure": "Stored capacitor charge during ‘Review UPS battery and alarm status’ on the uninterruptible power supply, at step 2 confirm safe external observation boundary; 3 read front-panel battery, load and alarm status without accessing live…; 4 review self-test history and battery age against approved maintenance…; 5 check external ventilation and case temperature from safe point.",
+     "consequence": "Electrical shock, arc burn or stored-energy injury",
      "injuryCodes": [
       "INJ-BAT-01"
      ],
      "injuryLabels": [
       "Electrical shock or arc burn"
      ],
-     "impactCode": "SAF_02_01_011",
+     "impactCode": "SAF_02_01_012",
      "initial": {
-      "P": 3,
+      "P": 2,
       "S": 4,
       "E": 2,
       "A": 1,
-      "score": 24,
-      "band": "Moderate",
+      "score": 16,
+      "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-BAT-HC03-03",
-       "controlLabel": "Insulated terminal covers and barriers",
+       "controlCode": "CTL-BAT-HC03-02",
+       "controlLabel": "Interlocked isolation and verified discharge monitoring",
        "hierarchyCode": "HC03",
-       "instruction": "Protect exposed battery terminals with approved insulated covers and barriers.",
+       "instruction": "Use approved isolation and discharge provisions; verify stored voltage condition.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -608,10 +475,10 @@
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-BAT-HC04-02",
-       "controlLabel": "Control conductive tools and jewellery",
+       "controlCode": "CTL-BAT-HC04-01",
+       "controlLabel": "Manufacturer-specific isolation and discharge verification",
        "hierarchyCode": "HC04",
-       "instruction": "Control conductive tools and jewellery; use approved battery-specific handling method.",
+       "instruction": "Follow manufacturer-specific isolation and discharge verification; waiting time alone is not proof.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -631,13 +498,13 @@
      }
     },
     {
-     "code": "AEL-UPS-01-A013-T01-R04",
+     "code": "AEL-UPS-01-A013-T01-R03",
      "hazardCode": "SAF_01_02_001",
      "hazardLabel": "Exposed live conductor",
      "hazardCategory": "Electrical",
      "energySourceCode": "SAF_03_01_001",
      "energySourceLabel": "AC mains",
-     "exposure": "Exposed live conductor during ‘Inspect and maintain stored battery charge using approved storage procedure’ on the stored battery module, at step 2 authorize controlled test or specialist intervention; 3 identify chemistry, storage charge requirement and approved charger…; 4 inspect terminal protection and case condition and record charge state; 5 perform manufacturer-approved storage charge process under controlled…; 6 restore terminal protection and label next review; 7 verify normal configuration and safe handover.",
+     "exposure": "Exposed live conductor during ‘Review UPS battery and alarm status’ on the uninterruptible power supply, at step 2 confirm safe external observation boundary; 3 read front-panel battery, load and alarm status without accessing live…; 4 review self-test history and battery age against approved maintenance…; 5 check external ventilation and case temperature from safe point.",
      "consequence": "Electrical shock, burns or fatal electrocution",
      "injuryCodes": [
       "INJ-ELE-01"
@@ -647,21 +514,21 @@
      ],
      "impactCode": "SAF_02_01_012",
      "initial": {
-      "P": 3,
+      "P": 2,
       "S": 5,
       "E": 2,
       "A": 1,
-      "score": 30,
-      "band": "Moderate",
+      "score": 20,
+      "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ELE-HC03-04",
-       "controlLabel": "Lockable disconnects for every credible supply and backfeed",
+       "controlCode": "CTL-ELE-HC03-01",
+       "controlLabel": "Touch-safe enclosures and barriers",
        "hierarchyCode": "HC03",
-       "instruction": "Isolate all credible electrical supplies and backfeeds using approved lockable disconnects.",
+       "instruction": "Maintain touch-safe electrical enclosures; observe external indications only.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -673,19 +540,7 @@
        "controlCode": "CTL-ELE-HC04-01",
        "controlLabel": "Qualified electrical persons only",
        "hierarchyCode": "HC04",
-       "instruction": "Restrict electrical intervention and verification to competent authorized electrical persons.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-ELE-HC04-02",
-       "controlLabel": "Identify all sources and verify absence of voltage using approved method",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify absence of voltage by approved method before contact; do not perform unauthorized energized work.",
+       "instruction": "Escalate electrical faults to qualified authorized personnel; no live internal access.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -705,13 +560,13 @@
      }
     },
     {
-     "code": "AEL-UPS-01-A013-T01-R05",
+     "code": "AEL-UPS-01-A013-T01-R04",
      "hazardCode": "SAF_01_10_001",
      "hazardLabel": "Hot surface contact",
      "hazardCategory": "Thermal",
      "energySourceCode": "SAF_03_08_004",
      "energySourceLabel": "Hot surface",
-     "exposure": "Hot surface contact during ‘Inspect and maintain stored battery charge using approved storage procedure’ on the stored battery module, at step 2 authorize controlled test or specialist intervention; 3 identify chemistry, storage charge requirement and approved charger…; 4 inspect terminal protection and case condition and record charge state; 5 perform manufacturer-approved storage charge process under controlled…; 6 restore terminal protection and label next review.",
+     "exposure": "Hot surface contact during ‘Review UPS battery and alarm status’ on the uninterruptible power supply, at step 2 confirm safe external observation boundary; 3 read front-panel battery, load and alarm status without accessing live…; 4 review self-test history and battery age against approved maintenance…; 5 check external ventilation and case temperature from safe point.",
      "consequence": "Contact burns or scalding",
      "injuryCodes": [
       "INJ-HOT-01"
@@ -721,11 +576,11 @@
      ],
      "impactCode": "SAF_02_01_011",
      "initial": {
-      "P": 3,
-      "S": 3,
-      "E": 2,
+      "P": 2,
+      "S": 2,
+      "E": 3,
       "A": 1,
-      "score": 18,
+      "score": 12,
       "band": "Low",
       "tolerable": true
      },
@@ -735,7 +590,7 @@
        "controlCode": "CTL-HOT-HC03-01",
        "controlLabel": "Thermal insulation and guarded hot surfaces",
        "hierarchyCode": "HC03",
-       "instruction": "Maintain thermal insulation and barriers during external observation.",
+       "instruction": "Maintain thermal insulation and barriers; use noncontact observation from approved position.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -747,109 +602,35 @@
        "controlCode": "CTL-HOT-HC04-01",
        "controlLabel": "Verify safe temperature before maintenance",
        "hierarchyCode": "HC04",
-       "instruction": "Verify approved safe temperature before contact, draining or component removal.",
+       "instruction": "Do not touch potentially hot equipment; check approved temperature limits.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 3,
+       "scoreAfterClosure": 4,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 1,
-      "score": 3,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-UPS-01-A013-T01-R06",
-     "hazardCode": "SAF_01_02_007",
-     "hazardLabel": "Arc flash",
-     "hazardCategory": "Electrical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Arc flash during ‘Inspect and maintain stored battery charge using approved storage procedure’ on the stored battery module, at step 2 authorize controlled test or specialist intervention; 3 identify chemistry, storage charge requirement and approved charger…; 4 inspect terminal protection and case condition and record charge state; 5 perform manufacturer-approved storage charge process under controlled…; 6 restore terminal protection and label next review.",
-     "consequence": "Severe electrical burns or blast injury during switching or verification",
-     "injuryCodes": [
-      "INJ-ARC-01"
-     ],
-     "injuryLabels": [
-      "Deep partial- or full-thickness burns"
-     ],
-     "impactCode": "SAF_02_01_011",
-     "initial": {
-      "P": 2,
-      "S": 5,
+      "S": 2,
       "E": 2,
-      "A": 2,
-      "score": 40,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ARC-HC03-03",
-       "controlLabel": "Remote switching and racking provisions",
-       "hierarchyCode": "HC03",
-       "instruction": "Use remote racking or remote switching where provided; stand to the side of the cubicle door during operation.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 20,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ARC-HC04-01",
-       "controlLabel": "Competent arc flash and shock assessment",
-       "hierarchyCode": "HC04",
-       "instruction": "Qualified electrical personnel assess arc flash and shock exposure for switching and verification; use approved boundaries and PPE where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-ARC-HC04-04",
-       "controlLabel": "Establish assessed boundaries and authorized switching procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Follow authorized switching and assessed approach boundaries; no unauthorized energized work.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 2,
-      "score": 10,
+      "A": 1,
+      "score": 4,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 40,
-   "maxResidualScore": 10,
+   "maxInitialScore": 20,
+   "maxResidualScore": 5,
    "activityCode": "AEL-UPS-01-A013",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "6157b610-1a46-5720-9dac-fdbc7174ead5",
-    "taskId": "27654f7c-9300-5bb3-ab3b-2d4917ae49a2",
-    "patternId": "df48723c-415c-5078-a543-b73546d0a844"
+    "activityId": "e41b7c1d-8483-535b-b924-f92fecf6ca19",
+    "taskId": "09a0cceb-a23a-5e11-be21-f0f53b0fc73c",
+    "patternId": "d672dfff-8321-5c1f-8886-3c6ad664abde"
    }
   }
  ]

@@ -3,15 +3,15 @@
  "name": "UPS condition inspection",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.04",
- "subcategoryName": "Predictive Maintenance",
+ "subcategoryCode": "MT02.02",
+ "subcategoryName": "Autonomous Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Forecast or execute approved intervention before predicted failure through ups condition inspection.",
+ "objective": "Enable authorized operator care without intrusive maintenance through ups condition inspection.",
  "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "frequencyCode": "FRQ-002",
+ "frequencyLabel": "Daily",
  "addressesFailureModes": [
   "AEL-UPS-01-FM01",
   "AEL-UPS-01-FM03",
@@ -44,7 +44,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "5b096c21-f8e5-53f7-bb34-069c8f8b8ef4"
+  "activityId": "d579df03-1e7e-5538-8444-0a957df2556c"
  },
  "tasks": [
   {
@@ -53,7 +53,7 @@
    "name": "Review UPS battery and alarm status",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Forecast or execute approved intervention before predicted failure. Review UPS battery and alarm status.",
+   "objective": "Enable authorized operator care without intrusive maintenance. Review UPS battery and alarm status.",
    "disciplineCodes": [
     "DIS-003"
    ],
@@ -73,7 +73,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of review ups battery and alarm status.",
+     "instruction": "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope. Confirm asset/assembly identity and applicability of review ups battery and alarm status.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -159,7 +159,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
+     "instruction": "Confirm operator care complete, guards remain intact, abnormalities tagged and specialist defects referred.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -246,7 +246,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
+     "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -265,7 +265,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -304,7 +304,8 @@
    "decision": {
     "revision": 1,
     "answers": {
-     "routine": "no",
+     "routine": "yes",
+     "stop": "no",
      "body": "no",
      "door": "no",
      "moving": "no",
@@ -323,6 +324,11 @@
      {
       "key": "routine",
       "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "yes"
+     },
+     {
+      "key": "stop",
+      "question": "Does the equipment need to stop to perform the task?",
       "answer": "no"
      },
      {
@@ -628,8 +634,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "5b096c21-f8e5-53f7-bb34-069c8f8b8ef4",
-    "taskId": "7f50b981-2542-54a1-a5f7-22d7ad43cc46",
+    "activityId": "d579df03-1e7e-5538-8444-0a957df2556c",
+    "taskId": "ca6ebe65-6268-5175-b28f-d9615b3b8d6e",
     "patternId": "d672dfff-8321-5c1f-8886-3c6ad664abde"
    }
   }

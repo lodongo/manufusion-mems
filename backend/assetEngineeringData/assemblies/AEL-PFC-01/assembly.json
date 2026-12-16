@@ -2,88 +2,296 @@
  "code": "AEL-PFC-01",
  "name": "Power factor correction capacitor bank",
  "family": "Electrical distribution",
- "status": "PLANNED",
- "description": "Stepped capacitor bank with detuning reactors, contactors and controller.",
- "function": "Maintain the target power factor without resonance.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Capacitor units with detuning reactors, contactors, controller, fuses and discharge resistors in a ventilated cubicle.",
+ "function": "Keep power factor at target without resonance or overheating.",
+ "performanceStandard": "Power factor at target; capacitor capacitance within tolerance; reactor and cubicle temperature normal; discharge resistors working.",
+ "operatingContext": "Capacitors hold dangerous charge; harmonics and heat age them; failures can rupture cans.",
  "sectors": [
   "SEC-MFG",
-  "SEC-MIN",
+  "SEC-FNB",
+  "SEC-PHA",
   "SEC-CHE",
+  "SEC-OIL",
+  "SEC-PWR",
   "SEC-WTR",
-  "SEC-BLD"
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
+  "SEC-BLD",
+  "SEC-HLT",
+  "SEC-TEL",
+  "SEC-WST"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "LV automatic PFC banks",
+  "Detuned filter banks"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-003",
+  "DIS-019"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_01_007",
+  "SAF_03_08_004"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Capacitor",
+  "Hot surface"
+ ],
  "components": [
   {
    "code": "AEL-PFC-01-C01",
    "name": "Capacitor units",
-   "function": ""
+   "function": "Supply reactive power"
   },
   {
    "code": "AEL-PFC-01-C02",
    "name": "Detuning reactors",
-   "function": ""
+   "function": "Prevent resonance"
   },
   {
    "code": "AEL-PFC-01-C03",
    "name": "Contactors",
-   "function": ""
+   "function": "Switch steps"
   },
   {
    "code": "AEL-PFC-01-C04",
    "name": "Controller",
-   "function": ""
+   "function": "Selects steps"
   },
   {
    "code": "AEL-PFC-01-C05",
    "name": "Fuses and discharge resistors",
-   "function": ""
+   "function": "Protect and discharge"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-PFC-01-FM01",
+   "component": "Capacitor units",
+   "function": "",
+   "failureMode": "Capacitance loss",
+   "failureMasterCode": "FM-I-A60989B566E2",
+   "failureMasterLabel": "Reactive compensation fails to maintain target",
+   "mechanism": "Ageing from heat and harmonics",
+   "causes": [
+    "High temperature",
+    "Harmonics"
+   ],
+   "localEffect": "Low power factor",
+   "endEffect": "Penalties and losses",
+   "detectionMethods": [
+    "Capacitance measurement"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 100,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PFC-01-A001",
+    "AEL-PFC-01-A002",
+    "AEL-PFC-01-A004",
+    "AEL-PFC-01-A007",
+    "AEL-PFC-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-PFC-01-FM02",
+   "component": "Contactors",
+   "function": "",
+   "failureMode": "Contactor contacts worn",
+   "failureMasterCode": "FM-I-116393BAD9B0",
+   "failureMasterLabel": "Switching device fails to conduct when commanded",
+   "mechanism": "Inrush wear",
+   "causes": [
+    "High switching frequency"
+   ],
+   "localEffect": "Step not connecting",
+   "endEffect": "Low power factor",
+   "detectionMethods": [
+    "Step check"
+   ],
+   "severity": 4,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 80,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-PFC-01-A002",
+    "AEL-PFC-01-A003",
+    "AEL-PFC-01-A006"
+   ]
+  },
+  {
+   "code": "AEL-PFC-01-FM03",
+   "component": "Detuning reactors",
+   "function": "",
+   "failureMode": "Reactor overheating",
+   "failureMasterCode": "FM-I-A3C53A297F7F",
+   "failureMasterLabel": "Item fails to maintain required performance",
+   "mechanism": "Harmonic overload",
+   "causes": [
+    "Harmonics"
+   ],
+   "localEffect": "Hot reactor",
+   "endEffect": "Fire risk",
+   "detectionMethods": [
+    "Thermography"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PFC-01-A001",
+    "AEL-PFC-01-A003",
+    "AEL-PFC-01-A004",
+    "AEL-PFC-01-A005",
+    "AEL-PFC-01-A007",
+    "AEL-PFC-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-PFC-01-FM04",
+   "component": "Fuses and discharge resistors",
+   "function": "",
+   "failureMode": "Discharge resistor failure",
+   "failureMasterCode": "FM-I-6CE22B01CCAB",
+   "failureMasterLabel": "Item fails to provide required function",
+   "mechanism": "Resistor open circuit",
+   "causes": [
+    "Ageing"
+   ],
+   "localEffect": "Residual voltage after disconnection",
+   "endEffect": "Electric shock",
+   "detectionMethods": [
+    "Residual voltage test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-PFC-01-A005",
+    "AEL-PFC-01-A009"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The capacitor bank does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The capacitor bank has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the capacitor bank beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the capacitor bank itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "subcategoryName": "Preventive Overhaul",
+   "reason": "The capacitor bank is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The capacitor bank is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the capacitor bank because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The capacitor bank has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The capacitor bank is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 10,
+   "notApplicable": 9,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 10,
+  "tasks": 10,
+  "steps": 48,
+  "risks": 11,
+  "mitigations": 43,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
+   "MT02.01": 1,
    "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
    "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
+   "MT03.07": 1,
    "MT03.08": 0
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT12": 1,
+   "AT03": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 6,
+   "AC05": 2,
+   "AC01": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,

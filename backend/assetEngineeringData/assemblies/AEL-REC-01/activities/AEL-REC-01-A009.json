@@ -1,240 +1,211 @@
 {
  "code": "AEL-REC-01-A009",
- "name": "Autonomous condition check",
+ "name": "Restore usable receiver capacity",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
- "activityTypeCode": "AT07",
- "activityTypeName": "Inspection and Verification",
- "nature": "CHECK",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through autonomous condition check.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
+ "subcategoryCode": "MT03.07",
+ "subcategoryName": "Performance Restoration",
+ "activityTypeCode": "AT13",
+ "activityTypeName": "Specialized Maintenance",
+ "nature": "CHECK_AND_DO",
+ "objective": "Restore buffer capacity reduced by condensate or sludge.",
+ "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-REC-01-FM04"
+  "AEL-REC-01-FM02"
  ],
  "disciplineCodes": [
-  "DIS-001"
+  "DIS-025"
  ],
  "energySourceCodes": [
-  "SAF_03_05_001"
+  "SAF_03_05_002",
+  "SAF_03_01_002",
+  "SAF_03_05_001",
+  "SAF_03_06_004"
  ],
  "energySourceLabels": [
-  "Compressed air header"
+  "Air receiver",
+  "DC supply",
+  "Compressed air header",
+  "Pressure vessel"
  ],
- "durationMinutes": 23,
- "governingClass": "AC01",
+ "durationMinutes": 180,
+ "governingClass": "AC03",
  "taskClasses": [
-  "AC01"
+  "AC03"
  ],
- "permits": [],
- "maxInitialScore": 16,
- "maxResidualScore": 4,
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_01_005",
+  "SAF_08_03_001"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "eae59e5f-a262-506c-83c8-12ef86cdfedf"
- },
  "tasks": [
   {
    "code": "AEL-REC-01-A009-T01",
    "sequence": 1,
-   "name": "Verify operator-approved pneumatic supply pressure indicator",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Verify operator-approved pneumatic supply pressure indicator.",
+   "name": "Drain and clean the receiver",
+   "nature": "CHECK_AND_DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-001"
+    "DIS-025"
    ],
    "energySourceCodes": [
-    "SAF_03_05_001"
+    "SAF_03_05_002",
+    "SAF_03_01_002",
+    "SAF_03_05_001",
+    "SAF_03_06_004"
    ],
    "energySourceLabels": [
-    "Compressed air header"
+    "Air receiver",
+    "DC supply",
+    "Compressed air header",
+    "Pressure vessel"
    ],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of verify operator-approved pneumatic supply pressure indicator.",
+     "title": "",
+     "instruction": "Confirm the air receiver identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
      "phase": "PREPARE",
      "minutes": 5,
-     "crew": 1,
+     "crew": 2,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Externally visible compressed-air pressure indicator only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
-     "crew": 1,
-     "holdPoint": false,
+     "title": "",
+     "instruction": "Isolate and lock out: DC supply; Compressed air header; Pressure vessel; Air receiver. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 2,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001"
+      "SAF_01_09_101"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Identify specified indicator and approved normal operating range for current machine state",
-     "phase": "PREPARE",
-     "minutes": 3,
-     "crew": 1,
-     "holdPoint": false,
+     "instruction": "Isolate, vent and drain the receiver.",
+     "phase": "EXECUTE",
+     "minutes": 50,
+     "crew": 2,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Correct gauge and context confirmed",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_19_101"
+      "SAF_01_09_101",
+      "SAF_01_14_001"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Read pressure without adjusting regulator or touching pneumatic connections",
+     "instruction": "Remove sludge through the inspection opening without entry.",
      "phase": "EXECUTE",
-     "minutes": 3,
-     "crew": 1,
+     "minutes": 50,
+     "crew": 2,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Pressure recorded",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_19_101"
+      "SAF_01_09_101",
+      "SAF_01_14_001"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Report out-of-range value, damaged gauge or unstable supply",
+     "instruction": "Close and return to service.",
      "phase": "EXECUTE",
-     "minutes": 3,
-     "crew": 1,
+     "minutes": 50,
+     "crew": 2,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Abnormality tagged",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_19_101"
+      "SAF_01_09_101",
+      "SAF_01_14_001"
      ]
     },
     {
      "step": 6,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
      "phase": "CLOSE",
-     "minutes": 5,
-     "crew": 1,
+     "minutes": 10,
+     "crew": 2,
      "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "critical": true,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Supply pressure documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Operator reading recorded and out-of-range condition escalated"
+    "Receiver clean and in service"
    ],
-   "expectedEndState": "Operator reading recorded and out-of-range condition escalated",
-   "measurements": [
-    {
-     "code": "AEL-REC-01-A009-T01-M01",
-     "name": "Supply pressure",
-     "unit": "kPa",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Externally visible compressed-air pressure indicator test/inspection procedure for supply pressure; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Externally visible compressed-air pressure indicator OEM/design/quality/legal acceptance specification for supply pressure"
-     }
-    }
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [
+    "Inspection opening gasket"
    ],
-   "tools": [
-    "Approved operator checklist",
-    "Installed gauge"
-   ],
-   "spares": [],
-   "competencies": [
-    "Competent operations personnel for Externally visible compressed-air pressure indicator",
-    "Approved verify operator-approved pneumatic supply pressure indicator method",
-    "Site-specific safe work and stop-work authorization"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Externally visible compressed-air pressure indicator"
+     "Compressed-air receiver and distribution"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
-    "SAF_09_01_003"
+    "SAF_09_02_002",
+    "SAF_09_01_003",
+    "SAF_09_04_004"
    ],
-   "durationMinutes": 23,
+   "durationMinutes": 180,
    "durationBasis": "SUM_OF_STEP_MINUTES",
-   "crew": 1,
+   "crew": 2,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "targetSubcategory": "MT03.07",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Externally visible compressed-air pressure indicator manufacturer/model maintenance or approved engineering procedure: Verify operator-approved pneumatic supply pressure indicator",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -250,14 +221,15 @@
      "body": "no",
      "door": "no",
      "moving": "no",
-     "otherExposure": "no",
+     "otherExposure": "yes",
      "inching": "no",
-     "nonEnergy": "no"
+     "loss": "no",
+     "infeasible": "no"
     },
     "verdict": {
-     "code": "AC01",
-     "label": "No Risk",
-     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
      "exception": false,
      "complete": true
     },
@@ -285,7 +257,7 @@
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "inching",
@@ -293,85 +265,99 @@
       "answer": "no"
      },
      {
-      "key": "nonEnergy",
-      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
       "answer": "no"
      }
     ],
-    "additionalClasses": [],
+    "additionalClasses": [
+     "AC15",
+     "AC10"
+    ],
     "additionalPermits": [],
-    "permits": []
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_01_005",
+     "SAF_08_03_001"
+    ]
    },
    "risks": [
     {
      "code": "AEL-REC-01-A009-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Verify operator-approved pneumatic supply pressure indicator’ on the externally visible compressed-air pressure indicator, at step 1 confirm maintenance objective and scope; 3 identify specified indicator and approved normal operating range for…; 4 read pressure without adjusting regulator or touching pneumatic…; 5 report out-of-range value, damaged gauge or unstable supply; 6 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
+     "hazardCode": "SAF_01_09_101",
+     "hazardLabel": "Sudden compressed gas discharge",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_05_002",
+     "energySourceLabel": "Air receiver",
+     "exposure": "Air receiver and distribution header of the air receiver at full pressure during ‘Drain and clean the receiver’.",
+     "consequence": "Sudden discharge of stored compressed air and struck-by parts",
      "injuryCodes": [
-      "INJ-HUM-01"
+      "INJ-PNE-01",
+      "INJ-PNE-03"
      ],
      "injuryLabels": [
-      "Task-specific crush or impact injury"
+      "Eye injury from particles or air jet",
+      "Tympanic membrane damage"
      ],
-     "impactCode": "SAF_02_04_001",
+     "impactCode": "SAF_02_01_009",
      "initial": {
       "P": 2,
-      "S": 4,
+      "S": 5,
       "E": 2,
       "A": 1,
-      "score": 16,
+      "score": 20,
       "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
+       "controlCode": "CTL-PNE-HC03-05",
+       "controlLabel": "Pressure regulation and relief protection",
        "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Confirm the receiver safety valve is fitted, sealed and in date before pressurizing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-PNE-HC03-01",
+       "controlLabel": "Lockable supply isolation and controlled exhaust",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate and lock the receiver inlet and outlet and vent it to zero through the drain before any opening.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-PNE-HC05-03",
+       "controlLabel": "Hearing protection selected from measured noise",
+       "hierarchyCode": "HC05",
+       "instruction": "Hearing protection when venting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 8,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
       "S": 4,
-      "E": 1,
+      "E": 2,
       "A": 1,
-      "score": 4,
+      "score": 8,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -379,77 +365,120 @@
     },
     {
      "code": "AEL-REC-01-A009-T01-R02",
-     "hazardCode": "SAF_01_09_001",
-     "hazardLabel": "Compressed air release",
-     "hazardCategory": "Pressure",
-     "energySourceCode": "SAF_03_05_001",
-     "energySourceLabel": "Compressed air header",
-     "exposure": "Compressed air release during ‘Verify operator-approved pneumatic supply pressure indicator’ on the externally visible compressed-air pressure indicator, at step 2 confirm safe external observation boundary; 3 identify specified indicator and approved normal operating range for…; 4 read pressure without adjusting regulator or touching pneumatic…; 5 report out-of-range value, damaged gauge or unstable supply.",
-     "consequence": "Air injection, eye injury or uncontrolled motion",
+     "hazardCode": "SAF_01_14_001",
+     "hazardLabel": "Oxygen deficient atmosphere",
+     "hazardCategory": "Confined spaces",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Entry into the air receiver vessel, casing or pit during ‘Drain and clean the receiver’; oxygen-deficient, toxic or flammable atmosphere and difficult rescue.",
+     "consequence": "Asphyxiation, poisoning or entrapment inside the confined space",
      "injuryCodes": [
-      "INJ-PNE-01"
+      "INJ-ASPH-01",
+      "INJ-ASPH-02"
      ],
      "injuryLabels": [
-      "Eye injury from particles or air jet"
+      "Hypoxic collapse",
+      "Loss of consciousness"
      ],
-     "impactCode": "SAF_02_01_009",
+     "impactCode": "SAF_02_01_013",
      "initial": {
-      "P": 2,
-      "S": 4,
+      "P": 3,
+      "S": 5,
       "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-PNE-HC03-01",
-       "controlLabel": "Lockable supply isolation and controlled exhaust",
-       "hierarchyCode": "HC03",
-       "instruction": "Close and lock the externally visible compressed-air pressure indicator air supply valve and open the lockable dump valve to exhaust downstream air.",
+       "controlCode": "CTL-ASPH-HC01-01",
+       "controlLabel": "Avoid entry by remote inspection or cleaning",
+       "hierarchyCode": "HC01",
+       "instruction": "Inspect with a camera or from the manway without entry wherever that achieves the purpose.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-PNE-HC04-03",
-       "controlLabel": "Inspect hoses and fittings",
-       "hierarchyCode": "HC04",
-       "instruction": "Inspect accessible hoses and fittings from protected position without opening or contacting pressurized components.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-ASPH-HC03-03",
+       "controlLabel": "Positive isolation from gas and process inflow",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate the air receiver from all inflows by blanking or disconnecting lines, not by valves alone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ASPH-HC03-01",
+       "controlLabel": "Fixed ventilation designed for actual atmosphere",
+       "hierarchyCode": "HC03",
+       "instruction": "Ventilate with forced air for the planned purge time before and during entry.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ASPH-HC04-01",
+       "controlLabel": "Competent confined-space classification and permit",
+       "hierarchyCode": "HC04",
+       "instruction": "Confined space entry permit issued by the competent authorizer.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ASPH-HC04-02",
+       "controlLabel": "Pre-entry and ongoing atmosphere testing as required",
+       "hierarchyCode": "HC04",
+       "instruction": "Test oxygen, flammable gas and toxic gas before entry and continuously during the work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 6,
+       "controlCode": "CTL-ASPH-HC04-03",
+       "controlLabel": "Attendant, communication and rescue plan",
+       "hierarchyCode": "HC04",
+       "instruction": "Trained attendant outside the entry, communication with the entrant and a rehearsed rescue plan with retrieval equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 4,
+      "S": 5,
       "E": 1,
-      "A": 1,
-      "score": 4,
+      "A": 2,
+      "score": 10,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 16,
-   "maxResidualScore": 4,
-   "activityCode": "AEL-REC-01-A009",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "eae59e5f-a262-506c-83c8-12ef86cdfedf",
-    "taskId": "f29f57b6-bd7f-5493-b1cf-a441585f9f17",
-    "patternId": "2ba196cc-6d7d-5c9e-a83f-9f5ebe8c3ab7"
-   }
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-REC-01-A009"
   }
  ]
 }

@@ -3,13 +3,13 @@
  "name": "Hygienic system verification",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.06",
- "subcategoryName": "Quality Rectification",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Restore equipment-related product quality or hygienic performance through hygienic system verification.",
- "trigger": "Restore equipment-related product quality or hygienic performance: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through hygienic system verification.",
+ "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -32,7 +32,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "f7716679-c85a-5193-ae2f-87a30e6004a4"
+  "activityId": "b0d65cf8-05bc-580b-8765-156316fbd5c5"
  },
  "tasks": [
   {
@@ -41,7 +41,7 @@
    "name": "Review CIP cycle temperature, conductivity and flow records",
    "nature": "CHECK",
    "machineState": "NO_INTERVENTION",
-   "objective": "Restore equipment-related product quality or hygienic performance. Review CIP cycle temperature, conductivity and flow records.",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Review CIP cycle temperature, conductivity and flow records.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -51,7 +51,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope. Confirm asset/assembly identity and applicability of review cip cycle temperature, conductivity and flow records.",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of review cip cycle temperature, conductivity and flow records.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -60,8 +60,7 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     },
     {
@@ -130,7 +129,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record quality verification evidence, sanitation/line clearance where required and responsible quality disposition.",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -139,8 +138,7 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     }
    ],
@@ -218,7 +216,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope."
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -234,7 +232,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.06",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -410,7 +408,7 @@
      "hazardCategory": "Specialist operations",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Review CIP cycle temperature, conductivity and flow records’ on the clean-in-place system, at step 1 confirm maintenance objective and scope; 3 confirm approved recipe version, equipment circuit and required…; 4 compare actual cycle stages, temperature, conductivity and flow with…; 5 record release or hold recommendation through authorized quality…; 6 complete category-specific maintenance feedback.",
+     "exposure": "Food product contamination during ‘Review CIP cycle temperature, conductivity and flow records’ on the clean-in-place system, at step 3 confirm approved recipe version, equipment circuit and required…; 4 compare actual cycle stages, temperature, conductivity and flow with…; 5 record release or hold recommendation through authorized quality….",
      "consequence": "Product contamination and consumer illness",
      "injuryCodes": [
       "INJ-FOOD-01"
@@ -496,8 +494,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "f7716679-c85a-5193-ae2f-87a30e6004a4",
-    "taskId": "954a3e02-9097-5de8-ade9-16fc8d4f5ff7",
+    "activityId": "b0d65cf8-05bc-580b-8765-156316fbd5c5",
+    "taskId": "d8f6d1de-6439-58af-9ecb-a3e63e27b2bc",
     "patternId": "8bed4069-62d7-5f9c-8e28-449f1ab8ed41"
    }
   }

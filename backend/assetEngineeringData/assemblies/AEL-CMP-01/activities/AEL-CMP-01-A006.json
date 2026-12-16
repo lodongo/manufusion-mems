@@ -120,7 +120,7 @@
     {
      "step": 5,
      "title": "",
-     "instruction": "Record any alarm.",
+     "instruction": "Record any alarm or warning shown on the controller.",
      "phase": "EXECUTE",
      "minutes": 1,
      "crew": 1,

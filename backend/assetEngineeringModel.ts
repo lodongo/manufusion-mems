@@ -392,8 +392,18 @@ export function normalizeAssembly(m:Masters,raw:Obj){
  const energySourceCodes=refCodes(is,p+'.energySourceCodes',raw?.energySourceCodes,m.energy,'hazardous energy source',{min:status==='AUTHORED'?1:0,max:40});
  for(const a of activities)for(const e of a.energySourceCodes)if(!energySourceCodes.includes(e))is.err(p+'.'+a.code,'task energy '+e+' is not listed for the assembly');
  const bySub=Object.fromEntries([...m.subcategories.keys()].map(k=>[k,activities.filter((a:Obj)=>a.subcategoryCode===k).length]));
- const missing=Object.entries(bySub).filter(([,n])=>!n).map(([k])=>k);
- if(status==='AUTHORED'&&missing.length)is.warn(p,'no activities in subcategories '+missing.join(', '));
+ // Coverage: every subcategory has an activity or a recorded engineering reason why it does not apply.
+ const exclusions=(Array.isArray(raw?.subcategoryExclusions)?raw.subcategoryExclusions:[]).slice(0,19).map((x:Obj,i:number)=>{
+  const xp=p+'.subcategoryExclusions['+i+']',sc=String(x?.subcategoryCode||'');
+  if(!m.subcategories.has(sc))is.err(xp+'.subcategoryCode','unknown maintenance subcategory '+sc);
+  else if(bySub[sc])is.err(xp,sc+' has activities; it cannot also be declared not applicable');
+  return {subcategoryCode:sc,subcategoryName:String(m.subcategories.get(sc)?.name||''),reason:reqText(is,xp+'.reason',x?.reason,600,30)};
+ });
+ if(new Set(exclusions.map((x:Obj)=>x.subcategoryCode)).size!==exclusions.length)is.err(p+'.subcategoryExclusions','each subcategory once');
+ const excluded=new Set(exclusions.map((x:Obj)=>x.subcategoryCode));
+ const missing=Object.entries(bySub).filter(([k,n])=>!n&&!excluded.has(k)).map(([k])=>k);
+ if(status==='AUTHORED'&&missing.length)is.err(p+'.subcategoryExclusions','an authored assembly must cover all 19 subcategories; subcategories with neither an activity nor a justified not-applicable reason: '+missing.join(', '));
+ const coverage={covered:Object.values(bySub).filter(n=>n>0).length,notApplicable:exclusions.length,missing,complete:status==='AUTHORED'&&!missing.length};
  const tasks=activities.flatMap((a:Obj)=>a.tasks);
  const assembly={
   code,name:reqText(is,p+'.name',raw?.name,160,3),family:reqText(is,p+'.family',raw?.family,80,2),status,
@@ -402,8 +412,9 @@ export function normalizeAssembly(m:Masters,raw:Obj){
   sectors:strList(raw?.sectors,12,40),typicalAssets:strList(raw?.typicalAssets,160,60),
   disciplineCodes:refCodes(is,p+'.disciplineCodes',raw?.disciplineCodes,m.disciplines,'discipline',{min:1,max:12}),
   energySourceCodes,energySourceLabels:energySourceCodes.map(c=>String(m.energy.get(c)?.label||'')),
-  components,failureModes:fms,activities,
+  components,failureModes:fms,activities,subcategoryExclusions:exclusions,
   statistics:{
+   coverage,
    components:components.length,failureModes:fms.length,highCriticality:fms.filter((f:Obj)=>f.criticality==='High').length,activities:activities.length,tasks:tasks.length,
    steps:tasks.reduce((n:number,t:Obj)=>n+t.steps.length,0),risks:tasks.reduce((n:number,t:Obj)=>n+t.risks.length,0),
    mitigations:tasks.reduce((n:number,t:Obj)=>n+t.risks.reduce((k:number,r:Obj)=>k+r.mitigations.length,0),0),

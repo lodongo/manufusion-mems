@@ -1,277 +1,170 @@
 {
  "code": "AEL-HEX-01-A004",
- "name": "Heat exchanger inspection",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.01",
- "subcategoryName": "Routine Preventive Maintenance",
- "activityTypeCode": "AT07",
- "activityTypeName": "Inspection and Verification",
+ "name": "Root cause of recurring plate exchanger leaks",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.03",
+ "subcategoryName": "Root Cause Elimination",
+ "activityTypeCode": "AT04",
+ "activityTypeName": "Diagnosis and Engineering Analysis",
  "nature": "CHECK",
- "objective": "Prevent deterioration at approved planned interval through heat exchanger inspection.",
+ "objective": "Find why gaskets or plates keep failing.",
  "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-HEX-01-FM01"
+  "AEL-HEX-01-FM02",
+  "AEL-HEX-01-FM03"
  ],
  "disciplineCodes": [
-  "DIS-018"
+  "DIS-002",
+  "DIS-015"
  ],
- "energySourceCodes": [
-  "SAF_03_08_108",
-  "SAF_03_08_114",
-  "SAF_03_06_101"
- ],
- "energySourceLabels": [
-  "Heat exchanger residual heat",
-  "Hot liquid product",
-  "Pressurized process liquid"
- ],
- "durationMinutes": 34,
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 180,
  "governingClass": "AC01",
  "taskClasses": [
   "AC01"
  ],
  "permits": [],
- "maxInitialScore": 20,
- "maxResidualScore": 5,
+ "maxInitialScore": 18,
+ "maxResidualScore": 1,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "99d71193-1575-5567-b3d2-8b5fc72aca44"
- },
  "tasks": [
   {
    "code": "AEL-HEX-01-A004-T01",
    "sequence": 1,
-   "name": "Trend exchanger approach temperature and pressure drop",
+   "name": "Analyse failed gaskets and plates",
    "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Prevent deterioration at approved planned interval. Trend exchanger approach temperature and pressure drop.",
+   "machineState": "REMOVED_TO_WORKSHOP",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-018"
+    "DIS-002",
+    "DIS-015"
    ],
-   "energySourceCodes": [
-    "SAF_03_08_108",
-    "SAF_03_08_114",
-    "SAF_03_06_101"
-   ],
-   "energySourceLabels": [
-    "Heat exchanger residual heat",
-    "Hot liquid product",
-    "Pressurized process liquid"
-   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of trend exchanger approach temperature and pressure drop.",
+     "title": "",
+     "instruction": "Identify the removed part by tag or serial number and set it on a stable bench or stand.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Plate heat exchanger only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "title": "",
+     "instruction": "Examine failed gaskets for hardening, chemical attack or extrusion and plates for pitting or cracks.",
+     "phase": "EXECUTE",
+     "minutes": 57,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_10_001",
-      "SAF_01_09_010"
+      "SAF_01_01_007"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm process streams, load and temperature measurement points",
+     "instruction": "Check CIP chemistry and temperatures, pressure cycling and the gasket material.",
      "phase": "EXECUTE",
-     "minutes": 6,
+     "minutes": 57,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Comparable condition established",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_10_001",
-      "SAF_01_09_010",
-      "SAF_01_19_101"
+      "SAF_01_01_007"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Read inlet and outlet temperatures, flows and pressure drop",
+     "instruction": "Agree the fix: gasket material, CIP change or plate material.",
      "phase": "EXECUTE",
-     "minutes": 8,
+     "minutes": 56,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Duty data captured",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_10_001",
-      "SAF_01_09_010",
-      "SAF_01_19_101"
+      "SAF_01_01_007"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Compare approach temperature and differential pressure to clean baseline",
-     "phase": "EXECUTE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Fouling trend classified",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_10_001",
-      "SAF_01_09_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Approach temperature documented against approved equipment-specific acceptance criteria",
-    "Differential pressure documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Heat-transfer deterioration evidence documented"
+    "Cause and fix agreed"
    ],
-   "expectedEndState": "Heat-transfer deterioration evidence documented",
-   "measurements": [
-    {
-     "code": "AEL-HEX-01-A004-T01-M01",
-     "name": "Approach temperature",
-     "unit": "°C",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Plate heat exchanger test/inspection procedure for approach temperature; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Plate heat exchanger OEM/design/quality/legal acceptance specification for approach temperature"
-     }
-    },
-    {
-     "code": "AEL-HEX-01-A004-T01-M02",
-     "name": "Differential pressure",
-     "unit": "kPa",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Plate heat exchanger test/inspection procedure for differential pressure; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Plate heat exchanger OEM/design/quality/legal acceptance specification for differential pressure"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Installed calibrated instruments",
-    "Design datasheet"
+    "Magnifier"
    ],
    "spares": [],
-   "competencies": [
-    "Competent utilities personnel for Plate heat exchanger",
-    "Approved trend exchanger approach temperature and pressure drop method",
-    "Site-specific safe work and stop-work authorization"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Plate heat exchanger"
+     "Gasketed plate heat exchanger"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
-    "SAF_09_03_003",
-    "SAF_09_01_005",
-    "SAF_09_03_002"
+    "SAF_09_03_001"
    ],
-   "durationMinutes": 34,
+   "durationMinutes": 180,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "targetSubcategory": "MT03.03",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "condition",
-     "title": "ISO 17359:2018 — Condition monitoring and diagnostics of machines — General guidelines",
-     "url": "https://www.iso.org/standard/71194.html",
-     "application": "Condition monitoring programme design and comparable data; not a universal numerical alarm threshold."
-    },
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Plate heat exchanger manufacturer/model maintenance or approved engineering procedure: Trend exchanger approach temperature and pressure drop",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -342,213 +235,84 @@
    "risks": [
     {
      "code": "AEL-HEX-01-A004-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
+     "hazardCode": "SAF_01_01_007",
+     "hazardLabel": "Shearing point",
+     "hazardCategory": "Mechanical",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Trend exchanger approach temperature and pressure drop’ on the plate heat exchanger, at step 1 confirm maintenance objective and scope; 3 confirm process streams, load and temperature measurement points; 4 read inlet and outlet temperatures, flows and pressure drop; 5 compare approach temperature and differential pressure to clean…; 6 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
+     "exposure": "Sharp edges of worn plate heat exchanger parts, broken components, sheet covers and cut ties during ‘Analyse failed gaskets and plates’.",
+     "consequence": "Hand lacerations from sharp edges",
      "injuryCodes": [
-      "INJ-HUM-01"
+      "INJ-CUT-01",
+      "INJ-CUT-02"
      ],
      "injuryLabels": [
-      "Task-specific crush or impact injury"
+      "Finger laceration",
+      "Tendon or digital nerve transection"
      ],
-     "impactCode": "SAF_02_04_001",
+     "impactCode": "SAF_02_01_008",
      "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
+      "P": 3,
+      "S": 2,
+      "E": 3,
       "A": 1,
-      "score": 16,
+      "score": 18,
       "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-CUT-HC01-03",
+       "controlLabel": "Remove broken sharp fragments from work area",
+       "hierarchyCode": "HC01",
+       "instruction": "Remove broken fragments and burrs from the work area before handling.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 8,
+       "scoreAfterClosure": 2,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
+       "controlCode": "CTL-CUT-HC04-03",
+       "controlLabel": "Use approved handling and disposal method",
        "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Handle worn blades, vanes and sheet parts with the approved method and place them in a sharps or scrap container.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
+       "scoreAfterClosure": 2,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-HEX-01-A004-T01-R02",
-     "hazardCode": "SAF_01_10_001",
-     "hazardLabel": "Hot surface contact",
-     "hazardCategory": "Thermal",
-     "energySourceCode": "SAF_03_08_108",
-     "energySourceLabel": "Heat exchanger residual heat",
-     "exposure": "Hot surface contact during ‘Trend exchanger approach temperature and pressure drop’ on the plate heat exchanger, at step 2 confirm safe external observation boundary; 3 confirm process streams, load and temperature measurement points; 4 read inlet and outlet temperatures, flows and pressure drop; 5 compare approach temperature and differential pressure to clean….",
-     "consequence": "Contact burns or scalding",
-     "injuryCodes": [
-      "INJ-HOT-01"
-     ],
-     "injuryLabels": [
-      "Contact burn"
-     ],
-     "impactCode": "SAF_02_01_011",
-     "initial": {
-      "P": 2,
-      "S": 2,
-      "E": 3,
-      "A": 1,
-      "score": 12,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HOT-HC03-01",
-       "controlLabel": "Thermal insulation and guarded hot surfaces",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain thermal insulation and barriers; use noncontact observation from approved position.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HOT-HC04-01",
-       "controlLabel": "Verify safe temperature before maintenance",
-       "hierarchyCode": "HC04",
-       "instruction": "Do not touch potentially hot equipment; check approved temperature limits.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 2,
-      "E": 2,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-HEX-01-A004-T01-R03",
-     "hazardCode": "SAF_01_09_010",
-     "hazardLabel": "Pressurized pipe opening",
-     "hazardCategory": "Pressure",
-     "energySourceCode": "SAF_03_06_101",
-     "energySourceLabel": "Pressurized process liquid",
-     "exposure": "Pressurized pipe opening during ‘Trend exchanger approach temperature and pressure drop’ on the plate heat exchanger, at step 2 confirm safe external observation boundary; 3 confirm process streams, load and temperature measurement points; 4 read inlet and outlet temperatures, flows and pressure drop; 5 compare approach temperature and differential pressure to clean….",
-     "consequence": "Fluid jet, pressure release or fragmentation injury",
-     "injuryCodes": [
-      "INJ-PRS-01"
-     ],
-     "injuryLabels": [
-      "Blunt or penetrating injury from fragments"
-     ],
-     "impactCode": "SAF_02_01_009",
-     "initial": {
-      "P": 2,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 20,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PRS-HC03-02",
-       "controlLabel": "Lockable isolation and monitored pressure indication",
-       "hierarchyCode": "HC03",
-       "instruction": "Close and lock the suction, discharge and bypass valves of the plate heat exchanger; fit blanks or double block and bleed where the isolation must be positive.",
+       "controlCode": "CTL-CUT-HC05-01",
+       "controlLabel": "Cut-rated gloves for stationary handling only",
+       "hierarchyCode": "HC05",
+       "instruction": "Cut-rated gloves for stationary handling; never with powered rotating tools.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PRS-HC04-02",
-       "controlLabel": "Verify isolation and residual pressure",
-       "hierarchyCode": "HC04",
-       "instruction": "Do not open pressurized boundary during external observation; use existing approved indicators.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
+       "scoreAfterClosure": 1,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 5,
+      "S": 1,
       "E": 1,
       "A": 1,
-      "score": 5,
+      "score": 1,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 20,
-   "maxResidualScore": 5,
-   "activityCode": "AEL-HEX-01-A004",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "99d71193-1575-5567-b3d2-8b5fc72aca44",
-    "taskId": "790b693e-da01-5d95-9ce2-6aa7ffe214e5",
-    "patternId": "38d1f1eb-69c2-5561-9ed1-6065ea1ec1e1"
-   }
+   "maxInitialScore": 18,
+   "maxResidualScore": 1,
+   "activityCode": "AEL-HEX-01-A004"
   }
  ]
 }

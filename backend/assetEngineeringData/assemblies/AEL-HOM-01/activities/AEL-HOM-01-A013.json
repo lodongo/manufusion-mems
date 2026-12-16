@@ -1,0 +1,478 @@
+{
+ "code": "AEL-HOM-01-A013",
+ "name": "Restore homogenizer flow",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.07",
+ "subcategoryName": "Performance Restoration",
+ "activityTypeCode": "AT13",
+ "activityTypeName": "Specialized Maintenance",
+ "nature": "CHECK_AND_DO",
+ "objective": "Restore the rated homogenizer flow.",
+ "trigger": "",
+ "frequencyCode": "",
+ "frequencyLabel": "",
+ "addressesFailureModes": [
+  "AEL-HOM-01-FM03"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_04_002",
+  "SAF_03_04_004"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "AC mains",
+  "Motor control centre",
+  "Hydraulic power pack",
+  "Hydraulic cylinder"
+ ],
+ "durationMinutes": 150,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_04_002"
+ ],
+ "maxInitialScore": 48,
+ "maxResidualScore": 6,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-HOM-01-A013-T01",
+   "sequence": 1,
+   "name": "Replace worn pump valves",
+   "nature": "CHECK_AND_DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_06_101",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_04_002",
+    "SAF_03_04_004"
+   ],
+   "energySourceLabels": [
+    "Pressurized process liquid",
+    "AC mains",
+    "Motor control centre",
+    "Hydraulic power pack",
+    "Hydraulic cylinder"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the homogenizer identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Hydraulic power pack; Hydraulic cylinder; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Replace worn suction and discharge valves.",
+     "phase": "EXECUTE",
+     "minutes": 60,
+     "crew": 1,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_21_002"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Verify flow at the recipe pressure against the rated flow.",
+     "phase": "EXECUTE",
+     "minutes": 60,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_09_010",
+      "SAF_01_21_002"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 1,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Rated flow"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Homogenizer"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_005",
+    "SAF_09_03_002"
+   ],
+   "durationMinutes": 150,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 1,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.07",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC04"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_04_002"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-HOM-01-A013-T01-R01",
+     "hazardCode": "SAF_01_09_010",
+     "hazardLabel": "Pressurized pipe opening",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "SAF_03_06_101",
+     "energySourceLabel": "Pressurized process liquid",
+     "exposure": "Opening the homogenizer pressure boundary (flanges, covers, plugs) during ‘Replace worn pump valves’; trapped pressure or a passing valve releases fluid and parts.",
+     "consequence": "Struck by released parts or fluid jet, injection or splash",
+     "injuryCodes": [
+      "INJ-PRS-01",
+      "INJ-PRS-02",
+      "INJ-PRS-04"
+     ],
+     "injuryLabels": [
+      "Blunt or penetrating injury from fragments",
+      "High-pressure injection injury",
+      "Eye injury"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PRS-HC03-02",
+       "controlLabel": "Lockable isolation and monitored pressure indication",
+       "hierarchyCode": "HC03",
+       "instruction": "Close and lock the suction, discharge and bypass valves of the homogenizer; fit blanks or double block and bleed where the isolation must be positive.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PRS-HC03-03",
+       "controlLabel": "Engineered drain or vent to safe location",
+       "hierarchyCode": "HC03",
+       "instruction": "Drain and vent through the designed drain and vent points to a safe location before any fastener is loosened.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PRS-HC04-02",
+       "controlLabel": "Verify isolation and residual pressure",
+       "hierarchyCode": "HC04",
+       "instruction": "Confirm zero pressure on a gauge, then crack the joint furthest from the body first and keep the face clear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PRS-HC05-01",
+       "controlLabel": "Impact eye and face protection",
+       "hierarchyCode": "HC05",
+       "instruction": "Face shield over safety glasses while breaking the joint.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-PRS-HC05-02",
+       "controlLabel": "Medium-compatible protective clothing and gloves",
+       "hierarchyCode": "HC05",
+       "instruction": "Gloves and clothing compatible with the process fluid.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-HOM-01-A013-T01-R02",
+     "hazardCode": "SAF_01_21_002",
+     "hazardLabel": "Food product contamination",
+     "hazardCategory": "Specialist operations",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Product-contact surfaces, product or packaging of the homogenizer exposed during ‘Replace worn pump valves’; tools, parts, lubricants, debris or people can contaminate them.",
+     "consequence": "Foreign material, chemical or microbial contamination of food or packaging reaching the consumer",
+     "injuryCodes": [
+      "INJ-FOOD-01"
+     ],
+     "injuryLabels": [
+      "Foodborne illness in exposed consumers"
+     ],
+     "impactCode": "SAF_02_04_004",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 48,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-FOOD-HC02-03",
+       "controlLabel": "Use hygienic compatible materials",
+       "hierarchyCode": "HC02",
+       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the homogenizer; no glass or brittle plastic in the zone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 24,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-FOOD-HC03-01",
+       "controlLabel": "Hygienic equipment design and segregated flows",
+       "hierarchyCode": "HC03",
+       "instruction": "Remove or cover product and packaging, segregate the work zone and keep product-contact surfaces protected while ‘Replace worn pump valves’ is done.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-FOOD-HC03-02",
+       "controlLabel": "Validated cleaning and sanitation system",
+       "hierarchyCode": "HC03",
+       "instruction": "Run the validated clean or CIP of the homogenizer after the work and before product contact; record the cycle.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FOOD-HC04-02",
+       "controlLabel": "Verify sanitation and line clearance",
+       "hierarchyCode": "HC04",
+       "instruction": "Account for every tool, part and fastener; complete hygiene release and line clearance before restart.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-FOOD-HC04-03",
+       "controlLabel": "Traceability and hold/release procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Hold product made since the last good check until quality releases it if a part, fastener or fragment is missing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 2,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 48,
+   "maxResidualScore": 6,
+   "activityCode": "AEL-HOM-01-A013"
+  }
+ ]
+}

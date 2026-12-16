@@ -8,7 +8,7 @@
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Spot leakage.",
+ "objective": "Spot simmering or passing at the relief valve outlet before it loses product or fails to reseat.",
  "trigger": "",
  "frequencyCode": "FRQ-003",
  "frequencyLabel": "Weekly",

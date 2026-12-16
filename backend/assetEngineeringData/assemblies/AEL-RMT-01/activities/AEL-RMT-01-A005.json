@@ -1,17 +1,17 @@
 {
  "code": "AEL-RMT-01-A005",
  "name": "Shaft alignment",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.01",
- "subcategoryName": "Routine Preventive Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.03",
+ "subcategoryName": "Intermittent Breakdown",
  "activityTypeCode": "AT01",
  "activityTypeName": "Adjustment, Alignment and Balancing",
  "nature": "CHECK_AND_DO",
- "objective": "Prevent deterioration at approved planned interval through shaft alignment.",
- "trigger": "",
- "frequencyCode": "FRQ-007",
- "frequencyLabel": "Semiannual",
+ "objective": "Identify or eliminate intermittent functional failure through shaft alignment.",
+ "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-RMT-01-FM01"
  ],
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "d24b7a8f-a131-50b0-8980-aac7ba8f4acd"
+  "activityId": "0901f36c-dc3d-5df0-91f8-3e63bf0819d3"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Align motor and driven equipment coupling",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Prevent deterioration at approved planned interval. Align motor and driven equipment coupling.",
+   "objective": "Identify or eliminate intermittent functional failure. Align motor and driven equipment coupling.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -77,7 +77,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of align motor and driven equipment coupling.",
+     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of align motor and driven equipment coupling.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -182,7 +182,7 @@
     {
      "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
+     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -272,7 +272,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
+     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -773,8 +773,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "d24b7a8f-a131-50b0-8980-aac7ba8f4acd",
-    "taskId": "2656bb49-dd82-56f8-a006-d3dbc5c4f550",
+    "activityId": "0901f36c-dc3d-5df0-91f8-3e63bf0819d3",
+    "taskId": "6550b347-a11a-5649-8104-d50d8f1f6df3",
     "patternId": "77e50b3c-12b7-53e2-b4ca-6d4ee5fe5d32"
    }
   }

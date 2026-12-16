@@ -3,13 +3,13 @@
  "name": "Packaging performance restoration",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "subcategoryCode": "MT03.01",
+ "subcategoryName": "Defect Elimination",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Restore specified capacity, efficiency or functional performance through packaging performance restoration.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through packaging performance restoration.",
+ "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -48,7 +48,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "239e0a8e-89a0-5c98-9fc3-9d45e058f880"
+  "activityId": "e0b46ef6-344f-52d3-ad64-dde1cbb1e831"
  },
  "tasks": [
   {
@@ -57,7 +57,7 @@
    "name": "Replace approved label guide roller and verify registration",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore specified capacity, efficiency or functional performance. Replace approved label guide roller and verify registration.",
+   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Replace approved label guide roller and verify registration.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -81,7 +81,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of replace approved label guide roller and verify registration.",
+     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of replace approved label guide roller and verify registration.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -214,7 +214,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -269,7 +269,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -290,7 +290,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -874,8 +874,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "239e0a8e-89a0-5c98-9fc3-9d45e058f880",
-    "taskId": "407d7fd1-7f47-59c1-9a93-fc978323b625",
+    "activityId": "e0b46ef6-344f-52d3-ad64-dde1cbb1e831",
+    "taskId": "01c1f7e6-aaae-588e-a3a4-93320d173454",
     "patternId": "243d36e9-5ac2-53db-ba53-300e78283e6d"
    }
   }

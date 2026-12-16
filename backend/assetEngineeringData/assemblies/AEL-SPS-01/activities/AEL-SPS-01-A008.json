@@ -1,17 +1,17 @@
 {
  "code": "AEL-SPS-01-A008",
  "name": "Storage condition inspection",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through storage condition inspection.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Identify or act on measured condition deterioration through storage condition inspection.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-SPS-01-FM01"
  ],
@@ -32,7 +32,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "987287af-6425-546c-8c54-971ed78efc88"
+  "activityId": "31e6aaf5-4f4d-57cb-a770-883aa12fe710"
  },
  "tasks": [
   {
@@ -41,7 +41,7 @@
    "name": "Inspect preserved motor or gearbox for corrosion and moisture",
    "nature": "CHECK",
    "machineState": "OFFLINE_STANDBY",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Inspect preserved motor or gearbox for corrosion and moisture.",
+   "objective": "Identify or act on measured condition deterioration. Inspect preserved motor or gearbox for corrosion and moisture.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -51,7 +51,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of inspect preserved motor or gearbox for corrosion and moisture.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of inspect preserved motor or gearbox for corrosion and moisture.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -129,7 +129,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -200,7 +200,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -456,8 +456,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "987287af-6425-546c-8c54-971ed78efc88",
-    "taskId": "c4e15425-a9b1-5157-b8b9-6b52cef50c76",
+    "activityId": "31e6aaf5-4f4d-57cb-a770-883aa12fe710",
+    "taskId": "068a3f0e-45cd-5fca-8a44-677ac7a8dcbd",
     "patternId": "c121bbcf-c54b-55dd-aba7-e5d9e94ead41"
    }
   }

@@ -2,11 +2,11 @@
  "code": "AEL-DRY-01",
  "name": "Compressed air dryer and filtration",
  "family": "Compressed air",
- "status": "PLANNED",
- "description": "Refrigerated or desiccant dryer with pre- and after-filters and condensate drains.",
- "function": "Deliver compressed air at the required pressure dew point and purity.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Refrigerant dryer (refrigerant circuit and heat exchangers) or desiccant dryer (twin towers and switching valves) with pre- and after-filters, condensate drains and controls.",
+ "function": "Deliver compressed air at the specified pressure dew point and particle and oil class.",
+ "performanceStandard": "Pressure dew point at specification; filter differential pressures within limits; drains discharging; switching valves cycling (desiccant).",
+ "operatingContext": "Wet air corrodes systems and contaminates product; failures are hidden unless dew point is monitored.",
  "sectors": [
   "SEC-MFG",
   "SEC-FNB",
@@ -29,76 +29,266 @@
   "SEC-TEL",
   "SEC-WST"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "Refrigerant air dryers",
+  "Desiccant dryers",
+  "Point-of-use filtration"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-025",
+  "DIS-022"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_05_001",
+  "SAF_03_05_113",
+  "SAF_03_08_008",
+  "SAF_03_08_004"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Compressed air header",
+  "Trapped pneumatic pressure between valves",
+  "Refrigeration system",
+  "Hot surface"
+ ],
  "components": [
   {
    "code": "AEL-DRY-01-C01",
    "name": "Refrigerant circuit or desiccant towers",
-   "function": ""
+   "function": "Remove moisture"
   },
   {
    "code": "AEL-DRY-01-C02",
    "name": "Heat exchangers",
-   "function": ""
+   "function": "Cool or reheat air"
   },
   {
    "code": "AEL-DRY-01-C03",
    "name": "Filters",
-   "function": ""
+   "function": "Remove particles and oil"
   },
   {
    "code": "AEL-DRY-01-C04",
    "name": "Condensate drains",
-   "function": ""
+   "function": "Discharge water"
   },
   {
    "code": "AEL-DRY-01-C05",
    "name": "Controls",
-   "function": ""
+   "function": "Manage cycles"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-DRY-01-FM01",
+   "component": "Refrigerant circuit or desiccant towers",
+   "function": "",
+   "failureMode": "Dew point high",
+   "failureMasterCode": "FM-I-6AFC121911BA",
+   "failureMasterLabel": "Air dryer fails to remove moisture",
+   "mechanism": "Refrigerant loss or desiccant saturation",
+   "causes": [
+    "Refrigerant leak",
+    "Desiccant end of life",
+    "Valve failure"
+   ],
+   "localEffect": "Water in the system",
+   "endEffect": "Corrosion and product contamination",
+   "detectionMethods": [
+    "Dew point monitor"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 112,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-DRY-01-A001",
+    "AEL-DRY-01-A004",
+    "AEL-DRY-01-A005",
+    "AEL-DRY-01-A006",
+    "AEL-DRY-01-A007",
+    "AEL-DRY-01-A008",
+    "AEL-DRY-01-A011",
+    "AEL-DRY-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-DRY-01-FM02",
+   "component": "Filters",
+   "function": "",
+   "failureMode": "Filter elements loaded",
+   "failureMasterCode": "FM-I-C07D9B5A7A6E",
+   "failureMasterLabel": "Filter fails to remove particles",
+   "mechanism": "Particle and oil loading",
+   "causes": [
+    "Not replaced"
+   ],
+   "localEffect": "High differential",
+   "endEffect": "Contamination and pressure loss",
+   "detectionMethods": [
+    "Differential gauge"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-DRY-01-A003",
+    "AEL-DRY-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-DRY-01-FM03",
+   "component": "Condensate drains",
+   "function": "",
+   "failureMode": "Drain blocked",
+   "failureMasterCode": "FM-I-1C53FBD9B0F5",
+   "failureMasterLabel": "Drainage path fails to pass water",
+   "mechanism": "Sludge or failed valve",
+   "causes": [
+    "Sludge"
+   ],
+   "localEffect": "Water carry-over",
+   "endEffect": "Wet air",
+   "detectionMethods": [
+    "Drain check"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 90,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-DRY-01-A002",
+    "AEL-DRY-01-A003",
+    "AEL-DRY-01-A004",
+    "AEL-DRY-01-A008",
+    "AEL-DRY-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-DRY-01-FM04",
+   "component": "Controls",
+   "function": "",
+   "failureMode": "Switching valve failure (desiccant)",
+   "failureMasterCode": "FM-I-463342D3B36B",
+   "failureMasterLabel": "Directional valve fails to switch reliably",
+   "mechanism": "Valve wear",
+   "causes": [
+    "Wear"
+   ],
+   "localEffect": "Tower not regenerated",
+   "endEffect": "Dew point loss",
+   "detectionMethods": [
+    "Cycle observation"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-DRY-01-A001",
+    "AEL-DRY-01-A009"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The air dryer does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the air dryer beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the air dryer itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.06",
+   "subcategoryName": "Preventive Overhaul",
+   "reason": "The air dryer is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The air dryer is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the air dryer because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The air dryer is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 12,
+   "notApplicable": 7,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 12,
+  "tasks": 12,
+  "steps": 56,
+  "risks": 16,
+  "mitigations": 59,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
    "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
    "MT03.08": 0
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 2,
+   "AT12": 3,
+   "AT07": 1,
+   "AT15": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 4
+  }
  },
  "references": [],
  "executionAuthorized": false,

@@ -1,17 +1,17 @@
 {
  "code": "AEL-RO-01-A016",
  "name": "Water treatment servicing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.06",
- "subcategoryName": "Quality Rectification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.04",
+ "subcategoryName": "Predictive Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Restore equipment-related product quality or hygienic performance through water treatment servicing.",
- "trigger": "Restore equipment-related product quality or hygienic performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Forecast or execute approved intervention before predicted failure through water treatment servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-RO-01-FM01",
   "AEL-RO-01-FM02"
@@ -51,7 +51,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "cae80d29-f45b-5412-b590-d13c9e9d152e"
+  "activityId": "db3b1de5-88d8-5898-a296-74dcd87d1821"
  },
  "tasks": [
   {
@@ -60,7 +60,7 @@
    "name": "Replace approved reverse osmosis membrane elements",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore equipment-related product quality or hygienic performance. Replace approved reverse osmosis membrane elements.",
+   "objective": "Forecast or execute approved intervention before predicted failure. Replace approved reverse osmosis membrane elements.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -84,7 +84,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope. Confirm asset/assembly identity and applicability of replace approved reverse osmosis membrane elements.",
+     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of replace approved reverse osmosis membrane elements.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -93,8 +93,7 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     },
     {
@@ -208,7 +207,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record quality verification evidence, sanitation/line clearance where required and responsible quality disposition.",
+     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -217,8 +216,7 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     }
    ],
@@ -281,7 +279,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope."
+     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -303,8 +301,8 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.06",
+     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -494,92 +492,6 @@
     },
     {
      "code": "AEL-RO-01-A016-T01-R02",
-     "hazardCode": "SAF_01_21_002",
-     "hazardLabel": "Food product contamination",
-     "hazardCategory": "Specialist operations",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Replace approved reverse osmosis membrane elements’ on the reverse osmosis pressure vessel, at step 1 confirm maintenance objective and scope; 2 establish verified safe intervention state; 3 verify isolated depressurized vessel, compatible membrane…; 4 remove membrane elements using oem extraction method and inspect…; 5 fit specified membranes, seals and adapters in correct orientation; 6 complete approved flush, leak, normalized performance and quality…; 7 restore protection and document release or safe hold; 8 complete category-specific maintenance feedback",
-     "consequence": "Product contamination and consumer illness",
-     "injuryCodes": [
-      "INJ-FOOD-01"
-     ],
-     "injuryLabels": [
-      "Foodborne illness in exposed consumers"
-     ],
-     "impactCode": "SAF_02_04_004",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 48,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-FOOD-HC02-03",
-       "controlLabel": "Use hygienic compatible materials",
-       "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the reverse osmosis pressure vessel; no glass or brittle plastic in the zone.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 24,
-       "bandAfterClosure": "Moderate"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
-       "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-FOOD-HC04-02",
-       "controlLabel": "Verify sanitation and line clearance",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-FOOD-HC04-03",
-       "controlLabel": "Traceability and hold/release procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 2,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RO-01-A016-T01-R03",
      "hazardCode": "SAF_01_09_010",
      "hazardLabel": "Pressurized pipe opening",
      "hazardCategory": "Pressure",
@@ -641,7 +553,7 @@
      }
     },
     {
-     "code": "AEL-RO-01-A016-T01-R04",
+     "code": "AEL-RO-01-A016-T01-R03",
      "hazardCode": "SAF_01_08_001",
      "hazardLabel": "Corrosive chemical splash",
      "hazardCategory": "Chemicals",
@@ -739,7 +651,7 @@
      }
     },
     {
-     "code": "AEL-RO-01-A016-T01-R05",
+     "code": "AEL-RO-01-A016-T01-R04",
      "hazardCode": "SAF_01_06_003",
      "hazardLabel": "Swinging suspended load",
      "hazardCategory": "Lifting",
@@ -811,6 +723,92 @@
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
+    },
+    {
+     "code": "AEL-RO-01-A016-T01-R05",
+     "hazardCode": "SAF_01_21_002",
+     "hazardLabel": "Food product contamination",
+     "hazardCategory": "Specialist operations",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Food product contamination during ‘Replace approved reverse osmosis membrane elements’ on the reverse osmosis pressure vessel, at step 2 establish verified safe intervention state; 3 verify isolated depressurized vessel, compatible membrane…; 4 remove membrane elements using oem extraction method and inspect…; 5 fit specified membranes, seals and adapters in correct orientation; 6 complete approved flush, leak, normalized performance and quality…; 7 restore protection and document release or safe hold.",
+     "consequence": "Product contamination and consumer illness",
+     "injuryCodes": [
+      "INJ-FOOD-01"
+     ],
+     "injuryLabels": [
+      "Foodborne illness in exposed consumers"
+     ],
+     "impactCode": "SAF_02_04_004",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 48,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-FOOD-HC02-03",
+       "controlLabel": "Use hygienic compatible materials",
+       "hierarchyCode": "HC02",
+       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the reverse osmosis pressure vessel; no glass or brittle plastic in the zone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 24,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-FOOD-HC04-01",
+       "controlLabel": "Food safety hazard analysis and allergen control",
+       "hierarchyCode": "HC04",
+       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-FOOD-HC04-02",
+       "controlLabel": "Verify sanitation and line clearance",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FOOD-HC04-03",
+       "controlLabel": "Traceability and hold/release procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 2,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
     }
    ],
    "maxInitialScore": 60,
@@ -819,8 +817,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "cae80d29-f45b-5412-b590-d13c9e9d152e",
-    "taskId": "23a1b769-a30a-5730-ba54-5475e864d165",
+    "activityId": "db3b1de5-88d8-5898-a296-74dcd87d1821",
+    "taskId": "03883d2a-5e87-5793-8cb6-6b664a1567f8",
     "patternId": "1c59bb35-0877-5eb5-9350-af47d4bde152"
    }
   }

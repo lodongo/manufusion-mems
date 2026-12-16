@@ -3,12 +3,12 @@
  "name": "Pneumatic actuator replacement",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.04",
- "subcategoryName": "Predictive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK_AND_DO",
- "objective": "Forecast or execute approved intervention before predicted failure through pneumatic actuator replacement.",
+ "objective": "Identify or act on measured condition deterioration through pneumatic actuator replacement.",
  "trigger": "",
  "frequencyCode": "FRQ-012",
  "frequencyLabel": "On condition",
@@ -48,7 +48,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "1697f06c-dd67-599f-a07e-a28824aa8dae"
+  "activityId": "2cbae9c7-25c5-5260-ad55-db26b1941d73"
  },
  "tasks": [
   {
@@ -57,7 +57,7 @@
    "name": "Replace pneumatic cylinder and verify stroke",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Forecast or execute approved intervention before predicted failure. Replace pneumatic cylinder and verify stroke.",
+   "objective": "Identify or act on measured condition deterioration. Replace pneumatic cylinder and verify stroke.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -81,7 +81,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of replace pneumatic cylinder and verify stroke.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of replace pneumatic cylinder and verify stroke.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -206,7 +206,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -279,7 +279,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -299,7 +299,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -774,8 +774,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "1697f06c-dd67-599f-a07e-a28824aa8dae",
-    "taskId": "b5861e9f-80d9-531a-9398-ff98a421b3cc",
+    "activityId": "2cbae9c7-25c5-5260-ad55-db26b1941d73",
+    "taskId": "786a3a7c-81c4-5c59-86b7-9f6858af0d3a",
     "patternId": "91c83d1d-f1bf-5901-b6dd-6cc031b5064a"
    }
   }

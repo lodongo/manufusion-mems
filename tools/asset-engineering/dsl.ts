@@ -5,7 +5,8 @@ import type {Role} from './profiles';
 
 export type Nature='C'|'D'|'CD';
 /** R running · I stopped and isolated · N stopped, not isolated · W removed to workshop · O offline standby or lay-up */
-export type State='R'|'I'|'N'|'W'|'O';
+/** R running · I isolated · N stopped not isolated · W workshop · O standby/lay-up · X no equipment intervention (records, data, desk). */
+export type State='R'|'I'|'N'|'W'|'O'|'X';
 export type Disc='OPS'|'MECH'|'ELEC'|'AUTO'|'INST'|'REL'|'CM'|'LUBE'|'CAL'|'HVAC'|'HYD'|'PNE'|'WELD'|'MACH'|'POWER'|'UTIL'|'LIFT'|'NDT'|'CORR'|'FIRE'|'WATER'|'OT'|'NET'|'CYBER'|'SAFE'|'PROC'|'QUAL'|'MH'|'ELECTRONICS'|'MECHATRONICS'|'ENERGY'|'FOOD';
 export const DISC:Record<Disc,string>={OPS:'DIS-001',MECH:'DIS-002',ELEC:'DIS-003',AUTO:'DIS-004',INST:'DIS-005',ELECTRONICS:'DIS-006',MECHATRONICS:'DIS-007',PROC:'DIS-011',REL:'DIS-015',UTIL:'DIS-018',POWER:'DIS-019',ENERGY:'DIS-020',HVAC:'DIS-022',HYD:'DIS-024',PNE:'DIS-025',WELD:'DIS-026',MACH:'DIS-027',CORR:'DIS-029',LUBE:'DIS-030',CM:'DIS-031',CAL:'DIS-032',OT:'DIS-034',NET:'DIS-035',CYBER:'DIS-036',SAFE:'DIS-038',FIRE:'DIS-039',QUAL:'DIS-041',FOOD:'DIS-042',MH:'DIS-045',NDT:'DIS-063',LIFT:'DIS-064',WATER:'DIS-057'};
 export type Freq='shift'|'daily'|'weekly'|'2w'|'1m'|'3m'|'6m'|'1y'|'2y'|'3y'|'5y'|'cond'|'demand'|'batch'|'change'|'100h'|'250h'|'500h'|'1000h'|'2000h'|'5000c'|'10000c';
@@ -23,5 +24,7 @@ export type Asm={
  code:string;name:string;short:string;family:string;sectors:string[];typicalAssets:string[];
  description:string;function:string;performanceStandard:string;operatingContext:string;disc:Disc[];
  energy:Partial<Record<Role,string[]>>;components:Array<[string,string]>;fm:FM[];acts:Act[];refs?:string[];
+ /** Subcategories that do not apply: subcategory code → a reason key from lib.NA_REASONS, or a full engineering reason. */
+ na?:Record<string,string>;
 };
 export type Planned={code:string;name:string;family:string;sectors:string[];description:string;function:string;components:string[];typicalAssets?:string[]};

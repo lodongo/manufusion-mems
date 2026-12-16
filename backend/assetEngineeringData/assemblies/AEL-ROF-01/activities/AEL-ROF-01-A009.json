@@ -1,17 +1,17 @@
 {
  "code": "AEL-ROF-01-A009",
  "name": "Civil inspection",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.05",
- "subcategoryName": "Safety Rectification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Rectify identified occupational or machine safety deficiency through civil inspection.",
- "trigger": "Rectify identified occupational or machine safety deficiency: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Prevent deterioration at approved planned interval through civil inspection.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-ROF-01-FM01",
   "AEL-ROF-01-FM02",
@@ -42,7 +42,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "b0d6dabc-ef34-5ff1-96ad-73f557a0dbfd"
+  "activityId": "e35590ec-b3fc-5428-ae60-ad4eb611d31d"
  },
  "tasks": [
   {
@@ -51,7 +51,7 @@
    "name": "Survey roof drainage and external roof condition from approved safe access",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Rectify identified occupational or machine safety deficiency. Survey roof drainage and external roof condition from approved safe access.",
+   "objective": "Prevent deterioration at approved planned interval. Survey roof drainage and external roof condition from approved safe access.",
    "disciplineCodes": [
     "DIS-008"
    ],
@@ -67,7 +67,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link safety defect, applicable protection requirement, impairment status and competent safety authorization. Confirm asset/assembly identity and applicability of survey roof drainage and external roof condition from approved safe access.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of survey roof drainage and external roof condition from approved safe access.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -76,8 +76,7 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_18_010"
+      "SAF_01_19_101"
      ]
     },
     {
@@ -149,7 +148,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Verify required safety function or control, retain evidence and prohibit release while required protection is impaired.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -158,8 +157,7 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_18_010"
+      "SAF_01_19_101"
      ]
     }
    ],
@@ -203,7 +201,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link safety defect, applicable protection requirement, impairment status and competent safety authorization."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -224,7 +222,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.05",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -399,92 +397,6 @@
     },
     {
      "code": "AEL-ROF-01-A009-T01-R02",
-     "hazardCode": "SAF_01_18_010",
-     "hazardLabel": "Process control failure",
-     "hazardCategory": "Process safety",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Process control failure during ‘Survey roof drainage and external roof condition from approved safe access’ on the industrial building roof and gutters, at step 1 confirm maintenance objective and scope; 6 complete category-specific maintenance feedback.",
-     "consequence": "Uncontrolled process or protective function loss",
-     "injuryCodes": [
-      "INJ-PROC-01"
-     ],
-     "injuryLabels": [
-      "Chemical or thermal burns depending on medium"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 32,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PROC-HC03-06",
-       "controlLabel": "Utilities redundancy where justified",
-       "hierarchyCode": "HC03",
-       "instruction": "Start the standby unit or connect temporary supply before the industrial building roof and gutters is isolated.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 16,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PROC-HC04-01",
-       "controlLabel": "Process hazard analysis and management of change",
-       "hierarchyCode": "HC04",
-       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-PROC-HC04-02",
-       "controlLabel": "Proof test and maintain safeguards",
-       "hierarchyCode": "HC04",
-       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-PROC-HC04-03",
-       "controlLabel": "Control restart, bypass and simultaneous work",
-       "hierarchyCode": "HC04",
-       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 2,
-      "score": 8,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-ROF-01-A009-T01-R03",
      "hazardCode": "SAF_01_03_001",
      "hazardLabel": "Unprotected roof edge",
      "hazardCategory": "Work at height",
@@ -558,7 +470,7 @@
      }
     },
     {
-     "code": "AEL-ROF-01-A009-T01-R04",
+     "code": "AEL-ROF-01-A009-T01-R03",
      "hazardCode": "SAF_01_15_004",
      "hazardLabel": "Structural collapse",
      "hazardCategory": "Construction",
@@ -626,8 +538,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "b0d6dabc-ef34-5ff1-96ad-73f557a0dbfd",
-    "taskId": "fb812ea0-fb9b-5388-8f85-1e0975d6a98c",
+    "activityId": "e35590ec-b3fc-5428-ae60-ad4eb611d31d",
+    "taskId": "103757c9-eb57-5b4e-a0fb-dd8e25d5671e",
     "patternId": "dba31b8f-90ea-52d4-b650-350ca8775643"
    }
   }

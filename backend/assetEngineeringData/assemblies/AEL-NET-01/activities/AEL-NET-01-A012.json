@@ -3,15 +3,15 @@
  "name": "Network equipment replacement",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.06",
- "subcategoryName": "Preventive Overhaul",
+ "subcategoryCode": "MT02.04",
+ "subcategoryName": "Predictive Maintenance",
  "activityTypeCode": "AT02",
  "activityTypeName": "Automation and Digital Systems",
  "nature": "DO",
- "objective": "Complete planned overhaul before expected failure through network equipment replacement.",
+ "objective": "Forecast or execute approved intervention before predicted failure through network equipment replacement.",
  "trigger": "",
- "frequencyCode": "FRQ-009",
- "frequencyLabel": "Every 2 years",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-NET-01-FM02",
   "AEL-NET-01-FM03",
@@ -43,7 +43,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "cf01f9e1-4589-528d-851b-da65b42bccc4"
+  "activityId": "5bdfeb2c-31ba-5ed7-94f1-e7fc4260be83"
  },
  "tasks": [
   {
@@ -52,7 +52,7 @@
    "name": "Replace failed managed industrial Ethernet switch",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Complete planned overhaul before expected failure. Replace failed managed industrial Ethernet switch.",
+   "objective": "Forecast or execute approved intervention before predicted failure. Replace failed managed industrial Ethernet switch.",
    "disciplineCodes": [
     "DIS-004"
    ],
@@ -68,7 +68,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of replace failed managed industrial ethernet switch.",
+     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of replace failed managed industrial ethernet switch.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -189,7 +189,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
+     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -261,7 +261,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
+     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -280,7 +280,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -708,8 +708,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "cf01f9e1-4589-528d-851b-da65b42bccc4",
-    "taskId": "62439afb-e679-5e92-98b4-798410fa5eaa",
+    "activityId": "5bdfeb2c-31ba-5ed7-94f1-e7fc4260be83",
+    "taskId": "0b72ec31-a355-54a0-b7cb-2187be59bb41",
     "patternId": "252a4863-1593-54e6-ad83-42bab9295f30"
    }
   }

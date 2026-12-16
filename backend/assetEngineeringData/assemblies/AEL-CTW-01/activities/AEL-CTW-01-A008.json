@@ -1,0 +1,678 @@
+{
+ "code": "AEL-CTW-01-A008",
+ "name": "Planned fill and eliminator renewal",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
+ "activityTypeCode": "AT05",
+ "activityTypeName": "Engineering Improvement",
+ "nature": "DO",
+ "objective": "Renew before failure.",
+ "trigger": "",
+ "frequencyCode": "FRQ-011",
+ "frequencyLabel": "Every 5 years",
+ "addressesFailureModes": [
+  "AEL-CTW-01-FM02",
+  "AEL-CTW-01-FM04"
+ ],
+ "disciplineCodes": [
+  "DIS-022"
+ ],
+ "energySourceCodes": [
+  "SAF_03_02_001",
+  "SAF_03_03_002",
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_06_102"
+ ],
+ "energySourceLabels": [
+  "Rotating shaft",
+  "Raised platform",
+  "AC mains",
+  "Motor control centre",
+  "Water main"
+ ],
+ "durationMinutes": 1440,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_03_002"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-CTW-01-A008-T01",
+   "sequence": 1,
+   "name": "Replace fill and eliminators",
+   "nature": "DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-022"
+   ],
+   "energySourceCodes": [
+    "SAF_03_02_001",
+    "SAF_03_03_002",
+    "SAF_03_01_001",
+    "SAF_03_01_106",
+    "SAF_03_06_102"
+   ],
+   "energySourceLabels": [
+    "Rotating shaft",
+    "Raised platform",
+    "AC mains",
+    "Motor control centre",
+    "Water main"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the cooling tower identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 3,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Water main. Release or restrain stored energy: Rotating shaft; Raised platform. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 3,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_101",
+      "SAF_01_06_101"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Disinfect the tower.",
+     "phase": "EXECUTE",
+     "minutes": 705,
+     "crew": 3,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_101",
+      "SAF_01_12_004",
+      "SAF_01_03_006",
+      "SAF_01_06_101"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Replace fill and eliminators.",
+     "phase": "EXECUTE",
+     "minutes": 705,
+     "crew": 3,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_01_101",
+      "SAF_01_12_004",
+      "SAF_01_03_006",
+      "SAF_01_06_101"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 3,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Renewed"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Evaporative cooling tower"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_01_003",
+    "SAF_09_04_001",
+    "SAF_09_02_003",
+    "SAF_09_03_002",
+    "SAF_09_01_001",
+    "SAF_09_04_004",
+    "SAF_09_04_005",
+    "SAF_09_03_001"
+   ],
+   "durationMinutes": 1440,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 3,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "no",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "yes"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "yes"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "yes"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "no"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC11"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_03_002"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-CTW-01-A008-T01-R01",
+     "hazardCode": "SAF_01_01_101",
+     "hazardLabel": "Unexpected restart after power restoration",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Hands and arms inside the cooling tower drive envelope during ‘Replace fill and eliminators’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+     "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
+     "injuryCodes": [
+      "INJ-ROT-02",
+      "INJ-ROT-03",
+      "INJ-ROT-05"
+     ],
+     "injuryLabels": [
+      "Finger, hand or limb amputation",
+      "Crush fracture of hand or forearm",
+      "Fatal entanglement or thoracic compression"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 4,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Lock the cooling tower isolator off with a personal lock and restrain residual motion of shaft, coupling and driven load before any body part enters the drive envelope.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 30,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "hierarchyCode": "HC04",
+       "instruction": "Prove standstill: attempt a start from every local, remote and automatic start source, then confirm zero speed at the shaft before exposure.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
+       "hierarchyCode": "HC04",
+       "instruction": "Check for second drive sources: reverse flow through the machine, gravity on the driven load, coupled or standby machines and automatic restart after power return.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ROT-HC05-04",
+       "controlLabel": "Do not wear gloves where they create an entanglement risk",
+       "hierarchyCode": "HC05",
+       "instruction": "Do not wear gloves that can be caught during hand turning or functional checks; wear close-fitting workwear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CTW-01-A008-T01-R02",
+     "hazardCode": "SAF_01_12_004",
+     "hazardLabel": "Legionella aerosol",
+     "hazardCategory": "Biological",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Water aerosol from the cooling tower basin, fill and drift eliminators during ‘Replace fill and eliminators’.",
+     "consequence": "Legionnaires’ disease from inhaled contaminated aerosol",
+     "injuryCodes": [
+      "INJ-BIO-01"
+     ],
+     "injuryLabels": [
+      "Local infection"
+     ],
+     "impactCode": "SAF_02_01_018",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 40,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-BIO-HC01-02",
+       "controlLabel": "Use remote sampling",
+       "hierarchyCode": "HC01",
+       "instruction": "Take water samples from the designated sample points rather than by entering the cooling tower wet section.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-BIO-HC03-02",
+       "controlLabel": "Ventilation and filtration",
+       "hierarchyCode": "HC03",
+       "instruction": "Stop fans and spray pumps of the cooling tower before opening access doors so no aerosol is generated, and keep them stopped during work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-BIO-HC04-01",
+       "controlLabel": "Agent-specific biosafety assessment",
+       "hierarchyCode": "HC04",
+       "instruction": "Follow the site water safety plan; dose biocide and confirm the last bacteria count before entry.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-BIO-HC05-04",
+       "controlLabel": "Respirator selected for transmission route and fit tested where required",
+       "hierarchyCode": "HC05",
+       "instruction": "FFP3 respirator, fit tested, during cleaning and disinfection.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-BIO-HC05-01",
+       "controlLabel": "Gloves appropriate to biological task",
+       "hierarchyCode": "HC05",
+       "instruction": "Waterproof gloves and eye protection.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 8,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CTW-01-A008-T01-R03",
+     "hazardCode": "SAF_01_03_006",
+     "hazardLabel": "Unsecured elevated platform",
+     "hazardCategory": "Work at height",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Working at height on the cooling tower during ‘Replace fill and eliminators’ from a ladder, platform or structure.",
+     "consequence": "Fall from height",
+     "injuryCodes": [
+      "INJ-FALL-01",
+      "INJ-FALL-02"
+     ],
+     "injuryLabels": [
+      "Traumatic brain injury",
+      "Spinal fracture or spinal cord injury"
+     ],
+     "impactCode": "SAF_02_01_006",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-FALL-HC02-01",
+       "controlLabel": "Replace ladder with suitable fixed access or work platform",
+       "hierarchyCode": "HC02",
+       "instruction": "Use the fixed platform or a mobile elevating work platform instead of a ladder for work on the cooling tower.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-FALL-HC03-01",
+       "controlLabel": "Rated guardrails and covers",
+       "hierarchyCode": "HC03",
+       "instruction": "Guardrails and toe boards on all open sides of the work platform.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-FALL-HC04-01",
+       "controlLabel": "Competent work-at-height plan and inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Work-at-height permit and pre-use inspection of the access equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FALL-HC04-03",
+       "controlLabel": "Control exclusion area below",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the area below for dropped tools and parts.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-FALL-HC05-01",
+       "controlLabel": "Certified fall restraint or arrest system selected for geometry and clearance",
+       "hierarchyCode": "HC05",
+       "instruction": "Harness with restraint lanyard where edge protection is incomplete.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CTW-01-A008-T01-R04",
+     "hazardCode": "SAF_01_06_101",
+     "hazardLabel": "Dropped lifted equipment",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_03_002",
+     "energySourceLabel": "Raised platform",
+     "exposure": "Lifting cooling tower components with a hoist, crane or chain block during ‘Replace fill and eliminators’; failure of a lifting point, sling or hoist drops the load.",
+     "consequence": "Struck or crushed by a dropped load",
+     "injuryCodes": [
+      "INJ-LIFT-01",
+      "INJ-LIFT-02"
+     ],
+     "injuryLabels": [
+      "Crush fracture",
+      "Hand injury during rigging"
+     ],
+     "impactCode": "SAF_02_01_005",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-LIFT-HC03-01",
+       "controlLabel": "Rated lifting equipment and certified lifting points",
+       "hierarchyCode": "HC03",
+       "instruction": "Use the designed lifting eyes or certified lifting points of the cooling tower; never lift by shafts, pipes or cable glands.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-LIFT-HC04-03",
+       "controlLabel": "Verify load mass and centre of gravity",
+       "hierarchyCode": "HC04",
+       "instruction": "Confirm the part mass and centre of gravity from the drawing or nameplate and select slings and shackles with tagged safe working load.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-LIFT-HC04-02",
+       "controlLabel": "Inspect lifting accessories and equipment",
+       "hierarchyCode": "HC04",
+       "instruction": "Inspect the hoist, slings and shackles before the lift; remove damaged or untagged accessories.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-LIFT-HC04-04",
+       "controlLabel": "Control communications and exclusion zone",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the lift area and keep everyone clear of the load path; one person gives signals.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-LIFT-HC05-01",
+       "controlLabel": "Safety helmet for overhead exposure",
+       "hierarchyCode": "HC05",
+       "instruction": "Safety helmet for everyone in the lift area.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-CTW-01-A008"
+  }
+ ]
+}

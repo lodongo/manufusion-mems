@@ -8,7 +8,7 @@
  "activityTypeCode": "AT05",
  "activityTypeName": "Engineering Improvement",
  "nature": "CHECK_AND_DO",
- "objective": "Fix fouling causes.",
+ "objective": "Remove the cause of repeated sticking by fouling, corrosion or polymerizing product.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

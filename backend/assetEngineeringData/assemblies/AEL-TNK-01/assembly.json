@@ -2,88 +2,267 @@
  "code": "AEL-TNK-01",
  "name": "Atmospheric storage tank",
  "family": "Storage",
- "status": "PLANNED",
- "description": "Vertical tank with roof, vents, nozzles, level instruments and bund.",
- "function": "Store liquids safely without loss of containment.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Vertical welded tank with floor, shell and roof, breather vents, nozzles and valves, level instruments with independent overfill protection, and a bund.",
+ "function": "Store liquids safely without loss of containment or overfilling.",
+ "performanceStandard": "Shell and floor above minimum thickness; vents free; overfill protection proven; bund capacity and integrity intact.",
+ "operatingContext": "Loss of containment pollutes and may ignite; tank entry is a confined space; overfills cause major incidents.",
  "sectors": [
   "SEC-CHE",
   "SEC-OIL",
   "SEC-WTR",
   "SEC-FNB",
-  "SEC-AGR"
+  "SEC-AGR",
+  "SEC-PWR"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Fuel and oil tanks",
+  "Chemical tanks",
+  "Water tanks",
+  "Edible oil tanks"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-005",
+  "DIS-038"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_03_001",
+  "SAF_03_01_001",
+  "SAF_03_01_106"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "Suspended load",
+  "AC mains",
+  "Motor control centre"
+ ],
  "components": [
   {
    "code": "AEL-TNK-01-C01",
    "name": "Shell and floor",
-   "function": ""
+   "function": "Contain the liquid"
   },
   {
    "code": "AEL-TNK-01-C02",
    "name": "Roof and vents",
-   "function": ""
+   "function": "Protect from pressure and vacuum"
   },
   {
    "code": "AEL-TNK-01-C03",
    "name": "Nozzles and valves",
-   "function": ""
+   "function": "Connect and isolate"
   },
   {
    "code": "AEL-TNK-01-C04",
    "name": "Level and overfill protection",
-   "function": ""
+   "function": "Prevent overfilling"
   },
   {
    "code": "AEL-TNK-01-C05",
    "name": "Bund",
-   "function": ""
+   "function": "Contains spills"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-TNK-01-FM01",
+   "component": "Shell and floor",
+   "function": "",
+   "failureMode": "Floor or shell corrosion",
+   "failureMasterCode": "FM-I-A92449EDCE52",
+   "failureMasterLabel": "Pipe or vessel fails to retain liquid",
+   "mechanism": "Underside and internal corrosion",
+   "causes": [
+    "Water bottoms",
+    "Coating failure"
+   ],
+   "localEffect": "Thinning on inspection; leak",
+   "endEffect": "Loss of containment",
+   "detectionMethods": [
+    "Thickness survey",
+    "Leak detection"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 5,
+   "rpn": 135,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TNK-01-A001",
+    "AEL-TNK-01-A002",
+    "AEL-TNK-01-A004",
+    "AEL-TNK-01-A005",
+    "AEL-TNK-01-A006",
+    "AEL-TNK-01-A007",
+    "AEL-TNK-01-A010",
+    "AEL-TNK-01-A011",
+    "AEL-TNK-01-A012",
+    "AEL-TNK-01-A014",
+    "AEL-TNK-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-TNK-01-FM02",
+   "component": "Roof and vents",
+   "function": "",
+   "failureMode": "Vent blocked",
+   "failureMasterCode": "FM-I-118C02F85B66",
+   "failureMasterLabel": "Relief device fails to relieve pressure",
+   "mechanism": "Blocked flame arrester or seized pallet",
+   "causes": [
+    "Fouling",
+    "Birds"
+   ],
+   "localEffect": "Roof distortion",
+   "endEffect": "Tank collapse or rupture",
+   "detectionMethods": [
+    "Vent inspection"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TNK-01-A003",
+    "AEL-TNK-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-TNK-01-FM03",
+   "component": "Level and overfill protection",
+   "function": "",
+   "failureMode": "Overfill alarm fails",
+   "failureMasterCode": "FM-I-7A56622CA17E",
+   "failureMasterLabel": "Safety device fails to detect demand",
+   "mechanism": "Switch stuck or wiring fault",
+   "causes": [
+    "Fouling",
+    "Not tested"
+   ],
+   "localEffect": "Fails proof test",
+   "endEffect": "Overfill and release",
+   "detectionMethods": [
+    "Proof test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 100,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-TNK-01-A008",
+    "AEL-TNK-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-TNK-01-FM04",
+   "component": "Bund",
+   "function": "",
+   "failureMode": "Bund cracked or drain open",
+   "failureMasterCode": "FM-I-F0C09CE2296F",
+   "failureMasterLabel": "Containment fails to prevent release",
+   "mechanism": "Cracks or open drain valve",
+   "causes": [
+    "Ageing",
+    "Procedure lapse"
+   ],
+   "localEffect": "Water in bund not retained",
+   "endEffect": "Spill escapes",
+   "detectionMethods": [
+    "Bund inspection"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-TNK-01-A003",
+    "AEL-TNK-01-A004",
+    "AEL-TNK-01-A009",
+    "AEL-TNK-01-A013"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The storage tank does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the storage tank beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The storage tank is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.07",
+   "subcategoryName": "Performance Restoration",
+   "reason": "The storage tank has a single function with no independent subsystems: loss of function is total, so partial breakdown restoration does not apply."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 3,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 69,
+  "risks": 25,
+  "mitigations": 123,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
-   "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
+   "MT03.01": 1,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
    "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 7,
+   "AT07": 3,
+   "AT14": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 9,
+   "AC01": 3,
+   "AC20": 3
+  }
  },
  "references": [],
  "executionAuthorized": false,

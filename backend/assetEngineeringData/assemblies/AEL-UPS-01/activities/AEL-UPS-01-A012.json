@@ -3,15 +3,15 @@
  "name": "Battery servicing",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.06",
- "subcategoryName": "Preventive Overhaul",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Complete planned overhaul before expected failure through battery servicing.",
+ "objective": "Identify or act on measured condition deterioration through battery servicing.",
  "trigger": "",
- "frequencyCode": "FRQ-009",
- "frequencyLabel": "Every 2 years",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-UPS-01-FM01",
   "AEL-UPS-01-FM02",
@@ -51,7 +51,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "c70212e2-f078-543f-81ec-e0c8db84aaf8"
+  "activityId": "a456ca03-1be7-5f50-a8f2-1fabde8228fe"
  },
  "tasks": [
   {
@@ -60,7 +60,7 @@
    "name": "Replace approved UPS battery module",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Complete planned overhaul before expected failure. Replace approved UPS battery module.",
+   "objective": "Identify or act on measured condition deterioration. Replace approved UPS battery module.",
    "disciplineCodes": [
     "DIS-003"
    ],
@@ -84,7 +84,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of replace approved ups battery module.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of replace approved ups battery module.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -208,7 +208,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -280,7 +280,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -781,8 +781,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "c70212e2-f078-543f-81ec-e0c8db84aaf8",
-    "taskId": "5553743c-3cfb-54bd-b50a-21f04a71ddfe",
+    "activityId": "a456ca03-1be7-5f50-a8f2-1fabde8228fe",
+    "taskId": "ce5b0512-3028-5477-8b8f-72e2a704d6b8",
     "patternId": "388d9a68-2163-5217-b0de-973597a0d86a"
    }
   }

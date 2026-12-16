@@ -1,87 +1,69 @@
 {
  "code": "AEL-CAP-01-A025",
- "name": "Packaging maintenance",
+ "name": "Packaging condition inspection",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.08",
- "subcategoryName": "Corrective Overhaul",
- "activityTypeCode": "AT13",
- "activityTypeName": "Specialized Maintenance",
- "nature": "CHECK_AND_DO",
- "objective": "Rehabilitate degraded equipment through approved corrective overhaul through packaging maintenance.",
- "trigger": "Rehabilitate degraded equipment through approved corrective overhaul: raised from a work request, a defect or a linked follow-up.",
+ "subcategoryCode": "MT03.07",
+ "subcategoryName": "Performance Restoration",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Restore specified capacity, efficiency or functional performance through packaging condition inspection.",
+ "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-CAP-01-FM01"
  ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-041"
  ],
  "energySourceCodes": [
   "SAF_03_02_001",
-  "SAF_03_02_010",
-  "SAF_03_03_001",
-  "SAF_03_01_001",
-  "SAF_03_01_106",
-  "SAF_03_05_001"
+  "SAF_03_02_010"
  ],
  "energySourceLabels": [
   "Rotating shaft",
-  "Moving machine element",
-  "Suspended load",
-  "AC mains",
-  "Motor control centre",
-  "Compressed air header"
+  "Moving machine element"
  ],
- "durationMinutes": 86,
- "governingClass": "AC03",
+ "durationMinutes": 44,
+ "governingClass": "AC01",
  "taskClasses": [
-  "AC03"
+  "AC01"
  ],
- "permits": [
-  "SAF_08_01_003"
- ],
- "maxInitialScore": 60,
- "maxResidualScore": 10,
+ "permits": [],
+ "maxInitialScore": 48,
+ "maxResidualScore": 6,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "e6a62e7b-e9bd-59a4-bcd3-17f075d4ab54"
+  "activityId": "532d6b61-821c-5e51-bc45-0181a41aec86"
  },
  "tasks": [
   {
    "code": "AEL-CAP-01-A025-T01",
    "sequence": 1,
-   "name": "Renew approved capper head wear components and verify torque",
-   "nature": "CHECK_AND_DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Rehabilitate degraded equipment through approved corrective overhaul. Renew approved capper head wear components and verify torque.",
+   "name": "Verify capper application torque trend and head-level variation",
+   "nature": "CHECK",
+   "machineState": "RUNNING",
+   "objective": "Restore specified capacity, efficiency or functional performance. Verify capper application torque trend and head-level variation.",
    "disciplineCodes": [
-    "DIS-002"
+    "DIS-041"
    ],
    "energySourceCodes": [
     "SAF_03_02_001",
-    "SAF_03_02_010",
-    "SAF_03_03_001",
-    "SAF_03_01_001",
-    "SAF_03_01_106",
-    "SAF_03_05_001"
+    "SAF_03_02_010"
    ],
    "energySourceLabels": [
     "Rotating shaft",
-    "Moving machine element",
-    "Suspended load",
-    "AC mains",
-    "Motor control centre",
-    "Compressed air header"
+    "Moving machine element"
    ],
    "steps": [
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm degradation evidence, overhaul scope, component inspection plan, engineering disposition and approved acceptance tests. Confirm asset/assembly identity and applicability of renew approved capper head wear components and verify torque.",
+     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of verify capper application torque trend and head-level variation.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -95,126 +77,75 @@
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre; Compressed air header. Release or restrain stored energy: Rotating shaft; Moving machine element; Suspended load. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
+     "title": "Confirm safe external observation boundary",
+     "instruction": "Observe Beverage capper only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
+     "phase": "PREPARE",
+     "minutes": 4,
      "crew": 1,
-     "holdPoint": true,
+     "holdPoint": false,
      "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_104",
-      "SAF_01_21_002",
-      "SAF_01_01_010"
+      "SAF_01_21_002"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Review head-level torque evidence, approved head service procedure and component kit",
+     "instruction": "Confirm approved package format, sampling plan and torque test instrument calibration",
      "phase": "PREPARE",
-     "minutes": 12,
+     "minutes": 8,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Correct head and parts confirmed",
+     "expectedResult": "Sampling conditions recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_104",
       "SAF_01_21_002",
-      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Service isolated head under approved OEM procedure with stored spring energy controlled",
+     "instruction": "Test collected capped containers away from moving machinery and retain head traceability where available",
      "phase": "EXECUTE",
-     "minutes": 20,
+     "minutes": 12,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Wear components renewed",
+     "expectedResult": "Torque readings associated to head and format",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_104",
       "SAF_01_21_002",
-      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Verify approved mechanical settings, head identification and configuration",
-     "phase": "PREPARE",
-     "minutes": 15,
+     "instruction": "Compare distribution and head variation to approved package specifications",
+     "phase": "EXECUTE",
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Settings documented",
+     "expectedResult": "Outliers and product disposition flagged",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_104",
       "SAF_01_21_002",
-      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
-     "title": "",
-     "instruction": "Conduct safeguarded test and approved torque sampling with quality review Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
-     "phase": "TEST",
-     "minutes": 15,
-     "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Torque acceptance recorded",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_104",
-      "SAF_01_21_002",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Beverage capper head assembly. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_006",
-      "SAF_01_01_104",
-      "SAF_01_21_002",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Document renewed components, as-left measurements, functional acceptance and remaining rehabilitation scope.",
+     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -229,10 +160,11 @@
    ],
    "acceptanceCriteria": [
     "Application/removal torque documented against approved equipment-specific acceptance criteria",
+    "Out-of-spec samples documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Head serviced with approved torque and package quality evidence"
+    "Head-level torque evidence and quality disposition documented"
    ],
-   "expectedEndState": "Head serviced with approved torque and package quality evidence",
+   "expectedEndState": "Head-level torque evidence and quality disposition documented",
    "measurements": [
     {
      "code": "AEL-CAP-01-A025-T01-M01",
@@ -241,35 +173,49 @@
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Beverage capper head assembly test/inspection procedure for application/removal torque; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Beverage capper test/inspection procedure for application/removal torque; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Beverage capper head assembly OEM/design/quality/legal acceptance specification for application/removal torque"
+      "source": "Installed Beverage capper OEM/design/quality/legal acceptance specification for application/removal torque"
+     }
+    },
+    {
+     "code": "AEL-CAP-01-A025-T01-M02",
+     "name": "Out-of-spec samples",
+     "unit": "count",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Beverage capper test/inspection procedure for out-of-spec samples; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Beverage capper OEM/design/quality/legal acceptance specification for out-of-spec samples"
      }
     }
    ],
    "tools": [
-    "OEM head kit",
     "Calibrated torque tester",
-    "Approved tools"
+    "Approved sampling plan"
    ],
    "spares": [],
    "competencies": [
-    "Competent mechanical personnel for Beverage capper head assembly",
-    "Approved renew approved capper head wear components and verify torque method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
+    "Competent quality personnel for Beverage capper",
+    "Approved verify capper application torque trend and head-level variation method",
+    "Site-specific safe work and stop-work authorization"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Beverage capper head assembly"
+     "Beverage capper"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm degradation evidence, overhaul scope, component inspection plan, engineering disposition and approved acceptance tests."
+     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -279,18 +225,16 @@
    },
    "ppeCodes": [
     "SAF_09_01_003",
-    "SAF_09_04_001",
-    "SAF_09_03_001",
-    "SAF_09_01_005"
+    "SAF_09_04_001"
    ],
-   "durationMinutes": 86,
+   "durationMinutes": 44,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
+     "targetSubcategory": "MT03.07",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -311,14 +255,8 @@
    ],
    "references": [
     {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
      "key": "equipment_specific_required",
-     "title": "Installed Beverage capper head assembly manufacturer/model maintenance or approved engineering procedure: Renew approved capper head wear components and verify torque",
+     "title": "Installed Beverage capper manufacturer/model maintenance or approved engineering procedure: Verify capper application torque trend and head-level variation",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -335,18 +273,17 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "yes",
-     "door": "yes",
-     "moving": "yes",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
      "otherExposure": "no",
      "inching": "no",
-     "loss": "no",
-     "infeasible": "no"
+     "nonEnergy": "no"
     },
     "verdict": {
-     "code": "AC03",
-     "label": "Full LOTO",
-     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
      "exception": false,
      "complete": true
     },
@@ -359,17 +296,17 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "otherExposure",
@@ -382,21 +319,14 @@
       "answer": "no"
      },
      {
-      "key": "loss",
-      "question": "Would full isolation cause substantial production or process-state loss?",
-      "answer": "no"
-     },
-     {
-      "key": "infeasible",
-      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
       "answer": "no"
      }
     ],
     "additionalClasses": [],
     "additionalPermits": [],
-    "permits": [
-     "SAF_08_01_003"
-    ]
+    "permits": []
    },
    "risks": [
     {
@@ -406,7 +336,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Renew approved capper head wear components and verify torque’ on the beverage capper head assembly, at step 1 confirm maintenance objective and scope; 3 review head-level torque evidence, approved head service procedure and…; 4 service isolated head under approved oem procedure with stored spring…; 5 verify approved mechanical settings, head identification and…; 6 conduct safeguarded test and approved torque sampling with quality…; 8 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Verify capper application torque trend and head-level variation’ on the beverage capper, at step 1 confirm maintenance objective and scope; 3 confirm approved package format, sampling plan and torque test…; 4 test collected capped containers away from moving machinery and retain…; 5 compare distribution and head variation to approved package…; 6 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -480,8 +410,8 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Renew approved capper head wear components and verify torque’ on the beverage capper head assembly, at step 2 establish verified safe intervention state; 3 review head-level torque evidence, approved head service procedure and…; 4 service isolated head under approved oem procedure with stored spring…; 5 verify approved mechanical settings, head identification and…; 6 conduct safeguarded test and approved torque sampling with quality…; 7 restore protection and document release or safe hold.",
-     "consequence": "Entanglement, crushing or amputation; Entanglement if guarding is breached",
+     "exposure": "Exposed rotating shaft during ‘Verify capper application torque trend and head-level variation’ on the beverage capper, at step 2 confirm safe external observation boundary; 3 confirm approved package format, sampling plan and torque test…; 4 test collected capped containers away from moving machinery and retain…; 5 compare distribution and head variation to approved package….",
+     "consequence": "Entanglement if guarding is breached",
      "injuryCodes": [
       "INJ-ROT-01"
      ],
@@ -490,45 +420,21 @@
      ],
      "impactCode": "SAF_02_01_004",
      "initial": {
-      "P": 4,
+      "P": 2,
       "S": 5,
-      "E": 3,
+      "E": 2,
       "A": 1,
-      "score": 60,
-      "band": "High",
-      "tolerable": false
+      "score": 20,
+      "band": "Low",
+      "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 30,
-       "bandAfterClosure": "Moderate"
-      },
-      {
-       "sequence": 2,
        "controlCode": "CTL-ROT-HC03-01",
        "controlLabel": "Fixed guards over shafts, couplings and transmission",
        "hierarchyCode": "HC03",
-       "instruction": "Restore required fixed guarding before authorized energization.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-ROT-HC04-01",
-       "controlLabel": "Equipment-specific isolation and verified standstill",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
@@ -536,7 +442,7 @@
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 4,
+       "sequence": 2,
        "controlCode": "CTL-ROT-HC04-02",
        "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
        "hierarchyCode": "HC04",
@@ -544,16 +450,16 @@
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 5,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
       "S": 5,
-      "E": 2,
+      "E": 1,
       "A": 1,
-      "score": 10,
+      "score": 5,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -561,172 +467,12 @@
     },
     {
      "code": "AEL-CAP-01-A025-T01-R03",
-     "hazardCode": "SAF_01_01_006",
-     "hazardLabel": "Crushing between machine parts",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_001",
-     "energySourceLabel": "Rotating shaft",
-     "exposure": "Crushing between machine parts during ‘Renew approved capper head wear components and verify torque’ on the beverage capper head assembly, at step 2 establish verified safe intervention state; 3 review head-level torque evidence, approved head service procedure and…; 4 service isolated head under approved oem procedure with stored spring…; 5 verify approved mechanical settings, head identification and…; 6 conduct safeguarded test and approved torque sampling with quality…; 7 restore protection and document release or safe hold.",
-     "consequence": "Crush injury or amputation",
-     "injuryCodes": [
-      "INJ-CRU-01"
-     ],
-     "injuryLabels": [
-      "Finger crush fracture"
-     ],
-     "impactCode": "SAF_02_01_005",
-     "initial": {
-      "P": 3,
-      "S": 3,
-      "E": 3,
-      "A": 1,
-      "score": 27,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-CRU-HC03-03",
-       "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
-       "hierarchyCode": "HC03",
-       "instruction": "Where raised or spring-loaded mechanisms exist, fit approved rated blocking/restraints before exposure.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 9,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-CRU-HC03-01",
-       "controlLabel": "Fixed or interlocked guards",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain required fixed/interlocked guards and safe separation.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 9,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-CRU-HC04-01",
-       "controlLabel": "Isolation and stored energy verification before entry",
-       "hierarchyCode": "HC04",
-       "instruction": "Control all movement and verify isolation/stored energy before entry or physical contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-CRU-HC04-03",
-       "controlLabel": "Mark exclusion zones and prohibit bypass",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain safe hand placement and exclusion zone; never bypass protective functions.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 2,
-      "A": 1,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-CAP-01-A025-T01-R04",
-     "hazardCode": "SAF_01_01_104",
-     "hazardLabel": "Stored spring release",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_03_001",
-     "energySourceLabel": "Suspended load",
-     "exposure": "Stored spring release during ‘Renew approved capper head wear components and verify torque’ on the beverage capper head assembly, at step 2 establish verified safe intervention state; 3 review head-level torque evidence, approved head service procedure and…; 4 service isolated head under approved oem procedure with stored spring…; 5 verify approved mechanical settings, head identification and…; 6 conduct safeguarded test and approved torque sampling with quality…; 7 restore protection and document release or safe hold.",
-     "consequence": "Impact injury or component ejection",
-     "injuryCodes": [
-      "INJ-SPR-01"
-     ],
-     "injuryLabels": [
-      "Blunt impact injury"
-     ],
-     "impactCode": "SAF_02_01_007",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 24,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-SPR-HC03-01",
-       "controlLabel": "Rated mechanical restraint and captive fasteners",
-       "hierarchyCode": "HC03",
-       "instruction": "Use rated restraints/captive retention to secure tension or spring force before disassembly.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-SPR-HC04-04",
-       "controlLabel": "Keep personnel outside line of fire",
-       "hierarchyCode": "HC04",
-       "instruction": "Keep personnel outside release and snapback path.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-SPR-HC04-05",
-       "controlLabel": "Verify restraint before disassembly",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify restraint before loosening tensioned parts.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-CAP-01-A025-T01-R05",
      "hazardCode": "SAF_01_21_002",
      "hazardLabel": "Food product contamination",
      "hazardCategory": "Specialist operations",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Renew approved capper head wear components and verify torque’ on the beverage capper head assembly, at step 2 establish verified safe intervention state; 3 review head-level torque evidence, approved head service procedure and…; 4 service isolated head under approved oem procedure with stored spring…; 5 verify approved mechanical settings, head identification and…; 6 conduct safeguarded test and approved torque sampling with quality…; 7 restore protection and document release or safe hold.",
+     "exposure": "Food product contamination during ‘Verify capper application torque trend and head-level variation’ on the beverage capper, at step 2 confirm safe external observation boundary; 3 confirm approved package format, sampling plan and torque test…; 4 test collected capped containers away from moving machinery and retain…; 5 compare distribution and head variation to approved package….",
      "consequence": "Product contamination and consumer illness",
      "injuryCodes": [
       "INJ-FOOD-01"
@@ -750,7 +496,7 @@
        "controlCode": "CTL-FOOD-HC02-03",
        "controlLabel": "Use hygienic compatible materials",
        "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the beverage capper head assembly; no glass or brittle plastic in the zone.",
+       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the beverage capper; no glass or brittle plastic in the zone.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
@@ -804,79 +550,17 @@
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
-    },
-    {
-     "code": "AEL-CAP-01-A025-T01-R06",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Renew approved capper head wear components and verify torque’ on the beverage capper head assembly, at step 2 establish verified safe intervention state; 3 review head-level torque evidence, approved head service procedure and…; 4 service isolated head under approved oem procedure with stored spring…; 5 verify approved mechanical settings, head identification and…; 6 conduct safeguarded test and approved torque sampling with quality…; 7 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 3,
-      "A": 1,
-      "score": 45,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
-       "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 10,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
     }
    ],
-   "maxInitialScore": 60,
-   "maxResidualScore": 10,
+   "maxInitialScore": 48,
+   "maxResidualScore": 6,
    "activityCode": "AEL-CAP-01-A025",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "e6a62e7b-e9bd-59a4-bcd3-17f075d4ab54",
-    "taskId": "bd36dbbb-8b0f-5742-9372-a91114d6e8a8",
-    "patternId": "bc71ed43-6271-58ce-900b-511b159040d7"
+    "activityId": "532d6b61-821c-5e51-bc45-0181a41aec86",
+    "taskId": "b64d7bfe-8ac0-5813-952f-b44295ae3582",
+    "patternId": "6bfc8df8-0158-5428-a8b0-f8b38291d5c4"
    }
   }
  ]

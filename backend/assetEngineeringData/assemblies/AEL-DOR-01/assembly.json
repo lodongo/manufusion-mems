@@ -2,87 +2,271 @@
  "code": "AEL-DOR-01",
  "name": "Industrial doors and dock levellers",
  "family": "Building services",
- "status": "PLANNED",
- "description": "Rapid roll or sectional doors and hydraulic dock levellers with safety edges.",
- "function": "Provide access while keeping environment separation and safe loading.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Rapid roll or sectional doors with drive and brake, springs and counterbalance, safety edges and photocells, and hydraulic dock levellers.",
+ "function": "Open and close on demand without striking people or vehicles, and allow safe loading.",
+ "performanceStandard": "Safety edges and photocells reverse the door; springs within cycle life; leveller holds position; cycle time normal.",
+ "operatingContext": "Doors are struck by forklifts; broken springs and falling doors injure people; leveller lips can drop.",
  "sectors": [
   "SEC-LOG",
   "SEC-FNB",
   "SEC-MFG",
   "SEC-BLD"
  ],
- "typicalAssets": [],
- "disciplineCodes": [
-  "DIS-002"
+ "typicalAssets": [
+  "Rapid roll doors",
+  "Sectional doors",
+  "Dock levellers"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "disciplineCodes": [
+  "DIS-002",
+  "DIS-003"
+ ],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_005",
+  "SAF_03_03_001",
+  "SAF_03_04_002",
+  "SAF_03_04_004"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Spring",
+  "Suspended load",
+  "Hydraulic power pack",
+  "Hydraulic cylinder"
+ ],
  "components": [
   {
    "code": "AEL-DOR-01-C01",
    "name": "Door curtain or panels",
-   "function": ""
+   "function": "Close the opening"
   },
   {
    "code": "AEL-DOR-01-C02",
    "name": "Drive and brake",
-   "function": ""
+   "function": "Move and hold the door"
   },
   {
    "code": "AEL-DOR-01-C03",
    "name": "Springs and counterbalance",
-   "function": ""
+   "function": "Balance the door"
   },
   {
    "code": "AEL-DOR-01-C04",
    "name": "Safety edges and photocells",
-   "function": ""
+   "function": "Detect obstructions"
   },
   {
    "code": "AEL-DOR-01-C05",
    "name": "Dock leveller hydraulics",
-   "function": ""
+   "function": "Bridge to the truck"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-DOR-01-FM01",
+   "component": "Safety edges and photocells",
+   "function": "",
+   "failureMode": "Safety edge fails",
+   "failureMasterCode": "FM-I-1AB37F159555",
+   "failureMasterLabel": "Detector fails to detect target",
+   "mechanism": "Edge damage or wiring fault",
+   "causes": [
+    "Impact",
+    "Wear"
+   ],
+   "localEffect": "Door does not reverse on test",
+   "endEffect": "Person struck",
+   "detectionMethods": [
+    "Reversal test"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-DOR-01-A007",
+    "AEL-DOR-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-DOR-01-FM02",
+   "component": "Springs and counterbalance",
+   "function": "",
+   "failureMode": "Spring breaks",
+   "failureMasterCode": "FM-I-A3C53A297F7F",
+   "failureMasterLabel": "Item fails to maintain required performance",
+   "mechanism": "Fatigue at end of cycle life",
+   "causes": [
+    "Cycle count"
+   ],
+   "localEffect": "Door heavy or drops",
+   "endEffect": "Falling door",
+   "detectionMethods": [
+    "Cycle counter"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 81,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-DOR-01-A003",
+    "AEL-DOR-01-A005",
+    "AEL-DOR-01-A006"
+   ]
+  },
+  {
+   "code": "AEL-DOR-01-FM03",
+   "component": "Door curtain or panels",
+   "function": "",
+   "failureMode": "Curtain or panel damage",
+   "failureMasterCode": "FM-I-314841BA0C7D",
+   "failureMasterLabel": "Door system fails to operate correctly",
+   "mechanism": "Vehicle impact",
+   "causes": [
+    "Forklift impact"
+   ],
+   "localEffect": "Door off track",
+   "endEffect": "Door out of service",
+   "detectionMethods": [
+    "Visual"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 1,
+   "rpn": 30,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-DOR-01-A001",
+    "AEL-DOR-01-A004",
+    "AEL-DOR-01-A009",
+    "AEL-DOR-01-A010",
+    "AEL-DOR-01-A011",
+    "AEL-DOR-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-DOR-01-FM04",
+   "component": "Dock leveller hydraulics",
+   "function": "",
+   "failureMode": "Leveller drops",
+   "failureMasterCode": "FM-I-C6E3D8F57992",
+   "failureMasterLabel": "Hydraulic actuator fails to develop force",
+   "mechanism": "Cylinder or valve leak",
+   "causes": [
+    "Seal wear"
+   ],
+   "localEffect": "Platform sinks",
+   "endEffect": "Injury and load damage",
+   "detectionMethods": [
+    "Hold test"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-DOR-01-A002",
+    "AEL-DOR-01-A003",
+    "AEL-DOR-01-A012"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The industrial door does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the industrial door beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the industrial door itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The industrial door is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The industrial door has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT03.08",
+   "subcategoryName": "Corrective Overhaul",
+   "reason": "The industrial door is not designed for planned overhaul: it is replaced as a unit or by modules at end of life, which is covered by the corrective and defect elimination activities."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 13,
+   "notApplicable": 6,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 13,
+  "tasks": 13,
+  "steps": 62,
+  "risks": 16,
+  "mitigations": 70,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 18,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
-   "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.01": 1,
+   "MT03.02": 1,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
+   "MT03.07": 1,
    "MT03.08": 0
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT01": 1,
+   "AT11": 5,
+   "AT12": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 7,
+   "AC01": 6
+  }
  },
  "references": [],
  "executionAuthorized": false,

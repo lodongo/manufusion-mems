@@ -1,17 +1,17 @@
 {
  "code": "AEL-CHN-01-A015",
- "name": "Chain lubrication",
+ "name": "Chain condition inspection",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
  "subcategoryCode": "MT02.03",
  "subcategoryName": "Condition-Based Maintenance",
- "activityTypeCode": "AT08",
- "activityTypeName": "Lubrication",
- "nature": "CHECK_AND_DO",
- "objective": "Identify or act on measured condition deterioration through chain lubrication.",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Identify or act on measured condition deterioration through chain condition inspection.",
  "trigger": "",
- "frequencyCode": "FRQ-012",
- "frequencyLabel": "On condition",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-CHN-01-FM01"
  ],
@@ -30,7 +30,7 @@
   "AC mains",
   "Motor control centre"
  ],
- "durationMinutes": 43,
+ "durationMinutes": 40,
  "governingClass": "AC03",
  "taskClasses": [
   "AC03"
@@ -44,16 +44,16 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "1b7a8b6c-3f73-5c9e-ab08-caf5c2d31910"
+  "activityId": "baf718a4-3f5c-51a5-b640-641f3f90a83d"
  },
  "tasks": [
   {
    "code": "AEL-CHN-01-A015-T01",
    "sequence": 1,
-   "name": "Inspect and oil conventional roller drive chain",
-   "nature": "CHECK_AND_DO",
+   "name": "Measure roller chain wear and sprocket condition",
+   "nature": "CHECK",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Identify or act on measured condition deterioration. Inspect and oil conventional roller drive chain.",
+   "objective": "Identify or act on measured condition deterioration. Measure roller chain wear and sprocket condition.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -73,7 +73,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of inspect and oil conventional roller drive chain.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of measure roller chain wear and sprocket condition.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -105,17 +105,18 @@
     {
      "step": 3,
      "title": "",
-     "instruction": "Inspect chain links for seized rollers, rust and displaced pins",
+     "instruction": "Clean accessible chain surfaces with compatible material",
      "phase": "EXECUTE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Defects recorded",
+     "expectedResult": "Inspection surfaces visible",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_004",
       "SAF_01_01_006",
+      "SAF_01_04_001",
       "SAF_01_01_010",
       "SAF_01_19_101"
      ]
@@ -123,13 +124,13 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Measure elongation and chain slack at approved positions",
+     "instruction": "Inspect pins, rollers, side plates, connecting link and sprocket tooth contact",
      "phase": "EXECUTE",
-     "minutes": 5,
+     "minutes": 6,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Wear status known",
+     "expectedResult": "Structural defects recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_004",
@@ -141,43 +142,23 @@
     {
      "step": 5,
      "title": "",
-     "instruction": "Apply specified lubricant to accessible pin-bush and bush-roller interfaces without exposed running",
+     "instruction": "Measure elongation over approved pitch count and slack at specified location",
      "phase": "EXECUTE",
-     "minutes": 6,
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Required joints lubricated",
+     "expectedResult": "Wear and deflection recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_004",
       "SAF_01_01_006",
-      "SAF_01_04_001",
       "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
-     "title": "",
-     "instruction": "Remove excess lubricant and inspect for drips",
-     "phase": "EXECUTE",
-     "minutes": 3,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "No uncontrolled oil accumulation",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_004",
-      "SAF_01_01_006",
-      "SAF_01_04_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
      "title": "Restore protection and document release or safe hold",
      "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Roller chain drive. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
      "phase": "CLOSE",
@@ -195,7 +176,7 @@
      ]
     },
     {
-     "step": 8,
+     "step": 7,
      "title": "Complete category-specific maintenance feedback",
      "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
@@ -212,11 +193,11 @@
    ],
    "acceptanceCriteria": [
     "Chain elongation documented against approved equipment-specific acceptance criteria",
-    "Oil quantity documented against approved equipment-specific acceptance criteria",
+    "Chain deflection documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Chain lubricated, wear and slack verified; critical defects held safe"
+    "Chain condition classified against approved wear and tension limits"
    ],
-   "expectedEndState": "Chain lubricated, wear and slack verified; critical defects held safe",
+   "expectedEndState": "Chain condition classified against approved wear and tension limits",
    "measurements": [
     {
      "code": "AEL-CHN-01-A015-T01-M01",
@@ -236,31 +217,30 @@
     },
     {
      "code": "AEL-CHN-01-A015-T01-M02",
-     "name": "Oil quantity",
-     "unit": "mL",
+     "name": "Chain deflection",
+     "unit": "mm",
      "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Roller chain drive test/inspection procedure for oil quantity; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Roller chain drive test/inspection procedure for chain deflection; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Roller chain drive OEM/design/quality/legal acceptance specification for oil quantity"
+      "source": "Installed Roller chain drive OEM/design/quality/legal acceptance specification for chain deflection"
      }
     }
    ],
    "tools": [
-    "Chain gauge",
-    "Approved chain oil",
-    "Oil dispenser",
-    "Drip tray"
+    "Chain wear gauge",
+    "Caliper",
+    "Inspection torch"
    ],
    "spares": [],
    "competencies": [
     "Competent mechanical personnel for Roller chain drive",
-    "Approved inspect and oil conventional roller drive chain method",
+    "Approved measure roller chain wear and sprocket condition method",
     "Site-specific safe work and stop-work authorization",
     "Equipment-specific hazardous energy isolation"
    ],
@@ -285,7 +265,7 @@
     "SAF_09_04_003",
     "SAF_09_03_002"
    ],
-   "durationMinutes": 43,
+   "durationMinutes": 40,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -326,7 +306,7 @@
     },
     {
      "key": "equipment_specific_required",
-     "title": "Installed Roller chain drive manufacturer/model maintenance or approved engineering procedure: Inspect and oil conventional roller drive chain",
+     "title": "Installed Roller chain drive manufacturer/model maintenance or approved engineering procedure: Measure roller chain wear and sprocket condition",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -414,7 +394,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Inspect and oil conventional roller drive chain’ on the roller chain drive, at step 1 confirm maintenance objective and scope; 3 inspect chain links for seized rollers, rust and displaced pins; 4 measure elongation and chain slack at approved positions; 5 apply specified lubricant to accessible pin-bush and bush-roller…; 6 remove excess lubricant and inspect for drips; 8 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 1 confirm maintenance objective and scope; 3 clean accessible chain surfaces with compatible material; 4 inspect pins, rollers, side plates, connecting link and sprocket tooth…; 5 measure elongation over approved pitch count and slack at specified…; 7 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -488,7 +468,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_104",
      "energySourceLabel": "Chain drive",
-     "exposure": "Moving chain during ‘Inspect and oil conventional roller drive chain’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 inspect chain links for seized rollers, rust and displaced pins; 4 measure elongation and chain slack at approved positions; 5 apply specified lubricant to accessible pin-bush and bush-roller…; 6 remove excess lubricant and inspect for drips; 7 restore protection and document release or safe hold.",
+     "exposure": "Moving chain during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 clean accessible chain surfaces with compatible material; 4 inspect pins, rollers, side plates, connecting link and sprocket tooth…; 5 measure elongation over approved pitch count and slack at specified…; 6 restore protection and document release or safe hold.",
      "consequence": "Entanglement, crushing or amputation",
      "injuryCodes": [
       "INJ-ROT-01"
@@ -562,7 +542,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Crushing between machine parts during ‘Inspect and oil conventional roller drive chain’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 inspect chain links for seized rollers, rust and displaced pins; 4 measure elongation and chain slack at approved positions; 5 apply specified lubricant to accessible pin-bush and bush-roller…; 6 remove excess lubricant and inspect for drips; 7 restore protection and document release or safe hold.",
+     "exposure": "Crushing between machine parts during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 clean accessible chain surfaces with compatible material; 4 inspect pins, rollers, side plates, connecting link and sprocket tooth…; 5 measure elongation over approved pitch count and slack at specified…; 6 restore protection and document release or safe hold.",
      "consequence": "Crush injury or amputation",
      "injuryCodes": [
       "INJ-CRU-01"
@@ -636,7 +616,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_01_001",
      "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Inspect and oil conventional roller drive chain’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 inspect chain links for seized rollers, rust and displaced pins; 4 measure elongation and chain slack at approved positions; 5 apply specified lubricant to accessible pin-bush and bush-roller…; 6 remove excess lubricant and inspect for drips; 7 restore protection and document release or safe hold.",
+     "exposure": "Unexpected machine startup during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 clean accessible chain surfaces with compatible material; 4 inspect pins, rollers, side plates, connecting link and sprocket tooth…; 5 measure elongation over approved pitch count and slack at specified…; 6 restore protection and document release or safe hold.",
      "consequence": "Unexpected hazardous motion causing crushing or entanglement",
      "injuryCodes": [
       "INJ-ROT-01"
@@ -698,7 +678,7 @@
      "hazardCategory": "Slips and trips",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Oil spill during ‘Inspect and oil conventional roller drive chain’ on the roller chain drive, at step 5 apply specified lubricant to accessible pin-bush and bush-roller…; 6 remove excess lubricant and inspect for drips; 7 restore protection and document release or safe hold.",
+     "exposure": "Oil spill during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 3 clean accessible chain surfaces with compatible material; 6 restore protection and document release or safe hold.",
      "consequence": "Slip/fall injury",
      "injuryCodes": [
       "INJ-SLIP-01"
@@ -760,9 +740,9 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "1b7a8b6c-3f73-5c9e-ab08-caf5c2d31910",
-    "taskId": "240d3fc3-e63d-56f2-9be4-6f345c902d67",
-    "patternId": "88807d67-dd13-5feb-8983-31e4cd5f1c65"
+    "activityId": "baf718a4-3f5c-51a5-b640-641f3f90a83d",
+    "taskId": "a200faa6-e15e-570e-ab14-6c1a1de102e2",
+    "patternId": "540754bd-7ba8-59f6-b69b-026b520c7dcc"
    }
   }
  ]

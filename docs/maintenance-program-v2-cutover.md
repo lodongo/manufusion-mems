@@ -1,5 +1,7 @@
 # Maintenance program v2 — development-only cutover contract
 
+> **Retired 2026-12-16.** The draft program modules and bundled release described here were removed. The Asset Engineering Library is the single reference for activities, tasks and task risk; see [asset-engineering-library.md](asset-engineering-library.md). The 19-subcategory classification remains.
+
 All five owner decisions: complete reset (B), subcategory-configurable workflows (D), comprehensive hybrid knowledge base (D), intelligent adoption and inheritance (D), closed-loop maintenance management (D).
 
 This draft is an additive foundation on a feature branch, NOT a completed cutover or live work authorization. The seed deliberately contains three representative tasks only; the other subcategory arrays are empty and block full release. Candidate safety mappings are incomplete pending competent site review. No database data is deleted by this commit.

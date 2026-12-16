@@ -141,7 +141,7 @@ export const SCREW_COMPRESSOR:Asm={
    {n:'Change oil, oil filter, air filter and separator',st:'I',h:['ELE-ISO','PNE-OPEN','HOT-SURFACE','CHEM-OIL'],m:120,c:1,d:['MECH','LUBE'],sp:['Compressor oil','Oil filter','Air filter','Separator element'],s:['Drain oil warm, replace the oil filter, refill with the specified oil.','Replace the air filter element and inspect the housing.','Replace the separator element at its interval.','Reset the service counters.'],a:['Service counters reset']},
   ],'2000h','Service interval from the manufacturer (typically 2,000–8,000 hours)'],
   ['MT02.02','Operator compressor check','C','Check pressure, temperature, drains and alarms daily.',['FM02','FM06'],[
-   {n:'Daily compressor check',k:'C',st:'R',h:['NOISE','HOT-RUNNING'],m:10,c:1,d:['OPS'],s:['Read discharge pressure and temperature and loaded hours on the controller.','Check oil level in the sight glass with the unit running.','Confirm condensate drains discharge when they cycle.','Record any alarm.'],a:['Values recorded']},
+   {n:'Daily compressor check',k:'C',st:'R',h:['NOISE','HOT-RUNNING'],m:10,c:1,d:['OPS'],s:['Read discharge pressure and temperature and loaded hours on the controller.','Check oil level in the sight glass with the unit running.','Confirm condensate drains discharge when they cycle.','Record any alarm or warning shown on the controller.'],a:['Values recorded']},
   ],'daily'],
   ['MT02.03','Compressor vibration, temperature and oil analysis','C','Detect airend degradation.',['FM01'],[
    {n:'Measure vibration and sample oil',k:'C',st:'R',h:['NOISE','HOT-RUNNING','ROT-GUARDED'],m:30,c:1,d:['CM'],s:['Measure airend bearing vibration with the panel doors closed through designed points.','Sample oil for analysis.'],a:['Trend updated']},

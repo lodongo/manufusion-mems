@@ -1,17 +1,17 @@
 {
  "code": "AEL-LAB-01-A007",
  "name": "Packaging condition inspection",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.01",
- "subcategoryName": "Routine Preventive Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.02",
+ "subcategoryName": "Partial Breakdown",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Prevent deterioration at approved planned interval through packaging condition inspection.",
- "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "objective": "Restore lost subsystem or degraded required function through packaging condition inspection.",
+ "trigger": "Restore lost subsystem or degraded required function: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-LAB-01-FM01",
   "AEL-LAB-01-FM03"
@@ -39,7 +39,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "f4f17845-affa-59e4-b7db-f4514368b93f"
+  "activityId": "c88ee0d3-6e80-59ea-83e0-3c02ee878bd7"
  },
  "tasks": [
   {
@@ -48,7 +48,7 @@
    "name": "Check label placement and registration error trend",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Prevent deterioration at approved planned interval. Check label placement and registration error trend.",
+   "objective": "Restore lost subsystem or degraded required function. Check label placement and registration error trend.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -64,7 +64,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of check label placement and registration error trend.",
+     "instruction": "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs. Confirm asset/assembly identity and applicability of check label placement and registration error trend.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -146,7 +146,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
+     "instruction": "Record subsystem recovery, remaining restrictions and actual functional loss duration.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -217,7 +217,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
+     "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -560,8 +560,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "f4f17845-affa-59e4-b7db-f4514368b93f",
-    "taskId": "1d4bb66e-bed3-5cde-8db9-7871b6f8ed37",
+    "activityId": "c88ee0d3-6e80-59ea-83e0-3c02ee878bd7",
+    "taskId": "6a50bfb8-3f04-54be-bb54-d407e0afd679",
     "patternId": "fa38a6a0-c29a-5efe-b669-072093b53c91"
    }
   }

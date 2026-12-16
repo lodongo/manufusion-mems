@@ -1,250 +1,148 @@
 {
  "code": "AEL-FAS-01-A005",
- "name": "Fire protection repair",
+ "name": "Replace detectors at the end of their service life",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.05",
- "subcategoryName": "Statutory & Regulatory Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Satisfy an applicable statutory or adopted mandatory inspection/service requirement through fire protection repair.",
+ "objective": "Replace detectors before their rated service life ends.",
  "trigger": "",
- "frequencyCode": "FRQ-008",
- "frequencyLabel": "Annual",
+ "frequencyCode": "FRQ-011",
+ "frequencyLabel": "Every 5 years",
  "addressesFailureModes": [
   "AEL-FAS-01-FM01"
  ],
  "disciplineCodes": [
-  "DIS-003"
+  "DIS-039"
  ],
- "energySourceCodes": [
-  "SAF_03_01_001",
-  "SAF_03_01_002",
-  "SAF_03_01_006"
- ],
- "energySourceLabels": [
-  "AC mains",
-  "DC supply",
-  "Battery bank"
- ],
- "durationMinutes": 61,
- "governingClass": "AC03",
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 120,
+ "governingClass": "AC20",
  "taskClasses": [
-  "AC03"
+  "AC20"
  ],
  "permits": [
-  "SAF_08_01_003",
-  "SAF_08_01_001"
+  "SAF_08_03_002"
  ],
- "maxInitialScore": 40,
- "maxResidualScore": 10,
+ "maxInitialScore": 30,
+ "maxResidualScore": 3,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "2adb5880-db78-575a-bf14-e3470e72c34a"
- },
  "tasks": [
   {
    "code": "AEL-FAS-01-A005-T01",
    "sequence": 1,
-   "name": "Replace defective approved fire detector",
+   "name": "Replace aged detectors and test",
    "nature": "DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Satisfy an applicable statutory or adopted mandatory inspection/service requirement. Replace defective approved fire detector.",
+   "machineState": "RUNNING",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-003"
+    "DIS-039"
    ],
-   "energySourceCodes": [
-    "SAF_03_01_001",
-    "SAF_03_01_002",
-    "SAF_03_01_006"
-   ],
-   "energySourceLabels": [
-    "AC mains",
-    "DC supply",
-    "Battery bank"
-   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Verify jurisdiction, applicable legal or adopted standard requirement, equipment ID, due date and competent examiner or qualified service authorization. Confirm asset/assembly identity and applicability of replace defective approved fire detector.",
+     "title": "",
+     "instruction": "Confirm the fire alarm system identity and that every guard and cover is fitted before approaching the running equipment.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_18_010"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; DC supply; Battery bank. Then attempt a start from every start point, prove absence of voltage at the point of work. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
+     "title": "",
+     "instruction": "List detectors past the maker’s service life from the asset register.",
+     "phase": "EXECUTE",
+     "minutes": 37,
      "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_02_001",
-      "SAF_01_18_010",
-      "SAF_01_02_007"
+      "SAF_01_03_006"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Coordinate impairment authorization and verify device type, address and supply isolation as required",
-     "phase": "PREPARE",
-     "minutes": 10,
+     "instruction": "Replace each detector head with the approved type.",
+     "phase": "EXECUTE",
+     "minutes": 37,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Correct device and protected scope identified",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_02_001",
-      "SAF_01_18_010",
-      "SAF_01_19_101",
-      "SAF_01_02_007"
+      "SAF_01_03_006"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Fit approved detector using OEM method and record address/configuration",
-     "phase": "EXECUTE",
-     "minutes": 12,
+     "instruction": "Test each new detector and record the replacement.",
+     "phase": "TEST",
+     "minutes": 36,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Replacement recorded",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_02_001",
-      "SAF_01_18_010",
-      "SAF_01_19_101",
-      "SAF_01_02_007"
+      "SAF_01_03_006"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Perform authorized functional test and restore monitored coverage Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
-     "phase": "TEST",
-     "minutes": 15,
-     "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Protection restored and panel status checked",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_02_001",
-      "SAF_01_18_010",
-      "SAF_01_19_101",
-      "SAF_01_02_007"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Fire alarm detector. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_02_001",
-      "SAF_01_18_010",
-      "SAF_01_02_007"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Link examiner/service report, deficiencies and due date; formal certificate and statutory acceptance only by authorized authority.",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_18_010"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Detector response documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Fire detector replaced and coverage restored with responsible approval"
+    "No detector past its service life"
    ],
-   "expectedEndState": "Fire detector replaced and coverage restored with responsible approval",
-   "measurements": [
-    {
-     "code": "AEL-FAS-01-A005-T01-M01",
-     "name": "Detector response",
-     "unit": "",
-     "dataType": "LIST",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Fire alarm detector test/inspection procedure for detector response; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Fire alarm detector OEM/design/quality/legal acceptance specification for detector response"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Approved detector",
-    "Test equipment",
-    "Impairment procedure"
+    "Detector removal tool",
+    "Test aerosol and heat tool"
    ],
-   "spares": [],
-   "competencies": [
-    "Competent electrical personnel for Fire alarm detector",
-    "Approved replace defective approved fire detector method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation",
-    "Competent statutory examiner or authorized service specialist as applicable"
+   "spares": [
+    "Detectors"
    ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Fire alarm detector"
+     "Fire detection and alarm system"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Verify jurisdiction, applicable legal or adopted standard requirement, equipment ID, due date and competent examiner or qualified service authorization."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
-    "SAF_09_03_004",
-    "SAF_09_01_003",
-    "SAF_09_03_005"
+    "SAF_09_01_001",
+    "SAF_09_04_004",
+    "SAF_09_04_005"
    ],
-   "durationMinutes": 61,
+   "durationMinutes": 120,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -252,38 +150,25 @@
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Fire alarm detector manufacturer/model maintenance or approved engineering procedure: Replace defective approved fire detector",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -299,15 +184,14 @@
      "body": "no",
      "door": "no",
      "moving": "no",
-     "otherExposure": "yes",
+     "otherExposure": "no",
      "inching": "no",
-     "loss": "no",
-     "infeasible": "no"
+     "nonEnergy": "yes"
     },
     "verdict": {
-     "code": "AC03",
-     "label": "Full LOTO",
-     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "code": "AC20",
+     "label": "Other Hazardous / Nonroutine Work",
+     "reason": "Other hazards or permit-triggering conditions are present. Assess all applicable additional classes.",
      "exception": false,
      "complete": true
     },
@@ -335,7 +219,7 @@
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "inching",
@@ -343,202 +227,38 @@
       "answer": "no"
      },
      {
-      "key": "loss",
-      "question": "Would full isolation cause substantial production or process-state loss?",
-      "answer": "no"
-     },
-     {
-      "key": "infeasible",
-      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
-      "answer": "no"
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "answer": "yes"
      }
     ],
     "additionalClasses": [
-     "AC07"
+     "AC11"
     ],
     "additionalPermits": [],
     "permits": [
-     "SAF_08_01_003",
-     "SAF_08_01_001"
+     "SAF_08_03_002"
     ]
    },
    "risks": [
     {
      "code": "AEL-FAS-01-A005-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
+     "hazardCode": "SAF_01_03_006",
+     "hazardLabel": "Unsecured elevated platform",
+     "hazardCategory": "Work at height",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Replace defective approved fire detector’ on the fire alarm detector, at step 1 confirm maintenance objective and scope; 3 coordinate impairment authorization and verify device type, address…; 4 fit approved detector using oem method and record…; 5 perform authorized functional test and restore monitored coverage…; 7 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
+     "exposure": "Working at height on the fire alarm system during ‘Replace aged detectors and test’ from a ladder, platform or structure.",
+     "consequence": "Fall from height",
      "injuryCodes": [
-      "INJ-HUM-01"
+      "INJ-FALL-01",
+      "INJ-FALL-02"
      ],
      "injuryLabels": [
-      "Task-specific crush or impact injury"
+      "Traumatic brain injury",
+      "Spinal fracture or spinal cord injury"
      ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-FAS-01-A005-T01-R02",
-     "hazardCode": "SAF_01_18_010",
-     "hazardLabel": "Process control failure",
-     "hazardCategory": "Process safety",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Process control failure during ‘Replace defective approved fire detector’ on the fire alarm detector, at step 1 confirm maintenance objective and scope; 2 establish verified safe intervention state; 3 coordinate impairment authorization and verify device type, address…; 4 fit approved detector using oem method and record…; 5 perform authorized functional test and restore monitored coverage…; 6 restore protection and document release or safe hold; 7 complete category-specific maintenance feedback.",
-     "consequence": "Uncontrolled process or protective function loss",
-     "injuryCodes": [
-      "INJ-PROC-01"
-     ],
-     "injuryLabels": [
-      "Chemical or thermal burns depending on medium"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 32,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PROC-HC03-06",
-       "controlLabel": "Utilities redundancy where justified",
-       "hierarchyCode": "HC03",
-       "instruction": "Start the standby unit or connect temporary supply before the fire alarm detector is isolated.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 16,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PROC-HC04-01",
-       "controlLabel": "Process hazard analysis and management of change",
-       "hierarchyCode": "HC04",
-       "instruction": "Review affected process/safety dependencies and approved change authorization before intervention.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-PROC-HC04-02",
-       "controlLabel": "Proof test and maintain safeguards",
-       "hierarchyCode": "HC04",
-       "instruction": "Test and restore required safeguards using competent approved proof-test/validation plan.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-PROC-HC04-03",
-       "controlLabel": "Control restart, bypass and simultaneous work",
-       "hierarchyCode": "HC04",
-       "instruction": "Control restart, impairment, simultaneous work and access; never leave unauthorized bypass active.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 2,
-      "score": 8,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-FAS-01-A005-T01-R03",
-     "hazardCode": "SAF_01_02_001",
-     "hazardLabel": "Exposed live conductor",
-     "hazardCategory": "Electrical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Exposed live conductor during ‘Replace defective approved fire detector’ on the fire alarm detector, at step 2 establish verified safe intervention state; 3 coordinate impairment authorization and verify device type, address…; 4 fit approved detector using oem method and record…; 5 perform authorized functional test and restore monitored coverage…; 6 restore protection and document release or safe hold.",
-     "consequence": "Electrical shock, burns or fatal electrocution",
-     "injuryCodes": [
-      "INJ-ELE-01"
-     ],
-     "injuryLabels": [
-      "Electric shock with tetanic contraction"
-     ],
-     "impactCode": "SAF_02_01_012",
+     "impactCode": "SAF_02_01_006",
      "initial": {
       "P": 3,
       "S": 5,
@@ -551,149 +271,80 @@
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ELE-HC03-04",
-       "controlLabel": "Lockable disconnects for every credible supply and backfeed",
-       "hierarchyCode": "HC03",
-       "instruction": "Isolate all credible electrical supplies and backfeeds using approved lockable disconnects.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FALL-HC02-01",
+       "controlLabel": "Replace ladder with suitable fixed access or work platform",
+       "hierarchyCode": "HC02",
+       "instruction": "Use the fixed platform or a mobile elevating work platform instead of a ladder for work on the fire alarm system.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 16,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-ELE-HC03-01",
-       "controlLabel": "Touch-safe enclosures and barriers",
+       "controlCode": "CTL-FALL-HC03-01",
+       "controlLabel": "Rated guardrails and covers",
        "hierarchyCode": "HC03",
-       "instruction": "Restore touch-safe enclosures before any authorized operational test.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Guardrails and toe boards on all open sides of the work platform.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 8,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-ELE-HC04-01",
-       "controlLabel": "Qualified electrical persons only",
+       "controlCode": "CTL-FALL-HC04-01",
+       "controlLabel": "Competent work-at-height plan and inspection",
        "hierarchyCode": "HC04",
-       "instruction": "Restrict electrical intervention and verification to competent authorized electrical persons.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Work-at-height permit and pre-use inspection of the access equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 5,
+       "scoreAfterClosure": 4,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 4,
-       "controlCode": "CTL-ELE-HC04-02",
-       "controlLabel": "Identify all sources and verify absence of voltage using approved method",
+       "controlCode": "CTL-FALL-HC04-03",
+       "controlLabel": "Control exclusion area below",
        "hierarchyCode": "HC04",
-       "instruction": "Verify absence of voltage by approved method before contact; do not perform unauthorized energized work.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-FAS-01-A005-T01-R04",
-     "hazardCode": "SAF_01_02_007",
-     "hazardLabel": "Arc flash",
-     "hazardCategory": "Electrical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Arc flash during ‘Replace defective approved fire detector’ on the fire alarm detector, at step 2 establish verified safe intervention state; 3 coordinate impairment authorization and verify device type, address…; 4 fit approved detector using oem method and record…; 5 perform authorized functional test and restore monitored coverage…; 6 restore protection and document release or safe hold.",
-     "consequence": "Severe electrical burns or blast injury during switching or verification",
-     "injuryCodes": [
-      "INJ-ARC-01"
-     ],
-     "injuryLabels": [
-      "Deep partial- or full-thickness burns"
-     ],
-     "impactCode": "SAF_02_01_011",
-     "initial": {
-      "P": 2,
-      "S": 5,
-      "E": 2,
-      "A": 2,
-      "score": 40,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ARC-HC03-03",
-       "controlLabel": "Remote switching and racking provisions",
-       "hierarchyCode": "HC03",
-       "instruction": "Use remote racking or remote switching where provided; stand to the side of the cubicle door during operation.",
+       "instruction": "Barrier the area below for dropped tools and parts.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 20,
+       "scoreAfterClosure": 4,
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 2,
-       "controlCode": "CTL-ARC-HC04-01",
-       "controlLabel": "Competent arc flash and shock assessment",
-       "hierarchyCode": "HC04",
-       "instruction": "Qualified electrical personnel assess arc flash and shock exposure for switching and verification; use approved boundaries and PPE where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "sequence": 5,
+       "controlCode": "CTL-FALL-HC05-01",
+       "controlLabel": "Certified fall restraint or arrest system selected for geometry and clearance",
+       "hierarchyCode": "HC05",
+       "instruction": "Harness with restraint lanyard where edge protection is incomplete.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-ARC-HC04-04",
-       "controlLabel": "Establish assessed boundaries and authorized switching procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Follow authorized switching and assessed approach boundaries; no unauthorized energized work.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 3,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 5,
+      "S": 3,
       "E": 1,
-      "A": 2,
-      "score": 10,
+      "A": 1,
+      "score": 3,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 40,
-   "maxResidualScore": 10,
-   "activityCode": "AEL-FAS-01-A005",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "2adb5880-db78-575a-bf14-e3470e72c34a",
-    "taskId": "4ea2f05c-e652-5a66-a5a6-7820cf1707f1",
-    "patternId": "09474838-bb36-5f0f-97a4-1b7b1c4bd094"
-   }
+   "maxInitialScore": 30,
+   "maxResidualScore": 3,
+   "activityCode": "AEL-FAS-01-A005"
   }
  ]
 }

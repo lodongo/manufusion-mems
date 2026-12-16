@@ -2,91 +2,285 @@
  "code": "AEL-CNC-01",
  "name": "CNC machine tool",
  "family": "Machine tools",
- "status": "PLANNED",
- "description": "Machining centre or lathe with spindle, axes, tool changer, coolant and CNC control.",
- "function": "Machine parts to dimensional tolerance.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "CNC machine with spindle, linear axes with ball screws and guides, automatic tool changer, coolant system, way lubrication, CNC control and servo drives, inside an interlocked enclosure.",
+ "function": "Machine parts to drawing tolerance at the planned cycle time.",
+ "performanceStandard": "Positioning accuracy and repeatability within the machine acceptance; spindle vibration and temperature normal; coolant concentration and lubrication correct.",
+ "operatingContext": "Precision degrades through ball screw and spindle wear and thermal effects; crashes damage spindles; coolant breeds bacteria if neglected.",
  "sectors": [
   "SEC-MFG",
   "SEC-AUT",
-  "SEC-MET"
+  "SEC-MET",
+  "SEC-PLS"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Machining centres",
+  "CNC lathes",
+  "Grinders"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-003",
+  "DIS-007"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_01_010",
+  "SAF_03_04_002",
+  "SAF_03_04_004",
+  "SAF_03_05_001",
+  "SAF_03_03_003"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Variable speed drive",
+  "Hydraulic power pack",
+  "Hydraulic cylinder",
+  "Compressed air header",
+  "Elevated machine component"
+ ],
  "components": [
   {
    "code": "AEL-CNC-01-C01",
    "name": "Spindle",
-   "function": ""
+   "function": "Rotates the tool or part"
   },
   {
    "code": "AEL-CNC-01-C02",
    "name": "Linear axes and ball screws",
-   "function": ""
+   "function": "Position the tool"
   },
   {
    "code": "AEL-CNC-01-C03",
    "name": "Tool changer",
-   "function": ""
+   "function": "Exchanges tools"
   },
   {
    "code": "AEL-CNC-01-C04",
    "name": "Coolant system",
-   "function": ""
+   "function": "Cools and flushes"
   },
   {
    "code": "AEL-CNC-01-C05",
    "name": "Way lubrication",
-   "function": ""
+   "function": "Lubricates guides"
   },
   {
    "code": "AEL-CNC-01-C06",
    "name": "CNC and drives",
-   "function": ""
+   "function": "Control the machine"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-CNC-01-FM01",
+   "component": "Spindle",
+   "function": "",
+   "failureMode": "Spindle bearing wear",
+   "failureMasterCode": "FM-I-1EA1063C5697",
+   "failureMasterLabel": "Bearing fails to support smooth rotation",
+   "mechanism": "Wear from crashes, contamination or overheating",
+   "causes": [
+    "Crash",
+    "Coolant ingress"
+   ],
+   "localEffect": "Vibration and poor finish",
+   "endEffect": "Spindle failure",
+   "detectionMethods": [
+    "Vibration",
+    "Run-out"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-CNC-01-A001",
+    "AEL-CNC-01-A005",
+    "AEL-CNC-01-A006",
+    "AEL-CNC-01-A007",
+    "AEL-CNC-01-A010",
+    "AEL-CNC-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-CNC-01-FM02",
+   "component": "Linear axes and ball screws",
+   "function": "",
+   "failureMode": "Ball screw backlash",
+   "failureMasterCode": "FM-I-9A7DBE986D34",
+   "failureMasterLabel": "Positioning system fails to reach target",
+   "mechanism": "Ball screw wear and preload loss",
+   "causes": [
+    "Lubrication failure",
+    "Crashes"
+   ],
+   "localEffect": "Dimensional errors",
+   "endEffect": "Scrap parts",
+   "detectionMethods": [
+    "Ballbar test",
+    "Backlash measurement"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CNC-01-A001",
+    "AEL-CNC-01-A002",
+    "AEL-CNC-01-A005",
+    "AEL-CNC-01-A007",
+    "AEL-CNC-01-A008",
+    "AEL-CNC-01-A009",
+    "AEL-CNC-01-A010",
+    "AEL-CNC-01-A013",
+    "AEL-CNC-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-CNC-01-FM03",
+   "component": "Way lubrication",
+   "function": "",
+   "failureMode": "Lubrication starvation",
+   "failureMasterCode": "FM-I-D7D6896DB24C",
+   "failureMasterLabel": "Lubrication pump fails to deliver lubricant",
+   "mechanism": "Empty reservoir or blocked metering units",
+   "causes": [
+    "Empty reservoir",
+    "Blocked units"
+   ],
+   "localEffect": "Lube alarm",
+   "endEffect": "Guide wear",
+   "detectionMethods": [
+    "Lube alarm",
+    "Level"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 2,
+   "rpn": 48,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CNC-01-A003",
+    "AEL-CNC-01-A004"
+   ]
+  },
+  {
+   "code": "AEL-CNC-01-FM04",
+   "component": "Coolant system",
+   "function": "",
+   "failureMode": "Coolant degraded",
+   "failureMasterCode": "FM-I-E93BBB441EC9",
+   "failureMasterLabel": "Lubricant fails to maintain required properties",
+   "mechanism": "Bacteria, tramp oil and concentration drift",
+   "causes": [
+    "No concentration control",
+    "Tramp oil"
+   ],
+   "localEffect": "Odour and corrosion",
+   "endEffect": "Health risk and part corrosion",
+   "detectionMethods": [
+    "Refractometer",
+    "pH"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-CNC-01-A003",
+    "AEL-CNC-01-A004",
+    "AEL-CNC-01-A011",
+    "AEL-CNC-01-A012"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The CNC machine does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the CNC machine itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The CNC machine is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the CNC machine because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 70,
+  "risks": 20,
+  "mitigations": 78,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT08": 1,
+   "AT07": 1,
+   "AT15": 1,
+   "AT09": 2,
+   "AT06": 1,
+   "AT01": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 6,
+   "AC01": 8,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,

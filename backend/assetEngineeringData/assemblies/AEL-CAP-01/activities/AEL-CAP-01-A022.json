@@ -3,13 +3,13 @@
  "name": "Packaging condition inspection",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "subcategoryCode": "MT03.06",
+ "subcategoryName": "Quality Rectification",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Restore specified capacity, efficiency or functional performance through packaging condition inspection.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Restore equipment-related product quality or hygienic performance through packaging condition inspection.",
+ "trigger": "Restore equipment-related product quality or hygienic performance: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -38,7 +38,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "532d6b61-821c-5e51-bc45-0181a41aec86"
+  "activityId": "c1d688a6-0930-52bf-9dca-2a867dc7f7df"
  },
  "tasks": [
   {
@@ -47,7 +47,7 @@
    "name": "Verify capper application torque trend and head-level variation",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Restore specified capacity, efficiency or functional performance. Verify capper application torque trend and head-level variation.",
+   "objective": "Restore equipment-related product quality or hygienic performance. Verify capper application torque trend and head-level variation.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -63,7 +63,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of verify capper application torque trend and head-level variation.",
+     "instruction": "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope. Confirm asset/assembly identity and applicability of verify capper application torque trend and head-level variation.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -72,7 +72,8 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_21_002"
      ]
     },
     {
@@ -145,7 +146,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Record quality verification evidence, sanitation/line clearance where required and responsible quality disposition.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -154,7 +155,8 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_21_002"
      ]
     }
    ],
@@ -215,7 +217,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -234,7 +236,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.06",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -405,74 +407,12 @@
     },
     {
      "code": "AEL-CAP-01-A022-T01-R02",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_001",
-     "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Verify capper application torque trend and head-level variation’ on the beverage capper, at step 2 confirm safe external observation boundary; 3 confirm approved package format, sampling plan and torque test…; 4 test collected capped containers away from moving machinery and retain…; 5 compare distribution and head variation to approved package….",
-     "consequence": "Entanglement if guarding is breached",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 2,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 20,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-02",
-       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
-       "hierarchyCode": "HC04",
-       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-CAP-01-A022-T01-R03",
      "hazardCode": "SAF_01_21_002",
      "hazardLabel": "Food product contamination",
      "hazardCategory": "Specialist operations",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Verify capper application torque trend and head-level variation’ on the beverage capper, at step 2 confirm safe external observation boundary; 3 confirm approved package format, sampling plan and torque test…; 4 test collected capped containers away from moving machinery and retain…; 5 compare distribution and head variation to approved package….",
+     "exposure": "Food product contamination during ‘Verify capper application torque trend and head-level variation’ on the beverage capper, at step 1 confirm maintenance objective and scope; 2 confirm safe external observation boundary; 3 confirm approved package format, sampling plan and torque test…; 4 test collected capped containers away from moving machinery and retain…; 5 compare distribution and head variation to approved package…; 6 complete category-specific maintenance feedback.",
      "consequence": "Product contamination and consumer illness",
      "injuryCodes": [
       "INJ-FOOD-01"
@@ -550,6 +490,68 @@
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
+    },
+    {
+     "code": "AEL-CAP-01-A022-T01-R03",
+     "hazardCode": "SAF_01_01_001",
+     "hazardLabel": "Exposed rotating shaft",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "SAF_03_02_001",
+     "energySourceLabel": "Rotating shaft",
+     "exposure": "Exposed rotating shaft during ‘Verify capper application torque trend and head-level variation’ on the beverage capper, at step 2 confirm safe external observation boundary; 3 confirm approved package format, sampling plan and torque test…; 4 test collected capped containers away from moving machinery and retain…; 5 compare distribution and head variation to approved package….",
+     "consequence": "Entanglement if guarding is breached",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 2,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 20,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ROT-HC03-01",
+       "controlLabel": "Fixed guards over shafts, couplings and transmission",
+       "hierarchyCode": "HC03",
+       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ROT-HC04-02",
+       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
+       "hierarchyCode": "HC04",
+       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 5,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 1,
+      "score": 5,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
     }
    ],
    "maxInitialScore": 48,
@@ -558,8 +560,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "532d6b61-821c-5e51-bc45-0181a41aec86",
-    "taskId": "b64d7bfe-8ac0-5813-952f-b44295ae3582",
+    "activityId": "c1d688a6-0930-52bf-9dca-2a867dc7f7df",
+    "taskId": "fa288b99-f6f3-5301-82d3-3a6a50b92983",
     "patternId": "6bfc8df8-0158-5428-a8b0-f8b38291d5c4"
    }
   }

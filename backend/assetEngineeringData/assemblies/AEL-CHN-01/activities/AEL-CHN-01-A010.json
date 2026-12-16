@@ -1,14 +1,14 @@
 {
  "code": "AEL-CHN-01-A010",
- "name": "Chain replacement",
+ "name": "Chain condition inspection",
  "categoryCode": "MT01",
  "categoryName": "Breakdown Maintenance",
  "subcategoryCode": "MT01.03",
  "subcategoryName": "Intermittent Breakdown",
- "activityTypeCode": "AT11",
- "activityTypeName": "Repair and Replacement",
- "nature": "DO",
- "objective": "Identify or eliminate intermittent functional failure through chain replacement.",
+ "activityTypeCode": "AT07",
+ "activityTypeName": "Inspection and Verification",
+ "nature": "CHECK",
+ "objective": "Identify or eliminate intermittent functional failure through chain condition inspection.",
  "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
@@ -21,18 +21,16 @@
  "energySourceCodes": [
   "SAF_03_02_104",
   "SAF_03_02_001",
-  "SAF_03_02_005",
   "SAF_03_01_001",
   "SAF_03_01_106"
  ],
  "energySourceLabels": [
   "Chain drive",
   "Rotating shaft",
-  "Spring",
   "AC mains",
   "Motor control centre"
  ],
- "durationMinutes": 75,
+ "durationMinutes": 40,
  "governingClass": "AC03",
  "taskClasses": [
   "AC03"
@@ -46,30 +44,28 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "a48173e2-203b-57a5-ac0a-c0aeb6fbc74d"
+  "activityId": "cb93c06a-b7f6-559e-8221-140f8586aca9"
  },
  "tasks": [
   {
    "code": "AEL-CHN-01-A010-T01",
    "sequence": 1,
-   "name": "Renew worn or failed roller drive chain",
-   "nature": "DO",
+   "name": "Measure roller chain wear and sprocket condition",
+   "nature": "CHECK",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Identify or eliminate intermittent functional failure. Renew worn or failed roller drive chain.",
+   "objective": "Identify or eliminate intermittent functional failure. Measure roller chain wear and sprocket condition.",
    "disciplineCodes": [
     "DIS-002"
    ],
    "energySourceCodes": [
     "SAF_03_02_104",
     "SAF_03_02_001",
-    "SAF_03_02_005",
     "SAF_03_01_001",
     "SAF_03_01_106"
    ],
    "energySourceLabels": [
     "Chain drive",
     "Rotating shaft",
-    "Spring",
     "AC mains",
     "Motor control centre"
    ],
@@ -77,7 +73,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of renew worn or failed roller drive chain.",
+     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of measure roller chain wear and sprocket condition.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -92,7 +88,7 @@
     {
      "step": 2,
      "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre. Release or restrain stored energy: Chain drive; Rotating shaft; Spring. Then attempt a start from every start point, prove absence of voltage at the point of work. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre. Release or restrain stored energy: Chain drive; Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
      "phase": "ISOLATE",
      "minutes": 8,
      "crew": 1,
@@ -103,25 +99,24 @@
      "hazardCodes": [
       "SAF_01_01_004",
       "SAF_01_01_006",
-      "SAF_01_01_104",
       "SAF_01_01_010"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Record failed or worn link and inspect sprocket teeth and chain specification",
-     "phase": "PREPARE",
-     "minutes": 8,
+     "instruction": "Clean accessible chain surfaces with compatible material",
+     "phase": "EXECUTE",
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Correct replacement scope established",
+     "expectedResult": "Inspection surfaces visible",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_004",
       "SAF_01_01_006",
-      "SAF_01_01_104",
+      "SAF_01_04_001",
       "SAF_01_01_010",
       "SAF_01_19_101"
      ]
@@ -129,18 +124,17 @@
     {
      "step": 4,
      "title": "",
-     "instruction": "Restrain tension and remove chain using approved OEM extraction method",
+     "instruction": "Inspect pins, rollers, side plates, connecting link and sprocket tooth contact",
      "phase": "EXECUTE",
-     "minutes": 15,
+     "minutes": 6,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Old chain removed safely",
+     "expectedResult": "Structural defects recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_004",
       "SAF_01_01_006",
-      "SAF_01_01_104",
       "SAF_01_01_010",
       "SAF_01_19_101"
      ]
@@ -148,44 +142,23 @@
     {
      "step": 5,
      "title": "",
-     "instruction": "Fit specified chain and connecting link; set alignment and deflection to OEM values",
+     "instruction": "Measure elongation over approved pitch count and slack at specified location",
      "phase": "EXECUTE",
-     "minutes": 20,
+     "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Chain assembly correctly fitted",
+     "expectedResult": "Wear and deflection recorded",
      "record": "",
      "hazardCodes": [
       "SAF_01_01_004",
       "SAF_01_01_006",
-      "SAF_01_01_104",
       "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
-     "title": "",
-     "instruction": "Lubricate and inspect chain engagement at authorized verification Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
-     "phase": "TEST",
-     "minutes": 8,
-     "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Lubricated transmission ready for guarded trial",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_01_004",
-      "SAF_01_01_006",
-      "SAF_01_01_104",
-      "SAF_01_04_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
      "title": "Restore protection and document release or safe hold",
      "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Roller chain drive. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
      "phase": "CLOSE",
@@ -198,13 +171,12 @@
      "hazardCodes": [
       "SAF_01_01_004",
       "SAF_01_01_006",
-      "SAF_01_01_104",
       "SAF_01_04_001",
       "SAF_01_01_010"
      ]
     },
     {
-     "step": 8,
+     "step": 7,
      "title": "Complete category-specific maintenance feedback",
      "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
      "phase": "CLOSE",
@@ -220,31 +192,15 @@
     }
    ],
    "acceptanceCriteria": [
-    "Chain deflection documented against approved equipment-specific acceptance criteria",
     "Chain elongation documented against approved equipment-specific acceptance criteria",
+    "Chain deflection documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Correct chain and link fitted, alignment and tension within approved limits"
+    "Chain condition classified against approved wear and tension limits"
    ],
-   "expectedEndState": "Correct chain and link fitted, alignment and tension within approved limits",
+   "expectedEndState": "Chain condition classified against approved wear and tension limits",
    "measurements": [
     {
      "code": "AEL-CHN-01-A010-T01-M01",
-     "name": "Chain deflection",
-     "unit": "mm",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Roller chain drive test/inspection procedure for chain deflection; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Roller chain drive OEM/design/quality/legal acceptance specification for chain deflection"
-     }
-    },
-    {
-     "code": "AEL-CHN-01-A010-T01-M02",
      "name": "Chain elongation",
      "unit": "%",
      "dataType": "DECIMAL",
@@ -258,18 +214,33 @@
       "allowedValues": [],
       "source": "Installed Roller chain drive OEM/design/quality/legal acceptance specification for chain elongation"
      }
+    },
+    {
+     "code": "AEL-CHN-01-A010-T01-M02",
+     "name": "Chain deflection",
+     "unit": "mm",
+     "dataType": "DECIMAL",
+     "asFoundAsLeft": true,
+     "trend": true,
+     "method": "Approved Roller chain drive test/inspection procedure for chain deflection; capture method, instrument ID, actual operating conditions and traceability.",
+     "limits": {
+      "min": null,
+      "max": null,
+      "warning": null,
+      "allowedValues": [],
+      "source": "Installed Roller chain drive OEM/design/quality/legal acceptance specification for chain deflection"
+     }
     }
    ],
    "tools": [
-    "Rated chain tools",
-    "Replacement chain and link",
-    "Approved oil",
-    "Gauge"
+    "Chain wear gauge",
+    "Caliper",
+    "Inspection torch"
    ],
    "spares": [],
    "competencies": [
     "Competent mechanical personnel for Roller chain drive",
-    "Approved renew worn or failed roller drive chain method",
+    "Approved measure roller chain wear and sprocket condition method",
     "Site-specific safe work and stop-work authorization",
     "Equipment-specific hazardous energy isolation"
    ],
@@ -291,11 +262,10 @@
     "SAF_09_01_003",
     "SAF_09_04_001",
     "SAF_09_03_001",
-    "SAF_09_01_005",
     "SAF_09_04_003",
     "SAF_09_03_002"
    ],
-   "durationMinutes": 75,
+   "durationMinutes": 40,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -336,7 +306,7 @@
     },
     {
      "key": "equipment_specific_required",
-     "title": "Installed Roller chain drive manufacturer/model maintenance or approved engineering procedure: Renew worn or failed roller drive chain",
+     "title": "Installed Roller chain drive manufacturer/model maintenance or approved engineering procedure: Measure roller chain wear and sprocket condition",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -424,7 +394,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Renew worn or failed roller drive chain’ on the roller chain drive, at step 1 confirm maintenance objective and scope; 3 record failed or worn link and inspect sprocket teeth and chain…; 4 restrain tension and remove chain using approved oem extraction method; 5 fit specified chain and connecting link; 6 lubricate and inspect chain engagement at authorized verification…; 8 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 1 confirm maintenance objective and scope; 3 clean accessible chain surfaces with compatible material; 4 inspect pins, rollers, side plates, connecting link and sprocket tooth…; 5 measure elongation over approved pitch count and slack at specified…; 7 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -498,8 +468,8 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_104",
      "energySourceLabel": "Chain drive",
-     "exposure": "Moving chain during ‘Renew worn or failed roller drive chain’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 record failed or worn link and inspect sprocket teeth and chain…; 4 restrain tension and remove chain using approved oem extraction method; 5 fit specified chain and connecting link; 6 lubricate and inspect chain engagement at authorized verification…; 7 restore protection and document release or safe hold.",
-     "consequence": "Entanglement, crushing or amputation; Entanglement if guarding is breached",
+     "exposure": "Moving chain during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 clean accessible chain surfaces with compatible material; 4 inspect pins, rollers, side plates, connecting link and sprocket tooth…; 5 measure elongation over approved pitch count and slack at specified…; 6 restore protection and document release or safe hold.",
+     "consequence": "Entanglement, crushing or amputation",
      "injuryCodes": [
       "INJ-ROT-01"
      ],
@@ -552,18 +522,6 @@
        "status": "PROPOSED",
        "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-ROT-HC04-02",
-       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
-       "hierarchyCode": "HC04",
-       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
       }
      ],
      "residual": {
@@ -584,7 +542,7 @@
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Crushing between machine parts during ‘Renew worn or failed roller drive chain’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 record failed or worn link and inspect sprocket teeth and chain…; 4 restrain tension and remove chain using approved oem extraction method; 5 fit specified chain and connecting link; 6 lubricate and inspect chain engagement at authorized verification…; 7 restore protection and document release or safe hold.",
+     "exposure": "Crushing between machine parts during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 clean accessible chain surfaces with compatible material; 4 inspect pins, rollers, side plates, connecting link and sprocket tooth…; 5 measure elongation over approved pitch count and slack at specified…; 6 restore protection and document release or safe hold.",
      "consequence": "Crush injury or amputation",
      "injuryCodes": [
       "INJ-CRU-01"
@@ -617,18 +575,6 @@
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-CRU-HC03-01",
-       "controlLabel": "Fixed or interlocked guards",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain required fixed/interlocked guards and safe separation.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 9,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
        "controlCode": "CTL-CRU-HC04-01",
        "controlLabel": "Isolation and stored energy verification before entry",
        "hierarchyCode": "HC04",
@@ -640,7 +586,7 @@
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 4,
+       "sequence": 3,
        "controlCode": "CTL-CRU-HC04-03",
        "controlLabel": "Mark exclusion zones and prohibit bypass",
        "hierarchyCode": "HC04",
@@ -665,86 +611,12 @@
     },
     {
      "code": "AEL-CHN-01-A010-T01-R04",
-     "hazardCode": "SAF_01_01_104",
-     "hazardLabel": "Stored spring release",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_005",
-     "energySourceLabel": "Spring",
-     "exposure": "Stored spring release during ‘Renew worn or failed roller drive chain’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 record failed or worn link and inspect sprocket teeth and chain…; 4 restrain tension and remove chain using approved oem extraction method; 5 fit specified chain and connecting link; 6 lubricate and inspect chain engagement at authorized verification…; 7 restore protection and document release or safe hold.",
-     "consequence": "Impact injury or component ejection",
-     "injuryCodes": [
-      "INJ-SPR-01"
-     ],
-     "injuryLabels": [
-      "Blunt impact injury"
-     ],
-     "impactCode": "SAF_02_01_007",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 24,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-SPR-HC03-01",
-       "controlLabel": "Rated mechanical restraint and captive fasteners",
-       "hierarchyCode": "HC03",
-       "instruction": "Use rated restraints/captive retention to secure tension or spring force before disassembly.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-SPR-HC04-04",
-       "controlLabel": "Keep personnel outside line of fire",
-       "hierarchyCode": "HC04",
-       "instruction": "Keep personnel outside release and snapback path.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-SPR-HC04-05",
-       "controlLabel": "Verify restraint before disassembly",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify restraint before loosening tensioned parts.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-CHN-01-A010-T01-R05",
      "hazardCode": "SAF_01_01_010",
      "hazardLabel": "Unexpected machine startup",
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_01_001",
      "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Renew worn or failed roller drive chain’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 record failed or worn link and inspect sprocket teeth and chain…; 4 restrain tension and remove chain using approved oem extraction method; 5 fit specified chain and connecting link; 6 lubricate and inspect chain engagement at authorized verification…; 7 restore protection and document release or safe hold.",
+     "exposure": "Unexpected machine startup during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 2 establish verified safe intervention state; 3 clean accessible chain surfaces with compatible material; 4 inspect pins, rollers, side plates, connecting link and sprocket tooth…; 5 measure elongation over approved pitch count and slack at specified…; 6 restore protection and document release or safe hold.",
      "consequence": "Unexpected hazardous motion causing crushing or entanglement",
      "injuryCodes": [
       "INJ-ROT-01"
@@ -800,13 +672,13 @@
      }
     },
     {
-     "code": "AEL-CHN-01-A010-T01-R06",
+     "code": "AEL-CHN-01-A010-T01-R05",
      "hazardCode": "SAF_01_04_001",
      "hazardLabel": "Oil spill",
      "hazardCategory": "Slips and trips",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Oil spill during ‘Renew worn or failed roller drive chain’ on the roller chain drive, at step 6 lubricate and inspect chain engagement at authorized verification…; 7 restore protection and document release or safe hold.",
+     "exposure": "Oil spill during ‘Measure roller chain wear and sprocket condition’ on the roller chain drive, at step 3 clean accessible chain surfaces with compatible material; 6 restore protection and document release or safe hold.",
      "consequence": "Slip/fall injury",
      "injuryCodes": [
       "INJ-SLIP-01"
@@ -868,9 +740,9 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "a48173e2-203b-57a5-ac0a-c0aeb6fbc74d",
-    "taskId": "5054c491-302f-51ba-8ea0-c87a7e18ec2a",
-    "patternId": "aff6e07d-cc03-5ede-a504-f253fb96dcff"
+    "activityId": "cb93c06a-b7f6-559e-8221-140f8586aca9",
+    "taskId": "36a972be-d605-526e-a89a-f7fed462c72a",
+    "patternId": "540754bd-7ba8-59f6-b69b-026b520c7dcc"
    }
   }
  ]

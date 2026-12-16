@@ -1,0 +1,611 @@
+{
+ "code": "AEL-TNK-01-A006",
+ "name": "Statutory internal tank inspection",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.05",
+ "subcategoryName": "Statutory & Regulatory Maintenance",
+ "activityTypeCode": "AT14",
+ "activityTypeName": "Statutory Examination and Compliance",
+ "nature": "CHECK",
+ "objective": "Meet tank inspection requirements.",
+ "trigger": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
+ "addressesFailureModes": [
+  "AEL-TNK-01-FM01"
+ ],
+ "disciplineCodes": [
+  "DIS-002"
+ ],
+ "energySourceCodes": [
+  "SAF_03_06_101",
+  "SAF_03_01_001",
+  "SAF_03_01_106"
+ ],
+ "energySourceLabels": [
+  "Pressurized process liquid",
+  "AC mains",
+  "Motor control centre"
+ ],
+ "durationMinutes": 2880,
+ "governingClass": "AC03",
+ "taskClasses": [
+  "AC03"
+ ],
+ "permits": [
+  "SAF_08_01_003",
+  "SAF_08_03_001",
+  "SAF_08_04_007",
+  "SAF_08_03_002"
+ ],
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
+ "status": "AUTHORED",
+ "tasks": [
+  {
+   "code": "AEL-TNK-01-A006-T01",
+   "sequence": 1,
+   "name": "Empty, clean, enter and inspect",
+   "nature": "CHECK",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
+   "disciplineCodes": [
+    "DIS-002"
+   ],
+   "energySourceCodes": [
+    "SAF_03_06_101",
+    "SAF_03_01_001",
+    "SAF_03_01_106"
+   ],
+   "energySourceLabels": [
+    "Pressurized process liquid",
+    "AC mains",
+    "Motor control centre"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "title": "",
+     "instruction": "Confirm the storage tank identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
+     "phase": "PREPARE",
+     "minutes": 5,
+     "crew": 4,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    },
+    {
+     "step": 2,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Pressurized process liquid. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
+     "crew": 4,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_08_131"
+     ]
+    },
+    {
+     "step": 3,
+     "title": "",
+     "instruction": "Empty, isolate by blinding, gas free and issue the entry permit.",
+     "phase": "EXECUTE",
+     "minutes": 950,
+     "crew": 4,
+     "holdPoint": true,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_14_001",
+      "SAF_01_08_131",
+      "SAF_01_03_006"
+     ]
+    },
+    {
+     "step": 4,
+     "title": "",
+     "instruction": "Inspect the floor by scanning and the shell by thickness gauging.",
+     "phase": "EXECUTE",
+     "minutes": 950,
+     "crew": 4,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_14_001",
+      "SAF_01_08_131",
+      "SAF_01_03_006"
+     ]
+    },
+    {
+     "step": 5,
+     "title": "",
+     "instruction": "Repair and return to service.",
+     "phase": "EXECUTE",
+     "minutes": 950,
+     "crew": 4,
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": [
+      "SAF_01_14_001",
+      "SAF_01_08_131",
+      "SAF_01_03_006"
+     ]
+    },
+    {
+     "step": 6,
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
+     "phase": "CLOSE",
+     "minutes": 10,
+     "crew": 4,
+     "holdPoint": false,
+     "critical": true,
+     "expectedResult": "",
+     "record": "",
+     "hazardCodes": []
+    }
+   ],
+   "acceptanceCriteria": [
+    "Report issued"
+   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
+   "spares": [],
+   "competencies": [],
+   "applicability": {
+    "equipmentClasses": [
+     "Atmospheric storage tank"
+    ],
+    "conditions": [],
+    "exclusions": []
+   },
+   "ppeCodes": [
+    "SAF_09_04_004",
+    "SAF_09_03_002",
+    "SAF_09_01_004",
+    "SAF_09_01_005",
+    "SAF_09_01_001",
+    "SAF_09_04_005"
+   ],
+   "durationMinutes": 2880,
+   "durationBasis": "SUM_OF_STEP_MINUTES",
+   "crew": 4,
+   "followUp": [
+    {
+     "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
+     "targetSubcategory": "MT03.01",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
+     "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
+     "targetSubcategory": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
+     "requiresHumanReview": true
+    },
+    {
+     "trigger": "RECURRING_FAILURE_OR_DEFECT",
+     "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
+     "targetSubcategory": "MT03.03",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
+     "requiresHumanReview": true
+    }
+   ],
+   "references": [],
+   "outcomes": [
+    "COMPLETED_SATISFACTORY",
+    "COMPLETED_WITH_DEFECTS",
+    "UNSAFE_SAFE_HOLD",
+    "INCOMPLETE",
+    "NOT_EXECUTED",
+    "NOT_APPLICABLE_APPROVED"
+   ],
+   "decision": {
+    "revision": 1,
+    "answers": {
+     "routine": "no",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
+     "otherExposure": "yes",
+     "inching": "no",
+     "loss": "no",
+     "infeasible": "no"
+    },
+    "verdict": {
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "exception": false,
+     "complete": true
+    },
+    "path": [
+     {
+      "key": "routine",
+      "question": "Is this a normal, routine, repetitive task integral to production?",
+      "answer": "no"
+     },
+     {
+      "key": "body",
+      "question": "Does any body part enter the equipment or an associated danger zone?",
+      "answer": "no"
+     },
+     {
+      "key": "door",
+      "question": "Does a guard or access door need to be opened, removed or bypassed?",
+      "answer": "no"
+     },
+     {
+      "key": "moving",
+      "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
+      "answer": "no"
+     },
+     {
+      "key": "otherExposure",
+      "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
+      "answer": "yes"
+     },
+     {
+      "key": "inching",
+      "question": "Is controlled inching, jogging or positioning necessary?",
+      "answer": "no"
+     },
+     {
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "answer": "no"
+     }
+    ],
+    "additionalClasses": [
+     "AC10",
+     "AC16",
+     "AC11"
+    ],
+    "additionalPermits": [],
+    "permits": [
+     "SAF_08_01_003",
+     "SAF_08_03_001",
+     "SAF_08_04_007",
+     "SAF_08_03_002"
+    ]
+   },
+   "risks": [
+    {
+     "code": "AEL-TNK-01-A006-T01-R01",
+     "hazardCode": "SAF_01_14_001",
+     "hazardLabel": "Oxygen deficient atmosphere",
+     "hazardCategory": "Confined spaces",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Entry into the storage tank vessel, casing or pit during ‘Empty, clean, enter and inspect’; oxygen-deficient, toxic or flammable atmosphere and difficult rescue.",
+     "consequence": "Asphyxiation, poisoning or entrapment inside the confined space",
+     "injuryCodes": [
+      "INJ-ASPH-01",
+      "INJ-ASPH-02"
+     ],
+     "injuryLabels": [
+      "Hypoxic collapse",
+      "Loss of consciousness"
+     ],
+     "impactCode": "SAF_02_01_013",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 2,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ASPH-HC01-01",
+       "controlLabel": "Avoid entry by remote inspection or cleaning",
+       "hierarchyCode": "HC01",
+       "instruction": "Inspect with a camera or from the manway without entry wherever that achieves the purpose.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ASPH-HC03-03",
+       "controlLabel": "Positive isolation from gas and process inflow",
+       "hierarchyCode": "HC03",
+       "instruction": "Isolate the storage tank from all inflows by blanking or disconnecting lines, not by valves alone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ASPH-HC03-01",
+       "controlLabel": "Fixed ventilation designed for actual atmosphere",
+       "hierarchyCode": "HC03",
+       "instruction": "Ventilate with forced air for the planned purge time before and during entry.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ASPH-HC04-01",
+       "controlLabel": "Competent confined-space classification and permit",
+       "hierarchyCode": "HC04",
+       "instruction": "Confined space entry permit issued by the competent authorizer.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ASPH-HC04-02",
+       "controlLabel": "Pre-entry and ongoing atmosphere testing as required",
+       "hierarchyCode": "HC04",
+       "instruction": "Test oxygen, flammable gas and toxic gas before entry and continuously during the work.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 6,
+       "controlCode": "CTL-ASPH-HC04-03",
+       "controlLabel": "Attendant, communication and rescue plan",
+       "hierarchyCode": "HC04",
+       "instruction": "Trained attendant outside the entry, communication with the entrant and a rehearsed rescue plan with retrieval equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-TNK-01-A006-T01-R02",
+     "hazardCode": "SAF_01_08_131",
+     "hazardLabel": "Chemical burns from concentrated solution",
+     "hazardCategory": "Chemicals",
+     "energySourceCode": "SAF_03_06_101",
+     "energySourceLabel": "Pressurized process liquid",
+     "exposure": "Concentrated treatment chemical, acid or caustic used in the storage tank during ‘Empty, clean, enter and inspect’.",
+     "consequence": "Chemical burns to eyes and skin",
+     "injuryCodes": [
+      "INJ-ACID-01",
+      "INJ-ACID-02"
+     ],
+     "injuryLabels": [
+      "Chemical skin burns",
+      "Corneal damage or permanent vision loss"
+     ],
+     "impactCode": "SAF_02_01_011",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-ACID-HC03-01",
+       "controlLabel": "Closed chemical transfer and dosing",
+       "hierarchyCode": "HC03",
+       "instruction": "Transfer chemical through the closed dosing pump or drum pump, not by pouring.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-ACID-HC03-06",
+       "controlLabel": "Accessible emergency eyewash and shower as consequence mitigation",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm the eyewash and shower are working before starting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-ACID-HC04-01",
+       "controlLabel": "SDS-based assessment and chemical compatibility review",
+       "hierarchyCode": "HC04",
+       "instruction": "Read the SDS for each chemical used at the storage tank; never mix chemicals.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ACID-HC05-01",
+       "controlLabel": "Chemical-resistant gloves selected by permeation data",
+       "hierarchyCode": "HC05",
+       "instruction": "Chemical-resistant gloves selected for the chemical.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-ACID-HC05-02",
+       "controlLabel": "Splash goggles and face shield",
+       "hierarchyCode": "HC05",
+       "instruction": "Splash goggles and face shield.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-TNK-01-A006-T01-R03",
+     "hazardCode": "SAF_01_03_006",
+     "hazardLabel": "Unsecured elevated platform",
+     "hazardCategory": "Work at height",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Working at height on the storage tank during ‘Empty, clean, enter and inspect’ from a ladder, platform or structure.",
+     "consequence": "Fall from height",
+     "injuryCodes": [
+      "INJ-FALL-01",
+      "INJ-FALL-02"
+     ],
+     "injuryLabels": [
+      "Traumatic brain injury",
+      "Spinal fracture or spinal cord injury"
+     ],
+     "impactCode": "SAF_02_01_006",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 30,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-FALL-HC02-01",
+       "controlLabel": "Replace ladder with suitable fixed access or work platform",
+       "hierarchyCode": "HC02",
+       "instruction": "Use the fixed platform or a mobile elevating work platform instead of a ladder for work on the storage tank.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 16,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-FALL-HC03-01",
+       "controlLabel": "Rated guardrails and covers",
+       "hierarchyCode": "HC03",
+       "instruction": "Guardrails and toe boards on all open sides of the work platform.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-FALL-HC04-01",
+       "controlLabel": "Competent work-at-height plan and inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Work-at-height permit and pre-use inspection of the access equipment.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FALL-HC04-03",
+       "controlLabel": "Control exclusion area below",
+       "hierarchyCode": "HC04",
+       "instruction": "Barrier the area below for dropped tools and parts.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 5,
+       "controlCode": "CTL-FALL-HC05-01",
+       "controlLabel": "Certified fall restraint or arrest system selected for geometry and clearance",
+       "hierarchyCode": "HC05",
+       "instruction": "Harness with restraint lanyard where edge protection is incomplete.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 1,
+      "score": 3,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    }
+   ],
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
+   "activityCode": "AEL-TNK-01-A006"
+  }
+ ]
+}

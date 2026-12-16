@@ -3,15 +3,15 @@
  "name": "Packaging maintenance",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.06",
- "subcategoryName": "Preventive Overhaul",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT13",
  "activityTypeName": "Specialized Maintenance",
  "nature": "CHECK_AND_DO",
- "objective": "Complete planned overhaul before expected failure through packaging maintenance.",
+ "objective": "Identify or act on measured condition deterioration through packaging maintenance.",
  "trigger": "",
- "frequencyCode": "FRQ-009",
- "frequencyLabel": "Every 2 years",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-CAP-01-FM01"
  ],
@@ -48,7 +48,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "4454a47a-8834-54f1-8f64-4e8f57e7ed1f"
+  "activityId": "6838efc5-ffa7-57f8-93cd-61683e04015d"
  },
  "tasks": [
   {
@@ -57,7 +57,7 @@
    "name": "Renew approved capper head wear components and verify torque",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Complete planned overhaul before expected failure. Renew approved capper head wear components and verify torque.",
+   "objective": "Identify or act on measured condition deterioration. Renew approved capper head wear components and verify torque.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -81,7 +81,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of renew approved capper head wear components and verify torque.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of renew approved capper head wear components and verify torque.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -214,7 +214,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -269,7 +269,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -874,8 +874,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "4454a47a-8834-54f1-8f64-4e8f57e7ed1f",
-    "taskId": "55a8ffba-4da0-542d-8f99-97badbd98f3f",
+    "activityId": "6838efc5-ffa7-57f8-93cd-61683e04015d",
+    "taskId": "ea6fa6b1-2eeb-5128-aa20-379feb6e855a",
     "patternId": "bc71ed43-6271-58ce-900b-511b159040d7"
    }
   }

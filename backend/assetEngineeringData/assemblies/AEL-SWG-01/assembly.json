@@ -2,97 +2,292 @@
  "code": "AEL-SWG-01",
  "name": "Medium-voltage switchgear (vacuum circuit breaker)",
  "family": "Electrical distribution",
- "status": "PLANNED",
- "description": "Metal-clad MV panels with withdrawable vacuum circuit breakers, protection relays and earthing switches.",
- "function": "Switch and protect MV feeders safely.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Metal-clad switchgear with vacuum circuit breakers, busbars, protection relays, current and voltage transformers, earthing switch and mechanical and electrical interlocks.",
+ "function": "Distribute medium-voltage power and clear faults selectively within the protection times.",
+ "performanceStandard": "Breakers trip within timing; contact resistance within limit; protection settings as approved; partial discharge below alarm; interlocks working.",
+ "operatingContext": "Arc flash and electrocution hazards; switching only by authorized persons under the electrical safety rules; failures are hidden until a fault occurs.",
  "sectors": [
-  "SEC-PWR",
-  "SEC-MIN",
+  "SEC-MFG",
+  "SEC-FNB",
+  "SEC-PHA",
   "SEC-CHE",
   "SEC-OIL",
-  "SEC-MFG",
+  "SEC-PWR",
   "SEC-WTR",
+  "SEC-MIN",
+  "SEC-CEM",
+  "SEC-MET",
+  "SEC-PPR",
+  "SEC-PLS",
+  "SEC-TXT",
+  "SEC-AUT",
+  "SEC-AGR",
+  "SEC-LOG",
   "SEC-BLD",
   "SEC-HLT",
-  "SEC-TEL"
+  "SEC-TEL",
+  "SEC-WST"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Incoming MV switchboards",
+  "Ring main units",
+  "Motor feeders"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-003",
+  "DIS-019"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_003",
+  "SAF_03_01_002",
+  "SAF_03_02_005",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "High voltage network",
+  "DC supply",
+  "Spring",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-SWG-01-C01",
    "name": "Vacuum circuit breaker",
-   "function": ""
+   "function": "Makes and breaks current"
   },
   {
    "code": "AEL-SWG-01-C02",
    "name": "Busbars",
-   "function": ""
+   "function": "Distribute power"
   },
   {
    "code": "AEL-SWG-01-C03",
    "name": "Protection relays",
-   "function": ""
+   "function": "Detect faults"
   },
   {
    "code": "AEL-SWG-01-C04",
    "name": "Current and voltage transformers",
-   "function": ""
+   "function": "Feed protection and metering"
   },
   {
    "code": "AEL-SWG-01-C05",
    "name": "Earthing switch",
-   "function": ""
+   "function": "Earths circuits for work"
   },
   {
    "code": "AEL-SWG-01-C06",
    "name": "Interlocks",
-   "function": ""
+   "function": "Prevent wrong operation"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-SWG-01-FM01",
+   "component": "Vacuum circuit breaker",
+   "function": "",
+   "failureMode": "Breaker fails to trip",
+   "failureMasterCode": "FM-I-2614A23773C3",
+   "failureMasterLabel": "Switching device fails to interrupt on demand",
+   "mechanism": "Mechanism lubricant hardening or trip coil failure",
+   "causes": [
+    "Mechanism not exercised",
+    "Trip coil burn-out"
+   ],
+   "localEffect": "Slow or no trip on test",
+   "endEffect": "Fault not cleared; upstream outage and arc flash",
+   "detectionMethods": [
+    "Timing test",
+    "Trip coil supervision"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 100,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SWG-01-A002",
+    "AEL-SWG-01-A003",
+    "AEL-SWG-01-A008",
+    "AEL-SWG-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-SWG-01-FM02",
+   "component": "Busbars",
+   "function": "",
+   "failureMode": "Insulation degradation and partial discharge",
+   "failureMasterCode": "FM-I-88990E048413",
+   "failureMasterLabel": "Insulation fails to isolate conductors",
+   "mechanism": "Surface tracking and voids from contamination and moisture",
+   "causes": [
+    "Damp",
+    "Dust",
+    "Ageing"
+   ],
+   "localEffect": "Partial discharge activity",
+   "endEffect": "Flashover",
+   "detectionMethods": [
+    "Partial discharge measurement",
+    "Thermography"
+   ],
+   "severity": 10,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SWG-01-A001",
+    "AEL-SWG-01-A004",
+    "AEL-SWG-01-A005",
+    "AEL-SWG-01-A007",
+    "AEL-SWG-01-A011",
+    "AEL-SWG-01-A012",
+    "AEL-SWG-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-SWG-01-FM03",
+   "component": "Protection relays",
+   "function": "",
+   "failureMode": "Wrong or failed protection",
+   "failureMasterCode": "FM-I-FC93BCBB22C7",
+   "failureMasterLabel": "Protective sensing fails to detect abnormal condition",
+   "mechanism": "Relay failure or wrong settings",
+   "causes": [
+    "Settings error",
+    "Relay failure"
+   ],
+   "localEffect": "No trip or nuisance trip",
+   "endEffect": "Equipment damage or outage",
+   "detectionMethods": [
+    "Secondary injection test"
+   ],
+   "severity": 9,
+   "occurrence": 2,
+   "detection": 5,
+   "rpn": 90,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SWG-01-A001",
+    "AEL-SWG-01-A006",
+    "AEL-SWG-01-A008",
+    "AEL-SWG-01-A010"
+   ]
+  },
+  {
+   "code": "AEL-SWG-01-FM04",
+   "component": "Busbars",
+   "function": "",
+   "failureMode": "Hot joint",
+   "failureMasterCode": "FM-I-76ED97E6D5F2",
+   "failureMasterLabel": "Connection develops excessive resistance",
+   "mechanism": "Bolt relaxation at joints",
+   "causes": [
+    "Thermal cycling"
+   ],
+   "localEffect": "Hot spot",
+   "endEffect": "Joint failure",
+   "detectionMethods": [
+    "Thermography"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SWG-01-A004",
+    "AEL-SWG-01-A007",
+    "AEL-SWG-01-A009",
+    "AEL-SWG-01-A013"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The MV switchgear does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The MV switchgear has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The MV switchgear is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the MV switchgear because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The MV switchgear has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 3,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 71,
+  "risks": 20,
+  "mitigations": 84,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 24,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
+   "MT02.01": 1,
    "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT15": 1,
+   "AT03": 2,
+   "AT14": 1,
+   "AT09": 2,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC05": 8,
+   "AC03": 3,
+   "AC01": 3
+  }
  },
  "references": [],
  "executionAuthorized": false,

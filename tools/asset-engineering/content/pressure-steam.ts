@@ -120,19 +120,19 @@ export const SAFETY_VALVE:Asm={
   ['MT02.01','Check discharge pipe, drain and seals','C','Keep the discharge clear and the seal intact.',['FM04','FM03'],[
    {n:'Inspect valve installation',k:'C',st:'R',h:['HOT-RUNNING'],m:15,c:1,d:['MECH'],s:['Check seal wire, drain open, pipe supported and terminating at a safe location.'],a:['Recorded']},
   ],'3m'],
-  ['MT02.02','Operator check for simmering','C','Spot leakage.',['FM02'],[
+  ['MT02.02','Operator check for simmering','C','Spot simmering or passing at the relief valve outlet before it loses product or fails to reseat.',['FM02'],[
    {n:'Look and listen at discharge',k:'C',st:'R',h:['HOT-RUNNING'],m:2,c:1,d:['OPS'],s:['Check for vapour or flow from the discharge.'],a:['Reported']},
   ],'weekly'],
   ['MT02.03','Acoustic or temperature monitoring of discharge','C','Detect passing valves.',['FM02'],[
    {n:'Measure discharge temperature',k:'C',st:'R',h:['HOT-RUNNING'],m:10,c:1,d:['CM'],s:['Measure tail pipe temperature or acoustic level.'],a:['Trend updated']},
   ],'1m'],
-  ['MT02.04','Forecast test interval from bench test history','C','Optimize intervals.',['FM01'],[
+  ['MT02.04','Forecast test interval from bench test history','C','Set the test interval for each relief valve from its as-found bench test history.',['FM01'],[
    {n:'Analyse as-found results',k:'C',st:'R',h:[],m:30,c:1,d:['REL'],s:['Use as-found pop results to adjust the test interval under the scheme.'],a:['Interval reviewed']},
   ],'1y'],
   ['MT02.05','Statutory bench test and recertification','C','Meet the written scheme of examination.',['FM01','FM03'],[
    {n:'Remove, bench test as found, overhaul, set and seal',st:'W',h:['SPR-STORED','PRS-TEST'],m:240,c:2,d:['MECH'],s:['Record the as-found set pressure before any work.','Overhaul, set, seat test and seal; issue certificate.'],a:['Certificate issued']},
   ],'1y'],
-  ['MT02.06','Planned valve overhaul','D','Renew internals.',['FM02'],[
+  ['MT02.06','Planned valve overhaul','D','Renew the relief valve internals before seat damage or spring set affects the set pressure.',['FM02'],[
    {n:'Overhaul valve internals',st:'W',h:['SPR-STORED'],m:240,c:1,d:['MECH'],s:['Replace disc, guide and spring as required; set and seal.'],a:['Certified']},
   ],'3y'],
   ['MT02.07','In-situ lift test','C','Prove the valve is free.',['FM01'],[
@@ -147,16 +147,16 @@ export const SAFETY_VALVE:Asm={
   ['MT03.02','Replace a temporary blank or gagging','D','Remove gagging after testing.',['FM01'],[
    {n:'Remove gag',st:'I',h:['PRS-OPEN'],m:30,c:1,d:['MECH'],s:['Remove the test gag and confirm removal on the override register.'],a:['Gag removed']},
   ]],
-  ['MT03.03','Eliminate repeated sticking','CD','Fix fouling causes.',['FM01'],[
+  ['MT03.03','Eliminate repeated sticking','CD','Remove the cause of repeated sticking by fouling, corrosion or polymerizing product.',['FM01'],[
    {n:'Fit rupture disc upstream or change material',st:'I',h:['PRS-OPEN'],m:480,c:2,d:['MECH'],s:['Install a rupture disc combination or corrosion-resistant trim.'],a:['Implemented']},
   ]],
-  ['MT03.04','Install valve position monitoring','D','Detect lifts.',['FM02'],[
+  ['MT03.04','Install valve position monitoring','D','Detect relief valve lifts and passing so they are investigated and the valve is retested.',['FM02'],[
    {n:'Fit lift indicator',st:'I',h:['PRS-OPEN','ELE-ISO'],m:240,c:1,d:['INST'],s:['Fit a lift indicator or acoustic sensor with alarm.'],a:['Alarm works']},
   ]],
   ['MT03.05','Correct undersized relief protection','CD','Close a capacity deficiency.',['FM01'],[
    {n:'Resize relief valve',st:'I',h:['PRS-OPEN','LIFT'],m:480,c:2,d:['PROC'],s:['Install a valve sized for the governing relief case.'],a:['Sizing record']},
   ]],
-  ['MT03.06','Correct product loss through passing valve','D','Stop product loss.',['FM02'],[
+  ['MT03.06','Correct product loss through passing valve','D','Stop product loss through a passing relief valve and restore tight shut-off.',['FM02'],[
    {n:'Replace with soft-seat valve',st:'I',h:['PRS-OPEN'],m:240,c:1,d:['MECH'],s:['Fit a soft-seated valve where suitable.'],a:['No passing']},
   ]],
   ['MT03.07','Restore operating margin','D','Reduce simmering by restoring margin.',['FM02'],[
@@ -207,7 +207,7 @@ export const CONTROL_VALVE:Asm={
   ['MT02.03','Positioner diagnostic review','C','Detect friction and air leaks.',['FM03','FM05'],[
    {n:'Review diagnostics',k:'C',st:'R',h:[],m:20,c:1,d:['INST'],s:['Read positioner diagnostics for travel deviation, friction and supply pressure.'],a:['Recorded']},
   ],'3m'],
-  ['MT02.04','Forecast trim wear','C','Plan overhaul.',['FM01'],[
+  ['MT02.04','Forecast trim wear','C','Plan the control valve trim overhaul from travel, friction and seat leakage trends.',['FM01'],[
    {n:'Trend seat leakage and travel',k:'C',st:'R',h:[],m:20,c:1,d:['REL'],s:['Trend diagnostic data and forecast overhaul.'],a:['Forecast']},
   ],'1y'],
   ['MT02.05','Inspection of valves in safety-related service','C','Meet SIL proof testing of final elements.',['FM04','FM05'],[
@@ -219,16 +219,16 @@ export const CONTROL_VALVE:Asm={
   ['MT02.07','Test fail-safe action','C','Reveal hidden failure of fail position.',['FM04'],[
    {n:'Vent actuator and verify fail position',k:'C',st:'R',h:['PROC-BYPASS','PNE-OPEN'],m:30,c:1,d:['INST'],s:['With the process safe, vent air and confirm the valve goes to its fail position within the time required.'],a:['Correct fail position']},
   ],'1y'],
-  ['MT02.08','Preserve spare valves','D','Protect spares.',['FM05'],[
+  ['MT02.08','Preserve spare valves','D','Protect spare control valves and actuators from corrosion and elastomer ageing in storage.',['FM05'],[
    {n:'Preserve spares',k:'D',st:'O',h:[],m:15,c:1,d:['INST'],s:['Store with ports capped and stem protected.'],a:['Recorded']},
   ],'1y'],
-  ['MT03.01','Replace failed diaphragm','D','Restore actuator.',['FM04'],[
+  ['MT03.01','Replace failed diaphragm','D','Restore the actuator after diaphragm failure so the valve strokes fully and fails safe.',['FM04'],[
    {n:'Replace diaphragm',st:'I',h:['PNE-OPEN','SPR-STORED'],m:90,c:1,d:['INST'],s:['Release spring by design method, replace diaphragm, test.'],a:['No air leak']},
   ]],
   ['MT03.02','Remove a manual bypass operation','D','Restore automatic control.',['FM03'],[
    {n:'Return station to automatic',st:'R',h:['PROC-LOSS'],m:60,c:2,d:['INST','OPS'],s:['After repair, close bypass and return loop to auto in agreement with operations.'],a:['Loop in auto']},
   ]],
-  ['MT03.03','Eliminate cavitation damage','CD','Fix sizing.',['FM01'],[
+  ['MT03.03','Eliminate cavitation damage','CD','Remove cavitation damage by correcting valve sizing, trim type or the pressure drop it takes.',['FM01'],[
    {n:'Install anti-cavitation trim',st:'I',h:['PRS-OPEN','LIFT'],m:480,c:2,d:['INST'],s:['Fit multi-stage trim sized for the duty.'],a:['Noise reduced']},
   ]],
   ['MT03.04','Upgrade to digital positioner','D','Improve diagnostics.',['FM03'],[
@@ -243,7 +243,7 @@ export const CONTROL_VALVE:Asm={
   ['MT03.07','Restore valve capacity','D','Fix undersized trim.',['FM01'],[
    {n:'Change trim',st:'I',h:['PRS-OPEN','LIFT'],m:240,c:1,d:['INST'],s:['Fit trim with required Cv.'],a:['Capacity verified']},
   ]],
-  ['MT03.08','Rebuild a damaged body','D','Repair erosion.',['FM01'],[
+  ['MT03.08','Rebuild a damaged body','D','Repair erosion or corrosion of the valve body and restore its pressure rating.',['FM01'],[
    {n:'Body repair',st:'W',h:['FIRE-HOTWORK','PRS-TEST'],m:480,c:1,d:['WELD'],s:['Weld repair by approved procedure and hydro test.'],a:['Hydro passed']},
   ]],
  ],

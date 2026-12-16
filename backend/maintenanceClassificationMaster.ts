@@ -7,7 +7,9 @@ import {testModeEnvironmentAllowed} from './testModeCore';
 
 const canonical=(v:unknown):string=>JSON.stringify(v,(_k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
 export const CLASSIFICATION_VERSION='2026.12.11-classification.1';
-const ROOT='module_workspaces/MNT/metadata/maintenanceProgramV2';
+/** Metadata key of the controlled maintenance classification; generic metadata writes are refused for it. */
+export const MNT_PROGRAM_KEY='maintenanceProgramV2';
+const ROOT='module_workspaces/MNT/metadata/'+MNT_PROGRAM_KEY;
 const ARCHIVE=ROOT+'/retired_metadata/pre-classification-reset';
 export function classificationPayload(){
  const categories=MAINTENANCE_PROGRAM_V2.map(g=>({code:g.code,name:g.name,color:g.color,description:g.description,subcategories:g.subcategories.map(s=>({code:s.code,name:s.name,description:s.description}))}));

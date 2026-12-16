@@ -1,17 +1,17 @@
 {
  "code": "AEL-LAB-01-A015",
  "name": "Packaging performance restoration",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.06",
- "subcategoryName": "Quality Rectification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Restore equipment-related product quality or hygienic performance through packaging performance restoration.",
- "trigger": "Restore equipment-related product quality or hygienic performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Complete planned overhaul before expected failure through packaging performance restoration.",
+ "trigger": "",
+ "frequencyCode": "FRQ-009",
+ "frequencyLabel": "Every 2 years",
  "addressesFailureModes": [
   "AEL-LAB-01-FM01"
  ],
@@ -48,7 +48,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "8401c650-95b6-5a6e-aae8-4c4b83f93cdd"
+  "activityId": "5a2414ae-96c1-52b1-aa15-248899e9ea74"
  },
  "tasks": [
   {
@@ -57,7 +57,7 @@
    "name": "Replace approved label guide roller and verify registration",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore equipment-related product quality or hygienic performance. Replace approved label guide roller and verify registration.",
+   "objective": "Complete planned overhaul before expected failure. Replace approved label guide roller and verify registration.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -81,7 +81,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope. Confirm asset/assembly identity and applicability of replace approved label guide roller and verify registration.",
+     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of replace approved label guide roller and verify registration.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -90,8 +90,7 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     },
     {
@@ -215,7 +214,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record quality verification evidence, sanitation/line clearance where required and responsible quality disposition.",
+     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -224,8 +223,7 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     }
    ],
@@ -271,7 +269,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope."
+     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -292,7 +290,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.06",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -477,92 +475,6 @@
     },
     {
      "code": "AEL-LAB-01-A015-T01-R02",
-     "hazardCode": "SAF_01_21_002",
-     "hazardLabel": "Food product contamination",
-     "hazardCategory": "Specialist operations",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Replace approved label guide roller and verify registration’ on the packaging label guide roller, at step 1 confirm maintenance objective and scope; 2 establish verified safe intervention state; 3 verify label path, roller part and approved setup dimensions; 4 control web tension and remove worn roller under isolation; 5 install approved roller and restore guide geometry; 6 conduct authorized safeguarded production trial and assess sample…; 7 restore protection and document release or safe hold; 8 complete category-specific maintenance feedback.",
-     "consequence": "Product contamination and consumer illness",
-     "injuryCodes": [
-      "INJ-FOOD-01"
-     ],
-     "injuryLabels": [
-      "Foodborne illness in exposed consumers"
-     ],
-     "impactCode": "SAF_02_04_004",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 48,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-FOOD-HC02-03",
-       "controlLabel": "Use hygienic compatible materials",
-       "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the packaging label guide roller; no glass or brittle plastic in the zone.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 24,
-       "bandAfterClosure": "Moderate"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
-       "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-FOOD-HC04-02",
-       "controlLabel": "Verify sanitation and line clearance",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-FOOD-HC04-03",
-       "controlLabel": "Traceability and hold/release procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 2,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-LAB-01-A015-T01-R03",
      "hazardCode": "SAF_01_01_001",
      "hazardLabel": "Exposed rotating shaft",
      "hazardCategory": "Mechanical",
@@ -648,7 +560,7 @@
      }
     },
     {
-     "code": "AEL-LAB-01-A015-T01-R04",
+     "code": "AEL-LAB-01-A015-T01-R03",
      "hazardCode": "SAF_01_01_006",
      "hazardLabel": "Crushing between machine parts",
      "hazardCategory": "Mechanical",
@@ -734,7 +646,7 @@
      }
     },
     {
-     "code": "AEL-LAB-01-A015-T01-R05",
+     "code": "AEL-LAB-01-A015-T01-R04",
      "hazardCode": "SAF_01_01_104",
      "hazardLabel": "Stored spring release",
      "hazardCategory": "Mechanical",
@@ -802,6 +714,92 @@
       "E": 1,
       "A": 1,
       "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-LAB-01-A015-T01-R05",
+     "hazardCode": "SAF_01_21_002",
+     "hazardLabel": "Food product contamination",
+     "hazardCategory": "Specialist operations",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Food product contamination during ‘Replace approved label guide roller and verify registration’ on the packaging label guide roller, at step 2 establish verified safe intervention state; 3 verify label path, roller part and approved setup dimensions; 4 control web tension and remove worn roller under isolation; 5 install approved roller and restore guide geometry; 6 conduct authorized safeguarded production trial and assess sample…; 7 restore protection and document release or safe hold.",
+     "consequence": "Product contamination and consumer illness",
+     "injuryCodes": [
+      "INJ-FOOD-01"
+     ],
+     "injuryLabels": [
+      "Foodborne illness in exposed consumers"
+     ],
+     "impactCode": "SAF_02_04_004",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 2,
+      "score": 48,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-FOOD-HC02-03",
+       "controlLabel": "Use hygienic compatible materials",
+       "hierarchyCode": "HC02",
+       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the packaging label guide roller; no glass or brittle plastic in the zone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 24,
+       "bandAfterClosure": "Moderate"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-FOOD-HC04-01",
+       "controlLabel": "Food safety hazard analysis and allergen control",
+       "hierarchyCode": "HC04",
+       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-FOOD-HC04-02",
+       "controlLabel": "Verify sanitation and line clearance",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FOOD-HC04-03",
+       "controlLabel": "Traceability and hold/release procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 2,
+      "score": 6,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -876,8 +874,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "8401c650-95b6-5a6e-aae8-4c4b83f93cdd",
-    "taskId": "54439100-dd6a-5c6e-a59c-574ec8a83ab0",
+    "activityId": "5a2414ae-96c1-52b1-aa15-248899e9ea74",
+    "taskId": "5f77be40-edb1-5a16-917d-f0d59bbb76e6",
     "patternId": "243d36e9-5ac2-53db-ba53-300e78283e6d"
    }
   }

@@ -1,277 +1,134 @@
 {
  "code": "AEL-RFG-01-A004",
- "name": "Refrigeration condition monitoring",
- "categoryCode": "MT01",
- "categoryName": "Breakdown Maintenance",
- "subcategoryCode": "MT01.03",
- "subcategoryName": "Intermittent Breakdown",
- "activityTypeCode": "AT03",
- "activityTypeName": "Condition Monitoring and Prognostics",
- "nature": "CHECK",
- "objective": "Identify or eliminate intermittent functional failure through refrigeration condition monitoring.",
- "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "name": "Improve refrigeration efficiency",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.04",
+ "subcategoryName": "Reliability Improvement",
+ "activityTypeCode": "AT05",
+ "activityTypeName": "Engineering Improvement",
+ "nature": "CHECK_AND_DO",
+ "objective": "Reduce energy use of the circuit.",
+ "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-RFG-01-FM01",
-  "AEL-RFG-01-FM04"
+  "AEL-RFG-01-FM04",
+  "AEL-RFG-01-FM01"
  ],
  "disciplineCodes": [
-  "DIS-018"
+  "DIS-022",
+  "DIS-020"
  ],
- "energySourceCodes": [
-  "SAF_03_08_008",
-  "SAF_03_06_112",
-  "SAF_03_08_004",
-  "SAF_03_02_001"
- ],
- "energySourceLabels": [
-  "Refrigeration system",
-  "Refrigerant circuit pressure",
-  "Hot surface",
-  "Rotating shaft"
- ],
- "durationMinutes": 36,
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 180,
  "governingClass": "AC01",
  "taskClasses": [
   "AC01"
  ],
  "permits": [],
- "maxInitialScore": 20,
- "maxResidualScore": 5,
+ "maxInitialScore": 0,
+ "maxResidualScore": 0,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "efdae18a-d090-5249-9148-6082108f3ecd"
- },
  "tasks": [
   {
    "code": "AEL-RFG-01-A004-T01",
    "sequence": 1,
-   "name": "Review refrigeration compressor suction and discharge trends",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Identify or eliminate intermittent functional failure. Review refrigeration compressor suction and discharge trends.",
+   "name": "Assess efficiency improvements",
+   "nature": "CHECK_AND_DO",
+   "machineState": "NO_INTERVENTION",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-018"
+    "DIS-022",
+    "DIS-020"
    ],
-   "energySourceCodes": [
-    "SAF_03_08_008",
-    "SAF_03_06_112",
-    "SAF_03_08_004",
-    "SAF_03_02_001"
-   ],
-   "energySourceLabels": [
-    "Refrigeration system",
-    "Refrigerant circuit pressure",
-    "Hot surface",
-    "Rotating shaft"
-   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of review refrigeration compressor suction and discharge trends.",
+     "title": "",
+     "instruction": "Collect the work order history, failure and condition records, drawings and any retained parts for the refrigeration circuit; agree the scope and the people involved.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Industrial refrigeration compressor only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "title": "",
+     "instruction": "Measure COP from power and capacity data.",
+     "phase": "EXECUTE",
+     "minutes": 57,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_10_001",
-      "SAF_01_01_001",
-      "SAF_01_11_001"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm refrigerant type, load and authorized observation point; review leak alarm status",
-     "phase": "PREPARE",
-     "minutes": 6,
+     "instruction": "Assess floating head pressure, condenser cleaning and controls.",
+     "phase": "EXECUTE",
+     "minutes": 57,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Operating context recorded",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_10_001",
-      "SAF_01_01_001",
-      "SAF_01_11_001",
-      "SAF_01_08_125",
-      "SAF_01_10_119",
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Read installed suction/discharge pressures, temperatures and power without opening circuit",
+     "instruction": "Raise the changes through management of change with the expected benefit and get engineering approval.",
      "phase": "EXECUTE",
-     "minutes": 8,
+     "minutes": 56,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Comparable readings captured",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_10_001",
-      "SAF_01_01_001",
-      "SAF_01_11_001",
-      "SAF_01_08_125",
-      "SAF_01_10_119",
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Compare to approved operating envelope and flag abnormal compression or heat transfer",
-     "phase": "EXECUTE",
-     "minutes": 8,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Condition classified",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_10_001",
-      "SAF_01_01_001",
-      "SAF_01_11_001",
-      "SAF_01_08_125",
-      "SAF_01_10_119",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
+     "instruction": "Record the findings, decisions and actions with owners and dates in the work order; raise linked work requests for every action.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Suction pressure documented against approved equipment-specific acceptance criteria",
-    "Discharge pressure documented against approved equipment-specific acceptance criteria",
-    "Power documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Refrigeration condition assessed; leak or pressure issues escalated"
+    "Approved changes"
    ],
-   "expectedEndState": "Refrigeration condition assessed; leak or pressure issues escalated",
-   "measurements": [
-    {
-     "code": "AEL-RFG-01-A004-T01-M01",
-     "name": "Suction pressure",
-     "unit": "kPa",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Industrial refrigeration compressor test/inspection procedure for suction pressure; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Industrial refrigeration compressor OEM/design/quality/legal acceptance specification for suction pressure"
-     }
-    },
-    {
-     "code": "AEL-RFG-01-A004-T01-M02",
-     "name": "Discharge pressure",
-     "unit": "kPa",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Industrial refrigeration compressor test/inspection procedure for discharge pressure; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Industrial refrigeration compressor OEM/design/quality/legal acceptance specification for discharge pressure"
-     }
-    },
-    {
-     "code": "AEL-RFG-01-A004-T01-M03",
-     "name": "Power",
-     "unit": "kW",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Industrial refrigeration compressor test/inspection procedure for power; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Industrial refrigeration compressor OEM/design/quality/legal acceptance specification for power"
-     }
-    }
-   ],
-   "tools": [
-    "Installed gauges and historian",
-    "Approved operating envelope"
-   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
    "spares": [],
-   "competencies": [
-    "Competent utilities personnel for Industrial refrigeration compressor",
-    "Approved review refrigeration compressor suction and discharge trends method",
-    "Site-specific safe work and stop-work authorization"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Industrial refrigeration compressor"
+     "Industrial vapour-compression refrigeration circuit"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
-   "ppeCodes": [
-    "SAF_09_01_005",
-    "SAF_09_03_002",
-    "SAF_09_03_003",
-    "SAF_09_01_003",
-    "SAF_09_04_001",
-    "SAF_09_02_002"
-   ],
-   "durationMinutes": 36,
+   "ppeCodes": [],
+   "durationMinutes": 180,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -279,32 +136,25 @@
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Industrial refrigeration compressor manufacturer/model maintenance or approved engineering procedure: Review refrigeration compressor suction and discharge trends",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -372,476 +222,10 @@
     "additionalPermits": [],
     "permits": []
    },
-   "risks": [
-    {
-     "code": "AEL-RFG-01-A004-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Review refrigeration compressor suction and discharge trends’ on the industrial refrigeration compressor, at step 1 confirm maintenance objective and scope; 3 confirm refrigerant type, load and authorized observation point; 4 read installed suction/discharge pressures, temperatures and power…; 5 compare to approved operating envelope and flag abnormal compression…; 6 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
-     "injuryCodes": [
-      "INJ-HUM-01"
-     ],
-     "injuryLabels": [
-      "Task-specific crush or impact injury"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RFG-01-A004-T01-R02",
-     "hazardCode": "SAF_01_09_010",
-     "hazardLabel": "Pressurized pipe opening",
-     "hazardCategory": "Pressure",
-     "energySourceCode": "SAF_03_08_008",
-     "energySourceLabel": "Refrigeration system",
-     "exposure": "Pressurized pipe opening during ‘Review refrigeration compressor suction and discharge trends’ on the industrial refrigeration compressor, at step 2 confirm safe external observation boundary; 3 confirm refrigerant type, load and authorized observation point; 4 read installed suction/discharge pressures, temperatures and power…; 5 compare to approved operating envelope and flag abnormal compression….",
-     "consequence": "Fluid jet, pressure release or fragmentation injury",
-     "injuryCodes": [
-      "INJ-PRS-01"
-     ],
-     "injuryLabels": [
-      "Blunt or penetrating injury from fragments"
-     ],
-     "impactCode": "SAF_02_01_009",
-     "initial": {
-      "P": 2,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 20,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PRS-HC03-02",
-       "controlLabel": "Lockable isolation and monitored pressure indication",
-       "hierarchyCode": "HC03",
-       "instruction": "Close and lock the suction, discharge and bypass valves of the industrial refrigeration compressor; fit blanks or double block and bleed where the isolation must be positive.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PRS-HC04-02",
-       "controlLabel": "Verify isolation and residual pressure",
-       "hierarchyCode": "HC04",
-       "instruction": "Do not open pressurized boundary during external observation; use existing approved indicators.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RFG-01-A004-T01-R03",
-     "hazardCode": "SAF_01_10_001",
-     "hazardLabel": "Hot surface contact",
-     "hazardCategory": "Thermal",
-     "energySourceCode": "SAF_03_08_004",
-     "energySourceLabel": "Hot surface",
-     "exposure": "Hot surface contact during ‘Review refrigeration compressor suction and discharge trends’ on the industrial refrigeration compressor, at step 2 confirm safe external observation boundary; 3 confirm refrigerant type, load and authorized observation point; 4 read installed suction/discharge pressures, temperatures and power…; 5 compare to approved operating envelope and flag abnormal compression….",
-     "consequence": "Contact burns or scalding",
-     "injuryCodes": [
-      "INJ-HOT-01"
-     ],
-     "injuryLabels": [
-      "Contact burn"
-     ],
-     "impactCode": "SAF_02_01_011",
-     "initial": {
-      "P": 2,
-      "S": 2,
-      "E": 3,
-      "A": 1,
-      "score": 12,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HOT-HC03-01",
-       "controlLabel": "Thermal insulation and guarded hot surfaces",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain thermal insulation and barriers; use noncontact observation from approved position.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HOT-HC04-01",
-       "controlLabel": "Verify safe temperature before maintenance",
-       "hierarchyCode": "HC04",
-       "instruction": "Do not touch potentially hot equipment; check approved temperature limits.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 2,
-      "E": 2,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RFG-01-A004-T01-R04",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_001",
-     "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Review refrigeration compressor suction and discharge trends’ on the industrial refrigeration compressor, at step 2 confirm safe external observation boundary; 3 confirm refrigerant type, load and authorized observation point; 4 read installed suction/discharge pressures, temperatures and power…; 5 compare to approved operating envelope and flag abnormal compression….",
-     "consequence": "Entanglement if guarding is breached",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 2,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 20,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-02",
-       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
-       "hierarchyCode": "HC04",
-       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RFG-01-A004-T01-R05",
-     "hazardCode": "SAF_01_11_001",
-     "hazardLabel": "Excessive continuous noise",
-     "hazardCategory": "Physical agents",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Excessive continuous noise during ‘Review refrigeration compressor suction and discharge trends’ on the industrial refrigeration compressor, at step 2 confirm safe external observation boundary; 3 confirm refrigerant type, load and authorized observation point; 4 read installed suction/discharge pressures, temperatures and power…; 5 compare to approved operating envelope and flag abnormal compression….",
-     "consequence": "Noise-induced hearing loss",
-     "injuryCodes": [
-      "INJ-NOISE-01"
-     ],
-     "injuryLabels": [
-      "Noise-induced sensorineural hearing loss"
-     ],
-     "impactCode": "SAF_02_01_010",
-     "initial": {
-      "P": 3,
-      "S": 2,
-      "E": 3,
-      "A": 1,
-      "score": 18,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-NOISE-HC03-01",
-       "controlLabel": "Acoustic enclosure and isolation",
-       "hierarchyCode": "HC03",
-       "instruction": "Keep acoustic enclosures and silencers of the industrial refrigeration compressor fitted and closed.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-NOISE-HC04-01",
-       "controlLabel": "Noise survey and personal dosimetry",
-       "hierarchyCode": "HC04",
-       "instruction": "Use approved noise survey/exposure information for the designated work location.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-NOISE-HC05-01",
-       "controlLabel": "Hearing protectors selected for measured exposure and communication needs",
-       "hierarchyCode": "HC05",
-       "instruction": "Use hearing protection selected for assessed noise exposure where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 2,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 1,
-      "E": 2,
-      "A": 1,
-      "score": 2,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RFG-01-A004-T01-R06",
-     "hazardCode": "SAF_01_08_125",
-     "hazardLabel": "Refrigerant inhalation",
-     "hazardCategory": "Chemicals",
-     "energySourceCode": "SAF_03_08_008",
-     "energySourceLabel": "Refrigeration system",
-     "exposure": "Refrigerant inhalation during ‘Review refrigeration compressor suction and discharge trends’ on the industrial refrigeration compressor, at step 3 confirm refrigerant type, load and authorized observation point; 4 read installed suction/discharge pressures, temperatures and power…; 5 compare to approved operating envelope and flag abnormal compression….",
-     "consequence": "Respiratory injury or poisoning depending on refrigerant",
-     "injuryCodes": [
-      "INJ-TOX-01"
-     ],
-     "injuryLabels": [
-      "Acute poisoning"
-     ],
-     "impactCode": "SAF_02_01_014",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-TOX-HC03-03",
-       "controlLabel": "Gas detection where technically appropriate",
-       "hierarchyCode": "HC03",
-       "instruction": "Use appropriate refrigerant gas detection where required by the approved system and site risk assessment.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-TOX-HC04-02",
-       "controlLabel": "SDS and product-specific emergency arrangements",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify refrigerant identity, SDS, leak response, specialist authorization and approved emergency arrangements.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RFG-01-A004-T01-R07",
-     "hazardCode": "SAF_01_10_119",
-     "hazardLabel": "Refrigerant cold burn",
-     "hazardCategory": "Thermal",
-     "energySourceCode": "SAF_03_08_008",
-     "energySourceLabel": "Refrigeration system",
-     "exposure": "Refrigerant cold burn during ‘Review refrigeration compressor suction and discharge trends’ on the industrial refrigeration compressor, at step 3 confirm refrigerant type, load and authorized observation point; 4 read installed suction/discharge pressures, temperatures and power…; 5 compare to approved operating envelope and flag abnormal compression….",
-     "consequence": "Frostbite or deep cold burns from liquid refrigerant",
-     "injuryCodes": [
-      "INJ-COLD-01"
-     ],
-     "injuryLabels": [
-      "Frostbite and deep cold burns"
-     ],
-     "impactCode": "SAF_02_01_011",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-COLD-HC03-06",
-       "controlLabel": "Materials rated at minimum temperature",
-       "hierarchyCode": "HC03",
-       "instruction": "Verify components and equipment are rated for the minimum applicable refrigerant temperature.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-COLD-HC04-05",
-       "controlLabel": "Control access and exposure duration",
-       "hierarchyCode": "HC04",
-       "instruction": "Restrict exposure to refrigeration specialists and use approved handling, isolation and protection procedures.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    }
-   ],
-   "maxInitialScore": 20,
-   "maxResidualScore": 5,
-   "activityCode": "AEL-RFG-01-A004",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "efdae18a-d090-5249-9148-6082108f3ecd",
-    "taskId": "435a2618-5463-59cb-b1f9-1a22c33f0fc4",
-    "patternId": "b6212b9b-ca11-5a5c-aaab-152caacda409"
-   }
+   "risks": [],
+   "maxInitialScore": 0,
+   "maxResidualScore": 0,
+   "activityCode": "AEL-RFG-01-A004"
   }
  ]
 }

@@ -1,319 +1,169 @@
 {
  "code": "AEL-OPC-01-A003",
- "name": "Autonomous fluid check and replenishment",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.01",
- "subcategoryName": "Routine Preventive Maintenance",
- "activityTypeCode": "AT12",
- "activityTypeName": "Servicing and Cleaning",
- "nature": "CHECK_AND_DO",
- "objective": "Prevent deterioration at approved planned interval through autonomous fluid check and replenishment.",
+ "name": "Rectify slip and trip hazards at the machine",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.05",
+ "subcategoryName": "Safety Rectification",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Remove slip and trip hazards from leaks and debris.",
  "trigger": "",
- "frequencyCode": "FRQ-006",
- "frequencyLabel": "Quarterly",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-OPC-01-FM03"
+  "AEL-OPC-01-FM04"
  ],
  "disciplineCodes": [
-  "DIS-001"
+  "DIS-001",
+  "DIS-002"
  ],
- "energySourceCodes": [
-  "SAF_03_02_010",
-  "SAF_03_01_001",
-  "SAF_03_01_106"
- ],
- "energySourceLabels": [
-  "Moving machine element",
-  "AC mains",
-  "Motor control centre"
- ],
- "durationMinutes": 40,
- "governingClass": "AC03",
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 60,
+ "governingClass": "AC01",
  "taskClasses": [
-  "AC03"
+  "AC01"
  ],
- "permits": [
-  "SAF_08_01_003"
- ],
- "maxInitialScore": 45,
- "maxResidualScore": 10,
+ "permits": [],
+ "maxInitialScore": 18,
+ "maxResidualScore": 1,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "d3df4777-ea03-52fd-b183-e8e00dfd6741"
- },
  "tasks": [
   {
    "code": "AEL-OPC-01-A003-T01",
    "sequence": 1,
-   "name": "Inspect and top up approved accessible nonpressurized lubrication reservoir",
-   "nature": "CHECK_AND_DO",
-   "machineState": "STOPPED_ISOLATED",
-   "objective": "Prevent deterioration at approved planned interval. Inspect and top up approved accessible nonpressurized lubrication reservoir.",
+   "name": "Fix the leak source and the floor hazard",
+   "nature": "DO",
+   "machineState": "STOPPED_NOT_ISOLATED",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-001"
+    "DIS-001",
+    "DIS-002"
    ],
-   "energySourceCodes": [
-    "SAF_03_02_010",
-    "SAF_03_01_001",
-    "SAF_03_01_106"
-   ],
-   "energySourceLabels": [
-    "Moving machine element",
-    "AC mains",
-    "Motor control centre"
-   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of inspect and top up approved accessible nonpressurized lubrication reservoir.",
+     "title": "",
+     "instruction": "Stop the machine exterior with its normal control and confirm it is stopped; do not open guards or reach into moving parts.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre. Release or restrain stored energy: Moving machine element. Then attempt a start from every start point, prove absence of voltage at the point of work. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
-     "phase": "ISOLATE",
-     "minutes": 8,
+     "title": "",
+     "instruction": "Clean the spill and mark the area.",
+     "phase": "EXECUTE",
+     "minutes": 17,
      "crew": 1,
-     "holdPoint": true,
-     "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "holdPoint": false,
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_01_010"
+      "SAF_01_04_002"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Verify approved fill point, fluid identity and minimum/maximum marks",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "instruction": "Fit or empty the drip tray and report the leak source.",
+     "phase": "EXECUTE",
+     "minutes": 17,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Correct reservoir confirmed",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_04_002"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Inspect level and visible contamination without opening any pressurized system",
+     "instruction": "Repair floor grating or anti-slip surface.",
      "phase": "EXECUTE",
-     "minutes": 4,
+     "minutes": 16,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "As-found level recorded",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_04_002"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Top up using clean dedicated dispenser within approved range",
-     "phase": "EXECUTE",
-     "minutes": 5,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "As-left level recorded",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_04_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "",
-     "instruction": "Clean spills and report abnormal consumption",
-     "phase": "EXECUTE",
-     "minutes": 3,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Defects captured",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_04_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 7,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Operator-approved unpressurized lubrication reservoir. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_04_001",
-      "SAF_01_01_006",
-      "SAF_01_01_010"
-     ]
-    },
-    {
-     "step": 8,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
+     "instruction": "Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Fluid level documented against approved equipment-specific acceptance criteria",
-    "Fluid added documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Approved reservoir level within range and no uncontrolled contamination"
+    "Floor dry and safe"
    ],
-   "expectedEndState": "Approved reservoir level within range and no uncontrolled contamination",
-   "measurements": [
-    {
-     "code": "AEL-OPC-01-A003-T01-M01",
-     "name": "Fluid level",
-     "unit": "mm",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Operator-approved unpressurized lubrication reservoir test/inspection procedure for fluid level; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Operator-approved unpressurized lubrication reservoir OEM/design/quality/legal acceptance specification for fluid level"
-     }
-    },
-    {
-     "code": "AEL-OPC-01-A003-T01-M02",
-     "name": "Fluid added",
-     "unit": "mL",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Operator-approved unpressurized lubrication reservoir test/inspection procedure for fluid added; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Operator-approved unpressurized lubrication reservoir OEM/design/quality/legal acceptance specification for fluid added"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Dedicated dispenser",
-    "Approved lubricant",
-    "Wipes"
+    "Spill kit"
    ],
    "spares": [],
-   "competencies": [
-    "Competent operations personnel for Operator-approved unpressurized lubrication reservoir",
-    "Approved inspect and top up approved accessible nonpressurized lubrication reservoir method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Operator-approved unpressurized lubrication reservoir"
+     "Machine exterior and operator care points"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
-    "SAF_09_04_001",
-    "SAF_09_03_001",
-    "SAF_09_01_003",
-    "SAF_09_04_003",
-    "SAF_09_03_002"
+    "SAF_09_04_003"
    ],
-   "durationMinutes": 40,
+   "durationMinutes": 60,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "targetSubcategory": "MT03.05",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Operator-approved unpressurized lubrication reservoir manufacturer/model maintenance or approved engineering procedure: Inspect and top up approved accessible nonpressurized lubrication reservoir",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -326,18 +176,17 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "yes",
-     "door": "yes",
-     "moving": "yes",
+     "body": "no",
+     "door": "no",
+     "moving": "no",
      "otherExposure": "no",
      "inching": "no",
-     "loss": "no",
-     "infeasible": "no"
+     "nonEnergy": "no"
     },
     "verdict": {
-     "code": "AC03",
-     "label": "Full LOTO",
-     "reason": "Hazardous energy exposure: full LOTO is the default.",
+     "code": "AC01",
+     "label": "No Risk",
+     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
      "exception": false,
      "complete": true
     },
@@ -350,17 +199,17 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "otherExposure",
@@ -373,242 +222,25 @@
       "answer": "no"
      },
      {
-      "key": "loss",
-      "question": "Would full isolation cause substantial production or process-state loss?",
-      "answer": "no"
-     },
-     {
-      "key": "infeasible",
-      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
+      "key": "nonEnergy",
+      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
       "answer": "no"
      }
     ],
     "additionalClasses": [],
     "additionalPermits": [],
-    "permits": [
-     "SAF_08_01_003"
-    ]
+    "permits": []
    },
    "risks": [
     {
      "code": "AEL-OPC-01-A003-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Inspect and top up approved accessible nonpressurized lubrication reservoir’ on the operator-approved unpressurized lubrication reservoir, at step 1 confirm maintenance objective and scope; 3 verify approved fill point, fluid identity and minimum/maximum marks; 4 inspect level and visible contamination without opening any…; 5 top up using clean dedicated dispenser within approved range; 6 clean spills and report abnormal consumption; 8 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
-     "injuryCodes": [
-      "INJ-HUM-01"
-     ],
-     "injuryLabels": [
-      "Task-specific crush or impact injury"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-OPC-01-A003-T01-R02",
-     "hazardCode": "SAF_01_01_006",
-     "hazardLabel": "Crushing between machine parts",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_010",
-     "energySourceLabel": "Moving machine element",
-     "exposure": "Crushing between machine parts during ‘Inspect and top up approved accessible nonpressurized lubrication reservoir’ on the operator-approved unpressurized lubrication reservoir, at step 2 establish verified safe intervention state; 3 verify approved fill point, fluid identity and minimum/maximum marks; 4 inspect level and visible contamination without opening any…; 5 top up using clean dedicated dispenser within approved range; 6 clean spills and report abnormal consumption; 7 restore protection and document release or safe hold.",
-     "consequence": "Crush injury or amputation",
-     "injuryCodes": [
-      "INJ-CRU-01"
-     ],
-     "injuryLabels": [
-      "Finger crush fracture"
-     ],
-     "impactCode": "SAF_02_01_005",
-     "initial": {
-      "P": 3,
-      "S": 3,
-      "E": 3,
-      "A": 1,
-      "score": 27,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-CRU-HC03-03",
-       "controlLabel": "Mechanical blocking or restraint for raised or spring-loaded parts",
-       "hierarchyCode": "HC03",
-       "instruction": "Where raised or spring-loaded mechanisms exist, fit approved rated blocking/restraints before exposure.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 9,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-CRU-HC04-01",
-       "controlLabel": "Isolation and stored energy verification before entry",
-       "hierarchyCode": "HC04",
-       "instruction": "Control all movement and verify isolation/stored energy before entry or physical contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-CRU-HC04-03",
-       "controlLabel": "Mark exclusion zones and prohibit bypass",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain safe hand placement and exclusion zone; never bypass protective functions.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 2,
-      "A": 1,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-OPC-01-A003-T01-R03",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Inspect and top up approved accessible nonpressurized lubrication reservoir’ on the operator-approved unpressurized lubrication reservoir, at step 2 establish verified safe intervention state; 3 verify approved fill point, fluid identity and minimum/maximum marks; 4 inspect level and visible contamination without opening any…; 5 top up using clean dedicated dispenser within approved range; 6 clean spills and report abnormal consumption; 7 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
-     "injuryCodes": [
-      "INJ-ROT-01"
-     ],
-     "injuryLabels": [
-      "Scalp avulsion or degloving"
-     ],
-     "impactCode": "SAF_02_01_004",
-     "initial": {
-      "P": 3,
-      "S": 5,
-      "E": 3,
-      "A": 1,
-      "score": 45,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 15,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
-       "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 10,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-OPC-01-A003-T01-R04",
-     "hazardCode": "SAF_01_04_001",
-     "hazardLabel": "Oil spill",
+     "hazardCode": "SAF_01_04_002",
+     "hazardLabel": "Wet floor",
      "hazardCategory": "Slips and trips",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Oil spill during ‘Inspect and top up approved accessible nonpressurized lubrication reservoir’ on the operator-approved unpressurized lubrication reservoir, at step 5 top up using clean dedicated dispenser within approved range; 6 clean spills and report abnormal consumption; 7 restore protection and document release or safe hold.",
-     "consequence": "Slip/fall injury",
+     "exposure": "Wet or contaminated floor around the machine exterior during ‘Fix the leak source and the floor hazard’.",
+     "consequence": "Slip or trip at floor level",
      "injuryCodes": [
       "INJ-SLIP-01"
      ],
@@ -618,8 +250,8 @@
      "impactCode": "SAF_02_01_007",
      "initial": {
       "P": 3,
-      "S": 3,
-      "E": 2,
+      "S": 2,
+      "E": 3,
       "A": 1,
       "score": 18,
       "band": "Low",
@@ -628,14 +260,14 @@
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-SLIP-HC03-01",
-       "controlLabel": "Drainage and containment",
-       "hierarchyCode": "HC03",
-       "instruction": "Provide compatible drip containment where lubricant or fluid can be released.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
+       "controlCode": "CTL-SLIP-HC01-02",
+       "controlLabel": "Repair leaks and remove spill source",
+       "hierarchyCode": "HC01",
+       "instruction": "Stop the leak at its source before working in the area.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 6,
+       "scoreAfterClosure": 2,
        "bandAfterClosure": "Low"
       },
       {
@@ -643,36 +275,41 @@
        "controlCode": "CTL-SLIP-HC04-01",
        "controlLabel": "Prompt spill response and housekeeping inspection",
        "hierarchyCode": "HC04",
-       "instruction": "Clean spills promptly and verify walking surfaces before leaving.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
+       "instruction": "Mop or absorb spills and keep the access route to the machine exterior clear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 3,
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-SLIP-HC05-01",
+       "controlLabel": "Slip-resistant footwear selected for surface and contaminant",
+       "hierarchyCode": "HC05",
+       "instruction": "Slip-resistant safety footwear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 1,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 3,
+      "S": 1,
       "E": 1,
       "A": 1,
-      "score": 3,
+      "score": 1,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 45,
-   "maxResidualScore": 10,
-   "activityCode": "AEL-OPC-01-A003",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "d3df4777-ea03-52fd-b183-e8e00dfd6741",
-    "taskId": "b61bf827-5fb0-5105-9b60-86903990eb60",
-    "patternId": "2c5f57c4-f53d-5595-8eea-1010cf49f42e"
-   }
+   "maxInitialScore": 18,
+   "maxResidualScore": 1,
+   "activityCode": "AEL-OPC-01-A003"
   }
  ]
 }

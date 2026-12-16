@@ -1,89 +1,291 @@
 {
  "code": "AEL-BRK-01",
- "name": "Industrial brake",
+ "name": "Industrial brake (thruster, disc or drum)",
  "family": "Power transmission",
- "status": "PLANNED",
- "description": "Spring-applied, electro-hydraulic or disc brake on a drive train or hoist.",
- "function": "Stop and hold the drive train safely.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Spring-applied, thruster or solenoid-released brake acting on a disc or drum, with pads or shoes, springs, release mechanism and wear indicator.",
+ "function": "Stop and hold the drive or load within the required time and torque when commanded or on loss of power.",
+ "performanceStandard": "Braking torque and stopping time to specification; lining thickness above minimum; release confirmed by limit switch.",
+ "operatingContext": "A safety function on hoisting and inclined conveyors; wear, contamination and spring fatigue reduce torque.",
  "sectors": [
   "SEC-MIN",
   "SEC-MET",
+  "SEC-CEM",
+  "SEC-PWR",
   "SEC-LOG",
   "SEC-MFG",
-  "SEC-MAR"
+  "SEC-PPR"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Conveyor holding brakes",
+  "Crane and hoist brakes",
+  "Mill and kiln brakes"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-003"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_005",
+  "SAF_03_04_004",
+  "SAF_03_08_004",
+  "SAF_03_03_001",
+  "SAF_03_03_005"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Spring",
+  "Hydraulic cylinder",
+  "Hot surface",
+  "Suspended load",
+  "Inclined conveyor"
+ ],
  "components": [
   {
    "code": "AEL-BRK-01-C01",
    "name": "Brake disc or drum",
-   "function": ""
+   "function": "Friction surface"
   },
   {
    "code": "AEL-BRK-01-C02",
    "name": "Pads or shoes",
-   "function": ""
+   "function": "Friction material"
   },
   {
    "code": "AEL-BRK-01-C03",
    "name": "Thruster or solenoid",
-   "function": ""
+   "function": "Releases the brake"
   },
   {
    "code": "AEL-BRK-01-C04",
    "name": "Springs",
-   "function": ""
+   "function": "Apply the brake"
   },
   {
    "code": "AEL-BRK-01-C05",
    "name": "Wear indicator",
-   "function": ""
+   "function": "Shows lining wear"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-BRK-01-FM01",
+   "component": "Pads or shoes",
+   "function": "",
+   "failureMode": "Linings worn or contaminated",
+   "failureMasterCode": "FM-I-21EB196C6CF7",
+   "failureMasterLabel": "Friction interface fails to generate braking force",
+   "mechanism": "Wear and oil or dust contamination",
+   "causes": [
+    "Oil leaks",
+    "High energy stops"
+   ],
+   "localEffect": "Longer stopping",
+   "endEffect": "Load runaway",
+   "detectionMethods": [
+    "Lining thickness",
+    "Stopping test"
+   ],
+   "severity": 10,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 160,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BRK-01-A001",
+    "AEL-BRK-01-A003",
+    "AEL-BRK-01-A004",
+    "AEL-BRK-01-A005",
+    "AEL-BRK-01-A006",
+    "AEL-BRK-01-A007",
+    "AEL-BRK-01-A008",
+    "AEL-BRK-01-A009",
+    "AEL-BRK-01-A011"
+   ]
+  },
+  {
+   "code": "AEL-BRK-01-FM02",
+   "component": "Springs",
+   "function": "",
+   "failureMode": "Spring fatigue",
+   "failureMasterCode": "FM-I-A4190FE0CA3B",
+   "failureMasterLabel": "Brake system fails to develop required braking force",
+   "mechanism": "Spring set or fatigue reduces force",
+   "causes": [
+    "Age",
+    "Overheating"
+   ],
+   "localEffect": "Reduced torque",
+   "endEffect": "Load runaway",
+   "detectionMethods": [
+    "Torque test"
+   ],
+   "severity": 10,
+   "occurrence": 2,
+   "detection": 6,
+   "rpn": 120,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-BRK-01-A006",
+    "AEL-BRK-01-A007",
+    "AEL-BRK-01-A008",
+    "AEL-BRK-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-BRK-01-FM03",
+   "component": "Thruster or solenoid",
+   "function": "",
+   "failureMode": "Brake fails to release",
+   "failureMasterCode": "FM-I-106765454136",
+   "failureMasterLabel": "Actuator fails to produce movement",
+   "mechanism": "Thruster oil loss or coil failure",
+   "causes": [
+    "Leaks",
+    "Coil burn"
+   ],
+   "localEffect": "Dragging brake",
+   "endEffect": "Overheating and fire",
+   "detectionMethods": [
+    "Release switch",
+    "Temperature"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BRK-01-A001",
+    "AEL-BRK-01-A002",
+    "AEL-BRK-01-A004",
+    "AEL-BRK-01-A010",
+    "AEL-BRK-01-A011",
+    "AEL-BRK-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-BRK-01-FM04",
+   "component": "Brake disc or drum",
+   "function": "",
+   "failureMode": "Disc scored or cracked",
+   "failureMasterCode": "FM-I-4D87273B8114",
+   "failureMasterLabel": "Contact surface fails to maintain profile",
+   "mechanism": "Thermal cracking and scoring",
+   "causes": [
+    "Dragging",
+    "Worn linings"
+   ],
+   "localEffect": "Uneven braking",
+   "endEffect": "Brake failure",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BRK-01-A003",
+    "AEL-BRK-01-A010",
+    "AEL-BRK-01-A012",
+    "AEL-BRK-01-A013"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The brake does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the brake beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The brake is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the brake because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The brake has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  },
+  {
+   "subcategoryCode": "MT03.07",
+   "subcategoryName": "Performance Restoration",
+   "reason": "The brake has a single function with no independent subsystems: loss of function is total, so partial breakdown restoration does not apply."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 13,
+   "notApplicable": 6,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 2,
+  "activities": 13,
+  "tasks": 13,
+  "steps": 61,
+  "risks": 22,
+  "mitigations": 82,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 21,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
    "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 4,
+   "AT01": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT14": 1,
+   "AT06": 1,
+   "AT05": 2,
+   "AT04": 1,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 5
+  }
  },
  "references": [],
  "executionAuthorized": false,

@@ -2,93 +2,282 @@
  "code": "AEL-SPV-01",
  "name": "Solar PV array and inverter",
  "family": "Renewable generation",
- "status": "PLANNED",
- "description": "PV modules, mounting, DC strings, combiner boxes and grid-tie inverters.",
- "function": "Convert solar energy to AC power safely and efficiently.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "PV modules on a mounting structure, DC strings and combiner boxes, grid-tie inverters, AC protection and monitoring.",
+ "function": "Convert solar energy to AC power safely at the expected yield.",
+ "performanceStandard": "Performance ratio at or above the design value; no string faults; inverter availability at target; insulation resistance within limits.",
+ "operatingContext": "DC strings stay live in daylight and cannot be switched off at the modules; rooftop work brings fall hazards; dust lowers yield.",
  "sectors": [
-  "SEC-ENR",
+  "SEC-PWR",
   "SEC-AGR",
   "SEC-BLD",
   "SEC-TEL",
-  "SEC-WTR"
+  "SEC-WTR",
+  "SEC-MFG"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Rooftop PV plants",
+  "Ground-mounted PV plants",
+  "Solar water pumping"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-003",
+  "DIS-019"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_01_002",
+  "SAF_03_01_007",
+  "SAF_03_03_002",
+  "SAF_03_08_004"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "DC supply",
+  "Capacitor",
+  "Raised platform",
+  "Hot surface"
+ ],
  "components": [
   {
    "code": "AEL-SPV-01-C01",
    "name": "PV modules",
-   "function": ""
+   "function": "Generate DC power"
   },
   {
    "code": "AEL-SPV-01-C02",
    "name": "Mounting structure",
-   "function": ""
+   "function": "Supports modules"
   },
   {
    "code": "AEL-SPV-01-C03",
    "name": "DC cabling and combiner boxes",
-   "function": ""
+   "function": "Collect strings"
   },
   {
    "code": "AEL-SPV-01-C04",
    "name": "Inverters",
-   "function": ""
+   "function": "Convert to AC"
   },
   {
    "code": "AEL-SPV-01-C05",
    "name": "AC protection",
-   "function": ""
+   "function": "Protects the connection"
   },
   {
    "code": "AEL-SPV-01-C06",
    "name": "Monitoring",
-   "function": ""
+   "function": "Measures yield"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-SPV-01-FM01",
+   "component": "PV modules",
+   "function": "",
+   "failureMode": "Soiling lowers output",
+   "failureMasterCode": "FM-I-07EE3FD9CB64",
+   "failureMasterLabel": "PV array fails to convert available irradiance to required output",
+   "mechanism": "Dust and bird droppings",
+   "causes": [
+    "Dust",
+    "No cleaning"
+   ],
+   "localEffect": "Yield below expected",
+   "endEffect": "Energy loss",
+   "detectionMethods": [
+    "Performance ratio"
+   ],
+   "severity": 4,
+   "occurrence": 7,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-SPV-01-A003",
+    "AEL-SPV-01-A004",
+    "AEL-SPV-01-A012",
+    "AEL-SPV-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-SPV-01-FM02",
+   "component": "DC cabling and combiner boxes",
+   "function": "",
+   "failureMode": "String fault or arc",
+   "failureMasterCode": "FM-I-2E60D8FD3589",
+   "failureMasterLabel": "Conductor fails to maintain continuity",
+   "mechanism": "Connector failure or cable damage",
+   "causes": [
+    "Poor crimping",
+    "Rodents",
+    "UV"
+   ],
+   "localEffect": "String current zero; burn marks",
+   "endEffect": "Fire and energy loss",
+   "detectionMethods": [
+    "String monitoring",
+    "Thermography"
+   ],
+   "severity": 9,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 108,
+   "criticality": "High",
+   "recommendedActions": [
+    "AEL-SPV-01-A002",
+    "AEL-SPV-01-A005",
+    "AEL-SPV-01-A007",
+    "AEL-SPV-01-A011",
+    "AEL-SPV-01-A012",
+    "AEL-SPV-01-A013",
+    "AEL-SPV-01-A015"
+   ]
+  },
+  {
+   "code": "AEL-SPV-01-FM03",
+   "component": "Inverters",
+   "function": "",
+   "failureMode": "Inverter trips or fails",
+   "failureMasterCode": "FM-I-615304FB9BDC",
+   "failureMasterLabel": "Power conversion unit fails to provide output",
+   "mechanism": "Fan or capacitor failure, overheating",
+   "causes": [
+    "Dust in heatsink",
+    "Ageing"
+   ],
+   "localEffect": "Inverter offline alarm",
+   "endEffect": "Energy loss",
+   "detectionMethods": [
+    "Monitoring alarms"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 2,
+   "rpn": 48,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-SPV-01-A001",
+    "AEL-SPV-01-A004",
+    "AEL-SPV-01-A006",
+    "AEL-SPV-01-A008",
+    "AEL-SPV-01-A009",
+    "AEL-SPV-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-SPV-01-FM04",
+   "component": "PV modules",
+   "function": "",
+   "failureMode": "Hot spot or delamination",
+   "failureMasterCode": "FM-I-A3C53A297F7F",
+   "failureMasterLabel": "Item fails to maintain required performance",
+   "mechanism": "Cell cracks, bypass diode failure",
+   "causes": [
+    "Hail",
+    "Handling damage"
+   ],
+   "localEffect": "Hot cell on thermography",
+   "endEffect": "Module loss and fire risk",
+   "detectionMethods": [
+    "Thermography"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SPV-01-A003",
+    "AEL-SPV-01-A005",
+    "AEL-SPV-01-A006",
+    "AEL-SPV-01-A010",
+    "AEL-SPV-01-A015"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The PV plant does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The PV plant is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the PV plant because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The PV plant has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 15,
+   "notApplicable": 4,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
-  "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "failureModes": 4,
+  "highCriticality": 1,
+  "activities": 15,
+  "tasks": 15,
+  "steps": 72,
+  "risks": 27,
+  "mitigations": 130,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
-   "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
+   "MT02.05": 1,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 7,
+   "AT12": 1,
+   "AT07": 1,
+   "AT03": 1,
+   "AT14": 1,
+   "AT06": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC05": 5,
+   "AC06": 4,
+   "AC01": 4,
+   "AC03": 1,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,

@@ -3,15 +3,15 @@
  "name": "Filter replacement",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.06",
- "subcategoryName": "Preventive Overhaul",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Complete planned overhaul before expected failure through filter replacement.",
+ "objective": "Identify or act on measured condition deterioration through filter replacement.",
  "trigger": "",
- "frequencyCode": "FRQ-009",
- "frequencyLabel": "Every 2 years",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-AHU-01-FM01",
   "AEL-AHU-01-FM02",
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "a69e0297-d72c-5a50-8077-d083ea38cac5"
+  "activityId": "9a0eed6b-028e-571a-9840-ad7a936840f4"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Renew dry HVAC filter element bank",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Complete planned overhaul before expected failure. Renew dry HVAC filter element bank.",
+   "objective": "Identify or act on measured condition deterioration. Renew dry HVAC filter element bank.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -75,7 +75,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of renew dry hvac filter element bank.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of renew dry hvac filter element bank.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -192,7 +192,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -248,7 +248,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -655,8 +655,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "a69e0297-d72c-5a50-8077-d083ea38cac5",
-    "taskId": "69b25b67-c309-52d0-b13d-e9d5d95ca4c9",
+    "activityId": "9a0eed6b-028e-571a-9840-ad7a936840f4",
+    "taskId": "0160faa2-c3f9-5ee2-8f64-40ef2a0d26a2",
     "patternId": "f8588f80-c398-5c05-85b9-54042ea38f10"
    }
   }

@@ -1,21 +1,19 @@
 {
  "code": "AEL-PIP-01-A012",
- "name": "Hygienic maintenance — Do",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
- "activityTypeCode": "AT13",
- "activityTypeName": "Specialized Maintenance",
+ "name": "Valve servicing",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
+ "activityTypeCode": "AT12",
+ "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through hygienic maintenance.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Identify or act on measured condition deterioration through valve servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
-  "AEL-PIP-01-FM01",
-  "AEL-PIP-01-FM02",
-  "AEL-PIP-01-FM03"
+  "AEL-PIP-01-FM01"
  ],
  "disciplineCodes": [
   "DIS-002"
@@ -23,14 +21,16 @@
  "energySourceCodes": [
   "SAF_03_06_101",
   "SAF_03_07_126",
+  "SAF_03_03_001",
   "SAF_03_06_102"
  ],
  "energySourceLabels": [
   "Pressurized process liquid",
   "Mixed incompatible chemical inventory",
+  "Suspended load",
   "Water main"
  ],
- "durationMinutes": 68,
+ "durationMinutes": 88,
  "governingClass": "AC03",
  "taskClasses": [
   "AC03"
@@ -40,40 +40,42 @@
   "SAF_08_04_002",
   "SAF_08_04_007"
  ],
- "maxInitialScore": 48,
- "maxResidualScore": 6,
+ "maxInitialScore": 60,
+ "maxResidualScore": 10,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "26a00a4f-f602-56ef-848a-5b3f3c4e0327"
+  "activityId": "bddd562e-4e70-5004-98c0-aaf33c097fea"
  },
  "tasks": [
   {
    "code": "AEL-PIP-01-A012-T01",
    "sequence": 1,
-   "name": "Replace approved food-contact sanitary gasket",
+   "name": "Renew process valve seat and seal kit",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Replace approved food-contact sanitary gasket.",
+   "objective": "Identify or act on measured condition deterioration. Renew process valve seat and seal kit.",
    "disciplineCodes": [
     "DIS-002"
    ],
    "energySourceCodes": [
     "SAF_03_06_101",
     "SAF_03_07_126",
+    "SAF_03_03_001",
     "SAF_03_06_102"
    ],
    "energySourceLabels": [
     "Pressurized process liquid",
     "Mixed incompatible chemical inventory",
+    "Suspended load",
     "Water main"
    ],
    "steps": [
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of replace approved food-contact sanitary gasket.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of renew process valve seat and seal kit.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -88,7 +90,7 @@
     {
      "step": 2,
      "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: Pressurized process liquid; Water main. Then attempt a start from every start point, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "instruction": "Isolate and lock out: Pressurized process liquid; Water main. Release or restrain stored energy: Suspended load. Then attempt a start from every start point, confirm zero pressure on the gauges. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
      "phase": "ISOLATE",
      "minutes": 8,
      "crew": 1,
@@ -98,85 +100,92 @@
      "record": "",
      "hazardCodes": [
       "SAF_01_09_010",
+      "SAF_01_09_001",
       "SAF_01_08_001",
-      "SAF_01_21_002"
+      "SAF_01_06_003",
+      "SAF_01_01_010"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm product hold, cleaning/isolation status and approved food-contact gasket material",
-     "phase": "PREPARE",
-     "minutes": 10,
+     "instruction": "Verify medium, compatible seal kit, actuator isolation and line opening authorization",
+     "phase": "EXECUTE",
+     "minutes": 12,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Hygiene and material requirements verified",
+     "expectedResult": "Valve safe to open",
      "record": "",
      "hazardCodes": [
       "SAF_01_09_010",
-      "SAF_01_21_002",
+      "SAF_01_09_001",
+      "SAF_01_08_001",
+      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Open approved isolated joint, remove gasket and inspect sealing surfaces",
+     "instruction": "Disassemble valve per approved OEM sequence and inspect seat and stem",
      "phase": "EXECUTE",
-     "minutes": 12,
+     "minutes": 20,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Defect and foreign materials accounted for",
+     "expectedResult": "Defects documented",
      "record": "",
      "hazardCodes": [
       "SAF_01_09_010",
-      "SAF_01_08_001",
-      "SAF_01_21_002",
+      "SAF_01_09_001",
+      "SAF_01_06_003",
+      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Install approved gasket with correct joint assembly and traceable material",
+     "instruction": "Fit specified seals and reassemble to approved torque and orientation",
      "phase": "EXECUTE",
-     "minutes": 12,
+     "minutes": 20,
      "crew": 1,
      "holdPoint": false,
      "critical": true,
-     "expectedResult": "Joint restored",
+     "expectedResult": "Seal kit installed",
      "record": "",
      "hazardCodes": [
       "SAF_01_09_010",
+      "SAF_01_09_001",
       "SAF_01_08_001",
-      "SAF_01_21_002",
+      "SAF_01_06_003",
+      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 6,
      "title": "",
-     "instruction": "Arrange approved sanitation, leak check and quality release",
-     "phase": "EXECUTE",
-     "minutes": 10,
+     "instruction": "Perform authorized leak and position verification Complete all physical work under verified isolation. Before any test requiring restored energy, secure guards/covers and affected boundaries, clear personnel and obtain the approved controlled-test authorization; otherwise retain safe hold. Re-isolate and verify before further physical work.",
+     "phase": "TEST",
+     "minutes": 12,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Hygienic acceptance evidence recorded",
+     "expectedResult": "Valve acceptance evidence complete",
      "record": "",
      "hazardCodes": [
       "SAF_01_09_010",
-      "SAF_01_08_001",
-      "SAF_01_21_002",
+      "SAF_01_09_001",
+      "SAF_01_01_010",
       "SAF_01_19_101"
      ]
     },
     {
      "step": 7,
      "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Food-contact hygienic pipe joint. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
+     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Isolatable process valve. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
      "phase": "CLOSE",
      "minutes": 6,
      "crew": 1,
@@ -186,13 +195,15 @@
      "record": "",
      "hazardCodes": [
       "SAF_01_09_010",
-      "SAF_01_21_002"
+      "SAF_01_09_001",
+      "SAF_01_06_003",
+      "SAF_01_01_010"
      ]
     },
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -206,65 +217,65 @@
     }
    ],
    "acceptanceCriteria": [
-    "Leak test documented against approved equipment-specific acceptance criteria",
-    "Material lot documented against approved equipment-specific acceptance criteria",
+    "Seat leakage documented against approved equipment-specific acceptance criteria",
+    "Travel time documented against approved equipment-specific acceptance criteria",
     "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Food-contact joint restored and sanitation/release documented"
+    "Valve seat renewed and approved leak/response checks passed or held"
    ],
-   "expectedEndState": "Food-contact joint restored and sanitation/release documented",
+   "expectedEndState": "Valve seat renewed and approved leak/response checks passed or held",
    "measurements": [
     {
      "code": "AEL-PIP-01-A012-T01-M01",
-     "name": "Leak test",
-     "unit": "",
-     "dataType": "LIST",
+     "name": "Seat leakage",
+     "unit": "mL/min",
+     "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Food-contact hygienic pipe joint test/inspection procedure for leak test; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Isolatable process valve test/inspection procedure for seat leakage; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Food-contact hygienic pipe joint OEM/design/quality/legal acceptance specification for leak test"
+      "source": "Installed Isolatable process valve OEM/design/quality/legal acceptance specification for seat leakage"
      }
     },
     {
      "code": "AEL-PIP-01-A012-T01-M02",
-     "name": "Material lot",
-     "unit": "",
-     "dataType": "LIST",
+     "name": "Travel time",
+     "unit": "s",
+     "dataType": "DECIMAL",
      "asFoundAsLeft": true,
      "trend": true,
-     "method": "Approved Food-contact hygienic pipe joint test/inspection procedure for material lot; capture method, instrument ID, actual operating conditions and traceability.",
+     "method": "Approved Isolatable process valve test/inspection procedure for travel time; capture method, instrument ID, actual operating conditions and traceability.",
      "limits": {
       "min": null,
       "max": null,
       "warning": null,
       "allowedValues": [],
-      "source": "Installed Food-contact hygienic pipe joint OEM/design/quality/legal acceptance specification for material lot"
+      "source": "Installed Isolatable process valve OEM/design/quality/legal acceptance specification for travel time"
      }
     }
    ],
    "tools": [
-    "Approved sanitary gasket",
-    "Dedicated clean tools",
-    "Quality release checklist"
+    "OEM seal kit",
+    "Compatible tools",
+    "Containment"
    ],
    "spares": [],
    "competencies": [
-    "Competent mechanical personnel for Food-contact hygienic pipe joint",
-    "Approved replace approved food-contact sanitary gasket method",
+    "Competent mechanical personnel for Isolatable process valve",
+    "Approved renew process valve seat and seal kit method",
     "Site-specific safe work and stop-work authorization",
     "Equipment-specific hazardous energy isolation"
    ],
    "applicability": {
     "equipmentClasses": [
-     "Food-contact hygienic pipe joint"
+     "Isolatable process valve"
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -275,9 +286,13 @@
    "ppeCodes": [
     "SAF_09_01_005",
     "SAF_09_03_002",
-    "SAF_09_01_004"
+    "SAF_09_01_003",
+    "SAF_09_01_004",
+    "SAF_09_01_001",
+    "SAF_09_04_001",
+    "SAF_09_03_001"
    ],
-   "durationMinutes": 68,
+   "durationMinutes": 88,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -312,7 +327,7 @@
     },
     {
      "key": "equipment_specific_required",
-     "title": "Installed Food-contact hygienic pipe joint manufacturer/model maintenance or approved engineering procedure: Replace approved food-contact sanitary gasket",
+     "title": "Installed Isolatable process valve manufacturer/model maintenance or approved engineering procedure: Renew process valve seat and seal kit",
      "url": "",
      "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
     }
@@ -329,9 +344,9 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "no",
-     "door": "no",
-     "moving": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
      "otherExposure": "yes",
      "inching": "no",
      "loss": "no",
@@ -353,17 +368,17 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "otherExposure",
@@ -405,7 +420,7 @@
      "hazardCategory": "Human factors",
      "energySourceCode": "",
      "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Replace approved food-contact sanitary gasket’ on the food-contact hygienic pipe joint, at step 1 confirm maintenance objective and scope; 3 confirm product hold, cleaning/isolation status and approved…; 4 open approved isolated joint, remove gasket and inspect sealing…; 5 install approved gasket with correct joint assembly and traceable…; 6 arrange approved sanitation, leak check and quality release; 8 complete category-specific maintenance feedback.",
+     "exposure": "Incorrect equipment identification during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 1 confirm maintenance objective and scope; 3 verify medium, compatible seal kit, actuator isolation and line…; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 6 perform authorized leak and position verification complete all…; 8 complete category-specific maintenance feedback.",
      "consequence": "Task-specific harm from wrong equipment or action",
      "injuryCodes": [
       "INJ-HUM-01"
@@ -479,7 +494,7 @@
      "hazardCategory": "Pressure",
      "energySourceCode": "SAF_03_06_101",
      "energySourceLabel": "Pressurized process liquid",
-     "exposure": "Pressurized pipe opening during ‘Replace approved food-contact sanitary gasket’ on the food-contact hygienic pipe joint, at step 2 establish verified safe intervention state; 3 confirm product hold, cleaning/isolation status and approved…; 4 open approved isolated joint, remove gasket and inspect sealing…; 5 install approved gasket with correct joint assembly and traceable…; 6 arrange approved sanitation, leak check and quality release; 7 restore protection and document release or safe hold.",
+     "exposure": "Pressurized pipe opening during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 3 verify medium, compatible seal kit, actuator isolation and line…; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 6 perform authorized leak and position verification complete all…; 7 restore protection and document release or safe hold.",
      "consequence": "Fluid jet, pressure release or fragmentation injury",
      "injuryCodes": [
       "INJ-PRS-01"
@@ -536,12 +551,74 @@
     },
     {
      "code": "AEL-PIP-01-A012-T01-R03",
+     "hazardCode": "SAF_01_09_001",
+     "hazardLabel": "Compressed air release",
+     "hazardCategory": "Pressure",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Compressed air release during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 3 verify medium, compatible seal kit, actuator isolation and line…; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 6 perform authorized leak and position verification complete all…; 7 restore protection and document release or safe hold.",
+     "consequence": "Air injection, eye injury or uncontrolled motion",
+     "injuryCodes": [
+      "INJ-PNE-01"
+     ],
+     "injuryLabels": [
+      "Eye injury from particles or air jet"
+     ],
+     "impactCode": "SAF_02_01_009",
+     "initial": {
+      "P": 3,
+      "S": 4,
+      "E": 2,
+      "A": 1,
+      "score": 24,
+      "band": "Moderate",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-PNE-HC03-01",
+       "controlLabel": "Lockable supply isolation and controlled exhaust",
+       "hierarchyCode": "HC03",
+       "instruction": "For intervention, isolate air supply and use approved controlled exhaust; keep circuits closed for external checks.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-PNE-HC04-01",
+       "controlLabel": "Verify depressurized state and prevent reaccumulation",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify depressurized state and prevent pressure reaccumulation before opening or actuator access.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 4,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 4,
+      "E": 1,
+      "A": 1,
+      "score": 4,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PIP-01-A012-T01-R04",
      "hazardCode": "SAF_01_08_001",
      "hazardLabel": "Corrosive chemical splash",
      "hazardCategory": "Chemicals",
      "energySourceCode": "SAF_03_07_126",
      "energySourceLabel": "Mixed incompatible chemical inventory",
-     "exposure": "Corrosive chemical splash during ‘Replace approved food-contact sanitary gasket’ on the food-contact hygienic pipe joint, at step 2 establish verified safe intervention state; 4 open approved isolated joint, remove gasket and inspect sealing…; 5 install approved gasket with correct joint assembly and traceable…; 6 arrange approved sanitation, leak check and quality release.",
+     "exposure": "Corrosive chemical splash during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 3 verify medium, compatible seal kit, actuator isolation and line…; 5 fit specified seals and reassemble to approved torque and orientation.",
      "consequence": "Chemical skin or eye burn",
      "injuryCodes": [
       "INJ-ACID-01"
@@ -633,101 +710,151 @@
      }
     },
     {
-     "code": "AEL-PIP-01-A012-T01-R04",
-     "hazardCode": "SAF_01_21_002",
-     "hazardLabel": "Food product contamination",
-     "hazardCategory": "Specialist operations",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Replace approved food-contact sanitary gasket’ on the food-contact hygienic pipe joint, at step 2 establish verified safe intervention state; 3 confirm product hold, cleaning/isolation status and approved…; 4 open approved isolated joint, remove gasket and inspect sealing…; 5 install approved gasket with correct joint assembly and traceable…; 6 arrange approved sanitation, leak check and quality release; 7 restore protection and document release or safe hold.",
-     "consequence": "Product contamination and consumer illness",
+     "code": "AEL-PIP-01-A012-T01-R05",
+     "hazardCode": "SAF_01_06_003",
+     "hazardLabel": "Swinging suspended load",
+     "hazardCategory": "Lifting",
+     "energySourceCode": "SAF_03_03_001",
+     "energySourceLabel": "Suspended load",
+     "exposure": "Swinging suspended load during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 7 restore protection and document release or safe hold.",
+     "consequence": "Crush injury or fatal impact",
      "injuryCodes": [
-      "INJ-FOOD-01"
+      "INJ-GRV-01"
      ],
      "injuryLabels": [
-      "Foodborne illness in exposed consumers"
+      "Crush injury or traumatic amputation"
      ],
-     "impactCode": "SAF_02_04_004",
+     "impactCode": "SAF_02_01_005",
      "initial": {
       "P": 3,
-      "S": 4,
+      "S": 5,
       "E": 2,
       "A": 2,
-      "score": 48,
+      "score": 60,
+      "band": "High",
+      "tolerable": false
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-GRV-HC03-03",
+       "controlLabel": "Engineered lifting points and rated attachments",
+       "hierarchyCode": "HC03",
+       "instruction": "Use rated approved lifting points and attachments when handling heavy parts.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 20,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-GRV-HC04-01",
+       "controlLabel": "Competent lifting plan and inspection",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify competent lift plan, load mass, capacity and lifting accessory condition before any lift.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-GRV-HC04-03",
+       "controlLabel": "Prohibit work beneath unsupported loads",
+       "hierarchyCode": "HC04",
+       "instruction": "No work beneath unsupported loads.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 5,
+      "E": 1,
+      "A": 2,
+      "score": 10,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-PIP-01-A012-T01-R06",
+     "hazardCode": "SAF_01_01_010",
+     "hazardLabel": "Unexpected machine startup",
+     "hazardCategory": "Mechanical",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Unexpected machine startup during ‘Renew process valve seat and seal kit’ on the isolatable process valve, at step 2 establish verified safe intervention state; 3 verify medium, compatible seal kit, actuator isolation and line…; 4 disassemble valve per approved oem sequence and inspect seat and stem; 5 fit specified seals and reassemble to approved torque and orientation; 6 perform authorized leak and position verification complete all…; 7 restore protection and document release or safe hold.",
+     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
+     "injuryCodes": [
+      "INJ-ROT-01"
+     ],
+     "injuryLabels": [
+      "Scalp avulsion or degloving"
+     ],
+     "impactCode": "SAF_02_01_004",
+     "initial": {
+      "P": 3,
+      "S": 5,
+      "E": 3,
+      "A": 1,
+      "score": 45,
       "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-FOOD-HC02-03",
-       "controlLabel": "Use hygienic compatible materials",
-       "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the food-contact hygienic pipe joint; no glass or brittle plastic in the zone.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "controlCode": "CTL-ROT-HC03-06",
+       "controlLabel": "Lockable energy isolation and restraint of residual motion",
+       "hierarchyCode": "HC03",
+       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 24,
-       "bandAfterClosure": "Moderate"
+       "scoreAfterClosure": 15,
+       "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
        "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
+       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
        "verification": "Competent verification of actual equipment-specific control; record evidence where required",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-FOOD-HC04-02",
-       "controlLabel": "Verify sanitation and line clearance",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-FOOD-HC04-03",
-       "controlLabel": "Traceability and hold/release procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 2,
-      "score": 6,
+      "S": 5,
+      "E": 2,
+      "A": 1,
+      "score": 10,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 48,
-   "maxResidualScore": 6,
+   "maxInitialScore": 60,
+   "maxResidualScore": 10,
    "activityCode": "AEL-PIP-01-A012",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "26a00a4f-f602-56ef-848a-5b3f3c4e0327",
-    "taskId": "a34b59e1-a0b6-59bd-8ecb-c469c77c488f",
-    "patternId": "0cb5b3fd-60c0-5559-a474-eab12937a49d"
+    "activityId": "bddd562e-4e70-5004-98c0-aaf33c097fea",
+    "taskId": "b9d368a1-b3fb-5460-8182-893725f71d40",
+    "patternId": "777631a6-8b56-53ed-85b8-f427e5c397fa"
    }
   }
  ]

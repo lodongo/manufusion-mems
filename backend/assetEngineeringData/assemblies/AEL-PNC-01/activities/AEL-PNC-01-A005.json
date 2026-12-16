@@ -1,280 +1,215 @@
 {
  "code": "AEL-PNC-01-A005",
- "name": "Pneumatic inspection",
- "categoryCode": "MT01",
- "categoryName": "Breakdown Maintenance",
- "subcategoryCode": "MT01.02",
- "subcategoryName": "Partial Breakdown",
- "activityTypeCode": "AT07",
- "activityTypeName": "Inspection and Verification",
- "nature": "CHECK",
- "objective": "Restore lost subsystem or degraded required function through pneumatic inspection.",
- "trigger": "Restore lost subsystem or degraded required function: raised from a work request, a defect or a linked follow-up.",
+ "name": "Restore product-contact air quality",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.06",
+ "subcategoryName": "Quality Rectification",
+ "activityTypeCode": "AT13",
+ "activityTypeName": "Specialized Maintenance",
+ "nature": "CHECK_AND_DO",
+ "objective": "Restore oil- and water-free air where air contacts product or packaging.",
+ "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-PNC-01-FM01",
-  "AEL-PNC-01-FM05"
+  "AEL-PNC-01-FM02"
  ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-025",
+  "DIS-041"
  ],
  "energySourceCodes": [
   "SAF_03_05_001",
   "SAF_03_05_003",
   "SAF_03_05_113",
-  "SAF_03_02_010"
+  "SAF_03_01_001",
+  "SAF_03_01_106"
  ],
  "energySourceLabels": [
   "Compressed air header",
   "Pneumatic cylinder",
   "Trapped pneumatic pressure between valves",
-  "Moving machine element"
+  "AC mains",
+  "Motor control centre"
  ],
- "durationMinutes": 27,
- "governingClass": "AC01",
+ "durationMinutes": 120,
+ "governingClass": "AC03",
  "taskClasses": [
-  "AC01"
+  "AC03"
  ],
- "permits": [],
- "maxInitialScore": 20,
- "maxResidualScore": 5,
+ "permits": [
+  "SAF_08_01_003"
+ ],
+ "maxInitialScore": 48,
+ "maxResidualScore": 6,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "f0a13b44-dd26-51aa-be2e-87ea858cb112"
- },
  "tasks": [
   {
    "code": "AEL-PNC-01-A005-T01",
    "sequence": 1,
-   "name": "Inspect pneumatic air preparation unit and leakage",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Restore lost subsystem or degraded required function. Inspect pneumatic air preparation unit and leakage.",
+   "name": "Check and restore point-of-use air quality",
+   "nature": "CHECK_AND_DO",
+   "machineState": "STOPPED_ISOLATED",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-002"
+    "DIS-025",
+    "DIS-041"
    ],
    "energySourceCodes": [
     "SAF_03_05_001",
     "SAF_03_05_003",
     "SAF_03_05_113",
-    "SAF_03_02_010"
+    "SAF_03_01_001",
+    "SAF_03_01_106"
    ],
    "energySourceLabels": [
     "Compressed air header",
     "Pneumatic cylinder",
     "Trapped pneumatic pressure between valves",
-    "Moving machine element"
+    "AC mains",
+    "Motor control centre"
    ],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs. Confirm asset/assembly identity and applicability of inspect pneumatic air preparation unit and leakage.",
+     "title": "",
+     "instruction": "Confirm the machine pneumatics identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe FRL air preparation unit only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Compressed air header; Pneumatic cylinder; Trapped pneumatic pressure between valves. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges.",
+     "phase": "ISOLATE",
+     "minutes": 15,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_01_001",
-      "SAF_01_11_001"
+      "SAF_01_09_107"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Read installed regulator pressure and inspect bowl and drain externally",
-     "phase": "EXECUTE",
-     "minutes": 4,
+     "instruction": "Test air at the point of use for oil, water and particles against the ISO 8573 class required.",
+     "phase": "TEST",
+     "minutes": 30,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Pressure and bowl condition recorded",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_01_001",
-      "SAF_01_11_001",
-      "SAF_01_19_101"
+      "SAF_01_09_107",
+      "SAF_01_21_002"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Use approved noncontact leak survey at accessible connections",
+     "instruction": "Replace coalescing and sterile filter elements.",
      "phase": "EXECUTE",
-     "minutes": 5,
+     "minutes": 30,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Leak locations recorded",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_01_001",
-      "SAF_01_11_001",
-      "SAF_01_19_101"
+      "SAF_01_09_107",
+      "SAF_01_21_002"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Check filter indicator and compare to approved service criterion",
+     "instruction": "Retest after the correction and record the result against the requirement.",
      "phase": "EXECUTE",
-     "minutes": 4,
+     "minutes": 30,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Filter status established",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_09_001",
-      "SAF_01_01_001",
-      "SAF_01_11_001",
-      "SAF_01_19_101"
+      "SAF_01_09_107",
+      "SAF_01_21_002"
      ]
     },
     {
      "step": 6,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record subsystem recovery, remaining restrictions and actual functional loss duration.",
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
      "phase": "CLOSE",
-     "minutes": 5,
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "critical": true,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Regulated pressure documented against approved equipment-specific acceptance criteria",
-    "Leak rate documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Pneumatic supply condition and leak findings documented"
+    "Air quality class met"
    ],
-   "expectedEndState": "Pneumatic supply condition and leak findings documented",
-   "measurements": [
-    {
-     "code": "AEL-PNC-01-A005-T01-M01",
-     "name": "Regulated pressure",
-     "unit": "kPa",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved FRL air preparation unit test/inspection procedure for regulated pressure; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed FRL air preparation unit OEM/design/quality/legal acceptance specification for regulated pressure"
-     }
-    },
-    {
-     "code": "AEL-PNC-01-A005-T01-M02",
-     "name": "Leak rate",
-     "unit": "L/min",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved FRL air preparation unit test/inspection procedure for leak rate; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed FRL air preparation unit OEM/design/quality/legal acceptance specification for leak rate"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Ultrasonic leak detector",
-    "Installed gauge"
+    "Air quality test kit"
    ],
-   "spares": [],
-   "competencies": [
-    "Competent mechanical personnel for FRL air preparation unit",
-    "Approved inspect pneumatic air preparation unit and leakage method",
-    "Site-specific safe work and stop-work authorization"
+   "spares": [
+    "Filter elements"
    ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "FRL air preparation unit"
+     "Machine pneumatics (FRL, valve manifold, cylinders)"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
-    "SAF_09_01_003",
-    "SAF_09_04_001",
-    "SAF_09_02_002"
+    "SAF_09_01_003"
    ],
-   "durationMinutes": 27,
+   "durationMinutes": 120,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "targetSubcategory": "MT03.06",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed FRL air preparation unit manufacturer/model maintenance or approved engineering procedure: Inspect pneumatic air preparation unit and leakage",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -287,17 +222,18 @@
     "revision": 1,
     "answers": {
      "routine": "no",
-     "body": "no",
-     "door": "no",
-     "moving": "no",
-     "otherExposure": "no",
+     "body": "yes",
+     "door": "yes",
+     "moving": "yes",
+     "otherExposure": "yes",
      "inching": "no",
-     "nonEnergy": "no"
+     "loss": "no",
+     "infeasible": "no"
     },
     "verdict": {
-     "code": "AC01",
-     "label": "No Risk",
-     "reason": "No credible exposure identified in the defined scope. Verify screening and reassess if conditions change.",
+     "code": "AC03",
+     "label": "Full LOTO",
+     "reason": "Hazardous energy exposure: full LOTO is the default.",
      "exception": false,
      "complete": true
     },
@@ -310,22 +246,22 @@
      {
       "key": "body",
       "question": "Does any body part enter the equipment or an associated danger zone?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "door",
       "question": "Does a guard or access door need to be opened, removed or bypassed?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "moving",
       "question": "Is interaction with moving parts, unexpected motion or stored energy possible?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "otherExposure",
       "question": "Is there any other credible hazardous-energy exposure (electrical, pressure, thermal, chemical or gravity)?",
-      "answer": "no"
+      "answer": "yes"
      },
      {
       "key": "inching",
@@ -333,113 +269,50 @@
       "answer": "no"
      },
      {
-      "key": "nonEnergy",
-      "question": "Are there any other credible hazards or permit-triggering conditions (height, confined spaces, lifting, traffic, etc.)?",
+      "key": "loss",
+      "question": "Would full isolation cause substantial production or process-state loss?",
+      "answer": "no"
+     },
+     {
+      "key": "infeasible",
+      "question": "Is full isolation technically infeasible for the necessary task, or would it introduce additional safety hazards?",
       "answer": "no"
      }
     ],
     "additionalClasses": [],
     "additionalPermits": [],
-    "permits": []
+    "permits": [
+     "SAF_08_01_003"
+    ]
    },
    "risks": [
     {
      "code": "AEL-PNC-01-A005-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Inspect pneumatic air preparation unit and leakage’ on the frl air preparation unit, at step 1 confirm maintenance objective and scope; 3 read installed regulator pressure and inspect bowl and drain…; 4 use approved noncontact leak survey at accessible connections; 5 check filter indicator and compare to approved service criterion; 6 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
-     "injuryCodes": [
-      "INJ-HUM-01"
-     ],
-     "injuryLabels": [
-      "Task-specific crush or impact injury"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-PNC-01-A005-T01-R02",
-     "hazardCode": "SAF_01_09_001",
-     "hazardLabel": "Compressed air release",
+     "hazardCode": "SAF_01_09_107",
+     "hazardLabel": "Trapped pneumatic pressure",
      "hazardCategory": "Pressure",
      "energySourceCode": "SAF_03_05_001",
      "energySourceLabel": "Compressed air header",
-     "exposure": "Compressed air release during ‘Inspect pneumatic air preparation unit and leakage’ on the frl air preparation unit, at step 2 confirm safe external observation boundary; 3 read installed regulator pressure and inspect bowl and drain…; 4 use approved noncontact leak survey at accessible connections; 5 check filter indicator and compare to approved service criterion.",
-     "consequence": "Air injection, eye injury or uncontrolled motion",
+     "exposure": "Compressed air trapped in the machine pneumatics pipework, valves or actuators during ‘Check and restore point-of-use air quality’; opening a fitting releases it or moves an actuator.",
+     "consequence": "Air jet injury, whipping hose or actuator motion",
      "injuryCodes": [
-      "INJ-PNE-01"
+      "INJ-PNE-01",
+      "INJ-PNE-04",
+      "INJ-PNE-05"
      ],
      "injuryLabels": [
-      "Eye injury from particles or air jet"
+      "Eye injury from particles or air jet",
+      "Crushing by actuator",
+      "Laceration from whipping hose"
      ],
      "impactCode": "SAF_02_01_009",
      "initial": {
-      "P": 2,
+      "P": 3,
       "S": 4,
       "E": 2,
       "A": 1,
-      "score": 16,
-      "band": "Low",
+      "score": 24,
+      "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
@@ -448,7 +321,7 @@
        "controlCode": "CTL-PNE-HC03-01",
        "controlLabel": "Lockable supply isolation and controlled exhaust",
        "hierarchyCode": "HC03",
-       "instruction": "Close and lock the frl air preparation unit air supply valve and open the lockable dump valve to exhaust downstream air.",
+       "instruction": "Close and lock the machine pneumatics air supply valve and open the lockable dump valve to exhaust downstream air.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
@@ -457,122 +330,120 @@
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-PNE-HC04-03",
-       "controlLabel": "Inspect hoses and fittings",
+       "controlCode": "CTL-PNE-HC03-02",
+       "controlLabel": "Pressure indicator at trapped circuits",
+       "hierarchyCode": "HC03",
+       "instruction": "Confirm zero on the downstream gauge; exhaust trapped air at each actuator port before removing it.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 8,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-PNE-HC04-04",
+       "controlLabel": "Assess secondary air supplies and gravity",
        "hierarchyCode": "HC04",
-       "instruction": "Inspect accessible hoses and fittings from protected position without opening or contacting pressurized components.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Support loads held by cylinders before exhausting air so they cannot drop.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 4,
        "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-PNE-HC05-01",
+       "controlLabel": "Eye protection with side shields",
+       "hierarchyCode": "HC05",
+       "instruction": "Safety glasses with side shields while venting.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 3,
+       "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 4,
+      "S": 3,
       "E": 1,
       "A": 1,
-      "score": 4,
+      "score": 3,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     },
     {
-     "code": "AEL-PNC-01-A005-T01-R03",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
-     "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_02_010",
-     "energySourceLabel": "Moving machine element",
-     "exposure": "Exposed rotating shaft during ‘Inspect pneumatic air preparation unit and leakage’ on the frl air preparation unit, at step 2 confirm safe external observation boundary; 3 read installed regulator pressure and inspect bowl and drain…; 4 use approved noncontact leak survey at accessible connections; 5 check filter indicator and compare to approved service criterion.",
-     "consequence": "Entanglement if guarding is breached",
+     "code": "AEL-PNC-01-A005-T01-R02",
+     "hazardCode": "SAF_01_21_002",
+     "hazardLabel": "Food product contamination",
+     "hazardCategory": "Specialist operations",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Product-contact surfaces, product or packaging of the machine pneumatics exposed during ‘Check and restore point-of-use air quality’; tools, parts, lubricants, debris or people can contaminate them.",
+     "consequence": "Foreign material, chemical or microbial contamination of food or packaging reaching the consumer",
      "injuryCodes": [
-      "INJ-ROT-01"
+      "INJ-FOOD-01"
      ],
      "injuryLabels": [
-      "Scalp avulsion or degloving"
+      "Foodborne illness in exposed consumers"
      ],
-     "impactCode": "SAF_02_01_004",
+     "impactCode": "SAF_02_04_004",
      "initial": {
-      "P": 2,
-      "S": 5,
+      "P": 3,
+      "S": 4,
       "E": 2,
-      "A": 1,
-      "score": 20,
-      "band": "Low",
+      "A": 2,
+      "score": 48,
+      "band": "Moderate",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Maintain intact guards and approved reach-distance protection throughout observation.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FOOD-HC02-03",
+       "controlLabel": "Use hygienic compatible materials",
+       "hierarchyCode": "HC02",
+       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the machine pneumatics; no glass or brittle plastic in the zone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
+       "scoreAfterClosure": 24,
+       "bandAfterClosure": "Moderate"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-02",
-       "controlLabel": "Prohibit loose clothing, jewellery and reach into moving parts",
-       "hierarchyCode": "HC04",
-       "instruction": "Observe only from designated safe location; no reaching, loose clothing or intrusive contact.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-FOOD-HC03-01",
+       "controlLabel": "Hygienic equipment design and segregated flows",
+       "hierarchyCode": "HC03",
+       "instruction": "Remove or cover product and packaging, segregate the work zone and keep product-contact surfaces protected while ‘Check and restore point-of-use air quality’ is done.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 5,
+       "scoreAfterClosure": 12,
        "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-PNC-01-A005-T01-R04",
-     "hazardCode": "SAF_01_11_001",
-     "hazardLabel": "Excessive continuous noise",
-     "hazardCategory": "Physical agents",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Excessive continuous noise during ‘Inspect pneumatic air preparation unit and leakage’ on the frl air preparation unit, at step 2 confirm safe external observation boundary; 3 read installed regulator pressure and inspect bowl and drain…; 4 use approved noncontact leak survey at accessible connections; 5 check filter indicator and compare to approved service criterion.",
-     "consequence": "Noise-induced hearing loss",
-     "injuryCodes": [
-      "INJ-NOISE-01"
-     ],
-     "injuryLabels": [
-      "Noise-induced sensorineural hearing loss"
-     ],
-     "impactCode": "SAF_02_01_010",
-     "initial": {
-      "P": 3,
-      "S": 2,
-      "E": 3,
-      "A": 1,
-      "score": 18,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
+      },
       {
-       "sequence": 1,
-       "controlCode": "CTL-NOISE-HC03-01",
-       "controlLabel": "Acoustic enclosure and isolation",
+       "sequence": 3,
+       "controlCode": "CTL-FOOD-HC03-02",
+       "controlLabel": "Validated cleaning and sanitation system",
        "hierarchyCode": "HC03",
-       "instruction": "Keep acoustic enclosures and silencers of the frl air preparation unit fitted and closed.",
+       "instruction": "Run the validated clean or CIP of the machine pneumatics after the work and before product contact; record the cycle.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 12,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FOOD-HC04-02",
+       "controlLabel": "Verify sanitation and line clearance",
+       "hierarchyCode": "HC04",
+       "instruction": "Account for every tool, part and fastener; complete hygiene release and line clearance before restart.",
        "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
@@ -580,52 +451,33 @@
        "bandAfterClosure": "Low"
       },
       {
-       "sequence": 2,
-       "controlCode": "CTL-NOISE-HC04-01",
-       "controlLabel": "Noise survey and personal dosimetry",
+       "sequence": 5,
+       "controlCode": "CTL-FOOD-HC04-03",
+       "controlLabel": "Traceability and hold/release procedure",
        "hierarchyCode": "HC04",
-       "instruction": "Use approved noise survey/exposure information for the designated work location.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
+       "instruction": "Hold product made since the last good check until quality releases it if a part, fastener or fragment is missing.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-NOISE-HC05-01",
-       "controlLabel": "Hearing protectors selected for measured exposure and communication needs",
-       "hierarchyCode": "HC05",
-       "instruction": "Use hearing protection selected for assessed noise exposure where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 2,
+       "scoreAfterClosure": 6,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 1,
-      "E": 2,
-      "A": 1,
-      "score": 2,
+      "S": 3,
+      "E": 1,
+      "A": 2,
+      "score": 6,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
      }
     }
    ],
-   "maxInitialScore": 20,
-   "maxResidualScore": 5,
-   "activityCode": "AEL-PNC-01-A005",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "f0a13b44-dd26-51aa-be2e-87ea858cb112",
-    "taskId": "da2391da-eb3f-53af-9db7-76f3ec4954de",
-    "patternId": "f0d5eb32-dbea-5819-a385-1ecb13574d8c"
-   }
+   "maxInitialScore": 48,
+   "maxResidualScore": 6,
+   "activityCode": "AEL-PNC-01-A005"
   }
  ]
 }

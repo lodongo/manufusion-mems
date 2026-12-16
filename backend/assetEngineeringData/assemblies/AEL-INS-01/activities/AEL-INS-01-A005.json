@@ -8,7 +8,7 @@
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Spot drift.",
+ "objective": "Spot transmitter drift by comparing its reading with the local gauge each shift.",
  "trigger": "",
  "frequencyCode": "FRQ-003",
  "frequencyLabel": "Weekly",

@@ -8,7 +8,7 @@
  "activityTypeCode": "AT10",
  "activityTypeName": "Preservation and Return to Service",
  "nature": "DO",
- "objective": "Prevent corrosion.",
+ "objective": "Prevent corrosion and seizure of an idle crane and keep it fit for return to service.",
  "trigger": "",
  "frequencyCode": "FRQ-005",
  "frequencyLabel": "Monthly",

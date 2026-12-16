@@ -1,17 +1,17 @@
 {
  "code": "AEL-AHU-01-A009",
  "name": "Filtration inspection",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.02",
- "subcategoryName": "Autonomous Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.02",
+ "subcategoryName": "Partial Breakdown",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "CHECK",
- "objective": "Enable authorized operator care without intrusive maintenance through filtration inspection.",
- "trigger": "",
- "frequencyCode": "FRQ-002",
- "frequencyLabel": "Daily",
+ "objective": "Restore lost subsystem or degraded required function through filtration inspection.",
+ "trigger": "Restore lost subsystem or degraded required function: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-AHU-01-FM01",
   "AEL-AHU-01-FM05"
@@ -37,7 +37,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "53ee0d74-1b4c-5831-a55f-1e6ec9ba3a17"
+  "activityId": "603f2915-7ad2-5d26-b8d0-c05e38ba28db"
  },
  "tasks": [
   {
@@ -46,7 +46,7 @@
    "name": "Check HVAC or process air filter restriction",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Enable authorized operator care without intrusive maintenance. Check HVAC or process air filter restriction.",
+   "objective": "Restore lost subsystem or degraded required function. Check HVAC or process air filter restriction.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -60,7 +60,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope. Confirm asset/assembly identity and applicability of check hvac or process air filter restriction.",
+     "instruction": "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs. Confirm asset/assembly identity and applicability of check hvac or process air filter restriction.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -141,7 +141,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Confirm operator care complete, guards remain intact, abnormalities tagged and specialist defects referred.",
+     "instruction": "Record subsystem recovery, remaining restrictions and actual functional loss duration.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -194,7 +194,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope."
+     "Identify the failed subsystem, remaining functionality, operating restrictions and affected outputs."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -251,8 +251,7 @@
    "decision": {
     "revision": 1,
     "answers": {
-     "routine": "yes",
-     "stop": "no",
+     "routine": "no",
      "body": "no",
      "door": "no",
      "moving": "no",
@@ -271,11 +270,6 @@
      {
       "key": "routine",
       "question": "Is this a normal, routine, repetitive task integral to production?",
-      "answer": "yes"
-     },
-     {
-      "key": "stop",
-      "question": "Does the equipment need to stop to perform the task?",
       "answer": "no"
      },
      {
@@ -519,8 +513,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "53ee0d74-1b4c-5831-a55f-1e6ec9ba3a17",
-    "taskId": "465a90d0-0654-5969-988e-a61c5bc98a43",
+    "activityId": "603f2915-7ad2-5d26-b8d0-c05e38ba28db",
+    "taskId": "8b995e98-7a6a-57bb-99f6-759de29856f8",
     "patternId": "e801c22c-edf7-5cc9-969e-1e6581fd6f02"
    }
   }

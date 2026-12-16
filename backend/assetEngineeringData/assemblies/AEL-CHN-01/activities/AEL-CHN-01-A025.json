@@ -3,13 +3,13 @@
  "name": "Chain replacement",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.03",
- "subcategoryName": "Root Cause Elimination",
+ "subcategoryCode": "MT03.02",
+ "subcategoryName": "Permanent Rectification",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure through chain replacement.",
- "trigger": "Eliminate or investigate validated underlying cause of recurring defect or failure: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Implement durable permanent repair and remove temporary restriction only after approval through chain replacement.",
+ "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "4fc3686d-9304-5f72-82c1-d39e0780404d"
+  "activityId": "50c79440-b7e1-5840-9788-6a47768ddf0f"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Renew worn or failed roller drive chain",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Eliminate or investigate validated underlying cause of recurring defect or failure. Renew worn or failed roller drive chain.",
+   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Renew worn or failed roller drive chain.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -77,7 +77,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope. Confirm asset/assembly identity and applicability of renew worn or failed roller drive chain.",
+     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of renew worn or failed roller drive chain.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -206,7 +206,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record cause verification or action effectiveness evidence, remaining uncertainty and recurrence review date.",
+     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -279,7 +279,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link RCA or causal investigation, verified evidence, hypothesis status and approved corrective action scope."
+     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -302,7 +302,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.03",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -868,8 +868,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "4fc3686d-9304-5f72-82c1-d39e0780404d",
-    "taskId": "1cc04b85-4213-53db-858c-4f7aa659d148",
+    "activityId": "50c79440-b7e1-5840-9788-6a47768ddf0f",
+    "taskId": "41369e54-4528-5d40-8b98-5a73c2a4a618",
     "patternId": "aff6e07d-cc03-5ede-a504-f253fb96dcff"
    }
   }

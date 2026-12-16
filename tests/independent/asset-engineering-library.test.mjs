@@ -244,7 +244,42 @@ test('GitHub layout is one folder per assembly with one small file per activity;
 
 test('admin browser shows and edits activity types, timed steps, measurements, follow-up, references and standards',()=>{
  const ui=read('src/admin/AssetEngineeringLibraryBrowser.tsx');
- for(const s of ["key:'activityTypeCode'","key:'measurements'","key:'followUp'","key:'references'","key:'minutes'","key:'critical'","key:'hazardCodes'","function StandardsTab","'standards'","Save library header","stateLabel("])assert.ok(ui.includes(s),s);
+ for(const s of ["key:'activityTypeCode'","key:'measurements'","key:'followUp'","key:'references'","key:'minutes'","key:'critical'","key:'hazardCodes'","function StandardsTab","'standards'","Save library header","stateLabel(","function CoverageSection","subcategoryExclusions","Not-applicable reason"])assert.ok(ui.includes(s),s);
  const be=read('backend/assetEngineeringLibrary.ts');
  assert.ok(be.includes('activityTypes:ACTIVITY_TYPES')&&be.includes('subcategoryWorkflow:r.index.subcategoryWorkflow'));
+});
+
+test('one true catalogue: every assembly is authored and covers all 19 subcategories with activities or a justified not-applicable reason',()=>{
+ assert.equal(all.filter(a=>a.status==='PLANNED').length,0,'no listed-only assemblies remain');
+ assert.equal(authored.length,all.length);
+ assert.ok(all.length>=102);
+ for(const a of authored){
+  const done=new Set(a.activities.map(x=>x.subcategoryCode));
+  const na=new Map((a.subcategoryExclusions||[]).map(x=>[x.subcategoryCode,x.reason]));
+  for(const s of SUBS){
+   assert.ok(done.has(s)!==na.has(s),a.code+' '+s+' must have activities or a not-applicable reason, never both or neither');
+   if(na.has(s))assert.ok(na.get(s).length>=30,a.code+' '+s+' reason is specific');
+  }
+  assert.deepEqual(a.statistics.coverage.missing,[],a.code);
+  assert.equal(a.statistics.coverage.complete,true,a.code);
+  assert.equal(a.statistics.coverage.covered+a.statistics.coverage.notApplicable,19,a.code);
+ }
+});
+
+test('coverage is enforced by the model for GitHub, upload and Admin edits; the schema documents exclusions',()=>{
+ const raw=JSON.parse(JSON.stringify(asm('AEL-MOT-01')));
+ const gap=raw.activities.find(x=>x.subcategoryCode==='MT03.06')?'MT03.06':raw.activities[0].subcategoryCode;
+ raw.activities=raw.activities.filter(x=>x.subcategoryCode!==gap);
+ raw.subcategoryExclusions=(raw.subcategoryExclusions||[]).filter(x=>x.subcategoryCode!==gap);
+ const r=normalizeAssembly(masters,raw);
+ assert.ok(r.errors.some(e=>/must cover all 19 subcategories/.test(e)&&e.includes(gap)),r.errors.slice(0,5).join('\n'));
+ const both=JSON.parse(JSON.stringify(asm('AEL-MOT-01')));
+ both.subcategoryExclusions=[...(both.subcategoryExclusions||[]),{subcategoryCode:both.activities[0].subcategoryCode,reason:'This reason is long enough to pass the minimum length check.'}];
+ assert.ok(normalizeAssembly(masters,both).errors.some(e=>/cannot also be declared not applicable/.test(e)));
+ const short=JSON.parse(JSON.stringify(raw));short.subcategoryExclusions=[...short.subcategoryExclusions,{subcategoryCode:gap,reason:'n/a'}];
+ assert.ok(normalizeAssembly(masters,short).errors.some(e=>/too short/.test(e)),'a bare n/a is not a justification');
+ const planned={...raw,status:'PLANNED'};
+ assert.ok(!normalizeAssembly(masters,planned).errors.some(e=>/must cover all 19/.test(e)),'drafts in planning may be incomplete');
+ const sx=ENGINEERING_LIBRARY_SCHEMA.$defs?.assembly?.properties?.subcategoryExclusions||JSON.stringify(ENGINEERING_LIBRARY_SCHEMA).includes('subcategoryExclusions');
+ assert.ok(sx);
 });

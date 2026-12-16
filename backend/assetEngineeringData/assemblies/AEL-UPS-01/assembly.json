@@ -119,8 +119,6 @@
    "criticality": "High",
    "recommendedActions": [
     "AEL-UPS-01-A002",
-    "AEL-UPS-01-A003",
-    "AEL-UPS-01-A004",
     "AEL-UPS-01-A005",
     "AEL-UPS-01-A006",
     "AEL-UPS-01-A007",
@@ -129,11 +127,15 @@
     "AEL-UPS-01-A010",
     "AEL-UPS-01-A011",
     "AEL-UPS-01-A012",
+    "AEL-UPS-01-A013",
     "AEL-UPS-01-A014",
+    "AEL-UPS-01-A015",
     "AEL-UPS-01-A016",
-    "AEL-UPS-01-A017",
     "AEL-UPS-01-A018",
-    "AEL-UPS-01-A019"
+    "AEL-UPS-01-A020",
+    "AEL-UPS-01-A021",
+    "AEL-UPS-01-A022",
+    "AEL-UPS-01-A023"
    ]
   },
   {
@@ -161,16 +163,17 @@
    "rpn": 112,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-UPS-01-A002",
-    "AEL-UPS-01-A003",
-    "AEL-UPS-01-A008",
-    "AEL-UPS-01-A010",
+    "AEL-UPS-01-A004",
+    "AEL-UPS-01-A006",
+    "AEL-UPS-01-A007",
     "AEL-UPS-01-A012",
-    "AEL-UPS-01-A013",
-    "AEL-UPS-01-A015",
+    "AEL-UPS-01-A014",
     "AEL-UPS-01-A016",
-    "AEL-UPS-01-A018",
-    "AEL-UPS-01-A019"
+    "AEL-UPS-01-A017",
+    "AEL-UPS-01-A019",
+    "AEL-UPS-01-A020",
+    "AEL-UPS-01-A022",
+    "AEL-UPS-01-A023"
    ]
   },
   {
@@ -198,14 +201,15 @@
    "rpn": 96,
    "criticality": "Medium",
    "recommendedActions": [
-    "AEL-UPS-01-A004",
-    "AEL-UPS-01-A005",
-    "AEL-UPS-01-A006",
-    "AEL-UPS-01-A007",
+    "AEL-UPS-01-A003",
+    "AEL-UPS-01-A008",
     "AEL-UPS-01-A009",
+    "AEL-UPS-01-A010",
     "AEL-UPS-01-A011",
-    "AEL-UPS-01-A014",
-    "AEL-UPS-01-A017"
+    "AEL-UPS-01-A013",
+    "AEL-UPS-01-A015",
+    "AEL-UPS-01-A018",
+    "AEL-UPS-01-A021"
    ]
   },
   {
@@ -231,7 +235,8 @@
    "rpn": 108,
    "criticality": "High",
    "recommendedActions": [
-    "AEL-UPS-01-A001"
+    "AEL-UPS-01-A001",
+    "AEL-UPS-01-A003"
    ]
   },
   {
@@ -258,9 +263,6 @@
    "criticality": "Medium",
    "recommendedActions": [
     "AEL-UPS-01-A002",
-    "AEL-UPS-01-A003",
-    "AEL-UPS-01-A004",
-    "AEL-UPS-01-A005",
     "AEL-UPS-01-A006",
     "AEL-UPS-01-A007",
     "AEL-UPS-01-A008",
@@ -274,21 +276,43 @@
     "AEL-UPS-01-A016",
     "AEL-UPS-01-A017",
     "AEL-UPS-01-A018",
-    "AEL-UPS-01-A019"
+    "AEL-UPS-01-A019",
+    "AEL-UPS-01-A020",
+    "AEL-UPS-01-A021",
+    "AEL-UPS-01-A022",
+    "AEL-UPS-01-A023"
    ]
   }
  ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the UPS itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The UPS has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 17,
+   "notApplicable": 2,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
   "failureModes": 5,
   "highCriticality": 2,
-  "activities": 19,
-  "tasks": 19,
-  "steps": 134,
-  "risks": 86,
-  "mitigations": 226,
+  "activities": 23,
+  "tasks": 23,
+  "steps": 155,
+  "risks": 91,
+  "mitigations": 243,
   "measurements": 44,
-  "criticalSteps": 110,
+  "criticalSteps": 113,
   "importedTasks": 18,
   "activitiesBySubcategory": {
    "MT01.01": 1,
@@ -304,24 +328,28 @@
    "MT02.08": 1,
    "MT03.01": 2,
    "MT03.02": 1,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
+   "MT03.07": 1,
    "MT03.08": 1
   },
   "activitiesByType": {
    "AT15": 1,
+   "AT04": 1,
+   "AT05": 1,
+   "AT11": 1,
+   "AT13": 1,
    "AT12": 8,
    "AT07": 8,
    "AT10": 2
   },
   "intolerableResidual": 0,
   "tasksByClass": {
-   "AC06": 3,
-   "AC03": 8,
-   "AC01": 8
+   "AC06": 5,
+   "AC01": 10,
+   "AC03": 8
   }
  },
  "references": [],

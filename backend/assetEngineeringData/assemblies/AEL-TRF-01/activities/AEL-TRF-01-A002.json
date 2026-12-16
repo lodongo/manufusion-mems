@@ -8,7 +8,7 @@
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Stop oil loss.",
+ "objective": "Stop oil loss from the transformer tank, radiators or bushings before the level falls below the safe limit.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

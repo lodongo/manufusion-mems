@@ -1,17 +1,17 @@
 {
  "code": "AEL-RFG-01-A012",
  "name": "Refrigeration servicing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.02",
- "subcategoryName": "Permanent Rectification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Implement durable permanent repair and remove temporary restriction only after approval through refrigeration servicing.",
- "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Identify or act on measured condition deterioration through refrigeration servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-RFG-01-FM02",
   "AEL-RFG-01-FM03"
@@ -52,7 +52,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "fa79aa54-b785-585f-a149-475e0f99c179"
+  "activityId": "e59a1ddb-196a-593f-99b6-a09214f2ac90"
  },
  "tasks": [
   {
@@ -61,7 +61,7 @@
    "name": "Coordinate authorized refrigerant filter-drier replacement",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Coordinate authorized refrigerant filter-drier replacement.",
+   "objective": "Identify or act on measured condition deterioration. Coordinate authorized refrigerant filter-drier replacement.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -85,7 +85,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of coordinate authorized refrigerant filter-drier replacement.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of coordinate authorized refrigerant filter-drier replacement.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -193,7 +193,7 @@
     {
      "step": 7,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -265,7 +265,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -829,8 +829,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "fa79aa54-b785-585f-a149-475e0f99c179",
-    "taskId": "883084d7-fb78-590d-aa66-f42ea9554481",
+    "activityId": "e59a1ddb-196a-593f-99b6-a09214f2ac90",
+    "taskId": "2def0bba-a9ee-584f-943c-cfc055875ab2",
     "patternId": "6258a638-787b-5248-82d5-bb51b3864bca"
    }
   }

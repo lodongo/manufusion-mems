@@ -8,7 +8,7 @@
  "activityTypeCode": "AT13",
  "activityTypeName": "Specialized Maintenance",
  "nature": "DO",
- "objective": "Stop product loss.",
+ "objective": "Stop product loss through a passing relief valve and restore tight shut-off.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",

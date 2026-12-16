@@ -3,13 +3,13 @@
  "name": "Pneumatic actuator replacement",
  "categoryCode": "MT01",
  "categoryName": "Breakdown Maintenance",
- "subcategoryCode": "MT01.03",
- "subcategoryName": "Intermittent Breakdown",
+ "subcategoryCode": "MT01.01",
+ "subcategoryName": "Total Breakdown",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "CHECK_AND_DO",
- "objective": "Identify or eliminate intermittent functional failure through pneumatic actuator replacement.",
- "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Restore completely lost required function through pneumatic actuator replacement.",
+ "trigger": "Restore completely lost required function: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -48,7 +48,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "96e7bc29-835d-5915-9fa8-7a3034b5ccf9"
+  "activityId": "0578c32d-f304-5233-b568-ede21746b560"
  },
  "tasks": [
   {
@@ -57,7 +57,7 @@
    "name": "Replace pneumatic cylinder and verify stroke",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Identify or eliminate intermittent functional failure. Replace pneumatic cylinder and verify stroke.",
+   "objective": "Restore completely lost required function. Replace pneumatic cylinder and verify stroke.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -81,7 +81,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of replace pneumatic cylinder and verify stroke.",
+     "instruction": "Record affected function, stop time, failure evidence and immediate containment before work. Confirm asset/assembly identity and applicability of replace pneumatic cylinder and verify stroke.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -206,7 +206,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
+     "instruction": "Record restored function, machine restart time, downtime and RCA threshold evaluation.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -279,7 +279,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
+     "Record affected function, stop time, failure evidence and immediate containment before work."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -774,8 +774,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "96e7bc29-835d-5915-9fa8-7a3034b5ccf9",
-    "taskId": "96247482-7993-542a-8f34-11059ea803e0",
+    "activityId": "0578c32d-f304-5233-b568-ede21746b560",
+    "taskId": "4db8fdd6-e72b-5000-ac51-057df417cd1b",
     "patternId": "91c83d1d-f1bf-5901-b6dd-6cc031b5064a"
    }
   }

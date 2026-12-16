@@ -1,17 +1,17 @@
 {
  "code": "AEL-LAB-01-A010",
  "name": "Packaging performance restoration",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.03",
- "subcategoryName": "Condition-Based Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.03",
+ "subcategoryName": "Intermittent Breakdown",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Identify or act on measured condition deterioration through packaging performance restoration.",
- "trigger": "",
- "frequencyCode": "FRQ-012",
- "frequencyLabel": "On condition",
+ "objective": "Identify or eliminate intermittent functional failure through packaging performance restoration.",
+ "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-LAB-01-FM01"
  ],
@@ -48,7 +48,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "198d9ea4-3afd-51d3-b237-ba957f4b9282"
+  "activityId": "78949022-e7a7-56d7-a64c-e81708f2b0ae"
  },
  "tasks": [
   {
@@ -57,7 +57,7 @@
    "name": "Replace approved label guide roller and verify registration",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Identify or act on measured condition deterioration. Replace approved label guide roller and verify registration.",
+   "objective": "Identify or eliminate intermittent functional failure. Replace approved label guide roller and verify registration.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -81,7 +81,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of replace approved label guide roller and verify registration.",
+     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of replace approved label guide roller and verify registration.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -214,7 +214,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
+     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -269,7 +269,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
+     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -874,8 +874,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "198d9ea4-3afd-51d3-b237-ba957f4b9282",
-    "taskId": "3999803a-e6d5-5e98-a414-29a8e4056543",
+    "activityId": "78949022-e7a7-56d7-a64c-e81708f2b0ae",
+    "taskId": "64f1d9c4-58cb-5d10-a277-fa1f259e1d6a",
     "patternId": "243d36e9-5ac2-53db-ba53-300e78283e6d"
    }
   }

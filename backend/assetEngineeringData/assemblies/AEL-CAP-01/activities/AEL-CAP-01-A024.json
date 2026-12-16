@@ -3,13 +3,13 @@
  "name": "Quality calibration verification",
  "categoryCode": "MT03",
  "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "subcategoryCode": "MT03.06",
+ "subcategoryName": "Quality Rectification",
  "activityTypeCode": "AT15",
  "activityTypeName": "Testing, Measurement and Calibration",
  "nature": "CHECK",
- "objective": "Restore specified capacity, efficiency or functional performance through quality calibration verification.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
+ "objective": "Restore equipment-related product quality or hygienic performance through quality calibration verification.",
+ "trigger": "Restore equipment-related product quality or hygienic performance: raised from a work request, a defect or a linked follow-up.",
  "frequencyCode": "",
  "frequencyLabel": "",
  "addressesFailureModes": [
@@ -27,13 +27,13 @@
   "AC01"
  ],
  "permits": [],
- "maxInitialScore": 8,
- "maxResidualScore": 4,
+ "maxInitialScore": 16,
+ "maxResidualScore": 6,
  "status": "AUTHORED",
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "dfb0ab2b-a2f5-57d1-ad60-e10af5745e0f"
+  "activityId": "543fd68b-0c98-51b7-a7f7-7c4a6861fb0d"
  },
  "tasks": [
   {
@@ -42,7 +42,7 @@
    "name": "Verify handheld cap-removal torque tester using approved reference",
    "nature": "CHECK",
    "machineState": "OFFLINE_STANDBY",
-   "objective": "Restore specified capacity, efficiency or functional performance. Verify handheld cap-removal torque tester using approved reference.",
+   "objective": "Restore equipment-related product quality or hygienic performance. Verify handheld cap-removal torque tester using approved reference.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -52,7 +52,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of verify handheld cap-removal torque tester using approved reference.",
+     "instruction": "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope. Confirm asset/assembly identity and applicability of verify handheld cap-removal torque tester using approved reference.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -61,7 +61,8 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_21_002"
      ]
     },
     {
@@ -130,7 +131,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Record quality verification evidence, sanitation/line clearance where required and responsible quality disposition.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -139,7 +140,8 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101"
+      "SAF_01_19_101",
+      "SAF_01_21_002"
      ]
     }
    ],
@@ -183,7 +185,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -201,7 +203,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.06",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -372,6 +374,92 @@
     },
     {
      "code": "AEL-CAP-01-A024-T01-R02",
+     "hazardCode": "SAF_01_21_002",
+     "hazardLabel": "Food product contamination",
+     "hazardCategory": "Specialist operations",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Food product contamination during ‘Verify handheld cap-removal torque tester using approved reference’ on the packaging torque tester, at step 1 confirm maintenance objective and scope; 6 complete category-specific maintenance feedback.",
+     "consequence": "Product contamination and consumer illness",
+     "injuryCodes": [
+      "INJ-FOOD-01"
+     ],
+     "injuryLabels": [
+      "Foodborne illness in exposed consumers"
+     ],
+     "impactCode": "SAF_02_04_004",
+     "initial": {
+      "P": 2,
+      "S": 4,
+      "E": 1,
+      "A": 2,
+      "score": 16,
+      "band": "Low",
+      "tolerable": true
+     },
+     "mitigations": [
+      {
+       "sequence": 1,
+       "controlCode": "CTL-FOOD-HC02-03",
+       "controlLabel": "Use hygienic compatible materials",
+       "hierarchyCode": "HC02",
+       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the packaging torque tester; no glass or brittle plastic in the zone.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 2,
+       "controlCode": "CTL-FOOD-HC04-01",
+       "controlLabel": "Food safety hazard analysis and allergen control",
+       "hierarchyCode": "HC04",
+       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-FOOD-HC04-02",
+       "controlLabel": "Verify sanitation and line clearance",
+       "hierarchyCode": "HC04",
+       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-FOOD-HC04-03",
+       "controlLabel": "Traceability and hold/release procedure",
+       "hierarchyCode": "HC04",
+       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
+       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 6,
+       "bandAfterClosure": "Low"
+      }
+     ],
+     "residual": {
+      "P": 1,
+      "S": 3,
+      "E": 1,
+      "A": 2,
+      "score": 6,
+      "band": "Low",
+      "tolerable": true,
+      "basis": "ALL_MITIGATIONS_CLOSED"
+     }
+    },
+    {
+     "code": "AEL-CAP-01-A024-T01-R03",
      "hazardCode": "SAF_01_13_001",
      "hazardLabel": "Heavy manual lifting",
      "hazardCategory": "Ergonomics",
@@ -433,14 +521,14 @@
      }
     }
    ],
-   "maxInitialScore": 8,
-   "maxResidualScore": 4,
+   "maxInitialScore": 16,
+   "maxResidualScore": 6,
    "activityCode": "AEL-CAP-01-A024",
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "dfb0ab2b-a2f5-57d1-ad60-e10af5745e0f",
-    "taskId": "5cbd1146-d15b-5a53-a65a-9af77b4871ad",
+    "activityId": "543fd68b-0c98-51b7-a7f7-7c4a6861fb0d",
+    "taskId": "b156f838-c159-55d1-93de-45aec2821491",
     "patternId": "66534664-2f8e-52c7-8356-0c0fe7e778ac"
    }
   }

@@ -1,17 +1,17 @@
 {
  "code": "AEL-PIP-01-A006",
  "name": "Valve servicing",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.01",
- "subcategoryName": "Routine Preventive Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.01",
+ "subcategoryName": "Total Breakdown",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Prevent deterioration at approved planned interval through valve servicing.",
- "trigger": "",
- "frequencyCode": "FRQ-006",
- "frequencyLabel": "Quarterly",
+ "objective": "Restore completely lost required function through valve servicing.",
+ "trigger": "Restore completely lost required function: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-PIP-01-FM01"
  ],
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "d1f9d23d-fc29-5187-8bea-60269f9d08bf"
+  "activityId": "15f02859-e40c-5a0a-99fc-04b97e2f1992"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Renew process valve seat and seal kit",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Prevent deterioration at approved planned interval. Renew process valve seat and seal kit.",
+   "objective": "Restore completely lost required function. Renew process valve seat and seal kit.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -75,7 +75,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of renew process valve seat and seal kit.",
+     "instruction": "Record affected function, stop time, failure evidence and immediate containment before work. Confirm asset/assembly identity and applicability of renew process valve seat and seal kit.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -203,7 +203,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
+     "instruction": "Record restored function, machine restart time, downtime and RCA threshold evaluation.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -275,7 +275,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
+     "Record affected function, stop time, failure evidence and immediate containment before work."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -852,8 +852,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "d1f9d23d-fc29-5187-8bea-60269f9d08bf",
-    "taskId": "f83225f3-7c18-50cf-96a3-488124415608",
+    "activityId": "15f02859-e40c-5a0a-99fc-04b97e2f1992",
+    "taskId": "426bd254-28c9-585c-bcc8-9014648cd813",
     "patternId": "777631a6-8b56-53ed-85b8-f427e5c397fa"
    }
   }

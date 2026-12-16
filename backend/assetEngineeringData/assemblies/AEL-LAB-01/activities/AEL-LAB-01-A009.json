@@ -1,17 +1,17 @@
 {
  "code": "AEL-LAB-01-A009",
  "name": "Packaging condition inspection",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.03",
- "subcategoryName": "Condition-Based Maintenance",
+ "categoryCode": "MT01",
+ "categoryName": "Breakdown Maintenance",
+ "subcategoryCode": "MT01.03",
+ "subcategoryName": "Intermittent Breakdown",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Identify or act on measured condition deterioration through packaging condition inspection.",
- "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "objective": "Identify or eliminate intermittent functional failure through packaging condition inspection.",
+ "trigger": "Identify or eliminate intermittent functional failure: raised from a work request, a defect or a linked follow-up.",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-LAB-01-FM01",
   "AEL-LAB-01-FM03"
@@ -39,7 +39,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "3cd37ce2-daab-5676-a0f3-58fef1e0077f"
+  "activityId": "ebe54ab9-3a91-5221-b3bf-845983ef978c"
  },
  "tasks": [
   {
@@ -48,7 +48,7 @@
    "name": "Check label placement and registration error trend",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Identify or act on measured condition deterioration. Check label placement and registration error trend.",
+   "objective": "Identify or eliminate intermittent functional failure. Check label placement and registration error trend.",
    "disciplineCodes": [
     "DIS-041"
    ],
@@ -64,7 +64,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of check label placement and registration error trend.",
+     "instruction": "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention. Confirm asset/assembly identity and applicability of check label placement and registration error trend.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -146,7 +146,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
+     "instruction": "Record observed recurrence or non-reproduction, test conditions and monitoring period; do not declare unresolved intermittent faults eliminated.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -217,7 +217,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
+     "Preserve fault timestamps, frequency, operating conditions and repeatable event evidence before intervention."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -560,8 +560,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "3cd37ce2-daab-5676-a0f3-58fef1e0077f",
-    "taskId": "d4377ff7-e4a8-5cb2-a629-fbede2f46b0d",
+    "activityId": "ebe54ab9-3a91-5221-b3bf-845983ef978c",
+    "taskId": "df152afb-f9d1-5ecd-bbad-b87c5367f603",
     "patternId": "fa38a6a0-c29a-5efe-b669-072093b53c91"
    }
   }

@@ -1,17 +1,17 @@
 {
  "code": "AEL-WGH-01-A009",
  "name": "Weighing calibration",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.07",
- "subcategoryName": "Performance Restoration",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT15",
  "activityTypeName": "Testing, Measurement and Calibration",
  "nature": "CHECK_AND_DO",
- "objective": "Restore specified capacity, efficiency or functional performance through weighing calibration.",
- "trigger": "Restore specified capacity, efficiency or functional performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Identify or act on measured condition deterioration through weighing calibration.",
+ "trigger": "",
+ "frequencyCode": "FRQ-005",
+ "frequencyLabel": "Monthly",
  "addressesFailureModes": [
   "AEL-WGH-01-FM01",
   "AEL-WGH-01-FM04"
@@ -44,7 +44,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "1dfaeaf8-33a6-504a-8d81-7409e893ba7c"
+  "activityId": "37606749-06ba-58e8-9a41-7e043e5dcfde"
  },
  "tasks": [
   {
@@ -53,7 +53,7 @@
    "name": "Verify and adjust industrial load-cell scale",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore specified capacity, efficiency or functional performance. Verify and adjust industrial load-cell scale.",
+   "objective": "Identify or act on measured condition deterioration. Verify and adjust industrial load-cell scale.",
    "disciplineCodes": [
     "DIS-005"
    ],
@@ -71,7 +71,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Capture performance gap, comparable duty/load, approved design operating envelope and target performance. Confirm asset/assembly identity and applicability of verify and adjust industrial load-cell scale.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of verify and adjust industrial load-cell scale.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -189,7 +189,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare as-left data against the original performance gap at comparable duty; record residual deviation and follow-up.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -261,7 +261,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Capture performance gap, comparable duty/load, approved design operating envelope and target performance."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -284,7 +284,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.07",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -773,8 +773,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "1dfaeaf8-33a6-504a-8d81-7409e893ba7c",
-    "taskId": "7897de06-fee2-5301-be43-a404a2531444",
+    "activityId": "37606749-06ba-58e8-9a41-7e043e5dcfde",
+    "taskId": "6a4afaf5-7357-52e3-84e5-b1dc0e69585d",
     "patternId": "67a13816-b92c-555f-bb3f-307c5ecb363c"
    }
   }

@@ -55,7 +55,9 @@ export const ASSEMBLY_SCHEMA={type:'object',required:['code','name','family','de
  sectors:codes,typicalAssets:{type:'array',items:text(160)},disciplineCodes:codes,energySourceCodes:codes,
  components:{type:'array',items:{type:'object',required:['name'],properties:{code,name:text(120),function:text(300)}}},
  failureModes:{type:'array',items:failureMode},activities:{type:'array',items:activity},references:{type:'array',items:text(300)},
- statistics:ro({type:'object'}),executionAuthorized:ro({const:false})}};
+ subcategoryExclusions:{type:'array',maxItems:19,description:'Subcategories declared not applicable to this assembly, each with an engineering reason. Every one of the 19 subcategories must have activities or a justified exclusion.',
+  items:{type:'object',required:['subcategoryCode','reason'],properties:{subcategoryCode:{type:'string',pattern:'^MT0[1-3]\\.0[1-8]$'},reason:{type:'string',minLength:30,maxLength:600}}}},
+ statistics:ro({type:'object',description:'Includes coverage: covered, notApplicable, missing and complete'}),executionAuthorized:ro({const:false})}};
 export const ENGINEERING_LIBRARY_SCHEMA={
  $schema:'https://json-schema.org/draft/2020-12/schema',$id:'https://mems.manufusion/schemas/asset-engineering-library-1.1.0.json',
  title:'MEMS Asset Engineering Library 1.1.0',

@@ -1,17 +1,17 @@
 {
  "code": "AEL-RO-01-A014",
  "name": "Water treatment servicing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.02",
- "subcategoryName": "Permanent Rectification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Implement durable permanent repair and remove temporary restriction only after approval through water treatment servicing.",
- "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Identify or act on measured condition deterioration through water treatment servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-012",
+ "frequencyLabel": "On condition",
  "addressesFailureModes": [
   "AEL-RO-01-FM01",
   "AEL-RO-01-FM02"
@@ -51,7 +51,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "609995a0-0f3f-53bc-a15e-964d0ec5b277"
+  "activityId": "4650f31b-a4c5-580a-82b9-430a9eae896d"
  },
  "tasks": [
   {
@@ -60,7 +60,7 @@
    "name": "Replace approved reverse osmosis membrane elements",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Replace approved reverse osmosis membrane elements.",
+   "objective": "Identify or act on measured condition deterioration. Replace approved reverse osmosis membrane elements.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -84,7 +84,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of replace approved reverse osmosis membrane elements.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of replace approved reverse osmosis membrane elements.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -207,7 +207,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -279,7 +279,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -817,8 +817,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "609995a0-0f3f-53bc-a15e-964d0ec5b277",
-    "taskId": "ceb1bc85-8ed0-52cc-bce7-64d54d5ecc05",
+    "activityId": "4650f31b-a4c5-580a-82b9-430a9eae896d",
+    "taskId": "b5d32e97-328d-5e67-95fe-f1c8a12fbad9",
     "patternId": "1c59bb35-0877-5eb5-9350-af47d4bde152"
    }
   }

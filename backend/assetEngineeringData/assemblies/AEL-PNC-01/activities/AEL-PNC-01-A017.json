@@ -3,12 +3,12 @@
  "name": "Pneumatic inspection",
  "categoryCode": "MT02",
  "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.04",
- "subcategoryName": "Predictive Maintenance",
+ "subcategoryCode": "MT02.03",
+ "subcategoryName": "Condition-Based Maintenance",
  "activityTypeCode": "AT07",
  "activityTypeName": "Inspection and Verification",
  "nature": "CHECK",
- "objective": "Forecast or execute approved intervention before predicted failure through pneumatic inspection.",
+ "objective": "Identify or act on measured condition deterioration through pneumatic inspection.",
  "trigger": "",
  "frequencyCode": "FRQ-005",
  "frequencyLabel": "Monthly",
@@ -43,7 +43,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "25356a25-8542-55c8-84c7-5347c7fb1ff9"
+  "activityId": "aa54595c-fed9-57f2-8e1a-00b2b50c9f2e"
  },
  "tasks": [
   {
@@ -52,7 +52,7 @@
    "name": "Inspect pneumatic air preparation unit and leakage",
    "nature": "CHECK",
    "machineState": "RUNNING",
-   "objective": "Forecast or execute approved intervention before predicted failure. Inspect pneumatic air preparation unit and leakage.",
+   "objective": "Identify or act on measured condition deterioration. Inspect pneumatic air preparation unit and leakage.",
    "disciplineCodes": [
     "DIS-002"
    ],
@@ -72,7 +72,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis. Confirm asset/assembly identity and applicability of inspect pneumatic air preparation unit and leakage.",
+     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of inspect pneumatic air preparation unit and leakage.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -158,7 +158,7 @@
     {
      "step": 6,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record forecast or post-intervention baseline, uncertainty and next measurement; evaluate prediction accuracy after intervention.",
+     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -228,7 +228,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Review comparable condition history, forecast method, confidence, intervention decision and due window; intervention requires approved forecast basis."
+     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -247,7 +247,7 @@
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
-     "action": "PROPOSE_APPROVED_INTERVENTION_OR_CONDITION_RECHECK",
+     "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
@@ -622,8 +622,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "25356a25-8542-55c8-84c7-5347c7fb1ff9",
-    "taskId": "fbd6dc42-6514-59bb-8ec1-5d6e09504f71",
+    "activityId": "aa54595c-fed9-57f2-8e1a-00b2b50c9f2e",
+    "taskId": "1f4f4eef-e067-5c30-83d3-27c01612329f",
     "patternId": "f0d5eb32-dbea-5819-a385-1ecb13574d8c"
    }
   }

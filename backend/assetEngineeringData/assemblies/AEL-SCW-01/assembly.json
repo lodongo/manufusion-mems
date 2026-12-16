@@ -2,93 +2,291 @@
  "code": "AEL-SCW-01",
  "name": "Screw conveyor",
  "family": "Conveyors",
- "status": "PLANNED",
- "description": "Helical flight rotating in a trough or tube with hanger bearings and drive.",
- "function": "Convey and meter bulk solids.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Helical screw flight on a shaft turning in a U-trough or tube, supported by end bearings with seals and intermediate hanger bearings, driven by a gear motor, with inlet and outlet spouts.",
+ "function": "Convey or meter bulk material at the design rate without spillage, blockage or contamination.",
+ "performanceStandard": "Throughput at design speed; motor current within the normal band; flights and trough wear within limits; end seals tight; hanger bearings not seized.",
+ "operatingContext": "Abrasive or sticky materials wear flights and hangers; overfilling and blocked outlets cause overload; inspection covers give direct access to the flight.",
  "sectors": [
-  "SEC-FNB",
+  "SEC-MIN",
   "SEC-CEM",
   "SEC-AGR",
+  "SEC-FNB",
   "SEC-CHE",
-  "SEC-WST"
+  "SEC-PWR",
+  "SEC-WST",
+  "SEC-PPR",
+  "SEC-MET"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Cement and powder screws",
+  "Grain screws",
+  "Sludge cake screws"
+ ],
  "disciplineCodes": [
   "DIS-002"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_003",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Conveyor",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-SCW-01-C01",
    "name": "Screw flight and shaft",
-   "function": ""
+   "function": "Moves the material"
   },
   {
    "code": "AEL-SCW-01-C02",
    "name": "Trough or tube",
-   "function": ""
+   "function": "Contains the material"
   },
   {
    "code": "AEL-SCW-01-C03",
    "name": "Hanger bearings",
-   "function": ""
+   "function": "Support long screws between ends"
   },
   {
    "code": "AEL-SCW-01-C04",
    "name": "End bearings and seals",
-   "function": ""
+   "function": "Carry the shaft and seal the trough"
   },
   {
    "code": "AEL-SCW-01-C05",
    "name": "Drive unit",
-   "function": ""
+   "function": "Gear motor and coupling"
   },
   {
    "code": "AEL-SCW-01-C06",
    "name": "Inlet and outlet",
-   "function": ""
+   "function": "Admit and discharge material"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-SCW-01-FM01",
+   "component": "Screw flight and shaft",
+   "function": "",
+   "failureMode": "Flight worn thin or cracked",
+   "failureMasterCode": "FM-I-F7A108CF575B",
+   "failureMasterLabel": "Conveyor fails to transport material",
+   "mechanism": "Abrasive wear on the flight tip and face; fatigue cracks at flight-to-pipe welds",
+   "causes": [
+    "Abrasive material",
+    "Overfilling",
+    "Shock loads"
+   ],
+   "localEffect": "Reduced throughput, flight noise",
+   "endEffect": "Conveying stops; product build-up",
+   "detectionMethods": [
+    "Flight thickness measurement",
+    "Throughput versus speed"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SCW-01-A003",
+    "AEL-SCW-01-A005",
+    "AEL-SCW-01-A006",
+    "AEL-SCW-01-A010",
+    "AEL-SCW-01-A011",
+    "AEL-SCW-01-A012",
+    "AEL-SCW-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-SCW-01-FM02",
+   "component": "Hanger bearings",
+   "function": "",
+   "failureMode": "Hanger bearing seized or worn through",
+   "failureMasterCode": "FM-I-1EA1063C5697",
+   "failureMasterLabel": "Bearing fails to support smooth rotation",
+   "mechanism": "Material ingress into hanger bushes; lack of lubrication",
+   "causes": [
+    "No lubrication",
+    "Abrasive dust",
+    "Misalignment"
+   ],
+   "localEffect": "Squealing, high current",
+   "endEffect": "Shaft wear and coupling failure",
+   "detectionMethods": [
+    "Current trend",
+    "Noise",
+    "Inspection"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 4,
+   "rpn": 120,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-SCW-01-A001",
+    "AEL-SCW-01-A002",
+    "AEL-SCW-01-A003",
+    "AEL-SCW-01-A004",
+    "AEL-SCW-01-A005",
+    "AEL-SCW-01-A006",
+    "AEL-SCW-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-SCW-01-FM03",
+   "component": "Inlet and outlet",
+   "function": "",
+   "failureMode": "Outlet blocked and screw overloaded",
+   "failureMasterCode": "FM-I-8BB6D1F3D2CF",
+   "failureMasterLabel": "Feed system fails to maintain material passage",
+   "mechanism": "Downstream stoppage or bridging fills the screw",
+   "causes": [
+    "Downstream stop",
+    "Wet material"
+   ],
+   "localEffect": "Overload trip",
+   "endEffect": "Line stoppage and spill",
+   "detectionMethods": [
+    "Plug switch",
+    "Current"
+   ],
+   "severity": 6,
+   "occurrence": 5,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-SCW-01-A001",
+    "AEL-SCW-01-A007",
+    "AEL-SCW-01-A009"
+   ]
+  },
+  {
+   "code": "AEL-SCW-01-FM04",
+   "component": "End bearings and seals",
+   "function": "",
+   "failureMode": "End seal leaks material",
+   "failureMasterCode": "FM-I-F51D3FFCA525",
+   "failureMasterLabel": "Seal interface fails to maintain fit",
+   "mechanism": "Packing or lip seal wear lets material into the bearing",
+   "causes": [
+    "Seal wear",
+    "Shaft wear"
+   ],
+   "localEffect": "Dust leakage at shaft",
+   "endEffect": "Bearing failure and housekeeping",
+   "detectionMethods": [
+    "Visual check"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-SCW-01-A004",
+    "AEL-SCW-01-A008"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The screw conveyor does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the screw conveyor beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the screw conveyor itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The screw conveyor is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the screw conveyor because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The screw conveyor has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 13,
+   "notApplicable": 6,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 13,
+  "tasks": 13,
+  "steps": 72,
+  "risks": 26,
+  "mitigations": 96,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 24,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 3,
+   "AT08": 1,
+   "AT07": 2,
+   "AT03": 1,
+   "AT06": 1,
+   "AT05": 2,
+   "AT04": 1,
+   "AT13": 1,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 4,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,

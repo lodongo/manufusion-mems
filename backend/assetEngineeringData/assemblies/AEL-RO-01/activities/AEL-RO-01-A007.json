@@ -1,257 +1,134 @@
 {
  "code": "AEL-RO-01-A007",
- "name": "Water treatment condition monitoring",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.03",
- "subcategoryName": "Condition-Based Maintenance",
- "activityTypeCode": "AT03",
- "activityTypeName": "Condition Monitoring and Prognostics",
- "nature": "CHECK",
- "objective": "Identify or act on measured condition deterioration through water treatment condition monitoring.",
+ "name": "Improve RO recovery and energy use",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.04",
+ "subcategoryName": "Reliability Improvement",
+ "activityTypeCode": "AT05",
+ "activityTypeName": "Engineering Improvement",
+ "nature": "CHECK_AND_DO",
+ "objective": "Improve recovery within scaling limits.",
  "trigger": "",
- "frequencyCode": "FRQ-005",
- "frequencyLabel": "Monthly",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
   "AEL-RO-01-FM01",
-  "AEL-RO-01-FM04"
+  "AEL-RO-01-FM05"
  ],
  "disciplineCodes": [
-  "DIS-018"
+  "DIS-057",
+  "DIS-020"
  ],
- "energySourceCodes": [
-  "SAF_03_06_106",
-  "SAF_03_06_101",
-  "SAF_03_07_126"
- ],
- "energySourceLabels": [
-  "Reverse osmosis pressure vessel",
-  "Pressurized process liquid",
-  "Mixed incompatible chemical inventory"
- ],
- "durationMinutes": 38,
+ "energySourceCodes": [],
+ "energySourceLabels": [],
+ "durationMinutes": 180,
  "governingClass": "AC01",
  "taskClasses": [
   "AC01"
  ],
  "permits": [],
- "maxInitialScore": 48,
- "maxResidualScore": 6,
+ "maxInitialScore": 0,
+ "maxResidualScore": 0,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "4efd6c60-6f66-5834-9a42-1b85c5d79a67"
- },
  "tasks": [
   {
    "code": "AEL-RO-01-A007-T01",
    "sequence": 1,
-   "name": "Check reverse osmosis differential pressure and normalized permeate quality",
-   "nature": "CHECK",
-   "machineState": "RUNNING",
-   "objective": "Identify or act on measured condition deterioration. Check reverse osmosis differential pressure and normalized permeate quality.",
+   "name": "Assess recovery and energy improvements",
+   "nature": "CHECK_AND_DO",
+   "machineState": "NO_INTERVENTION",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-018"
+    "DIS-057",
+    "DIS-020"
    ],
-   "energySourceCodes": [
-    "SAF_03_06_106",
-    "SAF_03_06_101",
-    "SAF_03_07_126"
-   ],
-   "energySourceLabels": [
-    "Reverse osmosis pressure vessel",
-    "Pressurized process liquid",
-    "Mixed incompatible chemical inventory"
-   ],
+   "energySourceCodes": [],
+   "energySourceLabels": [],
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence. Confirm asset/assembly identity and applicability of check reverse osmosis differential pressure and normalized permeate quality.",
+     "title": "",
+     "instruction": "Collect the work order history, failure and condition records, drawings and any retained parts for the RO train; agree the scope and the people involved.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Confirm safe external observation boundary",
-     "instruction": "Observe Reverse osmosis membrane train only from approved external position with intact required guards, closed pressure/electrical boundaries and safe separation. If operation is unsafe or unavailable, record not tested and refer for authorized alternate method.",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "title": "",
+     "instruction": "Run the projection software with current feed analysis.",
+     "phase": "TEST",
+     "minutes": 57,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Safe external observation conditions verified; no intrusive access.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_21_002"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm membrane train, feed conditions and approved normalization method",
-     "phase": "PREPARE",
-     "minutes": 6,
+     "instruction": "Assess recovery, antiscalant and VSD on the pump.",
+     "phase": "EXECUTE",
+     "minutes": 57,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Comparable conditions recorded",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Read installed feed/concentrate pressures, permeate flow and conductivity",
+     "instruction": "Raise the changes through management of change with the expected benefit and get engineering approval.",
      "phase": "EXECUTE",
-     "minutes": 10,
+     "minutes": 56,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Duty and water quality data captured",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Compare normalized performance to approved clean baseline and alarm limits",
-     "phase": "EXECUTE",
-     "minutes": 8,
-     "crew": 1,
-     "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Fouling and quality deviations classified",
-     "record": "",
-     "hazardCodes": [
-      "SAF_01_09_010",
-      "SAF_01_08_001",
-      "SAF_01_21_002",
-      "SAF_01_19_101"
-     ]
-    },
-    {
-     "step": 6,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Capture as-left or confirmed measurement, severity and follow-up threshold; link corrective work if defect requires separate scope.",
+     "instruction": "Record the findings, decisions and actions with owners and dates in the work order; raise linked work requests for every action.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
      "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Differential pressure documented against approved equipment-specific acceptance criteria",
-    "Permeate conductivity documented against approved equipment-specific acceptance criteria",
-    "Flow documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "RO performance trend documented and quality deviations escalated"
+    "Approved changes"
    ],
-   "expectedEndState": "RO performance trend documented and quality deviations escalated",
-   "measurements": [
-    {
-     "code": "AEL-RO-01-A007-T01-M01",
-     "name": "Differential pressure",
-     "unit": "kPa",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Reverse osmosis membrane train test/inspection procedure for differential pressure; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Reverse osmosis membrane train OEM/design/quality/legal acceptance specification for differential pressure"
-     }
-    },
-    {
-     "code": "AEL-RO-01-A007-T01-M02",
-     "name": "Permeate conductivity",
-     "unit": "µS/cm",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Reverse osmosis membrane train test/inspection procedure for permeate conductivity; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Reverse osmosis membrane train OEM/design/quality/legal acceptance specification for permeate conductivity"
-     }
-    },
-    {
-     "code": "AEL-RO-01-A007-T01-M03",
-     "name": "Flow",
-     "unit": "m³/h",
-     "dataType": "DECIMAL",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Reverse osmosis membrane train test/inspection procedure for flow; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Reverse osmosis membrane train OEM/design/quality/legal acceptance specification for flow"
-     }
-    }
-   ],
-   "tools": [
-    "Installed calibrated instruments",
-    "Membrane datasheet"
-   ],
+   "expectedEndState": "",
+   "measurements": [],
+   "tools": [],
    "spares": [],
-   "competencies": [
-    "Competent utilities personnel for Reverse osmosis membrane train",
-    "Approved check reverse osmosis differential pressure and normalized permeate quality method",
-    "Site-specific safe work and stop-work authorization"
-   ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Reverse osmosis membrane train"
+     "Reverse osmosis and water treatment train"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Retrieve current condition measurement, comparable baseline, approved warning/action limit and trigger evidence."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
-   "ppeCodes": [
-    "SAF_09_01_005",
-    "SAF_09_03_002",
-    "SAF_09_01_004"
-   ],
-   "durationMinutes": 38,
+   "ppeCodes": [],
+   "durationMinutes": 180,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
@@ -259,32 +136,25 @@
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
      "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Reverse osmosis membrane train manufacturer/model maintenance or approved engineering procedure: Check reverse osmosis differential pressure and normalized permeate quality",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -352,338 +222,10 @@
     "additionalPermits": [],
     "permits": []
    },
-   "risks": [
-    {
-     "code": "AEL-RO-01-A007-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Check reverse osmosis differential pressure and normalized permeate quality’ on the reverse osmosis membrane train, at step 1 confirm maintenance objective and scope; 3 confirm membrane train, feed conditions and approved normalization…; 4 read installed feed/concentrate pressures, permeate flow and…; 5 compare normalized performance to approved clean baseline and alarm…; 6 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
-     "injuryCodes": [
-      "INJ-HUM-01"
-     ],
-     "injuryLabels": [
-      "Task-specific crush or impact injury"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RO-01-A007-T01-R02",
-     "hazardCode": "SAF_01_09_010",
-     "hazardLabel": "Pressurized pipe opening",
-     "hazardCategory": "Pressure",
-     "energySourceCode": "SAF_03_06_106",
-     "energySourceLabel": "Reverse osmosis pressure vessel",
-     "exposure": "Pressurized pipe opening during ‘Check reverse osmosis differential pressure and normalized permeate quality’ on the reverse osmosis membrane train, at step 2 confirm safe external observation boundary; 3 confirm membrane train, feed conditions and approved normalization…; 4 read installed feed/concentrate pressures, permeate flow and…; 5 compare normalized performance to approved clean baseline and alarm….",
-     "consequence": "Fluid jet, pressure release or fragmentation injury",
-     "injuryCodes": [
-      "INJ-PRS-01"
-     ],
-     "injuryLabels": [
-      "Blunt or penetrating injury from fragments"
-     ],
-     "impactCode": "SAF_02_01_009",
-     "initial": {
-      "P": 2,
-      "S": 5,
-      "E": 2,
-      "A": 1,
-      "score": 20,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-PRS-HC03-02",
-       "controlLabel": "Lockable isolation and monitored pressure indication",
-       "hierarchyCode": "HC03",
-       "instruction": "Close and lock the suction, discharge and bypass valves of the reverse osmosis membrane train; fit blanks or double block and bleed where the isolation must be positive.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 10,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-PRS-HC04-02",
-       "controlLabel": "Verify isolation and residual pressure",
-       "hierarchyCode": "HC04",
-       "instruction": "Do not open pressurized boundary during external observation; use existing approved indicators.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 5,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 5,
-      "E": 1,
-      "A": 1,
-      "score": 5,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RO-01-A007-T01-R03",
-     "hazardCode": "SAF_01_21_002",
-     "hazardLabel": "Food product contamination",
-     "hazardCategory": "Specialist operations",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Check reverse osmosis differential pressure and normalized permeate quality’ on the reverse osmosis membrane train, at step 2 confirm safe external observation boundary; 3 confirm membrane train, feed conditions and approved normalization…; 4 read installed feed/concentrate pressures, permeate flow and…; 5 compare normalized performance to approved clean baseline and alarm….",
-     "consequence": "Product contamination and consumer illness",
-     "injuryCodes": [
-      "INJ-FOOD-01"
-     ],
-     "injuryLabels": [
-      "Foodborne illness in exposed consumers"
-     ],
-     "impactCode": "SAF_02_04_004",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 48,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-FOOD-HC02-03",
-       "controlLabel": "Use hygienic compatible materials",
-       "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the reverse osmosis membrane train; no glass or brittle plastic in the zone.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 24,
-       "bandAfterClosure": "Moderate"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
-       "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-FOOD-HC04-02",
-       "controlLabel": "Verify sanitation and line clearance",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-FOOD-HC04-03",
-       "controlLabel": "Traceability and hold/release procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 2,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-RO-01-A007-T01-R04",
-     "hazardCode": "SAF_01_08_001",
-     "hazardLabel": "Corrosive chemical splash",
-     "hazardCategory": "Chemicals",
-     "energySourceCode": "SAF_03_07_126",
-     "energySourceLabel": "Mixed incompatible chemical inventory",
-     "exposure": "Corrosive chemical splash during ‘Check reverse osmosis differential pressure and normalized permeate quality’ on the reverse osmosis membrane train, at step 5 compare normalized performance to approved clean baseline and alarm….",
-     "consequence": "Chemical skin or eye burn",
-     "injuryCodes": [
-      "INJ-ACID-01"
-     ],
-     "injuryLabels": [
-      "Chemical skin burns"
-     ],
-     "impactCode": "SAF_02_01_011",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-ACID-HC03-01",
-       "controlLabel": "Closed chemical transfer and dosing",
-       "hierarchyCode": "HC03",
-       "instruction": "Transfer chemical through the closed dosing pump or drum pump, not by pouring.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-ACID-HC04-01",
-       "controlLabel": "SDS-based assessment and chemical compatibility review",
-       "hierarchyCode": "HC04",
-       "instruction": "Review actual substance SDS and material compatibility; apply only where corrosive substance exposure exists.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-ACID-HC04-02",
-       "controlLabel": "Approved CIP and line-opening isolation",
-       "hierarchyCode": "HC04",
-       "instruction": "For chemical line opening, verify approved chemical isolation, draining and safe condition.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-ACID-HC05-01",
-       "controlLabel": "Chemical-resistant gloves selected by permeation data",
-       "hierarchyCode": "HC05",
-       "instruction": "Select chemical-resistant gloves for actual substance using permeation data.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 3,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 5,
-       "controlCode": "CTL-ACID-HC05-02",
-       "controlLabel": "Splash goggles and face shield",
-       "hierarchyCode": "HC05",
-       "instruction": "Use suitable splash eye/face protection for residual exposure.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": false,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 3,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 1,
-      "score": 3,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    }
-   ],
-   "maxInitialScore": 48,
-   "maxResidualScore": 6,
-   "activityCode": "AEL-RO-01-A007",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "4efd6c60-6f66-5834-9a42-1b85c5d79a67",
-    "taskId": "c2e7ce17-8618-5143-94fe-8433cb9cb767",
-    "patternId": "dedb20b6-be4a-59b4-89d4-67407df681c5"
-   }
+   "risks": [],
+   "maxInitialScore": 0,
+   "maxResidualScore": 0,
+   "activityCode": "AEL-RO-01-A007"
   }
  ]
 }

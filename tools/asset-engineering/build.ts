@@ -8,11 +8,11 @@ import {PROFILES,type Profile} from './profiles';
 import {DISC,FREQ,type Asm,type Planned,type Task,type State} from './dsl';
 import {normalizeAssembly,normalizeIndex,defaultFollowUp,AEL_METADATA_KEY,AEL_SCHEMA_VERSION,type Obj} from '../../backend/assetEngineeringModel';
 import {ASSEMBLIES,PLANNED,SECTORS,ASSETS,LIBRARY_VERSION} from './content/index';
-import {root,masters,fmByLabel,errors,energyCodes,isolationPlan,isolationStep,inferActivityType,apportion,fill} from './lib';
+import {root,masters,fmByLabel,errors,energyCodes,isolationPlan,isolationStep,inferActivityType,apportion,fill,naReasons,ISOLATE_ROLES} from './lib';
 import {importV2,V2_HEADER} from './import-v2';
 
 const outDir=join(root,'backend/assetEngineeringData');
-const STATE:Record<State,string>={R:'RUNNING',I:'STOPPED_ISOLATED',N:'STOPPED_NOT_ISOLATED',W:'REMOVED_TO_WORKSHOP',O:'OFFLINE_STANDBY'};
+const STATE:Record<State,string>={R:'RUNNING',I:'STOPPED_ISOLATED',N:'STOPPED_NOT_ISOLATED',W:'REMOVED_TO_WORKSHOP',O:'OFFLINE_STANDBY',X:'NO_INTERVENTION'};
 const NAT={C:'CHECK',D:'DO',CD:'CHECK_AND_DO'} as const;
 
 function profilesOf(t:Task,where:string){
@@ -23,7 +23,7 @@ function answers(t:Task,ps:Profile[],sub:string){
  const f=(k:keyof Profile['flags'])=>ps.some(p=>p.flags[k]);
  const intrusive=t.st==='I'||t.st==='N';
  const a:Record<string,'yes'|'no'>={
-  routine:sub==='MT02.02'?'yes':'no',stop:t.st==='R'?'no':'yes',
+  routine:sub==='MT02.02'?'yes':'no',stop:t.st==='R'||t.st==='X'?'no':'yes',
   body:f('body')||(intrusive&&ps.some(p=>p.flags.moving))?'yes':'no',door:f('door')||(t.st==='I'&&ps.some(p=>p.flags.moving))?'yes':'no',
   moving:f('moving')?'yes':'no',otherExposure:f('other')?'yes':'no',nonEnergy:f('nonEnergy')?'yes':'no',inching:f('inching')?'yes':'no',
   minorProtected:f('minor')?'yes':'no',loss:'no',infeasible:f('live')?'yes':'no',partial:f('partial')?'yes':'no',
@@ -31,6 +31,9 @@ function answers(t:Task,ps:Profile[],sub:string){
  return {...a,...(t.q||{})};
 }
 type Kind='identity'|'isolate'|'restore'|'record'|'tech';
+const MACHINE_ROLES=[...ISOLATE_ROLES,'ROTATION','IMPELLER','FAN','GEAR','BELT','CHAIN','CONVEYOR','SPRING','TENSION','TAKEUP'];
+/** Whether the assembly is a machine with energy to stop or isolate (a roof, structure or store is not). */
+const hasMachineEnergy=(a:Asm)=>MACHINE_ROLES.some(r=>(a.energy[r as keyof Asm['energy']]||[]).length);
 function wrapSteps(a:Asm,t:Task,isolate:string[],stored:string[]){
  const pre:Array<[Kind,string]>=[],post:Array<[Kind,string]>=[];
  if(t.st==='I'){
@@ -39,10 +42,13 @@ function wrapSteps(a:Asm,t:Task,isolate:string[],stored:string[]){
   post.push(['restore','Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.']);
  }
  else if(t.st==='R')pre.push(['identity',`Confirm the ${a.short} identity and that every guard and cover is fitted before approaching the running equipment.`]);
+ else if(t.st==='N'&&!hasMachineEnergy(a))pre.push(['identity',`Confirm the work area on the ${a.short}, set up the access equipment, edge protection and the exclusion zone below, and protect product and equipment underneath before starting.`]);
  else if(t.st==='N')pre.push(['identity',`Stop the ${a.short} with its normal control and confirm it is stopped; do not open guards or reach into moving parts.`]);
  else if(t.st==='W')pre.push(['identity','Identify the removed part by tag or serial number and set it on a stable bench or stand.']);
+ else if(t.st==='X')pre.push(['identity',`Collect the work order history, failure and condition records, drawings and any retained parts for the ${a.short}; agree the scope and the people involved.`]);
  else pre.push(['identity',`Confirm the ${a.short} is in its standby or lay-up state and isolated as the preservation plan requires.`]);
- if(t.st!=='I')post.push(['record','Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.']);
+ if(t.st==='X')post.push(['record','Record the findings, decisions and actions with owners and dates in the work order; raise linked work requests for every action.']);
+ else if(t.st!=='I')post.push(['record','Record the readings, as-found and as-left condition against the acceptance criteria in the work order; raise a defect notification for anything out of limit.']);
  return {pre,post};
 }
 const PHASE:Record<Kind,string>={identity:'PREPARE',isolate:'ISOLATE',restore:'CLOSE',record:'CLOSE',tech:'EXECUTE'};
@@ -78,7 +84,15 @@ function buildTask(a:Asm,t:Task,sub:string,actNature:string,where:string){
   applicability:{equipmentClasses:[a.name],conditions:[],exclusions:[]},followUp:defaultFollowUp(sub),
   decision:{answers:ans,additionalClasses:classes,additionalPermits:permits},risks};
 }
+/** Depth lint for authored content: no one-word steps or objectives. */
+function lint(a:Asm){
+ for(const [sub,name,,objective,,tasks] of a.acts){
+  if(objective.length<20)errors.push(a.code+' '+sub+' '+name+': objective too short to be specific');
+  for(const x of tasks)for(const st of x.s)if(st.length<20)errors.push(a.code+' '+sub+' '+name+' / '+x.n+': step too short to be specific: "'+st+'"');
+ }
+}
 function buildAssembly(a:Asm,imported:Obj[]){
+ lint(a);
  const fmKey=(k:string)=>a.code+'-'+k;
  const failureModes=a.fm.map(([key,component,failureMode,master,mechanism,causes,localEffect,endEffect,detectionMethods,severity,occurrence,detection])=>{
   const failureMasterCode=fmByLabel.get(master.toLowerCase());
@@ -97,7 +111,7 @@ function buildAssembly(a:Asm,imported:Obj[]){
  const energySourceCodes=[...new Set(Object.values(a.energy).flat() as string[])];
  return {code:a.code,name:a.name,family:a.family,status:'AUTHORED',description:a.description,function:a.function,performanceStandard:a.performanceStandard,operatingContext:a.operatingContext,
   sectors:a.sectors,typicalAssets:a.typicalAssets,disciplineCodes:a.disc.map(d=>DISC[d]),energySourceCodes,
-  components:a.components.map(([name,fn],i)=>({code:a.code+'-C'+String(i+1).padStart(2,'0'),name,function:fn})),failureModes,activities,references:a.refs||[]};
+  components:a.components.map(([name,fn],i)=>({code:a.code+'-C'+String(i+1).padStart(2,'0'),name,function:fn})),failureModes,activities,subcategoryExclusions:naReasons(a),references:a.refs||[]};
 }
 function buildPlanned(p:Planned){
  return {code:p.code,name:p.name,family:p.family,status:'PLANNED',description:p.description,function:p.function,sectors:p.sectors,typicalAssets:p.typicalAssets||[],
@@ -143,6 +157,14 @@ console.log(JSON.stringify({sectors:index.sectors.length,assets:index.assets.len
  failureModes:total('failureModes'),activities:total('activities'),tasks:total('tasks'),importedTasks:total('importedTasks'),steps:total('steps'),measurements:total('measurements'),
  risks:total('risks'),mitigations:total('mitigations'),intolerableResidual:total('intolerableResidual'),warnings:total('warnings')},null,0));
 console.log('v2 import: '+JSON.stringify(imported.report));
+// Coverage gate: every assembly written in full, and every subcategory covered by an activity or a justified N/A.
+const planned=summaries.filter(s=>s.status!=='AUTHORED').map(s=>s.code);
+const gaps=summaries.filter(s=>s.status==='AUTHORED'&&!(s.coverage as Obj).complete).map(s=>s.code+' ['+(s.coverage as Obj).missing.join(' ')+']');
+const na=summaries.reduce((n,s)=>n+(s.coverage?Number((s.coverage as Obj).notApplicable):0),0);
+console.log('coverage: '+(summaries.length-planned.length-gaps.length)+'/'+summaries.length+' assemblies complete; '+na+' justified not-applicable subcategories; planned '+planned.length+'; gaps '+gaps.length);
+if(planned.length||gaps.length){
+ if(process.env.AEL_ALLOW_INCOMPLETE!=='1'){failed=true;console.error('Coverage gate: '+(planned.length?'still planned: '+planned.join(' ')+'\n':'')+(gaps.length?'gaps: '+gaps.join('; '):''));}
+}
 if(readdirSync(join(outDir,'assemblies')).length!==summaries.length)failed=true;
 if(errors.length){failed=true;console.error([...new Set(errors)].join('\n'));}
 if(failed){console.error('Build failed.');process.exit(1);}

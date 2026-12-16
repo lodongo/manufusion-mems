@@ -2,92 +2,287 @@
  "code": "AEL-BLW-01",
  "name": "Rotary lobe blower",
  "family": "Fans and blowers",
- "status": "PLANNED",
- "description": "Positive displacement blower with timing gears, silencers and relief valve for aeration and pneumatic conveying.",
- "function": "Supply low-pressure air at constant volume for aeration or conveying.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Positive displacement blower with two or three-lobe rotors in a casing, timing gears and bearings in oil sumps, inlet filter and silencers, relief and non-return valves, and belt or direct drive.",
+ "function": "Deliver air at the required flow and pressure for aeration or conveying.",
+ "performanceStandard": "Flow and pressure at duty; discharge temperature within limit; oil levels correct; filter differential within limit.",
+ "operatingContext": "Overpressure from blocked lines overheats rotors; oil level errors damage gears; dirty filters reduce flow.",
  "sectors": [
   "SEC-WTR",
+  "SEC-WST",
   "SEC-CEM",
   "SEC-FNB",
-  "SEC-PLS"
+  "SEC-CHE",
+  "SEC-LOG"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Aeration blowers",
+  "Pneumatic conveying blowers"
+ ],
  "disciplineCodes": [
   "DIS-002"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_006",
+  "SAF_03_05_001",
+  "SAF_03_08_004",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Tensioned belt",
+  "Compressed air header",
+  "Hot surface",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-BLW-01-C01",
    "name": "Rotors and casing",
-   "function": ""
+   "function": "Displace air"
   },
   {
    "code": "AEL-BLW-01-C02",
    "name": "Timing gears",
-   "function": ""
+   "function": "Keep rotors in phase"
   },
   {
    "code": "AEL-BLW-01-C03",
    "name": "Bearings and oil sumps",
-   "function": ""
+   "function": "Support rotors"
   },
   {
    "code": "AEL-BLW-01-C04",
    "name": "Inlet filter and silencers",
-   "function": ""
+   "function": "Clean air and reduce noise"
   },
   {
    "code": "AEL-BLW-01-C05",
    "name": "Relief and non-return valves",
-   "function": ""
+   "function": "Protect and prevent backflow"
   },
   {
    "code": "AEL-BLW-01-C06",
    "name": "Belt or direct drive",
-   "function": ""
+   "function": "Transmit power"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-BLW-01-FM01",
+   "component": "Rotors and casing",
+   "function": "",
+   "failureMode": "Rotor contact from overheating",
+   "failureMasterCode": "FM-I-5D7B1F2B57B4",
+   "failureMasterLabel": "Mechanism fails to move freely",
+   "mechanism": "Excess differential pressure raises discharge temperature and rotors expand",
+   "causes": [
+    "Blocked line",
+    "Relief valve fault"
+   ],
+   "localEffect": "Noise, high temperature",
+   "endEffect": "Seizure",
+   "detectionMethods": [
+    "Discharge temperature"
+   ],
+   "severity": 8,
+   "occurrence": 3,
+   "detection": 3,
+   "rpn": 72,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BLW-01-A001",
+    "AEL-BLW-01-A004",
+    "AEL-BLW-01-A005",
+    "AEL-BLW-01-A006",
+    "AEL-BLW-01-A007",
+    "AEL-BLW-01-A009",
+    "AEL-BLW-01-A010",
+    "AEL-BLW-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-BLW-01-FM02",
+   "component": "Timing gears",
+   "function": "",
+   "failureMode": "Gear wear from low oil",
+   "failureMasterCode": "FM-I-3625A1731451",
+   "failureMasterLabel": "Gear tooth fails to transmit load",
+   "mechanism": "Oil level wrong or oil degraded",
+   "causes": [
+    "Low oil",
+    "Overfilling"
+   ],
+   "localEffect": "Gear noise",
+   "endEffect": "Timing loss and rotor contact",
+   "detectionMethods": [
+    "Oil level",
+    "Noise"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-BLW-01-A001",
+    "AEL-BLW-01-A003",
+    "AEL-BLW-01-A005",
+    "AEL-BLW-01-A006",
+    "AEL-BLW-01-A008"
+   ]
+  },
+  {
+   "code": "AEL-BLW-01-FM03",
+   "component": "Inlet filter and silencers",
+   "function": "",
+   "failureMode": "Filter blocked",
+   "failureMasterCode": "FM-I-862562E1060C",
+   "failureMasterLabel": "Filter fails to pass required flow",
+   "mechanism": "Dust loading",
+   "causes": [
+    "Dusty environment"
+   ],
+   "localEffect": "Low flow, high vacuum at inlet",
+   "endEffect": "Process air shortfall",
+   "detectionMethods": [
+    "Filter differential"
+   ],
+   "severity": 5,
+   "occurrence": 6,
+   "detection": 2,
+   "rpn": 60,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BLW-01-A002",
+    "AEL-BLW-01-A003",
+    "AEL-BLW-01-A004",
+    "AEL-BLW-01-A012"
+   ]
+  },
+  {
+   "code": "AEL-BLW-01-FM04",
+   "component": "Belt or direct drive",
+   "function": "",
+   "failureMode": "Belt slip",
+   "failureMasterCode": "FM-I-E47572E61210",
+   "failureMasterLabel": "Belt fails to transmit traction",
+   "mechanism": "Tension loss and wear",
+   "causes": [
+    "Tension not checked"
+   ],
+   "localEffect": "Reduced speed",
+   "endEffect": "Flow loss",
+   "detectionMethods": [
+    "Belt tension"
+   ],
+   "severity": 5,
+   "occurrence": 5,
+   "detection": 3,
+   "rpn": 75,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-BLW-01-A002",
+    "AEL-BLW-01-A003",
+    "AEL-BLW-01-A011",
+    "AEL-BLW-01-A012"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The lobe blower does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the lobe blower beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the lobe blower itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The lobe blower is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the lobe blower because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The lobe blower has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 13,
+   "notApplicable": 6,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 13,
+  "tasks": 13,
+  "steps": 61,
+  "risks": 24,
+  "mitigations": 81,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 2,
+   "AT12": 1,
+   "AT08": 1,
+   "AT07": 1,
+   "AT03": 2,
+   "AT09": 2,
+   "AT06": 1,
+   "AT05": 1,
+   "AT04": 1,
+   "AT13": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 6,
+   "AC01": 5,
+   "AC20": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,

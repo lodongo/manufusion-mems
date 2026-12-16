@@ -1,17 +1,17 @@
 {
  "code": "AEL-UPS-01-A016",
  "name": "Battery servicing",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.01",
- "subcategoryName": "Defect Elimination",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
  "activityTypeCode": "AT12",
  "activityTypeName": "Servicing and Cleaning",
  "nature": "DO",
- "objective": "Eliminate documented defect before or apart from immediate breakdown restoration through battery servicing.",
- "trigger": "Eliminate documented defect before or apart from immediate breakdown restoration: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Complete planned overhaul before expected failure through battery servicing.",
+ "trigger": "",
+ "frequencyCode": "FRQ-009",
+ "frequencyLabel": "Every 2 years",
  "addressesFailureModes": [
   "AEL-UPS-01-FM01",
   "AEL-UPS-01-FM02",
@@ -51,7 +51,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "5be2e965-f333-537d-a5b1-bc4d12b53f31"
+  "activityId": "c70212e2-f078-543f-81ec-e0c8db84aaf8"
  },
  "tasks": [
   {
@@ -60,7 +60,7 @@
    "name": "Replace approved UPS battery module",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Eliminate documented defect before or apart from immediate breakdown restoration. Replace approved UPS battery module.",
+   "objective": "Complete planned overhaul before expected failure. Replace approved UPS battery module.",
    "disciplineCodes": [
     "DIS-003"
    ],
@@ -84,7 +84,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope. Confirm asset/assembly identity and applicability of replace approved ups battery module.",
+     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of replace approved ups battery module.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -208,7 +208,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Compare original defect to as-left evidence; record unresolved defects and authorized equipment disposition.",
+     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -280,7 +280,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Retrieve originating defect record, measured evidence, priority, equipment state and approved correction scope."
+     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -781,8 +781,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "5be2e965-f333-537d-a5b1-bc4d12b53f31",
-    "taskId": "e8a6baed-3840-51c7-861c-806661de558a",
+    "activityId": "c70212e2-f078-543f-81ec-e0c8db84aaf8",
+    "taskId": "5553743c-3cfb-54bd-b50a-21f04a71ddfe",
     "patternId": "388d9a68-2163-5217-b0de-973597a0d86a"
    }
   }

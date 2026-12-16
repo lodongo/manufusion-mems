@@ -1,22 +1,23 @@
 {
  "code": "AEL-AHU-01-A008",
- "name": "Autonomous cleaning and inspection",
- "categoryCode": "MT02",
- "categoryName": "Preventive Maintenance",
- "subcategoryCode": "MT02.02",
- "subcategoryName": "Autonomous Maintenance",
- "activityTypeCode": "AT12",
- "activityTypeName": "Servicing and Cleaning",
- "nature": "CHECK_AND_DO",
- "objective": "Enable authorized operator care without intrusive maintenance through autonomous cleaning and inspection.",
+ "name": "Rectify unguarded fan drives and unlatched access doors",
+ "categoryCode": "MT03",
+ "categoryName": "Corrective Maintenance",
+ "subcategoryCode": "MT03.05",
+ "subcategoryName": "Safety Rectification",
+ "activityTypeCode": "AT11",
+ "activityTypeName": "Repair and Replacement",
+ "nature": "DO",
+ "objective": "Remove access to the fan drive and moving parts through missing guards or doors without interlock or tool fixing.",
  "trigger": "",
- "frequencyCode": "FRQ-002",
- "frequencyLabel": "Daily",
+ "frequencyCode": "",
+ "frequencyLabel": "",
  "addressesFailureModes": [
-  "AEL-AHU-01-FM02"
+  "AEL-AHU-01-FM04"
  ],
  "disciplineCodes": [
-  "DIS-001"
+  "DIS-022",
+  "DIS-002"
  ],
  "energySourceCodes": [
   "SAF_03_02_001",
@@ -30,7 +31,7 @@
   "Motor control centre",
   "Hot water circuit"
  ],
- "durationMinutes": 38,
+ "durationMinutes": 120,
  "governingClass": "AC03",
  "taskClasses": [
   "AC03"
@@ -41,21 +42,17 @@
  "maxInitialScore": 60,
  "maxResidualScore": 10,
  "status": "AUTHORED",
- "source": {
-  "catalogue": "MEMS Universal Maintenance Program",
-  "version": "2026.12.10-draft.1",
-  "activityId": "ac73f0cc-4b03-5f9b-abfd-53914b59c424"
- },
  "tasks": [
   {
    "code": "AEL-AHU-01-A008-T01",
    "sequence": 1,
-   "name": "Clean removable external ventilation grille under approved isolation",
-   "nature": "CHECK_AND_DO",
+   "name": "Fit belt guards and tool-fixed or interlocked access doors",
+   "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Enable authorized operator care without intrusive maintenance. Clean removable external ventilation grille under approved isolation.",
+   "objective": "",
    "disciplineCodes": [
-    "DIS-001"
+    "DIS-022",
+    "DIS-002"
    ],
    "energySourceCodes": [
     "SAF_03_02_001",
@@ -72,212 +69,163 @@
    "steps": [
     {
      "step": 1,
-     "title": "Confirm maintenance objective and scope",
-     "instruction": "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope. Confirm asset/assembly identity and applicability of clean removable external ventilation grille under approved isolation.",
+     "title": "",
+     "instruction": "Confirm the air handling unit identity against the asset tag, the work order and the isolation procedure; agree the work boundary with the area operator.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     },
     {
      "step": 2,
-     "title": "Establish verified safe intervention state",
-     "instruction": "Isolate and lock out: AC mains; Motor control centre; Hot water circuit. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature. Follow the equipment-specific isolation procedure; if the required controls, competent people or procedure are missing, stop work.",
+     "title": "",
+     "instruction": "Isolate and lock out: AC mains; Motor control centre; Hot water circuit. Release or restrain stored energy: Rotating shaft. Then attempt a start from every start point, prove absence of voltage at the point of work, confirm zero pressure on the gauges, confirm a safe surface temperature.",
      "phase": "ISOLATE",
-     "minutes": 8,
+     "minutes": 15,
      "crew": 1,
      "holdPoint": true,
      "critical": true,
-     "expectedResult": "Applicable hazardous energies controlled and verified; site-authorized access only.",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_010"
+      "SAF_01_01_101"
      ]
     },
     {
      "step": 3,
      "title": "",
-     "instruction": "Confirm external grille is operator-serviceable and not a protective machine guard",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "instruction": "Survey every access door to the fan section and record those that open without a tool or interlock.",
+     "phase": "EXECUTE",
+     "minutes": 23,
      "crew": 1,
-     "holdPoint": false,
+     "holdPoint": true,
      "critical": true,
-     "expectedResult": "Approved scope verified",
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_01_007"
      ]
     },
     {
      "step": 4,
      "title": "",
-     "instruction": "Remove loose dust by compatible method without opening electrical enclosure",
+     "instruction": "Fit or repair the belt guard and mesh guards to the safety distances of ISO 13857.",
      "phase": "EXECUTE",
-     "minutes": 6,
+     "minutes": 23,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Grille clean",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_01_007"
      ]
     },
     {
      "step": 5,
      "title": "",
-     "instruction": "Inspect grille damage and verify unobstructed external airflow path",
-     "phase": "PREPARE",
-     "minutes": 4,
+     "instruction": "Fit quarter-turn tool-operated latches or interlock switches wired to the fan stop.",
+     "phase": "EXECUTE",
+     "minutes": 22,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Findings recorded",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_010",
-      "SAF_01_19_101"
+      "SAF_01_01_101",
+      "SAF_01_01_007"
      ]
     },
     {
      "step": 6,
-     "title": "Restore protection and document release or safe hold",
-     "instruction": "Account for tools and removed parts; verify applicable guards, covers, joints and supports for Non-electrical external ventilation grille. Follow approved isolation release and authorized functional verification only if all mandatory criteria are met; otherwise maintain safe hold.",
-     "phase": "CLOSE",
-     "minutes": 6,
+     "title": "",
+     "instruction": "Verify the door cannot be opened with the fan running without a tool, or that it stops the fan.",
+     "phase": "EXECUTE",
+     "minutes": 22,
      "crew": 1,
      "holdPoint": false,
-     "critical": true,
-     "expectedResult": "Restoration evidence, authorization or safe hold recorded.",
+     "critical": false,
+     "expectedResult": "",
      "record": "",
      "hazardCodes": [
-      "SAF_01_01_001",
-      "SAF_01_01_010"
+      "SAF_01_01_101",
+      "SAF_01_01_007"
      ]
     },
     {
      "step": 7,
-     "title": "Complete category-specific maintenance feedback",
-     "instruction": "Confirm operator care complete, guards remain intact, abnormalities tagged and specialist defects referred.",
+     "title": "",
+     "instruction": "Refit guards and covers, remove tools and materials, account for every person, then remove locks under the isolation procedure.",
      "phase": "CLOSE",
-     "minutes": 5,
+     "minutes": 10,
      "crew": 1,
      "holdPoint": false,
-     "critical": false,
-     "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
+     "critical": true,
+     "expectedResult": "",
      "record": "",
-     "hazardCodes": [
-      "SAF_01_19_101"
-     ]
+     "hazardCodes": []
     }
    ],
    "acceptanceCriteria": [
-    "Grille condition documented against approved equipment-specific acceptance criteria",
-    "All applicable critical controls verified and no unresolved unsafe condition; competent authority release or safe hold recorded",
-    "Grille clean and secure; faults reported"
+    "No access to moving parts without a tool or interlock"
    ],
-   "expectedEndState": "Grille clean and secure; faults reported",
-   "measurements": [
-    {
-     "code": "AEL-AHU-01-A008-T01-M01",
-     "name": "Grille condition",
-     "unit": "",
-     "dataType": "LIST",
-     "asFoundAsLeft": true,
-     "trend": true,
-     "method": "Approved Non-electrical external ventilation grille test/inspection procedure for grille condition; capture method, instrument ID, actual operating conditions and traceability.",
-     "limits": {
-      "min": null,
-      "max": null,
-      "warning": null,
-      "allowedValues": [],
-      "source": "Installed Non-electrical external ventilation grille OEM/design/quality/legal acceptance specification for grille condition"
-     }
-    }
-   ],
+   "expectedEndState": "",
+   "measurements": [],
    "tools": [
-    "Soft brush",
-    "Approved vacuum",
-    "Wipes"
+    "Guard reach gauge",
+    "Hand tools"
    ],
-   "spares": [],
-   "competencies": [
-    "Competent operations personnel for Non-electrical external ventilation grille",
-    "Approved clean removable external ventilation grille under approved isolation method",
-    "Site-specific safe work and stop-work authorization",
-    "Equipment-specific hazardous energy isolation"
+   "spares": [
+    "Tool-operated latches",
+    "Interlock switch"
    ],
+   "competencies": [],
    "applicability": {
     "equipmentClasses": [
-     "Non-electrical external ventilation grille"
+     "Air handling unit and filter banks"
     ],
-    "conditions": [
-     "Approved installed equipment procedure and verified applicability",
-     "Verify operator authorization, external task boundary, approved safe state and accessible points; escalate anything outside scope."
-    ],
-    "exclusions": [
-     "Unapproved equipment variant or unsuitable access",
-     "Any energized or intrusive work outside approved scope",
-     "Uncontrolled hazardous energy or unresolved critical protection defect"
-    ]
+    "conditions": [],
+    "exclusions": []
    },
    "ppeCodes": [
     "SAF_09_01_003",
-    "SAF_09_04_001"
+    "SAF_09_04_001",
+    "SAF_09_03_001"
    ],
-   "durationMinutes": 38,
+   "durationMinutes": 120,
    "durationBasis": "SUM_OF_STEP_MINUTES",
    "crew": 1,
    "followUp": [
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.01",
-     "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
+     "targetSubcategory": "MT03.05",
+     "condition": "Use a breakdown subcategory only for an actual functional failure; a critical condition keeps the safe hold whatever the work classification.",
      "requiresHumanReview": true
     },
     {
      "trigger": "CRITICAL_CONTROL_FAILED_OR_UNSAFE",
      "action": "STOP_WORK_AND_MAINTAIN_SAFE_HOLD",
      "targetSubcategory": "",
-     "condition": "",
+     "condition": "Stop, make safe and hold until a competent person releases the equipment.",
      "requiresHumanReview": true
     },
     {
      "trigger": "RECURRING_FAILURE_OR_DEFECT",
      "action": "PROPOSE_RCA_OR_EFFECTIVENESS_REVIEW",
      "targetSubcategory": "MT03.03",
-     "condition": "",
+     "condition": "Recurrence within the organization threshold or a repeat of the same failure mode.",
      "requiresHumanReview": true
     }
    ],
-   "references": [
-    {
-     "key": "loto",
-     "title": "OSHA 29 CFR 1910.147 — Control of hazardous energy, sections (d) and (e)",
-     "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
-     "application": "Energy control application and release process; site equipment-specific procedure and local requirements take precedence."
-    },
-    {
-     "key": "equipment_specific_required",
-     "title": "Installed Non-electrical external ventilation grille manufacturer/model maintenance or approved engineering procedure: Clean removable external ventilation grille under approved isolation",
-     "url": "",
-     "application": "Obtain actual document number/revision and relevant work, test, torque, material and acceptance sections before publication; no document or clause invented."
-    }
-   ],
+   "references": [],
    "outcomes": [
     "COMPLETED_SATISFACTORY",
     "COMPLETED_WITH_DEFECTS",
@@ -289,8 +237,7 @@
    "decision": {
     "revision": 1,
     "answers": {
-     "routine": "yes",
-     "stop": "yes",
+     "routine": "no",
      "body": "yes",
      "door": "yes",
      "moving": "yes",
@@ -310,12 +257,7 @@
      {
       "key": "routine",
       "question": "Is this a normal, routine, repetitive task integral to production?",
-      "answer": "yes"
-     },
-     {
-      "key": "stop",
-      "question": "Does the equipment need to stop to perform the task?",
-      "answer": "yes"
+      "answer": "no"
      },
      {
       "key": "body",
@@ -362,92 +304,22 @@
    "risks": [
     {
      "code": "AEL-AHU-01-A008-T01-R01",
-     "hazardCode": "SAF_01_19_101",
-     "hazardLabel": "Incorrect equipment identification",
-     "hazardCategory": "Human factors",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Incorrect equipment identification during ‘Clean removable external ventilation grille under approved isolation’ on the non-electrical external ventilation grille, at step 1 confirm maintenance objective and scope; 3 confirm external grille is operator-serviceable and not a protective…; 4 remove loose dust by compatible method without opening electrical…; 5 inspect grille damage and verify unobstructed external airflow path; 7 complete category-specific maintenance feedback.",
-     "consequence": "Task-specific harm from wrong equipment or action",
-     "injuryCodes": [
-      "INJ-HUM-01"
-     ],
-     "injuryLabels": [
-      "Task-specific crush or impact injury"
-     ],
-     "impactCode": "SAF_02_04_001",
-     "initial": {
-      "P": 2,
-      "S": 4,
-      "E": 2,
-      "A": 1,
-      "score": 16,
-      "band": "Low",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-HUM-HC03-03",
-       "controlLabel": "Clear indication of equipment state",
-       "hierarchyCode": "HC03",
-       "instruction": "Use unambiguous equipment identity and status indication at work boundary.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 8,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-HUM-HC04-01",
-       "controlLabel": "Competency authorization and clear procedures",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify authorized personnel, correct asset, approved procedure and scope before action.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-HUM-HC04-02",
-       "controlLabel": "Independent verification for critical steps",
-       "hierarchyCode": "HC04",
-       "instruction": "Independently verify critical identity/configuration or release steps where required.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 4,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 4,
-      "E": 1,
-      "A": 1,
-      "score": 4,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-AHU-01-A008-T01-R02",
-     "hazardCode": "SAF_01_01_001",
-     "hazardLabel": "Exposed rotating shaft",
+     "hazardCode": "SAF_01_01_101",
+     "hazardLabel": "Unexpected restart after power restoration",
      "hazardCategory": "Mechanical",
      "energySourceCode": "SAF_03_02_001",
      "energySourceLabel": "Rotating shaft",
-     "exposure": "Exposed rotating shaft during ‘Clean removable external ventilation grille under approved isolation’ on the non-electrical external ventilation grille, at step 2 establish verified safe intervention state; 3 confirm external grille is operator-serviceable and not a protective…; 4 remove loose dust by compatible method without opening electrical…; 5 inspect grille damage and verify unobstructed external airflow path; 6 restore protection and document release or safe hold.",
-     "consequence": "Entanglement, crushing or amputation",
+     "exposure": "Hands and arms inside the air handling unit drive envelope during ‘Fit belt guards and tool-fixed or interlocked access doors’; an unexpected start, remote command or backdriven rotation would entangle or crush.",
+     "consequence": "Entanglement, amputation or fatal crushing by the rotating drive train",
      "injuryCodes": [
-      "INJ-ROT-01"
+      "INJ-ROT-02",
+      "INJ-ROT-03",
+      "INJ-ROT-05"
      ],
      "injuryLabels": [
-      "Scalp avulsion or degloving"
+      "Finger, hand or limb amputation",
+      "Crush fracture of hand or forearm",
+      "Fatal entanglement or thoracic compression"
      ],
      "impactCode": "SAF_02_01_004",
      "initial": {
@@ -465,8 +337,8 @@
        "controlCode": "CTL-ROT-HC03-06",
        "controlLabel": "Lockable energy isolation and restraint of residual motion",
        "hierarchyCode": "HC03",
-       "instruction": "Isolate all energy capable of driving or rotating the component; restrain residual motion.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Lock the air handling unit isolator off with a personal lock and restrain residual motion of shaft, coupling and driven load before any body part enters the drive envelope.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 30,
@@ -474,23 +346,35 @@
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-ROT-HC03-01",
-       "controlLabel": "Fixed guards over shafts, couplings and transmission",
-       "hierarchyCode": "HC03",
-       "instruction": "Restore required fixed guarding before authorized energization.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-ROT-HC04-01",
+       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "hierarchyCode": "HC04",
+       "instruction": "Prove standstill: attempt a start from every local, remote and automatic start source, then confirm zero speed at the shaft before exposure.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 15,
+       "scoreAfterClosure": 10,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 3,
-       "controlCode": "CTL-ROT-HC04-01",
-       "controlLabel": "Equipment-specific isolation and verified standstill",
+       "controlCode": "CTL-ROT-HC04-05",
+       "controlLabel": "Assess unexpected restart and secondary drive sources",
        "hierarchyCode": "HC04",
-       "instruction": "Verify effective equipment-specific isolation and standstill before physical access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Check for second drive sources: reverse flow through the machine, gravity on the driven load, coupled or standby machines and automatic restart after power return.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 10,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 4,
+       "controlCode": "CTL-ROT-HC05-04",
+       "controlLabel": "Do not wear gloves where they create an entanglement risk",
+       "hierarchyCode": "HC05",
+       "instruction": "Do not wear gloves that can be caught during hand turning or functional checks; wear close-fitting workwear.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
        "scoreAfterClosure": 10,
@@ -509,62 +393,76 @@
      }
     },
     {
-     "code": "AEL-AHU-01-A008-T01-R03",
-     "hazardCode": "SAF_01_01_010",
-     "hazardLabel": "Unexpected machine startup",
+     "code": "AEL-AHU-01-A008-T01-R02",
+     "hazardCode": "SAF_01_01_007",
+     "hazardLabel": "Shearing point",
      "hazardCategory": "Mechanical",
-     "energySourceCode": "SAF_03_01_001",
-     "energySourceLabel": "AC mains",
-     "exposure": "Unexpected machine startup during ‘Clean removable external ventilation grille under approved isolation’ on the non-electrical external ventilation grille, at step 2 establish verified safe intervention state; 3 confirm external grille is operator-serviceable and not a protective…; 4 remove loose dust by compatible method without opening electrical…; 5 inspect grille damage and verify unobstructed external airflow path; 6 restore protection and document release or safe hold.",
-     "consequence": "Unexpected hazardous motion causing crushing or entanglement",
+     "energySourceCode": "",
+     "energySourceLabel": "",
+     "exposure": "Sharp edges of worn air handling unit parts, broken components, sheet covers and cut ties during ‘Fit belt guards and tool-fixed or interlocked access doors’.",
+     "consequence": "Hand lacerations from sharp edges",
      "injuryCodes": [
-      "INJ-ROT-01"
+      "INJ-CUT-01",
+      "INJ-CUT-02"
      ],
      "injuryLabels": [
-      "Scalp avulsion or degloving"
+      "Finger laceration",
+      "Tendon or digital nerve transection"
      ],
-     "impactCode": "SAF_02_01_004",
+     "impactCode": "SAF_02_01_008",
      "initial": {
       "P": 3,
-      "S": 5,
+      "S": 2,
       "E": 3,
       "A": 1,
-      "score": 45,
-      "band": "Moderate",
+      "score": 18,
+      "band": "Low",
       "tolerable": true
      },
      "mitigations": [
       {
        "sequence": 1,
-       "controlCode": "CTL-ROT-HC03-06",
-       "controlLabel": "Lockable energy isolation and restraint of residual motion",
-       "hierarchyCode": "HC03",
-       "instruction": "Control all motive and residual energy capable of unexpected movement using the approved isolation arrangement.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "controlCode": "CTL-CUT-HC01-03",
+       "controlLabel": "Remove broken sharp fragments from work area",
+       "hierarchyCode": "HC01",
+       "instruction": "Remove broken fragments and burrs from the work area before handling.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 15,
+       "scoreAfterClosure": 2,
        "bandAfterClosure": "Low"
       },
       {
        "sequence": 2,
-       "controlCode": "CTL-ROT-HC04-05",
-       "controlLabel": "Assess unexpected restart and secondary drive sources",
+       "controlCode": "CTL-CUT-HC04-03",
+       "controlLabel": "Use approved handling and disposal method",
        "hierarchyCode": "HC04",
-       "instruction": "Assess alternate start sources and secondary drives; verify isolation before access.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
+       "instruction": "Handle worn blades, vanes and sheet parts with the approved method and place them in a sharps or scrap container.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
        "critical": true,
        "status": "PROPOSED",
-       "scoreAfterClosure": 10,
+       "scoreAfterClosure": 2,
+       "bandAfterClosure": "Low"
+      },
+      {
+       "sequence": 3,
+       "controlCode": "CTL-CUT-HC05-01",
+       "controlLabel": "Cut-rated gloves for stationary handling only",
+       "hierarchyCode": "HC05",
+       "instruction": "Cut-rated gloves for stationary handling; never with powered rotating tools.",
+       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
+       "critical": true,
+       "status": "PROPOSED",
+       "scoreAfterClosure": 1,
        "bandAfterClosure": "Low"
       }
      ],
      "residual": {
       "P": 1,
-      "S": 5,
-      "E": 2,
+      "S": 1,
+      "E": 1,
       "A": 1,
-      "score": 10,
+      "score": 1,
       "band": "Low",
       "tolerable": true,
       "basis": "ALL_MITIGATIONS_CLOSED"
@@ -573,14 +471,7 @@
    ],
    "maxInitialScore": 60,
    "maxResidualScore": 10,
-   "activityCode": "AEL-AHU-01-A008",
-   "source": {
-    "catalogue": "MEMS Universal Maintenance Program",
-    "version": "2026.12.10-draft.1",
-    "activityId": "ac73f0cc-4b03-5f9b-abfd-53914b59c424",
-    "taskId": "dd8c20ea-bf77-51d8-a665-bf5c3047796f",
-    "patternId": "66c95750-33a3-5ff8-81ff-c5e16508badc"
-   }
+   "activityCode": "AEL-AHU-01-A008"
   }
  ]
 }

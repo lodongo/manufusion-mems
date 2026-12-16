@@ -2,87 +2,282 @@
  "code": "AEL-VFS-01",
  "name": "Vibrating feeder and screen",
  "family": "Bulk processing",
- "status": "PLANNED",
- "description": "Vibrating deck driven by exciters or unbalanced motors on spring or rubber mounts.",
- "function": "Feed or size bulk material.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Vibrating deck driven by exciter gearboxes or unbalanced vibrator motors, with screen media panels, coil or rubber spring mounts, side plates and a drive guard.",
+ "function": "Feed or separate material by size at the design rate and cut size.",
+ "performanceStandard": "Stroke and frequency within the maker’s values; screen media intact with correct aperture; springs matched; no cracks in side plates or cross members.",
+ "operatingContext": "High cyclic loads crack structures; worn or torn media send oversize downstream; exciter bearings run hot under heavy duty.",
  "sectors": [
   "SEC-MIN",
   "SEC-CEM",
   "SEC-AGR",
-  "SEC-WST"
+  "SEC-FNB",
+  "SEC-CHE",
+  "SEC-WST",
+  "SEC-CON"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Grizzly feeders",
+  "Sizing screens",
+  "Dewatering screens"
+ ],
  "disciplineCodes": [
   "DIS-002"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_02_005",
+  "SAF_03_08_004",
+  "SAF_03_03_001",
+  "SAF_03_03_003"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Spring",
+  "Hot surface",
+  "Suspended load",
+  "Elevated machine component"
+ ],
  "components": [
   {
    "code": "AEL-VFS-01-C01",
    "name": "Exciter or vibrator motors",
-   "function": ""
+   "function": "Generate vibration"
   },
   {
    "code": "AEL-VFS-01-C02",
    "name": "Deck and screen media",
-   "function": ""
+   "function": "Separate material"
   },
   {
    "code": "AEL-VFS-01-C03",
    "name": "Springs and mounts",
-   "function": ""
+   "function": "Isolate vibration"
   },
   {
    "code": "AEL-VFS-01-C04",
    "name": "Side plates",
-   "function": ""
+   "function": "Carry the deck"
   },
   {
    "code": "AEL-VFS-01-C05",
    "name": "Drive guard",
-   "function": ""
+   "function": "Guards the cardan shaft or belts"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-VFS-01-FM01",
+   "component": "Deck and screen media",
+   "function": "",
+   "failureMode": "Media torn or apertures worn",
+   "failureMasterCode": "FM-I-4371B7A6FB64",
+   "failureMasterLabel": "Screen fails to maintain aperture integrity",
+   "mechanism": "Abrasion and impact wear media panels",
+   "causes": [
+    "Feed impact",
+    "Abrasive ore"
+   ],
+   "localEffect": "Oversize in undersize stream",
+   "endEffect": "Downstream overload or product out of size",
+   "detectionMethods": [
+    "Media inspection",
+    "Product size check"
+   ],
+   "severity": 6,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 108,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-VFS-01-A002",
+    "AEL-VFS-01-A003",
+    "AEL-VFS-01-A004",
+    "AEL-VFS-01-A006",
+    "AEL-VFS-01-A010",
+    "AEL-VFS-01-A012",
+    "AEL-VFS-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-VFS-01-FM02",
+   "component": "Side plates",
+   "function": "",
+   "failureMode": "Side plate or cross member cracked",
+   "failureMasterCode": "FM-I-75ECFA5D24AD",
+   "failureMasterLabel": "Component fails to resist cyclic loading",
+   "mechanism": "Fatigue at welds and bolt holes under vibration",
+   "causes": [
+    "Broken springs",
+    "Wrong stroke",
+    "Loose bolts"
+   ],
+   "localEffect": "Visible cracks, abnormal motion",
+   "endEffect": "Structural failure of the screen",
+   "detectionMethods": [
+    "Crack inspection",
+    "Stroke measurement"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 5,
+   "rpn": 160,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-VFS-01-A003",
+    "AEL-VFS-01-A005",
+    "AEL-VFS-01-A008",
+    "AEL-VFS-01-A009",
+    "AEL-VFS-01-A014"
+   ]
+  },
+  {
+   "code": "AEL-VFS-01-FM03",
+   "component": "Exciter or vibrator motors",
+   "function": "",
+   "failureMode": "Exciter bearing failure",
+   "failureMasterCode": "FM-I-6A45F718202F",
+   "failureMasterLabel": "Bearing fails to sustain cyclic rolling load",
+   "mechanism": "High loads and lubricant breakdown",
+   "causes": [
+    "Wrong oil level",
+    "Contamination"
+   ],
+   "localEffect": "Rising temperature and noise",
+   "endEffect": "Exciter seizure",
+   "detectionMethods": [
+    "Temperature",
+    "Vibration",
+    "Oil analysis"
+   ],
+   "severity": 7,
+   "occurrence": 4,
+   "detection": 3,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-VFS-01-A001",
+    "AEL-VFS-01-A005",
+    "AEL-VFS-01-A007",
+    "AEL-VFS-01-A011",
+    "AEL-VFS-01-A013"
+   ]
+  },
+  {
+   "code": "AEL-VFS-01-FM04",
+   "component": "Springs and mounts",
+   "function": "",
+   "failureMode": "Spring broken",
+   "failureMasterCode": "FM-I-403DC7144F85",
+   "failureMasterLabel": "Support fails to maintain stiffness",
+   "mechanism": "Fatigue of coil springs",
+   "causes": [
+    "Unequal loading",
+    "Corrosion"
+   ],
+   "localEffect": "Rocking motion",
+   "endEffect": "Structural cracking",
+   "detectionMethods": [
+    "Spring inspection"
+   ],
+   "severity": 6,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 96,
+   "criticality": "Low",
+   "recommendedActions": [
+    "AEL-VFS-01-A001",
+    "AEL-VFS-01-A003",
+    "AEL-VFS-01-A004",
+    "AEL-VFS-01-A009"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The vibrating screen does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the vibrating screen itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.07",
+   "subcategoryName": "Failure-Finding Maintenance",
+   "reason": "The vibrating screen has no hidden protective or standby function: its failures are evident in normal operation, so failure-finding proof testing does not apply. Protective devices around it are tested under the safeguarding and instrument assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The vibrating screen is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the vibrating screen because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 14,
+   "notApplicable": 5,
+   "missing": [],
+   "complete": true
+  },
   "components": 5,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 14,
+  "tasks": 14,
+  "steps": 73,
+  "risks": 25,
+  "mitigations": 95,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 24,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
-   "MT02.02": 0,
-   "MT02.03": 0,
-   "MT02.04": 0,
+   "MT02.01": 1,
+   "MT02.02": 1,
+   "MT02.03": 1,
+   "MT02.04": 1,
    "MT02.05": 0,
-   "MT02.06": 0,
+   "MT02.06": 1,
    "MT02.07": 0,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
-   "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
+   "MT03.06": 1,
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT07": 2,
+   "AT03": 2,
+   "AT04": 1,
+   "AT05": 1,
+   "AT13": 2,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 8,
+   "AC01": 5,
+   "AC20": 1
+  }
  },
  "references": [],
  "executionAuthorized": false,

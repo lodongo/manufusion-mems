@@ -1,17 +1,17 @@
 {
  "code": "AEL-WGH-01-A008",
  "name": "Weighing calibration",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.06",
- "subcategoryName": "Quality Rectification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.01",
+ "subcategoryName": "Routine Preventive Maintenance",
  "activityTypeCode": "AT15",
  "activityTypeName": "Testing, Measurement and Calibration",
  "nature": "CHECK_AND_DO",
- "objective": "Restore equipment-related product quality or hygienic performance through weighing calibration.",
- "trigger": "Restore equipment-related product quality or hygienic performance: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Prevent deterioration at approved planned interval through weighing calibration.",
+ "trigger": "",
+ "frequencyCode": "FRQ-008",
+ "frequencyLabel": "Annual",
  "addressesFailureModes": [
   "AEL-WGH-01-FM01",
   "AEL-WGH-01-FM04"
@@ -44,7 +44,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "809e7c94-97af-530c-9310-0c018c0b2832"
+  "activityId": "bf7b4a5d-d137-5236-8029-b442daac8060"
  },
  "tasks": [
   {
@@ -53,7 +53,7 @@
    "name": "Verify and adjust industrial load-cell scale",
    "nature": "CHECK_AND_DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Restore equipment-related product quality or hygienic performance. Verify and adjust industrial load-cell scale.",
+   "objective": "Prevent deterioration at approved planned interval. Verify and adjust industrial load-cell scale.",
    "disciplineCodes": [
     "DIS-005"
    ],
@@ -71,7 +71,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope. Confirm asset/assembly identity and applicability of verify and adjust industrial load-cell scale.",
+     "instruction": "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters. Confirm asset/assembly identity and applicability of verify and adjust industrial load-cell scale.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -80,8 +80,7 @@
      "expectedResult": "Scope, entry evidence and authorized personnel confirmed.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     },
     {
@@ -190,7 +189,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Record quality verification evidence, sanitation/line clearance where required and responsible quality disposition.",
+     "instruction": "Record condition, materials, completed scope and next scheduled occurrence; refer defects to corrective maintenance.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -199,8 +198,7 @@
      "expectedResult": "Structured maintenance outcome, evidence and follow-up decision recorded.",
      "record": "",
      "hazardCodes": [
-      "SAF_01_19_101",
-      "SAF_01_21_002"
+      "SAF_01_19_101"
      ]
     }
    ],
@@ -263,7 +261,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Link quality defect, affected product/lot hold where relevant, approved limits and quality-approved intervention scope."
+     "Confirm maintenance due date, last completion, OEM interval basis and equipment-specific task parameters."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -286,7 +284,7 @@
     {
      "trigger": "UNACCEPTABLE_RESULT_OR_DEFECT",
      "action": "PROPOSE_LINKED_WORK_REQUEST",
-     "targetSubcategory": "MT03.06",
+     "targetSubcategory": "MT03.01",
      "condition": "Use MT01 only if actual functional breakdown; critical condition maintains safe hold regardless of work classification.",
      "requiresHumanReview": true
     },
@@ -474,92 +472,6 @@
     },
     {
      "code": "AEL-WGH-01-A008-T01-R02",
-     "hazardCode": "SAF_01_21_002",
-     "hazardLabel": "Food product contamination",
-     "hazardCategory": "Specialist operations",
-     "energySourceCode": "",
-     "energySourceLabel": "",
-     "exposure": "Food product contamination during ‘Verify and adjust industrial load-cell scale’ on the industrial platform scale, at step 1 confirm maintenance objective and scope; 8 complete category-specific maintenance feedback.",
-     "consequence": "Product contamination and consumer illness",
-     "injuryCodes": [
-      "INJ-FOOD-01"
-     ],
-     "injuryLabels": [
-      "Foodborne illness in exposed consumers"
-     ],
-     "impactCode": "SAF_02_04_004",
-     "initial": {
-      "P": 3,
-      "S": 4,
-      "E": 2,
-      "A": 2,
-      "score": 48,
-      "band": "Moderate",
-      "tolerable": true
-     },
-     "mitigations": [
-      {
-       "sequence": 1,
-       "controlCode": "CTL-FOOD-HC02-03",
-       "controlLabel": "Use hygienic compatible materials",
-       "hierarchyCode": "HC02",
-       "instruction": "Use only food-grade lubricants, approved hygienic parts and detectable consumables on the industrial platform scale; no glass or brittle plastic in the zone.",
-       "verification": "Competent person verifies the control is in place and effective before the step it protects; record the evidence.",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 24,
-       "bandAfterClosure": "Moderate"
-      },
-      {
-       "sequence": 2,
-       "controlCode": "CTL-FOOD-HC04-01",
-       "controlLabel": "Food safety hazard analysis and allergen control",
-       "hierarchyCode": "HC04",
-       "instruction": "Apply approved food safety and allergen controls when work affects food/product contact systems.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 3,
-       "controlCode": "CTL-FOOD-HC04-02",
-       "controlLabel": "Verify sanitation and line clearance",
-       "hierarchyCode": "HC04",
-       "instruction": "Verify required sanitation, line clearance and foreign-material accountability.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      },
-      {
-       "sequence": 4,
-       "controlCode": "CTL-FOOD-HC04-03",
-       "controlLabel": "Traceability and hold/release procedure",
-       "hierarchyCode": "HC04",
-       "instruction": "Maintain product traceability and hold/release authority; do not self-release affected product.",
-       "verification": "Competent verification of actual equipment-specific control; record evidence where required",
-       "critical": true,
-       "status": "PROPOSED",
-       "scoreAfterClosure": 6,
-       "bandAfterClosure": "Low"
-      }
-     ],
-     "residual": {
-      "P": 1,
-      "S": 3,
-      "E": 1,
-      "A": 2,
-      "score": 6,
-      "band": "Low",
-      "tolerable": true,
-      "basis": "ALL_MITIGATIONS_CLOSED"
-     }
-    },
-    {
-     "code": "AEL-WGH-01-A008-T01-R03",
      "hazardCode": "SAF_01_06_003",
      "hazardLabel": "Swinging suspended load",
      "hazardCategory": "Lifting",
@@ -633,7 +545,7 @@
      }
     },
     {
-     "code": "AEL-WGH-01-A008-T01-R04",
+     "code": "AEL-WGH-01-A008-T01-R03",
      "hazardCode": "SAF_01_02_001",
      "hazardLabel": "Exposed live conductor",
      "hazardCategory": "Electrical",
@@ -719,7 +631,7 @@
      }
     },
     {
-     "code": "AEL-WGH-01-A008-T01-R05",
+     "code": "AEL-WGH-01-A008-T01-R04",
      "hazardCode": "SAF_01_02_007",
      "hazardLabel": "Arc flash",
      "hazardCategory": "Electrical",
@@ -793,7 +705,7 @@
      }
     },
     {
-     "code": "AEL-WGH-01-A008-T01-R06",
+     "code": "AEL-WGH-01-A008-T01-R05",
      "hazardCode": "SAF_01_13_001",
      "hazardLabel": "Heavy manual lifting",
      "hazardCategory": "Ergonomics",
@@ -861,8 +773,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "809e7c94-97af-530c-9310-0c018c0b2832",
-    "taskId": "13f32caf-cbe1-5aac-858e-3b31d56bd2d3",
+    "activityId": "bf7b4a5d-d137-5236-8029-b442daac8060",
+    "taskId": "e42a21ce-4bc4-5518-b575-c5ac9f2518b3",
     "patternId": "67a13816-b92c-555f-bb3f-307c5ecb363c"
    }
   }

@@ -8,7 +8,7 @@
  "activityTypeCode": "AT10",
  "activityTypeName": "Preservation and Return to Service",
  "nature": "DO",
- "objective": "Keep spares ready.",
+ "objective": "Keep spare controller and I/O modules ready to use with the correct firmware.",
  "trigger": "",
  "frequencyCode": "FRQ-008",
  "frequencyLabel": "Annual",

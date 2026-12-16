@@ -1,17 +1,17 @@
 {
  "code": "AEL-STD-01-A016",
  "name": "Steam trap replacement",
- "categoryCode": "MT03",
- "categoryName": "Corrective Maintenance",
- "subcategoryCode": "MT03.02",
- "subcategoryName": "Permanent Rectification",
+ "categoryCode": "MT02",
+ "categoryName": "Preventive Maintenance",
+ "subcategoryCode": "MT02.06",
+ "subcategoryName": "Preventive Overhaul",
  "activityTypeCode": "AT11",
  "activityTypeName": "Repair and Replacement",
  "nature": "DO",
- "objective": "Implement durable permanent repair and remove temporary restriction only after approval through steam trap replacement.",
- "trigger": "Implement durable permanent repair and remove temporary restriction only after approval: raised from a work request, a defect or a linked follow-up.",
- "frequencyCode": "",
- "frequencyLabel": "",
+ "objective": "Complete planned overhaul before expected failure through steam trap replacement.",
+ "trigger": "",
+ "frequencyCode": "FRQ-009",
+ "frequencyLabel": "Every 2 years",
  "addressesFailureModes": [
   "AEL-STD-01-FM01",
   "AEL-STD-01-FM02"
@@ -46,7 +46,7 @@
  "source": {
   "catalogue": "MEMS Universal Maintenance Program",
   "version": "2026.12.10-draft.1",
-  "activityId": "76a06a49-7ed8-50a3-a2e0-a2a7d2e495cb"
+  "activityId": "6b1ee92f-91cb-596d-999b-17994a3bb6ea"
  },
  "tasks": [
   {
@@ -55,7 +55,7 @@
    "name": "Replace failed steam trap with approved type",
    "nature": "DO",
    "machineState": "STOPPED_ISOLATED",
-   "objective": "Implement durable permanent repair and remove temporary restriction only after approval. Replace failed steam trap with approved type.",
+   "objective": "Complete planned overhaul before expected failure. Replace failed steam trap with approved type.",
    "disciplineCodes": [
     "DIS-018"
    ],
@@ -75,7 +75,7 @@
     {
      "step": 1,
      "title": "Confirm maintenance objective and scope",
-     "instruction": "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability. Confirm asset/assembly identity and applicability of replace failed steam trap with approved type.",
+     "instruction": "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test. Confirm asset/assembly identity and applicability of replace failed steam trap with approved type.",
      "phase": "PREPARE",
      "minutes": 5,
      "crew": 1,
@@ -192,7 +192,7 @@
     {
      "step": 8,
      "title": "Complete category-specific maintenance feedback",
-     "instruction": "Verify permanent repair against approved design, retire temporary restriction only with authorization and record effectiveness check.",
+     "instruction": "Record as-found/as-left dimensions, replaced parts, signed overhaul acceptance and new maintenance baseline.",
      "phase": "CLOSE",
      "minutes": 5,
      "crew": 1,
@@ -265,7 +265,7 @@
     ],
     "conditions": [
      "Approved installed equipment procedure and verified applicability",
-     "Confirm temporary repair or permanent rectification requirement, engineering-approved design, original defect and material traceability."
+     "Confirm overhaul scope, service interval, baseline dimensions, approved overhaul plan, replacement kits and acceptance test."
     ],
     "exclusions": [
      "Unapproved equipment variant or unsuitable access",
@@ -679,8 +679,8 @@
    "source": {
     "catalogue": "MEMS Universal Maintenance Program",
     "version": "2026.12.10-draft.1",
-    "activityId": "76a06a49-7ed8-50a3-a2e0-a2a7d2e495cb",
-    "taskId": "dad81c1b-9755-52e2-9846-c7b91acc9e6b",
+    "activityId": "6b1ee92f-91cb-596d-999b-17994a3bb6ea",
+    "taskId": "fb97a375-1db3-527a-9b3d-57a7063b476c",
     "patternId": "9ac271f0-d68d-5031-a3ca-2cd71e776a6f"
    }
   }

@@ -2,93 +2,289 @@
  "code": "AEL-PMP-05",
  "name": "Submersible pump",
  "family": "Pumps",
- "status": "PLANNED",
- "description": "Close-coupled pump and sealed motor installed in a sump, well or wet well with guide rails.",
- "function": "Lift water, wastewater or slurry from a wet well or borehole.",
- "performanceStandard": "",
- "operatingContext": "",
+ "status": "AUTHORED",
+ "description": "Pump and sealed motor unit working submerged, with double mechanical seals and an oil chamber, power and control cable, guide rail and auto-coupling, and level controls.",
+ "function": "Lift water or wastewater from the sump at the design flow and keep the level within limits.",
+ "performanceStandard": "Flow and head at the duty point; insulation resistance above limit; oil chamber free of water; level controls switching at set points.",
+ "operatingContext": "Inaccessible while running; seal failure lets water into the motor; rags block impellers; lifting from wet wells is high risk.",
  "sectors": [
   "SEC-WTR",
+  "SEC-WST",
   "SEC-MIN",
   "SEC-BLD",
-  "SEC-WST",
-  "SEC-AGR"
+  "SEC-AGR",
+  "SEC-CON"
  ],
- "typicalAssets": [],
+ "typicalAssets": [
+  "Sewage lift stations",
+  "Mine dewatering",
+  "Borehole pumps",
+  "Storm water"
+ ],
  "disciplineCodes": [
-  "DIS-002"
+  "DIS-002",
+  "DIS-003"
  ],
- "energySourceCodes": [],
- "energySourceLabels": [],
+ "energySourceCodes": [
+  "SAF_03_01_001",
+  "SAF_03_01_106",
+  "SAF_03_02_001",
+  "SAF_03_06_102",
+  "SAF_03_03_001"
+ ],
+ "energySourceLabels": [
+  "AC mains",
+  "Motor control centre",
+  "Rotating shaft",
+  "Water main",
+  "Suspended load"
+ ],
  "components": [
   {
    "code": "AEL-PMP-05-C01",
    "name": "Hydraulic end",
-   "function": ""
+   "function": "Impeller and volute"
   },
   {
    "code": "AEL-PMP-05-C02",
    "name": "Sealed motor",
-   "function": ""
+   "function": "Drives the impeller"
   },
   {
    "code": "AEL-PMP-05-C03",
    "name": "Double mechanical seal and oil chamber",
-   "function": ""
+   "function": "Keeps water out of the motor"
   },
   {
    "code": "AEL-PMP-05-C04",
    "name": "Power and control cable",
-   "function": ""
+   "function": "Supplies the motor"
   },
   {
    "code": "AEL-PMP-05-C05",
    "name": "Guide rail and coupling",
-   "function": ""
+   "function": "Locates the pump"
   },
   {
    "code": "AEL-PMP-05-C06",
    "name": "Level controls",
-   "function": ""
+   "function": "Start and stop the pump"
   }
  ],
- "failureModes": [],
+ "failureModes": [
+  {
+   "code": "AEL-PMP-05-FM01",
+   "component": "Double mechanical seal and oil chamber",
+   "function": "",
+   "failureMode": "Water enters the motor through failed seals",
+   "failureMasterCode": "FM-I-9F165A4F4A8D",
+   "failureMasterLabel": "Dynamic seal fails to contain liquid",
+   "mechanism": "Lower seal wear lets water into the oil; upper seal then fails",
+   "causes": [
+    "Abrasive solids",
+    "Dry running",
+    "Age"
+   ],
+   "localEffect": "Moisture alarm, low insulation",
+   "endEffect": "Motor burn-out",
+   "detectionMethods": [
+    "Oil chamber check",
+    "Insulation resistance"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-05-A001",
+    "AEL-PMP-05-A003",
+    "AEL-PMP-05-A004",
+    "AEL-PMP-05-A005",
+    "AEL-PMP-05-A008",
+    "AEL-PMP-05-A012"
+   ]
+  },
+  {
+   "code": "AEL-PMP-05-FM02",
+   "component": "Hydraulic end",
+   "function": "",
+   "failureMode": "Impeller blocked by rags",
+   "failureMasterCode": "FM-I-11F6BA96F4C4",
+   "failureMasterLabel": "Flow path fails to pass fluid",
+   "mechanism": "Rags and solids wrap the impeller",
+   "causes": [
+    "Wipes in wastewater",
+    "No screening"
+   ],
+   "localEffect": "High current, low flow",
+   "endEffect": "Overflow",
+   "detectionMethods": [
+    "Current trend",
+    "Flow"
+   ],
+   "severity": 7,
+   "occurrence": 6,
+   "detection": 3,
+   "rpn": 126,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-05-A001",
+    "AEL-PMP-05-A002",
+    "AEL-PMP-05-A003",
+    "AEL-PMP-05-A004",
+    "AEL-PMP-05-A008",
+    "AEL-PMP-05-A009",
+    "AEL-PMP-05-A010",
+    "AEL-PMP-05-A011"
+   ]
+  },
+  {
+   "code": "AEL-PMP-05-FM03",
+   "component": "Power and control cable",
+   "function": "",
+   "failureMode": "Cable damaged",
+   "failureMasterCode": "FM-I-2E60D8FD3589",
+   "failureMasterLabel": "Conductor fails to maintain continuity",
+   "mechanism": "Abrasion or crushing at the rail and cable entry",
+   "causes": [
+    "Poor cable support",
+    "Lifting by the cable"
+   ],
+   "localEffect": "Earth fault",
+   "endEffect": "Pump unavailable",
+   "detectionMethods": [
+    "Insulation test"
+   ],
+   "severity": 7,
+   "occurrence": 3,
+   "detection": 4,
+   "rpn": 84,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-05-A001",
+    "AEL-PMP-05-A007"
+   ]
+  },
+  {
+   "code": "AEL-PMP-05-FM04",
+   "component": "Level controls",
+   "function": "",
+   "failureMode": "Level control fails",
+   "failureMasterCode": "FM-I-A11D6DC4AA06",
+   "failureMasterLabel": "Sensor fails to produce signal",
+   "mechanism": "Float fouled or tangled; transducer failure",
+   "causes": [
+    "Grease build-up",
+    "Tangled cables"
+   ],
+   "localEffect": "Pump does not start",
+   "endEffect": "Overflow or dry running",
+   "detectionMethods": [
+    "Float test"
+   ],
+   "severity": 8,
+   "occurrence": 4,
+   "detection": 4,
+   "rpn": 128,
+   "criticality": "Medium",
+   "recommendedActions": [
+    "AEL-PMP-05-A006"
+   ]
+  }
+ ],
+ "subcategoryExclusions": [
+  {
+   "subcategoryCode": "MT01.03",
+   "subcategoryName": "Intermittent Breakdown",
+   "reason": "The submersible pump does not exhibit intermittent functional failure modes: its failures are progressive or sudden and are handled as partial or total breakdowns."
+  },
+  {
+   "subcategoryCode": "MT02.02",
+   "subcategoryName": "Autonomous Maintenance",
+   "reason": "The submersible pump has no operator-accessible care point outside guards or enclosures; all care is intrusive and done by maintenance under isolation."
+  },
+  {
+   "subcategoryCode": "MT02.04",
+   "subcategoryName": "Predictive Maintenance",
+   "reason": "No credible predictive model or trendable precursor exists for the submersible pump beyond the condition checks already planned; failures are random or evident."
+  },
+  {
+   "subcategoryCode": "MT02.05",
+   "subcategoryName": "Statutory & Regulatory Maintenance",
+   "reason": "No statutory or adopted mandatory inspection regime applies to the submersible pump itself; regulated parts of the installation (pressure, lifting, electrical, fire) are examined under their own assemblies."
+  },
+  {
+   "subcategoryCode": "MT02.08",
+   "subcategoryName": "Preservation Maintenance",
+   "reason": "The submersible pump is not held idle or laid up in normal service; spares and removed units are preserved under the stores preservation assembly (AEL-SPS-01)."
+  },
+  {
+   "subcategoryCode": "MT03.02",
+   "subcategoryName": "Permanent Rectification",
+   "reason": "Temporary repairs are not permitted on the submersible pump because it performs a safety, legal or product-critical function: every defect is rectified permanently at the first repair, so permanent rectification of a temporary repair does not arise."
+  },
+  {
+   "subcategoryCode": "MT03.06",
+   "subcategoryName": "Quality Rectification",
+   "reason": "The submersible pump has no product-contact, hygienic or quality-determining function, so equipment-related quality rectification does not arise; quality effects of its failure are handled through breakdown and defect work."
+  }
+ ],
  "statistics": {
+  "coverage": {
+   "covered": 12,
+   "notApplicable": 7,
+   "missing": [],
+   "complete": true
+  },
   "components": 6,
-  "failureModes": 0,
+  "failureModes": 4,
   "highCriticality": 0,
-  "activities": 0,
-  "tasks": 0,
-  "steps": 0,
-  "risks": 0,
-  "mitigations": 0,
+  "activities": 12,
+  "tasks": 12,
+  "steps": 60,
+  "risks": 25,
+  "mitigations": 113,
   "measurements": 0,
-  "criticalSteps": 0,
+  "criticalSteps": 15,
   "importedTasks": 0,
   "activitiesBySubcategory": {
-   "MT01.01": 0,
-   "MT01.02": 0,
+   "MT01.01": 1,
+   "MT01.02": 1,
    "MT01.03": 0,
-   "MT02.01": 0,
+   "MT02.01": 1,
    "MT02.02": 0,
-   "MT02.03": 0,
+   "MT02.03": 1,
    "MT02.04": 0,
    "MT02.05": 0,
-   "MT02.06": 0,
-   "MT02.07": 0,
+   "MT02.06": 1,
+   "MT02.07": 1,
    "MT02.08": 0,
-   "MT03.01": 0,
+   "MT03.01": 1,
    "MT03.02": 0,
-   "MT03.03": 0,
-   "MT03.04": 0,
-   "MT03.05": 0,
+   "MT03.03": 1,
+   "MT03.04": 1,
+   "MT03.05": 1,
    "MT03.06": 0,
-   "MT03.07": 0,
-   "MT03.08": 0
+   "MT03.07": 1,
+   "MT03.08": 1
   },
-  "activitiesByType": {},
+  "activitiesByType": {
+   "AT11": 5,
+   "AT07": 1,
+   "AT03": 1,
+   "AT06": 1,
+   "AT05": 1,
+   "AT04": 1,
+   "AT13": 1,
+   "AT09": 1
+  },
   "intolerableResidual": 0,
-  "tasksByClass": {}
+  "tasksByClass": {
+   "AC03": 5,
+   "AC01": 5,
+   "AC20": 2
+  }
  },
  "references": [],
  "executionAuthorized": false,

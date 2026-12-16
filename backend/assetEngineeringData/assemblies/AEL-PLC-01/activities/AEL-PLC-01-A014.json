@@ -8,7 +8,7 @@
  "activityTypeCode": "AT05",
  "activityTypeName": "Engineering Improvement",
  "nature": "CHECK_AND_DO",
- "objective": "Fix root causes.",
+ "objective": "Remove the root cause of recurring controller faults, watchdog trips or communication losses.",
  "trigger": "",
  "frequencyCode": "",
  "frequencyLabel": "",
