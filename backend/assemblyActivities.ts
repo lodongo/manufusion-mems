@@ -1,5 +1,5 @@
 import {readSiteCatalogueActivity,saveSiteCatalogueActivity} from './siteCatalogueActivity';
-import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
+import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogue';
 import { HttpError, getDoc, isObj, listDocs, nowIso, str, writeDoc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { seedModuleMetadata } from './moduleDefaults';

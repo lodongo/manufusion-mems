@@ -166,6 +166,7 @@ import { explorerRoutes } from './explorer';
 import { settingsRoutes } from './settings';
 import { brandingOut, brandingRoutes, THEME_PRESETS as ORG_THEME_PRESETS } from './branding';
 import { signedUrl, structureRoutes } from './structure';
+import { structureLibraryRoutes } from './structureLibraryLinks';
 import { corporateGovernanceRoutes } from './corporateGovernance';
 import { corporateFinanceRoutes } from './corporateFinance';
 import { corporateStructureRoutes } from './corporateStructureRoutes';
@@ -1755,6 +1756,7 @@ export const handler = router(recordWiredRoutes({
     ...settingsRoutes,
     ...brandingRoutes,
     ...structureRoutes,
+    ...structureLibraryRoutes,
     ...corporateGovernanceRoutes,
     ...corporateFinanceRoutes,
     ...corporateStructureRoutes,

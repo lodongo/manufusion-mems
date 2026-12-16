@@ -34,7 +34,7 @@ export default function AssetMaintenanceDefaults({tag,classCode,assemblyId,asset
  if(source.loading)return <Card><Spinner/></Card>;
  if(source.error||!source.data)return <Card className='space-y-2'><Alert tone='error'>{source.error||'Defaults unavailable.'}</Alert><Button type='button' variant='secondary' onClick={()=>source.reload()}>Retry</Button></Card>;
  const d=source.data;
- if(!d.available)return <Card><Alert tone='warn'>V3 maintenance defaults are unavailable. The existing asset registration workflow remains available.</Alert></Card>;
+ if(!d.available)return <Card><Alert tone='warn'>Maintenance reference is unavailable for this record. The existing asset registration workflow remains available.</Alert></Card>;
  const mapping=assemblyId?(d.selectedMappingCode||''):selectedMapping;
  const map=d.assemblies.find(r=>code(r)===mapping);
  const cat=d.classification?.find(r=>code(r)===category);
@@ -46,7 +46,7 @@ export default function AssetMaintenanceDefaults({tag,classCode,assemblyId,asset
  const crumbs=[...(!assemblyId?[{name:'Assemblies',click:()=>reset()}]:[]),...(map?[{name:title(map),click:()=>reset(mapping)}]:[]),...(cat?[{name:title(cat),click:()=>reset(mapping,category)}]:[]),...(sub?[{name:title(sub),click:()=>reset(mapping,category,subcategory)}]:[]),...(act?[{name:title(act),click:()=>reset(mapping,category,subcategory,activity)}]:[]),...(t?[{name:title(t),click:()=>reset(mapping,category,subcategory,activity,task)}]:[])];
  const detail=(value:Row,omit:string[]=[])=>Object.fromEntries(Object.entries(value).filter(([k])=>!omit.includes(k)));
  return <Card className='space-y-3'>
- <div className='flex items-center gap-2'><Wrench className='h-5 w-5 text-brand'/><h3 className='font-semibold'>Inherited maintenance defaults</h3></div>
+ <div className='flex items-center gap-2'><Wrench className='h-5 w-5 text-brand'/><h3 className='font-semibold'>Maintenance reference</h3></div>
  <p className='text-xs text-soft'>{d.version} · {d.pinned?'Version-pinned candidate defaults':'Current catalogue reference for an existing asset'} · {d.assemblies.length} candidate assemblies</p>
  <Alert tone='warn'>Reference only: verify installed configuration, quantities, OEM method and site risk controls. Asset approval does not authorize these activities for execution.</Alert>
  <nav aria-label='Maintenance defaults breadcrumb' className='flex flex-wrap items-center gap-1 text-xs'>{crumbs.map((c,i)=><span key={i} className='flex gap-1 items-center'>{i>0&&<ChevronRight className='h-3 w-3'/>}<button type='button' onClick={c.click} className='rounded border border-line px-2 py-1 text-left'>{c.name}</button></span>)}</nav>

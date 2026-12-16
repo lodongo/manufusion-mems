@@ -1,4 +1,4 @@
-import {registeredAssemblyEnergyDefaults} from './assetCatalogueV3';
+import {registeredAssemblyEnergyDefaults} from './assetCatalogue';
 import {assetEnergyDefaults} from './assetPmMasterDefaults';
 import {equipmentPreShiftScope} from './equipmentPreShiftScope';
 import {readWorkSkillMaster} from './hrSkillSources';

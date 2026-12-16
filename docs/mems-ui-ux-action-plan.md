@@ -437,3 +437,10 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - Admin browser: Coverage column in the assemblies RichTable; Coverage section per assembly (RichTable, one row per subcategory, global search, Excel export) with a verified editor for not-applicable reasons. Existing Badge tones, Sheet editor and mobile record fields reused.
 - Retired Universal Maintenance Program draft modules, bundled release data and the unused external browser removed.
 
+## 35. Maintenance depends on the engineering library — 2026-12-16
+
+- Organization design: equipment shows an **Engineering library asset type** card (suggestion, SelectionSheet search and confirm, save and load assemblies). Assemblies show an **Engineering library assembly** card; re-linking needs a verified reason. Both reuse Card, Badge, Alert, TextArea and SelectionSheet, and are mobile-first.
+- Organization root, super administrator only: **Engineering library migration** with Equipment and Assemblies RichTables (selection, search, Excel export, templates), per-row target change, a verified reason and batch apply.
+- Maintenance assessment: adopted library activities are pre-filled. **+ Add activity** offers to copy another library activity of the assembly, with search and a contained, lazily scrolled list.
+- Checked at 360, 390 and 768 px, in Daylight and Dark, with no page errors and no horizontal overflow.
+

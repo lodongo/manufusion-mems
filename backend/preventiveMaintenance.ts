@@ -2,7 +2,8 @@ import {normalizeDisciplineRequirements,primaryDiscipline,legacyDisciplineIdenti
 import {reconcileLiveSkills,ASSET_PM_SCHEMA_VERSION,frequency as catalogueFrequency} from './assetPmMasterDefaults';
 import {readSiteCatalogueActivity,validCatalogueActivityIdentity} from './siteCatalogueActivity';
 import {taskDecisionPath} from './safTaskDecision';
-import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
+import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogue';
+import {activeEngineeringRelease} from './assetEngineeringLibrary';
 import {pmBundlePolicy} from './preventiveMaintenanceIssueCore';
 import {pmAuthorize,pmRole,pmEditable,pmGovernanceRoute,assertCallingMode,pmPolicy} from './maintenancePmGovernance';
 import {PM_VIEW_IDS,pmViewAccess,pmLandingView,pmRoleBadges,pmIsTechnicianOnly,type PmCapabilities} from '../src/shared/pmWorkspace';
@@ -496,7 +497,9 @@ export const preventiveMaintenanceRoutes={
  // and immutable generated orders are independent of the snapshot.
  type Candidate=Awaited<ReturnType<typeof readCandidateActivityIndex>>[number];
  const snapshotPath=(id:string)=>root(ctx)+'/maintenance_pm_local_catalogues/'+createHash('sha256').update(id).digest('hex');
- const refKey=(r:Obj)=>[str(r.version),str(r.manifestSha256),str(r.classCode),str(r.mappingCode),str(r.assemblyTypeCode)].join('|');
+ // Library-linked snapshots follow the active engineering library release, so an approved library change refreshes them.
+ const libraryRelease=refs.some(r=>r.reference.source==='ael')?await activeEngineeringRelease():'';
+ const refKey=(r:Obj)=>r.source==='ael'?['ael',str(r.assemblyCode),libraryRelease].join('|'):[str(r.version),str(r.manifestSha256),str(r.classCode),str(r.mappingCode),str(r.assemblyTypeCode)].join('|');
  const snapshotDocs=saving||importSet.size||bootstrap?await Promise.all(refs.map(r=>getDoc(snapshotPath(r.assemblyId)))):await listDocs(root(ctx)+'/maintenance_pm_local_catalogues');
  const snapshots=new Map(snapshotDocs.filter(d=>!!d).map(d=>[str(d!.data.assemblyId),d!]));
  const refresh=b.refreshCatalogue===true&&!saving;

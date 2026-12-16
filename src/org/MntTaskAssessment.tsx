@@ -158,7 +158,21 @@ function FinalAssessmentSummary({tasks,options,stock,problems}:{tasks:TaskAssess
 }
 type CommitmentDates={expectedStart:string;expectedEnd:string;scheduledStart:string;scheduledEnd:string;expectedDatesLocked:boolean;startDateMoves:number;earliestStart?:string;commit?:{metrics?:ReturnType<typeof commitmentMetrics>;elapsedHours?:number;overlapHours?:number;hoursPerDay?:number;expectedStart?:string;expectedEnd?:string;scheduledStart?:string;scheduledEnd?:string;overlapBasis?:string}};
 type AssetActivitySummary={taskPreview?:Array<{sequence:number;name:string;durationMinutes:number}>;activityCode:string;name:string;duration:number;taskCount:number;disciplineCode:string;skillCodes:string[];expectedEndState:string;category:string;subcategory:string};
-type AssetActivityDetail={configuredSafety:AssemblySafetyProposal;assetActivityReference:AssetActivityReference;version:string;activity:{code:string;name?:string;title?:string;expectedEndState?:string;primaryDisciplineCode?:string;requiredSkills?:string[];tasks?:Array<{name?:string;title?:string;label?:string;action?:string;taskName?:string;estimatedDurationMinutes?:number;requiredSkills?:string[]}>}};
+type LibraryTaskFacts={instructions?:string;acceptanceCriteria?:string[];tools?:string[];machineState?:string;energySourceCodes?:string[];permitCodes?:string[];crew?:number};
+type AssetActivityDetail={configuredSafety:AssemblySafetyProposal;assetActivityReference:AssetActivityReference;version:string;libraryVersion?:string;activity:{code:string;name?:string;title?:string;expectedEndState?:string;primaryDisciplineCode?:string;requiredSkills?:string[];objective?:string;tasks?:Array<{name?:string;title?:string;label?:string;action?:string;taskName?:string;estimatedDurationMinutes?:number;requiredSkills?:string[]}&LibraryTaskFacts>}};
+type OtherLibraryActivity={activityCode:string;name:string;subcategoryCode:string;subcategory:string;taskCount:number;duration:number};
+type LibraryCopy={activityCode:string;name:string;objective:string;subcategoryCode:string;expectedEndState:string;version:string;tasks:Array<{name:string;estimatedDurationMinutes:number}&LibraryTaskFacts>};
+/** Safety and method facts carried from engineering library tasks into an assessment activity (reviewed by the assessor). */
+export function libraryTaskFacts(tasks:LibraryTaskFacts[]){
+ const states=tasks.map(t=>t.machineState||'');
+ const energy=[...new Set(tasks.flatMap(t=>t.energySourceCodes||[]))];
+ const machineStatus:MachineStatus|undefined=!states.some(Boolean)?undefined:states.includes('STOPPED_ISOLATED')&&energy.length?'full_loto':states.every(s=>s==='RUNNING'||s==='NO_INTERVENTION')?'live':'total_shutdown';
+ const outcomes=[...new Set(tasks.flatMap(t=>t.acceptanceCriteria||[]).map(x=>x.trim().slice(0,500)).filter(Boolean))].slice(0,12);
+ const tools=[...new Set(tasks.flatMap(t=>t.tools||[]))];
+ const instructions=tasks.map((t,i)=>t.instructions?'Task '+(i+1)+'\n'+t.instructions:'').filter(Boolean).join('\n\n');
+ return {...(machineStatus?{machineStatus,lotoRequired:machineStatus==='full_loto',liveEquipment:machineStatus==='live'}:{}),...(machineStatus==='full_loto'?{energySourceCodes:energy}:energy.length?{energySourceCodes:energy}:{}),
+  permitCodes:[...new Set(tasks.flatMap(t=>t.permitCodes||[]))],outcomes,tools:tools.join('; ').slice(0,1000),instructions,persons:Math.max(1,...tasks.map(t=>t.crew||1))};
+}
 export default function MntTaskAssessment({code,initial,onSaved,editable,recordType='wr',onCancel,onDirtyChange,context,breakIn=false,hasSavedDraft=false,initialCommit='',commitmentDates}:{commitmentDates?:CommitmentDates;initialCommit?:string;hasSavedDraft?:boolean;breakIn?:boolean;context?:{asset:string;assembly:string;equipment:string};code:string;initial:TaskAssessment[];onSaved:()=>void;editable:boolean;recordType?:'wr'|'wo';onCancel?:()=>void;onDirtyChange?:(dirty:boolean)=>void}){
  const safetyBypass=useSafetyBypass();
  const [tasks,setTasks]=useState<TaskAssessment[]>(()=>initial.map(original=>{const t=original.subtaskRoles?{...original,internalRoleRequirements:directRoles(original),persons:directRoles(original).reduce((n,r)=>n+r.persons,0)}:original;if(!editable||!t.externalResource?.type)return t;const e=t.externalResource;return {...t,externalResource:undefined,assessmentSetup:{spares:!!t.spares.length,services:true,tools:!!t.tools||!!t.toolRequirements?.length},services:[...t.services,{...(newService() as Service),description:'External specialist support',scope:e.notes,qualifications:e.skillRequirements?.map(k=>k.skillLabel||k.skillCode).join('; ')||'',specialistRequired:true,skillRequirements:e.skillRequirements||[],personnel:e.persons,durationHours:e.hours||t.hours} as Service]};}));
@@ -168,7 +182,7 @@ export default function MntTaskAssessment({code,initial,onSaved,editable,recordT
  const [exporting,setExporting]=useState(false),[exportStatus,setExportStatus]=useState('');
  const options=useLoad(()=>callBackend<Options>('/api/org/mnt/assessment/options',{code}),[code]);
  const library=useLoad(()=>callBackend<{items:Array<{id:string;version:number;task:TaskAssessment}>}>('/api/org/mnt/tasks/library',{code}),[code]);
- const activities=useLoad(()=>recordType==='wo'&&editable?callBackend<{items:AssetActivitySummary[];reason:string;solution:string;assemblyId:string;assemblyName?:string;solutionNameMatch?:boolean;subcategoryCode:string}>('/api/org/mnt/assessment/activities',{code}):Promise.resolve({items:[],reason:'',solution:'',assemblyId:'',assemblyName:'',solutionNameMatch:undefined,subcategoryCode:''}),[code,recordType,editable]);
+ const activities=useLoad(()=>recordType==='wo'&&editable?callBackend<{items:AssetActivitySummary[];otherItems?:OtherLibraryActivity[];catalogueSource?:string;reason:string;solution:string;assemblyId:string;assemblyName?:string;solutionNameMatch?:boolean;subcategoryCode:string}>('/api/org/mnt/assessment/activities',{code,includeOther:true}):Promise.resolve({items:[],reason:'',solution:'',assemblyId:'',assemblyName:'',solutionNameMatch:undefined,subcategoryCode:''}),[code,recordType,editable]);
  const [adopting,setAdopting]=useState(''),[activityError,setActivityError]=useState('');
  const [current,setCurrent]=useState<number|null>(null),[step,setStep]=useState(0),[saving,setSaving]=useState(false),[message,setMessage]=useState(''),[photoUrls,setPhotoUrls]=useState<Record<string,string>>({});
  const [adding,setAdding]=useState(false),[draft,setDraft]=useState<{title:string;description:string;subtasks:string[];catalogueReference?:CatalogueReference}|null>(null),[spareWarehouse,setSpareWarehouse]=useState(''),[openService,setOpenService]=useState<number|null>(null),[energySearch,setEnergySearch]=useState(''),[permitSearch,setPermitSearch]=useState('');
@@ -331,10 +345,34 @@ export default function MntTaskAssessment({code,initial,onSaved,editable,recordT
      const durations=source.map(t=>quarterHours(Number(t.estimatedDurationMinutes)||0));
      if(durations.some(x=>!Number.isFinite(x)||x<=0))throw Error('Catalogue task durations are incomplete.');
      const skillCodes=[...new Set([...(activity.requiredSkills||[]),...source.flatMap(t=>t.requiredSkills||[])])];
-     setTasks(old=>[...old,{...seed(),code:nextCode(),title:activity.name||a.name,assetActivityReference:detail.assetActivityReference,description:subtasks.join('\n'),subtasks,subtaskDurations:durations,disciplineCode:a.disciplineCode||activity.primaryDisciplineCode||'',hours:durations.reduce((sum,x)=>sum+x,0),skillCodes,expectedOutcomes:activity.expectedEndState?[activity.expectedEndState]:[],instructions:'Asset catalogue '+detail.version+' / '+a.activityCode+'; verify site-specific risks, controls and task requirements before submission.'}]);
+     const facts=libraryTaskFacts(source);
+     const sourceLine=(detail.libraryVersion?'Engineering library '+detail.libraryVersion:'Asset catalogue '+detail.version)+' / '+a.activityCode+'; verify site-specific risks, controls and task requirements before submission.';
+     setTasks(old=>[...old,{...seed(),code:nextCode(),title:activity.name||a.name,assetActivityReference:detail.assetActivityReference,description:subtasks.join('\n'),subtasks,subtaskDurations:durations,disciplineCode:a.disciplineCode||activity.primaryDisciplineCode||'',hours:durations.reduce((sum,x)=>sum+x,0),skillCodes,
+      expectedOutcomes:[...new Set([...(activity.expectedEndState?[activity.expectedEndState]:[]),...facts.outcomes])].slice(0,12),instructions:(sourceLine+(facts.instructions?'\n\n'+facts.instructions:'')).slice(0,3000),
+      ...(facts.tools?{tools:facts.tools}:{}),...(facts.machineStatus?{machineStatus:facts.machineStatus,lotoRequired:facts.lotoRequired,liveEquipment:facts.liveEquipment}:{}),...(facts.energySourceCodes?{energySourceCodes:facts.energySourceCodes}:{}),...(facts.permitCodes.length?{permitCodes:facts.permitCodes}:{}),persons:facts.persons}]);
      setDirty(true);setMessage('Activity adopted. Review task resources and safety before submission.');
    }catch(e){setActivityError(e instanceof Error?e.message:'Could not adopt activity.');}finally{setAdopting('');}
  };
+ // Copies an activity of the same assembly from another maintenance subcategory as an additional local activity.
+ // It carries no catalogue reference (the order's classification stays authoritative); its safety is assessed in the equipment register.
+ const copyLibraryActivity=async(o:OtherLibraryActivity)=>{
+   if(adopting||!editable)return;
+   setAdopting('copy:'+o.activityCode);setActivityError('');
+   try{
+     const r=await callBackend<{copy:LibraryCopy}>('/api/org/mnt/assessment/activities',{code,copyActivityCode:o.activityCode});
+     const c=r.copy,subtasks=c.tasks.map(t=>t.name.trim()),durations=c.tasks.map(t=>quarterHours(t.estimatedDurationMinutes||0));
+     if(!subtasks.length||subtasks.some(x=>x.length<3||x.length>500)||durations.some(x=>!Number.isFinite(x)||x<=0))throw Error('Library task names or durations are incomplete for this activity.');
+     const facts=libraryTaskFacts(c.tasks);
+     setTasks(old=>[...old,{...seed(),code:nextCode(),title:c.name.slice(0,120),description:subtasks.join('\n'),subtasks,subtaskDurations:durations,hours:durations.reduce((n,x)=>n+x,0),
+      expectedOutcomes:[...new Set([...(c.expectedEndState?[c.expectedEndState.slice(0,500)]:[]),...facts.outcomes])].slice(0,12),
+      instructions:('Copied from engineering library activity '+c.activityCode+' ('+c.subcategoryCode+'); additional to the classified scope. Verify against site conditions.'+(facts.instructions?'\n\n'+facts.instructions:'')).slice(0,3000),
+      ...(facts.tools?{tools:facts.tools}:{}),...(facts.machineStatus?{machineStatus:facts.machineStatus,lotoRequired:facts.lotoRequired,liveEquipment:facts.liveEquipment}:{}),...(facts.energySourceCodes?{energySourceCodes:facts.energySourceCodes}:{}),...(facts.permitCodes.length?{permitCodes:facts.permitCodes}:{}),persons:facts.persons}]);
+     setDraft(null);setDirty(true);setMessage('Library activity copied as an additional activity. Review resources and complete its safety before submission.');
+   }catch(e){setActivityError(e instanceof Error?e.message:'Could not copy the library activity.');}finally{setAdopting('');}
+ };
+ const otherLibrary=activities.data?.otherItems||[];
+ const [otherQuery,setOtherQuery]=useState('');
+ const otherShown=otherLibrary.filter(o=>!otherQuery.trim()||(o.name+' '+o.subcategoryCode+' '+o.subcategory).toLowerCase().includes(otherQuery.trim().toLowerCase()));
  // A new task starts with only its name and description; it is then opened to configure the five sections.
  const addTask=()=>{
    if(!editable||!draft)return;
@@ -375,6 +413,14 @@ export default function MntTaskAssessment({code,initial,onSaved,editable,recordT
      <Button disabled={draft.title.trim().length<3||!draft.subtasks.length||draft.subtasks.some(x=>x.trim().length<3)} onClick={addTask}>Save activity</Button>
      <Button variant='secondary' onClick={()=>setDraft(null)}>Cancel</Button>
     </div>
+    {recordType==='wo'&&otherLibrary.length>0&&<details data-library-copy className='rounded-xl border border-line p-3'><summary className='flex min-h-9 cursor-pointer items-center text-sm text-soft'>Or copy another activity of this assembly from the engineering library ({otherLibrary.length})</summary>
+     <p className='mt-2 text-xs text-soft'>Copies the library tasks, steps, outcomes, machine state and energy as an additional activity. Its safety is still completed in the equipment register.</p>
+     <div className='mt-2'><Field label='Search library activities' value={otherQuery} onChange={e=>setOtherQuery(e.target.value)} placeholder='Name or subcategory'/></div>
+     <div className='mt-2 max-h-80 space-y-1 overflow-y-auto overscroll-contain'>{otherShown.slice(0,60).map(o=><button type='button' key={o.activityCode} disabled={!!adopting} className='flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-line bg-page p-2 text-left text-sm text-ink active:bg-panel disabled:opacity-60' onClick={()=>void copyLibraryActivity(o)}>
+      <span className='min-w-0'><span className='block break-words font-medium'>{o.name}</span><span className='block text-xs text-soft'>{o.subcategoryCode} · {o.subcategory} · {o.taskCount} tasks · {o.duration} min</span></span>
+      <span className='shrink-0 text-xs text-brand'>{adopting==='copy:'+o.activityCode?'Copying…':'Copy'}</span></button>)}
+      {!otherShown.length&&<p className='text-sm text-soft'>No library activity matches.</p>}</div>
+    </details>}
     {recordType!=='wo'&&library.data?.items.length?<details className='rounded-xl border border-line p-3'><summary className='flex min-h-9 cursor-pointer items-center text-sm text-soft'>Or reuse an approved equipment/assembly task ({library.data.items.length})</summary>
      <div className='mt-2 space-y-1'>{library.data.items.map(x=><button type='button' key={x.id} className='flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-line bg-page p-2 text-left text-sm text-ink active:bg-panel' onClick={()=>{if(tasks.some(t=>t.id===x.id)){setMessage('Task already selected.');return;}setTasks(old=>[...old,{...x.task,id:x.id,code:nextCode(),templateStatus:'existing'}]);setDraft(null);setDirty(true);}}><span className='min-w-0 break-words'>{x.task.title||x.task.description}</span><span className='shrink-0 text-xs text-muted'>v{x.version}</span></button>)}</div>
     </details>:null}

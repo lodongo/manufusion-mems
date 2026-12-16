@@ -28,7 +28,7 @@ import { hasPerm, orgRoute, secure, type OrgContext } from './guards';
 import { detectImage } from './branding';
 import { createUnitAsset, linkWorkCenterAsset, readUnitClass, releaseUnitAsset } from './assets';
 import { equipmentDefaultsPending, loadEquipmentDefaultAssemblies } from './equipmentDefaultAssemblies';
-import { readAssetMaintenanceDefaults } from './assetCatalogueV3';
+import { readLinkedAssemblyDefaults } from './assetCatalogue';
 import { allowedAt } from './scopeGuard';
 import { COST_CENTER_CATEGORIES, selectedCostCenterSubcategories, validateCostCenterSubcategorySelection, validateEquipmentCostCenterSubcategory } from '../src/shared/costCenterTaxonomy';
 
@@ -188,6 +188,7 @@ export function nodeOut(doc: Doc) {
         roleCodes: Array.isArray(d.roleCodes) ? (d.roleCodes as Plain[]).map(str) : [],
         catalogueAssembly: isObj(d.catalogueAssembly)?d.catalogueAssembly:null,
         defaultAssemblyImport: isObj(d.defaultAssemblyImport)?d.defaultAssemblyImport:null,
+        engineeringAsset: isObj(d.engineeringAsset)?d.engineeringAsset:null,
         defaultAssemblyPending: equipmentDefaultsPending(d),
         logoPath: str(d.logoPath),
         createdAt: str(d.createdAt),
@@ -435,8 +436,7 @@ async function assemblyDefaultsFor(ctx:OrgContext,permission:string){
     if(!await allowedAt(ctx,[permission],node.id,'read'))throw new HttpError(403,'Assembly view rights are required.');
     const ref=isObj(node.data.catalogueAssembly)?node.data.catalogueAssembly:null;
     if(!ref)return {available:false,version:'',pinned:false,assemblies:[],coverage:null,executionAuthorized:false};
-    const result=await readAssetMaintenanceDefaults(str(ref.classCode),str(ref.version),str(ref.mappingCode));
-    return {...result,selectedMappingCode:str(ref.mappingCode)};
+    return readLinkedAssemblyDefaults(ref);
 }
 
 export const structureRoutes = {
