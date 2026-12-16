@@ -19,15 +19,15 @@ test('default assembly materialization supports more than one transaction batch 
  assert.equal(p.create[79].id,'EQ-80');
 });
 
-test('default loading resumes only for active classified equipment without a completed current import',()=>{
- const base={level:'work_center',status:'active',attributes:{equipmentClass:'PM-BEV-FIL-003'}};
- const marker={version:'3.0.0-candidate.1',classCode:'PM-BEV-FIL-003',state:'loaded'};
+test('library assemblies load only for active equipment with a library asset type and no completed load of that type',()=>{
+ const base={level:'work_center',status:'active',attributes:{equipmentClass:'PM-BEV-FIL-003'},engineeringAsset:{code:'AEL-AST-0001',name:'Centrifugal pump set'}};
+ const marker={source:'ael',assetCode:'AEL-AST-0001',state:'loaded'};
  assert.equal(equipmentDefaultsPending(base),true);
  assert.equal(equipmentDefaultsPending({...base,defaultAssemblyImport:marker}),false);
  assert.equal(equipmentDefaultsPending({...base,defaultAssemblyImport:{...marker,state:'in_progress'}}),true);
- assert.equal(equipmentDefaultsPending({...base,defaultAssemblyImport:{...marker,state:'review_manual_matches'}}),false);
- assert.equal(equipmentDefaultsPending({...base,defaultAssemblyImport:{...marker,classCode:'OLD'}}),true);
+ assert.equal(equipmentDefaultsPending({...base,defaultAssemblyImport:{...marker,assetCode:'AEL-AST-0002'}}),true,'a changed asset type loads its assemblies');
+ assert.equal(equipmentDefaultsPending({...base,defaultAssemblyImport:{version:'3.0.0-candidate.1',classCode:'PM-BEV-FIL-003',state:'loaded'}}),true,'an earlier inherited import does not count as a library load');
+ assert.equal(equipmentDefaultsPending({...base,engineeringAsset:null}),false,'no new inherited (V3) links are created automatically');
  assert.equal(equipmentDefaultsPending({...base,status:'inactive'}),false);
- assert.equal(equipmentDefaultsPending({...base,attributes:{}}),false);
  assert.equal(equipmentDefaultsPending({...base,level:'assembly'}),false);
 });

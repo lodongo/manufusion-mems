@@ -1,5 +1,5 @@
 import {readSiteCatalogueActivity} from './siteCatalogueActivity';
-import {readCandidateActivityIndex,readCandidateActivityDetail} from './assetCatalogueV3';
+import {readCandidateActivityIndex,readCandidateActivityDetail,catalogueSourceOf} from './assetCatalogue';
 import {requestClassification,requestEngineType,requestCategoryOnly,reviewRequestClassification} from '../src/shared/maintenanceProgramClassification';
 import {closureThreshold} from './maintenanceClosureFeedback';
 import {equipmentTaskSafetySnapshot} from './safEquipment';
@@ -1335,6 +1335,16 @@ export const maintenanceRoutes = {
             const reference=node?.data.catalogueAssembly;
             if(!isObj(reference))return {...result,items:[],reason:'No published asset catalogue mapping for this assembly.'};
             const activityCode=str(ctx.body.activityCode);
+            // An activity from another subcategory of the same assembly may be copied as a local, unreferenced activity:
+            // its library tasks, steps and outcomes are reused, and its safety is still assessed in the equipment register.
+            const copyCode=str(ctx.body.copyActivityCode);
+            if(copyCode){
+                const detail=await readCandidateActivityDetail(reference,copyCode);
+                const a=detail.activity;
+                return {...result,copy:{activityCode:copyCode,name:str(a.name),objective:str(a.objective)||str(a.description),subcategoryCode:str(a.maintenanceSubcategoryCode),expectedEndState:str(a.expectedEndState),
+                    tasks:objs(a.tasks).map(t=>({name:str(t.name),estimatedDurationMinutes:Number(t.estimatedDurationMinutes)||0,instructions:str(t.instructions),acceptanceCriteria:strs(t.acceptanceCriteria),tools:strs(t.tools),machineState:str(t.machineState),energySourceCodes:strs(t.energySourceCodes),permitCodes:strs(t.permitCodes),crew:Number(t.crew)||1})),
+                    version:str(detail.version),executionAuthorized:false}};
+            }
             if(activityCode){
                 const detail=await readCandidateActivityDetail(reference,activityCode);
                 if(str(detail.activity.maintenanceCategoryCode)!==categoryCode||str(detail.activity.maintenanceSubcategoryCode)!==subcategoryCode)throw new HttpError(404,'Activity is not in the confirmed maintenance subcategory.');
@@ -1346,7 +1356,8 @@ export const maintenanceRoutes = {
             }
             const words=new Set(solution.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2));
             const score=(name:string)=>name.toLowerCase().split(/[^a-z0-9]+/).filter(w=>words.has(w)).length;
-            const items=(await readCandidateActivityIndex([{assemblyId,assemblyName:place.assembly.name,reference}],true))
+            const all=await readCandidateActivityIndex([{assemblyId,assemblyName:place.assembly.name,reference}],true);
+            const items=all
                 .filter(a=>a.assemblyId===assemblyId&&a.categoryCode===categoryCode&&a.subcategoryCode===subcategoryCode)
                 .sort((a,b)=>score(b.name)-score(a.name)||a.name.localeCompare(b.name));
             // Use the assembly's locally configured activity revisions, not just inherited master summaries.
@@ -1358,7 +1369,9 @@ export const maintenanceRoutes = {
                 return {...a,name,expectedEndState:str(saved.data.expectedEndState)||a.expectedEndState,taskCount:taskRows.length,duration:taskRows.reduce((n,t)=>n+(Number(t.duration)||0),0),skillCodes:[...new Set(taskRows.flatMap(t=>strs(t.requiredSkills)))],taskPreview:taskRows.map((t,i)=>({sequence:i+1,name:str(t.name),durationMinutes:Number(t.duration)||0})),siteRevision:Number(saved.data.revision)||0};
             }));
             const visibleItems=configuredItems.filter((a):a is NonNullable<typeof a>=>a!==null).sort((a,b)=>score(b.name)-score(a.name)||a.name.localeCompare(b.name));
-            return {...result,assemblyName:place.assembly.name,solutionNameMatch:visibleItems.some(a=>score(a.name)>0),items:visibleItems,reason:visibleItems.length?'':'No catalogue activities match this exact assembly and maintenance subcategory.'};
+            // Other library activities of the same assembly, for copying as additional local activities.
+            const otherItems=ctx.body.includeOther===true?all.filter(a=>a.assemblyId===assemblyId&&!(a.categoryCode===categoryCode&&a.subcategoryCode===subcategoryCode)).map(a=>({activityCode:a.activityCode,name:a.name,categoryCode:a.categoryCode,subcategoryCode:a.subcategoryCode,subcategory:a.subcategory,taskCount:a.taskCount,duration:a.duration,source:str((a as Obj).source)})).sort((a,b)=>a.subcategoryCode.localeCompare(b.subcategoryCode)||a.name.localeCompare(b.name)):[];
+            return {...result,assemblyName:place.assembly.name,catalogueSource:catalogueSourceOf(reference),solutionNameMatch:visibleItems.some(a=>score(a.name)>0),items:visibleItems,otherItems,reason:visibleItems.length?'':'No catalogue activities match this exact assembly and maintenance subcategory.'};
         })
     ],
     'POST /api/org/mnt/tasks/generic': [

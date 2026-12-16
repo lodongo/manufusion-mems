@@ -2,7 +2,7 @@ import {normalizeDisciplineRequirements} from '../src/shared/disciplineRequireme
 import {HttpError,getDoc,isObj,str,writeDoc,nowIso,type Obj} from './core';
 import {SAF_DEFAULT_LISTS} from './safDefaults';
 import {resolveMasterCodes,alignedTaskDecision,taskDisciplines,relevantTaskSkills,reconcileLiveSkills} from './assetPmMasterDefaults';
-import {readCandidateActivityDetail} from './assetCatalogueV3';
+import {readCandidateActivityDetail} from './assetCatalogue';
 import {loadSafetyHazardMaster} from './safHazardMaster';
 import {allowedAt,audited,PERMS,requireAt,stableJson} from './scopeGuard';
 import type {OrgContext} from './guards';

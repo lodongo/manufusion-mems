@@ -1,5 +1,5 @@
 import {commitChecked,fieldEq,getDoc,HttpError,isObj,nowIso,runQuery,str,type Doc,type Obj} from './core';
-import {readAssetMaintenanceDefaults,V3_VERSION,V3_MANIFEST_SHA} from './assetCatalogueV3';
+import {loadLibraryAssemblies} from './structureLibraryLinks';
 import {allowedAt} from './scopeGuard';
 import type {OrgContext} from './guards';
 
@@ -25,44 +25,16 @@ export function planDefaultAssemblies(mappings:Obj[],existing:Array<{id:string;d
 }
 // A completed class/version import is not repeated on every visit. Preserve subsequent
 // user edits and same-name manual assemblies; incomplete imports resume automatically.
+// New assembly links come only from the engineering library. Equipment with a library asset type whose assemblies
+// are not yet loaded is pending; equipment without one is not loaded automatically (the asset type is chosen first).
 export function equipmentDefaultsPending(data:Obj):boolean{
- const attrs=isObj(data.attributes)?data.attributes:{};
- const classCode=str(attrs.equipmentClass);
- if(str(data.level)!=='work_center'||str(data.status)==='inactive'||!classCode)return false;
+ if(str(data.level)!=='work_center'||str(data.status)==='inactive')return false;
+ const ea=isObj(data.engineeringAsset)?data.engineeringAsset:null;
+ if(!ea||!str(ea.code))return false;
  const marker=isObj(data.defaultAssemblyImport)?data.defaultAssemblyImport:{};
- return str(marker.version)!==V3_VERSION||str(marker.classCode)!==classCode||!['loaded','review_manual_matches'].includes(str(marker.state));
+ return str(marker.source)!=='ael'||str(marker.assetCode)!==str(ea.code)||str(marker.state)!=='loaded';
 }
 export async function loadEquipmentDefaultAssemblies(ctx:OrgContext,equipmentId:string){
- const equipment=await getDoc(path(ctx.orgId,equipmentId));
- if(!equipment||str(equipment.data.level)!=='work_center')throw new HttpError(404,'Equipment unit not found.');
- if(str(equipment.data.status)==='inactive')throw new HttpError(409,'Inactive equipment cannot receive default assemblies.');
- if(!await allowedAt(ctx,['ADM.structure'],equipmentId,'write'))throw new HttpError(403,'Organization design write rights are required at this equipment.');
- const attrs=isObj(equipment.data.attributes)?equipment.data.attributes:{};
- const classCode=str(attrs.equipmentClass);
- if(!classCode)throw new HttpError(400,'Classify the equipment before loading default assemblies.');
- const marker=isObj(equipment.data.defaultAssemblyImport)?equipment.data.defaultAssemblyImport:{};
- const pinned=str(marker.classCode)===classCode?str(marker.version):'';
- const d=await readAssetMaintenanceDefaults(classCode,pinned,'');
- if(!d.available)return {available:false,created:0,total:0,alreadyLoaded:0,manualMatches:[],message:'V3 catalogue not active. Existing equipment is retained.'};
- const docs=await runQuery({from:[{collectionId:'structure'}],where:fieldEq('parentId',equipmentId)},`organizations/${ctx.orgId}`);
- const p=planDefaultAssemblies(d.assemblies,docs,str(equipment.data.code));
- let created=0;
- // Batches leave any successfully committed records intact; rerun is idempotent.
- for(let i=0;i<p.create.length;i+=40){
-  const parent:Doc|null=await getDoc(path(ctx.orgId,equipmentId));
-  if(!parent?.updateTime||!isObj(parent.data.attributes)||str(parent.data.attributes.equipmentClass)!==classCode||str(parent.data.status)==='inactive')throw new HttpError(409,'Equipment changed during assembly import. Refresh and retry.');
-  const at=nowIso(),batch=p.create.slice(i,i+40);
-  const writes:Parameters<typeof commitChecked>[0]=batch.map(({id,segment,mapping})=>({
-   path:path(ctx.orgId,id),precondition:{exists:false},data:{level:'assembly',tier:0,parentId:equipmentId,segment,code:id,name:str(mapping.name),description:'Catalogue candidate; installed configuration and quantity require confirmation.',status:'active',managerUid:'',managerName:'',managerRoleCode:'',managerRoleTitle:'',attributes:{},roleCodes:[],createdAt:at,createdBy:ctx.uid,updatedAt:at,catalogueAssembly:{version:V3_VERSION,manifestSha256:V3_MANIFEST_SHA,classCode,mappingCode:str(mapping.code),assemblyTypeCode:str(mapping.assemblyTypeCode),reviewRequired:true,executionAuthorized:false,quantity:null}}
-  }));
-  writes.push({path:path(ctx.orgId,equipmentId),data:{...parent.data,defaultAssemblyImport:{version:V3_VERSION,classCode,state:'in_progress',updatedAt:at},updatedAt:at},precondition:{updateTime:parent.updateTime}});
-  if(!await commitChecked(writes))throw new HttpError(409,'Assembly import conflicted with another update. Refresh and load defaults again; existing assemblies will be preserved.');
-  created+=batch.length;
- }
- const latest=await getDoc(path(ctx.orgId,equipmentId));
- if(!latest?.updateTime||!isObj(latest.data.attributes)||str(latest.data.attributes.equipmentClass)!==classCode)throw new HttpError(409,'Equipment changed. Refresh and retry.');
- const at=nowIso();
- const done=await commitChecked([{path:path(ctx.orgId,equipmentId),precondition:{updateTime:latest.updateTime},data:{...latest.data,defaultAssemblyImport:{version:V3_VERSION,classCode,state:p.manualMatches.length?'review_manual_matches':'loaded',total:d.assemblies.length,manualMatches:p.manualMatches,updatedAt:at},updatedAt:at}}]);
- if(!done)throw new HttpError(409,'Assembly records were retained; refresh and retry final verification.');
- return {available:true,created,total:d.assemblies.length,alreadyLoaded:p.alreadyLoaded,manualMatches:p.manualMatches,message:p.manualMatches.length?'Existing same-name assemblies were preserved for manual reconciliation.':'Default candidate assembly records loaded.'};
+ const r=await loadLibraryAssemblies(ctx,equipmentId);
+ return {...r,created:r.created+r.linked};
 }

@@ -189,6 +189,14 @@ export async function activeEngineeringRelease(){
  if(!id)throw new HttpError(503,'The engineering library is synchronizing. Retry after publication.');
  return id;
 }
+const headerCache=new Map<string,Obj>();
+/** Verified release header: index (sectors, assets) and assembly summaries. Releases are immutable, so cache by id. */
+export async function readReleaseHeader(releaseId:string):Promise<Obj>{
+ if(headerCache.has(releaseId))return headerCache.get(releaseId)!;
+ const d=await releaseDoc(releaseId);
+ const v={id:releaseId,libraryVersion:d.data.libraryVersion,index:readIndex(d),assemblies:Array.isArray(d.data.assemblies)?d.data.assemblies:[],statistics:d.data.statistics};
+ if(headerCache.size>20)headerCache.clear();headerCache.set(releaseId,v);return v;
+}
 export async function readReleaseAssembly(releaseId:string,code:string):Promise<Obj>{
  if(!CODE.test(code))throw new HttpError(400,'Invalid assembly code.');
  const key=releaseId+'/'+code;if(cache.has(key))return cache.get(key)!;

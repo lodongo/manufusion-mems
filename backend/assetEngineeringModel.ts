@@ -461,7 +461,7 @@ export function normalizeIndex(raw:Obj,assemblyCodes:Set<string>){
   return {code:String(a?.code||''),name:reqText(is,p+'.name',a?.name,160,3),assetGroup:reqText(is,p+'.assetGroup',a?.assetGroup,120,2),sectors:secs,description:optText(a?.description,800),aliases:strList(a?.aliases,120,20),assemblies:asm};
  });
  if(new Set(assets.map((a:Obj)=>a.code)).size!==assets.length)is.err('assets','duplicate asset code');
- const subs=new Set(MAINTENANCE_PROGRAM_V2.flatMap(g=>g.subcategories.map(s=>s.code)));
+ const subs=new Set<string>(MAINTENANCE_PROGRAM_V2.flatMap(g=>g.subcategories.map(s=>s.code)));
  const wfIn=raw?.subcategoryWorkflow&&typeof raw.subcategoryWorkflow==='object'?raw.subcategoryWorkflow:{};
  const subcategoryWorkflow:Record<string,Obj>={};
  for(const [k,v] of Object.entries(wfIn as Obj)){
